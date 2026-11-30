@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor
+.DS_Store
+.idea/
+*.iml
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+coverage/
+tsconfig.tsbuildinfo
+
+# Java / Maven
+target/
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime / temp storage
+data/
+logs/
+*.log

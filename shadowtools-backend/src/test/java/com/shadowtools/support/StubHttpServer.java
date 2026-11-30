@@ -1,0 +1,60 @@
+package com.shadowtools.support;
+
+import com.sun.net.httpserver.HttpServer;
+
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Function;
+
+/** Tiny real HTTP server standing in for YouTube / Anthropic in integration tests. */
+public class StubHttpServer implements AutoCloseable {
+
+    public record Req(String method, String uri, String body, com.sun.net.httpserver.Headers headers) {}
+    public record Res(int status, String body) {}
+
+    private final HttpServer server;
+    public final List<Req> requests = new CopyOnWriteArrayList<>();
+    private volatile Function<Req, Res> handler = r -> new Res(404, "{}");
+
+    public StubHttpServer() {
+        try {
+            server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+        server.createContext("/", ex -> {
+            String body = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+            Req req = new Req(ex.getRequestMethod(), ex.getRequestURI().toString(), body, ex.getRequestHeaders());
+            requests.add(req);
+            Res res = handler.apply(req);
+            byte[] bytes = res.body().getBytes(StandardCharsets.UTF_8);
+            boolean isJson = res.body().startsWith("{");
+            ex.getResponseHeaders().add("Content-Type", isJson ? "application/json" : "application/pdf");
+            if (res.status() == 200 && !isJson) {
+                ex.getResponseHeaders().add("X-Result-Filename", "result.pdf");
+                ex.getResponseHeaders().add("X-Result-Meta", "{\"pages\":2}");
+            }
+            ex.sendResponseHeaders(res.status(), bytes.length);
+            ex.getResponseBody().write(bytes);
+            ex.close();
+        });
+        server.start();
+    }
+
+    public StubHttpServer respond(Function<Req, Res> handler) {
+        this.handler = handler;
+        return this;
+    }
+
+    public String baseUrl() {
+        return "http://127.0.0.1:" + server.getAddress().getPort();
+    }
+
+    @Override
+    public void close() {
+        server.stop(0);
+    }
+}

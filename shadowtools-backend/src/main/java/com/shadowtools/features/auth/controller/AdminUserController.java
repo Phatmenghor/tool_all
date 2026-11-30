@@ -1,0 +1,53 @@
+package com.shadowtools.features.auth.controller;
+
+import com.shadowtools.features.auth.dto.filter.UserFilterRequest;
+import com.shadowtools.features.auth.dto.request.UserCreateRequest;
+import com.shadowtools.features.auth.dto.response.UserResponse;
+import com.shadowtools.features.auth.dto.update.UserUpdateRequest;
+import com.shadowtools.features.auth.service.UserService;
+import com.shadowtools.shared.constants.RoleConstants;
+import com.shadowtools.shared.dto.ApiResponse;
+import com.shadowtools.shared.dto.PaginationResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/v1/admin/users")
+@RequiredArgsConstructor
+@PreAuthorize(RoleConstants.ADMIN_ONLY)
+public class AdminUserController {
+
+    private final UserService userService;
+
+    @PostMapping("/all")
+    public ResponseEntity<ApiResponse<PaginationResponse<UserResponse>>> getAll(@Valid @RequestBody UserFilterRequest filter) {
+        return ResponseEntity.ok(ApiResponse.success("Users retrieved successfully", userService.getAllUsers(filter)));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<UserResponse>> getById(@PathVariable UUID id) {
+        return ResponseEntity.ok(ApiResponse.success("User retrieved successfully", userService.getUserById(id)));
+    }
+
+    @PostMapping
+    public ResponseEntity<ApiResponse<UserResponse>> create(@Valid @RequestBody UserCreateRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("User created successfully", userService.createUser(request)));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<UserResponse>> update(@PathVariable UUID id, @Valid @RequestBody UserUpdateRequest request) {
+        return ResponseEntity.ok(ApiResponse.success("User updated successfully", userService.updateUser(id, request)));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<UserResponse>> delete(@PathVariable UUID id) {
+        return ResponseEntity.ok(ApiResponse.success("User deleted successfully", userService.deleteUser(id)));
+    }
+}

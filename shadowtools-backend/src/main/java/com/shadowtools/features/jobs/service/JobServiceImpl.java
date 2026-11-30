@@ -1,0 +1,324 @@
+package com.shadowtools.features.jobs.service;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.shadowtools.config.AppProperties;
+import com.shadowtools.enums.job.JobStatus;
+import com.shadowtools.exception.BusinessException;
+import com.shadowtools.features.auth.models.User;
+import com.shadowtools.features.catalog.models.ToolDefinition;
+import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
+import com.shadowtools.features.jobs.dto.JobDtos.*;
+import com.shadowtools.features.jobs.models.ProcessingJob;
+import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
+import com.shadowtools.features.subscription.models.SubscriptionPlan;
+import com.shadowtools.features.usage.service.UsageService;
+import com.shadowtools.security.SecurityUtils;
+import com.shadowtools.shared.dto.PaginationResponse;
+import com.shadowtools.shared.mapper.PaginationMapper;
+import com.shadowtools.shared.pagination.PaginationUtils;
+import jakarta.annotation.PostConstruct;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.tika.Tika;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
+import java.util.*;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class JobServiceImpl implements JobService {
+
+    private static final SecureRandom RANDOM = new SecureRandom();
+    private static final Tika TIKA = new Tika();
+    private static final Map<String, Set<String>> EXT_MIME_ALLOWLIST = Map.ofEntries(
+            Map.entry(".pdf", Set.of("application/pdf")),
+            Map.entry(".jpg", Set.of("image/jpeg")),
+            Map.entry(".jpeg", Set.of("image/jpeg")),
+            Map.entry(".png", Set.of("image/png")),
+            Map.entry(".webp", Set.of("image/webp")),
+            Map.entry(".txt", Set.of("text/plain")),
+            Map.entry(".html", Set.of("text/html", "text/plain", "application/xhtml+xml")),
+            Map.entry(".docx", Set.of("application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/zip", "application/x-tika-ooxml")),
+            Map.entry(".doc", Set.of("application/msword", "application/x-tika-msoffice")),
+            Map.entry(".xlsx", Set.of("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/zip", "application/x-tika-ooxml")),
+            Map.entry(".xls", Set.of("application/vnd.ms-excel", "application/x-tika-msoffice")),
+            Map.entry(".pptx", Set.of("application/vnd.openxmlformats-officedocument.presentationml.presentation", "application/zip", "application/x-tika-ooxml")),
+            Map.entry(".ppt", Set.of("application/vnd.ms-powerpoint", "application/x-tika-msoffice"))
+    );
+
+    private final ProcessingJobRepository jobRepository;
+    private final JobStateService jobState;
+    private final ToolDefinitionRepository toolRepository;
+    private final WorkerClient workerClient;
+    private final UsageService usageService;
+    private final SecurityUtils securityUtils;
+    private final PaginationMapper paginationMapper;
+    private final AppProperties props;
+    private final ObjectMapper mapper;
+
+    private Path storageDir;
+
+    @PostConstruct
+    void init() throws IOException {
+        storageDir = Path.of(props.getStorage().getDir()).toAbsolutePath().normalize();
+        Files.createDirectories(storageDir);
+        if (props.getWorker().getApiKey() == null || props.getWorker().getApiKey().length() < 32) {
+            throw new IllegalStateException("app.worker.api-key must be set to a random value of at least 32 characters (WORKER_API_KEY)");
+        }
+    }
+
+    // ───────────────────────── submit ─────────────────────────
+
+    @Override
+    public JobResponse submit(String toolSlug, List<MultipartFile> files, String optionsJson, String extraName, MultipartFile extra, String clientIp) {
+        ToolDefinition tool = resolveUsableTool(toolSlug);
+        Optional<User> user = securityUtils.getCurrentUserOptional();
+        UsageService.Snapshot usage = usageService.snapshot(user, clientIp);
+        SubscriptionPlan plan = usageService.planFor(user);
+        if (Boolean.TRUE.equals(tool.getPremium()) && !plan.getPremiumTools()) {
+            throw BusinessException.of("This tool is included in the Pro and Business plans.", HttpStatus.PAYMENT_REQUIRED, "PLAN_REQUIRED");
+        }
+        usageService.assertWithinQuota(usage);
+
+        JsonNode def = definition(tool);
+        validateFiles(def, files, plan);
+        JsonNode options = parseOptions(optionsJson);
+        String subject = usageService.subjectKey(user, clientIp);
+
+        long inBytes = files.stream().mapToLong(MultipartFile::getSize).sum();
+        UUID jobId = jobState.start(tool.getSlug(), user.map(User::getId).orElse(null), subject, files.size(), inBytes);
+
+        long started = System.currentTimeMillis();
+        try {
+            List<WorkerClient.UploadPart> parts = new ArrayList<>();
+            for (MultipartFile f : files) parts.add(new WorkerClient.UploadPart(safeName(f.getOriginalFilename()), f.getBytes()));
+            WorkerClient.UploadPart extraPart = (extra != null && !extra.isEmpty()) ? new WorkerClient.UploadPart(safeName(extra.getOriginalFilename()), extra.getBytes()) : null;
+            String limits = mapper.writeValueAsString(Map.of(
+                    "maxFileBytes", plan.getMaxFileMb() * 1024L * 1024L, "maxPages", plan.getMaxPages(), "maxDpi", plan.getPremiumTools() ? 300 : 150,
+                    "maxOutputBytes", plan.getMaxFileMb() * 1024L * 1024L * 4));
+            WorkerClient.WorkerResult result = workerClient.process(tool.getSlug(), parts, mapper.writeValueAsString(options), limits, extraName, extraPart);
+
+            String storageName = UUID.randomUUID().toString().replace("-", "");
+            Files.write(resolve(storageName), result.data());
+            String token = newToken();
+            ProcessingJob job = jobState.complete(jobId, storageName, sha256(token), result.filename() == null ? "result" : result.filename(), result.contentType(),
+                    result.data().length, result.metaJson(), System.currentTimeMillis() - started, LocalDateTime.now().plusMinutes(props.getStorage().getTtlMinutes()));
+            usageService.record(subject, inBytes);
+            jobState.bumpToolUse(tool.getSlug());
+            return toResponse(job, token);
+        } catch (BusinessException e) {
+            jobState.fail(jobId, e.getErrorCode(), e.getMessage(), System.currentTimeMillis() - started);
+            throw e;
+        } catch (IOException e) {
+            jobState.fail(jobId, "IO_ERROR", "The upload could not be read.", System.currentTimeMillis() - started);
+            throw BusinessException.badRequest("The upload could not be read.", "IO_ERROR", null);
+        } catch (RuntimeException e) {
+            log.error("Job {} failed unexpectedly", jobId, e);
+            jobState.fail(jobId, "INTERNAL_ERROR", "Something went wrong while processing your file.", System.currentTimeMillis() - started);
+            throw BusinessException.of("Something went wrong while processing your file.", HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR");
+        }
+    }
+
+    private ToolDefinition resolveUsableTool(String slug) {
+        List<ToolDefinition> matches = toolRepository.findBySlug(slug);
+        ToolDefinition t = matches.stream().filter(x -> x.getActive()).findFirst().orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        if (!t.getStatus().isUsable()) {
+            throw BusinessException.of("This tool is not available yet.", HttpStatus.CONFLICT, "TOOL_NOT_AVAILABLE");
+        }
+        if (!workerClient.availableTools().getOrDefault(t.getSlug(), false)) {
+            throw BusinessException.of("This tool is temporarily unavailable. Please try again later.", HttpStatus.SERVICE_UNAVAILABLE, "TOOL_UNAVAILABLE");
+        }
+        return t;
+    }
+
+    private JsonNode definition(ToolDefinition t) {
+        try {
+            return mapper.readTree(t.getDefinitionJson());
+        } catch (Exception e) {
+            throw BusinessException.of("Tool definition is invalid.", HttpStatus.INTERNAL_SERVER_ERROR, "TOOL_DEFINITION_INVALID");
+        }
+    }
+
+    private void validateFiles(JsonNode def, List<MultipartFile> files, SubscriptionPlan plan) {
+        JsonNode rules = def.path("files");
+        int min = rules.isMissingNode() || rules.isNull() ? 0 : rules.path("min").asInt(1);
+        int max = rules.isMissingNode() || rules.isNull() ? 0 : rules.path("max").asInt(1);
+        if (files.size() < min || files.size() > max) {
+            throw BusinessException.badRequest(max == 0 ? "This tool does not take files." : (min == max ? "Upload exactly " + min + " file(s)." : "Upload between " + min + " and " + max + " files."),
+                    "WRONG_FILE_COUNT", null);
+        }
+        Set<String> acceptedExts = new HashSet<>();
+        rules.path("accept").forEach(a -> acceptedExts.add(a.asText("").toLowerCase(Locale.ROOT)));
+        long limit = plan.getMaxFileMb() * 1024L * 1024L;
+        for (MultipartFile f : files) {
+            if (f.isEmpty()) throw BusinessException.badRequest("An uploaded file is empty.", "EMPTY_FILE", null);
+            if (f.getSize() > limit) {
+                throw BusinessException.of("File '" + safeName(f.getOriginalFilename()) + "' is larger than the " + plan.getMaxFileMb() + " MB limit of the " + plan.getCode() + " plan.",
+                        HttpStatus.PAYLOAD_TOO_LARGE, "FILE_TOO_LARGE");
+            }
+            validateSignature(f, acceptedExts);
+        }
+    }
+
+    private void validateSignature(MultipartFile file, Set<String> acceptedExts) {
+        if (acceptedExts.isEmpty()) return;
+        String name = safeName(file.getOriginalFilename()).toLowerCase(Locale.ROOT);
+        int dot = name.lastIndexOf('.');
+        String ext = dot >= 0 ? name.substring(dot) : "";
+        if (!acceptedExts.contains(ext)) {
+            throw BusinessException.badRequest("Unsupported file type '" + ext + "'.", "UNSUPPORTED_FILE_TYPE", null);
+        }
+        Set<String> allowedMimes = EXT_MIME_ALLOWLIST.get(ext);
+        if (allowedMimes == null) return;
+        try (var in = file.getInputStream()) {
+            String detected = TIKA.detect(in, name);
+            if (detected == null || !allowedMimes.contains(detected.toLowerCase(Locale.ROOT))) {
+                throw BusinessException.badRequest("File content does not match '" + ext + "' (" + detected + ").", "INVALID_FILE_SIGNATURE", null);
+            }
+        } catch (IOException e) {
+            throw BusinessException.badRequest("The upload could not be read.", "IO_ERROR", null);
+        }
+    }
+
+    private JsonNode parseOptions(String json) {
+        try {
+            JsonNode n = mapper.readTree(json == null || json.isBlank() ? "{}" : json);
+            if (!n.isObject() || json != null && json.length() > 2_100_000) throw new IllegalArgumentException();
+            return n;
+        } catch (Exception e) {
+            throw BusinessException.badRequest("Options must be a JSON object.", "INVALID_OPTIONS", null);
+        }
+    }
+
+    // ───────────────────────── read / download ─────────────────────────
+
+    @Override
+    public JobResponse status(UUID id, String token) {
+        ProcessingJob job = authorized(id, token);
+        return toResponse(job, null);
+    }
+
+    @Override
+    public Download download(UUID id, String token) {
+        ProcessingJob job = authorized(id, token);
+        if (job.getStatus() != JobStatus.COMPLETED || job.getStorageName() == null) {
+            throw BusinessException.of("This result is no longer available.", HttpStatus.GONE, "RESULT_EXPIRED");
+        }
+        if (job.getExpiresAt() != null && job.getExpiresAt().isBefore(LocalDateTime.now())) {
+            throw BusinessException.of("This result has expired. Run the tool again.", HttpStatus.GONE, "RESULT_EXPIRED");
+        }
+        Path file = resolve(job.getStorageName());
+        if (!Files.isRegularFile(file)) throw BusinessException.of("This result is no longer available.", HttpStatus.GONE, "RESULT_EXPIRED");
+        return new Download(new FileSystemResource(file), job.getResultFilename(), job.getResultMime(), job.getOutputBytes() == null ? 0 : job.getOutputBytes());
+    }
+
+    /** The download token is the capability; owner status is irrelevant so anonymous visitors can use their own results. */
+    private ProcessingJob authorized(UUID id, String token) {
+        ProcessingJob job = jobRepository.findByIdAndIsDeletedFalse(id).orElseThrow(() -> BusinessException.notFound("Result not found"));
+        if (token == null || job.getTokenHash() == null
+                || !MessageDigest.isEqual(sha256(token).getBytes(StandardCharsets.UTF_8), job.getTokenHash().getBytes(StandardCharsets.UTF_8))) {
+            throw BusinessException.notFound("Result not found"); // same answer as unknown id: no oracle
+        }
+        return job;
+    }
+
+    @Override
+    public PaginationResponse<JobResponse> myJobs(JobFilterRequest f) {
+        UUID uid = securityUtils.getCurrentUser().getId();
+        return page(f, (r, q, cb) -> cb.equal(r.get("userId"), uid));
+    }
+
+    @Override
+    public PaginationResponse<JobResponse> allJobs(JobFilterRequest f) {
+        return page(f, (r, q, cb) -> cb.conjunction());
+    }
+
+    private PaginationResponse<JobResponse> page(JobFilterRequest f, Specification<ProcessingJob> base) {
+        Specification<ProcessingJob> s = Specification.<ProcessingJob>where((r, q, cb) -> cb.equal(r.get("isDeleted"), false)).and(base);
+        if (f.getStatus() != null) s = s.and((r, q, cb) -> cb.equal(r.get("status"), f.getStatus()));
+        if (f.getToolSlug() != null && !f.getToolSlug().isBlank()) s = s.and((r, q, cb) -> cb.equal(r.get("toolSlug"), f.getToolSlug()));
+        Page<ProcessingJob> page = jobRepository.findAll(s, PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), "createdAt", f.getSortDirection()));
+        return paginationMapper.toPaginationResponse(page, list -> list.stream().map(j -> toResponse(j, null)).toList());
+    }
+
+    // ───────────────────────── cleanup ─────────────────────────
+
+    @Override
+    public int cleanupExpired() {
+        List<ProcessingJob> expired = jobRepository.findByStatusAndExpiresAtBefore(JobStatus.COMPLETED, LocalDateTime.now());
+        for (ProcessingJob j : expired) {
+            deleteQuietly(j.getStorageName());
+            jobState.expire(j.getId());
+        }
+        // orphans: files with no live job (e.g. crash between write and save) older than the TTL + grace
+        try (var stream = Files.list(storageDir)) {
+            long cutoff = System.currentTimeMillis() - (props.getStorage().getTtlMinutes() + 15L) * 60_000;
+            Set<String> live = new HashSet<>();
+            jobRepository.findAll().stream().filter(j -> j.getStorageName() != null).forEach(j -> live.add(j.getStorageName()));
+            stream.filter(Files::isRegularFile).filter(p -> !live.contains(p.getFileName().toString()))
+                    .filter(p -> p.toFile().lastModified() < cutoff).forEach(p -> deleteQuietly(p.getFileName().toString()));
+        } catch (IOException e) {
+            log.warn("Orphan cleanup failed: {}", e.getMessage());
+        }
+        return expired.size();
+    }
+
+    private void deleteQuietly(String storageName) {
+        if (storageName == null) return;
+        try {
+            Files.deleteIfExists(resolve(storageName));
+        } catch (Exception e) {
+            log.warn("Could not delete result file: {}", e.getMessage());
+        }
+    }
+
+    // ───────────────────────── helpers ─────────────────────────
+
+    /** Storage names are random hex; anything else (traversal attempts) is rejected. */
+    private Path resolve(String storageName) {
+        if (storageName == null || !storageName.matches("[a-f0-9]{32}")) throw new IllegalArgumentException("bad storage name");
+        Path p = storageDir.resolve(storageName).normalize();
+        if (!p.startsWith(storageDir)) throw new IllegalArgumentException("bad storage path");
+        return p;
+    }
+
+    private JobResponse toResponse(ProcessingJob j, String token) {
+        String url = token == null ? null : "/api/v1/public/jobs/" + j.getId() + "/download?token=" + token;
+        return new JobResponse(j.getId(), j.getToolSlug(), j.getStatus(), j.getResultFilename(), j.getResultMime(), j.getOutputBytes(), j.getMetaJson(),
+                url, j.getExpiresAt(), j.getErrorCode(), j.getErrorMessage(), j.getDurationMs(), j.getCreatedAt());
+    }
+
+    private static String safeName(String n) {
+        String base = n == null ? "file" : n.replace('\\', '/');
+        base = base.substring(base.lastIndexOf('/') + 1);
+        return base.isBlank() ? "file" : base.substring(0, Math.min(base.length(), 150));
+    }
+
+    private static String newToken() {
+        byte[] b = new byte[32];
+        RANDOM.nextBytes(b);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(b);
+    }
+
+    static String sha256(String s) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8)));
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+    }
+}

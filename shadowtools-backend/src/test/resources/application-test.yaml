@@ -1,0 +1,28 @@
+spring:
+  cache:
+    type: simple
+  datasource:
+    url: "jdbc:h2:mem:shadowtools;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1"
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+jwt:
+  secret: "test-secret-test-secret-test-secret-test-secret-test-secret-0123456789abcd"
+  expiration: 3600000
+  refresh-token-expiration: 604800000
+app:
+  cors-allowed-origins: "http://localhost:3000"
+  rate-limit: { enabled: false }
+  init: { create-admin: true, admin-email: admin@test.local, admin-password: AdminPass123! }
+  worker:
+    base-url: "http://127.0.0.1:1"        # replaced per test class by the stub server
+    api-key: "test-worker-key-0123456789abcdef-0123456789"
+    health-cache-seconds: 0
+  storage:
+    ttl-minutes: 30
+  site:
+    public-url: "https://example.test"
+    ip-hash-salt: "test-salt"

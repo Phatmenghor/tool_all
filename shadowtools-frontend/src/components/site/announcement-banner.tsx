@@ -1,0 +1,14 @@
+import { Megaphone } from "lucide-react";
+
+export function AnnouncementBanner({ message }: { message?: string | null }) {
+  const text = message?.trim();
+  if (!text) return null;
+  return (
+    <div role="region" aria-label="Site announcement" className="border-b bg-primary/10 px-4 py-2 text-center text-xs font-medium text-foreground">
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
+        <Megaphone className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+        <span>{text}</span>
+      </div>
+    </div>
+  );
+}

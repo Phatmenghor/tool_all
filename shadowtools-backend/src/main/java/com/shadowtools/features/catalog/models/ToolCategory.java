@@ -1,0 +1,29 @@
+package com.shadowtools.features.catalog.models;
+
+import com.shadowtools.enums.catalog.CategoryStatus;
+import com.shadowtools.shared.domain.BaseUUIDEntity;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "tool_categories", uniqueConstraints = {
+        @UniqueConstraint(name = "uk_tool_categories_code", columnNames = "code"),
+        @UniqueConstraint(name = "uk_tool_categories_slug", columnNames = "slug")})
+@Getter @Setter @NoArgsConstructor
+public class ToolCategory extends BaseUUIDEntity {
+
+    /** Stable id from the catalog registry, e.g. cat_pdf. */
+    @Column(name = "code", nullable = false, length = 40) private String code;
+    @Column(name = "name", nullable = false, length = 120) private String name;
+    @Column(name = "slug", nullable = false, length = 80) private String slug;
+    @Column(name = "icon", length = 40) private String icon;
+    @Column(name = "description", length = 1000) private String description;
+    @Column(name = "sort_order", nullable = false) private Integer sortOrder = 0;
+    @Enumerated(EnumType.STRING) @Column(name = "status", nullable = false, length = 20) private CategoryStatus status = CategoryStatus.PLANNED;
+    @Column(name = "seo_title", length = 255) private String seoTitle;
+    @Column(name = "seo_description", length = 400) private String seoDescription;
+    @Column(name = "intro_content", length = 4000) private String introContent;
+    @Column(name = "planned_tools", nullable = false) private Integer plannedTools = 0;
+}

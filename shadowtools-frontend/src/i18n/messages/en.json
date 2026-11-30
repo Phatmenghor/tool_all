@@ -1,0 +1,7 @@
+{
+  "nav": { "tools": "All tools", "categories": "Categories", "pricing": "Pricing", "blog": "Blog", "signIn": "Sign in", "getStarted": "Get started", "dashboard": "Dashboard", "signOut": "Sign out" },
+  "hero": { "title": "Every online tool you need, in one place", "subtitle": "Merge, split, compress and convert PDFs in seconds. Fast, private and free to start - with more tool categories on the way.", "searchPlaceholder": "Search tools, e.g. compress PDF", "browse": "Browse all tools" },
+  "home": { "popular": "Popular tools", "recent": "Recently added", "featured": "Featured tools", "categories": "Browse by category", "whyTitle": "Built for speed and privacy", "pricingTitle": "Simple plans, fair limits", "learnTitle": "Guides and tutorials" },
+  "tool": { "comingSoon": "Coming soon", "unavailable": "Temporarily unavailable", "howTo": "How to use", "limitations": "Limitations", "faq": "Frequently asked questions", "related": "Related tools", "articles": "Related articles", "formats": "Supported formats" },
+  "footer": { "tagline": "Online tools for documents, images, developers and more.", "company": "Company", "legal": "Legal", "product": "Product", "rights": "All rights reserved." }
+}

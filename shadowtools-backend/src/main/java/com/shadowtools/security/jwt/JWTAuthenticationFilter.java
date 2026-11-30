@@ -1,0 +1,79 @@
+package com.shadowtools.security.jwt;
+
+import com.shadowtools.security.CustomUserDetails;
+import com.shadowtools.security.CustomUserDetailsService;
+import io.jsonwebtoken.Claims;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.MDC;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.UUID;
+
+/**
+ * Bearer-token filter. Differences from the E_MENU reference (which its own analysis flags):
+ * the resolved user lives in the SecurityContext principal (no per-call DB lookups in
+ * SecurityUtils) and MDC keys are always cleared in {@code finally}; no ThreadLocal is used.
+ */
+@Component
+@RequiredArgsConstructor
+@Slf4j
+public class JWTAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JWTGenerator jwtGenerator;
+    private final CustomUserDetailsService userDetailsService;
+    private final TokenBlacklistService tokenBlacklistService;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
+                                    FilterChain filterChain) throws ServletException, IOException {
+        try {
+            String token = extractBearerToken(request);
+            if (StringUtils.hasText(token)) {
+                authenticate(request, token);
+            }
+        } catch (Exception e) {
+            log.warn("Cannot set user authentication: {}", e.getMessage());
+            SecurityContextHolder.clearContext();
+        }
+        try {
+            filterChain.doFilter(request, response);
+        } finally {
+            MDC.remove("userId");
+        }
+    }
+
+    private void authenticate(HttpServletRequest request, String token) {
+        if (tokenBlacklistService.isBlacklisted(token)) {
+            return; // treated as anonymous -> protected endpoints answer 401
+        }
+        Claims claims = jwtGenerator.parseClaimsQuietly(token).orElse(null);
+        if (claims == null || !JWTGenerator.TYPE_ACCESS.equals(claims.get("type", String.class))) {
+            return;
+        }
+        String userId = claims.get("userId", String.class);
+        CustomUserDetails details = userDetailsService.loadUserById(UUID.fromString(userId));
+        if (!details.isEnabled() || !details.isAccountNonLocked()) {
+            return;
+        }
+        var auth = new UsernamePasswordAuthenticationToken(details, null, details.getAuthorities());
+        auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+        SecurityContextHolder.getContext().setAuthentication(auth);
+        MDC.put("userId", userId);
+    }
+
+    private String extractBearerToken(HttpServletRequest request) {
+        String header = request.getHeader("Authorization");
+        return (StringUtils.hasText(header) && header.startsWith("Bearer ")) ? header.substring(7) : null;
+    }
+}
