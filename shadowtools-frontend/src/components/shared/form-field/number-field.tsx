@@ -36,7 +36,7 @@ export function NumberField<T extends FieldValues>({
   const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
-      <Label htmlFor={name} className="text-[12px] font-normal text-muted-foreground">
+      <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
         {label} {required && <span className="text-red-500 ml-1">*</span>}
       </Label>
       <Controller

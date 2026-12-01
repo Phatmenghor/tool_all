@@ -1,7 +1,6 @@
 ﻿import { configureStore } from "@reduxjs/toolkit";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
 import {
-  loggingMiddleware,
   authLoggingMiddleware,
   userLoggingMiddleware,
   errorLoggingMiddleware,

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="No image">
+  <style>
+    .bg{fill:#F2F2F7}.card{fill:#E5E5EA}.hill-a{fill:#C7C7CC}.hill-b{fill:#AEAEB2}.sun{fill:#D1D1D6}.txt{fill:#8E8E93}
+    @media (prefers-color-scheme: dark){.bg{fill:#1C1C1E}.card{fill:#2C2C2E}.hill-a{fill:#48484A}.hill-b{fill:#636366}.sun{fill:#3A3A3C}.txt{fill:#8E8E93}}
+  </style>
+  <rect class="bg" width="800" height="600"/>
+  <rect class="card" x="200" y="130" width="400" height="280" rx="36"/>
+  <circle class="sun" cx="305" cy="214" r="34"/>
+  <path class="hill-a" d="M200 372 L330 262 L420 336 L500 280 L600 372 V374 a36 36 0 0 1 -36 36 H236 a36 36 0 0 1 -36 -36 Z"/>
+  <path class="hill-b" d="M200 396 L300 322 L380 380 L470 318 L600 396 a36 36 0 0 1 -36 14 H236 a36 36 0 0 1 -36 -14 Z"/>
+  <text class="txt" x="400" y="480" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="600">No image</text>
+</svg>

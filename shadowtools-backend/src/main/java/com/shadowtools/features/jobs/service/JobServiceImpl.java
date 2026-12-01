@@ -12,7 +12,7 @@ import com.shadowtools.features.jobs.dto.JobDtos.*;
 import com.shadowtools.features.jobs.models.ProcessingJob;
 import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
 import com.shadowtools.features.subscription.models.SubscriptionPlan;
-import com.shadowtools.features.usage.service.UsageService;
+import com.shadowtools.features.subscription.service.PlanLimitService;
 import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.PaginationResponse;
 import com.shadowtools.shared.mapper.PaginationMapper;
@@ -64,7 +64,7 @@ public class JobServiceImpl implements JobService {
     private final JobStateService jobState;
     private final ToolDefinitionRepository toolRepository;
     private final WorkerClient workerClient;
-    private final UsageService usageService;
+    private final PlanLimitService planLimitService;
     private final SecurityUtils securityUtils;
     private final PaginationMapper paginationMapper;
     private final AppProperties props;
@@ -87,17 +87,15 @@ public class JobServiceImpl implements JobService {
     public JobResponse submit(String toolSlug, List<MultipartFile> files, String optionsJson, String extraName, MultipartFile extra, String clientIp) {
         ToolDefinition tool = resolveUsableTool(toolSlug);
         Optional<User> user = securityUtils.getCurrentUserOptional();
-        UsageService.Snapshot usage = usageService.snapshot(user, clientIp);
-        SubscriptionPlan plan = usageService.planFor(user);
+        SubscriptionPlan plan = planLimitService.planFor(user);
         if (Boolean.TRUE.equals(tool.getPremium()) && !plan.getPremiumTools()) {
             throw BusinessException.of("This tool is included in the Pro and Business plans.", HttpStatus.PAYMENT_REQUIRED, "PLAN_REQUIRED");
         }
-        usageService.assertWithinQuota(usage);
 
         JsonNode def = definition(tool);
         validateFiles(def, files, plan);
         JsonNode options = parseOptions(optionsJson);
-        String subject = usageService.subjectKey(user, clientIp);
+        String subject = planLimitService.subjectKey(user, clientIp);
 
         long inBytes = files.stream().mapToLong(MultipartFile::getSize).sum();
         UUID jobId = jobState.start(tool.getSlug(), user.map(User::getId).orElse(null), subject, files.size(), inBytes);
@@ -117,7 +115,6 @@ public class JobServiceImpl implements JobService {
             String token = newToken();
             ProcessingJob job = jobState.complete(jobId, storageName, sha256(token), result.filename() == null ? "result" : result.filename(), result.contentType(),
                     result.data().length, result.metaJson(), System.currentTimeMillis() - started, LocalDateTime.now().plusMinutes(props.getStorage().getTtlMinutes()));
-            usageService.record(subject, inBytes);
             jobState.bumpToolUse(tool.getSlug());
             return toResponse(job, token);
         } catch (BusinessException e) {
@@ -240,11 +237,6 @@ public class JobServiceImpl implements JobService {
     public PaginationResponse<JobResponse> myJobs(JobFilterRequest f) {
         UUID uid = securityUtils.getCurrentUser().getId();
         return page(f, (r, q, cb) -> cb.equal(r.get("userId"), uid));
-    }
-
-    @Override
-    public PaginationResponse<JobResponse> allJobs(JobFilterRequest f) {
-        return page(f, (r, q, cb) -> cb.conjunction());
     }
 
     private PaginationResponse<JobResponse> page(JobFilterRequest f, Specification<ProcessingJob> base) {

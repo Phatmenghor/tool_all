@@ -37,8 +37,8 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   required = false,
 }) => {
   const sizeClasses = {
-    sm: "h-9 text-xs",
-    md: "h-9 text-sm",
+    sm: "h-10 text-sm",
+    md: "h-10 text-sm",
     lg: "h-10 text-base",
   };
 

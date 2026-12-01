@@ -1,0 +1,68 @@
+/* The ONE profile menu for the public navbar (Facebook-style). */
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "@/hooks/use-router";
+import { Heart, History, LayoutDashboard, LogOut } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { ROUTES } from "@/constants/app-routes/routes";
+import { canAccessAdmin } from "@/lib/access";
+import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { logoutService } from "@/redux/features/auth/store/thunks/auth-thunks";
+import { LogoutConfirm, MenuRow, ProfileAvatar, ProfileCard, ThemeSegment } from "./profile-parts";
+
+export interface PublicProfileLabels {
+  history?: string;
+  signOut?: string;
+}
+
+export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
+  const router = useRouter();
+  const { currentUser, dispatch } = useAuthState();
+  const [confirm, setConfirm] = useState(false);
+  const name = currentUser?.displayName || "Account";
+  const isAdmin = canAccessAdmin(currentUser);
+
+  const logout = async () => {
+    setConfirm(false);
+    await dispatch(logoutService());
+    router.replace(ROUTES.PUBLIC.HOME);
+  };
+  const icon = "h-[18px] w-[18px]";
+
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button type="button" aria-label="Account menu" className="rounded-full p-0.5 hover:bg-muted">
+            <ProfileAvatar name={name} src={currentUser?.avatarUrl} />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" sideOffset={10} className="w-[22rem] max-w-[calc(100vw-1.5rem)] rounded-3xl bg-popover p-2.5 shadow-xl">
+          <ProfileCard
+            name={name}
+            email={currentUser?.email}
+            src={currentUser?.avatarUrl}
+            roleName={currentUser?.roleName ?? currentUser?.role}
+            actionLabel="See your profile"
+            onAction={() => router.push(isAdmin ? ROUTES.DASHBOARD.PROFILE : ROUTES.ACCOUNT.INDEX)}
+          />
+          <div className="mt-2 space-y-0.5">
+            {!isAdmin && (
+              <>
+                <MenuRow icon={<History className={icon} />} label={labels?.history || "My history"} onSelect={() => router.push(ROUTES.ACCOUNT.HISTORY)} />
+                <MenuRow icon={<Heart className={icon} />} label="Favorites" onSelect={() => router.push(ROUTES.ACCOUNT.FAVORITES)} />
+              </>
+            )}
+            {isAdmin && (
+              <MenuRow icon={<LayoutDashboard className={icon} />} label="Admin console" onSelect={() => router.push(ROUTES.DASHBOARD.INDEX)} />
+            )}
+            <ThemeSegment />
+            <MenuRow danger chevron={false} icon={<LogOut className={icon} />} label={labels?.signOut || "Log out"} onSelect={() => setConfirm(true)} />
+          </div>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <LogoutConfirm open={confirm} onOpenChange={setConfirm} onConfirm={logout} description="Are you sure you want to sign out of your account?" confirmLabel={labels?.signOut || "Log out"} />
+    </>
+  );
+}

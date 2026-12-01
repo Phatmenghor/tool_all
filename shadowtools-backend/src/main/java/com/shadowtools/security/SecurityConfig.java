@@ -57,7 +57,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/public/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info", "/actuator/prometheus").permitAll()
-                        .requestMatchers("/api/v1/admin/**").hasAnyRole("ADMIN", "EDITOR")
+                        .requestMatchers("/api/v1/admin/**").hasAuthority(com.shadowtools.shared.constants.Access.ADMIN_AUTHORITY)
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

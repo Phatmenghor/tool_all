@@ -9,7 +9,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { ROUTES, SIDEBAR_MENU } from "@/constants/app-routes/routes";
 import { useIsMobile } from "@/redux/store/use-mobile";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 
 interface DashboardSidebarProps {
   isOpen: boolean;
@@ -26,7 +25,6 @@ export function DashboardSidebar({
 }: DashboardSidebarProps) {
   const pathname = usePathname();
   const isMobile = useIsMobile();
-  const { isAdmin } = useAuthState();
   const isCollapsed = !isMobile && collapsed;
 
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
@@ -48,7 +46,7 @@ export function DashboardSidebar({
     (pathname === href ||
       (href !== ROUTES.DASHBOARD.INDEX && href !== ROUTES.PUBLIC.HOME && pathname.startsWith(href)));
 
-  const visibleMenu = SIDEBAR_MENU.filter((route) => !route.adminOnly || isAdmin);
+  const visibleMenu = SIDEBAR_MENU;
 
   return (
     <>
@@ -104,7 +102,7 @@ export function DashboardSidebar({
         <ScrollArea className="flex-1 py-3">
           <nav className="flex flex-col gap-1 px-2.5">
             {visibleMenu.map((route) => {
-              const subItems = route.items?.filter((item) => !item.adminOnly || isAdmin);
+              const subItems = route.items;
               const hasSubItems = !!subItems && subItems.length > 0;
 
               if (hasSubItems) {

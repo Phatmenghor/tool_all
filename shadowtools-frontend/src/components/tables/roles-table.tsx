@@ -1,0 +1,36 @@
+import { Edit, Trash } from "lucide-react";
+import { ActionButton } from "@/components/button/action-button";
+import type { TableColumn } from "@/components/shared/common/data-table";
+import { isStaffRole } from "@/lib/access";
+import { getRoleColor } from "@/utils/styles/enum-style";
+import type { RoleModel } from "@/redux/features/users/hooks/use-roles";
+
+export const rolesTableColumns = (h: { onEdit: (r: RoleModel) => void; onDelete: (r: RoleModel) => void }): TableColumn<RoleModel>[] => [
+  {
+    key: "name",
+    label: "Role",
+    render: (r) => (
+      <div>
+        <span className={`text-sm ${getRoleColor(isStaffRole(r.code))}`}>{r.name}</span>
+        <div className="text-xs text-muted-foreground">{r.code}</div>
+      </div>
+    ),
+  },
+  { key: "userCount", label: "Users", render: (r) => <span className="text-sm">{r.userCount}</span> },
+  {
+    key: "actions",
+    label: "Actions",
+    render: (r) => (
+      <div className="flex items-center gap-2">
+        <ActionButton icon={<Edit className="h-4 w-4" />} tooltip="Edit role" onClick={() => h.onEdit(r)} />
+        <ActionButton
+          icon={<Trash className="h-4 w-4" />}
+          tooltip={!isStaffRole(r.code) ? "The customer role cannot be deleted" : "Delete role"}
+          variant="destructive"
+          disabled={!isStaffRole(r.code)}
+          onClick={() => h.onDelete(r)}
+        />
+      </div>
+    ),
+  },
+];

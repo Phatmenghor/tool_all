@@ -558,72 +558,9 @@ export function addLogEntry(entry: LogEntry): void {
   }
 }
 
-// Helper function to view all logs with improved formatting
-export function viewLogs(filter?: string): void {
-  let logsToDisplay = memoryLogs;
-
-  // Apply filter if provided
-  if (filter) {
-    const lcFilter = filter.toLowerCase();
-    logsToDisplay = memoryLogs.filter((log) => {
-      return (
-        log.requestId.toLowerCase().includes(lcFilter) ||
-        log.level.toLowerCase().includes(lcFilter) ||
-        log.message.toLowerCase().includes(lcFilter) ||
-        (typeof log.data === "string" &&
-          log.data.toLowerCase().includes(lcFilter))
-      );
-    });
-  }
-
-  console.table(
-    logsToDisplay.map((log) => ({
-      timestamp: log.timestamp,
-      requestId: log.requestId,
-      level: log.level,
-      message: log.message,
-      duration:
-        log.data && typeof log.data === "object" && "duration" in log.data
-          ? (log.data as { duration?: string }).duration
-          : "N/A",
-    }))
-  );
-
-  console.log(
-    `Showing ${logsToDisplay.length} of ${memoryLogs.length} total logs.`
-  );
-}
-
-// Helper function to view full log details including data
-export function viewLogDetails(index: number): void {
-  if (index >= 0 && index < memoryLogs.length) {
-    console.log(`Log Details for entry #${index}:`, memoryLogs[index]);
-  } else {
-    console.log(`Invalid log index: ${index}`);
-  }
-}
-
-// Helper function to find logs by request ID
-export function findLogsByRequestId(requestId: string): LogEntry[] {
-  return memoryLogs.filter((log) => log.requestId === requestId);
-}
-
 // Helper function to find request body logs specifically
 export function findRequestBodyLogs(): LogEntry[] {
   return memoryLogs.filter((log) => log.level === "request-body");
-}
-
-// Helper to view all request body logs
-export function viewRequestBodyLogs(): void {
-  const requestBodyLogs = findRequestBodyLogs();
-  console.log(`Found ${requestBodyLogs.length} request body logs:`);
-
-  requestBodyLogs.forEach((log, index) => {
-    console.group(`${index + 1}. ${log.message} [${log.requestId}]`);
-    console.log("Timestamp:", log.timestamp);
-    console.log("Body data:", log.data);
-    console.groupEnd();
-  });
 }
 
 // Export axios instances

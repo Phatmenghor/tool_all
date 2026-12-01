@@ -1,7 +1,6 @@
 package com.shadowtools.features.auth.dto.response;
 
 import com.shadowtools.enums.common.Status;
-import com.shadowtools.enums.user.Role;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -13,10 +12,20 @@ public class UserResponse {
     private String email;
     private String displayName;
     private String avatarUrl;
-    private Role role;
+    private String coverUrl;
+    private String description;
+    private String phoneNumber;
+    private String location;
+    private String website;
+    private String jobTitle;
+    private java.time.LocalDate birthDate;
+    private String role;
+    private String roleName;
+    private boolean adminAccess;
     private Status status;
     private LocalDateTime lastLoginAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private com.shadowtools.enums.user.Plan plan;
+    private String createdBy;
+    private String updatedBy;
 }

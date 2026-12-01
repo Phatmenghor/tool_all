@@ -10,11 +10,10 @@ import { usePagination } from "@/redux/store/use-pagination";
 import { useAuditState } from "@/redux/features/audit/store/state/audit-state";
 import { fetchAllAuditLogService } from "@/redux/features/audit/store/thunks/audit-thunks";
 import { setFilters, setPageNo, setSearchFilter } from "@/redux/features/audit/store/slice/audit-slice";
-import { auditTableColumns } from "@/redux/features/audit/table/audit-table";
+import { auditTableColumns } from "@/components/tables";
+import { AUDIT_ACTION_FILTER, AUDIT_ENTITY_FILTER } from "@/constants/filters";
 import { useSearchParams } from "next/navigation";
 
-const ACTIONS = ["ALL", "CREATE", "UPDATE", "DELETE", "LOGIN"].map((a) => ({ value: a, label: a === "ALL" ? "All actions" : a }));
-const ENTITIES = ["ALL", "TOOL", "TOOL_CATEGORY", "BLOG_POST", "PLAN", "SETTING", "USER"].map((a) => ({ value: a, label: a === "ALL" ? "All entities" : a }));
 
 export default function AuditLogsPage() {
   const { data, content, isLoading, filters, pagination, dispatch } = useAuditState();
@@ -52,12 +51,14 @@ export default function AuditLogsPage() {
           onSearchChange={(e) => dispatch(setSearchFilter(e.target.value))}
           customSelect={
             <div className="flex gap-2">
-              <CustomSelect label="Action" options={ACTIONS} value={filters.action} onValueChange={(v) => dispatch(setFilters({ action: v }))} size="sm" />
-              <CustomSelect label="Entity" options={ENTITIES} value={filters.entityType} onValueChange={(v) => dispatch(setFilters({ entityType: v }))} size="sm" />
+              <CustomSelect label="Action" options={AUDIT_ACTION_FILTER} value={filters.action} onValueChange={(v) => dispatch(setFilters({ action: v }))} />
+              <CustomSelect label="Entity" options={AUDIT_ENTITY_FILTER} value={filters.entityType} onValueChange={(v) => dispatch(setFilters({ entityType: v }))} />
             </div>
           }
         />
         <DataTableWithPagination
+          tableTitle="Audit log"
+          detailAudit={["actorEmail", "createdAt"]}
           data={content}
           columns={columns}
           loading={isLoading}

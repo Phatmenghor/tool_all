@@ -10,14 +10,24 @@ export interface CreateUserRequest {
   displayName: string;
   password: string;
   role: string;
-  plan?: string;
+  description?: string;
+  jobTitle?: string;
+  location?: string;
+  phoneNumber?: string;
+  website?: string;
+  birthDate?: string;
 }
 
 export interface UpdateUserRequest {
   displayName?: string;
   role?: string;
-  plan?: string;
   status?: string;
+  description?: string;
+  jobTitle?: string;
+  location?: string;
+  phoneNumber?: string;
+  website?: string;
+  birthDate?: string;
 }
 
 export interface UpdateUserParams {

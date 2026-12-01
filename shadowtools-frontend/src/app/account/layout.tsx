@@ -1,47 +1,71 @@
+/* Account area, Facebook-profile style: cover photo, overlapping avatar, name, tabs. Photos are uploaded to the API. */
 "use client";
 
 import { ReactNode, useEffect } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { Clock, CreditCard, Heart, LayoutDashboard, Settings } from "lucide-react";
-import { SiteHeader } from "@/components/site/site-header";
+import { usePathname } from "next/navigation";
+import { useRouter } from "@/hooks/use-router";
+import { PublicNavbar } from "@/components/site/public-navbar";
+import { ProfileHero } from "@/components/profile/profile-hero";
 import Loading from "@/components/shared/common/loading";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 import { getToken } from "@/utils/local-storage/token";
+import { canAccessAdmin } from "@/lib/access";
 import { cn } from "@/lib/utils";
 
-const NAV = [
-  { href: ROUTES.ACCOUNT.INDEX, label: "Usage", icon: LayoutDashboard },
-  { href: ROUTES.ACCOUNT.HISTORY, label: "History", icon: Clock },
-  { href: ROUTES.ACCOUNT.FAVORITES, label: "Saved tools", icon: Heart },
-  { href: ROUTES.ACCOUNT.SETTINGS, label: "Settings", icon: Settings },
+const TABS = [
+  { href: ROUTES.ACCOUNT.INDEX, label: "Information" },
+  { href: ROUTES.ACCOUNT.HISTORY, label: "History" },
+  { href: ROUTES.ACCOUNT.FAVORITES, label: "Saved tools" },
 ];
 
-const LABELS = { tools: "All tools", categories: "Categories", history: "My History", signIn: "Sign in", dashboard: "Dashboard", signOut: "Sign out", search: "Search tools" };
+const LABELS = { tools: "All tools", categories: "Categories", history: "My History", signIn: "Sign in", signOut: "Sign out", search: "Search tools" };
 
 export default function AccountLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { isAuthenticated, currentUser } = useAuthState();
 
+  const staff = canAccessAdmin(currentUser);
   useEffect(() => {
     if (!getToken()) router.replace(`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(pathname)}`);
-  }, [router, pathname]);
+    else if (staff) router.replace(ROUTES.DASHBOARD.PROFILE); // staff have their own profile inside the admin console
+  }, [router, pathname, staff]);
+
 
   return (
     <div className="public-shell min-h-screen">
-      <SiteHeader labels={LABELS} locale="en" />
-      <main id="main" className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-8 sm:px-6 md:grid-cols-[240px_1fr] lg:px-8">
-        <nav aria-label="Account" className="flex gap-1 overflow-x-auto md:flex-col">
-          {NAV.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
-              className={cn("flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm hover:bg-accent", pathname === href && "bg-primary/10 font-medium text-primary")}>
-              <Icon className="h-4 w-4" aria-hidden="true" /> {label}
-            </Link>
-          ))}
-        </nav>
-        <section>{isAuthenticated && currentUser ? children : <Loading />}</section>
+      <PublicNavbar labels={LABELS} locale="en" />
+      <main id="main" className="mx-auto w-full max-w-5xl pb-16 sm:px-6 lg:px-8">
+        {isAuthenticated && currentUser && !staff ? (
+          <>
+            <ProfileHero />
+
+            <nav aria-label="Account" className="scrollbar-hide mx-4 mt-4 flex gap-1 overflow-x-auto border-t border-border pt-1 sm:mx-0">
+              {TABS.map(({ href, label }) => {
+                const active = href === ROUTES.ACCOUNT.INDEX ? pathname === href : pathname.startsWith(href);
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative whitespace-nowrap rounded-lg px-4 py-3 text-sm font-semibold transition-colors",
+                      active ? "text-primary after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-full after:bg-primary" : "text-muted-foreground hover:bg-muted"
+                    )}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <section className="px-4 pt-6 sm:px-0">{children}</section>
+          </>
+        ) : (
+          <Loading />
+        )}
       </main>
     </div>
   );

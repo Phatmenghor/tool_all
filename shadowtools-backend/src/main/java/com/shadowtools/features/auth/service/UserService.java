@@ -16,6 +16,9 @@ public interface UserService {
     UserResponse createUser(UserCreateRequest request);
     UserResponse updateUser(UUID id, UserUpdateRequest request);
     UserResponse deleteUser(UUID id);
+
+    /** Sets the user's password to the configured default and returns it (admin action). */
+    String resetPassword(UUID id);
     UserResponse getProfile();
     UserResponse updateProfile(ProfileUpdateRequest request);
     void changePassword(PasswordChangeRequest request);

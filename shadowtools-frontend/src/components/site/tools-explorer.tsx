@@ -1,0 +1,125 @@
+/* ToolsExplorer: category combobox + search box + tool grid with pagination (15 per page).
+ * Everything goes through the API: searching, picking a category and changing page each call it. */
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Loader2, Search, X } from "lucide-react";
+import { AppCombobox } from "@/components/custom/app-combobox";
+import { CategoryIcon } from "@/components/site/category-icon";
+import { ToolGrid } from "@/components/site/tool-grid";
+import { CustomPagination } from "@/components/shared/common/custom-pagination";
+import { usePublicCategories } from "@/hooks/use-public-categories";
+import { useDebounce } from "@/utils/debounce/debounce";
+import { categoryGradient } from "@/lib/category-tone";
+import { axiosClient } from "@/utils/axios";
+import type { Paged, ToolSummary } from "@/types/catalog";
+
+const PAGE_SIZE = 15;
+
+export function ToolsExplorer({ initialCategory = "", initialQuery = "" }: { initialCategory?: string; initialQuery?: string }) {
+  const [category, setCategory] = useState(initialCategory);
+  const [query, setQuery] = useState(initialQuery);
+  const [page, setPage] = useState(1);
+  const [data, setData] = useState<Paged<ToolSummary> | null>(null);
+  const [loading, setLoading] = useState(true);
+  const debounced = useDebounce(query, 350);
+  const request = useRef(0);
+  const { categories, loading: loadingCategories, search: searchCategories } = usePublicCategories();
+
+  const load = useCallback(async () => {
+    const id = ++request.current;
+    setLoading(true);
+    try {
+      const res = await axiosClient.post<{ data: Paged<ToolSummary> }>("/api/v1/public/tools/all", {
+        search: debounced.trim(),
+        categorySlug: category || undefined,
+        pageNo: page,
+        pageSize: PAGE_SIZE,
+      });
+      if (id === request.current) setData(res.data.data);
+    } catch {
+      if (id === request.current) setData(null);
+    } finally {
+      if (id === request.current) setLoading(false);
+    }
+  }, [debounced, category, page]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const total = data?.totalElements ?? 0;
+
+  return (
+    <div className="space-y-6">
+      {/* header: title on the left, category combobox + search on the right */}
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">All tools</h1>
+          <p className="mt-1 text-muted-foreground" aria-live="polite">
+            {loading && !data ? "Loading…" : `${total} ${total === 1 ? "tool" : "tools"} ready to use`}
+          </p>
+        </div>
+
+        <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
+          <div className="sm:w-64">
+            <AppCombobox
+              value={category}
+              onValueChange={(v) => { setCategory(v); setPage(1); }}
+              options={categories.map((c) => ({
+                value: c.slug,
+                label: c.name,
+                hint: String(c.implementedTools),
+                icon: (
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg text-white" style={{ background: categoryGradient(c.slug) }}>
+                    <CategoryIcon name={c.icon} className="h-3.5 w-3.5" />
+                  </span>
+                ),
+              }))}
+              onSearchChange={searchCategories}
+              loading={loadingCategories}
+              placeholder="All categories"
+              searchPlaceholder="Search categories"
+              clearLabel="All categories"
+              emptyText="No category found"
+            />
+          </div>
+
+          <div className="relative sm:w-72">
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setPage(1); }}
+              placeholder="Search tools"
+              aria-label="Search tools"
+              maxLength={100}
+              className="h-11 w-full rounded-full bg-card pl-11 pr-10 text-sm ring-1 ring-border/70 outline-none transition placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
+            />
+            {loading ? (
+              <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
+            ) : query ? (
+              <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setPage(1); }} className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent">
+                <X className="h-3 w-3" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+      </div>
+
+      <div className={loading ? "opacity-60 transition-opacity" : "transition-opacity"}>
+        <ToolGrid
+          tools={data?.content ?? []}
+          showCategory
+          emptyTitle="No tools found"
+          emptyDescription="Try a different word or pick another category."
+        />
+      </div>
+
+      {data && data.totalPages > 1 && (
+        <div className="flex justify-center pt-2">
+          <CustomPagination currentPage={page} totalPages={data.totalPages} onPageChange={(p) => { setPage(p); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,6 +1,5 @@
 import { ToolSummary } from "@/types/catalog";
 import { ToolCard } from "@/components/site/tool-card";
-import { StaggerGrid, StaggerItem } from "@/components/site/motion-primitives";
 import { EmptyState } from "@/components/site/empty-state";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +11,7 @@ export interface ToolGridProps {
   className?: string;
 }
 
-/** Reusable, animated, responsive 4-column tool grid with built-in empty state. */
+/** Reusable, responsive 3-column tool grid with built-in empty state. */
 export function ToolGrid({
   tools,
   showCategory = false,
@@ -25,12 +24,10 @@ export function ToolGrid({
   }
 
   return (
-    <StaggerGrid className={cn("grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4", className)}>
+    <div className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3", className)}>
       {tools.map((tool) => (
-        <StaggerItem key={tool.id} className="h-full">
-          <ToolCard tool={tool} showCategory={showCategory} />
-        </StaggerItem>
+        <ToolCard key={tool.id} tool={tool} showCategory={showCategory} />
       ))}
-    </StaggerGrid>
+    </div>
   );
 }

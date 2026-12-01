@@ -54,28 +54,16 @@ public class CatalogServiceImpl implements CatalogService {
     @Cacheable(cacheNames = "categories", sync = true)
     public List<CategorySummary> getCategories() {
         Map<UUID, int[]> counts = counts();
+        // the public site only shows categories that have at least one tool people can use
         return categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
-                .filter(c -> c.getStatus() != CategoryStatus.DISABLED).map(c -> summary(c, counts)).toList();
+                .filter(c -> c.getStatus() != CategoryStatus.DISABLED && counts.getOrDefault(c.getId(), new int[]{0, 0})[1] > 0)
+                .map(c -> summary(c, counts)).toList();
     }
 
     @Override
     public List<CategorySummary> getAllCategoriesForAdmin() {
         Map<UUID, int[]> counts = counts();
-        return categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream().map(c -> summary(c, counts)).toList();
-    }
-
-    @Override
-    @Cacheable(cacheNames = "categoryDetail", key = "#slug", sync = true)
-    public CategoryDetail getCategory(String slug) {
-        ToolCategory cat = categoryRepository.findBySlugAndIsDeletedFalse(slug)
-                .filter(c -> c.getStatus() != CategoryStatus.DISABLED).orElseThrow(() -> BusinessException.notFound("Category not found"));
-        Map<UUID, int[]> counts = counts();
-        Map<String, Boolean> avail = workerClient.availableTools();
-        List<ToolSummary> tools = toolRepository.findAllActive().stream().filter(t -> t.getCategory().getId().equals(cat.getId()))
-                .map(t -> tool(t, avail)).toList();
-        List<CategorySummary> related = categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
-                .filter(c -> !c.getId().equals(cat.getId()) && c.getStatus() != CategoryStatus.DISABLED).limit(4).map(c -> summary(c, counts)).toList();
-        return new CategoryDetail(summary(cat, counts), tools, related);
+        return categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream().map(c -> summary(c, counts, true)).toList();
     }
 
     @Override
@@ -84,13 +72,16 @@ public class CatalogServiceImpl implements CatalogService {
         String dir = "createdAt".equals(f.getSortBy()) ? f.getSortDirection() : ("ASC");
         Page<ToolDefinition> page = toolRepository.findAll(spec(f, admin), PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), sort, dir));
         Map<String, Boolean> avail = workerClient.availableTools();
-        return paginationMapper.toPaginationResponse(page, list -> list.stream().map(t -> tool(t, avail)).toList());
+        return paginationMapper.toPaginationResponse(page, list -> list.stream().map(t -> tool(t, avail, admin)).toList());
     }
 
     private Specification<ToolDefinition> spec(ToolFilterRequest f, boolean admin) {
         Specification<ToolDefinition> s = Specification.<ToolDefinition>where(BaseSpecification.active())
                 .and((r, q, cb) -> admin ? (f.getActive() == null ? cb.conjunction() : cb.equal(r.get("active"), f.getActive())) : cb.isTrue(r.get("active")));
-        if (!admin) s = s.and((r, q, cb) -> cb.notEqual(r.get("category").get("status"), CategoryStatus.DISABLED));
+        if (!admin) {
+            s = s.and((r, q, cb) -> cb.notEqual(r.get("category").get("status"), CategoryStatus.DISABLED));
+            s = s.and((r, q, cb) -> r.get("status").in(USABLE)); // public: only tools people can actually use
+        }
         if (f.getCategorySlug() != null && !f.getCategorySlug().isBlank())
             s = s.and((r, q, cb) -> cb.equal(r.get("category").get("slug"), f.getCategorySlug()));
         if (f.getStatus() != null) s = s.and((r, q, cb) -> cb.equal(r.get("status"), f.getStatus()));
@@ -105,10 +96,10 @@ public class CatalogServiceImpl implements CatalogService {
     }
 
     @Override
-    @Cacheable(cacheNames = "toolDetail", key = "#categorySlug + ':' + #toolSlug", sync = true)
-    public ToolDetail getTool(String categorySlug, String toolSlug) {
-        ToolDefinition t = toolRepository.findByCategorySlugAndSlug(categorySlug, toolSlug)
-                .filter(x -> x.getActive() && x.getCategory().getStatus() != CategoryStatus.DISABLED)
+    @Cacheable(cacheNames = "toolDetail", key = "#slug", sync = true)
+    public ToolDetail getTool(String slug) {
+        ToolDefinition t = toolRepository.findBySlug(slug).stream().findFirst()
+                .filter(x -> x.getActive() && x.getStatus().isUsable() && x.getCategory().getStatus() != CategoryStatus.DISABLED)
                 .orElseThrow(() -> BusinessException.notFound("Tool not found"));
         Map<String, Boolean> avail = workerClient.availableTools();
         JsonNode def;
@@ -118,10 +109,10 @@ public class CatalogServiceImpl implements CatalogService {
             def = mapper.createObjectNode();
         }
         Map<String, ToolDefinition> byCatSlug = toolRepository.findAllActive().stream()
-                .filter(x -> x.getCategory().getId().equals(t.getCategory().getId())).collect(Collectors.toMap(ToolDefinition::getSlug, x -> x, (a, b) -> a));
+                .filter(x -> x.getStatus().isUsable() && x.getCategory().getId().equals(t.getCategory().getId())).collect(Collectors.toMap(ToolDefinition::getSlug, x -> x, (a, b) -> a));
         List<ToolSummary> related = Arrays.stream(Optional.ofNullable(t.getRelatedSlugs()).orElse("").split(","))
                 .filter(s -> !s.isBlank()).map(byCatSlug::get).filter(Objects::nonNull).map(x -> tool(x, avail)).toList();
-        String canonical = props.getSite().getPublicUrl() + "/tools/" + categorySlug + "/" + toolSlug;
+        String canonical = props.getSite().getPublicUrl() + "/" + slug;
         return new ToolDetail(tool(t, avail), def, t.getLimitations(), t.getSeoTitle(), t.getSeoDescription(), t.getKeywords(), canonical, t.getVersionLabel(), related);
     }
 
@@ -143,20 +134,16 @@ public class CatalogServiceImpl implements CatalogService {
     @Cacheable(cacheNames = "featuredTools", key = "#limit", sync = true)
     public List<ToolSummary> getFeatured(int limit) {
         Map<String, Boolean> avail = workerClient.availableTools();
-        return toolRepository.findFeatured(PageRequest.of(0, clamp(limit))).stream().map(t -> tool(t, avail)).toList();
+        return toolRepository.findFeatured(USABLE, PageRequest.of(0, clamp(limit))).stream().map(t -> tool(t, avail)).toList();
     }
 
     @Override
     public List<SitemapEntry> getSitemapEntries() {
         List<SitemapEntry> out = new ArrayList<>();
-        for (ToolCategory c : categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc()) {
-            if (c.getStatus() == CategoryStatus.DISABLED) continue;
-            out.add(new SitemapEntry("/categories/" + c.getSlug(), iso(c.getUpdatedAt() != null ? c.getUpdatedAt() : c.getCreatedAt())));
-        }
         for (ToolDefinition t : toolRepository.findAllActive()) {
             // PLANNED tools are visible as "coming soon" but must not be indexed as if they worked
             if (t.getCategory().getStatus() == CategoryStatus.DISABLED || !t.getStatus().isUsable()) continue;
-            out.add(new SitemapEntry("/tools/" + t.getCategory().getSlug() + "/" + t.getSlug(), iso(t.getUpdatedAt() != null ? t.getUpdatedAt() : t.getCreatedAt())));
+            out.add(new SitemapEntry("/" + t.getSlug(), iso(t.getUpdatedAt() != null ? t.getUpdatedAt() : t.getCreatedAt())));
         }
         return out;
     }
@@ -167,7 +154,6 @@ public class CatalogServiceImpl implements CatalogService {
     @Transactional
     @Caching(evict = {
             @CacheEvict(cacheNames = "categories", allEntries = true),
-            @CacheEvict(cacheNames = "categoryDetail", allEntries = true),
             @CacheEvict(cacheNames = "toolDetail", allEntries = true),
             @CacheEvict(cacheNames = "popularTools", allEntries = true),
             @CacheEvict(cacheNames = "recentTools", allEntries = true),
@@ -182,24 +168,16 @@ public class CatalogServiceImpl implements CatalogService {
             }
             t.setStatus(u.getStatus());
         }
-        if (u.getActive() != null) t.setActive(u.getActive());
         if (u.getFeatured() != null) t.setFeatured(u.getFeatured());
-        if (u.getPremium() != null) t.setPremium(u.getPremium());
-        if (u.getTier() != null) t.setTier(u.getTier());
-        if (u.getSeoTitle() != null) t.setSeoTitle(u.getSeoTitle());
-        if (u.getSeoDescription() != null) t.setSeoDescription(u.getSeoDescription());
-        if (u.getKeywords() != null) t.setKeywords(u.getKeywords());
-        if (u.getLimitations() != null) t.setLimitations(u.getLimitations());
         toolRepository.save(t);
-        auditLogService.record(securityUtils.getCurrentUser().getEmail(), "UPDATE", "TOOL", t.getId().toString(), t.getCode() + " status=" + t.getStatus() + " active=" + t.getActive());
-        return tool(t, workerClient.availableTools());
+        auditLogService.record(securityUtils.getCurrentUser().getEmail(), "UPDATE", "TOOL", t.getId().toString(), t.getCode() + " status=" + t.getStatus() + " featured=" + t.getFeatured());
+        return tool(t, workerClient.availableTools(), true);
     }
 
     @Override
     @Transactional
     @Caching(evict = {
             @CacheEvict(cacheNames = "categories", allEntries = true),
-            @CacheEvict(cacheNames = "categoryDetail", allEntries = true),
             @CacheEvict(cacheNames = "toolDetail", allEntries = true)
     })
     public CategorySummary updateCategory(UUID id, CategoryAdminUpdate u) {
@@ -212,7 +190,117 @@ public class CatalogServiceImpl implements CatalogService {
         if (u.getIntroContent() != null) c.setIntroContent(u.getIntroContent());
         categoryRepository.save(c);
         auditLogService.record(securityUtils.getCurrentUser().getEmail(), "UPDATE", "TOOL_CATEGORY", c.getId().toString(), c.getCode() + " status=" + c.getStatus());
-        return summary(c, counts());
+        return summary(c, counts(), true);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public PaginationResponse<CategorySummary> searchCategories(CategoryFilterRequest f) {
+        Specification<ToolCategory> s = Specification.<ToolCategory>where(BaseSpecification.active())
+                .and((r, q, cb) -> f.getStatus() == null ? cb.conjunction() : cb.equal(r.get("status"), f.getStatus()));
+        if (f.getSearch() != null && !f.getSearch().isBlank()) {
+            String p = "%" + f.getSearch().trim().toLowerCase(Locale.ROOT).replace("%", "").replace("_", "") + "%";
+            s = s.and((r, q, cb) -> cb.or(cb.like(cb.lower(r.get("name")), p), cb.like(cb.lower(r.get("slug")), p),
+                    cb.like(cb.lower(cb.coalesce(r.<String>get("description"), "")), p)));
+        }
+        Page<ToolCategory> page = categoryRepository.findAll(s, PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), "sortOrder", "ASC"));
+        Map<UUID, int[]> counts = counts();
+        return paginationMapper.toPaginationResponse(page, list -> list.stream().map(c -> summary(c, counts, true)).toList());
+    }
+
+    @Override
+    @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "categories", allEntries = true),
+            @CacheEvict(cacheNames = "toolDetail", allEntries = true)
+    })
+    public CategorySummary createCategory(CategoryCreate r) {
+        if (categoryRepository.findBySlugAndIsDeletedFalse(r.getSlug()).isPresent()) throw BusinessException.conflict("A category with this slug already exists", "SLUG_TAKEN");
+        String code = "cat_" + r.getSlug().replace("-", "_");
+        if (code.length() > 40) code = code.substring(0, 40);
+        if (categoryRepository.findByCode(code).isPresent()) throw BusinessException.conflict("A category with this code already exists", "CODE_TAKEN");
+        ToolCategory c = new ToolCategory();
+        c.setCode(code);
+        c.setName(r.getName().trim());
+        c.setSlug(r.getSlug());
+        c.setIcon(r.getIcon());
+        c.setDescription(r.getDescription());
+        c.setStatus(r.getStatus() == null ? CategoryStatus.PLANNED : r.getStatus());
+        c.setSeoTitle(r.getSeoTitle());
+        c.setSeoDescription(r.getSeoDescription());
+        c.setIntroContent(r.getIntroContent());
+        c.setSortOrder(categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream().mapToInt(ToolCategory::getSortOrder).max().orElse(0) + 1);
+        c = categoryRepository.save(c); // save() may return a merged copy (entities carry a @Version), so keep its result
+        auditLogService.record(securityUtils.getCurrentUser().getEmail(), "CREATE", "TOOL_CATEGORY", c.getId().toString(), c.getCode());
+        return summary(c, counts(), true);
+    }
+
+    @Override
+    @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "categories", allEntries = true),
+            @CacheEvict(cacheNames = "toolDetail", allEntries = true)
+    })
+    public void deleteCategory(UUID id) {
+        ToolCategory c = categoryRepository.findByIdAndIsDeletedFalse(id).orElseThrow(() -> BusinessException.notFound("Category not found"));
+        if (toolRepository.countByCategoryIdAndIsDeletedFalse(id) > 0) {
+            throw BusinessException.conflict("This category still has tools. Delete its tools first.", "CATEGORY_NOT_EMPTY");
+        }
+        String former = c.getCode();
+        String token = id.toString().replace("-", "");
+        c.softDelete(securityUtils.getCurrentUser().getEmail());
+        c.setCode("del_" + token.substring(0, 30)); // frees the unique code / slug for reuse
+        c.setSlug("del-" + token.substring(0, 20));
+        categoryRepository.save(c);
+        auditLogService.record(securityUtils.getCurrentUser().getEmail(), "DELETE", "TOOL_CATEGORY", id.toString(), former);
+    }
+
+    @Override
+    @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "categories", allEntries = true),
+            @CacheEvict(cacheNames = "toolDetail", allEntries = true),
+            @CacheEvict(cacheNames = "popularTools", allEntries = true),
+            @CacheEvict(cacheNames = "recentTools", allEntries = true),
+            @CacheEvict(cacheNames = "featuredTools", allEntries = true)
+    })
+    public ToolSummary createTool(ToolCreate r) {
+        ToolCategory cat = categoryRepository.findByIdAndIsDeletedFalse(r.getCategoryId()).orElseThrow(() -> BusinessException.notFound("Category not found"));
+        if (!toolRepository.findBySlug(r.getSlug()).isEmpty()) throw BusinessException.conflict("A tool with this slug already exists", "SLUG_TAKEN");
+        String code = "custom_" + r.getSlug().replace("-", "_");
+        if (code.length() > 40) code = code.substring(0, 40);
+        if (toolRepository.findByCode(code).isPresent()) throw BusinessException.conflict("A tool with this code already exists", "CODE_TAKEN");
+        ToolDefinition t = new ToolDefinition();
+        t.setCode(code);
+        t.setCategory(cat);
+        t.setName(r.getName().trim());
+        t.setSlug(r.getSlug());
+        t.setShortDescription(r.getShortDescription());
+        t.setStrategy("CUSTOM");
+        t.setStatus(ToolStatus.PLANNED); // a new tool is always "planned": only the processing service can make it usable
+        t = toolRepository.save(t);
+        auditLogService.record(securityUtils.getCurrentUser().getEmail(), "CREATE", "TOOL", t.getId().toString(), t.getCode());
+        return tool(t, workerClient.availableTools(), true);
+    }
+
+    @Override
+    @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "categories", allEntries = true),
+            @CacheEvict(cacheNames = "toolDetail", allEntries = true),
+            @CacheEvict(cacheNames = "popularTools", allEntries = true),
+            @CacheEvict(cacheNames = "recentTools", allEntries = true),
+            @CacheEvict(cacheNames = "featuredTools", allEntries = true)
+    })
+    public void deleteTool(UUID id) {
+        ToolDefinition t = toolRepository.findByIdAndIsDeletedFalse(id).orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        String former = t.getCode();
+        String token = id.toString().replace("-", "");
+        t.softDelete(securityUtils.getCurrentUser().getEmail());
+        t.setCode("del_" + token.substring(0, 30));
+        t.setSlug("del-" + token.substring(0, 20));
+        toolRepository.save(t);
+        auditLogService.record(securityUtils.getCurrentUser().getEmail(), "DELETE", "TOOL", id.toString(), former);
     }
 
     // ───────────── mapping ─────────────
@@ -223,16 +311,22 @@ public class CatalogServiceImpl implements CatalogService {
         return m;
     }
 
-    private CategorySummary summary(ToolCategory c, Map<UUID, int[]> counts) {
+    private CategorySummary summary(ToolCategory c, Map<UUID, int[]> counts) { return summary(c, counts, false); }
+
+    private CategorySummary summary(ToolCategory c, Map<UUID, int[]> counts, boolean admin) {
         int[] k = counts.getOrDefault(c.getId(), new int[]{0, 0});
         return new CategorySummary(c.getId(), c.getCode(), c.getName(), c.getSlug(), c.getIcon(), c.getDescription(), c.getStatus(),
-                Math.max(c.getPlannedTools(), k[0]), k[1], c.getSeoTitle(), c.getSeoDescription(), c.getIntroContent());
+                Math.max(c.getPlannedTools(), k[0]), k[1], c.getSeoTitle(), c.getSeoDescription(), c.getIntroContent(),
+                admin ? c.getCreatedAt() : null, admin ? c.getUpdatedAt() : null, admin ? c.getCreatedBy() : null, admin ? c.getUpdatedBy() : null);
     }
 
-    private ToolSummary tool(ToolDefinition t, Map<String, Boolean> avail) {
+    private ToolSummary tool(ToolDefinition t, Map<String, Boolean> avail) { return tool(t, avail, false); }
+
+    private ToolSummary tool(ToolDefinition t, Map<String, Boolean> avail, boolean admin) {
         boolean usable = t.getStatus().isUsable() && t.getActive() && avail.getOrDefault(t.getSlug(), false);
         return new ToolSummary(t.getId(), t.getCode(), t.getName(), t.getSlug(), t.getCategory().getSlug(), t.getCategory().getName(), t.getCategory().getIcon(),
-                t.getShortDescription(), t.getTier(), Boolean.TRUE.equals(t.getPremium()), t.getStatus(), usable, Boolean.TRUE.equals(t.getFeatured()));
+                t.getShortDescription(), t.getTier(), Boolean.TRUE.equals(t.getPremium()), t.getStatus(), usable, Boolean.TRUE.equals(t.getFeatured()),
+                admin ? t.getCreatedAt() : null, admin ? t.getUpdatedAt() : null, admin ? t.getCreatedBy() : null, admin ? t.getUpdatedBy() : null);
     }
 
     private static String iso(java.time.LocalDateTime t) { return t == null ? null : t.toLocalDate().toString(); }

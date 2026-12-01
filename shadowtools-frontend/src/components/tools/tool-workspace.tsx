@@ -1,18 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { AlertTriangle, Loader2, Lock, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
+import { AppAlert, AppAlertDescription, AppAlertTitle, AppButton, AppCard, AppProgress } from "@/components/custom";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { OptionsForm, OptionValues, defaultsFor, serializeOptions, validateOptions } from "@/components/tools/options-form";
 import { ResultPanel } from "@/components/tools/result-panel";
-import { ROUTES } from "@/constants/app-routes/routes";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { selectUsage } from "@/redux/features/account/store/selectors/account-selectors";
-import { fetchUsageService } from "@/redux/features/account/store/thunks/account-thunks";
-import { usageConsumed } from "@/redux/features/account/store/slice/account-slice";
+import { getErrorMessage, NETWORK_MESSAGE } from "@/lib/errors";
+import { selectPlanLimits } from "@/redux/features/account/store/selectors/account-selectors";
+import { fetchPlanLimitsService } from "@/redux/features/account/store/thunks/account-thunks";
 import { getToken } from "@/utils/local-storage/token";
 import { JobResponse, ToolDetail } from "@/types/catalog";
 
@@ -27,7 +24,7 @@ type Phase = "idle" | "uploading" | "processing" | "done" | "error";
 export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
   const { tool, definition } = detail;
   const dispatch = useAppDispatch();
-  const usage = useAppSelector(selectUsage);
+  const limits = useAppSelector(selectPlanLimits);
   const fileRules = definition.files;
   const fields = useMemo(() => definition.options ?? [], [definition.options]);
   const isJson = definition.output === "json";
@@ -44,9 +41,8 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
   useEffect(() => () => xhrRef.current?.abort(), []);
 
   const busy = phase === "uploading" || phase === "processing";
-  const maxFileMb = usage?.maxFileMb ?? 15;
-  const needsPro = tool.premium && usage && !usage.premiumTools;
-  const quotaLeft = usage ? usage.remaining : null;
+  const maxFileMb = limits?.maxFileMb ?? 15;
+  const needsPro = tool.premium && limits && !limits.premiumTools;
 
   const reason = useMemo(() => {
     if (fileRules) {
@@ -81,7 +77,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
     if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.upload.onprogress = (e) => e.lengthComputable && setProgress(Math.round((e.loaded / e.total) * 100));
     xhr.upload.onload = () => { setProgress(100); setPhase("processing"); };
-    xhr.onerror = () => { setPhase("error"); setError({ message: "Could not reach the server. Check your connection and try again." }); };
+    xhr.onerror = () => { setPhase("error"); setError({ message: NETWORK_MESSAGE }); };
     xhr.onabort = () => setPhase("idle");
     xhr.onload = () => {
       let body: { success?: boolean; message?: string; data?: JobResponse & { errorCode?: string } } = {};
@@ -89,11 +85,10 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
       if (xhr.status >= 200 && xhr.status < 300 && body.success && body.data) {
         setResult(body.data);
         setPhase("done");
-        dispatch(usageConsumed());
       } else {
         setPhase("error");
-        setError({ message: body.message || "Something went wrong. Please try again.", code: (body.data as { errorCode?: string } | undefined)?.errorCode });
-        if (xhr.status === 429) dispatch(fetchUsageService());
+        setError({ message: getErrorMessage({ response: { status: xhr.status, data: body } }), code: (body.data as { errorCode?: string } | undefined)?.errorCode });
+        if (xhr.status === 402) dispatch(fetchPlanLimitsService());
       }
     };
     setPhase("uploading");
@@ -103,7 +98,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
   if (!tool.usable) {
     const planned = tool.status === "PLANNED" || tool.status === "DESIGNED" || tool.status === "IN_PROGRESS";
     return (
-      <div className="rounded-xl border border-dashed p-8 text-center" role="status">
+      <AppCard className="border-dashed p-8 text-center" role="status">
         <Sparkles className="mx-auto mb-3 h-8 w-8 text-primary" aria-hidden="true" />
         <h2 className="text-lg font-semibold">{planned ? "This tool is coming soon" : "This tool is temporarily unavailable"}</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
@@ -113,25 +108,24 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
             ? "It needs a conversion component that is not enabled on this server yet. Please try another tool in the meantime."
             : "Our processing service is not reachable right now. Please try again in a few minutes."}
         </p>
-      </div>
+      </AppCard>
     );
   }
 
   return (
-    <div className="space-y-6 rounded-2xl border bg-card p-5 shadow-sm sm:p-8">
-      {usage && (
+    <AppCard className="space-y-6 rounded-3xl p-5 sm:p-8">
+      {limits && (
         <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground" aria-live="polite">
-          <span className="font-medium text-foreground">{usage.plan} plan</span>
-          <span>{quotaLeft} of {usage.jobsPerDay} files left today</span>
-          <span>up to {usage.maxFileMb} MB · {usage.maxPages} pages</span>
+          <span>up to {limits.maxFileMb} MB · {limits.maxPages} pages</span>
         </p>
       )}
 
       {needsPro ? (
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200" role="alert">
-          <p className="flex items-center gap-2 font-semibold"><Lock className="h-4 w-4" /> This is a Pro tool</p>
-          <p className="mt-1">Upgrade to use it. <Link href={ROUTES.PUBLIC.PRICING} className="font-medium underline">See plans</Link></p>
-        </div>
+        <AppAlert className="border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200" role="alert">
+          <Lock className="h-4 w-4" />
+          <AppAlertTitle>This tool is currently restricted</AppAlertTitle>
+          <AppAlertDescription>Sign in, or ask an administrator for access.</AppAlertDescription>
+        </AppAlert>
       ) : (
         <>
           {fileRules && (
@@ -149,16 +143,15 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
           {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={busy} />}
 
           <div className="space-y-3">
-            <Button size="lg" className="w-full sm:w-auto" loading={busy} disabled={!!reason || quotaLeft === 0} onClick={submit}>
+            <AppButton size="lg" className="w-full sm:w-auto" loading={busy} disabled={!!reason} onClick={submit}>
               {phase === "uploading" ? "Uploading…" : phase === "processing" ? "Processing…" : isJson ? "Analyse" : "Process file"}
-            </Button>
+            </AppButton>
             {!busy && reason && <p className="text-sm text-muted-foreground">{reason}</p>}
-            {quotaLeft === 0 && <p className="text-sm text-destructive">You have used today&apos;s allowance. {usage?.authenticated ? "Upgrade your plan for more." : "Sign in or upgrade for more."}</p>}
           </div>
 
           {phase === "uploading" && (
             <div className="space-y-1" role="status" aria-live="polite">
-              <Progress value={progress} aria-label="Upload progress" />
+              <AppProgress value={progress} aria-label="Upload progress" />
               <p className="text-xs text-muted-foreground">Uploading {formatBytes(files.reduce((s, f) => s + f.size, 0))}… {progress}%</p>
             </div>
           )}
@@ -171,21 +164,18 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
       )}
 
       {phase === "error" && error && (
-        <div role="alert" className="flex gap-3 rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
-          <div>
-            <p className="font-medium text-destructive">{error.message}</p>
-            {error.code === "PLAN_REQUIRED" || error.code === "QUOTA_EXCEEDED" ? <p className="mt-1"><Link href={ROUTES.PUBLIC.PRICING} className="underline">See plans</Link></p> : null}
-          </div>
-        </div>
+        <AppAlert variant="destructive" role="alert">
+          <AlertTriangle className="h-4 w-4" />
+          <AppAlertTitle>{error.message}</AppAlertTitle>
+        </AppAlert>
       )}
 
       {phase === "done" && result && (
         <>
           <ResultPanel result={result} isJson={isJson} />
-          <Button variant="outline" onClick={() => { setFiles([]); setExtra(null); reset(); }}>Start over</Button>
+          <AppButton variant="outline" onClick={() => { setFiles([]); setExtra(null); reset(); }}>Start over</AppButton>
         </>
       )}
-    </div>
+    </AppCard>
   );
 }

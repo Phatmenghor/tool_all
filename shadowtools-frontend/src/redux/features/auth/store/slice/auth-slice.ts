@@ -47,25 +47,28 @@ const authSlice = createSlice({
     resetAuthState: () => initialState,
   },
   extraReducers: (builder) => {
-    builder
-      .addCase(loginService.pending, (state) => {
-        state.isLoading = true;
-        state.error = null;
-      })
-      .addCase(loginService.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.user = action.payload;
-        // Replace (never keep) any profile cached from a previous session, otherwise role checks use the old user.
-        state.profile = action.payload.user;
-        state.isAuthenticated = !!action.payload.accessToken;
-        storeToken(action.payload.accessToken);
-        storeUserInfo(action.payload);
-      })
-      .addCase(loginService.rejected, (state, action) => {
-        state.isLoading = false;
-        state.error = action.payload as string;
-        state.isAuthenticated = false;
-      });
+    {
+      const thunk = loginService;
+      builder
+        .addCase(thunk.pending, (state) => {
+          state.isLoading = true;
+          state.error = null;
+        })
+        .addCase(thunk.fulfilled, (state, action) => {
+          state.isLoading = false;
+          state.user = action.payload;
+          // Replace (never keep) any profile cached from a previous session, otherwise role checks use the old user.
+          state.profile = action.payload.user;
+          state.isAuthenticated = !!action.payload.accessToken;
+          storeToken(action.payload.accessToken);
+          storeUserInfo(action.payload);
+        })
+        .addCase(thunk.rejected, (state, action) => {
+          state.isLoading = false;
+          state.error = action.payload as string;
+          state.isAuthenticated = false;
+        });
+    }
 
     builder
       .addCase(registerService.pending, (state) => {

@@ -6,10 +6,10 @@ import { getToken } from "@/utils/local-storage/token";
 import { getUserInfo } from "@/utils/local-storage/userInfo";
 import { logout, setUser } from "@/redux/features/auth/store/slice/auth-slice";
 import { getProfileService } from "@/redux/features/auth/store/thunks/auth-thunks";
-import { fetchFavoriteIdsService, fetchUsageService } from "@/redux/features/account/store/thunks/account-thunks";
+import { fetchFavoriteIdsService, fetchPlanLimitsService } from "@/redux/features/account/store/thunks/account-thunks";
 import { resetAccount } from "@/redux/features/account/store/slice/account-slice";
 
-/** Restores the session from the auth cookie, refreshes the profile (so a plan/role change applies) and loads usage + favourites. */
+/** Restores the session from the auth cookie, refreshes the profile (so a plan/role change applies) and loads plan limits + favourites. */
 export function AuthBootstrap() {
   const dispatch = useAppDispatch();
   const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated);
@@ -24,7 +24,7 @@ export function AuthBootstrap() {
 
   useEffect(() => {
     dispatch(resetAccount());
-    dispatch(fetchUsageService());
+    dispatch(fetchPlanLimitsService());
     if (isAuthenticated) {
       dispatch(getProfileService());
       dispatch(fetchFavoriteIdsService());

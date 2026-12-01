@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { AppImage } from "@/components/custom/app-image";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
 interface CustomerAvatarProps {
@@ -120,16 +121,14 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({
                 </div>
               )}
 
-              <img
+              <AppImage
                 src={imageUrl}
                 alt={name || "User"}
-                className="max-w-[70vw] max-h-[70vh] w-auto h-auto object-contain rounded-lg"
+                size="large"
+                objectFit="contain"
+                className="max-h-[70vh] w-auto max-w-[70vw] rounded-lg"
                 onLoad={() => setImageLoading(false)}
                 onError={() => setImageLoading(false)}
-                style={{
-                  opacity: imageLoading ? 0 : 1,
-                  transition: "opacity 0.3s",
-                }}
               />
               <p className="text-lg font-semibold text-center text-foreground">
                 {name || "User"}

@@ -8,9 +8,8 @@ import java.util.UUID;
 
 public interface CatalogService {
     List<CategorySummary> getCategories();
-    CategoryDetail getCategory(String slug);
     PaginationResponse<ToolSummary> searchTools(ToolFilterRequest filter, boolean admin);
-    ToolDetail getTool(String categorySlug, String toolSlug);
+    ToolDetail getTool(String slug);
     List<ToolSummary> getPopular(int limit);
     List<ToolSummary> getRecent(int limit);
     List<ToolSummary> getFeatured(int limit);
@@ -20,4 +19,9 @@ public interface CatalogService {
     ToolSummary updateTool(UUID id, ToolAdminUpdate update);
     CategorySummary updateCategory(UUID id, CategoryAdminUpdate update);
     List<CategorySummary> getAllCategoriesForAdmin();
+    PaginationResponse<CategorySummary> searchCategories(CategoryFilterRequest filter);
+    CategorySummary createCategory(CategoryCreate create);
+    void deleteCategory(UUID id);
+    ToolSummary createTool(ToolCreate create);
+    void deleteTool(UUID id);
 }

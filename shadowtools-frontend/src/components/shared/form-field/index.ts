@@ -30,6 +30,7 @@ export interface SelectFieldProps<T extends FieldValues = FieldValues> extends B
 
 export { TextField } from "./text-field";
 export { PasswordField } from "./password-field";
+export { DateField } from "./date-field";
 export { TextareaField } from "./text-area-field";
 export { SelectField } from "./select-field";
 export { CheckboxField } from "./checkbox-field";

@@ -4,9 +4,9 @@ import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import accountReducer from "@/redux/features/account/store/slice/account-slice";
-import { ToolDetail, ToolStatus, UsageSnapshot } from "@/types/catalog";
+import { ToolDetail, ToolStatus, PlanLimits } from "@/types/catalog";
 
-const USAGE: UsageSnapshot = { plan: "FREE", maxFileMb: 15, maxPages: 50, jobsPerDay: 10, usedToday: 3, remaining: 7, adsEnabled: true, premiumTools: false, batchEnabled: false, authenticated: false };
+const LIMITS: PlanLimits = { plan: "FREE", maxFileMb: 15, maxPages: 50, adsEnabled: true, premiumTools: false, batchEnabled: false, authenticated: false };
 
 function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   return {
@@ -16,8 +16,8 @@ function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   };
 }
 
-function renderTool(d: ToolDetail, usage: UsageSnapshot | null = USAGE) {
-  const store = configureStore({ reducer: { account: accountReducer }, preloadedState: { account: { usage, favorites: [], favoritesLoaded: false, history: null, isHistoryLoading: true, subscription: null } } });
+function renderTool(d: ToolDetail, limits: PlanLimits | null = LIMITS) {
+  const store = configureStore({ reducer: { account: accountReducer }, preloadedState: { account: { limits, favorites: [], favoritesLoaded: false, history: null, isHistoryLoading: true } } });
   return render(<Provider store={store}><ToolWorkspace detail={d} /></Provider>);
 }
 
@@ -42,10 +42,8 @@ describe("ToolWorkspace honesty", () => {
 });
 
 describe("ToolWorkspace for a working tool", () => {
-  it("shows the plan allowance and the real upload rules", () => {
+  it("shows the plan limits and the real upload rules", () => {
     renderTool(detail());
-    expect(screen.getByText(/FREE plan/)).toBeInTheDocument();
-    expect(screen.getByText(/7 of 10 files left today/)).toBeInTheDocument();
     expect(screen.getByText(/up to 15 MB · 50 pages/)).toBeInTheDocument();
     expect(screen.getByText(/\.pdf · up to 15 MB · max 20 files/)).toBeInTheDocument();
   });
@@ -56,22 +54,17 @@ describe("ToolWorkspace for a working tool", () => {
     expect(screen.getByText("Add at least 2 files to continue")).toBeInTheDocument();
   });
 
-  it("blocks free users from premium tools with a clear upgrade path", () => {
+  it("blocks restricted tools for free users with a clear message", () => {
     renderTool(detail({ premium: true }));
-    expect(screen.getByRole("alert")).toHaveTextContent("This is a Pro tool");
-    expect(screen.getByRole("link", { name: "See plans" })).toHaveAttribute("href", "/pricing");
+    expect(screen.getByRole("alert")).toHaveTextContent("This tool is currently restricted");
+    expect(screen.getByRole("alert")).toHaveTextContent("ask an administrator for access");
     expect(screen.queryByRole("button", { name: /process file/i })).not.toBeInTheDocument();
   });
 
-  it("lets Pro users through to premium tools", () => {
-    renderTool(detail({ premium: true }), { ...USAGE, plan: "PRO", premiumTools: true });
-    expect(screen.queryByText("This is a Pro tool")).not.toBeInTheDocument();
+  it("lets authorized users through to restricted tools", () => {
+    renderTool(detail({ premium: true }), { ...LIMITS, plan: "PRO", premiumTools: true });
+    expect(screen.queryByText("This tool is currently restricted")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Process file" })).toBeInTheDocument();
   });
 
-  it("disables processing when today's allowance is used up", () => {
-    renderTool(detail(), { ...USAGE, usedToday: 10, remaining: 0 });
-    expect(screen.getByRole("button", { name: "Process file" })).toBeDisabled();
-    expect(screen.getByText(/used today's allowance/)).toBeInTheDocument();
-  });
 });

@@ -8,7 +8,7 @@ import { ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppButton } from "@/components/custom";
 import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
-import { TopBar } from "./topbar";
+import { AdminNavbar } from "./admin-navbar";
 import { useIsMobile } from "@/redux/store/use-mobile";
 
 export default function DashboardLayout({
@@ -50,7 +50,7 @@ export default function DashboardLayout({
           isMobile ? "w-full" : collapsed ? "ml-16" : "ml-60"
         )}
       >
-        <TopBar onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} />
+        <AdminNavbar onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} />
         <main className="apple-fade-in dashboard-main w-full flex-1 p-4 sm:p-6">
           {children}
         </main>

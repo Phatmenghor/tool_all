@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { STATUS_FILTER } from "@/constants/app-resource/status/filter-status";
+import { STATUS_FILTER } from "@/constants/filters";
 import { useRoles } from "@/redux/features/users/hooks/use-roles";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
@@ -14,15 +14,19 @@ import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 import { useUsersState } from "@/redux/features/users/store/state/users-state";
 import { deleteUserService, fetchAllUsersService } from "@/redux/features/users/store/thunks/users-thunks";
 import { setFilters, setPageNo, setSearchFilter } from "@/redux/features/users/store/slice/users-slice";
-import { usersTableColumns } from "@/redux/features/users/table/users-table";
+import { usersTableColumns } from "@/components/tables/users-table";
 import { AdminUserResponseModel } from "@/redux/features/users/store/models/response/users-response";
 import { UserFilters } from "@/redux/features/users/store/models/type/users-type";
 import UserModal from "@/redux/features/users/components/user-modal";
+import { ResetPasswordModal } from "@/redux/features/users/components/reset-password-modal";
+import { UserDetailModal } from "@/redux/features/users/components/user-detail-modal";
 
 export default function UsersPage() {
   const { data, content, isLoading, filters, operations, pagination, dispatch } = useUsersState();
   const { currentUser } = useAuthState();
   const { roleFilterOptions } = useRoles();
+  const [viewing, setViewing] = useState<AdminUserResponseModel | null>(null);
+  const [resetting, setResetting] = useState<AdminUserResponseModel | null>(null);
 
   const page = useCrudListPage<AdminUserResponseModel, UserFilters>({
     baseRoute: ROUTES.DASHBOARD.USERS,
@@ -47,7 +51,7 @@ export default function UsersPage() {
   });
 
   const columns = useMemo(
-    () => usersTableColumns({ data, currentUserId: currentUser?.id, handlers: { handleEdit: page.handlers.openEdit, handleDelete: page.handlers.openDelete } }),
+    () => usersTableColumns({ data, currentUserId: currentUser?.id, handlers: { handleEdit: page.handlers.openEdit, handleDelete: page.handlers.openDelete, handleResetPassword: setResetting } }),
     [data, currentUser?.id, page.handlers]
   );
 
@@ -82,9 +86,12 @@ export default function UsersPage() {
           currentPage={filters.pageNo}
           totalPages={pagination.totalPages}
           onPageChange={page.handlePageChange}
+          onView={setViewing}
         />
       </div>
 
+      <UserDetailModal user={viewing} onClose={() => setViewing(null)} onEdit={(u) => { setViewing(null); page.handlers.openEdit(u); }} />
+      <ResetPasswordModal user={resetting} onClose={() => setResetting(null)} />
       <UserModal isOpen={page.modal.isOpen} onClose={page.handlers.closeModal} userId={page.modal.id} mode={page.modal.mode} />
       <DeleteConfirmationModal
         isOpen={page.del.isOpen}

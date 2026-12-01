@@ -1,8 +1,6 @@
 package com.shadowtools.features.auth.models;
 
 import com.shadowtools.enums.common.Status;
-import com.shadowtools.enums.user.Plan;
-import com.shadowtools.enums.user.Role;
 import com.shadowtools.shared.domain.BaseUUIDEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -34,13 +32,12 @@ public class User extends BaseUUIDEntity {
     @Column(name = "password", nullable = false)
     private String password;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role", nullable = false, length = 20)
-    private Role role = Role.USER;
+    @Column(name = "role", nullable = false, length = 50)
+    private String role;
 
-    @Enumerated(EnumType.STRING)
+    /** Plan code (row of subscription_plans); assigned from the default plan when the account is created. */
     @Column(name = "plan", nullable = false, length = 20)
-    private Plan plan = Plan.FREE;
+    private String plan;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
@@ -48,6 +45,27 @@ public class User extends BaseUUIDEntity {
 
     @Column(name = "avatar_url", length = 1000)
     private String avatarUrl;
+
+    @Column(name = "phone_number", length = 30)
+    private String phoneNumber;
+
+    @Column(name = "location", length = 120)
+    private String location;
+
+    @Column(name = "website", length = 255)
+    private String website;
+
+    @Column(name = "job_title", length = 120)
+    private String jobTitle;
+
+    @Column(name = "birth_date")
+    private java.time.LocalDate birthDate;
+
+    @Column(name = "description", length = 500)
+    private String description;
+
+    @Column(name = "cover_url", length = 1000)
+    private String coverUrl;
 
     @Column(name = "last_login_at")
     private LocalDateTime lastLoginAt;

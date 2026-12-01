@@ -1,83 +1,79 @@
-/* Dynamic admin Roles overview page backed by GET /api/v1/admin/roles. */
+/* Roles: API search + New, table (# / view / edit / delete). */
 "use client";
 
 import { useMemo, useState } from "react";
+import { Plus } from "lucide-react";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
-import { DataTableWithPagination, TableColumn } from "@/components/shared/common/data-table";
-import { AppBadge } from "@/components/custom";
+import { DataTableWithPagination } from "@/components/shared/common/data-table";
+import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
+import { showToast } from "@/components/shared/common/show-toast";
+import { rolesTableColumns } from "@/components/tables";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { getUserRoleColor } from "@/utils/styles/enum-style";
-import { RoleOptionModel, useRoles } from "@/redux/features/users/hooks/use-roles";
+import { useServerList } from "@/hooks/use-server-list";
+import { getErrorMessage } from "@/lib/errors";
+import { axiosClientWithAuth } from "@/utils/axios";
+import type { RoleModel, RolePayload } from "@/redux/features/users/hooks/use-roles";
+import RoleModal from "@/redux/features/users/components/role-modal";
+
+const API = "/api/v1/admin/roles";
 
 export default function AdminRolesPage() {
-  const { roles, isLoading } = useRoles();
-  const [search, setSearch] = useState("");
+  const list = useServerList<RoleModel>({ endpoint: `${API}/all` });
+  const [modal, setModal] = useState<{ open: boolean; role: RoleModel | null }>({ open: false, role: null });
+  const [deleting, setDeleting] = useState<RoleModel | null>(null);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return roles;
-    return roles.filter(
-      (r) =>
-        r.code.toLowerCase().includes(q) ||
-        r.name.toLowerCase().includes(q) ||
-        r.description.toLowerCase().includes(q)
-    );
-  }, [roles, search]);
+  const columns = useMemo(() => rolesTableColumns({ onEdit: (r) => setModal({ open: true, role: r }), onDelete: setDeleting }), []);
 
-  const columns: TableColumn<RoleOptionModel>[] = useMemo(
-    () => [
-      {
-        key: "index",
-        label: "#",
-        width: "60px",
-        render: (_, idx) => <span className="font-medium text-muted-foreground">{idx + 1}</span>,
-      },
-      {
-        key: "code",
-        label: "Role",
-        render: (r) => (
-          <AppBadge variant="outline" className={getUserRoleColor(r.code)}>
-            {r.name}
-          </AppBadge>
-        ),
-      },
-      {
-        key: "authority",
-        label: "Authority",
-        render: (r) => <code className="rounded bg-muted px-2 py-0.5 text-xs">{r.authority}</code>,
-      },
-      {
-        key: "description",
-        label: "Permissions summary",
-        truncate: false,
-        render: (r) => <span className="text-sm text-muted-foreground">{r.description}</span>,
-      },
-    ],
-    []
-  );
+  const save = async (payload: RolePayload, id?: string) => {
+    if (id) await axiosClientWithAuth.put(`${API}/${id}`, payload);
+    else await axiosClientWithAuth.post(API, payload);
+    list.reload();
+  };
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
         breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: "Roles", href: "" }]}
         title="Roles"
-        searchValue={search}
+        searchValue={list.search}
         searchPlaceholder="Search roles..."
-        onSearchChange={(e) => setSearch(e.target.value)}
+        onSearchChange={(e) => list.setSearch(e.target.value)}
+        buttonText="New"
+        buttonTooltip="Create a role"
+        buttonIcon={<Plus className="h-4 w-4" />}
+        openModal={() => setModal({ open: true, role: null })}
       />
-
       <DataTableWithPagination
-        tableTitle="System roles"
-        totalElements={filtered.length}
-        data={filtered}
+        tableTitle="Roles"
+        totalElements={list.totalElements}
+        data={list.items}
         columns={columns}
-        loading={isLoading}
+        loading={list.loading}
         emptyMessage="No roles found"
-        getRowKey={(r) => r.code}
-        currentPage={1}
-        totalPages={1}
-        onPageChange={() => undefined}
-        showPagination={false}
+        getRowKey={(r) => r.id}
+        currentPage={list.page}
+        totalPages={list.totalPages}
+        pageSize={list.pageSize}
+        onPageChange={list.setPage}
+      />
+      <RoleModal isOpen={modal.open} role={modal.role} onClose={() => setModal({ open: false, role: null })} onSave={save} />
+      <DeleteConfirmationModal
+        isOpen={!!deleting}
+        onClose={() => setDeleting(null)}
+        title="Delete role"
+        description="This role will be removed. Roles that still have users cannot be deleted."
+        itemName={deleting?.name}
+        onDelete={async () => {
+          try {
+            await axiosClientWithAuth.delete(`${API}/${deleting!.id}`);
+            showToast.success("Role deleted successfully");
+            list.reload();
+          } catch (e) {
+            showToast.error(getErrorMessage(e, "Could not delete role"));
+          } finally {
+            setDeleting(null);
+          }
+        }}
       />
     </div>
   );

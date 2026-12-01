@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Button } from "@/components/ui/button";
+import { AppButton } from "@/components/custom/app-button";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -52,13 +52,13 @@ export function SubmitButton({
   };
 
   return (
-    <Button
+    <AppButton
       type="submit"
       onClick={onClick}
       disabled={isDisabled}
       variant={variant}
       size={size}
-      className={cn("min-w-[120px] transition-all", className)}
+      className={cn("h-10 min-w-[7rem] px-6 transition-all", className)}
     >
       {isSubmitting ? (
         <>
@@ -71,6 +71,6 @@ export function SubmitButton({
           {getButtonText()}
         </>
       )}
-    </Button>
+    </AppButton>
   );
 }

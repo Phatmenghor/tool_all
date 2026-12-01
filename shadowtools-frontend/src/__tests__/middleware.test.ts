@@ -14,11 +14,12 @@ describe("route middleware", () => {
     expect(loc.searchParams.get("next")).toBe(path);
   });
 
-  it.each(["/admin", "/account/settings"])("lets signed-in users through to %s", (path) => {
+
+  it.each(["/admin", "/account"])("lets signed-in users through to %s", (path) => {
     expect(call(path, "abc").headers.get("location")).toBeNull();
   });
 
-  it.each(["/", "/tools", "/tools/pdf-tools/merge-pdf", "/categories/pdf-tools", "/pricing", "/blog", "/login", "/search"])("keeps %s public", (path) => {
+  it.each(["/", "/tools", "/merge-pdf", "/categories", "/login"])("keeps %s public", (path) => {
     expect(call(path).headers.get("location")).toBeNull();
   });
 

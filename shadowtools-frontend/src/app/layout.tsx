@@ -2,7 +2,7 @@
 import type { Metadata, Viewport } from "next";
 import "../styles/globals.css";
 import { ReactNode } from "react";
-import PageProgressBar from "@/components/shared/progressbar/global-n-progress";
+import NextTopLoader from "nextjs-toploader";
 import { ClientProviders } from "@/context/client-provider";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { getLocale } from "@/i18n/server";
@@ -36,8 +36,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
           Skip to content
         </a>
+        {/* ONE global progress bar (nextjs-toploader, built on nprogress): shows on page changes only, never on button clicks */}
+        <NextTopLoader color="hsl(var(--primary))" height={3} showSpinner={false} crawlSpeed={200} initialPosition={0.1} easing="cubic-bezier(0.22, 1, 0.36, 1)" speed={350} shadow="0 0 10px hsl(var(--primary) / 0.5)" zIndex={2000} />
         <ClientProviders initialLocale={locale}>
-          <PageProgressBar />
           {children}
         </ClientProviders>
       </body>

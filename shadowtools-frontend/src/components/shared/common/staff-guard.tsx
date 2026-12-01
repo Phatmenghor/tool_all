@@ -1,21 +1,22 @@
 "use client";
 
 import { ReactNode, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/hooks/use-router";
 import Loading from "@/components/shared/common/loading";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { canAccessAdmin } from "@/lib/access";
 import { getToken } from "@/utils/local-storage/token";
 
 /** Client-side gate for the dashboard. The API enforces roles; this keeps non-staff from seeing an empty shell. */
-export function StaffGuard({ children, adminOnly = false }: { children: ReactNode; adminOnly?: boolean }) {
+export function StaffGuard({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const { isAuthenticated, isStaff, isAdmin, currentUser } = useAuthState();
-  const allowed = adminOnly ? isAdmin : isStaff;
+  const { isAuthenticated, currentUser } = useAuthState();
+  const allowed = canAccessAdmin(currentUser);
 
   useEffect(() => {
-    if (!getToken()) router.replace(ROUTES.AUTH.LOGIN);
-    else if (isAuthenticated && currentUser && !allowed) router.replace(ROUTES.PUBLIC.HOME);
+    if (!getToken()) router.replace(`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(window.location.pathname)}`);
+    else if (isAuthenticated && currentUser && currentUser.adminAccess !== undefined && !allowed) router.replace(ROUTES.PUBLIC.HOME);
   }, [isAuthenticated, currentUser, allowed, router]);
 
   if (!isAuthenticated || !currentUser || !allowed) return <Loading />;

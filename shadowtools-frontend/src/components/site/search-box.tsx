@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/hooks/use-router";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -15,24 +15,24 @@ export function SearchBox({ placeholder, size = "md", initial = "" }: { placehol
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const v = q.trim();
-    router.push(v ? `${ROUTES.PUBLIC.SEARCH}?q=${encodeURIComponent(v)}` : ROUTES.PUBLIC.TOOLS);
+    router.push(v ? `${ROUTES.PUBLIC.TOOLS}?q=${encodeURIComponent(v)}` : ROUTES.PUBLIC.TOOLS);
   };
 
   if (size === "lg") {
     return (
       <form onSubmit={submit} role="search" className="relative flex w-full items-center">
-        <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.85} aria-hidden="true" />
+        <Search className="pointer-events-none absolute left-4 h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.85} aria-hidden="true" />
         <Input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={placeholder}
           aria-label={placeholder}
           maxLength={100}
-          className="h-12 rounded-xl border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] pl-10 pr-28 text-sm shadow-sm focus-visible:ring-[var(--brand-primary)]"
+          className="h-12 rounded-full border-0 bg-card pl-11 pr-28 text-base shadow-sm ring-1 ring-border/60 focus-visible:ring-2 focus-visible:ring-primary"
         />
         <Button
           type="submit"
-          className="absolute right-1.5 h-9 rounded-lg bg-[var(--brand-primary)] px-5 text-sm font-medium text-white hover:bg-[var(--brand-hover)]"
+          className="absolute right-1.5 h-9 rounded-full px-5 text-sm"
         >
           {t("common.search")}
         </Button>
@@ -49,7 +49,7 @@ export function SearchBox({ placeholder, size = "md", initial = "" }: { placehol
         placeholder={placeholder}
         aria-label={placeholder}
         maxLength={100}
-        className="h-9 rounded-xl border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] pl-9 text-sm"
+        className="h-10 rounded-full border-0 bg-muted/70 pl-9 text-sm shadow-none focus-visible:bg-muted"
       />
     </form>
   );

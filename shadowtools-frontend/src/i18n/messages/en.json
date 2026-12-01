@@ -1,54 +1,18 @@
 {
   "common": {
-    "save": "Save",
-    "cancel": "Cancel",
-    "close": "Close",
-    "delete": "Delete",
-    "edit": "Edit",
-    "create": "Create",
     "search": "Search",
-    "filter": "Filter",
-    "refresh": "Refresh",
-    "loading": "Loading...",
-    "processing": "Processing...",
-    "saving": "Saving...",
-    "submit": "Submit",
-    "confirm": "Confirm",
-    "back": "Back",
-    "next": "Next",
-    "previous": "Previous",
-    "actions": "Actions",
-    "status": "Status",
-    "success": "Success",
-    "error": "Error",
-    "warning": "Warning",
-    "noData": "No data available",
-    "noResults": "No results found",
     "viewAll": "View All",
-    "free": "Free",
-    "comingSoon": "Coming soon",
     "retry": "Try again"
   },
   "nav": {
     "home": "Home",
     "tools": "All tools",
     "categories": "Categories",
-    "pricing": "Pricing",
-    "blog": "Blog",
-    "history": "My History",
-    "myAccount": "My account",
     "signIn": "Sign in",
-    "getStarted": "Get started",
-    "dashboard": "Dashboard",
-    "signOut": "Sign out",
-    "settings": "Settings",
-    "profile": "Profile",
-    "menu": "Menu"
+    "signOut": "Sign out"
   },
   "language": {
-    "label": "Language",
-    "english": "English",
-    "khmer": "ខ្មែរ"
+    "label": "Language"
   },
   "theme": {
     "label": "Theme",
@@ -57,85 +21,51 @@
     "system": "System"
   },
   "hero": {
-    "badge": "{{planned}} Planned Tools · {{ready}} PDF Tools Ready Today",
     "titlePrefix": "All-in-One",
     "titleHighlight": "Online Tools",
     "title": "Every online tool you need, in one place",
     "subtitle": "Merge, split, compress and convert PDFs in seconds. Fast, private and free to start - with more tool categories on the way.",
     "searchPlaceholder": "Search tools, e.g. compress PDF",
-    "browse": "Browse all tools",
     "fastSecure": "Fast & Secure",
     "freeToStart": "100% Free",
-    "worksEverywhere": "Works Everywhere"
+    "worksEverywhere": "Works Everywhere",
+    "browse": "Browse all tools"
   },
   "home": {
     "popular": "Popular tools",
-    "recent": "Recently added",
-    "featured": "Featured tools",
     "categories": "Browse by category",
     "whyTitle": "Built for speed and privacy",
-    "pricingTitle": "Simple plans, fair limits",
-    "learnTitle": "Guides and tutorials",
     "whyPrivateTitle": "Private by design",
     "whyPrivateText": "Files are validated by signature, processed in isolation, and deleted automatically shortly after completion.",
     "whyHonestTitle": "Honest engineering",
     "whyHonestText": "Every working tool runs real backend/Python processing — planned tools are clearly labeled without fake results.",
     "whyFastTitle": "Built for speed",
-    "whyFastText": "Redis-cached catalog discovery and clean server-side pagination keep every page fast on desktop, tablet, and mobile."
+    "whyFastText": "Redis-cached catalog discovery and clean server-side pagination keep every page fast on desktop, tablet, and mobile.",
+    "allTools": "All tools"
   },
   "tool": {
-    "comingSoon": "Coming soon",
-    "unavailable": "Temporarily unavailable",
     "howTo": "How to use",
     "limitations": "Limitations",
     "faq": "Frequently asked questions",
     "related": "Related tools",
-    "articles": "Related articles",
-    "formats": "Supported formats",
-    "dropFiles": "Drop files here or click to browse",
-    "process": "Run tool",
-    "download": "Download result"
+    "formats": "Supported formats"
   },
   "footer": {
     "tagline": "Online tools for documents, images, developers and more.",
-    "company": "Company",
-    "legal": "Legal",
-    "product": "Product",
-    "allCategories": "All categories",
-    "about": "About",
-    "blog": "Blog",
-    "faq": "FAQ",
-    "contact": "Contact",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
-    "cookies": "Cookie Policy",
     "rights": "All rights reserved."
   },
   "account": {
-    "usage": "Usage",
-    "history": "History",
-    "favorites": "Saved tools",
-    "settings": "Settings",
-    "subscription": "Subscription"
-  },
-  "pages": {
-    "pricingTitle": "Simple plans, fair limits",
-    "pricingSubtitle": "Start free. Upgrade when you need larger files or more every day.",
-    "pricingFaqTitle": "Questions",
-    "pricingDisclaimer": "Prices are indicative and may change before online payments launch.",
-    "blogTitle": "Guides & tutorials",
-    "blogEmpty": "No articles have been published yet.",
-    "faqTitle": "Frequently asked questions",
-    "faqEmpty": "No FAQs available right now."
-  },
-  "validation": {
-    "required": "This field is required",
-    "invalidEmail": "Please enter a valid email address",
-    "minLength": "Must be at least {{min}} characters"
+    "favorites": "Saved tools"
   },
   "errors": {
-    "unexpected": "Something went wrong. Please try again.",
-    "network": "Network error. Please check your connection.",
-    "notFound": "The requested information could not be found."
+    "unexpectedTitle": "Oops, something went wrong",
+    "unexpected": "We hit a snag on our side. Please try again in a moment.",
+    "notFoundTitle": "We can't find that page",
+    "notFound": "The page you're looking for may have moved, been renamed, or never existed. Let's get you back on track.",
+    "forbiddenTitle": "This area is private",
+    "forbidden": "You don't have permission to open this page.",
+    "goBack": "Go back",
+    "browseTools": "Browse tools",
+    "stillStuck": "Still stuck? Try refreshing the page."
   }
 }

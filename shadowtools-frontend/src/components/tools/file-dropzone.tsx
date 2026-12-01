@@ -2,7 +2,7 @@
 
 import { DragEvent, KeyboardEvent, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, FileText, Trash2, UploadCloud } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { AppButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
 
 export const formatBytes = (n: number) => (n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
@@ -113,13 +113,13 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
               </div>
               {multiple && files.length > 1 && (
                 <div className="flex">
-                  <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => move(i, -1)} disabled={disabled || i === 0} aria-label={`Move ${f.name} up`}><ArrowUp className="h-4 w-4" /></Button>
-                  <Button type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => move(i, 1)} disabled={disabled || i === files.length - 1} aria-label={`Move ${f.name} down`}><ArrowDown className="h-4 w-4" /></Button>
+                  <AppButton type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => move(i, -1)} disabled={disabled || i === 0} aria-label={`Move ${f.name} up`}><ArrowUp className="h-4 w-4" /></AppButton>
+                  <AppButton type="button" variant="ghost" size="icon" className="h-8 w-8" onClick={() => move(i, 1)} disabled={disabled || i === files.length - 1} aria-label={`Move ${f.name} down`}><ArrowDown className="h-4 w-4" /></AppButton>
                 </div>
               )}
-              <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => onChange(files.filter((_, k) => k !== i))} disabled={disabled} aria-label={`Remove ${f.name}`}>
+              <AppButton type="button" variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => onChange(files.filter((_, k) => k !== i))} disabled={disabled} aria-label={`Remove ${f.name}`}>
                 <Trash2 className="h-4 w-4" />
-              </Button>
+              </AppButton>
             </li>
           ))}
         </ul>

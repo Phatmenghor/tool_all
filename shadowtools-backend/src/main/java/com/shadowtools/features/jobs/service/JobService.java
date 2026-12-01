@@ -19,7 +19,6 @@ public interface JobService {
 
     PaginationResponse<JobResponse> myJobs(JobFilterRequest filter);
 
-    PaginationResponse<JobResponse> allJobs(JobFilterRequest filter);
 
     /** Deletes expired result files. Returns number of jobs expired. */
     int cleanupExpired();

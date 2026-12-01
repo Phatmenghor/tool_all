@@ -1,7 +1,6 @@
 package com.shadowtools.features.auth.service.impl;
 
 import com.shadowtools.enums.common.Status;
-import com.shadowtools.enums.user.Role;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.auth.dto.request.LoginRequest;
 import com.shadowtools.features.auth.dto.request.RefreshTokenRequest;
@@ -37,19 +36,22 @@ public class AuthServiceImpl implements AuthService {
     private final JWTGenerator jwtGenerator;
     private final TokenBlacklistService tokenBlacklistService;
     private final AuditLogService auditLogService;
+    private final com.shadowtools.features.auth.service.RoleCatalog roleCatalog;
+    private final com.shadowtools.features.subscription.service.PlanLimitService planLimitService;
 
     @Override
     public LoginResponse login(LoginRequest request) {
         User user = userRepository.findByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail())
                 .filter(u -> passwordEncoder.matches(request.getPassword(), u.getPassword()))
-                .orElseThrow(() -> BusinessException.unauthorized("Invalid email or password", "INVALID_CREDENTIALS"));
+                .orElseThrow(() -> BusinessException.unauthorized("The email or password is incorrect.", "INVALID_CREDENTIALS"));
         if (user.getStatus() != Status.ACTIVE) {
             throw BusinessException.forbidden("Your account has been disabled. Please contact support.", "ACCOUNT_DISABLED");
         }
+        boolean staff = roleCatalog.adminAccessOf(user.getRole());
         user.setLastLoginAt(LocalDateTime.now());
         userRepository.save(user);
         log.info("User logged in: id={}", user.getId());
-        if (user.getRole() != Role.USER) {
+        if (staff) {
             auditLogService.record(user.getEmail(), "LOGIN", "USER", user.getId().toString(), "Staff login");
         }
         return buildTokens(user);
@@ -64,7 +66,8 @@ public class AuthServiceImpl implements AuthService {
         user.setEmail(request.getEmail().toLowerCase());
         user.setDisplayName(request.getDisplayName());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(Role.USER); // self-registration can never grant staff roles
+        user.setRole(roleCatalog.defaultRoleCode()); // self-registration always gets the default role
+        user.setPlan(planLimitService.defaultPlanCode());
         user.setStatus(Status.ACTIVE);
         return userMapper.toResponse(userRepository.save(user));
     }
@@ -95,8 +98,8 @@ public class AuthServiceImpl implements AuthService {
     private LoginResponse buildTokens(User user) {
         String id = user.getId().toString();
         return LoginResponse.builder()
-                .accessToken(jwtGenerator.generateAccessToken(id, user.getEmail(), user.getRole().name()))
-                .refreshToken(jwtGenerator.generateRefreshToken(id, user.getEmail(), user.getRole().name()))
+                .accessToken(jwtGenerator.generateAccessToken(id, user.getEmail(), user.getRole()))
+                .refreshToken(jwtGenerator.generateRefreshToken(id, user.getEmail(), user.getRole()))
                 .tokenType("Bearer")
                 .expiresIn(jwtGenerator.getAccessTokenTtlSeconds())
                 .user(userMapper.toResponse(user))

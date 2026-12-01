@@ -1,12 +1,12 @@
 "use client";
 
 import React from "react";
-import { Controller } from "react-hook-form";
+import { Controller, FieldValues } from "react-hook-form";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { TextareaFieldProps } from ".";
 
-export function TextareaField({
+export function TextareaField<T extends FieldValues = FieldValues>({
   name,
   label,
   control,
@@ -16,11 +16,11 @@ export function TextareaField({
   placeholder,
   rows = 3,
   className = "",
-}: TextareaFieldProps) {
+}: TextareaFieldProps<T>) {
   const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
-      <Label htmlFor={name} className="text-sm font-medium">
+      <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
         {label} {required && <span className="text-red-500">*</span>}
       </Label>
       <Controller

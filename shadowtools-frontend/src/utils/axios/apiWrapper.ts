@@ -1,7 +1,6 @@
 // utils/apiWrapper.ts
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { AxiosError } from "axios";
-import { ApiErrorPayload } from "@/models/common";
+import { getErrorMessage } from "@/lib/errors";
 
 export const createApiThunk = <ReturnType, ArgType = void, RawType = ReturnType>(
   typePrefix: string,
@@ -24,17 +23,8 @@ export const createApiThunk = <ReturnType, ArgType = void, RawType = ReturnType>
           console.error(`Error in ${typePrefix}:`, error);
         }
 
-        const axiosError = error as AxiosError<ApiErrorPayload> | undefined;
-        const serverMessage = axiosError?.response?.data?.message;
-        if (serverMessage) {
-          return rejectWithValue(serverMessage);
-        }
-
-        if (error instanceof Error && error.message) {
-          return rejectWithValue(error.message);
-        }
-
-        return rejectWithValue("An unexpected error occurred");
+        // one friendly message for every kind of failure (see lib/errors.ts)
+        return rejectWithValue(getErrorMessage(error));
       }
     }
   );

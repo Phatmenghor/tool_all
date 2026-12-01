@@ -23,7 +23,7 @@ public class JwtAuthEntryPoint implements AuthenticationEntryPoint {
     public void commence(HttpServletRequest request, HttpServletResponse response,
                          AuthenticationException authException) throws IOException {
 
-        String message = "Authentication required. Please provide a valid token.";
+        String message = "Please sign in to continue.";
         MDC.put("responseMessage", message);
 
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);

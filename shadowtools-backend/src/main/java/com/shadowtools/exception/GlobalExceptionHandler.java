@@ -71,9 +71,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleBadCredentials(
             BadCredentialsException ex, HttpServletRequest request) {
         log.warn("Auth failed from ip={}", clientIp(request));
-        tagResponse("Invalid email or password");
+        tagResponse("The email or password is incorrect.");
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(ApiResponse.failure("Invalid email or password",
+                .body(ApiResponse.failure("The email or password is incorrect.",
                         Map.of("errorCode", "INVALID_CREDENTIALS")));
     }
 
@@ -81,9 +81,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleAuthentication(
             AuthenticationException ex, HttpServletRequest request) {
         log.warn("Authentication failed: {} from ip={}", ex.getMessage(), clientIp(request));
-        tagResponse("Authentication failed. Please check your credentials.");
+        tagResponse("We couldn't sign you in. Please check your email and password.");
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(ApiResponse.failure("Authentication failed. Please check your credentials.",
+                .body(ApiResponse.failure("We couldn't sign you in. Please check your email and password.",
                         Map.of("errorCode", "INVALID_CREDENTIALS")));
     }
 
@@ -91,9 +91,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleAccessDenied(
             AccessDeniedException ex, HttpServletRequest request) {
         log.warn("Access denied: {} — {}", request.getRequestURI(), ex.getMessage());
-        tagResponse("Access denied. You don't have permission to perform this action.");
+        tagResponse("You don't have permission to do that.");
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                .body(ApiResponse.failure("Access denied. You don't have permission to perform this action.",
+                .body(ApiResponse.failure("You don't have permission to do that.",
                         Map.of("errorCode", "INSUFFICIENT_PERMISSIONS")));
     }
 
@@ -206,7 +206,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(
                 ApiResponse.failure(
-                        String.format("Validation failed for %d field(s)", fieldErrors.size()),
+                        "Please check the highlighted fields and try again.",
                         Map.of(
                                 "errorCode",     "VALIDATION_ERROR",
                                 "fieldErrors",   fieldErrors,
@@ -231,7 +231,7 @@ public class GlobalExceptionHandler {
         log.warn("Constraint violation for {}: {}", request.getRequestURI(), violations);
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(ApiResponse.failure("Data validation failed.",
+                .body(ApiResponse.failure("Some of the information isn't valid. Please check it and try again.",
                         Map.of("errorCode", "VALIDATION_ERROR", "violations", violations)));
     }
 
@@ -246,7 +246,7 @@ public class GlobalExceptionHandler {
         tagResponse("Resource not found");
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ApiResponse.failure(
-                        String.format("Endpoint or resource '%s' was not found", request.getRequestURI()),
+                        "We couldn't find what you were looking for.",
                         Map.of("errorCode", "NOT_FOUND",
                                 "method", request.getMethod())));
     }
@@ -259,7 +259,7 @@ public class GlobalExceptionHandler {
                 : List.of();
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED)
                 .body(ApiResponse.failure(
-                        String.format("HTTP method '%s' is not supported for this endpoint", ex.getMethod()),
+                        "That action isn't available here.",
                         Map.of("errorCode", "METHOD_NOT_SUPPORTED",
                                "supportedMethods", supported)));
     }
@@ -269,7 +269,7 @@ public class GlobalExceptionHandler {
             HttpMessageNotReadableException ex) {
         log.warn("Invalid JSON body: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(ApiResponse.failure("Invalid request body. Please check your JSON format.",
+                .body(ApiResponse.failure("We couldn't read that request. Please try again.",
                         Map.of("errorCode", "INVALID_REQUEST_BODY")));
     }
 
@@ -296,7 +296,7 @@ public class GlobalExceptionHandler {
             MissingServletRequestParameterException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ApiResponse.failure(
-                        String.format("Required parameter '%s' is missing", ex.getParameterName()),
+                        "Some required information is missing.",
                         Map.of("errorCode", "MISSING_PARAMETER", "field", ex.getParameterName())));
     }
 
@@ -306,7 +306,7 @@ public class GlobalExceptionHandler {
         String expected = ex.getRequiredType() != null ? ex.getRequiredType().getSimpleName() : "unknown";
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ApiResponse.failure(
-                        String.format("Invalid value for parameter '%s'. Expected %s.", ex.getName(), expected),
+                        "That link or value doesn't look right.",
                         Map.of("errorCode", "TYPE_MISMATCH", "field", ex.getName())));
     }
 
@@ -318,9 +318,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleOptimisticLock(
             Exception ex, HttpServletRequest request) {
         log.warn("Optimistic lock conflict for {}: {}", request.getRequestURI(), ex.getMessage());
-        tagResponse("The data was modified by another request. Please try again.");
+        tagResponse("Someone else just changed this. Please refresh and try again.");
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(ApiResponse.failure("The data was modified by another request. Please try again.",
+                .body(ApiResponse.failure("Someone else just changed this. Please refresh and try again.",
                         Map.of("errorCode", "CONFLICT")));
     }
 
@@ -370,9 +370,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleDataAccess(
             DataAccessException ex, HttpServletRequest request) {
         log.error("DB access error for {}: {}", request.getRequestURI(), ex.getMessage(), ex);
-        tagResponse("Database operation failed. Please try again.");
+        tagResponse("We couldn't save your changes. Please try again.");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(ApiResponse.failure("Database operation failed. Please try again.",
+                .body(ApiResponse.failure("We couldn't save your changes. Please try again.",
                         Map.of("errorCode", "DATABASE_ERROR")));
     }
 
@@ -380,9 +380,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleSQL(
             SQLException ex, HttpServletRequest request) {
         log.error("SQL error for {} [state={}]: {}", request.getRequestURI(), ex.getSQLState(), ex.getMessage(), ex);
-        tagResponse("Database query failed. Please try again.");
+        tagResponse("Something went wrong on our side. Please try again in a moment.");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(ApiResponse.failure("Database query failed. Please try again.",
+                .body(ApiResponse.failure("Something went wrong on our side. Please try again in a moment.",
                         Map.of("errorCode", "DATABASE_ERROR")));
     }
 
@@ -391,7 +391,7 @@ public class GlobalExceptionHandler {
             org.springframework.dao.IncorrectResultSizeDataAccessException ex, HttpServletRequest request) {
         log.error("Data integrity issue — multiple results for single query: {}", ex.getMessage(), ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(ApiResponse.failure("Data integrity issue. Please contact support.",
+                .body(ApiResponse.failure("We couldn't complete that because it conflicts with existing data.",
                         Map.of("errorCode", "INTERNAL_SERVER_ERROR")));
     }
 
@@ -405,7 +405,7 @@ public class GlobalExceptionHandler {
         log.warn("Request cancelled on {} — {}", request.getRequestURI(), ex.getMessage());
         tagResponse(ex.getMessage());
         return ResponseEntity.status(499)
-                .body(ApiResponse.failure("Request cancelled: " + ex.getMessage(),
+                .body(ApiResponse.failure("The request was cancelled.",
                         Map.of("errorCode", "REQUEST_CANCELLED")));
     }
 
@@ -426,7 +426,7 @@ public class GlobalExceptionHandler {
         log.error("Unhandled exception [traceId={}] for {}: {}", traceId, request.getRequestURI(), ex.getMessage(), ex);
         tagResponse("An unexpected error occurred. [" + traceId + "]");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(ApiResponse.failure("An unexpected error occurred. Our team has been notified.",
+                .body(ApiResponse.failure("Something went wrong on our side. Please try again in a moment.",
                         Map.of("errorCode", "INTERNAL_SERVER_ERROR", "traceId", traceId)));
     }
 

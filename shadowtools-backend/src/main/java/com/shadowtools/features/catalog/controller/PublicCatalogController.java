@@ -25,14 +25,15 @@ public class PublicCatalogController {
 
     private final CatalogService catalogService;
 
+    /** Categories that have usable tools; optional {@code search} narrows them by name or slug (used by the category combobox). */
     @GetMapping("/categories")
-    public ResponseEntity<ApiResponse<List<CategorySummary>>> categories() {
-        return ResponseEntity.ok(ApiResponse.success("Categories retrieved successfully", catalogService.getCategories()));
-    }
-
-    @GetMapping("/categories/{slug}")
-    public ResponseEntity<ApiResponse<CategoryDetail>> category(@PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 80) String slug) {
-        return ResponseEntity.ok(ApiResponse.success("Category retrieved successfully", catalogService.getCategory(slug)));
+    public ResponseEntity<ApiResponse<List<CategorySummary>>> categories(@RequestParam(required = false) @Size(max = 60) String search) {
+        List<CategorySummary> all = catalogService.getCategories();
+        if (search != null && !search.isBlank()) {
+            String q = search.trim().toLowerCase(java.util.Locale.ROOT);
+            all = all.stream().filter(c -> c.name().toLowerCase(java.util.Locale.ROOT).contains(q) || c.slug().contains(q)).toList();
+        }
+        return ResponseEntity.ok(ApiResponse.success("Categories retrieved successfully", all));
     }
 
     @PostMapping("/tools/all")
@@ -55,11 +56,10 @@ public class PublicCatalogController {
         return ResponseEntity.ok(ApiResponse.success("Featured tools retrieved successfully", catalogService.getFeatured(limit)));
     }
 
-    @GetMapping("/tools/{categorySlug}/{toolSlug}")
+    @GetMapping("/tools/{slug}")
     public ResponseEntity<ApiResponse<ToolDetail>> tool(
-            @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 80) String categorySlug,
-            @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 100) String toolSlug) {
-        return ResponseEntity.ok(ApiResponse.success("Tool retrieved successfully", catalogService.getTool(categorySlug, toolSlug)));
+            @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 100) String slug) {
+        return ResponseEntity.ok(ApiResponse.success("Tool retrieved successfully", catalogService.getTool(slug)));
     }
 
     /** Paths of every indexable page (used by the front end to render sitemap.xml). */

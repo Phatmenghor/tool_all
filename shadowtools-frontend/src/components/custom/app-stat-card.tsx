@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { AppCard, AppCardContent } from "@/components/custom/app-card";
 import { AppIcon } from "@/components/custom/app-icon";
-import { cn } from "@/lib/utils";
 
 export interface StatCardProps {
   icon: LucideIcon;

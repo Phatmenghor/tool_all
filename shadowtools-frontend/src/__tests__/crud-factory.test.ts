@@ -117,7 +117,7 @@ describe("createApiThunk", () => {
     expect(result.payload).toBe("Genre name already exists");
   });
 
-  it("falls back to the error message, then to a generic message", async () => {
+  it("turns network problems and unknown errors into friendly messages", async () => {
     const a = createApiThunk<void, void>("x/a", async () => {
       throw new Error("Network Error");
     });
@@ -125,7 +125,7 @@ describe("createApiThunk", () => {
       throw {};
     });
     const store = configureStore({ reducer: {} });
-    expect((await store.dispatch(a())).payload).toBe("Network Error");
-    expect((await store.dispatch(b())).payload).toBe("An unexpected error occurred");
+    expect((await store.dispatch(a())).payload).toBe("We can't reach the server right now. Please check your connection and try again.");
+    expect((await store.dispatch(b())).payload).toBe("Something went wrong. Please try again.");
   });
 });

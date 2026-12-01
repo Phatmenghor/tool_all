@@ -2,10 +2,12 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "@/hooks/use-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { AppButton, AppLink, AuthCard, PasswordField, TextField } from "@/components/custom";
+import { canAccessAdmin } from "@/lib/access";
 import { ROUTES } from "@/constants";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
@@ -32,9 +34,10 @@ function LoginForm() {
       const result = await dispatch(loginService(values)).unwrap();
       showToast.success(`Welcome back, ${result.user.displayName}!`);
       const next = searchParams.get("next");
-      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-      const isStaff = result.user.role === "ADMIN" || result.user.role === "EDITOR";
-      router.replace(safeNext ?? (isStaff ? ROUTES.DASHBOARD.INDEX : ROUTES.PUBLIC.HOME));
+      const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+      // one sign-in for everyone: staff are pushed to the admin console, customers to the public site
+      if (canAccessAdmin(result.user)) router.replace(safe?.startsWith("/admin") ? safe : ROUTES.DASHBOARD.INDEX);
+      else router.replace(safe && !safe.startsWith("/admin") ? safe : ROUTES.PUBLIC.HOME);
     } catch (error) {
       showToast.error((error as string) || "Something went wrong. Please try again.");
     }
@@ -43,7 +46,7 @@ function LoginForm() {
   return (
     <AuthCard
       title="Welcome back"
-      description="Sign in to access your history, saved tools, and dashboard."
+      description="Sign in to access your history and saved tools."
       footer={
         <>
           <p>

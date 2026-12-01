@@ -32,3 +32,9 @@ export const deleteUserService = createApiThunk<AdminUserResponseModel, string>(
   "users/delete",
   async (id) => (await axiosClientWithAuth.delete(`${BASE}/${id}`)).data.data
 );
+
+/** Resets a user's password to the default password; resolves with that default so the admin can tell the user. */
+export const resetUserPasswordService = createApiThunk<string, string>(
+  "users/resetPassword",
+  async (id) => (await axiosClientWithAuth.post(`${BASE}/${id}/reset-password`)).data.data.defaultPassword
+);

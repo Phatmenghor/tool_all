@@ -1,17 +1,17 @@
 /**
- * Account feature thunks: today's usage / plan limits (works for anonymous visitors too), saved tools, history, subscription.
+ * Account feature thunks: plan limits (works for anonymous visitors too), saved tools and history.
  */
 import { axiosClient, axiosClientWithAuth } from "@/utils/axios";
 import { createApiThunk } from "@/utils/axios/apiWrapper";
 import { getToken } from "@/utils/local-storage/token";
-import { JobResponse, Paged, Plan, ToolSummary, UsageSnapshot } from "@/types/catalog";
+import { JobResponse, Paged, ToolSummary, PlanLimits } from "@/types/catalog";
 
-export const fetchUsageService = createApiThunk<UsageSnapshot, void>(
-  "account/usage",
+export const fetchPlanLimitsService = createApiThunk<PlanLimits, void>(
+  "account/planLimits",
   async () => {
-    // Send the token when we have one so the allowance reflects the signed-in plan.
+    // Send the token when we have one so the limits reflect the signed-in plan.
     const client = getToken() ? axiosClientWithAuth : axiosClient;
-    return (await client.get("/api/v1/public/usage")).data.data;
+    return (await client.get("/api/v1/public/plans/me")).data.data;
   },
   { logError: false }
 );
@@ -36,23 +36,3 @@ export const fetchHistoryService = createApiThunk<Paged<JobResponse>, { pageNo: 
   "account/history",
   async (params) => (await axiosClientWithAuth.post("/api/v1/account/jobs/all", params)).data.data
 );
-
-export interface SubscriptionView {
-  plan: Plan;
-  subscription: { planCode: string; status: string; provider: string; periodEnd?: string | null } | null;
-  paymentsAvailable: boolean;
-}
-
-export const fetchSubscriptionService = createApiThunk<SubscriptionView, void>(
-  "account/subscription",
-  async () => (await axiosClientWithAuth.get("/api/v1/account/subscription")).data.data
-);
-
-export const checkoutService = createApiThunk<void, { plan: string }>("account/checkout", async (body) => {
-  await axiosClientWithAuth.post("/api/v1/account/subscription/checkout", body);
-});
-
-export const fetchBillingService = createApiThunk<
-  Paged<{ id: string; amountCents: number; currency: string; status: string; provider: string; description?: string; createdAt: string }>,
-  { pageNo: number }
->("account/billing", async (params) => (await axiosClientWithAuth.post("/api/v1/account/billing/all", params)).data.data);

@@ -3,12 +3,22 @@ export interface UserResponseModel {
   email: string;
   displayName: string;
   avatarUrl?: string | null;
-  plan: "FREE" | "PRO" | "BUSINESS";
-  role: "ADMIN" | "EDITOR" | "USER";
+  coverUrl?: string | null;
+  description?: string | null;
+  phoneNumber?: string | null;
+  location?: string | null;
+  website?: string | null;
+  jobTitle?: string | null;
+  birthDate?: string | null;
+  role: string;
+  roleName?: string;
+  adminAccess?: boolean;
   status: "ACTIVE" | "INACTIVE";
   lastLoginAt?: string | null;
   createdAt: string;
   updatedAt?: string;
+  createdBy?: string | null;
+  updatedBy?: string | null;
 }
 
 export interface UserAuthResponseModel {

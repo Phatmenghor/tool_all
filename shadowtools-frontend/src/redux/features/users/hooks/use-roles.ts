@@ -1,50 +1,61 @@
-/* Hook to fetch system roles dynamically from GET /api/v1/admin/roles for tables and select inputs. */
+/* Dynamic roles from /api/v1/admin/roles: list + create / update / delete. */
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { axiosClientWithAuth } from "@/utils/axios";
-import { USER_ROLE_OPTIONS } from "@/constants/app-resource/status/filter-status";
 
-export interface RoleOptionModel {
+export interface RoleModel {
+  id: string;
   code: string;
   name: string;
-  authority: string;
   description: string;
+  userCount: number;
+  createdAt?: string;
+  updatedAt?: string;
+  createdBy?: string | null;
+  updatedBy?: string | null;
 }
 
+export interface RolePayload {
+  code?: string;
+  name: string;
+  description?: string;
+}
+
+const BASE = "/api/v1/admin/roles";
+
 export function useRoles() {
-  const [roles, setRoles] = useState<RoleOptionModel[]>([]);
+  const [roles, setRoles] = useState<RoleModel[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    let active = true;
-    axiosClientWithAuth
-      .get<{ data: RoleOptionModel[] }>("/api/v1/admin/roles")
-      .then((res) => {
-        if (active && Array.isArray(res.data?.data)) {
-          setRoles(res.data.data);
-        }
-      })
-      .catch(() => {
-        // Fallback silently to default enum options if endpoint is temporarily unavailable
-      })
-      .finally(() => {
-        if (active) setIsLoading(false);
-      });
-    return () => {
-      active = false;
-    };
+  const refresh = useCallback(async () => {
+    try {
+      const r = await axiosClientWithAuth.get<{ data: RoleModel[] }>(BASE);
+      setRoles(r.data.data ?? []);
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
 
-  const roleOptions = useMemo(() => {
-    if (roles.length === 0) return USER_ROLE_OPTIONS;
-    return roles.map((r) => ({ value: r.code, label: r.name }));
-  }, [roles]);
+  useEffect(() => {
+    refresh().catch(() => setIsLoading(false));
+  }, [refresh]);
 
-  const roleFilterOptions = useMemo(
-    () => [{ value: "ALL", label: "All roles" }, ...roleOptions],
-    [roleOptions]
-  );
+  const createRole = async (payload: RolePayload) => {
+    await axiosClientWithAuth.post(BASE, payload);
+    await refresh();
+  };
+  const updateRole = async (id: string, payload: RolePayload) => {
+    await axiosClientWithAuth.put(`${BASE}/${id}`, payload);
+    await refresh();
+  };
+  const deleteRole = async (id: string) => {
+    await axiosClientWithAuth.delete(`${BASE}/${id}`);
+    await refresh();
+  };
 
-  return { roles, roleOptions, roleFilterOptions, isLoading };
+  const roleOptions = useMemo(() => roles.map((r) => ({ value: r.code, label: r.name })), [roles]);
+  const roleFilterOptions = useMemo(() => [{ value: "ALL", label: "All roles" }, ...roleOptions], [roleOptions]);
+
+  return { roles, roleOptions, roleFilterOptions, isLoading, refresh, createRole, updateRole, deleteRole };
 }

@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+import { ToolPageView, toolMetadata } from "@/components/site/tool-page";
+
+export const dynamic = "force-dynamic";
+
+interface Params { params: Promise<{ category: string }> }
+
+/** The single segment is the tool slug (Next needs one param name per level). Short URL per tool: /tools/merge-pdf (same page as /tools/pdf-tools/merge-pdf, canonical points to the long one). */
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { category: slug } = await params;
+  return toolMetadata(undefined, slug);
+}
+
+export default async function ShortToolPage({ params }: Params) {
+  const { category: slug } = await params;
+  return <ToolPageView toolSlug={slug} />;
+}

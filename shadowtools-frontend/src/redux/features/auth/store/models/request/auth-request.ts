@@ -12,6 +12,13 @@ export interface RegisterRequest {
 export interface UpdateProfileRequest {
   displayName?: string;
   avatarUrl?: string;
+  coverUrl?: string;
+  description?: string;
+  phoneNumber?: string;
+  location?: string;
+  website?: string;
+  jobTitle?: string;
+  birthDate?: string;
 }
 
 export interface ChangePasswordRequest {

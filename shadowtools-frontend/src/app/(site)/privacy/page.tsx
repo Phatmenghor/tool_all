@@ -21,10 +21,8 @@ export default function Page() {
         <li>For daily limits we record how many files you processed per day. Visitors without an account are counted using a salted hash of their IP address; the raw address is not stored with the count.</li>
         <li>Processing history keeps metadata only (tool, size, time, status), never file contents.</li>
       </ul>
-      <h2>Cookies</h2>
-      <p>See the <a href="/cookies">Cookie Policy</a>.</p>
       <h2>Your choices</h2>
-      <p>You can delete your processing history on request. Contact us through the <a href="/contact">contact page</a>.</p>
+      <p>You can delete your processing history on request. Ask the site administrator.</p>
     </StaticPage>
   );
 }

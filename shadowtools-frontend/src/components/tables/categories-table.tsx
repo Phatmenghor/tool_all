@@ -1,0 +1,27 @@
+import { Edit, Trash } from "lucide-react";
+import { ActionButton } from "@/components/button/action-button";
+import type { TableColumn } from "@/components/shared/common/data-table";
+import { CategoryIcon } from "@/components/site/category-icon";
+import { getStatusColor } from "@/utils/styles/enum-style";
+import type { CategorySummary } from "@/types/catalog";
+
+export const categoriesTableColumns = (h: { onEdit: (c: CategorySummary) => void; onDelete: (c: CategorySummary) => void }): TableColumn<CategorySummary>[] => [
+  {
+    key: "name",
+    label: "Name",
+    render: (c) => <span className="flex items-center gap-2 text-sm font-medium"><CategoryIcon name={c.icon} className="h-4 w-4 text-primary" />{c.name}</span>,
+  },
+  { key: "slug", label: "Slug", render: (c) => <span className="text-sm text-muted-foreground">/{c.slug}</span> },
+  { key: "tools", label: "Tools (live / planned)", render: (c) => <span className="text-sm font-medium">{c.implementedTools} / {c.plannedTools}</span> },
+  { key: "status", label: "Status", render: (c) => <span className={`text-sm ${getStatusColor(c.status === "ACTIVE" ? "ACTIVE" : c.status === "PLANNED" ? "DRAFT" : "INACTIVE")}`}>{c.status}</span> },
+  {
+    key: "actions",
+    label: "Actions",
+    render: (c) => (
+      <div className="flex items-center gap-2">
+        <ActionButton icon={<Edit className="h-4 w-4" />} tooltip="Edit category" onClick={() => h.onEdit(c)} />
+        <ActionButton icon={<Trash className="h-4 w-4" />} tooltip="Delete category" variant="destructive" onClick={() => h.onDelete(c)} />
+      </div>
+    ),
+  },
+];

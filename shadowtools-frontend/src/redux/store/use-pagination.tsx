@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "@/hooks/use-router";
 
 interface UsePaginationOptions {
   baseRoute: string;

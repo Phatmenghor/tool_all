@@ -25,7 +25,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest request) {
-        log.info("Endpoint: login - email={}", request.getEmail());
+        log.info("Endpoint: login");
         return ResponseEntity.ok(ApiResponse.success("Login successful", authService.login(request)));
     }
 

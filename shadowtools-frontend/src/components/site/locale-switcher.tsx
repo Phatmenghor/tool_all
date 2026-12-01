@@ -30,7 +30,7 @@ export function LocaleSwitcher({ current: _current }: { current?: Locale }) {
           className="gap-1.5 rounded-full px-2.5 text-muted-foreground hover:text-foreground"
         >
           <Globe className="h-4 w-4" aria-hidden="true" />
-          <span className="text-xs font-medium">{LABEL[locale]}</span>
+          <span className="hidden text-xs font-medium xl:inline">{LABEL[locale]}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">

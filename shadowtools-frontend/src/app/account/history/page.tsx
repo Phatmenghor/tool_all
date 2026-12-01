@@ -1,11 +1,13 @@
 "use client";
+import { RowDetail } from "@/components/shared/common/row-detail";
 
 import { useEffect, useState } from "react";
-import { AppBadge, AppSkeleton, EmptyState } from "@/components/custom";
+import { AppSkeleton, EmptyState } from "@/components/custom";
 import { CustomPagination } from "@/components/shared/common/custom-pagination";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { selectAccount } from "@/redux/features/account/store/selectors/account-selectors";
 import { fetchHistoryService } from "@/redux/features/account/store/thunks/account-thunks";
+import { getStatusColor } from "@/utils/styles/enum-style";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import { formatBytes } from "@/components/tools/file-dropzone";
 
@@ -23,7 +25,7 @@ export default function HistoryPage() {
         <>
           <div className="overflow-x-auto rounded-xl border bg-card">
             <table className="w-full text-sm">
-              <thead><tr className="text-left"><th>Tool</th><th>When</th><th>Result</th><th>Time</th><th>Status</th></tr></thead>
+              <thead><tr className="text-left"><th>Tool</th><th>When</th><th>Result</th><th>Time</th><th>Status</th><th>Details</th></tr></thead>
               <tbody>
                 {history.content.map((j) => (
                   <tr key={j.id}>
@@ -31,7 +33,8 @@ export default function HistoryPage() {
                     <td>{dateTimeFormat(j.createdAt)}</td>
                     <td>{j.sizeBytes ? formatBytes(j.sizeBytes) : "—"}</td>
                     <td>{j.durationMs ? `${(j.durationMs / 1000).toFixed(1)} s` : "—"}</td>
-                    <td><AppBadge variant={j.status === "FAILED" ? "destructive" : "secondary"} title={j.errorMessage ?? undefined}>{j.status}</AppBadge></td>
+                    <td><span className={getStatusColor(j.status === "FAILED" ? "FAILED" : "ACTIVE")} title={j.errorMessage ?? undefined}>{j.status}</span></td>
+                    <td><RowDetail data={j} title={j.tool} /></td>
                   </tr>
                 ))}
               </tbody>

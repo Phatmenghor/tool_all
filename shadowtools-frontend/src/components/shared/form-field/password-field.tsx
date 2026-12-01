@@ -22,7 +22,7 @@ export function PasswordField<T extends FieldValues = FieldValues>({
   const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : "Enter password");
   return (
     <div className={`space-y-2 ${className}`}>
-      <Label htmlFor={name} className="text-sm font-medium">
+      <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
         {label} {required && <span className="text-red-500">*</span>}
       </Label>
       <div className="relative">

@@ -10,9 +10,11 @@ import org.springframework.data.domain.Page;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring", uses = {PaginationMapper.class}, unmappedTargetPolicy = ReportingPolicy.IGNORE)
+@Mapper(componentModel = "spring", uses = {PaginationMapper.class, com.shadowtools.features.auth.service.RoleCatalog.class}, unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface UserMapper {
 
+    @Mapping(target = "roleName", source = "role", qualifiedByName = "roleNameOf")
+    @Mapping(target = "adminAccess", source = "role", qualifiedByName = "adminAccessOf")
     UserResponse toResponse(User user);
 
     List<UserResponse> toResponseList(List<User> users);

@@ -24,10 +24,6 @@ public interface ToolDefinitionRepository extends JpaRepository<ToolDefinition, 
     Optional<ToolDefinition> findByIdAndIsDeletedFalse(UUID id);
 
     @EntityGraph(attributePaths = "category")
-    @Query("select t from ToolDefinition t where t.slug = :slug and t.category.slug = :cat and t.isDeleted = false")
-    Optional<ToolDefinition> findByCategorySlugAndSlug(@Param("cat") String categorySlug, @Param("slug") String slug);
-
-    @EntityGraph(attributePaths = "category")
     @Query("select t from ToolDefinition t where t.slug = :slug and t.isDeleted = false order by t.sortOrder")
     List<ToolDefinition> findBySlug(@Param("slug") String slug);
 
@@ -47,8 +43,8 @@ public interface ToolDefinitionRepository extends JpaRepository<ToolDefinition, 
     List<ToolDefinition> findRecent(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable, Pageable pageable);
 
     @EntityGraph(attributePaths = "category")
-    @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.featured = true order by t.sortOrder")
-    List<ToolDefinition> findFeatured(Pageable pageable);
+    @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.featured = true and t.status in :usable order by t.sortOrder")
+    List<ToolDefinition> findFeatured(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable, Pageable pageable);
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update ToolDefinition t set t.useCount = t.useCount + 1 where t.slug = :slug")

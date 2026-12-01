@@ -1,7 +1,6 @@
 package com.shadowtools.features.subscription.service;
 
 import com.shadowtools.enums.billing.SubscriptionStatus;
-import com.shadowtools.enums.user.Plan;
 import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.subscription.repository.SubscriptionRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +18,7 @@ import java.time.LocalDateTime;
 public class SubscriptionExpiryScheduler {
     private final SubscriptionRepository subscriptionRepository;
     private final UserRepository userRepository;
+    private final PlanLimitService planLimitService;
 
     @Scheduled(fixedDelayString = "PT10M", initialDelayString = "PT1M")
     @Transactional
@@ -28,8 +28,8 @@ public class SubscriptionExpiryScheduler {
                 .forEach(s -> {
                     s.setStatus(SubscriptionStatus.EXPIRED);
                     subscriptionRepository.save(s);
-                    userRepository.findByIdAndIsDeletedFalse(s.getUserId()).ifPresent(u -> { u.setPlan(Plan.FREE); userRepository.save(u); });
-                    log.info("Subscription {} expired; user downgraded to FREE", s.getId());
+                    userRepository.findByIdAndIsDeletedFalse(s.getUserId()).ifPresent(u -> { u.setPlan(planLimitService.defaultPlanCode()); userRepository.save(u); });
+                    log.info("Subscription {} expired; user moved to the default plan", s.getId());
                 });
     }
 }

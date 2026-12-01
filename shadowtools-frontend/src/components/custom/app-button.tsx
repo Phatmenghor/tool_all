@@ -12,7 +12,7 @@ export const AppButton = React.forwardRef<HTMLButtonElement, AppButtonProps>(
   ({ className, leftIcon, rightIcon, children, loading, asChild, ...props }, ref) => {
     if (asChild) {
       return (
-        <Button ref={ref} asChild className={cn("py-2 leading-normal", className)} {...props}>
+        <Button ref={ref} asChild className={cn("leading-normal", className)} {...props}>
           {children}
         </Button>
       );
@@ -22,7 +22,7 @@ export const AppButton = React.forwardRef<HTMLButtonElement, AppButtonProps>(
       <Button
         ref={ref}
         loading={loading}
-        className={cn("py-2 leading-normal", className)}
+        className={cn("leading-normal", className)}
         {...props}
       >
         {!loading && leftIcon}

@@ -14,7 +14,7 @@ export { FadeIn, StaggerGrid, StaggerItem, Tilt3D } from "./motion-primitives";
 export { PageSection } from "./page-section";
 export { SearchBox } from "./search-box";
 export { SiteFooter } from "./site-footer";
-export { SiteHeader } from "./site-header";
+export { PublicNavbar } from "./public-navbar";
 export { StaticPage } from "./static-page";
 export { ThemeToggle } from "./theme-toggle";
 export { ToolCard } from "./tool-card";

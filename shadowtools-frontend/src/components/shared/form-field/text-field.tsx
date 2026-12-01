@@ -12,7 +12,7 @@ interface TextFieldProps<T extends FieldValues = FieldValues> {
   error?: FieldError;
   disabled?: boolean;
   required?: boolean;
-  type?: "text" | "email" | "tel" | "password" | "number" | "datetime-local" | "url";
+  type?: "text" | "email" | "tel" | "password" | "number" | "datetime-local" | "date" | "url";
   placeholder?: string;
   autoComplete?: string;
   className?: string;

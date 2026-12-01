@@ -14,6 +14,7 @@ export {
 } from "./app-card";
 export { AppInput, type AppInputProps } from "./app-input";
 export { AppBadge } from "./app-badge";
+export { AppDatePicker, type AppDatePickerProps } from "./app-date-picker";
 export { AppCombobox, type ComboboxOption, type AppComboboxProps } from "./app-combobox";
 export { AppSkeleton, AppCardSkeleton, AppGridSkeleton } from "./app-skeleton";
 export { AppProgress } from "./app-progress";

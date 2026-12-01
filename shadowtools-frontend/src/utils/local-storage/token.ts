@@ -1,13 +1,5 @@
 import { deleteCookie, getCookie, setCookie } from "cookies-next";
 
-export function storeTokenRemember(token: string | undefined): void {
-  if (typeof window === "undefined") {
-    return;
-  }
-
-  setCookie("st-auth-token", token, { maxAge: 365 * 24 * 60 * 60 });
-}
-
 export function getToken() {
   const token = getCookie("st-auth-token");
   return token;

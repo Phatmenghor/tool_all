@@ -9,14 +9,6 @@ export const LOCALE_STORAGE_KEY = "shadowtools-locale";
 
 export type Messages = typeof en;
 
-type NestedKeyOf<T> = T extends object
-  ? {
-      [K in keyof T & string]: T[K] extends object ? `${K}.${NestedKeyOf<T[K]>}` : K;
-    }[keyof T & string]
-  : never;
-
-export type TranslationKey = NestedKeyOf<Messages>;
-
 const BUNDLES: Record<Locale, Messages> = { en, kh };
 
 export function isLocale(v: string | undefined | null): v is Locale {

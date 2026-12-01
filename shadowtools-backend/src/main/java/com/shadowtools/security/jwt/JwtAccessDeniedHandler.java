@@ -22,7 +22,7 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response,
                        AccessDeniedException ex) throws IOException {
-        String message = "Access denied. You don't have permission to perform this action.";
+        String message = "You don't have permission to do that.";
         MDC.put("responseMessage", message);
 
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);

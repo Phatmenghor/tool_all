@@ -2,7 +2,7 @@
 "use client";
 
 import React from "react";
-import { Button } from "@/components/ui/button";
+import { AppButton } from "@/components/custom/app-button";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -26,19 +26,19 @@ export function CancelButton({
   disabled = false,
   text = "Cancel",
   className,
-  variant = "outline",
+  variant = "secondary",
   showIcon = false,
 }: CancelButtonProps) {
   return (
-    <Button
+    <AppButton
       type="button"
       variant={variant}
       onClick={onClick}
       disabled={disabled}
-      className={cn("transition-all", className)}
+      className={cn("h-10 min-w-[7rem] px-6 transition-all", className)}
     >
       {showIcon && <X className="mr-2 h-4 w-4" />}
       {text}
-    </Button>
+    </AppButton>
   );
 }

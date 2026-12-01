@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CheckCircle2, Download, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { AppButton } from "@/components/custom";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import { JobResponse } from "@/types/catalog";
 import { axiosClient } from "@/utils/axios";
@@ -109,9 +109,9 @@ export function ResultPanel({ result, isJson }: { result: JobResponse; isJson: b
 
       {url && (
         <div className="flex flex-wrap items-center gap-3">
-          <Button asChild size="lg" className="gap-2">
+          <AppButton asChild size="lg" className="gap-2">
             <a href={url} download={result.filename ?? undefined}><Download className="h-4 w-4" /> {isJson ? "Download report (JSON)" : `Download ${result.filename ?? "result"}`}</a>
-          </Button>
+          </AppButton>
           {result.sizeBytes ? <span className="text-sm text-muted-foreground">{formatBytes(result.sizeBytes)}</span> : null}
         </div>
       )}

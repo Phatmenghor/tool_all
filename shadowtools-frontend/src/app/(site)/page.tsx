@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const { t } = await getT();
-  const { categories, popular, recent, featured, settings } = await catalogServerService.getHomePageData();
+  const { categories, popular, all, settings } = await catalogServerService.getHomePageData();
   const adsEnabled = settings["ads.enabled"] === "true";
 
   return (
@@ -107,7 +107,7 @@ export default async function HomePage() {
         <PageSection
           title={t("home.popular")}
           icon={<AppIcon icon={Flame} size="md" className="text-warning" />}
-          href={ROUTES.PUBLIC.POPULAR}
+          href={ROUTES.PUBLIC.TOOLS}
           linkLabel={t("common.viewAll")}
         >
           <ToolGrid tools={popular} />
@@ -117,19 +117,10 @@ export default async function HomePage() {
       {/* Future Inline Ad Placement */}
       <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.inline"] || settings["ads.slot.header"]} placement="inline" />
 
-      {/* Featured Tools */}
-      {featured.length > 0 && (
-        <FadeIn delay={0.05}>
-          <PageSection title={t("home.featured")} href={ROUTES.PUBLIC.TOOLS} linkLabel={t("nav.tools")}>
-            <ToolGrid tools={featured} />
-          </PageSection>
-        </FadeIn>
-      )}
-
-      {/* Recently Added Tools */}
+      {/* Every tool */}
       <FadeIn delay={0.05}>
-        <PageSection title={t("home.recent")} href={ROUTES.PUBLIC.RECENT} linkLabel={t("common.viewAll")}>
-          <ToolGrid tools={recent} />
+        <PageSection title={t("home.allTools")} description={`${all.length} tools`} href={ROUTES.PUBLIC.TOOLS} linkLabel={t("common.viewAll")}>
+          <ToolGrid tools={all} />
         </PageSection>
       </FadeIn>
 

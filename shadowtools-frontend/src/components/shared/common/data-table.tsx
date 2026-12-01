@@ -1,10 +1,13 @@
 /* Dynamic data table with optional toolbar header, sortable columns, scroll controls, and pagination. */
 "use client";
 
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { AppButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
+import { Eye } from "lucide-react";
+import { ActionButton } from "@/components/button/action-button";
+import { RowDetail } from "./row-detail";
 
 export interface TableColumn<T = any> {
   key: string;
@@ -22,6 +25,16 @@ export interface TableColumn<T = any> {
 interface DataTableWithPaginationProps<T = any> {
   data: T[] | null;
   columns: TableColumn<T>[];
+  /** Eye action on every row that opens a detail dialog (default on). */
+  viewable?: boolean;
+  /** Rows per page, used to number the automatic # column across pages (default 15). */
+  pageSize?: number;
+  /** Custom detail handler for the eye action (replaces the generic detail dialog). */
+  onView?: (item: T) => void;
+  /** Field names to leave out of the detail dialog (internal / duplicate fields). */
+  detailHide?: string[];
+  /** Fields shown in the detail's Audit section (defaults to created/updated at/by). */
+  detailAudit?: string[];
   loading?: boolean;
   emptyMessage?: string;
   className?: string;
@@ -46,7 +59,12 @@ interface DataTableWithPaginationProps<T = any> {
 
 export function DataTableWithPagination<T = any>({
   data,
-  columns,
+  columns: baseColumns,
+  viewable = true,
+  pageSize = 15,
+  onView,
+  detailHide,
+  detailAudit,
   loading = false,
   emptyMessage = "No data found",
   className = "",
@@ -65,6 +83,35 @@ export function DataTableWithPagination<T = any>({
   showPagination = true,
 }: DataTableWithPaginationProps<T>) {
   const tableData: T[] = Array.isArray(data) ? data : [];
+
+  const eye = (item: T) =>
+    onView ? <ActionButton icon={<Eye className="h-4 w-4" />} tooltip="View details" onClick={() => onView(item)} /> : <RowDetail data={item} hide={detailHide} auditKeys={detailAudit} title={tableTitle ? `${tableTitle} details` : "Details"} />;
+
+  // Every action cell starts with the eye (view details); tables without actions get an Actions column.
+  const columns = useMemo<TableColumn<T>[]>(() => {
+    // "#" always on the left (pages that define their own index column keep it)
+    const withIndex: TableColumn<T>[] = baseColumns.some((c) => c.key === "index")
+      ? baseColumns
+      : [{ key: "index", label: "#", width: "60px", render: (_: T, i: number) => <span className="font-medium text-muted-foreground">{(Math.max(1, currentPage) - 1) * pageSize + i + 1}</span> }, ...baseColumns];
+    if (!viewable) return withIndex;
+    const actions = withIndex.find((c) => c.key === "actions");
+    if (actions) {
+      return withIndex.map((c) =>
+        c === actions
+          ? {
+              ...c,
+              render: (item: T, index: number) => (
+                <div className="flex items-center gap-2">
+                  {eye(item)}
+                  {c.render?.(item, index)}
+                </div>
+              ),
+            }
+          : c
+      );
+    }
+    return [...withIndex, { key: "actions", label: "Actions", render: (item: T) => eye(item) }];
+  }, [baseColumns, viewable, tableTitle, onView, detailHide, detailAudit, currentPage, pageSize]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);

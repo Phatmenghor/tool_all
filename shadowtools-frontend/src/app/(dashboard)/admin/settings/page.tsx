@@ -1,39 +1,83 @@
+/* Settings: API search + New, table (# / view / edit / delete). */
 "use client";
 
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { useMemo, useState } from "react";
+import { Plus } from "lucide-react";
+import { SettingModal } from "@/components/admin/setting-modal";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
+import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { showToast } from "@/components/shared/common/show-toast";
+import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
+import { settingsTableColumns } from "@/components/tables";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { fetchAdminSettingsService, SiteSetting, updateAdminSettingService } from "@/redux/features/admin/store/thunks/admin-thunks";
+import { useServerList } from "@/hooks/use-server-list";
+import { getErrorMessage } from "@/lib/errors";
+import { axiosClientWithAuth } from "@/utils/axios";
+import type { SiteSetting } from "@/redux/features/admin/store/thunks/admin-thunks";
 
-function Row({ s }: { s: SiteSetting }) {
-  const dispatch = useAppDispatch();
-  const [value, setValue] = useState(s.value ?? "");
-  const save = async () => {
-    try { await dispatch(updateAdminSettingService({ key: s.key, value })).unwrap(); showToast.success(`${s.key} saved`); }
-    catch (e) { showToast.error((e as string) || "Could not save"); }
-  };
-  return (
-    <div className="grid gap-2 border-b py-3 sm:grid-cols-[220px_1fr_auto] sm:items-center">
-      <div><p className="text-sm font-medium">{s.key}</p><p className="text-xs text-muted-foreground">{s.description}</p></div>
-      <Input placeholder={`Enter ${s.key}`} value={value} onChange={(e) => setValue(e.target.value)} aria-label={s.key} maxLength={2000} />
-      <Button size="sm" onClick={save} disabled={value === (s.value ?? "")}>Save</Button>
-    </div>
-  );
-}
+const API = "/api/v1/admin/settings";
 
 export default function AdminSettingsPage() {
-  const dispatch = useAppDispatch();
-  const settings = useAppSelector((s) => s.admin.settings);
-  useEffect(() => { dispatch(fetchAdminSettingsService()); }, [dispatch]);
+  const list = useServerList<SiteSetting>({ endpoint: `${API}/all` });
+  const [modal, setModal] = useState<{ open: boolean; setting: SiteSetting | null }>({ open: false, setting: null });
+  const [deleting, setDeleting] = useState<SiteSetting | null>(null);
+
+  const columns = useMemo(() => settingsTableColumns({ onEdit: (s) => setModal({ open: true, setting: s }), onDelete: setDeleting }), []);
+
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
-      <CardHeaderSection breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: "Ads & settings", href: "" }]} title="Advertisements & site settings" />
-      <p className="px-1 text-xs text-muted-foreground">Ad slots only render for visitors on plans that include ads, and only when <code>ads.enabled</code> is &quot;true&quot; and a slot id is set. No ad network script is bundled: connect your network&apos;s code before enabling.</p>
-      <div className="rounded-xl border bg-card p-4">{settings.map((s) => <Row key={`${s.key}-${s.value}`} s={s} />)}</div>
+      <CardHeaderSection
+        breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: "Settings", href: "" }]}
+        title="Settings"
+        searchValue={list.search}
+        searchPlaceholder="Search settings..."
+        onSearchChange={(e) => list.setSearch(e.target.value)}
+        buttonText="New"
+        buttonTooltip="Create a setting"
+        buttonIcon={<Plus className="h-3 w-3" />}
+        openModal={() => setModal({ open: true, setting: null })}
+      />
+      <DataTableWithPagination
+        tableTitle="Settings"
+        totalElements={list.totalElements}
+        data={list.items}
+        columns={columns}
+        loading={list.loading}
+        emptyMessage="No settings found"
+        getRowKey={(s) => s.key}
+        currentPage={list.page}
+        totalPages={list.totalPages}
+        pageSize={list.pageSize}
+        onPageChange={list.setPage}
+      />
+      <SettingModal
+        open={modal.open}
+        setting={modal.setting}
+        onClose={() => setModal({ open: false, setting: null })}
+        onSave={async (payload, isCreate) => {
+          if (isCreate) await axiosClientWithAuth.post(API, payload);
+          else await axiosClientWithAuth.put(`${API}/${payload.key}`, { value: payload.value, description: payload.description });
+          list.reload();
+        }}
+      />
+      <DeleteConfirmationModal
+        isOpen={!!deleting}
+        onClose={() => setDeleting(null)}
+        title="Delete setting"
+        description="The site falls back to its default behaviour for this setting."
+        itemName={deleting?.key}
+        onDelete={async () => {
+          try {
+            await axiosClientWithAuth.delete(`${API}/${deleting!.key}`);
+            showToast.success("Setting deleted successfully");
+            list.reload();
+          } catch (e) {
+            showToast.error(getErrorMessage(e, "Could not delete the setting"));
+          } finally {
+            setDeleting(null);
+          }
+        }}
+      />
     </div>
   );
 }

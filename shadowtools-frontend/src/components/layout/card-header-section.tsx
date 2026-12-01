@@ -1,4 +1,4 @@
-/* Admin page header card with search input, filter selects, and action buttons at uniform h-9 height. */
+/* Admin page header card with search input, filter selects, and action buttons at uniform h-10 height. */
 "use client";
 
 import {
@@ -10,7 +10,7 @@ import {
 import { Search, ArrowLeft } from "lucide-react";
 import React from "react";
 import { AppButton, AppCard, AppCardContent, AppInput, AppLink } from "@/components/custom";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/hooks/use-router";
 import { useIsMobile } from "@/redux/store/use-mobile";
 import { ActionButton } from "../button/action-button";
 
@@ -99,7 +99,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                   <AppInput
                     type="search"
                     placeholder={searchPlaceholder}
-                    className="h-9 pl-10 w-full transition-all duration-200"
+                    className="h-10 pl-10 w-full transition-all duration-200"
                     value={searchValue}
                     onChange={onSearchChange}
                   />
@@ -117,7 +117,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <AppLink href={buttonHref}>
-                          <AppButton className="h-9 gap-2 px-4">
+                          <AppButton className="gap-2 px-4">
                             {buttonIcon && (
                               <span className="transition-transform duration-200 group-hover:scale-110">
                                 {buttonIcon}
@@ -148,7 +148,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                       <TooltipTrigger asChild>
                         <AppButton
                           variant="default"
-                          className="h-9 flex gap-2 px-4 font-medium transition-all duration-200 group"
+                          className="flex gap-2 px-4 font-medium transition-all duration-200 group"
                           onClick={openModal}
                         >
                           {buttonIcon && (

@@ -19,14 +19,10 @@ export default function ForgotPasswordPage() {
         <p>Automatic password reset by email is not enabled on this service yet, because no email provider has been configured.</p>
         <p>
           If you are signed in, you can change your password under{" "}
-          <AppLink href={ROUTES.ACCOUNT.SETTINGS} variant="primary" className="underline">
+          <AppLink href={ROUTES.ACCOUNT.INDEX} variant="primary" className="underline">
             Account → Settings
           </AppLink>
-          . Otherwise,{" "}
-          <AppLink href={ROUTES.PUBLIC.CONTACT} variant="primary" className="underline">
-            contact us
-          </AppLink>{" "}
-          and an administrator can reset it for you.
+          . Otherwise, ask an administrator to reset it for you.
         </p>
       </div>
     </AuthCard>

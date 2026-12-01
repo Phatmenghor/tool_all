@@ -9,12 +9,6 @@ export enum ModalMode {
   UPDATE_MODE = "update",
 }
 
-export enum UserRole {
-  ALL = "ALL",
-  ADMIN = "ADMIN",
-  EDITOR = "EDITOR",
-  USER = "USER",
-}
 
 export enum CategoryStatus {
   ALL = "ALL",
@@ -46,13 +40,3 @@ export enum JobStatus {
   FAILED = "FAILED",
 }
 
-export enum PlanCode {
-  FREE = "FREE",
-  PRO = "PRO",
-  BUSINESS = "BUSINESS",
-}
-
-export enum BlogStatus {
-  DRAFT = "DRAFT",
-  PUBLISHED = "PUBLISHED",
-}

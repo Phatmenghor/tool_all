@@ -3,7 +3,7 @@ package com.shadowtools.features.audit.controller;
 import com.shadowtools.features.audit.dto.filter.AuditLogFilterRequest;
 import com.shadowtools.features.audit.dto.response.AuditLogResponse;
 import com.shadowtools.features.audit.service.AuditLogService;
-import com.shadowtools.shared.constants.RoleConstants;
+import com.shadowtools.shared.constants.Access;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.dto.PaginationResponse;
 import jakarta.validation.Valid;
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/v1/admin/audit-logs")
 @RequiredArgsConstructor
-@PreAuthorize(RoleConstants.ADMIN_ONLY)
+@PreAuthorize(Access.ADMIN)
 public class AuditLogController {
 
     private final AuditLogService auditLogService;

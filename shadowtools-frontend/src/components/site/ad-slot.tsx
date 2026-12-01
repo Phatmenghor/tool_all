@@ -1,7 +1,7 @@
 "use client";
 
 import { useAppSelector } from "@/redux/store";
-import { selectUsage } from "@/redux/features/account/store/selectors/account-selectors";
+import { selectPlanLimits } from "@/redux/features/account/store/selectors/account-selectors";
 import { cn } from "@/lib/utils";
 
 export interface AdSlotProps {
@@ -13,13 +13,13 @@ export interface AdSlotProps {
 
 /**
  * Advertising-ready layout container. Renders only when ads are enabled in site settings, a slot ID is configured,
- * and the current visitor is on a plan that includes ads (paid ad-free tiers have usage.adsEnabled === false).
+ * and the current visitor is on a plan that includes ads (paid ad-free tiers have limits.adsEnabled === false).
  */
 export function AdSlot({ enabled, slotId, placement, className }: AdSlotProps) {
-  const usage = useAppSelector(selectUsage);
+  const limits = useAppSelector(selectPlanLimits);
   const trimmed = slotId?.trim();
   if (!enabled || !trimmed) return null;
-  if (usage && usage.adsEnabled === false) return null;
+  if (limits && limits.adsEnabled === false) return null;
 
   const sizeClass =
     placement === "header"

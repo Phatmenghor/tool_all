@@ -84,22 +84,6 @@ export interface CategoryDetail {
   relatedCategories: CategorySummary[];
 }
 
-export interface BlogSummary {
-  id: string;
-  slug: string;
-  title: string;
-  summary?: string | null;
-  status: string;
-  publishedAt?: string | null;
-}
-
-export interface BlogDetail extends BlogSummary {
-  body: string;
-  seoTitle?: string | null;
-  seoDescription?: string | null;
-  relatedToolSlugs?: string | null;
-}
-
 export interface Plan {
   code: string;
   name: string;
@@ -107,20 +91,16 @@ export interface Plan {
   currency: string;
   maxFileMb: number;
   maxPages: number;
-  jobsPerDay: number;
   adsEnabled: boolean;
   premiumTools: boolean;
   batchEnabled: boolean;
   description?: string | null;
 }
 
-export interface UsageSnapshot {
+export interface PlanLimits {
   plan: string;
   maxFileMb: number;
   maxPages: number;
-  jobsPerDay: number;
-  usedToday: number;
-  remaining: number;
   adsEnabled: boolean;
   premiumTools: boolean;
   batchEnabled: boolean;

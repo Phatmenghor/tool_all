@@ -5,7 +5,7 @@ import com.shadowtools.features.auth.dto.request.UserCreateRequest;
 import com.shadowtools.features.auth.dto.response.UserResponse;
 import com.shadowtools.features.auth.dto.update.UserUpdateRequest;
 import com.shadowtools.features.auth.service.UserService;
-import com.shadowtools.shared.constants.RoleConstants;
+import com.shadowtools.shared.constants.Access;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.dto.PaginationResponse;
 import jakarta.validation.Valid;
@@ -20,7 +20,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/admin/users")
 @RequiredArgsConstructor
-@PreAuthorize(RoleConstants.ADMIN_ONLY)
+@PreAuthorize(Access.ADMIN)
 public class AdminUserController {
 
     private final UserService userService;
@@ -49,5 +49,13 @@ public class AdminUserController {
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<UserResponse>> delete(@PathVariable UUID id) {
         return ResponseEntity.ok(ApiResponse.success("User deleted successfully", userService.deleteUser(id)));
+    }
+
+    public record ResetPasswordResponse(String defaultPassword) {}
+
+    /** Resets the user's password to the default password (shown once to the admin). */
+    @PostMapping("/{id}/reset-password")
+    public ResponseEntity<ApiResponse<ResetPasswordResponse>> resetPassword(@PathVariable UUID id) {
+        return ResponseEntity.ok(ApiResponse.success("Password reset successfully", new ResetPasswordResponse(userService.resetPassword(id))));
     }
 }

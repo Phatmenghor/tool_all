@@ -5,10 +5,15 @@ import com.shadowtools.enums.catalog.CategoryStatus;
 import com.shadowtools.enums.catalog.ToolStatus;
 import com.shadowtools.enums.catalog.ToolTier;
 import com.shadowtools.shared.dto.BaseFilterRequest;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -16,16 +21,20 @@ import java.util.UUID;
 public final class CatalogDtos {
     private CatalogDtos() {}
 
+    /** Audit fields are only filled for admin responses (they are omitted from public JSON). */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public record CategorySummary(UUID id, String code, String name, String slug, String icon, String description, CategoryStatus status,
-                                  int plannedTools, int implementedTools, String seoTitle, String seoDescription, String introContent) {}
+                                  int plannedTools, int implementedTools, String seoTitle, String seoDescription, String introContent,
+                                  LocalDateTime createdAt, LocalDateTime updatedAt, String createdBy, String updatedBy) {}
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public record ToolSummary(UUID id, String code, String name, String slug, String categorySlug, String categoryName, String categoryIcon,
-                              String shortDescription, ToolTier tier, boolean premium, ToolStatus status, boolean usable, boolean featured) {}
+                              String shortDescription, ToolTier tier, boolean premium, ToolStatus status, boolean usable, boolean featured,
+                              LocalDateTime createdAt, LocalDateTime updatedAt, String createdBy, String updatedBy) {}
 
     public record ToolDetail(ToolSummary tool, JsonNode definition, String limitations, String seoTitle, String seoDescription, String keywords,
                              String canonicalUrl, String version, List<ToolSummary> related) {}
 
-    public record CategoryDetail(CategorySummary category, List<ToolSummary> tools, List<CategorySummary> relatedCategories) {}
 
     @Data @EqualsAndHashCode(callSuper = true)
     public static class ToolFilterRequest extends BaseFilterRequest {
@@ -40,14 +49,7 @@ public final class CatalogDtos {
     @Data
     public static class ToolAdminUpdate {
         private ToolStatus status;
-        private Boolean active;
         private Boolean featured;
-        private Boolean premium;
-        private ToolTier tier;
-        @Size(max = 255) private String seoTitle;
-        @Size(max = 400) private String seoDescription;
-        @Size(max = 500) private String keywords;
-        @Size(max = 1000) private String limitations;
     }
 
     @Data
@@ -58,6 +60,32 @@ public final class CatalogDtos {
         @Size(max = 255) private String seoTitle;
         @Size(max = 400) private String seoDescription;
         @Size(max = 4000) private String introContent;
+    }
+
+    @EqualsAndHashCode(callSuper = true)
+    @Data
+    public static class CategoryFilterRequest extends BaseFilterRequest {
+        private CategoryStatus status;
+    }
+
+    @Data
+    public static class CategoryCreate {
+        @NotBlank @Size(min = 2, max = 120) private String name;
+        @NotBlank @Size(max = 80) @Pattern(regexp = "^[a-z0-9]+(-[a-z0-9]+)*$", message = "Slug: lowercase letters, digits and dashes") private String slug;
+        @Size(max = 40) private String icon;
+        @Size(max = 1000) private String description;
+        private CategoryStatus status = CategoryStatus.PLANNED;
+        @Size(max = 255) private String seoTitle;
+        @Size(max = 400) private String seoDescription;
+        @Size(max = 4000) private String introContent;
+    }
+
+    @Data
+    public static class ToolCreate {
+        @NotNull private UUID categoryId;
+        @NotBlank @Size(min = 2, max = 160) private String name;
+        @NotBlank @Size(max = 100) @Pattern(regexp = "^[a-z0-9]+(-[a-z0-9]+)*$", message = "Slug: lowercase letters, digits and dashes") private String slug;
+        @Size(max = 500) private String shortDescription;
     }
 
     public record SitemapEntry(String path, String lastModified) {}

@@ -1,7 +1,6 @@
 package com.shadowtools.features.auth.service.impl;
 
 import com.shadowtools.enums.common.Status;
-import com.shadowtools.enums.user.Role;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.audit.service.AuditLogService;
 import com.shadowtools.features.auth.dto.filter.UserFilterRequest;
@@ -41,6 +40,8 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final SecurityUtils securityUtils;
     private final AuditLogService auditLogService;
+    private final com.shadowtools.features.auth.service.RoleCatalog roleCatalog;
+    private final com.shadowtools.features.subscription.service.PlanLimitService planLimitService;
 
     @Override
     @Transactional(readOnly = true)
@@ -67,8 +68,14 @@ public class UserServiceImpl implements UserService {
         user.setEmail(request.getEmail().toLowerCase());
         user.setDisplayName(request.getDisplayName());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(request.getRole());
-        user.setPlan(request.getPlan() == null ? com.shadowtools.enums.user.Plan.FREE : request.getPlan());
+        user.setRole(roleCatalog.require(request.getRole()));
+        user.setPlan(planLimitService.defaultPlanCode());
+        user.setDescription(blankToNull(request.getDescription()));
+        user.setJobTitle(blankToNull(request.getJobTitle()));
+        user.setLocation(blankToNull(request.getLocation()));
+        user.setPhoneNumber(blankToNull(request.getPhoneNumber()));
+        user.setWebsite(blankToNull(request.getWebsite()));
+        user.setBirthDate(request.getBirthDate());
         User saved = userRepository.save(user);
         audit("CREATE", saved, "role=" + saved.getRole());
         return userMapper.toResponse(saved);
@@ -78,14 +85,30 @@ public class UserServiceImpl implements UserService {
     public UserResponse updateUser(UUID id, UserUpdateRequest request) {
         User user = find(id);
         User actor = securityUtils.getCurrentUser();
-        if (actor.getId().equals(id) && ((request.getRole() != null && request.getRole() != user.getRole())
+        if (actor.getId().equals(id) && ((request.getRole() != null && !request.getRole().equalsIgnoreCase(user.getRole()))
                 || (request.getStatus() != null && request.getStatus() != Status.ACTIVE))) {
             throw BusinessException.badRequest("You cannot change your own role or deactivate yourself");
         }
+        if (request.getRole() != null) request.setRole(roleCatalog.require(request.getRole()));
         userMapper.updateEntity(request, user);
         User saved = userRepository.save(user);
         audit("UPDATE", saved, "role=" + saved.getRole() + ", status=" + saved.getStatus());
         return userMapper.toResponse(saved);
+    }
+
+    @org.springframework.beans.factory.annotation.Value("${app.default-password:88889999}")
+    private String defaultPassword;
+
+    @Override
+    public String resetPassword(UUID id) {
+        User user = find(id);
+        if (securityUtils.getCurrentUser().getId().equals(id)) {
+            throw BusinessException.badRequest("Use Change password in your profile to change your own password");
+        }
+        user.setPassword(passwordEncoder.encode(defaultPassword));
+        userRepository.save(user);
+        audit("RESET_PASSWORD", user, "reset to the default password");
+        return defaultPassword;
     }
 
     @Override
@@ -111,6 +134,13 @@ public class UserServiceImpl implements UserService {
         User user = find(securityUtils.getCurrentUser().getId());
         if (request.getDisplayName() != null) user.setDisplayName(request.getDisplayName());
         if (request.getAvatarUrl() != null) user.setAvatarUrl(request.getAvatarUrl());
+        if (request.getCoverUrl() != null) user.setCoverUrl(request.getCoverUrl());
+        if (request.getDescription() != null) user.setDescription(request.getDescription());
+        if (request.getPhoneNumber() != null) user.setPhoneNumber(blankToNull(request.getPhoneNumber()));
+        if (request.getLocation() != null) user.setLocation(blankToNull(request.getLocation()));
+        if (request.getWebsite() != null) user.setWebsite(blankToNull(request.getWebsite()));
+        if (request.getJobTitle() != null) user.setJobTitle(blankToNull(request.getJobTitle()));
+        if (request.getBirthDate() != null) user.setBirthDate(request.getBirthDate());
         return userMapper.toResponse(userRepository.save(user));
     }
 
@@ -123,6 +153,8 @@ public class UserServiceImpl implements UserService {
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
         userRepository.save(user);
     }
+
+    private static String blankToNull(String v) { return v == null || v.isBlank() ? null : v; }
 
     private User find(UUID id) {
         return userRepository.findByIdAndIsDeletedFalse(id)

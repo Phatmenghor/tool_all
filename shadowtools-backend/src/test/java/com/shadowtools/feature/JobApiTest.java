@@ -11,7 +11,6 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MvcResult;
 
 import java.nio.file.Files;
-import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -115,42 +114,6 @@ class JobApiTest extends AbstractApiTest {
         for (int i = 0; i < 12; i++) mvc.perform(job("rotate-pdf", "{}", ip, pdf("a.pdf"))).andExpect(status().isUnprocessableEntity());
         WORKER.respond(WorkerStubs.ok());
         mvc.perform(job("rotate-pdf", "{}", ip, pdf("a.pdf"))).andExpect(status().isCreated());       // still allowed: failures are free
-        MvcResult jobs = mvc.perform(admin(post("/api/v1/admin/jobs/all")).contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"FAILED\",\"pageSize\":50}")).andReturn();
-        assertThat(body(jobs).path("data").path("totalElements").asInt()).isGreaterThanOrEqualTo(12);
-        assertThat(body(jobs).path("data").path("content").get(0).path("errorCode").asText()).isEqualTo("PDF_INVALID");
-    }
-
-    @Test
-    void anonymousDailyQuotaIsEnforcedPerVisitorAndReportedByUsageEndpoint() throws Exception {
-        String ip = ip();
-        for (int i = 0; i < 10; i++) mvc.perform(job("rotate-pdf", "{}", ip, pdf("a.pdf"))).andExpect(status().isCreated());
-        mvc.perform(job("rotate-pdf", "{}", ip, pdf("a.pdf"))).andExpect(status().isTooManyRequests()).andExpect(jsonPath("$.data.errorCode").value("QUOTA_EXCEEDED"));
-        mvc.perform(get("/api/v1/public/usage").with(r -> { r.setRemoteAddr(ip); return r; })).andExpect(jsonPath("$.data.plan").value("FREE"))
-                .andExpect(jsonPath("$.data.used" + "Today").value(10)).andExpect(jsonPath("$.data.remaining").value(0));
-        mvc.perform(job("rotate-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isCreated());   // a different visitor is unaffected
-        // spoofing X-Forwarded-For must NOT give a fresh allowance
-        mvc.perform(job("rotate-pdf", "{}", ip, pdf("a.pdf")).header("X-Forwarded-For", "1.2.3.4")).andExpect(status().isTooManyRequests());
-    }
-
-    @Test
-    void proPlanRaisesLimitsAndUnlocksPremiumTools() throws Exception {
-        var user = newUser();
-        String premiumTool = toolId("watermark-pdf");
-        mvc.perform(admin(put("/api/v1/admin/tools/" + premiumTool)).contentType(MediaType.APPLICATION_JSON).content("{\"premium\":true}")).andExpect(status().isOk());
-        // FREE user and anonymous visitors are blocked from a premium tool
-        mvc.perform(bearer(job("watermark-pdf", "{}", ip(), pdf("a.pdf")), user.get("token"))).andExpect(status().isPaymentRequired())
-                .andExpect(jsonPath("$.data.errorCode").value("PLAN_REQUIRED"));
-        mvc.perform(job("watermark-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isPaymentRequired());
-        // admin grants PRO (manual provider)
-        mvc.perform(admin(post("/api/v1/admin/subscriptions/grant")).contentType(MediaType.APPLICATION_JSON)
-                .content(json.writeValueAsString(Map.of("userId", user.get("id"), "plan", "PRO", "months", 1)))).andExpect(status().isOk());
-        mvc.perform(bearer(job("watermark-pdf", "{}", ip(), pdf("a.pdf")), user.get("token"))).andExpect(status().isCreated());
-        // PRO allows a 20 MB file that FREE rejects, and the worker is told the larger limits
-        mvc.perform(bearer(job("rotate-pdf", "{}", ip(), new MockMultipartFile("files", "big.pdf", "application/pdf", new byte[20 * 1024 * 1024])), user.get("token")))
-                .andExpect(status().isCreated());
-        assertThat(WORKER.requests.stream().anyMatch(q -> q.body().contains("104857600"))).isTrue();
-        mvc.perform(bearer(get("/api/v1/public/usage"), user.get("token"))).andExpect(jsonPath("$.data.plan").value("PRO")).andExpect(jsonPath("$.data.adsEnabled").value(false));
-        mvc.perform(admin(put("/api/v1/admin/tools/" + premiumTool)).contentType(MediaType.APPLICATION_JSON).content("{\"premium\":false}")).andExpect(status().isOk());
     }
 
     @Test
@@ -165,7 +128,6 @@ class JobApiTest extends AbstractApiTest {
         MvcResult theirs = mvc.perform(bearer(post("/api/v1/account/jobs/all").contentType(MediaType.APPLICATION_JSON).content("{}"), b.get("token"))).andReturn();
         assertThat(body(theirs).path("data").path("totalElements").asInt()).isZero();
         mvc.perform(post("/api/v1/account/jobs/all").contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isUnauthorized());
-        mvc.perform(bearer(post("/api/v1/admin/jobs/all").contentType(MediaType.APPLICATION_JSON).content("{}"), a.get("token"))).andExpect(status().isForbidden());
     }
 
     @Test

@@ -16,7 +16,8 @@ export const loginService = createApiThunk<UserAuthResponseModel, LoginCredentia
   async (credentials) => {
     const response = await axiosClient.post("/api/v1/auth/login", credentials);
     return response.data.data;
-  }
+  },
+  { logError: false } // wrong password / wrong portal are normal user errors, shown as a toast
 );
 
 export const registerService = createApiThunk<UserResponseModel, RegisterRequest>(

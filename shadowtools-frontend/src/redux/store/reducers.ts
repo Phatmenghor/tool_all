@@ -6,7 +6,7 @@ import usersReducer from "../features/users/store/slice/users-slice";
 import auditReducer from "../features/audit/store/slice/audit-slice";
 import accountReducer from "../features/account/store/slice/account-slice";
 import adminReducer from "../features/admin/store/slice/admin-slice";
-import { adminBlogReducer, adminJobsReducer, adminToolsReducer } from "../features/tooladmin/store/slice/tooladmin-slices";
+import { adminToolsReducer } from "../features/tooladmin/store/slice/tooladmin-slices";
 
 export const reducers = {
   auth: authReducer,
@@ -15,6 +15,4 @@ export const reducers = {
   account: accountReducer,
   admin: adminReducer,
   adminTools: adminToolsReducer,
-  adminJobs: adminJobsReducer,
-  adminBlog: adminBlogReducer,
 };

@@ -16,7 +16,6 @@ public class SubscriptionPlan extends BaseUUIDEntity {
     @Column(name = "currency", nullable = false, length = 3) private String currency = "USD";
     @Column(name = "max_file_mb", nullable = false) private Integer maxFileMb;
     @Column(name = "max_pages", nullable = false) private Integer maxPages;
-    @Column(name = "jobs_per_day", nullable = false) private Integer jobsPerDay;
     @Column(name = "ads_enabled", nullable = false) private Boolean adsEnabled;
     @Column(name = "premium_tools", nullable = false) private Boolean premiumTools;
     @Column(name = "batch_enabled", nullable = false) private Boolean batchEnabled;

@@ -1,25 +1,22 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { JobResponse, Paged, ToolSummary, UsageSnapshot } from "@/types/catalog";
+import { JobResponse, Paged, ToolSummary, PlanLimits } from "@/types/catalog";
 import {
   addFavoriteToolService,
   fetchFavoriteIdsService,
   fetchHistoryService,
-  fetchSubscriptionService,
-  fetchUsageService,
+  fetchPlanLimitsService,
   removeFavoriteToolService,
-  SubscriptionView,
 } from "../thunks/account-thunks";
 
 interface AccountState {
-  usage: UsageSnapshot | null;
+  limits: PlanLimits | null;
   favorites: ToolSummary[];
   favoritesLoaded: boolean;
   history: Paged<JobResponse> | null;
   isHistoryLoading: boolean;
-  subscription: SubscriptionView | null;
 }
 
-const initialState: AccountState = { usage: null, favorites: [], favoritesLoaded: false, history: null, isHistoryLoading: true, subscription: null };
+const initialState: AccountState = { limits: null, favorites: [], favoritesLoaded: false, history: null, isHistoryLoading: true };
 
 const accountSlice = createSlice({
   name: "account",
@@ -29,19 +26,11 @@ const accountSlice = createSlice({
       state.favorites = [];
       state.favoritesLoaded = false;
       state.history = null;
-      state.subscription = null;
-    },
-    /** After a job succeeds the server already counted it; mirror that locally without a refetch. */
-    usageConsumed: (state) => {
-      if (state.usage) {
-        state.usage.usedToday += 1;
-        state.usage.remaining = Math.max(0, state.usage.remaining - 1);
-      }
     },
   },
   extraReducers: (b) => {
-    b.addCase(fetchUsageService.fulfilled, (s, a) => {
-      s.usage = a.payload;
+    b.addCase(fetchPlanLimitsService.fulfilled, (s, a) => {
+      s.limits = a.payload;
     })
       .addCase(fetchFavoriteIdsService.fulfilled, (s, a) => {
         s.favorites = a.payload;
@@ -60,12 +49,9 @@ const accountSlice = createSlice({
       })
       .addCase(fetchHistoryService.rejected, (s) => {
         s.isHistoryLoading = false;
-      })
-      .addCase(fetchSubscriptionService.fulfilled, (s, a) => {
-        s.subscription = a.payload;
       });
   },
 });
 
-export const { resetAccount, usageConsumed } = accountSlice.actions;
+export const { resetAccount } = accountSlice.actions;
 export default accountSlice.reducer;

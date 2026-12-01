@@ -27,21 +27,19 @@ export function PageSection({
 }: PageSectionProps) {
   return (
     <section className={cn("space-y-4", className)} aria-label={title}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-0.5">
-          <h2 className="flex items-center gap-2 text-[1.25rem] font-bold leading-[1.45] tracking-tight text-[var(--text-primary)]">
+      <div className="flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="flex items-center gap-2 text-xl font-bold tracking-tight sm:text-2xl">
             {icon}
-            <span>{title}</span>
+            <span className="truncate">{title}</span>
           </h2>
-          {description && (
-            <p className="text-sm text-[var(--text-secondary)]">{description}</p>
-          )}
+          {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-3">
           {action}
           {href && linkLabel && (
-            <AppLink href={href} variant="pill">
-              <span>{linkLabel}</span>
+            <AppLink href={href} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+              {linkLabel}
               <ArrowRight className="h-4 w-4" strokeWidth={1.85} />
             </AppLink>
           )}

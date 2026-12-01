@@ -64,7 +64,11 @@ public abstract class AbstractApiTest {
     }
 
     protected String login(String email, String password) throws Exception {
-        MvcResult r = mvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON)
+        return login("/api/v1/auth/login", email, password);
+    }
+
+    protected String login(String path, String email, String password) throws Exception {
+        MvcResult r = mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON)
                 .content(json.writeValueAsString(Map.of("email", email, "password", password)))).andReturn();
         return json.readTree(r.getResponse().getContentAsString()).path("data").path("accessToken").asText();
     }

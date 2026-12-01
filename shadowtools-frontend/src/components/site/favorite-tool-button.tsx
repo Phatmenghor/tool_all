@@ -1,8 +1,9 @@
 "use client";
 
 import { Heart } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import { usePathname } from "next/navigation";
+import { useRouter } from "@/hooks/use-router";
+import { AppButton } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
@@ -34,8 +35,8 @@ export function FavoriteToolButton({ toolId }: { toolId: string }) {
   };
 
   return (
-    <Button variant={saved ? "default" : "outline"} size="sm" onClick={toggle} aria-pressed={saved} className="gap-2">
+    <AppButton variant={saved ? "default" : "outline"} size="sm" onClick={toggle} aria-pressed={saved} className="gap-2">
       <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} aria-hidden="true" /> {saved ? "Saved" : "Save tool"}
-    </Button>
+    </AppButton>
   );
 }

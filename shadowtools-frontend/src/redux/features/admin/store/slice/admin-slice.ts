@@ -1,14 +1,16 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { CategorySummary, Plan } from "@/types/catalog";
+import { CategorySummary } from "@/types/catalog";
 import {
   AdminDashboard,
   SiteSetting,
+  createAdminCategoryService,
+  createAdminSettingService,
+  deleteAdminCategoryService,
+  deleteAdminSettingService,
   fetchAdminCategoriesService,
   fetchAdminDashboardService,
-  fetchAdminPlansService,
   fetchAdminSettingsService,
   updateAdminCategoryService,
-  updateAdminPlanService,
   updateAdminSettingService,
 } from "../thunks/admin-thunks";
 
@@ -16,12 +18,11 @@ interface AdminState {
   dashboard: AdminDashboard | null;
   isDashboardLoading: boolean;
   categories: CategorySummary[];
-  plans: Plan[];
   settings: SiteSetting[];
   error: string | null;
 }
 
-const initialState: AdminState = { dashboard: null, isDashboardLoading: true, categories: [], plans: [], settings: [], error: null };
+const initialState: AdminState = { dashboard: null, isDashboardLoading: true, categories: [], settings: [], error: null };
 
 const adminSlice = createSlice({
   name: "admin",
@@ -45,11 +46,17 @@ const adminSlice = createSlice({
       .addCase(updateAdminCategoryService.fulfilled, (s, a) => {
         s.categories = s.categories.map((c) => (c.id === a.payload.id ? a.payload : c));
       })
-      .addCase(fetchAdminPlansService.fulfilled, (s, a) => {
-        s.plans = a.payload;
+      .addCase(createAdminCategoryService.fulfilled, (s, a) => {
+        s.categories = [...s.categories, a.payload];
       })
-      .addCase(updateAdminPlanService.fulfilled, (s, a) => {
-        s.plans = s.plans.map((p) => (p.code === a.payload.code ? a.payload : p));
+      .addCase(deleteAdminCategoryService.fulfilled, (s, a) => {
+        s.categories = s.categories.filter((c) => c.id !== a.payload);
+      })
+      .addCase(createAdminSettingService.fulfilled, (s, a) => {
+        s.settings = [...s.settings, a.payload];
+      })
+      .addCase(deleteAdminSettingService.fulfilled, (s, a) => {
+        s.settings = s.settings.filter((x) => x.key !== a.payload);
       })
       .addCase(fetchAdminSettingsService.fulfilled, (s, a) => {
         s.settings = a.payload;

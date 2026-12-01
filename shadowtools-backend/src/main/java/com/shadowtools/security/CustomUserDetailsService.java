@@ -14,19 +14,20 @@ import java.util.UUID;
 public class CustomUserDetailsService implements UserDetailsService {
 
     private final UserRepository userRepository;
+    private final com.shadowtools.features.auth.service.RoleCatalog roleCatalog;
 
     @Override
     @Transactional(readOnly = true)
     public CustomUserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         return userRepository.findByEmailIgnoreCaseAndIsDeletedFalse(email)
-                .map(CustomUserDetails::new)
+                .map(u -> new CustomUserDetails(u, roleCatalog.authoritiesOf(u.getRole())))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
     }
 
     @Transactional(readOnly = true)
     public CustomUserDetails loadUserById(UUID id) throws UsernameNotFoundException {
         return userRepository.findByIdAndIsDeletedFalse(id)
-                .map(CustomUserDetails::new)
+                .map(u -> new CustomUserDetails(u, roleCatalog.authoritiesOf(u.getRole())))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + id));
     }
 }
