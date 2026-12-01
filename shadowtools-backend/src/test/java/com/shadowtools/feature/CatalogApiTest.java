@@ -27,18 +27,21 @@ class CatalogApiTest extends AbstractApiTest {
         assertThat(adminCats).hasSize(15);
         int planned = 0;
         for (JsonNode c : adminCats) planned += c.path("plannedTools").asInt();
-        assertThat(planned).isEqualTo(310);
+        assertThat(planned).isEqualTo(528);
         MvcResult allAdmin = mvc.perform(admin(post("/api/v1/admin/tools/all")).contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":100}")).andReturn();
-        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(310);
+        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(528);
         // the public site only lists categories and tools people can use
         JsonNode cats = categories();
-        assertThat(cats).hasSize(1);
-        JsonNode pdf = cats.get(0);
-        assertThat(pdf.path("slug").asText()).isEqualTo("pdf-tools");
+        assertThat(cats).hasSize(4); // pdf-tools + developer-tools + calculator-tools + text-tools
+        JsonNode pdf = null;
+        for (JsonNode c : cats) {
+            if ("pdf-tools".equals(c.path("slug").asText())) pdf = c;
+        }
+        assertThat(pdf).isNotNull();
         assertThat(pdf.path("status").asText()).isEqualTo("ACTIVE");
-        assertThat(pdf.path("implementedTools").asInt()).isEqualTo(22);   // 25 minus the 3 Office converters that are BLOCKED
+        assertThat(pdf.path("implementedTools").asInt()).isEqualTo(28);   // 22 original + 6 Phase-2 verified engines
         MvcResult all = mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":100}")).andReturn();
-        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(22);
+        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(31); // 28 PDF + 3 Phase-0 pilot client tools
     }
 
     @Test
@@ -81,11 +84,11 @@ class CatalogApiTest extends AbstractApiTest {
         assertThat(slugs).contains("compress-pdf");
         JsonNode page = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"categorySlug\":\"pdf-tools\",\"pageSize\":10,\"pageNo\":3}")).andReturn()).path("data");
-        assertThat(page.path("content")).hasSize(2);
-        assertThat(page.path("totalElements").asInt()).isEqualTo(22);
+        assertThat(page.path("content")).hasSize(8);
+        assertThat(page.path("totalElements").asInt()).isEqualTo(28);
         JsonNode usableOnly = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"usableOnly\":true,\"pageSize\":100}")).andReturn()).path("data");
-        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(22);
+        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(31);
         mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":5000}")).andExpect(status().isBadRequest());
     }
 
@@ -104,9 +107,9 @@ class CatalogApiTest extends AbstractApiTest {
         JsonNode s = body(mvc.perform(get("/api/v1/public/sitemap")).andReturn()).path("data");
         Set<String> paths = new HashSet<>();
         s.forEach(n -> paths.add(n.path("path").asText()));
-        assertThat(paths).contains("/merge-pdf");
+        assertThat(paths).contains("/merge-pdf", "/json-formatter", "/case-converter", "/percentage-calculator");
         assertThat(paths).doesNotContain("/compress-image");   // planned tools are not advertised to crawlers
-        assertThat(paths.stream().filter(p -> p.length() > 1).count()).isEqualTo(22);
+        assertThat(paths.stream().filter(p -> p.length() > 1).count()).isEqualTo(31);
     }
 
     @Test
@@ -128,9 +131,14 @@ class CatalogApiTest extends AbstractApiTest {
         String id = null;
         for (JsonNode c : cats) if (c.path("slug").asText().equals("pdf-tools")) id = c.path("id").asText();
         mvc.perform(admin(put("/api/v1/admin/categories/" + id)).contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"DISABLED\"}")).andExpect(status().isOk());
-        assertThat(categories()).isEmpty();
-        mvc.perform(admin(put("/api/v1/admin/categories/" + id)).contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"ACTIVE\"}")).andExpect(status().isOk());
-        assertThat(categories()).hasSize(1);
+        try {
+            Set<String> disabledSlugs = new HashSet<>();
+            categories().forEach(c -> disabledSlugs.add(c.path("slug").asText()));
+            assertThat(disabledSlugs).doesNotContain("pdf-tools");
+        } finally {
+            mvc.perform(admin(put("/api/v1/admin/categories/" + id)).contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"ACTIVE\"}")).andExpect(status().isOk());
+        }
+        assertThat(categories()).hasSize(4);
     }
 
     @Test

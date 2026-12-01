@@ -3,11 +3,13 @@ package com.shadowtools.features.jobs.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.config.AppProperties;
+import com.shadowtools.enums.catalog.CategoryStatus;
 import com.shadowtools.enums.job.JobStatus;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.auth.models.User;
 import com.shadowtools.features.catalog.models.ToolDefinition;
 import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
+import com.shadowtools.features.catalog.service.ToolUsability;
 import com.shadowtools.features.jobs.dto.JobDtos.*;
 import com.shadowtools.features.jobs.models.ProcessingJob;
 import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
@@ -63,6 +65,8 @@ public class JobServiceImpl implements JobService {
     private final ProcessingJobRepository jobRepository;
     private final JobStateService jobState;
     private final ToolDefinitionRepository toolRepository;
+    private final ToolUsability toolUsability;
+    private final EngineRegistry engineRegistry;
     private final WorkerClient workerClient;
     private final PlanLimitService planLimitService;
     private final SecurityUtils securityUtils;
@@ -86,11 +90,10 @@ public class JobServiceImpl implements JobService {
     @Override
     public JobResponse submit(String toolSlug, List<MultipartFile> files, String optionsJson, String extraName, MultipartFile extra, String clientIp) {
         ToolDefinition tool = resolveUsableTool(toolSlug);
+        String engineCode = toolUsability.effectiveEngineCode(tool);
+        engineRegistry.requireRegistered(engineCode);
         Optional<User> user = securityUtils.getCurrentUserOptional();
         SubscriptionPlan plan = planLimitService.planFor(user);
-        if (Boolean.TRUE.equals(tool.getPremium()) && !plan.getPremiumTools()) {
-            throw BusinessException.of("This tool is included in the Pro and Business plans.", HttpStatus.PAYMENT_REQUIRED, "PLAN_REQUIRED");
-        }
 
         JsonNode def = definition(tool);
         validateFiles(def, files, plan);
@@ -132,11 +135,17 @@ public class JobServiceImpl implements JobService {
 
     private ToolDefinition resolveUsableTool(String slug) {
         List<ToolDefinition> matches = toolRepository.findBySlug(slug);
-        ToolDefinition t = matches.stream().filter(x -> x.getActive()).findFirst().orElseThrow(() -> BusinessException.notFound("Tool not found"));
-        if (!t.getStatus().isUsable()) {
+        ToolDefinition t = matches.stream()
+                .filter(x -> Boolean.TRUE.equals(x.getActive())
+                        && Boolean.TRUE.equals(x.getEnabled())
+                        && !Boolean.TRUE.equals(x.getArchived())
+                        && x.getCategory().getStatus() != CategoryStatus.DISABLED)
+                .findFirst()
+                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        if (!t.getStatus().isUsable() || !Boolean.TRUE.equals(t.getPublished())) {
             throw BusinessException.of("This tool is not available yet.", HttpStatus.CONFLICT, "TOOL_NOT_AVAILABLE");
         }
-        if (!workerClient.availableTools().getOrDefault(t.getSlug(), false)) {
+        if (!toolUsability.isEngineAvailable(t)) {
             throw BusinessException.of("This tool is temporarily unavailable. Please try again later.", HttpStatus.SERVICE_UNAVAILABLE, "TOOL_UNAVAILABLE");
         }
         return t;

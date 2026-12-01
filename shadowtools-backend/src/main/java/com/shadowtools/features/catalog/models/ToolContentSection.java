@@ -1,0 +1,49 @@
+package com.shadowtools.features.catalog.models;
+
+import com.shadowtools.shared.domain.BaseUUIDEntity;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "tool_content_sections", uniqueConstraints = {
+        @UniqueConstraint(name = "uk_tool_section_key", columnNames = {"tool_id", "section_key"})
+})
+@Getter @Setter @NoArgsConstructor
+public class ToolContentSection extends BaseUUIDEntity {
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "tool_id", nullable = false)
+    private ToolDefinition tool;
+
+    @Column(name = "section_key", nullable = false, length = 80)
+    private String sectionKey;
+
+    @Column(name = "section_type", nullable = false, length = 40)
+    private String sectionType = "HTML";
+
+    @Column(name = "title_en", length = 200)
+    private String titleEn;
+
+    @Column(name = "title_kh", length = 200)
+    private String titleKh;
+
+    @Column(name = "subtitle_en", length = 400)
+    private String subtitleEn;
+
+    @Column(name = "subtitle_kh", length = 400)
+    private String subtitleKh;
+
+    @Column(name = "body_html_en", columnDefinition = "TEXT")
+    private String bodyHtmlEn;
+
+    @Column(name = "body_html_kh", columnDefinition = "TEXT")
+    private String bodyHtmlKh;
+
+    @Column(name = "sort_order", nullable = false)
+    private Integer sortOrder = 0;
+
+    @Column(name = "visible", nullable = false)
+    private Boolean visible = true;
+}

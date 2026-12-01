@@ -20,30 +20,30 @@ public interface ToolDefinitionRepository extends JpaRepository<ToolDefinition, 
 
     Optional<ToolDefinition> findByCode(String code);
 
-    @EntityGraph(attributePaths = "category")
+    @EntityGraph(attributePaths = {"category", "presetOf"})
     Optional<ToolDefinition> findByIdAndIsDeletedFalse(UUID id);
 
-    @EntityGraph(attributePaths = "category")
+    @EntityGraph(attributePaths = {"category", "presetOf"})
     @Query("select t from ToolDefinition t where t.slug = :slug and t.isDeleted = false order by t.sortOrder")
     List<ToolDefinition> findBySlug(@Param("slug") String slug);
 
-    @EntityGraph(attributePaths = "category")
+    @EntityGraph(attributePaths = {"category", "presetOf"})
     List<ToolDefinition> findByIdInAndIsDeletedFalse(Collection<UUID> ids);
 
-    @EntityGraph(attributePaths = "category")
+    @EntityGraph(attributePaths = {"category", "presetOf"})
     @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true order by t.sortOrder")
     List<ToolDefinition> findAllActive();
 
-    @EntityGraph(attributePaths = "category")
-    @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.status in :usable order by t.useCount desc, t.sortOrder asc")
+    @EntityGraph(attributePaths = {"category", "presetOf"})
+    @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.enabled = true and t.published = true and t.archived = false and t.status in :usable order by t.useCount desc, t.sortOrder asc")
     List<ToolDefinition> findPopular(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable, Pageable pageable);
 
-    @EntityGraph(attributePaths = "category")
-    @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.status in :usable order by t.createdAt desc, t.sortOrder desc")
+    @EntityGraph(attributePaths = {"category", "presetOf"})
+    @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.enabled = true and t.published = true and t.archived = false and t.status in :usable order by t.createdAt desc, t.sortOrder desc")
     List<ToolDefinition> findRecent(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable, Pageable pageable);
 
-    @EntityGraph(attributePaths = "category")
-    @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.featured = true and t.status in :usable order by t.sortOrder")
+    @EntityGraph(attributePaths = {"category", "presetOf"})
+    @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.enabled = true and t.published = true and t.archived = false and t.featured = true and t.status in :usable order by t.sortOrder")
     List<ToolDefinition> findFeatured(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable, Pageable pageable);
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
@@ -52,6 +52,6 @@ public interface ToolDefinitionRepository extends JpaRepository<ToolDefinition, 
 
     long countByCategoryIdAndIsDeletedFalse(UUID categoryId);
 
-    @Query("select t.category.id, count(t), sum(case when t.status in :usable then 1 else 0 end) from ToolDefinition t where t.isDeleted = false group by t.category.id")
+    @Query("select t.category.id, count(t), sum(case when t.status in :usable and t.active = true and t.enabled = true and t.published = true and t.archived = false then 1 else 0 end) from ToolDefinition t where t.isDeleted = false group by t.category.id")
     List<Object[]> countsByCategory(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable);
 }

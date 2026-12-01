@@ -3160,16 +3160,64 @@
     "categorySlug": "developer-tools",
     "sortOrder": 80,
     "version": "1.0.0",
-    "status": "PLANNED",
+    "status": "READY",
     "premium": false,
-    "seoTitle": "JSON Formatter & Validator Online - Free & Secure | ShadowTools",
-    "seoDescription": "JSON Formatter & Validator is planned for ShadowTools and is not available yet.",
+    "seoTitle": "JSON Formatter & Validator Online - Free & Private | ShadowTools",
+    "seoDescription": "Format, beautify, minify, and validate JSON data instantly in your browser with key sorting and syntax error details.",
     "keywords": "json formatter & validator, json formatter & validator online, json formatter & validator free, json, formatter, validator",
     "related": [
       "json-yaml-converter",
       "json-csv-converter",
       "json-to-typescript",
       "css-layout-generator"
+    ],
+    "shortDescription": "Format, validate, minify, and sort keys in JSON documents directly in your browser.",
+    "khName": "រៀបចំ និងផ្ទៀងផ្ទាត់ JSON",
+    "khShortDescription": "រៀបចំ បង្រួម និងផ្ទៀងផ្ទាត់ទិន្នន័យ JSON ភ្លាមៗនៅក្នុងកម្មវិធីរុករករបស់អ្នក។",
+    "files": null,
+    "output": "text",
+    "options": [
+      {
+        "name": "indent",
+        "label": "Indentation",
+        "type": "select",
+        "default": "2",
+        "options": [
+          {
+            "value": "2",
+            "label": "2 spaces"
+          },
+          {
+            "value": "4",
+            "label": "4 spaces"
+          },
+          {
+            "value": "tab",
+            "label": "Tab"
+          },
+          {
+            "value": "minify",
+            "label": "Minify (compact)"
+          }
+        ]
+      },
+      {
+        "name": "sortKeys",
+        "label": "Sort object keys alphabetically",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "howTo": [
+      "Paste or type raw JSON into the input editor.",
+      "Choose indentation (2 spaces, 4 spaces, tab, or minify) and optional key sorting.",
+      "Copy or download the formatted JSON result."
+    ],
+    "faq": [
+      {
+        "q": "Is my JSON sent to a server?",
+        "a": "No. Formatting and validation run entirely in your browser."
+      }
     ]
   },
   {
@@ -4024,16 +4072,84 @@
     "categorySlug": "calculator-tools",
     "sortOrder": 116,
     "version": "1.0.0",
-    "status": "PLANNED",
+    "status": "READY",
     "premium": false,
-    "seoTitle": "Percentage Calculator Online - Free & Secure | ShadowTools",
-    "seoDescription": "Percentage Calculator is planned for ShadowTools and is not available yet.",
+    "seoTitle": "Percentage Calculator Online - Free & Instant | ShadowTools",
+    "seoDescription": "Calculate X% of Y, what percent X is of Y, percentage change, and percentage increase or decrease instantly.",
     "keywords": "percentage calculator, percentage calculator online, percentage calculator free, percentage, calculator",
     "related": [
       "loan-mortgage-calculator",
       "compound-interest-calculator",
       "discount-calculator",
       "scientific-calculator"
+    ],
+    "shortDescription": "Calculate percentages, percentage change, increases, and decreases accurately in your browser.",
+    "khName": "ម៉ាស៊ីនគិតលេខភាគរយ",
+    "khShortDescription": "គណនាភាគរយ ការប្រែប្រួលភាគរយ ការកើនឡើង និងការថយចុះភ្លាមៗ។",
+    "files": null,
+    "output": "text",
+    "options": [
+      {
+        "name": "mode",
+        "label": "Calculation mode",
+        "type": "select",
+        "default": "percent_of",
+        "options": [
+          {
+            "value": "percent_of",
+            "label": "What is A% of B?"
+          },
+          {
+            "value": "what_percent",
+            "label": "A is what % of B?"
+          },
+          {
+            "value": "percent_change",
+            "label": "% change from A to B"
+          },
+          {
+            "value": "increase_by",
+            "label": "Increase A by B%"
+          },
+          {
+            "value": "decrease_by",
+            "label": "Decrease A by B%"
+          }
+        ]
+      },
+      {
+        "name": "valueA",
+        "label": "Value A",
+        "type": "number",
+        "default": 20,
+        "required": true
+      },
+      {
+        "name": "valueB",
+        "label": "Value B",
+        "type": "number",
+        "default": 150,
+        "required": true
+      },
+      {
+        "name": "decimals",
+        "label": "Decimal places",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 10
+      }
+    ],
+    "howTo": [
+      "Select a percentage calculation mode.",
+      "Enter Value A and Value B.",
+      "View the exact result and copy or download it."
+    ],
+    "faq": [
+      {
+        "q": "How is percentage change calculated?",
+        "a": "Percentage change is ((B - A) / |A|) × 100."
+      }
     ]
   },
   {
@@ -5104,16 +5220,82 @@
     "categorySlug": "text-tools",
     "sortOrder": 161,
     "version": "1.0.0",
-    "status": "PLANNED",
+    "status": "READY",
     "premium": false,
-    "seoTitle": "Case Converter Online - Free & Secure | ShadowTools",
-    "seoDescription": "Case Converter is planned for ShadowTools and is not available yet.",
+    "seoTitle": "Case Converter Online - Free Text Tool | ShadowTools",
+    "seoDescription": "Convert text between upper case, lower case, title case, sentence case, camelCase, PascalCase, snake_case, and kebab-case in your browser.",
     "keywords": "case converter, case converter online, case converter free, case, converter",
     "related": [
       "text-compare",
       "remove-duplicate-lines",
       "sort-lines",
       "word-character-counter"
+    ],
+    "shortDescription": "Convert text between UPPERCASE, lowercase, Title Case, camelCase, snake_case, and kebab-case.",
+    "khName": "បំលែងទម្រង់អក្សរ",
+    "khShortDescription": "បំលែងអក្សររវាង UPPERCASE, lowercase, Title Case, camelCase និង snake_case។",
+    "files": null,
+    "output": "text",
+    "options": [
+      {
+        "name": "caseType",
+        "label": "Target case",
+        "type": "select",
+        "default": "title",
+        "options": [
+          {
+            "value": "upper",
+            "label": "UPPERCASE"
+          },
+          {
+            "value": "lower",
+            "label": "lowercase"
+          },
+          {
+            "value": "title",
+            "label": "Title Case"
+          },
+          {
+            "value": "sentence",
+            "label": "Sentence case"
+          },
+          {
+            "value": "camel",
+            "label": "camelCase"
+          },
+          {
+            "value": "pascal",
+            "label": "PascalCase"
+          },
+          {
+            "value": "snake",
+            "label": "snake_case"
+          },
+          {
+            "value": "kebab",
+            "label": "kebab-case"
+          },
+          {
+            "value": "constant",
+            "label": "CONSTANT_CASE"
+          },
+          {
+            "value": "inverse",
+            "label": "iNVERSE cASE"
+          }
+        ]
+      }
+    ],
+    "howTo": [
+      "Paste or type your text into the source box.",
+      "Select the target case style.",
+      "Copy or download the converted text."
+    ],
+    "faq": [
+      {
+        "q": "Does this work offline in my browser?",
+        "a": "Yes. All text transformations happen locally in your browser."
+      }
     ]
   },
   {

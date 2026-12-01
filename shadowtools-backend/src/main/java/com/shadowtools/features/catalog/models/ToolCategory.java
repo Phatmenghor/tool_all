@@ -26,4 +26,7 @@ public class ToolCategory extends BaseUUIDEntity {
     @Column(name = "seo_description", length = 400) private String seoDescription;
     @Column(name = "intro_content", length = 4000) private String introContent;
     @Column(name = "planned_tools", nullable = false) private Integer plannedTools = 0;
+    @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "parent_id") private ToolCategory parent;
+    @Column(name = "level", nullable = false) private Integer level = 0;
+    @Column(name = "image_url", length = 500) private String imageUrl;
 }

@@ -35,6 +35,8 @@ export interface ToolSummary {
   categoryName: string;
   categoryIcon?: string | null;
   shortDescription?: string | null;
+  strategy?: string;
+  engineCode?: string | null;
   tier: ToolTier;
   premium: boolean;
   status: ToolStatus;
@@ -75,6 +77,8 @@ export interface ToolDetail {
   keywords?: string | null;
   canonicalUrl: string;
   version: string;
+  presetOfSlug?: string | null;
+  presetOptions?: Record<string, unknown> | null;
   related: ToolSummary[];
 }
 

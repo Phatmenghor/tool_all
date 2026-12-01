@@ -34,6 +34,8 @@ public class ProcessingJob extends BaseUUIDEntity {
     @Column(name = "error_message", length = 500) private String errorMessage;
     @Column(name = "meta_json", length = 2000) private String metaJson;
     @Column(name = "duration_ms") private Long durationMs;
+    @Column(name = "progress", nullable = false) private Integer progress = 0;
     @Column(name = "completed_at") private LocalDateTime completedAt;
+    @Column(name = "cancelled_at") private LocalDateTime cancelledAt;
     @Column(name = "expires_at") private LocalDateTime expiresAt;
 }

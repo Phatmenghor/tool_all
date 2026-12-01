@@ -29,16 +29,18 @@ public final class CatalogDtos {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record ToolSummary(UUID id, String code, String name, String slug, String categorySlug, String categoryName, String categoryIcon,
-                              String shortDescription, ToolTier tier, boolean premium, ToolStatus status, boolean usable, boolean featured,
+                              String shortDescription, String strategy, String engineCode,
+                              ToolTier tier, boolean premium, ToolStatus status, boolean usable, boolean featured,
                               LocalDateTime createdAt, LocalDateTime updatedAt, String createdBy, String updatedBy) {}
 
     public record ToolDetail(ToolSummary tool, JsonNode definition, String limitations, String seoTitle, String seoDescription, String keywords,
-                             String canonicalUrl, String version, List<ToolSummary> related) {}
+                             String canonicalUrl, String version, String presetOfSlug, JsonNode presetOptions, List<ToolSummary> related) {}
 
 
     @Data @EqualsAndHashCode(callSuper = true)
     public static class ToolFilterRequest extends BaseFilterRequest {
         private String categorySlug;
+        private String groupSlug;
         private ToolStatus status;
         private ToolTier tier;
         /** Public endpoints ignore this and only show active tools. */

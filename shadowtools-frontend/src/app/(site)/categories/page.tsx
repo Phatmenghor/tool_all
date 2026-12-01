@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CategoriesPage() {
-  const categories = await catalogServerService.getCategories();
+  const categories = await catalogServerService.getCategories(0);
   return (
     <div className="space-y-6">
       <div>

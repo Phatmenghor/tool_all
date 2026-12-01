@@ -16,8 +16,17 @@ import type { Paged, ToolSummary } from "@/types/catalog";
 
 const PAGE_SIZE = 15;
 
-export function ToolsExplorer({ initialCategory = "", initialQuery = "" }: { initialCategory?: string; initialQuery?: string }) {
+interface GroupChip {
+  id: string;
+  name: string;
+  slug: string;
+  status: string;
+}
+
+export function ToolsExplorer({ initialCategory = "", initialGroup = "", initialQuery = "" }: { initialCategory?: string; initialGroup?: string; initialQuery?: string }) {
   const [category, setCategory] = useState(initialCategory);
+  const [group, setGroup] = useState(initialGroup);
+  const [groups, setGroups] = useState<GroupChip[]>([]);
   const [query, setQuery] = useState(initialQuery);
   const [page, setPage] = useState(1);
   const [data, setData] = useState<Paged<ToolSummary> | null>(null);
@@ -26,6 +35,20 @@ export function ToolsExplorer({ initialCategory = "", initialQuery = "" }: { ini
   const request = useRef(0);
   const { categories, loading: loadingCategories, search: searchCategories } = usePublicCategories();
 
+  useEffect(() => {
+    const targetCat = category || "pdf-tools";
+    let active = true;
+    axiosClient
+      .get<{ data: GroupChip[] }>(`/api/v1/public/categories/${targetCat}/groups`)
+      .then((res) => {
+        if (active) setGroups((res.data.data ?? []).filter((g) => g.status === "ACTIVE"));
+      })
+      .catch(() => {
+        if (active) setGroups([]);
+      });
+    return () => { active = false; };
+  }, [category]);
+
   const load = useCallback(async () => {
     const id = ++request.current;
     setLoading(true);
@@ -33,6 +56,7 @@ export function ToolsExplorer({ initialCategory = "", initialQuery = "" }: { ini
       const res = await axiosClient.post<{ data: Paged<ToolSummary> }>("/api/v1/public/tools/all", {
         search: debounced.trim(),
         categorySlug: category || undefined,
+        groupSlug: group || undefined,
         pageNo: page,
         pageSize: PAGE_SIZE,
       });
@@ -42,7 +66,7 @@ export function ToolsExplorer({ initialCategory = "", initialQuery = "" }: { ini
     } finally {
       if (id === request.current) setLoading(false);
     }
-  }, [debounced, category, page]);
+  }, [debounced, category, group, page]);
 
   useEffect(() => {
     load();
@@ -65,7 +89,7 @@ export function ToolsExplorer({ initialCategory = "", initialQuery = "" }: { ini
           <div className="sm:w-64">
             <AppCombobox
               value={category}
-              onValueChange={(v) => { setCategory(v); setPage(1); }}
+              onValueChange={(v) => { setCategory(v); setGroup(""); setPage(1); }}
               options={categories.map((c) => ({
                 value: c.slug,
                 label: c.name,
@@ -105,6 +129,32 @@ export function ToolsExplorer({ initialCategory = "", initialQuery = "" }: { ini
           </div>
         </div>
       </div>
+
+      {groups.length > 0 && (
+        <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="PDF groups">
+          <button
+            type="button"
+            onClick={() => { setGroup(""); setPage(1); }}
+            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+              !group ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+            }`}
+          >
+            All groups
+          </button>
+          {groups.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => { setGroup(g.slug); setPage(1); }}
+              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                group === g.slug ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+              }`}
+            >
+              {g.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className={loading ? "opacity-60 transition-opacity" : "transition-opacity"}>
         <ToolGrid

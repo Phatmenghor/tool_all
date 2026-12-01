@@ -1,0 +1,244 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AlertTriangle, Check, Copy, Download, Play, RotateCcw, Sparkles } from "lucide-react";
+import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
+import { OptionsForm, OptionValues, defaultsFor } from "@/components/tools/options-form";
+import { loadClientTool } from "@/tools/registry";
+import type { ClientTool, ClientToolOutput } from "@/tools/types";
+import type { ToolDetail } from "@/types/catalog";
+
+function mergeDefaults(fields: ToolDetail["definition"]["options"], presetOptions?: Record<string, unknown> | null): OptionValues {
+  const base = defaultsFor(fields ?? []);
+  if (!presetOptions) return base;
+  const merged: OptionValues = { ...base };
+  for (const [k, v] of Object.entries(presetOptions)) {
+    if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
+      merged[k] = v;
+    }
+  }
+  return merged;
+}
+
+export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
+  const { tool, definition, presetOptions } = detail;
+  const fields = useMemo(() => definition.options ?? [], [definition.options]);
+  const engineCode = tool.engineCode || tool.slug;
+
+  const [engine, setEngine] = useState<ClientTool | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [text, setText] = useState("");
+  const [values, setValues] = useState<OptionValues>(() => mergeDefaults(fields, presetOptions));
+  const [output, setOutput] = useState<ClientToolOutput | null>(null);
+  const [runError, setRunError] = useState<string | null>(null);
+  const [running, setRunning] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadClientTool(engineCode)
+      .then((mod) => {
+        if (cancelled) return;
+        if (!mod) {
+          setLoadError("Client tool engine is not registered in this build.");
+          return;
+        }
+        setEngine(mod);
+      })
+      .catch(() => {
+        if (!cancelled) setLoadError("Failed to load client tool engine.");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [engineCode]);
+
+  const execute = useCallback(
+    async (nextText: string, nextValues: OptionValues, activeEngine: ClientTool | null) => {
+      if (!activeEngine) return;
+      setRunning(true);
+      setRunError(null);
+      try {
+        const res = await activeEngine.run({ text: nextText, options: nextValues });
+        setOutput(res);
+      } catch (err) {
+        setOutput(null);
+        setRunError(err instanceof Error ? err.message : "Processing failed.");
+      } finally {
+        setRunning(false);
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (!engine?.liveRun) return;
+    if (!engine.hideTextInput && !text.trim()) {
+      setOutput(null);
+      setRunError(null);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      void execute(text, values, engine);
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [engine, text, values, execute]);
+
+  const handleCopy = async () => {
+    if (!output?.text) return;
+    try {
+      await navigator.clipboard.writeText(output.text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard permission denied */
+    }
+  };
+
+  const handleDownload = () => {
+    if (!output?.file && !output?.text) return;
+    const blob =
+      output.file?.content instanceof Blob
+        ? output.file.content
+        : new Blob([output.file?.content ?? output.text ?? ""], { type: output.file?.mime ?? "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = output.file?.name ?? engine?.downloadFilename ?? `${tool.slug}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleReset = () => {
+    setText("");
+    setValues(mergeDefaults(fields, presetOptions));
+    setOutput(null);
+    setRunError(null);
+  };
+
+  if (loadError) {
+    return (
+      <AppAlert variant="destructive" role="alert">
+        <AlertTriangle className="h-4 w-4" />
+        <AppAlertTitle>{loadError}</AppAlertTitle>
+      </AppAlert>
+    );
+  }
+
+  return (
+    <AppCard className="space-y-6 rounded-3xl p-5 sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+          Runs locally in your browser — your data never leaves this device
+        </p>
+        {engine?.examples && engine.examples.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-muted-foreground">Examples:</span>
+            {engine.examples.map((ex) => (
+              <button
+                key={ex.label}
+                type="button"
+                onClick={() => {
+                  const nextOpts = mergeDefaults(fields, { ...(presetOptions ?? {}), ...(ex.options ?? {}) });
+                  setText(ex.text);
+                  setValues(nextOpts);
+                  void execute(ex.text, nextOpts, engine);
+                }}
+                className="rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium transition hover:bg-muted"
+              >
+                {ex.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={running} />}
+
+      <div className={engine?.hideTextInput ? "space-y-4" : "grid gap-5 lg:grid-cols-2"}>
+        {!engine?.hideTextInput && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <label htmlFor="client-tool-input" className="text-sm font-medium">
+                {engine?.inputLabel ?? "Input"}
+              </label>
+              <span className="text-xs text-muted-foreground">{text.length} chars</span>
+            </div>
+            <textarea
+              id="client-tool-input"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={engine?.inputPlaceholder ?? "Paste or type your input here..."}
+              rows={10}
+              className="w-full rounded-2xl border bg-background p-4 font-mono text-sm outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
+            />
+          </div>
+        )}
+
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label htmlFor="client-tool-output" className="text-sm font-medium">
+              {engine?.outputLabel ?? "Output"}
+            </label>
+            <div className="flex items-center gap-2">
+              {output?.text && (
+                <>
+                  <AppButton type="button" size="sm" variant="outline" onClick={handleCopy}>
+                    {copied ? <Check className="mr-1.5 h-3.5 w-3.5" /> : <Copy className="mr-1.5 h-3.5 w-3.5" />}
+                    {copied ? "Copied" : "Copy"}
+                  </AppButton>
+                  <AppButton type="button" size="sm" variant="outline" onClick={handleDownload}>
+                    <Download className="mr-1.5 h-3.5 w-3.5" />
+                    Download
+                  </AppButton>
+                </>
+              )}
+            </div>
+          </div>
+          <textarea
+            id="client-tool-output"
+            readOnly
+            value={output?.text ?? ""}
+            placeholder="Result will appear here..."
+            rows={engine?.hideTextInput ? 5 : 10}
+            className="w-full rounded-2xl border bg-muted/30 p-4 font-mono text-sm outline-none"
+          />
+        </div>
+      </div>
+
+      {output?.stats && output.stats.length > 0 && (
+        <div className="flex flex-wrap gap-2" aria-live="polite">
+          {output.stats.map((s) => (
+            <div key={s.label} className="rounded-xl border bg-muted/40 px-3 py-1.5 text-xs">
+              <span className="text-muted-foreground">{s.label}: </span>
+              <span className="font-semibold">{s.value}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {runError && (
+        <AppAlert variant="destructive" role="alert">
+          <AlertTriangle className="h-4 w-4" />
+          <AppAlertTitle>{runError}</AppAlertTitle>
+        </AppAlert>
+      )}
+
+      <div className="flex flex-wrap items-center gap-3">
+        {!engine?.liveRun && (
+          <AppButton type="button" size="lg" loading={running} disabled={!engine} onClick={() => void execute(text, values, engine)}>
+            <Play className="mr-2 h-4 w-4" />
+            Run
+          </AppButton>
+        )}
+        <AppButton type="button" variant="outline" onClick={handleReset}>
+          <RotateCcw className="mr-2 h-4 w-4" />
+          Clear
+        </AppButton>
+      </div>
+    </AppCard>
+  );
+}

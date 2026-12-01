@@ -54,17 +54,20 @@ describe("ToolWorkspace for a working tool", () => {
     expect(screen.getByText("Add at least 2 files to continue")).toBeInTheDocument();
   });
 
-  it("blocks restricted tools for free users with a clear message", () => {
+  it("does not paywall tools even if legacy premium flag is set", () => {
     renderTool(detail({ premium: true }));
-    expect(screen.getByRole("alert")).toHaveTextContent("This tool is currently restricted");
-    expect(screen.getByRole("alert")).toHaveTextContent("ask an administrator for access");
-    expect(screen.queryByRole("button", { name: /process file/i })).not.toBeInTheDocument();
-  });
-
-  it("lets authorized users through to restricted tools", () => {
-    renderTool(detail({ premium: true }), { ...LIMITS, plan: "PRO", premiumTools: true });
     expect(screen.queryByText("This tool is currently restricted")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Process file" })).toBeInTheDocument();
+  });
+
+  it("renders non-file client workspace for CLIENT_SIDE tools", () => {
+    const clientDetail: ToolDetail = {
+      ...detail({ slug: "json-formatter", strategy: "CLIENT_SIDE", engineCode: "json-formatter" }),
+      definition: { files: null, options: [], output: "text" },
+    };
+    renderTool(clientDetail);
+    expect(screen.getByText(/Runs locally in your browser/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Process file" })).not.toBeInTheDocument();
   });
 
 });

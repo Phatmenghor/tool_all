@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tools" },
 };
 
-export default async function AllToolsPage({ searchParams }: { searchParams: Promise<{ category?: string; q?: string }> }) {
-  const { category = "", q = "" } = await searchParams;
-  return <ToolsExplorer initialCategory={category.slice(0, 80)} initialQuery={q.slice(0, 100)} />;
+export default async function AllToolsPage({ searchParams }: { searchParams: Promise<{ category?: string; group?: string; q?: string }> }) {
+  const { category = "", group = "", q = "" } = await searchParams;
+  return <ToolsExplorer initialCategory={category.slice(0, 80)} initialGroup={group.slice(0, 80)} initialQuery={q.slice(0, 100)} />;
 }

@@ -97,7 +97,7 @@ def pdf_to_powerpoint(files, extra, options, limits: Limits) -> Result:
     return Result(buf.getvalue(), f"{stem(files[0][0])}.pptx", PPTX, {"slides": len(prs.slides)})
 
 
-def pdf_to_jpg(files, extra, options, limits: Limits) -> Result:
+def _pdf_to_images(files, options, limits: Limits, fmt: str, ext: str, mime: str) -> Result:
     o = Opts(options)
     dpi = min(int(o.str("dpi", "150", choices=("72", "150", "300")) or 150), limits.max_dpi)
     quality = o.int("quality", 85, 30, 100) or 85
@@ -109,12 +109,21 @@ def pdf_to_jpg(files, extra, options, limits: Limits) -> Result:
         r = doc[pno].rect
         if (r.width / 72 * dpi) * (r.height / 72 * dpi) > MAX_PIXELS:
             raise ToolError("PAGE_TOO_LARGE", f"Page {pno + 1} is too large to render at {dpi} dpi.", 413)
-        pix = doc[pno].get_pixmap(dpi=dpi, alpha=False)
-        out.append((f"{base}_page{pno + 1}.jpg", pix.tobytes("jpg", jpg_quality=quality)))
+        pix = doc[pno].get_pixmap(dpi=dpi, alpha=(fmt == "png"))
+        raw = pix.tobytes("png") if fmt == "png" else pix.tobytes("jpg", jpg_quality=quality)
+        out.append((f"{base}_page{pno + 1}.{ext}", raw))
     doc.close()
     if len(out) == 1:
-        return Result(out[0][1], out[0][0], "image/jpeg", {"pages": 1})
-    return zip_result(out, f"{base}_jpg.zip", limits)
+        return Result(out[0][1], out[0][0], mime, {"pages": 1})
+    return zip_result(out, f"{base}_{ext}.zip", limits)
+
+
+def pdf_to_jpg(files, extra, options, limits: Limits) -> Result:
+    return _pdf_to_images(files, options, limits, "jpg", "jpg", "image/jpeg")
+
+
+def pdf_to_png(files, extra, options, limits: Limits) -> Result:
+    return _pdf_to_images(files, options, limits, "png", "png", "image/png")
 
 
 _SIZES = {"A4": (595.2756, 841.8898), "Letter": (612.0, 792.0)}
@@ -164,3 +173,7 @@ def jpg_to_pdf(files, extra, options, limits: Limits) -> Result:
         c.showPage()
     c.save()
     return pdf_result(buf.getvalue(), "images.pdf", limits, {"pages": len(files)})
+
+
+def png_to_pdf(files, extra, options, limits: Limits) -> Result:
+    return jpg_to_pdf(files, extra, options, limits)

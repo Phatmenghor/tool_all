@@ -40,6 +40,35 @@ def metadata(files, extra, options, limits: Limits) -> Result:
     return _json(info, f"{stem(files[0][0])}_metadata.json")
 
 
+def extract_text(files, extra, options, limits: Limits) -> Result:
+    o = Opts(options)
+    doc = pdf_in(files, limits)
+    from ..pageranges import parse_pages
+    pages = parse_pages(o.str("pages"), doc.page_count)
+    extracted = []
+    for pno in pages:
+        txt = doc[pno].get_text("text").strip()
+        extracted.append({"page": pno + 1, "text": txt, "charCount": len(txt)})
+    doc.close()
+    full_text = "\n\n".join(p["text"] for p in extracted if p["text"])
+    return _json({"pages": extracted, "totalPages": len(extracted), "totalChars": len(full_text), "fullText": full_text},
+                 f"{stem(files[0][0])}_text.json")
+
+
+def remove_metadata(files, extra, options, limits: Limits) -> Result:
+    from ._common import pdf_result, save_pdf
+    doc = pdf_in(files, limits)
+    doc.set_metadata({})
+    try:
+        doc.del_xml_metadata()
+    except Exception:
+        pass
+    pages_count = doc.page_count
+    data = save_pdf(doc)
+    doc.close()
+    return pdf_result(data, f"{stem(files[0][0])}_clean_metadata.pdf", limits, {"pages": pages_count})
+
+
 def _lines(doc, ignore_ws: bool) -> list[list[str]]:
     pages = []
     for page in doc:

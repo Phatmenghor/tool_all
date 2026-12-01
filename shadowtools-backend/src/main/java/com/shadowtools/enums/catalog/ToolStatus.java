@@ -1,8 +1,18 @@
 package com.shadowtools.enums.catalog;
 
-/** Lifecycle of a tool. Only IMPLEMENTED / TESTED / READY tools can process files. */
+/** Lifecycle of a tool. Only READY (and legacy IMPLEMENTED / TESTED) tools can process files. */
 public enum ToolStatus {
-    PLANNED, DESIGNED, IN_PROGRESS, IMPLEMENTED, TESTED, READY, BLOCKED;
+    PLANNED,
+    CONFIGURATION_INCOMPLETE,
+    ENGINE_UNAVAILABLE,
+    READY,
+    DESIGNED,
+    IN_PROGRESS,
+    IMPLEMENTED,
+    TESTED,
+    BLOCKED;
 
-    public boolean isUsable() { return this == IMPLEMENTED || this == TESTED || this == READY; }
+    public boolean isUsable() {
+        return this == READY || this == IMPLEMENTED || this == TESTED;
+    }
 }

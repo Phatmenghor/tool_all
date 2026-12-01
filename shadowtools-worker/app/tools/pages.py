@@ -130,3 +130,27 @@ def compress(files, extra, options, limits: Limits) -> Result:
         data, note = files[0][1], "The file is already well optimised, so the original was kept."
     return pdf_result(data, f"{stem(files[0][0])}_compressed.pdf", limits,
                       {"sizeBefore": before, "sizeAfter": len(data), "savedPercent": round(100 * (before - len(data)) / before, 1), "note": note})
+
+
+def reverse(files, extra, options, limits: Limits) -> Result:
+    doc = pdf_in(files, limits)
+    n = doc.page_count
+    doc.close()
+    order = list(range(n - 1, -1, -1))
+    return pdf_result(_writer_from(files[0][1], order), f"{stem(files[0][0])}_reversed.pdf", limits, {"pages": n})
+
+
+def grayscale(files, extra, options, limits: Limits) -> Result:
+    o = Opts(options)
+    dpi = min(int(o.str("dpi", "150", choices=("72", "150", "300")) or 150), limits.max_dpi)
+    src = pdf_in(files, limits)
+    out = pymupdf.open()
+    for page in src:
+        pix = page.get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY, alpha=False)
+        dst = out.new_page(width=page.rect.width, height=page.rect.height)
+        dst.insert_image(dst.rect, stream=pix.tobytes("png"))
+    pages_count = src.page_count
+    src.close()
+    data = save_pdf(out)
+    out.close()
+    return pdf_result(data, f"{stem(files[0][0])}_grayscale.pdf", limits, {"pages": pages_count})

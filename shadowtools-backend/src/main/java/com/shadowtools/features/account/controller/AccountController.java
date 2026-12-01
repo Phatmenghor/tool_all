@@ -6,6 +6,7 @@ import com.shadowtools.features.account.repository.FavoriteToolRepository;
 import com.shadowtools.features.catalog.dto.CatalogDtos.ToolSummary;
 import com.shadowtools.features.catalog.models.ToolDefinition;
 import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
+import com.shadowtools.features.catalog.service.ToolUsability;
 import com.shadowtools.features.jobs.dto.JobDtos.JobFilterRequest;
 import com.shadowtools.features.jobs.dto.JobDtos.JobResponse;
 import com.shadowtools.features.jobs.service.JobService;
@@ -38,6 +39,7 @@ public class AccountController {
     private final SecurityUtils securityUtils;
     private final PaginationMapper paginationMapper;
     private final WorkerClient workerClient;
+    private final ToolUsability toolUsability;
 
     @GetMapping("/favorites")
     @Transactional(readOnly = true)
@@ -46,7 +48,8 @@ public class AccountController {
         List<ToolSummary> tools = favoriteRepository.findByUserIdOrderByCreatedAtDesc(securityUtils.getCurrentUser().getId()).stream().map(f -> {
             ToolDefinition t = f.getTool();
             return new ToolSummary(t.getId(), t.getCode(), t.getName(), t.getSlug(), t.getCategory().getSlug(), t.getCategory().getName(), t.getCategory().getIcon(),
-                    t.getShortDescription(), t.getTier(), Boolean.TRUE.equals(t.getPremium()), t.getStatus(), t.getStatus().isUsable() && t.getActive() && avail.getOrDefault(t.getSlug(), false),
+                    t.getShortDescription(), toolUsability.effectiveStrategy(t), toolUsability.effectiveEngineCode(t),
+                    t.getTier(), Boolean.TRUE.equals(t.getPremium()), t.getStatus(), toolUsability.isPubliclyVisibleAndUsable(t, avail),
                     Boolean.TRUE.equals(t.getFeatured()), null, null, null, null);
         }).toList();
         return ResponseEntity.ok(ApiResponse.success("Favorites retrieved successfully", tools));

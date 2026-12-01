@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Loader2, Lock, Sparkles } from "lucide-react";
-import { AppAlert, AppAlertDescription, AppAlertTitle, AppButton, AppCard, AppProgress } from "@/components/custom";
+import { AlertTriangle, Loader2, Sparkles } from "lucide-react";
+import { AppAlert, AppAlertTitle, AppButton, AppCard, AppProgress } from "@/components/custom";
+import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { OptionsForm, OptionValues, defaultsFor, serializeOptions, validateOptions } from "@/components/tools/options-form";
 import { ResultPanel } from "@/components/tools/result-panel";
-import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { getErrorMessage, NETWORK_MESSAGE } from "@/lib/errors";
+import { useAppSelector } from "@/redux/store";
 import { selectPlanLimits } from "@/redux/features/account/store/selectors/account-selectors";
-import { fetchPlanLimitsService } from "@/redux/features/account/store/thunks/account-thunks";
 import { getToken } from "@/utils/local-storage/token";
 import { JobResponse, ToolDetail } from "@/types/catalog";
 
@@ -23,7 +23,6 @@ type Phase = "idle" | "uploading" | "processing" | "done" | "error";
  */
 export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
   const { tool, definition } = detail;
-  const dispatch = useAppDispatch();
   const limits = useAppSelector(selectPlanLimits);
   const fileRules = definition.files;
   const fields = useMemo(() => definition.options ?? [], [definition.options]);
@@ -42,7 +41,6 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
 
   const busy = phase === "uploading" || phase === "processing";
   const maxFileMb = limits?.maxFileMb ?? 15;
-  const needsPro = tool.premium && limits && !limits.premiumTools;
 
   const reason = useMemo(() => {
     if (fileRules) {
@@ -88,7 +86,6 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
       } else {
         setPhase("error");
         setError({ message: getErrorMessage({ response: { status: xhr.status, data: body } }), code: (body.data as { errorCode?: string } | undefined)?.errorCode });
-        if (xhr.status === 402) dispatch(fetchPlanLimitsService());
       }
     };
     setPhase("uploading");
@@ -112,6 +109,10 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
     );
   }
 
+  if (tool.strategy === "CLIENT_SIDE" || (tool.strategy === "HYBRID" && !fileRules)) {
+    return <ClientToolWorkspace detail={detail} />;
+  }
+
   return (
     <AppCard className="space-y-6 rounded-3xl p-5 sm:p-8">
       {limits && (
@@ -120,47 +121,37 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
         </p>
       )}
 
-      {needsPro ? (
-        <AppAlert className="border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200" role="alert">
-          <Lock className="h-4 w-4" />
-          <AppAlertTitle>This tool is currently restricted</AppAlertTitle>
-          <AppAlertDescription>Sign in, or ask an administrator for access.</AppAlertDescription>
-        </AppAlert>
-      ) : (
-        <>
-          {fileRules && (
-            <FileDropzone label={fileRules.label} accept={fileRules.accept} max={fileRules.max} files={files} onChange={(f) => { setFiles(f); if (phase !== "uploading") reset(); }} disabled={busy} maxFileMb={maxFileMb} />
-          )}
+      {fileRules && (
+        <FileDropzone label={fileRules.label} accept={fileRules.accept} max={fileRules.max} files={files} onChange={(f) => { setFiles(f); if (phase !== "uploading") reset(); }} disabled={busy} maxFileMb={maxFileMb} />
+      )}
 
-          {definition.extraFile && (
-            <div className="space-y-2">
-              <label htmlFor="extra-file" className="text-sm font-medium">{definition.extraFile.label}</label>
-              <input id="extra-file" type="file" accept={definition.extraFile.accept.join(",")} disabled={busy}
-                onChange={(e) => setExtra(e.target.files?.[0] ?? null)} className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-primary-foreground" />
-            </div>
-          )}
+      {definition.extraFile && (
+        <div className="space-y-2">
+          <label htmlFor="extra-file" className="text-sm font-medium">{definition.extraFile.label}</label>
+          <input id="extra-file" type="file" accept={definition.extraFile.accept.join(",")} disabled={busy}
+            onChange={(e) => setExtra(e.target.files?.[0] ?? null)} className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-primary-foreground" />
+        </div>
+      )}
 
-          {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={busy} />}
+      {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={busy} />}
 
-          <div className="space-y-3">
-            <AppButton size="lg" className="w-full sm:w-auto" loading={busy} disabled={!!reason} onClick={submit}>
-              {phase === "uploading" ? "Uploading…" : phase === "processing" ? "Processing…" : isJson ? "Analyse" : "Process file"}
-            </AppButton>
-            {!busy && reason && <p className="text-sm text-muted-foreground">{reason}</p>}
-          </div>
+      <div className="space-y-3">
+        <AppButton size="lg" className="w-full sm:w-auto" loading={busy} disabled={!!reason} onClick={submit}>
+          {phase === "uploading" ? "Uploading…" : phase === "processing" ? "Processing…" : isJson ? "Analyse" : "Process file"}
+        </AppButton>
+        {!busy && reason && <p className="text-sm text-muted-foreground">{reason}</p>}
+      </div>
 
-          {phase === "uploading" && (
-            <div className="space-y-1" role="status" aria-live="polite">
-              <AppProgress value={progress} aria-label="Upload progress" />
-              <p className="text-xs text-muted-foreground">Uploading {formatBytes(files.reduce((s, f) => s + f.size, 0))}… {progress}%</p>
-            </div>
-          )}
-          {phase === "processing" && (
-            <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status" aria-live="polite">
-              <Loader2 className="h-4 w-4 animate-spin" /> Upload complete. Processing your file, this can take a little while for large documents…
-            </p>
-          )}
-        </>
+      {phase === "uploading" && (
+        <div className="space-y-1" role="status" aria-live="polite">
+          <AppProgress value={progress} aria-label="Upload progress" />
+          <p className="text-xs text-muted-foreground">Uploading {formatBytes(files.reduce((s, f) => s + f.size, 0))}… {progress}%</p>
+        </div>
+      )}
+      {phase === "processing" && (
+        <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status" aria-live="polite">
+          <Loader2 className="h-4 w-4 animate-spin" /> Upload complete. Processing your file, this can take a little while for large documents…
+        </p>
       )}
 
       {phase === "error" && error && (

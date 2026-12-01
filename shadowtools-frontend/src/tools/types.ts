@@ -1,0 +1,35 @@
+export interface ClientToolOutput {
+  text?: string;
+  html?: string;
+  file?: { name: string; content: string | Blob; mime: string };
+  stats?: { label: string; value: string | number }[];
+  meta?: Record<string, unknown>;
+}
+
+export interface ClientToolInput {
+  text: string;
+  options: Record<string, unknown>;
+  files?: File[];
+}
+
+export interface ClientToolExample {
+  label: string;
+  text: string;
+  options?: Record<string, unknown>;
+}
+
+export interface ClientTool {
+  engineCode: string;
+  /** Optional sample inputs shown as quick-fill chips. */
+  examples?: ClientToolExample[];
+  /** If true, re-run automatically whenever input or options change. */
+  liveRun?: boolean;
+  inputPlaceholder?: string;
+  inputLabel?: string;
+  outputLabel?: string;
+  downloadFilename?: string;
+  /** Hide main textarea when all inputs are structured option fields (e.g. calculators). */
+  hideTextInput?: boolean;
+  /** Pure browser-side processor — never makes network calls with user data. */
+  run: (input: ClientToolInput) => Promise<ClientToolOutput> | ClientToolOutput;
+}

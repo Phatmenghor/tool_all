@@ -75,14 +75,14 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
           <SearchBox placeholder={labels.search} />
         </div>
 
-        <div className="ml-auto flex items-center gap-1.5 lg:ml-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5 lg:ml-2">
           <LocaleSwitcher current={locale} />
           <ThemeToggle />
 
           {isAuthenticated ? (
             <PublicProfile labels={labels} />
           ) : (
-            <AppButton asChild size="sm" className="rounded-full px-5">
+            <AppButton asChild size="sm" className="whitespace-nowrap rounded-full px-2.5 text-xs sm:px-5 sm:text-sm">
               <AppLink href={ROUTES.AUTH.LOGIN}>{labels.signIn}</AppLink>
             </AppButton>
           )}

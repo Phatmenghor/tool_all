@@ -38,6 +38,12 @@ REGISTRY: dict[str, Tool] = {
     "text-to-pdf": Tool(html_text.text_to_pdf),
     "pdf-metadata-viewer": Tool(info.metadata),
     "pdf-comparison": Tool(info.compare),
+    "pdf-to-png": Tool(convert.pdf_to_png),
+    "png-to-pdf": Tool(convert.png_to_pdf),
+    "extract-pdf-text": Tool(info.extract_text),
+    "remove-pdf-metadata": Tool(info.remove_metadata),
+    "reverse-pdf-pages": Tool(pages.reverse),
+    "convert-pdf-to-grayscale": Tool(pages.grayscale),
 }
 
 #: tools that take no uploaded file (content comes from options)
