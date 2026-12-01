@@ -1,5 +1,10 @@
-import { ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+/* Dynamic data table with optional toolbar header, sortable columns, scroll controls, and pagination. */
+"use client";
+
+import { ReactNode, useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { AppButton } from "@/components/custom";
+import { cn } from "@/lib/utils";
 
 export interface TableColumn<T = any> {
   key: string;
@@ -11,6 +16,7 @@ export interface TableColumn<T = any> {
   maxWidth?: string;
   minWidth?: string;
   width?: string;
+  isPinnedRight?: boolean;
 }
 
 interface DataTableWithPaginationProps<T = any> {
@@ -22,7 +28,15 @@ interface DataTableWithPaginationProps<T = any> {
   onRowClick?: (item: T) => void;
   getRowKey?: (item: T, index: number) => string | number;
 
-  // Pagination props
+  /* Dynamic table header options */
+  tableTitle?: string;
+  headerActions?: ReactNode;
+  totalElements?: number;
+  sortKey?: string;
+  sortOrder?: "asc" | "desc";
+  onSortChange?: (key: string) => void;
+
+  /* Pagination props */
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
@@ -38,6 +52,12 @@ export function DataTableWithPagination<T = any>({
   className = "",
   onRowClick,
   getRowKey = (_, index) => index,
+  tableTitle,
+  headerActions,
+  totalElements,
+  sortKey,
+  sortOrder = "asc",
+  onSortChange,
   currentPage,
   totalPages,
   onPageChange,
@@ -45,106 +65,122 @@ export function DataTableWithPagination<T = any>({
   showPagination = true,
 }: DataTableWithPaginationProps<T>) {
   const tableData: T[] = Array.isArray(data) ? data : [];
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
-  const sizeClasses = {
-    sm: {
-      button: "h-8 px-3 text-xs",
-      icon: "h-3 w-3",
-      pageButton: "h-8 min-w-8 text-xs",
-    },
-    md: {
-      button: "h-9 px-4 text-sm",
-      icon: "h-4 w-4",
-      pageButton: "h-9 min-w-9 text-sm",
-    },
-    lg: {
-      button: "h-10 px-5 text-base",
-      icon: "h-5 w-5",
-      pageButton: "h-10 min-w-10 text-base",
-    },
+  const checkScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   };
 
+  useEffect(() => {
+    checkScroll();
+    window.addEventListener("resize", checkScroll);
+    return () => window.removeEventListener("resize", checkScroll);
+  }, [tableData.length, columns.length]);
+
+  const scrollByAmount = (delta: number) => {
+    scrollRef.current?.scrollBy({ left: delta, behavior: "smooth" });
+  };
+
+  const sizeClasses = {
+    sm: { button: "h-8 px-3 text-xs", icon: "h-3 w-3", pageButton: "h-8 min-w-8 text-xs" },
+    md: { button: "h-9 px-4 text-sm", icon: "h-4 w-4", pageButton: "h-9 min-w-9 text-sm" },
+    lg: { button: "h-10 px-5 text-base", icon: "h-5 w-5", pageButton: "h-10 min-w-10 text-base" },
+  };
   const classes = sizeClasses[paginationSize];
 
   const getPaginationItems = (): (number | "ellipsis")[] => {
     const items: (number | "ellipsis")[] = [];
-
     if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) {
-        items.push(i);
-      }
-    } else {
-      items.push(1);
-
-      let start = Math.max(2, currentPage - 1);
-      let end = Math.min(totalPages - 1, currentPage + 1);
-
-      if (currentPage <= 3) {
-        start = 2;
-        end = 4;
-      }
-
-      if (currentPage >= totalPages - 2) {
-        start = totalPages - 3;
-        end = totalPages - 1;
-      }
-
-      if (start > 2) {
-        items.push("ellipsis");
-      }
-
-      for (let i = start; i <= end; i++) {
-        items.push(i);
-      }
-
-      if (end < totalPages - 1) {
-        items.push("ellipsis");
-      }
-
-      items.push(totalPages);
+      for (let i = 1; i <= totalPages; i++) items.push(i);
+      return items;
     }
-
+    items.push(1);
+    let start = Math.max(2, currentPage - 1);
+    let end = Math.min(totalPages - 1, currentPage + 1);
+    if (currentPage <= 3) {
+      start = 2;
+      end = 4;
+    }
+    if (currentPage >= totalPages - 2) {
+      start = totalPages - 3;
+      end = totalPages - 1;
+    }
+    if (start > 2) items.push("ellipsis");
+    for (let i = start; i <= end; i++) items.push(i);
+    if (end < totalPages - 1) items.push("ellipsis");
+    items.push(totalPages);
     return items;
+  };
+
+  const renderHeaderCell = (column: TableColumn<T>) => {
+    const isSorted = sortKey === column.key;
+    const sortable = column.sortable && onSortChange;
+
+    return (
+      <th
+        key={column.key}
+        className={cn(
+          "px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/70 bg-muted/40 whitespace-nowrap",
+          column.isPinnedRight && "sticky right-0 z-10 bg-muted/80 backdrop-blur-sm",
+          column.className
+        )}
+        style={{
+          ...(column.width && { width: column.width }),
+          ...(column.maxWidth && { maxWidth: column.maxWidth }),
+          ...(column.minWidth && { minWidth: column.minWidth }),
+        }}
+      >
+        {sortable ? (
+          <button
+            type="button"
+            onClick={() => onSortChange(column.key)}
+            className="inline-flex items-center gap-1.5 font-semibold text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <span>{column.label}</span>
+            {isSorted ? (
+              sortOrder === "asc" ? (
+                <ArrowUp className="h-3.5 w-3.5 text-primary" />
+              ) : (
+                <ArrowDown className="h-3.5 w-3.5 text-primary" />
+              )
+            ) : (
+              <ArrowUpDown className="h-3 w-3 opacity-50" />
+            )}
+          </button>
+        ) : (
+          column.label
+        )}
+      </th>
+    );
   };
 
   if (loading) {
     return (
-      <div className="space-y-4">
-        <div className={`rounded-md border overflow-x-auto ${className}`}>
+      <div className="space-y-3">
+        <div className={cn("overflow-x-auto rounded-2xl border border-border/80 bg-card shadow-2xs", className)}>
           <table className="w-full text-sm">
-            <thead className="bg-muted/50">
-              <tr>
-                {columns.map((column) => (
-                  <th
-                    key={column.key}
-                    className={`px-4 py-3 text-left font-semibold text-xs text-muted-foreground border-b border-border ${
-                      column.className || ""
-                    }`}
-                    style={{
-                      ...(column.width && { width: column.width }),
-                      ...(column.maxWidth && { maxWidth: column.maxWidth }),
-                      ...(column.minWidth && { minWidth: column.minWidth }),
-                    }}
-                  >
-                    {column.label}
-                  </th>
-                ))}
-              </tr>
+            <thead>
+              <tr>{columns.map(renderHeaderCell)}</tr>
             </thead>
             <tbody>
-              {[...Array(12)].map((_, i) => (
-                <tr key={i}>
+              {[...Array(8)].map((_, i) => (
+                <tr key={i} className="border-b border-border/40 last:border-0">
                   {columns.map((column) => (
                     <td
                       key={column.key}
-                      className="px-4 py-3 border-b border-border/50"
+                      className="px-4 py-3"
                       style={{
                         ...(column.width && { width: column.width }),
                         ...(column.maxWidth && { maxWidth: column.maxWidth }),
                         ...(column.minWidth && { minWidth: column.minWidth }),
                       }}
                     >
-                      <div className="h-4 bg-muted animate-pulse rounded" />
+                      <div className="h-4 animate-pulse rounded-md bg-muted/70" />
                     </td>
                   ))}
                 </tr>
@@ -156,164 +192,170 @@ export function DataTableWithPagination<T = any>({
     );
   }
 
-  return (
-    <div className="space-y-4">
-      {/* Data Table */}
-      <div className={`rounded-md border overflow-x-auto ${className}`}>
-        <table className="w-full text-sm">
-          <thead className="bg-muted/50">
-            <tr>
-              {columns.map((column) => (
-                <th
-                  key={column.key}
-                  className={`px-4 py-3 text-left font-semibold text-xs text-muted-foreground border-b border-border ${
-                    column.className || ""
-                  }`}
-                  style={{
-                    ...(column.width && { width: column.width }),
-                    ...(column.maxWidth && { maxWidth: column.maxWidth }),
-                    ...(column.minWidth && { minWidth: column.minWidth }),
-                  }}
-                >
-                  {column.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {tableData.length === 0 ? (
-              <tr>
-                <td
-                  colSpan={columns.length}
-                  className="px-4 py-8 text-center text-muted-foreground border-b border-border/50"
-                >
-                  {emptyMessage}
-                </td>
-              </tr>
-            ) : (
-              tableData.map((item, index) => (
-                <tr
-                  key={getRowKey(item, index)}
-                  className={`text-sm transition-all duration-200 hover:bg-muted/30 ${
-                    onRowClick ? "cursor-pointer" : ""
-                  }`}
-                  onClick={() => onRowClick?.(item)}
-                >
-                  {columns.map((column) => {
-                    const cellContent = column.render
-                      ? column.render(item, index)
-                      : String(item[column.key as keyof T] || "---");
+  const hasToolbar = !!(tableTitle || headerActions || canScrollLeft || canScrollRight || totalElements !== undefined);
 
-                    return (
-                      <td
-                        key={column.key}
-                        className={`px-4 py-3 border-b border-border/50 ${
-                          column.className || ""
-                        }`}
-                        style={{
-                          ...(column.width && { width: column.width }),
-                          ...(column.maxWidth && { maxWidth: column.maxWidth }),
-                          ...(column.minWidth && { minWidth: column.minWidth }),
-                        }}
-                      >
-                        <div
-                          className={`whitespace-nowrap ${
-                            column.truncate
-                              ? "overflow-hidden text-ellipsis"
-                              : ""
-                          }`}
-                          title={
-                            column.truncate && typeof cellContent === "string"
-                              ? cellContent
-                              : undefined
-                          }
-                        >
-                          {cellContent}
-                        </div>
-                      </td>
-                    );
-                  })}
+  return (
+    <div className="space-y-3">
+      <div className={cn("overflow-hidden rounded-2xl border border-border/80 bg-card shadow-2xs", className)}>
+        {hasToolbar && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-muted/25 px-4 py-2.5">
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              {tableTitle && <span className="font-semibold text-foreground">{tableTitle}</span>}
+              {totalElements !== undefined && (
+                <span>
+                  {totalElements} {totalElements === 1 ? "entry" : "entries"}
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-1.5">
+              {headerActions}
+              {(canScrollLeft || canScrollRight) && (
+                <div className="flex items-center gap-1">
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    className="h-7 w-7 rounded-lg"
+                    disabled={!canScrollLeft}
+                    onClick={() => scrollByAmount(-240)}
+                    aria-label="Scroll table left"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                  </AppButton>
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    className="h-7 w-7 rounded-lg"
+                    disabled={!canScrollRight}
+                    onClick={() => scrollByAmount(240)}
+                    aria-label="Scroll table right"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </AppButton>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        <div ref={scrollRef} onScroll={checkScroll} className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr>{columns.map(renderHeaderCell)}</tr>
+            </thead>
+            <tbody>
+              {tableData.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={columns.length}
+                    className="px-4 py-10 text-center text-sm text-muted-foreground"
+                  >
+                    {emptyMessage}
+                  </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : (
+                tableData.map((item, index) => (
+                  <tr
+                    key={getRowKey(item, index)}
+                    className={cn(
+                      "border-b border-border/50 last:border-0 text-sm transition-colors hover:bg-muted/35",
+                      onRowClick && "cursor-pointer"
+                    )}
+                    onClick={() => onRowClick?.(item)}
+                  >
+                    {columns.map((column) => {
+                      const cellContent = column.render
+                        ? column.render(item, index)
+                        : String(item[column.key as keyof T] ?? "---");
+
+                      return (
+                        <td
+                          key={column.key}
+                          className={cn(
+                            "px-4 py-3",
+                            column.isPinnedRight && "sticky right-0 bg-card/95 backdrop-blur-sm",
+                            column.className
+                          )}
+                          style={{
+                            ...(column.width && { width: column.width }),
+                            ...(column.maxWidth && { maxWidth: column.maxWidth }),
+                            ...(column.minWidth && { minWidth: column.minWidth }),
+                          }}
+                        >
+                          <div
+                            className={cn(
+                              "whitespace-nowrap",
+                              column.truncate !== false && "truncate"
+                            )}
+                            style={
+                              column.maxWidth || column.width
+                                ? { maxWidth: column.maxWidth || column.width }
+                                : undefined
+                            }
+                            title={
+                              typeof cellContent === "string" ? cellContent : undefined
+                            }
+                          >
+                            {cellContent}
+                          </div>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      {/* Pagination */}
       {showPagination && totalPages > 1 && (
-        <div className="flex items-center justify-end gap-2 p-4">
-          {/* Previous Button */}
-          <button
-            onClick={() => currentPage > 1 && onPageChange(currentPage - 1)}
-            disabled={currentPage === 1}
-            className={`
-              ${classes.button}
-              flex items-center gap-2 rounded-lg border font-medium transition-all duration-200
-              ${
-                currentPage === 1
-                  ? "opacity-50 cursor-not-allowed text-muted-foreground border-border"
-                  : "text-foreground border-border hover:bg-muted hover:border-border-strong"
-              }
-            `}
-          >
-            <ChevronLeft className={classes.icon} />
-            <span className="hidden sm:inline">Previous</span>
-          </button>
-
-          {/* Page Numbers */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <p className="text-xs text-muted-foreground">
+            Page {currentPage} of {totalPages}
+          </p>
           <div className="flex items-center gap-1">
-            {getPaginationItems().map((item, index) => {
-              if (item === "ellipsis") {
-                return (
-                  <span
-                    key={`ellipsis-${index}`}
-                    className="px-2 text-muted-foreground"
-                  >
-                    ...
-                  </span>
-                );
-              }
+            <AppButton
+              variant="outline"
+              size="sm"
+              className={cn("rounded-xl", classes.button)}
+              disabled={currentPage <= 1}
+              onClick={() => onPageChange(currentPage - 1)}
+            >
+              <ChevronLeft className={classes.icon} />
+              <span className="ml-1 hidden sm:inline">Previous</span>
+            </AppButton>
 
-              return (
-                <button
+            {getPaginationItems().map((item, idx) =>
+              item === "ellipsis" ? (
+                <span key={`e-${idx}`} className="px-2 text-xs text-muted-foreground">
+                  ...
+                </span>
+              ) : (
+                <AppButton
                   key={item}
+                  variant={item === currentPage ? "default" : "outline"}
+                  size="sm"
+                  className={cn("rounded-xl", classes.pageButton)}
                   onClick={() => onPageChange(item)}
-                  className={`
-                    ${classes.pageButton}
-                    rounded-lg font-medium px-2 transition-all duration-200 
-                    ${
-                      currentPage === item
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "text-foreground border border-border hover:bg-muted hover:border-border-strong"
-                    }
-                  `}
                 >
                   {item}
-                </button>
-              );
-            })}
-          </div>
+                </AppButton>
+              )
+            )}
 
-          {/* Next Button */}
-          <button
-            onClick={() =>
-              currentPage < totalPages && onPageChange(currentPage + 1)
-            }
-            disabled={currentPage === totalPages}
-            className={`
-              ${classes.button}
-              flex items-center gap-2 rounded-lg border font-medium transition-all duration-200
-              ${
-                currentPage === totalPages
-                  ? "opacity-50 cursor-not-allowed text-muted-foreground border-border"
-                  : "text-foreground border-border hover:bg-muted hover:border-border-strong"
-              }
-            `}
-          >
-            <span className="hidden sm:inline">Next</span>
-            <ChevronRight className={classes.icon} />
-          </button>
+            <AppButton
+              variant="outline"
+              size="sm"
+              className={cn("rounded-xl", classes.button)}
+              disabled={currentPage >= totalPages}
+              onClick={() => onPageChange(currentPage + 1)}
+            >
+              <span className="mr-1 hidden sm:inline">Next</span>
+              <ChevronRight className={classes.icon} />
+            </AppButton>
+          </div>
         </div>
       )}
     </div>

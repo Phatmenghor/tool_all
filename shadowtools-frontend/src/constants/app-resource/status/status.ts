@@ -16,37 +16,43 @@ export enum UserRole {
   USER = "USER",
 }
 
-export enum MovieStatus {
+export enum CategoryStatus {
   ALL = "ALL",
+  ACTIVE = "ACTIVE",
+  PLANNED = "PLANNED",
+  DISABLED = "DISABLED",
+}
+
+export enum ToolStatus {
+  ALL = "ALL",
+  PLANNED = "PLANNED",
+  IMPLEMENTED = "IMPLEMENTED",
+  TESTED = "TESTED",
+  READY = "READY",
+  DISABLED = "DISABLED",
+}
+
+export enum ToolTier {
+  FREE = "FREE",
+  FREEMIUM = "FREEMIUM",
+  PRO = "PRO",
+}
+
+export enum JobStatus {
+  ALL = "ALL",
+  QUEUED = "QUEUED",
+  PROCESSING = "PROCESSING",
+  COMPLETED = "COMPLETED",
+  FAILED = "FAILED",
+}
+
+export enum PlanCode {
+  FREE = "FREE",
+  PRO = "PRO",
+  BUSINESS = "BUSINESS",
+}
+
+export enum BlogStatus {
   DRAFT = "DRAFT",
   PUBLISHED = "PUBLISHED",
-  ARCHIVED = "ARCHIVED",
-}
-
-export enum VideoProvider {
-  YOUTUBE = "YOUTUBE",
-  VIMEO = "VIMEO",
-  EXTERNAL_EMBED = "EXTERNAL_EMBED",
-  DIRECT_MP4 = "DIRECT_MP4",
-  HLS = "HLS",
-}
-
-export enum VideoSourceType {
-  MOVIE = "MOVIE",
-  TRAILER = "TRAILER",
-}
-
-export enum AdPlacement {
-  ALL = "ALL",
-  HOME_HERO_BANNER = "HOME_HERO_BANNER",
-  HOME_INLINE = "HOME_INLINE",
-  BROWSE_SIDEBAR = "BROWSE_SIDEBAR",
-  MOVIE_DETAIL_TOP = "MOVIE_DETAIL_TOP",
-  MOVIE_DETAIL_SIDEBAR = "MOVIE_DETAIL_SIDEBAR",
-  PLAYER_PREROLL = "PLAYER_PREROLL",
-}
-
-export enum AdType {
-  IMAGE_BANNER = "IMAGE_BANNER",
-  VIDEO = "VIDEO",
 }

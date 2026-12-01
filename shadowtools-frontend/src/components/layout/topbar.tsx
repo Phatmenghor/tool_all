@@ -1,86 +1,62 @@
+/* Admin dashboard top navbar with breadcrumbs, theme toggle, and profile dropdown (English-only). */
 "use client";
 
-import { LogOut, Menu } from "lucide-react";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { ChevronRight, Menu } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { AppButton } from "@/components/custom";
 import { ThemeToggle } from "@/components/site/theme-toggle";
-import { ROUTES } from "@/constants/app-routes/routes";
-import { useIsMobile } from "@/redux/store/use-mobile";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
-import { logoutService } from "@/redux/features/auth/store/thunks/auth-thunks";
+import { ProfileDropdown } from "@/components/shared/common/profile-dropdown";
+import { getAdminBreadcrumbs } from "@/constants/app-routes/routes";
 
 interface TopBarProps {
   onMenuClick?: () => void;
 }
 
 export function TopBar({ onMenuClick }: TopBarProps) {
-  const isMobile = useIsMobile();
+  const pathname = usePathname();
   const router = useRouter();
-  const { currentUser, dispatch } = useAuthState();
-  const [showLogoutAlert, setShowLogoutAlert] = useState(false);
-
-  const handleLogout = async () => {
-    setShowLogoutAlert(false);
-    await dispatch(logoutService());
-    router.replace(ROUTES.AUTH.LOGIN);
-  };
+  const breadcrumbs = getAdminBreadcrumbs(pathname);
 
   return (
-    <>
-      <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-border/60 bg-background/80 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
-        {isMobile && (
-          <Button variant="ghost" size="icon" onClick={onMenuClick}>
-            <Menu className="h-5 w-5" />
-            <span className="sr-only">Toggle menu</span>
-          </Button>
-        )}
+    <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-card/95 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-card/85 sm:px-6">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <AppButton
+          variant="ghost"
+          size="icon"
+          onClick={onMenuClick}
+          className="h-8 w-8 shrink-0 rounded-lg hover:bg-primary/10 hover:text-primary md:hidden"
+          aria-label="Toggle menu"
+        >
+          <Menu className="h-4 w-4" />
+        </AppButton>
 
-        <div className="flex flex-1 items-center justify-end gap-3">
-          <ThemeToggle />
-          {currentUser && (
-            <div className="hidden sm:flex flex-col items-end leading-tight">
-              <span className="text-sm font-medium">{currentUser.displayName}</span>
-              <span className="text-xs text-muted-foreground">{currentUser.role}</span>
-            </div>
-          )}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setShowLogoutAlert(true)}
-            className="flex items-center gap-2 hover:bg-destructive/10 hover:text-destructive transition-colors"
-          >
-            <LogOut className="h-4 w-4" />
-            <span className="hidden sm:inline text-xs font-medium">Logout</span>
-          </Button>
-        </div>
-      </header>
+        <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-sm sm:flex">
+          {breadcrumbs.map((crumb, index) => {
+            const isLast = index === breadcrumbs.length - 1;
+            return (
+              <div key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-1.5">
+                {index > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" />}
+                {crumb.href && !isLast ? (
+                  <button
+                    type="button"
+                    onClick={() => router.push(crumb.href!)}
+                    className="truncate text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {crumb.label}
+                  </button>
+                ) : (
+                  <span className="truncate font-semibold text-foreground">{crumb.label}</span>
+                )}
+              </div>
+            );
+          })}
+        </nav>
+      </div>
 
-      <AlertDialog open={showLogoutAlert} onOpenChange={setShowLogoutAlert}>
-        <AlertDialogContent className="sm:max-w-md">
-          <AlertDialogHeader>
-            <AlertDialogTitle>Sign out</AlertDialogTitle>
-            <AlertDialogDescription>Are you sure you want to sign out of the dashboard?</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Stay signed in</AlertDialogCancel>
-            <AlertDialogAction onClick={handleLogout} className="bg-red-600 hover:bg-red-700">
-              <LogOut className="h-4 w-4 mr-2" />
-              Sign out
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
+      <div className="flex items-center gap-2">
+        <ThemeToggle />
+        <ProfileDropdown mode="admin" />
+      </div>
+    </header>
   );
 }

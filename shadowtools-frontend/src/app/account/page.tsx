@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
-import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ROUTES } from "@/constants/app-routes/routes";
+import { AppBadge, AppButton, AppLink, AppProgress, AppSkeleton } from "@/components/custom";
+import { ROUTES } from "@/constants";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { selectAccount } from "@/redux/features/account/store/selectors/account-selectors";
 import { fetchHistoryService, fetchUsageService } from "@/redux/features/account/store/thunks/account-thunks";
@@ -33,21 +30,21 @@ export default function AccountOverviewPage() {
       <section aria-label="Today's usage" className="space-y-3 rounded-xl border bg-card p-5">
         <div className="flex items-center justify-between">
           <h2 className="font-semibold">Today&apos;s usage</h2>
-          <Badge>{usage?.plan ?? currentUser?.plan} plan</Badge>
+          <AppBadge>{usage?.plan ?? currentUser?.plan} plan</AppBadge>
         </div>
         {usage ? (
           <>
-            <Progress value={pct} aria-label="Daily allowance used" />
+            <AppProgress value={pct} aria-label="Daily allowance used" />
             <p className="text-sm text-muted-foreground">{usage.usedToday} of {usage.jobsPerDay} files used · {usage.remaining} left · up to {usage.maxFileMb} MB and {usage.maxPages} pages per file</p>
-            {usage.plan === "FREE" && <Button asChild size="sm" variant="outline"><Link href={ROUTES.ACCOUNT.SUBSCRIPTION}>See upgrade options</Link></Button>}
+            {usage.plan === "FREE" && <AppButton asChild size="sm" variant="outline"><AppLink href={ROUTES.ACCOUNT.SUBSCRIPTION}>See upgrade options</AppLink></AppButton>}
           </>
-        ) : <p className="text-sm text-muted-foreground">Loading…</p>}
+        ) : <AppSkeleton className="h-12 w-full" />}
       </section>
 
       <section aria-label="Recent activity" className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-semibold">Recent activity</h2>
-          <Link href={ROUTES.ACCOUNT.HISTORY} className="text-sm text-primary hover:underline">View all</Link>
+          <AppLink href={ROUTES.ACCOUNT.HISTORY} variant="primary" className="text-sm">View all</AppLink>
         </div>
         {history && history.content.length > 0 ? (
           <ul className="divide-y rounded-xl border bg-card">
@@ -55,11 +52,11 @@ export default function AccountOverviewPage() {
               <li key={j.id} className="flex items-center justify-between gap-4 p-3 text-sm">
                 <span className="font-medium">{j.tool}</span>
                 <span className="text-muted-foreground">{dateTimeFormat(j.createdAt)}</span>
-                <Badge variant={j.status === "FAILED" ? "destructive" : "secondary"}>{j.status}</Badge>
+                <AppBadge variant={j.status === "FAILED" ? "destructive" : "secondary"}>{j.status}</AppBadge>
               </li>
             ))}
           </ul>
-        ) : <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">Nothing processed yet. <Link href={ROUTES.PUBLIC.TOOLS} className="text-primary underline">Pick a tool</Link>.</p>}
+        ) : <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">Nothing processed yet. <AppLink href={ROUTES.PUBLIC.TOOLS} className="text-primary underline">Pick a tool</AppLink>.</p>}
       </section>
     </div>
   );

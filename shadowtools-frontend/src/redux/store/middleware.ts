@@ -83,7 +83,7 @@ export const errorLoggingMiddleware: Middleware =
 
     const typed = asAction(action);
     if (typed.type.endsWith("/rejected")) {
-      console.error("❌ [ERROR]", typed.type, typed.payload);
+      console.warn("⚠️ [API REJECTED]", typed.type, typed.payload);
     }
 
     return next(action);

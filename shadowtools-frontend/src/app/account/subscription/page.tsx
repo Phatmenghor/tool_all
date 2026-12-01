@@ -1,8 +1,8 @@
 "use client";
 
+/* Subscription plan & billing history page using custom UI wrappers. */
 import { useEffect, useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { AppBadge, AppButton, PageHeader } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { selectAccount } from "@/redux/features/account/store/selectors/account-selectors";
@@ -32,10 +32,10 @@ export default function SubscriptionPage() {
   const p = subscription?.plan;
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold tracking-tight">Subscription</h1>
+      <PageHeader title="Subscription" />
       {p && (
         <section className="space-y-3 rounded-xl border bg-card p-5" aria-label="Current plan">
-          <div className="flex items-center gap-3"><h2 className="text-lg font-semibold">{p.name} plan</h2><Badge>{subscription?.subscription?.status ?? "ACTIVE"}</Badge></div>
+          <div className="flex items-center gap-3"><h2 className="text-lg font-semibold">{p.name} plan</h2><AppBadge>{subscription?.subscription?.status ?? "ACTIVE"}</AppBadge></div>
           <ul className="grid gap-1 text-sm text-muted-foreground sm:grid-cols-2">
             <li>Up to {p.maxFileMb} MB per file</li><li>Up to {p.maxPages} pages</li><li>{p.jobsPerDay} files per day</li>
             <li>{p.premiumTools ? "Premium tools included" : "Premium tools not included"}</li>
@@ -44,7 +44,7 @@ export default function SubscriptionPage() {
           {p.code === "FREE" && (
             <div className="space-y-2">
               <p className="text-sm text-muted-foreground">Online payments are not enabled yet. You can request an upgrade and our team will enable it for you.</p>
-              <div className="flex gap-2"><Button size="sm" onClick={() => upgrade("PRO")}>Upgrade to Pro</Button><Button size="sm" variant="outline" onClick={() => upgrade("BUSINESS")}>Business</Button></div>
+              <div className="flex gap-2"><AppButton size="sm" onClick={() => upgrade("PRO")}>Upgrade to Pro</AppButton><AppButton size="sm" variant="outline" onClick={() => upgrade("BUSINESS")}>Business</AppButton></div>
             </div>
           )}
         </section>

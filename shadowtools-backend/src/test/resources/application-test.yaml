@@ -26,3 +26,7 @@ app:
   site:
     public-url: "https://example.test"
     ip-hash-salt: "test-salt"
+management:
+  health:
+    redis:
+      enabled: false

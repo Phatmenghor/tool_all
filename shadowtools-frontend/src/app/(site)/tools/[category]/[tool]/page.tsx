@@ -1,10 +1,10 @@
+/* Tool detail page with workspace, how-to steps, FAQ, and related tools. */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { JsonLd } from "@/components/site/json-ld";
 import { ToolCard } from "@/components/site/tool-card";
-import { Badge } from "@/components/ui/badge";
+import { AppBadge, AppLink } from "@/components/custom";
 import { FavoriteToolButton } from "@/components/site/favorite-tool-button";
 import { AdSlot } from "@/components/site/ad-slot";
 import { ROUTES } from "@/constants/app-routes/routes";
@@ -63,7 +63,7 @@ export default async function ToolPage({ params }: Params) {
         <header className="space-y-2">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{tool.name}</h1>
-            {!live && <Badge variant="outline">{tool.status === "BLOCKED" ? "Unavailable" : "Coming soon"}</Badge>}
+            {!live && <AppBadge variant="outline">{tool.status === "BLOCKED" ? "Unavailable" : "Coming soon"}</AppBadge>}
             <div className="ml-auto"><FavoriteToolButton toolId={tool.id} /></div>
           </div>
           {tool.shortDescription && <p className="max-w-3xl text-lg text-muted-foreground">{tool.shortDescription}</p>}
@@ -119,7 +119,7 @@ export default async function ToolPage({ params }: Params) {
       {posts.content.length > 0 && (
         <section aria-labelledby="articles" className="space-y-4">
           <h2 id="articles" className="text-2xl font-semibold">{t("tool.articles")}</h2>
-          <ul className="space-y-2">{posts.content.map((p) => <li key={p.id}><Link href={ROUTES.PUBLIC.POST(p.slug)} className="text-primary hover:underline">{p.title}</Link></li>)}</ul>
+          <ul className="space-y-2">{posts.content.map((p) => <li key={p.id}><AppLink href={ROUTES.PUBLIC.POST(p.slug)} className="text-primary hover:underline">{p.title}</AppLink></li>)}</ul>
         </section>
       )}
     </div>

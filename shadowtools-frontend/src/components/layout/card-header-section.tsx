@@ -1,15 +1,6 @@
+/* Admin page header card with search input, filter selects, and action buttons at uniform h-9 height. */
 "use client";
-// components/CardHeaderSection.tsx
-import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbSeparator,
-  BreadcrumbPage,
-} from "@/components/ui/breadcrumb";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+
 import {
   Tooltip,
   TooltipContent,
@@ -17,9 +8,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Search, ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import React from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { AppButton, AppCard, AppCardContent, AppInput, AppLink } from "@/components/custom";
 import { useRouter } from "next/navigation";
 import { useIsMobile } from "@/redux/store/use-mobile";
 import { ActionButton } from "../button/action-button";
@@ -68,76 +58,48 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
 }) => {
   const router = useRouter();
   const isMobile = useIsMobile();
+  const hasRightActions = !!(
+    customSelect ||
+    (buttonText && buttonHref) ||
+    children ||
+    customAddNewButton ||
+    (buttonText && openModal)
+  );
 
   return (
     <div>
-      <Card>
-        <CardContent className="py-6">
-          {/* Breadcrumb Section */}
-          {breadcrumbs && breadcrumbs.length > 0 && (
-            <Breadcrumb>
-              <BreadcrumbList>
-                {breadcrumbs.map((item, index) => (
-                  <React.Fragment key={index}>
-                    <BreadcrumbItem>
-                      {item.href ? (
-                        <BreadcrumbLink
-                          href={item.href}
-                          className="text-gray-600 hover:text-gray-500 transition-colors duration-200"
-                        >
-                          {item.label}
-                        </BreadcrumbLink>
-                      ) : (
-                        <BreadcrumbPage className="text-gray-400 font-medium">
-                          {item.label}
-                        </BreadcrumbPage>
-                      )}
-                    </BreadcrumbItem>
-                    {index < breadcrumbs.length - 1 && (
-                      <BreadcrumbSeparator
-                        className="text-gray-600"
-                        style={{
-                          animationDelay: `${250 + index * 100}ms`,
-                          animationFillMode: "backwards",
-                        }}
-                      />
-                    )}
-                  </React.Fragment>
-                ))}
-              </BreadcrumbList>
-            </Breadcrumb>
-          )}
-
+      <AppCard className="rounded-2xl border-border/80 shadow-2xs">
+        <AppCardContent className={customSelect ? "space-y-2 py-4" : "space-y-4 py-4"}>
           {/* Title Section with Back Button */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-start mt-4">
-            {(back || isMobile) && (
-              <ActionButton
-                size="icon"
-                icon={<ArrowLeft className="w-10 h-10" />}
-                tooltip="Back"
-                onClick={() => router.back()}
-                variant="ghost"
-              />
-            )}
+          {(back || isMobile || title) && (
+            <div className="flex items-center gap-2">
+              {(back || isMobile) && (
+                <ActionButton
+                  size="icon"
+                  icon={<ArrowLeft className="h-4 w-4" />}
+                  tooltip="Back"
+                  onClick={() => router.back()}
+                  variant="ghost"
+                />
+              )}
 
-            {title && (
-              <div className="flex flex-col">
-                <h1 className="font-bold mb-1">{title}</h1>
-              </div>
-            )}
-          </div>
+              {title && (
+                <h1 className="text-lg font-bold tracking-tight text-foreground">{title}</h1>
+              )}
+            </div>
+          )}
 
           {/* Search and Actions Section */}
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
             {/* Search input */}
             {onSearchChange && (
-              <div className="flex w-full lg:w-[400px] items-center gap-2">
+              <div className="flex w-full lg:w-[380px] items-center gap-2">
                 <div className="relative w-full group">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
-                  <Input
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+                  <AppInput
                     type="search"
                     placeholder={searchPlaceholder}
-                    className="pl-10 w-full placeholder:text-gray-500 focus:border-pink-500 focus:ring-pink-500/20 hover:border-gray-600 transition-all duration-200"
+                    className="h-9 pl-10 w-full transition-all duration-200"
                     value={searchValue}
                     onChange={onSearchChange}
                   />
@@ -146,84 +108,82 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
             )}
 
             {/* Right side actions */}
-            <div className="flex flex-col sm:flex-row sm:items-end gap-3 w-full lg:w-auto">
-              {customSelect && (
-                <div className="[&>*]:bg-gray-800 [&>*]:border-gray-700 [&>*]:text-gray-200">
-                  {customSelect}
-                </div>
-              )}
+            {hasRightActions && (
+              <div className="flex flex-wrap items-end gap-2.5 w-full lg:w-auto">
+                {customSelect && <div className="flex items-end">{customSelect}</div>}
 
-              {buttonText && buttonHref && (
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Link href={buttonHref}>
-                        <Button>
+                {buttonText && buttonHref && (
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <AppLink href={buttonHref}>
+                          <AppButton className="h-9 gap-2 px-4">
+                            {buttonIcon && (
+                              <span className="transition-transform duration-200 group-hover:scale-110">
+                                {buttonIcon}
+                              </span>
+                            )}
+                            {buttonText}
+                          </AppButton>
+                        </AppLink>
+                      </TooltipTrigger>
+                      {buttonTooltip && (
+                        <TooltipContent>
+                          <p>{buttonTooltip}</p>
+                        </TooltipContent>
+                      )}
+                    </Tooltip>
+                  </TooltipProvider>
+                )}
+
+                {children && (
+                  <div className="w-full">{children}</div>
+                )}
+
+                {customAddNewButton && <div>{customAddNewButton}</div>}
+
+                {buttonText && openModal && (
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <AppButton
+                          variant="default"
+                          className="h-9 flex gap-2 px-4 font-medium transition-all duration-200 group"
+                          onClick={openModal}
+                        >
                           {buttonIcon && (
                             <span className="transition-transform duration-200 group-hover:scale-110">
                               {buttonIcon}
                             </span>
                           )}
                           {buttonText}
-                        </Button>
-                      </Link>
-                    </TooltipTrigger>
-                    {buttonTooltip && (
-                      <TooltipContent>
-                        <p>{buttonTooltip}</p>
-                      </TooltipContent>
-                    )}
-                  </Tooltip>
-                </TooltipProvider>
-              )}
-
-              {children && (
-                <div className="w-full [&>*]:text-gray-200">{children}</div>
-              )}
-
-              {customAddNewButton && <div>{customAddNewButton}</div>}
-
-              {buttonText && openModal && (
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        variant="default"
-                        className="text-white border-0 flex gap-2 font-medium transition-all duration-300  hover:shadow-lg hover:shadow-pink-500/25 group"
-                        onClick={openModal}
-                      >
-                        {buttonIcon && (
-                          <span className="transition-transform duration-200 group-hover:scale-110">
-                            {buttonIcon}
-                          </span>
-                        )}
-                        {buttonText}
-                      </Button>
-                    </TooltipTrigger>
-                    {buttonTooltip && (
-                      <TooltipContent>
-                        <p>{buttonTooltip}</p>
-                      </TooltipContent>
-                    )}
-                  </Tooltip>
-                </TooltipProvider>
-              )}
-            </div>
+                        </AppButton>
+                      </TooltipTrigger>
+                      {buttonTooltip && (
+                        <TooltipContent>
+                          <p>{buttonTooltip}</p>
+                        </TooltipContent>
+                      )}
+                    </Tooltip>
+                  </TooltipProvider>
+                )}
+              </div>
+            )}
           </div>
           {children1 && (
-            <div className="px-0 pb-0 [&>*]:text-gray-200">{children1}</div>
+            <div className="px-0 pb-0">{children1}</div>
           )}
-        </CardContent>
+        </AppCardContent>
 
         {/* Tabs Section */}
         {tabs && (
-          <div className="border-t border-gray-800 px-6 bg-gray-850">
-            <div className="[&>*]:text-gray-300 [&>*:hover]:text-gray-100 [&>*[data-state=active]]:text-pink-400 [&>*[data-state=active]]:border-pink-400">
+          <div className="border-t border-border px-6 bg-muted/30">
+            <div className="[&>*]:text-muted-foreground [&>*:hover]:text-foreground [&>*[data-state=active]]:text-primary [&>*[data-state=active]]:border-primary">
               {tabs}
             </div>
           </div>
         )}
-      </Card>
+      </AppCard>
     </div>
   );
 };

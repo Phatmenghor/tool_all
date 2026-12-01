@@ -7,17 +7,20 @@ import { Toaster } from "sonner";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { AuthBootstrap } from "@/components/shared/common/auth-bootstrap";
+import { ThemeProvider, useTheme } from "@/context/theme-provider";
+import { I18nProvider } from "@/context/i18n-provider";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n";
 
 interface ClientProvidersProps {
   children: ReactNode;
+  initialLocale?: Locale;
 }
 
-export function ClientProviders({ children }: ClientProvidersProps) {
+function ThemedToasters() {
+  const { resolvedTheme } = useTheme();
   return (
-    <Provider store={store}>
-      <AuthBootstrap />
-      {children}
-      <Toaster />
+    <>
+      <Toaster theme={resolvedTheme} richColors closeButton />
       <ToastContainer
         position="top-right"
         autoClose={4000}
@@ -28,8 +31,22 @@ export function ClientProviders({ children }: ClientProvidersProps) {
         pauseOnFocusLoss
         draggable
         pauseOnHover
-        theme="light"
+        theme={resolvedTheme}
       />
+    </>
+  );
+}
+
+export function ClientProviders({ children, initialLocale = DEFAULT_LOCALE }: ClientProvidersProps) {
+  return (
+    <Provider store={store}>
+      <ThemeProvider>
+        <I18nProvider initialLocale={initialLocale}>
+          <AuthBootstrap />
+          {children}
+          <ThemedToasters />
+        </I18nProvider>
+      </ThemeProvider>
     </Provider>
   );
 }

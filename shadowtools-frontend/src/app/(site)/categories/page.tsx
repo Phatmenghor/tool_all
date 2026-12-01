@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { CategoryCard } from "@/components/site/category-card";
-import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { serverGet } from "@/lib/api-server";
-import { CategorySummary } from "@/types/catalog";
+import { CategoryGrid, PageHeader } from "@/components/custom";
+import { ROUTES } from "@/constants";
+import { catalogServerService } from "@/services/catalog.service";
 
-export const dynamic = "force-dynamic"; // rendered per request; data is cached by the fetch layer, so the build needs no backend
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Tool categories",
   description: "All 15 ShadowTools categories: PDF, image, AI, developer, calculators, SEO, text, QR, audio, video, education, business, date & time, security and design tools.",
@@ -12,15 +11,15 @@ export const metadata: Metadata = {
 };
 
 export default async function CategoriesPage() {
-  const categories = await serverGet<CategorySummary[]>("/api/v1/public/categories");
+  const categories = await catalogServerService.getCategories();
   return (
-    <div className="space-y-8">
-      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Categories" }]} />
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Tool categories</h1>
-        <p className="text-muted-foreground">PDF tools are available now. The other categories are planned and will be released one at a time.</p>
-      </header>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c) => <CategoryCard key={c.id} category={c} />)}</div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Tool categories"
+        description="PDF tools are available now. The other categories are planned and will be released one at a time."
+        breadcrumbs={[{ name: "Home", href: ROUTES.PUBLIC.HOME }, { name: "Categories" }]}
+      />
+      <CategoryGrid categories={categories} className="lg:grid-cols-3" />
     </div>
   );
 }

@@ -13,10 +13,11 @@ export function TextareaField({
   error,
   disabled = false,
   required = false,
-  placeholder = "",
+  placeholder,
   rows = 3,
   className = "",
 }: TextareaFieldProps) {
+  const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
       <Label htmlFor={name} className="text-sm font-medium">
@@ -30,7 +31,7 @@ export function TextareaField({
             {...field}
             value={field.value || ""}
             id={name}
-            placeholder={placeholder}
+            placeholder={resolvedPlaceholder}
             disabled={disabled}
             rows={rows}
             className={`transition-colors resize-none ${

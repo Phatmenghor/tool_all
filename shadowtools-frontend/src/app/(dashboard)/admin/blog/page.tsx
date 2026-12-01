@@ -69,7 +69,7 @@ export default function AdminBlogPage() {
   const field = (k: keyof typeof EMPTY, label: string, multi = false, rows = 3) => (
     <div className="space-y-1">
       <Label htmlFor={`b-${k}`} className="text-sm">{label}</Label>
-      {multi ? <Textarea id={`b-${k}`} rows={rows} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} /> : <Input id={`b-${k}`} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />}
+      {multi ? <Textarea id={`b-${k}`} rows={rows} placeholder={`Enter ${label.toLowerCase()}`} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} /> : <Input id={`b-${k}`} placeholder={`Enter ${label.toLowerCase()}`} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />}
     </div>
   );
 

@@ -28,16 +28,16 @@ export function CategoryCard({ category }: { category: CategorySummary }) {
   return (
     <Link
       href={ROUTES.PUBLIC.CATEGORY(category.slug)}
-      className="group flex items-center gap-3.5 rounded-2xl border border-border/60 bg-card p-3.5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex items-center gap-2.5 rounded-xl border border-border bg-card p-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:bg-accent/25 hover:shadow-md active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-3.5"
     >
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${tone}`}>
-        <CategoryIcon name={category.icon} className="h-5 w-5" />
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${tone}`}>
+        <CategoryIcon name={category.icon} className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
-        <h3 className="truncate text-sm font-semibold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400">
+        <h3 className="truncate text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
           {category.name}
         </h3>
-        <p className="text-xs text-muted-foreground">
+        <p className="truncate text-xs leading-normal text-muted-foreground">
           {active ? `${category.implementedTools} of ${category.plannedTools} tools` : `${category.plannedTools} tools`}
         </p>
       </div>

@@ -81,8 +81,8 @@ export function DeleteConfirmationModal({
             <div
               className={`p-2 rounded-full ${
                 isCritical
-                  ? "bg-red-100 text-red-600"
-                  : "bg-orange-100 text-orange-600"
+                  ? "bg-destructive/15 text-destructive"
+                  : "bg-warning/15 text-warning"
               }`}
             >
               {isCritical ? (
@@ -102,7 +102,7 @@ export function DeleteConfirmationModal({
               </span>
             )}
             {isCritical && (
-              <span className="block mt-2 text-red-600 font-medium">
+              <span className="block mt-2 text-destructive font-medium">
                 This action cannot be undone.
               </span>
             )}
@@ -115,7 +115,7 @@ export function DeleteConfirmationModal({
             <div className="space-y-2">
               <Label htmlFor="confirmation" className="text-sm font-medium">
                 Type{" "}
-                <code className="bg-muted px-1 py-0.5 rounded text-red-600 font-mono text-xs">
+                <code className="bg-muted px-1 py-0.5 rounded text-destructive font-mono text-xs">
                   {confirmationText}
                 </code>{" "}
                 to confirm:

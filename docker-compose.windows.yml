@@ -1,0 +1,29 @@
+# Windows override:
+# - Maps all persistent data volumes to Drive D (D:\Development\tool_all\data)
+# - Exposes postgres (5432), redis (6379), and worker (8090) on localhost so backend/frontend can run directly on cmd
+# - Moves backend & frontend to the "full" profile (run them via scripts\run-backend.cmd & scripts\run-frontend.cmd)
+# Note: docker-compose.yml remains unchanged for macOS/Linux.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - D:/Development/tool_all/data/postgres:/var/lib/postgresql/data
+
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - D:/Development/tool_all/data/redis:/data
+
+  worker:
+    ports:
+      - "127.0.0.1:8090:8090"
+
+  backend:
+    profiles: ["full"]
+    volumes:
+      - D:/Development/tool_all/data/results:/var/lib/shadowtools/results
+
+  frontend:
+    profiles: ["full"]

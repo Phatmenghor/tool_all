@@ -466,7 +466,9 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
         message: err.message,
       };
 
-      logger.error(`API Error:`, errorDetails, requestId);
+      if (err.response?.status !== 401) {
+        logger.error(`API Error:`, errorDetails, requestId);
+      }
 
       // Enhanced error request body logging
       if (err.config?.data) {

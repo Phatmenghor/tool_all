@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ModalMode } from "@/constants/app-resource/status/status";
-import { STATUS_OPTIONS, USER_ROLE_OPTIONS } from "@/constants/app-resource/status/filter-status";
+import { STATUS_OPTIONS } from "@/constants/app-resource/status/filter-status";
+import { useRoles } from "../hooks/use-roles";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { TextField } from "@/components/shared/form-field/text-field";
 import { PasswordField } from "@/components/shared/form-field/password-field";
@@ -20,11 +21,11 @@ import { selectError, selectIsFetchingDetail, selectOperations } from "../store/
 type Props = { mode: ModalMode; userId?: string; onClose: () => void; isOpen: boolean };
 
 const EMPTY: UserFormData = { email: "", displayName: "", password: "", role: "USER", plan: "FREE" };
-const PLAN_OPTIONS = [{ value: "FREE", label: "Free" }, { value: "PRO", label: "Pro" }, { value: "BUSINESS", label: "Business" }];
 
 export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
   const isCreate = mode === ModalMode.CREATE_MODE;
   const dispatch = useAppDispatch();
+  const { roleOptions } = useRoles();
   const { isCreating, isUpdating } = useAppSelector(selectOperations);
   const isFetchingDetail = useAppSelector(selectIsFetchingDetail);
   const reduxError = useAppSelector(selectError);
@@ -100,8 +101,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
         {isCreate && (
           <PasswordField control={control} name="password" label="Password" disabled={busy} required error={getFieldError(errors.password)} />
         )}
-        <SelectField control={control} name="role" label="Role" options={USER_ROLE_OPTIONS} disabled={busy} required error={getFieldError(errors.role)} />
-        <SelectField control={control} name="plan" label="Plan" options={PLAN_OPTIONS} disabled={busy} error={getFieldError(errors.plan)} />
+        <SelectField control={control} name="role" label="Role" options={roleOptions} disabled={busy} required error={getFieldError(errors.role)} />
         {!isCreate && (
           <SelectField control={control} name="status" label="Status" options={STATUS_OPTIONS} disabled={busy} error={getFieldError(errors.status)} />
         )}

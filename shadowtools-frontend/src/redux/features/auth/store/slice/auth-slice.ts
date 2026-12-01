@@ -2,7 +2,7 @@
  * Auth Feature - Redux Slice
  */
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { clearToken, storeToken } from "@/utils/local-storage/token";
+import { clearToken, getToken, storeToken } from "@/utils/local-storage/token";
 import { clearUserInfo, storeUserInfo } from "@/utils/local-storage/userInfo";
 import { UserAuthResponseModel } from "../models/response/auth-response";
 import { AuthState } from "../models/type/auth-types";
@@ -104,6 +104,11 @@ const authSlice = createSlice({
       .addCase(getProfileService.rejected, (state, action) => {
         state.isProfileLoading = false;
         state.error = action.payload as string;
+        if (!getToken()) {
+          state.isAuthenticated = false;
+          state.user = null;
+          state.profile = null;
+        }
       });
 
     builder

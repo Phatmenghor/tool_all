@@ -6,7 +6,9 @@ import com.shadowtools.features.content.models.BlogPost;
 import com.shadowtools.features.content.models.SiteSetting;
 import com.shadowtools.features.content.repository.BlogPostRepository;
 import com.shadowtools.features.content.repository.SiteSettingRepository;
+import com.shadowtools.features.content.service.ContentCacheService;
 import com.shadowtools.security.SecurityUtils;
+import com.shadowtools.shared.aop.Audited;
 import com.shadowtools.shared.constants.RoleConstants;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.dto.BaseFilterRequest;
@@ -48,6 +50,7 @@ public class ContentController {
 
     private final BlogPostRepository blogRepository;
     private final SiteSettingRepository settingRepository;
+    private final ContentCacheService contentCacheService;
     private final PaginationMapper paginationMapper;
     private final AuditLogService auditLogService;
     private final SecurityUtils securityUtils;
@@ -65,6 +68,7 @@ public class ContentController {
 
     public record BlogSummary(UUID id, String slug, String title, String summary, String status, LocalDateTime publishedAt) {}
     public record BlogDetail(UUID id, String slug, String title, String summary, String body, String status, LocalDateTime publishedAt, String seoTitle, String seoDescription, String relatedToolSlugs) {}
+    public record FaqDto(UUID id, String pageKey, String question, String answer, int sortOrder) {}
 
     @Data
     public static class SettingUpdateRequest {
@@ -94,16 +98,20 @@ public class ContentController {
     @GetMapping("/api/v1/public/blog/{slug}")
     @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<BlogDetail>> publicGet(@PathVariable String slug) {
-        BlogPost p = blogRepository.findBySlugAndIsDeletedFalseAndStatus(slug, "PUBLISHED").orElseThrow(() -> BusinessException.notFound("Post not found"));
-        return ResponseEntity.ok(ApiResponse.success("Post retrieved successfully", detail(p)));
+        return ResponseEntity.ok(ApiResponse.success("Post retrieved successfully", contentCacheService.getPublishedPost(slug)));
     }
 
     @GetMapping("/api/v1/public/settings")
     @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<Map<String, String>>> publicSettings() {
-        Map<String, String> m = settingRepository.findAll().stream().filter(s -> PUBLIC_KEYS.contains(s.getKey()))
-                .collect(Collectors.toMap(SiteSetting::getKey, s -> s.getValue() == null ? "" : s.getValue()));
-        return ResponseEntity.ok(ApiResponse.success("Settings retrieved successfully", m));
+        return ResponseEntity.ok(ApiResponse.success("Settings retrieved successfully", contentCacheService.getPublicSettings()));
+    }
+
+    @GetMapping("/api/v1/public/faqs")
+    @Transactional(readOnly = true)
+    public ResponseEntity<ApiResponse<List<FaqDto>>> publicFaqs(
+            @RequestParam(defaultValue = "general") @Pattern(regexp = "^[a-z0-9_-]{1,40}$") String page) {
+        return ResponseEntity.ok(ApiResponse.success("FAQs retrieved successfully", contentCacheService.getFaqs(page)));
     }
 
     @Data
@@ -144,6 +152,7 @@ public class ContentController {
         BlogPost p = find(id);
         apply(p, r);
         p = blogRepository.save(p);
+        contentCacheService.evictBlogPost(p.getSlug());
         audit("UPDATE", p);
         return ResponseEntity.ok(ApiResponse.success("Post updated successfully", detail(p)));
     }
@@ -154,6 +163,7 @@ public class ContentController {
         BlogPost p = find(id);
         p.softDelete();
         blogRepository.save(p);
+        contentCacheService.evictBlogPost(p.getSlug());
         audit("DELETE", p);
         return ResponseEntity.ok(ApiResponse.success("Post deleted successfully"));
     }
@@ -168,13 +178,14 @@ public class ContentController {
 
     @PutMapping("/api/v1/admin/settings/{key}")
     @PreAuthorize(RoleConstants.ADMIN_ONLY)
+    @Audited(action = "UPDATE", entityType = "SETTING", details = "changed")
     public ResponseEntity<ApiResponse<SiteSetting>> updateSetting(
             @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9._-]+$") @Size(max = 100) String key,
             @Valid @RequestBody SettingUpdateRequest body) {
         SiteSetting s = settingRepository.findByKey(key).orElseThrow(() -> BusinessException.notFound("Setting not found"));
         s.setValue(body.getValue());
         settingRepository.save(s);
-        auditLogService.record(securityUtils.getCurrentUser().getEmail(), "UPDATE", "SETTING", key, "changed");
+        contentCacheService.evictPublicSettings();
         return ResponseEntity.ok(ApiResponse.success("Setting updated successfully", s));
     }
 

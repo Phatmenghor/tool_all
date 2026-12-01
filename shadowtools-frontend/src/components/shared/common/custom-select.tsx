@@ -37,17 +37,17 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   required = false,
 }) => {
   const sizeClasses = {
-    sm: "h-8 text-xs",
+    sm: "h-9 text-xs",
     md: "h-9 text-sm",
     lg: "h-10 text-base",
   };
 
   return (
-    <div className="space-y-2 w-full">
+    <div className="space-y-1 w-full">
       {label && (
-        <Label className="text-[12px] font-normal text-gray-300">
+        <Label className="text-xs font-medium text-muted-foreground">
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
+          {required && <span className="text-destructive ml-1">*</span>}
         </Label>
       )}
       <Select value={value} onValueChange={onValueChange} disabled={disabled}>

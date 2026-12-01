@@ -8,6 +8,9 @@ import com.shadowtools.features.catalog.dto.CatalogDtos.CategoryDetail;
 import com.shadowtools.features.catalog.dto.CatalogDtos.CategorySummary;
 import com.shadowtools.features.catalog.dto.CatalogDtos.ToolDetail;
 import com.shadowtools.features.catalog.dto.CatalogDtos.ToolSummary;
+import com.shadowtools.features.content.controller.ContentController.BlogDetail;
+import com.shadowtools.features.content.controller.ContentController.FaqDto;
+import com.shadowtools.features.subscription.models.SubscriptionPlan;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.cache.RedisCacheManagerBuilderCustomizer;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
@@ -43,6 +46,9 @@ public class RedisCacheConfig implements CachingConfigurer {
 
         JavaType categoryListType = om.getTypeFactory().constructCollectionType(List.class, CategorySummary.class);
         JavaType toolListType = om.getTypeFactory().constructCollectionType(List.class, ToolSummary.class);
+        JavaType planListType = om.getTypeFactory().constructCollectionType(List.class, SubscriptionPlan.class);
+        JavaType faqListType = om.getTypeFactory().constructCollectionType(List.class, FaqDto.class);
+        JavaType settingsMapType = om.getTypeFactory().constructMapType(java.util.Map.class, String.class, String.class);
 
         return builder -> builder
                 .cacheDefaults(jsonConfig(om, om.constructType(Object.class), Duration.ofSeconds(60)))
@@ -51,7 +57,11 @@ public class RedisCacheConfig implements CachingConfigurer {
                 .withCacheConfiguration("toolDetail", jsonConfig(om, om.constructType(ToolDetail.class), Duration.ofMinutes(2)))
                 .withCacheConfiguration("popularTools", jsonConfig(om, toolListType, Duration.ofMinutes(1)))
                 .withCacheConfiguration("recentTools", jsonConfig(om, toolListType, Duration.ofMinutes(1)))
-                .withCacheConfiguration("featuredTools", jsonConfig(om, toolListType, Duration.ofMinutes(2)));
+                .withCacheConfiguration("featuredTools", jsonConfig(om, toolListType, Duration.ofMinutes(2)))
+                .withCacheConfiguration("plans", jsonConfig(om, planListType, Duration.ofMinutes(5)))
+                .withCacheConfiguration("faqs", jsonConfig(om, faqListType, Duration.ofMinutes(5)))
+                .withCacheConfiguration("publicSettings", jsonConfig(om, settingsMapType, Duration.ofMinutes(5)))
+                .withCacheConfiguration("blogDetail", jsonConfig(om, om.constructType(BlogDetail.class), Duration.ofMinutes(2)));
     }
 
     private static RedisCacheConfiguration jsonConfig(ObjectMapper om, JavaType type, Duration ttl) {

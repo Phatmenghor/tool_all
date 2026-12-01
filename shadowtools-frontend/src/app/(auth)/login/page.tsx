@@ -1,16 +1,12 @@
+/* English-only login page. */
 "use client";
 
 import { Suspense, useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Wrench, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ROUTES } from "@/constants/app-routes/routes";
+import { AppButton, AppLink, AuthCard, PasswordField, TextField } from "@/components/custom";
+import { ROUTES } from "@/constants";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 import { loginService } from "@/redux/features/auth/store/thunks/auth-thunks";
@@ -22,7 +18,11 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const { isLoading, dispatch } = useAuthState();
 
-  const form = useForm<LoginFormData>({
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
@@ -36,83 +36,56 @@ function LoginForm() {
       const isStaff = result.user.role === "ADMIN" || result.user.role === "EDITOR";
       router.replace(safeNext ?? (isStaff ? ROUTES.DASHBOARD.INDEX : ROUTES.PUBLIC.HOME));
     } catch (error) {
-      showToast.error((error as string) || "Login failed");
+      showToast.error((error as string) || "Something went wrong. Please try again.");
     }
   }
 
   return (
-    <Card className="w-full max-w-md border-border/60 shadow-2xl">
-      <CardHeader className="space-y-3 text-center">
-        <Link href="/" className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary">
-          <Wrench className="h-6 w-6 text-primary-foreground" />
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">Sign in to ShadowTools</h1>
-        <p className="text-sm text-muted-foreground">Welcome back.</p>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5" noValidate>
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                      <Input {...field} type="email" placeholder="you@example.com" autoComplete="email" className="pl-9" />
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Password</FormLabel>
-                  <FormControl>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                      <Input
-                        {...field}
-                        type={showPassword ? "text" : "password"}
-                        placeholder="Your password"
-                        autoComplete="current-password"
-                        className="px-9"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword((v) => !v)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                        aria-label={showPassword ? "Hide password" : "Show password"}
-                      >
-                        {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                      </button>
-                    </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              Sign in
-            </Button>
-          </form>
-        </Form>
-        <p className="mt-4 text-center text-sm"><Link href={ROUTES.AUTH.FORGOT} className="text-muted-foreground underline">Forgot your password?</Link></p>
-        <p className="mt-4 text-center text-sm text-muted-foreground">
-          New here?{" "}
-          <Link href={ROUTES.AUTH.REGISTER} className="font-medium text-primary hover:underline">
-            Create an account
-          </Link>
-        </p>
-      </CardContent>
-    </Card>
+    <AuthCard
+      title="Welcome back"
+      description="Sign in to access your history, saved tools, and dashboard."
+      footer={
+        <>
+          <p>
+            <AppLink href={ROUTES.AUTH.FORGOT} variant="muted" className="underline">
+              Forgot password?
+            </AppLink>
+          </p>
+          <p className="text-muted-foreground">
+            Don&apos;t have an account?{" "}
+            <AppLink href={ROUTES.AUTH.REGISTER} variant="primary">
+              Create account
+            </AppLink>
+          </p>
+        </>
+      }
+    >
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <TextField
+          name="email"
+          label="Email"
+          type="email"
+          placeholder="Enter your email"
+          autoComplete="email"
+          control={control}
+          error={errors.email}
+          required
+        />
+        <PasswordField
+          name="password"
+          label="Password"
+          placeholder="Enter your password"
+          control={control}
+          error={errors.password}
+          showPassword={showPassword}
+          onTogglePassword={() => setShowPassword((v) => !v)}
+          required
+        />
+        <AppButton type="submit" className="w-full" loading={isLoading}>
+          Sign in
+        </AppButton>
+      </form>
+    </AuthCard>
   );
 }
 

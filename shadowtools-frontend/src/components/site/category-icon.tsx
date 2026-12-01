@@ -6,5 +6,5 @@ const ICONS: Record<string, LucideIcon> = {
 
 export function CategoryIcon({ name, className }: { name?: string | null; className?: string }) {
   const Icon = (name && ICONS[name]) || Wrench;
-  return <Icon className={className} aria-hidden="true" />;
+  return <Icon className={className} strokeWidth={1.85} aria-hidden="true" />;
 }

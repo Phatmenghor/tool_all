@@ -27,12 +27,13 @@ export function NumberField<T extends FieldValues>({
   error,
   disabled = false,
   required = false,
-  placeholder = "",
+  placeholder,
   className = "",
   min,
   max,
   step,
 }: NumberFieldProps<T>) {
+  const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
       <Label htmlFor={name} className="text-[12px] font-normal text-muted-foreground">
@@ -46,7 +47,7 @@ export function NumberField<T extends FieldValues>({
             {...field}
             id={name}
             type="number"
-            placeholder={placeholder}
+            placeholder={resolvedPlaceholder}
             disabled={disabled}
             min={min}
             max={max}

@@ -1,6 +1,6 @@
 import { Edit, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
-import { Badge } from "@/components/ui/badge";
+import { AppBadge } from "@/components/custom";
 import { TableColumn } from "@/components/shared/common/data-table";
 import { CustomAvatar } from "@/components/shared/avator/custom-avator";
 import { indexDisplay } from "@/utils/common/common";
@@ -33,9 +33,8 @@ export const usersTableColumns = ({ data, currentUserId, handlers }: Options): T
       </div>
     ),
   },
-  { key: "role", label: "Role", render: (u) => <Badge variant="outline" className={getUserRoleColor(u.role)}>{u.role}</Badge> },
-  { key: "plan", label: "Plan", render: (u) => <Badge variant="secondary">{u.plan}</Badge> },
-  { key: "status", label: "Status", render: (u) => <Badge variant="outline" className={getStatusColor(u.status)}>{u.status}</Badge> },
+  { key: "role", label: "Role", render: (u) => <AppBadge variant="outline" className={getUserRoleColor(u.role)}>{u.role}</AppBadge> },
+  { key: "status", label: "Status", render: (u) => <AppBadge variant="outline" className={getStatusColor(u.status)}>{u.status}</AppBadge> },
   { key: "lastLoginAt", label: "Last login", render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.lastLoginAt)}</span> },
   { key: "createdAt", label: "Joined", render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.createdAt)}</span> },
   {

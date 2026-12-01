@@ -21,38 +21,38 @@ const ICON_MAP: Record<string, string> = {
 
 export function ToolCard({ tool, showCategory = false }: { tool: ToolSummary; showCategory?: boolean }) {
   const live = tool.status === "IMPLEMENTED" || tool.status === "TESTED" || tool.status === "READY";
-  const surface = SURFACE_MAP[tool.categorySlug] ?? "from-slate-50/80 to-background dark:from-slate-900/50 dark:to-card";
-  const iconTone = ICON_MAP[tool.categorySlug] ?? "bg-blue-600 text-white";
+  const surface = SURFACE_MAP[tool.categorySlug] ?? "from-muted/40 to-card";
+  const iconTone = ICON_MAP[tool.categorySlug] ?? "bg-primary text-primary-foreground";
 
   return (
     <Link
       href={ROUTES.PUBLIC.TOOL(tool.categorySlug, tool.slug)}
-      className={`group flex h-full flex-col justify-between gap-4 rounded-2xl border border-border/60 bg-gradient-to-br ${surface} p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/40 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
+      className="group flex h-full flex-col justify-between gap-3 rounded-xl border border-border bg-card p-3.5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/40 hover:bg-accent/25 hover:shadow-lg active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-4"
     >
-      <div className="flex items-start gap-3">
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-sm ${iconTone}`}>
-          <CategoryIcon name={tool.categoryIcon} className="h-5 w-5" />
+      <div className="flex items-start gap-2.5">
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg shadow-sm ${iconTone}`}>
+          <CategoryIcon name={tool.categoryIcon} className="h-4 w-4" />
         </span>
-        <div className="min-w-0 flex-1 space-y-1">
-          <h3 className="truncate text-sm font-semibold tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400">
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <h3 className="truncate text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
             {tool.name}
           </h3>
           {tool.shortDescription && (
             <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{tool.shortDescription}</p>
           )}
-          {showCategory && <p className="text-[11px] text-muted-foreground">{tool.categoryName}</p>}
+          {showCategory && <p className="truncate text-[11px] text-muted-foreground">{tool.categoryName}</p>}
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-1">
+      <div className="flex items-center justify-between pt-0.5">
         <Badge
           variant={live ? "secondary" : "outline"}
-          className={live ? "rounded-full bg-blue-500/10 text-[11px] font-medium text-blue-700 dark:text-blue-300" : "rounded-full text-[11px]"}
+          className={live ? "rounded-full bg-primary/12 px-2.5 py-0.5 text-[11px] font-medium leading-normal text-primary" : "rounded-full px-2.5 py-0.5 text-[11px] font-medium leading-normal"}
         >
           {live ? "Free" : "Coming soon"}
         </Badge>
-        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-border/70 bg-background/80 text-muted-foreground transition group-hover:border-blue-500/40 group-hover:text-blue-600">
-          <ArrowRight className="h-3.5 w-3.5" />
+        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition group-hover:border-primary/40 group-hover:text-primary">
+          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
         </span>
       </div>
     </Link>

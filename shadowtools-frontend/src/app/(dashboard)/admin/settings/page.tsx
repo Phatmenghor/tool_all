@@ -19,7 +19,7 @@ function Row({ s }: { s: SiteSetting }) {
   return (
     <div className="grid gap-2 border-b py-3 sm:grid-cols-[220px_1fr_auto] sm:items-center">
       <div><p className="text-sm font-medium">{s.key}</p><p className="text-xs text-muted-foreground">{s.description}</p></div>
-      <Input value={value} onChange={(e) => setValue(e.target.value)} aria-label={s.key} maxLength={2000} />
+      <Input placeholder={`Enter ${s.key}`} value={value} onChange={(e) => setValue(e.target.value)} aria-label={s.key} maxLength={2000} />
       <Button size="sm" onClick={save} disabled={value === (s.value ?? "")}>Save</Button>
     </div>
   );

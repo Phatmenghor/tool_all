@@ -149,8 +149,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
           {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={busy} />}
 
           <div className="space-y-3">
-            <Button size="lg" className="w-full sm:w-auto" disabled={busy || !!reason || quotaLeft === 0} onClick={submit}>
-              {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+            <Button size="lg" className="w-full sm:w-auto" loading={busy} disabled={!!reason || quotaLeft === 0} onClick={submit}>
               {phase === "uploading" ? "Uploading…" : phase === "processing" ? "Processing…" : isJson ? "Analyse" : "Process file"}
             </Button>
             {!busy && reason && <p className="text-sm text-muted-foreground">{reason}</p>}

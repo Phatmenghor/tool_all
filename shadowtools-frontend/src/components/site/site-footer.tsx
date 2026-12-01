@@ -9,8 +9,8 @@ export function SiteFooter({ labels, categories }: { labels: Labels; categories:
   const col = "space-y-2 text-sm";
   const link = "text-muted-foreground hover:text-primary hover:underline";
   return (
-    <footer className="mt-20 border-t bg-muted/40">
-      <div className="mx-auto grid w-full max-w-[1600px] gap-8 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-10">
+    <footer className="mt-12 border-t border-border bg-card">
+      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
         <div className="space-y-3">
           <p className="text-lg font-bold">{SITE_NAME}</p>
           <p className="text-sm text-muted-foreground">{labels.tagline}</p>

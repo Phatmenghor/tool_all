@@ -55,11 +55,11 @@ export default function AdminPlansPage() {
         <h2 className="font-semibold">Grant a plan manually</h2>
         <p className="text-xs text-muted-foreground">No payment provider is connected yet, so paid access is granted here (provider MANUAL). It is recorded in the audit log.</p>
         <div className="grid gap-3 sm:grid-cols-3">
-          <Input placeholder="User id (UUID)" value={grant.userId} onChange={(e) => setGrant({ ...grant, userId: e.target.value })} aria-label="User id" className="sm:col-span-3" />
+          <Input placeholder="Enter user ID (UUID)" value={grant.userId} onChange={(e) => setGrant({ ...grant, userId: e.target.value })} aria-label="User id" className="sm:col-span-3" />
           <select value={grant.plan} onChange={(e) => setGrant({ ...grant, plan: e.target.value })} className="h-9 rounded-md border bg-background px-2 text-sm" aria-label="Plan">
             {["FREE", "PRO", "BUSINESS"].map((p) => <option key={p}>{p}</option>)}
           </select>
-          <Input type="number" min={1} max={36} value={grant.months} onChange={(e) => setGrant({ ...grant, months: Number(e.target.value) })} aria-label="Months" />
+          <Input type="number" min={1} max={36} placeholder="Enter months" value={grant.months} onChange={(e) => setGrant({ ...grant, months: Number(e.target.value) })} aria-label="Months" />
           <Button onClick={submitGrant} disabled={!grant.userId}>Grant</Button>
         </div>
       </section>

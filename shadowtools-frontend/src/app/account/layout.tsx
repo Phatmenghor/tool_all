@@ -32,7 +32,7 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
   return (
     <div className="public-shell min-h-screen">
       <SiteHeader labels={LABELS} locale="en" />
-      <main id="main" className="mx-auto grid w-full max-w-[1600px] gap-8 px-4 py-8 sm:px-6 md:grid-cols-[240px_1fr] lg:px-10">
+      <main id="main" className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-8 sm:px-6 md:grid-cols-[240px_1fr] lg:px-8">
         <nav aria-label="Account" className="flex gap-1 overflow-x-auto md:flex-col">
           {NAV.map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}

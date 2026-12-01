@@ -1,16 +1,12 @@
+/* English-only registration page. */
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Wrench, Loader2 } from "lucide-react";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ROUTES } from "@/constants/app-routes/routes";
+import { AppButton, AppLink, AuthCard, PasswordField, TextField } from "@/components/custom";
+import { ROUTES } from "@/constants";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 import { loginService, registerService } from "@/redux/features/auth/store/thunks/auth-thunks";
@@ -20,8 +16,13 @@ export default function RegisterPage() {
   const router = useRouter();
   const { dispatch } = useAuthState();
   const [submitting, setSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
-  const form = useForm<RegisterFormData>({
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
     defaultValues: { email: "", displayName: "", password: "", confirmPassword: "" },
   });
@@ -34,57 +35,70 @@ export default function RegisterPage() {
       showToast.success("Account created. Welcome!");
       router.replace(ROUTES.PUBLIC.HOME);
     } catch (error) {
-      showToast.error((error as string) || "Registration failed");
+      showToast.error((error as string) || "Something went wrong. Please try again.");
     } finally {
       setSubmitting(false);
     }
   }
 
-  const field = (name: keyof RegisterFormData, label: string, type = "text", autoComplete = "off") => (
-    <FormField
-      control={form.control}
-      name={name}
-      render={({ field }) => (
-        <FormItem>
-          <FormLabel>{label}</FormLabel>
-          <FormControl>
-            <Input {...field} type={type} autoComplete={autoComplete} />
-          </FormControl>
-          <FormMessage />
-        </FormItem>
-      )}
-    />
-  );
-
   return (
-    <Card className="w-full max-w-md border-border/60 shadow-2xl">
-      <CardHeader className="space-y-3 text-center">
-        <Link href="/" className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary">
-          <Wrench className="h-6 w-6 text-primary-foreground" />
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">Create your account</h1>
-        <p className="text-sm text-muted-foreground">Keep your history and saved tools, with higher daily limits.</p>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
-            {field("displayName", "Name", "text", "name")}
-            {field("email", "Email", "email", "email")}
-            {field("password", "Password", "password", "new-password")}
-            {field("confirmPassword", "Confirm password", "password", "new-password")}
-            <Button type="submit" className="w-full" disabled={submitting}>
-              {submitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              Create account
-            </Button>
-          </form>
-        </Form>
-        <p className="mt-6 text-center text-sm text-muted-foreground">
+    <AuthCard
+      title="Create an account"
+      description="Start using ShadowTools with saved history and higher limits."
+      footer={
+        <p className="text-muted-foreground">
           Already have an account?{" "}
-          <Link href={ROUTES.AUTH.LOGIN} className="font-medium text-primary hover:underline">
+          <AppLink href={ROUTES.AUTH.LOGIN} variant="primary">
             Sign in
-          </Link>
+          </AppLink>
         </p>
-      </CardContent>
-    </Card>
+      }
+    >
+      
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <TextField
+          name="displayName"
+          label="Display name"
+          placeholder="Enter your display name"
+          autoComplete="name"
+          control={control}
+          error={errors.displayName}
+          required
+        />
+        <TextField
+          name="email"
+          label="Email"
+          type="email"
+          placeholder="Enter your email"
+          autoComplete="email"
+          control={control}
+          error={errors.email}
+          required
+        />
+        <PasswordField
+          name="password"
+          label="Password"
+          placeholder="Enter your password"
+          control={control}
+          error={errors.password}
+          showPassword={showPassword}
+          onTogglePassword={() => setShowPassword((v) => !v)}
+          required
+        />
+        <PasswordField
+          name="confirmPassword"
+          label="Confirm password"
+          placeholder="Confirm your password"
+          control={control}
+          error={errors.confirmPassword}
+          showPassword={showPassword}
+          onTogglePassword={() => setShowPassword((v) => !v)}
+          required
+        />
+        <AppButton type="submit" className="w-full" loading={submitting}>
+          Create account
+        </AppButton>
+      </form>
+    </AuthCard>
   );
 }

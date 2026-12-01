@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
+import { AppBadge, AppSkeleton, EmptyState } from "@/components/custom";
 import { CustomPagination } from "@/components/shared/common/custom-pagination";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { selectAccount } from "@/redux/features/account/store/selectors/account-selectors";
@@ -20,7 +19,7 @@ export default function HistoryPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold tracking-tight">Processing history</h1>
       <p className="text-sm text-muted-foreground">Only details are kept here. The result files themselves are deleted shortly after processing.</p>
-      {isHistoryLoading && !history ? <Skeleton className="h-48 w-full" /> : history && history.content.length > 0 ? (
+      {isHistoryLoading && !history ? <AppSkeleton className="h-48 w-full" /> : history && history.content.length > 0 ? (
         <>
           <div className="overflow-x-auto rounded-xl border bg-card">
             <table className="w-full text-sm">
@@ -32,7 +31,7 @@ export default function HistoryPage() {
                     <td>{dateTimeFormat(j.createdAt)}</td>
                     <td>{j.sizeBytes ? formatBytes(j.sizeBytes) : "—"}</td>
                     <td>{j.durationMs ? `${(j.durationMs / 1000).toFixed(1)} s` : "—"}</td>
-                    <td><Badge variant={j.status === "FAILED" ? "destructive" : "secondary"} title={j.errorMessage ?? undefined}>{j.status}</Badge></td>
+                    <td><AppBadge variant={j.status === "FAILED" ? "destructive" : "secondary"} title={j.errorMessage ?? undefined}>{j.status}</AppBadge></td>
                   </tr>
                 ))}
               </tbody>
@@ -40,7 +39,7 @@ export default function HistoryPage() {
           </div>
           <div className="flex justify-center"><CustomPagination currentPage={history.pageNo} totalPages={history.totalPages} onPageChange={setPage} /></div>
         </>
-      ) : <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">No processing history yet.</p>}
+      ) : <EmptyState title="No processing history yet." />}
     </div>
   );
 }

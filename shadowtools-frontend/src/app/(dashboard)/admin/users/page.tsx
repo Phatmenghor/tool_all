@@ -3,7 +3,8 @@
 import { useMemo } from "react";
 import { Plus } from "lucide-react";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { STATUS_FILTER, USER_ROLE_FILTER } from "@/constants/app-resource/status/filter-status";
+import { STATUS_FILTER } from "@/constants/app-resource/status/filter-status";
+import { useRoles } from "@/redux/features/users/hooks/use-roles";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
@@ -21,6 +22,7 @@ import UserModal from "@/redux/features/users/components/user-modal";
 export default function UsersPage() {
   const { data, content, isLoading, filters, operations, pagination, dispatch } = useUsersState();
   const { currentUser } = useAuthState();
+  const { roleFilterOptions } = useRoles();
 
   const page = useCrudListPage<AdminUserResponseModel, UserFilters>({
     baseRoute: ROUTES.DASHBOARD.USERS,
@@ -64,12 +66,14 @@ export default function UsersPage() {
           openModal={page.handlers.openCreate}
           customSelect={
             <div className="flex gap-2">
-              <CustomSelect label="Role" options={USER_ROLE_FILTER} value={filters.role} onValueChange={(v) => dispatch(setFilters({ role: v }))} size="sm" />
-              <CustomSelect label="Status" options={STATUS_FILTER} value={filters.status} onValueChange={(v) => dispatch(setFilters({ status: v }))} size="sm" />
+              <CustomSelect label="Role" options={roleFilterOptions} value={filters.role} onValueChange={(v) => dispatch(setFilters({ role: v }))} />
+              <CustomSelect label="Status" options={STATUS_FILTER} value={filters.status} onValueChange={(v) => dispatch(setFilters({ status: v }))} />
             </div>
           }
         />
         <DataTableWithPagination
+          tableTitle="Users"
+          totalElements={pagination.totalElements}
           data={content}
           columns={columns}
           loading={isLoading}

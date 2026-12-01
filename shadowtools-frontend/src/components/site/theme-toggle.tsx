@@ -1,39 +1,62 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useTheme, type ThemeMode } from "@/context/theme-provider";
+import { useI18n } from "@/context/i18n-provider";
 
-const STORAGE_KEY = "shadowtools-theme";
+const OPTIONS: { value: ThemeMode; labelKey: string; icon: typeof Sun }[] = [
+  { value: "light", labelKey: "theme.light", icon: Sun },
+  { value: "dark", labelKey: "theme.dark", icon: Moon },
+  { value: "system", labelKey: "theme.system", icon: Monitor },
+];
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const { theme, resolvedTheme, setTheme } = useTheme();
+  const { t } = useI18n();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = saved ? saved === "dark" : prefersDark;
-    document.documentElement.classList.toggle("dark", isDark);
-    setDark(isDark);
+    setMounted(true);
   }, []);
 
-  const toggle = () => {
-    const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    window.localStorage.setItem(STORAGE_KEY, next ? "dark" : "light");
-    setDark(next);
-  };
+  const ActiveIcon = !mounted ? Sun : resolvedTheme === "dark" ? Moon : Sun;
 
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon"
-      onClick={toggle}
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className="rounded-full"
-    >
-      {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-    </Button>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label={t("theme.label")}
+          className="rounded-full"
+        >
+          <ActiveIcon className="h-4 w-4 transition-transform duration-200" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-36">
+        {OPTIONS.map(({ value, labelKey, icon: Icon }) => (
+          <DropdownMenuItem
+            key={value}
+            onClick={() => setTheme(value)}
+            className="flex items-center justify-between"
+          >
+            <span className="flex items-center gap-2">
+              <Icon className="h-4 w-4 text-muted-foreground" />
+              <span>{t(labelKey)}</span>
+            </span>
+            {mounted && theme === value && <Check className="h-3.5 w-3.5 text-primary" />}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

@@ -1,7 +1,7 @@
 package com.shadowtools.features.subscription.controller;
 
 import com.shadowtools.features.subscription.models.SubscriptionPlan;
-import com.shadowtools.features.subscription.repository.SubscriptionPlanRepository;
+import com.shadowtools.features.subscription.service.PlanCacheService;
 import com.shadowtools.shared.dto.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -15,10 +15,10 @@ import java.util.List;
 @RequestMapping("/api/v1/public/plans")
 @RequiredArgsConstructor
 public class PublicPlanController {
-    private final SubscriptionPlanRepository planRepository;
+    private final PlanCacheService planCacheService;
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<SubscriptionPlan>>> plans() {
-        return ResponseEntity.ok(ApiResponse.success("Plans retrieved successfully", planRepository.findByIsDeletedFalseOrderBySortOrderAsc()));
+        return ResponseEntity.ok(ApiResponse.success("Plans retrieved successfully", planCacheService.getPlans()));
     }
 }

@@ -12,6 +12,8 @@ export const API_ENDPOINTS = {
     JOB_DOWNLOAD: (id: string) => `/api/v1/public/jobs/${id}/download`,
     USAGE: "/api/v1/public/usage",
     SETTINGS: "/api/v1/public/settings",
+    FAQS: "/api/v1/public/faqs",
+    PLANS: "/api/v1/public/plans",
     BLOG: "/api/v1/public/blog",
     BLOG_POST: (slug: string) => `/api/v1/public/blog/${slug}`,
     SITEMAP: "/api/v1/public/sitemap",

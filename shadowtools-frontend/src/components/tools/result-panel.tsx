@@ -5,6 +5,7 @@ import { CheckCircle2, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import { JobResponse } from "@/types/catalog";
+import { axiosClient } from "@/utils/axios";
 
 const API = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
 
@@ -74,22 +75,22 @@ export function ResultPanel({ result, isJson }: { result: JobResponse; isJson: b
   const url = result.downloadUrl ? `${API}${result.downloadUrl}` : null;
 
   useEffect(() => {
-    if (!isJson || !url) return;
+    if (!isJson || !result.downloadUrl) return;
     let cancelled = false;
-    fetch(url)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("The report could not be loaded."))))
-      .then((d) => !cancelled && setJson(d))
-      .catch((e) => !cancelled && setJsonError(e.message))
+    axiosClient
+      .get<Record<string, unknown>>(result.downloadUrl)
+      .then((res) => !cancelled && setJson(res.data))
+      .catch(() => !cancelled && setJsonError("The report could not be loaded."))
       .finally(() => !cancelled && setLoading(false));
     return () => { cancelled = true; };
-  }, [isJson, url]);
+  }, [isJson, result.downloadUrl]);
 
   const rows = metaRows(result.metaJson);
   const note = noteOf(result.metaJson);
 
   return (
-    <section aria-live="polite" aria-label="Result" className="space-y-4 rounded-xl border border-green-500/30 bg-green-500/10 p-5">
-      <div className="flex items-center gap-2 font-semibold text-green-700 dark:text-green-400">
+    <section aria-live="polite" aria-label="Result" className="space-y-4 rounded-xl border border-success/30 bg-success/10 p-5">
+      <div className="flex items-center gap-2 font-semibold text-success">
         <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> Done{result.durationMs ? ` in ${(result.durationMs / 1000).toFixed(1)} s` : ""}
       </div>
       {rows.length > 0 && (

@@ -16,7 +16,7 @@ export default function DashboardGroupLayout({ children }: { children: ReactNode
   return (
     <DashboardLayout>
       <StaffGuard>
-        <div className="flex-1 space-y-4 pl-4">{children}</div>
+        <div className="flex-1 space-y-4">{children}</div>
       </StaffGuard>
     </DashboardLayout>
   );

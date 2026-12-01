@@ -76,13 +76,14 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
                     <SelectContent>{f.options?.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
                   </Select>
                 ) : f.type === "textarea" ? (
-                  <Textarea id={id} rows={8} value={String(values[f.name] ?? "")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled} className="font-mono text-sm" />
+                  <Textarea id={id} rows={8} placeholder={`Enter ${f.label.toLowerCase()}`} value={String(values[f.name] ?? "")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled} className="font-mono text-sm" />
                 ) : f.type === "color" ? (
                   <Input id={id} type="color" value={String(values[f.name] ?? "#000000")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled} className="h-10 w-20 p-1" />
                 ) : (
                   <Input
                     id={id}
                     type={f.type === "number" ? "number" : f.type === "password" ? "password" : "text"}
+                    placeholder={`Enter ${f.label.toLowerCase()}`}
                     value={String(values[f.name] ?? "")}
                     min={f.min}
                     max={f.max}

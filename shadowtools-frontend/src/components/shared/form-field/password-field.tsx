@@ -14,11 +14,12 @@ export function PasswordField<T extends FieldValues = FieldValues>({
   error,
   disabled = false,
   required = false,
-  placeholder = "••••••••",
+  placeholder,
   onTogglePassword,
   showPassword = false,
   className = "",
 }: PasswordFieldProps<T>) {
+  const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : "Enter password");
   return (
     <div className={`space-y-2 ${className}`}>
       <Label htmlFor={name} className="text-sm font-medium">
@@ -34,11 +35,11 @@ export function PasswordField<T extends FieldValues = FieldValues>({
               value={field.value || ""}
               id={name}
               type={showPassword ? "text" : "password"}
-              placeholder={placeholder}
+              placeholder={resolvedPlaceholder}
               disabled={disabled}
               autoComplete="new-password"
               className={`pr-12 transition-colors ${
-                error ? "border-red-500 focus:border-red-500" : ""
+                error ? "border-destructive focus:border-destructive" : ""
               }`}
             />
           )}
@@ -47,18 +48,18 @@ export function PasswordField<T extends FieldValues = FieldValues>({
           <button
             type="button"
             onClick={onTogglePassword}
-            className="absolute inset-y-0 right-0 flex items-center pr-3"
-            tabIndex={-1}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
           >
             {showPassword ? (
-              <EyeOff className="h-4 w-4 text-gray-500" />
+              <EyeOff className="h-4 w-4" />
             ) : (
-              <Eye className="h-4 w-4 text-gray-500" />
+              <Eye className="h-4 w-4" />
             )}
           </button>
         )}
       </div>
-      {error && <p className="text-sm text-red-600">{error.message}</p>}
+      {error && <p className="text-sm text-destructive">{error.message}</p>}
     </div>
   );
 }

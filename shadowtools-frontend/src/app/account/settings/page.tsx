@@ -1,11 +1,10 @@
+/* Account settings page for profile and password management. */
 "use client";
 
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { AppBadge, AppButton, AppCard, AppCardContent, AppCardHeader, AppCardTitle } from "@/components/custom";
 import { TextField } from "@/components/shared/form-field/text-field";
 import { PasswordField } from "@/components/shared/form-field/password-field";
 import { SubmitButton } from "@/components/shared/form-field/submid-button";
@@ -66,41 +65,41 @@ export default function ProfilePage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
-        <Badge variant="secondary">{currentUser.role}</Badge>
+        <AppBadge variant="secondary">{currentUser.role}</AppBadge>
       </div>
 
-      <Card>
-        <CardHeader><CardTitle className="text-base">Account</CardTitle></CardHeader>
-        <CardContent>
+      <AppCard>
+        <AppCardHeader><AppCardTitle className="text-base">Account</AppCardTitle></AppCardHeader>
+        <AppCardContent>
           <form onSubmit={profileForm.handleSubmit(saveProfile)} className="space-y-4" noValidate>
             <div className="text-sm text-muted-foreground">
               {currentUser.email}
               {currentUser.lastLoginAt ? ` · last sign-in ${dateTimeFormat(currentUser.lastLoginAt)}` : ""}
             </div>
-            <TextField control={profileForm.control} name="displayName" label="Name" required error={getFieldError(profileForm.formState.errors.displayName)} />
-            <TextField control={profileForm.control} name="avatarUrl" label="Avatar URL" type="url" error={getFieldError(profileForm.formState.errors.avatarUrl)} />
+            <TextField control={profileForm.control} name="displayName" label="Name" placeholder="Enter your name" required error={getFieldError(profileForm.formState.errors.displayName)} />
+            <TextField control={profileForm.control} name="avatarUrl" label="Avatar URL" type="url" placeholder="Enter your avatar URL" error={getFieldError(profileForm.formState.errors.avatarUrl)} />
             <div className="flex justify-end">
               <SubmitButton isSubmitting={profileForm.formState.isSubmitting} isDirty={profileForm.formState.isDirty} isCreate={false} updateText="Save profile" />
             </div>
           </form>
-        </CardContent>
-      </Card>
+        </AppCardContent>
+      </AppCard>
 
-      <Card>
-        <CardHeader><CardTitle className="text-base">Change password</CardTitle></CardHeader>
-        <CardContent>
+      <AppCard>
+        <AppCardHeader><AppCardTitle className="text-base">Change password</AppCardTitle></AppCardHeader>
+        <AppCardContent>
           <form onSubmit={passwordForm.handleSubmit(changePassword)} className="space-y-4" noValidate>
-            <PasswordField control={passwordForm.control} name="currentPassword" label="Current password" required error={getFieldError(passwordForm.formState.errors.currentPassword)} />
-            <PasswordField control={passwordForm.control} name="newPassword" label="New password" required error={getFieldError(passwordForm.formState.errors.newPassword)} />
-            <PasswordField control={passwordForm.control} name="confirmPassword" label="Confirm new password" required error={getFieldError(passwordForm.formState.errors.confirmPassword)} />
+            <PasswordField control={passwordForm.control} name="currentPassword" label="Current password" placeholder="Enter your current password" required error={getFieldError(passwordForm.formState.errors.currentPassword)} />
+            <PasswordField control={passwordForm.control} name="newPassword" label="New password" placeholder="Enter your new password" required error={getFieldError(passwordForm.formState.errors.newPassword)} />
+            <PasswordField control={passwordForm.control} name="confirmPassword" label="Confirm new password" placeholder="Confirm your new password" required error={getFieldError(passwordForm.formState.errors.confirmPassword)} />
             <div className="flex justify-end">
-              <Button type="submit" disabled={passwordForm.formState.isSubmitting || !passwordForm.formState.isDirty}>
+              <AppButton type="submit" disabled={passwordForm.formState.isSubmitting || !passwordForm.formState.isDirty}>
                 Change password
-              </Button>
+              </AppButton>
             </div>
           </form>
-        </CardContent>
-      </Card>
+        </AppCardContent>
+      </AppCard>
     </div>
   );
 }

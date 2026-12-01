@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Centralized Custom Component Barrel (@/components/custom)
+   ========================================================================== */
+
+/* Core UI Primitives */
+export { AppButton, type AppButtonProps } from "./app-button";
+export {
+  AppCard,
+  AppCardContent,
+  AppCardDescription,
+  AppCardFooter,
+  AppCardHeader,
+  AppCardTitle,
+} from "./app-card";
+export { AppInput, type AppInputProps } from "./app-input";
+export { AppBadge } from "./app-badge";
+export { AppCombobox, type ComboboxOption, type AppComboboxProps } from "./app-combobox";
+export { AppSkeleton, AppCardSkeleton, AppGridSkeleton } from "./app-skeleton";
+export { AppProgress } from "./app-progress";
+export { AppAlert, AppAlertTitle, AppAlertDescription } from "./app-alert";
+
+/* Navigation, Media & Icons */
+export { AppLink, type AppLinkProps } from "./app-link";
+export { AppImage, type AppImageProps } from "./app-image";
+export { AppIcon, type AppIconProps } from "./app-icon";
+export { PageHeader, type PageHeaderProps } from "./app-page-header";
+export { StatCard, type StatCardProps } from "./app-stat-card";
+
+/* Action Buttons, Form Fields & Modals */
+export { ActionButton, ConditionalActionButton } from "@/components/button";
+export * from "@/components/shared/form-field";
+export * from "@/components/shared/modal";
+
+/* Site Blocks & Motion Primitives */
+export * from "@/components/site";

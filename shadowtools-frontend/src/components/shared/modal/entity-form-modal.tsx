@@ -44,7 +44,12 @@ export function EntityFormModal({
 }: EntityFormModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className={cn("max-w-2xl max-h-[90vh] p-0 flex flex-col", className)}>
+      <DialogContent
+        className={cn(
+          "max-w-2xl max-h-[92vh] p-0 gap-0 flex flex-col overflow-hidden rounded-[20px] border border-border bg-card text-card-foreground shadow-2xl transition-all",
+          className
+        )}
+      >
         <FormHeader
           title={isCreate ? `Create new ${entityName}` : `Update ${entityName}`}
           description={isCreate ? `Fill out the form to create a new ${entityName}` : `Update the ${entityName} information below`}

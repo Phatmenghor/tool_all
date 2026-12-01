@@ -36,7 +36,8 @@ export const getProfileService = createApiThunk<UserResponseModel, void>(
   async () => {
     const response = await axiosClientWithAuth.get("/api/v1/users/profile");
     return response.data.data;
-  }
+  },
+  { logError: false }
 );
 
 export const updateProfileService = createApiThunk<UserResponseModel, UpdateProfileRequest>(
