@@ -22,9 +22,6 @@ public class ToolUsability {
     private final ClientManifestService clientManifest;
     private final EngineRegistry engineRegistry;
 
-    @Value("${app.ai.enabled:false}")
-    private boolean aiProviderEnabled;
-
     public boolean isPubliclyVisibleAndUsable(ToolDefinition t) {
         return isPubliclyVisibleAndUsable(t, workerClient.availableTools());
     }
@@ -59,7 +56,6 @@ public class ToolUsability {
             case "CLIENT_SIDE" -> clientManifest.isAvailable(code);
             case "SERVER_PYTHON", "PYTHON_WORKER" -> isWorkerAvailable(t, code, workerAvail);
             case "HYBRID" -> clientManifest.isAvailable(code) || isWorkerAvailable(t, code, workerAvail);
-            case "AI_PROVIDER" -> aiProviderEnabled;
             case "JAVA_BACKEND" -> engineRegistry.isRegistered(code);
             default -> isWorkerAvailable(t, code, workerAvail);
         };

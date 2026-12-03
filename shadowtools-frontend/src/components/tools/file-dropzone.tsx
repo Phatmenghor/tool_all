@@ -3,6 +3,7 @@
 import { DragEvent, KeyboardEvent, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, FileText, Trash2, UploadCloud } from "lucide-react";
 import { AppButton } from "@/components/custom";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
 export const formatBytes = (n: number) => (n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
@@ -19,6 +20,7 @@ interface Props {
 
 /** Click, keyboard (Enter/Space) and drag-and-drop file picker with ordering for multi-file tools. Validation messages are announced via aria-live. */
 export function FileDropzone({ label, accept, max, files, onChange, disabled, maxFileMb }: Props) {
+  const { t } = useOptionalI18n();
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -30,13 +32,13 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
     const ok: File[] = [];
     for (const f of incoming) {
       const ext = `.${f.name.split(".").pop()?.toLowerCase() ?? ""}`;
-      if (!accept.includes(ext)) problems.push(`"${f.name}" is not supported (${accept.join(", ")}).`);
-      else if (f.size === 0) problems.push(`"${f.name}" is empty.`);
-      else if (f.size > maxFileMb * 1024 * 1024) problems.push(`"${f.name}" is larger than ${maxFileMb} MB.`);
+      if (!accept.includes(ext)) problems.push(t("workspace.notSupported", { name: f.name, accept: accept.join(", ") }));
+      else if (f.size === 0) problems.push(t("workspace.emptyFile", { name: f.name }));
+      else if (f.size > maxFileMb * 1024 * 1024) problems.push(t("workspace.tooLarge", { name: f.name, mb: maxFileMb }));
       else ok.push(f);
     }
     const next = multiple ? [...files, ...ok] : ok.slice(0, 1);
-    if (next.length > max) problems.push(`You can add up to ${max} files.`);
+    if (next.length > max) problems.push(t("workspace.tooManyFiles", { max }));
     setProblem(problems.length ? problems.join(" ") : null);
     onChange(next.slice(0, max));
   };
@@ -80,9 +82,9 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
         )}
       >
         <UploadCloud className="h-9 w-9 text-primary" aria-hidden="true" />
-        <p className="font-medium">{dragging ? "Drop to add" : multiple ? "Drop files here or click to browse" : "Drop your file here or click to browse"}</p>
+        <p className="font-medium">{dragging ? t("workspace.dropHere") : multiple ? t("workspace.dropFiles") : t("workspace.dropOneFile")}</p>
         <p id={`${inputId}-hint`} className="text-xs text-muted-foreground">
-          {label} · {accept.join(", ")} · up to {maxFileMb} MB{multiple ? ` · max ${max} files` : ""}
+          {label} · {accept.join(", ")} · {t("workspace.upToMb", { mb: maxFileMb })}{multiple ? ` · ${t("workspace.maxFiles", { max })}` : ""}
         </p>
         <input
           ref={inputRef}

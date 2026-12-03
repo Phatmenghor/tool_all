@@ -85,9 +85,9 @@ class JobApiTest extends AbstractApiTest {
     @Test
     void unknownPlannedAndUnavailableToolsAreRefused() throws Exception {
         mvc.perform(job("no-such-tool", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
-        mvc.perform(job("compress-image", "{}", ip(), pdf("a.pdf"))).andExpect(status().isConflict()).andExpect(jsonPath("$.data.errorCode").value("TOOL_NOT_AVAILABLE"));
-        mvc.perform(job("word-to-pdf", "{}", ip(), pdf("a.docx"))).andExpect(status().isConflict());               // BLOCKED in the catalog
-        mvc.perform(job("sign-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())         // implemented, but worker does not report it
+        mvc.perform(job("summarize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
+        mvc.perform(job("optimize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound()); // archived
+        mvc.perform(job("sign-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())         // implemented, but stub worker does not report it
                 .andExpect(jsonPath("$.data.errorCode").value("TOOL_UNAVAILABLE"));
         assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process"))).isEmpty();             // never reached the worker
     }
@@ -136,7 +136,7 @@ class JobApiTest extends AbstractApiTest {
         JsonNode d = body(mvc.perform(admin(get("/api/v1/admin/dashboard"))).andExpect(status().isOk()).andReturn()).path("data");
         assertThat(d.path("workerReachable").asBoolean()).isTrue();
         assertThat(d.path("jobsLast24h").asInt()).isGreaterThanOrEqualTo(1);
-        assertThat(d.path("toolsByStatus").path("PLANNED").asInt()).isEqualTo(494);
+        assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(187);
         assertThat(d.path("topTools7d")).isNotEmpty();
     }
 }

@@ -30,6 +30,8 @@ export interface ClientTool {
   downloadFilename?: string;
   /** Hide main textarea when all inputs are structured option fields (e.g. calculators). */
   hideTextInput?: boolean;
+  /** Optional local file picker (e.g. ".pdf") for browser-only viewers. */
+  fileAccept?: string;
   /** Pure browser-side processor — never makes network calls with user data. */
   run: (input: ClientToolInput) => Promise<ClientToolOutput> | ClientToolOutput;
 }

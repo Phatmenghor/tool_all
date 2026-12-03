@@ -1,5 +1,7 @@
 [
-  "case-converter",
-  "json-formatter",
-  "percentage-calculator"
+  "pdf-page-thumbnail-viewer",
+  "pdf-password-strength-checker",
+  "pdf-presentation-mode",
+  "pdf-reader",
+  "pdf-reading-mode"
 ]

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, Download, Loader2 } from "lucide-react";
 import { AppButton } from "@/components/custom";
 import { formatBytes } from "@/components/tools/file-dropzone";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { JobResponse } from "@/types/catalog";
 import { axiosClient } from "@/utils/axios";
 
@@ -29,6 +30,23 @@ const noteOf = (metaJson?: string | null) => {
 };
 
 function KeyValueReport({ data }: { data: Record<string, unknown> }) {
+  if ("result" in data && typeof data.result === "string") {
+    const meta = Object.entries(data).filter(([k, v]) => k !== "result" && k !== "structured" && v !== null && v !== undefined);
+    return (
+      <div className="space-y-3">
+        {meta.length > 0 && (
+          <dl className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-muted-foreground">
+            {meta.map(([k, v]) => (
+              <div key={k}><dt className="inline font-medium">{k}: </dt><dd className="inline">{typeof v === "object" ? JSON.stringify(v) : String(v)}</dd></div>
+            ))}
+          </dl>
+        )}
+        <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap rounded-xl border bg-background p-4 text-sm leading-relaxed">
+          {data.result}
+        </pre>
+      </div>
+    );
+  }
   const rows = Object.entries(data).filter(([, v]) => v !== null && v !== undefined);
   return (
     <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
@@ -69,6 +87,7 @@ function ComparisonReport({ d }: { d: Comparison }) {
 }
 
 export function ResultPanel({ result, isJson }: { result: JobResponse; isJson: boolean }) {
+  const { t } = useOptionalI18n();
   const [json, setJson] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(isJson);
   const [jsonError, setJsonError] = useState<string | null>(null);
@@ -91,7 +110,7 @@ export function ResultPanel({ result, isJson }: { result: JobResponse; isJson: b
   return (
     <section aria-live="polite" aria-label="Result" className="space-y-4 rounded-xl border border-success/30 bg-success/10 p-5">
       <div className="flex items-center gap-2 font-semibold text-success">
-        <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> Done{result.durationMs ? ` in ${(result.durationMs / 1000).toFixed(1)} s` : ""}
+        <CheckCircle2 className="h-5 w-5" aria-hidden="true" /> {result.durationMs ? t("workspace.doneIn", { sec: (result.durationMs / 1000).toFixed(1) }) : t("workspace.done")}
       </div>
       {rows.length > 0 && (
         <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
@@ -101,7 +120,7 @@ export function ResultPanel({ result, isJson }: { result: JobResponse; isJson: b
       {note && <p className="text-sm text-muted-foreground">{note}</p>}
 
       {isJson ? (
-        loading ? <p className="flex items-center gap-2 text-sm"><Loader2 className="h-4 w-4 animate-spin" /> Loading report…</p>
+        loading ? <p className="flex items-center gap-2 text-sm"><Loader2 className="h-4 w-4 animate-spin" /> {t("workspace.loadingReport")}</p>
         : jsonError ? <p className="text-sm text-destructive">{jsonError}</p>
         : json && "pagesA" in json ? <ComparisonReport d={json as unknown as Comparison} />
         : json ? <KeyValueReport data={json} /> : null
@@ -110,12 +129,12 @@ export function ResultPanel({ result, isJson }: { result: JobResponse; isJson: b
       {url && (
         <div className="flex flex-wrap items-center gap-3">
           <AppButton asChild size="lg" className="gap-2">
-            <a href={url} download={result.filename ?? undefined}><Download className="h-4 w-4" /> {isJson ? "Download report (JSON)" : `Download ${result.filename ?? "result"}`}</a>
+            <a href={url} download={result.filename ?? undefined}><Download className="h-4 w-4" /> {isJson ? t("workspace.downloadJson") : t("workspace.downloadResult", { name: result.filename ?? "result" })}</a>
           </AppButton>
           {result.sizeBytes ? <span className="text-sm text-muted-foreground">{formatBytes(result.sizeBytes)}</span> : null}
         </div>
       )}
-      <p className="text-xs text-muted-foreground">For your privacy the file is deleted automatically shortly after processing{result.expiresAt ? "" : ""}.</p>
+      <p className="text-xs text-muted-foreground">{t("workspace.privacyDeleteNote")}</p>
     </section>
   );
 }

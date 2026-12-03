@@ -7,6 +7,7 @@ import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { OptionsForm, OptionValues, defaultsFor, serializeOptions, validateOptions } from "@/components/tools/options-form";
 import { ResultPanel } from "@/components/tools/result-panel";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage, NETWORK_MESSAGE } from "@/lib/errors";
 import { useAppSelector } from "@/redux/store";
 import { selectPlanLimits } from "@/redux/features/account/store/selectors/account-selectors";
@@ -22,6 +23,7 @@ type Phase = "idle" | "uploading" | "processing" | "done" | "error";
  * shown honestly: the progress bar is the browser's actual upload progress; afterwards "Processing" is a busy state, not a percentage.
  */
 export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
+  const { t, locale } = useOptionalI18n();
   const { tool, definition } = detail;
   const limits = useAppSelector(selectPlanLimits);
   const fileRules = definition.files;
@@ -44,12 +46,12 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
 
   const reason = useMemo(() => {
     if (fileRules) {
-      if (files.length < fileRules.min) return fileRules.min === 1 ? `Add a ${fileRules.label.toLowerCase()} to continue` : `Add at least ${fileRules.min} files to continue`;
+      if (files.length < fileRules.min) return fileRules.min === 1 ? t("workspace.addOneFile", { label: fileRules.label.toLowerCase() }) : t("workspace.addMinFiles", { min: fileRules.min });
     }
-    if (definition.extraFile?.required && !extra) return `Add: ${definition.extraFile.label}`;
-    if (definition.extraFile && values["mode"] === "image" && !extra) return `Add: ${definition.extraFile.label}`;
+    if (definition.extraFile?.required && !extra) return t("workspace.addExtra", { label: definition.extraFile.label });
+    if (definition.extraFile && values["mode"] === "image" && !extra) return t("workspace.addExtra", { label: definition.extraFile.label });
     return validateOptions(fields, values);
-  }, [fileRules, files.length, definition.extraFile, extra, fields, values]);
+  }, [fileRules, files.length, definition.extraFile, extra, fields, values, t]);
 
   const reset = () => {
     setPhase("idle");
@@ -71,6 +73,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
     const xhr = new XMLHttpRequest();
     xhrRef.current = xhr;
     xhr.open("POST", `${API}/api/v1/public/jobs`);
+    xhr.setRequestHeader("Accept-Language", locale);
     const token = getToken();
     if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.upload.onprogress = (e) => e.lengthComputable && setProgress(Math.round((e.loaded / e.total) * 100));
@@ -137,7 +140,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
 
       <div className="space-y-3">
         <AppButton size="lg" className="w-full sm:w-auto" loading={busy} disabled={!!reason} onClick={submit}>
-          {phase === "uploading" ? "Uploading…" : phase === "processing" ? "Processing…" : isJson ? "Analyse" : "Process file"}
+          {phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isJson ? t("workspace.analyse") : t("workspace.processFile")}
         </AppButton>
         {!busy && reason && <p className="text-sm text-muted-foreground">{reason}</p>}
       </div>
@@ -145,12 +148,12 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
       {phase === "uploading" && (
         <div className="space-y-1" role="status" aria-live="polite">
           <AppProgress value={progress} aria-label="Upload progress" />
-          <p className="text-xs text-muted-foreground">Uploading {formatBytes(files.reduce((s, f) => s + f.size, 0))}… {progress}%</p>
+          <p className="text-xs text-muted-foreground">{t("workspace.uploadingProgress", { size: formatBytes(files.reduce((s, f) => s + f.size, 0)), progress })}</p>
         </div>
       )}
       {phase === "processing" && (
         <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status" aria-live="polite">
-          <Loader2 className="h-4 w-4 animate-spin" /> Upload complete. Processing your file, this can take a little while for large documents…
+          <Loader2 className="h-4 w-4 animate-spin" /> {t("workspace.processingLong")}
         </p>
       )}
 

@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { SITE_NAME } from "@/lib/site";
 
-interface Labels { tagline: string; rights: string }
+interface Labels { tagline: string; rights: string; tools: string; categories: string; privacy: string; terms: string }
 
-/** Minimal footer: brand, three useful links, copyright. */
+/** Minimal footer: brand, four useful links, copyright. */
 export function SiteFooter({ labels }: { labels: Labels }) {
   const link = "text-muted-foreground transition-colors hover:text-foreground";
   return (
@@ -15,10 +15,10 @@ export function SiteFooter({ labels }: { labels: Labels }) {
           <p className="text-sm text-muted-foreground">{labels.tagline}</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <Link href={ROUTES.PUBLIC.TOOLS} className={link}>Tools</Link>
-          <Link href={ROUTES.PUBLIC.CATEGORIES} className={link}>Categories</Link>
-          <Link href={ROUTES.PUBLIC.PRIVACY} className={link}>Privacy</Link>
-          <Link href={ROUTES.PUBLIC.TERMS} className={link}>Terms</Link>
+          <Link href={ROUTES.PUBLIC.TOOLS} className={link}>{labels.tools}</Link>
+          <Link href={ROUTES.PUBLIC.CATEGORIES} className={link}>{labels.categories}</Link>
+          <Link href={ROUTES.PUBLIC.PRIVACY} className={link}>{labels.privacy}</Link>
+          <Link href={ROUTES.PUBLIC.TERMS} className={link}>{labels.terms}</Link>
         </nav>
       </div>
       <p className="pb-6 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} {SITE_NAME}. {labels.rights}</p>

@@ -285,6 +285,10 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       // Add request ID to headers for tracing
       config.headers = config.headers || {};
       config.headers["X-Request-ID"] = requestId;
+      if (typeof document !== "undefined") {
+        const m = document.cookie.match(/(?:^|;\s*)(?:NEXT_LOCALE|shadowtools_locale)=([^;]+)/);
+        if (m?.[1]) config.headers["Accept-Language"] = decodeURIComponent(m[1]);
+      }
 
       // Handle authentication
       if (requiresAuth) {

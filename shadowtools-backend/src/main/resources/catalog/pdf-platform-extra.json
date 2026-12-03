@@ -1,0 +1,5421 @@
+[
+  {
+    "code": "pdf_ext_pdf_to_webp",
+    "slug": "pdf-to-webp",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to WebP",
+    "khName": "បំលែង PDF ទៅជា WebP",
+    "shortDescription": "Convert PDF pages into WEBP images.",
+    "khShortDesc": "បំលែងទំព័រ PDF ទៅជារូបភាព WEBP។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-webp",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "dpi",
+          "label": "DPI",
+          "type": "select",
+          "default": "150",
+          "options": [
+            {
+              "value": "72",
+              "label": "72 DPI"
+            },
+            {
+              "value": "150",
+              "label": "150 DPI"
+            },
+            {
+              "value": "300",
+              "label": "300 DPI"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "webp|zip"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_tiff",
+    "slug": "pdf-to-tiff",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to TIFF",
+    "khName": "បំលែង PDF ទៅជា TIFF",
+    "shortDescription": "Convert PDF pages into TIFF images.",
+    "khShortDesc": "បំលែងទំព័រ PDF ទៅជារូបភាព TIFF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-tiff",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "dpi",
+          "label": "DPI",
+          "type": "select",
+          "default": "150",
+          "options": [
+            {
+              "value": "72",
+              "label": "72 DPI"
+            },
+            {
+              "value": "150",
+              "label": "150 DPI"
+            },
+            {
+              "value": "300",
+              "label": "300 DPI"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "tiff|zip"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_bmp",
+    "slug": "pdf-to-bmp",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to BMP",
+    "khName": "បំលែង PDF ទៅជា BMP",
+    "shortDescription": "Convert PDF pages into BMP images.",
+    "khShortDesc": "បំលែងទំព័រ PDF ទៅជារូបភាព BMP។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-bmp",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "dpi",
+          "label": "DPI",
+          "type": "select",
+          "default": "150",
+          "options": [
+            {
+              "value": "72",
+              "label": "72 DPI"
+            },
+            {
+              "value": "150",
+              "label": "150 DPI"
+            },
+            {
+              "value": "300",
+              "label": "300 DPI"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "bmp|zip"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_gif",
+    "slug": "pdf-to-gif",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to GIF",
+    "khName": "បំលែង PDF ទៅជា GIF",
+    "shortDescription": "Convert PDF pages into GIF images.",
+    "khShortDesc": "បំលែងទំព័រ PDF ទៅជារូបភាព GIF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-gif",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "dpi",
+          "label": "DPI",
+          "type": "select",
+          "default": "150",
+          "options": [
+            {
+              "value": "72",
+              "label": "72 DPI"
+            },
+            {
+              "value": "150",
+              "label": "150 DPI"
+            },
+            {
+              "value": "300",
+              "label": "300 DPI"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "gif|zip"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_svg",
+    "slug": "pdf-to-svg",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to SVG",
+    "khName": "បំលែង PDF ទៅជា SVG",
+    "shortDescription": "Export PDF pages as scalable SVG vector graphics.",
+    "khShortDesc": "បំលែងទំព័រ PDF ទៅជារូបភាពវ៉ិចទ័រ SVG។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-svg",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "svg|zip"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_html",
+    "slug": "pdf-to-html",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to HTML",
+    "khName": "បំលែង PDF ទៅជា HTML",
+    "shortDescription": "Convert PDF pages into clean HTML markup.",
+    "khShortDesc": "បំលែង PDF ទៅជាឯកសារ HTML។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-html",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "html"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_txt",
+    "slug": "pdf-to-txt",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to TXT",
+    "khName": "បំលែង PDF ទៅជា TXT",
+    "shortDescription": "Extract plain text from a PDF into a downloadable .txt file.",
+    "khShortDesc": "ទាញយកអក្សរពី PDF ជាឯកសារ .txt។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-txt",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "txt"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_csv",
+    "slug": "pdf-to-csv",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to CSV",
+    "khName": "បំលែង PDF ទៅជា CSV",
+    "shortDescription": "Extract structured tables from a PDF into CSV files.",
+    "khShortDesc": "ទាញយកតារាងពី PDF ទៅជាឯកសារ CSV។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-csv",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "csv|zip"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_markdown",
+    "slug": "pdf-to-markdown",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to Markdown",
+    "khName": "បំលែង PDF ទៅជា Markdown",
+    "shortDescription": "Convert PDF content into clean Markdown (.md).",
+    "khShortDesc": "បំលែង PDF ទៅជាឯកសារ Markdown (.md)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-markdown",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "md"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_epub",
+    "slug": "pdf-to-epub",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to EPUB",
+    "khName": "បំលែង PDF ទៅជា EPUB",
+    "shortDescription": "Convert PDF pages into an EPUB e-book.",
+    "khShortDesc": "បំលែង PDF ទៅជាសៀវភៅអេឡិចត្រូនិក EPUB។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-epub",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "epub"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_rtf",
+    "slug": "pdf-to-rtf",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to RTF",
+    "khName": "បំលែង PDF ទៅជា RTF",
+    "shortDescription": "Convert PDF text into Rich Text Format (.rtf).",
+    "khShortDesc": "បំលែង PDF ទៅជាឯកសារ RTF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-rtf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "rtf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_json",
+    "slug": "pdf-to-json",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to JSON",
+    "khName": "បំលែង PDF ទៅជា JSON",
+    "shortDescription": "Export PDF metadata, pages, text, and links as JSON.",
+    "khShortDesc": "នាំចេញទិន្នន័យ PDF ជាទម្រង់ JSON។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-json",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_xml",
+    "slug": "pdf-to-xml",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to XML",
+    "khName": "បំលែង PDF ទៅជា XML",
+    "shortDescription": "Export PDF pages and metadata as structured XML.",
+    "khShortDesc": "នាំចេញទិន្នន័យ PDF ជាទម្រង់ XML។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-xml",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "xml"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_to_pdfa",
+    "slug": "pdf-to-pdfa",
+    "categoryCode": "grp_pdf_01",
+    "name": "PDF to PDF/A",
+    "khName": "បំលែង PDF ទៅជា PDF/A",
+    "shortDescription": "Convert a PDF into archival PDF/A-2b format.",
+    "khShortDesc": "បំលែង PDF ទៅជាទម្រង់ PDF/A សម្រាប់ការរក្សាទុកយូរអង្វែង។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-to-pdfa",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_webp_to_pdf",
+    "slug": "webp-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "WebP to PDF",
+    "khName": "បំលែង WebP ទៅជា PDF",
+    "shortDescription": "Convert WebP images into a PDF document.",
+    "khShortDesc": "បំលែង WebP images ទៅជាឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "webp-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "WebP images",
+        "accept": [
+          ".webp"
+        ],
+        "min": 1,
+        "max": 50
+      },
+      "options": [
+        {
+          "name": "page_size",
+          "label": "Page size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "Letter",
+              "label": "Letter"
+            },
+            {
+              "value": "fit",
+              "label": "Fit image"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_tiff_to_pdf",
+    "slug": "tiff-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "TIFF to PDF",
+    "khName": "បំលែង TIFF ទៅជា PDF",
+    "shortDescription": "Convert TIFF images into a PDF document.",
+    "khShortDesc": "បំលែង TIFF images ទៅជាឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "tiff-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "TIFF images",
+        "accept": [
+          ".tiff",
+          ".tif"
+        ],
+        "min": 1,
+        "max": 50
+      },
+      "options": [
+        {
+          "name": "page_size",
+          "label": "Page size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "Letter",
+              "label": "Letter"
+            },
+            {
+              "value": "fit",
+              "label": "Fit image"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_bmp_to_pdf",
+    "slug": "bmp-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "BMP to PDF",
+    "khName": "បំលែង BMP ទៅជា PDF",
+    "shortDescription": "Convert BMP images into a PDF document.",
+    "khShortDesc": "បំលែង BMP images ទៅជាឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bmp-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "BMP images",
+        "accept": [
+          ".bmp"
+        ],
+        "min": 1,
+        "max": 50
+      },
+      "options": [
+        {
+          "name": "page_size",
+          "label": "Page size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "Letter",
+              "label": "Letter"
+            },
+            {
+              "value": "fit",
+              "label": "Fit image"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_gif_to_pdf",
+    "slug": "gif-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "GIF to PDF",
+    "khName": "បំលែង GIF ទៅជា PDF",
+    "shortDescription": "Convert GIF images into a PDF document.",
+    "khShortDesc": "បំលែង GIF images ទៅជាឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "GIF images",
+        "accept": [
+          ".gif"
+        ],
+        "min": 1,
+        "max": 50
+      },
+      "options": [
+        {
+          "name": "page_size",
+          "label": "Page size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "Letter",
+              "label": "Letter"
+            },
+            {
+              "value": "fit",
+              "label": "Fit image"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_heic_to_pdf",
+    "slug": "heic-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "HEIC to PDF",
+    "khName": "បំលែង HEIC ទៅជា PDF",
+    "shortDescription": "Convert HEIC images into a PDF document.",
+    "khShortDesc": "បំលែង HEIC images ទៅជាឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "heic-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "HEIC images",
+        "accept": [
+          ".heic",
+          ".heif"
+        ],
+        "min": 1,
+        "max": 50
+      },
+      "options": [
+        {
+          "name": "page_size",
+          "label": "Page size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "Letter",
+              "label": "Letter"
+            },
+            {
+              "value": "fit",
+              "label": "Fit image"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_svg_to_pdf",
+    "slug": "svg-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "SVG to PDF",
+    "khName": "បំលែង SVG ទៅជា PDF",
+    "shortDescription": "Convert an SVG vector graphic into a PDF.",
+    "khShortDesc": "បំលែងរូបភាព SVG ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "svg-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "SVG file",
+        "accept": [
+          ".svg"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_csv_to_pdf",
+    "slug": "csv-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "CSV to PDF",
+    "khName": "បំលែង CSV ទៅជា PDF",
+    "shortDescription": "Render a CSV spreadsheet as a formatted PDF table.",
+    "khShortDesc": "បំលែងឯកសារ CSV ទៅជាតារាង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_markdown_to_pdf",
+    "slug": "markdown-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "Markdown to PDF",
+    "khName": "បំលែង Markdown ទៅជា PDF",
+    "shortDescription": "Convert Markdown (.md) files into a styled PDF.",
+    "khShortDesc": "បំលែងឯកសារ Markdown ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "markdown-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Markdown file",
+        "accept": [
+          ".md",
+          ".markdown",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_epub_to_pdf",
+    "slug": "epub-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "EPUB to PDF",
+    "khName": "បំលែង EPUB ទៅជា PDF",
+    "shortDescription": "Convert an EPUB e-book into a PDF document.",
+    "khShortDesc": "បំលែងសៀវភៅ EPUB ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "epub-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "EPUB file",
+        "accept": [
+          ".epub"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_word_to_pdf",
+    "slug": "word-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "Word to PDF",
+    "khName": "បំលែង Word ទៅជា PDF",
+    "shortDescription": "Convert Word document files to PDF using LibreOffice.",
+    "khShortDesc": "បំលែងឯកសារ Word document ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Word document",
+        "accept": [
+          ".docx",
+          ".doc"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_excel_to_pdf",
+    "slug": "excel-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "Excel to PDF",
+    "khName": "បំលែង Excel ទៅជា PDF",
+    "shortDescription": "Convert Excel workbook files to PDF using LibreOffice.",
+    "khShortDesc": "បំលែងឯកសារ Excel workbook ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "excel-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx",
+          ".xls"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_powerpoint_to_pdf",
+    "slug": "powerpoint-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "PowerPoint to PDF",
+    "khName": "បំលែង PowerPoint ទៅជា PDF",
+    "shortDescription": "Convert PowerPoint presentation files to PDF using LibreOffice.",
+    "khShortDesc": "បំលែងឯកសារ PowerPoint presentation ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "powerpoint-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PowerPoint presentation",
+        "accept": [
+          ".pptx",
+          ".ppt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_rtf_to_pdf",
+    "slug": "rtf-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "RTF to PDF",
+    "khName": "បំលែង RTF ទៅជា PDF",
+    "shortDescription": "Convert RTF document files to PDF using LibreOffice.",
+    "khShortDesc": "បំលែងឯកសារ RTF document ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rtf-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "RTF document",
+        "accept": [
+          ".rtf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_odt_to_pdf",
+    "slug": "odt-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "ODT to PDF",
+    "khName": "បំលែង ODT ទៅជា PDF",
+    "shortDescription": "Convert OpenDocument Text files to PDF using LibreOffice.",
+    "khShortDesc": "បំលែងឯកសារ OpenDocument Text ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "odt-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "OpenDocument Text",
+        "accept": [
+          ".odt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_ods_to_pdf",
+    "slug": "ods-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "ODS to PDF",
+    "khName": "បំលែង ODS ទៅជា PDF",
+    "shortDescription": "Convert OpenDocument Spreadsheet files to PDF using LibreOffice.",
+    "khShortDesc": "បំលែងឯកសារ OpenDocument Spreadsheet ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ods-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "OpenDocument Spreadsheet",
+        "accept": [
+          ".ods"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_odp_to_pdf",
+    "slug": "odp-to-pdf",
+    "categoryCode": "grp_pdf_02",
+    "name": "ODP to PDF",
+    "khName": "បំលែង ODP ទៅជា PDF",
+    "shortDescription": "Convert OpenDocument Presentation files to PDF using LibreOffice.",
+    "khShortDesc": "បំលែងឯកសារ OpenDocument Presentation ទៅជា PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "odp-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "OpenDocument Presentation",
+        "accept": [
+          ".odp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_organize_pdf_pages",
+    "slug": "organize-pdf-pages",
+    "categoryCode": "grp_pdf_03",
+    "name": "Organize PDF Pages",
+    "khName": "រៀបចំទំព័រ PDF",
+    "shortDescription": "Reorder and rotate PDF pages in one pass.",
+    "khShortDesc": "រៀបចំលំដាប់ និងបង្វិលទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "organize-pdf-pages",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "order",
+          "label": "Page order (e.g. 3,1,2)",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "rotate",
+          "label": "Rotate degrees (0, 90, 180, 270)",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 270
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_blank_pages",
+    "slug": "add-blank-pages",
+    "categoryCode": "grp_pdf_03",
+    "name": "Add Blank Pages",
+    "khName": "បន្ថែមទំព័រទទេ",
+    "shortDescription": "Insert blank pages at the start, end, or after each page.",
+    "khShortDesc": "បន្ថែមទំព័រទទេទៅក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-blank-pages",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "count",
+          "label": "Blank pages count",
+          "type": "number",
+          "default": 1,
+          "min": 1,
+          "max": 20
+        },
+        {
+          "name": "position",
+          "label": "Position",
+          "type": "select",
+          "default": "end",
+          "options": [
+            {
+              "value": "start",
+              "label": "Start"
+            },
+            {
+              "value": "end",
+              "label": "End"
+            },
+            {
+              "value": "after_each",
+              "label": "After each page"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_duplicate_pdf_pages",
+    "slug": "duplicate-pdf-pages",
+    "categoryCode": "grp_pdf_03",
+    "name": "Duplicate PDF Pages",
+    "khName": "ស្ទួនទំព័រ PDF",
+    "shortDescription": "Duplicate selected PDF pages multiple times.",
+    "khShortDesc": "ស្ទួនទំព័រដែលបានជ្រើសរើសក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "duplicate-pdf-pages",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages",
+          "type": "pageRange",
+          "required": true
+        },
+        {
+          "name": "copies",
+          "label": "Total copies",
+          "type": "number",
+          "default": 2,
+          "min": 2,
+          "max": 10
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_sort_pdf_pages",
+    "slug": "sort-pdf-pages",
+    "categoryCode": "grp_pdf_03",
+    "name": "Sort PDF Pages",
+    "khName": "តម្រៀបទំព័រ PDF",
+    "shortDescription": "Sort PDF pages in reverse, odd-first, even-first, or custom order.",
+    "khShortDesc": "តម្រៀបទំព័រ PDF តាមលំដាប់ដែលចង់បាន។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sort-pdf-pages",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Sort mode",
+          "type": "select",
+          "default": "reverse",
+          "options": [
+            {
+              "value": "reverse",
+              "label": "Reverse"
+            },
+            {
+              "value": "odd_first",
+              "label": "Odd pages first"
+            },
+            {
+              "value": "even_first",
+              "label": "Even pages first"
+            },
+            {
+              "value": "custom",
+              "label": "Custom order"
+            }
+          ]
+        },
+        {
+          "name": "order",
+          "label": "Custom order (if custom)",
+          "type": "text",
+          "default": "",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_crop_pdf",
+    "slug": "crop-pdf",
+    "categoryCode": "grp_pdf_03",
+    "name": "Crop PDF",
+    "khName": "កាត់គែម PDF",
+    "shortDescription": "Crop PDF page margins by percentage.",
+    "khShortDesc": "កាត់គែមទំព័រ PDF តាមភាគរយ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "crop-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "left",
+          "label": "Left %",
+          "type": "number",
+          "default": 5,
+          "min": 0,
+          "max": 45
+        },
+        {
+          "name": "right",
+          "label": "Right %",
+          "type": "number",
+          "default": 5,
+          "min": 0,
+          "max": 45
+        },
+        {
+          "name": "top",
+          "label": "Top %",
+          "type": "number",
+          "default": 5,
+          "min": 0,
+          "max": 45
+        },
+        {
+          "name": "bottom",
+          "label": "Bottom %",
+          "type": "number",
+          "default": 5,
+          "min": 0,
+          "max": 45
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_resize_pdf_pages",
+    "slug": "resize-pdf-pages",
+    "categoryCode": "grp_pdf_03",
+    "name": "Resize PDF Pages",
+    "khName": "ផ្លាស់ប្តូរទំហំទំព័រ PDF",
+    "shortDescription": "Resize PDF pages to A4, Letter, Legal, A3, or A5.",
+    "khShortDesc": "ប្តូរទំហំទំព័រ PDF ទៅជា A4, Letter, Legal, A3 ឬ A5។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "resize-pdf-pages",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "page_size",
+          "label": "Target size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "Letter",
+              "label": "Letter"
+            },
+            {
+              "value": "Legal",
+              "label": "Legal"
+            },
+            {
+              "value": "A3",
+              "label": "A3"
+            },
+            {
+              "value": "A5",
+              "label": "A5"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_change_pdf_page_size",
+    "slug": "change-pdf-page-size",
+    "categoryCode": "grp_pdf_03",
+    "name": "Change PDF Page Size",
+    "khName": "ប្តូរខ្នាតទំព័រ PDF",
+    "shortDescription": "Resize PDF pages to A4, Letter, Legal, A3, or A5.",
+    "khShortDesc": "ប្តូរទំហំទំព័រ PDF ទៅជា A4, Letter, Legal, A3 ឬ A5។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "change-pdf-page-size",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "page_size",
+          "label": "Target size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "Letter",
+              "label": "Letter"
+            },
+            {
+              "value": "Legal",
+              "label": "Legal"
+            },
+            {
+              "value": "A3",
+              "label": "A3"
+            },
+            {
+              "value": "A5",
+              "label": "A5"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_headers_and_footers",
+    "slug": "add-headers-and-footers",
+    "categoryCode": "grp_pdf_03",
+    "name": "Add Headers and Footers",
+    "khName": "បន្ថែមក្បាល និងបាតទំព័រ",
+    "shortDescription": "Add custom header and footer text with page numbers.",
+    "khShortDesc": "បន្ថែមអក្សរក្បាល និងបាតទំព័រលើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-headers-and-footers",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "Header text",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "footer",
+          "label": "Footer text",
+          "type": "text",
+          "default": "Page {page} of {total}",
+          "required": false
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_remove_blank_pages",
+    "slug": "remove-blank-pages",
+    "categoryCode": "grp_pdf_03",
+    "name": "Remove Blank Pages",
+    "khName": "លុបទំព័រទទេ",
+    "shortDescription": "Automatically detect and remove blank pages from a PDF.",
+    "khShortDesc": "លុបទំព័រទទេចេញពី PDF ដោយស្វ័យប្រវត្តិ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-blank-pages",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_interleave_pdf_pages",
+    "slug": "interleave-pdf-pages",
+    "categoryCode": "grp_pdf_03",
+    "name": "Interleave PDF Pages",
+    "khName": "បញ្ចូលទំព័រ PDF ឆ្លាស់គ្នា",
+    "shortDescription": "Interleave pages from two PDFs (useful for duplex scans).",
+    "khShortDesc": "បញ្ចូលទំព័រពីឯកសារ PDF ពីរឆ្លាស់គ្នា។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "interleave-pdf-pages",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Two PDF files",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [
+        {
+          "name": "reverse_second",
+          "label": "Reverse second PDF order",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_split_pdf_by_file_size",
+    "slug": "split-pdf-by-file-size",
+    "categoryCode": "grp_pdf_03",
+    "name": "Split PDF by File Size",
+    "khName": "បំបែក PDF តាមទំហំឯកសារ",
+    "shortDescription": "Split a PDF into parts under a target MB size.",
+    "khShortDesc": "បំបែក PDF ជាផ្នែកៗតាមទំហំ MB។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "split-pdf-by-file-size",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "max_mb",
+          "label": "Max MB per part",
+          "type": "number",
+          "default": 1,
+          "min": 1,
+          "max": 100
+        }
+      ],
+      "output": "pdf|zip"
+    }
+  },
+  {
+    "code": "pdf_ext_split_pdf_by_page_count",
+    "slug": "split-pdf-by-page-count",
+    "categoryCode": "grp_pdf_03",
+    "name": "Split PDF by Page Count",
+    "khName": "បំបែក PDF តាមចំនួនទំព័រ",
+    "shortDescription": "Split a PDF every N pages.",
+    "khShortDesc": "បំបែក PDF រៀងរាល់ N ទំព័រ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "split-pdf-by-page-count",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "every",
+          "label": "Pages per part",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "output": "pdf|zip"
+    }
+  },
+  {
+    "code": "pdf_ext_split_pdf_by_bookmarks",
+    "slug": "split-pdf-by-bookmarks",
+    "categoryCode": "grp_pdf_03",
+    "name": "Split PDF by Bookmarks",
+    "khName": "បំបែក PDF តាមចំណាំ",
+    "shortDescription": "Split a PDF at top-level bookmark chapters.",
+    "khShortDesc": "បំបែក PDF តាមជំពូកចំណាំ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "split-pdf-by-bookmarks",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "pdf_ext_split_pdf_by_text",
+    "slug": "split-pdf-by-text",
+    "categoryCode": "grp_pdf_03",
+    "name": "Split PDF by Text",
+    "khName": "បំបែក PDF តាមអក្សរ",
+    "shortDescription": "Split a PDF whenever pages contain a delimiter phrase.",
+    "khShortDesc": "បំបែក PDF នៅពេលទំព័រមានពាក្យកំណត់។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "split-pdf-by-text",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "delimiter",
+          "label": "Delimiter text",
+          "type": "text",
+          "default": "Chapter",
+          "required": true
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "pdf_ext_edit_pdf_text",
+    "slug": "edit-pdf-text",
+    "categoryCode": "grp_pdf_04",
+    "name": "Edit PDF Text",
+    "khName": "កែសម្រួលអក្សរក្នុង PDF",
+    "shortDescription": "Find and replace text strings across PDF pages.",
+    "khShortDesc": "ស្វែងរក និងជំនួសអក្សរក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "edit-pdf-text",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "find_text",
+          "label": "Find text",
+          "type": "text",
+          "default": "",
+          "required": true
+        },
+        {
+          "name": "replace_text",
+          "label": "Replace with",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_text_to_pdf",
+    "slug": "add-text-to-pdf",
+    "categoryCode": "grp_pdf_04",
+    "name": "Add Text to PDF",
+    "khName": "បន្ថែមអក្សរទៅ PDF",
+    "shortDescription": "Place custom text at chosen coordinates on PDF pages.",
+    "khShortDesc": "បន្ថែមអក្សរទៅលើទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-text-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "default": "",
+          "required": true
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "x",
+          "label": "X %",
+          "type": "number",
+          "default": 10,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "y",
+          "label": "Y %",
+          "type": "number",
+          "default": 10,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "font_size",
+          "label": "Font size",
+          "type": "number",
+          "default": 14,
+          "min": 6,
+          "max": 96
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "color",
+          "default": "#000000"
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_images_to_pdf",
+    "slug": "add-images-to-pdf",
+    "categoryCode": "grp_pdf_04",
+    "name": "Add Images to PDF",
+    "khName": "បន្ថែមរូបភាពទៅ PDF",
+    "shortDescription": "Overlay a PNG, JPG, or WebP image onto PDF pages.",
+    "khShortDesc": "ដាក់រូបភាព PNG/JPG/WebP ទៅលើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-images-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "extraFile": {
+        "name": "image",
+        "label": "Image to place",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "required": true
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "x",
+          "label": "X %",
+          "type": "number",
+          "default": 10,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "y",
+          "label": "Y %",
+          "type": "number",
+          "default": 10,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "width",
+          "label": "Width %",
+          "type": "number",
+          "default": 25,
+          "min": 2,
+          "max": 100
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_shapes_to_pdf",
+    "slug": "add-shapes-to-pdf",
+    "categoryCode": "grp_pdf_04",
+    "name": "Add Shapes to PDF",
+    "khName": "បន្ថែមរាងទៅ PDF",
+    "shortDescription": "Draw rectangles, circles, or lines on PDF pages.",
+    "khShortDesc": "គូររាងចតុកោណ រង្វង់ ឬបន្ទាត់លើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-shapes-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "shape",
+          "label": "Shape",
+          "type": "select",
+          "default": "rect",
+          "options": [
+            {
+              "value": "rect",
+              "label": "Rectangle"
+            },
+            {
+              "value": "circle",
+              "label": "Oval / Circle"
+            },
+            {
+              "value": "line",
+              "label": "Line"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "x",
+          "label": "X %",
+          "type": "number",
+          "default": 15,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "y",
+          "label": "Y %",
+          "type": "number",
+          "default": 15,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "width",
+          "label": "Width %",
+          "type": "number",
+          "default": 30,
+          "min": 1,
+          "max": 95
+        },
+        {
+          "name": "height",
+          "label": "Height %",
+          "type": "number",
+          "default": 15,
+          "min": 1,
+          "max": 95
+        },
+        {
+          "name": "color",
+          "label": "Stroke color",
+          "type": "color",
+          "default": "#2563eb"
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_draw_on_pdf",
+    "slug": "draw-on-pdf",
+    "categoryCode": "grp_pdf_04",
+    "name": "Draw on PDF",
+    "khName": "គូរលើ PDF",
+    "shortDescription": "Draw polyline strokes onto PDF pages.",
+    "khShortDesc": "គូរខ្សែលើទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "draw-on-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "strokes",
+          "label": "Points JSON [[x,y],...]",
+          "type": "text",
+          "default": "[[10,10],[40,20],[70,15]]",
+          "required": true
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "color",
+          "label": "Stroke color",
+          "type": "color",
+          "default": "#ef4444"
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_highlight_pdf",
+    "slug": "highlight-pdf",
+    "categoryCode": "grp_pdf_04",
+    "name": "Highlight PDF",
+    "khName": "បន្លិចអក្សរ PDF",
+    "shortDescription": "Search text and apply highlight pdf annotations.",
+    "khShortDesc": "ស្វែងរក និងធ្វើ Highlight PDF លើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "highlight-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "query",
+          "label": "Text to mark",
+          "type": "text",
+          "default": "",
+          "required": true
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "color",
+          "default": "#fef08a"
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_underline_pdf_text",
+    "slug": "underline-pdf-text",
+    "categoryCode": "grp_pdf_04",
+    "name": "Underline PDF Text",
+    "khName": "គូសបន្ទាត់ក្រោមអក្សរ PDF",
+    "shortDescription": "Search text and apply underline pdf text annotations.",
+    "khShortDesc": "ស្វែងរក និងធ្វើ Underline PDF Text លើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "underline-pdf-text",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "query",
+          "label": "Text to mark",
+          "type": "text",
+          "default": "",
+          "required": true
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "color",
+          "default": "#ef4444"
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_strikethrough_pdf_text",
+    "slug": "strikethrough-pdf-text",
+    "categoryCode": "grp_pdf_04",
+    "name": "Strikethrough PDF Text",
+    "khName": "គូសបន្ទាត់កាត់អក្សរ PDF",
+    "shortDescription": "Search text and apply strikethrough pdf text annotations.",
+    "khShortDesc": "ស្វែងរក និងធ្វើ Strikethrough PDF Text លើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "strikethrough-pdf-text",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "query",
+          "label": "Text to mark",
+          "type": "text",
+          "default": "",
+          "required": true
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "color",
+          "default": "#ef4444"
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_comments_to_pdf",
+    "slug": "add-comments-to-pdf",
+    "categoryCode": "grp_pdf_04",
+    "name": "Add Comments to PDF",
+    "khName": "បន្ថែមមតិយោបល់លើ PDF",
+    "shortDescription": "Attach text comment annotations onto PDF pages.",
+    "khShortDesc": "បន្ថែមមតិយោបល់លើទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-comments-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "comment",
+          "label": "Comment",
+          "type": "text",
+          "default": "",
+          "required": true
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "x",
+          "label": "X %",
+          "type": "number",
+          "default": 15,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "y",
+          "label": "Y %",
+          "type": "number",
+          "default": 15,
+          "min": 0,
+          "max": 95
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_sticky_notes",
+    "slug": "add-sticky-notes",
+    "categoryCode": "grp_pdf_04",
+    "name": "Add Sticky Notes",
+    "khName": "បន្ថែមកំណត់ចំណាំលើ PDF",
+    "shortDescription": "Attach text comment annotations onto PDF pages.",
+    "khShortDesc": "បន្ថែមមតិយោបល់លើទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-sticky-notes",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "comment",
+          "label": "Comment",
+          "type": "text",
+          "default": "",
+          "required": true
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "x",
+          "label": "X %",
+          "type": "number",
+          "default": 15,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "y",
+          "label": "Y %",
+          "type": "number",
+          "default": 15,
+          "min": 0,
+          "max": 95
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_remove_watermark",
+    "slug": "remove-watermark",
+    "categoryCode": "grp_pdf_04",
+    "name": "Remove Watermark",
+    "khName": "លុប Watermark",
+    "shortDescription": "Remove watermark annotations or matching watermark text.",
+    "khShortDesc": "លុប Watermark ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-watermark",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "watermark_text",
+          "label": "Watermark text (optional)",
+          "type": "text",
+          "default": "",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_pdf_background",
+    "slug": "add-pdf-background",
+    "categoryCode": "grp_pdf_04",
+    "name": "Add PDF Background",
+    "khName": "បន្ថែមផ្ទៃខាងក្រោយ PDF",
+    "shortDescription": "Set a background color or image behind PDF pages.",
+    "khShortDesc": "បន្ថែមពណ៌ ឬរូបភាពផ្ទៃខាងក្រោយលើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-pdf-background",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "extraFile": {
+        "name": "image",
+        "label": "Background image (optional)",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp"
+        ],
+        "required": false
+      },
+      "options": [
+        {
+          "name": "color",
+          "label": "Fallback background color",
+          "type": "color",
+          "default": "#fef9c3"
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_change_pdf_background_color",
+    "slug": "change-pdf-background-color",
+    "categoryCode": "grp_pdf_04",
+    "name": "Change PDF Background Color",
+    "khName": "ប្តូរពណ៌ផ្ទៃខាងក្រោយ PDF",
+    "shortDescription": "Apply a solid background color behind PDF pages.",
+    "khShortDesc": "ប្តូរពណ៌ផ្ទៃខាងក្រោយទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "change-pdf-background-color",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "color",
+          "label": "Background color",
+          "type": "color",
+          "default": "#fef9c3"
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_links_to_pdf",
+    "slug": "add-links-to-pdf",
+    "categoryCode": "grp_pdf_04",
+    "name": "Add Links to PDF",
+    "khName": "បន្ថែមតំណភ្ជាប់ទៅ PDF",
+    "shortDescription": "Insert clickable HTTP/HTTPS links on PDF pages.",
+    "khShortDesc": "បន្ថែមតំណភ្ជាប់ URL ទៅលើទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-links-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "url",
+          "label": "Target URL (https://...)",
+          "type": "text",
+          "default": "",
+          "required": true
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "x",
+          "label": "X %",
+          "type": "number",
+          "default": 10,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "y",
+          "label": "Y %",
+          "type": "number",
+          "default": 10,
+          "min": 0,
+          "max": 95
+        },
+        {
+          "name": "width",
+          "label": "Width %",
+          "type": "number",
+          "default": 30,
+          "min": 1,
+          "max": 95
+        },
+        {
+          "name": "height",
+          "label": "Height %",
+          "type": "number",
+          "default": 6,
+          "min": 1,
+          "max": 50
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_edit_pdf_metadata",
+    "slug": "edit-pdf-metadata",
+    "categoryCode": "grp_pdf_04",
+    "name": "Edit PDF Metadata",
+    "khName": "កែសម្រួល Metadata PDF",
+    "shortDescription": "Update title, author, subject, and keywords in a PDF.",
+    "khShortDesc": "កែសម្រួលចំណងជើង អ្នកនិពន្ធ និង Metadata របស់ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "edit-pdf-metadata",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "author",
+          "label": "Author",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "subject",
+          "label": "Subject",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "keywords",
+          "label": "Keywords",
+          "type": "text",
+          "default": "",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_stamps_to_pdf",
+    "slug": "add-stamps-to-pdf",
+    "categoryCode": "grp_pdf_04",
+    "name": "Add Stamps to PDF",
+    "khName": "បន្ថែមត្រាលើ PDF",
+    "shortDescription": "Stamp APPROVED, CONFIDENTIAL, or custom labels on PDF pages.",
+    "khShortDesc": "បន្ថែមត្រាលើទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-stamps-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "stamp",
+          "label": "Stamp label",
+          "type": "text",
+          "default": "APPROVED",
+          "required": true
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        },
+        {
+          "name": "color",
+          "label": "Stamp color",
+          "type": "color",
+          "default": "#16a34a"
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_set_pdf_permissions",
+    "slug": "set-pdf-permissions",
+    "categoryCode": "grp_pdf_05",
+    "name": "Set PDF Permissions",
+    "khName": "កំណត់សិទ្ធិ PDF",
+    "shortDescription": "Set AES-256 owner permissions (print, copy, modify, annotate).",
+    "khShortDesc": "កំណត់សិទ្ធិការពារលើការបោះពុម្ព និងចម្លង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "set-pdf-permissions",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "owner_password",
+          "label": "Owner password",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "allow_print",
+          "label": "Allow printing",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "allow_copy",
+          "label": "Allow copying",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "allow_modify",
+          "label": "Allow modifying",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_redact_pdf",
+    "slug": "redact-pdf",
+    "categoryCode": "grp_pdf_05",
+    "name": "Redact PDF",
+    "khName": "លាក់ព័ត៌មានសម្ងាត់ PDF",
+    "shortDescription": "Permanently redact matching terms or emails/phones from a PDF.",
+    "khShortDesc": "លុបព័ត៌មានសម្ងាត់ជាអចិន្ត្រៃយ៍ចេញពី PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "redact-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "terms",
+          "label": "Comma-separated terms (optional)",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "pattern",
+          "label": "Auto-detect PII",
+          "type": "select",
+          "default": "emails",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "emails",
+              "label": "Emails"
+            },
+            {
+              "value": "phones",
+              "label": "Phone numbers"
+            },
+            {
+              "value": "all_pii",
+              "label": "Emails + Phones"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_perm_remove_sensitive",
+    "slug": "permanently-remove-sensitive-information",
+    "categoryCode": "grp_pdf_05",
+    "name": "Permanently Remove Sensitive Info",
+    "khName": "លុបព័ត៌មានរសើបជាអចិន្ត្រៃយ៍",
+    "shortDescription": "Apply true PDF redaction to permanently strip sensitive text.",
+    "khShortDesc": "លុបអក្សររសើបចេញពី PDF ជាអចិន្ត្រៃយ៍។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "permanently-remove-sensitive-information",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "terms",
+          "label": "Terms to redact",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "pattern",
+          "label": "Pattern",
+          "type": "select",
+          "default": "all_pii",
+          "options": [
+            {
+              "value": "all_pii",
+              "label": "Emails + Phones"
+            },
+            {
+              "value": "emails",
+              "label": "Emails"
+            },
+            {
+              "value": "none",
+              "label": "Terms only"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_remove_hidden_information",
+    "slug": "remove-hidden-information",
+    "categoryCode": "grp_pdf_05",
+    "name": "Remove Hidden Information",
+    "khName": "លុបព័ត៌មានលាក់កំបាំង",
+    "shortDescription": "Strip metadata, annotations, attachments, and bookmarks.",
+    "khShortDesc": "លុប Metadata, ចំណាំ និងឯកសារភ្ជាប់លាក់កំបាំងចេញពី PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-hidden-information",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_password_strength_checker",
+    "slug": "pdf-password-strength-checker",
+    "categoryCode": "grp_pdf_05",
+    "name": "PDF Password Strength Checker",
+    "khName": "ពិនិត្យកម្លាំងពាក្យសម្ងាត់ PDF",
+    "shortDescription": "Evaluate password entropy and strength locally in your browser.",
+    "khShortDesc": "ពិនិត្យកម្លាំងពាក្យសម្ងាត់សម្រាប់ PDF នៅក្នុងកម្មវិធីរុករក។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "pdf-password-strength-checker",
+    "status": "READY",
+    "definition": {
+      "files": null,
+      "options": [],
+      "output": "text"
+    }
+  },
+  {
+    "code": "pdf_ext_verify_pdf_integrity",
+    "slug": "verify-pdf-integrity",
+    "categoryCode": "grp_pdf_05",
+    "name": "Verify PDF Integrity",
+    "khName": "ផ្ទៀងផ្ទាត់សុពលភាព PDF",
+    "shortDescription": "Run qpdf and structural checks to verify PDF integrity.",
+    "khShortDesc": "ផ្ទៀងផ្ទាត់រចនាសម្ព័ន្ធ និងភាពត្រឹមត្រូវនៃ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "verify-pdf-integrity",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_convert_pdf_to_black_and_white",
+    "slug": "convert-pdf-to-black-and-white",
+    "categoryCode": "grp_pdf_06",
+    "name": "Convert PDF to Black and White",
+    "khName": "បំលែង PDF ទៅជាស-ខ្មៅ",
+    "shortDescription": "Convert PDF pages into crisp 1-bit black-and-white.",
+    "khShortDesc": "បំលែងទំព័រ PDF ទៅជាស-ខ្មៅ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "convert-pdf-to-black-and-white",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "dpi",
+          "label": "DPI",
+          "type": "select",
+          "default": "150",
+          "options": [
+            {
+              "value": "72",
+              "label": "72 DPI"
+            },
+            {
+              "value": "150",
+              "label": "150 DPI"
+            },
+            {
+              "value": "300",
+              "label": "300 DPI"
+            }
+          ]
+        },
+        {
+          "name": "threshold",
+          "label": "Threshold (50-230)",
+          "type": "number",
+          "default": 160,
+          "min": 50,
+          "max": 230
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_flatten_pdf",
+    "slug": "flatten-pdf",
+    "categoryCode": "grp_pdf_06",
+    "name": "Flatten PDF",
+    "khName": "បង្រួមស្រទាប់ PDF (Flatten)",
+    "shortDescription": "Flatten PDF cleanly on our secure worker.",
+    "khShortDesc": "ដំណើរការ Flatten PDF លើឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "flatten-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_linearize_pdf",
+    "slug": "linearize-pdf",
+    "categoryCode": "grp_pdf_06",
+    "name": "Linearize PDF",
+    "khName": "បង្កើនល្បឿនបើក PDF តាមវេប",
+    "shortDescription": "Linearize PDF cleanly on our secure worker.",
+    "khShortDesc": "ដំណើរការ Linearize PDF លើឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "linearize-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_repair_pdf",
+    "slug": "repair-pdf",
+    "categoryCode": "grp_pdf_06",
+    "name": "Repair PDF",
+    "khName": "ជួសជុល PDF ខូច",
+    "shortDescription": "Repair PDF cleanly on our secure worker.",
+    "khShortDesc": "ដំណើរការ Repair PDF លើឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "repair-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_remove_duplicate_pdf_objects",
+    "slug": "remove-duplicate-pdf-objects",
+    "categoryCode": "grp_pdf_06",
+    "name": "Remove Duplicate PDF Objects",
+    "khName": "លុបធាតុស្ទួនក្នុង PDF",
+    "shortDescription": "Remove Duplicate PDF Objects cleanly on our secure worker.",
+    "khShortDesc": "ដំណើរការ Remove Duplicate PDF Objects លើឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-duplicate-pdf-objects",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_remove_embedded_images",
+    "slug": "remove-embedded-images",
+    "categoryCode": "grp_pdf_06",
+    "name": "Remove Embedded Images",
+    "khName": "លុបរូបភាពក្នុង PDF",
+    "shortDescription": "Remove Embedded Images cleanly on our secure worker.",
+    "khShortDesc": "ដំណើរការ Remove Embedded Images លើឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-embedded-images",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_remove_embedded_fonts",
+    "slug": "remove-embedded-fonts",
+    "categoryCode": "grp_pdf_06",
+    "name": "Remove Embedded Fonts",
+    "khName": "បង្កើនប្រសិទ្ធភាពពុម្ពអក្សរ PDF",
+    "shortDescription": "Remove Embedded Fonts cleanly on our secure worker.",
+    "khShortDesc": "ដំណើរការ Remove Embedded Fonts លើឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-embedded-fonts",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_pdf",
+    "slug": "ocr-pdf",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR PDF",
+    "khName": "OCR PDF (ស្គាល់អក្សរ)",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR PDF).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR PDF)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_selected_pages",
+    "slug": "ocr-selected-pages",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR Selected Pages",
+    "khName": "OCR ទំព័រដែលបានជ្រើស",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR Selected Pages).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR Selected Pages)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-selected-pages",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_selected_region",
+    "slug": "ocr-selected-region",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR Selected Region",
+    "khName": "OCR តំបន់ដែលបានជ្រើស",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR Selected Region).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR Selected Region)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-selected-region",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_detect_pdf_document_language",
+    "slug": "detect-pdf-document-language",
+    "categoryCode": "grp_pdf_07",
+    "name": "Detect PDF Document Language",
+    "khName": "ស្វែងរកភាសាឯកសារ PDF",
+    "shortDescription": "Run Tesseract OCR / scan processing (Detect PDF Document Language).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (Detect PDF Document Language)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "detect-pdf-document-language",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_auto_rotate_scanned_pages",
+    "slug": "auto-rotate-scanned-pages",
+    "categoryCode": "grp_pdf_07",
+    "name": "Auto-Rotate Scanned Pages",
+    "khName": "បង្វិលទំព័រស្កេនស្វ័យប្រវត្តិ",
+    "shortDescription": "Run Tesseract OCR / scan processing (Auto-Rotate Scanned Pages).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (Auto-Rotate Scanned Pages)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "auto-rotate-scanned-pages",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_deskew_scanned_pdf",
+    "slug": "deskew-scanned-pdf",
+    "categoryCode": "grp_pdf_07",
+    "name": "Deskew Scanned PDF",
+    "khName": "តម្រង់ទំព័រស្កេនដែលផ្អៀង",
+    "shortDescription": "Run Tesseract OCR / scan processing (Deskew Scanned PDF).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (Deskew Scanned PDF)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "deskew-scanned-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_remove_scan_noise",
+    "slug": "remove-scan-noise",
+    "categoryCode": "grp_pdf_07",
+    "name": "Remove Scan Noise",
+    "khName": "លុបស្នាមរំខានលើទំព័រស្កេន",
+    "shortDescription": "Run Tesseract OCR / scan processing (Remove Scan Noise).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (Remove Scan Noise)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-scan-noise",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_enhance_scanned_pdf",
+    "slug": "enhance-scanned-pdf",
+    "categoryCode": "grp_pdf_07",
+    "name": "Enhance Scanned PDF",
+    "khName": "កែលម្អគុណភាពទំព័រស្កេន",
+    "shortDescription": "Run Tesseract OCR / scan processing (Enhance Scanned PDF).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (Enhance Scanned PDF)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "enhance-scanned-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_to_word",
+    "slug": "ocr-to-word",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR to Word",
+    "khName": "OCR ទៅជា Word",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR to Word).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR to Word)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-to-word",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "docx"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_to_excel",
+    "slug": "ocr-to-excel",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR to Excel",
+    "khName": "OCR ទៅជា Excel",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR to Excel).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR to Excel)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-to-excel",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "xlsx"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_to_txt",
+    "slug": "ocr-to-txt",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR to TXT",
+    "khName": "OCR ទៅជា TXT",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR to TXT).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR to TXT)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-to-txt",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "txt"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_to_csv",
+    "slug": "ocr-to-csv",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR to CSV",
+    "khName": "OCR ទៅជា CSV",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR to CSV).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR to CSV)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-to-csv",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_to_json",
+    "slug": "ocr-to-json",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR to JSON",
+    "khName": "OCR ទៅជា JSON",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR to JSON).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR to JSON)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-to-json",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        },
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_handwriting",
+    "slug": "ocr-handwriting",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR Handwriting",
+    "khName": "OCR អក្សរសរសេរដៃ",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR Handwriting).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR Handwriting)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-handwriting",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_receipt",
+    "slug": "ocr-receipt",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR Receipt",
+    "khName": "OCR វិក្កយបត្រតូច",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR Receipt).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR Receipt)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-receipt",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_invoice",
+    "slug": "ocr-invoice",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR Invoice",
+    "khName": "OCR វិក្កយបត្រ",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR Invoice).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR Invoice)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-invoice",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_id_card",
+    "slug": "ocr-id-card",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR ID Card",
+    "khName": "OCR អត្តសញ្ញាណប័ណ្ណ",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR ID Card).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR ID Card)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-id-card",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_ocr_passport",
+    "slug": "ocr-passport",
+    "categoryCode": "grp_pdf_07",
+    "name": "OCR Passport",
+    "khName": "OCR លិខិតឆ្លងដែន",
+    "shortDescription": "Run Tesseract OCR / scan processing (OCR Passport).",
+    "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR Passport)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ocr-passport",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_scan_to_pdf",
+    "slug": "scan-to-pdf",
+    "categoryCode": "grp_pdf_07",
+    "name": "Scan to PDF",
+    "khName": "ស្កេនទៅជា PDF",
+    "shortDescription": "Clean scanned images and create a searchable OCR PDF.",
+    "khShortDesc": "បង្កើត PDF ដែលអាចស្វែងរកអក្សរបានពីរូបភាពស្កេន។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "scan-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Scanned images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".tiff",
+          ".tif"
+        ],
+        "min": 1,
+        "max": 30
+      },
+      "options": [
+        {
+          "name": "lang",
+          "label": "OCR Language",
+          "type": "select",
+          "default": "eng",
+          "options": [
+            {
+              "value": "eng",
+              "label": "English (eng)"
+            },
+            {
+              "value": "khm",
+              "label": "Khmer (khm)"
+            }
+          ]
+        },
+        {
+          "name": "enhance",
+          "label": "Enhance scan contrast",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_create_pdf_forms",
+    "slug": "create-pdf-forms",
+    "categoryCode": "grp_pdf_09",
+    "name": "Create PDF Forms",
+    "khName": "បង្កើតទម្រង់ PDF",
+    "shortDescription": "Create interactive AcroForm text fields in a PDF.",
+    "khShortDesc": "បង្កើតទម្រង់បែបបទ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "create-pdf-forms",
+    "status": "READY",
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "fields",
+          "label": "Comma-separated field names",
+          "type": "text",
+          "default": "full_name,email,date",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_form_builder",
+    "slug": "pdf-form-builder",
+    "categoryCode": "grp_pdf_09",
+    "name": "PDF Form Builder",
+    "khName": "កម្មវិធីបង្កើតទម្រង់ PDF",
+    "shortDescription": "Build fillable PDF forms from field definitions.",
+    "khShortDesc": "បង្កើតទម្រង់ PDF ដែលអាចបំពេញបាន។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-form-builder",
+    "status": "READY",
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "fields",
+          "label": "Comma-separated field names",
+          "type": "text",
+          "default": "full_name,email,phone",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_form_templates",
+    "slug": "pdf-form-templates",
+    "categoryCode": "grp_pdf_09",
+    "name": "PDF Form Templates",
+    "khName": "គំរូទម្រង់ PDF",
+    "shortDescription": "Generate ready-to-fill contact, feedback, or registration PDF forms.",
+    "khShortDesc": "បង្កើតគំរូទម្រង់ PDF ភ្លាមៗ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-form-templates",
+    "status": "READY",
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "template",
+          "label": "Template",
+          "type": "select",
+          "default": "contact",
+          "options": [
+            {
+              "value": "contact",
+              "label": "Contact Form"
+            },
+            {
+              "value": "feedback",
+              "label": "Feedback Form"
+            },
+            {
+              "value": "registration",
+              "label": "Registration Form"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_form_fields",
+    "slug": "extract-pdf-form-fields",
+    "categoryCode": "grp_pdf_09",
+    "name": "Extract PDF Form Fields",
+    "khName": "ទាញយកវាលទម្រង់ PDF",
+    "shortDescription": "Inspect all interactive AcroForm fields and values as JSON.",
+    "khShortDesc": "ទាញយកវាល និងតម្លៃទម្រង់ PDF ជា JSON។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-form-fields",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_fill_pdf_forms",
+    "slug": "fill-pdf-forms",
+    "categoryCode": "grp_pdf_09",
+    "name": "Fill PDF Forms",
+    "khName": "បំពេញទម្រង់ PDF",
+    "shortDescription": "Populate PDF AcroForm fields from a JSON object.",
+    "khShortDesc": "បំពេញវាលទម្រង់ PDF ពីទិន្នន័យ JSON។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "fill-pdf-forms",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "values",
+          "label": "Field values JSON",
+          "type": "textarea",
+          "default": "{\"full_name\":\"Sokha\"}",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_auto_fill_pdf_forms",
+    "slug": "auto-fill-pdf-forms",
+    "categoryCode": "grp_pdf_09",
+    "name": "Auto-Fill PDF Forms",
+    "khName": "បំពេញទម្រង់ PDF ស្វ័យប្រវត្តិ",
+    "shortDescription": "Populate PDF AcroForm fields from a JSON object.",
+    "khShortDesc": "បំពេញវាលទម្រង់ PDF ពីទិន្នន័យ JSON។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "auto-fill-pdf-forms",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "values",
+          "label": "Field values JSON",
+          "type": "textarea",
+          "default": "{\"full_name\":\"Sokha\"}",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_import_pdf_form_data",
+    "slug": "import-pdf-form-data",
+    "categoryCode": "grp_pdf_09",
+    "name": "Import PDF Form Data",
+    "khName": "នាំចូលទិន្នន័យទម្រង់ PDF",
+    "shortDescription": "Populate PDF AcroForm fields from a JSON object.",
+    "khShortDesc": "បំពេញវាលទម្រង់ PDF ពីទិន្នន័យ JSON។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "import-pdf-form-data",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "values",
+          "label": "Field values JSON",
+          "type": "textarea",
+          "default": "{\"full_name\":\"Sokha\"}",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_edit_pdf_form_fields",
+    "slug": "edit-pdf-form-fields",
+    "categoryCode": "grp_pdf_09",
+    "name": "Edit PDF Form Fields",
+    "khName": "កែសម្រួលវាលទម្រង់ PDF",
+    "shortDescription": "Rename interactive form fields inside a PDF.",
+    "khShortDesc": "កែឈ្មោះវាលទម្រង់ក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "edit-pdf-form-fields",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "rename",
+          "label": "Rename map JSON",
+          "type": "textarea",
+          "default": "{}",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_flatten_pdf_forms",
+    "slug": "flatten-pdf-forms",
+    "categoryCode": "grp_pdf_09",
+    "name": "Flatten PDF Forms",
+    "khName": "បង្រួមទម្រង់ PDF",
+    "shortDescription": "Bake filled AcroForm fields permanently into page content.",
+    "khShortDesc": "បង្រួមទិន្នន័យទម្រង់ PDF ទៅជាអក្សរអចិន្ត្រៃយ៍។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "flatten-pdf-forms",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_validate_pdf_form_fields",
+    "slug": "validate-pdf-form-fields",
+    "categoryCode": "grp_pdf_09",
+    "name": "Validate PDF Form Fields",
+    "khName": "ផ្ទៀងផ្ទាត់វាលទម្រង់ PDF",
+    "shortDescription": "Check whether required AcroForm fields are populated.",
+    "khShortDesc": "ផ្ទៀងផ្ទាត់ភាពពេញលេញនៃវាលទម្រង់ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "validate-pdf-form-fields",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_request_electronic_signature",
+    "slug": "request-electronic-signature",
+    "categoryCode": "grp_pdf_10",
+    "name": "Request Electronic Signature",
+    "khName": "ស្នើសុំហត្ថលេខាអេឡិចត្រូនិក",
+    "shortDescription": "Add a signature field for a designated signer.",
+    "khShortDesc": "បន្ថែមប្រអប់ហត្ថលេខាសម្រាប់អ្នកចុះហត្ថលេខា។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "request-electronic-signature",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "signer_name",
+          "label": "Signer name",
+          "type": "text",
+          "default": "Signer 1",
+          "required": true
+        },
+        {
+          "name": "page",
+          "label": "Page",
+          "type": "number",
+          "default": 1,
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_signature_placement_tool",
+    "slug": "signature-placement-tool",
+    "categoryCode": "grp_pdf_10",
+    "name": "Signature Placement Tool",
+    "khName": "ឧបករណ៍ដាក់ទីតាំងហត្ថលេខា",
+    "shortDescription": "Place a signature widget at exact page coordinates.",
+    "khShortDesc": "កំណត់ទីតាំងប្រអប់ហត្ថលេខាលើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "signature-placement-tool",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "page",
+          "label": "Page",
+          "type": "number",
+          "default": 1,
+          "min": 1,
+          "max": 500
+        },
+        {
+          "name": "x",
+          "label": "X %",
+          "type": "number",
+          "default": 60,
+          "min": 0,
+          "max": 90
+        },
+        {
+          "name": "y",
+          "label": "Y %",
+          "type": "number",
+          "default": 80,
+          "min": 0,
+          "max": 90
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_multiple_signature_fields",
+    "slug": "add-multiple-signature-fields",
+    "categoryCode": "grp_pdf_10",
+    "name": "Add Multiple Signature Fields",
+    "khName": "បន្ថែមប្រអប់ហត្ថលេខាច្រើន",
+    "shortDescription": "Insert multiple signature fields onto the final page.",
+    "khShortDesc": "បន្ថែមប្រអប់ហត្ថលេខាច្រើនលើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-multiple-signature-fields",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "count",
+          "label": "Number of fields",
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 6
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_digital_certificate",
+    "slug": "add-digital-certificate",
+    "categoryCode": "grp_pdf_10",
+    "name": "Add Digital Certificate Field",
+    "khName": "បន្ថែមប្រអប់វិញ្ញាបនបត្រឌីជីថល",
+    "shortDescription": "Prepare a PDF with a digital signature certificate field.",
+    "khShortDesc": "រៀបចំប្រអប់វិញ្ញាបនបត្រឌីជីថលលើ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-digital-certificate",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "signer_name",
+          "label": "Signer name",
+          "type": "text",
+          "default": "Authorized Signer",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_verify_pdf_signature",
+    "slug": "verify-pdf-signature",
+    "categoryCode": "grp_pdf_10",
+    "name": "Verify PDF Signature",
+    "khName": "ផ្ទៀងផ្ទាត់ហត្ថលេខា PDF",
+    "shortDescription": "Inspect PDF signature widgets and PKCS#7 ByteRange structure.",
+    "khShortDesc": "ពិនិត្យហត្ថលេខា និងរចនាសម្ព័ន្ធ PKCS#7 ក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "verify-pdf-signature",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_validate_digital_certificate",
+    "slug": "validate-digital-certificate",
+    "categoryCode": "grp_pdf_10",
+    "name": "Validate Digital Certificate",
+    "khName": "ផ្ទៀងផ្ទាត់វិញ្ញាបនបត្រឌីជីថល",
+    "shortDescription": "Inspect PDF signature widgets and PKCS#7 ByteRange structure.",
+    "khShortDesc": "ពិនិត្យហត្ថលេខា និងរចនាសម្ព័ន្ធ PKCS#7 ក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "validate-digital-certificate",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_verify_doc_sig_integrity",
+    "slug": "verify-document-signature-integrity",
+    "categoryCode": "grp_pdf_10",
+    "name": "Verify Signature Integrity",
+    "khName": "ផ្ទៀងផ្ទាត់សុពលភាពហត្ថលេខា",
+    "shortDescription": "Inspect PDF signature widgets and PKCS#7 ByteRange structure.",
+    "khShortDesc": "ពិនិត្យហត្ថលេខា និងរចនាសម្ព័ន្ធ PKCS#7 ក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "verify-document-signature-integrity",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_images",
+    "slug": "extract-pdf-images",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Images",
+    "khName": "ទាញយករូបភាពពី PDF",
+    "shortDescription": "Extract PDF Images from a PDF document.",
+    "khShortDesc": "Extract PDF Images ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-images",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_tables",
+    "slug": "extract-pdf-tables",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Tables",
+    "khName": "ទាញយកតារាងពី PDF",
+    "shortDescription": "Extract PDF Tables from a PDF document.",
+    "khShortDesc": "Extract PDF Tables ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-tables",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pages",
+          "label": "Pages (optional)",
+          "type": "pageRange",
+          "required": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_links",
+    "slug": "extract-pdf-links",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Links",
+    "khName": "ទាញយកតំណភ្ជាប់ពី PDF",
+    "shortDescription": "Extract PDF Links from a PDF document.",
+    "khShortDesc": "Extract PDF Links ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-links",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_annotations",
+    "slug": "extract-pdf-annotations",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Annotations",
+    "khName": "ទាញយកចំណាំពី PDF",
+    "shortDescription": "Extract PDF Annotations from a PDF document.",
+    "khShortDesc": "Extract PDF Annotations ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-annotations",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_attachments",
+    "slug": "extract-pdf-attachments",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Attachments",
+    "khName": "ទាញយកឯកសារភ្ជាប់ពី PDF",
+    "shortDescription": "Extract PDF Attachments from a PDF document.",
+    "khShortDesc": "Extract PDF Attachments ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-attachments",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_bookmarks",
+    "slug": "extract-pdf-bookmarks",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Bookmarks",
+    "khName": "ទាញយកចំណាំទំព័រ PDF",
+    "shortDescription": "Extract PDF Bookmarks from a PDF document.",
+    "khShortDesc": "Extract PDF Bookmarks ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-bookmarks",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_form_data",
+    "slug": "extract-pdf-form-data",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Form Data",
+    "khName": "ទាញយកទិន្នន័យទម្រង់ PDF",
+    "shortDescription": "Extract PDF Form Data from a PDF document.",
+    "khShortDesc": "Extract PDF Form Data ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-form-data",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_fonts",
+    "slug": "extract-pdf-fonts",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Fonts",
+    "khName": "ទាញយកពុម្ពអក្សរពី PDF",
+    "shortDescription": "Extract PDF Fonts from a PDF document.",
+    "khShortDesc": "Extract PDF Fonts ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-fonts",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_page_dimensions",
+    "slug": "extract-pdf-page-dimensions",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Page Dimensions",
+    "khName": "ទាញយកទំហំទំព័រ PDF",
+    "shortDescription": "Extract PDF Page Dimensions from a PDF document.",
+    "khShortDesc": "Extract PDF Page Dimensions ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-page-dimensions",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_colors",
+    "slug": "extract-pdf-colors",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Colors",
+    "khName": "ទាញយកពណ៌ពី PDF",
+    "shortDescription": "Extract PDF Colors from a PDF document.",
+    "khShortDesc": "Extract PDF Colors ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-colors",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_structured_data",
+    "slug": "extract-pdf-structured-data",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Structured Data",
+    "khName": "ទាញយកទិន្នន័យរចនាសម្ព័ន្ធ PDF",
+    "shortDescription": "Extract PDF Structured Data from a PDF document.",
+    "khShortDesc": "Extract PDF Structured Data ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-structured-data",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_extract_pdf_key_value_pairs",
+    "slug": "extract-pdf-key-value-pairs",
+    "categoryCode": "grp_pdf_11",
+    "name": "Extract PDF Key-Value Pairs",
+    "khName": "ទាញយកគូព័ត៌មាន Key-Value ពី PDF",
+    "shortDescription": "Extract PDF Key-Value Pairs from a PDF document.",
+    "khShortDesc": "Extract PDF Key-Value Pairs ចេញពីឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-pdf-key-value-pairs",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_compare_pdf_metadata",
+    "slug": "compare-pdf-metadata",
+    "categoryCode": "grp_pdf_12",
+    "name": "Compare PDF Metadata",
+    "khName": "ប្រៀបធៀប Metadata PDF",
+    "shortDescription": "Compare metadata fields and page counts of two PDFs.",
+    "khShortDesc": "ប្រៀបធៀប Metadata និងចំនួនទំព័រនៃ PDF ពីរ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compare-pdf-metadata",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Two PDF files",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_compare_pdf_text",
+    "slug": "compare-pdf-text",
+    "categoryCode": "grp_pdf_12",
+    "name": "Compare PDF Text",
+    "khName": "ប្រៀបធៀបអក្សរ PDF",
+    "shortDescription": "Compare extracted text page by page between two PDFs.",
+    "khShortDesc": "ប្រៀបធៀបអក្សររវាង PDF ពីរ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compare-pdf-text",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Two PDF files",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [
+        {
+          "name": "ignore_whitespace",
+          "label": "Ignore whitespace",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_detect_document_changes",
+    "slug": "detect-document-changes",
+    "categoryCode": "grp_pdf_12",
+    "name": "Detect Document Changes",
+    "khName": "រកការផ្លាស់ប្តូរក្នុងឯកសារ",
+    "shortDescription": "Detect text differences between two versions of a PDF.",
+    "khShortDesc": "ស្វែងរកការផ្លាស់ប្តូររវាងឯកសារ PDF ពីរ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "detect-document-changes",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Two PDF files",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [
+        {
+          "name": "ignore_whitespace",
+          "label": "Ignore whitespace",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_visual_pdf_comparison",
+    "slug": "visual-pdf-comparison",
+    "categoryCode": "grp_pdf_12",
+    "name": "Visual PDF Comparison",
+    "khName": "ប្រៀបធៀបរូបភាព PDF",
+    "shortDescription": "Generate a visual diff PDF highlighting pixel changes in red.",
+    "khShortDesc": "បង្កើត PDF បង្ហាញភាពខុសគ្នាជារូបភាព។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "visual-pdf-comparison",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Two PDF files",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_compare_pdf_page_images",
+    "slug": "compare-pdf-page-images",
+    "categoryCode": "grp_pdf_12",
+    "name": "Compare PDF Page Images",
+    "khName": "ប្រៀបធៀបរូបភាពទំព័រ PDF",
+    "shortDescription": "Visually overlay and highlight differences between two PDFs.",
+    "khShortDesc": "ប្រៀបធៀបភាពខុសគ្នាលើទំព័រ PDF ជារូបភាព។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compare-pdf-page-images",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "Two PDF files",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_full_text_search",
+    "slug": "pdf-full-text-search",
+    "categoryCode": "grp_pdf_13",
+    "name": "PDF Full-Text Search",
+    "khName": "ស្វែងរកអក្សរពេញក្នុង PDF",
+    "shortDescription": "Search for a query across all pages and count matches.",
+    "khShortDesc": "ស្វែងរកពាក្យក្នុងគ្រប់ទំព័រនៃ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-full-text-search",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "query",
+          "label": "Search query",
+          "type": "text",
+          "default": "",
+          "required": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_search_and_highlight_pdf",
+    "slug": "search-and-highlight-pdf",
+    "categoryCode": "grp_pdf_13",
+    "name": "Search and Highlight PDF",
+    "khName": "ស្វែងរក និងបន្លិចក្នុង PDF",
+    "shortDescription": "Find matching text and apply yellow highlight annotations.",
+    "khShortDesc": "ស្វែងរក និងបន្លិចពាក្យក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "search-and-highlight-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "query",
+          "label": "Search query",
+          "type": "text",
+          "default": "",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_find_and_replace_pdf_text",
+    "slug": "find-and-replace-pdf-text",
+    "categoryCode": "grp_pdf_13",
+    "name": "Find and Replace PDF Text",
+    "khName": "ស្វែងរក និងជំនួសអក្សរ PDF",
+    "shortDescription": "Search and replace text strings inside a PDF.",
+    "khShortDesc": "ស្វែងរក និងជំនួសអក្សរក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "find-and-replace-pdf-text",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "find_text",
+          "label": "Find text",
+          "type": "text",
+          "default": "",
+          "required": true
+        },
+        {
+          "name": "replace_text",
+          "label": "Replace with",
+          "type": "text",
+          "default": "",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_bookmark_manager",
+    "slug": "pdf-bookmark-manager",
+    "categoryCode": "grp_pdf_13",
+    "name": "PDF Bookmark Manager",
+    "khName": "គ្រប់គ្រងចំណាំ PDF",
+    "shortDescription": "Set or replace bookmarks (table of contents) in a PDF.",
+    "khShortDesc": "បន្ថែម ឬកែប្រែចំណាំក្នុង PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-bookmark-manager",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "bookmarks",
+          "label": "Bookmarks JSON",
+          "type": "textarea",
+          "default": "[{\"level\":1,\"title\":\"Chapter 1\",\"page\":1}]",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_table_of_contents_generator",
+    "slug": "pdf-table-of-contents-generator",
+    "categoryCode": "grp_pdf_13",
+    "name": "PDF Table of Contents Generator",
+    "khName": "បង្កើតមាតិកា PDF",
+    "shortDescription": "Prepend a clickable Table of Contents page to a PDF.",
+    "khShortDesc": "បង្កើតទំព័រមាតិកានៅខាងដើម PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-table-of-contents-generator",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_document_outline",
+    "slug": "pdf-document-outline",
+    "categoryCode": "grp_pdf_13",
+    "name": "PDF Document Outline",
+    "khName": "គ្រោងមាតិកា PDF",
+    "shortDescription": "Extract the hierarchical bookmark outline of a PDF.",
+    "khShortDesc": "ទាញយកគ្រោងមាតិកានៃឯកសារ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-document-outline",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_reader",
+    "slug": "pdf-reader",
+    "categoryCode": "grp_pdf_13",
+    "name": "PDF Reader",
+    "khName": "កម្មវិធីអាន PDF",
+    "shortDescription": "Open and view local PDF files directly in your browser (PDF Reader).",
+    "khShortDesc": "បើក និងអានឯកសារ PDF នៅក្នុងកម្មវិធីរុករក (PDF Reader)។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "pdf-reader",
+    "status": "READY",
+    "definition": {
+      "files": null,
+      "options": [],
+      "output": "text"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_reading_mode",
+    "slug": "pdf-reading-mode",
+    "categoryCode": "grp_pdf_13",
+    "name": "PDF Reading Mode",
+    "khName": "របៀបអាន PDF",
+    "shortDescription": "Open and view local PDF files directly in your browser (PDF Reading Mode).",
+    "khShortDesc": "បើក និងអានឯកសារ PDF នៅក្នុងកម្មវិធីរុករក (PDF Reading Mode)។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "pdf-reading-mode",
+    "status": "READY",
+    "definition": {
+      "files": null,
+      "options": [],
+      "output": "text"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_presentation_mode",
+    "slug": "pdf-presentation-mode",
+    "categoryCode": "grp_pdf_13",
+    "name": "PDF Presentation Mode",
+    "khName": "របៀបបង្ហាញ PDF",
+    "shortDescription": "Open and view local PDF files directly in your browser (PDF Presentation Mode).",
+    "khShortDesc": "បើក និងអានឯកសារ PDF នៅក្នុងកម្មវិធីរុករក (PDF Presentation Mode)។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "pdf-presentation-mode",
+    "status": "READY",
+    "definition": {
+      "files": null,
+      "options": [],
+      "output": "text"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_page_thumbnail_viewer",
+    "slug": "pdf-page-thumbnail-viewer",
+    "categoryCode": "grp_pdf_13",
+    "name": "PDF Page Thumbnail Viewer",
+    "khName": "មើលទំព័រ PDF ជាលម្អិត",
+    "shortDescription": "Open and view local PDF files directly in your browser (PDF Page Thumbnail Viewer).",
+    "khShortDesc": "បើក និងអានឯកសារ PDF នៅក្នុងកម្មវិធីរុករក (PDF Page Thumbnail Viewer)។",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "pdf-page-thumbnail-viewer",
+    "status": "READY",
+    "definition": {
+      "files": null,
+      "options": [],
+      "output": "text"
+    }
+  },
+  {
+    "code": "pdf_ext_pdfa_converter",
+    "slug": "pdfa-converter",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF/A Converter",
+    "khName": "បំលែង PDF/A",
+    "shortDescription": "Convert a PDF into archival PDF/A-2b format.",
+    "khShortDesc": "បំលែង PDF ទៅជាទម្រង់ PDF/A។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdfa-converter",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdfa_validator",
+    "slug": "pdfa-validator",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF/A Validator",
+    "khName": "ផ្ទៀងផ្ទាត់ PDF/A",
+    "shortDescription": "Check XMP PDF/A identification metadata.",
+    "khShortDesc": "ផ្ទៀងផ្ទាត់ស្តង់ដារ PDF/A។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdfa-validator",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_portfolio_creator",
+    "slug": "pdf-portfolio-creator",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF Portfolio Creator",
+    "khName": "បង្កើត PDF Portfolio",
+    "shortDescription": "Bundle multiple PDFs as embedded attachments in a portfolio PDF.",
+    "khShortDesc": "បញ្ចូលឯកសារ PDF ច្រើនក្នុង Portfolio តែមួយ។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-portfolio-creator",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF files",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 2,
+        "max": 20
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_booklet_maker",
+    "slug": "pdf-booklet-maker",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF Booklet Maker",
+    "khName": "បង្កើតសៀវភៅតូច PDF",
+    "shortDescription": "Impose PDF pages into a 2-up saddle-stitch booklet layout.",
+    "khShortDesc": "រៀបចំទំព័រ PDF ជាទម្រង់សៀវភៅតូច។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-booklet-maker",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_n_up_pdf",
+    "slug": "n-up-pdf",
+    "categoryCode": "grp_pdf_15",
+    "name": "N-up PDF",
+    "khName": "ដាក់ទំព័រ PDF ច្រើនក្នុងមួយសន្លឹក",
+    "shortDescription": "Arrange 2 or 4 PDF pages per sheet.",
+    "khShortDesc": "ដាក់ ២ ឬ ៤ ទំព័រ PDF ក្នុងមួយសន្លឹក។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "n-up-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "n",
+          "label": "Pages per sheet",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2-up"
+            },
+            {
+              "value": "4",
+              "label": "4-up"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_imposition_tool",
+    "slug": "pdf-imposition-tool",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF Imposition Tool",
+    "khName": "រៀបចំបោះពុម្ព PDF (Imposition)",
+    "shortDescription": "Arrange multiple PDF pages onto print sheets.",
+    "khShortDesc": "រៀបចំទំព័រ PDF សម្រាប់ការបោះពុម្ព។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-imposition-tool",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "n",
+          "label": "Pages per sheet",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2-up"
+            },
+            {
+              "value": "4",
+              "label": "4-up"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_print_ready_converter",
+    "slug": "pdf-print-ready-converter",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF Print-Ready Converter",
+    "khName": "បំលែង PDF សម្រាប់បោះពុម្ព",
+    "shortDescription": "Convert PDF to archival print-ready PDF/A.",
+    "khShortDesc": "បំលែង PDF ឱ្យរួចរាល់សម្រាប់ការបោះពុម្ព។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-print-ready-converter",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_bleed_to_pdf",
+    "slug": "add-bleed-to-pdf",
+    "categoryCode": "grp_pdf_15",
+    "name": "Add Bleed to PDF",
+    "khName": "បន្ថែមគែម Bleed លើ PDF",
+    "shortDescription": "Add 9pt print bleed margins around every PDF page.",
+    "khShortDesc": "បន្ថែមគែម Bleed 9pt ជុំវិញទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-bleed-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_add_margins_to_pdf",
+    "slug": "add-margins-to-pdf",
+    "categoryCode": "grp_pdf_15",
+    "name": "Add Margins to PDF",
+    "khName": "បន្ថែមគែមទំព័រ PDF",
+    "shortDescription": "Expand page margins around every PDF page.",
+    "khShortDesc": "បន្ថែមគែមជុំវិញទំព័រ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-margins-to-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "margin_pt",
+          "label": "Margin (pt)",
+          "type": "number",
+          "default": 36,
+          "min": 4,
+          "max": 200
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_qr_code_generator_for_pdf",
+    "slug": "qr-code-generator-for-pdf",
+    "categoryCode": "grp_pdf_15",
+    "name": "QR Code Generator for PDF",
+    "khName": "បង្កើត QR Code លើ PDF",
+    "shortDescription": "Generate and stamp a QR code onto the first page of a PDF.",
+    "khShortDesc": "បង្កើត និងដាក់ QR Code លើទំព័រទី១នៃ PDF។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "qr-code-generator-for-pdf",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "content",
+          "label": "QR code URL or text",
+          "type": "text",
+          "default": "https://example.com",
+          "required": true
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_page_dimension_analyzer",
+    "slug": "pdf-page-dimension-analyzer",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF Page Dimension Analyzer",
+    "khName": "វិភាគទំហំទំព័រ PDF",
+    "shortDescription": "Analyze PDF internals (PDF Page Dimension Analyzer).",
+    "khShortDesc": "វិភាគព័ត៌មានលម្អិត PDF (PDF Page Dimension Analyzer)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-page-dimension-analyzer",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_font_analyzer",
+    "slug": "pdf-font-analyzer",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF Font Analyzer",
+    "khName": "វិភាគពុម្ពអក្សរ PDF",
+    "shortDescription": "Analyze PDF internals (PDF Font Analyzer).",
+    "khShortDesc": "វិភាគព័ត៌មានលម្អិត PDF (PDF Font Analyzer)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-font-analyzer",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_page_count_analyzer",
+    "slug": "pdf-page-count-analyzer",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF Page Count Analyzer",
+    "khName": "វិភាគចំនួនទំព័រ PDF",
+    "shortDescription": "Analyze PDF internals (PDF Page Count Analyzer).",
+    "khShortDesc": "វិភាគព័ត៌មានលម្អិត PDF (PDF Page Count Analyzer)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-page-count-analyzer",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_file_size_analyzer",
+    "slug": "pdf-file-size-analyzer",
+    "categoryCode": "grp_pdf_15",
+    "name": "PDF File Size Analyzer",
+    "khName": "វិភាគទំហំឯកសារ PDF",
+    "shortDescription": "Analyze PDF internals (PDF File Size Analyzer).",
+    "khShortDesc": "វិភាគព័ត៌មានលម្អិត PDF (PDF File Size Analyzer)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-file-size-analyzer",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_metadata_editor",
+    "slug": "pdf-metadata-editor",
+    "categoryCode": "grp_pdf_info",
+    "name": "PDF Metadata Editor",
+    "khName": "កែសម្រួល Metadata PDF",
+    "shortDescription": "Inspect or update PDF properties (PDF Metadata Editor).",
+    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF Metadata Editor)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-metadata-editor",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "author",
+          "label": "Author",
+          "type": "text",
+          "default": "",
+          "required": false
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_version_checker",
+    "slug": "pdf-version-checker",
+    "categoryCode": "grp_pdf_info",
+    "name": "PDF Version Checker",
+    "khName": "ពិនិត្យកំណែ PDF",
+    "shortDescription": "Inspect or update PDF properties (PDF Version Checker).",
+    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF Version Checker)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-version-checker",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_compatibility_checker",
+    "slug": "pdf-compatibility-checker",
+    "categoryCode": "grp_pdf_info",
+    "name": "PDF Compatibility Checker",
+    "khName": "ពិនិត្យភាពត្រូវគ្នានៃ PDF",
+    "shortDescription": "Inspect or update PDF properties (PDF Compatibility Checker).",
+    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF Compatibility Checker)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-compatibility-checker",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_page_size_checker",
+    "slug": "pdf-page-size-checker",
+    "categoryCode": "grp_pdf_info",
+    "name": "PDF Page Size Checker",
+    "khName": "ពិនិត្យខ្នាតទំព័រ PDF",
+    "shortDescription": "Inspect or update PDF properties (PDF Page Size Checker).",
+    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF Page Size Checker)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-page-size-checker",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_font_inspector",
+    "slug": "pdf-font-inspector",
+    "categoryCode": "grp_pdf_info",
+    "name": "PDF Font Inspector",
+    "khName": "ពិនិត្យពុម្ពអក្សរ PDF",
+    "shortDescription": "Inspect or update PDF properties (PDF Font Inspector).",
+    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF Font Inspector)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-font-inspector",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_structure_analyzer",
+    "slug": "pdf-structure-analyzer",
+    "categoryCode": "grp_pdf_info",
+    "name": "PDF Structure Analyzer",
+    "khName": "វិភាគរចនាសម្ព័ន្ធ PDF",
+    "shortDescription": "Inspect or update PDF properties (PDF Structure Analyzer).",
+    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF Structure Analyzer)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-structure-analyzer",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdfa_compliance_checker",
+    "slug": "pdfa-compliance-checker",
+    "categoryCode": "grp_pdf_info",
+    "name": "PDF/A Compliance Checker",
+    "khName": "ពិនិត្យស្តង់ដារ PDF/A",
+    "shortDescription": "Inspect or update PDF properties (PDF/A Compliance Checker).",
+    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF/A Compliance Checker)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdfa-compliance-checker",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_encryption_inspector",
+    "slug": "pdf-encryption-inspector",
+    "categoryCode": "grp_pdf_info",
+    "name": "PDF Encryption Inspector",
+    "khName": "ពិនិត្យការអ៊ិនគ្រីប PDF",
+    "shortDescription": "Inspect or update PDF properties (PDF Encryption Inspector).",
+    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF Encryption Inspector)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-encryption-inspector",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "pdf_ext_pdf_digital_signature_inspector",
+    "slug": "pdf-digital-signature-inspector",
+    "categoryCode": "grp_pdf_info",
+    "name": "PDF Digital Signature Inspector",
+    "khName": "ពិនិត្យហត្ថលេខាឌីជីថល PDF",
+    "shortDescription": "Inspect or update PDF properties (PDF Digital Signature Inspector).",
+    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF Digital Signature Inspector)។",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-digital-signature-inspector",
+    "status": "READY",
+    "definition": {
+      "files": {
+        "label": "PDF file",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  }
+]

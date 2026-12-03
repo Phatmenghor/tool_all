@@ -27,10 +27,11 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.StreamSupport;
 
 /**
- * Loads the registry (categories.json, tools.json, and pdf-master-243.json) idempotently on startup.
+ * Loads the PDF-only platform registry (15 PDF categories + PDF tool definitions) idempotently on startup.
  */
 @Component
 @Order(0)
@@ -44,26 +45,27 @@ public class CatalogSyncService implements ApplicationRunner {
     private final ToolTranslationRepository toolTranslationRepository;
     private final ObjectMapper mapper;
 
-    private record GroupSeed(String code, String slug, String name, String khName, String icon, String desc, String khDesc, int order, int planned, CategoryStatus status) {}
+    private record CategorySeed(String code, String slug, String name, String khName, String icon, String desc, String khDesc, int order, int planned) {}
 
-    private static final List<GroupSeed> PDF_GROUPS = List.of(
-            new GroupSeed("grp_pdf_01", "convert-pdf", "Convert PDF", "បំលែង PDF", "FileOutput", "Convert PDF files to Word, Excel, PowerPoint, images, and text formats.", "បំលែងឯកសារ PDF ទៅជា Word, Excel, PowerPoint, រូបភាព និងអក្សរ។", 1, 20, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_02", "convert-to-pdf", "Convert to PDF", "បំលែងទៅជា PDF", "FileInput", "Create PDFs from Word, Excel, PowerPoint, images, HTML, and text.", "បង្កើត PDF ពី Word, Excel, PowerPoint, រូបភាព, HTML និងអក្សរ។", 2, 20, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_03", "organize-pdf", "Organize PDF", "រៀបចំទំព័រ PDF", "Layers", "Merge, split, rotate, extract, delete, and reorder PDF pages.", "បញ្ចូល បំបែក បង្វិល ទាញយក លុប និងរៀបចំលំដាប់ទំព័រ PDF។", 3, 18, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_04", "edit-pdf-group", "Edit PDF", "កែសម្រួល PDF", "Pencil", "Edit PDF text, add watermarks, page numbers, annotations, and metadata.", "កែសម្រួលអក្សរ បន្ថែម Watermark និងលេខទំព័រលើ PDF។", 4, 18, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_05", "pdf-security", "PDF Security", "សុវត្ថិភាព PDF", "Shield", "Protect, unlock, set permissions, and redact sensitive PDF content.", "ការពារ ដោះសោ កំណត់សិទ្ធិ និងលាក់ព័ត៌មានសម្ងាត់ក្នុង PDF។", 5, 14, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_06", "compress-optimize", "Compress & Optimize", "បង្រួម និងបង្កើនប្រសិទ្ធភាព PDF", "Minimize2", "Reduce PDF file size, convert to grayscale, and optimize documents.", "កាត់បន្ថយទំហំឯកសារ PDF និងបំលែងទៅជាស-ខ្មៅ។", 6, 12, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_07", "ocr-scanning", "OCR & Scanning", "OCR និងស្កេន PDF", "ScanText", "OCR scanned PDFs and convert scans into searchable documents.", "បំលែងឯកសារស្កេនទៅជាអក្សរដែលអាចស្វែងរកបាន។", 7, 24, CategoryStatus.PLANNED),
-            new GroupSeed("grp_pdf_08", "ai-pdf-tools", "AI PDF Tools", "ឧបករណ៍ AI PDF", "Sparkles", "AI summarization, Q&A, translation, and study tools for PDFs.", "សង្ខេប សួរ-ឆ្លើយ និងបកប្រែឯកសារ PDF ដោយ AI។", 8, 25, CategoryStatus.PLANNED),
-            new GroupSeed("grp_pdf_09", "pdf-forms", "PDF Forms", "ទម្រង់បែបបទ PDF", "ClipboardList", "Create, fill, extract, and flatten interactive PDF forms.", "បង្កើត បំពេញ និងទាញទិន្នន័យពីទម្រង់ PDF។", 9, 11, CategoryStatus.PLANNED),
-            new GroupSeed("grp_pdf_10", "pdf-signatures", "PDF Signatures", "ហត្ថលេខា PDF", "PenTool", "Sign PDF documents and verify digital signatures.", "ចុះហត្ថលេខា និងផ្ទៀងផ្ទាត់ហត្ថលេខាឌីជីថលលើ PDF។", 10, 8, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_11", "extract-pdf-data", "Extract PDF Data", "ទាញយកទិន្នន័យ PDF", "Database", "Extract text, images, tables, links, and metadata from PDFs.", "ទាញយកអក្សរ រូបភាព តារាង និងទិន្នន័យពី PDF។", 11, 15, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_12", "pdf-comparison-group", "PDF Comparison", "ប្រៀបធៀប PDF", "GitCompare", "Compare two PDF documents for text and visual differences.", "ប្រៀបធៀបឯកសារ PDF ពីរ ដើម្បីរកភាពខុសគ្នា។", 12, 5, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_13", "pdf-productivity", "PDF Productivity", "ផលិតភាព PDF", "BookOpen", "PDF reader, search, bookmarks, and workspace productivity tools.", "កម្មវិធីអាន ស្វែងរក និងគ្រប់គ្រងចំណាំ PDF។", 13, 14, CategoryStatus.PLANNED),
-            new GroupSeed("grp_pdf_14", "batch-pdf-tools", "Batch PDF Tools", "ដំណើរការ PDF ជាបាច់", "Files", "Multi-file batch processing workflows with ZIP packaging.", "ដំណើរការឯកសារ PDF ច្រើនក្នុងពេលតែមួយ។", 14, 12, CategoryStatus.PLANNED),
-            new GroupSeed("grp_pdf_15", "advanced-pdf-tools", "Advanced PDF Tools", "ឧបករណ៍ PDF កម្រិតខ្ពស់", "Sliders", "PDF/A compliance, booklets, imposition, and deep inspection.", "PDF/A សៀវភៅតូច និងការវិភាគស៊ីជម្រៅលើ PDF។", 15, 20, CategoryStatus.ACTIVE),
-            new GroupSeed("grp_pdf_16", "automation-api", "Automation & API", "ស្វ័យប្រវត្តិកម្ម និង API", "Webhook", "Workflow automation, developer APIs, webhooks, and queues.", "ស្វ័យប្រវត្តិកម្ម និង API សម្រាប់អ្នកអភិវឌ្ឍន៍។", 16, 7, CategoryStatus.PLANNED)
+    private static final List<CategorySeed> PDF_CATEGORIES = List.of(
+            new CategorySeed("grp_pdf_01", "convert-pdf", "Convert PDF", "បំលែង PDF", "FileOutput", "Convert PDF files to Word, Excel, PowerPoint, images, and text formats.", "បំលែងឯកសារ PDF ទៅជា Word, Excel, PowerPoint, រូបភាព និងអក្សរ។", 1, 19),
+            new CategorySeed("grp_pdf_02", "convert-to-pdf", "Convert to PDF", "បំលែងទៅជា PDF", "FileInput", "Create PDFs from Word, Excel, PowerPoint, images, HTML, and text.", "បង្កើត PDF ពី Word, Excel, PowerPoint, រូបភាព, HTML និងអក្សរ។", 2, 20),
+            new CategorySeed("grp_pdf_03", "organize-pdf", "Organize PDF", "រៀបចំទំព័រ PDF", "Layers", "Merge, split, rotate, extract, delete, crop, and reorder PDF pages.", "បញ្ចូល បំបែក បង្វិល ទាញយក លុប និងរៀបចំលំដាប់ទំព័រ PDF។", 3, 22),
+            new CategorySeed("grp_pdf_04", "edit-pdf-group", "Edit PDF", "កែសម្រួល PDF", "Pencil", "Edit PDF text, add watermarks, shapes, links, annotations, and stamps.", "កែសម្រួលអក្សរ បន្ថែម Watermark រូបភាព និងចំណាំលើ PDF។", 4, 18),
+            new CategorySeed("grp_pdf_05", "pdf-security", "PDF Security", "សុវត្ថិភាព PDF", "Shield", "Protect, unlock, set permissions, redact sensitive content, and verify integrity.", "ការពារ ដោះសោ កំណត់សិទ្ធិ និងលាក់ព័ត៌មានសម្ងាត់ក្នុង PDF។", 5, 8),
+            new CategorySeed("grp_pdf_06", "compress-optimize", "Compress & Optimize", "បង្រួម និងបង្កើនប្រសិទ្ធភាព PDF", "Minimize2", "Reduce PDF file size, flatten, linearize, repair, and convert to grayscale.", "កាត់បន្ថយទំហំឯកសារ PDF និងបង្កើនប្រសិទ្ធភាព។", 6, 9),
+            new CategorySeed("grp_pdf_07", "ocr-scanning", "OCR & Scanning", "OCR និងស្កេន PDF", "ScanText", "OCR scanned PDFs and convert scans into searchable documents.", "បំលែងឯកសារស្កេនទៅជាអក្សរដែលអាចស្វែងរកបាន។", 7, 19),
+            new CategorySeed("grp_pdf_09", "pdf-forms", "PDF Forms", "ទម្រង់បែបបទ PDF", "ClipboardList", "Create, fill, extract, validate, and flatten interactive PDF forms.", "បង្កើត បំពេញ និងទាញទិន្នន័យពីទម្រង់ PDF។", 9, 10),
+            new CategorySeed("grp_pdf_10", "pdf-signatures", "PDF Signatures", "ហត្ថលេខា PDF", "PenTool", "Sign PDF documents and verify digital signatures and certificates.", "ចុះហត្ថលេខា និងផ្ទៀងផ្ទាត់ហត្ថលេខាឌីជីថលលើ PDF។", 10, 8),
+            new CategorySeed("grp_pdf_11", "extract-pdf-data", "Extract PDF Data", "ទាញយកទិន្នន័យ PDF", "Database", "Extract text, images, tables, links, fonts, and structured data from PDFs.", "ទាញយកអក្សរ រូបភាព តារាង និងទិន្នន័យពី PDF។", 11, 13),
+            new CategorySeed("grp_pdf_12", "pdf-comparison-group", "PDF Comparison", "ប្រៀបធៀប PDF", "GitCompare", "Compare two PDF documents for text, metadata, and visual differences.", "ប្រៀបធៀបឯកសារ PDF ពីរ ដើម្បីរកភាពខុសគ្នា។", 12, 6),
+            new CategorySeed("grp_pdf_13", "pdf-productivity", "PDF Productivity", "ផលិតភាព PDF", "BookOpen", "PDF reader, full-text search, bookmarks, and table of contents tools.", "កម្មវិធីអាន ស្វែងរក និងគ្រប់គ្រងចំណាំ PDF។", 13, 10),
+            new CategorySeed("grp_pdf_15", "advanced-pdf-tools", "Advanced PDF Tools", "ឧបករណ៍ PDF កម្រិតខ្ពស់", "Sliders", "PDF/A conversion, booklets, N-up imposition, bleed, and analyzers.", "PDF/A សៀវភៅតូច និងការវិភាគស៊ីជម្រៅលើ PDF។", 14, 14),
+            new CategorySeed("grp_pdf_info", "pdf-info-validation", "PDF Information & Validation", "ព័ត៌មាន និងផ្ទៀងផ្ទាត់ PDF", "FileCheck", "Inspect PDF metadata, version, fonts, structure, encryption, and PDF/A compliance.", "ពិនិត្យមើលព័ត៌មានលម្អិត ទំហំ ពុម្ពអក្សរ និងសុពលភាព PDF។", 15, 10)
     );
+
+    private static final Set<String> RESTORED_ARCHIVED_SLUGS = Set.of("compare-pdf-text", "compare-pdf-pages-visually", "pdfa-converter");
+    private static final Set<String> INFO_VALIDATION_SLUGS = Set.of("pdf-metadata-viewer", "pdf-information-viewer");
 
     private static final Map<String, String> PHASE2_DEFINITIONS = Map.of(
             "pdf-to-png", "{\"files\":{\"label\":\"PDF file\",\"accept\":[\".pdf\"],\"min\":1,\"max\":1},\"options\":[{\"name\":\"dpi\",\"label\":\"DPI\",\"type\":\"select\",\"default\":\"150\",\"options\":[{\"value\":\"72\",\"label\":\"72 DPI\"},{\"value\":\"150\",\"label\":\"150 DPI\"},{\"value\":\"300\",\"label\":\"300 DPI\"}]}],\"output\":\"png|zip\"}",
@@ -77,183 +79,191 @@ public class CatalogSyncService implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) throws IOException {
-        JsonNode categories = read("catalog/categories.json");
-        JsonNode tools = read("catalog/tools.json");
-        JsonNode pdfMaster = read("catalog/pdf-master-243.json");
+        Map<String, ToolCategory> cats = seedPdfCategories();
 
-        Map<String, ToolCategory> byCode = new HashMap<>();
-        int newCats = 0, newTools = 0;
-        for (JsonNode c : categories) {
-            ToolCategory cat = categoryRepository.findByCode(c.path("id").asText()).orElse(null);
-            boolean isNew = cat == null;
-            if (isNew) {
-                cat = new ToolCategory();
-                cat.setCode(c.path("id").asText());
-                cat.setStatus(CategoryStatus.valueOf(c.path("status").asText("PLANNED")));
-                cat.setSeoTitle(c.path("seoTitle").asText(null));
-                cat.setSeoDescription(c.path("seoDescription").asText(null));
-                cat.setIntroContent(c.path("introContent").asText(null));
-                newCats++;
-            }
-            cat.setLevel(0);
-            cat.setName(c.path("name").asText());
-            cat.setSlug(c.path("slug").asText());
-            cat.setIcon(c.path("icon").asText(null));
-            cat.setDescription(c.path("description").asText(null));
-            cat.setSortOrder(c.path("order").asInt());
-            cat.setPlannedTools(c.path("plannedTools").asInt());
-            ToolCategory saved = categoryRepository.save(cat);
-            byCode.put(saved.getCode(), saved);
-            if ("cat_pdf".equals(saved.getCode())) {
-                ensureCategoryTranslations(saved, "ឧបករណ៍ PDF", "បញ្ចូល បំបែក បង្រួម បំលែង និងកែសម្រួលឯកសារ PDF តាមអ៊ីនធឺណិត។");
-            } else {
-                ensureCategoryTranslations(saved, null, null);
+        // Load baseline 25 PDF tool definitions from tools.json (only cat_pdf entries)
+        JsonNode tools = read("catalog/tools.json");
+        Map<String, JsonNode> baselineBySlug = new HashMap<>();
+        for (JsonNode t : tools) {
+            if ("cat_pdf".equals(t.path("categoryId").asText())) {
+                baselineBySlug.put(t.path("slug").asText(), t);
             }
         }
 
-        // Sync baseline tools (keeps 285 non-PDF + 25 existing PDF definitions)
-        for (JsonNode t : tools) {
-            ToolDefinition tool = toolRepository.findByCode(t.path("id").asText()).orElse(null);
-            boolean isNew = tool == null;
+        JsonNode pdfMaster = read("catalog/pdf-master-243.json");
+        Map<String, ToolDefinition> bySlug = new HashMap<>();
+        int newTools = 0;
+
+        for (JsonNode p : pdfMaster) {
+            String code = p.path("code").asText();
+            String slug = p.path("slug").asText();
+            String groupCode = p.path("groupCode").asText();
+            ToolStatus st = ToolStatus.valueOf(p.path("status").asText("PLANNED"));
+            boolean archived = !RESTORED_ARCHIVED_SLUGS.contains(slug) && p.path("archived").asBoolean(false);
+            String engineCode = p.path("engineCode").isNull() ? null : p.path("engineCode").asText();
+
+            ToolCategory targetCat = resolveCategory(cats, groupCode, slug);
+
+            ToolDefinition td = toolRepository.findByCode(code).orElse(null);
+            boolean isNew = td == null;
             if (isNew) {
-                tool = new ToolDefinition();
-                tool.setCode(t.path("id").asText());
-                ToolStatus st = ToolStatus.valueOf(t.path("status").asText("PLANNED"));
-                tool.setStatus(st);
-                tool.setEnabled(true);
-                tool.setPublished(st.isUsable());
-                tool.setArchived(false);
-                if (st.isUsable() || st == ToolStatus.BLOCKED || st == ToolStatus.ENGINE_UNAVAILABLE) {
-                    tool.setEngineCode(t.path("slug").asText());
+                td = new ToolDefinition();
+                td.setCode(code);
+                td.setName(p.path("name").asText());
+                td.setSlug(slug);
+                td.setStrategy("SERVER_PYTHON");
+                td.setTier(ToolTier.FREE);
+                td.setPremium(false);
+                td.setSortOrder(p.path("sortOrder").asInt());
+                td.setStatus(st);
+                td.setEnabled(!archived);
+                td.setPublished(st.isUsable() && !archived);
+                td.setArchived(archived);
+                td.setEngineCode(engineCode);
+                if (PHASE2_DEFINITIONS.containsKey(slug)) {
+                    td.setDefinitionJson(PHASE2_DEFINITIONS.get(slug));
+                } else if (baselineBySlug.containsKey(slug)) {
+                    applyBaselineJson(td, baselineBySlug.get(slug));
                 }
-                tool.setTier(ToolTier.valueOf(t.path("tier").asText("FREE")));
-                tool.setPremium(t.path("premium").asBoolean(false));
-                tool.setSeoTitle(t.path("seoTitle").asText(null));
-                tool.setSeoDescription(t.path("seoDescription").asText(null));
-                tool.setFeatured(t.path("featured").asBoolean(false));
+                newTools++;
+            } else {
+                if (PHASE2_DEFINITIONS.containsKey(slug) && td.getStatus() == ToolStatus.PLANNED) {
+                    td.setStatus(st);
+                    td.setPublished(true);
+                    td.setEnabled(true);
+                    td.setEngineCode(engineCode);
+                    td.setDefinitionJson(PHASE2_DEFINITIONS.get(slug));
+                } else if (td.getStatus() == ToolStatus.IMPLEMENTED && st == ToolStatus.READY) {
+                    td.setStatus(ToolStatus.READY);
+                    td.setEngineCode(engineCode);
+                } else if (td.getStatus() == ToolStatus.BLOCKED && st == ToolStatus.ENGINE_UNAVAILABLE) {
+                    td.setStatus(ToolStatus.ENGINE_UNAVAILABLE);
+                    td.setEngineCode(engineCode);
+                }
+                if (td.getDefinitionJson() == null && baselineBySlug.containsKey(slug)) {
+                    applyBaselineJson(td, baselineBySlug.get(slug));
+                }
+                td.setArchived(archived);
+                if (archived) {
+                    td.setPublished(false);
+                    td.setEnabled(false);
+                }
+            }
+            td.setCategory(targetCat);
+            td.setGroup(null);
+
+            ToolDefinition saved = toolRepository.save(td);
+            bySlug.put(saved.getSlug(), saved);
+            String khName = p.path("khName").isNull() ? null : p.path("khName").asText(null);
+            String khDesc = p.path("khShortDesc").isNull() ? null : p.path("khShortDesc").asText(null);
+            ensureToolTranslations(saved, khName, khDesc);
+        }
+
+        // Wire mergedInto pointers for remaining archived/consolidated entries
+        for (JsonNode p : pdfMaster) {
+            String slug = p.path("slug").asText();
+            if (!RESTORED_ARCHIVED_SLUGS.contains(slug) && !p.path("mergedIntoSlug").isNull()) {
+                String targetSlug = p.path("mergedIntoSlug").asText();
+                ToolDefinition src = bySlug.get(slug);
+                ToolDefinition tgt = bySlug.get(targetSlug);
+                if (src != null && tgt != null && (src.getMergedInto() == null || !src.getMergedInto().getId().equals(tgt.getId()))) {
+                    src.setMergedInto(tgt);
+                    toolRepository.save(src);
+                }
+            }
+        }
+
+        // Sync all Phase 3 implemented & AI-configured PDF tools from pdf-platform-extra.json
+        JsonNode extraTools = read("catalog/pdf-platform-extra.json");
+        int extraOrder = 300;
+        for (JsonNode e : extraTools) {
+            String slug = e.path("slug").asText();
+            String code = e.path("code").asText();
+            String catCode = e.path("categoryCode").asText();
+            ToolCategory cat = cats.getOrDefault(catCode, cats.get("grp_pdf_15"));
+            ToolStatus st = ToolStatus.valueOf(e.path("status").asText("READY"));
+            String strategy = e.path("strategy").asText("SERVER_PYTHON");
+            String engineCode = e.path("engineCode").asText(slug);
+
+            ToolDefinition td = toolRepository.findBySlug(slug).stream().findFirst().orElse(null);
+            if (td == null) {
+                td = toolRepository.findByCode(code).orElseGet(ToolDefinition::new);
+                if (td.getCode() == null) td.setCode(code);
+                td.setSlug(slug);
+                td.setTier(ToolTier.FREE);
+                td.setPremium(false);
+                td.setSortOrder(extraOrder++);
                 newTools++;
             }
-            tool.setCategory(byCode.get(t.path("categoryId").asText()));
-            tool.setName(t.path("name").asText());
-            tool.setSlug(t.path("slug").asText());
-            tool.setShortDescription(t.path("shortDescription").asText(null));
-            String strat = t.path("strategy").asText();
-            if ("PYTHON_WORKER".equals(strat)) strat = "SERVER_PYTHON";
-            tool.setStrategy(strat);
-            tool.setEngine(t.path("engine").asText(null));
-            tool.setSortOrder(t.path("sortOrder").asInt());
-            tool.setVersionLabel(t.path("version").asText("1.0.0"));
-            tool.setLimitations(t.path("limitations").asText(null));
-            tool.setKeywords(t.path("keywords").asText(null));
-            tool.setRelatedSlugs(String.join(",", StreamSupport.stream(t.path("related").spliterator(), false).map(JsonNode::asText).toList()));
-            tool.setDefinitionJson(mapper.writeValueAsString(t));
-            ToolDefinition savedTool = toolRepository.save(tool);
-            ensureToolTranslations(savedTool, t.path("khName").asText(null), t.path("khShortDescription").asText(null));
+            td.setCategory(cat);
+            td.setGroup(null);
+            td.setName(e.path("name").asText());
+            td.setShortDescription(e.path("shortDescription").asText(null));
+            td.setStrategy(strategy);
+            td.setEngineCode(engineCode);
+            td.setStatus(st);
+            td.setEnabled(true);
+            td.setPublished(st.isUsable());
+            td.setArchived(false);
+            td.setMergedInto(null);
+            td.setSeoTitle(e.path("name").asText() + " Online - Free PDF Tool | ShadowTools");
+            td.setSeoDescription(e.path("shortDescription").asText(null));
+            td.setDefinitionJson(mapper.writeValueAsString(e.path("definition")));
+            ToolDefinition saved = toolRepository.save(td);
+            bySlug.put(saved.getSlug(), saved);
+            ensureToolTranslations(saved, e.path("khName").asText(null), e.path("khShortDesc").asText(null));
         }
 
-        // Sync 16 PDF child groups and all 243 master PDF entries
-        ToolCategory pdfRoot = byCode.get("cat_pdf");
-        if (pdfRoot != null) {
-            Map<String, ToolCategory> groups = seedPdfGroups(pdfRoot);
-            Map<String, ToolDefinition> bySlug = new HashMap<>();
-            for (JsonNode p : pdfMaster) {
-                String code = p.path("code").asText();
-                String slug = p.path("slug").asText();
-                String groupCode = p.path("groupCode").asText();
-                ToolStatus st = ToolStatus.valueOf(p.path("status").asText("PLANNED"));
-                boolean archived = p.path("archived").asBoolean(false);
-                String engineCode = p.path("engineCode").isNull() ? null : p.path("engineCode").asText();
-
-                ToolDefinition td = toolRepository.findByCode(code).orElse(null);
-                boolean isNew = td == null;
-                if (isNew) {
-                    td = new ToolDefinition();
-                    td.setCode(code);
-                    td.setCategory(pdfRoot);
-                    td.setName(p.path("name").asText());
-                    td.setSlug(slug);
-                    td.setStrategy("SERVER_PYTHON");
-                    td.setTier(ToolTier.FREE);
-                    td.setPremium(false);
-                    td.setSortOrder(p.path("sortOrder").asInt());
-                    td.setStatus(st);
-                    td.setEnabled(!archived);
-                    td.setPublished(st.isUsable() && !archived);
-                    td.setArchived(archived);
-                    td.setEngineCode(engineCode);
-                    if (PHASE2_DEFINITIONS.containsKey(slug)) {
-                        td.setDefinitionJson(PHASE2_DEFINITIONS.get(slug));
-                    }
-                    newTools++;
-                } else {
-                    // Preserve admin overrides, but ensure group, archived, and new Phase-2 engine mappings sync cleanly
-                    if (PHASE2_DEFINITIONS.containsKey(slug) && td.getStatus() == ToolStatus.PLANNED) {
-                        td.setStatus(st);
-                        td.setPublished(true);
-                        td.setEnabled(true);
-                        td.setEngineCode(engineCode);
-                        td.setDefinitionJson(PHASE2_DEFINITIONS.get(slug));
-                    } else if (td.getStatus() == ToolStatus.IMPLEMENTED && st == ToolStatus.READY) {
-                        td.setStatus(ToolStatus.READY);
-                        td.setEngineCode(engineCode);
-                    } else if (td.getStatus() == ToolStatus.BLOCKED && st == ToolStatus.ENGINE_UNAVAILABLE) {
-                        td.setStatus(ToolStatus.ENGINE_UNAVAILABLE);
-                        td.setEngineCode(engineCode);
-                    }
-                    td.setArchived(archived);
-                    if (archived) {
-                        td.setPublished(false);
-                        td.setEnabled(false);
-                    }
-                }
-                if (groups.containsKey(groupCode)) {
-                    td.setGroup(groups.get(groupCode));
-                }
-                ToolDefinition saved = toolRepository.save(td);
-                bySlug.put(saved.getSlug(), saved);
-                String khName = p.path("khName").isNull() ? null : p.path("khName").asText(null);
-                String khDesc = p.path("khShortDesc").isNull() ? null : p.path("khShortDesc").asText(null);
-                ensureToolTranslations(saved, khName, khDesc);
-            }
-
-            // Second pass: wire mergedInto pointers for consolidated / batch entries
-            for (JsonNode p : pdfMaster) {
-                if (!p.path("mergedIntoSlug").isNull()) {
-                    String targetSlug = p.path("mergedIntoSlug").asText();
-                    ToolDefinition src = bySlug.get(p.path("slug").asText());
-                    ToolDefinition tgt = bySlug.get(targetSlug);
-                    if (src != null && tgt != null && (src.getMergedInto() == null || !src.getMergedInto().getId().equals(tgt.getId()))) {
-                        src.setMergedInto(tgt);
-                        toolRepository.save(src);
-                    }
-                }
-            }
-        }
-        log.info("Catalog synced: {} categories ({} new), {} baseline + 243 PDF entries ({} new)", categories.size(), newCats, tools.size(), newTools);
+        log.info("PDF Platform Catalog synced: {} categories, {} master + {} extra PDF entries ({} new)", cats.size(), pdfMaster.size(), extraTools.size(), newTools);
     }
 
-    private Map<String, ToolCategory> seedPdfGroups(ToolCategory pdfRoot) {
-        Map<String, ToolCategory> groups = new HashMap<>();
-        for (GroupSeed g : PDF_GROUPS) {
-            ToolCategory grp = categoryRepository.findByCode(g.code()).orElseGet(() -> {
+    private ToolCategory resolveCategory(Map<String, ToolCategory> cats, String groupCode, String slug) {
+        if (INFO_VALIDATION_SLUGS.contains(slug)) {
+            return cats.get("grp_pdf_info");
+        }
+        if (cats.containsKey(groupCode)) {
+            return cats.get(groupCode);
+        }
+        return cats.get("grp_pdf_15");
+    }
+
+    private void applyBaselineJson(ToolDefinition td, JsonNode t) {
+        td.setShortDescription(t.path("shortDescription").asText(null));
+        td.setLimitations(t.path("limitations").asText(null));
+        td.setSeoTitle(t.path("seoTitle").asText(null));
+        td.setSeoDescription(t.path("seoDescription").asText(null));
+        td.setKeywords(t.path("keywords").asText(null));
+        td.setFeatured(t.path("featured").asBoolean(false));
+        td.setRelatedSlugs(String.join(",", StreamSupport.stream(t.path("related").spliterator(), false).map(JsonNode::asText).toList()));
+        try {
+            td.setDefinitionJson(mapper.writeValueAsString(t));
+        } catch (Exception ignored) {}
+    }
+
+    private Map<String, ToolCategory> seedPdfCategories() {
+        Map<String, ToolCategory> cats = new HashMap<>();
+        for (CategorySeed g : PDF_CATEGORIES) {
+            ToolCategory cat = categoryRepository.findByCode(g.code()).orElseGet(() -> {
                 ToolCategory c = new ToolCategory();
                 c.setCode(g.code());
-                c.setStatus(g.status());
                 return c;
             });
-            grp.setParent(pdfRoot);
-            grp.setLevel(1);
-            grp.setName(g.name());
-            grp.setSlug(g.slug());
-            grp.setIcon(g.icon());
-            grp.setDescription(g.desc());
-            grp.setSortOrder(g.order());
-            grp.setPlannedTools(g.planned());
-            ToolCategory saved = categoryRepository.save(grp);
+            cat.setParent(null);
+            cat.setLevel(0);
+            cat.setStatus(CategoryStatus.ACTIVE);
+            cat.setName(g.name());
+            cat.setSlug(g.slug());
+            cat.setIcon(g.icon());
+            cat.setDescription(g.desc());
+            cat.setSortOrder(g.order());
+            cat.setPlannedTools(g.planned());
+            if (cat.getSeoTitle() == null) cat.setSeoTitle(g.name() + " Online - Free PDF Tools | ShadowTools");
+            if (cat.getSeoDescription() == null) cat.setSeoDescription(g.desc());
+            ToolCategory saved = categoryRepository.save(cat);
             ensureCategoryTranslations(saved, g.khName(), g.khDesc());
-            groups.put(g.code(), saved);
+            cats.put(g.code(), saved);
         }
-        return groups;
+        return cats;
     }
 
     private void ensureCategoryTranslations(ToolCategory c, String khName, String khDesc) {

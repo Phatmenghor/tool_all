@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CategoryIcon } from "@/components/site/category-icon";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { useI18n } from "@/context/i18n-provider";
 import { categoryGlow, categoryGradient } from "@/lib/category-tone";
 import { CategorySummary } from "@/types/catalog";
 
 /** Category card: tinted gradient surface, large icon, name, tool count and an arrow that slides in on hover. */
 export function CategoryCard({ category }: { category: CategorySummary }) {
+  const { t } = useI18n();
   const n = category.implementedTools;
   return (
     <Link
@@ -23,7 +27,7 @@ export function CategoryCard({ category }: { category: CategorySummary }) {
       <div className="relative min-w-0 flex-1">
         <h3 className="truncate text-lg font-bold leading-snug tracking-tight">{category.name}</h3>
         <p className="mt-0.5 inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-          {n} {n === 1 ? "tool" : "tools"}
+          {n === 1 ? t("catalog.toolCountOne") : t("catalog.toolCount", { count: n })}
         </p>
       </div>
       <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all duration-300 group-hover:translate-x-1 group-hover:bg-primary group-hover:text-primary-foreground">

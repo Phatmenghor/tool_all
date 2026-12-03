@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Check, Copy, Download, Play, RotateCcw, Sparkles } from "lucide-react";
 import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
 import { OptionsForm, OptionValues, defaultsFor } from "@/components/tools/options-form";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { loadClientTool } from "@/tools/registry";
 import type { ClientTool, ClientToolOutput } from "@/tools/types";
 import type { ToolDetail } from "@/types/catalog";
@@ -21,6 +22,7 @@ function mergeDefaults(fields: ToolDetail["definition"]["options"], presetOption
 }
 
 export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
+  const { t } = useOptionalI18n();
   const { tool, definition, presetOptions } = detail;
   const fields = useMemo(() => definition.options ?? [], [definition.options]);
   const engineCode = tool.engineCode || tool.slug;
@@ -28,6 +30,8 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const [engine, setEngine] = useState<ClientTool | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [text, setText] = useState("");
+  const [localFiles, setLocalFiles] = useState<File[]>([]);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [values, setValues] = useState<OptionValues>(() => mergeDefaults(fields, presetOptions));
   const [output, setOutput] = useState<ClientToolOutput | null>(null);
   const [runError, setRunError] = useState<string | null>(null);
@@ -54,12 +58,12 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   }, [engineCode]);
 
   const execute = useCallback(
-    async (nextText: string, nextValues: OptionValues, activeEngine: ClientTool | null) => {
+    async (nextText: string, nextValues: OptionValues, activeEngine: ClientTool | null, filesArg?: File[]) => {
       if (!activeEngine) return;
       setRunning(true);
       setRunError(null);
       try {
-        const res = await activeEngine.run({ text: nextText, options: nextValues });
+        const res = await activeEngine.run({ text: nextText, options: nextValues, files: filesArg ?? localFiles });
         setOutput(res);
       } catch (err) {
         setOutput(null);
@@ -68,8 +72,14 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
         setRunning(false);
       }
     },
-    []
+    [localFiles]
   );
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   useEffect(() => {
     if (!engine?.liveRun) return;
@@ -158,20 +168,49 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
 
       {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={running} />}
 
+      {engine?.fileAccept && (
+        <div className="space-y-3">
+          <label htmlFor="client-local-file" className="block text-sm font-medium">
+            {t("workspace.selectLocalFile", { accept: engine.fileAccept })}
+          </label>
+          <input
+            id="client-local-file"
+            type="file"
+            accept={engine.fileAccept}
+            onChange={(e) => {
+              const list = Array.from(e.target.files ?? []);
+              setLocalFiles(list);
+              if (previewUrl) URL.revokeObjectURL(previewUrl);
+              const nextUrl = list[0] ? URL.createObjectURL(list[0]) : null;
+              setPreviewUrl(nextUrl);
+              void execute(text, values, engine, list);
+            }}
+            className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-primary-foreground"
+          />
+          {previewUrl && (
+            <iframe
+              src={previewUrl}
+              title={tool.name}
+              className="h-[520px] w-full rounded-2xl border bg-background"
+            />
+          )}
+        </div>
+      )}
+
       <div className={engine?.hideTextInput ? "space-y-4" : "grid gap-5 lg:grid-cols-2"}>
         {!engine?.hideTextInput && (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label htmlFor="client-tool-input" className="text-sm font-medium">
-                {engine?.inputLabel ?? "Input"}
+                {engine?.inputLabel ?? t("workspace.input")}
               </label>
-              <span className="text-xs text-muted-foreground">{text.length} chars</span>
+              <span className="text-xs text-muted-foreground">{t("workspace.chars", { count: text.length })}</span>
             </div>
             <textarea
               id="client-tool-input"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={engine?.inputPlaceholder ?? "Paste or type your input here..."}
+              placeholder={engine?.inputPlaceholder ?? t("workspace.inputPlaceholder")}
               rows={10}
               className="w-full rounded-2xl border bg-background p-4 font-mono text-sm outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
             />
@@ -181,18 +220,18 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label htmlFor="client-tool-output" className="text-sm font-medium">
-              {engine?.outputLabel ?? "Output"}
+              {engine?.outputLabel ?? t("workspace.output")}
             </label>
             <div className="flex items-center gap-2">
               {output?.text && (
                 <>
                   <AppButton type="button" size="sm" variant="outline" onClick={handleCopy}>
                     {copied ? <Check className="mr-1.5 h-3.5 w-3.5" /> : <Copy className="mr-1.5 h-3.5 w-3.5" />}
-                    {copied ? "Copied" : "Copy"}
+                    {copied ? t("workspace.copied") : t("workspace.copy")}
                   </AppButton>
                   <AppButton type="button" size="sm" variant="outline" onClick={handleDownload}>
                     <Download className="mr-1.5 h-3.5 w-3.5" />
-                    Download
+                    {t("workspace.download")}
                   </AppButton>
                 </>
               )}
@@ -202,7 +241,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
             id="client-tool-output"
             readOnly
             value={output?.text ?? ""}
-            placeholder="Result will appear here..."
+            placeholder={t("workspace.outputPlaceholder")}
             rows={engine?.hideTextInput ? 5 : 10}
             className="w-full rounded-2xl border bg-muted/30 p-4 font-mono text-sm outline-none"
           />
@@ -231,12 +270,12 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
         {!engine?.liveRun && (
           <AppButton type="button" size="lg" loading={running} disabled={!engine} onClick={() => void execute(text, values, engine)}>
             <Play className="mr-2 h-4 w-4" />
-            Run
+            {t("workspace.run")}
           </AppButton>
         )}
         <AppButton type="button" variant="outline" onClick={handleReset}>
           <RotateCcw className="mr-2 h-4 w-4" />
-          Clear
+          {t("workspace.clear")}
         </AppButton>
       </div>
     </AppCard>

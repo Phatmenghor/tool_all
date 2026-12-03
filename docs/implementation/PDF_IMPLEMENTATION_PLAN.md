@@ -1,0 +1,7 @@
+# ShadowTools — PDF Implementation Plan
+
+1. **Database & Catalog Cleanup (`V20`, `CatalogSyncService`):** Removed non-PDF categories/tools while preserving user accounts, jobs, plans, and audit logs. Promoted the 15 PDF categories to `level = 0` with English and Khmer translations.
+2. **System & Python Dependencies:** Installed `tesseract` (5.5.5) + `tesseract-lang` (`4.1.0`, `eng`+`khm`), `ghostscript` (10.08.0), `libreoffice` (26.8.3.1), `qpdf`, `poppler`, and Python packages (`pdfplumber`, `pytesseract`, `ocrmypdf`, `pdf2image`, `pikepdf`, `ebooklib`, `markdown`, `pillow-heif`, `cairosvg`, `striprtf`, `pyHanko`, `pyhanko-certvalidator`).
+3. **Worker Engines (207 total):** Implemented modular engines across `convert.py`, `convert_extra.py`, `office.py`, `pages.py`, `organize_extra.py`, `edit.py`, `edit_extra.py`, `security.py`, `security_optimize_extra.py`, `stamp.py`, `html_text.py`, `info.py`, `ocr.py`, `forms_signatures.py` (with PKCS#7/X.509 verification), `extract_compare_info_advanced.py`, and `ai_pdf.py`.
+4. **Client-Side PDF Tools (5 total):** Implemented `pdf-password-strength-checker` and 4 local browser PDF viewers (`pdf-reader`, `pdf-reading-mode`, `pdf-presentation-mode`, `pdf-page-thumbnail-viewer`).
+5. **Security, i18n & Registry Parity:** Synchronized `EngineRegistry.java` (207 codes) and `client-manifest.json` (5 codes); wired EN/KH `Accept-Language` (`NEXT_LOCALE`) across backend & frontend (`115` i18n keys).

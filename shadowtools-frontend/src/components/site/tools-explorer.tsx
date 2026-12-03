@@ -8,6 +8,7 @@ import { AppCombobox } from "@/components/custom/app-combobox";
 import { CategoryIcon } from "@/components/site/category-icon";
 import { ToolGrid } from "@/components/site/tool-grid";
 import { CustomPagination } from "@/components/shared/common/custom-pagination";
+import { useI18n } from "@/context/i18n-provider";
 import { usePublicCategories } from "@/hooks/use-public-categories";
 import { useDebounce } from "@/utils/debounce/debounce";
 import { categoryGradient } from "@/lib/category-tone";
@@ -24,6 +25,7 @@ interface GroupChip {
 }
 
 export function ToolsExplorer({ initialCategory = "", initialGroup = "", initialQuery = "" }: { initialCategory?: string; initialGroup?: string; initialQuery?: string }) {
+  const { t, locale } = useI18n();
   const [category, setCategory] = useState(initialCategory);
   const [group, setGroup] = useState(initialGroup);
   const [groups, setGroups] = useState<GroupChip[]>([]);
@@ -39,7 +41,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
     const targetCat = category || "pdf-tools";
     let active = true;
     axiosClient
-      .get<{ data: GroupChip[] }>(`/api/v1/public/categories/${targetCat}/groups`)
+      .get<{ data: GroupChip[] }>(`/api/v1/public/categories/${targetCat}/groups`, { params: { lang: locale } })
       .then((res) => {
         if (active) setGroups((res.data.data ?? []).filter((g) => g.status === "ACTIVE"));
       })
@@ -47,7 +49,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
         if (active) setGroups([]);
       });
     return () => { active = false; };
-  }, [category]);
+  }, [category, locale]);
 
   const load = useCallback(async () => {
     const id = ++request.current;
@@ -59,14 +61,14 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
         groupSlug: group || undefined,
         pageNo: page,
         pageSize: PAGE_SIZE,
-      });
+      }, { params: { lang: locale } });
       if (id === request.current) setData(res.data.data);
     } catch {
       if (id === request.current) setData(null);
     } finally {
       if (id === request.current) setLoading(false);
     }
-  }, [debounced, category, group, page]);
+  }, [debounced, category, group, page, locale]);
 
   useEffect(() => {
     load();
@@ -79,9 +81,9 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
       {/* header: title on the left, category combobox + search on the right */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">All tools</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t("nav.tools")}</h1>
           <p className="mt-1 text-muted-foreground" aria-live="polite">
-            {loading && !data ? "Loading…" : `${total} ${total === 1 ? "tool" : "tools"} ready to use`}
+            {loading && !data ? t("catalog.loading") : total === 1 ? t("catalog.readyCountOne") : t("catalog.readyCount", { count: total })}
           </p>
         </div>
 
@@ -102,10 +104,10 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
               }))}
               onSearchChange={searchCategories}
               loading={loadingCategories}
-              placeholder="All categories"
-              searchPlaceholder="Search categories"
-              clearLabel="All categories"
-              emptyText="No category found"
+              placeholder={t("catalog.allCategories")}
+              searchPlaceholder={t("catalog.searchCategories")}
+              clearLabel={t("catalog.allCategories")}
+              emptyText={t("catalog.noCategoryFound")}
             />
           </div>
 
@@ -114,15 +116,15 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
             <input
               value={query}
               onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-              placeholder="Search tools"
-              aria-label="Search tools"
+              placeholder={t("catalog.searchTools")}
+              aria-label={t("catalog.searchTools")}
               maxLength={100}
               className="h-11 w-full rounded-full bg-card pl-11 pr-10 text-sm ring-1 ring-border/70 outline-none transition placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
             />
             {loading ? (
               <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
             ) : query ? (
-              <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setPage(1); }} className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent">
+              <button type="button" aria-label={t("catalog.clearSearch")} onClick={() => { setQuery(""); setPage(1); }} className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent">
                 <X className="h-3 w-3" />
               </button>
             ) : null}
@@ -131,7 +133,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
       </div>
 
       {groups.length > 0 && (
-        <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="PDF groups">
+        <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t("catalog.allGroups")}>
           <button
             type="button"
             onClick={() => { setGroup(""); setPage(1); }}
@@ -139,7 +141,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
               !group ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
             }`}
           >
-            All groups
+            {t("catalog.allGroups")}
           </button>
           {groups.map((g) => (
             <button

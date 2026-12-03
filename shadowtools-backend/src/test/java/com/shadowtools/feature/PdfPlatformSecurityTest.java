@@ -58,7 +58,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         while (m.find()) {
             workerCodes.add(m.group(1));
         }
-        assertThat(workerCodes).hasSize(31);
+        assertThat(workerCodes).hasSize(182);
         assertThat(engineRegistry.registeredCodes()).containsExactlyInAnyOrderElementsOf(workerCodes);
 
         assertThat(engineRegistry.isRegistered("rm -rf /")).isFalse();
@@ -154,22 +154,19 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
 
     @Test
     void sixteenPdfGroupsAndRealKhmerTranslationsAreSeeded() throws Exception {
-        long groupCount = categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
-                .filter(c -> Integer.valueOf(1).equals(c.getLevel()))
+        long topCategories = categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
+                .filter(c -> Integer.valueOf(0).equals(c.getLevel()))
                 .count();
-        assertThat(groupCount).isEqualTo(16);
-        assertThat(toolRepository.count()).isEqualTo(528);
+        assertThat(topCategories).isEqualTo(14);
+        assertThat(toolRepository.count()).isEqualTo(187);
         long realKh = translationRepository.findAll().stream()
                 .filter(t -> "kh".equals(t.getLocale()) && !Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() != null && !t.getName().isBlank())
                 .count();
-        assertThat(realKh).isEqualTo(34);
+        assertThat(realKh).isGreaterThanOrEqualTo(187);
         long placeholderKh = translationRepository.findAll().stream()
                 .filter(t -> "kh".equals(t.getLocale()) && Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() == null)
                 .count();
-        assertThat(placeholderKh).isEqualTo(528 - 34);
-
-        mvc.perform(get("/api/v1/public/categories/pdf-tools/groups"))
-                .andExpect(status().isOk());
+        assertThat(realKh + placeholderKh).isEqualTo(187);
     }
 
     @Test

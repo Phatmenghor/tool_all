@@ -22,7 +22,7 @@ def sniff(data: bytes) -> str | None:
     if b"%PDF-" in head[:1024]:
         return "pdf"
     if head.startswith(b"PK\x03\x04"):
-        return "zip"  # docx / xlsx / pptx
+        return "zip"  # docx / xlsx / pptx / odt / ods / odp / epub
     if head.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
         return "ole"  # legacy doc / xls / ppt
     if head.startswith(b"\xff\xd8\xff"):
@@ -31,12 +31,42 @@ def sniff(data: bytes) -> str | None:
         return "png"
     if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
         return "webp"
+    if head[:4] in (b"II*\x00", b"MM\x00*"):
+        return "tiff"
+    if head[:2] == b"BM":
+        return "bmp"
+    if head[:6] in (b"GIF87a", b"GIF89a"):
+        return "gif"
+    if len(head) >= 12 and head[4:8] == b"ftyp" and head[8:12] in (b"heic", b"heix", b"hevc", b"hevx", b"mif1", b"msf1"):
+        return "heic"
+    if head.lstrip().startswith((b"{\\rtf", b"{\\RTF")):
+        return "rtf"
+    stripped = head.lstrip()
+    if b"<svg" in stripped[:512].lower():
+        return "svg"
+    if b"<html" in stripped[:512].lower() or b"<!doctype html" in stripped[:512].lower():
+        return "html"
+    if b"\x00" not in head:
+        return "text"
     return None
 
 
 EXT_KIND = {
-    ".pdf": {"pdf"}, ".docx": {"zip"}, ".xlsx": {"zip"}, ".pptx": {"zip"}, ".doc": {"ole"}, ".xls": {"ole"}, ".ppt": {"ole"},
-    ".jpg": {"jpeg"}, ".jpeg": {"jpeg"}, ".png": {"png"}, ".webp": {"webp"},
+    ".pdf": {"pdf"},
+    ".docx": {"zip"}, ".xlsx": {"zip"}, ".pptx": {"zip"},
+    ".odt": {"zip"}, ".ods": {"zip"}, ".odp": {"zip"}, ".epub": {"zip"},
+    ".doc": {"ole"}, ".xls": {"ole"}, ".ppt": {"ole"},
+    ".jpg": {"jpeg"}, ".jpeg": {"jpeg"},
+    ".png": {"png"},
+    ".webp": {"webp"},
+    ".tiff": {"tiff"}, ".tif": {"tiff"},
+    ".bmp": {"bmp"},
+    ".gif": {"gif"},
+    ".heic": {"heic"}, ".heif": {"heic"},
+    ".rtf": {"rtf"},
+    ".svg": {"svg", "text"},
+    ".html": {"html", "text"}, ".htm": {"html", "text"},
+    ".txt": {"text"}, ".csv": {"text"}, ".md": {"text"}, ".markdown": {"text"},
 }
 
 

@@ -78,3 +78,10 @@ export function useI18n(): I18nContextValue {
   if (!ctx) throw new Error("useI18n must be used within I18nProvider");
   return ctx;
 }
+
+const FALLBACK_T = translator(DEFAULT_LOCALE);
+
+export function useOptionalI18n(): { locale: Locale; t: (key: string, vars?: Record<string, string | number>) => string } {
+  const ctx = useContext(I18nContext);
+  return ctx ? { locale: ctx.locale, t: ctx.t } : { locale: DEFAULT_LOCALE, t: FALLBACK_T };
+}

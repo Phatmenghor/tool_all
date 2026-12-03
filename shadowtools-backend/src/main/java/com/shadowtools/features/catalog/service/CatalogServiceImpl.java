@@ -8,10 +8,14 @@ import com.shadowtools.enums.catalog.ToolStatus;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.audit.service.AuditLogService;
 import com.shadowtools.features.catalog.dto.CatalogDtos.*;
+import com.shadowtools.features.catalog.models.CategoryTranslation;
 import com.shadowtools.features.catalog.models.ToolCategory;
 import com.shadowtools.features.catalog.models.ToolDefinition;
+import com.shadowtools.features.catalog.models.ToolTranslation;
+import com.shadowtools.features.catalog.repository.CategoryTranslationRepository;
 import com.shadowtools.features.catalog.repository.ToolCategoryRepository;
 import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
+import com.shadowtools.features.catalog.repository.ToolTranslationRepository;
 import com.shadowtools.features.jobs.service.WorkerClient;
 import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.PaginationResponse;
@@ -41,6 +45,8 @@ public class CatalogServiceImpl implements CatalogService {
 
     private final ToolCategoryRepository categoryRepository;
     private final ToolDefinitionRepository toolRepository;
+    private final CategoryTranslationRepository categoryTranslationRepository;
+    private final ToolTranslationRepository toolTranslationRepository;
     private final PaginationMapper paginationMapper;
     private final WorkerClient workerClient;
     private final ToolUsability toolUsability;
@@ -52,15 +58,20 @@ public class CatalogServiceImpl implements CatalogService {
     // ───────────── public ─────────────
 
     @Override
-    @Cacheable(cacheNames = "categories", sync = true)
-    public List<CategorySummary> getCategories() {
+    @Cacheable(cacheNames = "categories", key = "'en'", sync = true)
+    public List<CategorySummary> getCategories() { return getCategories("en"); }
+
+    @Override
+    @Cacheable(cacheNames = "categories", key = "#locale", sync = true)
+    public List<CategorySummary> getCategories(String locale) {
         Map<UUID, int[]> counts = counts();
+        Map<UUID, CategoryTranslation> catTrans = catTranslations(locale);
         // the public site only shows top-level categories that have at least one tool people can use
         return categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
                 .filter(c -> (c.getLevel() == null || c.getLevel() == 0)
                         && c.getStatus() != CategoryStatus.DISABLED
                         && counts.getOrDefault(c.getId(), new int[]{0, 0})[1] > 0)
-                .map(c -> summary(c, counts)).toList();
+                .map(c -> summary(c, counts, false, catTrans.get(c.getId()))).toList();
     }
 
     @Override
@@ -68,16 +79,21 @@ public class CatalogServiceImpl implements CatalogService {
         Map<UUID, int[]> counts = counts();
         return categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
                 .filter(c -> c.getLevel() == null || c.getLevel() == 0)
-                .map(c -> summary(c, counts, true)).toList();
+                .map(c -> summary(c, counts, true, null)).toList();
     }
 
     @Override
-    public PaginationResponse<ToolSummary> searchTools(ToolFilterRequest f, boolean admin) {
+    public PaginationResponse<ToolSummary> searchTools(ToolFilterRequest f, boolean admin) { return searchTools(f, admin, "en"); }
+
+    @Override
+    public PaginationResponse<ToolSummary> searchTools(ToolFilterRequest f, boolean admin, String locale) {
         String sort = SORTABLE.contains(f.getSortBy()) ? f.getSortBy() : "sortOrder";
         String dir = "createdAt".equals(f.getSortBy()) ? f.getSortDirection() : ("ASC");
         Page<ToolDefinition> page = toolRepository.findAll(spec(f, admin), PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), sort, dir));
         Map<String, Boolean> avail = workerClient.availableTools();
-        return paginationMapper.toPaginationResponse(page, list -> list.stream().map(t -> tool(t, avail, admin)).toList());
+        Map<UUID, ToolTranslation> tt = admin ? Map.of() : toolTranslations(locale);
+        Map<UUID, CategoryTranslation> ct = admin ? Map.of() : catTranslations(locale);
+        return paginationMapper.toPaginationResponse(page, list -> list.stream().map(t -> tool(t, avail, admin, tt.get(t.getId()), ct.get(t.getCategory().getId()))).toList());
     }
 
     private Specification<ToolDefinition> spec(ToolFilterRequest f, boolean admin) {
@@ -106,12 +122,18 @@ public class CatalogServiceImpl implements CatalogService {
     }
 
     @Override
-    @Cacheable(cacheNames = "toolDetail", key = "#slug", sync = true)
-    public ToolDetail getTool(String slug) {
+    @Cacheable(cacheNames = "toolDetail", key = "#slug + ':en'", sync = true)
+    public ToolDetail getTool(String slug) { return getTool(slug, "en"); }
+
+    @Override
+    @Cacheable(cacheNames = "toolDetail", key = "#slug + ':' + #locale", sync = true)
+    public ToolDetail getTool(String slug, String locale) {
         Map<String, Boolean> avail = workerClient.availableTools();
         ToolDefinition t = toolRepository.findBySlug(slug).stream().findFirst()
                 .filter(x -> toolUsability.isPubliclyConfigured(x))
                 .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        Map<UUID, ToolTranslation> tt = toolTranslations(locale);
+        Map<UUID, CategoryTranslation> ct = catTranslations(locale);
         JsonNode def;
         try {
             def = mapper.readTree(t.getDefinitionJson() == null ? "{}" : t.getDefinitionJson());
@@ -130,30 +152,56 @@ public class CatalogServiceImpl implements CatalogService {
                         && x.getCategory().getId().equals(t.getCategory().getId()))
                 .collect(Collectors.toMap(ToolDefinition::getSlug, x -> x, (a, b) -> a));
         List<ToolSummary> related = Arrays.stream(Optional.ofNullable(t.getRelatedSlugs()).orElse("").split(","))
-                .filter(s -> !s.isBlank()).map(byCatSlug::get).filter(Objects::nonNull).map(x -> tool(x, avail)).toList();
+                .filter(s -> !s.isBlank()).map(byCatSlug::get).filter(Objects::nonNull)
+                .map(x -> tool(x, avail, false, tt.get(x.getId()), ct.get(x.getCategory().getId()))).toList();
         String canonical = props.getSite().getPublicUrl() + "/" + slug;
-        return new ToolDetail(tool(t, avail), def, t.getLimitations(), t.getSeoTitle(), t.getSeoDescription(), t.getKeywords(), canonical, t.getVersionLabel(), presetOfSlug, presetOptions, related);
+        ToolTranslation tr = tt.get(t.getId());
+        String seoTitle = nonBlank(tr != null ? tr.getSeoTitle() : null, t.getSeoTitle());
+        String seoDesc = nonBlank(tr != null ? tr.getSeoDescription() : null, t.getSeoDescription());
+        String kw = nonBlank(tr != null ? tr.getKeywords() : null, t.getKeywords());
+        return new ToolDetail(tool(t, avail, false, tr, ct.get(t.getCategory().getId())), def, t.getLimitations(), seoTitle, seoDesc, kw, canonical, t.getVersionLabel(), presetOfSlug, presetOptions, related);
     }
 
     @Override
-    @Cacheable(cacheNames = "popularTools", key = "#limit", sync = true)
-    public List<ToolSummary> getPopular(int limit) {
+    @Cacheable(cacheNames = "popularTools", key = "#limit + ':en'", sync = true)
+    public List<ToolSummary> getPopular(int limit) { return getPopular(limit, "en"); }
+
+    @Override
+    @Cacheable(cacheNames = "popularTools", key = "#limit + ':' + #locale", sync = true)
+    public List<ToolSummary> getPopular(int limit, String locale) {
         Map<String, Boolean> avail = workerClient.availableTools();
-        return toolRepository.findPopular(USABLE, PageRequest.of(0, clamp(limit))).stream().map(t -> tool(t, avail)).toList();
+        Map<UUID, ToolTranslation> tt = toolTranslations(locale);
+        Map<UUID, CategoryTranslation> ct = catTranslations(locale);
+        return toolRepository.findPopular(USABLE, PageRequest.of(0, clamp(limit))).stream()
+                .map(t -> tool(t, avail, false, tt.get(t.getId()), ct.get(t.getCategory().getId()))).toList();
     }
 
     @Override
-    @Cacheable(cacheNames = "recentTools", key = "#limit", sync = true)
-    public List<ToolSummary> getRecent(int limit) {
+    @Cacheable(cacheNames = "recentTools", key = "#limit + ':en'", sync = true)
+    public List<ToolSummary> getRecent(int limit) { return getRecent(limit, "en"); }
+
+    @Override
+    @Cacheable(cacheNames = "recentTools", key = "#limit + ':' + #locale", sync = true)
+    public List<ToolSummary> getRecent(int limit, String locale) {
         Map<String, Boolean> avail = workerClient.availableTools();
-        return toolRepository.findRecent(USABLE, PageRequest.of(0, clamp(limit))).stream().map(t -> tool(t, avail)).toList();
+        Map<UUID, ToolTranslation> tt = toolTranslations(locale);
+        Map<UUID, CategoryTranslation> ct = catTranslations(locale);
+        return toolRepository.findRecent(USABLE, PageRequest.of(0, clamp(limit))).stream()
+                .map(t -> tool(t, avail, false, tt.get(t.getId()), ct.get(t.getCategory().getId()))).toList();
     }
 
     @Override
-    @Cacheable(cacheNames = "featuredTools", key = "#limit", sync = true)
-    public List<ToolSummary> getFeatured(int limit) {
+    @Cacheable(cacheNames = "featuredTools", key = "#limit + ':en'", sync = true)
+    public List<ToolSummary> getFeatured(int limit) { return getFeatured(limit, "en"); }
+
+    @Override
+    @Cacheable(cacheNames = "featuredTools", key = "#limit + ':' + #locale", sync = true)
+    public List<ToolSummary> getFeatured(int limit, String locale) {
         Map<String, Boolean> avail = workerClient.availableTools();
-        return toolRepository.findFeatured(USABLE, PageRequest.of(0, clamp(limit))).stream().map(t -> tool(t, avail)).toList();
+        Map<UUID, ToolTranslation> tt = toolTranslations(locale);
+        Map<UUID, CategoryTranslation> ct = catTranslations(locale);
+        return toolRepository.findFeatured(USABLE, PageRequest.of(0, clamp(limit))).stream()
+                .map(t -> tool(t, avail, false, tt.get(t.getId()), ct.get(t.getCategory().getId()))).toList();
     }
 
     @Override
@@ -338,21 +386,51 @@ public class CatalogServiceImpl implements CatalogService {
         return m;
     }
 
-    private CategorySummary summary(ToolCategory c, Map<UUID, int[]> counts) { return summary(c, counts, false); }
+    private Map<UUID, CategoryTranslation> catTranslations(String locale) {
+        if (!"kh".equals(locale)) return Map.of();
+        return categoryTranslationRepository.findByLocale("kh").stream()
+                .collect(Collectors.toMap(ct -> ct.getCategory().getId(), ct -> ct, (a, b) -> a));
+    }
 
-    private CategorySummary summary(ToolCategory c, Map<UUID, int[]> counts, boolean admin) {
+    private Map<UUID, ToolTranslation> toolTranslations(String locale) {
+        if (!"kh".equals(locale)) return Map.of();
+        return toolTranslationRepository.findByLocale("kh").stream()
+                .collect(Collectors.toMap(tt -> tt.getTool().getId(), tt -> tt, (a, b) -> a));
+    }
+
+    private static String nonBlank(String preferred, String fallback) {
+        return (preferred != null && !preferred.isBlank()) ? preferred : fallback;
+    }
+
+    private CategorySummary summary(ToolCategory c, Map<UUID, int[]> counts, boolean admin) { return summary(c, counts, admin, null); }
+
+    private CategorySummary summary(ToolCategory c, Map<UUID, int[]> counts, boolean admin, CategoryTranslation tr) {
         int[] k = counts.getOrDefault(c.getId(), new int[]{0, 0});
-        return new CategorySummary(c.getId(), c.getCode(), c.getName(), c.getSlug(), c.getIcon(), c.getDescription(), c.getStatus(),
-                Math.max(c.getPlannedTools(), k[0]), k[1], c.getSeoTitle(), c.getSeoDescription(), c.getIntroContent(),
+        return new CategorySummary(
+                c.getId(), c.getCode(),
+                nonBlank(tr != null ? tr.getName() : null, c.getName()),
+                c.getSlug(), c.getIcon(),
+                nonBlank(tr != null ? tr.getDescription() : null, c.getDescription()),
+                c.getStatus(),
+                Math.max(c.getPlannedTools(), k[0]), k[1],
+                nonBlank(tr != null ? tr.getSeoTitle() : null, c.getSeoTitle()),
+                nonBlank(tr != null ? tr.getSeoDescription() : null, c.getSeoDescription()),
+                nonBlank(tr != null ? tr.getIntroContent() : null, c.getIntroContent()),
                 admin ? c.getCreatedAt() : null, admin ? c.getUpdatedAt() : null, admin ? c.getCreatedBy() : null, admin ? c.getUpdatedBy() : null);
     }
 
-    private ToolSummary tool(ToolDefinition t, Map<String, Boolean> avail) { return tool(t, avail, false); }
+    private ToolSummary tool(ToolDefinition t, Map<String, Boolean> avail, boolean admin) { return tool(t, avail, admin, null, null); }
 
-    private ToolSummary tool(ToolDefinition t, Map<String, Boolean> avail, boolean admin) {
+    private ToolSummary tool(ToolDefinition t, Map<String, Boolean> avail, boolean admin, ToolTranslation tr, CategoryTranslation ctr) {
         boolean usable = toolUsability.isPubliclyVisibleAndUsable(t, avail);
-        return new ToolSummary(t.getId(), t.getCode(), t.getName(), t.getSlug(), t.getCategory().getSlug(), t.getCategory().getName(), t.getCategory().getIcon(),
-                t.getShortDescription(), toolUsability.effectiveStrategy(t), toolUsability.effectiveEngineCode(t),
+        return new ToolSummary(
+                t.getId(), t.getCode(),
+                nonBlank(tr != null ? tr.getName() : null, t.getName()),
+                t.getSlug(), t.getCategory().getSlug(),
+                nonBlank(ctr != null ? ctr.getName() : null, t.getCategory().getName()),
+                t.getCategory().getIcon(),
+                nonBlank(tr != null ? tr.getShortDescription() : null, t.getShortDescription()),
+                toolUsability.effectiveStrategy(t), toolUsability.effectiveEngineCode(t),
                 t.getTier(), Boolean.TRUE.equals(t.getPremium()), t.getStatus(), usable, Boolean.TRUE.equals(t.getFeatured()),
                 admin ? t.getCreatedAt() : null, admin ? t.getUpdatedAt() : null, admin ? t.getCreatedBy() : null, admin ? t.getUpdatedBy() : null);
     }

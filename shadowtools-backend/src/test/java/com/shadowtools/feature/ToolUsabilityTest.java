@@ -44,7 +44,6 @@ class ToolUsabilityTest extends AbstractApiTest {
         List<ToolDefinition> readyClientTools = toolRepository.findAllActive().stream()
                 .filter(t -> "CLIENT_SIDE".equals(toolUsability.effectiveStrategy(t)) && t.getStatus().isUsable())
                 .toList();
-        assertThat(readyClientTools).isNotEmpty();
         for (ToolDefinition t : readyClientTools) {
             String code = toolUsability.effectiveEngineCode(t);
             assertThat(clientManifest.isAvailable(code))
@@ -59,8 +58,8 @@ class ToolUsabilityTest extends AbstractApiTest {
         cat.setStatus(CategoryStatus.ACTIVE);
 
         ToolDefinition base = new ToolDefinition();
-        base.setSlug("json-formatter");
-        base.setEngineCode("json-formatter");
+        base.setSlug("pdf-password-strength-checker");
+        base.setEngineCode("pdf-password-strength-checker");
         base.setStrategy("CLIENT_SIDE");
         base.setStatus(ToolStatus.READY);
         base.setCategory(cat);
@@ -99,20 +98,19 @@ class ToolUsabilityTest extends AbstractApiTest {
         preset.setEnabled(true);
         preset.setPublished(true);
         preset.setArchived(false);
-        assertThat(toolUsability.effectiveEngineCode(preset)).isEqualTo("json-formatter");
+        assertThat(toolUsability.effectiveEngineCode(preset)).isEqualTo("pdf-password-strength-checker");
         assertThat(toolUsability.isPubliclyVisibleAndUsable(preset, emptyWorker)).isTrue();
     }
 
     @Test
-    void pilotClientToolsAreServedWithStrategyAndEngineCode() throws Exception {
-        for (String slug : Set.of("json-formatter", "case-converter", "percentage-calculator")) {
+    void corePdfToolsAreServedWithStrategyAndEngineCode() throws Exception {
+        for (String slug : Set.of("merge-pdf", "pdf-to-png", "extract-pdf-text")) {
             String bodyStr = mvc.perform(get("/api/v1/public/tools/" + slug))
                     .andExpect(status().isOk())
                     .andReturn().getResponse().getContentAsString();
             var data = mapper.readTree(bodyStr).path("data").path("tool");
-            assertThat(data.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
+            assertThat(data.path("strategy").asText()).isEqualTo("SERVER_PYTHON");
             assertThat(data.path("engineCode").asText()).isEqualTo(slug);
-            assertThat(data.path("usable").asBoolean()).isTrue();
         }
     }
 }

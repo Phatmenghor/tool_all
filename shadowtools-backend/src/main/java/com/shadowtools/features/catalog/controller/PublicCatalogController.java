@@ -25,10 +25,22 @@ public class PublicCatalogController {
 
     private final CatalogService catalogService;
 
+    private static String normLocale(String lang, String acceptLang) {
+        String candidate = (lang != null && !lang.isBlank()) ? lang : acceptLang;
+        if (candidate != null) {
+            String low = candidate.trim().toLowerCase(java.util.Locale.ROOT);
+            if (low.startsWith("kh") || low.startsWith("km")) return "kh";
+        }
+        return "en";
+    }
+
     /** Categories that have usable tools; optional {@code search} narrows them by name or slug (used by the category combobox). */
     @GetMapping("/categories")
-    public ResponseEntity<ApiResponse<List<CategorySummary>>> categories(@RequestParam(required = false) @Size(max = 60) String search) {
-        List<CategorySummary> all = catalogService.getCategories();
+    public ResponseEntity<ApiResponse<List<CategorySummary>>> categories(
+            @RequestParam(required = false) @Size(max = 60) String search,
+            @RequestParam(required = false) String lang,
+            @RequestHeader(value = "Accept-Language", required = false) String acceptLang) {
+        List<CategorySummary> all = catalogService.getCategories(normLocale(lang, acceptLang));
         if (search != null && !search.isBlank()) {
             String q = search.trim().toLowerCase(java.util.Locale.ROOT);
             all = all.stream().filter(c -> c.name().toLowerCase(java.util.Locale.ROOT).contains(q) || c.slug().contains(q)).toList();
@@ -37,29 +49,43 @@ public class PublicCatalogController {
     }
 
     @PostMapping("/tools/all")
-    public ResponseEntity<ApiResponse<PaginationResponse<ToolSummary>>> tools(@Valid @RequestBody ToolFilterRequest filter) {
-        return ResponseEntity.ok(ApiResponse.success("Tools retrieved successfully", catalogService.searchTools(filter, false)));
+    public ResponseEntity<ApiResponse<PaginationResponse<ToolSummary>>> tools(
+            @Valid @RequestBody ToolFilterRequest filter,
+            @RequestParam(required = false) String lang,
+            @RequestHeader(value = "Accept-Language", required = false) String acceptLang) {
+        return ResponseEntity.ok(ApiResponse.success("Tools retrieved successfully", catalogService.searchTools(filter, false, normLocale(lang, acceptLang))));
     }
 
     @GetMapping("/tools/popular")
-    public ResponseEntity<ApiResponse<List<ToolSummary>>> popular(@RequestParam(defaultValue = "8") @Min(1) @Max(50) int limit) {
-        return ResponseEntity.ok(ApiResponse.success("Popular tools retrieved successfully", catalogService.getPopular(limit)));
+    public ResponseEntity<ApiResponse<List<ToolSummary>>> popular(
+            @RequestParam(defaultValue = "8") @Min(1) @Max(50) int limit,
+            @RequestParam(required = false) String lang,
+            @RequestHeader(value = "Accept-Language", required = false) String acceptLang) {
+        return ResponseEntity.ok(ApiResponse.success("Popular tools retrieved successfully", catalogService.getPopular(limit, normLocale(lang, acceptLang))));
     }
 
     @GetMapping("/tools/recent")
-    public ResponseEntity<ApiResponse<List<ToolSummary>>> recent(@RequestParam(defaultValue = "8") @Min(1) @Max(50) int limit) {
-        return ResponseEntity.ok(ApiResponse.success("Recent tools retrieved successfully", catalogService.getRecent(limit)));
+    public ResponseEntity<ApiResponse<List<ToolSummary>>> recent(
+            @RequestParam(defaultValue = "8") @Min(1) @Max(50) int limit,
+            @RequestParam(required = false) String lang,
+            @RequestHeader(value = "Accept-Language", required = false) String acceptLang) {
+        return ResponseEntity.ok(ApiResponse.success("Recent tools retrieved successfully", catalogService.getRecent(limit, normLocale(lang, acceptLang))));
     }
 
     @GetMapping("/tools/featured")
-    public ResponseEntity<ApiResponse<List<ToolSummary>>> featured(@RequestParam(defaultValue = "8") @Min(1) @Max(50) int limit) {
-        return ResponseEntity.ok(ApiResponse.success("Featured tools retrieved successfully", catalogService.getFeatured(limit)));
+    public ResponseEntity<ApiResponse<List<ToolSummary>>> featured(
+            @RequestParam(defaultValue = "8") @Min(1) @Max(50) int limit,
+            @RequestParam(required = false) String lang,
+            @RequestHeader(value = "Accept-Language", required = false) String acceptLang) {
+        return ResponseEntity.ok(ApiResponse.success("Featured tools retrieved successfully", catalogService.getFeatured(limit, normLocale(lang, acceptLang))));
     }
 
     @GetMapping("/tools/{slug}")
     public ResponseEntity<ApiResponse<ToolDetail>> tool(
-            @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 100) String slug) {
-        return ResponseEntity.ok(ApiResponse.success("Tool retrieved successfully", catalogService.getTool(slug)));
+            @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 100) String slug,
+            @RequestParam(required = false) String lang,
+            @RequestHeader(value = "Accept-Language", required = false) String acceptLang) {
+        return ResponseEntity.ok(ApiResponse.success("Tool retrieved successfully", catalogService.getTool(slug, normLocale(lang, acceptLang))));
     }
 
     /** Paths of every indexable page (used by the front end to render sitemap.xml). */
