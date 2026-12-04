@@ -29,7 +29,6 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
 
   const nav = [
     { href: ROUTES.PUBLIC.TOOLS, label: labels.tools },
-    { href: ROUTES.PUBLIC.CATEGORIES, label: labels.categories },
   ];
 
   return (

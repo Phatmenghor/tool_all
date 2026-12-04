@@ -29,13 +29,6 @@ class AccountContentApiTest extends AbstractApiTest {
     }
 
     @Test
-    void callerPlanLimitsAreReturned() throws Exception {
-        JsonNode limits = body(mvc.perform(get("/api/v1/public/plans/me")).andReturn()).path("data");
-        assertThat(limits.path("plan").asText()).isEqualTo("FREE");
-        assertThat(limits.path("maxFileMb").asInt()).isPositive();
-    }
-
-    @Test
     void publicSettingsExposeOnlyWhitelistedKeys() throws Exception {
         JsonNode s = body(mvc.perform(get("/api/v1/public/settings")).andReturn()).path("data");
         assertThat(s.has("ads.enabled")).isTrue();

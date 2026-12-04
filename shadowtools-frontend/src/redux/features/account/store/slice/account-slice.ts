@@ -4,7 +4,6 @@ import {
   addFavoriteToolService,
   fetchFavoriteIdsService,
   fetchHistoryService,
-  fetchPlanLimitsService,
   removeFavoriteToolService,
 } from "../thunks/account-thunks";
 
@@ -29,10 +28,7 @@ const accountSlice = createSlice({
     },
   },
   extraReducers: (b) => {
-    b.addCase(fetchPlanLimitsService.fulfilled, (s, a) => {
-      s.limits = a.payload;
-    })
-      .addCase(fetchFavoriteIdsService.fulfilled, (s, a) => {
+    b.addCase(fetchFavoriteIdsService.fulfilled, (s, a) => {
         s.favorites = a.payload;
         s.favoritesLoaded = true;
       })

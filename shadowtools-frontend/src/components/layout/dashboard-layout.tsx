@@ -51,7 +51,7 @@ export default function DashboardLayout({
         )}
       >
         <AdminNavbar onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} />
-        <main className="apple-fade-in dashboard-main w-full flex-1 p-4 sm:p-6">
+        <main className="dashboard-main w-full flex-1 p-4 sm:p-6">
           {children}
         </main>
       </div>

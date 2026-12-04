@@ -8,12 +8,16 @@ import type { RoleModel } from "@/redux/features/users/hooks/use-roles";
 export const rolesTableColumns = (h: { onEdit: (r: RoleModel) => void; onDelete: (r: RoleModel) => void }): TableColumn<RoleModel>[] => [
   {
     key: "name",
-    label: "Role",
+    label: "Name",
     render: (r) => (
-      <div>
-        <span className={`text-sm ${getRoleColor(isStaffRole(r.code))}`}>{r.name}</span>
-        <div className="text-xs text-muted-foreground">{r.code}</div>
-      </div>
+      <span className={`text-sm ${getRoleColor(isStaffRole(r.code))}`}>{r.name}</span>
+    ),
+  },
+  {
+    key: "code",
+    label: "Code",
+    render: (r) => (
+      <span className="text-xs font-mono text-muted-foreground">{r.code}</span>
     ),
   },
   { key: "userCount", label: "Users", render: (r) => <span className="text-sm">{r.userCount}</span> },

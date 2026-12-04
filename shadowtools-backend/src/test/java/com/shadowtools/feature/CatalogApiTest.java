@@ -24,12 +24,12 @@ class CatalogApiTest extends AbstractApiTest {
     void registryHolds15CategoriesAnd310ToolsButOnlyUsableOnesArePublic() throws Exception {
         // the registry (admin view) keeps all 15 PDF categories and 252 PDF tools
         JsonNode adminCats = body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn()).path("data");
-        assertThat(adminCats).hasSize(14);
+        assertThat(adminCats).hasSize(1);
         MvcResult allAdmin = mvc.perform(admin(post("/api/v1/admin/tools/all")).contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":100}")).andReturn();
         assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(187);
         // the public site only lists categories and tools people can use
         JsonNode cats = categories();
-        assertThat(cats).hasSize(14);
+        assertThat(cats).hasSize(1);
         int totalImpl = 0;
         for (JsonNode c : cats) totalImpl += c.path("implementedTools").asInt();
         assertThat(totalImpl).isEqualTo(187);
@@ -45,7 +45,7 @@ class CatalogApiTest extends AbstractApiTest {
 
     @Test
     void usabilityFollowsStatusAndWorkerAvailability() throws Exception {
-        JsonNode tools = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"categorySlug\":\"organize-pdf\",\"pageSize\":100}")).andReturn()).path("data").path("content");
+        JsonNode tools = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"categorySlug\":\"pdf-tools\",\"search\":\"merge\",\"pageSize\":50}")).andReturn()).path("data").path("content");
         Map<String, Boolean> usable = new java.util.HashMap<>();
         for (JsonNode t : tools) usable.put(t.path("slug").asText(), t.path("usable").asBoolean());
         assertThat(usable.get("merge-pdf")).isTrue();            // implemented + worker reports it
@@ -75,9 +75,9 @@ class CatalogApiTest extends AbstractApiTest {
         r.path("content").forEach(n -> slugs.add(n.path("slug").asText()));
         assertThat(slugs).contains("compress-pdf");
         JsonNode page = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"categorySlug\":\"organize-pdf\",\"pageSize\":10,\"pageNo\":2}")).andReturn()).path("data");
+                .content("{\"categorySlug\":\"pdf-tools\",\"pageSize\":10,\"pageNo\":2}")).andReturn()).path("data");
         assertThat(page.path("content")).hasSize(10);
-        assertThat(page.path("totalElements").asInt()).isEqualTo(22);
+        assertThat(page.path("totalElements").asInt()).isEqualTo(187);
         JsonNode usableOnly = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"usableOnly\":true,\"pageSize\":100}")).andReturn()).path("data");
         assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(187);
@@ -118,25 +118,25 @@ class CatalogApiTest extends AbstractApiTest {
     void disabledCategoryDisappearsFromPublicApi() throws Exception {
         JsonNode cats = body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn()).path("data");
         String id = null;
-        for (JsonNode c : cats) if (c.path("slug").asText().equals("organize-pdf")) id = c.path("id").asText();
+        for (JsonNode c : cats) if (c.path("slug").asText().equals("pdf-tools")) id = c.path("id").asText();
         mvc.perform(admin(put("/api/v1/admin/categories/" + id)).contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"DISABLED\"}")).andExpect(status().isOk());
         try {
             Set<String> disabledSlugs = new HashSet<>();
             categories().forEach(c -> disabledSlugs.add(c.path("slug").asText()));
-            assertThat(disabledSlugs).doesNotContain("organize-pdf");
+            assertThat(disabledSlugs).doesNotContain("pdf-tools");
         } finally {
             mvc.perform(admin(put("/api/v1/admin/categories/" + id)).contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"ACTIVE\"}")).andExpect(status().isOk());
         }
         Set<String> restoredSlugs = new HashSet<>();
         categories().forEach(c -> restoredSlugs.add(c.path("slug").asText()));
-        assertThat(restoredSlugs).contains("organize-pdf");
+        assertThat(restoredSlugs).contains("pdf-tools");
     }
 
     @Test
     void localeParameterReturnsRealKhmerTranslationsWhenRequested() throws Exception {
         JsonNode khCats = body(mvc.perform(get("/api/v1/public/categories?lang=kh")).andExpect(status().isOk()).andReturn()).path("data");
-        assertThat(khCats).hasSize(14);
-        assertThat(khCats.get(0).path("name").asText()).isEqualTo("បំលែង PDF");
+        assertThat(khCats).hasSize(1);
+        assertThat(khCats.get(0).path("name").asText()).isEqualTo("ឧបករណ៍ PDF");
 
         JsonNode khTool = body(mvc.perform(get("/api/v1/public/tools/pdf-to-png").header("Accept-Language", "kh")).andExpect(status().isOk()).andReturn()).path("data");
         assertThat(khTool.path("tool").path("name").asText()).isEqualTo("បំលែង PDF ទៅជា PNG");

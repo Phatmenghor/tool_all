@@ -157,7 +157,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         long topCategories = categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
                 .filter(c -> Integer.valueOf(0).equals(c.getLevel()))
                 .count();
-        assertThat(topCategories).isEqualTo(14);
+        assertThat(topCategories).isEqualTo(1);
         assertThat(toolRepository.count()).isEqualTo(187);
         long realKh = translationRepository.findAll().stream()
                 .filter(t -> "kh".equals(t.getLocale()) && !Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() != null && !t.getName().isBlank())

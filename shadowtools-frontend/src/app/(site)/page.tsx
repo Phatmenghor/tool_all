@@ -6,7 +6,6 @@ import {
   AppIcon,
   AppImage,
   AppLink,
-  CategoryGrid,
   FadeIn,
   PageSection,
   SearchBox,
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const { t } = await getT();
-  const { categories, popular, all, settings } = await catalogServerService.getHomePageData();
+  const { popular, all, settings } = await catalogServerService.getHomePageData();
   const adsEnabled = settings["ads.enabled"] === "true";
 
   return (
@@ -91,15 +90,6 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-      </FadeIn>
-
-      {/* Browse Categories */}
-      <FadeIn delay={0.05}>
-        <div className="rounded-2xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] p-4 shadow-sm sm:p-5">
-          <PageSection title={t("home.categories")} href={ROUTES.PUBLIC.CATEGORIES} linkLabel={t("common.viewAll")}>
-            <CategoryGrid categories={categories} />
-          </PageSection>
-        </div>
       </FadeIn>
 
       {/* Popular Tools */}

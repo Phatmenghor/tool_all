@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useRouter } from "@/hooks/use-router";
 import { PublicNavbar } from "@/components/site/public-navbar";
 import { ProfileHero } from "@/components/profile/profile-hero";
-import Loading from "@/components/shared/common/loading";
+import { AccountPageSkeleton } from "@/components/custom";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 import { getToken } from "@/utils/local-storage/token";
@@ -64,7 +64,7 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
             <section className="px-4 pt-6 sm:px-0">{children}</section>
           </>
         ) : (
-          <Loading />
+          <AccountPageSkeleton />
         )}
       </main>
     </div>

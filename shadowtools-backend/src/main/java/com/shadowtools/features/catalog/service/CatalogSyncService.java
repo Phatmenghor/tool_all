@@ -7,18 +7,25 @@ import com.shadowtools.enums.catalog.ToolStatus;
 import com.shadowtools.enums.catalog.ToolTier;
 import com.shadowtools.features.catalog.models.CategoryTranslation;
 import com.shadowtools.features.catalog.models.ToolCategory;
+import com.shadowtools.features.catalog.models.ToolContentSection;
 import com.shadowtools.features.catalog.models.ToolDefinition;
+import com.shadowtools.features.catalog.models.ToolFaq;
 import com.shadowtools.features.catalog.models.ToolTranslation;
 import com.shadowtools.features.catalog.repository.CategoryTranslationRepository;
 import com.shadowtools.features.catalog.repository.ToolCategoryRepository;
+import com.shadowtools.features.catalog.repository.ToolContentSectionRepository;
 import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
+import com.shadowtools.features.catalog.repository.ToolFaqRepository;
 import com.shadowtools.features.catalog.repository.ToolTranslationRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.annotation.Order;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,25 +50,16 @@ public class CatalogSyncService implements ApplicationRunner {
     private final ToolDefinitionRepository toolRepository;
     private final CategoryTranslationRepository categoryTranslationRepository;
     private final ToolTranslationRepository toolTranslationRepository;
+    private final ToolContentSectionRepository sectionRepository;
+    private final ToolFaqRepository faqRepository;
     private final ObjectMapper mapper;
+    private final JdbcTemplate jdbc;
+    private final Environment env;
 
     private record CategorySeed(String code, String slug, String name, String khName, String icon, String desc, String khDesc, int order, int planned) {}
 
     private static final List<CategorySeed> PDF_CATEGORIES = List.of(
-            new CategorySeed("grp_pdf_01", "convert-pdf", "Convert PDF", "បំលែង PDF", "FileOutput", "Convert PDF files to Word, Excel, PowerPoint, images, and text formats.", "បំលែងឯកសារ PDF ទៅជា Word, Excel, PowerPoint, រូបភាព និងអក្សរ។", 1, 19),
-            new CategorySeed("grp_pdf_02", "convert-to-pdf", "Convert to PDF", "បំលែងទៅជា PDF", "FileInput", "Create PDFs from Word, Excel, PowerPoint, images, HTML, and text.", "បង្កើត PDF ពី Word, Excel, PowerPoint, រូបភាព, HTML និងអក្សរ។", 2, 20),
-            new CategorySeed("grp_pdf_03", "organize-pdf", "Organize PDF", "រៀបចំទំព័រ PDF", "Layers", "Merge, split, rotate, extract, delete, crop, and reorder PDF pages.", "បញ្ចូល បំបែក បង្វិល ទាញយក លុប និងរៀបចំលំដាប់ទំព័រ PDF។", 3, 22),
-            new CategorySeed("grp_pdf_04", "edit-pdf-group", "Edit PDF", "កែសម្រួល PDF", "Pencil", "Edit PDF text, add watermarks, shapes, links, annotations, and stamps.", "កែសម្រួលអក្សរ បន្ថែម Watermark រូបភាព និងចំណាំលើ PDF។", 4, 18),
-            new CategorySeed("grp_pdf_05", "pdf-security", "PDF Security", "សុវត្ថិភាព PDF", "Shield", "Protect, unlock, set permissions, redact sensitive content, and verify integrity.", "ការពារ ដោះសោ កំណត់សិទ្ធិ និងលាក់ព័ត៌មានសម្ងាត់ក្នុង PDF។", 5, 8),
-            new CategorySeed("grp_pdf_06", "compress-optimize", "Compress & Optimize", "បង្រួម និងបង្កើនប្រសិទ្ធភាព PDF", "Minimize2", "Reduce PDF file size, flatten, linearize, repair, and convert to grayscale.", "កាត់បន្ថយទំហំឯកសារ PDF និងបង្កើនប្រសិទ្ធភាព។", 6, 9),
-            new CategorySeed("grp_pdf_07", "ocr-scanning", "OCR & Scanning", "OCR និងស្កេន PDF", "ScanText", "OCR scanned PDFs and convert scans into searchable documents.", "បំលែងឯកសារស្កេនទៅជាអក្សរដែលអាចស្វែងរកបាន។", 7, 19),
-            new CategorySeed("grp_pdf_09", "pdf-forms", "PDF Forms", "ទម្រង់បែបបទ PDF", "ClipboardList", "Create, fill, extract, validate, and flatten interactive PDF forms.", "បង្កើត បំពេញ និងទាញទិន្នន័យពីទម្រង់ PDF។", 9, 10),
-            new CategorySeed("grp_pdf_10", "pdf-signatures", "PDF Signatures", "ហត្ថលេខា PDF", "PenTool", "Sign PDF documents and verify digital signatures and certificates.", "ចុះហត្ថលេខា និងផ្ទៀងផ្ទាត់ហត្ថលេខាឌីជីថលលើ PDF។", 10, 8),
-            new CategorySeed("grp_pdf_11", "extract-pdf-data", "Extract PDF Data", "ទាញយកទិន្នន័យ PDF", "Database", "Extract text, images, tables, links, fonts, and structured data from PDFs.", "ទាញយកអក្សរ រូបភាព តារាង និងទិន្នន័យពី PDF។", 11, 13),
-            new CategorySeed("grp_pdf_12", "pdf-comparison-group", "PDF Comparison", "ប្រៀបធៀប PDF", "GitCompare", "Compare two PDF documents for text, metadata, and visual differences.", "ប្រៀបធៀបឯកសារ PDF ពីរ ដើម្បីរកភាពខុសគ្នា។", 12, 6),
-            new CategorySeed("grp_pdf_13", "pdf-productivity", "PDF Productivity", "ផលិតភាព PDF", "BookOpen", "PDF reader, full-text search, bookmarks, and table of contents tools.", "កម្មវិធីអាន ស្វែងរក និងគ្រប់គ្រងចំណាំ PDF។", 13, 10),
-            new CategorySeed("grp_pdf_15", "advanced-pdf-tools", "Advanced PDF Tools", "ឧបករណ៍ PDF កម្រិតខ្ពស់", "Sliders", "PDF/A conversion, booklets, N-up imposition, bleed, and analyzers.", "PDF/A សៀវភៅតូច និងការវិភាគស៊ីជម្រៅលើ PDF។", 14, 14),
-            new CategorySeed("grp_pdf_info", "pdf-info-validation", "PDF Information & Validation", "ព័ត៌មាន និងផ្ទៀងផ្ទាត់ PDF", "FileCheck", "Inspect PDF metadata, version, fonts, structure, encryption, and PDF/A compliance.", "ពិនិត្យមើលព័ត៌មានលម្អិត ទំហំ ពុម្ពអក្សរ និងសុពលភាព PDF។", 15, 10)
+            new CategorySeed("cat_pdf", "pdf-tools", "PDF Tools", "ឧបករណ៍ PDF", "FileText", "All-in-one online PDF tools to merge, split, compress, convert, edit, OCR, and sign PDF files.", "ឧបករណ៍ PDF គ្រប់មុខសម្រាប់បញ្ចូល បំបែក បង្រួម បំលែង កែសម្រួល OCR និងចុះហត្ថលេខា។", 1, 187)
     );
 
     private static final Set<String> RESTORED_ARCHIVED_SLUGS = Set.of("compare-pdf-text", "compare-pdf-pages-visually", "pdfa-converter");
@@ -180,7 +178,7 @@ public class CatalogSyncService implements ApplicationRunner {
             String slug = e.path("slug").asText();
             String code = e.path("code").asText();
             String catCode = e.path("categoryCode").asText();
-            ToolCategory cat = cats.getOrDefault(catCode, cats.get("grp_pdf_15"));
+            ToolCategory cat = cats.get("cat_pdf");
             ToolStatus st = ToolStatus.valueOf(e.path("status").asText("READY"));
             String strategy = e.path("strategy").asText("SERVER_PYTHON");
             String engineCode = e.path("engineCode").asText(slug);
@@ -214,17 +212,93 @@ public class CatalogSyncService implements ApplicationRunner {
             ensureToolTranslations(saved, e.path("khName").asText(null), e.path("khShortDesc").asText(null));
         }
 
+        toolRepository.flush();
+        removeLegacyCategories(cats.get("cat_pdf"));
+        if (!env.acceptsProfiles(Profiles.of("test"))) {
+            seedDefaultToolContent(bySlug.values());
+        }
         log.info("PDF Platform Catalog synced: {} categories, {} master + {} extra PDF entries ({} new)", cats.size(), pdfMaster.size(), extraTools.size(), newTools);
     }
 
+    private void seedDefaultToolContent(java.util.Collection<ToolDefinition> tools) {
+        for (ToolDefinition td : tools) {
+            if (!Boolean.TRUE.equals(td.getPublished()) || Boolean.TRUE.equals(td.getArchived())) continue;
+            String acceptText = ".PDF";
+            String outputText = "PDF";
+            try {
+                JsonNode def = td.getDefinitionJson() == null ? null : mapper.readTree(td.getDefinitionJson());
+                if (def != null) {
+                    JsonNode acc = def.path("files").path("accept");
+                    if (acc.isArray() && !acc.isEmpty()) {
+                        List<String> exts = new java.util.ArrayList<>();
+                        acc.forEach(n -> exts.add(n.asText().toUpperCase()));
+                        acceptText = String.join(", ", exts);
+                    }
+                    String out = def.path("output").asText("");
+                    if (!out.isBlank()) outputText = out.replace("|", " or ").toUpperCase();
+                }
+            } catch (Exception ignored) {}
+
+            if (sectionRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(td.getId()).isEmpty()) {
+                ToolContentSection overview = new ToolContentSection();
+                overview.setTool(td);
+                overview.setSectionKey("overview");
+                overview.setSectionType("HTML");
+                overview.setTitleEn("About " + td.getName());
+                overview.setTitleKh("អំពី " + td.getName());
+                String desc = td.getShortDescription() != null ? td.getShortDescription() : td.getName();
+                overview.setBodyHtmlEn("<p>" + desc + " Upload " + acceptText + " files and get clean " + outputText + " results in seconds, with no software installation required.</p>");
+                overview.setBodyHtmlKh("<p>" + desc + " បង្ហោះឯកសារ " + acceptText + " ដើម្បីទទួលបានលទ្ធផល " + outputText + " យ៉ាងឆាប់រហ័ស ដោយមិនចាំបាច់ដំឡើងកម្មវិធីបន្ថែមឡើយ។</p>");
+                overview.setSortOrder(1);
+                overview.setVisible(true);
+                sectionRepository.save(overview);
+
+                ToolContentSection privacy = new ToolContentSection();
+                privacy.setTool(td);
+                privacy.setSectionKey("privacy");
+                privacy.setSectionType("HTML");
+                privacy.setTitleEn("Privacy & Zero Permanent Storage");
+                privacy.setTitleKh("ឯកជនភាព និងមិនរក្សាទុកឯកសារ");
+                privacy.setBodyHtmlEn("<p>Your documents are secret and private. Every file is validated by signature, processed in an isolated sandbox, never shared or used for AI training, and automatically deleted shortly after download.</p>");
+                privacy.setBodyHtmlKh("<p>ឯកសាររបស់អ្នកត្រូវបានរក្សាជាការសម្ងាត់ និងដំណើរការដោយឯកជនភាព។ ឯកសារបណ្តោះអាសន្នត្រូវបានលុបចោលដោយស្វ័យប្រវត្តិបន្ទាប់ពីទាញយករួច។</p>");
+                privacy.setSortOrder(2);
+                privacy.setVisible(true);
+                sectionRepository.save(privacy);
+            }
+
+            if (faqRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(td.getId()).isEmpty()) {
+                ToolFaq f1 = new ToolFaq();
+                f1.setTool(td);
+                f1.setQuestionEn("Are my files kept private when using " + td.getName() + "?");
+                f1.setQuestionKh("តើឯកសាររបស់ខ្ញុំមានសុវត្ថិភាព និងរក្សាការសម្ងាត់នៅពេលប្រើ " + td.getName() + " ដែរឬទេ?");
+                f1.setAnswerHtmlEn("<p>Yes. Files are processed in an isolated environment, never stored permanently, and automatically removed after processing completes.</p>");
+                f1.setAnswerHtmlKh("<p>បាទ/ចាស។ ឯកសារត្រូវបានដំណើរការដោយឯកជនភាព និងលុបចោលដោយស្វ័យប្រវត្តិបន្ទាប់ពីដំណើរការចប់។</p>");
+                f1.setSortOrder(1);
+                f1.setActive(true);
+                faqRepository.save(f1);
+
+                ToolFaq f2 = new ToolFaq();
+                f2.setTool(td);
+                f2.setQuestionEn("What input and output formats does " + td.getName() + " use?");
+                f2.setQuestionKh("តើ " + td.getName() + " គាំទ្រប្រភេទឯកសារអ្វីខ្លះ?");
+                f2.setAnswerHtmlEn("<p>This tool accepts " + acceptText + " input and outputs " + outputText + ".</p>");
+                f2.setAnswerHtmlKh("<p>ឧបករណ៍នេះទទួលយកឯកសារ " + acceptText + " និងបង្កើតលទ្ធផលជា " + outputText + "។</p>");
+                f2.setSortOrder(2);
+                f2.setActive(true);
+                faqRepository.save(f2);
+            }
+        }
+    }
+
+    private void removeLegacyCategories(ToolCategory pdfCat) {
+        if (pdfCat == null) return;
+        jdbc.update("UPDATE tool_definitions SET category_id = ? WHERE category_id <> ?", pdfCat.getId(), pdfCat.getId());
+        jdbc.update("DELETE FROM category_translations WHERE category_id <> ?", pdfCat.getId());
+        jdbc.update("DELETE FROM tool_categories WHERE id <> ?", pdfCat.getId());
+    }
+
     private ToolCategory resolveCategory(Map<String, ToolCategory> cats, String groupCode, String slug) {
-        if (INFO_VALIDATION_SLUGS.contains(slug)) {
-            return cats.get("grp_pdf_info");
-        }
-        if (cats.containsKey(groupCode)) {
-            return cats.get(groupCode);
-        }
-        return cats.get("grp_pdf_15");
+        return cats.get("cat_pdf");
     }
 
     private void applyBaselineJson(ToolDefinition td, JsonNode t) {

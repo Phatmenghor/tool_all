@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, Search, X } from "lucide-react";
 import { AppCombobox } from "@/components/custom/app-combobox";
+import { AppSkeleton, ToolGridSkeleton } from "@/components/custom/app-skeleton";
 import { CategoryIcon } from "@/components/site/category-icon";
 import { ToolGrid } from "@/components/site/tool-grid";
 import { CustomPagination } from "@/components/shared/common/custom-pagination";
@@ -29,6 +30,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
   const [category, setCategory] = useState(initialCategory);
   const [group, setGroup] = useState(initialGroup);
   const [groups, setGroups] = useState<GroupChip[]>([]);
+  const [loadingGroups, setLoadingGroups] = useState(true);
   const [query, setQuery] = useState(initialQuery);
   const [page, setPage] = useState(1);
   const [data, setData] = useState<Paged<ToolSummary> | null>(null);
@@ -40,6 +42,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
   useEffect(() => {
     const targetCat = category || "pdf-tools";
     let active = true;
+    setLoadingGroups(true);
     axiosClient
       .get<{ data: GroupChip[] }>(`/api/v1/public/categories/${targetCat}/groups`, { params: { lang: locale } })
       .then((res) => {
@@ -47,6 +50,9 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
       })
       .catch(() => {
         if (active) setGroups([]);
+      })
+      .finally(() => {
+        if (active) setLoadingGroups(false);
       });
     return () => { active = false; };
   }, [category, locale]);
@@ -88,28 +94,30 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
         </div>
 
         <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-          <div className="sm:w-64">
-            <AppCombobox
-              value={category}
-              onValueChange={(v) => { setCategory(v); setGroup(""); setPage(1); }}
-              options={categories.map((c) => ({
-                value: c.slug,
-                label: c.name,
-                hint: String(c.implementedTools),
-                icon: (
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg text-white" style={{ background: categoryGradient(c.slug) }}>
-                    <CategoryIcon name={c.icon} className="h-3.5 w-3.5" />
-                  </span>
-                ),
-              }))}
-              onSearchChange={searchCategories}
-              loading={loadingCategories}
-              placeholder={t("catalog.allCategories")}
-              searchPlaceholder={t("catalog.searchCategories")}
-              clearLabel={t("catalog.allCategories")}
-              emptyText={t("catalog.noCategoryFound")}
-            />
-          </div>
+          {categories.length > 1 && (
+            <div className="sm:w-64">
+              <AppCombobox
+                value={category}
+                onValueChange={(v) => { setCategory(v); setGroup(""); setPage(1); }}
+                options={categories.map((c) => ({
+                  value: c.slug,
+                  label: c.name,
+                  hint: String(c.implementedTools),
+                  icon: (
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg text-white" style={{ background: categoryGradient(c.slug) }}>
+                      <CategoryIcon name={c.icon} className="h-3.5 w-3.5" />
+                    </span>
+                  ),
+                }))}
+                onSearchChange={searchCategories}
+                loading={loadingCategories}
+                placeholder={t("catalog.allCategories")}
+                searchPlaceholder={t("catalog.searchCategories")}
+                clearLabel={t("catalog.allCategories")}
+                emptyText={t("catalog.noCategoryFound")}
+              />
+            </div>
+          )}
 
           <div className="relative sm:w-72">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -132,7 +140,13 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
         </div>
       </div>
 
-      {groups.length > 0 && (
+      {loadingGroups && groups.length === 0 ? (
+        <div className="flex items-center gap-2 overflow-hidden pb-1">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <AppSkeleton key={i} className="h-7 w-24 shrink-0 rounded-full" />
+          ))}
+        </div>
+      ) : groups.length > 0 && (
         <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t("catalog.allGroups")}>
           <button
             type="button"
@@ -158,14 +172,16 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
         </div>
       )}
 
-      <div className={loading ? "opacity-60 transition-opacity" : "transition-opacity"}>
+      {loading ? (
+        <ToolGridSkeleton count={PAGE_SIZE} />
+      ) : (
         <ToolGrid
           tools={data?.content ?? []}
           showCategory
           emptyTitle="No tools found"
           emptyDescription="Try a different word or pick another category."
         />
-      </div>
+      )}
 
       {data && data.totalPages > 1 && (
         <div className="flex justify-center pt-2">

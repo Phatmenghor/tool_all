@@ -9,7 +9,7 @@ import type { CategorySummary } from "@/types/catalog";
 export function usePublicCategories() {
   const { locale } = useI18n();
   const [categories, setCategories] = useState<CategorySummary[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const request = useRef(0);
 
   const search = useCallback(async (query = "") => {
