@@ -28,7 +28,10 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
   const limits = useAppSelector(selectPlanLimits);
   const fileRules = definition.files;
   const fields = useMemo(() => definition.options ?? [], [definition.options]);
-  const isJson = definition.output === "json";
+  // Color tools that can draw a picture declare "json|png": the report shows for CSS / table results and the picture for PNG results
+  const jsonCapable = (definition.output ?? "").split("|").includes("json");
+  const isJson = jsonCapable;
+  const isText = definition.output === "text";
 
   const [files, setFiles] = useState<File[]>([]);
   const [extra, setExtra] = useState<File | null>(null);
@@ -118,7 +121,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
 
   return (
     <AppCard className="space-y-6 rounded-3xl p-5 sm:p-8">
-      {limits && (
+      {limits && fileRules && (
         <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground" aria-live="polite">
           <span>up to {limits.maxFileMb} MB · {limits.maxPages} pages</span>
         </p>
@@ -140,7 +143,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
 
       <div className="space-y-3">
         <AppButton size="lg" className="w-full sm:w-auto" loading={busy} disabled={!!reason} onClick={submit}>
-          {phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isJson ? t("workspace.analyse") : t("workspace.processFile")}
+          {phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isText ? t("workspace.run") : isJson ? t("workspace.analyse") : t("workspace.processFile")}
         </AppButton>
         {!busy && reason && <p className="text-sm text-muted-foreground">{reason}</p>}
       </div>
@@ -153,7 +156,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
       )}
       {phase === "processing" && (
         <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status" aria-live="polite">
-          <Loader2 className="h-4 w-4 animate-spin" /> {t("workspace.processingLong")}
+          <Loader2 className="h-4 w-4 animate-spin" /> {t(isText ? "workspace.processingText" : "workspace.processingLong")}
         </p>
       )}
 
@@ -166,8 +169,8 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
 
       {phase === "done" && result && (
         <>
-          <ResultPanel result={result} isJson={isJson} />
-          <AppButton variant="outline" onClick={() => { setFiles([]); setExtra(null); reset(); }}>Start over</AppButton>
+          <ResultPanel result={result} isJson={jsonCapable && /\.json$/i.test(result.filename ?? "")} isText={isText} />
+          <AppButton variant="outline" onClick={() => { setFiles([]); setExtra(null); reset(); }}>{isText ? t("workspace.editInput") : "Start over"}</AppButton>
         </>
       )}
     </AppCard>

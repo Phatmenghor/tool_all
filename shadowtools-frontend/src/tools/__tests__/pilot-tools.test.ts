@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import pdfPasswordStrengthChecker from "@/tools/engines/pdf-password-strength-checker";
-import { pdfReader, pdfReadingMode, pdfPresentationMode, pdfPageThumbnailViewer } from "@/tools/engines/pdf-local-viewers";
+import { pdfReader } from "@/tools/engines/pdf-local-viewers";
 import { CLIENT_ENGINE_CODES, loadClientTool } from "@/tools/registry";
 
 describe("PDF client-side tools & manifest parity", () => {
+  it("pdf-reader is the only client-side PDF tool", () => {
+    expect(CLIENT_ENGINE_CODES).toEqual(["pdf-reader"]);
+  });
+
   it("manifest matches CLIENT_ENGINE_CODES", () => {
     const manifestPath = path.resolve(__dirname, "../client-manifest.json");
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as string[];
@@ -20,17 +23,8 @@ describe("PDF client-side tools & manifest parity", () => {
     expect(await loadClientTool("non-existent-engine")).toBeNull();
   });
 
-  it("pdf-password-strength-checker scores weak and strong passwords", async () => {
-    const weak = await pdfPasswordStrengthChecker.run({ text: "123456", options: {} });
-    expect(weak.text).toContain("Rating: Weak");
-
-    const strong = await pdfPasswordStrengthChecker.run({ text: "ShadowTools!2026#Secure", options: {} });
-    expect(strong.text).toContain("Very Strong");
-    expect(strong.stats).toContainEqual({ label: "Length", value: 23 });
-  });
-
   it("local PDF viewers handle missing and selected files", async () => {
-    for (const viewer of [pdfReader, pdfReadingMode, pdfPresentationMode, pdfPageThumbnailViewer]) {
+    for (const viewer of [pdfReader]) {
       const emptyRes = await viewer.run({ text: "", options: {}, files: [] });
       expect(emptyRes.text).toContain("Select a local PDF");
 

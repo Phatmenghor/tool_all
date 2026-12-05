@@ -24,6 +24,10 @@ public class UserResponse {
     private boolean adminAccess;
     private Status status;
     private LocalDateTime lastLoginAt;
+    private String authProvider;
+    private boolean emailVerified;
+    private boolean hasPassword;
+    private boolean googleLinked;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private String createdBy;

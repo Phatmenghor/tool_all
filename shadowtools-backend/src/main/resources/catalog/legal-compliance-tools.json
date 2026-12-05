@@ -1,0 +1,1646 @@
+[
+  {
+    "code": "legal_001",
+    "slug": "privacy-policy-generator",
+    "categoryCode": "cat_legal",
+    "name": "Privacy Policy Generator",
+    "khName": "ឧបករណ៍បង្កើតគោលការណ៍ឯកជនភាព",
+    "shortDescription": "Answer a few questions about your website or app (data collected, cookies, analytics, ads, payments, children, jurisdiction) to get a GDPR and CCPA-friendly Privacy Policy draft in Markdown or HTML.",
+    "khShortDesc": "ឆ្លើយសំណួរខ្លីអំពីគេហទំព័រ ឬកម្មវិធីរបស់អ្នក (ទិន្នន័យដែលប្រមូល cookie analytics ការផ្សាយពាណិជ្ជកម្ម ការទូទាត់ កុមារ យុត្តាធិការ) ដើម្បីទទួលបានសេចក្តីព្រាងគោលការណ៍ឯកជនភាពសមស្រប GDPR និង CCPA ជា Markdown ឬ HTML។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "privacy-policy-generator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "name",
+          "label": "Website or app name",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools",
+          "placeholder": "My App",
+          "example": "Shadow Tools"
+        },
+        {
+          "name": "company",
+          "label": "Company or owner",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools Co., Ltd.",
+          "example": "Shadow Tools Co., Ltd."
+        },
+        {
+          "name": "email",
+          "label": "Privacy contact email",
+          "type": "text",
+          "required": false,
+          "default": "privacy@example.com",
+          "placeholder": "privacy@example.com",
+          "example": "privacy@example.com"
+        },
+        {
+          "name": "url",
+          "label": "Website address",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com",
+          "placeholder": "https://example.com",
+          "example": "https://example.com"
+        },
+        {
+          "name": "kind",
+          "label": "It is a",
+          "type": "select",
+          "default": "website",
+          "options": [
+            {
+              "value": "website",
+              "label": "Website"
+            },
+            {
+              "value": "app",
+              "label": "Mobile app"
+            },
+            {
+              "value": "both",
+              "label": "Website and app"
+            }
+          ]
+        },
+        {
+          "name": "law",
+          "label": "Laws to cover",
+          "type": "select",
+          "default": "both",
+          "options": [
+            {
+              "value": "gdpr",
+              "label": "GDPR (EU/UK)"
+            },
+            {
+              "value": "ccpa",
+              "label": "CCPA/CPRA (California)"
+            },
+            {
+              "value": "both",
+              "label": "GDPR and CCPA"
+            },
+            {
+              "value": "general",
+              "label": "General"
+            }
+          ]
+        },
+        {
+          "name": "accounts",
+          "label": "Users create accounts",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "cookies",
+          "label": "Uses cookies",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "analytics",
+          "label": "Uses analytics",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "ads",
+          "label": "Shows ads",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "payments",
+          "label": "Takes payments",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "newsletter",
+          "label": "Sends emails or a newsletter",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "children",
+          "label": "Open to children under 13",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "share",
+          "label": "Shares data with service providers",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "transfers",
+          "label": "Data may be processed outside your country",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "retention_days",
+          "label": "Keep account data after closing (days)",
+          "type": "number",
+          "min": 0,
+          "max": 3650,
+          "default": 90
+        },
+        {
+          "name": "date",
+          "label": "Effective date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-05",
+          "placeholder": "2026-12-05",
+          "example": "2026-12-05"
+        },
+        {
+          "name": "fmt",
+          "label": "Output format",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_002",
+    "slug": "terms-of-service-generator",
+    "categoryCode": "cat_legal",
+    "name": "Terms of Service Generator",
+    "khName": "ឧបករណ៍បង្កើតលក្ខខណ្ឌប្រើប្រាស់សេវា",
+    "shortDescription": "Enter your service name, governing law, billing and refund rules and acceptable-use points to get a Terms of Service draft in Markdown or HTML.",
+    "khShortDesc": "បញ្ចូលឈ្មោះសេវា ច្បាប់គ្រប់គ្រង ច្បាប់វិក្កយបត្រ និងបង្វិលប្រាក់ និងចំណុចប្រើប្រាស់ត្រឹមត្រូវ ដើម្បីទទួលបានសេចក្តីព្រាងលក្ខខណ្ឌប្រើប្រាស់ជា Markdown ឬ HTML។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "terms-of-service-generator",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "name",
+          "label": "Service name",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools",
+          "placeholder": "My Service",
+          "example": "Shadow Tools"
+        },
+        {
+          "name": "company",
+          "label": "Company or owner",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools Co., Ltd.",
+          "example": "Shadow Tools Co., Ltd."
+        },
+        {
+          "name": "email",
+          "label": "Contact email",
+          "type": "text",
+          "required": false,
+          "default": "legal@example.com",
+          "placeholder": "legal@example.com",
+          "example": "legal@example.com"
+        },
+        {
+          "name": "jurisdiction",
+          "label": "Governing law (country or state)",
+          "type": "text",
+          "required": false,
+          "default": "Cambodia",
+          "placeholder": "Cambodia",
+          "example": "Cambodia"
+        },
+        {
+          "name": "billing",
+          "label": "Billing",
+          "type": "select",
+          "default": "free",
+          "options": [
+            {
+              "value": "free",
+              "label": "Free"
+            },
+            {
+              "value": "subscription",
+              "label": "Paid subscription"
+            },
+            {
+              "value": "one_time",
+              "label": "One-time purchase"
+            }
+          ]
+        },
+        {
+          "name": "refund_days",
+          "label": "Refund window (days, 0 = no refunds)",
+          "type": "number",
+          "min": 0,
+          "max": 365,
+          "default": 14
+        },
+        {
+          "name": "min_age",
+          "label": "Minimum age",
+          "type": "number",
+          "min": 13,
+          "max": 21,
+          "default": 16
+        },
+        {
+          "name": "rules",
+          "label": "Acceptable use rules (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Do not break the law or help others to.",
+          "example": "Do not break the law or help others to.\nDo not try to hack, overload or reverse engineer the service.\nDo not upload malware or content you have no right to share."
+        },
+        {
+          "name": "notice_days",
+          "label": "Notice before closing an account (days)",
+          "type": "number",
+          "min": 0,
+          "max": 365,
+          "default": 14
+        },
+        {
+          "name": "user_content",
+          "label": "Users can upload content",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "date",
+          "label": "Effective date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-05",
+          "placeholder": "2026-12-05",
+          "example": "2026-12-05"
+        },
+        {
+          "name": "fmt",
+          "label": "Output format",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_003",
+    "slug": "cookie-policy-consent-config-generator",
+    "categoryCode": "cat_legal",
+    "name": "Cookie Policy & Consent Banner Config Generator",
+    "khName": "ឧបករណ៍បង្កើតគោលការណ៍ Cookie និងការកំណត់ប៊ែនណឺយល់ព្រម",
+    "shortDescription": "List your cookies by category to get a Cookie Policy with a cookie table and a JSON consent-banner configuration (categories off by default, opt-in or opt-out mode).",
+    "khShortDesc": "រាយ cookie តាមប្រភេទ ដើម្បីទទួលបានគោលការណ៍ Cookie ជាមួយតារាង cookie និងការកំណត់ប៊ែនណឺយល់ព្រមជា JSON (ប្រភេទបិទជាលំនាំដើម របៀប opt-in ឬ opt-out)។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "cookie-policy-consent-config-generator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "site",
+          "label": "Website name",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools",
+          "placeholder": "Example",
+          "example": "Shadow Tools"
+        },
+        {
+          "name": "email",
+          "label": "Contact email",
+          "type": "text",
+          "required": false,
+          "default": "privacy@example.com",
+          "placeholder": "privacy@example.com",
+          "example": "privacy@example.com"
+        },
+        {
+          "name": "cookies",
+          "label": "Cookies (name | category | purpose | duration | provider). Categories: necessary, functional, analytics, marketing",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "session_id | necessary | Keeps you signed in | Session | Our site",
+          "example": "session_id | necessary | Keeps you signed in | Session | Our site\nlang | functional | Remembers your language | 1 year | Our site\n_ga | analytics | Counts visits | 2 years | Google Analytics\n_fbp | marketing | Ad measurement | 3 months | Meta"
+        },
+        {
+          "name": "mode",
+          "label": "Consent mode",
+          "type": "select",
+          "default": "opt_in",
+          "options": [
+            {
+              "value": "opt_in",
+              "label": "Opt-in (EU/UK style: nothing runs until accepted)"
+            },
+            {
+              "value": "opt_out",
+              "label": "Opt-out (US style: runs until refused)"
+            }
+          ]
+        },
+        {
+          "name": "consent_months",
+          "label": "Ask again after (months)",
+          "type": "number",
+          "min": 1,
+          "max": 24,
+          "default": 12
+        },
+        {
+          "name": "date",
+          "label": "Effective date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-05",
+          "placeholder": "2026-12-05",
+          "example": "2026-12-05"
+        },
+        {
+          "name": "fmt",
+          "label": "Output format",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_004",
+    "slug": "nda-agreement-pdf-generator",
+    "categoryCode": "cat_legal",
+    "name": "NDA (Non-Disclosure Agreement) PDF Generator",
+    "khName": "ឧបករណ៍បង្កើតកិច្ចព្រមព្រៀងរក្សាការសម្ងាត់ (NDA) PDF",
+    "shortDescription": "Enter the parties, one-way or mutual, term and governing law to get a printable Non-Disclosure Agreement as a PDF, or read the text first.",
+    "khShortDesc": "បញ្ចូលភាគី ម្ខាង ឬទាំងពីរ រយៈពេល និងច្បាប់គ្រប់គ្រង ដើម្បីទទួលបានកិច្ចព្រមព្រៀងរក្សាការសម្ងាត់សម្រាប់បោះពុម្ពជា PDF ឬមើលអត្ថបទជាមុន។",
+    "limitations": "Printable PDFs are made on our server from what you type and deleted shortly after. These are drafts, NOT legal advice. Have a qualified lawyer review a contract before anyone signs it.",
+    "group": "pdf",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "nda-agreement-pdf-generator",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "kind",
+          "label": "Type",
+          "type": "select",
+          "default": "mutual",
+          "options": [
+            {
+              "value": "mutual",
+              "label": "Mutual (both share secrets)"
+            },
+            {
+              "value": "one_way",
+              "label": "One-way (one side shares)"
+            }
+          ]
+        },
+        {
+          "name": "disclosing",
+          "label": "Disclosing party (name and address)",
+          "type": "text",
+          "required": false,
+          "default": "Alpha Co., Ltd., Phnom Penh",
+          "placeholder": "Name, address",
+          "example": "Alpha Co., Ltd., Phnom Penh"
+        },
+        {
+          "name": "receiving",
+          "label": "Receiving party (name and address)",
+          "type": "text",
+          "required": false,
+          "default": "Beta Studio, Siem Reap",
+          "placeholder": "Name, address",
+          "example": "Beta Studio, Siem Reap"
+        },
+        {
+          "name": "purpose",
+          "label": "Purpose of sharing",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Evaluating a possible software development partnership.",
+          "example": "Evaluating a possible software development partnership."
+        },
+        {
+          "name": "term_years",
+          "label": "Agreement lasts (years)",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 2
+        },
+        {
+          "name": "survive_years",
+          "label": "Secrets stay protected after the end (years)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 3
+        },
+        {
+          "name": "jurisdiction",
+          "label": "Governing law",
+          "type": "text",
+          "required": false,
+          "default": "the Kingdom of Cambodia",
+          "example": "the Kingdom of Cambodia"
+        },
+        {
+          "name": "date",
+          "label": "Effective date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-05",
+          "placeholder": "2026-12-05",
+          "example": "2026-12-05"
+        },
+        {
+          "name": "output",
+          "label": "Result",
+          "type": "select",
+          "default": "pdf",
+          "options": [
+            {
+              "value": "pdf",
+              "label": "Printable PDF"
+            },
+            {
+              "value": "text",
+              "label": "Read the text"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_005",
+    "slug": "freelance-service-contract-pdf",
+    "categoryCode": "cat_legal",
+    "name": "Freelance Service Contract PDF",
+    "khName": "ឧបករណ៍បង្កើតកិច្ចសន្យាសេវាកម្មសេរី PDF",
+    "shortDescription": "Enter client, contractor, scope, milestones, IP ownership and payment terms to get a printable Service Agreement as a PDF, with a milestone payment table.",
+    "khShortDesc": "បញ្ចូលអតិថិជន អ្នកទទួលការងារ វិសាលភាព ដំណាក់កាល កម្មសិទ្ធិបញ្ញា និងលក្ខខណ្ឌទូទាត់ ដើម្បីទទួលបានកិច្ចព្រមព្រៀងសេវាកម្មសម្រាប់បោះពុម្ពជា PDF ជាមួយតារាងទូទាត់ជាដំណាក់កាល។",
+    "limitations": "Printable PDFs are made on our server from what you type and deleted shortly after. These are drafts, NOT legal advice. Have a qualified lawyer review a contract before anyone signs it.",
+    "group": "pdf",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "freelance-service-contract-pdf",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "client",
+          "label": "Client (name and address)",
+          "type": "text",
+          "required": false,
+          "default": "Alpha Co., Ltd., Phnom Penh",
+          "example": "Alpha Co., Ltd., Phnom Penh"
+        },
+        {
+          "name": "contractor",
+          "label": "Contractor (name and address)",
+          "type": "text",
+          "required": false,
+          "default": "Dara Sok, Phnom Penh",
+          "example": "Dara Sok, Phnom Penh"
+        },
+        {
+          "name": "scope",
+          "label": "Scope of work",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Design and build a 5-page marketing website with a contact form and basic SEO se",
+          "example": "Design and build a 5-page marketing website with a contact form and basic SEO setup."
+        },
+        {
+          "name": "milestones",
+          "label": "Milestones (name | amount | due date YYYY-MM-DD)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Kick-off and design | 500 | 2026-12-15",
+          "example": "Kick-off and design | 500 | 2026-12-15\nBuild and review | 1000 | 2027-01-15\nLaunch | 500 | 2027-01-31"
+        },
+        {
+          "name": "currency",
+          "label": "Currency",
+          "type": "text",
+          "required": false,
+          "default": "USD",
+          "placeholder": "USD",
+          "example": "USD"
+        },
+        {
+          "name": "ip",
+          "label": "Who owns the finished work",
+          "type": "select",
+          "default": "client",
+          "options": [
+            {
+              "value": "client",
+              "label": "Client, after full payment"
+            },
+            {
+              "value": "contractor",
+              "label": "Contractor, client gets a licence"
+            },
+            {
+              "value": "shared",
+              "label": "Contractor keeps tools, client owns deliverables"
+            }
+          ]
+        },
+        {
+          "name": "pay_days",
+          "label": "Pay each invoice within (days)",
+          "type": "number",
+          "min": 0,
+          "max": 120,
+          "default": 14
+        },
+        {
+          "name": "late_pct",
+          "label": "Late fee per month (%)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 1.5
+        },
+        {
+          "name": "revisions",
+          "label": "Rounds of revisions included",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 2
+        },
+        {
+          "name": "notice_days",
+          "label": "Notice to end the contract (days)",
+          "type": "number",
+          "min": 0,
+          "max": 180,
+          "default": 14
+        },
+        {
+          "name": "jurisdiction",
+          "label": "Governing law",
+          "type": "text",
+          "required": false,
+          "default": "the Kingdom of Cambodia",
+          "example": "the Kingdom of Cambodia"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-05",
+          "placeholder": "2026-12-05",
+          "example": "2026-12-05"
+        },
+        {
+          "name": "output",
+          "label": "Result",
+          "type": "select",
+          "default": "pdf",
+          "options": [
+            {
+              "value": "pdf",
+              "label": "Printable PDF"
+            },
+            {
+              "value": "text",
+              "label": "Read the text"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_006",
+    "slug": "dmca-takedown-notice-generator",
+    "categoryCode": "cat_legal",
+    "name": "DMCA Takedown Notice Generator",
+    "khName": "ឧបករណ៍បង្កើតលិខិតស្នើលុបខ្លឹមសារ DMCA",
+    "shortDescription": "Enter the copyright owner, the original work and the infringing URLs to get a structured DMCA takedown notice with all elements of 17 U.S.C. 512(c)(3). You send it yourself.",
+    "khShortDesc": "បញ្ចូលម្ចាស់កម្មសិទ្ធិ ស្នាដៃដើម និង URL ដែលរំលោភ ដើម្បីទទួលបានលិខិតស្នើលុប DMCA មានរចនាសម្ព័ន្ធ ជាមួយធាតុទាំងអស់នៃ 17 U.S.C. 512(c)(3)។ អ្នកផ្ញើដោយខ្លួនឯង។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "dmca-takedown-notice-generator",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "owner",
+          "label": "Copyright owner (or agent)",
+          "type": "text",
+          "required": false,
+          "default": "Dara Sok",
+          "example": "Dara Sok"
+        },
+        {
+          "name": "address",
+          "label": "Mailing address",
+          "type": "text",
+          "required": false,
+          "default": "12 Street 51, Phnom Penh, Cambodia",
+          "example": "12 Street 51, Phnom Penh, Cambodia"
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "text",
+          "required": false,
+          "default": "dara@example.com",
+          "example": "dara@example.com"
+        },
+        {
+          "name": "phone",
+          "label": "Phone (optional)",
+          "type": "text",
+          "required": false,
+          "default": "+855 12 345 678",
+          "example": "+855 12 345 678"
+        },
+        {
+          "name": "recipient",
+          "label": "Send to (host or designated agent)",
+          "type": "text",
+          "required": false,
+          "default": "Copyright Agent, Example Hosting Inc.",
+          "example": "Copyright Agent, Example Hosting Inc."
+        },
+        {
+          "name": "work",
+          "label": "The copyrighted work",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "My original photograph \"Sunrise over Angkor\", first published in 2024.",
+          "example": "My original photograph \"Sunrise over Angkor\", first published in 2024."
+        },
+        {
+          "name": "original_url",
+          "label": "Where the original is (URL, optional)",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/photos/sunrise",
+          "placeholder": "https://",
+          "example": "https://example.com/photos/sunrise"
+        },
+        {
+          "name": "urls",
+          "label": "Infringing URLs (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "https://copycat.example.net/gallery/sunrise.jpg",
+          "example": "https://copycat.example.net/gallery/sunrise.jpg\nhttps://copycat.example.net/blog/post-12"
+        },
+        {
+          "name": "signature",
+          "label": "Electronic signature (full name)",
+          "type": "text",
+          "required": false,
+          "default": "Dara Sok",
+          "example": "Dara Sok"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-05",
+          "placeholder": "2026-12-05",
+          "example": "2026-12-05"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_007",
+    "slug": "sla-uptime-downtime-calculator",
+    "categoryCode": "cat_legal",
+    "name": "SLA Uptime & Downtime Calculator",
+    "khName": "ឧបករណ៍គណនា SLA Uptime និង Downtime",
+    "shortDescription": "Turn an uptime promise (99% to 99.999%) into allowed downtime per day, week, month and year, and work out the service credit from your credit tiers for the uptime you actually had.",
+    "khShortDesc": "បំលែងការសន្យា uptime (99% ដល់ 99.999%) ទៅជាពេល downtime ដែលអនុញ្ញាតក្នុងមួយថ្ងៃ សប្តាហ៍ ខែ និងឆ្នាំ ហើយគណនាឥណទានសេវាតាមកម្រិតរបស់អ្នកសម្រាប់ uptime ពិត។",
+    "limitations": "Numbers are limited to sensible ranges. Results are planning aids based on the values you type. Check your own contract for the exact definitions.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sla-uptime-downtime-calculator",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "sla",
+          "label": "Promised uptime (%)",
+          "type": "number",
+          "min": 90.0,
+          "max": 99.99999,
+          "default": 99.9
+        },
+        {
+          "name": "actual",
+          "label": "Actual uptime this month (%) (0 = skip)",
+          "type": "number",
+          "min": 0.0,
+          "max": 100.0,
+          "default": 99.5
+        },
+        {
+          "name": "month_days",
+          "label": "Days in the month",
+          "type": "number",
+          "min": 28,
+          "max": 31,
+          "default": 30
+        },
+        {
+          "name": "tiers",
+          "label": "Credit tiers (uptime at least | credit %). Highest first.",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "99.9 | 0",
+          "example": "99.9 | 0\n99.0 | 10\n95.0 | 25\n0 | 100"
+        },
+        {
+          "name": "monthly_fee",
+          "label": "Monthly fee (to value the credit)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000.0,
+          "default": 1000.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_008",
+    "slug": "open-source-license-file-generator",
+    "categoryCode": "cat_legal",
+    "name": "Open Source LICENSE File Generator",
+    "khName": "ឧបករណ៍បង្កើតឯកសារ LICENSE ប្រភពបើកចំហ",
+    "shortDescription": "Get the exact LICENSE text for MIT, Apache-2.0, GPL-3.0, BSD-3-Clause, ISC or Unlicense with your year and name filled in, plus a short source-file header and a README line.",
+    "khShortDesc": "ទទួលអត្ថបទ LICENSE ត្រឹមត្រូវសម្រាប់ MIT Apache-2.0 GPL-3.0 BSD-3-Clause ISC ឬ Unlicense ជាមួយឆ្នាំ និងឈ្មោះរបស់អ្នក ព្រមទាំងបឋមកថាខ្លីសម្រាប់ឯកសារប្រភព និងបន្ទាត់ README។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "open-source-license-file-generator",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "license",
+          "label": "License",
+          "type": "select",
+          "default": "MIT",
+          "options": [
+            {
+              "value": "MIT",
+              "label": "MIT License"
+            },
+            {
+              "value": "Apache-2.0",
+              "label": "Apache License 2.0"
+            },
+            {
+              "value": "GPL-3.0",
+              "label": "GNU GPL v3"
+            },
+            {
+              "value": "BSD-3-Clause",
+              "label": "BSD 3-Clause"
+            },
+            {
+              "value": "ISC",
+              "label": "ISC License"
+            },
+            {
+              "value": "Unlicense",
+              "label": "The Unlicense"
+            }
+          ]
+        },
+        {
+          "name": "year",
+          "label": "Copyright year",
+          "type": "text",
+          "required": false,
+          "default": "2026",
+          "placeholder": "2026",
+          "example": "2026"
+        },
+        {
+          "name": "holder",
+          "label": "Copyright holder",
+          "type": "text",
+          "required": false,
+          "default": "Dara Sok",
+          "placeholder": "Your name or company",
+          "example": "Dara Sok"
+        },
+        {
+          "name": "output",
+          "label": "Result",
+          "type": "select",
+          "default": "report",
+          "options": [
+            {
+              "value": "report",
+              "label": "Show the text"
+            },
+            {
+              "value": "file",
+              "label": "Download LICENSE"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_009",
+    "slug": "gdpr-dsr-response-template-generator",
+    "categoryCode": "cat_legal",
+    "name": "GDPR DSR Response Letter Generator",
+    "khName": "ឧបករណ៍បង្កើតលិខិតឆ្លើយតប GDPR DSR",
+    "shortDescription": "Generate a reply to a GDPR data subject request (access, erasure, portability, rectification, restriction, objection) with the response deadline worked out from the date you received it.",
+    "khShortDesc": "បង្កើតលិខិតឆ្លើយតបសំណើអ្នកជាម្ចាស់ទិន្នន័យ GDPR (ចូលប្រើ លុប ផ្ទេរ កែតម្រូវ កម្រិត ជំទាស់) ជាមួយកាលកំណត់ឆ្លើយតបគណនាពីថ្ងៃដែលអ្នកទទួលបាន។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gdpr-dsr-response-template-generator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "kind",
+          "label": "Request type",
+          "type": "select",
+          "default": "access",
+          "options": [
+            {
+              "value": "access",
+              "label": "Right of access (Article 15)"
+            },
+            {
+              "value": "erasure",
+              "label": "Right to erasure (Article 17)"
+            },
+            {
+              "value": "portability",
+              "label": "Right to data portability (Article 20)"
+            },
+            {
+              "value": "rectification",
+              "label": "Right to rectification (Article 16)"
+            },
+            {
+              "value": "restriction",
+              "label": "Right to restriction (Article 18)"
+            },
+            {
+              "value": "objection",
+              "label": "Right to object (Article 21)"
+            }
+          ]
+        },
+        {
+          "name": "outcome",
+          "label": "Your answer",
+          "type": "select",
+          "default": "fulfil",
+          "options": [
+            {
+              "value": "fulfil",
+              "label": "We will do it / have done it"
+            },
+            {
+              "value": "need_id",
+              "label": "We need to verify identity first"
+            },
+            {
+              "value": "refuse",
+              "label": "We cannot do it (explain why)"
+            }
+          ]
+        },
+        {
+          "name": "controller",
+          "label": "Your organization",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools Co., Ltd.",
+          "example": "Shadow Tools Co., Ltd."
+        },
+        {
+          "name": "subject",
+          "label": "Requester name",
+          "type": "text",
+          "required": false,
+          "default": "Alex Smith",
+          "example": "Alex Smith"
+        },
+        {
+          "name": "received",
+          "label": "Date you received the request (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-01",
+          "placeholder": "2026-12-01",
+          "example": "2026-12-01"
+        },
+        {
+          "name": "email",
+          "label": "Privacy contact email",
+          "type": "text",
+          "required": false,
+          "default": "privacy@example.com",
+          "placeholder": "privacy@example.com",
+          "example": "privacy@example.com"
+        },
+        {
+          "name": "sender",
+          "label": "Signed by",
+          "type": "text",
+          "required": false,
+          "default": "Data Protection Team",
+          "example": "Data Protection Team"
+        },
+        {
+          "name": "details",
+          "label": "Details (what you will do, or the reason for refusal)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "We have attached a copy of the data we hold about you and a list of the purposes",
+          "example": "We have attached a copy of the data we hold about you and a list of the purposes and recipients."
+        },
+        {
+          "name": "complex",
+          "label": "Request is complex or numerous (extend by up to 2 months)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_010",
+    "slug": "subprocessor-list-page-generator",
+    "categoryCode": "cat_legal",
+    "name": "Subprocessor List Page Generator",
+    "khName": "ឧបករណ៍បង្កើតទំព័របញ្ជី Subprocessor",
+    "shortDescription": "Turn a vendor list (name, purpose, region, data) or a CSV into a clean Subprocessors page with a table, update date and notice text, in Markdown or HTML.",
+    "khShortDesc": "បំលែងបញ្ជីអ្នកផ្គត់ផ្គង់ (ឈ្មោះ គោលបំណង តំបន់ ទិន្នន័យ) ឬ CSV ទៅជាទំព័រ Subprocessors ស្អាតមានតារាង កាលបរិច្ឆេទធ្វើបច្ចុប្បន្នភាព និងអត្ថបទជូនដំណឹង ជា Markdown ឬ HTML។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "subprocessor-list-page-generator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "company",
+          "label": "Your company",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools Co., Ltd.",
+          "example": "Shadow Tools Co., Ltd."
+        },
+        {
+          "name": "vendors",
+          "label": "Vendors (name | purpose | region | data, one per line; or CSV with a header)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Amazon Web Services | Cloud hosting | EU (Frankfurt) | All service data",
+          "example": "Amazon Web Services | Cloud hosting | EU (Frankfurt) | All service data\nStripe | Payment processing | US | Billing details\nPostmark | Transactional email | US | Email addresses"
+        },
+        {
+          "name": "date",
+          "label": "Last updated (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-05",
+          "placeholder": "2026-12-05",
+          "example": "2026-12-05"
+        },
+        {
+          "name": "email",
+          "label": "Email for questions or objections",
+          "type": "text",
+          "required": false,
+          "default": "privacy@example.com",
+          "placeholder": "privacy@example.com",
+          "example": "privacy@example.com"
+        },
+        {
+          "name": "notice_days",
+          "label": "Days of notice before adding a new vendor",
+          "type": "number",
+          "min": 0,
+          "max": 180,
+          "default": 30
+        },
+        {
+          "name": "sort",
+          "label": "Sort by vendor name",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "fmt",
+          "label": "Output format",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_011",
+    "slug": "wcag-accessibility-statement-generator",
+    "categoryCode": "cat_legal",
+    "name": "WCAG Accessibility Statement Generator",
+    "khName": "ឧបករណ៍បង្កើតសេចក្តីថ្លែងការណ៍ភាពងាយស្រួលប្រើ WCAG",
+    "shortDescription": "Enter your organization, WCAG version and level (A, AA, AAA), conformance status, known issues and contact to get an Accessibility Statement in HTML or Markdown.",
+    "khShortDesc": "បញ្ចូលអង្គភាព កំណែ និងកម្រិត WCAG (A AA AAA) ស្ថានភាពអនុលោម បញ្ហាដែលដឹង និងទំនាក់ទំនង ដើម្បីទទួលបានសេចក្តីថ្លែងការណ៍ភាពងាយស្រួលប្រើជា HTML ឬ Markdown។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "wcag-accessibility-statement-generator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "org",
+          "label": "Organization",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools Co., Ltd.",
+          "example": "Shadow Tools Co., Ltd."
+        },
+        {
+          "name": "site",
+          "label": "Website",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com",
+          "placeholder": "https://example.com",
+          "example": "https://example.com"
+        },
+        {
+          "name": "version",
+          "label": "WCAG version",
+          "type": "select",
+          "default": "2.2",
+          "options": [
+            {
+              "value": "2.1",
+              "label": "WCAG 2.1"
+            },
+            {
+              "value": "2.2",
+              "label": "WCAG 2.2"
+            }
+          ]
+        },
+        {
+          "name": "level",
+          "label": "Target level",
+          "type": "select",
+          "default": "AA",
+          "options": [
+            {
+              "value": "A",
+              "label": "A"
+            },
+            {
+              "value": "AA",
+              "label": "AA"
+            },
+            {
+              "value": "AAA",
+              "label": "AAA"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "label": "Conformance",
+          "type": "select",
+          "default": "partial",
+          "options": [
+            {
+              "value": "full",
+              "label": "Fully conforms"
+            },
+            {
+              "value": "partial",
+              "label": "Partially conforms"
+            },
+            {
+              "value": "none",
+              "label": "Does not yet conform"
+            }
+          ]
+        },
+        {
+          "name": "issues",
+          "label": "Known issues (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Some older PDF documents are not fully accessible.",
+          "example": "Some older PDF documents are not fully accessible.\nA few images are missing text alternatives.\nLive captions are not available on webinars."
+        },
+        {
+          "name": "method",
+          "label": "How you checked",
+          "type": "select",
+          "default": "self",
+          "options": [
+            {
+              "value": "self",
+              "label": "Self-evaluation"
+            },
+            {
+              "value": "audit",
+              "label": "Independent audit"
+            },
+            {
+              "value": "both",
+              "label": "Both"
+            }
+          ]
+        },
+        {
+          "name": "email",
+          "label": "Accessibility contact email",
+          "type": "text",
+          "required": false,
+          "default": "accessibility@example.com",
+          "placeholder": "accessibility@example.com",
+          "example": "accessibility@example.com"
+        },
+        {
+          "name": "reply_days",
+          "label": "We reply within (working days)",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "default": 5
+        },
+        {
+          "name": "date",
+          "label": "Statement date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-05",
+          "placeholder": "2026-12-05",
+          "example": "2026-12-05"
+        },
+        {
+          "name": "fmt",
+          "label": "Output format",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_012",
+    "slug": "affiliate-disclosure-disclaimer-generator",
+    "categoryCode": "cat_legal",
+    "name": "Affiliate & Disclaimer Snippet Generator",
+    "khName": "ឧបករណ៍បង្កើតការបង្ហាញសាខា និងការបដិសេធ",
+    "shortDescription": "Pick the disclosures you need (affiliate links, Amazon Associates, sponsored, medical, financial, earnings, AI) and get a short and a long FTC-style snippet for each, with placement tips.",
+    "khShortDesc": "ជ្រើសការបង្ហាញដែលអ្នកត្រូវការ (តំណសាខា Amazon Associates ឧបត្ថម្ភ វេជ្ជសាស្ត្រ ហិរញ្ញវត្ថុ ប្រាក់ចំណូល AI) ហើយទទួលបានអត្ថបទខ្លី និងវែងស្ទីល FTC សម្រាប់នីមួយៗ ជាមួយគន្លឹះដាក់។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "affiliate-disclosure-disclaimer-generator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "affiliate",
+          "label": "Affiliate links",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "amazon",
+          "label": "Amazon Associates",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "sponsored",
+          "label": "Sponsored content",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "medical",
+          "label": "Medical disclaimer",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "financial",
+          "label": "Financial disclaimer",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "earnings",
+          "label": "Earnings disclaimer",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "ai",
+          "label": "AI-generated content",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "brand",
+          "label": "Your site or name (optional)",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools",
+          "example": "Shadow Tools"
+        },
+        {
+          "name": "length",
+          "label": "Length",
+          "type": "select",
+          "default": "both",
+          "options": [
+            {
+              "value": "short",
+              "label": "Short only"
+            },
+            {
+              "value": "long",
+              "label": "Long only"
+            },
+            {
+              "value": "both",
+              "label": "Both"
+            }
+          ]
+        },
+        {
+          "name": "fmt",
+          "label": "Output format",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_013",
+    "slug": "data-retention-schedule-builder",
+    "categoryCode": "cat_legal",
+    "name": "Data Retention Schedule Builder",
+    "khName": "ឧបករណ៍បង្កើតកាលវិភាគរក្សាទុកទិន្នន័យ",
+    "shortDescription": "List data types with legal basis, retention period, purpose and disposal method to get a structured retention schedule table (Markdown, HTML or CSV) with warnings for unclear or very long periods.",
+    "khShortDesc": "រាយប្រភេទទិន្នន័យជាមួយមូលដ្ឋានច្បាប់ រយៈពេលរក្សាទុក គោលបំណង និងវិធីបំផ្លាញ ដើម្បីទទួលបានតារាងកាលវិភាគរក្សាទុកមានរចនាសម្ព័ន្ធ (Markdown HTML ឬ CSV) ជាមួយការព្រមានពេលមិនច្បាស់ ឬវែងពេក។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "data-retention-schedule-builder",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "org",
+          "label": "Organization",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools Co., Ltd.",
+          "example": "Shadow Tools Co., Ltd."
+        },
+        {
+          "name": "rows",
+          "label": "Rows (data type | legal basis | retention | purpose | disposal)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Customer account data | contract | 2 years after closing | Run the service | Sec",
+          "example": "Customer account data | contract | 2 years after closing | Run the service | Secure deletion\nInvoices | legal obligation | 10 years | Tax and accounting | Shredding / deletion\nNewsletter list | consent | until unsubscribe | Marketing emails | Removed from list\nServer logs | legitimate interests | 90 days | Security | Auto-delete\nJob applications | consent | 6 months | Hiring | Secure deletion"
+        },
+        {
+          "name": "review",
+          "label": "Review the schedule every",
+          "type": "text",
+          "required": false,
+          "default": "12 months",
+          "placeholder": "12 months",
+          "example": "12 months"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-05",
+          "placeholder": "2026-12-05",
+          "example": "2026-12-05"
+        },
+        {
+          "name": "output",
+          "label": "Result",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            },
+            {
+              "value": "csv",
+              "label": "Download CSV"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "legal_014",
+    "slug": "website-imprint-legal-notice-generator",
+    "categoryCode": "cat_legal",
+    "name": "Website Imprint / Impressum Generator",
+    "khName": "ឧបករណ៍បង្កើត Imprint / Impressum គេហទំព័រ",
+    "shortDescription": "Enter company name, legal form, address, register, VAT ID and contact to get a website Imprint (Impressum) in English or German, as HTML or Markdown, for Germany, Austria, Switzerland or elsewhere.",
+    "khShortDesc": "បញ្ចូលឈ្មោះក្រុមហ៊ុន ទម្រង់ច្បាប់ អាសយដ្ឋាន ចុះបញ្ជី លេខ VAT និងទំនាក់ទំនង ដើម្បីទទួលបាន Imprint (Impressum) គេហទំព័រជាអង់គ្លេស ឬអាល្លឺម៉ង់ ជា HTML ឬ Markdown។",
+    "limitations": "These tools make draft templates from the details you type. They are NOT legal advice and no lawyer has checked them. Laws differ by country and change often, so have a qualified lawyer review anything before you rely on it or publish it.",
+    "group": "draft",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "website-imprint-legal-notice-generator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "country",
+          "label": "Country",
+          "type": "select",
+          "default": "DE",
+          "options": [
+            {
+              "value": "DE",
+              "label": "Germany"
+            },
+            {
+              "value": "AT",
+              "label": "Austria"
+            },
+            {
+              "value": "CH",
+              "label": "Switzerland"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ]
+        },
+        {
+          "name": "lang",
+          "label": "Language",
+          "type": "select",
+          "default": "en",
+          "options": [
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "de",
+              "label": "Deutsch"
+            }
+          ]
+        },
+        {
+          "name": "company",
+          "label": "Company name and legal form",
+          "type": "text",
+          "required": false,
+          "default": "Example GmbH",
+          "example": "Example GmbH"
+        },
+        {
+          "name": "rep",
+          "label": "Represented by (managing director)",
+          "type": "text",
+          "required": false,
+          "default": "Dara Sok",
+          "example": "Dara Sok"
+        },
+        {
+          "name": "address",
+          "label": "Address (street, postcode and city)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Musterstrasse 1",
+          "example": "Musterstrasse 1\n10115 Berlin\nGermany"
+        },
+        {
+          "name": "register",
+          "label": "Register court and number (optional)",
+          "type": "text",
+          "required": false,
+          "default": "Amtsgericht Berlin-Charlottenburg, HRB 123456",
+          "example": "Amtsgericht Berlin-Charlottenburg, HRB 123456"
+        },
+        {
+          "name": "vat",
+          "label": "VAT ID (optional)",
+          "type": "text",
+          "required": false,
+          "default": "DE123456789",
+          "placeholder": "DE123456789",
+          "example": "DE123456789"
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "text",
+          "required": false,
+          "default": "info@example.com",
+          "placeholder": "info@example.com",
+          "example": "info@example.com"
+        },
+        {
+          "name": "phone",
+          "label": "Phone (optional)",
+          "type": "text",
+          "required": false,
+          "default": "+49 30 1234567",
+          "example": "+49 30 1234567"
+        },
+        {
+          "name": "responsible",
+          "label": "Person responsible for content (optional)",
+          "type": "text",
+          "required": false,
+          "default": "Dara Sok, same address",
+          "example": "Dara Sok, same address"
+        },
+        {
+          "name": "authority",
+          "label": "Supervisory authority (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "Name of the authority, if any",
+          "example": ""
+        },
+        {
+          "name": "fmt",
+          "label": "Output format",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

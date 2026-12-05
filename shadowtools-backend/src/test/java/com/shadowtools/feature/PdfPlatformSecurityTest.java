@@ -58,7 +58,16 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         while (m.find()) {
             workerCodes.add(m.group(1));
         }
-        assertThat(workerCodes).hasSize(182);
+        Pattern xkitPat = Pattern.compile("@tool\\([^,]+,\\s*\"([a-z0-9-]+)\"");
+        try (var stream = Files.list(workerInit.getParent())) {
+            for (Path p : stream.filter(f -> f.getFileName().toString().endsWith("_tools.py")).toList()) {
+                Matcher xm = xkitPat.matcher(Files.readString(p));
+                while (xm.find()) {
+                    workerCodes.add(xm.group(1));
+                }
+            }
+        }
+        assertThat(workerCodes).hasSize(956);   // 61 PDF + 60 Image + 68 Developer + 30 Text + 28 File + 34 Office + 24 Data + 22 QR & Barcode + 28 Calculator + 30 Date & Time + 28 Unit Conversion + 26 Random & Generator + 22 Color + 22 Font engines
         assertThat(engineRegistry.registeredCodes()).containsExactlyInAnyOrderElementsOf(workerCodes);
 
         assertThat(engineRegistry.isRegistered("rm -rf /")).isFalse();
@@ -157,16 +166,16 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         long topCategories = categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
                 .filter(c -> Integer.valueOf(0).equals(c.getLevel()))
                 .count();
-        assertThat(topCategories).isEqualTo(1);
-        assertThat(toolRepository.count()).isEqualTo(187);
+        assertThat(topCategories).isEqualTo(38);   // pdf-tools + image-tools + developer-tools + text-tools + file-archive-tools + document-office-tools + data-csv-tools + qr-barcode-tools + calculator-tools + date-time-tools + unit-conversion-tools + random-generator-tools
+        assertThat(toolRepository.count()).isEqualTo(957);   // 62 PDF + 60 Image + 68 Developer + 30 Text + 28 File + 34 Office + 24 Data + 22 QR & Barcode + 28 Calculator + 30 Date & Time + 28 Unit Conversion + 26 Random & Generator + 22 Color + 22 Font
         long realKh = translationRepository.findAll().stream()
                 .filter(t -> "kh".equals(t.getLocale()) && !Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() != null && !t.getName().isBlank())
                 .count();
-        assertThat(realKh).isGreaterThanOrEqualTo(187);
+        assertThat(realKh).isGreaterThanOrEqualTo(957);
         long placeholderKh = translationRepository.findAll().stream()
                 .filter(t -> "kh".equals(t.getLocale()) && Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() == null)
                 .count();
-        assertThat(realKh + placeholderKh).isEqualTo(187);
+        assertThat(realKh + placeholderKh).isEqualTo(957);
     }
 
     @Test

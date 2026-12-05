@@ -1,0 +1,1274 @@
+[
+  {
+    "code": "color_001",
+    "slug": "color-harmony-generator",
+    "categoryCode": "cat_color",
+    "name": "Color Harmony Generator",
+    "khName": "ឧបករណ៍បង្កើតភាពចុះសម្រុងពណ៌",
+    "shortDescription": "Build complementary, analogous, triadic, tetradic, square, split-complementary and monochromatic palettes from one colour.",
+    "khShortDesc": "បង្កើតក្រុមពណ៌បំពេញគ្នា ជិតគ្នា ត្រីអាដិក ត្រែត្រាឌិក ការ៉េ បំពេញបំបែក និងពណ៌តែមួយពីពណ៌មួយ។",
+    "limitations": "Calculated with published colour formulas (WCAG 2.x contrast, Machado 2009 colour-vision matrices, CIE Lab). Colours can be HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Lists are limited (at most 50 lines, 12 colours for the contrast matrix, 24 for exports). Hue is rotated in HSL.",
+    "group": "palettes",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-harmony-generator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#1E90FF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "scheme",
+          "label": "Scheme",
+          "type": "select",
+          "default": "triadic",
+          "options": [
+            {
+              "value": "complementary",
+              "label": "Complementary (opposite)"
+            },
+            {
+              "value": "analogous",
+              "label": "Analogous (neighbours)"
+            },
+            {
+              "value": "triadic",
+              "label": "Triadic (3 colours)"
+            },
+            {
+              "value": "tetradic",
+              "label": "Tetradic (rectangle, 4 colours)"
+            },
+            {
+              "value": "square",
+              "label": "Square (4 colours)"
+            },
+            {
+              "value": "split-complementary",
+              "label": "Split-complementary"
+            },
+            {
+              "value": "monochromatic",
+              "label": "Monochromatic (same hue)"
+            }
+          ]
+        },
+        {
+          "name": "angle",
+          "label": "Spread for analogous (degrees)",
+          "type": "number",
+          "min": 5,
+          "max": 90,
+          "default": 30,
+          "help": "Only used by the analogous scheme."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_002",
+    "slug": "tints-and-shades-generator",
+    "categoryCode": "cat_color",
+    "name": "Tints & Shades Generator",
+    "khName": "ឧបករណ៍បង្កើតពណ៌ស្រាល និងងងឹត",
+    "shortDescription": "Make lighter tints (mixed with white) and darker shades (mixed with black) of any colour, in as many steps as you like.",
+    "khShortDesc": "បង្កើតពណ៌ស្រាល (លាយជាមួយពណ៌ស) និងពណ៌ងងឹត (លាយជាមួយពណ៌ខ្មៅ) នៃពណ៌ណាមួយ ក្នុងជំហានច្រើនតាមចិត្ត។",
+    "limitations": "Calculated with published colour formulas (WCAG 2.x contrast, Machado 2009 colour-vision matrices, CIE Lab). Colours can be HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Lists are limited (at most 50 lines, 12 colours for the contrast matrix, 24 for exports).",
+    "group": "palettes",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "tints-and-shades-generator",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#1E90FF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "steps",
+          "label": "Steps on each side",
+          "type": "number",
+          "min": 1,
+          "max": 12,
+          "default": 5
+        },
+        {
+          "name": "mode",
+          "label": "Make",
+          "type": "select",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "Tints and shades"
+            },
+            {
+              "value": "tints",
+              "label": "Tints only (lighter)"
+            },
+            {
+              "value": "shades",
+              "label": "Shades only (darker)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_003",
+    "slug": "color-blindness-simulator",
+    "categoryCode": "cat_color",
+    "name": "Color Blindness Simulator",
+    "khName": "ឧបករណ៍ក្លែងធ្វើការមិនស្គាល់ពណ៌",
+    "shortDescription": "See how a colour looks with protanopia, deuteranopia, tritanopia, weak-cone types and full colour blindness.",
+    "khShortDesc": "មើលពណ៌មួយមើលទៅយ៉ាងណាសម្រាប់អ្នកពិបាកមើលពណ៌ក្រហម បៃតង ខៀវ ប្រភេទខ្សោយ និងអ្នកមិនឃើញពណ៌ទាំងស្រុង។",
+    "limitations": "Calculated with published colour formulas (WCAG 2.x contrast, Machado 2009 colour-vision matrices, CIE Lab). Colours can be HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Lists are limited (at most 50 lines, 12 colours for the contrast matrix, 24 for exports). A simulation is a design guide, not a medical test.",
+    "group": "palettes",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-blindness-simulator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#1E90FF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "severity",
+          "label": "Strength for the weak types (%)",
+          "type": "number",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "help": "Used for protanomaly, deuteranomaly and tritanomaly."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_004",
+    "slug": "accessible-text-color-finder",
+    "categoryCode": "cat_color",
+    "name": "Accessible Text Color Finder",
+    "khName": "ឧបករណ៍រកពណ៌អក្សរដែលអានបាន",
+    "shortDescription": "Pick black or white text that is readable on any background, check it against WCAG AA and AAA, and fix your own text colour.",
+    "khShortDesc": "ជ្រើសរើសអក្សរខ្មៅ ឬសដែលអានបានលើផ្ទៃពណ៌ណាមួយ ពិនិត្យតាម WCAG AA និង AAA និងកែពណ៌អក្សររបស់អ្នក។",
+    "limitations": "Calculated with published colour formulas (WCAG 2.x contrast, Machado 2009 colour-vision matrices, CIE Lab). Colours can be HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Lists are limited (at most 50 lines, 12 colours for the contrast matrix, 24 for exports).",
+    "group": "palettes",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "accessible-text-color-finder",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "background",
+          "label": "Background color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#1E90FF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "level",
+          "label": "Target",
+          "type": "select",
+          "default": "aa",
+          "options": [
+            {
+              "value": "aa",
+              "label": "AA - normal text (4.5:1)"
+            },
+            {
+              "value": "aa-large",
+              "label": "AA - large text (3:1)"
+            },
+            {
+              "value": "aaa",
+              "label": "AAA - normal text (7:1)"
+            },
+            {
+              "value": "aaa-large",
+              "label": "AAA - large text (4.5:1)"
+            }
+          ]
+        },
+        {
+          "name": "text_color",
+          "label": "Your text color (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#7FB8FF",
+          "help": "If you give one, the tool suggests the closest readable version with the same hue."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_005",
+    "slug": "css-named-color-lookup",
+    "categoryCode": "cat_color",
+    "name": "CSS Named Color Lookup",
+    "khName": "ឧបករណ៍ស្វែងរកឈ្មោះពណ៌ CSS",
+    "shortDescription": "Find the HEX of a CSS colour name, or the closest CSS names to any colour, among the 148 standard names.",
+    "khShortDesc": "រក HEX នៃឈ្មោះពណ៌ CSS ឬឈ្មោះ CSS ជិតបំផុតនឹងពណ៌ណាមួយ ក្នុងចំណោមឈ្មោះស្តង់ដារ ១៤៨។",
+    "limitations": "Calculated with published colour formulas (WCAG 2.x contrast, Machado 2009 colour-vision matrices, CIE Lab). Colours can be HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Lists are limited (at most 50 lines, 12 colours for the contrast matrix, 24 for exports).",
+    "group": "palettes",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "css-named-color-lookup",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "query",
+          "label": "Name or color",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example tomato or #FF6347",
+          "example": "tomato",
+          "help": "A CSS name such as tomato, or any colour to find the closest names."
+        },
+        {
+          "name": "matches",
+          "label": "Closest names to show",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 5
+        },
+        {
+          "name": "list_all",
+          "label": "List all 148 names (leave the box above empty)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_006",
+    "slug": "brand-palette-export-generator",
+    "categoryCode": "cat_color",
+    "name": "Brand Palette Export Generator",
+    "khName": "ឧបករណ៍នាំចេញក្រុមពណ៌ម៉ាក",
+    "shortDescription": "Turn a list of brand colours into CSS variables, SCSS, Tailwind config, design-token JSON or Android XML.",
+    "khShortDesc": "បំលែងបញ្ជីពណ៌ម៉ាកទៅជាអថេរ CSS SCSS ការកំណត់ Tailwind JSON តូខឹនរចនា ឬ XML របស់ Android។",
+    "limitations": "Calculated with published colour formulas (WCAG 2.x contrast, Machado 2009 colour-vision matrices, CIE Lab). Colours can be HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Lists are limited (at most 50 lines, 12 colours for the contrast matrix, 24 for exports). At most 24 colours.",
+    "group": "palettes",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "brand-palette-export-generator",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "colors",
+          "label": "Colors (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "One colour per line, for example Brand blue, #1E90FF",
+          "example": "Brand blue, #1E90FF\nAccent, #FF6347\nDark, #1B1F3B",
+          "help": "Write a colour, or a name and a colour such as Brand blue, #1E90FF."
+        },
+        {
+          "name": "format",
+          "label": "Export as",
+          "type": "select",
+          "default": "css",
+          "options": [
+            {
+              "value": "css",
+              "label": "CSS variables"
+            },
+            {
+              "value": "scss",
+              "label": "SCSS variables"
+            },
+            {
+              "value": "tailwind",
+              "label": "Tailwind config"
+            },
+            {
+              "value": "json",
+              "label": "Design tokens (JSON)"
+            },
+            {
+              "value": "android",
+              "label": "Android colors.xml"
+            }
+          ]
+        },
+        {
+          "name": "prefix",
+          "label": "Name prefix",
+          "type": "text",
+          "required": false,
+          "default": "brand",
+          "placeholder": "brand",
+          "help": "Letters, numbers and dashes."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_007",
+    "slug": "color-contrast-matrix-checker",
+    "categoryCode": "cat_color",
+    "name": "Color Contrast Matrix Checker",
+    "khName": "ឧបករណ៍ពិនិត្យតារាងកម្រិតពណ៌",
+    "shortDescription": "Check every text and background pair in a palette at once, with the WCAG contrast ratio and AA / AAA results.",
+    "khShortDesc": "ពិនិត្យគូអក្សរ និងផ្ទៃខាងក្រោយទាំងអស់ក្នុងក្រុមពណ៌ក្នុងពេលតែមួយ ជាមួយសមាមាត្រកម្រិត WCAG និងលទ្ធផល AA / AAA។",
+    "limitations": "Calculated with published colour formulas (WCAG 2.x contrast, Machado 2009 colour-vision matrices, CIE Lab). Colours can be HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Lists are limited (at most 50 lines, 12 colours for the contrast matrix, 24 for exports).",
+    "group": "palettes",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-contrast-matrix-checker",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "colors",
+          "label": "Colors (2 to 12, one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "One colour per line, for example Brand blue, #1E90FF",
+          "example": "#FFFFFF\n#1E90FF\n#111827\n#FFD700",
+          "help": "Write a colour, or a name and a colour such as Brand blue, #1E90FF."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_008",
+    "slug": "color-mixer-blender",
+    "categoryCode": "cat_color",
+    "name": "Color Mixer & Blender",
+    "khName": "ឧបករណ៍លាយ និងបញ្ចូលពណ៌",
+    "shortDescription": "Mix two colours in the amount you choose, or blend them with multiply, screen, overlay, darken, lighten and difference.",
+    "khShortDesc": "លាយពណ៌ពីរតាមបរិមាណដែលអ្នកជ្រើស ឬបញ្ចូលវាដោយ multiply screen overlay darken lighten និង difference។",
+    "limitations": "Calculated with standard colour maths in sRGB, linear light, OKLab, HSL or OKLCH. Colours can be HEX, rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Percentages, steps and Kelvin values must stay in range (Kelvin 1,000 to 40,000).",
+    "group": "mixing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-mixer-blender",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color_a",
+          "label": "First color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#FF0000",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "color_b",
+          "label": "Second color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#0000FF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "mode",
+          "label": "Mode",
+          "type": "select",
+          "default": "mix",
+          "options": [
+            {
+              "value": "mix",
+              "label": "Mix"
+            },
+            {
+              "value": "multiply",
+              "label": "Multiply"
+            },
+            {
+              "value": "screen",
+              "label": "Screen"
+            },
+            {
+              "value": "overlay",
+              "label": "Overlay"
+            },
+            {
+              "value": "darken",
+              "label": "Darken"
+            },
+            {
+              "value": "lighten",
+              "label": "Lighten"
+            },
+            {
+              "value": "difference",
+              "label": "Difference"
+            }
+          ]
+        },
+        {
+          "name": "space",
+          "label": "Mix in",
+          "type": "select",
+          "default": "srgb",
+          "options": [
+            {
+              "value": "srgb",
+              "label": "sRGB (like most editors)"
+            },
+            {
+              "value": "linear",
+              "label": "Linear light (physically correct)"
+            },
+            {
+              "value": "oklab",
+              "label": "OKLab (looks smooth)"
+            },
+            {
+              "value": "hsl",
+              "label": "HSL (around the colour wheel)"
+            },
+            {
+              "value": "oklch",
+              "label": "OKLCH (around the colour wheel)"
+            }
+          ],
+          "help": "Used by Mix mode."
+        },
+        {
+          "name": "amount",
+          "label": "Amount of the second color (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 50
+        },
+        {
+          "name": "steps",
+          "label": "Steps in the table",
+          "type": "number",
+          "min": 2,
+          "max": 25,
+          "default": 5
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_009",
+    "slug": "color-inverter-complement",
+    "categoryCode": "cat_color",
+    "name": "Color Inverter & Complement",
+    "khName": "ឧបករណ៍ប្តូរពណ៌ត្រឡប់ និងពណ៌បំពេញ",
+    "shortDescription": "Invert a colour, find its complement, invert only the lightness, or turn it to grayscale.",
+    "khShortDesc": "ប្តូរពណ៌ត្រឡប់ រកពណ៌បំពេញរបស់វា ប្តូរតែភាពភ្លឺត្រឡប់ ឬបំលែងទៅជាពណ៌ប្រផេះ។",
+    "limitations": "Calculated with standard colour maths in sRGB, linear light, OKLab, HSL or OKLCH. Colours can be HEX, rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Percentages, steps and Kelvin values must stay in range (Kelvin 1,000 to 40,000).",
+    "group": "mixing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-inverter-complement",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#1E90FF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_010",
+    "slug": "color-brightness-saturation-adjuster",
+    "categoryCode": "cat_color",
+    "name": "Color Brightness & Saturation Adjuster",
+    "khName": "ឧបករណ៍កែភាពភ្លឺ និងភាពឆ្អែតពណ៌",
+    "shortDescription": "Make a colour lighter or darker, more vivid or more muted, and shift its hue, with a before and after.",
+    "khShortDesc": "ធ្វើឱ្យពណ៌ស្រាល ឬងងឹតជាង ច្បាស់ ឬស្រពិចស្រពិលជាង និងប្តូរទិសពណ៌ ជាមួយមុន និងក្រោយ។",
+    "limitations": "Calculated with standard colour maths in sRGB, linear light, OKLab, HSL or OKLCH. Colours can be HEX, rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Percentages, steps and Kelvin values must stay in range (Kelvin 1,000 to 40,000).",
+    "group": "mixing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-brightness-saturation-adjuster",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#1E90FF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "brightness",
+          "label": "Brightness change (%)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "saturation",
+          "label": "Saturation change (%)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "hue_shift",
+          "label": "Hue shift (degrees)",
+          "type": "number",
+          "min": -180,
+          "max": 180,
+          "default": 0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_011",
+    "slug": "color-temperature-kelvin-converter",
+    "categoryCode": "cat_color",
+    "name": "Color Temperature (Kelvin) Converter",
+    "khName": "ឧបករណ៍បំលែងសីតុណ្ហភាពពណ៌ (ខែលវិន)",
+    "shortDescription": "Turn a Kelvin colour temperature into its colour, or estimate the Kelvin of a colour, with light-bulb references.",
+    "khShortDesc": "បំលែងសីតុណ្ហភាពពណ៌ខែលវិនទៅជាពណ៌ ឬប៉ាន់ស្មានខែលវិនរបស់ពណ៌ ជាមួយឯកសារយោងអំពូលភ្លើង។",
+    "limitations": "Calculated with standard colour maths in sRGB, linear light, OKLab, HSL or OKLCH. Colours can be HEX, rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Percentages, steps and Kelvin values must stay in range (Kelvin 1,000 to 40,000). Kelvin must be from 1,000 to 40,000 (INVALID_RANGE otherwise).",
+    "group": "mixing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-temperature-kelvin-converter",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What do you want?",
+          "type": "select",
+          "default": "kelvin_to_color",
+          "options": [
+            {
+              "value": "kelvin_to_color",
+              "label": "Kelvin to color"
+            },
+            {
+              "value": "color_to_kelvin",
+              "label": "Color to Kelvin"
+            }
+          ]
+        },
+        {
+          "name": "kelvin",
+          "label": "Kelvin (1,000 to 40,000)",
+          "type": "number",
+          "min": 1000,
+          "max": 40000,
+          "default": 6500
+        },
+        {
+          "name": "color",
+          "label": "Color (for Color to Kelvin)",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#FFE4CE",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_012",
+    "slug": "alpha-rgba-to-hex-flattener",
+    "categoryCode": "cat_color",
+    "name": "Alpha (RGBA) to HEX Flattener",
+    "khName": "ឧបករណ៍បំលែង RGBA ទៅជា HEX ពណ៌ពេញ",
+    "shortDescription": "Flatten a transparent colour (rgba or #RRGGBBAA) over a background into one solid HEX, and see its 8-digit HEX.",
+    "khShortDesc": "ធ្វើឱ្យពណ៌ថ្លា (rgba ឬ #RRGGBBAA) លើផ្ទៃខាងក្រោយទៅជា HEX រឹងតែមួយ ហើយមើល HEX ៨ ខ្ទង់របស់វា។",
+    "limitations": "Calculated with standard colour maths in sRGB, linear light, OKLab, HSL or OKLCH. Colours can be HEX, rgb(), hsl(), oklch() or a CSS name; anything else is refused with INVALID_COLOR. Percentages, steps and Kelvin values must stay in range (Kelvin 1,000 to 40,000).",
+    "group": "mixing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "alpha-rgba-to-hex-flattener",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color with transparency",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "rgba(255, 0, 0, 0.5)",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "background",
+          "label": "Background color",
+          "type": "text",
+          "required": false,
+          "default": "#FFFFFF",
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#FFFFFF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_013",
+    "slug": "css-gradient-generator",
+    "categoryCode": "cat_color",
+    "name": "CSS Gradient Generator",
+    "khName": "ឧបករណ៍បង្កើតជម្រាលពណ៌ CSS",
+    "shortDescription": "Build linear, radial and conic CSS gradients with exact stops, copy the CSS or download a PNG.",
+    "khShortDesc": "បង្កើតជម្រាលពណ៌ CSS ជាបន្ទាត់ រង្វង់ និងកោណ ជាមួយចំណុចពណ៌ពិតប្រាកដ ចម្លង CSS ឬទាញយក PNG។",
+    "limitations": "Gradients and swatches are built with the Python standard library and Pillow, with no network and no AI. Stops need 2 to 12 colours with positions from 0% to 100% going up. A PNG can have at most 1,000,000 pixels and 2,000 pixels on a side.",
+    "group": "gradients",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "css-gradient-generator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "stops",
+          "label": "Colors and positions (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "A colour, then an optional position, for example #FF0000 40%",
+          "example": "#FF512F\n#DD2476 50%\n#1E90FF",
+          "help": "2 to 12 lines. A line like #FF0000 40% puts that colour at 40%. Lines without a position are spread evenly."
+        },
+        {
+          "name": "type",
+          "label": "Type",
+          "type": "select",
+          "default": "linear",
+          "options": [
+            {
+              "value": "linear",
+              "label": "Linear"
+            },
+            {
+              "value": "radial",
+              "label": "Radial"
+            },
+            {
+              "value": "conic",
+              "label": "Conic"
+            }
+          ]
+        },
+        {
+          "name": "angle",
+          "label": "Angle (degrees)",
+          "type": "number",
+          "min": 0,
+          "max": 360,
+          "default": 90,
+          "help": "Linear direction, or where a conic gradient starts."
+        },
+        {
+          "name": "shape",
+          "label": "Radial shape",
+          "type": "select",
+          "default": "ellipse",
+          "options": [
+            {
+              "value": "ellipse",
+              "label": "Ellipse"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            }
+          ]
+        },
+        {
+          "name": "repeating",
+          "label": "Repeating",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "css",
+          "options": [
+            {
+              "value": "css",
+              "label": "CSS code"
+            },
+            {
+              "value": "png",
+              "label": "PNG picture"
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "label": "Width (pixels)",
+          "type": "number",
+          "min": 16,
+          "max": 2000,
+          "default": 800,
+          "help": "Used for PNG. At most 1,000,000 pixels in total."
+        },
+        {
+          "name": "height",
+          "label": "Height (pixels)",
+          "type": "number",
+          "min": 16,
+          "max": 2000,
+          "default": 400
+        }
+      ],
+      "output": "json|png"
+    }
+  },
+  {
+    "code": "color_014",
+    "slug": "gradient-midpoint-steps-generator",
+    "categoryCode": "cat_color",
+    "name": "Gradient Midpoint & Steps Generator",
+    "khName": "ឧបករណ៍បង្កើតចំណុចកណ្តាល និងជំហានជម្រាលពណ៌",
+    "shortDescription": "Get the exact colours between two or more colours in a number of equal steps, in the colour space you choose.",
+    "khShortDesc": "ទទួលបានពណ៌ពិតប្រាកដរវាងពណ៌ពីរ ឬច្រើនក្នុងជំហានស្មើគ្នា ក្នុងលំហពណ៌ដែលអ្នកជ្រើស។",
+    "limitations": "Gradients and swatches are built with the Python standard library and Pillow, with no network and no AI. Stops need 2 to 12 colours with positions from 0% to 100% going up. A PNG can have at most 1,000,000 pixels and 2,000 pixels on a side.",
+    "group": "gradients",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gradient-midpoint-steps-generator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "colors",
+          "label": "Colors (2 to 8, one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "One colour per line, for example Brand blue, #1E90FF",
+          "example": "#FF0000\n#FFFF00\n#0000FF",
+          "help": "Write a colour, or a name and a colour such as Brand blue, #1E90FF."
+        },
+        {
+          "name": "steps",
+          "label": "Number of colours",
+          "type": "number",
+          "min": 2,
+          "max": 100,
+          "default": 7
+        },
+        {
+          "name": "space",
+          "label": "Mix in",
+          "type": "select",
+          "default": "oklab",
+          "options": [
+            {
+              "value": "srgb",
+              "label": "sRGB (like most editors)"
+            },
+            {
+              "value": "linear",
+              "label": "Linear light (physically correct)"
+            },
+            {
+              "value": "oklab",
+              "label": "OKLab (looks smooth)"
+            },
+            {
+              "value": "hsl",
+              "label": "HSL (around the colour wheel)"
+            },
+            {
+              "value": "oklch",
+              "label": "OKLCH (around the colour wheel)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_015",
+    "slug": "css-mesh-gradient-generator",
+    "categoryCode": "cat_color",
+    "name": "CSS Mesh Gradient Generator",
+    "khName": "ឧបករណ៍បង្កើតជម្រាលពណ៌បែបបណ្តាញ CSS",
+    "shortDescription": "Make soft mesh-style gradients from several colours, as ready-to-paste CSS or a PNG picture.",
+    "khShortDesc": "បង្កើតជម្រាលពណ៌បែបបណ្តាញទន់ៗពីពណ៌ច្រើន ជា CSS ដែលអាចបិទភ្ជាប់បាន ឬរូបភាព PNG។",
+    "limitations": "Gradients and swatches are built with the Python standard library and Pillow, with no network and no AI. Stops need 2 to 12 colours with positions from 0% to 100% going up. A PNG can have at most 1,000,000 pixels and 2,000 pixels on a side.",
+    "group": "gradients",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "css-mesh-gradient-generator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "colors",
+          "label": "Colors (2 to 8, one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "One colour per line, for example Brand blue, #1E90FF",
+          "example": "#FF9A9E\n#FAD0C4\n#A18CD1\n#FBC2EB",
+          "help": "Write a colour, or a name and a colour such as Brand blue, #1E90FF."
+        },
+        {
+          "name": "layout",
+          "label": "Layout",
+          "type": "select",
+          "default": "scatter",
+          "options": [
+            {
+              "value": "scatter",
+              "label": "Scatter"
+            },
+            {
+              "value": "grid",
+              "label": "Grid"
+            },
+            {
+              "value": "diagonal",
+              "label": "Diagonal"
+            }
+          ]
+        },
+        {
+          "name": "layout_seed",
+          "label": "Layout seed",
+          "type": "text",
+          "required": false,
+          "default": "shadow",
+          "placeholder": "shadow",
+          "help": "The same seed always makes the same layout."
+        },
+        {
+          "name": "spread",
+          "label": "Spread (%)",
+          "type": "number",
+          "min": 20,
+          "max": 90,
+          "default": 55
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "css",
+          "options": [
+            {
+              "value": "css",
+              "label": "CSS code"
+            },
+            {
+              "value": "png",
+              "label": "PNG picture"
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "label": "Width (pixels)",
+          "type": "number",
+          "min": 16,
+          "max": 2000,
+          "default": 800,
+          "help": "Used for PNG. At most 1,000,000 pixels in total."
+        },
+        {
+          "name": "height",
+          "label": "Height (pixels)",
+          "type": "number",
+          "min": 16,
+          "max": 2000,
+          "default": 500
+        }
+      ],
+      "output": "json|png"
+    }
+  },
+  {
+    "code": "color_016",
+    "slug": "color-swatch-card-generator",
+    "categoryCode": "cat_color",
+    "name": "Color Swatch Card Generator",
+    "khName": "ឧបករណ៍បង្កើតកាតគំរូពណ៌",
+    "shortDescription": "Make a printable swatch card (PNG) of your colours with names and HEX codes, or get the swatches as a table.",
+    "khShortDesc": "បង្កើតកាតគំរូពណ៌ (PNG) ដែលអាចបោះពុម្ពបាន ជាមួយឈ្មោះ និងកូដ HEX ឬទទួលបានគំរូជាតារាង។",
+    "limitations": "Gradients and swatches are built with the Python standard library and Pillow, with no network and no AI. Stops need 2 to 12 colours with positions from 0% to 100% going up. A PNG can have at most 1,000,000 pixels and 2,000 pixels on a side.",
+    "group": "gradients",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-swatch-card-generator",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "colors",
+          "label": "Colors (1 to 24, one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "One colour per line, for example Brand blue, #1E90FF",
+          "example": "Brand blue, #1E90FF\nAccent, #FF6347\nDark, #1B1F3B\nLight, #F5F7FA",
+          "help": "Write a colour, or a name and a colour such as Brand blue, #1E90FF."
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "png",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG card"
+            },
+            {
+              "value": "table",
+              "label": "Table only"
+            }
+          ]
+        },
+        {
+          "name": "columns",
+          "label": "Columns",
+          "type": "number",
+          "min": 1,
+          "max": 8,
+          "default": 4
+        },
+        {
+          "name": "tile_size",
+          "label": "Tile size (pixels)",
+          "type": "number",
+          "min": 60,
+          "max": 400,
+          "default": 160
+        },
+        {
+          "name": "show_labels",
+          "label": "Show names and HEX codes",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json|png"
+    }
+  },
+  {
+    "code": "color_017",
+    "slug": "color-picker-inspector",
+    "categoryCode": "cat_color",
+    "name": "Color Picker & Inspector",
+    "khName": "ឧបករណ៍ជ្រើសរើស និងពិនិត្យពណ៌",
+    "shortDescription": "Type any colour and see it as HEX, RGB, HSL, HSV, CMYK, Lab and OKLCH, its closest CSS name, and its best text colour.",
+    "khShortDesc": "វាយពណ៌ណាមួយ ហើយមើលវាជា HEX RGB HSL HSV CMYK Lab និង OKLCH ឈ្មោះ CSS ជិតបំផុត និងពណ៌អក្សរល្អបំផុត។",
+    "limitations": "Gradients and swatches are built with the Python standard library and Pillow, with no network and no AI. Stops need 2 to 12 colours with positions from 0% to 100% going up. A PNG can have at most 1,000,000 pixels and 2,000 pixels on a side.",
+    "group": "gradients",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-picker-inspector",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#1E90FF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_018",
+    "slug": "oklch-oklab-color-converter",
+    "categoryCode": "cat_color",
+    "name": "OKLCH & OKLab Color Converter",
+    "khName": "ឧបករណ៍បំលែងពណ៌ OKLCH និង OKLab",
+    "shortDescription": "Convert any colour to OKLCH and OKLab, or turn oklch() and oklab() values back to HEX, with the CSS ready to copy.",
+    "khShortDesc": "បំលែងពណ៌ណាមួយទៅជា OKLCH និង OKLab ឬបំលែងតម្លៃ oklch() និង oklab() ត្រឡប់ទៅជា HEX ជាមួយ CSS ដែលអាចចម្លងបាន។",
+    "limitations": "Converted with published formulas (CSS Color 4 Lab/LCH with D50 or D65, OKLab by Bjorn Ottosson, CIEDE2000). Colours outside the sRGB range are moved to the nearest sRGB colour and a note says so. CMYK here is the simple screen-to-print formula, not a printer profile.",
+    "group": "spaces",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "oklch-oklab-color-converter",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "oklch(0.7 0.15 150)",
+          "help": "Any colour, including oklch(0.7 0.15 150) or oklab(0.7 -0.1 0.05)."
+        },
+        {
+          "name": "digits",
+          "label": "Decimal places",
+          "type": "number",
+          "min": 1,
+          "max": 8,
+          "default": 4
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_019",
+    "slug": "lab-lch-color-converter",
+    "categoryCode": "cat_color",
+    "name": "Lab & LCH Color Converter",
+    "khName": "ឧបករណ៍បំលែងពណ៌ Lab និង LCH",
+    "shortDescription": "Convert any colour to CIE Lab and LCH (D50 like CSS, or D65), or turn lab() and lch() values back to HEX.",
+    "khShortDesc": "បំលែងពណ៌ណាមួយទៅជា CIE Lab និង LCH (D50 ដូច CSS ឬ D65) ឬបំលែងតម្លៃ lab() និង lch() ត្រឡប់ទៅជា HEX។",
+    "limitations": "Converted with published formulas (CSS Color 4 Lab/LCH with D50 or D65, OKLab by Bjorn Ottosson, CIEDE2000). Colours outside the sRGB range are moved to the nearest sRGB colour and a note says so. CMYK here is the simple screen-to-print formula, not a printer profile.",
+    "group": "spaces",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "lab-lch-color-converter",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "lab(54.29 80.8 69.89)",
+          "help": "Any colour, including lab(54.29 80.8 69.89) or lch(54 105 40)."
+        },
+        {
+          "name": "white_point",
+          "label": "White point",
+          "type": "select",
+          "default": "d50",
+          "options": [
+            {
+              "value": "d50",
+              "label": "D50 (CSS lab and lch)"
+            },
+            {
+              "value": "d65",
+              "label": "D65 (most online calculators)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Decimal places",
+          "type": "number",
+          "min": 0,
+          "max": 6,
+          "default": 2
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_020",
+    "slug": "hsv-hsb-color-converter",
+    "categoryCode": "cat_color",
+    "name": "HSV & HSB Color Converter",
+    "khName": "ឧបករណ៍បំលែងពណ៌ HSV និង HSB",
+    "shortDescription": "Convert any colour to HSV / HSB, HSL and HWB, or turn hsv() and hsb() values to HEX.",
+    "khShortDesc": "បំលែងពណ៌ណាមួយទៅជា HSV / HSB HSL និង HWB ឬបំលែងតម្លៃ hsv() និង hsb() ទៅជា HEX។",
+    "limitations": "Converted with published formulas (CSS Color 4 Lab/LCH with D50 or D65, OKLab by Bjorn Ottosson, CIEDE2000). Colours outside the sRGB range are moved to the nearest sRGB colour and a note says so. CMYK here is the simple screen-to-print formula, not a printer profile.",
+    "group": "spaces",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "hsv-hsb-color-converter",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "hsv(210, 88%, 100%)",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_021",
+    "slug": "cmyk-ink-coverage-calculator",
+    "categoryCode": "cat_color",
+    "name": "CMYK Ink Coverage Calculator",
+    "khName": "ឧបករណ៍គណនាការគ្របដណ្តប់ទឹកថ្នាំ CMYK",
+    "shortDescription": "Convert a colour to CMYK and check the total ink coverage against your printer's limit.",
+    "khShortDesc": "បំលែងពណ៌ទៅជា CMYK ហើយពិនិត្យការគ្របដណ្តប់ទឹកថ្នាំសរុបធៀបនឹងកម្រិតកំណត់របស់ម៉ាស៊ីនបោះពុម្ព។",
+    "limitations": "Converted with published formulas (CSS Color 4 Lab/LCH with D50 or D65, OKLab by Bjorn Ottosson, CIEDE2000). Colours outside the sRGB range are moved to the nearest sRGB colour and a note says so. CMYK here is the simple screen-to-print formula, not a printer profile.",
+    "group": "spaces",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "cmyk-ink-coverage-calculator",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color",
+          "label": "Color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#1E90FF",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "max_coverage",
+          "label": "Ink limit (%)",
+          "type": "number",
+          "min": 100,
+          "max": 400,
+          "default": 300,
+          "help": "Ask your printer. Coated paper is often 300%, newsprint about 240%."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "color_022",
+    "slug": "color-difference-delta-e-calculator",
+    "categoryCode": "cat_color",
+    "name": "Color Difference (Delta E) Calculator",
+    "khName": "ឧបករណ៍គណនាភាពខុសគ្នាពណ៌ (Delta E)",
+    "shortDescription": "Measure how different two colours look with CIE76, CIE94 and CIEDE2000, and what the number means.",
+    "khShortDesc": "វាស់ថាពណ៌ពីរមើលទៅខុសគ្នាប៉ុណ្ណា ដោយ CIE76 CIE94 និង CIEDE2000 និងអត្ថន័យនៃលេខ។",
+    "limitations": "Converted with published formulas (CSS Color 4 Lab/LCH with D50 or D65, OKLab by Bjorn Ottosson, CIEDE2000). Colours outside the sRGB range are moved to the nearest sRGB colour and a note says so. CMYK here is the simple screen-to-print formula, not a printer profile.",
+    "group": "spaces",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-difference-delta-e-calculator",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "color_a",
+          "label": "First color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#FF0000",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "color_b",
+          "label": "Second color",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example #1E90FF, rgb(30, 144, 255) or dodgerblue",
+          "example": "#FF3B30",
+          "help": "HEX (#RGB, #RRGGBB, #RRGGBBAA), rgb(), hsl(), oklch() or a CSS name such as dodgerblue."
+        },
+        {
+          "name": "formula",
+          "label": "Main formula",
+          "type": "select",
+          "default": "ciede2000",
+          "options": [
+            {
+              "value": "ciede2000",
+              "label": "CIEDE2000 (best)"
+            },
+            {
+              "value": "cie94",
+              "label": "CIE94"
+            },
+            {
+              "value": "cie76",
+              "label": "CIE76"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

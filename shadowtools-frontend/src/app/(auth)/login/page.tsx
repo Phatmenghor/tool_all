@@ -11,6 +11,8 @@ import { canAccessAdmin } from "@/lib/access";
 import { ROUTES } from "@/constants";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
+import type { UserResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
 import { loginService } from "@/redux/features/auth/store/thunks/auth-thunks";
 import { LoginFormData, loginSchema } from "@/redux/features/auth/store/models/schema/auth-schema";
 
@@ -29,15 +31,20 @@ function LoginForm() {
     defaultValues: { email: "", password: "" },
   });
 
+  /** Shared by email sign-in and "Continue with Google". */
+  function finishLogin(user: UserResponseModel) {
+    showToast.success(`Welcome back, ${user.displayName}!`);
+    const next = searchParams.get("next");
+    const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+    // one sign-in for everyone: staff are pushed to the admin console, customers to the public site
+    if (canAccessAdmin(user)) router.replace(safe?.startsWith("/admin") ? safe : ROUTES.DASHBOARD.INDEX);
+    else router.replace(safe && !safe.startsWith("/admin") ? safe : ROUTES.PUBLIC.HOME);
+  }
+
   async function onSubmit(values: LoginFormData) {
     try {
       const result = await dispatch(loginService(values)).unwrap();
-      showToast.success(`Welcome back, ${result.user.displayName}!`);
-      const next = searchParams.get("next");
-      const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-      // one sign-in for everyone: staff are pushed to the admin console, customers to the public site
-      if (canAccessAdmin(result.user)) router.replace(safe?.startsWith("/admin") ? safe : ROUTES.DASHBOARD.INDEX);
-      else router.replace(safe && !safe.startsWith("/admin") ? safe : ROUTES.PUBLIC.HOME);
+      finishLogin(result.user);
     } catch (error) {
       showToast.error((error as string) || "Something went wrong. Please try again.");
     }
@@ -88,6 +95,7 @@ function LoginForm() {
           Sign in
         </AppButton>
       </form>
+      <GoogleSignInButton onSuccess={(r) => finishLogin(r.user)} />
     </AuthCard>
   );
 }

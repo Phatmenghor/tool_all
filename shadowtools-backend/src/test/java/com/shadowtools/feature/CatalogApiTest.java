@@ -21,20 +21,52 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @Test
-    void registryHolds15CategoriesAnd310ToolsButOnlyUsableOnesArePublic() throws Exception {
-        // the registry (admin view) keeps all 15 PDF categories and 252 PDF tools
+    void registryHoldsPdfImageDeveloperTextFileAndOfficeCategoriesButOnlyUsableOnesArePublic() throws Exception {
+        // the registry (admin view) keeps the PDF Tools (62), Image Tools (60), Developer Tools (68), Text Tools (30), File & Archive Tools (28), Document & Office Tools (34), Data (24), QR (22), Calculator (28), Date & Time (30) and Unit Conversion (28) categories
         JsonNode adminCats = body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn()).path("data");
-        assertThat(adminCats).hasSize(1);
+        assertThat(adminCats).hasSize(38);
         MvcResult allAdmin = mvc.perform(admin(post("/api/v1/admin/tools/all")).contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":100}")).andReturn();
-        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(187);
+        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(957);
         // the public site only lists categories and tools people can use
         JsonNode cats = categories();
-        assertThat(cats).hasSize(1);
+        assertThat(cats).hasSize(38);
         int totalImpl = 0;
         for (JsonNode c : cats) totalImpl += c.path("implementedTools").asInt();
-        assertThat(totalImpl).isEqualTo(187);
+        assertThat(totalImpl).isEqualTo(957);
         MvcResult all = mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":100}")).andReturn();
-        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(187);
+        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(957);
+    }
+
+    @Test
+    void imageToolsCategoryIsActiveWithSixtyReadyToolsAndKhmerCopy() throws Exception {
+        JsonNode cats = categories();
+        JsonNode image = null;
+        for (JsonNode c : cats) if (c.path("slug").asText().equals("image-tools")) image = c;
+        assertThat(image).isNotNull();
+        assertThat(image.path("name").asText()).isEqualTo("Image Tools");
+        assertThat(image.path("implementedTools").asInt()).isEqualTo(60);
+
+        JsonNode list = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"categorySlug\":\"image-tools\",\"pageSize\":100}")).andReturn()).path("data");
+        assertThat(list.path("totalElements").asInt()).isEqualTo(60);
+        Set<String> slugs = new HashSet<>();
+        list.path("content").forEach(n -> slugs.add(n.path("slug").asText()));
+        assertThat(slugs).contains("jpg-to-png", "heic-to-jpg", "svg-to-png", "compress-image", "resize-image", "watermark-image",
+                "strip-image-metadata", "favicon-generator", "color-palette-extractor", "base64-to-image");
+        assertThat(slugs).doesNotContain("merge-pdf");
+
+        JsonNode d = body(mvc.perform(get("/api/v1/public/tools/resize-image")).andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(d.path("tool").path("name").asText()).isEqualTo("Resize Image");
+        assertThat(d.path("definition").path("files").path("max").asInt()).isEqualTo(1);
+        assertThat(d.path("definition").path("options")).isNotEmpty();
+        assertThat(d.path("canonicalUrl").asText()).isEqualTo("https://example.test/resize-image");
+
+        JsonNode khTool = body(mvc.perform(get("/api/v1/public/tools/jpg-to-png").header("Accept-Language", "kh")).andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(khTool.path("tool").path("name").asText()).isEqualTo("បំលែង JPG ទៅជា PNG");
+
+        // Base64 to Image takes text, not an upload
+        JsonNode b64 = body(mvc.perform(get("/api/v1/public/tools/base64-to-image")).andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(b64.path("definition").path("files").isNull() || b64.path("definition").path("files").isMissingNode()).isTrue();
     }
 
     @Test
@@ -77,11 +109,157 @@ class CatalogApiTest extends AbstractApiTest {
         JsonNode page = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"categorySlug\":\"pdf-tools\",\"pageSize\":10,\"pageNo\":2}")).andReturn()).path("data");
         assertThat(page.path("content")).hasSize(10);
-        assertThat(page.path("totalElements").asInt()).isEqualTo(187);
+        assertThat(page.path("totalElements").asInt()).isEqualTo(62);
         JsonNode usableOnly = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"usableOnly\":true,\"pageSize\":100}")).andReturn()).path("data");
-        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(187);
+        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(957);
         mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":5000}")).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void developerToolsCategoryIsActiveWithSixtyEightReadyTextToolsAndKhmerCopy() throws Exception {
+        JsonNode cats = categories();
+        JsonNode dev = null;
+        for (JsonNode c : cats) if (c.path("slug").asText().equals("developer-tools")) dev = c;
+        assertThat(dev).isNotNull();
+        assertThat(dev.path("name").asText()).isEqualTo("Developer Tools");
+        assertThat(dev.path("implementedTools").asInt()).isEqualTo(68);
+
+        JsonNode list = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"categorySlug\":\"developer-tools\",\"pageSize\":100}")).andReturn()).path("data");
+        assertThat(list.path("totalElements").asInt()).isEqualTo(68);
+        Set<String> slugs = new HashSet<>();
+        list.path("content").forEach(n -> slugs.add(n.path("slug").asText()));
+        assertThat(slugs).contains("json-formatter", "yaml-to-json", "base64-encoder", "jwt-decoder", "hash-generator", "uuid-generator",
+                "regex-tester", "cron-expression-parser", "markdown-to-html", "qr-code-generator", "subnet-cidr-calculator", "user-agent-parser");
+        assertThat(slugs).doesNotContain("merge-pdf", "jpg-to-png");
+
+        // a developer tool takes text, never an uploaded file
+        JsonNode detail = body(mvc.perform(get("/api/v1/public/tools/json-formatter")).andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(detail.path("tool").path("status").asText()).isEqualTo("READY");
+        JsonNode defJson = detail.path("definition");
+        assertThat(defJson.path("files").isNull() || defJson.path("files").isMissingNode()).isTrue();
+        assertThat(defJson.path("options").get(0).path("name").asText()).isEqualTo("input");
+        assertThat(defJson.path("output").asText()).isEqualTo("text");
+
+        JsonNode khTool = body(mvc.perform(get("/api/v1/public/tools/json-formatter").header("Accept-Language", "kh")).andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(khTool.path("tool").path("name").asText()).isEqualTo("រៀបចំ JSON");
+    }
+
+    @Test
+    void textToolsCategoryIsActiveWithThirtyReadyTextToolsAndKhmerCopy() throws Exception {
+        JsonNode cats = categories();
+        JsonNode text = null;
+        for (JsonNode c : cats) if (c.path("slug").asText().equals("text-tools")) text = c;
+        assertThat(text).isNotNull();
+        assertThat(text.path("name").asText()).isEqualTo("Text Tools");
+        assertThat(text.path("implementedTools").asInt()).isEqualTo(30);
+
+        JsonNode list = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"categorySlug\":\"text-tools\",\"pageSize\":100}")).andReturn()).path("data");
+        assertThat(list.path("totalElements").asInt()).isEqualTo(30);
+        Set<String> slugs = new HashSet<>();
+        list.path("content").forEach(n -> slugs.add(n.path("slug").asText()));
+        assertThat(slugs).contains("remove-extra-spaces", "find-and-replace-text", "reverse-text", "compare-lists", "extract-emails", "word-frequency-counter",
+                "text-readability-analyzer", "text-repeater", "fancy-unicode-text", "morse-code-converter", "random-text-picker");
+        assertThat(slugs).doesNotContain("merge-pdf", "jpg-to-png", "json-formatter");
+
+        // a text tool takes text, never an uploaded file
+        JsonNode detail = body(mvc.perform(get("/api/v1/public/tools/remove-extra-spaces")).andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(detail.path("tool").path("status").asText()).isEqualTo("READY");
+        JsonNode defJson = detail.path("definition");
+        assertThat(defJson.path("files").isNull() || defJson.path("files").isMissingNode()).isTrue();
+        assertThat(defJson.path("options").get(0).path("name").asText()).isEqualTo("input");
+        assertThat(defJson.path("options").get(0).path("example").asText()).isNotBlank();
+        assertThat(defJson.path("output").asText()).isEqualTo("text");
+
+        JsonNode khTool = body(mvc.perform(get("/api/v1/public/tools/remove-extra-spaces").header("Accept-Language", "kh")).andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(khTool.path("tool").path("name").asText()).isEqualTo("លុបចន្លោះលើស");
+    }
+
+    private static final Set<String> CURATED_PDF = Set.of(
+            "pdf-to-word",
+            "pdf-to-excel",
+            "pdf-to-powerpoint",
+            "pdf-to-jpg",
+            "pdf-to-png",
+            "pdf-to-webp",
+            "pdf-to-txt",
+            "pdf-to-csv",
+            "pdf-to-html",
+            "pdf-to-markdown",
+            "pdf-to-json",
+            "pdf-to-pdfa",
+            "word-to-pdf",
+            "excel-to-pdf",
+            "powerpoint-to-pdf",
+            "jpg-to-pdf",
+            "png-to-pdf",
+            "webp-to-pdf",
+            "tiff-to-pdf",
+            "svg-to-pdf",
+            "html-to-pdf",
+            "markdown-to-pdf",
+            "text-to-pdf",
+            "merge-pdf",
+            "split-pdf",
+            "split-pdf-by-page-count",
+            "split-pdf-by-file-size",
+            "extract-pdf-pages",
+            "delete-pdf-pages",
+            "rearrange-pdf-pages",
+            "rotate-pdf",
+            "reverse-pdf-pages",
+            "crop-pdf",
+            "resize-pdf-pages",
+            "add-page-numbers",
+            "add-headers-and-footers",
+            "watermark-pdf",
+            "remove-watermark",
+            "add-text-to-pdf",
+            "add-images-to-pdf",
+            "n-up-pdf",
+            "pdf-booklet-maker",
+            "compress-pdf",
+            "flatten-pdf",
+            "repair-pdf",
+            "convert-pdf-to-grayscale",
+            "protect-pdf",
+            "unlock-pdf",
+            "redact-pdf",
+            "remove-pdf-metadata",
+            "ocr-pdf",
+            "sign-pdf",
+            "verify-pdf-signature",
+            "fill-pdf-forms",
+            "flatten-pdf-forms",
+            "extract-pdf-text",
+            "extract-pdf-images",
+            "extract-pdf-tables",
+            "pdf-comparison",
+            "pdf-metadata-viewer",
+            "pdf-metadata-editor",
+            "pdf-reader");
+
+    @Test
+    void pdfToolsAreCuratedToTheSixtyTwoFlagshipTools() throws Exception {
+        Set<String> slugs = new HashSet<>();
+        for (int page = 1; page <= 2; page++) {
+            JsonNode list = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"categorySlug\":\"pdf-tools\",\"pageSize\":50,\"pageNo\":" + page + "}")).andReturn()).path("data");
+            assertThat(list.path("totalElements").asInt()).isEqualTo(62);
+            list.path("content").forEach(n -> slugs.add(n.path("slug").asText()));
+        }
+        assertThat(CURATED_PDF).hasSize(62);
+        assertThat(slugs).containsExactlyInAnyOrderElementsOf(CURATED_PDF);
+        // removed tools are gone, never merely hidden
+        for (String gone : new String[]{"pdf-to-tiff", "edit-pdf", "pdf-password-strength-checker", "pdf-presentation-mode", "rtf-to-pdf", "organize-pdf-pages", "compare-pdf-text"}) {
+            mvc.perform(get("/api/v1/public/tools/" + gone)).andExpect(status().isNotFound());
+        }
+        // the only client-side PDF tool left is the reader
+        JsonNode reader = body(mvc.perform(get("/api/v1/public/tools/pdf-reader")).andExpect(status().isOk()).andReturn()).path("data").path("tool");
+        assertThat(reader.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
+        assertThat(reader.path("usable").asBoolean()).isTrue();
     }
 
     @Test
@@ -99,9 +277,10 @@ class CatalogApiTest extends AbstractApiTest {
         JsonNode s = body(mvc.perform(get("/api/v1/public/sitemap")).andReturn()).path("data");
         Set<String> paths = new HashSet<>();
         s.forEach(n -> paths.add(n.path("path").asText()));
-        assertThat(paths).contains("/merge-pdf", "/ocr-pdf", "/pdf-password-strength-checker");
+        assertThat(paths).contains("/merge-pdf", "/ocr-pdf", "/pdf-reader", "/jpg-to-png", "/compress-image", "/json-formatter", "/jwt-decoder", "/qr-code-generator", "/remove-extra-spaces", "/word-frequency-counter", "/random-text-picker", "/create-zip-archive", "/sqlite-db-inspector", "/word-to-txt", "/merge-excel-workbooks", "/powerpoint-inspector", "/remove-office-metadata", "/clean-csv-data", "/csv-to-sql-inserts", "/generate-mock-csv-data", "/wifi-qr-generator", "/barcode-generator", "/qr-label-sheet-generator", "/scientific-calculator", "/loan-emi-calculator", "/unit-converter", "/random-number-generator", "/timezone-converter", "/working-days-calculator", "/leap-year-checker", "/sunrise-sunset-calculator", "/time-unit-converter", "/epoch-batch-converter", "/zodiac-birthstone-finder", "/chronological-date-sorter", "/length-distance-converter", "/temperature-converter", "/data-storage-converter", "/css-typography-unit-converter", "/sound-decibel-converter", "/paper-size-converter", "/metric-si-prefix-converter");
+        assertThat(paths).contains("/guid-generator", "/dice-roller", "/weighted-random-selector", "/random-address-generator", "/color-harmony-generator", "/oklch-oklab-color-converter", "/font-pairing-recommender", "/font-subsetter");
         assertThat(paths).doesNotContain("/summarize-pdf", "/optimize-pdf");   // removed/archived tools are not advertised to crawlers
-        assertThat(paths.stream().filter(p -> p.length() > 1).count()).isEqualTo(187);
+        assertThat(paths.stream().filter(p -> p.length() > 1).count()).isEqualTo(957);
     }
 
     @Test
@@ -135,8 +314,38 @@ class CatalogApiTest extends AbstractApiTest {
     @Test
     void localeParameterReturnsRealKhmerTranslationsWhenRequested() throws Exception {
         JsonNode khCats = body(mvc.perform(get("/api/v1/public/categories?lang=kh")).andExpect(status().isOk()).andReturn()).path("data");
-        assertThat(khCats).hasSize(1);
+        assertThat(khCats).hasSize(38);
         assertThat(khCats.get(0).path("name").asText()).isEqualTo("ឧបករណ៍ PDF");
+        assertThat(khCats.get(1).path("name").asText()).isEqualTo("ឧបករណ៍រូបភាព");
+        assertThat(khCats.get(2).path("name").asText()).isEqualTo("ឧបករណ៍អ្នកអភិវឌ្ឍន៍");
+        assertThat(khCats.get(3).path("name").asText()).isEqualTo("ឧបករណ៍អក្សរ");
+        assertThat(khCats.get(4).path("name").asText()).isEqualTo("ឧបករណ៍ឯកសារ និងបណ្ណសារ");
+        assertThat(khCats.get(5).path("name").asText()).isEqualTo("ឧបករណ៍ឯកសារ និងការិយាល័យ");
+        assertThat(khCats.get(6).path("name").asText()).isEqualTo("ឧបករណ៍ទិន្នន័យ និង CSV");
+        assertThat(khCats.get(7).path("name").asText()).isEqualTo("ឧបករណ៍ QR និងបាកូដ");
+        assertThat(khCats.get(8).path("name").asText()).isEqualTo("ឧបករណ៍គណនា");
+        assertThat(khCats.get(9).path("name").asText()).isEqualTo("ឧបករណ៍កាលបរិច្ឆេទ និងពេលវេលា");
+        assertThat(khCats.get(10).path("name").asText()).isEqualTo("ឧបករណ៍បំលែងឯកតា");
+        assertThat(khCats.get(11).path("name").asText()).isEqualTo("ឧបករណ៍ចៃដន្យ និងបង្កើត");
+        assertThat(khCats.get(12).path("name").asText()).isEqualTo("ឧបករណ៍ពណ៌");
+        assertThat(khCats.get(13).path("name").asText()).isEqualTo("ឧបករណ៍ពុម្ពអក្សរ និងការរចនាអក្សរ");
+        assertThat(khCats.get(14).path("name").asText()).isEqualTo("ឧបករណ៍ GIF និងចលនា");
+        assertThat(khCats.get(15).path("name").asText()).isEqualTo("ឧបករណ៍ SEO និងគេហទំព័រ");
+        assertThat(khCats.get(16).path("name").asText()).isEqualTo("ឧបករណ៍សុវត្ថិភាព និងឯកជនភាព");
+        assertThat(khCats.get(17).path("name").asText()).isEqualTo("ឧបករណ៍ក្រាហ្វិកទិន្នន័យ");
+        assertThat(khCats.get(18).path("name").asText()).isEqualTo("ឧបករណ៍បណ្តាញសង្គម");
+        assertThat(khCats.get(19).path("name").asText()).isEqualTo("ឧបករណ៍គណនេយ្យ និងវិក្កយបត្រ");
+        assertThat(khCats.get(20).path("name").asText()).isEqualTo("ឧបករណ៍អាជីវកម្ម និងពាណិជ្ជកម្ម");
+        assertThat(khCats.get(21).path("name").asText()).isEqualTo("ឧបករណ៍បោះពុម្ព និងស្កេន");
+        assertThat(khCats.get(22).path("name").asText()).isEqualTo("ឧបករណ៍គម្រោង និងផលិតភាព");
+        assertThat(khCats.get(23).path("name").asText()).isEqualTo("ឧបករណ៍អប់រំ ការងារ និងទម្រង់");
+        assertThat(khCats.get(24).path("name").asText()).isEqualTo("ឧបករណ៍ទីតាំង និងភូមិសាស្ត្រ");
+        assertThat(khCats.get(25).path("name").asText()).isEqualTo("ឧបករណ៍អចលនទ្រព្យ");
+        assertThat(khCats.get(26).path("name").asText()).isEqualTo("ឧបករណ៍វិស្វកម្ម និងវិទ្យាសាស្ត្រ");
+        assertThat(khCats.get(27).path("name").asText()).isEqualTo("ឧបករណ៍សុខភាព និងកាយសម្បទា");
+        assertThat(khCats.get(28).path("name").asText()).isEqualTo("ឧបករណ៍ធ្វើម្ហូប និងរូបមន្ត");
+        assertThat(khCats.get(29).path("name").asText()).isEqualTo("ឧបករណ៍សំឡេង");
+        assertThat(khCats.get(30).path("name").asText()).isEqualTo("ឧបករណ៍វីដេអូ");
 
         JsonNode khTool = body(mvc.perform(get("/api/v1/public/tools/pdf-to-png").header("Accept-Language", "kh")).andExpect(status().isOk()).andReturn()).path("data");
         assertThat(khTool.path("tool").path("name").asText()).isEqualTo("បំលែង PDF ទៅជា PNG");

@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Signed-in user's own data: saved tools, processing history, subscription and billing history. */
+/** Signed-in user's own data: saved tools and processing history. */
 @RestController
 @RequestMapping("/api/v1/account")
 @RequiredArgsConstructor
@@ -49,7 +49,7 @@ public class AccountController {
             ToolDefinition t = f.getTool();
             return new ToolSummary(t.getId(), t.getCode(), t.getName(), t.getSlug(), t.getCategory().getSlug(), t.getCategory().getName(), t.getCategory().getIcon(),
                     t.getShortDescription(), toolUsability.effectiveStrategy(t), toolUsability.effectiveEngineCode(t),
-                    t.getTier(), Boolean.TRUE.equals(t.getPremium()), t.getStatus(), toolUsability.isPubliclyVisibleAndUsable(t, avail),
+                    t.getStatus(), toolUsability.isPubliclyVisibleAndUsable(t, avail),
                     Boolean.TRUE.equals(t.getFeatured()), null, null, null, null);
         }).toList();
         return ResponseEntity.ok(ApiResponse.success("Favorites retrieved successfully", tools));

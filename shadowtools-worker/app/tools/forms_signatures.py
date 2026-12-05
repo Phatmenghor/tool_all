@@ -1,4 +1,4 @@
-"""PDF Forms & PDF Signatures engines."""
+"""PDF forms (fill, flatten) and signature verification engines."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -14,76 +14,6 @@ from ..options import Opts
 from ..runner import Result
 from ..validation import Limits, open_pdf
 from ._common import need_files, pdf_in, pdf_result, save_pdf, stem
-
-
-def _add_text_widget(page: pymupdf.Page, name: str, rect: pymupdf.Rect, value: str = "") -> None:
-    w = pymupdf.Widget()
-    w.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
-    w.field_name = name
-    w.rect = rect
-    w.field_value = value
-    w.text_fontsize = 11
-    w.border_color = (0.2, 0.2, 0.2)
-    w.fill_color = (0.97, 0.98, 1.0)
-    page.add_widget(w)
-
-
-def create_pdf_forms(files, extra, options, limits: Limits) -> Result:
-    o = Opts(options)
-    fields_raw = o.str("fields", "full_name,email,date", max_len=2000)
-    names = [f.strip() for f in fields_raw.split(",") if f.strip()][:30]
-    if not names:
-        raise ToolError("MISSING_OPTION", "Provide at least one form field name.")
-    if files:
-        doc = pdf_in(files, limits)
-        base = stem(files[0][0])
-    else:
-        doc = pymupdf.open()
-        doc.new_page(width=595, height=842)
-        base = "form"
-    page = doc[0]
-    y = 60
-    for name in names:
-        if y + 40 > page.rect.height - 40:
-            page = doc.new_page(width=595, height=842)
-            y = 60
-        page.insert_text(pymupdf.Point(50, y), name.replace("_", " ").title() + ":", fontsize=11)
-        _add_text_widget(page, name, pymupdf.Rect(50, y + 6, 480, y + 30))
-        y += 48
-    out = save_pdf(doc)
-    doc.close()
-    return pdf_result(out, f"{base}_form.pdf", limits, {"fields": len(names)})
-
-
-def pdf_form_builder(files, extra, options, limits): return create_pdf_forms(files, extra, options, limits)
-
-
-def pdf_form_templates(files, extra, options, limits: Limits) -> Result:
-    o = Opts(options)
-    tpl = o.str("template", "contact", choices=("contact", "feedback", "registration"))
-    fields_map = {
-        "contact": "full_name,email,phone,company,message",
-        "feedback": "reviewer_name,rating,comments,date",
-        "registration": "first_name,last_name,email,organization,role,date",
-    }
-    return create_pdf_forms(files, extra, {"fields": fields_map[tpl]}, limits)
-
-
-def extract_pdf_form_fields(files, extra, options, limits: Limits) -> Result:
-    doc = pdf_in(files, limits)
-    fields = []
-    for pno in range(doc.page_count):
-        for w in doc[pno].widgets() or []:
-            fields.append({
-                "page": pno + 1,
-                "name": w.field_name,
-                "type": w.field_type_string,
-                "value": w.field_value,
-                "rect": [round(v, 2) for v in w.rect],
-            })
-    doc.close()
-    return Result(json.dumps({"count": len(fields), "fields": fields}, indent=2, ensure_ascii=False).encode("utf-8"),
-                  f"{stem(files[0][0])}_form_fields.json", "application/json", {"count": len(fields)})
 
 
 def fill_pdf_forms(files, extra, options, limits: Limits) -> Result:
@@ -108,30 +38,6 @@ def fill_pdf_forms(files, extra, options, limits: Limits) -> Result:
     return pdf_result(out, f"{stem(files[0][0])}_filled.pdf", limits, {"filled": filled})
 
 
-def auto_fill_pdf_forms(files, extra, options, limits): return fill_pdf_forms(files, extra, options, limits)
-def import_pdf_form_data(files, extra, options, limits): return fill_pdf_forms(files, extra, options, limits)
-
-
-def edit_pdf_form_fields(files, extra, options, limits: Limits) -> Result:
-    o = Opts(options)
-    rename_raw = o.str("rename", "{}", max_len=20_000)
-    try:
-        renames = json.loads(rename_raw) if rename_raw.strip() else {}
-    except Exception:
-        raise ToolError("INVALID_JSON", "Rename map must be valid JSON.") from None
-    doc = pdf_in(files, limits)
-    updated = 0
-    for pno in range(doc.page_count):
-        for w in doc[pno].widgets() or []:
-            if w.field_name in renames:
-                w.field_name = str(renames[w.field_name])
-                w.update()
-                updated += 1
-    out = save_pdf(doc)
-    doc.close()
-    return pdf_result(out, f"{stem(files[0][0])}_edited_form.pdf", limits, {"updated": updated})
-
-
 def flatten_pdf_forms(files, extra, options, limits: Limits) -> Result:
     doc = pdf_in(files, limits)
     doc.bake(annots=False, widgets=True)
@@ -139,82 +45,6 @@ def flatten_pdf_forms(files, extra, options, limits: Limits) -> Result:
     n = doc.page_count
     doc.close()
     return pdf_result(out, f"{stem(files[0][0])}_flat_form.pdf", limits, {"pages": n})
-
-
-def validate_pdf_form_fields(files, extra, options, limits: Limits) -> Result:
-    doc = pdf_in(files, limits)
-    total = 0
-    empty = []
-    for pno in range(doc.page_count):
-        for w in doc[pno].widgets() or []:
-            total += 1
-            if not str(w.field_value or "").strip():
-                empty.append({"page": pno + 1, "name": w.field_name})
-    doc.close()
-    report = {"total_fields": total, "empty_fields": len(empty), "valid": total > 0 and len(empty) == 0, "missing": empty}
-    return Result(json.dumps(report, indent=2).encode("utf-8"), f"{stem(files[0][0])}_form_validation.json", "application/json", report)
-
-
-def _add_sig_field(page: pymupdf.Page, name: str, rect: pymupdf.Rect) -> None:
-    w = pymupdf.Widget()
-    w.field_type = pymupdf.PDF_WIDGET_TYPE_SIGNATURE
-    w.field_name = name
-    w.rect = rect
-    w.border_color = (0.15, 0.35, 0.75)
-    w.fill_color = (0.94, 0.96, 1.0)
-    page.add_widget(w)
-
-
-def request_electronic_signature(files, extra, options, limits: Limits) -> Result:
-    o = Opts(options)
-    signer = o.str("signer_name", "Signer 1", max_len=80)
-    doc = pdf_in(files, limits)
-    pno = (o.int("page", 1, 1, doc.page_count) or 1) - 1
-    page = doc[pno]
-    r = page.rect
-    rect = pymupdf.Rect(r.width * 0.6, r.height * 0.8, r.width * 0.92, r.height * 0.88)
-    _add_sig_field(page, f"sig_{signer.replace(' ', '_')}", rect)
-    out = save_pdf(doc)
-    doc.close()
-    return pdf_result(out, f"{stem(files[0][0])}_sig_request.pdf", limits, {"signer": signer})
-
-
-def signature_placement_tool(files, extra, options, limits: Limits) -> Result:
-    o = Opts(options)
-    doc = pdf_in(files, limits)
-    pno = (o.int("page", 1, 1, doc.page_count) or 1) - 1
-    x = (o.num("x", 60, 0, 90) or 60) / 100
-    y = (o.num("y", 80, 0, 90) or 80) / 100
-    w = (o.num("width", 30, 5, 90) or 30) / 100
-    h = (o.num("height", 8, 3, 40) or 8) / 100
-    page = doc[pno]
-    r = page.rect
-    rect = pymupdf.Rect(r.width * x, r.height * y, min(r.width, r.width * (x + w)), min(r.height, r.height * (y + h)))
-    _add_sig_field(page, o.str("field_name", "signature_1", max_len=60), rect)
-    out = save_pdf(doc)
-    doc.close()
-    return pdf_result(out, f"{stem(files[0][0])}_sig_placed.pdf", limits)
-
-
-def add_multiple_signature_fields(files, extra, options, limits: Limits) -> Result:
-    o = Opts(options)
-    count = o.int("count", 2, 1, 6) or 2
-    doc = pdf_in(files, limits)
-    page = doc[-1]
-    r = page.rect
-    for i in range(count):
-        y = 0.72 - (i * 0.11)
-        if y < 0.05:
-            break
-        rect = pymupdf.Rect(r.width * 0.6, r.height * y, r.width * 0.92, r.height * (y + 0.08))
-        _add_sig_field(page, f"signature_{i + 1}", rect)
-    out = save_pdf(doc)
-    doc.close()
-    return pdf_result(out, f"{stem(files[0][0])}_multi_sig.pdf", limits, {"fields": count})
-
-
-def add_digital_certificate(files, extra, options, limits: Limits) -> Result:
-    return request_electronic_signature(files, extra, options, limits)
 
 
 def _parse_pem_certs(pem_bytes: bytes):
@@ -370,5 +200,3 @@ def verify_pdf_signature(files, extra, options, limits: Limits) -> Result:
     return Result(json.dumps(report, indent=2).encode("utf-8"), f"{stem(files[0][0])}_signature_check.json", "application/json", report)
 
 
-def validate_digital_certificate(files, extra, options, limits): return verify_pdf_signature(files, extra, options, limits)
-def verify_document_signature_integrity(files, extra, options, limits): return verify_pdf_signature(files, extra, options, limits)

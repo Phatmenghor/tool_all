@@ -1,0 +1,1542 @@
+[
+  {
+    "code": "sec_001",
+    "slug": "aes-gcm-text-encryptor",
+    "categoryCode": "cat_security",
+    "name": "AES-GCM Text Encryptor",
+    "khName": "ឧបករណ៍អ៊ិនគ្រីបអក្សរ AES-GCM",
+    "shortDescription": "Encrypt or decrypt text with a password using AES-256-GCM and PBKDF2-HMAC-SHA256, with built-in tamper detection.",
+    "khShortDesc": "អ៊ិនគ្រីប ឬឌិគ្រីបអក្សរដោយប្រើពាក្យសម្ងាត់ជាមួយ AES-256-GCM និង PBKDF2-HMAC-SHA256 ព្រមទាំងការរកឃើញការកែប្រែ។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "aes-gcm-text-encryptor",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "encrypt",
+          "options": [
+            {
+              "value": "encrypt",
+              "label": "Encrypt"
+            },
+            {
+              "value": "decrypt",
+              "label": "Decrypt"
+            }
+          ]
+        },
+        {
+          "name": "text",
+          "label": "Text (plain text to encrypt, or encrypted text to decrypt)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Meet me at the usual place at 6 pm.",
+          "example": "Meet me at the usual place at 6 pm."
+        },
+        {
+          "name": "password",
+          "label": "Password",
+          "type": "text",
+          "required": false,
+          "default": "correct horse battery staple",
+          "placeholder": "A long password",
+          "example": "correct horse battery staple"
+        },
+        {
+          "name": "iterations",
+          "label": "PBKDF2 iterations",
+          "type": "number",
+          "min": 100000,
+          "max": 1000000,
+          "default": 600000,
+          "help": "More iterations make guessing slower. 600,000 is the current OWASP advice."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_002",
+    "slug": "encrypted-file-vault",
+    "categoryCode": "cat_security",
+    "name": "Encrypted File Vault",
+    "khName": "ឧបករណ៍ Vault អ៊ិនគ្រីបឯកសារ",
+    "shortDescription": "Lock any file with a password into a .vault file using AES-256-GCM, or unlock a .vault file you made earlier.",
+    "khShortDesc": "ចាក់សោឯកសារណាមួយដោយពាក្យសម្ងាត់ទៅជាឯកសារ .vault ដោយប្រើ AES-256-GCM ឬដោះសោឯកសារ .vault ដែលអ្នកបានបង្កើតពីមុន។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "encrypted-file-vault",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": {
+        "label": "File to lock or unlock",
+        "accept": [
+          ".txt",
+          ".pdf",
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".gif",
+          ".webp",
+          ".docx",
+          ".xlsx",
+          ".pptx",
+          ".csv",
+          ".json",
+          ".zip",
+          ".md",
+          ".mp3",
+          ".mp4",
+          ".wav",
+          ".vault"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "encrypt",
+          "options": [
+            {
+              "value": "encrypt",
+              "label": "Lock (encrypt)"
+            },
+            {
+              "value": "decrypt",
+              "label": "Unlock (decrypt)"
+            }
+          ]
+        },
+        {
+          "name": "password",
+          "label": "Password",
+          "type": "text",
+          "required": false,
+          "default": "correct horse battery staple",
+          "placeholder": "A long password",
+          "example": "correct horse battery staple"
+        },
+        {
+          "name": "iterations",
+          "label": "PBKDF2 iterations",
+          "type": "number",
+          "min": 100000,
+          "max": 1000000,
+          "default": 600000
+        }
+      ],
+      "output": "json|vault"
+    }
+  },
+  {
+    "code": "sec_003",
+    "slug": "pbkdf2-scrypt-password-hasher",
+    "categoryCode": "cat_security",
+    "name": "PBKDF2 & scrypt Password Hasher",
+    "khName": "ឧបករណ៍ Hash ពាក្យសម្ងាត់ PBKDF2 និង scrypt",
+    "shortDescription": "Create salted PBKDF2-SHA256 or scrypt password hashes, or check a password against a hash made earlier.",
+    "khShortDesc": "បង្កើត hash ពាក្យសម្ងាត់ PBKDF2-SHA256 ឬ scrypt ដែលមានអំបិល ឬពិនិត្យពាក្យសម្ងាត់ប្រឆាំងនឹង hash ដែលបានបង្កើតពីមុន។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pbkdf2-scrypt-password-hasher",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "hash",
+          "options": [
+            {
+              "value": "hash",
+              "label": "Create a hash"
+            },
+            {
+              "value": "verify",
+              "label": "Check a password"
+            }
+          ]
+        },
+        {
+          "name": "algorithm",
+          "label": "Method",
+          "type": "select",
+          "default": "pbkdf2",
+          "options": [
+            {
+              "value": "pbkdf2",
+              "label": "PBKDF2-HMAC-SHA256"
+            },
+            {
+              "value": "scrypt",
+              "label": "scrypt"
+            }
+          ]
+        },
+        {
+          "name": "password",
+          "label": "Password",
+          "type": "text",
+          "required": false,
+          "default": "correct horse battery staple",
+          "placeholder": "Password",
+          "example": "correct horse battery staple"
+        },
+        {
+          "name": "iterations",
+          "label": "PBKDF2 iterations",
+          "type": "number",
+          "min": 10000,
+          "max": 2000000,
+          "default": 600000
+        },
+        {
+          "name": "cost",
+          "label": "scrypt cost (N)",
+          "type": "select",
+          "default": "16384",
+          "options": [
+            {
+              "value": "4096",
+              "label": "4,096 (fast)"
+            },
+            {
+              "value": "16384",
+              "label": "16,384 (standard)"
+            },
+            {
+              "value": "32768",
+              "label": "32,768 (strong)"
+            }
+          ]
+        },
+        {
+          "name": "hash",
+          "label": "Hash to check (for checking)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "$pbkdf2-sha256$i=600000$...",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_004",
+    "slug": "ssh-keypair-generator",
+    "categoryCode": "cat_security",
+    "name": "SSH Key Pair Generator",
+    "khName": "ឧបករណ៍បង្កើតគូសោ SSH",
+    "shortDescription": "Generate an Ed25519 or RSA SSH key pair with the OpenSSH public key, the private key and the SHA256 fingerprint.",
+    "khShortDesc": "បង្កើតគូសោ SSH Ed25519 ឬ RSA ជាមួយសោសាធារណៈ OpenSSH សោឯកជន និងស្នាមម្រាមដៃ SHA256។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ssh-keypair-generator",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "type",
+          "label": "Key type",
+          "type": "select",
+          "default": "ed25519",
+          "options": [
+            {
+              "value": "ed25519",
+              "label": "Ed25519 (recommended)"
+            },
+            {
+              "value": "rsa",
+              "label": "RSA"
+            }
+          ]
+        },
+        {
+          "name": "bits",
+          "label": "RSA size",
+          "type": "select",
+          "default": "3072",
+          "options": [
+            {
+              "value": "2048",
+              "label": "2048 bits"
+            },
+            {
+              "value": "3072",
+              "label": "3072 bits"
+            },
+            {
+              "value": "4096",
+              "label": "4096 bits"
+            }
+          ]
+        },
+        {
+          "name": "comment",
+          "label": "Comment",
+          "type": "text",
+          "required": false,
+          "default": "me@laptop",
+          "placeholder": "me@laptop",
+          "example": "me@laptop"
+        },
+        {
+          "name": "passphrase",
+          "label": "Passphrase for the private key (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "Leave empty for none",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_005",
+    "slug": "ssh-public-key-inspector",
+    "categoryCode": "cat_security",
+    "name": "SSH Public Key Inspector",
+    "khName": "ឧបករណ៍ពិនិត្យសោសាធារណៈ SSH",
+    "shortDescription": "Read an OpenSSH public key and see its type, size, comment and SHA256 and MD5 fingerprints.",
+    "khShortDesc": "អានសោសាធារណៈ OpenSSH ហើយមើលប្រភេទ ទំហំ មតិយោបល់ និងស្នាមម្រាមដៃ SHA256 និង MD5 របស់វា។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ssh-public-key-inspector",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "key",
+          "label": "OpenSSH public key",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMj5OLM8M2q26P4PzxlBBeiz74dWzDiW3ujPMbcA1A4d",
+          "example": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMj5OLM8M2q26P4PzxlBBeiz74dWzDiW3ujPMbcA1A4d demo@shadowtools"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_006",
+    "slug": "csr-generator-decoder",
+    "categoryCode": "cat_security",
+    "name": "CSR Generator & Decoder",
+    "khName": "ឧបករណ៍បង្កើត និងឌិកូដ CSR",
+    "shortDescription": "Create a PKCS#10 certificate signing request with a new private key, or read the details of a CSR you paste.",
+    "khShortDesc": "បង្កើតសំណើចុះហត្ថលេខាវិញ្ញាបនបត្រ PKCS#10 ជាមួយសោឯកជនថ្មី ឬអានព័ត៌មានលម្អិតនៃ CSR ដែលអ្នកបិទភ្ជាប់។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csr-generator-decoder",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "generate",
+          "options": [
+            {
+              "value": "generate",
+              "label": "Create a CSR and key"
+            },
+            {
+              "value": "decode",
+              "label": "Read a CSR"
+            }
+          ]
+        },
+        {
+          "name": "cn",
+          "label": "Common name (domain)",
+          "type": "text",
+          "required": false,
+          "default": "www.example.com",
+          "placeholder": "www.example.com",
+          "example": "www.example.com"
+        },
+        {
+          "name": "org",
+          "label": "Organisation",
+          "type": "text",
+          "required": false,
+          "default": "Example Co",
+          "example": "Example Co"
+        },
+        {
+          "name": "country",
+          "label": "Country code (2 letters)",
+          "type": "text",
+          "required": false,
+          "default": "KH",
+          "placeholder": "KH",
+          "example": "KH"
+        },
+        {
+          "name": "san",
+          "label": "Extra domain names (comma separated)",
+          "type": "text",
+          "required": false,
+          "default": "example.com, api.example.com",
+          "example": "example.com, api.example.com"
+        },
+        {
+          "name": "key",
+          "label": "Key",
+          "type": "select",
+          "default": "rsa2048",
+          "options": [
+            {
+              "value": "rsa2048",
+              "label": "RSA 2048"
+            },
+            {
+              "value": "rsa3072",
+              "label": "RSA 3072"
+            },
+            {
+              "value": "p256",
+              "label": "ECDSA P-256"
+            }
+          ]
+        },
+        {
+          "name": "csr",
+          "label": "CSR to read (PEM, for reading)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "-----BEGIN CERTIFICATE REQUEST-----",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_007",
+    "slug": "totp-2fa-authenticator-helper",
+    "categoryCode": "cat_security",
+    "name": "TOTP 2FA Authenticator Helper",
+    "khName": "ឧបករណ៍ជំនួយ TOTP 2FA",
+    "shortDescription": "Make a Base32 TOTP secret and otpauth:// link, or compute the current and next 6 or 8 digit codes for a secret.",
+    "khShortDesc": "បង្កើតសោសម្ងាត់ TOTP Base32 និងតំណ otpauth:// ឬគណនាកូដ ៦ ឬ ៨ ខ្ទង់បច្ចុប្បន្ន និងបន្ទាប់សម្រាប់សោសម្ងាត់មួយ។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "totp-2fa-authenticator-helper",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "secret",
+          "label": "Base32 secret (empty = make a new one)",
+          "type": "text",
+          "required": false,
+          "default": "JBSWY3DPEHPK3PXP",
+          "placeholder": "Leave empty to create one",
+          "example": "JBSWY3DPEHPK3PXP"
+        },
+        {
+          "name": "issuer",
+          "label": "Issuer",
+          "type": "text",
+          "required": false,
+          "default": "ShadowTools",
+          "placeholder": "ShadowTools",
+          "example": "ShadowTools"
+        },
+        {
+          "name": "account",
+          "label": "Account",
+          "type": "text",
+          "required": false,
+          "default": "me@example.com",
+          "placeholder": "me@example.com",
+          "example": "me@example.com"
+        },
+        {
+          "name": "digits",
+          "label": "Digits",
+          "type": "select",
+          "default": "6",
+          "options": [
+            {
+              "value": "6",
+              "label": "6 digits"
+            },
+            {
+              "value": "8",
+              "label": "8 digits"
+            }
+          ]
+        },
+        {
+          "name": "algorithm",
+          "label": "Algorithm",
+          "type": "select",
+          "default": "SHA1",
+          "options": [
+            {
+              "value": "SHA1",
+              "label": "SHA1 (works everywhere)"
+            },
+            {
+              "value": "SHA256",
+              "label": "SHA256"
+            },
+            {
+              "value": "SHA512",
+              "label": "SHA512"
+            }
+          ]
+        },
+        {
+          "name": "period",
+          "label": "Seconds per code",
+          "type": "number",
+          "min": 15,
+          "max": 120,
+          "default": 30
+        },
+        {
+          "name": "at_time",
+          "label": "Compute for this time (Unix seconds, empty = now)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "1700000000",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_008",
+    "slug": "csp-header-builder",
+    "categoryCode": "cat_security",
+    "name": "CSP Header Builder",
+    "khName": "ឧបករណ៍បង្កើត Header CSP",
+    "shortDescription": "Build a Content-Security-Policy header from directives and get warnings for unsafe-inline, unsafe-eval, wildcards and plain http sources.",
+    "khShortDesc": "បង្កើត header Content-Security-Policy ពី directive ហើយទទួលការព្រមានអំពី unsafe-inline unsafe-eval wildcard និងប្រភព http ធម្មតា។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csp-header-builder",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "preset",
+          "label": "Starting point",
+          "type": "select",
+          "default": "strict",
+          "options": [
+            {
+              "value": "strict",
+              "label": "Strict (self only)"
+            },
+            {
+              "value": "custom",
+              "label": "Use my values only"
+            }
+          ]
+        },
+        {
+          "name": "default_src",
+          "label": "Default src",
+          "type": "text",
+          "required": false,
+          "default": "'self'",
+          "placeholder": "'self'",
+          "example": "'self'"
+        },
+        {
+          "name": "script_src",
+          "label": "Script src",
+          "type": "text",
+          "required": false,
+          "default": "'self'",
+          "placeholder": "'self'",
+          "example": "'self'"
+        },
+        {
+          "name": "style_src",
+          "label": "Style src",
+          "type": "text",
+          "required": false,
+          "default": "'self'",
+          "placeholder": "'self'",
+          "example": "'self'"
+        },
+        {
+          "name": "img_src",
+          "label": "Img src",
+          "type": "text",
+          "required": false,
+          "default": "'self' data:",
+          "placeholder": "'self' data:",
+          "example": "'self' data:"
+        },
+        {
+          "name": "connect_src",
+          "label": "Connect src",
+          "type": "text",
+          "required": false,
+          "default": "'self'",
+          "placeholder": "'self'",
+          "example": "'self'"
+        },
+        {
+          "name": "font_src",
+          "label": "Font src",
+          "type": "text",
+          "required": false,
+          "default": "'self'",
+          "placeholder": "'self'",
+          "example": "'self'"
+        },
+        {
+          "name": "frame_src",
+          "label": "Frame src",
+          "type": "text",
+          "required": false,
+          "default": "'none'",
+          "placeholder": "'none'",
+          "example": "'none'"
+        },
+        {
+          "name": "object_src",
+          "label": "Object src",
+          "type": "text",
+          "required": false,
+          "default": "'none'",
+          "placeholder": "'none'",
+          "example": "'none'"
+        },
+        {
+          "name": "base_uri",
+          "label": "Base uri",
+          "type": "text",
+          "required": false,
+          "default": "'self'",
+          "placeholder": "'self'",
+          "example": "'self'"
+        },
+        {
+          "name": "form_action",
+          "label": "Form action",
+          "type": "text",
+          "required": false,
+          "default": "'self'",
+          "placeholder": "'self'",
+          "example": "'self'"
+        },
+        {
+          "name": "frame_ancestors",
+          "label": "Frame ancestors",
+          "type": "text",
+          "required": false,
+          "default": "'none'",
+          "placeholder": "'none'",
+          "example": "'none'"
+        },
+        {
+          "name": "upgrade",
+          "label": "Upgrade insecure connections",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "report_uri",
+          "label": "Report address (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "https://example.com/csp-report",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_009",
+    "slug": "cors-policy-header-generator",
+    "categoryCode": "cat_security",
+    "name": "CORS Policy Header Generator",
+    "khName": "ឧបករណ៍បង្កើត Header CORS",
+    "shortDescription": "Generate CORS headers and ready-to-paste code for Express, Spring and Nginx, then test a preflight request against your policy.",
+    "khShortDesc": "បង្កើត header CORS និងកូដត្រៀមបិទភ្ជាប់សម្រាប់ Express Spring និង Nginx បន្ទាប់មកសាកល្បង preflight ប្រឆាំងនឹងគោលនយោបាយរបស់អ្នក។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "cors-policy-header-generator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "origins",
+          "label": "Allowed origins (one per line, or *)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "https://app.example.com",
+          "example": "https://app.example.com\nhttps://admin.example.com"
+        },
+        {
+          "name": "methods",
+          "label": "Allowed methods",
+          "type": "text",
+          "required": false,
+          "default": "GET, POST, PUT, DELETE",
+          "placeholder": "GET, POST",
+          "example": "GET, POST, PUT, DELETE"
+        },
+        {
+          "name": "headers",
+          "label": "Allowed request headers",
+          "type": "text",
+          "required": false,
+          "default": "Content-Type, Authorization",
+          "placeholder": "Content-Type",
+          "example": "Content-Type, Authorization"
+        },
+        {
+          "name": "credentials",
+          "label": "Allow cookies and credentials",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "max_age",
+          "label": "Preflight cache (seconds)",
+          "type": "number",
+          "min": 0,
+          "max": 86400,
+          "default": 600
+        },
+        {
+          "name": "framework",
+          "label": "Code for",
+          "type": "select",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "All three"
+            },
+            {
+              "value": "express",
+              "label": "Express"
+            },
+            {
+              "value": "spring",
+              "label": "Spring"
+            },
+            {
+              "value": "nginx",
+              "label": "Nginx"
+            }
+          ]
+        },
+        {
+          "name": "test_origin",
+          "label": "Test: request origin",
+          "type": "text",
+          "required": false,
+          "default": "https://app.example.com",
+          "placeholder": "https://app.example.com",
+          "example": "https://app.example.com"
+        },
+        {
+          "name": "test_method",
+          "label": "Test: request method",
+          "type": "text",
+          "required": false,
+          "default": "PUT",
+          "placeholder": "PUT",
+          "example": "PUT"
+        },
+        {
+          "name": "test_headers",
+          "label": "Test: request headers",
+          "type": "text",
+          "required": false,
+          "default": "Authorization",
+          "example": "Authorization"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_010",
+    "slug": "pii-secret-redactor",
+    "categoryCode": "cat_security",
+    "name": "PII & Secret Redactor",
+    "khName": "ឧបករណ៍លុបព័ត៌មានផ្ទាល់ខ្លួន និងសម្ងាត់",
+    "shortDescription": "Find and mask emails, phone numbers, credit card numbers (Luhn checked), SSNs and AWS, GitHub and JWT tokens in text before you share it.",
+    "khShortDesc": "ស្វែងរក និងបិទបាំងអ៊ីមែល លេខទូរស័ព្ទ លេខកាតឥណទាន (ពិនិត្យ Luhn) SSN និងថូខឹន AWS GitHub និង JWT ក្នុងអក្សរមុនពេលចែករំលែក។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pii-secret-redactor",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Text to clean",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Contact jane.doe@example.com or +1 415-555-0132.",
+          "example": "Contact jane.doe@example.com or +1 415-555-0132.\nCard: 4111 1111 1111 1111, SSN 123-45-6789.\nKey AKIAIOSFODNN7EXAMPLE and token ghp_abcdefghijklmnopqrstuvwxyz0123456789."
+        },
+        {
+          "name": "style",
+          "label": "How to hide",
+          "type": "select",
+          "default": "label",
+          "options": [
+            {
+              "value": "label",
+              "label": "Label like [EMAIL]"
+            },
+            {
+              "value": "partial",
+              "label": "Stars, keep the last 4 digits"
+            },
+            {
+              "value": "full",
+              "label": "Stars for everything"
+            }
+          ]
+        },
+        {
+          "name": "emails",
+          "label": "Emails",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "phones",
+          "label": "Phone numbers",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "cards",
+          "label": "Credit cards",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "ssn",
+          "label": "SSNs",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "tokens",
+          "label": "AWS, GitHub and JWT tokens",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_011",
+    "slug": "api-key-leak-scanner",
+    "categoryCode": "cat_security",
+    "name": "API Key Leak Scanner",
+    "khName": "ឧបករណ៍ស្កែនការលេចធ្លាយ API Key",
+    "shortDescription": "Scan pasted code, env files or config for known key formats and high-entropy secrets, with a masked preview of every finding.",
+    "khShortDesc": "ស្កែនកូដ ឯកសារ env ឬ config ដែលបិទភ្ជាប់ រកទម្រង់សោដែលស្គាល់ និងសម្ងាត់ entropy ខ្ពស់ ជាមួយការមើលជាមុនដែលបិទបាំងគ្រប់ការរកឃើញ។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "api-key-leak-scanner",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Text to scan",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "DB_HOST=localhost",
+          "example": "DB_HOST=localhost\nAWS_KEY=AKIAIOSFODNN7EXAMPLE\napi_key = \"Zk3x9QpLm2Vb7TnR4sYw8Jd1\"\nDEBUG=true"
+        },
+        {
+          "name": "min_entropy",
+          "label": "Smallest entropy (bits per character)",
+          "type": "number",
+          "min": 2,
+          "max": 6,
+          "default": 3.5
+        },
+        {
+          "name": "min_length",
+          "label": "Smallest secret length",
+          "type": "number",
+          "min": 8,
+          "max": 64,
+          "default": 16
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_012",
+    "slug": "sri-subresource-integrity-generator",
+    "categoryCode": "cat_security",
+    "name": "SRI Integrity Hash Generator",
+    "khName": "ឧបករណ៍បង្កើត Hash SRI",
+    "shortDescription": "Compute sha256, sha384 and sha512 Subresource Integrity hashes for a script or style file or pasted code and get the matching tag.",
+    "khShortDesc": "គណនា hash Subresource Integrity sha256 sha384 និង sha512 សម្រាប់ឯកសារស្គ្រីប ឬស្ទីល ឬកូដដែលបិទភ្ជាប់ ហើយទទួលស្លាកដែលត្រូវគ្នា។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sri-subresource-integrity-generator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": {
+        "label": "Script or style file (or paste the code below)",
+        "accept": [
+          ".js",
+          ".mjs",
+          ".css",
+          ".txt",
+          ".json",
+          ".svg",
+          ".html"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "snippet",
+          "label": "Pasted code (used when no file is added)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "console.log('hello');",
+          "example": "console.log('hello');"
+        },
+        {
+          "name": "algorithm",
+          "label": "Hash",
+          "type": "select",
+          "default": "sha384",
+          "options": [
+            {
+              "value": "sha256",
+              "label": "sha256"
+            },
+            {
+              "value": "sha384",
+              "label": "sha384 (recommended)"
+            },
+            {
+              "value": "sha512",
+              "label": "sha512"
+            }
+          ]
+        },
+        {
+          "name": "kind",
+          "label": "Tag type",
+          "type": "select",
+          "default": "script",
+          "options": [
+            {
+              "value": "script",
+              "label": "script"
+            },
+            {
+              "value": "style",
+              "label": "stylesheet link"
+            }
+          ]
+        },
+        {
+          "name": "url",
+          "label": "Address of the file",
+          "type": "text",
+          "required": false,
+          "default": "https://cdn.example.com/app.js",
+          "placeholder": "https://cdn.example.com/app.js",
+          "example": "https://cdn.example.com/app.js"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_013",
+    "slug": "pem-der-certificate-converter",
+    "categoryCode": "cat_security",
+    "name": "PEM & DER Certificate Converter",
+    "khName": "ឧបករណ៍បម្លែងវិញ្ញាបនបត្រ PEM និង DER",
+    "shortDescription": "Convert a certificate or private key between PEM and DER, or inspect a certificate chain with subjects, issuers and expiry dates.",
+    "khShortDesc": "បម្លែងវិញ្ញាបនបត្រ ឬសោឯកជនរវាង PEM និង DER ឬពិនិត្យខ្សែវិញ្ញាបនបត្រជាមួយប្រធានបទ អ្នកចេញ និងកាលបរិច្ឆេទផុតកំណត់។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pem-der-certificate-converter",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": {
+        "label": "Certificate or key file",
+        "accept": [
+          ".pem",
+          ".crt",
+          ".cer",
+          ".der",
+          ".key",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "action",
+          "label": "What to do",
+          "type": "select",
+          "default": "inspect",
+          "options": [
+            {
+              "value": "inspect",
+              "label": "Inspect the chain"
+            },
+            {
+              "value": "convert",
+              "label": "Convert PEM <-> DER"
+            }
+          ]
+        }
+      ],
+      "output": "json|der|pem"
+    }
+  },
+  {
+    "code": "sec_014",
+    "slug": "password-entropy-crack-time-calculator",
+    "categoryCode": "cat_security",
+    "name": "Password Entropy & Crack Time Calculator",
+    "khName": "ឧបករណ៍គណនា Entropy និងពេលវេលាបំបែកពាក្យសម្ងាត់",
+    "shortDescription": "Work out the exact entropy in bits for a character set and length, and the average time to guess it online and offline.",
+    "khShortDesc": "គណនា entropy ជាប៊ីតដែលពិតប្រាកដសម្រាប់សំណុំតួអក្សរ និងប្រវែង ព្រមទាំងពេលវេលាជាមធ្យមដើម្បីទាយវាតាមអនឡាញ និងក្រៅបណ្តាញ។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "password-entropy-crack-time-calculator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "length",
+          "label": "Length",
+          "type": "number",
+          "min": 1,
+          "max": 200,
+          "default": 12
+        },
+        {
+          "name": "lower",
+          "label": "Lowercase a-z (26)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "upper",
+          "label": "Uppercase A-Z (26)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "digits",
+          "label": "Digits 0-9 (10)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "symbols",
+          "label": "Symbols (32)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "extra",
+          "label": "Other characters you use",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "e.g. space or ក-អ",
+          "example": ""
+        },
+        {
+          "name": "password",
+          "label": "Or type a password to measure its character set (not stored)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "A password to measure",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_015",
+    "slug": "hkdf-key-derivation-tool",
+    "categoryCode": "cat_security",
+    "name": "HKDF Key Derivation Tool",
+    "khName": "ឧបករណ៍បង្កើតសោ HKDF",
+    "shortDescription": "Derive one or more strong keys from a secret with HKDF (RFC 5869) using SHA-256 or SHA-512, with optional salt and context info.",
+    "khShortDesc": "បង្កើតសោខ្លាំងពីសម្ងាត់ដោយប្រើ HKDF (RFC 5869) ជាមួយ SHA-256 ឬ SHA-512 ព្រមទាំង salt និង info តាមជម្រើស។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "hkdf-key-derivation-tool",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "ikm",
+          "label": "Input secret (IKM)",
+          "type": "text",
+          "required": false,
+          "default": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "placeholder": "The secret to derive from",
+          "example": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+        },
+        {
+          "name": "salt",
+          "label": "Salt (optional)",
+          "type": "text",
+          "required": false,
+          "default": "000102030405060708090a0b0c",
+          "placeholder": "Leave empty for none",
+          "example": "000102030405060708090a0b0c"
+        },
+        {
+          "name": "info",
+          "label": "Context info (optional)",
+          "type": "text",
+          "required": false,
+          "default": "f0f1f2f3f4f5f6f7f8f9",
+          "placeholder": "e.g. app v1 encryption key",
+          "example": "f0f1f2f3f4f5f6f7f8f9"
+        },
+        {
+          "name": "format",
+          "label": "How the three boxes above are written",
+          "type": "select",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "Hexadecimal"
+            },
+            {
+              "value": "text",
+              "label": "Plain text"
+            },
+            {
+              "value": "base64",
+              "label": "Base64"
+            }
+          ]
+        },
+        {
+          "name": "hash",
+          "label": "Hash",
+          "type": "select",
+          "default": "SHA256",
+          "options": [
+            {
+              "value": "SHA256",
+              "label": "SHA-256"
+            },
+            {
+              "value": "SHA512",
+              "label": "SHA-512"
+            }
+          ]
+        },
+        {
+          "name": "length",
+          "label": "Output length (bytes)",
+          "type": "number",
+          "min": 1,
+          "max": 16320,
+          "default": 42
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_016",
+    "slug": "fernet-token-encryptor-decryptor",
+    "categoryCode": "cat_security",
+    "name": "Fernet Token Encryptor & Decryptor",
+    "khName": "ឧបករណ៍អ៊ិនគ្រីប និងឌិគ្រីប Fernet",
+    "shortDescription": "Make a Fernet key, encrypt text into a timestamped Fernet token, decrypt it (with an optional age limit), or read the timestamp of a token without the key.",
+    "khShortDesc": "បង្កើតសោ Fernet អ៊ិនគ្រីបអក្សរទៅជា token Fernet មានត្រាពេលវេលា ឌិគ្រីបវា (មានដែនកំណត់អាយុតាមជម្រើស) ឬអានត្រាពេលវេលានៃ token ដោយមិនត្រូវការសោ។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "fernet-token-encryptor-decryptor",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "encrypt",
+          "options": [
+            {
+              "value": "generate",
+              "label": "Make a new key"
+            },
+            {
+              "value": "encrypt",
+              "label": "Encrypt text"
+            },
+            {
+              "value": "decrypt",
+              "label": "Decrypt a token"
+            },
+            {
+              "value": "inspect",
+              "label": "Inspect a token (no key needed)"
+            }
+          ]
+        },
+        {
+          "name": "key",
+          "label": "Fernet key (44 characters)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "Paste the key",
+          "example": "cw_0x689RpI-jtRR7oE8h_eQsKImvJapLeSbXpwF4e4="
+        },
+        {
+          "name": "data",
+          "label": "Text to encrypt, or the token",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "hello ShadowTools",
+          "example": "hello ShadowTools"
+        },
+        {
+          "name": "ttl",
+          "label": "Reject tokens older than (seconds, 0 = no limit)",
+          "type": "number",
+          "min": 0,
+          "max": 315360000,
+          "default": 0
+        },
+        {
+          "name": "at_time",
+          "label": "Pretend the time is (Unix seconds, empty = now)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "1700000000",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_017",
+    "slug": "ed25519-x25519-keypair-generator",
+    "categoryCode": "cat_security",
+    "name": "Ed25519 & X25519 Key Pair Generator",
+    "khName": "ឧបករណ៍បង្កើតគូសោ Ed25519 និង X25519",
+    "shortDescription": "Generate an Ed25519 signing key pair or an X25519 key-exchange pair in PEM, hex and Base64. You can also derive the pair from a 32-byte seed to check test vectors.",
+    "khShortDesc": "បង្កើតគូសោចុះហត្ថលេខា Ed25519 ឬគូសោផ្លាស់ប្តូរ X25519 ជា PEM hex និង Base64។ អ្នកក៏អាចបង្កើតគូសោពី seed 32 បៃដើម្បីពិនិត្យតម្លៃសាកល្បង។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ed25519-x25519-keypair-generator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "type",
+          "label": "Key type",
+          "type": "select",
+          "default": "ed25519",
+          "options": [
+            {
+              "value": "ed25519",
+              "label": "Ed25519 (signing)"
+            },
+            {
+              "value": "x25519",
+              "label": "X25519 (key exchange)"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Private key seed (64 hex digits, empty = random)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "Leave empty for a random key",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_018",
+    "slug": "jwt-signature-verifier",
+    "categoryCode": "cat_security",
+    "name": "JWT Signature Verifier",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់ហត្ថលេខា JWT",
+    "shortDescription": "Check the signature of a JWT with a secret (HS256, HS384, HS512) or a PEM public key (RS256, RS384, RS512, ES256, ES384, ES512) and read its claims and expiry.",
+    "khShortDesc": "ពិនិត្យហត្ថលេខានៃ JWT ដោយប្រើសម្ងាត់ (HS256 HS384 HS512) ឬសោសាធារណៈ PEM (RS256 RS384 RS512 ES256 ES384 ES512) ហើយអានទិន្នន័យ និងកាលផុតកំណត់។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "jwt-signature-verifier",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "token",
+          "label": "JWT",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4",
+          "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+        },
+        {
+          "name": "key",
+          "label": "Secret, or PEM public key",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "your-256-bit-secret",
+          "example": "your-256-bit-secret"
+        },
+        {
+          "name": "expected_alg",
+          "label": "Only accept this algorithm (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "HS256",
+          "example": ""
+        },
+        {
+          "name": "at_time",
+          "label": "Check expiry at this time (Unix seconds, empty = now)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "1700000000",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_019",
+    "slug": "random-recovery-codes-generator",
+    "categoryCode": "cat_security",
+    "name": "Recovery Codes Generator",
+    "khName": "ឧបករណ៍បង្កើតកូដសង្គ្រោះ",
+    "shortDescription": "Make a batch of random 2FA backup recovery codes plus a list of SHA-256 hashes you can store on your server instead of the codes.",
+    "khShortDesc": "បង្កើតកូដសង្គ្រោះសំណាងចៃដន្យសម្រាប់ 2FA ព្រមទាំងបញ្ជី hash SHA-256 ដែលអ្នកអាចរក្សាទុកលើម៉ាស៊ីនមេជំនួសកូដ។",
+    "limitations": "Text up to 100,000 characters and files up to the upload limit. Passwords are used only to do the work and are never stored. Everything runs on our server with the open-source cryptography library.",
+    "group": "crypto",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-recovery-codes-generator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many codes",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 10
+        },
+        {
+          "name": "groups",
+          "label": "Groups per code",
+          "type": "number",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        },
+        {
+          "name": "group_length",
+          "label": "Characters per group",
+          "type": "number",
+          "min": 2,
+          "max": 8,
+          "default": 5
+        },
+        {
+          "name": "alphabet",
+          "label": "Characters",
+          "type": "select",
+          "default": "base32",
+          "options": [
+            {
+              "value": "base32",
+              "label": "Letters and digits (no look-alikes)"
+            },
+            {
+              "value": "digits",
+              "label": "Digits only"
+            },
+            {
+              "value": "hex",
+              "label": "Hexadecimal"
+            }
+          ]
+        },
+        {
+          "name": "separator",
+          "label": "Separator between groups",
+          "type": "text",
+          "required": false,
+          "default": "-",
+          "placeholder": "-",
+          "example": "-"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sec_020",
+    "slug": "zero-width-steganography-detector",
+    "categoryCode": "cat_security",
+    "name": "Zero-Width Character & Homoglyph Detector",
+    "khName": "ឧបករណ៍រកអក្សរមើលមិនឃើញ និង Homoglyph",
+    "shortDescription": "Find hidden zero-width characters, bidirectional controls and look-alike (homoglyph) letters in text, see where they are, decode simple zero-width messages, and get a cleaned copy.",
+    "khShortDesc": "រកអក្សរមើលមិនឃើញ (zero-width) តួអក្សរគ្រប់គ្រងទិសដៅ និងអក្សរស្រដៀងគ្នា (homoglyph) ក្នុងអត្ថបទ មើលទីតាំង ឌិកូដសារ zero-width សាមញ្ញ និងទទួលច្បាប់ចម្លងស្អាត។",
+    "limitations": "Paste up to a few hundred kilobytes of text. The tool reads only what you paste, runs no network calls and never keeps a copy of what it finds.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "zero-width-steganography-detector",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Text to check",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Hel​lo wor‌ld, pаypal.com",
+          "example": "Hel​lo wor‌ld, pаypal.com"
+        },
+        {
+          "name": "mode",
+          "label": "Result",
+          "type": "select",
+          "default": "report",
+          "options": [
+            {
+              "value": "report",
+              "label": "Report and marked copy"
+            },
+            {
+              "value": "clean",
+              "label": "Cleaned text only"
+            }
+          ]
+        },
+        {
+          "name": "keep_khmer",
+          "label": "Keep zero-width spaces used inside Khmer text",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "fix_homoglyphs",
+          "label": "Also replace look-alike letters with Latin letters",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

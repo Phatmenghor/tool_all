@@ -33,6 +33,8 @@ def sniff(data: bytes) -> str | None:
         return "webp"
     if head[:4] in (b"II*\x00", b"MM\x00*"):
         return "tiff"
+    if head[:4] == b"\x00\x00\x01\x00" and len(head) >= 22:
+        return "ico"
     if head[:2] == b"BM":
         return "bmp"
     if head[:6] in (b"GIF87a", b"GIF89a"):
@@ -61,6 +63,7 @@ EXT_KIND = {
     ".webp": {"webp"},
     ".tiff": {"tiff"}, ".tif": {"tiff"},
     ".bmp": {"bmp"},
+    ".ico": {"ico"},
     ".gif": {"gif"},
     ".heic": {"heic"}, ".heif": {"heic"},
     ".rtf": {"rtf"},

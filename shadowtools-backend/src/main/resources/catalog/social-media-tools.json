@@ -1,0 +1,1542 @@
+[
+  {
+    "code": "soc_001",
+    "slug": "social-post-image-resizer",
+    "categoryCode": "cat_social",
+    "name": "Social Post Image Resizer",
+    "khName": "ឧបករណ៍កែទំហំរូបភាពបណ្តាញសង្គម",
+    "shortDescription": "Crop or pad a picture to the exact size for Instagram, Story or Reel, YouTube, X, LinkedIn and Facebook.",
+    "khShortDesc": "កាត់ ឬបន្ថែមគែមរូបភាពឱ្យត្រូវទំហំពិតប្រាកដសម្រាប់ Instagram Story ឬ Reel YouTube X LinkedIn និង Facebook។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name), up to 16 million pixels. Results are made on our server and deleted shortly after.",
+    "group": "image",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "social-post-image-resizer",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": {
+        "label": "Picture",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "preset",
+          "label": "Where will you post it?",
+          "type": "select",
+          "default": "ig-square",
+          "options": [
+            {
+              "value": "ig-square",
+              "label": "Instagram square (1080 x 1080)"
+            },
+            {
+              "value": "ig-portrait",
+              "label": "Instagram portrait 4:5 (1080 x 1350)"
+            },
+            {
+              "value": "ig-landscape",
+              "label": "Instagram landscape (1080 x 566)"
+            },
+            {
+              "value": "story-reel",
+              "label": "Story / Reel / TikTok 9:16 (1080 x 1920)"
+            },
+            {
+              "value": "youtube-thumb",
+              "label": "YouTube thumbnail (1280 x 720)"
+            },
+            {
+              "value": "x-post",
+              "label": "X post image 16:9 (1600 x 900)"
+            },
+            {
+              "value": "linkedin-post",
+              "label": "LinkedIn post (1200 x 627)"
+            },
+            {
+              "value": "fb-post",
+              "label": "Facebook link post (1200 x 630)"
+            },
+            {
+              "value": "fb-cover",
+              "label": "Facebook cover (820 x 312)"
+            }
+          ]
+        },
+        {
+          "name": "fit",
+          "label": "How to fit",
+          "type": "select",
+          "default": "crop",
+          "options": [
+            {
+              "value": "crop",
+              "label": "Crop to fill"
+            },
+            {
+              "value": "pad",
+              "label": "Keep everything and add borders"
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "label": "Keep this part when cropping",
+          "type": "select",
+          "default": "center",
+          "options": [
+            {
+              "value": "center",
+              "label": "Centre"
+            },
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "name": "background",
+          "label": "Border colour",
+          "type": "text",
+          "required": false,
+          "default": "#FFFFFF",
+          "placeholder": "#FFFFFF",
+          "example": "#FFFFFF"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "png",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG (smaller)"
+            }
+          ]
+        }
+      ],
+      "output": "png|jpg"
+    }
+  },
+  {
+    "code": "soc_002",
+    "slug": "social-carousel-image-splitter",
+    "categoryCode": "cat_social",
+    "name": "Carousel Image Splitter",
+    "khName": "ឧបករណ៍បំបែករូបភាព Carousel",
+    "shortDescription": "Cut a wide panorama into 2 to 10 seamless carousel slides for Instagram or LinkedIn and download them as a ZIP.",
+    "khShortDesc": "កាត់រូបភាពទូលាយជាស្លាយ Carousel ២ ដល់ ១០ ដែលតភ្ជាប់គ្នាល្អសម្រាប់ Instagram ឬ LinkedIn ហើយទាញយកជា ZIP។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name), up to 16 million pixels. Results are made on our server and deleted shortly after.",
+    "group": "image",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "social-carousel-image-splitter",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": {
+        "label": "Picture",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "slides",
+          "label": "Number of slides",
+          "type": "number",
+          "min": 2,
+          "max": 10,
+          "default": 3
+        },
+        {
+          "name": "ratio",
+          "label": "Slide shape",
+          "type": "select",
+          "default": "square",
+          "options": [
+            {
+              "value": "square",
+              "label": "Square 1080 x 1080"
+            },
+            {
+              "value": "portrait",
+              "label": "Portrait 1080 x 1350"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Pictures",
+          "type": "select",
+          "default": "jpg",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG (smaller)"
+            }
+          ]
+        },
+        {
+          "name": "focus",
+          "label": "Keep this part when cropping",
+          "type": "select",
+          "default": "center",
+          "options": [
+            {
+              "value": "center",
+              "label": "Centre"
+            },
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "soc_003",
+    "slug": "instagram-grid-splitter",
+    "categoryCode": "cat_social",
+    "name": "Instagram Grid Splitter",
+    "khName": "ឧបករណ៍បំបែក Grid Instagram",
+    "shortDescription": "Split one picture into a 3 x 1, 3 x 2, 3 x 3 or 3 x 4 grid of tiles, numbered in the order to post them.",
+    "khShortDesc": "បំបែករូបភាពមួយជា grid ៣ x ១ ៣ x ២ ៣ x ៣ ឬ ៣ x ៤ ដែលដាក់លេខតាមលំដាប់ត្រូវបង្ហោះ។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name), up to 16 million pixels. Results are made on our server and deleted shortly after.",
+    "group": "image",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "instagram-grid-splitter",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": {
+        "label": "Picture",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "grid",
+          "label": "Grid",
+          "type": "select",
+          "default": "3x3",
+          "options": [
+            {
+              "value": "3x1",
+              "label": "3 x 1"
+            },
+            {
+              "value": "3x2",
+              "label": "3 x 2"
+            },
+            {
+              "value": "3x3",
+              "label": "3 x 3"
+            },
+            {
+              "value": "3x4",
+              "label": "3 x 4"
+            }
+          ]
+        },
+        {
+          "name": "tile",
+          "label": "Tile shape",
+          "type": "select",
+          "default": "portrait",
+          "options": [
+            {
+              "value": "portrait",
+              "label": "Portrait 4:5 (current Instagram grid)"
+            },
+            {
+              "value": "square",
+              "label": "Square"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Pictures",
+          "type": "select",
+          "default": "jpg",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG (smaller)"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "soc_004",
+    "slug": "youtube-thumbnail-safe-zone-previewer",
+    "categoryCode": "cat_social",
+    "name": "YouTube Thumbnail Safe Zone Previewer",
+    "khName": "ឧបករណ៍មើលតំបន់សុវត្ថិភាព Thumbnail YouTube",
+    "shortDescription": "Overlay the timestamp area and the safe zone on a thumbnail so you can see what a phone or the video list would hide.",
+    "khShortDesc": "ដាក់ការណែនាំតំបន់ពេលវេលា និងតំបន់សុវត្ថិភាពលើ thumbnail ដើម្បីមើលអ្វីដែលទូរស័ព្ទ ឬបញ្ជីវីដេអូនឹងបាំង។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name), up to 16 million pixels. Results are made on our server and deleted shortly after.",
+    "group": "image",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "youtube-thumbnail-safe-zone-previewer",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": {
+        "label": "Picture",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "timestamp",
+          "label": "Show the timestamp area",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "safe",
+          "label": "Show the safe zone",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "mobile",
+          "label": "Show the narrow mobile crop (4:3 centre)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "png",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG (smaller)"
+            }
+          ]
+        }
+      ],
+      "output": "png|jpg"
+    }
+  },
+  {
+    "code": "soc_005",
+    "slug": "social-bio-caption-formatter",
+    "categoryCode": "cat_social",
+    "name": "Bio & Caption Formatter",
+    "khName": "ឧបករណ៍រៀបចំ Bio និង Caption",
+    "shortDescription": "Clean spacing, keep blank lines on Instagram and TikTok with an invisible spacer, and add bullets or dividers to a caption or bio.",
+    "khShortDesc": "សម្អាតចន្លោះ រក្សាបន្ទាត់ទទេលើ Instagram និង TikTok ដោយអក្សរមើលមិនឃើញ និងបន្ថែមចំណុច ឬបន្ទាត់ខណ្ឌលើ caption ឬ bio។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "social-bio-caption-formatter",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Your text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Hello   world!!   ",
+          "example": "Hello   world!!   \n\n\n\nNew post today\n- tip one\n- tip two\n\n\nLink in bio"
+        },
+        {
+          "name": "platform",
+          "label": "Platform",
+          "type": "select",
+          "default": "instagram",
+          "options": [
+            {
+              "value": "instagram",
+              "label": "Instagram"
+            },
+            {
+              "value": "tiktok",
+              "label": "Tiktok"
+            },
+            {
+              "value": "x",
+              "label": "X"
+            },
+            {
+              "value": "linkedin",
+              "label": "Linkedin"
+            },
+            {
+              "value": "facebook",
+              "label": "Facebook"
+            },
+            {
+              "value": "youtube",
+              "label": "Youtube"
+            }
+          ]
+        },
+        {
+          "name": "kind",
+          "label": "It is a",
+          "type": "select",
+          "default": "caption",
+          "options": [
+            {
+              "value": "caption",
+              "label": "Caption or post"
+            },
+            {
+              "value": "bio",
+              "label": "Profile bio"
+            }
+          ]
+        },
+        {
+          "name": "bullet",
+          "label": "Bullet style",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep mine"
+            },
+            {
+              "value": "dot",
+              "label": "Dot •"
+            },
+            {
+              "value": "dash",
+              "label": "Dash –"
+            },
+            {
+              "value": "arrow",
+              "label": "Arrow ➜"
+            },
+            {
+              "value": "check",
+              "label": "Check ✓"
+            },
+            {
+              "value": "none",
+              "label": "No bullets"
+            }
+          ]
+        },
+        {
+          "name": "divider",
+          "label": "Divider between paragraphs",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "line",
+              "label": "—————"
+            },
+            {
+              "value": "dots",
+              "label": "• • •"
+            },
+            {
+              "value": "stars",
+              "label": "✦ ✦ ✦"
+            }
+          ]
+        },
+        {
+          "name": "keep_breaks",
+          "label": "Keep blank lines (invisible spacer)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_006",
+    "slug": "social-character-truncation-checker",
+    "categoryCode": "cat_social",
+    "name": "Character Limit & Fold Checker",
+    "khName": "ឧបករណ៍ពិនិត្យដែនកំណត់តួអក្សរ និង Fold",
+    "shortDescription": "Check one text against X, Instagram, TikTok, LinkedIn, YouTube and Facebook limits and see where the See more fold cuts it.",
+    "khShortDesc": "ពិនិត្យអក្សរមួយប្រឆាំងនឹងដែនកំណត់ X Instagram TikTok LinkedIn YouTube និង Facebook ហើយមើលកន្លែងដែល See more កាត់។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "social-character-truncation-checker",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Your post",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Big news: our new tools are live! Convert, compress and edit your files in secon",
+          "example": "Big news: our new tools are live! Convert, compress and edit your files in seconds, free and private. Try them now at https://example.com/tools and tell us what you think. #launch #tools"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_007",
+    "slug": "hashtag-cleaner-grouper",
+    "categoryCode": "cat_social",
+    "name": "Hashtag Cleaner & Grouper",
+    "khName": "ឧបករណ៍សម្អាត និងដាក់ក្រុម Hashtag",
+    "shortDescription": "Remove duplicates, fix capitals, strip bad characters and spam tags, and split your hashtags into sets of the size you want.",
+    "khShortDesc": "លុបស្ទួន កែអក្សរធំ លុបតួអក្សរមិនល្អ និងស្លាកសារឥតបានការ ហើយបំបែក hashtag ជាសំណុំតាមទំហំដែលអ្នកចង់បាន។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "hashtag-cleaner-grouper",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Hashtags (any separators)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "#travel #Travel #phnom penh, #street_food #food-lover #follow4follow #2026 #Angk",
+          "example": "#travel #Travel #phnom penh, #street_food #food-lover #follow4follow #2026 #AngkorWat #angkorwat #sunset!!"
+        },
+        {
+          "name": "per_set",
+          "label": "Tags per set",
+          "type": "number",
+          "min": 1,
+          "max": 60,
+          "default": 30
+        },
+        {
+          "name": "case",
+          "label": "Letter style",
+          "type": "select",
+          "default": "camel",
+          "options": [
+            {
+              "value": "camel",
+              "label": "CamelCase (#StreetFood)"
+            },
+            {
+              "value": "lower",
+              "label": "all lowercase"
+            },
+            {
+              "value": "keep",
+              "label": "Keep as typed"
+            }
+          ]
+        },
+        {
+          "name": "banned",
+          "label": "Tags to remove (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "follow4follow",
+          "example": "follow4follow\nlikeforlike\nf4f"
+        },
+        {
+          "name": "drop_numbers",
+          "label": "Remove tags that are only numbers",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_008",
+    "slug": "social-thread-splitter",
+    "categoryCode": "cat_social",
+    "name": "Thread Splitter",
+    "khName": "ឧបករណ៍បំបែក Thread",
+    "shortDescription": "Split a long text into numbered posts for X, Threads, Bluesky or Mastodon, breaking at paragraphs and sentences and keeping links whole.",
+    "khShortDesc": "បំបែកអក្សរវែងជាការបង្ហោះមានលេខសម្រាប់ X Threads Bluesky ឬ Mastodon ដោយកាត់តាមកថាខណ្ឌ និងប្រយោគ ហើយរក្សាតំណឱ្យពេញ។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "social-thread-splitter",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Long text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Here is why small tools matter. They do one job and do it well.",
+          "example": "Here is why small tools matter. They do one job and do it well.\n\nFirst, they are fast. You open the page, drop your file and get the answer in seconds without creating an account. That saves a surprising amount of time over a week.\n\nSecond, they respect your privacy. Files are processed and deleted. Read more at https://example.com/privacy and decide for yourself."
+        },
+        {
+          "name": "site",
+          "label": "Where",
+          "type": "select",
+          "default": "x",
+          "options": [
+            {
+              "value": "x",
+              "label": "X (280)"
+            },
+            {
+              "value": "threads",
+              "label": "Threads (500)"
+            },
+            {
+              "value": "bluesky",
+              "label": "Bluesky (300)"
+            },
+            {
+              "value": "mastodon",
+              "label": "Mastodon (500)"
+            }
+          ]
+        },
+        {
+          "name": "numbering",
+          "label": "Numbering",
+          "type": "select",
+          "default": "slash",
+          "options": [
+            {
+              "value": "slash",
+              "label": "1/5 at the end"
+            },
+            {
+              "value": "paren",
+              "label": "(1/5) at the start"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_009",
+    "slug": "youtube-chapter-timestamp-formatter",
+    "categoryCode": "cat_social",
+    "name": "YouTube Chapter Formatter",
+    "khName": "ឧបករណ៍រៀបចំ Chapter YouTube",
+    "shortDescription": "Validate and tidy YouTube chapter timestamps, sort them, and check the rules: start at 0:00, at least 3 chapters, 10 seconds apart.",
+    "khShortDesc": "ផ្ទៀងផ្ទាត់ និងរៀបចំ timestamp chapter YouTube តម្រៀប ហើយពិនិត្យច្បាប់៖ ចាប់ផ្តើមនៅ 0:00 យ៉ាងតិច ៣ chapter និងឃ្លាតគ្នា ១០ វិនាទី។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "youtube-chapter-timestamp-formatter",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Chapters (time then title, one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "0:00 Intro",
+          "example": "0:00 Intro\n1:05 - Setting up\n3:30 Main demo\n10:2 Wrap up\n12:45 Outro"
+        },
+        {
+          "name": "video_length",
+          "label": "Video length (optional, mm:ss or h:mm:ss)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "15:00",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_010",
+    "slug": "social-handle-availability-formatter",
+    "categoryCode": "cat_social",
+    "name": "Social Handle Generator & Rule Checker",
+    "khName": "ឧបករណ៍បង្កើត Handle និងពិនិត្យច្បាប់",
+    "shortDescription": "Generate clean username ideas from a name and check each one against the length and character rules of six platforms. Availability is not looked up.",
+    "khShortDesc": "បង្កើតគំនិតឈ្មោះអ្នកប្រើស្អាតពីឈ្មោះមួយ ហើយពិនិត្យនីមួយៗតាមច្បាប់ប្រវែង និងតួអក្សរនៃវេទិកា ៦។ មិនពិនិត្យថាអាចប្រើបានឬអត់ទេ។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "social-handle-availability-formatter",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "name",
+          "label": "Name or brand",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools",
+          "placeholder": "Your name",
+          "example": "Shadow Tools"
+        },
+        {
+          "name": "extras",
+          "label": "Words to add (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "official",
+          "example": "official\nhq\napp\nhello"
+        },
+        {
+          "name": "count",
+          "label": "How many ideas",
+          "type": "number",
+          "min": 1,
+          "max": 40,
+          "default": 12
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_011",
+    "slug": "podcast-episode-show-notes-formatter",
+    "categoryCode": "cat_social",
+    "name": "Podcast Show Notes Formatter",
+    "khName": "ឧបករណ៍រៀបចំ Show Notes Podcast",
+    "shortDescription": "Turn a title, summary, guests, timestamps, takeaways and links into clean show notes for YouTube, Spotify or an RSS feed.",
+    "khShortDesc": "បម្លែងចំណងជើង សេចក្តីសង្ខេប ភ្ញៀវ timestamp ចំណុចសំខាន់ និងតំណ ទៅជា show notes ស្អាតសម្រាប់ YouTube Spotify ឬ RSS។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "podcast-episode-show-notes-formatter",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Episode title",
+          "type": "text",
+          "required": false,
+          "default": "Episode 12: Building small tools",
+          "placeholder": "Title",
+          "example": "Episode 12: Building small tools"
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "We talk about why small, focused tools win and how to keep them private.",
+          "example": "We talk about why small, focused tools win and how to keep them private."
+        },
+        {
+          "name": "guests",
+          "label": "Guests (name | link, one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Sok Dara | https://example.com/dara",
+          "example": "Sok Dara | https://example.com/dara\nMaly Chan | https://example.com/maly"
+        },
+        {
+          "name": "timestamps",
+          "label": "Timestamps (time title)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "0:00 Welcome",
+          "example": "0:00 Welcome\n3:10 Why small tools\n21:45 Privacy\n40:00 Goodbye"
+        },
+        {
+          "name": "takeaways",
+          "label": "Key takeaways (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Do one job well",
+          "example": "Do one job well\nProcess locally when you can\nDelete files quickly"
+        },
+        {
+          "name": "links",
+          "label": "Links (title | link)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Our website | https://example.com",
+          "example": "Our website | https://example.com\nNewsletter | https://example.com/news"
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "youtube",
+          "options": [
+            {
+              "value": "youtube",
+              "label": "YouTube description"
+            },
+            {
+              "value": "spotify",
+              "label": "Spotify (plain text)"
+            },
+            {
+              "value": "rss",
+              "label": "RSS / HTML"
+            },
+            {
+              "value": "markdown",
+              "label": "Markdown"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_012",
+    "slug": "link-in-bio-static-html-generator",
+    "categoryCode": "cat_social",
+    "name": "Link-in-Bio Page Generator",
+    "khName": "ឧបករណ៍បង្កើតទំព័រ Link-in-Bio",
+    "shortDescription": "Create one self-contained, mobile-friendly link-in-bio HTML page with your name, bio and buttons, ready to upload anywhere.",
+    "khShortDesc": "បង្កើតទំព័រ HTML link-in-bio មួយឯកសារ ដែលស័ក្តិសមទូរស័ព្ទ ជាមួយឈ្មោះ bio និងប៊ូតុង ត្រៀមផ្ទុកឡើងគ្រប់ទីកន្លែង។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name), up to 16 million pixels. Results are made on our server and deleted shortly after.",
+    "group": "image",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "link-in-bio-static-html-generator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Tools",
+          "placeholder": "Your name",
+          "example": "Shadow Tools"
+        },
+        {
+          "name": "bio",
+          "label": "Short bio",
+          "type": "text",
+          "required": false,
+          "default": "Free, private online tools.",
+          "example": "Free, private online tools."
+        },
+        {
+          "name": "avatar",
+          "label": "Picture address (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "https://example.com/me.jpg",
+          "example": ""
+        },
+        {
+          "name": "links",
+          "label": "Buttons (label | link, one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Website | https://example.com",
+          "example": "Website | https://example.com\nInstagram | https://instagram.com/example\nEmail me | mailto:hello@example.com"
+        },
+        {
+          "name": "theme",
+          "label": "Look",
+          "type": "select",
+          "default": "light",
+          "options": [
+            {
+              "value": "light",
+              "label": "Light"
+            },
+            {
+              "value": "dark",
+              "label": "Dark"
+            },
+            {
+              "value": "gradient",
+              "label": "Gradient"
+            }
+          ]
+        },
+        {
+          "name": "accent",
+          "label": "Button colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        }
+      ],
+      "output": "html"
+    }
+  },
+  {
+    "code": "soc_013",
+    "slug": "og-social-share-preview-card-maker",
+    "categoryCode": "cat_social",
+    "name": "Share Preview Card Maker",
+    "khName": "ឧបករណ៍បង្កើតកាត Preview ចែករំលែក",
+    "shortDescription": "Make a 1200 x 630 PNG share banner with your title, subtitle, brand name and brand colour for link previews.",
+    "khShortDesc": "បង្កើតបដាចែករំលែក PNG ទំហំ ១២០០ x ៦៣០ ជាមួយចំណងជើង ចំណងជើងរង ឈ្មោះម៉ាក និងពណ៌ម៉ាក សម្រាប់ link preview។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name), up to 16 million pixels. Results are made on our server and deleted shortly after.",
+    "group": "image",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "og-social-share-preview-card-maker",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "default": "Free tools that respect your privacy",
+          "placeholder": "Title",
+          "example": "Free tools that respect your privacy"
+        },
+        {
+          "name": "subtitle",
+          "label": "Subtitle",
+          "type": "text",
+          "required": false,
+          "default": "Convert, compress and edit in seconds",
+          "example": "Convert, compress and edit in seconds"
+        },
+        {
+          "name": "brand",
+          "label": "Brand name",
+          "type": "text",
+          "required": false,
+          "default": "ShadowTools",
+          "example": "ShadowTools"
+        },
+        {
+          "name": "color",
+          "label": "Brand colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "text_color",
+          "label": "Text colour",
+          "type": "text",
+          "required": false,
+          "default": "#FFFFFF",
+          "placeholder": "#FFFFFF",
+          "example": "#FFFFFF"
+        },
+        {
+          "name": "style",
+          "label": "Background",
+          "type": "select",
+          "default": "gradient",
+          "options": [
+            {
+              "value": "solid",
+              "label": "Solid"
+            },
+            {
+              "value": "gradient",
+              "label": "Gradient"
+            },
+            {
+              "value": "stripe",
+              "label": "Side stripe"
+            }
+          ]
+        },
+        {
+          "name": "align",
+          "label": "Text alignment",
+          "type": "select",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Centre"
+            }
+          ]
+        }
+      ],
+      "output": "png"
+    }
+  },
+  {
+    "code": "soc_014",
+    "slug": "social-engagement-rate-calculator",
+    "categoryCode": "cat_social",
+    "name": "Engagement Rate Calculator",
+    "khName": "ឧបករណ៍គណនាអត្រា Engagement",
+    "shortDescription": "Work out engagement rate by followers, reach and impressions, plus CPM, cost per engagement, cost per click and ROAS.",
+    "khShortDesc": "គណនាអត្រា engagement តាមអ្នកតាមដាន ការឈានដល់ និងការបង្ហាញ ព្រមទាំង CPM តម្លៃក្នុងមួយ engagement តម្លៃក្នុងមួយចុច និង ROAS។",
+    "limitations": "Numbers are limited to sensible ranges. Results are estimates from the numbers you give; platforms may count things differently.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "social-engagement-rate-calculator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "followers",
+          "label": "Followers",
+          "type": "number",
+          "min": 0,
+          "max": 2000000000,
+          "default": 12000
+        },
+        {
+          "name": "reach",
+          "label": "Reach (people who saw it)",
+          "type": "number",
+          "min": 0,
+          "max": 2000000000,
+          "default": 8000
+        },
+        {
+          "name": "impressions",
+          "label": "Impressions (total views)",
+          "type": "number",
+          "min": 0,
+          "max": 2000000000,
+          "default": 10000
+        },
+        {
+          "name": "likes",
+          "label": "Likes or reactions",
+          "type": "number",
+          "min": 0,
+          "max": 2000000000,
+          "default": 600
+        },
+        {
+          "name": "comments",
+          "label": "Comments",
+          "type": "number",
+          "min": 0,
+          "max": 2000000000,
+          "default": 45
+        },
+        {
+          "name": "shares",
+          "label": "Shares or reposts",
+          "type": "number",
+          "min": 0,
+          "max": 2000000000,
+          "default": 30
+        },
+        {
+          "name": "saves",
+          "label": "Saves",
+          "type": "number",
+          "min": 0,
+          "max": 2000000000,
+          "default": 55
+        },
+        {
+          "name": "clicks",
+          "label": "Link clicks",
+          "type": "number",
+          "min": 0,
+          "max": 2000000000,
+          "default": 120
+        },
+        {
+          "name": "spend",
+          "label": "Ad spend ($)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 150.0
+        },
+        {
+          "name": "revenue",
+          "label": "Revenue from the post ($)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 600.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_015",
+    "slug": "social-poll-question-card-maker",
+    "categoryCode": "cat_social",
+    "name": "Poll Question Card Maker",
+    "khName": "ឧបករណ៍បង្កើតកាតសំណួរ Poll",
+    "shortDescription": "Make a 1080 x 1080 poll card with your question and 2 to 4 answer choices, ready to post as an image.",
+    "khShortDesc": "បង្កើតកាត poll ទំហំ ១០៨០ x ១០៨០ ជាមួយសំណួរ និងជម្រើសចម្លើយ ២ ទៅ ៤ ដើម្បីបង្ហោះជារូបភាព។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name), up to 16 million pixels. Results are made on our server and deleted shortly after.",
+    "group": "image",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "social-poll-question-card-maker",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "question",
+          "label": "Question",
+          "type": "text",
+          "required": false,
+          "default": "Which tool do you use most?",
+          "placeholder": "Your question",
+          "example": "Which tool do you use most?"
+        },
+        {
+          "name": "choices",
+          "label": "Choices (one per line, 2 to 4)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "PDF tools",
+          "example": "PDF tools\nImage tools\nQR tools\nVideo tools"
+        },
+        {
+          "name": "color",
+          "label": "Brand colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "footer",
+          "label": "Footer text",
+          "type": "text",
+          "required": false,
+          "default": "Vote in the comments",
+          "example": "Vote in the comments"
+        },
+        {
+          "name": "theme",
+          "label": "Theme",
+          "type": "select",
+          "default": "light",
+          "options": [
+            {
+              "value": "light",
+              "label": "Light"
+            },
+            {
+              "value": "dark",
+              "label": "Dark"
+            }
+          ]
+        }
+      ],
+      "output": "png"
+    }
+  },
+  {
+    "code": "soc_016",
+    "slug": "youtube-title-description-previewer",
+    "categoryCode": "cat_social",
+    "name": "YouTube Title & Description Previewer",
+    "khName": "ឧបករណ៍មើលជាមុនចំណងជើង និងការពិពណ៌នា YouTube",
+    "shortDescription": "See where a YouTube title and description get cut off in search, on a phone and on the watch page, with a length score.",
+    "khShortDesc": "មើលកន្លែងដែលចំណងជើង និងការពិពណ៌នា YouTube ត្រូវកាត់ក្នុងការស្វែងរក លើទូរស័ព្ទ និងទំព័រមើល ជាមួយពិន្ទុប្រវែង។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "youtube-title-description-previewer",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Video title",
+          "type": "text",
+          "required": false,
+          "default": "How to compress a PDF without losing quality (2026 guide)",
+          "placeholder": "Video title",
+          "example": "How to compress a PDF without losing quality (2026 guide)"
+        },
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "In this video you will learn how to shrink a PDF in seconds.",
+          "example": "In this video you will learn how to shrink a PDF in seconds.\nLinks and chapters are below.\n00:00 Intro"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_017",
+    "slug": "tiktok-reel-safe-zone-overlay",
+    "categoryCode": "cat_social",
+    "name": "TikTok & Reels Safe Zone Overlay",
+    "khName": "ឧបករណ៍ដាក់តំបន់សុវត្ថិភាព TikTok និង Reels",
+    "shortDescription": "Lay the TikTok, Reels and Shorts interface danger zones on a 1080 x 1920 picture so text and faces stay visible.",
+    "khShortDesc": "ដាក់តំបន់ប្រថុយ interface របស់ TikTok, Reels និង Shorts លើរូបភាព ១០៨០ x ១៩២០ ដើម្បីឱ្យអក្សរ និងមុខនៅតែមើលឃើញ។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name), up to 16 million pixels. Results are made on our server and deleted shortly after.",
+    "group": "image",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "tiktok-reel-safe-zone-overlay",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": {
+        "label": "Picture",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "platform",
+          "label": "Platform",
+          "type": "select",
+          "default": "tiktok",
+          "options": [
+            {
+              "value": "tiktok",
+              "label": "TikTok"
+            },
+            {
+              "value": "reels",
+              "label": "Instagram Reels"
+            },
+            {
+              "value": "shorts",
+              "label": "YouTube Shorts"
+            }
+          ]
+        },
+        {
+          "name": "fit",
+          "label": "Fit picture",
+          "type": "select",
+          "default": "crop",
+          "options": [
+            {
+              "value": "crop",
+              "label": "Fill (crop edges)"
+            },
+            {
+              "value": "pad",
+              "label": "Show whole picture"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "png",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG (smaller)"
+            }
+          ]
+        }
+      ],
+      "output": "png|jpg"
+    }
+  },
+  {
+    "code": "soc_018",
+    "slug": "linkedin-post-hook-formatter",
+    "categoryCode": "cat_social",
+    "name": "LinkedIn Post Hook Formatter",
+    "khName": "ឧបករណ៍រៀបចំ Hook ប៉ុស្តិ៍ LinkedIn",
+    "shortDescription": "Format a LinkedIn post with short lines, see exactly what shows before 'see more', and score your opening hook.",
+    "khShortDesc": "រៀបចំប៉ុស្តិ៍ LinkedIn ជាមួយបន្ទាត់ខ្លី មើលអ្វីដែលបង្ហាញមុន 'see more' និងផ្តល់ពិន្ទុ hook ដំបូង។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "linkedin-post-hook-formatter",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "post",
+          "label": "Your post",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "I deleted 3 meetings last week. Here is what happened. Our team got two hours ba",
+          "example": "I deleted 3 meetings last week. Here is what happened. Our team got two hours back every day and shipped faster. The lesson: protect focus time first."
+        },
+        {
+          "name": "split",
+          "label": "Put each sentence on its own line",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bold_hook",
+          "label": "Make the first line bold (Unicode)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_019",
+    "slug": "whatsapp-telegram-link-generator",
+    "categoryCode": "cat_social",
+    "name": "WhatsApp & Telegram Link Generator",
+    "khName": "ឧបករណ៍បង្កើតតំណ WhatsApp និង Telegram",
+    "shortDescription": "Create click-to-chat links for WhatsApp and Telegram with a ready-made message, and share links for any page.",
+    "khShortDesc": "បង្កើតតំណ click-to-chat សម្រាប់ WhatsApp និង Telegram ជាមួយសារដែលរៀបចំរួច និងតំណចែករំលែកសម្រាប់ទំព័រណាមួយ។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "whatsapp-telegram-link-generator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "phone",
+          "label": "Phone number with country code",
+          "type": "text",
+          "required": false,
+          "default": "+855 12 345 678",
+          "placeholder": "+855 12 345 678",
+          "example": "+855 12 345 678"
+        },
+        {
+          "name": "username",
+          "label": "Telegram username (optional)",
+          "type": "text",
+          "required": false,
+          "default": "shadowtools",
+          "placeholder": "username",
+          "example": "shadowtools"
+        },
+        {
+          "name": "message",
+          "label": "Ready-made message",
+          "type": "text",
+          "required": false,
+          "default": "Hello! I found you on the website.",
+          "placeholder": "Hello",
+          "example": "Hello! I found you on the website."
+        },
+        {
+          "name": "share_url",
+          "label": "Page to share (optional)",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com",
+          "placeholder": "https://",
+          "example": "https://example.com"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "soc_020",
+    "slug": "social-content-calendar-csv-generator",
+    "categoryCode": "cat_social",
+    "name": "Social Content Calendar CSV Generator",
+    "khName": "ឧបករណ៍បង្កើតប្រតិទិនខ្លឹមសារ CSV",
+    "shortDescription": "Build a posting calendar CSV for any number of weeks: dates, platforms and a rotating list of content themes you can open in Excel.",
+    "khShortDesc": "បង្កើតប្រតិទិនបង្ហោះ CSV សម្រាប់ចំនួនសប្តាហ៍ណាមួយ៖ កាលបរិច្ឆេទ វេទិកា និងប្រធានបទខ្លឹមសារវិលជុំ ដែលអាចបើកក្នុង Excel។",
+    "limitations": "Text boxes are limited. Platform limits change from time to time, so treat the numbers as a guide and check the app before you post.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "social-content-calendar-csv-generator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "start",
+          "label": "Start date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2027-01-04",
+          "placeholder": "2027-01-04",
+          "example": "2027-01-04"
+        },
+        {
+          "name": "weeks",
+          "label": "Weeks",
+          "type": "number",
+          "min": 1,
+          "max": 26,
+          "default": 4
+        },
+        {
+          "name": "platforms",
+          "label": "Platforms (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Facebook",
+          "example": "Facebook\nInstagram\nTikTok"
+        },
+        {
+          "name": "themes",
+          "label": "Content themes (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Tip",
+          "example": "Tip\nBehind the scenes\nCustomer story\nPromotion"
+        },
+        {
+          "name": "days",
+          "label": "Days to post",
+          "type": "select",
+          "default": "weekdays",
+          "options": [
+            {
+              "value": "weekdays",
+              "label": "Monday to Friday"
+            },
+            {
+              "value": "mwf",
+              "label": "Mon, Wed, Fri"
+            },
+            {
+              "value": "daily",
+              "label": "Every day"
+            }
+          ]
+        },
+        {
+          "name": "time",
+          "label": "Posting time (HH:MM)",
+          "type": "text",
+          "required": false,
+          "default": "09:00",
+          "placeholder": "09:00",
+          "example": "09:00"
+        }
+      ],
+      "output": "csv"
+    }
+  }
+]

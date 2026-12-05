@@ -1,0 +1,3586 @@
+[
+  {
+    "code": "data_001",
+    "slug": "clean-csv-data",
+    "categoryCode": "cat_data",
+    "name": "Clean CSV Data",
+    "khName": "សម្អាតទិន្នន័យ CSV",
+    "shortDescription": "Trim spaces, remove invisible characters, turn N/A into empty cells and drop empty rows or columns, without touching your IDs.",
+    "khShortDesc": "កាត់ចន្លោះ លុបតួអក្សរមើលមិនឃើញ ប្តូរ N/A ទៅជាក្រឡាទទេ និងលុបជួរ ឬជួរឈរទទេ ដោយមិនប៉ះពាល់លេខសម្គាល់របស់អ្នក។",
+    "limitations": "Up to 1,000,000 rows and 5,000 columns. Everything stays as text, so IDs like 007 and long numbers are never changed. Results are protected against spreadsheet formula injection unless you turn that off.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "clean-csv-data",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "trim",
+          "label": "Trim spaces at the start and end",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "collapse",
+          "label": "Turn runs of spaces into one space",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "removeInvisible",
+          "label": "Remove invisible and control characters",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "removeEmptyRows",
+          "label": "Remove empty rows",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "removeEmptyColumns",
+          "label": "Remove empty columns",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "nullTokens",
+          "label": "Treat these as empty",
+          "type": "text",
+          "required": false,
+          "placeholder": "N/A, null, -",
+          "help": "Separate with commas. The match ignores capital letters."
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_002",
+    "slug": "deduplicate-csv-rows",
+    "categoryCode": "cat_data",
+    "name": "Remove Duplicate CSV Rows",
+    "khName": "លុបជួរ CSV ស្ទួន",
+    "shortDescription": "Remove rows that repeat. Compare whole rows or only the columns you choose, and keep the first or the last of each group.",
+    "khShortDesc": "លុបជួរដែលស្ទួន។ ប្រៀបធៀបជួរទាំងមូល ឬតែជួរឈរដែលអ្នកជ្រើស ហើយរក្សាជួរដំបូង ឬចុងក្រោយនៃក្រុមនីមួយៗ។",
+    "limitations": "Up to 1,000,000 rows and 5,000 columns. Everything stays as text, so IDs like 007 and long numbers are never changed. Results are protected against spreadsheet formula injection unless you turn that off.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "deduplicate-csv-rows",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "columns",
+          "label": "Compare only these columns (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "email or A, C",
+          "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas. Leave empty to compare whole rows."
+        },
+        {
+          "name": "keep",
+          "label": "Keep",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "The first of each group"
+            },
+            {
+              "value": "last",
+              "label": "The last of each group"
+            }
+          ]
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Treat A and a as different",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "trimSpaces",
+          "label": "Ignore spaces at the start and end",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_003",
+    "slug": "fill-missing-csv-values",
+    "categoryCode": "cat_data",
+    "name": "Fill Missing CSV Values",
+    "khName": "បំពេញតម្លៃដែលបាត់ក្នុង CSV",
+    "shortDescription": "Fill empty cells with a value, the previous or next value, the average, the median or the most common value.",
+    "khShortDesc": "បំពេញក្រឡាទទេដោយតម្លៃមួយ តម្លៃមុន ឬបន្ទាប់ មធ្យម មធ្យមភាគកណ្តាល ឬតម្លៃដែលកើតឡើងញឹកញាប់បំផុត។",
+    "limitations": "Up to 1,000,000 rows and 5,000 columns. Everything stays as text, so IDs like 007 and long numbers are never changed. Results are protected against spreadsheet formula injection unless you turn that off.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "fill-missing-csv-values",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "columns",
+          "label": "Columns to fill (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "amount or C",
+          "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas. Leave empty to fill every column."
+        },
+        {
+          "name": "method",
+          "label": "Fill with",
+          "type": "select",
+          "default": "value",
+          "options": [
+            {
+              "value": "value",
+              "label": "A value I type"
+            },
+            {
+              "value": "previous",
+              "label": "The value above"
+            },
+            {
+              "value": "next",
+              "label": "The value below"
+            },
+            {
+              "value": "mean",
+              "label": "The average (numbers)"
+            },
+            {
+              "value": "median",
+              "label": "The median (numbers)"
+            },
+            {
+              "value": "mode",
+              "label": "The most common value"
+            },
+            {
+              "value": "zero",
+              "label": "Zero"
+            }
+          ]
+        },
+        {
+          "name": "fillValue",
+          "label": "Value to use",
+          "type": "text",
+          "required": false,
+          "placeholder": "Unknown",
+          "help": "Only used when you choose 'A value I type'."
+        },
+        {
+          "name": "missingTokens",
+          "label": "Also treat these as missing",
+          "type": "text",
+          "required": false,
+          "placeholder": "N/A, null, -",
+          "help": "Separate with commas."
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_004",
+    "slug": "filter-csv-rows",
+    "categoryCode": "cat_data",
+    "name": "Filter CSV Rows",
+    "khName": "ត្រងជួរ CSV",
+    "shortDescription": "Keep or remove rows by a condition: text, numbers, empty cells or a regular expression. Add a second condition if you need one.",
+    "khShortDesc": "រក្សា ឬលុបជួរតាមលក្ខខណ្ឌ៖ អត្ថបទ លេខ ក្រឡាទទេ ឬ regular expression។ បន្ថែមលក្ខខណ្ឌទីពីរប្រសិនបើត្រូវការ។",
+    "limitations": "Regular expressions are checked for safety and stopped if they take too long. Number comparisons only match cells that really are numbers.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "filter-csv-rows",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "action",
+          "label": "Rows that match",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep them"
+            },
+            {
+              "value": "remove",
+              "label": "Remove them"
+            }
+          ]
+        },
+        {
+          "name": "column",
+          "label": "Column",
+          "type": "text",
+          "required": true,
+          "placeholder": "Name, or A, or 2"
+        },
+        {
+          "name": "operator",
+          "label": "Condition",
+          "type": "select",
+          "default": "equals",
+          "options": [
+            {
+              "value": "equals",
+              "label": "equals"
+            },
+            {
+              "value": "notEquals",
+              "label": "does not equal"
+            },
+            {
+              "value": "contains",
+              "label": "contains"
+            },
+            {
+              "value": "notContains",
+              "label": "does not contain"
+            },
+            {
+              "value": "startsWith",
+              "label": "starts with"
+            },
+            {
+              "value": "endsWith",
+              "label": "ends with"
+            },
+            {
+              "value": "regex",
+              "label": "matches the pattern (regular expression)"
+            },
+            {
+              "value": "empty",
+              "label": "is empty"
+            },
+            {
+              "value": "notEmpty",
+              "label": "is not empty"
+            },
+            {
+              "value": "gt",
+              "label": "is greater than"
+            },
+            {
+              "value": "gte",
+              "label": "is at least"
+            },
+            {
+              "value": "lt",
+              "label": "is less than"
+            },
+            {
+              "value": "lte",
+              "label": "is at most"
+            },
+            {
+              "value": "between",
+              "label": "is between"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "text",
+          "required": false,
+          "placeholder": "Phnom Penh"
+        },
+        {
+          "name": "valueTo",
+          "label": "and up to (only for 'is between')",
+          "type": "text",
+          "required": false,
+          "placeholder": "100"
+        },
+        {
+          "name": "column2",
+          "label": "Second condition: column (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Name, or A, or 2"
+        },
+        {
+          "name": "operator2",
+          "label": "Second condition",
+          "type": "select",
+          "default": "equals",
+          "options": [
+            {
+              "value": "equals",
+              "label": "equals"
+            },
+            {
+              "value": "notEquals",
+              "label": "does not equal"
+            },
+            {
+              "value": "contains",
+              "label": "contains"
+            },
+            {
+              "value": "notContains",
+              "label": "does not contain"
+            },
+            {
+              "value": "startsWith",
+              "label": "starts with"
+            },
+            {
+              "value": "endsWith",
+              "label": "ends with"
+            },
+            {
+              "value": "regex",
+              "label": "matches the pattern (regular expression)"
+            },
+            {
+              "value": "empty",
+              "label": "is empty"
+            },
+            {
+              "value": "notEmpty",
+              "label": "is not empty"
+            },
+            {
+              "value": "gt",
+              "label": "is greater than"
+            },
+            {
+              "value": "gte",
+              "label": "is at least"
+            },
+            {
+              "value": "lt",
+              "label": "is less than"
+            },
+            {
+              "value": "lte",
+              "label": "is at most"
+            },
+            {
+              "value": "between",
+              "label": "is between"
+            }
+          ]
+        },
+        {
+          "name": "value2",
+          "label": "Second value",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "valueTo2",
+          "label": "Second 'and up to'",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "match",
+          "label": "When there are two conditions",
+          "type": "select",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "Both must match"
+            },
+            {
+              "value": "any",
+              "label": "Either can match"
+            }
+          ]
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Treat A and a as different",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_005",
+    "slug": "sort-csv-rows",
+    "categoryCode": "cat_data",
+    "name": "Sort CSV Rows",
+    "khName": "តម្រៀបជួរ CSV",
+    "shortDescription": "Sort a CSV by one or two columns, as text, numbers or dates. Empty cells always go last.",
+    "khShortDesc": "តម្រៀប CSV តាមជួរឈរមួយ ឬពីរ ជាអត្ថបទ លេខ ឬកាលបរិច្ឆេទ។ ក្រឡាទទេតែងតែនៅចុងក្រោយ។",
+    "limitations": "Up to 1,000,000 rows and 5,000 columns. Everything stays as text, so IDs like 007 and long numbers are never changed. Results are protected against spreadsheet formula injection unless you turn that off.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sort-csv-rows",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "column",
+          "label": "Sort by",
+          "type": "text",
+          "required": true,
+          "placeholder": "Name, or A, or 2"
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "select",
+          "default": "asc",
+          "options": [
+            {
+              "value": "asc",
+              "label": "A to Z, smallest first"
+            },
+            {
+              "value": "desc",
+              "label": "Z to A, largest first"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "label": "Treat values as",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "number",
+              "label": "Numbers"
+            },
+            {
+              "value": "date",
+              "label": "Dates"
+            }
+          ]
+        },
+        {
+          "name": "column2",
+          "label": "Then sort by (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Name, or A, or 2"
+        },
+        {
+          "name": "order2",
+          "label": "Order of the second column",
+          "type": "select",
+          "default": "asc",
+          "options": [
+            {
+              "value": "asc",
+              "label": "A to Z, smallest first"
+            },
+            {
+              "value": "desc",
+              "label": "Z to A, largest first"
+            }
+          ]
+        },
+        {
+          "name": "type2",
+          "label": "Second column values",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "number",
+              "label": "Numbers"
+            },
+            {
+              "value": "date",
+              "label": "Dates"
+            }
+          ]
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Treat A and a as different",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_006",
+    "slug": "select-reorder-csv-columns",
+    "categoryCode": "cat_data",
+    "name": "Select and Reorder CSV Columns",
+    "khName": "ជ្រើស និងតម្រៀបជួរឈរ CSV ឡើងវិញ",
+    "shortDescription": "Keep only the columns you want, in the order you want, or remove columns you do not need. You can rename columns too.",
+    "khShortDesc": "រក្សាតែជួរឈរដែលអ្នកចង់បាន តាមលំដាប់ដែលអ្នកចង់បាន ឬលុបជួរឈរដែលមិនត្រូវការ។ អ្នកក៏អាចប្តូរឈ្មោះជួរឈរបានដែរ។",
+    "limitations": "Up to 1,000,000 rows and 5,000 columns. Everything stays as text, so IDs like 007 and long numbers are never changed. Results are protected against spreadsheet formula injection unless you turn that off.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "select-reorder-csv-columns",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "columns",
+          "label": "Columns",
+          "type": "text",
+          "required": true,
+          "placeholder": "name, email, city",
+          "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+        },
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep these columns, in this order"
+            },
+            {
+              "value": "remove",
+              "label": "Remove these columns"
+            }
+          ]
+        },
+        {
+          "name": "appendRest",
+          "label": "Put the other columns after them (keep mode)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "rename",
+          "label": "Rename (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "old=New name, amount=Total",
+          "help": "Write old=new, separated by commas."
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_007",
+    "slug": "split-csv-file",
+    "categoryCode": "cat_data",
+    "name": "Split CSV File",
+    "khName": "បំបែកឯកសារ CSV",
+    "shortDescription": "Cut a big CSV into smaller files by number of rows, into equal parts, or one file for each value in a column. You get a ZIP.",
+    "khShortDesc": "កាត់ CSV ធំជាឯកសារតូចៗតាមចំនួនជួរ ជាផ្នែកស្មើគ្នា ឬមួយឯកសារសម្រាប់តម្លៃនីមួយៗក្នុងជួរឈរ។ អ្នកទទួលបាន ZIP។",
+    "limitations": "Makes at most 200 files. A column with more than 200 different values is refused.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "split-csv-file",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "mode",
+          "label": "Split by",
+          "type": "select",
+          "default": "rows",
+          "options": [
+            {
+              "value": "rows",
+              "label": "Number of rows per file"
+            },
+            {
+              "value": "parts",
+              "label": "Number of equal parts"
+            },
+            {
+              "value": "column",
+              "label": "Each value in a column"
+            }
+          ]
+        },
+        {
+          "name": "rowsPerFile",
+          "label": "Rows per file",
+          "type": "number",
+          "min": 1,
+          "max": 1000000,
+          "default": 1000
+        },
+        {
+          "name": "parts",
+          "label": "Number of parts",
+          "type": "number",
+          "min": 2,
+          "max": 200,
+          "default": 4
+        },
+        {
+          "name": "column",
+          "label": "Column (for 'each value')",
+          "type": "text",
+          "required": false,
+          "placeholder": "Name, or A, or 2"
+        },
+        {
+          "name": "repeatHeader",
+          "label": "Repeat the header in every file",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "data_008",
+    "slug": "transpose-csv",
+    "categoryCode": "cat_data",
+    "name": "Transpose CSV",
+    "khName": "បង្វិល CSV (ជួរ ↔ ជួរឈរ)",
+    "shortDescription": "Swap rows and columns: the first row becomes the first column, and so on.",
+    "khShortDesc": "ប្តូរជួរ និងជួរឈរ៖ ជួរដំបូងក្លាយជាជួរឈរដំបូង ហើយបន្តបែបនេះ។",
+    "limitations": "A spreadsheet holds at most 16,384 columns, so a file with more rows than that cannot be transposed.",
+    "group": "reshape",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "transpose-csv",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_009",
+    "slug": "pivot-csv-table",
+    "categoryCode": "cat_data",
+    "name": "Pivot CSV Table",
+    "khName": "បង្កើតតារាង Pivot ពី CSV",
+    "shortDescription": "Turn long data into a summary table: values of one column become the new column headings, and numbers are added up, counted or averaged.",
+    "khShortDesc": "បំលែងទិន្នន័យវែងទៅជាតារាងសង្ខេប៖ តម្លៃនៃជួរឈរមួយក្លាយជាក្បាលជួរឈរថ្មី ហើយលេខត្រូវបានបូក រាប់ ឬគណនាមធ្យម។",
+    "limitations": "Up to 500 new columns, and up to 1,000,000 rows in the file. A pivot that would be wider than that is refused with a clear message.",
+    "group": "reshape",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pivot-csv-table",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "rows",
+          "label": "Row column(s)",
+          "type": "text",
+          "required": true,
+          "placeholder": "region",
+          "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+        },
+        {
+          "name": "pivotColumn",
+          "label": "Column to spread across the top",
+          "type": "text",
+          "required": true,
+          "placeholder": "quarter"
+        },
+        {
+          "name": "valueColumn",
+          "label": "Value column",
+          "type": "text",
+          "required": false,
+          "placeholder": "amount",
+          "help": "Not needed when you only count rows."
+        },
+        {
+          "name": "aggregate",
+          "label": "Combine values with",
+          "type": "select",
+          "default": "sum",
+          "options": [
+            {
+              "value": "sum",
+              "label": "Sum"
+            },
+            {
+              "value": "count",
+              "label": "Count"
+            },
+            {
+              "value": "avg",
+              "label": "Average"
+            },
+            {
+              "value": "min",
+              "label": "Smallest"
+            },
+            {
+              "value": "max",
+              "label": "Largest"
+            },
+            {
+              "value": "median",
+              "label": "Median"
+            },
+            {
+              "value": "distinct",
+              "label": "Count of different values"
+            },
+            {
+              "value": "first",
+              "label": "First value"
+            },
+            {
+              "value": "last",
+              "label": "Last value"
+            }
+          ]
+        },
+        {
+          "name": "sortColumns",
+          "label": "Sort the new columns A to Z",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "fillValue",
+          "label": "Show this where there is no data",
+          "type": "text",
+          "required": false,
+          "placeholder": "0"
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_010",
+    "slug": "unpivot-csv-table",
+    "categoryCode": "cat_data",
+    "name": "Unpivot CSV Table",
+    "khName": "បំលែងតារាង CSV ពី Wide ទៅ Long",
+    "shortDescription": "Turn many columns (such as one per month) into two: the old column name and its value. The opposite of a pivot table.",
+    "khShortDesc": "បំលែងជួរឈរច្រើន (ដូចជាមួយក្នុងមួយខែ) ទៅជាពីរ៖ ឈ្មោះជួរឈរចាស់ និងតម្លៃរបស់វា។ ផ្ទុយពីតារាង pivot។",
+    "limitations": "Up to 1,000,000 rows and 5,000 columns. Tables that would grow too large are refused with a clear message.",
+    "group": "reshape",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "unpivot-csv-table",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "idColumns",
+          "label": "Columns to keep as they are",
+          "type": "text",
+          "required": false,
+          "placeholder": "id, name",
+          "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+        },
+        {
+          "name": "valueColumns",
+          "label": "Columns to unpivot (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "jan, feb, mar",
+          "help": "Leave empty to use every other column."
+        },
+        {
+          "name": "variableName",
+          "label": "Name for the column names column",
+          "type": "text",
+          "required": false,
+          "default": "variable",
+          "placeholder": "variable"
+        },
+        {
+          "name": "valueName",
+          "label": "Name for the values column",
+          "type": "text",
+          "required": false,
+          "default": "value",
+          "placeholder": "value"
+        },
+        {
+          "name": "skipEmpty",
+          "label": "Skip empty values",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_011",
+    "slug": "join-csv-files",
+    "categoryCode": "cat_data",
+    "name": "Join CSV Files",
+    "khName": "ភ្ជាប់ឯកសារ CSV តាមគន្លឹះ",
+    "shortDescription": "Combine two CSV files by a shared key column, like a database join: inner, left, right or full. Add the main file first.",
+    "khShortDesc": "ផ្សំឯកសារ CSV ពីរតាមជួរឈរគន្លឹះរួម ដូចការភ្ជាប់មូលដ្ឋានទិន្នន័យ៖ inner, left, right ឬ full។ ដាក់ឯកសារមេមុន។",
+    "limitations": "Both files use the same delimiter and encoding settings. A join that would make more than 1,000,000 rows is refused.",
+    "group": "reshape",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "join-csv-files",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": {
+        "label": "Two CSV files (main file first)",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "leftKey",
+          "label": "Key column in file 1",
+          "type": "text",
+          "required": true,
+          "placeholder": "id",
+          "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+        },
+        {
+          "name": "rightKey",
+          "label": "Key column in file 2 (if different)",
+          "type": "text",
+          "required": false,
+          "placeholder": "customer_id"
+        },
+        {
+          "name": "joinType",
+          "label": "Keep",
+          "type": "select",
+          "default": "inner",
+          "options": [
+            {
+              "value": "inner",
+              "label": "Only rows found in both files (inner)"
+            },
+            {
+              "value": "left",
+              "label": "Every row of file 1 (left)"
+            },
+            {
+              "value": "right",
+              "label": "Every row of file 2 (right)"
+            },
+            {
+              "value": "full",
+              "label": "Every row of both (full)"
+            }
+          ]
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Treat A and a as different",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "trimSpaces",
+          "label": "Ignore spaces at the start and end",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "suffix",
+          "label": "Add this to repeated column names from file 2",
+          "type": "text",
+          "required": false,
+          "default": "_2",
+          "placeholder": "_2"
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_012",
+    "slug": "group-aggregate-csv",
+    "categoryCode": "cat_data",
+    "name": "Group and Aggregate CSV",
+    "khName": "ដាក់ជាក្រុម និងគណនាសរុប CSV",
+    "shortDescription": "Group rows by one or more columns and calculate counts, sums, averages, smallest, largest and more for each group.",
+    "khShortDesc": "ដាក់ជួរជាក្រុមតាមជួរឈរមួយ ឬច្រើន ហើយគណនាចំនួន ផលបូក មធ្យម តូចបំផុត ធំបំផុត និងច្រើនទៀតសម្រាប់ក្រុមនីមួយៗ។",
+    "limitations": "Up to 1,000,000 rows and 5,000 columns. Tables that would grow too large are refused with a clear message.",
+    "group": "reshape",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "group-aggregate-csv",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "groupBy",
+          "label": "Group by (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "city",
+          "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas. Leave empty to summarize the whole file."
+        },
+        {
+          "name": "aggregations",
+          "label": "What to calculate",
+          "type": "text",
+          "required": false,
+          "default": "count",
+          "placeholder": "count, amount:sum, amount:avg",
+          "help": "Write column:function, separated by commas. Functions: count, sum, avg, min, max, median, distinct, first, last."
+        },
+        {
+          "name": "sortGroups",
+          "label": "Sort the groups A to Z",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_013",
+    "slug": "csv-profiler-summary",
+    "categoryCode": "cat_data",
+    "name": "CSV Profiler and Summary",
+    "khName": "វិភាគ និងសង្ខេបទិន្នន័យ CSV",
+    "shortDescription": "Get a quick health report of a CSV: row and column counts, each column's type, empty cells, different values, number statistics and the most common values.",
+    "khShortDesc": "ទទួលបានរបាយការណ៍សុខភាពរហ័សនៃ CSV៖ ចំនួនជួរ និងជួរឈរ ប្រភេទជួរឈរនីមួយៗ ក្រឡាទទេ តម្លៃផ្សេងគ្នា ស្ថិតិលេខ និងតម្លៃដែលកើតឡើងញឹកញាប់បំផុត។",
+    "limitations": "Reports describe your data only. Nothing is changed and nothing is run. Up to 1,000,000 rows.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-profiler-summary",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "topValues",
+          "label": "Most common values to show per column",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 5
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "data_014",
+    "slug": "validate-csv-structure",
+    "categoryCode": "cat_data",
+    "name": "Validate CSV Structure",
+    "khName": "ពិនិត្យរចនាសម្ព័ន្ធ CSV",
+    "shortDescription": "Check a CSV for broken rows, missing or duplicate headings, blank lines, bad quotes and values of the wrong type, with line numbers.",
+    "khShortDesc": "ពិនិត្យ CSV រកជួរខូច ក្បាលជួរឈរបាត់ ឬស្ទួន បន្ទាត់ទទេ សញ្ញាសម្រង់ខុស និងតម្លៃប្រភេទខុស ជាមួយលេខបន្ទាត់។",
+    "limitations": "Reports describe your data only. Nothing is changed and nothing is run. Up to 1,000,000 rows.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "validate-csv-structure",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "expectedColumns",
+          "label": "Expected number of columns (optional)",
+          "type": "number",
+          "min": 0,
+          "max": 5000,
+          "default": 0,
+          "help": "0 means do not check."
+        },
+        {
+          "name": "requiredColumns",
+          "label": "Columns that must exist (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "id, email"
+        },
+        {
+          "name": "columnTypes",
+          "label": "Type rules (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "age:integer, joined:date",
+          "help": "Types: integer, number, date, boolean, email, text."
+        },
+        {
+          "name": "checkDuplicates",
+          "label": "Report repeated rows",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "maxIssues",
+          "label": "Most problems to list",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 100
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "data_015",
+    "slug": "compare-csv-files",
+    "categoryCode": "cat_data",
+    "name": "Compare CSV Files",
+    "khName": "ប្រៀបធៀបឯកសារ CSV",
+    "shortDescription": "Find what changed between two CSV files: rows added, removed and changed, matched by a key column or as whole rows.",
+    "khShortDesc": "រកមើលអ្វីដែលផ្លាស់ប្តូររវាងឯកសារ CSV ពីរ៖ ជួរដែលបានបន្ថែម លុប និងកែប្រែ ដោយផ្គូផ្គងតាមជួរឈរគន្លឹះ ឬជាជួរទាំងមូល។",
+    "limitations": "Columns are matched by name. Columns that only one file has are listed but not compared.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compare-csv-files",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": {
+        "label": "Two CSV files (old first, new second)",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "key",
+          "label": "Key column (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "id",
+          "help": "With a key you also see changed cells. Without one, whole rows are compared."
+        },
+        {
+          "name": "ignoreCase",
+          "label": "Ignore capital letters",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "trimSpaces",
+          "label": "Ignore spaces at the start and end",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "maxExamples",
+          "label": "Most examples to list",
+          "type": "number",
+          "min": 10,
+          "max": 1000,
+          "default": 200
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "data_016",
+    "slug": "anonymize-csv-columns",
+    "categoryCode": "cat_data",
+    "name": "Anonymize CSV Columns",
+    "khName": "លាក់អត្តសញ្ញាណក្នុងជួរឈរ CSV",
+    "shortDescription": "Hide personal data in chosen columns by hashing, masking, replacing with a fake ID, redacting or removing the column.",
+    "khShortDesc": "លាក់ទិន្នន័យផ្ទាល់ខ្លួនក្នុងជួរឈរដែលបានជ្រើស ដោយ hash បិទបាំង ជំនួសដោយលេខសម្គាល់ក្លែងក្លាយ លុបមាតិកា ឬលុបជួរឈរ។",
+    "limitations": "Hashing is not encryption: short or guessable values can be found by trying every possibility unless you use a secret salt.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "anonymize-csv-columns",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "columns",
+          "label": "Columns to anonymize",
+          "type": "text",
+          "required": true,
+          "placeholder": "name, email, phone",
+          "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+        },
+        {
+          "name": "method",
+          "label": "Method",
+          "type": "select",
+          "default": "hash",
+          "options": [
+            {
+              "value": "hash",
+              "label": "Hash (same value gives the same code)"
+            },
+            {
+              "value": "mask",
+              "label": "Mask with * (keep a few characters)"
+            },
+            {
+              "value": "maskEmail",
+              "label": "Mask emails (keep the domain)"
+            },
+            {
+              "value": "pseudonym",
+              "label": "Replace with an ID (ID-0001, ID-0002 ...)"
+            },
+            {
+              "value": "redact",
+              "label": "Replace with [REDACTED]"
+            },
+            {
+              "value": "remove",
+              "label": "Remove the column"
+            }
+          ]
+        },
+        {
+          "name": "salt",
+          "label": "Secret salt (hash only)",
+          "type": "text",
+          "required": false,
+          "placeholder": "a long secret phrase",
+          "help": "A secret makes hashes much harder to guess."
+        },
+        {
+          "name": "hashLength",
+          "label": "Hash length",
+          "type": "number",
+          "min": 6,
+          "max": 64,
+          "default": 12
+        },
+        {
+          "name": "keepStart",
+          "label": "Characters to keep at the start (mask)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 1
+        },
+        {
+          "name": "keepEnd",
+          "label": "Characters to keep at the end (mask)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0
+        },
+        {
+          "name": "maskChar",
+          "label": "Mask character",
+          "type": "text",
+          "required": false,
+          "default": "*",
+          "placeholder": "*"
+        },
+        {
+          "name": "prefix",
+          "label": "ID prefix (replace with an ID)",
+          "type": "text",
+          "required": false,
+          "default": "ID-",
+          "placeholder": "ID-"
+        },
+        {
+          "name": "redactText",
+          "label": "Replacement text (redact)",
+          "type": "text",
+          "required": false,
+          "default": "[REDACTED]",
+          "placeholder": "[REDACTED]"
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same as the file"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_017",
+    "slug": "csv-to-sql-inserts",
+    "categoryCode": "cat_data",
+    "name": "CSV to SQL INSERT",
+    "khName": "បំលែង CSV ទៅ SQL INSERT",
+    "shortDescription": "Turn a CSV into an SQL script with CREATE TABLE and INSERT statements for PostgreSQL, MySQL, SQLite, SQL Server or standard SQL.",
+    "khShortDesc": "បំលែង CSV ទៅជាស្គ្រីប SQL ដែលមាន CREATE TABLE និង INSERT សម្រាប់ PostgreSQL, MySQL, SQLite, SQL Server ឬ SQL ស្តង់ដារ។",
+    "limitations": "Names and values are escaped. Review any script before you run it on a real database. Up to 500,000 rows.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-to-sql-inserts",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "tableName",
+          "label": "Table name",
+          "type": "text",
+          "required": false,
+          "placeholder": "customers or public.customers"
+        },
+        {
+          "name": "dialect",
+          "label": "Database",
+          "type": "select",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard SQL"
+            },
+            {
+              "value": "postgres",
+              "label": "PostgreSQL"
+            },
+            {
+              "value": "mysql",
+              "label": "MySQL / MariaDB"
+            },
+            {
+              "value": "sqlite",
+              "label": "SQLite"
+            },
+            {
+              "value": "sqlserver",
+              "label": "SQL Server"
+            }
+          ]
+        },
+        {
+          "name": "createTable",
+          "label": "Include CREATE TABLE",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "nullEmpty",
+          "label": "Write empty cells as NULL",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "batchSize",
+          "label": "Rows in each INSERT",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 100
+        }
+      ],
+      "output": "sql"
+    }
+  },
+  {
+    "code": "data_018",
+    "slug": "csv-to-markdown-table",
+    "categoryCode": "cat_data",
+    "name": "CSV to Markdown Table",
+    "khName": "បំលែង CSV ទៅតារាង Markdown",
+    "shortDescription": "Turn a CSV into a Markdown table for GitHub, wikis and documents. Special characters are escaped.",
+    "khShortDesc": "បំលែង CSV ទៅជាតារាង Markdown សម្រាប់ GitHub វិគី និងឯកសារ។ តួអក្សរពិសេសត្រូវបានការពារ។",
+    "limitations": "Up to 50,000 rows, so the table stays easy to paste into a page or a document. Special characters are escaped.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-to-markdown-table",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "align",
+          "label": "Alignment",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Numbers right, text left"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "name": "pretty",
+          "label": "Line up the columns in the source",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "md"
+    }
+  },
+  {
+    "code": "data_019",
+    "slug": "csv-to-html-table",
+    "categoryCode": "cat_data",
+    "name": "CSV to HTML Table",
+    "khName": "បំលែង CSV ទៅតារាង HTML",
+    "shortDescription": "Turn a CSV into an HTML table. Every cell is escaped, so the page is safe, and you download it as a file.",
+    "khShortDesc": "បំលែង CSV ទៅជាតារាង HTML។ ក្រឡានីមួយៗត្រូវបានការពារ ដូច្នេះទំព័រមានសុវត្ថិភាព ហើយអ្នកទាញយកវាជាឯកសារ។",
+    "limitations": "Up to 100,000 rows. The result is a download and is never shown as live HTML in the page.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-to-html-table",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "fullPage",
+          "label": "Make a complete web page (not just the table)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "caption",
+          "label": "Table caption (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Sales in 2024"
+        },
+        {
+          "name": "zebra",
+          "label": "Shade every other row",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "html"
+    }
+  },
+  {
+    "code": "data_020",
+    "slug": "csv-to-ndjson",
+    "categoryCode": "cat_data",
+    "name": "CSV to NDJSON",
+    "khName": "បំលែង CSV ទៅ NDJSON",
+    "shortDescription": "Turn each CSV row into one JSON object per line (NDJSON / JSON Lines), ready for logs, streams and data tools.",
+    "khShortDesc": "បំលែងជួរ CSV នីមួយៗទៅជាវត្ថុ JSON មួយក្នុងមួយបន្ទាត់ (NDJSON / JSON Lines) រួចរាល់សម្រាប់កំណត់ហេតុ ស្ទ្រីម និងឧបករណ៍ទិន្នន័យ។",
+    "limitations": "Numbers with leading zeros or more than 15 digits stay text so IDs are never changed.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-to-ndjson",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "types",
+          "label": "Values",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Numbers and true/false become JSON types"
+            },
+            {
+              "value": "text",
+              "label": "Keep everything as text"
+            }
+          ]
+        },
+        {
+          "name": "emptyAsNull",
+          "label": "Write empty cells as null",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "ndjson"
+    }
+  },
+  {
+    "code": "data_021",
+    "slug": "ndjson-to-csv",
+    "categoryCode": "cat_data",
+    "name": "NDJSON to CSV",
+    "khName": "បំលែង NDJSON ទៅ CSV",
+    "shortDescription": "Turn an NDJSON / JSON Lines file into a CSV. Nested objects become columns like user.name. A bad line is reported with its number.",
+    "khShortDesc": "បំលែងឯកសារ NDJSON / JSON Lines ទៅជា CSV។ វត្ថុជ្រៀតក្លាយជាជួរឈរដូចជា user.name។ បន្ទាត់ខូចត្រូវបានរាយការណ៍ជាមួយលេខរបស់វា។",
+    "limitations": "Every line must be a JSON object. Up to 2,000 different fields.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ndjson-to-csv",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": {
+        "label": "NDJSON file",
+        "accept": [
+          ".ndjson",
+          ".jsonl",
+          ".json",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "flatten",
+          "label": "Turn nested objects into separate columns",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter in the result",
+          "type": "select",
+          "default": "comma",
+          "options": [
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  },
+  {
+    "code": "data_022",
+    "slug": "json-to-ndjson",
+    "categoryCode": "cat_data",
+    "name": "JSON to NDJSON",
+    "khName": "បំលែង JSON ទៅ NDJSON",
+    "shortDescription": "Turn a JSON list into NDJSON: one record per line.",
+    "khShortDesc": "បំលែងបញ្ជី JSON ទៅជា NDJSON៖ មួយកំណត់ត្រាក្នុងមួយបន្ទាត់។",
+    "limitations": "The file must be a list of records, or an object with one list in it.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-to-ndjson",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": {
+        "label": "JSON file",
+        "accept": [
+          ".json",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "arrayKey",
+          "label": "Key that holds the list (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "items",
+          "help": "Only needed when the file is an object with more than one list."
+        }
+      ],
+      "output": "ndjson"
+    }
+  },
+  {
+    "code": "data_023",
+    "slug": "ndjson-to-json",
+    "categoryCode": "cat_data",
+    "name": "NDJSON to JSON",
+    "khName": "បំលែង NDJSON ទៅ JSON",
+    "shortDescription": "Turn an NDJSON / JSON Lines file into one JSON list. A bad line is reported with its number.",
+    "khShortDesc": "បំលែងឯកសារ NDJSON / JSON Lines ទៅជាបញ្ជី JSON មួយ។ បន្ទាត់ខូចត្រូវបានរាយការណ៍ជាមួយលេខរបស់វា។",
+    "limitations": "Up to 1,000,000 records. A line that is not valid JSON stops the conversion and is reported with its line number.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ndjson-to-json",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": {
+        "label": "NDJSON file",
+        "accept": [
+          ".ndjson",
+          ".jsonl",
+          ".json",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pretty",
+          "label": "Indent the JSON so it is easy to read",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "data_024",
+    "slug": "generate-mock-csv-data",
+    "categoryCode": "cat_data",
+    "name": "Generate Mock CSV Data",
+    "khName": "បង្កើតទិន្នន័យ CSV សាកល្បង",
+    "shortDescription": "Make realistic fake data for testing: names (English or Khmer-style), emails, phones, dates, numbers and more. The same seed gives the same file.",
+    "khShortDesc": "បង្កើតទិន្នន័យក្លែងក្លាយដូចពិតសម្រាប់សាកល្បង៖ ឈ្មោះ (អង់គ្លេស ឬបែបខ្មែរ) អ៊ីមែល ទូរស័ព្ទ កាលបរិច្ឆេទ លេខ និងច្រើនទៀត។ គ្រាប់ពូជដូចគ្នាផ្តល់ឯកសារដូចគ្នា។",
+    "limitations": "Makes up to 100,000 rows and 50 columns of made-up data. Emails use example.com and phone numbers are fictional. The same seed always gives the same data.",
+    "group": "mock",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "generate-mock-csv-data",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "rows",
+          "label": "Number of rows",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "default": 100
+        },
+        {
+          "name": "columns",
+          "label": "Columns",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "id:sequence, firstName, email, age:int(18-65)",
+          "example": "id:sequence, firstName, lastName, email, phone, city, country, age:int(18-65), joined:date, active:bool, balance:decimal(0-5000)",
+          "rows": 5,
+          "help": "Write name:type, separated by commas. Types: sequence, uuid, int(a-b), decimal(a-b), bool, date(2020-01-01..2024-12-31), datetime, firstName, lastName, fullName, email, phone, city, country, company, word, sentence, choice(a|b|c)."
+        },
+        {
+          "name": "nameStyle",
+          "label": "Names and places",
+          "type": "select",
+          "default": "english",
+          "options": [
+            {
+              "value": "english",
+              "label": "English"
+            },
+            {
+              "value": "khmer",
+              "label": "Khmer-style (Latin letters, Cambodian cities and phone numbers)"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Seed",
+          "type": "number",
+          "min": 0,
+          "max": 2147483647,
+          "default": 1,
+          "help": "The same seed always gives the same data."
+        },
+        {
+          "name": "outDelimiter",
+          "label": "Delimiter",
+          "type": "select",
+          "default": "comma",
+          "options": [
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "csv"
+    }
+  }
+]

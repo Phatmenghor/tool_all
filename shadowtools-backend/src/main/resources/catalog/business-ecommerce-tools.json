@@ -1,0 +1,1843 @@
+[
+  {
+    "code": "biz_001",
+    "slug": "quotation-estimate-pdf-generator",
+    "categoryCode": "cat_business",
+    "name": "Quotation & Estimate PDF Generator",
+    "khName": "ឧបករណ៍បង្កើតសម្រង់តម្លៃ និងការប៉ាន់ស្មាន PDF",
+    "shortDescription": "Make a PDF quote or estimate with a validity date, an itemised table, totals and your terms and conditions.",
+    "khShortDesc": "បង្កើតសម្រង់តម្លៃ ឬការប៉ាន់ស្មាន PDF ជាមួយកាលបរិច្ឆេទមានសុពលភាព តារាងមុខទំនិញ សរុប និងលក្ខខណ្ឌរបស់អ្នក។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "quotation-estimate-pdf-generator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "from_block",
+          "label": "Your business",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Shadow Studio",
+          "example": "Shadow Studio\n12 Main Street, Phnom Penh\nhello@shadow.example"
+        },
+        {
+          "name": "to_block",
+          "label": "Prepared for",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Acme Co",
+          "example": "Acme Co\n34 River Road, Siem Reap"
+        },
+        {
+          "name": "number",
+          "label": "Quote number",
+          "type": "text",
+          "required": false,
+          "default": "QT-0001",
+          "placeholder": "QT-0001",
+          "example": "QT-0001"
+        },
+        {
+          "name": "date",
+          "label": "Quote date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-01",
+          "placeholder": "2026-03-01",
+          "example": "2026-03-01"
+        },
+        {
+          "name": "valid_days",
+          "label": "Valid for (days)",
+          "type": "number",
+          "min": 1,
+          "max": 365,
+          "default": 30
+        },
+        {
+          "name": "items",
+          "label": "Items (description | quantity | unit price)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Brand logo design | 1 | 450",
+          "example": "Brand logo design | 1 | 450\nBusiness cards (500) | 1 | 60\nWebsite landing page | 1 | 900"
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "tax",
+          "label": "Tax rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "discount_kind",
+          "label": "Discount type",
+          "type": "select",
+          "default": "percent",
+          "options": [
+            {
+              "value": "percent",
+              "label": "Percent"
+            },
+            {
+              "value": "amount",
+              "label": "Fixed amount"
+            }
+          ]
+        },
+        {
+          "name": "discount",
+          "label": "Discount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "shipping",
+          "label": "Shipping or fees",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "terms",
+          "label": "Terms and conditions",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "50% deposit to start. Balance due on delivery. Prices exclude hosting and printi",
+          "example": "50% deposit to start. Balance due on delivery. Prices exclude hosting and printing."
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "biz_002",
+    "slug": "purchase-order-pdf-generator",
+    "categoryCode": "cat_business",
+    "name": "Purchase Order PDF Generator",
+    "khName": "ឧបករណ៍បង្កើតបញ្ជាទិញ PDF",
+    "shortDescription": "Make a PDF purchase order with vendor, ship-to address, SKU, quantity, unit price, delivery date and payment terms.",
+    "khShortDesc": "បង្កើតបញ្ជាទិញ PDF ជាមួយអ្នកលក់ អាសយដ្ឋានដឹកជូន SKU បរិមាណ តម្លៃឯកតា កាលបរិច្ឆេទដឹកជូន និងលក្ខខណ្ឌទូទាត់។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "purchase-order-pdf-generator",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "from_block",
+          "label": "Buyer (your business)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Shadow Studio",
+          "example": "Shadow Studio\n12 Main Street, Phnom Penh"
+        },
+        {
+          "name": "vendor",
+          "label": "Vendor",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Global Supplies Ltd",
+          "example": "Global Supplies Ltd\n88 Trade Road, Bangkok"
+        },
+        {
+          "name": "ship_to",
+          "label": "Ship to",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Shadow Studio Warehouse",
+          "example": "Shadow Studio Warehouse\n7 Depot Lane, Phnom Penh"
+        },
+        {
+          "name": "number",
+          "label": "PO number",
+          "type": "text",
+          "required": false,
+          "default": "PO-0001",
+          "placeholder": "PO-0001",
+          "example": "PO-0001"
+        },
+        {
+          "name": "date",
+          "label": "Order date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-01",
+          "placeholder": "2026-03-01",
+          "example": "2026-03-01"
+        },
+        {
+          "name": "delivery",
+          "label": "Delivery date (YYYY-MM-DD, optional)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-20",
+          "example": "2026-03-20"
+        },
+        {
+          "name": "terms",
+          "label": "Payment terms",
+          "type": "text",
+          "required": false,
+          "default": "Net 30",
+          "placeholder": "Net 30",
+          "example": "Net 30"
+        },
+        {
+          "name": "items",
+          "label": "Items (SKU | description | quantity | unit price)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "SKU-100 | Wireless mouse | 10 | 12.50",
+          "example": "SKU-100 | Wireless mouse | 10 | 12.50\nSKU-200 | USB-C cable 1m | 25 | 3.20\nSKU-300 | Laptop stand | 5 | 21.00"
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "tax",
+          "label": "Tax rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "discount_kind",
+          "label": "Discount type",
+          "type": "select",
+          "default": "percent",
+          "options": [
+            {
+              "value": "percent",
+              "label": "Percent"
+            },
+            {
+              "value": "amount",
+              "label": "Fixed amount"
+            }
+          ]
+        },
+        {
+          "name": "discount",
+          "label": "Discount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "shipping",
+          "label": "Shipping or fees",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "notes",
+          "label": "Notes",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Please confirm receipt of this order by email.",
+          "example": "Please confirm receipt of this order by email."
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "biz_003",
+    "slug": "packing-slip-pdf-generator",
+    "categoryCode": "cat_business",
+    "name": "Packing Slip PDF Generator",
+    "khName": "ឧបករណ៍បង្កើតបញ្ជីវេចខ្ចប់ PDF",
+    "shortDescription": "Make a warehouse packing slip with SKU, quantity and optional weight, and no prices, for a shipment.",
+    "khShortDesc": "បង្កើតបញ្ជីវេចខ្ចប់ឃ្លាំងដែលមាន SKU បរិមាណ និងទម្ងន់ជាជម្រើស ដោយគ្មានតម្លៃ សម្រាប់ការដឹកជញ្ជូន។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "packing-slip-pdf-generator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "from_block",
+          "label": "Ship from",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Shadow Studio Warehouse",
+          "example": "Shadow Studio Warehouse\n7 Depot Lane, Phnom Penh"
+        },
+        {
+          "name": "to_block",
+          "label": "Ship to",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Acme Co",
+          "example": "Acme Co\n34 River Road, Siem Reap"
+        },
+        {
+          "name": "number",
+          "label": "Packing slip number",
+          "type": "text",
+          "required": false,
+          "default": "PS-0001",
+          "placeholder": "PS-0001",
+          "example": "PS-0001"
+        },
+        {
+          "name": "order_no",
+          "label": "Order number",
+          "type": "text",
+          "required": false,
+          "default": "SO-1042",
+          "example": "SO-1042"
+        },
+        {
+          "name": "date",
+          "label": "Ship date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-05",
+          "placeholder": "2026-03-05",
+          "example": "2026-03-05"
+        },
+        {
+          "name": "carrier",
+          "label": "Carrier / tracking",
+          "type": "text",
+          "required": false,
+          "default": "DHL 1234567890",
+          "example": "DHL 1234567890"
+        },
+        {
+          "name": "items",
+          "label": "Items (SKU | description | quantity | weight kg each, optional)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "SKU-100 | Wireless mouse | 10 | 0.12",
+          "example": "SKU-100 | Wireless mouse | 10 | 0.12\nSKU-200 | USB-C cable 1m | 25 | 0.05\nSKU-300 | Laptop stand | 5 | 0.9"
+        },
+        {
+          "name": "show_weight",
+          "label": "Show weight columns",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "notes",
+          "label": "Handling notes",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Fragile: keep dry.",
+          "example": "Fragile: keep dry."
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "biz_004",
+    "slug": "sku-batch-code-generator",
+    "categoryCode": "cat_business",
+    "name": "SKU & Batch Code Generator",
+    "khName": "ឧបករណ៍បង្កើតកូដ SKU និងកូដឡូត៍",
+    "shortDescription": "Generate structured SKU, lot or batch codes from a prefix, category, attribute options and a running number, with an optional check character.",
+    "khShortDesc": "បង្កើតកូដ SKU ឡូត៍ ឬបាច់ដែលមានរចនាសម្ព័ន្ធ ពីបុព្វបទ ប្រភេទ ជម្រើសគុណលក្ខណៈ និងលេខរត់ ជាមួយតួអក្សរត្រួតពិនិត្យជាជម្រើស។",
+    "limitations": "Lists can hold up to 5,000 rows. Numbers must be positive where a quantity or cost is needed. Results are rounded and are planning aids, not a guarantee of stock or carrier charges.",
+    "group": "inventory",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sku-batch-code-generator",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "kind",
+          "label": "Code type",
+          "type": "select",
+          "default": "sku",
+          "options": [
+            {
+              "value": "sku",
+              "label": "SKU (product variants)"
+            },
+            {
+              "value": "lot",
+              "label": "Lot code (date + number)"
+            },
+            {
+              "value": "batch",
+              "label": "Batch code (year + week + number)"
+            }
+          ]
+        },
+        {
+          "name": "prefix",
+          "label": "Prefix",
+          "type": "text",
+          "required": false,
+          "default": "SHD",
+          "placeholder": "SHD",
+          "example": "SHD"
+        },
+        {
+          "name": "category",
+          "label": "Category",
+          "type": "text",
+          "required": false,
+          "default": "T-Shirts",
+          "placeholder": "T-Shirts",
+          "example": "T-Shirts"
+        },
+        {
+          "name": "attributes",
+          "label": "Attributes, one per line (Name: option, option)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Color: Red, Blue",
+          "example": "Color: Red, Blue\nSize: S, M"
+        },
+        {
+          "name": "start",
+          "label": "First running number",
+          "type": "number",
+          "min": 0,
+          "max": 99999999,
+          "default": 1
+        },
+        {
+          "name": "pad",
+          "label": "Digits in the running number",
+          "type": "number",
+          "min": 1,
+          "max": 8,
+          "default": 4
+        },
+        {
+          "name": "count",
+          "label": "Codes to make (lot and batch)",
+          "type": "number",
+          "min": 1,
+          "max": 500,
+          "default": 5
+        },
+        {
+          "name": "date",
+          "label": "Date for lot and batch (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-01",
+          "placeholder": "2026-03-01",
+          "example": "2026-03-01"
+        },
+        {
+          "name": "check",
+          "label": "Add a check character",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_005",
+    "slug": "inventory-reorder-eoq-calculator",
+    "categoryCode": "cat_business",
+    "name": "Inventory Reorder & EOQ Calculator",
+    "khName": "ឧបករណ៍គណនាចំណុចបញ្ជាទិញឡើងវិញ និង EOQ",
+    "shortDescription": "Find the economic order quantity, safety stock and reorder point from demand, lead time, ordering cost and holding cost.",
+    "khShortDesc": "រកបរិមាណបញ្ជាទិញសេដ្ឋកិច្ច ស្តុកសុវត្ថិភាព និងចំណុចបញ្ជាទិញឡើងវិញ ពីតម្រូវការ រយៈពេលដឹកជូន ថ្លៃបញ្ជា និងថ្លៃរក្សាទុក។",
+    "limitations": "Lists can hold up to 5,000 rows. Numbers must be positive where a quantity or cost is needed. Results are rounded and are planning aids, not a guarantee of stock or carrier charges.",
+    "group": "inventory",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "inventory-reorder-eoq-calculator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "demand",
+          "label": "Yearly demand (units)",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000,
+          "default": 12000.0
+        },
+        {
+          "name": "order_cost",
+          "label": "Cost to place one order",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 50.0
+        },
+        {
+          "name": "holding",
+          "label": "Holding cost per unit per year",
+          "type": "number",
+          "min": 0.0001,
+          "max": 1000000000,
+          "default": 2.4
+        },
+        {
+          "name": "unit_cost",
+          "label": "Unit cost (for total cost, optional)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 10.0
+        },
+        {
+          "name": "lead_days",
+          "label": "Lead time (days)",
+          "type": "number",
+          "min": 0,
+          "max": 365,
+          "default": 7
+        },
+        {
+          "name": "daily_sd",
+          "label": "Daily demand variation (std. dev. in units)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 8.0
+        },
+        {
+          "name": "service",
+          "label": "Service level (%)",
+          "type": "number",
+          "min": 50,
+          "max": 99.99,
+          "default": 95.0
+        },
+        {
+          "name": "days_year",
+          "label": "Selling days per year",
+          "type": "number",
+          "min": 1,
+          "max": 366,
+          "default": 365
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_006",
+    "slug": "abc-inventory-classifier",
+    "categoryCode": "cat_business",
+    "name": "ABC Inventory Classifier",
+    "khName": "ឧបករណ៍បែងចែកស្តុក ABC",
+    "shortDescription": "Rank SKUs by yearly value and classify them A, B or C with a Pareto cumulative share.",
+    "khShortDesc": "ដាក់ចំណាត់ថ្នាក់ SKU តាមតម្លៃប្រចាំឆ្នាំ ហើយបែងចែកជា A B ឬ C ជាមួយចំណែកបូកយោងតាម Pareto។",
+    "limitations": "Lists can hold up to 5,000 rows. Numbers must be positive where a quantity or cost is needed. Results are rounded and are planning aids, not a guarantee of stock or carrier charges.",
+    "group": "inventory",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "abc-inventory-classifier",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": {
+        "label": "CSV file (or paste the rows below)",
+        "accept": [
+          ".csv",
+          ".txt",
+          ".tsv",
+          ".json"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "rows",
+          "label": "SKUs (sku, unit_cost, annual_qty)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "sku,unit_cost,annual_qty",
+          "example": "sku,unit_cost,annual_qty\nP-001,70,10000\nP-002,20,10000\nP-003,6,10000\nP-004,4,10000"
+        },
+        {
+          "name": "a_pct",
+          "label": "Class A covers the first (% of value)",
+          "type": "number",
+          "min": 1,
+          "max": 99,
+          "default": 80.0
+        },
+        {
+          "name": "b_pct",
+          "label": "Classes A+B cover (% of value)",
+          "type": "number",
+          "min": 2,
+          "max": 99.9,
+          "default": 95.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_007",
+    "slug": "marketplace-fee-profit-calculator",
+    "categoryCode": "cat_business",
+    "name": "Marketplace Fee & Profit Calculator",
+    "khName": "ឧបករណ៍គណនាថ្លៃសេវា និងប្រាក់ចំណេញទីផ្សារអនឡាញ",
+    "shortDescription": "Turn price, cost, shipping, platform and payment fees and ad spend into net profit, margin, break-even ROAS and the price for a target margin.",
+    "khShortDesc": "បំលែងតម្លៃ ថ្លៃដើម ការដឹក ថ្លៃសេវាវេទិកា និងការបង់ប្រាក់ និងការចំណាយផ្សាយពាណិជ្ជកម្ម ទៅជាប្រាក់ចំណេញសុទ្ធ ទឹកប្រាក់ ROAS ស្មើទុន និងតម្លៃសម្រាប់ទឹកប្រាក់គោលដៅ។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded. Fees, rates and carrier rules change, so check the current terms before you set prices or sign a contract.",
+    "group": "pricing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "marketplace-fee-profit-calculator",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "price",
+          "label": "Selling price",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 40.0
+        },
+        {
+          "name": "cogs",
+          "label": "Product cost (COGS)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 15.0
+        },
+        {
+          "name": "shipping",
+          "label": "Shipping you pay per order",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 4.0
+        },
+        {
+          "name": "platform_pct",
+          "label": "Platform fee (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 12.0
+        },
+        {
+          "name": "fixed_fee",
+          "label": "Fixed fee per order",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.3
+        },
+        {
+          "name": "payment_pct",
+          "label": "Payment processing (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 2.9
+        },
+        {
+          "name": "ads",
+          "label": "Ad spend per order",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 5.0
+        },
+        {
+          "name": "target_margin",
+          "label": "Target net margin (%)",
+          "type": "number",
+          "min": 0,
+          "max": 90,
+          "default": 20.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_008",
+    "slug": "shipping-dimensional-weight-calculator",
+    "categoryCode": "cat_business",
+    "name": "Dimensional Weight Calculator",
+    "khName": "ឧបករណ៍គណនាទម្ងន់មាឌសម្រាប់ដឹកជញ្ជូន",
+    "shortDescription": "Compare volumetric and actual weight for DHL, FedEx, UPS, air or sea freight and see the chargeable weight.",
+    "khShortDesc": "ប្រៀបធៀបទម្ងន់មាឌ និងទម្ងន់ពិតសម្រាប់ DHL FedEx UPS ដឹកតាមអាកាស ឬសមុទ្រ ហើយមើលទម្ងន់ដែលត្រូវគិតថ្លៃ។",
+    "limitations": "Lists can hold up to 5,000 rows. Numbers must be positive where a quantity or cost is needed. Results are rounded and are planning aids, not a guarantee of stock or carrier charges.",
+    "group": "inventory",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "shipping-dimensional-weight-calculator",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "length",
+          "label": "Length",
+          "type": "number",
+          "min": 0.1,
+          "max": 100000,
+          "default": 50.0
+        },
+        {
+          "name": "width",
+          "label": "Width",
+          "type": "number",
+          "min": 0.1,
+          "max": 100000,
+          "default": 40.0
+        },
+        {
+          "name": "height",
+          "label": "Height",
+          "type": "number",
+          "min": 0.1,
+          "max": 100000,
+          "default": 30.0
+        },
+        {
+          "name": "size_unit",
+          "label": "Size unit",
+          "type": "select",
+          "default": "cm",
+          "options": [
+            {
+              "value": "cm",
+              "label": "Centimetres"
+            },
+            {
+              "value": "in",
+              "label": "Inches"
+            }
+          ]
+        },
+        {
+          "name": "weight",
+          "label": "Actual weight of one piece",
+          "type": "number",
+          "min": 0.001,
+          "max": 1000000,
+          "default": 8.5
+        },
+        {
+          "name": "weight_unit",
+          "label": "Weight unit",
+          "type": "select",
+          "default": "kg",
+          "options": [
+            {
+              "value": "kg",
+              "label": "Kilograms"
+            },
+            {
+              "value": "lb",
+              "label": "Pounds"
+            }
+          ]
+        },
+        {
+          "name": "pieces",
+          "label": "Number of identical pieces",
+          "type": "number",
+          "min": 1,
+          "max": 10000,
+          "default": 1
+        },
+        {
+          "name": "carrier",
+          "label": "Carrier or mode",
+          "type": "select",
+          "default": "dhl",
+          "options": [
+            {
+              "value": "dhl",
+              "label": "DHL Express"
+            },
+            {
+              "value": "fedex",
+              "label": "FedEx International"
+            },
+            {
+              "value": "ups",
+              "label": "UPS"
+            },
+            {
+              "value": "air",
+              "label": "Air freight (IATA)"
+            },
+            {
+              "value": "usps",
+              "label": "US domestic (166 in3 per lb)"
+            },
+            {
+              "value": "lcl",
+              "label": "Sea freight LCL (1 m3 = 1,000 kg)"
+            }
+          ]
+        },
+        {
+          "name": "round_half",
+          "label": "Round up to the next 0.5 kg",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_009",
+    "slug": "unit-price-comparator",
+    "categoryCode": "cat_business",
+    "name": "Unit Price Comparator",
+    "khName": "ឧបករណ៍ប្រៀបធៀបតម្លៃឯកតា",
+    "shortDescription": "Compare pack sizes and prices by normalising each to a cost per 100 g, kg, 100 ml, litre or piece and find the best value.",
+    "khShortDesc": "ប្រៀបធៀបទំហំកញ្ចប់ និងតម្លៃ ដោយបំលែងនីមួយៗទៅថ្លៃក្នុង ១០០ ក្រាម គីឡូ ១០០ មល លីត្រ ឬមួយដុំ ហើយរកតម្លៃល្អបំផុត។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded. Fees, rates and carrier rules change, so check the current terms before you set prices or sign a contract.",
+    "group": "pricing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "unit-price-comparator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "items",
+          "label": "Options (name | price | size | unit [| packs])",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Small jar | 3.50 | 250 | g",
+          "example": "Small jar | 3.50 | 250 | g\nMedium jar | 5.80 | 500 | g\nTwin pack | 9.90 | 400 | g | 3"
+        },
+        {
+          "name": "per",
+          "label": "Show cost per",
+          "type": "select",
+          "default": "small",
+          "options": [
+            {
+              "value": "small",
+              "label": "100 g / 100 ml / piece"
+            },
+            {
+              "value": "large",
+              "label": "kg / litre / piece"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_010",
+    "slug": "tiered-bulk-discount-table-generator",
+    "categoryCode": "cat_business",
+    "name": "Tiered Bulk Discount Table Generator",
+    "khName": "ឧបករណ៍បង្កើតតារាងបញ្ចុះតម្លៃតាមបរិមាណ",
+    "shortDescription": "Build quantity-break pricing tiers and see the price, margin and profit per unit at each tier, with a minimum-margin check.",
+    "khShortDesc": "បង្កើតតារាងតម្លៃតាមបរិមាណ ហើយមើលតម្លៃ ទឹកប្រាក់ និងប្រាក់ចំណេញក្នុងមួយឯកតានៅជួរនីមួយៗ ជាមួយការពិនិត្យទឹកប្រាក់អប្បបរមា។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded. Fees, rates and carrier rules change, so check the current terms before you set prices or sign a contract.",
+    "group": "pricing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "tiered-bulk-discount-table-generator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "base_price",
+          "label": "Base unit price",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 100.0
+        },
+        {
+          "name": "unit_cost",
+          "label": "Your unit cost",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 60.0
+        },
+        {
+          "name": "tiers",
+          "label": "Tiers (from quantity | discount %)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "1 | 0",
+          "example": "1 | 0\n10 | 5\n50 | 10\n200 | 15"
+        },
+        {
+          "name": "min_margin",
+          "label": "Minimum margin you accept (%)",
+          "type": "number",
+          "min": 0,
+          "max": 99,
+          "default": 30.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_011",
+    "slug": "customer-ltv-cac-payback-calculator",
+    "categoryCode": "cat_business",
+    "name": "Customer LTV, CAC & Payback Calculator",
+    "khName": "ឧបករណ៍គណនា LTV, CAC និងរយៈពេលសងដើម",
+    "shortDescription": "From revenue per customer, gross margin, churn and acquisition cost, get lifetime value, the LTV to CAC ratio and the payback period.",
+    "khShortDesc": "ពីចំណូលក្នុងមួយអតិថិជន ទឹកប្រាក់ដុល អត្រាចាកចេញ និងថ្លៃទទួលបាន ទទួលបានតម្លៃអតិថិជនពេញមួយជីវិត សមាមាត្រ LTV ទៅ CAC និងរយៈពេលសងដើម។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded. Fees, rates and carrier rules change, so check the current terms before you set prices or sign a contract.",
+    "group": "pricing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "customer-ltv-cac-payback-calculator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "arpu",
+          "label": "Revenue per customer per month",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 50.0
+        },
+        {
+          "name": "margin",
+          "label": "Gross margin (%)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 80.0
+        },
+        {
+          "name": "churn",
+          "label": "Monthly churn (%)",
+          "type": "number",
+          "min": 0.01,
+          "max": 100,
+          "default": 5.0
+        },
+        {
+          "name": "cac",
+          "label": "Cost to acquire a customer",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 200.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_012",
+    "slug": "subscription-mrr-arr-churn-calculator",
+    "categoryCode": "cat_business",
+    "name": "Subscription MRR, ARR & Churn Calculator",
+    "khName": "ឧបករណ៍គណនា MRR, ARR និងអត្រាចាកចេញនៃការជាវ",
+    "shortDescription": "Get ending MRR, ARR, net and gross revenue retention and a month-by-month projection from new, expansion, contraction and churned revenue.",
+    "khShortDesc": "ទទួលបាន MRR ចុងក្រោយ ARR ការរក្សាចំណូលសុទ្ធ និងដុល និងការព្យាករណ៍ប្រចាំខែ ពីចំណូលថ្មី ពង្រីក រួញ និងចាកចេញ។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded. Fees, rates and carrier rules change, so check the current terms before you set prices or sign a contract.",
+    "group": "pricing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "subscription-mrr-arr-churn-calculator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "start",
+          "label": "MRR at the start of the month",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000000,
+          "default": 10000.0
+        },
+        {
+          "name": "new",
+          "label": "New MRR per month",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 1500.0
+        },
+        {
+          "name": "expansion",
+          "label": "Expansion MRR (upgrades)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 500.0
+        },
+        {
+          "name": "contraction",
+          "label": "Contraction MRR (downgrades)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 200.0
+        },
+        {
+          "name": "churned",
+          "label": "Churned MRR",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 300.0
+        },
+        {
+          "name": "months",
+          "label": "Months to project",
+          "type": "number",
+          "min": 1,
+          "max": 60,
+          "default": 12
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_013",
+    "slug": "shopping-budget-split-planner",
+    "categoryCode": "cat_business",
+    "name": "Shopping Budget & Split Planner",
+    "khName": "ឧបករណ៍រៀបចំថវិកាទិញទំនិញ និងបែងចែក",
+    "shortDescription": "Add up a shopping list with tax and shipping, see the budget left, and split the cost by category and by person.",
+    "khShortDesc": "បូកបញ្ជីទិញទំនិញជាមួយពន្ធ និងថ្លៃដឹក មើលថវិកាដែលនៅសល់ ហើយបែងចែកតម្លៃតាមប្រភេទ និងតាមបុគ្គល។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded. Fees, rates and carrier rules change, so check the current terms before you set prices or sign a contract.",
+    "group": "pricing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "shopping-budget-split-planner",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "items",
+          "label": "Items (name | price | quantity | category | person, optional)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Laptop bag | 45 | 1 | Work | Dara",
+          "example": "Laptop bag | 45 | 1 | Work | Dara\nNotebooks | 3.5 | 4 | Work | Dara\nDesk lamp | 28 | 1 | Home | Maly\nCoffee beans | 12 | 2 | Food | Maly"
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "tax",
+          "label": "Tax rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "shipping",
+          "label": "Shipping or fees (shared by value)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 8.0
+        },
+        {
+          "name": "budget",
+          "label": "Budget",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 200.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_014",
+    "slug": "warranty-return-policy-generator",
+    "categoryCode": "cat_business",
+    "name": "Warranty & Return Policy Generator",
+    "khName": "ឧបករណ៍បង្កើតគោលការណ៍ធានា និងប្រគល់ទំនិញ",
+    "shortDescription": "Write a clear return, refund and warranty policy for your online shop as Markdown or HTML, ready to paste into your site.",
+    "khShortDesc": "សរសេរគោលការណ៍ប្រគល់ សងប្រាក់ និងការធានាច្បាស់លាស់សម្រាប់ហាងអនឡាញរបស់អ្នក ជា Markdown ឬ HTML ដើម្បីបិទភ្ជាប់ក្នុងគេហទំព័រ។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "warranty-return-policy-generator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "store",
+          "label": "Store name",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Shop",
+          "placeholder": "Shadow Shop",
+          "example": "Shadow Shop"
+        },
+        {
+          "name": "email",
+          "label": "Support email",
+          "type": "text",
+          "required": false,
+          "default": "support@shadow.example",
+          "placeholder": "support@shadow.example",
+          "example": "support@shadow.example"
+        },
+        {
+          "name": "return_days",
+          "label": "Return window (days)",
+          "type": "number",
+          "min": 0,
+          "max": 365,
+          "default": 30
+        },
+        {
+          "name": "warranty_months",
+          "label": "Warranty (months, 0 = none)",
+          "type": "number",
+          "min": 0,
+          "max": 120,
+          "default": 12
+        },
+        {
+          "name": "restock_pct",
+          "label": "Restocking fee (%)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 0.0
+        },
+        {
+          "name": "shipping",
+          "label": "Who pays return shipping",
+          "type": "select",
+          "default": "customer",
+          "options": [
+            {
+              "value": "customer",
+              "label": "The customer"
+            },
+            {
+              "value": "store",
+              "label": "The store"
+            },
+            {
+              "value": "defect",
+              "label": "The store only if the item is faulty"
+            }
+          ]
+        },
+        {
+          "name": "refund",
+          "label": "Refund method",
+          "type": "select",
+          "default": "original",
+          "options": [
+            {
+              "value": "original",
+              "label": "To the original payment method"
+            },
+            {
+              "value": "credit",
+              "label": "As store credit"
+            },
+            {
+              "value": "both",
+              "label": "Customer chooses"
+            }
+          ]
+        },
+        {
+          "name": "refund_days",
+          "label": "Refund processed within (days)",
+          "type": "number",
+          "min": 1,
+          "max": 90,
+          "default": 7
+        },
+        {
+          "name": "exclusions",
+          "label": "Items that cannot be returned (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Gift cards",
+          "example": "Gift cards\nDigital downloads\nItems made to order"
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML"
+            }
+          ]
+        }
+      ],
+      "output": "md|html"
+    }
+  },
+  {
+    "code": "biz_015",
+    "slug": "proforma-invoice-pdf-generator",
+    "categoryCode": "cat_business",
+    "name": "Proforma Invoice PDF Generator",
+    "khName": "ឧបករណ៍បង្កើតវិក្កយបត្រ Proforma PDF",
+    "shortDescription": "Make a PDF proforma invoice for customs, advance payment or approval, marked clearly as not a tax invoice, with Incoterms and validity.",
+    "khShortDesc": "បង្កើតវិក្កយបត្រ Proforma PDF សម្រាប់គយ ការបង់មុន ឬការអនុម័ត ដែលសម្គាល់ច្បាស់ថាមិនមែនវិក្កយបត្រពន្ធ ជាមួយ Incoterms និងសុពលភាព។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "proforma-invoice-pdf-generator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "from_block",
+          "label": "Seller",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Shadow Studio",
+          "example": "Shadow Studio\n12 Main Street, Phnom Penh\nhello@shadow.example"
+        },
+        {
+          "name": "to_block",
+          "label": "Buyer",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Acme Co",
+          "example": "Acme Co\n34 River Road, Siem Reap"
+        },
+        {
+          "name": "number",
+          "label": "Proforma number",
+          "type": "text",
+          "required": false,
+          "default": "PF-0001",
+          "placeholder": "PF-0001",
+          "example": "PF-0001"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-01",
+          "placeholder": "2026-03-01",
+          "example": "2026-03-01"
+        },
+        {
+          "name": "valid_days",
+          "label": "Valid for (days)",
+          "type": "number",
+          "min": 1,
+          "max": 365,
+          "default": 14
+        },
+        {
+          "name": "incoterm",
+          "label": "Delivery terms (Incoterm)",
+          "type": "select",
+          "default": "FOB",
+          "options": [
+            {
+              "value": "",
+              "label": "None"
+            },
+            {
+              "value": "EXW",
+              "label": "EXW"
+            },
+            {
+              "value": "FOB",
+              "label": "FOB"
+            },
+            {
+              "value": "CIF",
+              "label": "CIF"
+            },
+            {
+              "value": "DAP",
+              "label": "DAP"
+            },
+            {
+              "value": "DDP",
+              "label": "DDP"
+            }
+          ]
+        },
+        {
+          "name": "origin",
+          "label": "Country of origin (optional)",
+          "type": "text",
+          "required": false,
+          "default": "Cambodia",
+          "example": "Cambodia"
+        },
+        {
+          "name": "items",
+          "label": "Items (description | quantity | unit price)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Silk scarf | 100 | 12.50",
+          "example": "Silk scarf | 100 | 12.50\nHandmade basket | 40 | 8"
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "tax",
+          "label": "Tax rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "discount_kind",
+          "label": "Discount type",
+          "type": "select",
+          "default": "percent",
+          "options": [
+            {
+              "value": "percent",
+              "label": "Percent"
+            },
+            {
+              "value": "amount",
+              "label": "Fixed amount"
+            }
+          ]
+        },
+        {
+          "name": "discount",
+          "label": "Discount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "shipping",
+          "label": "Shipping or fees",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "biz_016",
+    "slug": "delivery-note-challan-pdf-generator",
+    "categoryCode": "cat_business",
+    "name": "Delivery Note / Challan PDF Generator",
+    "khName": "ឧបករណ៍បង្កើតលិខិតដឹកជូន / Challan PDF",
+    "shortDescription": "Make a delivery note (challan) with vehicle and driver details, quantities and a signature box for the person who receives the goods.",
+    "khShortDesc": "បង្កើតលិខិតដឹកជូន (challan) ជាមួយព័ត៌មានយានយន្ត និងអ្នកបើក បរិមាណ និងប្រអប់ហត្ថលេខាសម្រាប់អ្នកទទួលទំនិញ។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "delivery-note-challan-pdf-generator",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "from_block",
+          "label": "Delivered by",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Shadow Studio Warehouse",
+          "example": "Shadow Studio Warehouse\n7 Depot Lane, Phnom Penh"
+        },
+        {
+          "name": "to_block",
+          "label": "Delivered to",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Acme Co",
+          "example": "Acme Co\n34 River Road, Siem Reap"
+        },
+        {
+          "name": "number",
+          "label": "Delivery note number",
+          "type": "text",
+          "required": false,
+          "default": "DN-0001",
+          "placeholder": "DN-0001",
+          "example": "DN-0001"
+        },
+        {
+          "name": "order_no",
+          "label": "Order or PO reference",
+          "type": "text",
+          "required": false,
+          "default": "PO-7781",
+          "example": "PO-7781"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-05",
+          "placeholder": "2026-03-05",
+          "example": "2026-03-05"
+        },
+        {
+          "name": "vehicle",
+          "label": "Vehicle number",
+          "type": "text",
+          "required": false,
+          "default": "2A-1234",
+          "example": "2A-1234"
+        },
+        {
+          "name": "driver",
+          "label": "Driver name",
+          "type": "text",
+          "required": false,
+          "default": "Sok Heng",
+          "example": "Sok Heng"
+        },
+        {
+          "name": "items",
+          "label": "Items (description | quantity | unit)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Cement bags | 120 | bag",
+          "example": "Cement bags | 120 | bag\nSteel rods 12mm | 40 | piece\nSand | 6 | m3"
+        },
+        {
+          "name": "notes",
+          "label": "Remarks",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Goods received in good condition unless noted below.",
+          "example": "Goods received in good condition unless noted below."
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "biz_017",
+    "slug": "safety-stock-service-level-calculator",
+    "categoryCode": "cat_business",
+    "name": "Safety Stock & Service Level Calculator",
+    "khName": "ឧបករណ៍គណនាស្តុកសុវត្ថិភាព និងកម្រិតសេវា",
+    "shortDescription": "Find the safety stock and reorder point needed for a service level, using demand variation and lead time variation together.",
+    "khShortDesc": "រកស្តុកសុវត្ថិភាព និងចំណុចបញ្ជាទិញឡើងវិញដែលត្រូវការសម្រាប់កម្រិតសេវា ដោយប្រើការប្រែប្រួលតម្រូវការ និងរយៈពេលដឹកជូនរួមគ្នា។",
+    "limitations": "Lists can hold up to 5,000 rows. Numbers must be positive where a quantity or cost is needed. Results are rounded and are planning aids, not a guarantee of stock or carrier charges.",
+    "group": "inventory",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "safety-stock-service-level-calculator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "daily_demand",
+          "label": "Average daily demand (units)",
+          "type": "number",
+          "min": 0.0001,
+          "max": 1000000000,
+          "default": 100.0
+        },
+        {
+          "name": "demand_sd",
+          "label": "Daily demand std. deviation",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 20.0
+        },
+        {
+          "name": "lead_days",
+          "label": "Average lead time (days)",
+          "type": "number",
+          "min": 0.0001,
+          "max": 3650,
+          "default": 9.0
+        },
+        {
+          "name": "lead_sd",
+          "label": "Lead time std. deviation (days)",
+          "type": "number",
+          "min": 0,
+          "max": 3650,
+          "default": 2.0
+        },
+        {
+          "name": "service",
+          "label": "Target service level (%)",
+          "type": "number",
+          "min": 50,
+          "max": 99.99,
+          "default": 97.5
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_018",
+    "slug": "dropshipping-landed-cost-calculator",
+    "categoryCode": "cat_business",
+    "name": "Dropshipping Landed Cost Calculator",
+    "khName": "ឧបករណ៍គណនាថ្លៃដើមដល់ដៃសម្រាប់ Dropshipping",
+    "shortDescription": "Add product, shipping, duty, tax, payment fees, ads and returns to find your true cost per order, profit, margin and break-even price.",
+    "khShortDesc": "បូកថ្លៃទំនិញ ដឹកជញ្ជូន ពន្ធគយ ពន្ធ ថ្លៃទូទាត់ ការផ្សាយពាណិជ្ជកម្ម និងការប្រគល់មកវិញ ដើម្បីរកថ្លៃដើមពិតក្នុងមួយការបញ្ជាទិញ ប្រាក់ចំណេញ រឹម និងតម្លៃស្មើទុន។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded. Fees, rates and carrier rules change, so check the current terms before you set prices or sign a contract.",
+    "group": "pricing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "dropshipping-landed-cost-calculator",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "price",
+          "label": "Selling price",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 39.9
+        },
+        {
+          "name": "product",
+          "label": "Product cost from supplier",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 11.0
+        },
+        {
+          "name": "shipping",
+          "label": "Shipping cost per order",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 4.5
+        },
+        {
+          "name": "duty",
+          "label": "Import duty (% of product + shipping)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 5.0
+        },
+        {
+          "name": "tax",
+          "label": "Import VAT / GST (% on goods + shipping + duty)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0.0
+        },
+        {
+          "name": "fee_pct",
+          "label": "Payment fee (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 2.9
+        },
+        {
+          "name": "fee_fixed",
+          "label": "Payment fee fixed amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 0.3
+        },
+        {
+          "name": "ads",
+          "label": "Advertising cost per order",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 9.0
+        },
+        {
+          "name": "returns",
+          "label": "Return rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 6.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_019",
+    "slug": "bundle-pricing-margin-calculator",
+    "categoryCode": "cat_business",
+    "name": "Bundle Pricing & Margin Calculator",
+    "khName": "ឧបករណ៍គណនាតម្លៃកញ្ចប់ និងរឹមប្រាក់ចំណេញ",
+    "shortDescription": "Price a bundle from the separate products: see the discounted price, the customer's saving, your margin, and the lowest safe discount.",
+    "khShortDesc": "កំណត់តម្លៃកញ្ចប់ពីផលិតផលដាច់ដោយឡែក៖ មើលតម្លៃបញ្ចុះ ការសន្សំរបស់អតិថិជន រឹមរបស់អ្នក និងការបញ្ចុះតម្លៃទាបបំផុតដែលសុវត្ថិភាព។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded. Fees, rates and carrier rules change, so check the current terms before you set prices or sign a contract.",
+    "group": "pricing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bundle-pricing-margin-calculator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "items",
+          "label": "Products (name | price | cost)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "T-shirt | 25 | 9",
+          "example": "T-shirt | 25 | 9\nCap | 15 | 4\nTote bag | 12 | 3.5"
+        },
+        {
+          "name": "discount",
+          "label": "Bundle discount (%)",
+          "type": "number",
+          "min": 0,
+          "max": 90,
+          "default": 15.0
+        },
+        {
+          "name": "min_margin",
+          "label": "Smallest margin you accept (%)",
+          "type": "number",
+          "min": 0,
+          "max": 99,
+          "default": 30.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "biz_020",
+    "slug": "customer-churn-cohort-retention-calculator",
+    "categoryCode": "cat_business",
+    "name": "Customer Churn & Cohort Retention Calculator",
+    "khName": "ឧបករណ៍គណនាអត្រាចាកចេញ និងការរក្សាអតិថិជនតាមក្រុម",
+    "shortDescription": "Paste how many customers each cohort still has each month to get a retention table, churn per month and the average retention curve.",
+    "khShortDesc": "បិទភ្ជាប់ចំនួនអតិថិជនដែលនៅសល់ក្នុងក្រុមនីមួយៗរៀងរាល់ខែ ដើម្បីបានតារាងរក្សាអតិថិជន អត្រាចាកចេញក្នុងមួយខែ និងខ្សែកោងមធ្យម។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded. Fees, rates and carrier rules change, so check the current terms before you set prices or sign a contract.",
+    "group": "pricing",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "customer-churn-cohort-retention-calculator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "cohorts",
+          "label": "Cohorts (name, customers in month 0, month 1, month 2...)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Jan,100,82,71,65",
+          "example": "Jan,100,82,71,65\nFeb,120,95,84\nMar,90,70"
+        },
+        {
+          "name": "table",
+          "label": "Include the full table",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

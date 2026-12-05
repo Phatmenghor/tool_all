@@ -1,0 +1,1255 @@
+[
+  {
+    "code": "db_001",
+    "slug": "sqlite-readonly-query-runner",
+    "categoryCode": "cat_db",
+    "name": "SQLite Read-Only Query Runner",
+    "khName": "ឧបករណ៍ដំណើរការសំណួរ SQLite បែបអានតែប៉ុណ្ណោះ",
+    "shortDescription": "Run a safe SELECT, WITH or EXPLAIN query on an uploaded SQLite file. The file is opened read-only, nothing can be changed, and results are limited to 1,000 rows as JSON or CSV.",
+    "khShortDesc": "ដំណើរការសំណួរ SELECT WITH ឬ EXPLAIN ដោយសុវត្ថិភាពលើឯកសារ SQLite ដែលបានផ្ទុកឡើង។ ឯកសារបើកបែបអានតែប៉ុណ្ណោះ មិនអាចកែអ្វីបានទេ ហើយលទ្ធផលកំណត់ត្រឹម 1,000 ជួរជា JSON ឬ CSV។",
+    "limitations": "Upload a .sqlite, .sqlite3 or .db file. It is opened read-only in a temporary folder and deleted afterwards. Only SELECT, WITH and EXPLAIN are allowed and at most 1,000 rows are returned.",
+    "group": "sqlite",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sqlite-readonly-query-runner",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": {
+        "label": "SQLite database",
+        "accept": [
+          ".sqlite",
+          ".sqlite3",
+          ".db"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "query",
+          "label": "Query (SELECT, WITH or EXPLAIN only)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "SELECT name, type FROM sqlite_master ORDER BY name",
+          "example": "SELECT name, type FROM sqlite_master ORDER BY name"
+        },
+        {
+          "name": "limit",
+          "label": "Most rows to return",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 100
+        },
+        {
+          "name": "format",
+          "label": "Result format",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Table on screen (JSON)"
+            },
+            {
+              "value": "csv",
+              "label": "CSV file"
+            }
+          ]
+        }
+      ],
+      "output": "json|csv"
+    }
+  },
+  {
+    "code": "db_002",
+    "slug": "sql-create-table-ddl-builder",
+    "categoryCode": "cat_db",
+    "name": "CREATE TABLE DDL Builder",
+    "khName": "ឧបករណ៍បង្កើត CREATE TABLE DDL",
+    "shortDescription": "Write a CREATE TABLE statement for PostgreSQL, MySQL or SQLite from a simple list of columns, with primary key, auto-increment, NOT NULL, UNIQUE and defaults.",
+    "khShortDesc": "សរសេរ CREATE TABLE សម្រាប់ PostgreSQL MySQL ឬ SQLite ពីបញ្ជីជួរឈរសាមញ្ញ ជាមួយ primary key auto-increment NOT NULL UNIQUE និងតម្លៃលំនាំដើម។",
+    "limitations": "Enter plain numbers and names. Sizes and memory use are estimates for planning and real databases will differ.",
+    "group": "design",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-create-table-ddl-builder",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "dialect",
+          "label": "Database",
+          "type": "select",
+          "default": "postgres",
+          "options": [
+            {
+              "value": "postgres",
+              "label": "PostgreSQL"
+            },
+            {
+              "value": "mysql",
+              "label": "MySQL"
+            },
+            {
+              "value": "sqlite",
+              "label": "SQLite"
+            }
+          ]
+        },
+        {
+          "name": "table",
+          "label": "Table name",
+          "type": "text",
+          "required": false,
+          "default": "users",
+          "placeholder": "users",
+          "example": "users"
+        },
+        {
+          "name": "columns",
+          "label": "Columns (name | type | flags: pk, auto, notnull, unique, default=value)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "id | bigint | pk, auto",
+          "example": "id | bigint | pk, auto\nemail | varchar(255) | notnull, unique\nname | text\nactive | bool | notnull, default=true\ncreated_at | timestamp | notnull, default=now"
+        },
+        {
+          "name": "quote",
+          "label": "Quote the names",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_003",
+    "slug": "sqlite-table-exporter",
+    "categoryCode": "cat_db",
+    "name": "SQLite Table Exporter",
+    "khName": "ឧបករណ៍នាំចេញតារាង SQLite",
+    "shortDescription": "Export one table from an uploaded SQLite file to CSV, JSON or Excel. Leave the table name empty to see the list of tables. The file is read-only and exports are limited to 1,000 rows.",
+    "khShortDesc": "នាំចេញតារាងមួយពីឯកសារ SQLite ទៅ CSV JSON ឬ Excel។ ទុកឈ្មោះតារាងទទេដើម្បីមើលបញ្ជីតារាង។ ឯកសារអានតែប៉ុណ្ណោះ ហើយការនាំចេញកំណត់ត្រឹម 1,000 ជួរ។",
+    "limitations": "Upload a .sqlite, .sqlite3 or .db file. It is opened read-only in a temporary folder and deleted afterwards. Only SELECT, WITH and EXPLAIN are allowed and at most 1,000 rows are returned.",
+    "group": "sqlite",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sqlite-table-exporter",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": {
+        "label": "SQLite database",
+        "accept": [
+          ".sqlite",
+          ".sqlite3",
+          ".db"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "table",
+          "label": "Table name (empty = list tables)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "customers",
+          "example": "sqlite_master"
+        },
+        {
+          "name": "limit",
+          "label": "Most rows to export",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 1000
+        },
+        {
+          "name": "format",
+          "label": "Export as",
+          "type": "select",
+          "default": "csv",
+          "options": [
+            {
+              "value": "csv",
+              "label": "CSV"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            },
+            {
+              "value": "xlsx",
+              "label": "Excel (.xlsx)"
+            }
+          ]
+        }
+      ],
+      "output": "csv|json|xlsx"
+    }
+  },
+  {
+    "code": "db_004",
+    "slug": "json-csv-to-sql-ddl-inserts",
+    "categoryCode": "cat_db",
+    "name": "JSON/CSV to SQL CREATE TABLE & INSERTs",
+    "khName": "ឧបករណ៍បំលែង JSON/CSV ទៅ SQL CREATE TABLE និង INSERT",
+    "shortDescription": "Paste JSON (array of objects) or CSV and get a CREATE TABLE with guessed column types plus batched INSERT statements for PostgreSQL, MySQL or SQLite.",
+    "khShortDesc": "បិទភ្ជាប់ JSON (អារេនៃ object) ឬ CSV ហើយទទួលបាន CREATE TABLE ជាមួយប្រភេទជួរឈរដែលទាយ និង INSERT ជាបាច់សម្រាប់ PostgreSQL MySQL ឬ SQLite។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-csv-to-sql-ddl-inserts",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "data",
+          "label": "JSON array or CSV with a header line",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "id,name,price,created",
+          "example": "id,name,price,created\n1,Pen,1.50,2026-01-05\n2,Book,12.00,2026-02-10"
+        },
+        {
+          "name": "table",
+          "label": "Table name",
+          "type": "text",
+          "required": false,
+          "default": "products",
+          "placeholder": "products",
+          "example": "products"
+        },
+        {
+          "name": "dialect",
+          "label": "Database",
+          "type": "select",
+          "default": "postgres",
+          "options": [
+            {
+              "value": "postgres",
+              "label": "PostgreSQL"
+            },
+            {
+              "value": "mysql",
+              "label": "MySQL"
+            },
+            {
+              "value": "sqlite",
+              "label": "SQLite"
+            }
+          ]
+        },
+        {
+          "name": "batch",
+          "label": "Rows per INSERT",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 100
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_005",
+    "slug": "sql-minifier-compressor",
+    "categoryCode": "cat_db",
+    "name": "SQL Minifier & Compressor",
+    "khName": "ឧបករណ៍បង្រួម SQL",
+    "shortDescription": "Remove comments and extra spaces from SQL while keeping text in quotes exactly as written.",
+    "khShortDesc": "លុបមតិយោបល់ និងចន្លោះលើសចេញពី SQL ខណៈរក្សាអត្ថបទក្នុងសញ្ញាសម្រង់ឱ្យដូចដើម។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-minifier-compressor",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "sql",
+          "label": "SQL",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "-- list active users",
+          "example": "-- list active users\nSELECT  id,  name   -- columns\nFROM   users\nWHERE  note = 'two   spaces  stay'\n  AND  active = 1;"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_006",
+    "slug": "sql-ddl-to-mermaid-erd",
+    "categoryCode": "cat_db",
+    "name": "SQL DDL to Mermaid ER Diagram",
+    "khName": "ឧបករណ៍បំលែង SQL DDL ទៅដ្យាក្រាម ER Mermaid",
+    "shortDescription": "Turn CREATE TABLE statements into a Mermaid erDiagram. Primary keys and foreign keys (REFERENCES or FOREIGN KEY) become relationships you can paste into any Mermaid viewer.",
+    "khShortDesc": "បំលែង CREATE TABLE ទៅជា erDiagram របស់ Mermaid។ Primary key និង foreign key (REFERENCES ឬ FOREIGN KEY) ក្លាយជាទំនាក់ទំនងដែលអ្នកអាចបិទភ្ជាប់ក្នុង Mermaid។",
+    "limitations": "Enter plain numbers and names. Sizes and memory use are estimates for planning and real databases will differ.",
+    "group": "design",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-ddl-to-mermaid-erd",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "ddl",
+          "label": "CREATE TABLE statements",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "CREATE TABLE users (id INT PRIMARY KEY, email VARCHAR(255) UNIQUE);",
+          "example": "CREATE TABLE users (id INT PRIMARY KEY, email VARCHAR(255) UNIQUE);\nCREATE TABLE orders (id INT PRIMARY KEY, user_id INT REFERENCES users(id), total DECIMAL(10,2));\nCREATE TABLE items (id INT, order_id INT, PRIMARY KEY (id), FOREIGN KEY (order_id) REFERENCES orders(id));"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_007",
+    "slug": "db-connection-string-builder-parser",
+    "categoryCode": "cat_db",
+    "name": "Database Connection String Builder & Parser",
+    "khName": "ឧបករណ៍បង្កើត និងបំបែក Connection String មូលដ្ឋានទិន្នន័យ",
+    "shortDescription": "Build a PostgreSQL, MySQL, MongoDB or Redis connection URI from its parts, or split a URI into host, port, user and database. The password is hidden in the summary.",
+    "khShortDesc": "បង្កើត URI តភ្ជាប់ PostgreSQL MySQL MongoDB ឬ Redis ពីផ្នែកនីមួយៗ ឬបំបែក URI ទៅជា host port user និងមូលដ្ឋានទិន្នន័យ។ ពាក្យសម្ងាត់ត្រូវបានលាក់ក្នុងសង្ខេប។",
+    "limitations": "Enter plain numbers and names. Sizes and memory use are estimates for planning and real databases will differ.",
+    "group": "design",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "db-connection-string-builder-parser",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "build",
+          "options": [
+            {
+              "value": "build",
+              "label": "Build a URI from parts"
+            },
+            {
+              "value": "parse",
+              "label": "Parse a URI"
+            }
+          ]
+        },
+        {
+          "name": "db",
+          "label": "Database (build)",
+          "type": "select",
+          "default": "postgres",
+          "options": [
+            {
+              "value": "postgres",
+              "label": "PostgreSQL"
+            },
+            {
+              "value": "mysql",
+              "label": "MySQL"
+            },
+            {
+              "value": "mongodb",
+              "label": "MongoDB"
+            },
+            {
+              "value": "redis",
+              "label": "Redis"
+            }
+          ]
+        },
+        {
+          "name": "host",
+          "label": "Host",
+          "type": "text",
+          "required": false,
+          "default": "db.example.com",
+          "placeholder": "db.example.com",
+          "example": "db.example.com"
+        },
+        {
+          "name": "port",
+          "label": "Port (0 = default)",
+          "type": "number",
+          "min": 0,
+          "max": 65535,
+          "default": 0
+        },
+        {
+          "name": "user",
+          "label": "User",
+          "type": "text",
+          "required": false,
+          "default": "app",
+          "placeholder": "app",
+          "example": "app"
+        },
+        {
+          "name": "password",
+          "label": "Password",
+          "type": "text",
+          "required": false,
+          "default": "p@ss:w/rd",
+          "placeholder": "secret",
+          "example": "p@ss:w/rd"
+        },
+        {
+          "name": "database",
+          "label": "Database name",
+          "type": "text",
+          "required": false,
+          "default": "shop",
+          "placeholder": "shop",
+          "example": "shop"
+        },
+        {
+          "name": "params",
+          "label": "Extra options (key=value&key=value)",
+          "type": "text",
+          "required": false,
+          "default": "sslmode=require",
+          "placeholder": "sslmode=require",
+          "example": "sslmode=require"
+        },
+        {
+          "name": "uri",
+          "label": "URI to parse (parse mode)",
+          "type": "text",
+          "required": false,
+          "default": "postgresql://app:secret@db.example.com:5432/shop?sslmode=require",
+          "placeholder": "postgresql://user:pass@host:5432/db",
+          "example": "postgresql://app:secret@db.example.com:5432/shop?sslmode=require"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_008",
+    "slug": "sql-explain-plan-formatter",
+    "categoryCode": "cat_db",
+    "name": "SQL EXPLAIN Plan Formatter",
+    "khName": "ឧបករណ៍ធ្វើទ្រង់ទ្រាយ SQL EXPLAIN Plan",
+    "shortDescription": "Paste a PostgreSQL or MySQL EXPLAIN plan (text or JSON) to see it as a clean indented tree, with sequential scans and expensive steps highlighted.",
+    "khShortDesc": "បិទភ្ជាប់ EXPLAIN plan របស់ PostgreSQL ឬ MySQL (អត្ថបទ ឬ JSON) ដើម្បីមើលជាដើមឈើបង្រួញរៀបរយ ជាមួយការគូសបញ្ជាក់ sequential scan និងជំហានថ្លៃ។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-explain-plan-formatter",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "plan",
+          "label": "EXPLAIN output",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Nested Loop  (cost=0.29..120.50 rows=10 width=64)",
+          "example": "Nested Loop  (cost=0.29..120.50 rows=10 width=64)\n  ->  Seq Scan on orders  (cost=0.00..95.00 rows=1000 width=32)\n        Filter: (total > 100)\n  ->  Index Scan using users_pkey on users  (cost=0.29..0.35 rows=1 width=32)\n        Index Cond: (id = orders.user_id)"
+        },
+        {
+          "name": "cost_limit",
+          "label": "Flag steps with a cost above",
+          "type": "number",
+          "min": 1,
+          "max": 100000000,
+          "default": 100.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_009",
+    "slug": "redis-memory-ttl-estimator",
+    "categoryCode": "cat_db",
+    "name": "Redis Memory & TTL Estimator",
+    "khName": "ឧបករណ៍ប៉ាន់ស្មានអង្គចងចាំ Redis និង TTL",
+    "shortDescription": "Estimate how much RAM a number of Redis strings, hashes, sets, sorted sets or lists will use, and work out the expiry time and expiry rate for a TTL.",
+    "khShortDesc": "ប៉ាន់ស្មាន RAM ដែល Redis string hash set sorted set ឬ list ចំនួនមួយនឹងប្រើ ហើយគណនាម៉ោងផុតកំណត់ និងអត្រាផុតកំណត់សម្រាប់ TTL។",
+    "limitations": "Enter plain numbers and names. Sizes and memory use are estimates for planning and real databases will differ.",
+    "group": "design",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "redis-memory-ttl-estimator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "type",
+          "label": "Data type",
+          "type": "select",
+          "default": "string",
+          "options": [
+            {
+              "value": "string",
+              "label": "String"
+            },
+            {
+              "value": "hash",
+              "label": "Hash"
+            },
+            {
+              "value": "set",
+              "label": "Set"
+            },
+            {
+              "value": "zset",
+              "label": "Sorted set"
+            },
+            {
+              "value": "list",
+              "label": "List"
+            }
+          ]
+        },
+        {
+          "name": "keys",
+          "label": "Number of keys",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000,
+          "default": 1000000
+        },
+        {
+          "name": "key_bytes",
+          "label": "Average key length (bytes)",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 24
+        },
+        {
+          "name": "value_bytes",
+          "label": "Average value or field+value size (bytes)",
+          "type": "number",
+          "min": 1,
+          "max": 10000000,
+          "default": 100
+        },
+        {
+          "name": "elements",
+          "label": "Elements per key (hash, set, zset, list)",
+          "type": "number",
+          "min": 1,
+          "max": 1000000,
+          "default": 10
+        },
+        {
+          "name": "ttl",
+          "label": "TTL in seconds (0 = no expiry)",
+          "type": "number",
+          "min": 0,
+          "max": 315360000,
+          "default": 3600
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_010",
+    "slug": "mongodb-query-aggregation-builder",
+    "categoryCode": "cat_db",
+    "name": "MongoDB Query & Aggregation Builder",
+    "khName": "ឧបករណ៍បង្កើត MongoDB Query និង Aggregation",
+    "shortDescription": "Build a MongoDB find() query or an aggregation pipeline ($match, $group, $sort, $limit) from simple fields and see the JSON and the mongosh command.",
+    "khShortDesc": "បង្កើត MongoDB find() ឬ aggregation pipeline ($match $group $sort $limit) ពីវាលសាមញ្ញ ហើយមើល JSON និងពាក្យបញ្ជា mongosh។",
+    "limitations": "Enter plain numbers and names. Sizes and memory use are estimates for planning and real databases will differ.",
+    "group": "design",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "mongodb-query-aggregation-builder",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "Build",
+          "type": "select",
+          "default": "aggregate",
+          "options": [
+            {
+              "value": "find",
+              "label": "find() query"
+            },
+            {
+              "value": "aggregate",
+              "label": "Aggregation pipeline"
+            }
+          ]
+        },
+        {
+          "name": "collection",
+          "label": "Collection",
+          "type": "text",
+          "required": false,
+          "default": "orders",
+          "placeholder": "orders",
+          "example": "orders"
+        },
+        {
+          "name": "filter",
+          "label": "Filter / $match (JSON)",
+          "type": "text",
+          "required": false,
+          "default": "{\"status\": \"paid\", \"total\": {\"$gte\": 10}}",
+          "placeholder": "{\"status\": \"paid\"}",
+          "example": "{\"status\": \"paid\", \"total\": {\"$gte\": 10}}"
+        },
+        {
+          "name": "group_by",
+          "label": "Group by field (aggregation)",
+          "type": "text",
+          "required": false,
+          "default": "customerId",
+          "placeholder": "customerId",
+          "example": "customerId"
+        },
+        {
+          "name": "sum_field",
+          "label": "Sum this field (aggregation)",
+          "type": "text",
+          "required": false,
+          "default": "total",
+          "placeholder": "total",
+          "example": "total"
+        },
+        {
+          "name": "sort",
+          "label": "Sort (field:1 or field:-1)",
+          "type": "text",
+          "required": false,
+          "default": "total:-1",
+          "placeholder": "total:-1",
+          "example": "total:-1"
+        },
+        {
+          "name": "projection",
+          "label": "Projection for find (comma separated fields)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "name,email",
+          "example": "name,email"
+        },
+        {
+          "name": "limit",
+          "label": "Limit (0 = none)",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 10
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_011",
+    "slug": "sqlite-schema-diff-comparator",
+    "categoryCode": "cat_db",
+    "name": "SQLite Schema Diff Comparator",
+    "khName": "ឧបករណ៍ប្រៀបធៀបរចនាសម្ព័ន្ធ SQLite",
+    "shortDescription": "Compare two uploaded SQLite files and list added or removed tables, added, removed or changed columns, and added or removed indexes. Only the structure is read, never the data.",
+    "khShortDesc": "ប្រៀបធៀបឯកសារ SQLite ពីរ ហើយរាយតារាង ជួរឈរ និង index ដែលបានបន្ថែម លុប ឬផ្លាស់ប្តូរ។ អានតែរចនាសម្ព័ន្ធ មិនអានទិន្នន័យទេ។",
+    "limitations": "Upload a .sqlite, .sqlite3 or .db file. It is opened read-only in a temporary folder and deleted afterwards. Only SELECT, WITH and EXPLAIN are allowed and at most 1,000 rows are returned.",
+    "group": "sqlite",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sqlite-schema-diff-comparator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": {
+        "label": "Two SQLite databases (old first, new second)",
+        "accept": [
+          ".sqlite",
+          ".sqlite3",
+          ".db"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [
+        {
+          "name": "show_same",
+          "label": "Also list tables that are identical",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_012",
+    "slug": "sql-mock-seed-data-generator",
+    "categoryCode": "cat_db",
+    "name": "SQL Mock Seed Data Generator",
+    "khName": "ឧបករណ៍បង្កើតទិន្នន័យគំរូ SQL Seed",
+    "shortDescription": "Generate repeatable INSERT statements with fake names, emails, numbers, UUIDs, dates and prices. The same seed always gives the same rows.",
+    "khShortDesc": "បង្កើត INSERT ដែលអាចធ្វើឡើងវិញបានជាមួយឈ្មោះ អ៊ីមែល លេខ UUID កាលបរិច្ឆេទ និងតម្លៃក្លែងក្លាយ។ Seed ដដែលផ្តល់ជួរដដែលជានិច្ច។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-mock-seed-data-generator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "table",
+          "label": "Table name",
+          "type": "text",
+          "required": false,
+          "default": "customers",
+          "placeholder": "customers",
+          "example": "customers"
+        },
+        {
+          "name": "columns",
+          "label": "Columns (name:type). Types: id, int, name, email, uuid, date, price, bool, word, text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "id:id",
+          "example": "id:id\nname:name\nemail:email\nbalance:price\njoined:date\nactive:bool"
+        },
+        {
+          "name": "rows",
+          "label": "Number of rows",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10
+        },
+        {
+          "name": "seed",
+          "label": "Seed number",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 42
+        },
+        {
+          "name": "dialect",
+          "label": "Database",
+          "type": "select",
+          "default": "postgres",
+          "options": [
+            {
+              "value": "postgres",
+              "label": "PostgreSQL"
+            },
+            {
+              "value": "mysql",
+              "label": "MySQL"
+            },
+            {
+              "value": "sqlite",
+              "label": "SQLite"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_013",
+    "slug": "sql-dialect-converter",
+    "categoryCode": "cat_db",
+    "name": "SQL Dialect Converter",
+    "khName": "ឧបករណ៍បំលែង SQL រវាង MySQL PostgreSQL និង SQLite",
+    "shortDescription": "Convert common DDL and queries between MySQL, PostgreSQL and SQLite: auto-increment keys, quote style, types and LIMIT/OFFSET.",
+    "khShortDesc": "បំលែង DDL និងសំណួរទូទៅរវាង MySQL PostgreSQL និង SQLite៖ auto-increment ស្ទីលសញ្ញាសម្រង់ ប្រភេទទិន្នន័យ និង LIMIT/OFFSET។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-dialect-converter",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "from",
+          "label": "Convert from",
+          "type": "select",
+          "default": "mysql",
+          "options": [
+            {
+              "value": "postgres",
+              "label": "PostgreSQL"
+            },
+            {
+              "value": "mysql",
+              "label": "MySQL"
+            },
+            {
+              "value": "sqlite",
+              "label": "SQLite"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "Convert to",
+          "type": "select",
+          "default": "postgres",
+          "options": [
+            {
+              "value": "postgres",
+              "label": "PostgreSQL"
+            },
+            {
+              "value": "mysql",
+              "label": "MySQL"
+            },
+            {
+              "value": "sqlite",
+              "label": "SQLite"
+            }
+          ]
+        },
+        {
+          "name": "sql",
+          "label": "SQL",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "CREATE TABLE `users` (",
+          "example": "CREATE TABLE `users` (\n  `id` INT AUTO_INCREMENT PRIMARY KEY,\n  `active` TINYINT(1) NOT NULL,\n  `created` DATETIME\n) ENGINE=InnoDB;\nSELECT `id` FROM `users` LIMIT 20, 10;"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_014",
+    "slug": "sql-index-advisor-checker",
+    "categoryCode": "cat_db",
+    "name": "SQL Index Advisor",
+    "khName": "ឧបករណ៍ណែនាំ Index សម្រាប់ SQL",
+    "shortDescription": "Read your SELECT queries (WHERE, JOIN, ORDER BY) and suggest composite indexes: equality columns first, then range, then sort. Existing indexes in your DDL are respected.",
+    "khShortDesc": "អានសំណួរ SELECT របស់អ្នក (WHERE JOIN ORDER BY) ហើយណែនាំ composite index៖ ជួរស្មើមុន បន្ទាប់ជួរចន្លោះ រួចតម្រៀប។ Index ដែលមានក្នុង DDL ត្រូវបានគោរព។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-index-advisor-checker",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "queries",
+          "label": "SELECT queries (end each with a semicolon)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "SELECT * FROM orders WHERE user_id = 5 AND status = 'paid' AND created_at > '202",
+          "example": "SELECT * FROM orders WHERE user_id = 5 AND status = 'paid' AND created_at > '2026-01-01' ORDER BY created_at DESC;\nSELECT o.id FROM orders o JOIN users u ON u.id = o.user_id WHERE u.email = 'a@b.com';"
+        },
+        {
+          "name": "ddl",
+          "label": "Existing CREATE INDEX statements (optional)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "CREATE INDEX idx_orders_user ON orders (user_id);",
+          "example": "CREATE INDEX idx_orders_user ON orders (user_id);"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_015",
+    "slug": "sql-in-clause-list-formatter",
+    "categoryCode": "cat_db",
+    "name": "SQL IN Clause List Formatter",
+    "khName": "ឧបករណ៍ធ្វើទ្រង់ទ្រាយបញ្ជី SQL IN",
+    "shortDescription": "Turn a messy list of IDs or words (one per line, or separated by commas) into a safely quoted SQL IN (...) list or VALUES list, with duplicates removed and optional chunking.",
+    "khShortDesc": "បំលែងបញ្ជី ID ឬពាក្យរញ៉េរញ៉ៃ (មួយក្នុងមួយបន្ទាត់ ឬបំបែកដោយក្បៀស) ទៅជាបញ្ជី SQL IN (...) ឬ VALUES ដែលដាក់សញ្ញាសម្រង់ដោយសុវត្ថិភាព លុបស្ទួន និងបំបែកជាបំណែក។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-in-clause-list-formatter",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "items",
+          "label": "Items (one per line, or comma separated)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "101",
+          "example": "101\n102\n103\n103\nO'Brien"
+        },
+        {
+          "name": "style",
+          "label": "Output style",
+          "type": "select",
+          "default": "in",
+          "options": [
+            {
+              "value": "in",
+              "label": "WHERE col IN (...)"
+            },
+            {
+              "value": "values",
+              "label": "VALUES (...), (...)"
+            },
+            {
+              "value": "list",
+              "label": "Plain list (...)"
+            }
+          ]
+        },
+        {
+          "name": "quote",
+          "label": "Quoting",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Numbers bare, text quoted"
+            },
+            {
+              "value": "always",
+              "label": "Quote everything"
+            },
+            {
+              "value": "never",
+              "label": "Quote nothing"
+            }
+          ]
+        },
+        {
+          "name": "column",
+          "label": "Column name (IN style)",
+          "type": "text",
+          "required": false,
+          "default": "id",
+          "placeholder": "id",
+          "example": "id"
+        },
+        {
+          "name": "chunk",
+          "label": "Items per list (0 = one list)",
+          "type": "number",
+          "min": 0,
+          "max": 10000,
+          "default": 0
+        },
+        {
+          "name": "dedupe",
+          "label": "Remove duplicates",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_016",
+    "slug": "db-backup-restore-command-builder",
+    "categoryCode": "cat_db",
+    "name": "Database Backup & Restore Command Builder",
+    "khName": "ឧបករណ៍បង្កើតពាក្យបញ្ជាបម្រុងទុក និងស្ដារមូលដ្ឋានទិន្នន័យ",
+    "shortDescription": "Write pg_dump / pg_restore, mysqldump / mysql or mongodump / mongorestore commands from your host, user and database. Passwords are never put in the command.",
+    "khShortDesc": "សរសេរពាក្យបញ្ជា pg_dump / pg_restore mysqldump / mysql ឬ mongodump / mongorestore ពី host user និងមូលដ្ឋានទិន្នន័យរបស់អ្នក។ ពាក្យសម្ងាត់មិនដាក់ក្នុងពាក្យបញ្ជាទេ។",
+    "limitations": "Enter plain numbers and names. Sizes and memory use are estimates for planning and real databases will differ.",
+    "group": "design",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "db-backup-restore-command-builder",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "db",
+          "label": "Database",
+          "type": "select",
+          "default": "postgres",
+          "options": [
+            {
+              "value": "postgres",
+              "label": "PostgreSQL"
+            },
+            {
+              "value": "mysql",
+              "label": "MySQL / MariaDB"
+            },
+            {
+              "value": "mongodb",
+              "label": "MongoDB"
+            }
+          ]
+        },
+        {
+          "name": "host",
+          "label": "Host",
+          "type": "text",
+          "required": false,
+          "default": "localhost",
+          "placeholder": "localhost",
+          "example": "localhost"
+        },
+        {
+          "name": "port",
+          "label": "Port (0 = default)",
+          "type": "number",
+          "min": 0,
+          "max": 65535,
+          "default": 0
+        },
+        {
+          "name": "user",
+          "label": "User",
+          "type": "text",
+          "required": false,
+          "default": "app",
+          "placeholder": "app",
+          "example": "app"
+        },
+        {
+          "name": "database",
+          "label": "Database name",
+          "type": "text",
+          "required": false,
+          "default": "shop",
+          "placeholder": "shop",
+          "example": "shop"
+        },
+        {
+          "name": "format",
+          "label": "Backup format",
+          "type": "select",
+          "default": "custom",
+          "options": [
+            {
+              "value": "custom",
+              "label": "Compressed (custom / gzip)"
+            },
+            {
+              "value": "plain",
+              "label": "Plain SQL / folder"
+            }
+          ]
+        },
+        {
+          "name": "schema_only",
+          "label": "Structure only (no data)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "file",
+          "label": "Backup file name (no spaces)",
+          "type": "text",
+          "required": false,
+          "default": "shop-backup",
+          "placeholder": "shop-backup",
+          "example": "shop-backup"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_017",
+    "slug": "database-storage-size-estimator",
+    "categoryCode": "cat_db",
+    "name": "Database Storage Size Estimator",
+    "khName": "ឧបករណ៍ប៉ាន់ស្មានទំហំផ្ទុកមូលដ្ឋានទិន្នន័យ",
+    "shortDescription": "Estimate the disk size of a table and its indexes for a number of million rows from the column types, with row overhead and a fill factor.",
+    "khShortDesc": "ប៉ាន់ស្មានទំហំថាសនៃតារាង និង index សម្រាប់ចំនួនជាលានជួរ ពីប្រភេទជួរឈរ ជាមួយ overhead ក្នុងជួរ និង fill factor។",
+    "limitations": "Enter plain numbers and names. Sizes and memory use are estimates for planning and real databases will differ.",
+    "group": "design",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "database-storage-size-estimator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "columns",
+          "label": "Columns (name type)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "id bigint",
+          "example": "id bigint\nemail varchar(255)\nname varchar(100)\nbalance numeric\ncreated_at timestamp"
+        },
+        {
+          "name": "indexes",
+          "label": "Indexes (one per line: column names)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "id",
+          "example": "id\nemail"
+        },
+        {
+          "name": "rows_million",
+          "label": "Rows (millions)",
+          "type": "number",
+          "min": 0.001,
+          "max": 100000,
+          "default": 10.0
+        },
+        {
+          "name": "overhead",
+          "label": "Row overhead (bytes)",
+          "type": "number",
+          "min": 0,
+          "max": 200,
+          "default": 28
+        },
+        {
+          "name": "fill",
+          "label": "Page fill (%)",
+          "type": "number",
+          "min": 30,
+          "max": 100,
+          "default": 80
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_018",
+    "slug": "jsonb-path-query-tester",
+    "categoryCode": "cat_db",
+    "name": "JSONPath & JSONB Path Query Tester",
+    "khName": "ឧបករណ៍សាកល្បង JSONPath និង JSONB Path",
+    "shortDescription": "Test JSONPath expressions such as $.items[*].name, $..price, $.users[?(@.age > 18)] or slices on pasted JSON, and see every match with the result count.",
+    "khShortDesc": "សាកល្បង JSONPath ដូចជា $.items[*].name $..price $.users[?(@.age > 18)] ឬ slice លើ JSON ដែលបានបិទភ្ជាប់ ហើយមើលលទ្ធផលដែលត្រូវគ្នា និងចំនួន។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "jsonb-path-query-tester",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "json",
+          "label": "JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "{\"store\": {\"items\": [{\"name\": \"Pen\", \"price\": 1.5, \"tags\": [\"a\"]}, {\"name\": \"Boo",
+          "example": "{\"store\": {\"items\": [{\"name\": \"Pen\", \"price\": 1.5, \"tags\": [\"a\"]}, {\"name\": \"Book\", \"price\": 12, \"tags\": []}, {\"name\": \"Bag\", \"price\": 30}]}}"
+        },
+        {
+          "name": "path",
+          "label": "Path",
+          "type": "text",
+          "required": false,
+          "default": "$.store.items[?(@.price > 5)].name",
+          "placeholder": "$.items[*].name",
+          "example": "$.store.items[?(@.price > 5)].name"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_019",
+    "slug": "sql-insert-to-json-csv-converter",
+    "categoryCode": "cat_db",
+    "name": "SQL INSERT to JSON/CSV Converter",
+    "khName": "ឧបករណ៍បំលែង SQL INSERT ទៅ JSON/CSV",
+    "shortDescription": "Read INSERT INTO table (columns) VALUES (...), (...) statements and turn the rows back into JSON or CSV.",
+    "khShortDesc": "អាន INSERT INTO table (columns) VALUES (...), (...) ហើយបំលែងជួរត្រឡប់ទៅជា JSON ឬ CSV។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-insert-to-json-csv-converter",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "sql",
+          "label": "INSERT statements",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "INSERT INTO users (id, name, note) VALUES (1, 'Dara', 'it''s ok'), (2, 'Sok', NU",
+          "example": "INSERT INTO users (id, name, note) VALUES (1, 'Dara', 'it''s ok'), (2, 'Sok', NULL);\nINSERT INTO users (id, name, note) VALUES (3, 'Maria', 'x');"
+        },
+        {
+          "name": "format",
+          "label": "Output",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "JSON"
+            },
+            {
+              "value": "csv",
+              "label": "CSV"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "db_020",
+    "slug": "sql-static-safety-lint-checker",
+    "categoryCode": "cat_db",
+    "name": "SQL Safety Lint Checker",
+    "khName": "ឧបករណ៍ពិនិត្យសុវត្ថិភាព SQL",
+    "shortDescription": "Scan pasted SQL for risky patterns: DELETE or UPDATE without WHERE, DROP, TRUNCATE, SELECT *, string-joined queries and other common problems, with a severity for each.",
+    "khShortDesc": "ស្កេន SQL ដែលបានបិទភ្ជាប់រកគំរូគ្រោះថ្នាក់៖ DELETE ឬ UPDATE គ្មាន WHERE DROP TRUNCATE SELECT * សំណួរភ្ជាប់អត្ថបទ និងបញ្ហាទូទៅផ្សេងៗ ជាមួយកម្រិតធ្ងន់ធ្ងរ។",
+    "limitations": "Paste up to a few hundred kilobytes of SQL or data. The tool only reads what you paste and never connects to a database. Check the result on a test database before you use it for real.",
+    "group": "sql",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-static-safety-lint-checker",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "sql",
+          "label": "SQL to check",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "DELETE FROM orders;",
+          "example": "DELETE FROM orders;\nUPDATE users SET active = 0;\nSELECT * FROM users WHERE name LIKE '%son';\nSELECT id FROM users WHERE id = ' + userId;"
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

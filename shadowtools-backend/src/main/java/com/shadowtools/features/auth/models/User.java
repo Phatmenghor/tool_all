@@ -35,10 +35,6 @@ public class User extends BaseUUIDEntity {
     @Column(name = "role", nullable = false, length = 50)
     private String role;
 
-    /** Plan code (row of subscription_plans); assigned from the default plan when the account is created. */
-    @Column(name = "plan", nullable = false, length = 20)
-    private String plan;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
     private Status status = Status.ACTIVE;
@@ -69,4 +65,24 @@ public class User extends BaseUUIDEntity {
 
     @Column(name = "last_login_at")
     private LocalDateTime lastLoginAt;
+
+    /** Google account id ("sub" claim) once the user signed in with Google; unique when set. */
+    @Column(name = "google_sub", length = 255)
+    private String googleSub;
+
+    /** LOCAL (email + password), GOOGLE (Google only) or BOTH. */
+    @Column(name = "auth_provider", nullable = false, length = 20)
+    private String authProvider = "LOCAL";
+
+    @Column(name = "email_verified", nullable = false)
+    private boolean emailVerified = false;
+
+    /** False for accounts created through Google that never set a password (the stored hash is random and unguessable). */
+    @Column(name = "has_password", nullable = false)
+    private boolean hasPassword = true;
+
+    /** Recomputes authProvider from googleSub / hasPassword. */
+    public void refreshAuthProvider() {
+        this.authProvider = googleSub != null ? (hasPassword ? "BOTH" : "GOOGLE") : "LOCAL";
+    }
 }

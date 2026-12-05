@@ -41,7 +41,6 @@ public class UserServiceImpl implements UserService {
     private final SecurityUtils securityUtils;
     private final AuditLogService auditLogService;
     private final com.shadowtools.features.auth.service.RoleCatalog roleCatalog;
-    private final com.shadowtools.features.subscription.service.PlanLimitService planLimitService;
 
     @Override
     @Transactional(readOnly = true)
@@ -49,7 +48,7 @@ public class UserServiceImpl implements UserService {
         Pageable pageable = PaginationUtils.createPageable(
                 filter.getPageNo(), filter.getPageSize(), filter.getSortBy(), filter.getSortDirection());
         Page<User> page = userRepository.findAll(
-                UserSpecification.filter(filter.getSearch(), filter.getRole(), filter.getStatus()), pageable);
+                UserSpecification.filter(filter.getSearch(), filter.getRole(), filter.getStatus(), filter.getAuthProvider()), pageable);
         return userMapper.toPaginationResponse(page, paginationMapper);
     }
 
@@ -69,7 +68,6 @@ public class UserServiceImpl implements UserService {
         user.setDisplayName(request.getDisplayName());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(roleCatalog.require(request.getRole()));
-        user.setPlan(planLimitService.defaultPlanCode());
         user.setDescription(blankToNull(request.getDescription()));
         user.setJobTitle(blankToNull(request.getJobTitle()));
         user.setLocation(blankToNull(request.getLocation()));
@@ -106,6 +104,8 @@ public class UserServiceImpl implements UserService {
             throw BusinessException.badRequest("Use Change password in your profile to change your own password");
         }
         user.setPassword(passwordEncoder.encode(defaultPassword));
+        user.setHasPassword(true);
+        user.refreshAuthProvider();
         userRepository.save(user);
         audit("RESET_PASSWORD", user, "reset to the default password");
         return defaultPassword;
@@ -147,10 +147,16 @@ public class UserServiceImpl implements UserService {
     @Override
     public void changePassword(PasswordChangeRequest request) {
         User user = find(securityUtils.getCurrentUser().getId());
-        if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
-            throw BusinessException.badRequest("Current password is incorrect", "INVALID_PASSWORD", null);
+        if (user.isHasPassword()) {
+            if (request.getCurrentPassword() == null || request.getCurrentPassword().isBlank()
+                    || !passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
+                throw BusinessException.badRequest("Current password is incorrect", "INVALID_PASSWORD", null);
+            }
         }
+        // a Google-only account may set its first password without a current one; afterwards both sign-in methods work
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        user.setHasPassword(true);
+        user.refreshAuthProvider();
         userRepository.save(user);
     }
 

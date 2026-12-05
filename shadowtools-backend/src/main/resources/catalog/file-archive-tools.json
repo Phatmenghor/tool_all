@@ -1,0 +1,1868 @@
+[
+  {
+    "code": "file_001",
+    "slug": "create-zip-archive",
+    "categoryCode": "cat_file",
+    "name": "Create ZIP Archive",
+    "khName": "បង្កើតឯកសារ ZIP",
+    "shortDescription": "Pack up to 50 files into one ZIP. Choose how much to compress. The same files always give the same ZIP.",
+    "khShortDesc": "ដាក់ឯកសារអតិបរមា ៥០ ចូលក្នុង ZIP តែមួយ។ ជ្រើសកម្រិតបង្រួម។ ឯកសារដូចគ្នាតែងតែបានជា ZIP ដូចគ្នា។",
+    "limitations": "Up to 100 MB once expanded and at most 1,000 entries per archive. Links, devices, absolute or '..' paths and extreme compression ratios (ZIP bombs) are refused.",
+    "group": "archives",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "create-zip-archive",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": {
+        "label": "Files to zip",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 50
+      },
+      "options": [
+        {
+          "name": "archiveName",
+          "label": "Name of the ZIP (without .zip)",
+          "type": "text",
+          "required": false,
+          "default": "archive",
+          "placeholder": "archive"
+        },
+        {
+          "name": "level",
+          "label": "Compression",
+          "type": "select",
+          "default": "6",
+          "options": [
+            {
+              "value": "0",
+              "label": "Store only (no compression)"
+            },
+            {
+              "value": "1",
+              "label": "Fast"
+            },
+            {
+              "value": "6",
+              "label": "Balanced"
+            },
+            {
+              "value": "9",
+              "label": "Smallest"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "file_002",
+    "slug": "extract-zip-archive",
+    "categoryCode": "cat_file",
+    "name": "Extract ZIP Archive",
+    "khName": "ស្រាយឯកសារ ZIP",
+    "shortDescription": "Open a ZIP safely. Every file is checked first and junk like __MACOSX is left out. You get a clean ZIP back, or just the one file you name.",
+    "khShortDesc": "ស្រាយ ZIP ដោយសុវត្ថិភាព។ ឯកសារនីមួយៗត្រូវបានពិនិត្យជាមុន ហើយឯកសារមិនចាំបាច់ដូចជា __MACOSX ត្រូវបានលុបចោល។ អ្នកទទួលបាន ZIP ស្អាត ឬតែឯកសារមួយដែលអ្នកបញ្ជាក់ឈ្មោះ។",
+    "limitations": "Up to 100 MB once expanded and at most 1,000 entries per archive. Links, devices, absolute or '..' paths and extreme compression ratios (ZIP bombs) are refused.",
+    "group": "archives",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-zip-archive",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": {
+        "label": "ZIP file",
+        "accept": [
+          ".zip"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "entry",
+          "label": "Extract only this file (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "folder/file.txt",
+          "help": "Type the exact path shown in the ZIP. Leave empty to get every file."
+        },
+        {
+          "name": "skipJunk",
+          "label": "Leave out junk files (__MACOSX, .DS_Store, Thumbs.db)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "file_003",
+    "slug": "zip-inspector",
+    "categoryCode": "cat_file",
+    "name": "ZIP Inspector",
+    "khName": "ពិនិត្យឯកសារ ZIP",
+    "shortDescription": "See what is inside a ZIP without opening it: every file, its size, and whether the archive looks safe or like a ZIP bomb.",
+    "khShortDesc": "មើលអ្វីដែលមាននៅក្នុង ZIP ដោយមិនស្រាយវា៖ ឯកសារនីមួយៗ ទំហំរបស់វា និងថាតើបណ្ណសារមើលទៅមានសុវត្ថិភាព ឬជា ZIP bomb។",
+    "limitations": "Only the table of contents is read, so it is safe even on hostile ZIPs. Lists up to 1,000 entries.",
+    "group": "archives",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "zip-inspector",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": {
+        "label": "ZIP file",
+        "accept": [
+          ".zip"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "showEntries",
+          "label": "How many entries to list",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 200
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "file_004",
+    "slug": "create-tar-gz-archive",
+    "categoryCode": "cat_file",
+    "name": "Create TAR.GZ Archive",
+    "khName": "បង្កើតឯកសារ TAR.GZ",
+    "shortDescription": "Pack files into a .tar.gz archive, the format used on Linux and macOS servers. The same files always give the same archive.",
+    "khShortDesc": "ដាក់ឯកសារចូលក្នុងបណ្ណសារ .tar.gz ដែលជាទម្រង់ប្រើលើម៉ាស៊ីនបម្រើ Linux និង macOS។ ឯកសារដូចគ្នាតែងតែបានបណ្ណសារដូចគ្នា។",
+    "limitations": "Up to 100 MB once expanded and at most 1,000 entries per archive. Links, devices, absolute or '..' paths and extreme compression ratios (ZIP bombs) are refused.",
+    "group": "archives",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "create-tar-gz-archive",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": {
+        "label": "Files to archive",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 50
+      },
+      "options": [
+        {
+          "name": "archiveName",
+          "label": "Name of the archive (without .tar.gz)",
+          "type": "text",
+          "required": false,
+          "default": "archive",
+          "placeholder": "archive"
+        },
+        {
+          "name": "level",
+          "label": "Compression",
+          "type": "select",
+          "default": "6",
+          "options": [
+            {
+              "value": "1",
+              "label": "Fast"
+            },
+            {
+              "value": "6",
+              "label": "Balanced"
+            },
+            {
+              "value": "9",
+              "label": "Smallest"
+            }
+          ]
+        }
+      ],
+      "output": "tar.gz"
+    }
+  },
+  {
+    "code": "file_005",
+    "slug": "extract-tar-gz-archive",
+    "categoryCode": "cat_file",
+    "name": "Extract TAR.GZ Archive",
+    "khName": "ស្រាយឯកសារ TAR.GZ",
+    "shortDescription": "Open a .tar.gz, .tgz or .tar archive safely. Links, devices and unsafe paths are refused. You get a clean ZIP back, or the one file you name.",
+    "khShortDesc": "ស្រាយបណ្ណសារ .tar.gz, .tgz ឬ .tar ដោយសុវត្ថិភាព។ តំណ ឧបករណ៍ និងផ្លូវមិនសុវត្ថិភាពត្រូវបានបដិសេធ។ អ្នកទទួលបាន ZIP ស្អាត ឬឯកសារមួយដែលអ្នកបញ្ជាក់ឈ្មោះ។",
+    "limitations": "Up to 100 MB once expanded and at most 1,000 entries per archive. Links, devices, absolute or '..' paths and extreme compression ratios (ZIP bombs) are refused.",
+    "group": "archives",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-tar-gz-archive",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": {
+        "label": "TAR.GZ, TGZ or TAR file",
+        "accept": [
+          ".gz",
+          ".tgz",
+          ".tar"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "entry",
+          "label": "Extract only this file (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "folder/file.txt",
+          "help": "Type the exact path inside the archive. Leave empty to get every file."
+        },
+        {
+          "name": "skipJunk",
+          "label": "Leave out junk files (__MACOSX, .DS_Store, Thumbs.db)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "file_006",
+    "slug": "gzip-compress-file",
+    "categoryCode": "cat_file",
+    "name": "GZIP Compress File",
+    "khName": "បង្រួមឯកសារជា GZIP",
+    "shortDescription": "Compress one file with gzip (.gz), the format used by web servers and Linux tools.",
+    "khShortDesc": "បង្រួមឯកសារមួយជាមួយ gzip (.gz) ដែលជាទម្រង់ប្រើដោយម៉ាស៊ីនបម្រើគេហទំព័រ និងឧបករណ៍ Linux។",
+    "limitations": "Up to 100 MB once expanded and at most 1,000 entries per archive. Links, devices, absolute or '..' paths and extreme compression ratios (ZIP bombs) are refused.",
+    "group": "archives",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gzip-compress-file",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": {
+        "label": "File to compress",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "level",
+          "label": "Compression",
+          "type": "select",
+          "default": "6",
+          "options": [
+            {
+              "value": "1",
+              "label": "Fast"
+            },
+            {
+              "value": "6",
+              "label": "Balanced"
+            },
+            {
+              "value": "9",
+              "label": "Smallest"
+            }
+          ]
+        }
+      ],
+      "output": "gz"
+    }
+  },
+  {
+    "code": "file_007",
+    "slug": "gzip-decompress-file",
+    "categoryCode": "cat_file",
+    "name": "GZIP Decompress File",
+    "khName": "ស្រាយឯកសារ GZIP",
+    "shortDescription": "Unpack a .gz file back to the original. Files that would expand suspiciously large are stopped.",
+    "khShortDesc": "ស្រាយឯកសារ .gz ត្រឡប់ជាឯកសារដើម។ ឯកសារដែលនឹងពង្រីកធំគួរឲ្យសង្ស័យនឹងត្រូវបានបញ្ឈប់។",
+    "limitations": "Up to 100 MB once expanded and at most 1,000 entries per archive. Links, devices, absolute or '..' paths and extreme compression ratios (ZIP bombs) are refused.",
+    "group": "archives",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gzip-decompress-file",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": {
+        "label": "GZ file",
+        "accept": [
+          ".gz",
+          ".tgz"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "file"
+    }
+  },
+  {
+    "code": "file_008",
+    "slug": "zip-to-tar-gz",
+    "categoryCode": "cat_file",
+    "name": "ZIP to TAR.GZ",
+    "khName": "បំលែង ZIP ទៅ TAR.GZ",
+    "shortDescription": "Convert a ZIP into a .tar.gz archive. Every entry is checked on the way, so unsafe paths and links never come through.",
+    "khShortDesc": "បំលែង ZIP ទៅជាបណ្ណសារ .tar.gz។ ធាតុនីមួយៗត្រូវបានពិនិត្យតាមផ្លូវ ដូច្នេះផ្លូវមិនសុវត្ថិភាព និងតំណមិនឆ្លងកាត់ឡើយ។",
+    "limitations": "Up to 100 MB once expanded and at most 1,000 entries per archive. Links, devices, absolute or '..' paths and extreme compression ratios (ZIP bombs) are refused.",
+    "group": "archives",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "zip-to-tar-gz",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": {
+        "label": "ZIP file",
+        "accept": [
+          ".zip"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "skipJunk",
+          "label": "Leave out junk files (__MACOSX, .DS_Store, Thumbs.db)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "level",
+          "label": "Compression",
+          "type": "select",
+          "default": "6",
+          "options": [
+            {
+              "value": "1",
+              "label": "Fast"
+            },
+            {
+              "value": "6",
+              "label": "Balanced"
+            },
+            {
+              "value": "9",
+              "label": "Smallest"
+            }
+          ]
+        }
+      ],
+      "output": "tar.gz"
+    }
+  },
+  {
+    "code": "file_009",
+    "slug": "tar-gz-to-zip",
+    "categoryCode": "cat_file",
+    "name": "TAR.GZ to ZIP",
+    "khName": "បំលែង TAR.GZ ទៅ ZIP",
+    "shortDescription": "Convert a .tar.gz, .tgz or .tar archive into a ZIP that opens anywhere. Links, devices and unsafe paths are refused.",
+    "khShortDesc": "បំលែងបណ្ណសារ .tar.gz, .tgz ឬ .tar ទៅជា ZIP ដែលបើកបានគ្រប់ទីកន្លែង។ តំណ ឧបករណ៍ និងផ្លូវមិនសុវត្ថិភាពត្រូវបានបដិសេធ។",
+    "limitations": "Up to 100 MB once expanded and at most 1,000 entries per archive. Links, devices, absolute or '..' paths and extreme compression ratios (ZIP bombs) are refused.",
+    "group": "archives",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "tar-gz-to-zip",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": {
+        "label": "TAR.GZ, TGZ or TAR file",
+        "accept": [
+          ".gz",
+          ".tgz",
+          ".tar"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "skipJunk",
+          "label": "Leave out junk files (__MACOSX, .DS_Store, Thumbs.db)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "level",
+          "label": "Compression",
+          "type": "select",
+          "default": "6",
+          "options": [
+            {
+              "value": "0",
+              "label": "Store only (no compression)"
+            },
+            {
+              "value": "1",
+              "label": "Fast"
+            },
+            {
+              "value": "6",
+              "label": "Balanced"
+            },
+            {
+              "value": "9",
+              "label": "Smallest"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "file_010",
+    "slug": "csv-to-excel",
+    "categoryCode": "cat_file",
+    "name": "CSV to Excel",
+    "khName": "បំលែង CSV ទៅ Excel",
+    "shortDescription": "Turn a CSV file into an Excel (.xlsx) workbook with a bold, frozen header row. Delimiter and encoding are detected, and text like =1+1 stays text.",
+    "khShortDesc": "បំលែងឯកសារ CSV ទៅជាសៀវភៅ Excel (.xlsx) ដែលមានជួរក្បាលអក្សរដិត។ សញ្ញាបំបែក និងការអ៊ិនកូដត្រូវបានរកឃើញដោយស្វ័យប្រវត្តិ ហើយអក្សរដូចជា =1+1 នៅតែជាអក្សរ។",
+    "limitations": "Up to 1,048,576 rows and 16,384 columns per sheet. Only .xlsx workbooks are read (cached values, never macros or formulas).",
+    "group": "tabular",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-to-excel",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "header",
+          "label": "The first row is a header (bold)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "freeze",
+          "label": "Freeze the header row",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "numbers",
+          "label": "Turn numbers into numbers (leading zeros and long ids stay text)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "sheetName",
+          "label": "Sheet name",
+          "type": "text",
+          "required": false,
+          "default": "Sheet1",
+          "placeholder": "Sheet1"
+        }
+      ],
+      "output": "xlsx"
+    }
+  },
+  {
+    "code": "file_011",
+    "slug": "excel-to-csv",
+    "categoryCode": "cat_file",
+    "name": "Excel to CSV",
+    "khName": "បំលែង Excel ទៅ CSV",
+    "shortDescription": "Save a sheet of an Excel workbook as CSV, or every sheet as a ZIP of CSVs. Cells that a spreadsheet could run as a formula are made safe.",
+    "khShortDesc": "រក្សាទុកសន្លឹកមួយនៃសៀវភៅ Excel ជា CSV ឬគ្រប់សន្លឹកជា ZIP នៃឯកសារ CSV។ ក្រឡាដែលកម្មវិធីសៀវភៅបញ្ជីអាចដំណើរការជារូបមន្តត្រូវបានធ្វើឲ្យមានសុវត្ថិភាព។",
+    "limitations": "Up to 1,048,576 rows and 16,384 columns per sheet. Only .xlsx workbooks are read (cached values, never macros or formulas).",
+    "group": "tabular",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "excel-to-csv",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "sheet",
+          "label": "Sheet (name or number, optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "First sheet",
+          "help": "Leave empty for the first sheet."
+        },
+        {
+          "name": "allSheets",
+          "label": "Export every sheet (ZIP of CSV files)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter",
+          "type": "select",
+          "default": "comma",
+          "options": [
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "lineEnding",
+          "label": "Line endings",
+          "type": "select",
+          "default": "lf",
+          "options": [
+            {
+              "value": "lf",
+              "label": "LF (Linux, macOS)"
+            },
+            {
+              "value": "crlf",
+              "label": "CRLF (Windows)"
+            }
+          ]
+        },
+        {
+          "name": "quoteAll",
+          "label": "Put quotes around every value",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "file_012",
+    "slug": "excel-to-json",
+    "categoryCode": "cat_file",
+    "name": "Excel to JSON",
+    "khName": "បំលែង Excel ទៅ JSON",
+    "shortDescription": "Turn an Excel sheet into JSON: a list of records named by the header row, or plain rows. Dates become ISO text.",
+    "khShortDesc": "បំលែងសន្លឹក Excel ទៅជា JSON៖ បញ្ជីកំណត់ត្រាដែលដាក់ឈ្មោះតាមជួរក្បាល ឬជួរធម្មតា។ កាលបរិច្ឆេទក្លាយជាអក្សរ ISO។",
+    "limitations": "Up to 1,048,576 rows and 16,384 columns per sheet. Only .xlsx workbooks are read (cached values, never macros or formulas).",
+    "group": "tabular",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "excel-to-json",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "sheet",
+          "label": "Sheet (name or number, optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "First sheet",
+          "help": "Leave empty for the first sheet."
+        },
+        {
+          "name": "allSheets",
+          "label": "Export every sheet (an object with one list per sheet)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "header",
+          "label": "The first row is a header (use it as the key names)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "pretty",
+          "label": "Indent the JSON so it is easy to read",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "file_013",
+    "slug": "json-file-to-excel",
+    "categoryCode": "cat_file",
+    "name": "JSON File to Excel",
+    "khName": "បំលែងឯកសារ JSON ទៅ Excel",
+    "shortDescription": "Turn a JSON file (a list of records, or an object of lists) into an Excel workbook. Nested objects become columns like address.city.",
+    "khShortDesc": "បំលែងឯកសារ JSON (បញ្ជីកំណត់ត្រា ឬវត្ថុនៃបញ្ជី) ទៅជាសៀវភៅ Excel។ វត្ថុជ្រៀតក្លាយជាជួរឈរដូចជា address.city។",
+    "limitations": "Up to 1,048,576 rows and 16,384 columns per sheet. Only .xlsx workbooks are read (cached values, never macros or formulas).",
+    "group": "tabular",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-file-to-excel",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": {
+        "label": "JSON file",
+        "accept": [
+          ".json"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "sheetName",
+          "label": "Sheet name",
+          "type": "text",
+          "required": false,
+          "default": "Sheet1",
+          "placeholder": "Sheet1"
+        },
+        {
+          "name": "flatten",
+          "label": "Turn nested objects into separate columns",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "xlsx"
+    }
+  },
+  {
+    "code": "file_014",
+    "slug": "csv-delimiter-converter",
+    "categoryCode": "cat_file",
+    "name": "CSV Delimiter Converter",
+    "khName": "បំលែងសញ្ញាបំបែក CSV",
+    "shortDescription": "Change the separator of a CSV between comma, semicolon, tab and pipe without breaking values that contain quotes or line breaks.",
+    "khShortDesc": "ប្តូរសញ្ញាបំបែករបស់ CSV រវាងក្បៀស ចុចក្បៀស ថេប និងបន្ទាត់បញ្ឈរ ដោយមិនបំបាក់តម្លៃដែលមានសញ្ញាសម្រង់ ឬការចុះបន្ទាត់។",
+    "limitations": "Up to 1,048,576 rows and 16,384 columns per sheet. Only .xlsx workbooks are read (cached values, never macros or formulas).",
+    "group": "tabular",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-delimiter-converter",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": {
+        "label": "CSV file",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "delimiter",
+          "label": "Current delimiter",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "New delimiter",
+          "type": "select",
+          "default": "semicolon",
+          "options": [
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Text encoding of the file",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
+          "name": "quoteAll",
+          "label": "Put quotes around every value",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "lineEnding",
+          "label": "Line endings",
+          "type": "select",
+          "default": "lf",
+          "options": [
+            {
+              "value": "lf",
+              "label": "LF (Linux, macOS)"
+            },
+            {
+              "value": "crlf",
+              "label": "CRLF (Windows)"
+            }
+          ]
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "file_015",
+    "slug": "merge-csv-files",
+    "categoryCode": "cat_file",
+    "name": "Merge CSV Files",
+    "khName": "បញ្ចូលឯកសារ CSV ចូលគ្នា",
+    "shortDescription": "Combine 2 to 20 CSV files into one, matching the columns by their header names.",
+    "khShortDesc": "បញ្ចូលឯកសារ CSV ពី ២ ដល់ ២០ ឲ្យទៅជាឯកសារតែមួយ ដោយផ្គូផ្គងជួរឈរតាមឈ្មោះក្បាល។",
+    "limitations": "Up to 1,048,576 rows and 16,384 columns per sheet. Only .xlsx workbooks are read (cached values, never macros or formulas).",
+    "group": "tabular",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "merge-csv-files",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": {
+        "label": "CSV files",
+        "accept": [
+          ".csv",
+          ".tsv",
+          ".txt"
+        ],
+        "min": 2,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "headers",
+          "label": "How to combine",
+          "type": "select",
+          "default": "match",
+          "options": [
+            {
+              "value": "match",
+              "label": "Match columns by header name"
+            },
+            {
+              "value": "same",
+              "label": "Every file must have the same header"
+            },
+            {
+              "value": "none",
+              "label": "No headers: just stack the rows"
+            }
+          ]
+        },
+        {
+          "name": "addSource",
+          "label": "Add a column with the name of the source file",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "delimiter",
+          "label": "Delimiter in the files",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "Delimiter of the result",
+          "type": "select",
+          "default": "comma",
+          "options": [
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "bom",
+          "label": "Add a BOM so Excel shows Khmer and accents correctly",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "protect",
+          "label": "Make formula-like text safe (adds ' before = + - @)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "file_016",
+    "slug": "file-hash-generator",
+    "categoryCode": "cat_file",
+    "name": "File Hash Generator",
+    "khName": "បង្កើតតម្លៃ Hash របស់ឯកសារ",
+    "shortDescription": "Get the MD5, SHA-1, SHA-256, SHA-512, SHA3 or BLAKE2 fingerprint of any file. The result uses the same format as sha256sum.",
+    "khShortDesc": "ទទួលបានស្នាមម្រាមដៃ MD5, SHA-1, SHA-256, SHA-512, SHA3 ឬ BLAKE2 របស់ឯកសារណាមួយ។ លទ្ធផលប្រើទម្រង់ដូចគ្នានឹង sha256sum។",
+    "limitations": "MD5 and SHA-1 are fine for spotting accidental changes but are not safe against a deliberate attacker. Prefer SHA-256 or better.",
+    "group": "inspect",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "file-hash-generator",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": {
+        "label": "Files",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 10
+      },
+      "options": [
+        {
+          "name": "algorithm",
+          "label": "Hash type",
+          "type": "select",
+          "default": "sha256",
+          "options": [
+            {
+              "value": "all",
+              "label": "Show every type"
+            },
+            {
+              "value": "md5",
+              "label": "MD5"
+            },
+            {
+              "value": "sha1",
+              "label": "SHA-1"
+            },
+            {
+              "value": "sha256",
+              "label": "SHA-256"
+            },
+            {
+              "value": "sha512",
+              "label": "SHA-512"
+            },
+            {
+              "value": "sha3-256",
+              "label": "SHA3-256"
+            },
+            {
+              "value": "blake2b",
+              "label": "BLAKE2b"
+            },
+            {
+              "value": "crc32",
+              "label": "CRC32"
+            }
+          ]
+        },
+        {
+          "name": "uppercase",
+          "label": "Show in UPPERCASE",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "file_017",
+    "slug": "file-checksum-verifier",
+    "categoryCode": "cat_file",
+    "name": "File Checksum Verifier",
+    "khName": "ផ្ទៀងផ្ទាត់ Checksum ឯកសារ",
+    "shortDescription": "Paste a checksum and check that a downloaded file matches it exactly. The hash type is recognised from its length.",
+    "khShortDesc": "បិទភ្ជាប់ checksum ហើយពិនិត្យថាឯកសារដែលបានទាញយកត្រូវគ្នាបេះបិទ។ ប្រភេទ hash ត្រូវបានស្គាល់ពីប្រវែងរបស់វា។",
+    "limitations": "Files are only read as bytes: nothing is opened, run or extracted. The file size limit of your plan applies to each file.",
+    "group": "inspect",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "file-checksum-verifier",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": {
+        "label": "File to check",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "expected",
+          "label": "Expected checksum",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the checksum, or a line from a .sha256 file",
+          "example": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  file.zip",
+          "rows": 3
+        },
+        {
+          "name": "algorithm",
+          "label": "Hash type",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect from the length"
+            },
+            {
+              "value": "md5",
+              "label": "MD5"
+            },
+            {
+              "value": "sha1",
+              "label": "SHA-1"
+            },
+            {
+              "value": "sha256",
+              "label": "SHA-256"
+            },
+            {
+              "value": "sha512",
+              "label": "SHA-512"
+            },
+            {
+              "value": "sha3-256",
+              "label": "SHA3-256"
+            },
+            {
+              "value": "blake2b",
+              "label": "BLAKE2b"
+            },
+            {
+              "value": "crc32",
+              "label": "CRC32"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "file_018",
+    "slug": "file-type-detector",
+    "categoryCode": "cat_file",
+    "name": "File Type Detector",
+    "khName": "ស្គាល់ប្រភេទឯកសារ",
+    "shortDescription": "Find out what a file really is from its content, not its name, and see whether its extension is misleading.",
+    "khShortDesc": "ស្វែងរកថាឯកសារពិតជាអ្វីពីខ្លឹមសាររបស់វា មិនមែនពីឈ្មោះទេ ហើយមើលថាតើកន្ទុយឯកសារបំភាន់ឬអត់។",
+    "limitations": "Recognises about 50 common types (images, documents, archives, audio, video, programs, databases and text). Nothing is opened or run.",
+    "group": "inspect",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "file-type-detector",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": {
+        "label": "Files",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 10
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "file_019",
+    "slug": "file-size-analyzer",
+    "categoryCode": "cat_file",
+    "name": "File Size Analyzer",
+    "khName": "វិភាគទំហំឯកសារ",
+    "shortDescription": "See exact file sizes in every unit, how much gzip would save, and what takes the space inside a ZIP or TAR.GZ.",
+    "khShortDesc": "មើលទំហំឯកសារច្បាស់លាស់គ្រប់ឯកតា ចំនួនដែល gzip អាចសន្សំបាន និងអ្វីដែលចំណាយទំហំនៅក្នុង ZIP ឬ TAR.GZ។",
+    "limitations": "Files are only read as bytes: nothing is opened, run or extracted. The file size limit of your plan applies to each file.",
+    "group": "inspect",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "file-size-analyzer",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": {
+        "label": "Files",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "top",
+          "label": "How many of the biggest files to list",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 10
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "file_020",
+    "slug": "compare-two-files",
+    "categoryCode": "cat_file",
+    "name": "Compare Two Files",
+    "khName": "ប្រៀបធៀបឯកសារពីរ",
+    "shortDescription": "Compare two files. Text files get a line-by-line diff. Other files show the first byte that differs.",
+    "khShortDesc": "ប្រៀបធៀបឯកសារពីរ។ ឯកសារអក្សរទទួលបានលទ្ធផលខុសគ្នាតាមបន្ទាត់។ ឯកសារផ្សេងទៀតបង្ហាញបៃដំបូងដែលខុសគ្នា។",
+    "limitations": "Line-by-line diffs work up to 40,000 lines in total. The first 3,000 lines of the diff are shown.",
+    "group": "inspect",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compare-two-files",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": {
+        "label": "The two files",
+        "accept": [
+          "*"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [
+        {
+          "name": "ignoreWhitespace",
+          "label": "Ignore differences in spaces",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "ignoreCase",
+          "label": "Ignore upper and lower case",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "context",
+          "label": "Lines of context around each change",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 3
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "file_021",
+    "slug": "hex-file-viewer",
+    "categoryCode": "cat_file",
+    "name": "Hex File Viewer",
+    "khName": "មើលឯកសារជា Hex",
+    "shortDescription": "View the raw bytes of any file as a hex dump with an ASCII column, from any position.",
+    "khShortDesc": "មើលបៃដើមរបស់ឯកសារណាមួយជា hex dump ជាមួយជួរ ASCII ចាប់ពីទីតាំងណាក៏បាន។",
+    "limitations": "Shows up to 256 KB at a time. Use 'Start at byte' to move through bigger files.",
+    "group": "inspect",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "hex-file-viewer",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": {
+        "label": "File",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "offset",
+          "label": "Start at byte",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0
+        },
+        {
+          "name": "length",
+          "label": "How many bytes to show",
+          "type": "number",
+          "min": 1,
+          "max": 262144,
+          "default": 4096
+        },
+        {
+          "name": "bytesPerRow",
+          "label": "Bytes per row",
+          "type": "select",
+          "default": "16",
+          "options": [
+            {
+              "value": "8",
+              "label": "8"
+            },
+            {
+              "value": "16",
+              "label": "16"
+            },
+            {
+              "value": "32",
+              "label": "32"
+            }
+          ]
+        },
+        {
+          "name": "showAscii",
+          "label": "Show the text column",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "header",
+          "label": "Show the column numbers",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "file_022",
+    "slug": "split-file-into-chunks",
+    "categoryCode": "cat_file",
+    "name": "Split File into Chunks",
+    "khName": "បំបែកឯកសារជាបំណែកៗ",
+    "shortDescription": "Cut a big file into numbered pieces by size or by count. A manifest is included so the pieces can be checked when they are put back together.",
+    "khShortDesc": "កាត់ឯកសារធំជាបំណែកមានលេខ តាមទំហំ ឬតាមចំនួន។ មាន manifest ដើម្បីពិនិត្យបំណែកនៅពេលភ្ជាប់ត្រឡប់មកវិញ។",
+    "limitations": "At most 200 pieces, and each piece is at least 1 KB. The pieces come back in one ZIP.",
+    "group": "utilities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "split-file-into-chunks",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": {
+        "label": "File to split",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Split by",
+          "type": "select",
+          "default": "size",
+          "options": [
+            {
+              "value": "size",
+              "label": "Size of each piece"
+            },
+            {
+              "value": "parts",
+              "label": "Number of pieces"
+            }
+          ]
+        },
+        {
+          "name": "chunkSize",
+          "label": "Size of each piece",
+          "type": "number",
+          "min": 0.001,
+          "max": 4096,
+          "default": 5
+        },
+        {
+          "name": "unit",
+          "label": "Unit",
+          "type": "select",
+          "default": "MB",
+          "options": [
+            {
+              "value": "MB",
+              "label": "MB"
+            },
+            {
+              "value": "KB",
+              "label": "KB"
+            }
+          ]
+        },
+        {
+          "name": "parts",
+          "label": "Number of pieces",
+          "type": "number",
+          "min": 2,
+          "max": 200,
+          "default": 3
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "file_023",
+    "slug": "merge-file-chunks",
+    "categoryCode": "cat_file",
+    "name": "Merge File Chunks",
+    "khName": "ភ្ជាប់បំណែកឯកសារ",
+    "shortDescription": "Put the pieces of a split file back together in the right order. With the manifest from the split tool, the result is checked byte for byte.",
+    "khShortDesc": "ភ្ជាប់បំណែកនៃឯកសារដែលបានបំបែកត្រឡប់មកវិញតាមលំដាប់ត្រឹមត្រូវ។ ជាមួយ manifest ពីឧបករណ៍បំបែក លទ្ធផលត្រូវបានផ្ទៀងផ្ទាត់បៃមួយៗ។",
+    "limitations": "The file size limit of your plan applies. Files are processed in memory and the result is deleted shortly after.",
+    "group": "utilities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "merge-file-chunks",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": {
+        "label": "File chunks (and the .manifest.json file, if you have it)",
+        "accept": [
+          "*"
+        ],
+        "min": 2,
+        "max": 201
+      },
+      "options": [
+        {
+          "name": "order",
+          "label": "Order of the pieces",
+          "type": "select",
+          "default": "name",
+          "options": [
+            {
+              "value": "name",
+              "label": "By file name (part2 before part10)"
+            },
+            {
+              "value": "upload",
+              "label": "The order I uploaded them"
+            }
+          ]
+        },
+        {
+          "name": "outputName",
+          "label": "Name of the merged file (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Taken from the pieces"
+        }
+      ],
+      "output": "file"
+    }
+  },
+  {
+    "code": "file_024",
+    "slug": "file-to-base64",
+    "categoryCode": "cat_file",
+    "name": "File to Base64",
+    "khName": "បំលែងឯកសារទៅ Base64",
+    "shortDescription": "Encode any file as Base64 text, as a data URI, or in 76-character lines for emails and APIs.",
+    "khShortDesc": "អ៊ិនកូដឯកសារណាមួយជាអក្សរ Base64 ជា data URI ឬជាបន្ទាត់ ៧៦ តួអក្សរ សម្រាប់អ៊ីមែល និង API។",
+    "limitations": "Files up to 15 MB. Base64 text is about a third bigger than the file.",
+    "group": "utilities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "file-to-base64",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": {
+        "label": "File",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "format",
+          "label": "Output",
+          "type": "select",
+          "default": "plain",
+          "options": [
+            {
+              "value": "plain",
+              "label": "Plain Base64"
+            },
+            {
+              "value": "datauri",
+              "label": "Data URI (data:...;base64,...)"
+            },
+            {
+              "value": "wrapped",
+              "label": "Lines of 76 characters (email style)"
+            }
+          ]
+        },
+        {
+          "name": "urlSafe",
+          "label": "URL-safe alphabet (- and _ instead of + and /)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "file_025",
+    "slug": "base64-file-decoder",
+    "categoryCode": "cat_file",
+    "name": "Base64 File Decoder",
+    "khName": "បកស្រាយ Base64 ទៅឯកសារ",
+    "shortDescription": "Paste Base64 text or a data URI and download the file it contains. The file type is detected for you.",
+    "khShortDesc": "បិទភ្ជាប់អក្សរ Base64 ឬ data URI ហើយទាញយកឯកសារដែលវាផ្ទុក។ ប្រភេទឯកសារត្រូវបានរកឃើញដោយស្វ័យប្រវត្តិ។",
+    "limitations": "About 1.5 MB of decoded data per run. Web pages and scripts are returned as plain text, never as something that can run.",
+    "group": "utilities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "base64-file-decoder",
+    "status": "READY",
+    "sortOrder": 25,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Base64 text or data URI",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the Base64 text here",
+          "example": "SGVsbG8sIFNoYWRvdyBUb29scyE=",
+          "rows": 8
+        },
+        {
+          "name": "filename",
+          "label": "File name (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "decoded",
+          "help": "Leave empty and the type is detected."
+        }
+      ],
+      "output": "file"
+    }
+  },
+  {
+    "code": "file_026",
+    "slug": "line-ending-converter",
+    "categoryCode": "cat_file",
+    "name": "Line Ending Converter",
+    "khName": "បំលែងចុងបន្ទាត់",
+    "shortDescription": "Convert a text file between Windows (CRLF), Linux and macOS (LF) and old Mac (CR) line endings.",
+    "khShortDesc": "បំលែងឯកសារអក្សររវាងចុងបន្ទាត់ Windows (CRLF), Linux និង macOS (LF) និង Mac ចាស់ (CR)។",
+    "limitations": "Text files only. Binary files are refused so they are never damaged. UTF-16 files keep their byte order mark.",
+    "group": "utilities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "line-ending-converter",
+    "status": "READY",
+    "sortOrder": 26,
+    "definition": {
+      "files": {
+        "label": "Text file",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "to",
+          "label": "Convert to",
+          "type": "select",
+          "default": "lf",
+          "options": [
+            {
+              "value": "lf",
+              "label": "LF (Linux, macOS)"
+            },
+            {
+              "value": "crlf",
+              "label": "CRLF (Windows)"
+            },
+            {
+              "value": "cr",
+              "label": "CR (old Mac)"
+            }
+          ]
+        },
+        {
+          "name": "finalNewline",
+          "label": "Line break at the end of the file",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Leave as it is"
+            },
+            {
+              "value": "add",
+              "label": "Make sure there is one"
+            },
+            {
+              "value": "remove",
+              "label": "Remove it"
+            }
+          ]
+        }
+      ],
+      "output": "file"
+    }
+  },
+  {
+    "code": "file_027",
+    "slug": "file-encoding-converter",
+    "categoryCode": "cat_file",
+    "name": "File Encoding Converter",
+    "khName": "បំលែងការអ៊ិនកូដឯកសារ",
+    "shortDescription": "Re-save a text file in another character encoding, such as UTF-8, UTF-16, Windows-1252 or Shift-JIS, so it opens without garbled letters.",
+    "khShortDesc": "រក្សាទុកឯកសារអក្សរឡើងវិញក្នុងការអ៊ិនកូដតួអក្សរផ្សេង ដូចជា UTF-8, UTF-16, Windows-1252 ឬ Shift-JIS ដើម្បីឲ្យបើកបានដោយគ្មានអក្សរវង្វេង។",
+    "limitations": "Text files only. Choose UTF-8 to keep every language, including Khmer. Older encodings cannot hold every character.",
+    "group": "utilities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "file-encoding-converter",
+    "status": "READY",
+    "sortOrder": 27,
+    "definition": {
+      "files": {
+        "label": "Text file",
+        "accept": [
+          "*"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "from",
+          "label": "Current encoding",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16 (with BOM)"
+            },
+            {
+              "value": "utf-16le",
+              "label": "UTF-16 LE"
+            },
+            {
+              "value": "utf-16be",
+              "label": "UTF-16 BE"
+            },
+            {
+              "value": "utf-32",
+              "label": "UTF-32"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252 (Western)"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "iso-8859-15",
+              "label": "ISO-8859-15"
+            },
+            {
+              "value": "windows-1250",
+              "label": "Windows-1250 (Central European)"
+            },
+            {
+              "value": "windows-1251",
+              "label": "Windows-1251 (Cyrillic)"
+            },
+            {
+              "value": "windows-874",
+              "label": "Windows-874 (Thai)"
+            },
+            {
+              "value": "shift-jis",
+              "label": "Shift-JIS (Japanese)"
+            },
+            {
+              "value": "euc-jp",
+              "label": "EUC-JP (Japanese)"
+            },
+            {
+              "value": "euc-kr",
+              "label": "EUC-KR (Korean)"
+            },
+            {
+              "value": "gb18030",
+              "label": "GB18030 (Chinese)"
+            },
+            {
+              "value": "big5",
+              "label": "Big5 (Chinese)"
+            },
+            {
+              "value": "ascii",
+              "label": "ASCII"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "utf-8",
+          "options": [
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "utf-8-bom",
+              "label": "UTF-8 with BOM (best for Excel)"
+            },
+            {
+              "value": "utf-16",
+              "label": "UTF-16 (with BOM)"
+            },
+            {
+              "value": "utf-16be",
+              "label": "UTF-16 BE"
+            },
+            {
+              "value": "utf-32",
+              "label": "UTF-32"
+            },
+            {
+              "value": "windows-1252",
+              "label": "Windows-1252 (Western)"
+            },
+            {
+              "value": "iso-8859-1",
+              "label": "ISO-8859-1 (Latin-1)"
+            },
+            {
+              "value": "iso-8859-15",
+              "label": "ISO-8859-15"
+            },
+            {
+              "value": "windows-1250",
+              "label": "Windows-1250 (Central European)"
+            },
+            {
+              "value": "windows-1251",
+              "label": "Windows-1251 (Cyrillic)"
+            },
+            {
+              "value": "windows-874",
+              "label": "Windows-874 (Thai)"
+            },
+            {
+              "value": "shift-jis",
+              "label": "Shift-JIS (Japanese)"
+            },
+            {
+              "value": "euc-kr",
+              "label": "EUC-KR (Korean)"
+            },
+            {
+              "value": "gb18030",
+              "label": "GB18030 (Chinese)"
+            },
+            {
+              "value": "big5",
+              "label": "Big5 (Chinese)"
+            },
+            {
+              "value": "ascii",
+              "label": "ASCII"
+            }
+          ]
+        },
+        {
+          "name": "onError",
+          "label": "If a character does not fit",
+          "type": "select",
+          "default": "strict",
+          "options": [
+            {
+              "value": "strict",
+              "label": "Stop and tell me which one"
+            },
+            {
+              "value": "replace",
+              "label": "Replace it with ?"
+            }
+          ]
+        }
+      ],
+      "output": "file"
+    }
+  },
+  {
+    "code": "file_028",
+    "slug": "sqlite-db-inspector",
+    "categoryCode": "cat_file",
+    "name": "SQLite Database Inspector",
+    "khName": "ពិនិត្យមូលដ្ឋានទិន្នន័យ SQLite",
+    "shortDescription": "Look inside a SQLite database file: tables, columns, indexes, row counts and a preview of the first rows. It only reads, and never changes the file.",
+    "khShortDesc": "មើលខាងក្នុងឯកសារមូលដ្ឋានទិន្នន័យ SQLite៖ តារាង ជួរឈរ លិបិក្រម ចំនួនជួរ និងការមើលជាមុននៃជួរដំបូងៗ។ វាអានតែប៉ុណ្ណោះ ហើយមិនដែលផ្លាស់ប្តូរឯកសារទេ។",
+    "limitations": "Opened strictly read-only on a private copy. No SQL you write is ever run. Previews show at most 100 rows per table, with long text and blobs shortened.",
+    "group": "utilities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sqlite-db-inspector",
+    "status": "READY",
+    "sortOrder": 28,
+    "definition": {
+      "files": {
+        "label": "SQLite database",
+        "accept": [
+          ".sqlite",
+          ".sqlite3",
+          ".db",
+          ".db3"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "previewRows",
+          "label": "Rows to preview per table",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10
+        },
+        {
+          "name": "includeSql",
+          "label": "Show the CREATE statements",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

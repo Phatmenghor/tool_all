@@ -1,0 +1,1893 @@
+[
+  {
+    "code": "est_001",
+    "slug": "rental-yield-cap-rate-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Rental Yield & Cap Rate Calculator",
+    "khName": "ឧបករណ៍គណនាអត្រាផលចំណេញជួល និង Cap Rate",
+    "shortDescription": "Work out gross yield, net yield, cap rate and net operating income (NOI) from a property price, rent, vacancy and running costs.",
+    "khShortDesc": "គណនាអត្រាផលចំណេញសរុប អត្រាផលចំណេញសុទ្ធ cap rate និងប្រាក់ចំណូលប្រតិបត្តិការសុទ្ធ (NOI) ពីតម្លៃអចលនទ្រព្យ ថ្លៃជួល អត្រាបន្ទប់ទំនេរ និងថ្លៃចំណាយ។",
+    "limitations": "Enter plain numbers (no currency signs). Prices up to 1 trillion, rates 0 to 100% and terms up to 50 years. Results are estimates for planning and are not financial, tax or legal advice.",
+    "group": "invest",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rental-yield-cap-rate-calculator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "price",
+          "label": "Property price",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 200000.0
+        },
+        {
+          "name": "rent",
+          "label": "Monthly rent",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 1500.0
+        },
+        {
+          "name": "vacancy",
+          "label": "Vacancy (% of the year empty)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 5.0
+        },
+        {
+          "name": "expenses",
+          "label": "Operating expenses per year (tax, insurance, repairs, management)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 6000.0
+        },
+        {
+          "name": "buy_costs",
+          "label": "Buying costs paid on top of the price",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_002",
+    "slug": "property-cash-flow-roi-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Property Cash Flow & ROI Calculator",
+    "khName": "ឧបករណ៍គណនាលំហូរសាច់ប្រាក់ និង ROI អចលនទ្រព្យ",
+    "shortDescription": "Check a rental deal: monthly cash flow, cash-on-cash return, debt service coverage ratio (DSCR), and the 1% and 50% rules.",
+    "khShortDesc": "ពិនិត្យការជួលអចលនទ្រព្យ៖ លំហូរសាច់ប្រាក់ប្រចាំខែ ផលតបស្នងសាច់ប្រាក់ DSCR និងច្បាប់ 1% និង 50%។",
+    "limitations": "Enter plain numbers (no currency signs). Prices up to 1 trillion, rates 0 to 100% and terms up to 50 years. Results are estimates for planning and are not financial, tax or legal advice.",
+    "group": "invest",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "property-cash-flow-roi-calculator",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "price",
+          "label": "Purchase price",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 250000.0
+        },
+        {
+          "name": "down",
+          "label": "Down payment",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 50000.0
+        },
+        {
+          "name": "rate",
+          "label": "Loan interest rate (% per year)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 6.5
+        },
+        {
+          "name": "years",
+          "label": "Loan term (years)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 30
+        },
+        {
+          "name": "rent",
+          "label": "Monthly rent",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 2200.0
+        },
+        {
+          "name": "tax",
+          "label": "Property tax per year",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 3000.0
+        },
+        {
+          "name": "insurance",
+          "label": "Insurance per year",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 1200.0
+        },
+        {
+          "name": "hoa",
+          "label": "HOA / management fee per month",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 100.0
+        },
+        {
+          "name": "maintenance",
+          "label": "Maintenance (% of rent)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 8.0
+        },
+        {
+          "name": "vacancy",
+          "label": "Vacancy (% of rent)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 5.0
+        },
+        {
+          "name": "closing",
+          "label": "Closing costs paid in cash",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 5000.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_003",
+    "slug": "rent-vs-buy-comparison-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Rent vs Buy Comparison",
+    "khName": "ឧបករណ៍ប្រៀបធៀបជួល ឬទិញ",
+    "shortDescription": "Compare buying a home with renting and investing the difference: year-by-year net wealth, the break-even year and the final gap.",
+    "khShortDesc": "ប្រៀបធៀបការទិញផ្ទះជាមួយការជួល និងវិនិយោគភាពខុសគ្នា៖ ទ្រព្យសុទ្ធតាមឆ្នាំ ឆ្នាំស្មើគ្នា និងគម្លាតចុងក្រោយ។",
+    "limitations": "Enter plain numbers (no currency signs). Prices up to 1 trillion, rates 0 to 100% and terms up to 50 years. Results are estimates for planning and are not financial, tax or legal advice.",
+    "group": "invest",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rent-vs-buy-comparison-calculator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "price",
+          "label": "Home price",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 300000.0
+        },
+        {
+          "name": "down_pct",
+          "label": "Down payment (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 20.0
+        },
+        {
+          "name": "rate",
+          "label": "Mortgage rate (% per year)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 6.5
+        },
+        {
+          "name": "loan_years",
+          "label": "Mortgage term (years)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 30
+        },
+        {
+          "name": "appreciation",
+          "label": "Home price growth (% per year)",
+          "type": "number",
+          "min": -20,
+          "max": 30,
+          "default": 3.0
+        },
+        {
+          "name": "tax_pct",
+          "label": "Property tax + insurance (% of value per year)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 1.5
+        },
+        {
+          "name": "maint_pct",
+          "label": "Maintenance (% of value per year)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 1.0
+        },
+        {
+          "name": "sell_pct",
+          "label": "Selling costs (% of sale price)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 6.0
+        },
+        {
+          "name": "rent",
+          "label": "Monthly rent for a similar home",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 1800.0
+        },
+        {
+          "name": "rent_growth",
+          "label": "Rent growth (% per year)",
+          "type": "number",
+          "min": -20,
+          "max": 30,
+          "default": 3.0
+        },
+        {
+          "name": "invest_return",
+          "label": "Investment return (% per year)",
+          "type": "number",
+          "min": -20,
+          "max": 30,
+          "default": 6.0
+        },
+        {
+          "name": "years",
+          "label": "Years to compare",
+          "type": "number",
+          "min": 1,
+          "max": 40,
+          "default": 10
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_004",
+    "slug": "mortgage-refinance-break-even-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Mortgage Refinance Break-Even Calculator",
+    "khName": "ឧបករណ៍គណនាចំណុចស្មើនៃការ Refinance កម្ចី",
+    "shortDescription": "See whether refinancing pays off: monthly savings, break-even months and total interest change.",
+    "khShortDesc": "មើលថាតើការ refinance សមនឹងធ្វើឬទេ៖ ការសន្សំប្រចាំខែ ចំនួនខែដល់ចំណុចស្មើ និងការផ្លាស់ប្តូរការប្រាក់សរុប។",
+    "limitations": "Enter plain numbers. Loan terms are limited to 1 to 50 years, and schedules are limited to 600 months of detail. Results are estimates and your lender's figures will differ slightly.",
+    "group": "loans",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "mortgage-refinance-break-even-calculator",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "balance",
+          "label": "Current loan balance",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 250000.0
+        },
+        {
+          "name": "old_rate",
+          "label": "Current rate (% per year)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 7.0
+        },
+        {
+          "name": "old_years",
+          "label": "Years left on current loan",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 25
+        },
+        {
+          "name": "new_rate",
+          "label": "New rate (% per year)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 5.5
+        },
+        {
+          "name": "new_years",
+          "label": "New loan term (years)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 25
+        },
+        {
+          "name": "costs",
+          "label": "Closing costs of the new loan",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 4000.0
+        },
+        {
+          "name": "roll",
+          "label": "Closing costs are",
+          "type": "select",
+          "default": "cash",
+          "options": [
+            {
+              "value": "cash",
+              "label": "Paid in cash"
+            },
+            {
+              "value": "rolled",
+              "label": "Added to the new loan"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_005",
+    "slug": "extra-mortgage-payment-payoff-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Extra Mortgage Payment Payoff Calculator",
+    "khName": "ឧបករណ៍គណនាការបង់កម្ចីបន្ថែម",
+    "shortDescription": "See how extra monthly, yearly or one-off payments shorten a mortgage and how much interest you save.",
+    "khShortDesc": "មើលថាតើការបង់បន្ថែមប្រចាំខែ ប្រចាំឆ្នាំ ឬម្តងគត់ កាត់បន្ថយរយៈពេលកម្ចី និងសន្សំការប្រាក់បានប៉ុន្មាន។",
+    "limitations": "Enter plain numbers. Loan terms are limited to 1 to 50 years, and schedules are limited to 600 months of detail. Results are estimates and your lender's figures will differ slightly.",
+    "group": "loans",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extra-mortgage-payment-payoff-calculator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "loan",
+          "label": "Loan amount (or current balance)",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 200000.0
+        },
+        {
+          "name": "rate",
+          "label": "Interest rate (% per year)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 6.0
+        },
+        {
+          "name": "years",
+          "label": "Years left",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 30
+        },
+        {
+          "name": "extra_monthly",
+          "label": "Extra per month",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 200.0
+        },
+        {
+          "name": "extra_yearly",
+          "label": "Extra once a year (month 12 of each year)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 0.0
+        },
+        {
+          "name": "lump",
+          "label": "One-off lump sum",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 0.0
+        },
+        {
+          "name": "lump_month",
+          "label": "Lump sum paid in month number",
+          "type": "number",
+          "min": 1,
+          "max": 600,
+          "default": 1
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_006",
+    "slug": "home-affordability-dti-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Home Affordability & DTI Calculator",
+    "khName": "ឧបករណ៍គណនាសមត្ថភាពទិញផ្ទះ និង DTI",
+    "shortDescription": "Find the most expensive home you can afford from income, debts, down payment and rate, using front-end and back-end debt-to-income limits.",
+    "khShortDesc": "រកតម្លៃផ្ទះខ្ពស់បំផុតដែលអ្នកអាចទិញបានពីប្រាក់ចំណូល បំណុល ប្រាក់កក់ និងអត្រា ដោយប្រើកម្រិត DTI ខាងមុខ និងខាងក្រោយ។",
+    "limitations": "Enter plain numbers. Loan terms are limited to 1 to 50 years, and schedules are limited to 600 months of detail. Results are estimates and your lender's figures will differ slightly.",
+    "group": "loans",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "home-affordability-dti-calculator",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "income",
+          "label": "Gross income per year",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 90000.0
+        },
+        {
+          "name": "debts",
+          "label": "Other monthly debt payments",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 500.0
+        },
+        {
+          "name": "down",
+          "label": "Down payment available",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 40000.0
+        },
+        {
+          "name": "rate",
+          "label": "Mortgage rate (% per year)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 6.5
+        },
+        {
+          "name": "years",
+          "label": "Loan term (years)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 30
+        },
+        {
+          "name": "front",
+          "label": "Front-end DTI limit (% of income for housing)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 28.0
+        },
+        {
+          "name": "back",
+          "label": "Back-end DTI limit (% of income for all debt)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 36.0
+        },
+        {
+          "name": "tax_pct",
+          "label": "Property tax (% of price per year)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 1.2
+        },
+        {
+          "name": "ins_pct",
+          "label": "Insurance (% of price per year)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 0.35
+        },
+        {
+          "name": "hoa",
+          "label": "HOA per month",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_007",
+    "slug": "land-floor-price-per-area-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Land & Floor Price per Area Calculator",
+    "khName": "ឧបករណ៍គណនាតម្លៃដី និងជាន់ក្នុងមួយឯកតាក្រឡាផ្ទៃ",
+    "shortDescription": "Turn a price and an area in any unit into a price per square metre, square foot, acre and hectare, and get the total cost of the area you want.",
+    "khShortDesc": "បំលែងតម្លៃ និងក្រឡាផ្ទៃក្នុងឯកតាណាមួយទៅជាតម្លៃក្នុងមួយម៉ែត្រការ៉េ ហ្វីតការ៉េ អាក និងហិកតា ហើយទទួលបានតម្លៃសរុបនៃក្រឡាផ្ទៃដែលអ្នកចង់បាន។",
+    "limitations": "Enter plain numbers and dates as YYYY-MM-DD. Areas, prices and rents up to 1 billion. Fees and taxes differ by country and city, so use these as a planning guide only.",
+    "group": "property",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "land-floor-price-per-area-calculator",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "price",
+          "label": "Total price",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 50000.0
+        },
+        {
+          "name": "area",
+          "label": "Area",
+          "type": "number",
+          "min": 0.0001,
+          "max": 1000000000000.0,
+          "default": 500.0
+        },
+        {
+          "name": "unit",
+          "label": "Area unit",
+          "type": "select",
+          "default": "sqm",
+          "options": [
+            {
+              "value": "sqm",
+              "label": "Square metres"
+            },
+            {
+              "value": "sqft",
+              "label": "Square feet"
+            },
+            {
+              "value": "acre",
+              "label": "Acres"
+            },
+            {
+              "value": "hectare",
+              "label": "Hectares"
+            },
+            {
+              "value": "sqyd",
+              "label": "Square yards"
+            },
+            {
+              "value": "sqkm",
+              "label": "Square kilometres"
+            }
+          ]
+        },
+        {
+          "name": "want_area",
+          "label": "Area you want to cost (0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 0.0
+        },
+        {
+          "name": "want_unit",
+          "label": "Unit of the area you want",
+          "type": "select",
+          "default": "sqm",
+          "options": [
+            {
+              "value": "sqm",
+              "label": "Square metres"
+            },
+            {
+              "value": "sqft",
+              "label": "Square feet"
+            },
+            {
+              "value": "acre",
+              "label": "Acres"
+            },
+            {
+              "value": "hectare",
+              "label": "Hectares"
+            },
+            {
+              "value": "sqyd",
+              "label": "Square yards"
+            },
+            {
+              "value": "sqkm",
+              "label": "Square kilometres"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_008",
+    "slug": "house-flip-arv-mao-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "House Flip ARV & MAO Calculator",
+    "khName": "ឧបករណ៍គណនា ARV និង MAO សម្រាប់ទិញលក់ផ្ទះ",
+    "shortDescription": "Find the Maximum Allowable Offer with the 70% rule and a full cost breakdown, and the profit at the price you plan to pay.",
+    "khShortDesc": "រកតម្លៃផ្តល់ជូនអតិបរមាតាមច្បាប់ 70% និងការបំបែកថ្លៃចំណាយ ព្រមទាំងប្រាក់ចំណេញនៅតម្លៃដែលអ្នកគ្រោងបង់។",
+    "limitations": "Enter plain numbers (no currency signs). Prices up to 1 trillion, rates 0 to 100% and terms up to 50 years. Results are estimates for planning and are not financial, tax or legal advice.",
+    "group": "invest",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "house-flip-arv-mao-calculator",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "arv",
+          "label": "After-repair value (ARV)",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 300000.0
+        },
+        {
+          "name": "rehab",
+          "label": "Rehab cost",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 40000.0
+        },
+        {
+          "name": "rule",
+          "label": "Rule percentage (usually 70)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 70.0
+        },
+        {
+          "name": "purchase",
+          "label": "Price you plan to pay",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 160000.0
+        },
+        {
+          "name": "buy_close",
+          "label": "Buying closing costs (% of purchase)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 2.0
+        },
+        {
+          "name": "hold_months",
+          "label": "Months you will hold it",
+          "type": "number",
+          "min": 0,
+          "max": 60,
+          "default": 6
+        },
+        {
+          "name": "hold_monthly",
+          "label": "Holding cost per month (loan, tax, utilities)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 1500.0
+        },
+        {
+          "name": "sell_pct",
+          "label": "Selling costs (% of ARV)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 8.0
+        },
+        {
+          "name": "target_profit",
+          "label": "Target profit",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 30000.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_009",
+    "slug": "commercial-nnn-lease-escalator-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Commercial NNN Lease Calculator",
+    "khName": "ឧបករណ៍គណនាភតិសន្យាពាណិជ្ជកម្ម NNN",
+    "shortDescription": "Build a year-by-year commercial lease schedule with annual rent escalation and triple-net (NNN) charges.",
+    "khShortDesc": "បង្កើតតារាងភតិសន្យាពាណិជ្ជកម្មតាមឆ្នាំ ជាមួយការឡើងថ្លៃជួលប្រចាំឆ្នាំ និងថ្លៃ NNN។",
+    "limitations": "Enter plain numbers (no currency signs). Prices up to 1 trillion, rates 0 to 100% and terms up to 50 years. Results are estimates for planning and are not financial, tax or legal advice.",
+    "group": "invest",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "commercial-nnn-lease-escalator-calculator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "area",
+          "label": "Leased area (square feet or metres)",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000.0,
+          "default": 10000.0
+        },
+        {
+          "name": "base",
+          "label": "Base rent per area unit per year",
+          "type": "number",
+          "min": 0,
+          "max": 1000000.0,
+          "default": 20.0
+        },
+        {
+          "name": "escalation",
+          "label": "Annual rent increase (%)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 3.0
+        },
+        {
+          "name": "nnn",
+          "label": "NNN charges per area unit per year",
+          "type": "number",
+          "min": 0,
+          "max": 1000000.0,
+          "default": 6.0
+        },
+        {
+          "name": "nnn_growth",
+          "label": "Annual NNN increase (%)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 2.0
+        },
+        {
+          "name": "years",
+          "label": "Lease term (years)",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "default": 5
+        },
+        {
+          "name": "free_months",
+          "label": "Free rent months at the start",
+          "type": "number",
+          "min": 0,
+          "max": 36,
+          "default": 0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_010",
+    "slug": "security-deposit-prorated-rent-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Security Deposit & Prorated Rent Calculator",
+    "khName": "ឧបករណ៍គណនាប្រាក់កក់ និងថ្លៃជួលតាមថ្ងៃ",
+    "shortDescription": "Calculate exact prorated rent for a partial first or last month from the real number of days, plus the security deposit and refund.",
+    "khShortDesc": "គណនាថ្លៃជួលតាមសមាមាត្រត្រឹមត្រូវសម្រាប់ខែដំបូង ឬខែចុងក្រោយដែលមិនពេញខែ ពីចំនួនថ្ងៃពិត ជាមួយប្រាក់កក់ និងការសងវិញ។",
+    "limitations": "Enter plain numbers and dates as YYYY-MM-DD. Areas, prices and rents up to 1 billion. Fees and taxes differ by country and city, so use these as a planning guide only.",
+    "group": "property",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "security-deposit-prorated-rent-calculator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "rent",
+          "label": "Monthly rent",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000.0,
+          "default": 1500.0
+        },
+        {
+          "name": "move_in",
+          "label": "Move-in date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-11",
+          "placeholder": "2026-03-11",
+          "example": "2026-03-11"
+        },
+        {
+          "name": "move_out",
+          "label": "Move-out date (optional, last day you stay)",
+          "type": "text",
+          "required": false,
+          "default": "2026-08-10",
+          "placeholder": "2026-08-10",
+          "example": "2026-08-10"
+        },
+        {
+          "name": "method",
+          "label": "Days in a month",
+          "type": "select",
+          "default": "actual",
+          "options": [
+            {
+              "value": "actual",
+              "label": "Actual days in that month"
+            },
+            {
+              "value": "30",
+              "label": "Always 30 days"
+            }
+          ]
+        },
+        {
+          "name": "deposit_months",
+          "label": "Deposit (months of rent)",
+          "type": "number",
+          "min": 0,
+          "max": 12,
+          "default": 1.0
+        },
+        {
+          "name": "deductions",
+          "label": "Deductions from the deposit (damage, unpaid bills)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000.0,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_011",
+    "slug": "closing-cost-transfer-tax-estimator",
+    "categoryCode": "cat_realestate",
+    "name": "Closing Cost & Transfer Tax Estimator",
+    "khName": "ឧបករណ៍ប៉ាន់ស្មានថ្លៃបិទការទិញ និងពន្ធផ្ទេរកម្មសិទ្ធិ",
+    "shortDescription": "Estimate the buyer and seller closing sheets from the price, loan share, lender fees, title, escrow, transfer tax and agent commission.",
+    "khShortDesc": "ប៉ាន់ស្មានតារាងបិទការទិញរបស់អ្នកទិញ និងអ្នកលក់ ពីតម្លៃ ចំណែកកម្ចី ថ្លៃធនាគារ ក្បាលដី escrow ពន្ធផ្ទេរកម្មសិទ្ធិ និងកម្រៃជើងសារ។",
+    "limitations": "Enter plain numbers. Loan terms are limited to 1 to 50 years, and schedules are limited to 600 months of detail. Results are estimates and your lender's figures will differ slightly.",
+    "group": "loans",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "closing-cost-transfer-tax-estimator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "price",
+          "label": "Sale price",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 300000.0
+        },
+        {
+          "name": "loan_pct",
+          "label": "Loan (% of price)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 80.0
+        },
+        {
+          "name": "orig",
+          "label": "Loan origination fee (% of loan)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 1.0
+        },
+        {
+          "name": "title",
+          "label": "Title insurance (% of price)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0.5
+        },
+        {
+          "name": "escrow",
+          "label": "Escrow / legal fee (% of price)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0.3
+        },
+        {
+          "name": "transfer_buyer",
+          "label": "Transfer tax paid by buyer (% of price)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 0.5
+        },
+        {
+          "name": "transfer_seller",
+          "label": "Transfer tax paid by seller (% of price)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 0.0
+        },
+        {
+          "name": "flat_buyer",
+          "label": "Buyer flat fees (appraisal, inspection, recording)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 1200.0
+        },
+        {
+          "name": "commission",
+          "label": "Agent commission paid by seller (% of price)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 5.0
+        },
+        {
+          "name": "flat_seller",
+          "label": "Seller flat fees",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 800.0
+        },
+        {
+          "name": "payoff",
+          "label": "Seller's mortgage payoff",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_012",
+    "slug": "room-square-footage-paint-flooring-estimator",
+    "categoryCode": "cat_realestate",
+    "name": "Room Area, Paint & Flooring Estimator",
+    "khName": "ឧបករណ៍ប៉ាន់ស្មានក្រឡាផ្ទៃបន្ទប់ ថ្នាំលាប និងកម្រាលឥដ្ឋ",
+    "shortDescription": "Calculate floor and wall area (minus doors and windows), litres of paint with coats, and boxes of tile or flooring including waste.",
+    "khShortDesc": "គណនាក្រឡាផ្ទៃឥដ្ឋ និងជញ្ជាំង (ដកទ្វារ និងបង្អួច) លីត្រថ្នាំលាបតាមស្រទាប់ និងប្រអប់ក្បឿង ឬកម្រាលឥដ្ឋរួមទាំងការខាតបង់។",
+    "limitations": "Enter plain numbers and dates as YYYY-MM-DD. Areas, prices and rents up to 1 billion. Fees and taxes differ by country and city, so use these as a planning guide only.",
+    "group": "property",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "room-square-footage-paint-flooring-estimator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "length",
+          "label": "Room length",
+          "type": "number",
+          "min": 0.1,
+          "max": 1000,
+          "default": 5.0
+        },
+        {
+          "name": "width",
+          "label": "Room width",
+          "type": "number",
+          "min": 0.1,
+          "max": 1000,
+          "default": 4.0
+        },
+        {
+          "name": "height",
+          "label": "Ceiling height",
+          "type": "number",
+          "min": 0.1,
+          "max": 100,
+          "default": 2.5
+        },
+        {
+          "name": "unit",
+          "label": "Unit of the room size",
+          "type": "select",
+          "default": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "Metres"
+            },
+            {
+              "value": "ft",
+              "label": "Feet"
+            }
+          ]
+        },
+        {
+          "name": "doors",
+          "label": "Number of doors",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 1
+        },
+        {
+          "name": "door_area",
+          "label": "Area of one door (m²)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 1.8
+        },
+        {
+          "name": "windows",
+          "label": "Number of windows",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 2
+        },
+        {
+          "name": "window_area",
+          "label": "Area of one window (m²)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 1.5
+        },
+        {
+          "name": "coats",
+          "label": "Coats of paint",
+          "type": "number",
+          "min": 1,
+          "max": 5,
+          "default": 2
+        },
+        {
+          "name": "paint_cover",
+          "label": "Paint coverage (m² per litre)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 10.0
+        },
+        {
+          "name": "ceiling",
+          "label": "Paint the ceiling too?",
+          "type": "select",
+          "default": "no",
+          "options": [
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "yes",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "name": "box_cover",
+          "label": "Flooring coverage per box (m²)",
+          "type": "number",
+          "min": 0.1,
+          "max": 100,
+          "default": 2.2
+        },
+        {
+          "name": "waste",
+          "label": "Waste allowance (%)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 10.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_013",
+    "slug": "brrrr-strategy-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "BRRRR Strategy Calculator",
+    "khName": "ឧបករណ៍គណនាយុទ្ធសាស្ត្រ BRRRR",
+    "shortDescription": "Check a Buy, Rehab, Rent, Refinance, Repeat deal: all-in cost, the refinance loan, how much cash stays in the deal and the cash flow after the refinance.",
+    "khShortDesc": "ពិនិត្យកិច្ចព្រមព្រៀង Buy, Rehab, Rent, Refinance, Repeat៖ ថ្លៃសរុប កម្ចីបង់ឡើងវិញ សាច់ប្រាក់ដែលនៅសល់ក្នុងកិច្ចការ និងលំហូរសាច់ប្រាក់បន្ទាប់ពី refinance។",
+    "limitations": "Enter plain numbers (no currency signs). Prices up to 1 trillion, rates 0 to 100% and terms up to 50 years. Results are estimates for planning and are not financial, tax or legal advice.",
+    "group": "invest",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "brrrr-strategy-calculator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "purchase",
+          "label": "Purchase price",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 120000.0
+        },
+        {
+          "name": "rehab",
+          "label": "Rehab cost",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 30000.0
+        },
+        {
+          "name": "closing",
+          "label": "Buying costs",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 4000.0
+        },
+        {
+          "name": "holding",
+          "label": "Holding costs until refinance",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 6000.0
+        },
+        {
+          "name": "arv",
+          "label": "After-repair value (ARV)",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 220000.0
+        },
+        {
+          "name": "ltv",
+          "label": "Refinance loan-to-value (%)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 75.0
+        },
+        {
+          "name": "rate",
+          "label": "Refinance rate (% per year)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 7.0
+        },
+        {
+          "name": "years",
+          "label": "Refinance term (years)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 30
+        },
+        {
+          "name": "rent",
+          "label": "Monthly rent",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 2100.0
+        },
+        {
+          "name": "vacancy",
+          "label": "Vacancy (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 5.0
+        },
+        {
+          "name": "expenses",
+          "label": "Other expenses per month (tax, insurance, repairs)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 550.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_014",
+    "slug": "airbnb-short-term-rental-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Airbnb Short-Term Rental Calculator",
+    "khName": "ឧបករណ៍គណនាការជួលរយៈពេលខ្លី Airbnb",
+    "shortDescription": "Estimate monthly income from a short-term rental from nightly rate, occupancy and stay length, and compare it with a long-term tenant.",
+    "khShortDesc": "ប៉ាន់ស្មានប្រាក់ចំណូលប្រចាំខែពីការជួលរយៈពេលខ្លី ពីតម្លៃក្នុងមួយយប់ អត្រាបំពេញ និងរយៈពេលស្នាក់ ហើយប្រៀបធៀបជាមួយអ្នកជួលរយៈពេលវែង។",
+    "limitations": "Enter plain numbers (no currency signs). Prices up to 1 trillion, rates 0 to 100% and terms up to 50 years. Results are estimates for planning and are not financial, tax or legal advice.",
+    "group": "invest",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "airbnb-short-term-rental-calculator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "rate",
+          "label": "Nightly rate",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 70.0
+        },
+        {
+          "name": "occupancy",
+          "label": "Occupancy (% of nights booked)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 65.0
+        },
+        {
+          "name": "stay",
+          "label": "Average stay (nights)",
+          "type": "number",
+          "min": 1,
+          "max": 365,
+          "default": 3.0
+        },
+        {
+          "name": "cleaning_fee",
+          "label": "Cleaning fee charged per stay",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 25.0
+        },
+        {
+          "name": "cleaning_cost",
+          "label": "Cleaning cost you pay per stay",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 20.0
+        },
+        {
+          "name": "platform",
+          "label": "Platform fee (%)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 3.0
+        },
+        {
+          "name": "mgmt",
+          "label": "Management fee (% of income)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 0.0
+        },
+        {
+          "name": "fixed",
+          "label": "Fixed costs per month (rent or mortgage, internet, insurance)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 700.0
+        },
+        {
+          "name": "utilities",
+          "label": "Utilities and supplies per month",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 120.0
+        },
+        {
+          "name": "long_rent",
+          "label": "Long-term rent you could get instead",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 650.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_015",
+    "slug": "property-management-fee-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Property Management Fee Calculator",
+    "khName": "ឧបករណ៍គណនាថ្លៃគ្រប់គ្រងអចលនទ្រព្យ",
+    "shortDescription": "Add up what a property manager costs in a year (monthly fee, leasing fee, renewals, maintenance mark-up) and your real net rent.",
+    "khShortDesc": "បូកសរុបថ្លៃអ្នកគ្រប់គ្រងអចលនទ្រព្យក្នុងមួយឆ្នាំ (ថ្លៃប្រចាំខែ ថ្លៃរកអ្នកជួល ការបន្ត និងថ្លៃសេវាជួសជុល) និងថ្លៃជួលសុទ្ធពិតប្រាកដរបស់អ្នក។",
+    "limitations": "Enter plain numbers and dates as YYYY-MM-DD. Areas, prices and rents up to 1 billion. Fees and taxes differ by country and city, so use these as a planning guide only.",
+    "group": "property",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "property-management-fee-calculator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "rent",
+          "label": "Monthly rent",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 1500.0
+        },
+        {
+          "name": "monthly_pct",
+          "label": "Monthly management fee (% of rent collected)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 8.0
+        },
+        {
+          "name": "leasing_pct",
+          "label": "Leasing fee (% of first month's rent, when a tenant is found)",
+          "type": "number",
+          "min": 0,
+          "max": 200,
+          "default": 50.0
+        },
+        {
+          "name": "renewal",
+          "label": "Lease renewal fee",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 150.0
+        },
+        {
+          "name": "lease_months",
+          "label": "Lease length (months)",
+          "type": "number",
+          "min": 1,
+          "max": 60,
+          "default": 12
+        },
+        {
+          "name": "vacancy",
+          "label": "Vacancy (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 5.0
+        },
+        {
+          "name": "repairs",
+          "label": "Repairs per year",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 900.0
+        },
+        {
+          "name": "markup",
+          "label": "Manager mark-up on repairs (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "tenant_changes",
+          "label": "New tenants per year (0 to 1)",
+          "type": "number",
+          "min": 0,
+          "max": 3,
+          "default": 0.4
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_016",
+    "slug": "hoa-condo-special-assessment-splitter",
+    "categoryCode": "cat_realestate",
+    "name": "HOA & Condo Special Assessment Splitter",
+    "khName": "ឧបករណ៍បែងចែកការប៉ាន់ស្មានពិសេស HOA និងខុនដូ",
+    "shortDescription": "Split a special assessment among owners equally or by ownership share, and see the monthly payment if it is spread over time.",
+    "khShortDesc": "បែងចែកការប៉ាន់ស្មានពិសេសក្នុងចំណោមម្ចាស់ស្មើគ្នា ឬតាមចំណែកកម្មសិទ្ធិ ហើយមើលការបង់ប្រចាំខែបើបែងចែកតាមពេលវេលា។",
+    "limitations": "Enter plain numbers and dates as YYYY-MM-DD. Areas, prices and rents up to 1 billion. Fees and taxes differ by country and city, so use these as a planning guide only.",
+    "group": "property",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "hoa-condo-special-assessment-splitter",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "total",
+          "label": "Total assessment",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 120000.0
+        },
+        {
+          "name": "method",
+          "label": "Split",
+          "type": "select",
+          "default": "share",
+          "options": [
+            {
+              "value": "share",
+              "label": "By ownership share"
+            },
+            {
+              "value": "equal",
+              "label": "Equally"
+            }
+          ]
+        },
+        {
+          "name": "units",
+          "label": "Units (name | share or square metres)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Unit 101 | 60",
+          "example": "Unit 101 | 60\nUnit 102 | 60\nUnit 201 | 90\nPenthouse | 150"
+        },
+        {
+          "name": "months",
+          "label": "Spread over (months, 1 = pay once)",
+          "type": "number",
+          "min": 1,
+          "max": 120,
+          "default": 12
+        },
+        {
+          "name": "rate",
+          "label": "Interest (% per year, 0 if none)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0.0
+        },
+        {
+          "name": "reserve_pct",
+          "label": "Part paid from the reserve fund (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_017",
+    "slug": "home-equity-heloc-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Home Equity & HELOC Calculator",
+    "khName": "ឧបករណ៍គណនាមូលធនផ្ទះ និង HELOC",
+    "shortDescription": "Find your home equity, how much a lender may let you borrow against it, and the payments during the draw and repayment periods.",
+    "khShortDesc": "រកមូលធនផ្ទះរបស់អ្នក ចំនួនដែលអ្នកផ្តល់កម្ចីអាចឱ្យខ្ចីបាន និងការបង់ក្នុងអំឡុងពេលដកប្រាក់ និងសងប្រាក់។",
+    "limitations": "Enter plain numbers. Loan terms are limited to 1 to 50 years, and schedules are limited to 600 months of detail. Results are estimates and your lender's figures will differ slightly.",
+    "group": "loans",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "home-equity-heloc-calculator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Home value",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 300000.0
+        },
+        {
+          "name": "balance",
+          "label": "Mortgage balance",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 180000.0
+        },
+        {
+          "name": "max_cltv",
+          "label": "Lender's maximum combined loan-to-value (%)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 85.0
+        },
+        {
+          "name": "draw",
+          "label": "Amount you want to borrow",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 40000.0
+        },
+        {
+          "name": "rate",
+          "label": "HELOC rate (% per year)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 8.5
+        },
+        {
+          "name": "draw_years",
+          "label": "Draw period (years, interest only)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 10
+        },
+        {
+          "name": "repay_years",
+          "label": "Repayment period (years)",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "default": 20
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_018",
+    "slug": "earnest-money-escrow-timeline-helper",
+    "categoryCode": "cat_realestate",
+    "name": "Earnest Money & Escrow Timeline Helper",
+    "khName": "ឧបករណ៍ជំនួយកាលវិភាគប្រាក់កក់ និង Escrow",
+    "shortDescription": "Turn a contract date into the key deadlines of a home purchase: earnest money, inspection, appraisal, financing and closing, with weekend warnings.",
+    "khShortDesc": "បំលែងកាលបរិច្ឆេទកិច្ចសន្យាទៅជាកាលកំណត់សំខាន់ៗនៃការទិញផ្ទះ៖ ប្រាក់កក់ ការត្រួតពិនិត្យ ការវាយតម្លៃ ហិរញ្ញប្បទាន និងបិទកិច្ចសន្យា ជាមួយការព្រមានចុងសប្តាហ៍។",
+    "limitations": "Enter plain numbers and dates as YYYY-MM-DD. Areas, prices and rents up to 1 billion. Fees and taxes differ by country and city, so use these as a planning guide only.",
+    "group": "property",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "earnest-money-escrow-timeline-helper",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "contract",
+          "label": "Contract signed (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2027-03-01",
+          "placeholder": "2027-03-01",
+          "example": "2027-03-01"
+        },
+        {
+          "name": "earnest_pct",
+          "label": "Earnest money (% of price)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 1.0
+        },
+        {
+          "name": "price",
+          "label": "Purchase price",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 250000.0
+        },
+        {
+          "name": "earnest_days",
+          "label": "Earnest money due after (days)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 3
+        },
+        {
+          "name": "inspection_days",
+          "label": "Inspection period (days)",
+          "type": "number",
+          "min": 0,
+          "max": 60,
+          "default": 10
+        },
+        {
+          "name": "appraisal_days",
+          "label": "Appraisal due after (days)",
+          "type": "number",
+          "min": 0,
+          "max": 90,
+          "default": 21
+        },
+        {
+          "name": "financing_days",
+          "label": "Financing contingency ends after (days)",
+          "type": "number",
+          "min": 0,
+          "max": 120,
+          "default": 30
+        },
+        {
+          "name": "closing_days",
+          "label": "Closing after (days)",
+          "type": "number",
+          "min": 1,
+          "max": 365,
+          "default": 45
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_019",
+    "slug": "concrete-tile-drywall-material-estimator",
+    "categoryCode": "cat_realestate",
+    "name": "Concrete, Tile & Drywall Estimator",
+    "khName": "ឧបករណ៍ប៉ាន់ស្មានបេតុង ក្បឿង និង Drywall",
+    "shortDescription": "Estimate how much concrete, how many tiles or how many drywall sheets a job needs, with a waste allowance.",
+    "khShortDesc": "ប៉ាន់ស្មានបរិមាណបេតុង ចំនួនក្បឿង ឬចំនួនសន្លឹក drywall ដែលការងារត្រូវការ ជាមួយប្រាក់ទុកសម្រាប់ខ្ជះខ្ជាយ។",
+    "limitations": "Enter plain numbers and dates as YYYY-MM-DD. Areas, prices and rents up to 1 billion. Fees and taxes differ by country and city, so use these as a planning guide only.",
+    "group": "property",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "concrete-tile-drywall-material-estimator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "material",
+          "label": "Material",
+          "type": "select",
+          "default": "concrete",
+          "options": [
+            {
+              "value": "concrete",
+              "label": "Concrete slab"
+            },
+            {
+              "value": "tile",
+              "label": "Floor or wall tiles"
+            },
+            {
+              "value": "drywall",
+              "label": "Drywall sheets"
+            }
+          ]
+        },
+        {
+          "name": "length",
+          "label": "Length",
+          "type": "number",
+          "min": 0.01,
+          "max": 100000,
+          "default": 4.0
+        },
+        {
+          "name": "width",
+          "label": "Width (or wall height)",
+          "type": "number",
+          "min": 0.01,
+          "max": 100000,
+          "default": 3.0
+        },
+        {
+          "name": "depth",
+          "label": "Thickness for concrete (in the same unit as length)",
+          "type": "number",
+          "min": 0.001,
+          "max": 100,
+          "default": 0.1
+        },
+        {
+          "name": "unit",
+          "label": "Unit",
+          "type": "select",
+          "default": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "Metres"
+            },
+            {
+              "value": "ft",
+              "label": "Feet"
+            }
+          ]
+        },
+        {
+          "name": "tile_w",
+          "label": "Tile width (cm)",
+          "type": "number",
+          "min": 1,
+          "max": 300,
+          "default": 30.0
+        },
+        {
+          "name": "tile_h",
+          "label": "Tile height (cm)",
+          "type": "number",
+          "min": 1,
+          "max": 300,
+          "default": 30.0
+        },
+        {
+          "name": "waste",
+          "label": "Waste allowance (%)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 10.0
+        },
+        {
+          "name": "coats",
+          "label": "Drywall sides (1 or 2)",
+          "type": "number",
+          "min": 1,
+          "max": 2,
+          "default": 1
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "est_020",
+    "slug": "lease-renewal-rent-increase-calculator",
+    "categoryCode": "cat_realestate",
+    "name": "Lease Renewal Rent Increase Calculator",
+    "khName": "ឧបករណ៍គណនាការបង្កើនថ្លៃជួលពេលបន្តកិច្ចសន្យា",
+    "shortDescription": "Compare a rent increase at renewal with the cost of losing the tenant (vacancy and turnover), and see how it sits against market rent.",
+    "khShortDesc": "ប្រៀបធៀបការបង្កើនថ្លៃជួលពេលបន្តកិច្ចសន្យាជាមួយថ្លៃដែលបាត់បង់អ្នកជួល (ទំនេរ និងផ្លាស់ប្តូរ) ហើយមើលវានៅជិតថ្លៃទីផ្សារ។",
+    "limitations": "Enter plain numbers and dates as YYYY-MM-DD. Areas, prices and rents up to 1 billion. Fees and taxes differ by country and city, so use these as a planning guide only.",
+    "group": "property",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "lease-renewal-rent-increase-calculator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "current",
+          "label": "Current monthly rent",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 1000.0
+        },
+        {
+          "name": "increase_pct",
+          "label": "Proposed increase (%)",
+          "type": "number",
+          "min": -50,
+          "max": 100,
+          "default": 5.0
+        },
+        {
+          "name": "market",
+          "label": "Market rent for this unit",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000000.0,
+          "default": 1100.0
+        },
+        {
+          "name": "vacancy_months",
+          "label": "Months empty if the tenant leaves",
+          "type": "number",
+          "min": 0,
+          "max": 12,
+          "default": 1.5
+        },
+        {
+          "name": "turnover",
+          "label": "Turnover cost (cleaning, repairs, advertising, fees)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 800.0
+        },
+        {
+          "name": "leave_prob",
+          "label": "Chance the tenant leaves at this price (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 20.0
+        },
+        {
+          "name": "months",
+          "label": "New lease length (months)",
+          "type": "number",
+          "min": 1,
+          "max": 60,
+          "default": 12
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { STATUS_FILTER } from "@/constants/filters";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRoles } from "@/redux/features/users/hooks/use-roles";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
@@ -25,6 +26,13 @@ export default function UsersPage() {
   const { data, content, isLoading, filters, operations, pagination, dispatch } = useUsersState();
   const { currentUser } = useAuthState();
   const { roleFilterOptions } = useRoles();
+  const { t } = useOptionalI18n();
+  const authOptions = useMemo(() => [
+    { value: "ALL", label: t("signIn.filterAll") },
+    { value: "LOCAL", label: t("signIn.email") },
+    { value: "GOOGLE", label: t("signIn.google") },
+    { value: "BOTH", label: t("signIn.both") },
+  ], [t]);
   const [viewing, setViewing] = useState<AdminUserResponseModel | null>(null);
   const [resetting, setResetting] = useState<AdminUserResponseModel | null>(null);
 
@@ -42,9 +50,10 @@ export default function UsersPage() {
           pageNo: f.pageNo,
           role: f.role === "ALL" ? undefined : f.role,
           status: f.status === "ALL" ? undefined : f.status,
+          authProvider: f.authProvider === "ALL" ? undefined : f.authProvider,
         })
       ),
-    deps: [filters.role, filters.status],
+    deps: [filters.role, filters.status, filters.authProvider],
     remove: (id) => dispatch(deleteUserService(id)).unwrap(),
     itemLabel: (u) => u.displayName,
     entityName: "User",
@@ -72,6 +81,7 @@ export default function UsersPage() {
             <div className="flex gap-2">
               <CustomSelect label="Role" options={roleFilterOptions} value={filters.role} onValueChange={(v) => dispatch(setFilters({ role: v }))} />
               <CustomSelect label="Status" options={STATUS_FILTER} value={filters.status} onValueChange={(v) => dispatch(setFilters({ status: v }))} />
+              <CustomSelect label={t("signIn.filterLabel")} options={authOptions} value={filters.authProvider} onValueChange={(v) => dispatch(setFilters({ authProvider: v }))} />
             </div>
           }
         />

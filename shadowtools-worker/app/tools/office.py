@@ -52,7 +52,3 @@ def _convert(files, limits: Limits, accept: list[str]) -> Result:
 def word_to_pdf(files, extra, options, limits): return _convert(files, limits, [".docx", ".doc"])
 def excel_to_pdf(files, extra, options, limits): return _convert(files, limits, [".xlsx", ".xls"])
 def powerpoint_to_pdf(files, extra, options, limits): return _convert(files, limits, [".pptx", ".ppt"])
-def odt_to_pdf(files, extra, options, limits): return _convert(files, limits, [".odt"])
-def ods_to_pdf(files, extra, options, limits): return _convert(files, limits, [".ods"])
-def odp_to_pdf(files, extra, options, limits): return _convert(files, limits, [".odp"])
-def rtf_to_pdf(files, extra, options, limits): return _convert(files, limits, [".rtf"])

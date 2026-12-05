@@ -3,6 +3,7 @@
 
 import { AppImage } from "@/components/custom/app-image";
 import { DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
+import { Pill, SignInPill, useSignInRows } from "@/components/profile/sign-in-badges";
 import { ProfileAvatar } from "@/components/profile/profile-parts";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import { getRoleColor, getStatusColor } from "@/utils/styles/enum-style";
@@ -15,6 +16,20 @@ function coverFallback(seed: string) {
 }
 
 const fmtDate = (v?: string | null) => (v ? new Date(v + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : null);
+
+function SignInSection({ user }: { user: AdminUserResponseModel }) {
+  const r = useSignInRows(user);
+  return (
+    <DetailSection title={r.t("signIn.blockTitle")} className="md:col-span-2">
+      <div className="grid md:grid-cols-2 md:gap-x-8">
+        <DetailItem label={r.t("signIn.method")} value={<span className="inline-flex items-center gap-2"><SignInPill user={user} /><span data-testid="signin-method">{r.method}</span></span>} />
+        <DetailItem label={r.t("signIn.googleLinked")} value={<Pill tone={r.linked ? "ok" : "muted"} testId="google-linked">{r.linked ? r.t("signIn.connected") : r.t("signIn.notLinked")}</Pill>} />
+        <DetailItem label={r.t("signIn.emailVerified")} value={<Pill tone={r.verified ? "ok" : "warn"} testId="email-verified">{r.verified ? r.t("signIn.verified") : r.t("signIn.unverified")}</Pill>} />
+        <DetailItem label={r.t("signIn.password")} value={<Pill tone={r.hasPassword ? "ok" : "muted"} testId="password-state">{r.hasPassword ? r.t("signIn.passwordSetShort") : r.t("signIn.passwordNotSet")}</Pill>} />
+      </div>
+    </DetailSection>
+  );
+}
 
 export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResponseModel | null; onClose: () => void; onEdit: (user: AdminUserResponseModel) => void }) {
   if (!user) return null;
@@ -49,6 +64,8 @@ export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResp
           <DetailItem label="Role" value={<span className={getRoleColor(user.adminAccess)}>{user.roleName ?? user.role}</span>} />
           <DetailItem label="Status" value={<span className={getStatusColor(user.status)}>{user.status}</span>} />
         </DetailSection>
+
+        <SignInSection user={user} />
 
         <DetailSection title="Profile">
           <DetailItem label="Job title" value={user.jobTitle} />

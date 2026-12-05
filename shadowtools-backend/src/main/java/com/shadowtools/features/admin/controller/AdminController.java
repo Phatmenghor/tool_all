@@ -9,8 +9,6 @@ import com.shadowtools.features.catalog.service.CatalogService;
 import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
 import com.shadowtools.features.jobs.service.JobService;
 import com.shadowtools.features.jobs.service.WorkerClient;
-import com.shadowtools.features.subscription.repository.SubscriptionPlanRepository;
-import com.shadowtools.features.subscription.repository.SubscriptionRepository;
 import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.constants.Access;
 import com.shadowtools.shared.dto.ApiResponse;
@@ -40,12 +38,9 @@ public class AdminController {
     private final ProcessingJobRepository jobRepository;
     private final ToolDefinitionRepository toolRepository;
     private final UserRepository userRepository;
-    private final SubscriptionPlanRepository planRepository;
-    private final SubscriptionRepository subscriptionRepository;
     private final WorkerClient workerClient;
     private final AuditLogService auditLogService;
     private final SecurityUtils securityUtils;
-    private final com.shadowtools.features.subscription.service.PlanLimitService planLimitService;
 
     @PostMapping("/tools/all")
     public ResponseEntity<ApiResponse<PaginationResponse<ToolSummary>>> tools(@Valid @RequestBody ToolFilterRequest filter) {

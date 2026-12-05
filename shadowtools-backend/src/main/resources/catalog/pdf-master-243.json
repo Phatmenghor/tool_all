@@ -280,20 +280,6 @@
     "sortOrder": 55
   },
   {
-    "num": 59,
-    "code": "pdf_015",
-    "groupCode": "grp_pdf_04",
-    "name": "Edit PDF",
-    "slug": "edit-pdf",
-    "status": "READY",
-    "engineCode": "edit-pdf",
-    "archived": false,
-    "mergedIntoSlug": null,
-    "khName": "កែសម្រួល PDF",
-    "khShortDesc": "បន្ថែមអក្សរ បន្ទាត់ និងកែសម្រួលលើទំព័រ PDF។",
-    "sortOrder": 59
-  },
-  {
     "num": 70,
     "code": "pdf_017",
     "groupCode": "grp_pdf_04",

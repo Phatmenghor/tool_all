@@ -2,6 +2,7 @@ package com.shadowtools.features.auth.service.impl;
 
 import com.shadowtools.enums.common.Status;
 import com.shadowtools.exception.BusinessException;
+import com.shadowtools.features.auth.dto.request.GoogleLoginRequest;
 import com.shadowtools.features.auth.dto.request.LoginRequest;
 import com.shadowtools.features.auth.dto.request.RefreshTokenRequest;
 import com.shadowtools.features.auth.dto.request.RegisterRequest;
@@ -11,6 +12,8 @@ import com.shadowtools.features.auth.mapper.UserMapper;
 import com.shadowtools.features.auth.models.User;
 import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.auth.service.AuthService;
+import com.shadowtools.features.auth.service.GoogleTokenVerifier;
+import com.shadowtools.features.auth.service.GoogleTokenVerifier.GoogleIdentity;
 import com.shadowtools.features.audit.service.AuditLogService;
 import com.shadowtools.security.jwt.JWTGenerator;
 import com.shadowtools.security.jwt.TokenBlacklistService;
@@ -37,19 +40,82 @@ public class AuthServiceImpl implements AuthService {
     private final TokenBlacklistService tokenBlacklistService;
     private final AuditLogService auditLogService;
     private final com.shadowtools.features.auth.service.RoleCatalog roleCatalog;
-    private final com.shadowtools.features.subscription.service.PlanLimitService planLimitService;
+    private final GoogleTokenVerifier googleTokenVerifier;
+    private static final java.security.SecureRandom RANDOM = new java.security.SecureRandom();
 
     @Override
     public LoginResponse login(LoginRequest request) {
+        userRepository.findByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail()).filter(u -> !u.isHasPassword()).ifPresent(u -> {
+            throw BusinessException.unauthorized("This account uses Google sign-in. Sign in with Google or set a password in Account Settings.", "GOOGLE_ONLY_ACCOUNT");
+        });
         User user = userRepository.findByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail())
                 .filter(u -> passwordEncoder.matches(request.getPassword(), u.getPassword()))
                 .orElseThrow(() -> BusinessException.unauthorized("The email or password is incorrect.", "INVALID_CREDENTIALS"));
+        return completeLogin(user);
+    }
+
+    @Override
+    public LoginResponse googleLogin(GoogleLoginRequest request) {
+        GoogleIdentity g = googleTokenVerifier.verify(request.getIdToken());
+        String email = g.email().toLowerCase();
+
+        User user = userRepository.findByGoogleSubAndIsDeletedFalse(g.sub()).orElse(null);
+        if (user == null) {
+            user = userRepository.findByEmailIgnoreCaseAndIsDeletedFalse(email).orElse(null);
+            if (user != null) {
+                // Case A: an existing account (email + password) signs in with Google -> link it
+                if (user.getGoogleSub() != null && !user.getGoogleSub().equals(g.sub())) {
+                    throw BusinessException.conflict("This email is linked to a different Google account.", "GOOGLE_ACCOUNT_MISMATCH");
+                }
+                requireActive(user);
+                user.setGoogleSub(g.sub());
+            } else if (userRepository.existsByEmailIgnoreCase(email)) {
+                throw BusinessException.conflict("Email is already registered", "EMAIL_TAKEN"); // a deleted account still owns the address
+            } else {
+                // Case C: brand-new Google user
+                user = new User();
+                user.setEmail(email);
+                user.setDisplayName(googleDisplayName(g, email));
+                user.setPassword(passwordEncoder.encode(randomSecret())); // keeps NOT NULL; nobody knows it
+                user.setHasPassword(false);
+                user.setRole(roleCatalog.defaultRoleCode());
+                user.setStatus(Status.ACTIVE);
+                user.setGoogleSub(g.sub());
+            }
+        } else {
+            requireActive(user); // Case B: already linked
+        }
+        user.setEmailVerified(true);
+        user.refreshAuthProvider();
+        if ((user.getAvatarUrl() == null || user.getAvatarUrl().isBlank()) && g.picture() != null && !g.picture().isBlank()) {
+            user.setAvatarUrl(g.picture().length() > 1000 ? null : g.picture());
+        }
+        return completeLogin(user);
+    }
+
+    private static void requireActive(User user) {
         if (user.getStatus() != Status.ACTIVE) {
             throw BusinessException.forbidden("Your account has been disabled. Please contact support.", "ACCOUNT_DISABLED");
         }
+    }
+
+    private static String googleDisplayName(GoogleIdentity g, String email) {
+        String n = g.name() == null || g.name().isBlank() ? email.substring(0, email.indexOf('@')) : g.name().trim();
+        return n.length() > 120 ? n.substring(0, 120) : n;
+    }
+
+    private static String randomSecret() {
+        byte[] b = new byte[32];
+        RANDOM.nextBytes(b);
+        return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(b);
+    }
+
+    /** Shared tail of every successful sign-in: status check, last login, staff audit, tokens. */
+    private LoginResponse completeLogin(User user) {
+        requireActive(user);
         boolean staff = roleCatalog.adminAccessOf(user.getRole());
         user.setLastLoginAt(LocalDateTime.now());
-        userRepository.save(user);
+        user = userRepository.save(user);
         log.info("User logged in: id={}", user.getId());
         if (staff) {
             auditLogService.record(user.getEmail(), "LOGIN", "USER", user.getId().toString(), "Staff login");
@@ -60,14 +126,14 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public UserResponse register(RegisterRequest request) {
         if (userRepository.existsByEmailIgnoreCase(request.getEmail())) {
-            throw BusinessException.conflict("Email is already registered", "EMAIL_TAKEN");
+            boolean googleOnly = userRepository.findByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail()).map(u -> !u.isHasPassword()).orElse(false);
+            throw BusinessException.conflict(googleOnly ? "Email already registered - sign in with Google" : "Email is already registered", "EMAIL_TAKEN");
         }
         User user = new User();
         user.setEmail(request.getEmail().toLowerCase());
         user.setDisplayName(request.getDisplayName());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(roleCatalog.defaultRoleCode()); // self-registration always gets the default role
-        user.setPlan(planLimitService.defaultPlanCode());
         user.setStatus(Status.ACTIVE);
         return userMapper.toResponse(userRepository.save(user));
     }

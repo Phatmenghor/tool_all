@@ -6,11 +6,11 @@ import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import accountReducer from "@/redux/features/account/store/slice/account-slice";
 import { ToolDetail, ToolStatus, PlanLimits } from "@/types/catalog";
 
-const LIMITS: PlanLimits = { plan: "FREE", maxFileMb: 15, maxPages: 50, adsEnabled: true, premiumTools: false, batchEnabled: false, authenticated: false };
+const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
 
 function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   return {
-    tool: { id: "1", code: "pdf_009", name: "Merge PDF", slug: "merge-pdf", categorySlug: "pdf-tools", categoryName: "PDF Tools", tier: "FREEMIUM", premium: false, status: "IMPLEMENTED", usable: true, featured: false, ...over },
+    tool: { id: "1", code: "pdf_009", name: "Merge PDF", slug: "merge-pdf", categorySlug: "pdf-tools", categoryName: "PDF Tools", status: "IMPLEMENTED", usable: true, featured: false, ...over },
     definition: { files: { label: "PDF files", accept: [".pdf"], min: 2, max: 20 }, options: [], output: "pdf" },
     canonicalUrl: "https://x.test/tools/pdf-tools/merge-pdf", version: "1.0.0", related: [],
   };
@@ -52,12 +52,6 @@ describe("ToolWorkspace for a working tool", () => {
     renderTool(detail());
     expect(screen.getByRole("button", { name: "Process file" })).toBeDisabled();
     expect(screen.getByText("Add at least 2 files to continue")).toBeInTheDocument();
-  });
-
-  it("does not paywall tools even if legacy premium flag is set", () => {
-    renderTool(detail({ premium: true }));
-    expect(screen.queryByText("This tool is currently restricted")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Process file" })).toBeInTheDocument();
   });
 
   it("renders non-file client workspace for CLIENT_SIDE tools", () => {

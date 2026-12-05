@@ -1,5 +1,6 @@
 package com.shadowtools.features.auth.controller;
 
+import com.shadowtools.features.auth.dto.request.GoogleLoginRequest;
 import com.shadowtools.features.auth.dto.request.LoginRequest;
 import com.shadowtools.features.auth.dto.request.RefreshTokenRequest;
 import com.shadowtools.features.auth.dto.request.RegisterRequest;
@@ -27,6 +28,12 @@ public class AuthController {
     public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest request) {
         log.info("Endpoint: login");
         return ResponseEntity.ok(ApiResponse.success("Login successful", authService.login(request)));
+    }
+
+    @PostMapping("/google")
+    public ResponseEntity<ApiResponse<LoginResponse>> google(@Valid @RequestBody GoogleLoginRequest request) {
+        log.info("Endpoint: google login");
+        return ResponseEntity.ok(ApiResponse.success("Login successful", authService.googleLogin(request)));
     }
 
     @PostMapping("/register")

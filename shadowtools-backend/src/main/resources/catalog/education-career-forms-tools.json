@@ -1,0 +1,1870 @@
+[
+  {
+    "code": "edu_001",
+    "slug": "citation-reference-generator",
+    "categoryCode": "cat_edu",
+    "name": "Citation & Reference Generator",
+    "khName": "ឧបករណ៍បង្កើតការដកស្រង់ និងឯកសារយោង",
+    "shortDescription": "Fill in the details of a book, article or website and get the reference in APA 7, MLA 9, Chicago, IEEE, Harvard and BibTeX.",
+    "khShortDesc": "បំពេញព័ត៌មានសៀវភៅ អត្ថបទ ឬគេហទំព័រ ហើយទទួលបានឯកសារយោងជា APA 7 MLA 9 Chicago IEEE Harvard និង BibTeX។",
+    "limitations": "Text boxes are limited (up to 1,000 lines). Dates must be YYYY-MM-DD. Results are study aids: always check citations against your institution's style guide.",
+    "group": "study",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "citation-reference-generator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "type",
+          "label": "Source type",
+          "type": "select",
+          "default": "article",
+          "options": [
+            {
+              "value": "article",
+              "label": "Journal article"
+            },
+            {
+              "value": "book",
+              "label": "Book"
+            },
+            {
+              "value": "website",
+              "label": "Web page"
+            }
+          ]
+        },
+        {
+          "name": "authors",
+          "label": "Authors (one per line: Last, First)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Smith, John A.",
+          "example": "Smith, John A.\nDoe, Rita"
+        },
+        {
+          "name": "year",
+          "label": "Year",
+          "type": "text",
+          "required": false,
+          "default": "2020",
+          "placeholder": "2020",
+          "example": "2020"
+        },
+        {
+          "name": "month",
+          "label": "Month (web pages)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "March",
+          "example": "March"
+        },
+        {
+          "name": "day",
+          "label": "Day (web pages)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "5",
+          "example": "5"
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "default": "Deep learning basics",
+          "placeholder": "Title",
+          "example": "Deep learning basics"
+        },
+        {
+          "name": "container",
+          "label": "Journal or website name",
+          "type": "text",
+          "required": false,
+          "default": "Journal of AI",
+          "placeholder": "Journal of AI",
+          "example": "Journal of AI"
+        },
+        {
+          "name": "publisher",
+          "label": "Publisher (books)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "Oxford University Press",
+          "example": "Oxford University Press"
+        },
+        {
+          "name": "city",
+          "label": "City (books, Chicago, IEEE)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "London",
+          "example": "London"
+        },
+        {
+          "name": "edition",
+          "label": "Edition (e.g. 2nd)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "2nd",
+          "example": "2nd"
+        },
+        {
+          "name": "volume",
+          "label": "Volume",
+          "type": "text",
+          "required": false,
+          "default": "12",
+          "placeholder": "12",
+          "example": "12"
+        },
+        {
+          "name": "issue",
+          "label": "Issue",
+          "type": "text",
+          "required": false,
+          "default": "3",
+          "placeholder": "3",
+          "example": "3"
+        },
+        {
+          "name": "pages",
+          "label": "Pages (e.g. 45-67)",
+          "type": "text",
+          "required": false,
+          "default": "45-67",
+          "placeholder": "45-67",
+          "example": "45-67"
+        },
+        {
+          "name": "doi",
+          "label": "DOI",
+          "type": "text",
+          "required": false,
+          "default": "10.1000/xyz123",
+          "placeholder": "10.1000/xyz123",
+          "example": "10.1000/xyz123"
+        },
+        {
+          "name": "url",
+          "label": "URL",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "https://example.org/page",
+          "example": "https://example.org/page"
+        },
+        {
+          "name": "accessed",
+          "label": "Date accessed",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "5 March 2026",
+          "example": "5 March 2026"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "edu_002",
+    "slug": "bibtex-formatter-converter",
+    "categoryCode": "cat_edu",
+    "name": "BibTeX Formatter & Converter",
+    "khName": "ឧបករណ៍រៀបចំ និងបំលែង BibTeX",
+    "shortDescription": "Clean and sort BibTeX entries, or turn them into APA, MLA, IEEE, Harvard, Chicago or JSON references.",
+    "khShortDesc": "សម្អាត និងតម្រៀបធាតុ BibTeX ឬបំលែងវាទៅជាឯកសារយោង APA MLA IEEE Harvard Chicago ឬ JSON។",
+    "limitations": "Text boxes are limited (up to 1,000 lines). Dates must be YYYY-MM-DD. Results are study aids: always check citations against your institution's style guide.",
+    "group": "study",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bibtex-formatter-converter",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "bib",
+          "label": "BibTeX entries",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "@article{smith2020,",
+          "example": "@article{smith2020,\n  author = {Smith, John A. and Doe, Rita},\n  title = {Deep learning basics},\n  journal = {Journal of AI},\n  year = 2020, volume = {12}, number = {3}, pages = {45--67},\n  doi = {10.1000/xyz123}\n}\n@book{lee2019, author={Lee, Min}, title={Data Handbook}, publisher={Acme Press}, year={2019}}"
+        },
+        {
+          "name": "to",
+          "label": "Convert to",
+          "type": "select",
+          "default": "clean",
+          "options": [
+            {
+              "value": "clean",
+              "label": "Clean BibTeX"
+            },
+            {
+              "value": "apa",
+              "label": "APA 7"
+            },
+            {
+              "value": "mla",
+              "label": "MLA 9"
+            },
+            {
+              "value": "chicago",
+              "label": "Chicago"
+            },
+            {
+              "value": "ieee",
+              "label": "IEEE"
+            },
+            {
+              "value": "harvard",
+              "label": "Harvard"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        },
+        {
+          "name": "sort",
+          "label": "Sort by key",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "bib|txt|json"
+    }
+  },
+  {
+    "code": "edu_003",
+    "slug": "quiz-exam-randomizer-pdf",
+    "categoryCode": "cat_edu",
+    "name": "Quiz & Exam Randomizer PDF",
+    "khName": "ឧបករណ៍លាយសំណួរប្រឡង PDF",
+    "shortDescription": "Turn multiple-choice questions into shuffled exam versions A, B, C and more as PDFs, plus a separate answer key PDF, in one ZIP.",
+    "khShortDesc": "បំលែងសំណួរជ្រើសរើសទៅជាកំណែប្រឡងដែលលាយ A B C ជាដើមជា PDF ព្រមទាំង PDF កូនសោចម្លើយដាច់ដោយឡែក ក្នុង ZIP តែមួយ។",
+    "limitations": "Text boxes are limited (up to 1,000 lines). Dates must be YYYY-MM-DD. Results are study aids: always check citations against your institution's style guide.",
+    "group": "study",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "quiz-exam-randomizer-pdf",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Exam title",
+          "type": "text",
+          "required": false,
+          "default": "Geography quiz",
+          "placeholder": "Title",
+          "example": "Geography quiz"
+        },
+        {
+          "name": "questions",
+          "label": "Questions (1. text, then A) B) C) choices; put * after the right choice, or add 'Answer: B')",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "1. What is the capital of France?",
+          "example": "1. What is the capital of France?\nA) Berlin\nB) Paris*\nC) Madrid\nD) Rome\n\n2. Which planet is largest?\nA) Mars\nB) Earth\nC) Jupiter*\n\n3. How many continents are there?\nA) 5\nB) 6\nC) 7\nAnswer: C"
+        },
+        {
+          "name": "versions",
+          "label": "Number of versions",
+          "type": "number",
+          "min": 1,
+          "max": 6,
+          "default": 3
+        },
+        {
+          "name": "shuffle_questions",
+          "label": "Shuffle question order",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "shuffle_choices",
+          "label": "Shuffle choices",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "seed",
+          "label": "Shuffle seed (same seed = same exams)",
+          "type": "number",
+          "min": 0,
+          "max": 999999,
+          "default": 1
+        },
+        {
+          "name": "name_line",
+          "label": "Add a name and date line",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "edu_004",
+    "slug": "anki-flashcard-csv-tsv-builder",
+    "categoryCode": "cat_edu",
+    "name": "Anki & Quizlet Flashcard Builder",
+    "khName": "ឧបករណ៍បង្កើតកាតរៀន Anki និង Quizlet",
+    "shortDescription": "Turn question and answer lines into a tab-separated file ready to import into Anki or Quizlet, with study statistics.",
+    "khShortDesc": "បំលែងបន្ទាត់សំណួរ និងចម្លើយទៅជាឯកសារបំបែកដោយ tab ដែលរួចរាល់សម្រាប់នាំចូល Anki ឬ Quizlet ជាមួយស្ថិតិសិក្សា។",
+    "limitations": "Text boxes are limited (up to 1,000 lines). Dates must be YYYY-MM-DD. Results are study aids: always check citations against your institution's style guide.",
+    "group": "study",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "anki-flashcard-csv-tsv-builder",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "cards",
+          "label": "Cards (question | answer | tags, optional)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Capital of Cambodia | Phnom Penh | geography",
+          "example": "Capital of Cambodia | Phnom Penh | geography\nH2O | Water | chemistry\n7 x 8 | 56 | math\nLargest ocean | Pacific Ocean | geography"
+        },
+        {
+          "name": "target",
+          "label": "Import into",
+          "type": "select",
+          "default": "anki",
+          "options": [
+            {
+              "value": "anki",
+              "label": "Anki (front, back, tags)"
+            },
+            {
+              "value": "quizlet",
+              "label": "Quizlet (term, definition)"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Report with the file text"
+            },
+            {
+              "value": "tsv",
+              "label": "TSV file"
+            },
+            {
+              "value": "csv",
+              "label": "CSV file"
+            }
+          ]
+        },
+        {
+          "name": "days",
+          "label": "Study over how many days",
+          "type": "number",
+          "min": 1,
+          "max": 365,
+          "default": 14
+        },
+        {
+          "name": "seconds",
+          "label": "Seconds per card review",
+          "type": "number",
+          "min": 2,
+          "max": 120,
+          "default": 8
+        },
+        {
+          "name": "html_breaks",
+          "label": "Convert line breaks to <br> (Anki)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json|tsv|csv"
+    }
+  },
+  {
+    "code": "edu_005",
+    "slug": "study-schedule-exam-planner",
+    "categoryCode": "cat_edu",
+    "name": "Study Schedule & Exam Planner",
+    "khName": "ឧបករណ៍រៀបចំកាលវិភាគសិក្សា និងការប្រឡង",
+    "shortDescription": "Spread your study hours across the days before each exam, weighted by difficulty and urgency, and see any shortfall.",
+    "khShortDesc": "បែងចែកម៉ោងសិក្សាក្នុងថ្ងៃមុនការប្រឡងនីមួយៗ តាមកម្រិតពិបាក និងភាពបន្ទាន់ ហើយមើលកង្វះខាត។",
+    "limitations": "Text boxes are limited (up to 1,000 lines). Dates must be YYYY-MM-DD. Results are study aids: always check citations against your institution's style guide.",
+    "group": "study",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "study-schedule-exam-planner",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "start",
+          "label": "Start date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-02",
+          "placeholder": "2026-03-02",
+          "example": "2026-03-02"
+        },
+        {
+          "name": "subjects",
+          "label": "Subjects (name | exam date | difficulty 1-5 | hours needed, optional)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Mathematics | 2026-03-12 | 5 | 12",
+          "example": "Mathematics | 2026-03-12 | 5 | 12\nHistory | 2026-03-10 | 2 | 6\nChemistry | 2026-03-14 | 4 |"
+        },
+        {
+          "name": "hours",
+          "label": "Study hours per day",
+          "type": "number",
+          "min": 0.5,
+          "max": 16,
+          "default": 3.0
+        },
+        {
+          "name": "rest",
+          "label": "Rest day",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "No rest day"
+            },
+            {
+              "value": "sun",
+              "label": "Sunday"
+            },
+            {
+              "value": "sat",
+              "label": "Saturday"
+            },
+            {
+              "value": "both",
+              "label": "Saturday and Sunday"
+            }
+          ]
+        },
+        {
+          "name": "max_per_subject",
+          "label": "Most hours on one subject per day",
+          "type": "number",
+          "min": 0.5,
+          "max": 16,
+          "default": 2.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "edu_006",
+    "slug": "weighted-final-grade-needed-calculator",
+    "categoryCode": "cat_edu",
+    "name": "Final Exam Score Needed Calculator",
+    "khName": "ឧបករណ៍គណនាពិន្ទុត្រូវការនៅការប្រឡងចុងក្រោយ",
+    "shortDescription": "From your current scores and weights, find the exact score you need on the final exam to reach your target grade.",
+    "khShortDesc": "ពីពិន្ទុបច្ចុប្បន្ន និងទម្ងន់របស់អ្នក រកពិន្ទុជាក់លាក់ដែលត្រូវការនៅការប្រឡងចុងក្រោយ ដើម្បីឈានដល់ពិន្ទុគោលដៅ។",
+    "limitations": "Text boxes are limited (up to 1,000 lines). Dates must be YYYY-MM-DD. Results are study aids: always check citations against your institution's style guide.",
+    "group": "study",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "weighted-final-grade-needed-calculator",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "grades",
+          "label": "Graded work (name | score % | weight %)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Homework | 90 | 20",
+          "example": "Homework | 90 | 20\nMidterm | 80 | 30"
+        },
+        {
+          "name": "final_weight",
+          "label": "Final exam weight (%)",
+          "type": "number",
+          "min": 0.1,
+          "max": 100,
+          "default": 50.0
+        },
+        {
+          "name": "target",
+          "label": "Target course grade (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 85.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "edu_007",
+    "slug": "reading-time-comprehension-planner",
+    "categoryCode": "cat_edu",
+    "name": "Reading Time & Schedule Planner",
+    "khName": "ឧបករណ៍គ្រោងពេលអាន និងកាលវិភាគអាន",
+    "shortDescription": "Estimate how long a book or document takes to read and plan daily reading sessions to finish by a date.",
+    "khShortDesc": "ប៉ាន់ស្មានថាសៀវភៅ ឬឯកសារត្រូវចំណាយពេលអានប៉ុន្មាន ហើយគ្រោងវគ្គអានប្រចាំថ្ងៃដើម្បីបញ្ចប់តាមកាលបរិច្ឆេទ។",
+    "limitations": "Text boxes are limited (up to 1,000 lines). Dates must be YYYY-MM-DD. Results are study aids: always check citations against your institution's style guide.",
+    "group": "study",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "reading-time-comprehension-planner",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "unit",
+          "label": "I know the",
+          "type": "select",
+          "default": "pages",
+          "options": [
+            {
+              "value": "pages",
+              "label": "Number of pages"
+            },
+            {
+              "value": "words",
+              "label": "Number of words"
+            }
+          ]
+        },
+        {
+          "name": "amount",
+          "label": "Pages or words",
+          "type": "number",
+          "min": 1,
+          "max": 100000000,
+          "default": 320
+        },
+        {
+          "name": "words_per_page",
+          "label": "Words per page",
+          "type": "number",
+          "min": 50,
+          "max": 1000,
+          "default": 250
+        },
+        {
+          "name": "wpm",
+          "label": "Reading speed (words per minute)",
+          "type": "number",
+          "min": 50,
+          "max": 1500,
+          "default": 238
+        },
+        {
+          "name": "purpose",
+          "label": "Reading purpose",
+          "type": "select",
+          "default": "normal",
+          "options": [
+            {
+              "value": "skim",
+              "label": "Skimming (1.5x faster)"
+            },
+            {
+              "value": "normal",
+              "label": "Normal reading"
+            },
+            {
+              "value": "study",
+              "label": "Careful study (about half speed)"
+            }
+          ]
+        },
+        {
+          "name": "daily_minutes",
+          "label": "Minutes you can read per day",
+          "type": "number",
+          "min": 1,
+          "max": 1440,
+          "default": 30
+        },
+        {
+          "name": "start",
+          "label": "Start date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-02",
+          "placeholder": "2026-03-02",
+          "example": "2026-03-02"
+        },
+        {
+          "name": "deadline",
+          "label": "Finish by (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "2026-03-31",
+          "example": "2026-03-31"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "edu_008",
+    "slug": "ats-resume-cv-pdf-builder",
+    "categoryCode": "cat_edu",
+    "name": "ATS-Friendly Resume Builder",
+    "khName": "ឧបករណ៍បង្កើតប្រវត្តិរូបសង្ខេបត្រូវគ្នានឹង ATS",
+    "shortDescription": "Build a clean one-column resume or CV as PDF or Word with standard headings that applicant tracking systems can read.",
+    "khShortDesc": "បង្កើតប្រវត្តិរូបសង្ខេបមួយជួរឈរស្អាត ជា PDF ឬ Word ជាមួយចំណងជើងស្តង់ដារដែលប្រព័ន្ធតាមដានអ្នកដាក់ពាក្យអាចអានបាន។",
+    "limitations": "Text boxes are limited. Documents are made on our server and deleted shortly after, and nothing is sent to an outside service. Always read and edit generated text before you send it.",
+    "group": "career",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ats-resume-cv-pdf-builder",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "name",
+          "label": "Full name",
+          "type": "text",
+          "required": false,
+          "default": "Sok Dara",
+          "placeholder": "Full name",
+          "example": "Sok Dara"
+        },
+        {
+          "name": "headline",
+          "label": "Professional headline",
+          "type": "text",
+          "required": false,
+          "default": "Software Engineer",
+          "placeholder": "Software Engineer",
+          "example": "Software Engineer"
+        },
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "text",
+          "required": false,
+          "default": "dara@example.com",
+          "placeholder": "dara@example.com",
+          "example": "dara@example.com"
+        },
+        {
+          "name": "phone",
+          "label": "Phone",
+          "type": "text",
+          "required": false,
+          "default": "+855 12 345 678",
+          "placeholder": "+855 12 345 678",
+          "example": "+855 12 345 678"
+        },
+        {
+          "name": "location",
+          "label": "Location",
+          "type": "text",
+          "required": false,
+          "default": "Phnom Penh, Cambodia",
+          "placeholder": "City, Country",
+          "example": "Phnom Penh, Cambodia"
+        },
+        {
+          "name": "links",
+          "label": "Links (LinkedIn, portfolio)",
+          "type": "text",
+          "required": false,
+          "default": "linkedin.com/in/dara",
+          "placeholder": "linkedin.com/in/you",
+          "example": "linkedin.com/in/dara"
+        },
+        {
+          "name": "summary",
+          "label": "Professional summary",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Backend engineer with 6 years of experience building payment systems.",
+          "example": "Backend engineer with 6 years of experience building payment systems."
+        },
+        {
+          "name": "experience",
+          "label": "Experience (Title | Company | Location | Dates, then - bullets; blank line between jobs)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Senior Engineer | Acme Bank | Phnom Penh | 2021 - Present",
+          "example": "Senior Engineer | Acme Bank | Phnom Penh | 2021 - Present\n- Led a team of 5 building a payment API\n- Cut settlement time by 40%\n\nEngineer | Beta Tech | Phnom Penh | 2018 - 2021\n- Built reporting tools used by 200 staff"
+        },
+        {
+          "name": "education",
+          "label": "Education (Degree | School | Location | Dates)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "BSc Computer Science | Royal University | Phnom Penh | 2014 - 2018",
+          "example": "BSc Computer Science | Royal University | Phnom Penh | 2014 - 2018"
+        },
+        {
+          "name": "skills",
+          "label": "Skills (comma separated)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Java, Python, SQL, Docker, REST APIs",
+          "example": "Java, Python, SQL, Docker, REST APIs"
+        },
+        {
+          "name": "certs",
+          "label": "Certifications (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "AWS Certified Developer",
+          "example": "AWS Certified Developer"
+        },
+        {
+          "name": "format",
+          "label": "File type",
+          "type": "select",
+          "default": "pdf",
+          "options": [
+            {
+              "value": "pdf",
+              "label": "PDF"
+            },
+            {
+              "value": "docx",
+              "label": "Word (DOCX)"
+            }
+          ]
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf|docx"
+    }
+  },
+  {
+    "code": "edu_009",
+    "slug": "cover-letter-generator",
+    "categoryCode": "cat_edu",
+    "name": "Cover Letter Generator",
+    "khName": "ឧបករណ៍បង្កើតលិខិតគម្រប",
+    "shortDescription": "Write a formatted cover letter from the role, company, your highlights and a tone, as text or a PDF.",
+    "khShortDesc": "សរសេរលិខិតគម្របដែលមានទម្រង់ពីតួនាទី ក្រុមហ៊ុន ចំណុចលេចធ្លោរបស់អ្នក និងសម្លេង ជាអត្ថបទ ឬ PDF។",
+    "limitations": "Text boxes are limited. Documents are made on our server and deleted shortly after, and nothing is sent to an outside service. Always read and edit generated text before you send it.",
+    "group": "career",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "cover-letter-generator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "name",
+          "label": "Your name",
+          "type": "text",
+          "required": false,
+          "default": "Sok Dara",
+          "placeholder": "Your name",
+          "example": "Sok Dara"
+        },
+        {
+          "name": "contact",
+          "label": "Your email and phone",
+          "type": "text",
+          "required": false,
+          "default": "dara@example.com | +855 12 345 678",
+          "example": "dara@example.com | +855 12 345 678"
+        },
+        {
+          "name": "role",
+          "label": "Role you apply for",
+          "type": "text",
+          "required": false,
+          "default": "Backend Engineer",
+          "placeholder": "Role",
+          "example": "Backend Engineer"
+        },
+        {
+          "name": "company",
+          "label": "Company",
+          "type": "text",
+          "required": false,
+          "default": "Acme Bank",
+          "placeholder": "Company",
+          "example": "Acme Bank"
+        },
+        {
+          "name": "manager",
+          "label": "Hiring manager (optional)",
+          "type": "text",
+          "required": false,
+          "default": "Ms. Chan",
+          "example": "Ms. Chan"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-06",
+          "placeholder": "2026-03-06",
+          "example": "2026-03-06"
+        },
+        {
+          "name": "highlights",
+          "label": "Your highlights (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "6 years building payment APIs",
+          "example": "6 years building payment APIs\nLed a team of 5 engineers\nCut settlement time by 40%"
+        },
+        {
+          "name": "why",
+          "label": "Why this company (one sentence)",
+          "type": "text",
+          "required": false,
+          "default": "your commitment to safe digital payments",
+          "example": "your commitment to safe digital payments"
+        },
+        {
+          "name": "tone",
+          "label": "Tone",
+          "type": "select",
+          "default": "confident",
+          "options": [
+            {
+              "value": "formal",
+              "label": "Formal"
+            },
+            {
+              "value": "friendly",
+              "label": "Friendly"
+            },
+            {
+              "value": "confident",
+              "label": "Confident"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "txt",
+          "options": [
+            {
+              "value": "txt",
+              "label": "Text file"
+            },
+            {
+              "value": "pdf",
+              "label": "PDF"
+            }
+          ]
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "txt|pdf"
+    }
+  },
+  {
+    "code": "edu_010",
+    "slug": "work-experience-tenure-calculator",
+    "categoryCode": "cat_edu",
+    "name": "Work Experience & Tenure Calculator",
+    "khName": "ឧបករណ៍គណនាបទពិសោធន៍ការងារ និងរយៈពេលបម្រើការ",
+    "shortDescription": "Add up job date ranges (overlapping or not, without double counting) into exact years, months and days, and find the gaps.",
+    "khShortDesc": "បូកជួរកាលបរិច្ឆេទការងារ (ត្រួតគ្នា ឬមិនត្រួត ដោយមិនរាប់ពីរដង) ជាឆ្នាំ ខែ និងថ្ងៃច្បាស់លាស់ ហើយរកគម្លាត។",
+    "limitations": "Text boxes are limited. Documents are made on our server and deleted shortly after, and nothing is sent to an outside service. Always read and edit generated text before you send it.",
+    "group": "career",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "work-experience-tenure-calculator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "jobs",
+          "label": "Jobs (start | end or 'present' | label, optional)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "2018-03-01 | 2021-06-30 | Beta Tech",
+          "example": "2018-03-01 | 2021-06-30 | Beta Tech\n2021-01-01 | 2022-12-31 | Freelance\n2023-02-01 | present | Acme Bank"
+        },
+        {
+          "name": "as_of",
+          "label": "Count 'present' up to (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-01",
+          "placeholder": "2026-03-01",
+          "example": "2026-03-01"
+        },
+        {
+          "name": "gap_days",
+          "label": "Report gaps longer than (days)",
+          "type": "number",
+          "min": 0,
+          "max": 3650,
+          "default": 30
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "edu_011",
+    "slug": "job-application-tracker-csv-builder",
+    "categoryCode": "cat_edu",
+    "name": "Job Application Tracker Summary",
+    "khName": "ឧបករណ៍សង្ខេបការតាមដានពាក្យសុំការងារ",
+    "shortDescription": "Summarise a CSV of job applications by stage, with response and interview rates and follow-ups that are due.",
+    "khShortDesc": "សង្ខេប CSV នៃពាក្យសុំការងារតាមដំណាក់កាល ជាមួយអត្រាឆ្លើយតប សម្ភាសន៍ និងការតាមដានដែលដល់ពេល។",
+    "limitations": "Text boxes are limited. Documents are made on our server and deleted shortly after, and nothing is sent to an outside service. Always read and edit generated text before you send it.",
+    "group": "career",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "job-application-tracker-csv-builder",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "rows",
+          "label": "Applications (CSV: company, role, applied, stage, follow_up)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "company,role,applied,stage,follow_up",
+          "example": "company,role,applied,stage,follow_up\nAcme Bank,Backend Engineer,2026-02-01,interview,2026-03-08\nBeta Tech,Developer,2026-02-05,applied,2026-02-19\nCato Ltd,Analyst,2026-02-10,rejected,\nDelta Co,Engineer,2026-02-12,offer,2026-03-10\nEcho,QA,2026-02-20,screen,2026-03-01"
+        },
+        {
+          "name": "as_of",
+          "label": "Today's date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-06",
+          "placeholder": "2026-03-06",
+          "example": "2026-03-06"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "edu_012",
+    "slug": "star-interview-answer-builder",
+    "categoryCode": "cat_edu",
+    "name": "STAR Interview Answer Builder",
+    "khName": "ឧបករណ៍បង្កើតចម្លើយសម្ភាសន៍ STAR",
+    "shortDescription": "Combine your Situation, Task, Action and Result into a polished interview story and check its length and speaking time.",
+    "khShortDesc": "ផ្សំស្ថានភាព កិច្ចការ សកម្មភាព និងលទ្ធផលរបស់អ្នកទៅជារឿងសម្ភាសន៍ដ៏ត្រចះត្រចង់ ហើយពិនិត្យប្រវែង និងពេលនិយាយ។",
+    "limitations": "Text boxes are limited. Documents are made on our server and deleted shortly after, and nothing is sent to an outside service. Always read and edit generated text before you send it.",
+    "group": "career",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "star-interview-answer-builder",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "question",
+          "label": "Interview question (optional)",
+          "type": "text",
+          "required": false,
+          "default": "Tell me about a time you solved a hard problem.",
+          "example": "Tell me about a time you solved a hard problem."
+        },
+        {
+          "name": "situation",
+          "label": "Situation",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Our payment system slowed down during the month-end rush.",
+          "example": "Our payment system slowed down during the month-end rush."
+        },
+        {
+          "name": "task",
+          "label": "Task",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "I had to find the cause and restore speed within two days.",
+          "example": "I had to find the cause and restore speed within two days."
+        },
+        {
+          "name": "action",
+          "label": "Action",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "I profiled the database queries, found a missing index and rewrote two slow repo",
+          "example": "I profiled the database queries, found a missing index and rewrote two slow reports. I also set up an alert for slow queries."
+        },
+        {
+          "name": "result",
+          "label": "Result",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Response time dropped by 60% and month-end processing finished 3 hours earlier. ",
+          "example": "Response time dropped by 60% and month-end processing finished 3 hours earlier. No complaints came in the following quarter."
+        },
+        {
+          "name": "wpm",
+          "label": "Speaking speed (words per minute)",
+          "type": "number",
+          "min": 80,
+          "max": 200,
+          "default": 130
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "edu_013",
+    "slug": "printable-survey-questionnaire-pdf",
+    "categoryCode": "cat_edu",
+    "name": "Printable Survey Questionnaire PDF",
+    "khName": "ឧបករណ៍បង្កើតកម្រងសំណួរសម្រាប់បោះពុម្ព PDF",
+    "shortDescription": "Turn a list of questions (multiple choice, Likert scale, yes/no and open text) into a clean printable survey form.",
+    "khShortDesc": "បំលែងបញ្ជីសំណួរ (ជ្រើសរើស មាត្រដ្ឋាន Likert បាទ/ចាស ឬអត្ថបទបើក) ទៅជាទម្រង់កម្រងសំណួរស្អាតដែលអាចបោះពុម្ពបាន។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document. HTML snippets contain no scripts and escape every value you type.",
+    "group": "forms",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "printable-survey-questionnaire-pdf",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Survey title",
+          "type": "text",
+          "required": false,
+          "default": "Customer feedback survey",
+          "placeholder": "Title",
+          "example": "Customer feedback survey"
+        },
+        {
+          "name": "intro",
+          "label": "Introduction (optional)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Thank you for your time. Your answers are anonymous.",
+          "example": "Thank you for your time. Your answers are anonymous."
+        },
+        {
+          "name": "questions",
+          "label": "Questions (# Section; [mcq] Question | A; B; C; [likert] Question; [yesno] Question; [open] Question)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "# About your visit",
+          "example": "# About your visit\n[mcq] How did you hear about us? | Friend; Social media; Search; Other\n[yesno] Was it your first visit?\n# Your experience\n[likert] The staff were helpful\n[likert] The prices were fair\n[open] What could we improve?"
+        },
+        {
+          "name": "scale",
+          "label": "Likert scale",
+          "type": "select",
+          "default": "5",
+          "options": [
+            {
+              "value": "5",
+              "label": "5 points (Strongly disagree to Strongly agree)"
+            },
+            {
+              "value": "7",
+              "label": "7 points"
+            },
+            {
+              "value": "4",
+              "label": "4 points (no neutral)"
+            }
+          ]
+        },
+        {
+          "name": "lines",
+          "label": "Lines for each open answer",
+          "type": "number",
+          "min": 1,
+          "max": 12,
+          "default": 4
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "edu_014",
+    "slug": "html-feedback-form-generator",
+    "categoryCode": "cat_edu",
+    "name": "HTML Feedback Form Generator",
+    "khName": "ឧបករណ៍បង្កើតទម្រង់មតិយោបល់ HTML",
+    "shortDescription": "Describe your fields and get an accessible, responsive HTML and CSS form snippet with labels, required fields and no scripts.",
+    "khShortDesc": "ពណ៌នាវាលរបស់អ្នក ហើយទទួលបានបំណែកទម្រង់ HTML និង CSS ដែលចូលប្រើបាន និងឆ្លើយតបតាមអេក្រង់ ជាមួយស្លាក វាលចាំបាច់ និងគ្មានស្គ្រីប។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document. HTML snippets contain no scripts and escape every value you type.",
+    "group": "forms",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "html-feedback-form-generator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Form heading",
+          "type": "text",
+          "required": false,
+          "default": "Send us your feedback",
+          "placeholder": "Heading",
+          "example": "Send us your feedback"
+        },
+        {
+          "name": "action",
+          "label": "Form action URL (https, or empty)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "https://example.com/feedback",
+          "example": "https://example.com/feedback"
+        },
+        {
+          "name": "method",
+          "label": "Method",
+          "type": "select",
+          "default": "post",
+          "options": [
+            {
+              "value": "post",
+              "label": "POST"
+            },
+            {
+              "value": "get",
+              "label": "GET"
+            }
+          ]
+        },
+        {
+          "name": "fields",
+          "label": "Fields (type | label | required yes/no | options for select, radio, checkbox)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "text | Your name | yes",
+          "example": "text | Your name | yes\nemail | Email | yes\nselect | Topic | yes | Praise; Question; Problem\nrating | How was your experience? | no\nradio | May we contact you? | no | Yes; No\ntextarea | Your message | yes"
+        },
+        {
+          "name": "submit",
+          "label": "Button text",
+          "type": "text",
+          "required": false,
+          "default": "Send feedback",
+          "placeholder": "Send",
+          "example": "Send feedback"
+        },
+        {
+          "name": "theme",
+          "label": "Look",
+          "type": "select",
+          "default": "light",
+          "options": [
+            {
+              "value": "light",
+              "label": "Light"
+            },
+            {
+              "value": "dark",
+              "label": "Dark"
+            },
+            {
+              "value": "plain",
+              "label": "No styling (HTML only)"
+            }
+          ]
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        }
+      ],
+      "output": "html"
+    }
+  },
+  {
+    "code": "edu_015",
+    "slug": "certificate-of-completion-pdf-maker",
+    "categoryCode": "cat_edu",
+    "name": "Certificate of Completion Maker",
+    "khName": "ឧបករណ៍បង្កើតវិញ្ញាបនបត្របញ្ចប់ការសិក្សា",
+    "shortDescription": "Make a printable landscape certificate with the recipient, course, date, issuer, signature line and a border style.",
+    "khShortDesc": "បង្កើតវិញ្ញាបនបត្រទិដ្ឋភាពផ្ដេកដែលអាចបោះពុម្ពបាន ជាមួយអ្នកទទួល វគ្គសិក្សា កាលបរិច្ឆេទ អ្នកចេញ បន្ទាត់ហត្ថលេខា និងរចនាប័ទ្មស៊ុម។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document. HTML snippets contain no scripts and escape every value you type.",
+    "group": "forms",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "certificate-of-completion-pdf-maker",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "recipient",
+          "label": "Recipient",
+          "type": "text",
+          "required": false,
+          "default": "Sok Dara",
+          "placeholder": "Recipient",
+          "example": "Sok Dara"
+        },
+        {
+          "name": "course",
+          "label": "Course or achievement",
+          "type": "text",
+          "required": false,
+          "default": "Introduction to Data Analysis",
+          "placeholder": "Course",
+          "example": "Introduction to Data Analysis"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-06",
+          "placeholder": "2026-03-06",
+          "example": "2026-03-06"
+        },
+        {
+          "name": "issuer",
+          "label": "Issued by",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Academy",
+          "placeholder": "Organisation",
+          "example": "Shadow Academy"
+        },
+        {
+          "name": "signer",
+          "label": "Signer name",
+          "type": "text",
+          "required": false,
+          "default": "Maly Chan",
+          "example": "Maly Chan"
+        },
+        {
+          "name": "signer_title",
+          "label": "Signer title",
+          "type": "text",
+          "required": false,
+          "default": "Program Director",
+          "example": "Program Director"
+        },
+        {
+          "name": "detail",
+          "label": "Extra line (hours, grade...)",
+          "type": "text",
+          "required": false,
+          "default": "Completed 24 hours of instruction",
+          "example": "Completed 24 hours of instruction"
+        },
+        {
+          "name": "cert_id",
+          "label": "Certificate ID (optional)",
+          "type": "text",
+          "required": false,
+          "default": "CERT-2026-0001",
+          "example": "CERT-2026-0001"
+        },
+        {
+          "name": "style",
+          "label": "Border",
+          "type": "select",
+          "default": "classic",
+          "options": [
+            {
+              "value": "classic",
+              "label": "Classic double border"
+            },
+            {
+              "value": "modern",
+              "label": "Modern colour bar"
+            },
+            {
+              "value": "simple",
+              "label": "Simple"
+            }
+          ]
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "edu_016",
+    "slug": "rubric-grading-sheet-generator",
+    "categoryCode": "cat_edu",
+    "name": "Rubric Grading Sheet Generator",
+    "khName": "ឧបករណ៍បង្កើតតារាងវាយតម្លៃ Rubric",
+    "shortDescription": "Build a grading rubric from criteria, weights and performance levels, as a Markdown table, an HTML table or a printable PDF.",
+    "khShortDesc": "បង្កើត rubric វាយតម្លៃពីលក្ខណៈវិនិច្ឆ័យ ទម្ងន់ និងកម្រិតសមត្ថភាព ជាតារាង Markdown តារាង HTML ឬ PDF សម្រាប់បោះពុម្ព។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document. HTML snippets contain no scripts and escape every value you type.",
+    "group": "forms",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rubric-grading-sheet-generator",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Rubric title",
+          "type": "text",
+          "required": false,
+          "default": "Essay rubric",
+          "placeholder": "Title",
+          "example": "Essay rubric"
+        },
+        {
+          "name": "levels",
+          "label": "Performance levels (Name (points), highest first)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Excellent (4), Good (3), Fair (2), Poor (1)",
+          "example": "Excellent (4), Good (3), Fair (2), Poor (1)"
+        },
+        {
+          "name": "criteria",
+          "label": "Criteria (name | weight | description for each level, separated by ;)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Thesis | 3 | Clear, original thesis; Clear thesis; Thesis unclear; No thesis",
+          "example": "Thesis | 3 | Clear, original thesis; Clear thesis; Thesis unclear; No thesis\nEvidence | 3 | Strong, relevant evidence; Adequate evidence; Little evidence; None\nWriting quality | 2 | Polished; Few errors; Many errors; Hard to read"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "html",
+              "label": "HTML table"
+            },
+            {
+              "value": "pdf",
+              "label": "PDF (landscape)"
+            }
+          ]
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "md|html|pdf"
+    }
+  },
+  {
+    "code": "edu_017",
+    "slug": "lesson-plan-template-pdf-generator",
+    "categoryCode": "cat_edu",
+    "name": "Lesson Plan Template PDF Generator",
+    "khName": "ឧបករណ៍បង្កើតផែនការមេរៀន PDF",
+    "shortDescription": "Fill in a one-page lesson plan with objectives, materials, a timed activity list, assessment and homework, and check the minutes add up.",
+    "khShortDesc": "បំពេញផែនការមេរៀនមួយទំព័រជាមួយគោលបំណង សម្ភារៈ បញ្ជីសកម្មភាពមានពេលវេលា ការវាយតម្លៃ និងកិច្ចការផ្ទះ ហើយពិនិត្យថាចំនួននាទីត្រូវគ្នា។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document. HTML snippets contain no scripts and escape every value you type.",
+    "group": "forms",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "lesson-plan-template-pdf-generator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "teacher",
+          "label": "Teacher",
+          "type": "text",
+          "required": false,
+          "default": "Ms Sophea",
+          "placeholder": "Teacher",
+          "example": "Ms Sophea"
+        },
+        {
+          "name": "subject",
+          "label": "Subject and topic",
+          "type": "text",
+          "required": false,
+          "default": "Science: Water cycle",
+          "placeholder": "Subject",
+          "example": "Science: Water cycle"
+        },
+        {
+          "name": "grade",
+          "label": "Class or grade",
+          "type": "text",
+          "required": false,
+          "default": "Grade 5",
+          "example": "Grade 5"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2027-02-01",
+          "example": "2027-02-01"
+        },
+        {
+          "name": "duration",
+          "label": "Lesson length (minutes)",
+          "type": "number",
+          "min": 5,
+          "max": 480,
+          "default": 55
+        },
+        {
+          "name": "objectives",
+          "label": "Objectives (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Name the stages of the water cycle",
+          "example": "Name the stages of the water cycle\nExplain evaporation and condensation"
+        },
+        {
+          "name": "materials",
+          "label": "Materials (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Whiteboard",
+          "example": "Whiteboard\nWater cycle diagram\nWorksheets"
+        },
+        {
+          "name": "activities",
+          "label": "Activities (name | minutes)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Warm-up question | 5",
+          "example": "Warm-up question | 5\nTeach the cycle | 20\nGroup diagram task | 20\nWrap-up quiz | 10"
+        },
+        {
+          "name": "assessment",
+          "label": "Assessment",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Exit ticket: draw and label the cycle.",
+          "example": "Exit ticket: draw and label the cycle."
+        },
+        {
+          "name": "homework",
+          "label": "Homework",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Find an example of condensation at home.",
+          "example": "Find an example of condensation at home."
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "edu_018",
+    "slug": "attendance-sheet-printable-pdf",
+    "categoryCode": "cat_edu",
+    "name": "Attendance Sheet Printable PDF",
+    "khName": "ឧបករណ៍បង្កើតតារាងវត្តមានសម្រាប់បោះពុម្ព PDF",
+    "shortDescription": "Print a class attendance register with student names and a column for each school day of a month, or numbered columns.",
+    "khShortDesc": "បោះពុម្ពសៀវភៅវត្តមានថ្នាក់ជាមួយឈ្មោះសិស្ស និងជួរសម្រាប់ថ្ងៃសិក្សានីមួយៗនៃខែ ឬជួរមានលេខ។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document. HTML snippets contain no scripts and escape every value you type.",
+    "group": "forms",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "attendance-sheet-printable-pdf",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "class_name",
+          "label": "Class",
+          "type": "text",
+          "required": false,
+          "default": "Grade 5A",
+          "placeholder": "Class",
+          "example": "Grade 5A"
+        },
+        {
+          "name": "students",
+          "label": "Students (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Sok Dara",
+          "example": "Sok Dara\nMaly Chan\nVuthy Ros\nLina Kim\nPich Sovann"
+        },
+        {
+          "name": "month",
+          "label": "Month (YYYY-MM, blank for numbered columns)",
+          "type": "text",
+          "required": false,
+          "default": "2027-02",
+          "placeholder": "2027-02",
+          "example": "2027-02"
+        },
+        {
+          "name": "columns",
+          "label": "Columns when no month is given",
+          "type": "number",
+          "min": 5,
+          "max": 31,
+          "default": 20
+        },
+        {
+          "name": "weekdays_only",
+          "label": "Skip Saturdays and Sundays",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "blank_rows",
+          "label": "Extra blank rows at the bottom",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 3
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "edu_019",
+    "slug": "word-bank-matching-worksheet-pdf",
+    "categoryCode": "cat_edu",
+    "name": "Word Bank Matching Worksheet PDF",
+    "khName": "ឧបករណ៍បង្កើតលំហាត់ផ្គូផ្គងពាក្យ PDF",
+    "shortDescription": "Turn word and meaning pairs into a matching worksheet with a shuffled word bank and an answer key on a separate page.",
+    "khShortDesc": "បំលែងគូពាក្យ និងអត្ថន័យទៅជាលំហាត់ផ្គូផ្គងដែលមានធនាគារពាក្យលាយ និងសោចម្លើយនៅទំព័រដាច់ដោយឡែក។",
+    "limitations": "Text boxes are limited (up to 1,000 lines). Dates must be YYYY-MM-DD. Results are study aids: always check citations against your institution's style guide.",
+    "group": "study",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-bank-matching-worksheet-pdf",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Worksheet title",
+          "type": "text",
+          "required": false,
+          "default": "Vocabulary: Weather",
+          "placeholder": "Title",
+          "example": "Vocabulary: Weather"
+        },
+        {
+          "name": "pairs",
+          "label": "Pairs (word | meaning), 3 to 30 lines",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Rain | Water falling from clouds",
+          "example": "Rain | Water falling from clouds\nSnow | Frozen water that falls in flakes\nWind | Moving air\nFog | Thick cloud near the ground\nStorm | Violent weather with strong wind\nDrought | A long time without rain"
+        },
+        {
+          "name": "seed",
+          "label": "Shuffle number (same number = same order)",
+          "type": "number",
+          "min": 0,
+          "max": 99999,
+          "default": 7
+        },
+        {
+          "name": "answer_key",
+          "label": "Add an answer key page",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "edu_020",
+    "slug": "salary-negotiation-counter-offer-calculator",
+    "categoryCode": "cat_edu",
+    "name": "Salary Negotiation Counter-Offer Calculator",
+    "khName": "ឧបករណ៍គណនាការស្នើតម្លៃប្រាក់ខែឡើងវិញ",
+    "shortDescription": "Plan a counter to a job offer from the market range and your target: get an anchor, a walk-away number and sample wording.",
+    "khShortDesc": "រៀបចំការស្នើតបទៅនឹងការផ្តល់ការងារ ពីជួរតម្លៃទីផ្សារ និងគោលដៅរបស់អ្នក៖ ទទួលបានលេខយោង លេខអប្បបរមា និងពាក្យសម្រាប់និយាយ។",
+    "limitations": "Text boxes are limited. Documents are made on our server and deleted shortly after, and nothing is sent to an outside service. Always read and edit generated text before you send it.",
+    "group": "career",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "salary-negotiation-counter-offer-calculator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "offer",
+          "label": "Their offer (yearly)",
+          "type": "number",
+          "min": 1,
+          "max": 100000000,
+          "default": 12000.0
+        },
+        {
+          "name": "market_low",
+          "label": "Market range: low",
+          "type": "number",
+          "min": 1,
+          "max": 100000000,
+          "default": 11000.0
+        },
+        {
+          "name": "market_high",
+          "label": "Market range: high",
+          "type": "number",
+          "min": 1,
+          "max": 100000000,
+          "default": 16000.0
+        },
+        {
+          "name": "target",
+          "label": "Your target (yearly)",
+          "type": "number",
+          "min": 1,
+          "max": 100000000,
+          "default": 14500.0
+        },
+        {
+          "name": "anchor_pct",
+          "label": "Ask above your target by (%)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 5.0
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "months",
+          "label": "Pay months per year",
+          "type": "text",
+          "required": false,
+          "default": "12",
+          "placeholder": "12",
+          "example": "12"
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

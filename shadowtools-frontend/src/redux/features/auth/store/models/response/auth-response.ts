@@ -15,6 +15,11 @@ export interface UserResponseModel {
   adminAccess?: boolean;
   status: "ACTIVE" | "INACTIVE";
   lastLoginAt?: string | null;
+  authProvider?: "LOCAL" | "GOOGLE" | "BOTH";
+  emailVerified?: boolean;
+  /** false for Google-only accounts that never set a password. */
+  hasPassword?: boolean;
+  googleLinked?: boolean;
   createdAt: string;
   updatedAt?: string;
   createdBy?: string | null;

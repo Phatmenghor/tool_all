@@ -1,0 +1,1716 @@
+[
+  {
+    "code": "sci_001",
+    "slug": "ohms-law-electrical-power-calculator",
+    "categoryCode": "cat_science",
+    "name": "Ohm's Law & Power Calculator",
+    "khName": "ឧបករណ៍គណនាច្បាប់អូម និងថាមពលអគ្គិសនី",
+    "shortDescription": "Solve voltage, current, resistance and power from any two known values, plus AC single-phase and three-phase kVA, kW and power factor.",
+    "khShortDesc": "ដោះស្រាយវ៉ុល កុងសង់ ភាពធន់ និងថាមពល ពីតម្លៃដឹងពីរណាមួយ ព្រមទាំង kVA kW និងកត្តាថាមពល AC មួយហ្វាស និងបីហ្វាស។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ohms-law-electrical-power-calculator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "voltage",
+          "label": "Voltage (V), 0 if unknown",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000.0,
+          "default": 12.0
+        },
+        {
+          "name": "current",
+          "label": "Current (A), 0 if unknown",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000.0,
+          "default": 2.0
+        },
+        {
+          "name": "resistance",
+          "label": "Resistance (Ω), 0 if unknown",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 0.0
+        },
+        {
+          "name": "power",
+          "label": "Power (W), 0 if unknown",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000.0,
+          "default": 0.0
+        },
+        {
+          "name": "phase",
+          "label": "AC power type",
+          "type": "select",
+          "default": "dc",
+          "options": [
+            {
+              "value": "dc",
+              "label": "DC / resistive"
+            },
+            {
+              "value": "single",
+              "label": "AC single-phase"
+            },
+            {
+              "value": "three",
+              "label": "AC three-phase (line voltage)"
+            }
+          ]
+        },
+        {
+          "name": "pf",
+          "label": "Power factor (AC)",
+          "type": "number",
+          "min": 0.01,
+          "max": 1,
+          "default": 1.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_002",
+    "slug": "resistor-color-code-smd-decoder",
+    "categoryCode": "cat_science",
+    "name": "Resistor Color Code & SMD Decoder",
+    "khName": "ឧបករណ៍ដកលេខកូដពណ៌រេស៊ីស្តង់ និង SMD",
+    "shortDescription": "Decode 4, 5 and 6-band resistor colours to ohms, tolerance and temperature coefficient, find the colours for a value, or decode 3-digit, 4-digit, R-notation and EIA-96 SMD codes.",
+    "khShortDesc": "ដកលេខកូដពណ៌រេស៊ីស្តង់ 4 5 និង 6 ឆ្នូតទៅជាអូម ការអនុញ្ញាត និង tempco រកពណ៌សម្រាប់តម្លៃ ឬដកលេខកូដ SMD 3 ខ្ទង់ 4 ខ្ទង់ R និង EIA-96។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "resistor-color-code-smd-decoder",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "bands",
+          "options": [
+            {
+              "value": "bands",
+              "label": "Colours to value"
+            },
+            {
+              "value": "value",
+              "label": "Value to colours"
+            },
+            {
+              "value": "smd",
+              "label": "SMD code to value"
+            }
+          ]
+        },
+        {
+          "name": "bands",
+          "label": "Colour bands (in order, e.g. brown black red gold)",
+          "type": "text",
+          "required": false,
+          "default": "brown black red gold",
+          "placeholder": "brown black red gold",
+          "example": "brown black red gold"
+        },
+        {
+          "name": "ohms",
+          "label": "Resistance in ohms (for value to colours)",
+          "type": "number",
+          "min": 0.01,
+          "max": 10000000000.0,
+          "default": 4700.0
+        },
+        {
+          "name": "count",
+          "label": "Bands to show for value to colours",
+          "type": "select",
+          "default": "4",
+          "options": [
+            {
+              "value": "4",
+              "label": "4 bands"
+            },
+            {
+              "value": "5",
+              "label": "5 bands"
+            }
+          ]
+        },
+        {
+          "name": "tolerance",
+          "label": "Tolerance (value to colours)",
+          "type": "select",
+          "default": "5",
+          "options": [
+            {
+              "value": "1",
+              "label": "±1%"
+            },
+            {
+              "value": "2",
+              "label": "±2%"
+            },
+            {
+              "value": "5",
+              "label": "±5%"
+            },
+            {
+              "value": "10",
+              "label": "±10%"
+            }
+          ]
+        },
+        {
+          "name": "smd",
+          "label": "SMD code (for SMD mode)",
+          "type": "text",
+          "required": false,
+          "default": "103",
+          "placeholder": "103, 4R7, 1002 or 01C",
+          "example": "103"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_003",
+    "slug": "voltage-divider-led-resistor-calculator",
+    "categoryCode": "cat_science",
+    "name": "Voltage Divider & LED Resistor Calculator",
+    "khName": "ឧបករណ៍គណនា Voltage Divider និងរេស៊ីស្តង់ LED",
+    "shortDescription": "Calculate a two-resistor voltage divider, or the series resistor for an LED with its power rating and the nearest E12 and E24 standard values.",
+    "khShortDesc": "គណនា voltage divider ពីររេស៊ីស្តង់ ឬរេស៊ីស្តង់ជាស៊េរីសម្រាប់ LED ជាមួយថាមពល និងតម្លៃស្តង់ដារ E12 និង E24 ជិតបំផុត។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "voltage-divider-led-resistor-calculator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to calculate",
+          "type": "select",
+          "default": "led",
+          "options": [
+            {
+              "value": "led",
+              "label": "LED series resistor"
+            },
+            {
+              "value": "divider",
+              "label": "Voltage divider"
+            }
+          ]
+        },
+        {
+          "name": "vin",
+          "label": "Supply / input voltage (V)",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000.0,
+          "default": 5.0
+        },
+        {
+          "name": "vf",
+          "label": "LED forward voltage (V)",
+          "type": "number",
+          "min": 0.1,
+          "max": 10,
+          "default": 2.0
+        },
+        {
+          "name": "ma",
+          "label": "LED current (mA)",
+          "type": "number",
+          "min": 0.1,
+          "max": 5000,
+          "default": 20.0
+        },
+        {
+          "name": "r1",
+          "label": "Divider R1 (Ω)",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000.0,
+          "default": 10000.0
+        },
+        {
+          "name": "r2",
+          "label": "Divider R2 (Ω)",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000.0,
+          "default": 10000.0
+        },
+        {
+          "name": "target",
+          "label": "Target output voltage for divider (0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000.0,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_004",
+    "slug": "rc-rl-lc-filter-frequency-calculator",
+    "categoryCode": "cat_science",
+    "name": "RC, RL & LC Filter Calculator",
+    "khName": "ឧបករណ៍គណនាតម្រង RC RL និង LC",
+    "shortDescription": "Find the cutoff frequency and time constant of RC and RL filters, or the resonant frequency and Q-factor of an LC circuit.",
+    "khShortDesc": "រកប្រេកង់កាត់ និងថេរពេលនៃតម្រង RC និង RL ឬប្រេកង់ resonance និង Q-factor នៃសៀគ្វី LC។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rc-rl-lc-filter-frequency-calculator",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "type",
+          "label": "Circuit",
+          "type": "select",
+          "default": "rc",
+          "options": [
+            {
+              "value": "rc",
+              "label": "RC filter"
+            },
+            {
+              "value": "rl",
+              "label": "RL filter"
+            },
+            {
+              "value": "lc",
+              "label": "LC resonant (series RLC)"
+            }
+          ]
+        },
+        {
+          "name": "r",
+          "label": "Resistance R (Ω)",
+          "type": "number",
+          "min": 1e-06,
+          "max": 1000000000000.0,
+          "default": 1000.0
+        },
+        {
+          "name": "c",
+          "label": "Capacitance C (µF)",
+          "type": "number",
+          "min": 1e-09,
+          "max": 1000000000.0,
+          "default": 0.1
+        },
+        {
+          "name": "l",
+          "label": "Inductance L (mH)",
+          "type": "number",
+          "min": 1e-06,
+          "max": 1000000000.0,
+          "default": 10.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_005",
+    "slug": "wire-gauge-awg-voltage-drop-calculator",
+    "categoryCode": "cat_science",
+    "name": "Wire Gauge (AWG) & Voltage Drop Calculator",
+    "khName": "ឧបករណ៍គណនាខ្សែ AWG និងការធ្លាក់វ៉ុល",
+    "shortDescription": "Convert AWG to mm² and back, see typical ampacity, and calculate voltage drop in percent for DC, single-phase and three-phase cables.",
+    "khShortDesc": "បំលែង AWG ទៅ mm² និងត្រឡប់មកវិញ មើលចរន្តអតិបរមាធម្មតា និងគណនាការធ្លាក់វ៉ុលជាភាគរយសម្រាប់ខ្សែ DC មួយហ្វាស និងបីហ្វាស។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "wire-gauge-awg-voltage-drop-calculator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "awg",
+          "label": "Wire gauge (AWG number, 0 to 40)",
+          "type": "number",
+          "min": 0,
+          "max": 40,
+          "default": 12
+        },
+        {
+          "name": "area",
+          "label": "Or give a cross-section in mm² to find the nearest AWG (0 = use AWG)",
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 0.0
+        },
+        {
+          "name": "metal",
+          "label": "Conductor",
+          "type": "select",
+          "default": "cu",
+          "options": [
+            {
+              "value": "cu",
+              "label": "Copper"
+            },
+            {
+              "value": "al",
+              "label": "Aluminium"
+            }
+          ]
+        },
+        {
+          "name": "current",
+          "label": "Load current (A)",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 10.0
+        },
+        {
+          "name": "length",
+          "label": "Cable length, one way (m)",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 20.0
+        },
+        {
+          "name": "volts",
+          "label": "System voltage (V)",
+          "type": "number",
+          "min": 0.1,
+          "max": 1000000.0,
+          "default": 12.0
+        },
+        {
+          "name": "system",
+          "label": "System",
+          "type": "select",
+          "default": "dc",
+          "options": [
+            {
+              "value": "dc",
+              "label": "DC or single-phase AC (out and back)"
+            },
+            {
+              "value": "three",
+              "label": "Three-phase AC"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_006",
+    "slug": "battery-runtime-solar-sizing-calculator",
+    "categoryCode": "cat_science",
+    "name": "Battery Runtime & Solar Sizing Calculator",
+    "khName": "ឧបករណ៍គណនាប្រព័ន្ធថ្ម និងបន្ទះសូឡា",
+    "shortDescription": "Size a battery bank and solar panels from your daily energy use, inverter efficiency, depth of discharge, days of backup and sun hours.",
+    "khShortDesc": "កំណត់ទំហំថ្ម និងបន្ទះសូឡាពីការប្រើថាមពលប្រចាំថ្ងៃ ប្រសិទ្ធភាព inverter ជម្រៅបញ្ចេញ ថ្ងៃបម្រុង និងម៉ោងថ្ងៃ។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "battery-runtime-solar-sizing-calculator",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "wh",
+          "label": "Energy used per day (Wh)",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000.0,
+          "default": 2000.0
+        },
+        {
+          "name": "eff",
+          "label": "Inverter efficiency (%)",
+          "type": "number",
+          "min": 50,
+          "max": 100,
+          "default": 90.0
+        },
+        {
+          "name": "dod",
+          "label": "Usable battery depth of discharge (%)",
+          "type": "number",
+          "min": 10,
+          "max": 100,
+          "default": 80.0
+        },
+        {
+          "name": "volts",
+          "label": "Battery bank voltage (V)",
+          "type": "number",
+          "min": 3,
+          "max": 1000,
+          "default": 12
+        },
+        {
+          "name": "autonomy",
+          "label": "Days of backup",
+          "type": "number",
+          "min": 0.1,
+          "max": 30,
+          "default": 1.0
+        },
+        {
+          "name": "sun",
+          "label": "Peak sun hours per day",
+          "type": "number",
+          "min": 0.5,
+          "max": 12,
+          "default": 5.0
+        },
+        {
+          "name": "loss",
+          "label": "Solar system losses (%)",
+          "type": "number",
+          "min": 0,
+          "max": 70,
+          "default": 20.0
+        },
+        {
+          "name": "panel",
+          "label": "One panel's rating (W)",
+          "type": "number",
+          "min": 10,
+          "max": 2000,
+          "default": 400
+        },
+        {
+          "name": "load_w",
+          "label": "Constant load for runtime check (W, 0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 10000000.0,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_007",
+    "slug": "capacitor-series-parallel-reactance-calculator",
+    "categoryCode": "cat_science",
+    "name": "Series/Parallel Network & Reactance Calculator",
+    "khName": "ឧបករណ៍គណនាបណ្តាញស៊េរី/ប៉ារ៉ាឡែល និង Reactance",
+    "shortDescription": "Combine capacitors, resistors or inductors in series or parallel and get the capacitive or inductive reactance at a frequency.",
+    "khShortDesc": "បូកបញ្ចូលកុងដង់ស្យូ រេស៊ីស្តង់ ឬអាំងឌុចទ័រជាស៊េរី ឬប៉ារ៉ាឡែល ហើយទទួលបាន reactance ទុនភាព ឬអាំងឌុចទីវនៅប្រេកង់មួយ។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "capacitor-series-parallel-reactance-calculator",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "kind",
+          "label": "Component",
+          "type": "select",
+          "default": "capacitor",
+          "options": [
+            {
+              "value": "capacitor",
+              "label": "Capacitors (µF)"
+            },
+            {
+              "value": "resistor",
+              "label": "Resistors (Ω)"
+            },
+            {
+              "value": "inductor",
+              "label": "Inductors (mH)"
+            }
+          ]
+        },
+        {
+          "name": "mode",
+          "label": "Connection",
+          "type": "select",
+          "default": "series",
+          "options": [
+            {
+              "value": "series",
+              "label": "Series"
+            },
+            {
+              "value": "parallel",
+              "label": "Parallel"
+            }
+          ]
+        },
+        {
+          "name": "values",
+          "label": "Values, one per line",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "10",
+          "example": "10\n10"
+        },
+        {
+          "name": "freq",
+          "label": "Frequency for reactance (Hz)",
+          "type": "number",
+          "min": 0.001,
+          "max": 1000000000000.0,
+          "default": 1000.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_008",
+    "slug": "decibel-rf-link-budget-calculator",
+    "categoryCode": "cat_science",
+    "name": "Decibel & RF Link Budget Calculator",
+    "khName": "ឧបករណ៍គណនាដេស៊ីបែល និង RF Link Budget",
+    "shortDescription": "Convert dBm, mW and W, calculate free-space path loss (FSPL) by distance and frequency, and check the link margin of a radio link.",
+    "khShortDesc": "បំលែង dBm mW និង W គណនាការបាត់បង់ផ្លូវក្នុងលំហទំនេរ (FSPL) តាមចម្ងាយ និងប្រេកង់ និងពិនិត្យ link margin នៃតំណវិទ្យុ។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "decibel-rf-link-budget-calculator",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "dbm",
+          "label": "Transmit power (dBm)",
+          "type": "number",
+          "min": -150,
+          "max": 100,
+          "default": 20.0
+        },
+        {
+          "name": "km",
+          "label": "Distance (km)",
+          "type": "number",
+          "min": 1e-06,
+          "max": 1000000000.0,
+          "default": 1.0
+        },
+        {
+          "name": "ghz",
+          "label": "Frequency (GHz)",
+          "type": "number",
+          "min": 1e-06,
+          "max": 1000,
+          "default": 2.4
+        },
+        {
+          "name": "gt",
+          "label": "Transmit antenna gain (dBi)",
+          "type": "number",
+          "min": -30,
+          "max": 80,
+          "default": 3.0
+        },
+        {
+          "name": "gr",
+          "label": "Receive antenna gain (dBi)",
+          "type": "number",
+          "min": -30,
+          "max": 80,
+          "default": 3.0
+        },
+        {
+          "name": "loss",
+          "label": "Cable and other losses (dB)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 2.0
+        },
+        {
+          "name": "sens",
+          "label": "Receiver sensitivity (dBm)",
+          "type": "number",
+          "min": -200,
+          "max": 0,
+          "default": -90.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_009",
+    "slug": "physics-kinematics-projectile-calculator",
+    "categoryCode": "cat_science",
+    "name": "Kinematics & Projectile Calculator",
+    "khName": "ឧបករណ៍គណនាស៊ីនីម៉ាទិក និងចលនាគ្រាប់",
+    "shortDescription": "Solve any motion problem with constant acceleration (SUVAT: distance, start speed, end speed, acceleration, time) or find the range, peak height and flight time of a projectile.",
+    "khShortDesc": "ដោះស្រាយបញ្ហាចលនាសំទុះថេរ (SUVAT) ឬរកចម្ងាយឆ្ងាយបំផុត កម្ពស់កំពូល និងរយៈពេលហោះនៃគ្រាប់។",
+    "limitations": "Enter plain numbers in the units shown. Results assume ideal conditions and standard gravity of 9.80665 m/s². Use them for learning and quick checks, not for safety-critical design.",
+    "group": "physics",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "physics-kinematics-projectile-calculator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "Problem type",
+          "type": "select",
+          "default": "suvat",
+          "options": [
+            {
+              "value": "suvat",
+              "label": "Constant acceleration (SUVAT)"
+            },
+            {
+              "value": "projectile",
+              "label": "Projectile"
+            }
+          ]
+        },
+        {
+          "name": "s",
+          "label": "Distance s (m)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "leave empty if unknown",
+          "example": ""
+        },
+        {
+          "name": "u",
+          "label": "Start speed u (m/s)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "leave empty if unknown",
+          "example": "0"
+        },
+        {
+          "name": "v",
+          "label": "End speed v (m/s)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "leave empty if unknown",
+          "example": ""
+        },
+        {
+          "name": "a",
+          "label": "Acceleration a (m/s²)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "leave empty if unknown",
+          "example": "10"
+        },
+        {
+          "name": "t",
+          "label": "Time t (s)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "leave empty if unknown",
+          "example": "3"
+        },
+        {
+          "name": "speed",
+          "label": "Projectile launch speed (m/s)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000.0,
+          "default": 20.0
+        },
+        {
+          "name": "angle",
+          "label": "Launch angle (degrees)",
+          "type": "number",
+          "min": 0,
+          "max": 90,
+          "default": 45.0
+        },
+        {
+          "name": "height",
+          "label": "Launch height (m)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000.0,
+          "default": 0.0
+        },
+        {
+          "name": "gravity",
+          "label": "Gravity (m/s²)",
+          "type": "number",
+          "min": 0.1,
+          "max": 30,
+          "default": 9.80665
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_010",
+    "slug": "ideal-gas-law-calculator",
+    "categoryCode": "cat_science",
+    "name": "Ideal Gas Law Calculator",
+    "khName": "ឧបករណ៍គណនាច្បាប់ឧស្ម័នឧត្តមគតិ",
+    "shortDescription": "Solve PV = nRT for the pressure, volume, moles or temperature you leave empty, with common units.",
+    "khShortDesc": "ដោះស្រាយ PV = nRT សម្រាប់សម្ពាធ មាឌ ម៉ូល ឬសីតុណ្ហភាពដែលអ្នកទុកទទេ ជាមួយឯកតាទូទៅ។",
+    "limitations": "Enter plain numbers; chemical formulas may be up to 200 characters. Atomic weights are conventional IUPAC values rounded to the usual lab precision, and solutions are treated as ideal.",
+    "group": "chemistry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ideal-gas-law-calculator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "pressure",
+          "label": "Pressure",
+          "type": "text",
+          "required": false,
+          "default": "1",
+          "placeholder": "leave empty to solve",
+          "example": "1"
+        },
+        {
+          "name": "p_unit",
+          "label": "Pressure unit",
+          "type": "select",
+          "default": "atm",
+          "options": [
+            {
+              "value": "atm",
+              "label": "atm"
+            },
+            {
+              "value": "kPa",
+              "label": "kPa"
+            },
+            {
+              "value": "bar",
+              "label": "bar"
+            },
+            {
+              "value": "Pa",
+              "label": "Pa"
+            },
+            {
+              "value": "mmHg",
+              "label": "mmHg"
+            },
+            {
+              "value": "psi",
+              "label": "psi"
+            }
+          ]
+        },
+        {
+          "name": "volume",
+          "label": "Volume",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "leave empty to solve",
+          "example": ""
+        },
+        {
+          "name": "v_unit",
+          "label": "Volume unit",
+          "type": "select",
+          "default": "L",
+          "options": [
+            {
+              "value": "L",
+              "label": "Litres"
+            },
+            {
+              "value": "m3",
+              "label": "Cubic metres"
+            },
+            {
+              "value": "mL",
+              "label": "Millilitres"
+            }
+          ]
+        },
+        {
+          "name": "moles",
+          "label": "Amount (mol)",
+          "type": "text",
+          "required": false,
+          "default": "1",
+          "placeholder": "leave empty to solve",
+          "example": "1"
+        },
+        {
+          "name": "temp",
+          "label": "Temperature",
+          "type": "text",
+          "required": false,
+          "default": "273.15",
+          "placeholder": "leave empty to solve",
+          "example": "273.15"
+        },
+        {
+          "name": "t_unit",
+          "label": "Temperature unit",
+          "type": "select",
+          "default": "K",
+          "options": [
+            {
+              "value": "K",
+              "label": "Kelvin"
+            },
+            {
+              "value": "C",
+              "label": "Celsius"
+            },
+            {
+              "value": "F",
+              "label": "Fahrenheit"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_011",
+    "slug": "molar-mass-formula-parser",
+    "categoryCode": "cat_science",
+    "name": "Molar Mass & Formula Parser",
+    "khName": "ឧបករណ៍គណនាម៉ាស់ម៉ូល និងអានរូបមន្តគីមី",
+    "shortDescription": "Read a chemical formula with brackets and hydrates, such as Ca(OH)2 or CuSO4·5H2O, and get the molar mass, atom counts and percent composition.",
+    "khShortDesc": "អានរូបមន្តគីមីដែលមានតង្កៀប និងទឹកគ្រីស្តាល់ ដូចជា Ca(OH)2 ឬ CuSO4·5H2O ហើយទទួលបានម៉ាស់ម៉ូល ចំនួនអាតូម និងភាគរយសមាសភាព។",
+    "limitations": "Enter plain numbers; chemical formulas may be up to 200 characters. Atomic weights are conventional IUPAC values rounded to the usual lab precision, and solutions are treated as ideal.",
+    "group": "chemistry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "molar-mass-formula-parser",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "formula",
+          "label": "Chemical formula",
+          "type": "text",
+          "required": false,
+          "default": "Ca(OH)2",
+          "placeholder": "CuSO4·5H2O",
+          "example": "Ca(OH)2"
+        },
+        {
+          "name": "grams",
+          "label": "Optional: grams of the substance to convert to moles (0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_012",
+    "slug": "chemistry-molarity-dilution-calculator",
+    "categoryCode": "cat_science",
+    "name": "Molarity & Dilution Calculator",
+    "khName": "ឧបករណ៍គណនាម៉ូឡារីតេ និងការលាយរំលាយ",
+    "shortDescription": "Calculate molarity (mol/L), the mass of solute needed from molarity and molar mass, or solve a dilution C1V1 = C2V2.",
+    "khShortDesc": "គណនាម៉ូឡារីតេ (mol/L) ម៉ាស់សារធាតុរំលាយដែលត្រូវការ ឬដោះស្រាយការរំលាយ C1V1 = C2V2។",
+    "limitations": "Enter plain numbers; chemical formulas may be up to 200 characters. Atomic weights are conventional IUPAC values rounded to the usual lab precision, and solutions are treated as ideal.",
+    "group": "chemistry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "chemistry-molarity-dilution-calculator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to calculate",
+          "type": "select",
+          "default": "molarity",
+          "options": [
+            {
+              "value": "molarity",
+              "label": "Molarity from mass"
+            },
+            {
+              "value": "mass",
+              "label": "Mass needed for a solution"
+            },
+            {
+              "value": "dilution",
+              "label": "Dilution C1V1 = C2V2"
+            }
+          ]
+        },
+        {
+          "name": "mass",
+          "label": "Mass of solute (g)",
+          "type": "text",
+          "required": false,
+          "default": "5.844",
+          "placeholder": "grams",
+          "example": "5.844"
+        },
+        {
+          "name": "mw",
+          "label": "Molar mass (g/mol) or a formula like NaCl",
+          "type": "text",
+          "required": false,
+          "default": "NaCl",
+          "placeholder": "58.44 or NaCl",
+          "example": "NaCl"
+        },
+        {
+          "name": "volume",
+          "label": "Solution volume (L)",
+          "type": "text",
+          "required": false,
+          "default": "0.1",
+          "placeholder": "litres",
+          "example": "0.1"
+        },
+        {
+          "name": "molarity",
+          "label": "Molarity (mol/L)",
+          "type": "text",
+          "required": false,
+          "default": "1",
+          "placeholder": "mol/L",
+          "example": "1"
+        },
+        {
+          "name": "c1",
+          "label": "C1 (stock concentration)",
+          "type": "text",
+          "required": false,
+          "default": "10",
+          "placeholder": "leave empty to solve",
+          "example": "10"
+        },
+        {
+          "name": "v1",
+          "label": "V1 (stock volume)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "leave empty to solve",
+          "example": ""
+        },
+        {
+          "name": "c2",
+          "label": "C2 (final concentration)",
+          "type": "text",
+          "required": false,
+          "default": "1",
+          "placeholder": "leave empty to solve",
+          "example": "1"
+        },
+        {
+          "name": "v2",
+          "label": "V2 (final volume)",
+          "type": "text",
+          "required": false,
+          "default": "100",
+          "placeholder": "leave empty to solve",
+          "example": "100"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_013",
+    "slug": "ph-poh-buffer-henderson-calculator",
+    "categoryCode": "cat_science",
+    "name": "pH, pOH & Buffer Calculator",
+    "khName": "ឧបករណ៍គណនា pH pOH និងសូលុយស្យុងបាហ្វើរ",
+    "shortDescription": "Convert between pH, pOH, [H+] and [OH-], find the pH of a strong acid or base, and calculate buffer pH with the Henderson-Hasselbalch equation.",
+    "khShortDesc": "បំលែងរវាង pH pOH [H+] និង [OH-] រក pH នៃអាស៊ីត ឬបាសខ្លាំង និងគណនា pH បាហ្វើរដោយសមីការ Henderson-Hasselbalch។",
+    "limitations": "Enter plain numbers; chemical formulas may be up to 200 characters. Atomic weights are conventional IUPAC values rounded to the usual lab precision, and solutions are treated as ideal.",
+    "group": "chemistry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ph-poh-buffer-henderson-calculator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "Start from",
+          "type": "select",
+          "default": "ph",
+          "options": [
+            {
+              "value": "ph",
+              "label": "pH"
+            },
+            {
+              "value": "poh",
+              "label": "pOH"
+            },
+            {
+              "value": "h",
+              "label": "[H+] (mol/L)"
+            },
+            {
+              "value": "oh",
+              "label": "[OH-] (mol/L)"
+            },
+            {
+              "value": "acid",
+              "label": "Strong acid concentration (mol/L)"
+            },
+            {
+              "value": "base",
+              "label": "Strong base concentration (mol/L)"
+            },
+            {
+              "value": "buffer",
+              "label": "Buffer (Henderson-Hasselbalch)"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Value (use 1e-5 style for tiny numbers)",
+          "type": "text",
+          "required": false,
+          "default": "3",
+          "placeholder": "3 or 1e-3",
+          "example": "3"
+        },
+        {
+          "name": "pka",
+          "label": "Buffer pKa",
+          "type": "text",
+          "required": false,
+          "default": "4.76",
+          "placeholder": "4.76",
+          "example": "4.76"
+        },
+        {
+          "name": "base_conc",
+          "label": "Buffer base [A-] (mol/L)",
+          "type": "text",
+          "required": false,
+          "default": "0.1",
+          "placeholder": "0.1",
+          "example": "0.1"
+        },
+        {
+          "name": "acid_conc",
+          "label": "Buffer weak acid [HA] (mol/L)",
+          "type": "text",
+          "required": false,
+          "default": "0.1",
+          "placeholder": "0.1",
+          "example": "0.1"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_014",
+    "slug": "radioactive-half-life-decay-calculator",
+    "categoryCode": "cat_science",
+    "name": "Radioactive Half-Life & Decay Calculator",
+    "khName": "ឧបករណ៍គណនាពាក់កណ្តាលជីវិត និងការបំបែកវិទ្យុសកម្ម",
+    "shortDescription": "From the starting amount, elapsed time and half-life, get the amount left, decay constant, mean life, time to reach a level, and the activity in becquerels.",
+    "khShortDesc": "ពីបរិមាណដំបូង ពេលកន្លងផុត និងពាក់កណ្តាលជីវិត ទទួលបានបរិមាណនៅសល់ ថេរបំបែក អាយុជាមធ្យម ពេលដល់កម្រិត និងសកម្មភាពជា becquerel។",
+    "limitations": "Enter plain numbers in the units shown. Results assume ideal conditions and standard gravity of 9.80665 m/s². Use them for learning and quick checks, not for safety-critical design.",
+    "group": "physics",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "radioactive-half-life-decay-calculator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "n0",
+          "label": "Starting amount (any unit)",
+          "type": "number",
+          "min": 0,
+          "max": 1e+30,
+          "default": 100.0
+        },
+        {
+          "name": "t",
+          "label": "Time that has passed",
+          "type": "number",
+          "min": 0,
+          "max": 1e+18,
+          "default": 5730.0
+        },
+        {
+          "name": "half",
+          "label": "Half-life",
+          "type": "number",
+          "min": 1e-12,
+          "max": 1e+18,
+          "default": 5730.0
+        },
+        {
+          "name": "unit",
+          "label": "Time unit (for both)",
+          "type": "select",
+          "default": "y",
+          "options": [
+            {
+              "value": "s",
+              "label": "Seconds"
+            },
+            {
+              "value": "min",
+              "label": "Minutes"
+            },
+            {
+              "value": "h",
+              "label": "Hours"
+            },
+            {
+              "value": "d",
+              "label": "Days"
+            },
+            {
+              "value": "y",
+              "label": "Years"
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "label": "Find the time until this % remains (0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 99.999,
+          "default": 10.0
+        },
+        {
+          "name": "molar",
+          "label": "Optional: molar mass g/mol, if the amount is in grams (0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_015",
+    "slug": "gear-ratio-pulley-rpm-torque-calculator",
+    "categoryCode": "cat_science",
+    "name": "Gear Ratio, Pulley RPM & Torque Calculator",
+    "khName": "ឧបករណ៍គណនាសមាមាត្រប្រដាប់ធ្មេញ RPM រ៉ូល និងកម្លាំងបង្វិល",
+    "shortDescription": "Get the gear or pulley ratio, output RPM, output torque and the length of an open belt for two pulleys.",
+    "khShortDesc": "ទទួលបានសមាមាត្រប្រដាប់ធ្មេញ ឬរ៉ូល RPM ចេញ កម្លាំងបង្វិលចេញ និងប្រវែងខ្សែក្រវ៉ាត់បើកសម្រាប់រ៉ូលពីរ។",
+    "limitations": "Enter plain numbers in the units shown. Results assume ideal conditions and standard gravity of 9.80665 m/s². Use them for learning and quick checks, not for safety-critical design.",
+    "group": "physics",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gear-ratio-pulley-rpm-torque-calculator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "driver",
+          "label": "Driver gear teeth or pulley diameter",
+          "type": "number",
+          "min": 0.001,
+          "max": 10000000.0,
+          "default": 20.0
+        },
+        {
+          "name": "driven",
+          "label": "Driven gear teeth or pulley diameter",
+          "type": "number",
+          "min": 0.001,
+          "max": 10000000.0,
+          "default": 60.0
+        },
+        {
+          "name": "rpm",
+          "label": "Input speed (RPM)",
+          "type": "number",
+          "min": 0,
+          "max": 10000000.0,
+          "default": 1800.0
+        },
+        {
+          "name": "torque",
+          "label": "Input torque (N·m)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000.0,
+          "default": 10.0
+        },
+        {
+          "name": "eff",
+          "label": "Efficiency (%)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 100.0
+        },
+        {
+          "name": "center",
+          "label": "Belt: centre distance (same unit as the diameters, 0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 10000000.0,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_016",
+    "slug": "fluid-reynolds-pipe-flow-calculator",
+    "categoryCode": "cat_science",
+    "name": "Reynolds Number & Pipe Flow Calculator",
+    "khName": "ឧបករណ៍គណនាលេខ Reynolds និងលំហូរក្នុងបំពង់",
+    "shortDescription": "Find the Reynolds number, the flow regime (laminar, transitional, turbulent), flow rate, friction factor and pressure drop of a fluid in a round pipe.",
+    "khShortDesc": "រកលេខ Reynolds របបលំហូរ (laminar transitional turbulent) អត្រាលំហូរ កត្តាកកិត និងការធ្លាក់សម្ពាធនៃរាវក្នុងបំពង់មូល។",
+    "limitations": "Enter plain numbers in the units shown. Results assume ideal conditions and standard gravity of 9.80665 m/s². Use them for learning and quick checks, not for safety-critical design.",
+    "group": "physics",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "fluid-reynolds-pipe-flow-calculator",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "fluid",
+          "label": "Fluid",
+          "type": "select",
+          "default": "water",
+          "options": [
+            {
+              "value": "water",
+              "label": "Water 20 °C"
+            },
+            {
+              "value": "air",
+              "label": "Air 20 °C"
+            },
+            {
+              "value": "oil",
+              "label": "Light oil (SAE 10)"
+            },
+            {
+              "value": "custom",
+              "label": "Custom fluid"
+            }
+          ]
+        },
+        {
+          "name": "velocity",
+          "label": "Flow velocity (m/s)",
+          "type": "number",
+          "min": 0,
+          "max": 100000.0,
+          "default": 1.0
+        },
+        {
+          "name": "diameter",
+          "label": "Pipe inner diameter (mm)",
+          "type": "number",
+          "min": 0.01,
+          "max": 100000.0,
+          "default": 50.0
+        },
+        {
+          "name": "density",
+          "label": "Custom fluid density (kg/m³)",
+          "type": "number",
+          "min": 0.001,
+          "max": 100000.0,
+          "default": 1000.0
+        },
+        {
+          "name": "viscosity",
+          "label": "Custom dynamic viscosity (Pa·s)",
+          "type": "number",
+          "min": 1e-09,
+          "max": 100000.0,
+          "default": 0.001
+        },
+        {
+          "name": "length",
+          "label": "Pipe length for pressure drop (m, 0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 10000000.0,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_017",
+    "slug": "transformer-turns-ratio-calculator",
+    "categoryCode": "cat_science",
+    "name": "Transformer Turns Ratio Calculator",
+    "khName": "ឧបករណ៍គណនាសមាមាត្រប្រហោងបំលែងថាមពល",
+    "shortDescription": "From the primary and secondary voltage and one winding's turns, get the turns ratio, the other winding's turns, currents and the volt-amp rating for a load.",
+    "khShortDesc": "ពីតង់ស្យុងបឋម និងបន្ទាប់បន្សំ និងចំនួនស្ពៀរមួយ ទទួលបានសមាមាត្រស្ពៀរ ចំនួនស្ពៀរម្ខាងទៀត ចរន្ត និង VA សម្រាប់បន្ទុក។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "transformer-turns-ratio-calculator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "vp",
+          "label": "Primary voltage (V)",
+          "type": "number",
+          "min": 0.001,
+          "max": 1000000000.0,
+          "default": 230.0
+        },
+        {
+          "name": "vs",
+          "label": "Secondary voltage (V)",
+          "type": "number",
+          "min": 0.001,
+          "max": 1000000000.0,
+          "default": 12.0
+        },
+        {
+          "name": "np",
+          "label": "Primary turns",
+          "type": "number",
+          "min": 1,
+          "max": 10000000.0,
+          "default": 1000
+        },
+        {
+          "name": "load_kind",
+          "label": "Load given as",
+          "type": "select",
+          "default": "va",
+          "options": [
+            {
+              "value": "va",
+              "label": "Volt-amps (VA)"
+            },
+            {
+              "value": "amps",
+              "label": "Secondary current (A)"
+            }
+          ]
+        },
+        {
+          "name": "load",
+          "label": "Load",
+          "type": "number",
+          "min": 0.0001,
+          "max": 1000000000.0,
+          "default": 100.0
+        },
+        {
+          "name": "efficiency",
+          "label": "Efficiency (%)",
+          "type": "number",
+          "min": 10,
+          "max": 100,
+          "default": 95.0
+        },
+        {
+          "name": "frequency",
+          "label": "Frequency (Hz)",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 50.0
+        },
+        {
+          "name": "flux",
+          "label": "Maximum core flux density (tesla)",
+          "type": "number",
+          "min": 0.1,
+          "max": 2.5,
+          "default": 1.2
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_018",
+    "slug": "three-phase-power-factor-correction-calculator",
+    "categoryCode": "cat_science",
+    "name": "Three-Phase Power Factor Correction Calculator",
+    "khName": "ឧបករណ៍គណនាការកែតម្រូវកត្តាថាមពលបីដំណាក់",
+    "shortDescription": "Find the capacitor bank (kvar and microfarads) needed to raise a three-phase load's power factor, and the current and bill savings.",
+    "khShortDesc": "រកធនាគារកុងដង់សាទ័រ (kvar និង microfarad) ដែលត្រូវការដើម្បីបង្កើនកត្តាថាមពលនៃបន្ទុកបីដំណាក់ និងការសន្សំចរន្ត។",
+    "limitations": "Enter plain numbers (scientific notation such as 1e-6 is fine where a text box is shown). Values are checked for sensible ranges. Results are design aids, so always check critical circuits against datasheets and the electrical code.",
+    "group": "electrical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "three-phase-power-factor-correction-calculator",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "kw",
+          "label": "Real power of the load (kW)",
+          "type": "number",
+          "min": 0.001,
+          "max": 10000000.0,
+          "default": 100.0
+        },
+        {
+          "name": "pf_now",
+          "label": "Present power factor",
+          "type": "number",
+          "min": 0.1,
+          "max": 0.9999,
+          "default": 0.8
+        },
+        {
+          "name": "pf_target",
+          "label": "Target power factor",
+          "type": "number",
+          "min": 0.2,
+          "max": 1.0,
+          "default": 0.95
+        },
+        {
+          "name": "voltage",
+          "label": "Line-to-line voltage (V)",
+          "type": "number",
+          "min": 50,
+          "max": 1000000.0,
+          "default": 400.0
+        },
+        {
+          "name": "frequency",
+          "label": "Frequency (Hz)",
+          "type": "number",
+          "min": 10,
+          "max": 1000,
+          "default": 50.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_019",
+    "slug": "torque-horsepower-rpm-calculator",
+    "categoryCode": "cat_science",
+    "name": "Torque, Horsepower & RPM Calculator",
+    "khName": "ឧបករណ៍គណនាកម្លាំងបង្វិល កម្លាំងសេះ និង RPM",
+    "shortDescription": "Convert between torque, power and engine or motor speed in N·m, lb·ft, kW, hp and PS, solving for whichever one you leave out.",
+    "khShortDesc": "បំលែងរវាងកម្លាំងបង្វិល ថាមពល និងល្បឿនម៉ាស៊ីន ឬម៉ូទ័រ គិតជា N·m lb·ft kW hp និង PS ដោយរកអ្វីដែលអ្នកទុកចោល។",
+    "limitations": "Enter plain numbers in the units shown. Results assume ideal conditions and standard gravity of 9.80665 m/s². Use them for learning and quick checks, not for safety-critical design.",
+    "group": "physics",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "torque-horsepower-rpm-calculator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "solve",
+          "label": "Find",
+          "type": "select",
+          "default": "power",
+          "options": [
+            {
+              "value": "power",
+              "label": "Power"
+            },
+            {
+              "value": "torque",
+              "label": "Torque"
+            },
+            {
+              "value": "rpm",
+              "label": "Speed (RPM)"
+            }
+          ]
+        },
+        {
+          "name": "torque",
+          "label": "Torque",
+          "type": "number",
+          "min": 0.0001,
+          "max": 1000000000.0,
+          "default": 200.0
+        },
+        {
+          "name": "torque_unit",
+          "label": "Torque unit",
+          "type": "select",
+          "default": "nm",
+          "options": [
+            {
+              "value": "nm",
+              "label": "N·m"
+            },
+            {
+              "value": "lbft",
+              "label": "lb·ft"
+            }
+          ]
+        },
+        {
+          "name": "rpm",
+          "label": "Speed (RPM)",
+          "type": "number",
+          "min": 0.01,
+          "max": 10000000.0,
+          "default": 3000.0
+        },
+        {
+          "name": "power",
+          "label": "Power",
+          "type": "number",
+          "min": 0.0001,
+          "max": 1000000000.0,
+          "default": 62.83
+        },
+        {
+          "name": "power_unit",
+          "label": "Power unit",
+          "type": "select",
+          "default": "kw",
+          "options": [
+            {
+              "value": "kw",
+              "label": "kW"
+            },
+            {
+              "value": "hp",
+              "label": "hp (mechanical)"
+            },
+            {
+              "value": "ps",
+              "label": "PS (metric hp)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "sci_020",
+    "slug": "stoichiometry-limiting-reactant-calculator",
+    "categoryCode": "cat_science",
+    "name": "Stoichiometry & Limiting Reactant Calculator",
+    "khName": "ឧបករណ៍គណនា Stoichiometry និងសារធាតុកំណត់",
+    "shortDescription": "Enter a balanced reaction and the grams of each reactant to find the limiting reactant, the theoretical yield of each product, what is left over and the percent yield.",
+    "khShortDesc": "បញ្ចូលសមីការតុល្យ និងក្រាមនៃសារធាតុប្រតិកម្មនីមួយៗ ដើម្បីរកសារធាតុកំណត់ ទិន្នផលទ្រឹស្តី សារធាតុនៅសល់ និងភាគរយទិន្នផល។",
+    "limitations": "Enter plain numbers; chemical formulas may be up to 200 characters. Atomic weights are conventional IUPAC values rounded to the usual lab precision, and solutions are treated as ideal.",
+    "group": "chemistry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "stoichiometry-limiting-reactant-calculator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "equation",
+          "label": "Balanced equation",
+          "type": "text",
+          "required": false,
+          "default": "2H2 + O2 -> 2H2O",
+          "placeholder": "2H2 + O2 -> 2H2O",
+          "example": "2H2 + O2 -> 2H2O"
+        },
+        {
+          "name": "amounts",
+          "label": "Grams of each reactant (formula = grams)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "H2 = 4",
+          "example": "H2 = 4\nO2 = 40"
+        },
+        {
+          "name": "actual",
+          "label": "Actual product obtained in grams (0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000.0,
+          "default": 0.0
+        },
+        {
+          "name": "product",
+          "label": "Product for percent yield (optional)",
+          "type": "text",
+          "required": false,
+          "default": "H2O",
+          "placeholder": "H2O",
+          "example": "H2O"
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

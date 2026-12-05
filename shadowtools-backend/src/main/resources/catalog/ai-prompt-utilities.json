@@ -1,0 +1,1200 @@
+[
+  {
+    "code": "prompt_001",
+    "slug": "llm-token-context-window-estimator",
+    "categoryCode": "cat_prompt",
+    "name": "LLM Token & Context Window Estimator",
+    "khName": "ឧបករណ៍ប៉ាន់ស្មាន Token និង Context Window របស់ LLM",
+    "shortDescription": "Estimate the token count of any text (prose, code or non-Latin script) and see what share of 8k, 32k, 128k, 200k and 1M context windows it uses, with room left for the reply.",
+    "khShortDesc": "ប៉ាន់ស្មានចំនួន token នៃអត្ថបទណាមួយ (សរសេរធម្មតា កូដ ឬអក្សរមិនមែនឡាតាំង) ហើយមើលភាគរយដែលវាប្រើនៃ context window 8k 32k 128k 200k និង 1M ជាមួយកន្លែងទំនេរសម្រាប់ចម្លើយ។",
+    "limitations": "Paste up to 200,000 characters. Token counts are estimates (usually within about 15 to 25 percent) because every model has its own tokenizer. Nothing is sent to any AI service.",
+    "group": "estimate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "llm-token-context-window-estimator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Text to measure",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "You are a helpful assistant. Summarize the following report in five bullet point",
+          "example": "You are a helpful assistant. Summarize the following report in five bullet points.\n\ndef add(a, b):\n    return a + b\n"
+        },
+        {
+          "name": "kind",
+          "label": "Text type",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "prose",
+              "label": "Prose or chat"
+            },
+            {
+              "value": "code",
+              "label": "Source code"
+            }
+          ]
+        },
+        {
+          "name": "reserve",
+          "label": "Tokens to keep free for the reply",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 1000
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_002",
+    "slug": "prompt-template-variable-expander",
+    "categoryCode": "cat_prompt",
+    "name": "Prompt Template Variable Expander",
+    "khName": "ឧបករណ៍ពង្រីកគំរូ Prompt ជាមួយអថេរ",
+    "shortDescription": "Fill a prompt template that has double-brace variables from every row of a CSV or JSON list and get one ready-to-run prompt per row, as a list or a JSONL download.",
+    "khShortDesc": "បំពេញគំរូ prompt ដែលមានអថេរក្នុងវង់ក្រចកពីរ ពីគ្រប់ជួរនៃ CSV ឬបញ្ជី JSON ហើយទទួលបាន prompt មួយក្នុងមួយជួរ ជាបញ្ជី ឬ JSONL សម្រាប់ទាញយក។",
+    "limitations": "Paste up to 200,000 characters or 1,000 rows. The result is text or JSON for you to copy. Nothing is sent to any AI service and nothing is stored.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "prompt-template-variable-expander",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "template",
+          "label": "Template (put each variable in double curly braces)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Write a {{tone}} product description for {{product}} in {{words}} words.",
+          "example": "Write a {{tone}} product description for {{product}} in {{words}} words."
+        },
+        {
+          "name": "format",
+          "label": "Data format",
+          "type": "select",
+          "default": "csv",
+          "options": [
+            {
+              "value": "csv",
+              "label": "CSV (first row = column names)"
+            },
+            {
+              "value": "json",
+              "label": "JSON list of objects"
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "label": "Data rows",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "product,tone,words",
+          "example": "product,tone,words\nLED desk lamp,friendly,40\nSteel water bottle,professional,60"
+        },
+        {
+          "name": "missing",
+          "label": "If a variable has no value",
+          "type": "select",
+          "default": "error",
+          "options": [
+            {
+              "value": "error",
+              "label": "Stop with an error"
+            },
+            {
+              "value": "keep",
+              "label": "Leave {{name}} as is"
+            },
+            {
+              "value": "blank",
+              "label": "Replace with nothing"
+            }
+          ]
+        },
+        {
+          "name": "output",
+          "label": "Result",
+          "type": "select",
+          "default": "report",
+          "options": [
+            {
+              "value": "report",
+              "label": "List of prompts"
+            },
+            {
+              "value": "jsonl",
+              "label": "Download JSONL"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_003",
+    "slug": "finetuning-jsonl-validator-counter",
+    "categoryCode": "cat_prompt",
+    "name": "Fine-tuning JSONL Validator & Counter",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់ និងរាប់ JSONL សម្រាប់ Fine-tuning",
+    "shortDescription": "Check a chat-format .jsonl training file line by line: valid JSON, a messages list, allowed roles, empty turns and a final assistant reply. Counts examples and estimates tokens.",
+    "khShortDesc": "ពិនិត្យឯកសារ .jsonl ទម្រង់ chat ជាបន្ទាត់ៗ៖ JSON ត្រឹមត្រូវ បញ្ជី messages តួនាទីអនុញ្ញាត វេនទទេ និងចម្លើយចុងក្រោយរបស់ assistant។ រាប់ឧទាហរណ៍ និងប៉ាន់ស្មាន token។",
+    "limitations": "Paste up to 200,000 characters. Checks are rule-based and offline, so use the real provider tools for a final test. Nothing is stored.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "finetuning-jsonl-validator-counter",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": {
+        "label": "JSONL file (or paste below)",
+        "accept": [
+          ".jsonl",
+          ".json",
+          ".txt"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "jsonl",
+          "label": "JSONL text (or upload a file)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are concise.\"},{\"role\":\"user\",\"cont",
+          "example": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are concise.\"},{\"role\":\"user\",\"content\":\"Hi\"},{\"role\":\"assistant\",\"content\":\"Hello!\"}]}\n{\"messages\":[{\"role\":\"user\",\"content\":\"Capital of France?\"},{\"role\":\"assistant\",\"content\":\"Paris.\"}]}\n{\"system\":\"Be brief.\",\"messages\":[{\"role\":\"user\",\"content\":\"2+2?\"},{\"role\":\"assistant\",\"content\":\"4\"}]}"
+        },
+        {
+          "name": "min_examples",
+          "label": "Minimum examples you expect",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_004",
+    "slug": "chat-transcript-json-markdown-converter",
+    "categoryCode": "cat_prompt",
+    "name": "Chat Transcript JSON ⇄ Markdown Converter",
+    "khName": "ឧបករណ៍បំលែងប្រតិចារិកជជែក JSON ⇄ Markdown",
+    "shortDescription": "Convert a chat log between JSON (OpenAI or Anthropic message style) and readable Markdown with System, User and Assistant headings, in either direction.",
+    "khShortDesc": "បំលែងកំណត់ត្រាជជែករវាង JSON (ទម្រង់សារ OpenAI ឬ Anthropic) និង Markdown ងាយអានជាមួយចំណងជើង System User និង Assistant ក្នុងទិសដៅណាមួយ។",
+    "limitations": "Paste up to 200,000 characters or 1,000 rows. The result is text or JSON for you to copy. Nothing is sent to any AI service and nothing is stored.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "chat-transcript-json-markdown-converter",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "direction",
+          "label": "Convert",
+          "type": "select",
+          "default": "json_to_md",
+          "options": [
+            {
+              "value": "json_to_md",
+              "label": "JSON to Markdown"
+            },
+            {
+              "value": "md_to_json",
+              "label": "Markdown to JSON"
+            }
+          ]
+        },
+        {
+          "name": "style",
+          "label": "JSON style",
+          "type": "select",
+          "default": "chat",
+          "options": [
+            {
+              "value": "chat",
+              "label": "Messages list with a system message (OpenAI style)"
+            },
+            {
+              "value": "claude",
+              "label": "system field plus messages (Anthropic style)"
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "label": "Input",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are helpful.\"},{\"role\":\"user\",\"cont",
+          "example": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are helpful.\"},{\"role\":\"user\",\"content\":\"Hello\"},{\"role\":\"assistant\",\"content\":\"Hi! How can I help?\"}]}"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_005",
+    "slug": "llm-api-cost-throughput-calculator",
+    "categoryCode": "cat_prompt",
+    "name": "LLM API Cost & Throughput Calculator",
+    "khName": "ឧបករណ៍គណនាថ្លៃ និង Throughput របស់ LLM API",
+    "shortDescription": "Enter tokens per call, calls per day and your model's price per million tokens to get the daily, monthly and yearly cost, with prompt caching savings and time per call.",
+    "khShortDesc": "បញ្ចូល token ក្នុងមួយការហៅ ចំនួនការហៅក្នុងមួយថ្ងៃ និងតម្លៃម៉ូដែលក្នុង 1 លាន token ដើម្បីទទួលបានថ្លៃប្រចាំថ្ងៃ ខែ និងឆ្នាំ ជាមួយការសន្សំ caching និងពេលវេលាក្នុងមួយការហៅ។",
+    "limitations": "Paste up to 200,000 characters. Token counts are estimates (usually within about 15 to 25 percent) because every model has its own tokenizer. Nothing is sent to any AI service.",
+    "group": "estimate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "llm-api-cost-throughput-calculator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "in_tokens",
+          "label": "Input tokens per call",
+          "type": "number",
+          "min": 0,
+          "max": 10000000,
+          "default": 2000
+        },
+        {
+          "name": "out_tokens",
+          "label": "Output tokens per call",
+          "type": "number",
+          "min": 0,
+          "max": 10000000,
+          "default": 500
+        },
+        {
+          "name": "calls",
+          "label": "Calls per day",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 5000
+        },
+        {
+          "name": "in_price",
+          "label": "Input price per 1M tokens",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 3.0
+        },
+        {
+          "name": "out_price",
+          "label": "Output price per 1M tokens",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 15.0
+        },
+        {
+          "name": "cached_pct",
+          "label": "Share of input served from cache (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "cache_price",
+          "label": "Cached input price per 1M tokens",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 0.3
+        },
+        {
+          "name": "speed",
+          "label": "Output speed (tokens per second)",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "default": 60.0
+        },
+        {
+          "name": "batch_disc",
+          "label": "Batch discount (%)",
+          "type": "number",
+          "min": 0,
+          "max": 90,
+          "default": 0
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_006",
+    "slug": "structured-output-json-schema-builder",
+    "categoryCode": "cat_prompt",
+    "name": "Structured Output JSON Schema Builder",
+    "khName": "ឧបករណ៍បង្កើត JSON Schema សម្រាប់ Structured Output",
+    "shortDescription": "Turn a sample JSON object into a JSON Schema. Strict mode sets additionalProperties to false and makes every field required, as structured-output APIs expect.",
+    "khShortDesc": "បំលែងគំរូ JSON ទៅជា JSON Schema។ របៀបតឹងរឹងកំណត់ additionalProperties ជា false និងធ្វើឱ្យគ្រប់វាលចាំបាច់ ដូច API structured output ត្រូវការ។",
+    "limitations": "Paste up to 200,000 characters or 1,000 rows. The result is text or JSON for you to copy. Nothing is sent to any AI service and nothing is stored.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "structured-output-json-schema-builder",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "sample",
+          "label": "Sample JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "{\"name\":\"Dara\",\"age\":31,\"email\":\"dara@example.com\",\"active\":true,\"tags\":[\"a\",\"b\"",
+          "example": "{\"name\":\"Dara\",\"age\":31,\"email\":\"dara@example.com\",\"active\":true,\"tags\":[\"a\",\"b\"],\"address\":{\"city\":\"Phnom Penh\",\"zip\":null},\"signup\":\"2026-12-05T10:00:00Z\"}"
+        },
+        {
+          "name": "strict",
+          "label": "Strict (additionalProperties: false, all fields required)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "formats",
+          "label": "Detect formats (date-time, email, uri, uuid)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "title",
+          "label": "Schema name",
+          "type": "text",
+          "required": false,
+          "default": "person",
+          "placeholder": "person",
+          "example": "person"
+        },
+        {
+          "name": "wrap",
+          "label": "Wrap as",
+          "type": "select",
+          "default": "plain",
+          "options": [
+            {
+              "value": "plain",
+              "label": "Plain JSON Schema"
+            },
+            {
+              "value": "response_format",
+              "label": "Structured-output response_format"
+            },
+            {
+              "value": "tool",
+              "label": "Tool definition input_schema"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_007",
+    "slug": "xml-tag-prompt-wrapper",
+    "categoryCode": "cat_prompt",
+    "name": "XML Tag Prompt Wrapper",
+    "khName": "ឧបករណ៍រុំ Prompt ជាមួយស្លាក XML",
+    "shortDescription": "Wrap instructions, context, examples and the user query in clean XML tags so a model can tell each part apart. Choose the tag names and the order.",
+    "khShortDesc": "រុំការណែនាំ បរិបទ ឧទាហរណ៍ និងសំណួរអ្នកប្រើក្នុងស្លាក XML ស្អាត ដើម្បីឱ្យម៉ូដែលញែកផ្នែកនីមួយៗបាន។ ជ្រើសឈ្មោះស្លាក និងលំដាប់។",
+    "limitations": "Paste up to 200,000 characters or 1,000 rows. The result is text or JSON for you to copy. Nothing is sent to any AI service and nothing is stored.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "xml-tag-prompt-wrapper",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "instructions",
+          "label": "Instructions",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Answer in two sentences. Use a friendly tone.",
+          "example": "Answer in two sentences. Use a friendly tone."
+        },
+        {
+          "name": "context",
+          "label": "Context or documents",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Shadow Tools is a free set of online file and developer tools.",
+          "example": "Shadow Tools is a free set of online file and developer tools."
+        },
+        {
+          "name": "examples",
+          "label": "Examples (separate examples with a line containing only ---)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Q: What is it?",
+          "example": "Q: What is it?\nA: A tool site.\n---\nQ: Is it free?\nA: Yes."
+        },
+        {
+          "name": "query",
+          "label": "User query",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "What can I do with it?",
+          "example": "What can I do with it?"
+        },
+        {
+          "name": "order",
+          "label": "Order",
+          "type": "select",
+          "default": "ice_q",
+          "options": [
+            {
+              "value": "ice_q",
+              "label": "Instructions, context, examples, query"
+            },
+            {
+              "value": "ctx_first",
+              "label": "Context first, then instructions, examples, query"
+            },
+            {
+              "value": "q_last",
+              "label": "Everything, with the query last (long-context style)"
+            }
+          ]
+        },
+        {
+          "name": "tags",
+          "label": "Tag names (instructions, context, examples, query)",
+          "type": "text",
+          "required": false,
+          "default": "instructions, context, examples, query",
+          "placeholder": "instructions, context, examples, query",
+          "example": "instructions, context, examples, query"
+        },
+        {
+          "name": "numbered",
+          "label": "Number the examples (<example index=1>)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_008",
+    "slug": "rag-text-chunker-preview",
+    "categoryCode": "cat_prompt",
+    "name": "RAG Text Chunker Preview",
+    "khName": "ឧបករណ៍មើលជាមុនការបំបែកអត្ថបទសម្រាប់ RAG",
+    "shortDescription": "Split long text into fixed-size, sentence or paragraph chunks with a chosen size and overlap (in tokens or characters) and preview every chunk before you embed it.",
+    "khShortDesc": "បំបែកអត្ថបទវែងជាបំណែកទំហំថេរ ប្រយោគ ឬកថាខណ្ឌ ជាមួយទំហំ និងការត្រួតគ្នាតាមតម្រូវ (token ឬតួអក្សរ) ហើយមើលជាមុនគ្រប់បំណែកមុនបង្កប់។",
+    "limitations": "Paste up to 200,000 characters or 1,000 rows. The result is text or JSON for you to copy. Nothing is sent to any AI service and nothing is stored.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rag-text-chunker-preview",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Text to split",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Retrieval-augmented generation finds relevant passages first. Then a model answe",
+          "example": "Retrieval-augmented generation finds relevant passages first. Then a model answers using them.\n\nChunk size matters. Too small and context is lost. Too large and search gets noisy.\n\nOverlap keeps sentences from being cut off at the edges. It costs a little extra storage."
+        },
+        {
+          "name": "strategy",
+          "label": "Split by",
+          "type": "select",
+          "default": "sentence",
+          "options": [
+            {
+              "value": "fixed",
+              "label": "Fixed size"
+            },
+            {
+              "value": "sentence",
+              "label": "Sentences"
+            },
+            {
+              "value": "paragraph",
+              "label": "Paragraphs"
+            }
+          ]
+        },
+        {
+          "name": "unit",
+          "label": "Size unit",
+          "type": "select",
+          "default": "tokens",
+          "options": [
+            {
+              "value": "tokens",
+              "label": "Estimated tokens"
+            },
+            {
+              "value": "chars",
+              "label": "Characters"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "label": "Chunk size",
+          "type": "number",
+          "min": 5,
+          "max": 20000,
+          "default": 40
+        },
+        {
+          "name": "overlap",
+          "label": "Overlap",
+          "type": "number",
+          "min": 0,
+          "max": 10000,
+          "default": 10
+        },
+        {
+          "name": "preview",
+          "label": "Characters to preview per chunk",
+          "type": "number",
+          "min": 20,
+          "max": 2000,
+          "default": 80
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_009",
+    "slug": "prompt-ab-diff-comparator",
+    "categoryCode": "cat_prompt",
+    "name": "Prompt A/B Diff Comparator",
+    "khName": "ឧបករណ៍ប្រៀបធៀបភាពខុសគ្នា Prompt A/B",
+    "shortDescription": "Compare two versions of a prompt by line or by word. See what was added and removed, the percentage changed, and the token difference.",
+    "khShortDesc": "ប្រៀបធៀប prompt ពីរកំណែតាមបន្ទាត់ ឬតាមពាក្យ។ មើលអ្វីដែលបានបន្ថែម និងលុប ភាគរយដែលផ្លាស់ប្តូរ និងភាពខុសគ្នា token។",
+    "limitations": "Paste up to 200,000 characters. Checks are rule-based and offline, so use the real provider tools for a final test. Nothing is stored.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "prompt-ab-diff-comparator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "a",
+          "label": "Version A (original)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "You are a helpful assistant.",
+          "example": "You are a helpful assistant.\nAnswer in one paragraph.\nUse simple words."
+        },
+        {
+          "name": "b",
+          "label": "Version B (new)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "You are a helpful assistant.",
+          "example": "You are a helpful assistant.\nAnswer in two short paragraphs.\nUse simple words.\nCite your sources."
+        },
+        {
+          "name": "mode",
+          "label": "Compare by",
+          "type": "select",
+          "default": "line",
+          "options": [
+            {
+              "value": "line",
+              "label": "Lines"
+            },
+            {
+              "value": "word",
+              "label": "Words"
+            }
+          ]
+        },
+        {
+          "name": "ignore_ws",
+          "label": "Ignore extra spaces",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_010",
+    "slug": "prompt-pii-secret-scrubber",
+    "categoryCode": "cat_prompt",
+    "name": "Prompt PII & Secret Scrubber",
+    "khName": "ឧបករណ៍លុបព័ត៌មានផ្ទាល់ខ្លួន និងសម្ងាត់ចេញពី Prompt",
+    "shortDescription": "Redact emails, phone numbers, API keys, tokens, passwords, private keys, card numbers and IP addresses from text before you paste it into an outside AI tool. Runs fully offline.",
+    "khShortDesc": "លុបអ៊ីមែល លេខទូរស័ព្ទ API key token ពាក្យសម្ងាត់ private key លេខកាត និង IP ចេញពីអត្ថបទ មុនបិទភ្ជាប់ក្នុងឧបករណ៍ AI ខាងក្រៅ។ ដំណើរការគ្មានអ៊ីនធឺណិតទាំងស្រុង។",
+    "limitations": "Paste up to 200,000 characters. Checks are rule-based and offline, so use the real provider tools for a final test. Nothing is stored.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "prompt-pii-secret-scrubber",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Text to clean",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Contact dara@example.com or +855 12 345 678.",
+          "example": "Contact dara@example.com or +855 12 345 678.\nServer 192.168.1.10 uses api_key=sk-abcdefghijklmnop1234 and password: hunter2hunter2\nCard 4111 1111 1111 1111\nDB: postgres://admin:s3cret@db.local/app"
+        },
+        {
+          "name": "email",
+          "label": "Emails",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "phone",
+          "label": "Phone numbers",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "api_key",
+          "label": "API keys and tokens",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "ip",
+          "label": "IP addresses",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "card",
+          "label": "Card numbers (checked with Luhn)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "url_cred",
+          "label": "Passwords inside URLs",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "style",
+          "label": "Replace with",
+          "type": "select",
+          "default": "numbered",
+          "options": [
+            {
+              "value": "numbered",
+              "label": "[EMAIL_1], [EMAIL_2] (same value = same number)"
+            },
+            {
+              "value": "plain",
+              "label": "[EMAIL]"
+            },
+            {
+              "value": "mask",
+              "label": "*** (stars)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_011",
+    "slug": "tool-function-calling-schema-validator",
+    "categoryCode": "cat_prompt",
+    "name": "Tool / Function-Calling Schema Validator",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់ Schema ហៅ Tool / Function",
+    "shortDescription": "Validate tool or function definitions (OpenAI, Anthropic or Gemini style): names, descriptions, parameter schema types, required fields, enums and strict-mode rules.",
+    "khShortDesc": "ផ្ទៀងផ្ទាត់និយមន័យ tool ឬ function (ស្ទីល OpenAI Anthropic ឬ Gemini)៖ ឈ្មោះ ការពិពណ៌នា ប្រភេទ schema ប៉ារ៉ាម៉ែត្រ វាលចាំបាច់ enum និងច្បាប់ strict mode។",
+    "limitations": "Paste up to 200,000 characters. Checks are rule-based and offline, so use the real provider tools for a final test. Nothing is stored.",
+    "group": "check",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "tool-function-calling-schema-validator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "tools",
+          "label": "Tool definition(s) as JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "[{\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"description\":\"Get the weat",
+          "example": "[{\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"description\":\"Get the weather for a city\",\"strict\":true,\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\",\"description\":\"City name\"},\"unit\":{\"type\":\"string\",\"enum\":[\"c\",\"f\"]}},\"required\":[\"city\",\"unit\"],\"additionalProperties\":false}}}]"
+        },
+        {
+          "name": "provider",
+          "label": "Style",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "gpt",
+              "label": "OpenAI"
+            },
+            {
+              "value": "claude",
+              "label": "Anthropic"
+            },
+            {
+              "value": "gemini",
+              "label": "Gemini"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_012",
+    "slug": "few-shot-example-formatter",
+    "categoryCode": "cat_prompt",
+    "name": "Few-Shot Example Formatter",
+    "khName": "ឧបករណ៍រៀបចំឧទាហរណ៍ Few-Shot",
+    "shortDescription": "Format input and output pairs into consistent few-shot blocks (XML, Markdown or plain labels) or into chat-style JSONL for training or testing.",
+    "khShortDesc": "រៀបចំគូ input និង output ជាប្លុក few-shot ស្របគ្នា (XML Markdown ឬស្លាកធម្មតា) ឬជា JSONL បែប chat សម្រាប់បណ្តុះបណ្តាល ឬសាកល្បង។",
+    "limitations": "Paste up to 200,000 characters or 1,000 rows. The result is text or JSON for you to copy. Nothing is sent to any AI service and nothing is stored.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "few-shot-example-formatter",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "pairs",
+          "label": "Pairs (input => output, one per line; or use Input:/Output: blocks separated by ---)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Great phone, love it => positive",
+          "example": "Great phone, love it => positive\nBroke after a week => negative\nIt is okay I guess => neutral"
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "xml",
+          "options": [
+            {
+              "value": "xml",
+              "label": "XML <example> blocks"
+            },
+            {
+              "value": "markdown",
+              "label": "Markdown"
+            },
+            {
+              "value": "plain",
+              "label": "Plain labels"
+            },
+            {
+              "value": "jsonl",
+              "label": "Chat JSONL"
+            }
+          ]
+        },
+        {
+          "name": "in_label",
+          "label": "Input label",
+          "type": "text",
+          "required": false,
+          "default": "Input",
+          "placeholder": "Input",
+          "example": "Input"
+        },
+        {
+          "name": "out_label",
+          "label": "Output label",
+          "type": "text",
+          "required": false,
+          "default": "Output",
+          "placeholder": "Output",
+          "example": "Output"
+        },
+        {
+          "name": "system",
+          "label": "System prompt (JSONL only, optional)",
+          "type": "text",
+          "required": false,
+          "default": "Classify the sentiment.",
+          "example": "Classify the sentiment."
+        },
+        {
+          "name": "number",
+          "label": "Number the examples",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_013",
+    "slug": "embedding-vector-storage-calculator",
+    "categoryCode": "cat_prompt",
+    "name": "Embedding Vector Storage Calculator",
+    "khName": "ឧបករណ៍គណនាទំហំផ្ទុក Embedding Vector",
+    "shortDescription": "Work out RAM and disk for a vector index from vector count, dimensions and number type (float32, float16, int8, binary), plus HNSW graph overhead and metadata.",
+    "khShortDesc": "គណនា RAM និងថាស សម្រាប់ vector index ពីចំនួន vector វិមាត្រ និងប្រភេទលេខ (float32 float16 int8 binary) បូកនឹងថ្លៃក្រាហ្វ HNSW និង metadata។",
+    "limitations": "Paste up to 200,000 characters. Token counts are estimates (usually within about 15 to 25 percent) because every model has its own tokenizer. Nothing is sent to any AI service.",
+    "group": "estimate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "embedding-vector-storage-calculator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "Number of vectors",
+          "type": "number",
+          "min": 1,
+          "max": 100000000000,
+          "default": 5000000
+        },
+        {
+          "name": "dims",
+          "label": "Dimensions",
+          "type": "number",
+          "min": 1,
+          "max": 65536,
+          "default": 1536
+        },
+        {
+          "name": "dtype",
+          "label": "Number type",
+          "type": "select",
+          "default": "float32",
+          "options": [
+            {
+              "value": "float32",
+              "label": "float32 (4 bytes)"
+            },
+            {
+              "value": "float16",
+              "label": "float16 (2 bytes)"
+            },
+            {
+              "value": "int8",
+              "label": "int8 (1 byte)"
+            },
+            {
+              "value": "binary",
+              "label": "binary (1 bit)"
+            }
+          ]
+        },
+        {
+          "name": "m",
+          "label": "HNSW M (links per node)",
+          "type": "number",
+          "min": 2,
+          "max": 128,
+          "default": 16
+        },
+        {
+          "name": "meta_bytes",
+          "label": "Metadata per vector (bytes)",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 200
+        },
+        {
+          "name": "replicas",
+          "label": "Copies (replicas)",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 1
+        },
+        {
+          "name": "keep_original",
+          "label": "Also keep full float32 vectors on disk (for re-ranking)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_014",
+    "slug": "csv-to-prompt-jsonl-builder",
+    "categoryCode": "cat_prompt",
+    "name": "CSV to Prompt JSONL Builder",
+    "khName": "ឧបករណ៍បង្កើត JSONL Prompt ពី CSV",
+    "shortDescription": "Map CSV columns to system, user and assistant messages and build a chat-format .jsonl file with a row-by-row check for empty values.",
+    "khShortDesc": "ផ្គូផ្គងជួរឈរ CSV ទៅសារ system user និង assistant ហើយបង្កើតឯកសារ .jsonl ទម្រង់ chat ជាមួយការពិនិត្យតម្លៃទទេជួរម្តងមួយៗ។",
+    "limitations": "Paste up to 200,000 characters or 1,000 rows. The result is text or JSON for you to copy. Nothing is sent to any AI service and nothing is stored.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-to-prompt-jsonl-builder",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "csv",
+          "label": "CSV (first row = column names)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "question,answer,topic",
+          "example": "question,answer,topic\nWhat is 2+2?,4,math\nCapital of Cambodia?,Phnom Penh,geography\nColor of the sky?,Blue,science"
+        },
+        {
+          "name": "user_col",
+          "label": "Column for the user message",
+          "type": "text",
+          "required": false,
+          "default": "question",
+          "placeholder": "question",
+          "example": "question"
+        },
+        {
+          "name": "assistant_col",
+          "label": "Column for the assistant reply",
+          "type": "text",
+          "required": false,
+          "default": "answer",
+          "placeholder": "answer",
+          "example": "answer"
+        },
+        {
+          "name": "system_col",
+          "label": "Column for the system message (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "topic",
+          "example": ""
+        },
+        {
+          "name": "system_text",
+          "label": "Same system message for every row (optional)",
+          "type": "text",
+          "required": false,
+          "default": "You are a concise tutor.",
+          "example": "You are a concise tutor."
+        },
+        {
+          "name": "skip",
+          "label": "Rows with empty values",
+          "type": "select",
+          "default": "skip",
+          "options": [
+            {
+              "value": "skip",
+              "label": "Skip them"
+            },
+            {
+              "value": "error",
+              "label": "Stop with an error"
+            }
+          ]
+        },
+        {
+          "name": "output",
+          "label": "Result",
+          "type": "select",
+          "default": "report",
+          "options": [
+            {
+              "value": "report",
+              "label": "Preview and counts"
+            },
+            {
+              "value": "jsonl",
+              "label": "Download JSONL"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_015",
+    "slug": "prompt-whitespace-token-compressor",
+    "categoryCode": "cat_prompt",
+    "name": "Prompt Whitespace & Token Compressor",
+    "khName": "ឧបករណ៍បង្រួមចន្លោះទទេ និង Token ក្នុង Prompt",
+    "shortDescription": "Trim a prompt safely: remove trailing spaces, extra blank lines, repeated spaces, duplicate lines and HTML comments. Code blocks stay untouched. Shows tokens before and after.",
+    "khShortDesc": "កាត់បន្ថយ prompt ដោយសុវត្ថិភាព៖ លុបចន្លោះចុងបន្ទាត់ បន្ទាត់ទទេលើស ចន្លោះស្ទួន បន្ទាត់ស្ទួន និងមតិយោបល់ HTML។ ប្លុកកូដមិនប៉ះពាល់ទេ។ បង្ហាញ token មុន និងក្រោយ។",
+    "limitations": "Paste up to 200,000 characters or 1,000 rows. The result is text or JSON for you to copy. Nothing is sent to any AI service and nothing is stored.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "prompt-whitespace-token-compressor",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Prompt",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "You are   a helpful assistant.   ",
+          "example": "You are   a helpful assistant.   \n\n\n\nRules:\n\t- Be   brief.\n\t- Be   brief.\n<!-- internal note -->\n\n\n\n```python\nx  =  1   \n```\n"
+        },
+        {
+          "name": "trailing",
+          "label": "Remove trailing spaces",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "blank",
+          "label": "Collapse blank lines to one",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "spaces",
+          "label": "Collapse repeated spaces inside sentences",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "tabs",
+          "label": "Turn tabs into 2 spaces",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "dups",
+          "label": "Remove duplicate back-to-back lines",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "comments",
+          "label": "Remove HTML comments",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "prompt_016",
+    "slug": "llm-context-price-comparison-matrix",
+    "categoryCode": "cat_prompt",
+    "name": "LLM Context & Price Comparison Matrix",
+    "khName": "ម៉ាទ្រីសប្រៀបធៀបតម្លៃ និង Context របស់ LLM",
+    "shortDescription": "Compare models you define (context size, input and output price) against your workload. Shows monthly cost, whether the prompt fits and the cheapest option. You enter the prices.",
+    "khShortDesc": "ប្រៀបធៀបម៉ូដែលដែលអ្នកកំណត់ (ទំហំ context តម្លៃ input និង output) ជាមួយបន្ទុកការងាររបស់អ្នក។ បង្ហាញថ្លៃប្រចាំខែ prompt ដាក់ចូលឬអត់ និងជម្រើសថោកបំផុត។ អ្នកបញ្ចូលតម្លៃដោយខ្លួនឯង។",
+    "limitations": "Paste up to 200,000 characters. Token counts are estimates (usually within about 15 to 25 percent) because every model has its own tokenizer. Nothing is sent to any AI service.",
+    "group": "estimate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "llm-context-price-comparison-matrix",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "models",
+          "label": "Models (name | context tokens | input price per 1M | output price per 1M)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Example Small | 128000 | 0.15 | 0.60",
+          "example": "Example Small | 128000 | 0.15 | 0.60\nExample Medium | 200000 | 3 | 15\nExample Large | 1000000 | 5 | 25"
+        },
+        {
+          "name": "in_tokens",
+          "label": "Input tokens per call",
+          "type": "number",
+          "min": 1,
+          "max": 10000000,
+          "default": 3000
+        },
+        {
+          "name": "out_tokens",
+          "label": "Output tokens per call",
+          "type": "number",
+          "min": 0,
+          "max": 10000000,
+          "default": 600
+        },
+        {
+          "name": "calls",
+          "label": "Calls per month",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000,
+          "default": 100000
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

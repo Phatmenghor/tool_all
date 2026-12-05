@@ -1,0 +1,1450 @@
+[
+  {
+    "code": "gif_001",
+    "slug": "gif-maker-from-images",
+    "categoryCode": "cat_gif",
+    "name": "GIF Maker from Images",
+    "khName": "ឧបករណ៍បង្កើត GIF ពីរូបភាព",
+    "shortDescription": "Turn 2 to 60 pictures into an animated GIF with your own speed, loop count, size and optional crossfade.",
+    "khShortDesc": "បំលែងរូបភាព ២ ដល់ ៦០ ទៅជា GIF មានចលនា ជាមួយល្បឿន ចំនួនរង្វិល ទំហំ និងការលាយរូបតាមជម្រើស។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name). At most 60 pictures, 300 frames, 2048 px per side and 4 million pixels per frame.",
+    "group": "create",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-maker-from-images",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": {
+        "label": "Pictures",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif"
+        ],
+        "min": 2,
+        "max": 60
+      },
+      "options": [
+        {
+          "name": "fps",
+          "label": "Frames per second",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 10
+        },
+        {
+          "name": "loop",
+          "label": "Loop count (0 = forever)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "max_side",
+          "label": "Longest side (px)",
+          "type": "number",
+          "min": 32,
+          "max": 2048,
+          "default": 480
+        },
+        {
+          "name": "fit",
+          "label": "Fit pictures",
+          "type": "select",
+          "default": "contain",
+          "options": [
+            {
+              "value": "contain",
+              "label": "Fit inside (no cropping)"
+            },
+            {
+              "value": "cover",
+              "label": "Fill and crop"
+            },
+            {
+              "value": "stretch",
+              "label": "Stretch"
+            }
+          ]
+        },
+        {
+          "name": "crossfade",
+          "label": "Crossfade frames between pictures",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0
+        },
+        {
+          "name": "background",
+          "label": "Background (empty = transparent)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "#FFFFFF",
+          "example": "#FFFFFF"
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_002",
+    "slug": "animated-webp-maker",
+    "categoryCode": "cat_gif",
+    "name": "Animated WebP Maker",
+    "khName": "ឧបករណ៍បង្កើត WebP មានចលនា",
+    "shortDescription": "Turn 2 to 60 pictures into an animated WebP, lossy or lossless, usually much smaller than a GIF.",
+    "khShortDesc": "បំលែងរូបភាព ២ ដល់ ៦០ ទៅជា WebP មានចលនា បែប lossy ឬ lossless ដែលជាទូទៅតូចជាង GIF ច្រើន។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name). At most 60 pictures, 300 frames, 2048 px per side and 4 million pixels per frame.",
+    "group": "create",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "animated-webp-maker",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": {
+        "label": "Pictures",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif"
+        ],
+        "min": 2,
+        "max": 60
+      },
+      "options": [
+        {
+          "name": "fps",
+          "label": "Frames per second",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 10
+        },
+        {
+          "name": "loop",
+          "label": "Loop count (0 = forever)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "max_side",
+          "label": "Longest side (px)",
+          "type": "number",
+          "min": 32,
+          "max": 2048,
+          "default": 480
+        },
+        {
+          "name": "fit",
+          "label": "Fit pictures",
+          "type": "select",
+          "default": "contain",
+          "options": [
+            {
+              "value": "contain",
+              "label": "Fit inside (no cropping)"
+            },
+            {
+              "value": "cover",
+              "label": "Fill and crop"
+            },
+            {
+              "value": "stretch",
+              "label": "Stretch"
+            }
+          ]
+        },
+        {
+          "name": "quality",
+          "label": "Quality (lossy)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 80
+        },
+        {
+          "name": "lossless",
+          "label": "Lossless",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "webp"
+    }
+  },
+  {
+    "code": "gif_003",
+    "slug": "gif-optimizer-compressor",
+    "categoryCode": "cat_gif",
+    "name": "GIF Optimizer & Compressor",
+    "khName": "ឧបករណ៍បង្រួម និងបង្កើនប្រសិទ្ធភាព GIF",
+    "shortDescription": "Make a GIF smaller by reducing colours, dropping repeated frames and scaling, and see the size before and after.",
+    "khShortDesc": "ធ្វើឱ្យ GIF តូចជាងមុនដោយកាត់បន្ថយពណ៌ លុបស៊ុមដដែលៗ និងបង្រួមទំហំ ហើយមើលទំហំមុន និងក្រោយ។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-optimizer-compressor",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "colors",
+          "label": "Colours (16-256)",
+          "type": "number",
+          "min": 16,
+          "max": 256,
+          "default": 128
+        },
+        {
+          "name": "dedupe",
+          "label": "Merge identical neighbouring frames",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "scale",
+          "label": "Scale (%)",
+          "type": "number",
+          "min": 10,
+          "max": 100,
+          "default": 100
+        },
+        {
+          "name": "dither",
+          "label": "Dither (smoother gradients)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_004",
+    "slug": "gif-resizer-cropper",
+    "categoryCode": "cat_gif",
+    "name": "GIF Resizer & Cropper",
+    "khName": "ឧបករណ៍កែទំហំ និងកាត់ GIF",
+    "shortDescription": "Resize or crop every frame of an animated GIF while keeping the frame timing and loop.",
+    "khShortDesc": "កែទំហំ ឬកាត់គ្រប់ស៊ុមនៃ GIF មានចលនា ដោយរក្សាពេលវេលាស៊ុម និងការរង្វិល។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-resizer-cropper",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Action",
+          "type": "select",
+          "default": "resize",
+          "options": [
+            {
+              "value": "resize",
+              "label": "Resize"
+            },
+            {
+              "value": "crop",
+              "label": "Crop"
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "label": "New width (px, 0 = automatic)",
+          "type": "number",
+          "min": 0,
+          "max": 2048,
+          "default": 320
+        },
+        {
+          "name": "height",
+          "label": "New height (px, 0 = automatic)",
+          "type": "number",
+          "min": 0,
+          "max": 2048,
+          "default": 0
+        },
+        {
+          "name": "crop_x",
+          "label": "Crop: left (px)",
+          "type": "number",
+          "min": 0,
+          "max": 4096,
+          "default": 0
+        },
+        {
+          "name": "crop_y",
+          "label": "Crop: top (px)",
+          "type": "number",
+          "min": 0,
+          "max": 4096,
+          "default": 0
+        },
+        {
+          "name": "crop_w",
+          "label": "Crop: width (px)",
+          "type": "number",
+          "min": 1,
+          "max": 4096,
+          "default": 100
+        },
+        {
+          "name": "crop_h",
+          "label": "Crop: height (px)",
+          "type": "number",
+          "min": 1,
+          "max": 4096,
+          "default": 100
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_005",
+    "slug": "gif-frame-extractor",
+    "categoryCode": "cat_gif",
+    "name": "GIF Frame Extractor",
+    "khName": "ឧបករណ៍ទាញស៊ុមចេញពី GIF",
+    "shortDescription": "Save all or chosen frames of an animation as PNG pictures in a ZIP, with a list of frame timings.",
+    "khShortDesc": "រក្សាទុកស៊ុមទាំងអស់ ឬស៊ុមដែលបានជ្រើសរើសនៃចលនាជារូប PNG ក្នុង ZIP ជាមួយបញ្ជីពេលវេលាស៊ុម។",
+    "limitations": "One animation or sprite sheet at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Nothing is uploaded anywhere else.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-frame-extractor",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "frames",
+          "label": "Frames (all, or like 1,3,5-8)",
+          "type": "text",
+          "required": false,
+          "default": "all",
+          "placeholder": "all",
+          "example": "all",
+          "help": "Frame numbers start at 1."
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "gif_006",
+    "slug": "gif-speed-fps-changer",
+    "categoryCode": "cat_gif",
+    "name": "GIF Speed & FPS Changer",
+    "khName": "ឧបករណ៍ប្តូរល្បឿន និង FPS របស់ GIF",
+    "shortDescription": "Make a GIF faster or slower (0.25x to 4x), or set a target frames-per-second, without changing the frames.",
+    "khShortDesc": "ធ្វើឱ្យ GIF លឿន ឬយឺតជាងមុន (០.២៥x ដល់ ៤x) ឬកំណត់ FPS គោលដៅ ដោយមិនប្តូរស៊ុម។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-speed-fps-changer",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Change by",
+          "type": "select",
+          "default": "speed",
+          "options": [
+            {
+              "value": "speed",
+              "label": "Speed multiplier"
+            },
+            {
+              "value": "fps",
+              "label": "Target FPS"
+            }
+          ]
+        },
+        {
+          "name": "speed",
+          "label": "Speed (0.25 to 4)",
+          "type": "number",
+          "min": 0.25,
+          "max": 4.0,
+          "default": 2.0
+        },
+        {
+          "name": "fps",
+          "label": "Target frames per second",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 15
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_007",
+    "slug": "gif-reverse-boomerang-maker",
+    "categoryCode": "cat_gif",
+    "name": "GIF Reverse & Boomerang Maker",
+    "khName": "ឧបករណ៍ត្រឡប់ GIF និងបង្កើតបែប Boomerang",
+    "shortDescription": "Play a GIF backwards, or make a boomerang that plays forward then back in a smooth loop.",
+    "khShortDesc": "ចាក់ GIF ថយក្រោយ ឬបង្កើត boomerang ដែលលេងទៅមុខ រួចត្រឡប់មកវិញជារង្វិលរលូន។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-reverse-boomerang-maker",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Effect",
+          "type": "select",
+          "default": "boomerang",
+          "options": [
+            {
+              "value": "boomerang",
+              "label": "Boomerang (forward then back)"
+            },
+            {
+              "value": "reverse",
+              "label": "Reverse only"
+            }
+          ]
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_008",
+    "slug": "gif-rotate-flip-editor",
+    "categoryCode": "cat_gif",
+    "name": "GIF Rotate & Flip Editor",
+    "khName": "ឧបករណ៍បង្វិល និងត្រឡប់ GIF",
+    "shortDescription": "Rotate a GIF by 90, 180 or 270 degrees and mirror it horizontally or vertically, on every frame.",
+    "khShortDesc": "បង្វិល GIF ៩០ ១៨០ ឬ ២៧០ ដឺក្រេ និងបញ្ច្រាសផ្ដេក ឬបញ្ឈរ លើគ្រប់ស៊ុម។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-rotate-flip-editor",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "rotate",
+          "label": "Rotate (clockwise)",
+          "type": "select",
+          "default": "90",
+          "options": [
+            {
+              "value": "0",
+              "label": "None"
+            },
+            {
+              "value": "90",
+              "label": "90 degrees"
+            },
+            {
+              "value": "180",
+              "label": "180 degrees"
+            },
+            {
+              "value": "270",
+              "label": "270 degrees"
+            }
+          ]
+        },
+        {
+          "name": "flip",
+          "label": "Flip",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "horizontal",
+              "label": "Horizontal (mirror)"
+            },
+            {
+              "value": "vertical",
+              "label": "Vertical"
+            },
+            {
+              "value": "both",
+              "label": "Both"
+            }
+          ]
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_009",
+    "slug": "gif-loop-delay-editor",
+    "categoryCode": "cat_gif",
+    "name": "GIF Loop & Delay Editor",
+    "khName": "ឧបករណ៍កែរង្វិល និងពេលយឺតរបស់ GIF",
+    "shortDescription": "Set how many times a GIF loops and the delay between frames: keep each frame's own timing or use one delay for all.",
+    "khShortDesc": "កំណត់ចំនួនដងដែល GIF រង្វិល និងពេលយឺតរវាងស៊ុម៖ រក្សាពេលវេលាដើមនៃស៊ុម ឬប្រើពេលតែមួយសម្រាប់ទាំងអស់។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-loop-delay-editor",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "loop",
+          "label": "Loop count (0 = forever)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "delay_mode",
+          "label": "Frame delay",
+          "type": "select",
+          "default": "uniform",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep each frame's delay"
+            },
+            {
+              "value": "uniform",
+              "label": "Same delay for all frames"
+            }
+          ]
+        },
+        {
+          "name": "delay_ms",
+          "label": "Delay (ms)",
+          "type": "number",
+          "min": 20,
+          "max": 10000,
+          "default": 100
+        },
+        {
+          "name": "last_frame_hold",
+          "label": "Extra hold on the last frame (ms)",
+          "type": "number",
+          "min": 0,
+          "max": 10000,
+          "default": 0
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_010",
+    "slug": "gif-to-sprite-sheet",
+    "categoryCode": "cat_gif",
+    "name": "GIF to Sprite Sheet",
+    "khName": "ឧបករណ៍បំលែង GIF ទៅជាតារាង Sprite",
+    "shortDescription": "Pack all frames of an animation into one grid PNG sprite sheet, with a JSON map of every frame's position and timing.",
+    "khShortDesc": "ដាក់ស៊ុមទាំងអស់នៃចលនាក្នុងតារាង PNG មួយ ជាមួយផែនទី JSON នៃទីតាំង និងពេលវេលានៃស៊ុមនីមួយៗ។",
+    "limitations": "One animation or sprite sheet at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Nothing is uploaded anywhere else.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-to-sprite-sheet",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "columns",
+          "label": "Columns (0 = automatic)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 0
+        },
+        {
+          "name": "padding",
+          "label": "Padding (px)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 0
+        },
+        {
+          "name": "background",
+          "label": "Background",
+          "type": "select",
+          "default": "transparent",
+          "options": [
+            {
+              "value": "transparent",
+              "label": "Transparent"
+            },
+            {
+              "value": "white",
+              "label": "White"
+            },
+            {
+              "value": "black",
+              "label": "Black"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "gif_011",
+    "slug": "sprite-sheet-to-gif",
+    "categoryCode": "cat_gif",
+    "name": "Sprite Sheet to GIF",
+    "khName": "ឧបករណ៍បំលែងតារាង Sprite ទៅជា GIF",
+    "shortDescription": "Slice an evenly spaced sprite sheet into frames and play them as an animated GIF.",
+    "khShortDesc": "កាត់តារាង sprite ដែលមានគម្លាតស្មើគ្នាជាស៊ុម ហើយចាក់ជា GIF មានចលនា។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name). At most 60 pictures, 300 frames, 2048 px per side and 4 million pixels per frame.",
+    "group": "create",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sprite-sheet-to-gif",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": {
+        "label": "Sprite sheet",
+        "accept": [
+          ".png",
+          ".webp",
+          ".jpg",
+          ".jpeg",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "columns",
+          "label": "Columns",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "default": 4
+        },
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "default": 4
+        },
+        {
+          "name": "frame_count",
+          "label": "Frames to use (0 = all cells)",
+          "type": "number",
+          "min": 0,
+          "max": 300,
+          "default": 0
+        },
+        {
+          "name": "fps",
+          "label": "Frames per second",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 10
+        },
+        {
+          "name": "loop",
+          "label": "Loop count (0 = forever)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_012",
+    "slug": "gif-text-watermark-overlay",
+    "categoryCode": "cat_gif",
+    "name": "GIF Text Watermark Overlay",
+    "khName": "ឧបករណ៍បន្ថែមអក្សរលើ GIF",
+    "shortDescription": "Add a caption or watermark text to every frame of a GIF, with position, colour, size and opacity.",
+    "khShortDesc": "បន្ថែមអក្សរពណ៌នា ឬសញ្ញាទឹកលើគ្រប់ស៊ុមនៃ GIF ជាមួយទីតាំង ពណ៌ ទំហំ និងភាពច្បាស់។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-text-watermark-overlay",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "text",
+          "required": false,
+          "default": "ShadowTools",
+          "placeholder": "Your caption",
+          "example": "ShadowTools"
+        },
+        {
+          "name": "position",
+          "label": "Position",
+          "type": "select",
+          "default": "bottom-right",
+          "options": [
+            {
+              "value": "bottom-right",
+              "label": "Bottom right"
+            },
+            {
+              "value": "bottom-center",
+              "label": "Bottom centre"
+            },
+            {
+              "value": "bottom-left",
+              "label": "Bottom left"
+            },
+            {
+              "value": "center",
+              "label": "Centre"
+            },
+            {
+              "value": "top-right",
+              "label": "Top right"
+            },
+            {
+              "value": "top-center",
+              "label": "Top centre"
+            },
+            {
+              "value": "top-left",
+              "label": "Top left"
+            }
+          ]
+        },
+        {
+          "name": "font_size",
+          "label": "Font size (px)",
+          "type": "number",
+          "min": 8,
+          "max": 200,
+          "default": 24
+        },
+        {
+          "name": "color",
+          "label": "Text colour",
+          "type": "text",
+          "required": false,
+          "default": "#FFFFFF",
+          "placeholder": "#FFFFFF",
+          "example": "#FFFFFF"
+        },
+        {
+          "name": "opacity",
+          "label": "Opacity (%)",
+          "type": "number",
+          "min": 10,
+          "max": 100,
+          "default": 85
+        },
+        {
+          "name": "outline",
+          "label": "Dark outline for readability",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "margin",
+          "label": "Margin (px)",
+          "type": "number",
+          "min": 0,
+          "max": 200,
+          "default": 10
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_013",
+    "slug": "gif-color-palette-reducer",
+    "categoryCode": "cat_gif",
+    "name": "GIF Color Palette Reducer",
+    "khName": "ឧបករណ៍កាត់បន្ថយចំនួនពណ៌ GIF",
+    "shortDescription": "Quantize a GIF to 8, 16, 32, 64, 128 or 256 colours with optional Floyd-Steinberg dithering, and see the size change.",
+    "khShortDesc": "កាត់បន្ថយ GIF ទៅ ៨ ១៦ ៣២ ៦៤ ១២៨ ឬ ២៥៦ ពណ៌ ជាមួយ Floyd-Steinberg dithering តាមជម្រើស ហើយមើលការប្តូរទំហំ។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-color-palette-reducer",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "colors",
+          "label": "Colours",
+          "type": "select",
+          "default": "32",
+          "options": [
+            {
+              "value": "8",
+              "label": "8 colours"
+            },
+            {
+              "value": "16",
+              "label": "16 colours"
+            },
+            {
+              "value": "32",
+              "label": "32 colours"
+            },
+            {
+              "value": "64",
+              "label": "64 colours"
+            },
+            {
+              "value": "128",
+              "label": "128 colours"
+            },
+            {
+              "value": "256",
+              "label": "256 colours"
+            }
+          ]
+        },
+        {
+          "name": "dither",
+          "label": "Floyd-Steinberg dithering",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_014",
+    "slug": "animated-loading-spinner-generator",
+    "categoryCode": "cat_gif",
+    "name": "Animated Loading Spinner Generator",
+    "khName": "ឧបករណ៍បង្កើតរូប Loading មានចលនា",
+    "shortDescription": "Design a spinner, dots, pulse, ring or bars loader and download it as a GIF, or copy the matching CSS animation.",
+    "khShortDesc": "រចនា loader បែប spinner dots pulse ring ឬ bars ហើយទាញយកជា GIF ឬចម្លង CSS animation ដែលត្រូវគ្នា។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name). At most 60 pictures, 300 frames, 2048 px per side and 4 million pixels per frame.",
+    "group": "create",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "animated-loading-spinner-generator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "select",
+          "default": "spinner",
+          "options": [
+            {
+              "value": "spinner",
+              "label": "Spinner arc"
+            },
+            {
+              "value": "dots",
+              "label": "Dots"
+            },
+            {
+              "value": "pulse",
+              "label": "Pulse"
+            },
+            {
+              "value": "ring",
+              "label": "Ring"
+            },
+            {
+              "value": "bars",
+              "label": "Bars"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "label": "Size (px)",
+          "type": "number",
+          "min": 32,
+          "max": 256,
+          "default": 96
+        },
+        {
+          "name": "color",
+          "label": "Colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "background",
+          "label": "Background (empty = transparent)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "#FFFFFF",
+          "example": ""
+        },
+        {
+          "name": "frames",
+          "label": "Frames",
+          "type": "number",
+          "min": 8,
+          "max": 36,
+          "default": 24
+        },
+        {
+          "name": "fps",
+          "label": "Frames per second",
+          "type": "number",
+          "min": 5,
+          "max": 30,
+          "default": 20
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "gif",
+          "options": [
+            {
+              "value": "gif",
+              "label": "GIF picture"
+            },
+            {
+              "value": "css",
+              "label": "CSS code"
+            }
+          ]
+        }
+      ],
+      "output": "json|gif"
+    }
+  },
+  {
+    "code": "gif_015",
+    "slug": "animated-text-banner-gif-maker",
+    "categoryCode": "cat_gif",
+    "name": "Animated Text Banner GIF Maker",
+    "khName": "ឧបករណ៍បង្កើតបដាអក្សរ GIF មានចលនា",
+    "shortDescription": "Create a scrolling, typing or fading text banner GIF with your own size, font size and colours.",
+    "khShortDesc": "បង្កើតបដាអក្សរ GIF បែនរំកិល វាយអក្សរ ឬរសាត់ ជាមួយទំហំ ទំហំអក្សរ និងពណ៌ផ្ទាល់ខ្លួន។",
+    "limitations": "Pictures must be PNG, JPG, WebP or GIF (checked by content, not only by name). At most 60 pictures, 300 frames, 2048 px per side and 4 million pixels per frame.",
+    "group": "create",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "animated-text-banner-gif-maker",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Banner text",
+          "type": "text",
+          "required": false,
+          "default": "Welcome to ShadowTools",
+          "placeholder": "Your message",
+          "example": "Welcome to ShadowTools"
+        },
+        {
+          "name": "effect",
+          "label": "Effect",
+          "type": "select",
+          "default": "scroll",
+          "options": [
+            {
+              "value": "scroll",
+              "label": "Scrolling"
+            },
+            {
+              "value": "typing",
+              "label": "Typing"
+            },
+            {
+              "value": "fade",
+              "label": "Fade in and out"
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "label": "Width (px)",
+          "type": "number",
+          "min": 100,
+          "max": 1200,
+          "default": 480
+        },
+        {
+          "name": "height",
+          "label": "Height (px)",
+          "type": "number",
+          "min": 30,
+          "max": 400,
+          "default": 120
+        },
+        {
+          "name": "font_size",
+          "label": "Font size (px)",
+          "type": "number",
+          "min": 8,
+          "max": 120,
+          "default": 40
+        },
+        {
+          "name": "text_color",
+          "label": "Text colour",
+          "type": "text",
+          "required": false,
+          "default": "#FFFFFF",
+          "placeholder": "#FFFFFF",
+          "example": "#FFFFFF"
+        },
+        {
+          "name": "bg_color",
+          "label": "Background colour",
+          "type": "text",
+          "required": false,
+          "default": "#1E3A8A",
+          "placeholder": "#1E3A8A",
+          "example": "#1E3A8A"
+        },
+        {
+          "name": "frames",
+          "label": "Frames",
+          "type": "number",
+          "min": 8,
+          "max": 120,
+          "default": 40
+        },
+        {
+          "name": "fps",
+          "label": "Frames per second",
+          "type": "number",
+          "min": 2,
+          "max": 30,
+          "default": 15
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_016",
+    "slug": "gif-metadata-frame-inspector",
+    "categoryCode": "cat_gif",
+    "name": "GIF Metadata & Frame Inspector",
+    "khName": "ឧបករណ៍ពិនិត្យទិន្នន័យ និងស៊ុមរបស់ GIF",
+    "shortDescription": "Read an animation's size, frame count, total duration, average FPS, loop setting, transparency and per-frame palette sizes.",
+    "khShortDesc": "អានទំហំ ចំនួនស៊ុម រយៈពេលសរុប FPS ជាមធ្យម ការរង្វិល ភាពថ្លា និងទំហំ palette នៃស៊ុមនីមួយៗរបស់ចលនា។",
+    "limitations": "One animation or sprite sheet at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Nothing is uploaded anywhere else.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-metadata-frame-inspector",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "max_rows",
+          "label": "Frames to list",
+          "type": "number",
+          "min": 1,
+          "max": 300,
+          "default": 60
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "gif_017",
+    "slug": "gif-background-remover",
+    "categoryCode": "cat_gif",
+    "name": "GIF Background Remover",
+    "khName": "ឧបករណ៍លុបផ្ទៃខាងក្រោយ GIF",
+    "shortDescription": "Turn a solid or chroma-key background colour in an animated GIF into transparency, with a tolerance for soft edges and compression noise.",
+    "khShortDesc": "ប្តូរពណ៌ផ្ទៃខាងក្រោយរឹង ឬ chroma-key ក្នុង GIF មានចលនាទៅជាភាពថ្លា ជាមួយកម្រិតអត់ធ្មត់សម្រាប់គែមទន់ និងរំខានសម្ពាធ។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-background-remover",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "source",
+          "label": "Background colour",
+          "type": "select",
+          "default": "color",
+          "options": [
+            {
+              "value": "color",
+              "label": "The colour typed below"
+            },
+            {
+              "value": "corner",
+              "label": "Detect from the top-left pixel"
+            }
+          ]
+        },
+        {
+          "name": "color",
+          "label": "Colour to remove",
+          "type": "text",
+          "required": false,
+          "default": "#FFFFFF",
+          "placeholder": "#00FF00",
+          "example": "#FFFFFF"
+        },
+        {
+          "name": "tolerance",
+          "label": "Tolerance (0 = exact, 255 = everything)",
+          "type": "number",
+          "min": 0,
+          "max": 255,
+          "default": 40
+        },
+        {
+          "name": "contiguous",
+          "label": "Only remove areas connected to the edges",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_018",
+    "slug": "gif-crop-circle-rounded",
+    "categoryCode": "cat_gif",
+    "name": "GIF Circle & Rounded Corner Cropper",
+    "khName": "ឧបករណ៍កាត់ GIF ជារង្វង់ ឬជ្រុងមូល",
+    "shortDescription": "Crop an animated GIF into a circle or a rounded-corner frame. The area outside the shape becomes transparent.",
+    "khShortDesc": "កាត់ GIF មានចលនាជារង្វង់ ឬស៊ុមជ្រុងមូល។ ផ្នែកក្រៅរូបរាងក្លាយជាថ្លា។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-crop-circle-rounded",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "shape",
+          "label": "Shape",
+          "type": "select",
+          "default": "circle",
+          "options": [
+            {
+              "value": "circle",
+              "label": "Circle (centre square)"
+            },
+            {
+              "value": "rounded",
+              "label": "Rounded corners"
+            }
+          ]
+        },
+        {
+          "name": "radius",
+          "label": "Corner roundness (% of the shorter side)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 20
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_019",
+    "slug": "gif-border-frame-adder",
+    "categoryCode": "cat_gif",
+    "name": "GIF Border & Frame Adder",
+    "khName": "ឧបករណ៍បន្ថែមស៊ុម និងបន្ទាត់ជុំវិញ GIF",
+    "shortDescription": "Add a solid border around every frame of an animated GIF, with optional rounded corners. The border can grow the picture or be drawn inside it.",
+    "khShortDesc": "បន្ថែមស៊ុមរឹងជុំវិញគ្រប់ស៊ុមនៃ GIF មានចលនា ជាមួយជ្រុងមូលតាមជម្រើស។ ស៊ុមអាចពង្រីករូប ឬគូរខាងក្នុង។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-border-frame-adder",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": {
+        "label": "Animated GIF or WebP",
+        "accept": [
+          ".gif",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "width",
+          "label": "Border width (px)",
+          "type": "number",
+          "min": 1,
+          "max": 200,
+          "default": 12
+        },
+        {
+          "name": "color",
+          "label": "Border colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "mode",
+          "label": "Placement",
+          "type": "select",
+          "default": "outside",
+          "options": [
+            {
+              "value": "outside",
+              "label": "Outside (makes the picture bigger)"
+            },
+            {
+              "value": "inside",
+              "label": "Inside (covers the edge)"
+            }
+          ]
+        },
+        {
+          "name": "radius",
+          "label": "Rounded corners (px, 0 = square)",
+          "type": "number",
+          "min": 0,
+          "max": 200,
+          "default": 0
+        }
+      ],
+      "output": "gif"
+    }
+  },
+  {
+    "code": "gif_020",
+    "slug": "apng-to-gif-converter",
+    "categoryCode": "cat_gif",
+    "name": "APNG to GIF Converter",
+    "khName": "ឧបករណ៍បំលែង APNG ទៅ GIF",
+    "shortDescription": "Convert an animated PNG (APNG) to an animated GIF, or turn an animated GIF into an animated PNG. The direction is detected from the file.",
+    "khShortDesc": "បំលែង PNG មានចលនា (APNG) ទៅ GIF មានចលនា ឬបំលែង GIF ទៅ PNG មានចលនា។ ទិសដៅត្រូវបានរកឃើញពីឯកសារ។",
+    "limitations": "One animated GIF or WebP at a time. At most 300 frames, 2048 px per side and 4 million pixels per frame. Frame timing is kept unless you change it. GIF uses at most 256 colours per frame.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "apng-to-gif-converter",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": {
+        "label": "Animated PNG or GIF",
+        "accept": [
+          ".apng",
+          ".png",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "to",
+          "label": "Convert to",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Automatic (the other format)"
+            },
+            {
+              "value": "gif",
+              "label": "GIF"
+            },
+            {
+              "value": "apng",
+              "label": "Animated PNG"
+            }
+          ]
+        },
+        {
+          "name": "colors",
+          "label": "Colours (for GIF output)",
+          "type": "number",
+          "min": 2,
+          "max": 256,
+          "default": 256
+        },
+        {
+          "name": "dither",
+          "label": "Smooth colours with dithering (GIF)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "image"
+    }
+  }
+]

@@ -1,7 +1,6 @@
 package com.shadowtools.features.catalog.models;
 
 import com.shadowtools.enums.catalog.ToolStatus;
-import com.shadowtools.enums.catalog.ToolTier;
 import com.shadowtools.shared.domain.BaseUUIDEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -28,8 +27,6 @@ public class ToolDefinition extends BaseUUIDEntity {
     @Column(name = "strategy", nullable = false, length = 30) private String strategy;
     @Column(name = "engine", length = 200) private String engine;
     @Column(name = "engine_code", length = 80) private String engineCode;
-    @Enumerated(EnumType.STRING) @Column(name = "tier", nullable = false, length = 20) private ToolTier tier = ToolTier.FREE;
-    @Column(name = "premium", nullable = false) private Boolean premium = false;
     @Enumerated(EnumType.STRING) @Column(name = "status", nullable = false, length = 30) private ToolStatus status = ToolStatus.PLANNED;
     @Column(name = "active", nullable = false) private Boolean active = true;
     @Column(name = "enabled", nullable = false) private Boolean enabled = true;

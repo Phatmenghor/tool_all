@@ -6,6 +6,7 @@ export interface UserFilters {
   pageNo: number;
   role: string;
   status: string;
+  authProvider: string;
 }
 
 export type UserManagementState = CrudState<AdminUserResponseModel, UserFilters>;

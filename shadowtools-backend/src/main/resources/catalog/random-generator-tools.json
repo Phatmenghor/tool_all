@@ -1,0 +1,1952 @@
+[
+  {
+    "code": "rand_001",
+    "slug": "guid-generator",
+    "categoryCode": "cat_random",
+    "name": "GUID / UUID Generator",
+    "khName": "ឧបករណ៍បង្កើត GUID / UUID",
+    "shortDescription": "Make random GUIDs (UUID v4), time-ordered UUID v7 or the empty nil UUID in several formats, one or many at once.",
+    "khShortDesc": "បង្កើត GUID ចៃដន្យ (UUID v4) UUID v7 តាមលំដាប់ពេល ឬ UUID ទទេ ក្នុងទម្រង់ជាច្រើន មួយ ឬច្រើនក្នុងពេលតែមួយ។",
+    "limitations": "Made with the operating system's secure random source (Python secrets.SystemRandom). Nothing is stored or sent anywhere, and there is no seed option, so results cannot be repeated. Counts are limited (at most 1,000 values, 4,096 characters). v4 has 122 random bits; v7 has a millisecond timestamp plus 74 random bits.",
+    "group": "tokens",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "guid-generator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 5,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "version",
+          "label": "Version",
+          "type": "select",
+          "default": "v4",
+          "options": [
+            {
+              "value": "v4",
+              "label": "v4 - fully random"
+            },
+            {
+              "value": "v7",
+              "label": "v7 - time-ordered"
+            },
+            {
+              "value": "nil",
+              "label": "Nil - all zeros"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard (lowercase)"
+            },
+            {
+              "value": "uppercase",
+              "label": "UPPERCASE"
+            },
+            {
+              "value": "no-hyphens",
+              "label": "No hyphens"
+            },
+            {
+              "value": "braces",
+              "label": "In braces {}"
+            },
+            {
+              "value": "urn",
+              "label": "URN (urn:uuid:)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_002",
+    "slug": "nanoid-generator",
+    "categoryCode": "cat_random",
+    "name": "Nano ID Generator",
+    "khName": "ឧបករណ៍បង្កើត Nano ID",
+    "shortDescription": "Make short, URL-safe unique IDs in the Nano ID style, with the length and the character set you choose.",
+    "khShortDesc": "បង្កើតលេខសម្គាល់ខ្លី មានសុវត្ថិភាពសម្រាប់ URL តាមបែប Nano ID ជាមួយនឹងប្រវែង និងសំណុំតួអក្សរតាមការជ្រើសរើសរបស់អ្នក។",
+    "limitations": "Made with the operating system's secure random source (Python secrets.SystemRandom). Nothing is stored or sent anywhere, and there is no seed option, so results cannot be repeated. Counts are limited (at most 1,000 values, 4,096 characters). Each ID is checked to be different from the others in the same batch. Entropy is shown in bits.",
+    "group": "tokens",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "nanoid-generator",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 5,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "size",
+          "label": "Length",
+          "type": "number",
+          "min": 2,
+          "max": 256,
+          "default": 21,
+          "help": "Characters per ID. 21 is the usual default."
+        },
+        {
+          "name": "alphabet",
+          "label": "Characters",
+          "type": "select",
+          "default": "url",
+          "options": [
+            {
+              "value": "url",
+              "label": "URL-safe (A-Z a-z 0-9 _ -)"
+            },
+            {
+              "value": "alphanumeric",
+              "label": "Letters and numbers"
+            },
+            {
+              "value": "lowercase",
+              "label": "Lowercase letters"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase letters"
+            },
+            {
+              "value": "numbers",
+              "label": "Numbers only"
+            },
+            {
+              "value": "hex",
+              "label": "Hex (0-9 a-f)"
+            },
+            {
+              "value": "nolookalike",
+              "label": "No look-alikes (no 0 O 1 I)"
+            },
+            {
+              "value": "custom",
+              "label": "Custom (type below)"
+            }
+          ]
+        },
+        {
+          "name": "custom_alphabet",
+          "label": "Custom characters",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example ABC123",
+          "example": "ABC123",
+          "help": "Used only when Characters is Custom. 2 to 256 different visible characters."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_003",
+    "slug": "api-key-secret-generator",
+    "categoryCode": "cat_random",
+    "name": "API Key & Secret Generator",
+    "khName": "ឧបករណ៍បង្កើត API Key និងអាថ៌កំបាំង",
+    "shortDescription": "Make strong random API keys, tokens and secrets in hex, base64url or base62, with an optional prefix such as sk_live_.",
+    "khShortDesc": "បង្កើត API key តូខឹន និងអាថ៌កំបាំងចៃដន្យដ៏រឹងមាំ ជាទម្រង់ hex base64url ឬ base62 ជាមួយបុព្វបទជាជម្រើស ដូចជា sk_live_។",
+    "limitations": "Made with the operating system's secure random source (Python secrets.SystemRandom). Nothing is stored or sent anywhere, and there is no seed option, so results cannot be repeated. Counts are limited (at most 1,000 values, 4,096 characters). Keys are shown once on your screen and never saved. Store them in a secret manager and keep only a hash on the server.",
+    "group": "tokens",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "api-key-secret-generator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 3,
+          "help": "Between 1 and 50."
+        },
+        {
+          "name": "bytes",
+          "label": "Strength (bytes)",
+          "type": "number",
+          "min": 8,
+          "max": 128,
+          "default": 32,
+          "help": "32 bytes = 256 bits, a good default for secrets."
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "Hex"
+            },
+            {
+              "value": "base64url",
+              "label": "Base64 URL-safe"
+            },
+            {
+              "value": "base62",
+              "label": "Base62 (letters and numbers)"
+            }
+          ]
+        },
+        {
+          "name": "prefix",
+          "label": "Prefix (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example sk_live_",
+          "example": "sk_live_",
+          "help": "Letters, numbers, underscore, dash and dot only (40 max)."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_004",
+    "slug": "passphrase-generator",
+    "categoryCode": "cat_random",
+    "name": "Passphrase Generator",
+    "khName": "ឧបករណ៍បង្កើតឃ្លាសម្ងាត់",
+    "shortDescription": "Make easy-to-remember passphrases from random words, with the strength in bits of entropy.",
+    "khShortDesc": "បង្កើតឃ្លាសម្ងាត់ងាយចងចាំពីពាក្យចៃដន្យ ជាមួយកម្លាំងជាប៊ីតនៃ entropy។",
+    "limitations": "Made with the operating system's secure random source (Python secrets.SystemRandom). Nothing is stored or sent anywhere, and there is no seed option, so results cannot be repeated. Counts are limited (at most 1,000 values, 4,096 characters). The built-in word list is shown with its size, and the strength is calculated honestly from it (words x log2 of list size).",
+    "group": "tokens",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "passphrase-generator",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 5,
+          "help": "Between 1 and 50."
+        },
+        {
+          "name": "words",
+          "label": "Number of words",
+          "type": "number",
+          "min": 3,
+          "max": 12,
+          "default": 7,
+          "help": "Seven or more words is strong."
+        },
+        {
+          "name": "separator",
+          "label": "Separator",
+          "type": "select",
+          "default": "dash",
+          "options": [
+            {
+              "value": "dash",
+              "label": "Dash -"
+            },
+            {
+              "value": "space",
+              "label": "Space"
+            },
+            {
+              "value": "dot",
+              "label": "Dot ."
+            },
+            {
+              "value": "underscore",
+              "label": "Underscore _"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ]
+        },
+        {
+          "name": "capitalize",
+          "label": "Capitalize each word",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "add_number",
+          "label": "Add a 2-digit number",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_005",
+    "slug": "pin-code-generator",
+    "categoryCode": "cat_random",
+    "name": "PIN Code Generator",
+    "khName": "ឧបករណ៍បង្កើតលេខកូដ PIN",
+    "shortDescription": "Make random numeric PINs of 3 to 12 digits, and skip easy patterns such as 1111 or 1234.",
+    "khShortDesc": "បង្កើតលេខកូដ PIN ចៃដន្យពី ៣ ដល់ ១២ ខ្ទង់ ហើយរំលងលំនាំងាយៗដូចជា 1111 ឬ 1234។",
+    "limitations": "Made with the operating system's secure random source (Python secrets.SystemRandom). Nothing is stored or sent anywhere, and there is no seed option, so results cannot be repeated. Counts are limited (at most 1,000 values, 4,096 characters). A PIN is weak by nature (only 10 to the power of its length). Always combine it with an attempt limit.",
+    "group": "tokens",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pin-code-generator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 5,
+          "help": "Between 1 and 100."
+        },
+        {
+          "name": "length",
+          "label": "PIN length",
+          "type": "number",
+          "min": 3,
+          "max": 12,
+          "default": 6
+        },
+        {
+          "name": "avoid_patterns",
+          "label": "Skip easy patterns",
+          "type": "boolean",
+          "default": true,
+          "help": "Skips three in a row that repeat or count up or down (111, 123, 321)."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_006",
+    "slug": "mac-address-generator",
+    "categoryCode": "cat_random",
+    "name": "MAC Address Generator",
+    "khName": "ឧបករណ៍បង្កើតអាសយដ្ឋាន MAC",
+    "shortDescription": "Make random MAC addresses for labs and virtual machines, in colon, hyphen, Cisco or plain format.",
+    "khShortDesc": "បង្កើតអាសយដ្ឋាន MAC ចៃដន្យសម្រាប់មន្ទីរពិសោធន៍ និងម៉ាស៊ីនិម្មិត ជាទម្រង់ colon hyphen Cisco ឬធម្មតា។",
+    "limitations": "Made with the operating system's secure random source (Python secrets.SystemRandom). Nothing is stored or sent anywhere, and there is no seed option, so results cannot be repeated. Counts are limited (at most 1,000 values, 4,096 characters). Addresses are random, not taken from any real manufacturer.",
+    "group": "tokens",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "mac-address-generator",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 5,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "colon",
+          "options": [
+            {
+              "value": "colon",
+              "label": "AA:BB:CC:DD:EE:FF"
+            },
+            {
+              "value": "hyphen",
+              "label": "AA-BB-CC-DD-EE-FF"
+            },
+            {
+              "value": "cisco",
+              "label": "AABB.CCDD.EEFF"
+            },
+            {
+              "value": "plain",
+              "label": "AABBCCDDEEFF"
+            }
+          ]
+        },
+        {
+          "name": "uppercase",
+          "label": "Uppercase letters",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "administration",
+          "label": "Address type",
+          "type": "select",
+          "default": "local",
+          "options": [
+            {
+              "value": "local",
+              "label": "Locally administered (safe for labs)"
+            },
+            {
+              "value": "universal",
+              "label": "Universal (may clash with real devices)"
+            }
+          ]
+        },
+        {
+          "name": "cast",
+          "label": "Cast",
+          "type": "select",
+          "default": "unicast",
+          "options": [
+            {
+              "value": "unicast",
+              "label": "Unicast"
+            },
+            {
+              "value": "multicast",
+              "label": "Multicast"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_007",
+    "slug": "username-generator",
+    "categoryCode": "cat_random",
+    "name": "Username Generator",
+    "khName": "ឧបករណ៍បង្កើតឈ្មោះអ្នកប្រើ",
+    "shortDescription": "Make friendly random usernames such as lively_otter or bright.falcon42, with length and style options.",
+    "khShortDesc": "បង្កើតឈ្មោះអ្នកប្រើចៃដន្យដែលងាយស្រួលចងចាំ ដូចជា lively_otter ឬ bright.falcon42 ជាមួយជម្រើសប្រវែង និងរចនាប័ទ្ម។",
+    "limitations": "All people, e-mail addresses, phone numbers and addresses are invented test data, never real. E-mail uses reserved example domains and phone numbers use the fictional 555-01xx range. Unseeded results use secure random; a seed makes them repeatable for testing only. At most 1,000 items.",
+    "group": "identities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "username-generator",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "select",
+          "default": "adjective_noun",
+          "options": [
+            {
+              "value": "adjective_noun",
+              "label": "Adjective + noun"
+            },
+            {
+              "value": "noun_verb",
+              "label": "Noun + verb"
+            },
+            {
+              "value": "adjective_noun_number",
+              "label": "Adjective + noun + number"
+            },
+            {
+              "value": "single_word",
+              "label": "Word + number"
+            }
+          ]
+        },
+        {
+          "name": "separator",
+          "label": "Separator",
+          "type": "select",
+          "default": "underscore",
+          "options": [
+            {
+              "value": "underscore",
+              "label": "Underscore _"
+            },
+            {
+              "value": "dot",
+              "label": "Dot ."
+            },
+            {
+              "value": "dash",
+              "label": "Dash -"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ]
+        },
+        {
+          "name": "max_length",
+          "label": "Longest username",
+          "type": "number",
+          "min": 12,
+          "max": 32,
+          "default": 20
+        },
+        {
+          "name": "lowercase",
+          "label": "Lowercase",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_008",
+    "slug": "random-name-generator",
+    "categoryCode": "cat_random",
+    "name": "Random Name Generator",
+    "khName": "ឧបករណ៍បង្កើតឈ្មោះចៃដន្យ",
+    "shortDescription": "Make random first and last names for testing, stories and games, in international or Khmer style.",
+    "khShortDesc": "បង្កើតនាមខ្លួន និងនាមត្រកូលចៃដន្យសម្រាប់ការសាកល្បង រឿង និងល្បែង ជាបែបអន្តរជាតិ ឬខ្មែរ។",
+    "limitations": "All people, e-mail addresses, phone numbers and addresses are invented test data, never real. E-mail uses reserved example domains and phone numbers use the fictional 555-01xx range. Unseeded results use secure random; a seed makes them repeatable for testing only. At most 1,000 items. Names are picked from a built-in list of common names. A match with a real person is a coincidence.",
+    "group": "identities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-name-generator",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "origin",
+          "label": "Style",
+          "type": "select",
+          "default": "international",
+          "options": [
+            {
+              "value": "international",
+              "label": "International"
+            },
+            {
+              "value": "khmer",
+              "label": "Khmer"
+            }
+          ]
+        },
+        {
+          "name": "gender",
+          "label": "Gender",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any"
+            },
+            {
+              "value": "male",
+              "label": "Male"
+            },
+            {
+              "value": "female",
+              "label": "Female"
+            },
+            {
+              "value": "neutral",
+              "label": "Neutral"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "full",
+          "options": [
+            {
+              "value": "full",
+              "label": "First Last"
+            },
+            {
+              "value": "first",
+              "label": "First only"
+            },
+            {
+              "value": "last",
+              "label": "Last only"
+            },
+            {
+              "value": "first_middle_last",
+              "label": "First Middle Last"
+            },
+            {
+              "value": "last_first",
+              "label": "Last First"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_009",
+    "slug": "fake-profile-generator",
+    "categoryCode": "cat_random",
+    "name": "Fake Profile Generator",
+    "khName": "ឧបករណ៍បង្កើតប្រវត្តិរូបក្លែងក្លាយ",
+    "shortDescription": "Make complete fake test profiles (name, username, e-mail, phone, address, job, birth date) with a ready-to-copy JSON.",
+    "khShortDesc": "បង្កើតប្រវត្តិរូបក្លែងក្លាយពេញលេញសម្រាប់ការសាកល្បង (ឈ្មោះ ឈ្មោះអ្នកប្រើ អ៊ីមែល ទូរស័ព្ទ អាសយដ្ឋាន ការងារ ថ្ងៃកំណើត) ជាមួយ JSON ដែលអាចចម្លងបាន។",
+    "limitations": "All people, e-mail addresses, phone numbers and addresses are invented test data, never real. E-mail uses reserved example domains and phone numbers use the fictional 555-01xx range. Unseeded results use secure random; a seed makes them repeatable for testing only. At most 1,000 items. Up to 100 profiles at once. Never use these profiles to create real accounts or to mislead anyone.",
+    "group": "identities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "fake-profile-generator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 5,
+          "help": "Between 1 and 100."
+        },
+        {
+          "name": "origin",
+          "label": "Name style",
+          "type": "select",
+          "default": "international",
+          "options": [
+            {
+              "value": "international",
+              "label": "International"
+            },
+            {
+              "value": "khmer",
+              "label": "Khmer"
+            }
+          ]
+        },
+        {
+          "name": "gender",
+          "label": "Gender",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any"
+            },
+            {
+              "value": "male",
+              "label": "Male"
+            },
+            {
+              "value": "female",
+              "label": "Female"
+            },
+            {
+              "value": "neutral",
+              "label": "Neutral"
+            }
+          ]
+        },
+        {
+          "name": "domain",
+          "label": "E-mail domain",
+          "type": "select",
+          "default": "example.com",
+          "options": [
+            {
+              "value": "example.com",
+              "label": "example.com"
+            },
+            {
+              "value": "example.org",
+              "label": "example.org"
+            },
+            {
+              "value": "example.net",
+              "label": "example.net"
+            },
+            {
+              "value": "mail.example.com",
+              "label": "mail.example.com"
+            },
+            {
+              "value": "test.invalid",
+              "label": "test.invalid"
+            }
+          ],
+          "help": "Reserved domains: mail can never reach a real person."
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_010",
+    "slug": "random-email-address-generator",
+    "categoryCode": "cat_random",
+    "name": "Random Email Address Generator",
+    "khName": "ឧបករណ៍បង្កើតអាសយដ្ឋានអ៊ីមែលចៃដន្យ",
+    "shortDescription": "Make fake e-mail addresses on reserved test domains such as example.com, for forms, databases and demos.",
+    "khShortDesc": "បង្កើតអាសយដ្ឋានអ៊ីមែលក្លែងក្លាយលើដែនសាកល្បងដែលបានកក់ទុក ដូចជា example.com សម្រាប់ទម្រង់បែបបទ មូលដ្ឋានទិន្នន័យ និងការបង្ហាញ។",
+    "limitations": "All people, e-mail addresses, phone numbers and addresses are invented test data, never real. E-mail uses reserved example domains and phone numbers use the fictional 555-01xx range. Unseeded results use secure random; a seed makes them repeatable for testing only. At most 1,000 items.",
+    "group": "identities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-email-address-generator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "domain",
+          "label": "Domain",
+          "type": "select",
+          "default": "example.com",
+          "options": [
+            {
+              "value": "example.com",
+              "label": "example.com"
+            },
+            {
+              "value": "example.org",
+              "label": "example.org"
+            },
+            {
+              "value": "example.net",
+              "label": "example.net"
+            },
+            {
+              "value": "mail.example.com",
+              "label": "mail.example.com"
+            },
+            {
+              "value": "test.invalid",
+              "label": "test.invalid"
+            }
+          ],
+          "help": "Only reserved test domains are offered, so nobody real receives mail."
+        },
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "select",
+          "default": "name",
+          "options": [
+            {
+              "value": "name",
+              "label": "first.last12"
+            },
+            {
+              "value": "username",
+              "label": "adjective+noun12"
+            },
+            {
+              "value": "random_id",
+              "label": "user + random letters"
+            },
+            {
+              "value": "plus_tag",
+              "label": "first.last+tag"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_011",
+    "slug": "random-company-brand-name-generator",
+    "categoryCode": "cat_random",
+    "name": "Random Company & Brand Name Generator",
+    "khName": "ឧបករណ៍បង្កើតឈ្មោះក្រុមហ៊ុន និងម៉ាកចៃដន្យ",
+    "shortDescription": "Get random company and brand name ideas, from compound words to invented names, for any industry.",
+    "khShortDesc": "ទទួលបានគំនិតឈ្មោះក្រុមហ៊ុន និងម៉ាកចៃដន្យ ពីពាក្យផ្សំ ដល់ឈ្មោះបង្កើតថ្មី សម្រាប់គ្រប់វិស័យ។",
+    "limitations": "All people, e-mail addresses, phone numbers and addresses are invented test data, never real. E-mail uses reserved example domains and phone numbers use the fictional 555-01xx range. Unseeded results use secure random; a seed makes them repeatable for testing only. At most 1,000 items. These are random ideas only. Check trademarks and domain names before you use one.",
+    "group": "identities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-company-brand-name-generator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "industry",
+          "label": "Industry",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any"
+            },
+            {
+              "value": "tech",
+              "label": "Technology"
+            },
+            {
+              "value": "food",
+              "label": "Food"
+            },
+            {
+              "value": "finance",
+              "label": "Finance"
+            },
+            {
+              "value": "health",
+              "label": "Health"
+            },
+            {
+              "value": "retail",
+              "label": "Retail"
+            }
+          ]
+        },
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "select",
+          "default": "mixed",
+          "options": [
+            {
+              "value": "mixed",
+              "label": "Mixed"
+            },
+            {
+              "value": "compound",
+              "label": "Compound word (Cedarbeacon)"
+            },
+            {
+              "value": "word_suffix",
+              "label": "Word + suffix (Summit Labs)"
+            },
+            {
+              "value": "invented",
+              "label": "Invented (Novaora)"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_012",
+    "slug": "random-address-generator",
+    "categoryCode": "cat_random",
+    "name": "Random Address Generator",
+    "khName": "ឧបករណ៍បង្កើតអាសយដ្ឋានចៃដន្យ",
+    "shortDescription": "Make fictional street addresses for testing forms and databases, in a generic or Cambodia-style layout.",
+    "khShortDesc": "បង្កើតអាសយដ្ឋានផ្លូវប្រឌិតសម្រាប់សាកល្បងទម្រង់បែបបទ និងមូលដ្ឋានទិន្នន័យ ជាបែបទូទៅ ឬបែបកម្ពុជា។",
+    "limitations": "All people, e-mail addresses, phone numbers and addresses are invented test data, never real. E-mail uses reserved example domains and phone numbers use the fictional 555-01xx range. Unseeded results use secure random; a seed makes them repeatable for testing only. At most 1,000 items. Streets, cities and postal codes are invented and are marked fictional. Do not use them to ship or register anything.",
+    "group": "identities",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-address-generator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "country",
+          "label": "Layout",
+          "type": "select",
+          "default": "generic",
+          "options": [
+            {
+              "value": "generic",
+              "label": "Generic"
+            },
+            {
+              "value": "cambodia",
+              "label": "Cambodia-style"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_013",
+    "slug": "dice-roller",
+    "categoryCode": "cat_random",
+    "name": "Dice Roller",
+    "khName": "ឧបករណ៍ទម្លាក់កូនគុជ",
+    "shortDescription": "Roll dice with standard notation such as 2d6, 3d8+2 or 2d20kh1+5 (keep highest), with every die shown.",
+    "khShortDesc": "ទម្លាក់កូនគុជតាមសញ្ញាណស្តង់ដារ ដូចជា 2d6 3d8+2 ឬ 2d20kh1+5 (រក្សាខ្ពស់បំផុត) ព្រមទាំងបង្ហាញកូនគុជនីមួយៗ។",
+    "limitations": "Unseeded results use the operating system's secure random source; a seed makes results repeatable for tests and demos only. Limits: 100 dice, 1,000 coin flips, 20 bingo cards, 500 names or options per list. At most 100 dice per roll (2 to 1,000 sides). Bad notation is refused with INVALID_DICE.",
+    "group": "games",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "dice-roller",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "notation",
+          "label": "Dice",
+          "type": "text",
+          "required": true,
+          "default": "2d6",
+          "placeholder": "For example 2d6 or 2d20kh1+5",
+          "example": "2d20kh1+5",
+          "help": "NdM, add + or - and numbers or more dice. kh1 keeps the highest 1, kl1 the lowest 1."
+        },
+        {
+          "name": "rolls",
+          "label": "Roll it this many times",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 1
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_014",
+    "slug": "coin-flip-simulator",
+    "categoryCode": "cat_random",
+    "name": "Coin Flip Simulator",
+    "khName": "ឧបករណ៍ក្លែងធ្វើការបោះកាក់",
+    "shortDescription": "Flip a coin once or up to 1,000 times and see heads, tails, percentages and the longest streak.",
+    "khShortDesc": "បោះកាក់ម្តង ឬរហូតដល់ ១០០០ ដង ហើយមើលក្បាល កន្ទុយ ភាគរយ និងរង្វាស់ជាប់គ្នាវែងបំផុត។",
+    "limitations": "Unseeded results use the operating system's secure random source; a seed makes results repeatable for tests and demos only. Limits: 100 dice, 1,000 coin flips, 20 bingo cards, 500 names or options per list.",
+    "group": "games",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "coin-flip-simulator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "flips",
+          "label": "Number of flips",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 1
+        },
+        {
+          "name": "heads_label",
+          "label": "Heads label",
+          "type": "text",
+          "required": false,
+          "default": "Heads",
+          "help": "Rename the sides, for example Yes and No."
+        },
+        {
+          "name": "tails_label",
+          "label": "Tails label",
+          "type": "text",
+          "required": false,
+          "default": "Tails"
+        },
+        {
+          "name": "heads_chance",
+          "label": "Chance of heads (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 50,
+          "help": "50 is a fair coin."
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_015",
+    "slug": "lottery-number-generator",
+    "categoryCode": "cat_random",
+    "name": "Lottery Number Generator",
+    "khName": "ឧបករណ៍បង្កើតលេខឆ្នោត",
+    "shortDescription": "Pick random lottery numbers for any game: how many to pick, the highest number, bonus balls and many tickets.",
+    "khShortDesc": "ជ្រើសរើសលេខឆ្នោតចៃដន្យសម្រាប់ល្បែងណាមួយ៖ ចំនួនត្រូវជ្រើស លេខខ្ពស់បំផុត លេខបន្ថែម និងសន្លឹកច្រើន។",
+    "limitations": "Unseeded results use the operating system's secure random source; a seed makes results repeatable for tests and demos only. Limits: 100 dice, 1,000 coin flips, 20 bingo cards, 500 names or options per list. You cannot pick more numbers than the pool. Random numbers do not improve your odds and nothing here predicts a draw.",
+    "group": "games",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "lottery-number-generator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "pick",
+          "label": "Numbers to pick",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 6
+        },
+        {
+          "name": "pool",
+          "label": "Highest number",
+          "type": "number",
+          "min": 2,
+          "max": 1000,
+          "default": 49,
+          "help": "Numbers go from 1 to this."
+        },
+        {
+          "name": "tickets",
+          "label": "Tickets",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 5
+        },
+        {
+          "name": "bonus_pick",
+          "label": "Bonus numbers",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0,
+          "help": "0 means no bonus."
+        },
+        {
+          "name": "bonus_pool",
+          "label": "Highest bonus number",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_016",
+    "slug": "playing-card-shuffler-drawer",
+    "categoryCode": "cat_random",
+    "name": "Playing Card Shuffler & Drawer",
+    "khName": "ឧបករណ៍ក្រឡុក និងចាប់ជ្រើសបៀរ",
+    "shortDescription": "Shuffle a deck (or several) and deal hands of cards, with optional jokers.",
+    "khShortDesc": "ក្រឡុកបៀរមួយឈុត (ឬច្រើនឈុត) ហើយចែកបៀរជាកណ្តាប់ ជាមួយជូកឺជាជម្រើស។",
+    "limitations": "Unseeded results use the operating system's secure random source; a seed makes results repeatable for tests and demos only. Limits: 100 dice, 1,000 coin flips, 20 bingo cards, 500 names or options per list. You cannot draw more cards than the deck holds.",
+    "group": "games",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "playing-card-shuffler-drawer",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "draw",
+          "label": "Cards per hand",
+          "type": "number",
+          "min": 1,
+          "max": 432,
+          "default": 5
+        },
+        {
+          "name": "hands",
+          "label": "Number of hands",
+          "type": "number",
+          "min": 1,
+          "max": 10,
+          "default": 1
+        },
+        {
+          "name": "decks",
+          "label": "Number of decks",
+          "type": "number",
+          "min": 1,
+          "max": 8,
+          "default": 1
+        },
+        {
+          "name": "jokers",
+          "label": "Include 2 jokers per deck",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_017",
+    "slug": "random-team-generator",
+    "categoryCode": "cat_random",
+    "name": "Random Team Generator",
+    "khName": "ឧបករណ៍បែងចែកក្រុមចៃដន្យ",
+    "shortDescription": "Split a list of names into fair random teams whose sizes differ by at most one person.",
+    "khShortDesc": "បែងចែកបញ្ជីឈ្មោះទៅជាក្រុមចៃដន្យដោយយុត្តិធម៌ ដែលទំហំក្រុមខុសគ្នាមិនលើសមួយនាក់។",
+    "limitations": "Unseeded results use the operating system's secure random source; a seed makes results repeatable for tests and demos only. Limits: 100 dice, 1,000 coin flips, 20 bingo cards, 500 names or options per list. At most 500 names. You need at least as many names as teams.",
+    "group": "games",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-team-generator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "names",
+          "label": "Names (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "One name per line",
+          "example": "Dara\nSophea\nVisal\nChenda\nRithy\nMony\nSokha",
+          "help": "Duplicates are ignored. At least 2 names."
+        },
+        {
+          "name": "teams",
+          "label": "Number of teams",
+          "type": "number",
+          "min": 2,
+          "max": 100,
+          "default": 2
+        },
+        {
+          "name": "team_prefix",
+          "label": "Team name",
+          "type": "text",
+          "required": false,
+          "default": "Team",
+          "help": "For example Team gives Team 1, Team 2."
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_018",
+    "slug": "spin-wheel-decision-maker",
+    "categoryCode": "cat_random",
+    "name": "Spin Wheel Decision Maker",
+    "khName": "ឧបករណ៍ជ្រើសរើសដោយវិលកង់",
+    "shortDescription": "Let a random wheel pick from your options. Spin once, many times, or remove each winner until all are picked.",
+    "khShortDesc": "ឱ្យកង់ចៃដន្យជ្រើសរើសពីជម្រើសរបស់អ្នក។ វិលម្តង ច្រើនដង ឬដកអ្នកឈ្នះចេញម្តងមួយៗរហូតអស់។",
+    "limitations": "Unseeded results use the operating system's secure random source; a seed makes results repeatable for tests and demos only. Limits: 100 dice, 1,000 coin flips, 20 bingo cards, 500 names or options per list. Every option has the same chance. For uneven chances use the Weighted Random Selector.",
+    "group": "games",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "spin-wheel-decision-maker",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "options",
+          "label": "Options (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "One option per line",
+          "example": "Pizza\nNoodles\nRice\nSalad",
+          "help": "At least 2 options."
+        },
+        {
+          "name": "spins",
+          "label": "Number of spins",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 1
+        },
+        {
+          "name": "eliminate",
+          "label": "Remove each winner from the wheel",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_019",
+    "slug": "bingo-card-generator",
+    "categoryCode": "cat_random",
+    "name": "Bingo Card Generator",
+    "khName": "ឧបករណ៍បង្កើតកាតប៊ីងហ្គោ",
+    "shortDescription": "Make valid 5x5 bingo cards (B-I-N-G-O, numbers 1-75) with a free centre square and an optional ball-call order.",
+    "khShortDesc": "បង្កើតកាតប៊ីងហ្គោ 5x5 ត្រឹមត្រូវ (B-I-N-G-O លេខ ១-៧៥) ជាមួយប្រអប់កណ្តាលឥតគិតថ្លៃ និងលំដាប់ហៅបាល់ជាជម្រើស។",
+    "limitations": "Unseeded results use the operating system's secure random source; a seed makes results repeatable for tests and demos only. Limits: 100 dice, 1,000 coin flips, 20 bingo cards, 500 names or options per list. At most 20 cards. Each column uses its own range (B 1-15, I 16-30, N 31-45, G 46-60, O 61-75) with no repeats on a card.",
+    "group": "games",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bingo-card-generator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "cards",
+          "label": "Number of cards",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 4
+        },
+        {
+          "name": "free_space",
+          "label": "Free centre square",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "call_sequence",
+          "label": "Include a shuffled ball-call order",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_020",
+    "slug": "random-color-generator",
+    "categoryCode": "cat_random",
+    "name": "Random Color Generator",
+    "khName": "ឧបករណ៍បង្កើតពណ៌ចៃដន្យ",
+    "shortDescription": "Make random colours with HEX, RGB and HSL codes, swatches, and styles from pastel to vivid or dark.",
+    "khShortDesc": "បង្កើតពណ៌ចៃដន្យជាមួយកូដ HEX RGB និង HSL ប្រអប់ពណ៌ និងរចនាប័ទ្មពីពណ៌ស្រាល ដល់ភ្លឺ ឬងងឹត។",
+    "limitations": "Pure standard-library generators with no network and no AI. Unseeded results use secure random; the string and byte tools never accept a seed. Counts are limited (at most 1,000 values, 4,096 characters or bytes). At most 200 colours.",
+    "group": "qa",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-color-generator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 200,
+          "default": 10,
+          "help": "Between 1 and 200."
+        },
+        {
+          "name": "scheme",
+          "label": "Style",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any"
+            },
+            {
+              "value": "pastel",
+              "label": "Pastel"
+            },
+            {
+              "value": "vivid",
+              "label": "Vivid"
+            },
+            {
+              "value": "dark",
+              "label": "Dark"
+            },
+            {
+              "value": "light",
+              "label": "Light"
+            },
+            {
+              "value": "grayscale",
+              "label": "Grayscale"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_021",
+    "slug": "random-ip-address-generator",
+    "categoryCode": "cat_random",
+    "name": "Random IP Address Generator",
+    "khName": "ឧបករណ៍បង្កើតអាសយដ្ឋាន IP ចៃដន្យ",
+    "shortDescription": "Make random IPv4 or IPv6 addresses from safe documentation ranges, private ranges or the public range.",
+    "khShortDesc": "បង្កើតអាសយដ្ឋាន IPv4 ឬ IPv6 ចៃដន្យពីជួរឯកសារដែលមានសុវត្ថិភាព ជួរឯកជន ឬជួរសាធារណៈ។",
+    "limitations": "Pure standard-library generators with no network and no AI. Unseeded results use secure random; the string and byte tools never accept a seed. Counts are limited (at most 1,000 values, 4,096 characters or bytes). The documentation ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 2001:db8::/32) are reserved and never routed. Public addresses may belong to real servers: do not scan or connect to them.",
+    "group": "qa",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-ip-address-generator",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "version",
+          "label": "Version",
+          "type": "select",
+          "default": "4",
+          "options": [
+            {
+              "value": "4",
+              "label": "IPv4"
+            },
+            {
+              "value": "6",
+              "label": "IPv6"
+            }
+          ]
+        },
+        {
+          "name": "range",
+          "label": "Range",
+          "type": "select",
+          "default": "documentation",
+          "options": [
+            {
+              "value": "documentation",
+              "label": "Documentation (safe, reserved)"
+            },
+            {
+              "value": "private",
+              "label": "Private (10.x, 172.16.x, 192.168.x)"
+            },
+            {
+              "value": "public",
+              "label": "Public (may be real)"
+            }
+          ]
+        },
+        {
+          "name": "compressed",
+          "label": "Short IPv6 form",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_022",
+    "slug": "random-date-time-generator",
+    "categoryCode": "cat_random",
+    "name": "Random Date & Time Generator",
+    "khName": "ឧបករណ៍បង្កើតកាលបរិច្ឆេទ និងពេលវេលាចៃដន្យ",
+    "shortDescription": "Make random dates and times between two dates, in ISO, US, European, long or Unix format, weekdays only if you like.",
+    "khShortDesc": "បង្កើតកាលបរិច្ឆេទ និងពេលវេលាចៃដន្យរវាងកាលបរិច្ឆេទពីរ ជាទម្រង់ ISO អាមេរិក អឺរ៉ុប វែង ឬ Unix ហើយអាចយកតែថ្ងៃធ្វើការ។",
+    "limitations": "Pure standard-library generators with no network and no AI. Unseeded results use secure random; the string and byte tools never accept a seed. Counts are limited (at most 1,000 values, 4,096 characters or bytes). Dates must be YYYY-MM-DD (INVALID_DATE otherwise), the end must not be before the start, and the range is at most 200 years. Times have no time zone.",
+    "group": "qa",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-date-time-generator",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10,
+          "help": "Between 1 and 1,000."
+        },
+        {
+          "name": "start_date",
+          "label": "From date",
+          "type": "text",
+          "required": false,
+          "default": "2020-01-01",
+          "placeholder": "YYYY-MM-DD",
+          "example": "2020-01-01",
+          "help": "Year-month-day."
+        },
+        {
+          "name": "end_date",
+          "label": "To date",
+          "type": "text",
+          "required": false,
+          "default": "2030-12-31",
+          "placeholder": "YYYY-MM-DD",
+          "example": "2030-12-31"
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "iso",
+          "options": [
+            {
+              "value": "iso",
+              "label": "2026-12-31"
+            },
+            {
+              "value": "us",
+              "label": "12/31/2026"
+            },
+            {
+              "value": "eu",
+              "label": "31/12/2026"
+            },
+            {
+              "value": "long",
+              "label": "31 Dec 2026"
+            },
+            {
+              "value": "unix",
+              "label": "Unix seconds"
+            }
+          ]
+        },
+        {
+          "name": "include_time",
+          "label": "Include a random time",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "weekdays_only",
+          "label": "Weekdays only (Mon-Fri)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_023",
+    "slug": "random-string-generator",
+    "categoryCode": "cat_random",
+    "name": "Random String Generator",
+    "khName": "ឧបករណ៍បង្កើតខ្សែអក្សរចៃដន្យ",
+    "shortDescription": "Make secure random strings and passwords-style text from the character sets you choose, up to 4,096 characters.",
+    "khShortDesc": "បង្កើតខ្សែអក្សរចៃដន្យដ៏មានសុវត្ថិភាព ពីសំណុំតួអក្សរដែលអ្នកជ្រើស រហូតដល់ ៤០៩៦ តួអក្សរ។",
+    "limitations": "Pure standard-library generators with no network and no AI. Unseeded results use secure random; the string and byte tools never accept a seed. Counts are limited (at most 1,000 values, 4,096 characters or bytes). There is no seed option: results cannot be repeated. The total output is limited to 200,000 characters.",
+    "group": "qa",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-string-generator",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "length",
+          "label": "Length",
+          "type": "number",
+          "min": 1,
+          "max": 4096,
+          "default": 16
+        },
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 500,
+          "default": 5
+        },
+        {
+          "name": "lowercase",
+          "label": "Lowercase a-z",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "uppercase",
+          "label": "Uppercase A-Z",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "digits",
+          "label": "Numbers 0-9",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "symbols",
+          "label": "Symbols",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "extra_characters",
+          "label": "Extra characters",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example äöü",
+          "example": "äöü",
+          "help": "Added to the character set (100 max, no spaces)."
+        },
+        {
+          "name": "exclude_ambiguous",
+          "label": "Skip look-alikes (O 0 l 1 I)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "ensure_each_set",
+          "label": "Include at least one of each set",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_024",
+    "slug": "random-word-generator",
+    "categoryCode": "cat_random",
+    "name": "Random Word Generator",
+    "khName": "ឧបករណ៍បង្កើតពាក្យចៃដន្យ",
+    "shortDescription": "Get random English words (nouns, adjectives, verbs), filtered by first letters and minimum length.",
+    "khShortDesc": "ទទួលបានពាក្យអង់គ្លេសចៃដន្យ (នាម គុណនាម កិរិយាសព្ទ) ដោយចម្រោះតាមអក្សរដំបូង និងប្រវែងអប្បបរមា។",
+    "limitations": "Pure standard-library generators with no network and no AI. Unseeded results use secure random; the string and byte tools never accept a seed. Counts are limited (at most 1,000 values, 4,096 characters or bytes). Words come from a built-in list, not the internet.",
+    "group": "qa",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-word-generator",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 200,
+          "default": 10,
+          "help": "Between 1 and 200."
+        },
+        {
+          "name": "type",
+          "label": "Type",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any"
+            },
+            {
+              "value": "noun",
+              "label": "Nouns"
+            },
+            {
+              "value": "adjective",
+              "label": "Adjectives"
+            },
+            {
+              "value": "verb",
+              "label": "Verbs"
+            }
+          ]
+        },
+        {
+          "name": "starts_with",
+          "label": "Starts with (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example s",
+          "example": "s",
+          "help": "Letters only, up to 5."
+        },
+        {
+          "name": "min_length",
+          "label": "Shortest word",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 3
+        },
+        {
+          "name": "capitalize",
+          "label": "Capitalize",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "unique",
+          "label": "No repeated words",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_025",
+    "slug": "random-hex-bytes-generator",
+    "categoryCode": "cat_random",
+    "name": "Random Hex Bytes Generator",
+    "khName": "ឧបករណ៍បង្កើតបៃ Hex ចៃដន្យ",
+    "shortDescription": "Make secure random bytes as hex, spaced hex, a C array or base64, for keys, IVs, salts and test data.",
+    "khShortDesc": "បង្កើតបៃចៃដន្យដ៏មានសុវត្ថិភាព ជា hex hex មានចន្លោះ អារេ C ឬ base64 សម្រាប់កូនសោ IV salt និងទិន្នន័យសាកល្បង។",
+    "limitations": "Pure standard-library generators with no network and no AI. Unseeded results use secure random; the string and byte tools never accept a seed. Counts are limited (at most 1,000 values, 4,096 characters or bytes). Always secure and never seeded. Bytes are shown once and not stored.",
+    "group": "qa",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-hex-bytes-generator",
+    "status": "READY",
+    "sortOrder": 25,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "bytes",
+          "label": "Number of bytes",
+          "type": "number",
+          "min": 1,
+          "max": 4096,
+          "default": 16
+        },
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 3
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "hex (lowercase)"
+            },
+            {
+              "value": "HEX",
+              "label": "HEX (uppercase)"
+            },
+            {
+              "value": "spaced",
+              "label": "Spaced (AA BB CC)"
+            },
+            {
+              "value": "c_array",
+              "label": "C array (0xAA, 0xBB)"
+            },
+            {
+              "value": "base64",
+              "label": "Base64"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "rand_026",
+    "slug": "weighted-random-selector",
+    "categoryCode": "cat_random",
+    "name": "Weighted Random Selector",
+    "khName": "ឧបករណ៍ជ្រើសរើសចៃដន្យតាមទម្ងន់",
+    "shortDescription": "Pick items where some are more likely than others. Give each line a weight and see expected versus actual results.",
+    "khShortDesc": "ជ្រើសរើសធាតុដែលខ្លះមានលទ្ធភាពខ្ពស់ជាងខ្លះ។ ដាក់ទម្ងន់ក្នុងបន្ទាត់នីមួយៗ ហើយមើលលទ្ធផលរំពឹង និងពិតប្រាកដ។",
+    "limitations": "Pure standard-library generators with no network and no AI. Unseeded results use secure random; the string and byte tools never accept a seed. Counts are limited (at most 1,000 values, 4,096 characters or bytes). Weights must be finite numbers greater than 0 (INVALID_WEIGHT otherwise). Without repeats you can draw at most as many items as you listed.",
+    "group": "qa",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "weighted-random-selector",
+    "status": "READY",
+    "sortOrder": 26,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "items",
+          "label": "Items and weights (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "name, weight",
+          "example": "Common, 70\nRare, 25\nEpic, 5",
+          "help": "Write name, weight on each line. A line with no weight counts as 1."
+        },
+        {
+          "name": "draws",
+          "label": "Number of draws",
+          "type": "number",
+          "min": 1,
+          "max": 10000,
+          "default": 1
+        },
+        {
+          "name": "with_replacement",
+          "label": "Allow the same item twice",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty for secure random",
+          "example": "demo-1",
+          "help": "The same seed always gives the same result. For repeatable tests and demos only, never for passwords or keys."
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

@@ -30,6 +30,8 @@ springdoc:
   api-docs: { enabled: "${SWAGGER_ENABLED:false}" }
 
 app:
+  otp:
+    expose-test-endpoints: false
   cors-allowed-origins: "${CORS_ALLOWED_ORIGINS}"
   rate-limit:
     enabled: true

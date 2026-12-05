@@ -1,0 +1,1767 @@
+[
+  {
+    "code": "acct_001",
+    "slug": "pdf-invoice-generator",
+    "categoryCode": "cat_accounting",
+    "name": "PDF Invoice Generator",
+    "khName": "ឧបករណ៍បង្កើតវិក្កយបត្រ PDF",
+    "shortDescription": "Make a branded PDF invoice with line items, tax, discount, currency, payment terms and notes.",
+    "khShortDesc": "បង្កើតវិក្កយបត្រ PDF ដែលមានម៉ាក ជាមួយទំនិញ ពន្ធ ការបញ្ចុះតម្លៃ រូបិយប័ណ្ណ លក្ខខណ្ឌទូទាត់ និងកំណត់ចំណាំ។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-invoice-generator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "from_block",
+          "label": "Your business (name, address, contact)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Shadow Studio",
+          "example": "Shadow Studio\n12 Main Street, Phnom Penh\nhello@shadow.example"
+        },
+        {
+          "name": "to_block",
+          "label": "Bill to",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Acme Co",
+          "example": "Acme Co\n34 River Road, Siem Reap"
+        },
+        {
+          "name": "number",
+          "label": "Invoice number",
+          "type": "text",
+          "required": false,
+          "default": "INV-0001",
+          "placeholder": "INV-0001",
+          "example": "INV-0001"
+        },
+        {
+          "name": "date",
+          "label": "Invoice date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-01",
+          "placeholder": "2026-03-01",
+          "example": "2026-03-01"
+        },
+        {
+          "name": "terms",
+          "label": "Payment due in (days)",
+          "type": "number",
+          "min": 0,
+          "max": 365,
+          "default": 30
+        },
+        {
+          "name": "items",
+          "label": "Items (description | quantity | unit price)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Website design | 1 | 1200",
+          "example": "Website design | 1 | 1200\nHosting (12 months) | 12 | 15\nDomain name | 1 | 20"
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "tax",
+          "label": "Tax rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "discount_kind",
+          "label": "Discount type",
+          "type": "select",
+          "default": "percent",
+          "options": [
+            {
+              "value": "percent",
+              "label": "Percent"
+            },
+            {
+              "value": "amount",
+              "label": "Fixed amount"
+            }
+          ]
+        },
+        {
+          "name": "discount",
+          "label": "Discount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "shipping",
+          "label": "Shipping or fees",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "notes",
+          "label": "Notes or payment details",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Bank: Example Bank, account 123-456-789",
+          "example": "Bank: Example Bank, account 123-456-789\nThank you for your business."
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "acct_002",
+    "slug": "pdf-receipt-generator",
+    "categoryCode": "cat_accounting",
+    "name": "PDF Receipt Generator",
+    "khName": "ឧបករណ៍បង្កើតបង្កាន់ដៃ PDF",
+    "shortDescription": "Make a clean PDF payment receipt with a receipt number, the payer, the payment method and an itemised breakdown.",
+    "khShortDesc": "បង្កើតបង្កាន់ដៃទូទាត់ PDF ស្អាត ជាមួយលេខបង្កាន់ដៃ អ្នកបង់ វិធីបង់ប្រាក់ និងការបំបែកតាមមុខទំនិញ។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pdf-receipt-generator",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "from_block",
+          "label": "Received by (your business)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Shadow Studio",
+          "example": "Shadow Studio\n12 Main Street, Phnom Penh"
+        },
+        {
+          "name": "payer",
+          "label": "Received from",
+          "type": "text",
+          "required": false,
+          "default": "Acme Co",
+          "placeholder": "Payer",
+          "example": "Acme Co"
+        },
+        {
+          "name": "number",
+          "label": "Receipt number",
+          "type": "text",
+          "required": false,
+          "default": "RC-0001",
+          "placeholder": "RC-0001",
+          "example": "RC-0001"
+        },
+        {
+          "name": "date",
+          "label": "Payment date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-05",
+          "placeholder": "2026-03-05",
+          "example": "2026-03-05"
+        },
+        {
+          "name": "method",
+          "label": "Payment method",
+          "type": "select",
+          "default": "bank",
+          "options": [
+            {
+              "value": "cash",
+              "label": "Cash"
+            },
+            {
+              "value": "bank",
+              "label": "Bank transfer"
+            },
+            {
+              "value": "card",
+              "label": "Card"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile wallet"
+            },
+            {
+              "value": "cheque",
+              "label": "Cheque"
+            }
+          ]
+        },
+        {
+          "name": "reference",
+          "label": "Payment reference (optional)",
+          "type": "text",
+          "required": false,
+          "default": "TRX 884211",
+          "example": "TRX 884211"
+        },
+        {
+          "name": "items",
+          "label": "Items paid for (description | quantity | unit price)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Website design | 1 | 1200",
+          "example": "Website design | 1 | 1200\nHosting (12 months) | 12 | 15\nDomain name | 1 | 20"
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "tax",
+          "label": "Tax rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "discount_kind",
+          "label": "Discount type",
+          "type": "select",
+          "default": "percent",
+          "options": [
+            {
+              "value": "percent",
+              "label": "Percent"
+            },
+            {
+              "value": "amount",
+              "label": "Fixed amount"
+            }
+          ]
+        },
+        {
+          "name": "discount",
+          "label": "Discount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "shipping",
+          "label": "Shipping or fees",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "acct_003",
+    "slug": "credit-note-pdf-generator",
+    "categoryCode": "cat_accounting",
+    "name": "Credit Note PDF Generator",
+    "khName": "ឧបករណ៍បង្កើតលិខិតឥណទាន PDF",
+    "shortDescription": "Create a PDF credit memo or refund note that points back to the original invoice and shows what is credited.",
+    "khShortDesc": "បង្កើតលិខិតឥណទាន ឬសំណងសាច់ប្រាក់ PDF ដែលយោងទៅវិក្កយបត្រដើម និងបង្ហាញអ្វីដែលត្រូវឥណទាន។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "credit-note-pdf-generator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "from_block",
+          "label": "Your business",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Shadow Studio",
+          "example": "Shadow Studio\n12 Main Street, Phnom Penh"
+        },
+        {
+          "name": "to_block",
+          "label": "Credit to",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Acme Co",
+          "example": "Acme Co\n34 River Road, Siem Reap"
+        },
+        {
+          "name": "number",
+          "label": "Credit note number",
+          "type": "text",
+          "required": false,
+          "default": "CN-0001",
+          "placeholder": "CN-0001",
+          "example": "CN-0001"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-20",
+          "placeholder": "2026-03-20",
+          "example": "2026-03-20"
+        },
+        {
+          "name": "invoice_no",
+          "label": "Original invoice number",
+          "type": "text",
+          "required": false,
+          "default": "INV-0001",
+          "placeholder": "INV-0001",
+          "example": "INV-0001"
+        },
+        {
+          "name": "invoice_date",
+          "label": "Original invoice date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-01",
+          "placeholder": "2026-03-01",
+          "example": "2026-03-01"
+        },
+        {
+          "name": "reason",
+          "label": "Reason",
+          "type": "text",
+          "required": false,
+          "default": "Domain name cancelled",
+          "placeholder": "Reason",
+          "example": "Domain name cancelled"
+        },
+        {
+          "name": "items",
+          "label": "Credited items (description | quantity | unit price)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Domain name | 1 | 20",
+          "example": "Domain name | 1 | 20"
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "tax",
+          "label": "Tax rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "discount_kind",
+          "label": "Discount type",
+          "type": "select",
+          "default": "percent",
+          "options": [
+            {
+              "value": "percent",
+              "label": "Percent"
+            },
+            {
+              "value": "amount",
+              "label": "Fixed amount"
+            }
+          ]
+        },
+        {
+          "name": "discount",
+          "label": "Discount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "shipping",
+          "label": "Shipping or fees",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "settle",
+          "label": "How it is settled",
+          "type": "select",
+          "default": "refund",
+          "options": [
+            {
+              "value": "refund",
+              "label": "Refund to the customer"
+            },
+            {
+              "value": "balance",
+              "label": "Credit kept on account"
+            }
+          ]
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "acct_004",
+    "slug": "expense-ledger-csv-summarizer",
+    "categoryCode": "cat_accounting",
+    "name": "Expense Ledger Summarizer",
+    "khName": "ឧបករណ៍សង្ខេបបញ្ជីចំណាយ",
+    "shortDescription": "Summarise a CSV of expenses into category totals, a monthly breakdown and the biggest items, as JSON or an Excel workbook.",
+    "khShortDesc": "សង្ខេបបញ្ជីចំណាយ CSV ទៅជាសរុបតាមប្រភេទ ការបំបែករាល់ខែ និងមុខធំបំផុត ជា JSON ឬសៀវភៅ Excel។",
+    "limitations": "Paste or upload up to 5,000 rows of CSV (or JSON). Dates must be YYYY-MM-DD. The tool reads only your data and never connects to a bank or an accounting system.",
+    "group": "reports",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "expense-ledger-csv-summarizer",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": {
+        "label": "CSV file (or paste the rows below)",
+        "accept": [
+          ".csv",
+          ".txt",
+          ".tsv",
+          ".json"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "rows",
+          "label": "Expenses (date, category, amount, description)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "date,category,amount,description",
+          "example": "date,category,amount,description\n2026-01-05,Rent,800,Office rent\n2026-01-12,Software,49.99,Design tool\n2026-02-03,Rent,800,Office rent\n2026-02-10,Travel,120.5,Taxi\n2026-02-15,Software,49.99,Design tool"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Report on screen"
+            },
+            {
+              "value": "xlsx",
+              "label": "Excel workbook"
+            }
+          ]
+        },
+        {
+          "name": "top",
+          "label": "Biggest items to list",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 5
+        }
+      ],
+      "output": "json|xlsx"
+    }
+  },
+  {
+    "code": "acct_005",
+    "slug": "asset-depreciation-calculator",
+    "categoryCode": "cat_accounting",
+    "name": "Asset Depreciation Calculator",
+    "khName": "ឧបករណ៍គណនាការរំលស់ទ្រព្យសកម្ម",
+    "shortDescription": "Work out a depreciation schedule with straight-line, double declining balance or sum-of-years'-digits.",
+    "khShortDesc": "គណនាតារាងរំលស់ដោយប្រើវិធីបន្ទាត់ត្រង់ សមតុល្យថយចុះទ្វេដង ឬផលបូកលេខឆ្នាំ។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "asset-depreciation-calculator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "cost",
+          "label": "Cost of the asset",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 10000.0
+        },
+        {
+          "name": "salvage",
+          "label": "Salvage value at the end",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 1000.0
+        },
+        {
+          "name": "life",
+          "label": "Useful life (years)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 5
+        },
+        {
+          "name": "method",
+          "label": "Method",
+          "type": "select",
+          "default": "sl",
+          "options": [
+            {
+              "value": "sl",
+              "label": "Straight-line"
+            },
+            {
+              "value": "ddb",
+              "label": "Double declining balance"
+            },
+            {
+              "value": "syd",
+              "label": "Sum-of-years'-digits"
+            }
+          ]
+        },
+        {
+          "name": "start_year",
+          "label": "First year",
+          "type": "number",
+          "min": 1900,
+          "max": 2200,
+          "default": 2026
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_006",
+    "slug": "accounts-receivable-aging-analyzer",
+    "categoryCode": "cat_accounting",
+    "name": "Accounts Receivable Aging Analyzer",
+    "khName": "ឧបករណ៍វិភាគអាយុនៃគណនីត្រូវទទួល",
+    "shortDescription": "Sort unpaid invoices into 0-30, 31-60, 61-90 and 90+ day buckets by days past due, in total and by customer.",
+    "khShortDesc": "តម្រៀបវិក្កយបត្រមិនទាន់បង់ទៅក្នុងក្រុម ០-៣០ ៣១-៦០ ៦១-៩០ និង ៩០+ ថ្ងៃ តាមថ្ងៃហួសកំណត់ សរុប និងតាមអតិថិជន។",
+    "limitations": "Paste or upload up to 5,000 rows of CSV (or JSON). Dates must be YYYY-MM-DD. The tool reads only your data and never connects to a bank or an accounting system.",
+    "group": "reports",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "accounts-receivable-aging-analyzer",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": {
+        "label": "CSV file (or paste the rows below)",
+        "accept": [
+          ".csv",
+          ".txt",
+          ".tsv",
+          ".json"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "rows",
+          "label": "Unpaid invoices (invoice, customer, amount, due_date)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "invoice,customer,amount,due_date",
+          "example": "invoice,customer,amount,due_date\nINV-1,Acme,1000,2026-03-15\nINV-2,Acme,500,2026-02-01\nINV-3,Beta,2500,2025-12-01\nINV-4,Beta,300,2026-04-30\nINV-5,Cato,750,2026-01-10"
+        },
+        {
+          "name": "as_of",
+          "label": "Age as of (YYYY-MM-DD, empty = today)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-31",
+          "placeholder": "2026-03-31",
+          "example": "2026-03-31"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_007",
+    "slug": "break-even-unit-economics-calculator",
+    "categoryCode": "cat_accounting",
+    "name": "Break-Even & Unit Economics Calculator",
+    "khName": "ឧបករណ៍គណនាចំណុចស្មើទុន និងសេដ្ឋកិច្ចឯកតា",
+    "shortDescription": "From fixed costs, variable cost and price, get break-even units and revenue, contribution margin and units needed for a target profit.",
+    "khShortDesc": "ពីចំណាយថេរ ចំណាយអថេរ និងតម្លៃ ទទួលបានឯកតាស្មើទុន ចំណូល ប្រាក់ចំណេញរួម និងឯកតាត្រូវការសម្រាប់ប្រាក់ចំណេញគោលដៅ។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "break-even-unit-economics-calculator",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "fixed",
+          "label": "Fixed costs per period",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 12000.0
+        },
+        {
+          "name": "price",
+          "label": "Selling price per unit",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 50.0
+        },
+        {
+          "name": "variable",
+          "label": "Variable cost per unit",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 30.0
+        },
+        {
+          "name": "target",
+          "label": "Target profit (optional)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 5000.0
+        },
+        {
+          "name": "expected",
+          "label": "Expected units to sell (optional)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 800
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_008",
+    "slug": "net-to-gross-tax-reverse-calculator",
+    "categoryCode": "cat_accounting",
+    "name": "Net-to-Gross Tax Reverse Calculator",
+    "khName": "ឧបករណ៍គណនាពន្ធបញ្ច្រាស Net ទៅ Gross",
+    "shortDescription": "Find the price before tax from a tax-inclusive total, with withholding tax, or work out the invoice total needed to receive a target net amount.",
+    "khShortDesc": "រកតម្លៃមុនពន្ធពីសរុបរួមពន្ធ ជាមួយពន្ធកាត់ទុក ឬគណនាសរុបវិក្កយបត្រដែលត្រូវការដើម្បីទទួលបានចំនួនសុទ្ធគោលដៅ។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "net-to-gross-tax-reverse-calculator",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What do you know?",
+          "type": "select",
+          "default": "from-total",
+          "options": [
+            {
+              "value": "from-total",
+              "label": "The tax-inclusive total"
+            },
+            {
+              "value": "from-net",
+              "label": "The net amount I want to receive"
+            }
+          ]
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 1100.0
+        },
+        {
+          "name": "tax",
+          "label": "Tax rate (%) such as VAT",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "withholding",
+          "label": "Withholding tax on the base (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_009",
+    "slug": "payroll-deduction-net-pay-calculator",
+    "categoryCode": "cat_accounting",
+    "name": "Payroll Deduction & Net Pay Calculator",
+    "khName": "ឧបករណ៍គណនាការកាត់ប្រាក់បៀវត្សរ៍ និងប្រាក់ទទួលសុទ្ធ",
+    "shortDescription": "From gross pay, overtime, progressive tax brackets and social security or pension rates, get net pay and the employer's total cost.",
+    "khShortDesc": "ពីប្រាក់បៀវត្សរ៍សរុប ម៉ោងបន្ថែម ជួរពន្ធជាបន្តបន្ទាប់ និងអត្រាសន្តិសុខសង្គម ឬ pension ទទួលបានប្រាក់ទទួលសុទ្ធ និងថ្លៃដើមសរុបរបស់និយោជក។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "payroll-deduction-net-pay-calculator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "gross",
+          "label": "Gross monthly pay",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 1500.0
+        },
+        {
+          "name": "hours",
+          "label": "Normal hours per month",
+          "type": "number",
+          "min": 1,
+          "max": 744,
+          "default": 173.33
+        },
+        {
+          "name": "overtime_hours",
+          "label": "Overtime hours",
+          "type": "number",
+          "min": 0,
+          "max": 500,
+          "default": 10
+        },
+        {
+          "name": "overtime_rate",
+          "label": "Overtime pay multiplier",
+          "type": "number",
+          "min": 1,
+          "max": 5,
+          "default": 1.5
+        },
+        {
+          "name": "brackets",
+          "label": "Monthly tax brackets (starts at | rate %)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "0 | 0",
+          "example": "0 | 0\n1300 | 5\n2000 | 10\n8500 | 15\n12500 | 20"
+        },
+        {
+          "name": "employee_pct",
+          "label": "Employee pension / social security (%)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 2.0
+        },
+        {
+          "name": "employer_pct",
+          "label": "Employer contribution (%)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 2.6
+        },
+        {
+          "name": "other",
+          "label": "Other fixed deductions",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_010",
+    "slug": "commission-tiered-payout-calculator",
+    "categoryCode": "cat_accounting",
+    "name": "Commission & Tiered Payout Calculator",
+    "khName": "ឧបករណ៍គណនាកុំមីស្យុង និងការបង់តាមជួរ",
+    "shortDescription": "Work out a sales commission with a flat rate or tiers, either marginal (each slice at its own rate) or retroactive (the whole amount at the tier reached).",
+    "khShortDesc": "គណនាកុំមីស្យុងលក់ដោយអត្រាថេរ ឬជួរ ទាំងបែបមាត្រា (ផ្នែកនីមួយៗតាមអត្រារបស់វា) ឬបែបទាំងមូល (ទាំងចំនួនតាមជួរដែលឈានដល់)។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "commission-tiered-payout-calculator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "sales",
+          "label": "Sales amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 85000.0
+        },
+        {
+          "name": "mode",
+          "label": "Method",
+          "type": "select",
+          "default": "marginal",
+          "options": [
+            {
+              "value": "flat",
+              "label": "Flat rate"
+            },
+            {
+              "value": "marginal",
+              "label": "Tiered, each slice at its rate"
+            },
+            {
+              "value": "retro",
+              "label": "Tiered, whole amount at the tier reached"
+            }
+          ]
+        },
+        {
+          "name": "flat_rate",
+          "label": "Flat rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 5.0
+        },
+        {
+          "name": "tiers",
+          "label": "Tiers (starts at | rate %)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "0 | 3",
+          "example": "0 | 3\n50000 | 5\n100000 | 7"
+        },
+        {
+          "name": "cap",
+          "label": "Maximum payout (0 = none)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_011",
+    "slug": "cash-flow-runway-burn-rate-calculator",
+    "categoryCode": "cat_accounting",
+    "name": "Cash Runway & Burn Rate Calculator",
+    "khName": "ឧបករណ៍គណនា Runway សាច់ប្រាក់ និង Burn Rate",
+    "shortDescription": "From your cash, monthly income and spending and their growth, find the net burn, how many months the cash lasts and the date it runs out.",
+    "khShortDesc": "ពីសាច់ប្រាក់ ចំណូល និងចំណាយប្រចាំខែ និងកំណើនរបស់វា រកការឆេះសុទ្ធ ចំនួនខែដែលសាច់ប្រាក់គ្រប់គ្រាន់ និងកាលបរិច្ឆេទដែលវាអស់។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "cash-flow-runway-burn-rate-calculator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "cash",
+          "label": "Cash in the bank now",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 120000.0
+        },
+        {
+          "name": "revenue",
+          "label": "Monthly revenue",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 20000.0
+        },
+        {
+          "name": "expenses",
+          "label": "Monthly spending",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000,
+          "default": 35000.0
+        },
+        {
+          "name": "revenue_growth",
+          "label": "Revenue growth per month (%)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": 5.0
+        },
+        {
+          "name": "expense_growth",
+          "label": "Spending growth per month (%)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": 1.0
+        },
+        {
+          "name": "start",
+          "label": "Start month (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-01-01",
+          "placeholder": "2026-01-01",
+          "example": "2026-01-01"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_012",
+    "slug": "bank-reconciliation-matcher",
+    "categoryCode": "cat_accounting",
+    "name": "Bank Reconciliation Matcher",
+    "khName": "ឧបករណ៍ផ្គូផ្គងការផ្ទៀងផ្ទាត់ធនាគារ",
+    "shortDescription": "Compare a bank statement with your books and list what matches, what is missing on either side and what differs in amount.",
+    "khShortDesc": "ប្រៀបធៀបរបាយការណ៍ធនាគារជាមួយសៀវភៅរបស់អ្នក ហើយរាយបញ្ជីអ្វីដែលត្រូវគ្នា អ្វីដែលបាត់ម្ខាង និងអ្វីដែលខុសចំនួន។",
+    "limitations": "Paste or upload up to 5,000 rows of CSV (or JSON). Dates must be YYYY-MM-DD. The tool reads only your data and never connects to a bank or an accounting system.",
+    "group": "reports",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bank-reconciliation-matcher",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "statement",
+          "label": "Bank statement (date, description, amount)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "date,description,amount",
+          "example": "date,description,amount\n2026-03-01,Deposit ACME,1000.00\n2026-03-03,Office rent,-800.00\n2026-03-05,Bank fee,-12.50\n2026-03-09,Coffee supplies,-45.10"
+        },
+        {
+          "name": "book",
+          "label": "Your books (date, description, amount)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "date,description,amount",
+          "example": "date,description,amount\n2026-03-01,Deposit ACME,1000.00\n2026-03-02,Office rent,-800.00\n2026-03-08,Coffee supplies,-54.10\n2026-03-10,Printer,-200.00"
+        },
+        {
+          "name": "days",
+          "label": "Dates may differ by (days)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 3
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_013",
+    "slug": "double-entry-journal-validator",
+    "categoryCode": "cat_accounting",
+    "name": "Double-Entry Journal Validator",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់ទិនានុប្បវត្តិសរសេរទ្វេ",
+    "shortDescription": "Check that every journal entry has equal debits and credits, find bad lines, and get a trial balance by account.",
+    "khShortDesc": "ពិនិត្យថាធាតុទិនានុប្បវត្តិនីមួយៗមានឥណពន្ធ និងឥណទានស្មើគ្នា រកបន្ទាត់មិនល្អ និងទទួលតារាងតុល្យភាពតាមគណនី។",
+    "limitations": "Paste or upload up to 5,000 rows of CSV (or JSON). Dates must be YYYY-MM-DD. The tool reads only your data and never connects to a bank or an accounting system.",
+    "group": "reports",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "double-entry-journal-validator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": {
+        "label": "CSV file (or paste the rows below)",
+        "accept": [
+          ".csv",
+          ".txt",
+          ".tsv",
+          ".json"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "rows",
+          "label": "Entries (entry, account, debit, credit)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "entry,account,debit,credit",
+          "example": "entry,account,debit,credit\n1,Cash,1000,\n1,Sales,,1000\n2,Rent expense,800,\n2,Cash,,800\n3,Supplies,50,\n3,Cash,,40"
+        },
+        {
+          "name": "round",
+          "label": "Ignore differences under one cent",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_014",
+    "slug": "petty-cash-voucher-pdf-generator",
+    "categoryCode": "cat_accounting",
+    "name": "Petty Cash Voucher PDF Generator",
+    "khName": "ឧបករណ៍បង្កើតប័ណ្ណសាច់ប្រាក់តូច PDF",
+    "shortDescription": "Make a printable petty cash voucher or reimbursement slip with the amount in words and signature lines.",
+    "khShortDesc": "បង្កើតប័ណ្ណសាច់ប្រាក់តូច ឬប័ណ្ណសងប្រាក់ដែលអាចបោះពុម្ពបាន ជាមួយចំនួនជាអក្សរ និងបន្ទាត់ហត្ថលេខា។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "documents",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "petty-cash-voucher-pdf-generator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "company",
+          "label": "Company",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Studio",
+          "placeholder": "Company",
+          "example": "Shadow Studio"
+        },
+        {
+          "name": "number",
+          "label": "Voucher number",
+          "type": "text",
+          "required": false,
+          "default": "PC-0001",
+          "placeholder": "PC-0001",
+          "example": "PC-0001"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-12",
+          "placeholder": "2026-03-12",
+          "example": "2026-03-12"
+        },
+        {
+          "name": "payee",
+          "label": "Paid to",
+          "type": "text",
+          "required": false,
+          "default": "Sok Dara",
+          "placeholder": "Name",
+          "example": "Sok Dara"
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 45.5
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "account",
+          "label": "Expense account or cost centre",
+          "type": "text",
+          "required": false,
+          "default": "Office supplies",
+          "example": "Office supplies"
+        },
+        {
+          "name": "purpose",
+          "label": "Purpose",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Printer paper and pens for the office",
+          "example": "Printer paper and pens for the office"
+        },
+        {
+          "name": "approved",
+          "label": "Approved by",
+          "type": "text",
+          "required": false,
+          "default": "Maly Chan",
+          "example": "Maly Chan"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "acct_015",
+    "slug": "balance-sheet-summary-generator",
+    "categoryCode": "cat_accounting",
+    "name": "Balance Sheet Summary Generator",
+    "khName": "ឧបករណ៍បង្កើតសង្ខេបតារាងតុល្យការ",
+    "shortDescription": "Add up assets, liabilities and equity, check that they balance, and see working capital and key ratios, as a report or a PDF.",
+    "khShortDesc": "បូកទ្រព្យសកម្ម បំណុល និងមូលធន ពិនិត្យថាតុល្យការ ហើយមើលដើមទុនបង្វិល និងសមាមាត្រសំខាន់ៗ ជារបាយការណ៍ ឬ PDF។",
+    "limitations": "Paste or upload up to 5,000 rows of CSV (or JSON). Dates must be YYYY-MM-DD. The tool reads only your data and never connects to a bank or an accounting system.",
+    "group": "reports",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "balance-sheet-summary-generator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "company",
+          "label": "Company",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Studio",
+          "placeholder": "Company",
+          "example": "Shadow Studio"
+        },
+        {
+          "name": "period",
+          "label": "Period or date",
+          "type": "text",
+          "required": false,
+          "default": "31 December 2026",
+          "placeholder": "31 December 2026",
+          "example": "31 December 2026"
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "assets",
+          "label": "Assets (name | amount | current or fixed)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Cash | 12000 | current",
+          "example": "Cash | 12000 | current\nReceivables | 8000 | current\nEquipment | 30000 | fixed"
+        },
+        {
+          "name": "liabilities",
+          "label": "Liabilities (name | amount | current or long)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Payables | 6000 | current",
+          "example": "Payables | 6000 | current\nBank loan | 20000 | long"
+        },
+        {
+          "name": "equity",
+          "label": "Equity (name | amount)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Owner capital | 20000",
+          "example": "Owner capital | 20000\nRetained earnings | 4000"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Report on screen"
+            },
+            {
+              "value": "pdf",
+              "label": "PDF file"
+            }
+          ]
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "json|pdf"
+    }
+  },
+  {
+    "code": "acct_016",
+    "slug": "profit-loss-income-statement-pdf",
+    "categoryCode": "cat_accounting",
+    "name": "Profit & Loss Statement Generator",
+    "khName": "ឧបករណ៍បង្កើតរបាយការណ៍ចំណេញខាត",
+    "shortDescription": "Turn revenue, cost of sales and expense lines into a profit and loss statement with margins, as a report or a PDF.",
+    "khShortDesc": "បំលែងបន្ទាត់ចំណូល ថ្លៃដើមលក់ និងចំណាយ ទៅជារបាយការណ៍ចំណេញខាត ជាមួយរឹម ជារបាយការណ៍ ឬ PDF។",
+    "limitations": "Paste or upload up to 5,000 rows of CSV (or JSON). Dates must be YYYY-MM-DD. The tool reads only your data and never connects to a bank or an accounting system.",
+    "group": "reports",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "profit-loss-income-statement-pdf",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "company",
+          "label": "Company",
+          "type": "text",
+          "required": false,
+          "default": "Shadow Studio",
+          "placeholder": "Company",
+          "example": "Shadow Studio"
+        },
+        {
+          "name": "period",
+          "label": "Period or date",
+          "type": "text",
+          "required": false,
+          "default": "31 December 2026",
+          "placeholder": "31 December 2026",
+          "example": "31 December 2026"
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol or code",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "revenue",
+          "label": "Revenue (name | amount)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Product sales | 50000",
+          "example": "Product sales | 50000\nServices | 15000"
+        },
+        {
+          "name": "cogs",
+          "label": "Cost of sales (name | amount)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Materials | 18000",
+          "example": "Materials | 18000\nDirect labour | 9000"
+        },
+        {
+          "name": "expenses",
+          "label": "Operating expenses (name | amount)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Rent | 6000",
+          "example": "Rent | 6000\nSalaries | 14000\nMarketing | 3000"
+        },
+        {
+          "name": "tax_rate",
+          "label": "Income tax rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 20.0
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Report on screen"
+            },
+            {
+              "value": "pdf",
+              "label": "PDF file"
+            }
+          ]
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "json|pdf"
+    }
+  },
+  {
+    "code": "acct_017",
+    "slug": "loan-amortization-schedule-csv",
+    "categoryCode": "cat_accounting",
+    "name": "Loan Amortization Schedule CSV",
+    "khName": "ឧបករណ៍បង្កើតតារាងបង់រំលោះកម្ចី CSV",
+    "shortDescription": "Build a full loan repayment schedule with interest, principal and balance for every payment, with optional extra payments, as a CSV file.",
+    "khShortDesc": "បង្កើតតារាងសងកម្ចីពេញលេញជាមួយការប្រាក់ ប្រាក់ដើម និងសមតុល្យសម្រាប់ការបង់ម្តងៗ ជាមួយការបង់បន្ថែមស្រេចចិត្ត ជាឯកសារ CSV។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "loan-amortization-schedule-csv",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "principal",
+          "label": "Loan amount",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000,
+          "default": 20000.0
+        },
+        {
+          "name": "rate",
+          "label": "Yearly interest rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 8.0
+        },
+        {
+          "name": "years",
+          "label": "Term (years)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 3
+        },
+        {
+          "name": "frequency",
+          "label": "Payments per year",
+          "type": "select",
+          "default": "12",
+          "options": [
+            {
+              "value": "12",
+              "label": "Monthly"
+            },
+            {
+              "value": "26",
+              "label": "Every 2 weeks"
+            },
+            {
+              "value": "4",
+              "label": "Quarterly"
+            },
+            {
+              "value": "1",
+              "label": "Yearly"
+            }
+          ]
+        },
+        {
+          "name": "extra",
+          "label": "Extra payment each time",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "start",
+          "label": "First payment date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2027-01-15",
+          "placeholder": "2027-01-15",
+          "example": "2027-01-15"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "csv",
+          "options": [
+            {
+              "value": "csv",
+              "label": "CSV file"
+            },
+            {
+              "value": "json",
+              "label": "Summary on screen"
+            }
+          ]
+        }
+      ],
+      "output": "csv|json"
+    }
+  },
+  {
+    "code": "acct_018",
+    "slug": "vat-gst-return-summary-calculator",
+    "categoryCode": "cat_accounting",
+    "name": "VAT / GST Return Summary Calculator",
+    "khName": "ឧបករណ៍គណនាសង្ខេបការប្រកាស VAT / GST",
+    "shortDescription": "Total the VAT or GST you charged on sales and paid on purchases, and see whether you owe tax or get a refund.",
+    "khShortDesc": "បូកសរុប VAT ឬ GST ដែលអ្នកគិតលើការលក់ និងបានបង់លើការទិញ ហើយមើលថាត្រូវបង់ពន្ធ ឬទទួលបានសំណង។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "vat-gst-return-summary-calculator",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "sales",
+          "label": "Sales (description | amount | rate % (optional))",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Invoice 1 | 1000 | 10",
+          "example": "Invoice 1 | 1000 | 10\nInvoice 2 | 2500 | 10\nExport | 800 | 0"
+        },
+        {
+          "name": "purchases",
+          "label": "Purchases (description | amount | rate % (optional))",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Supplies | 600 | 10",
+          "example": "Supplies | 600 | 10\nRent | 1100 | 10"
+        },
+        {
+          "name": "default_rate",
+          "label": "Rate when a line has none (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10.0
+        },
+        {
+          "name": "amounts",
+          "label": "Amounts are",
+          "type": "select",
+          "default": "net",
+          "options": [
+            {
+              "value": "net",
+              "label": "Without tax (net)"
+            },
+            {
+              "value": "gross",
+              "label": "With tax included (gross)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_019",
+    "slug": "currency-exchange-gain-loss-calculator",
+    "categoryCode": "cat_accounting",
+    "name": "Currency Exchange Gain/Loss Calculator",
+    "khName": "ឧបករណ៍គណនាចំណេញខាតពីអត្រាប្តូរប្រាក់",
+    "shortDescription": "Work out the foreign exchange gain or loss on an invoice or bill that was booked at one rate and settled at another.",
+    "khShortDesc": "គណនាចំណេញ ឬខាតពីអត្រាប្តូរប្រាក់លើវិក្កយបត្រ ឬវិក្កយបត្រទិញដែលកត់ត្រាតាមអត្រាមួយ ហើយទូទាត់តាមអត្រាមួយទៀត។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "currency-exchange-gain-loss-calculator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "amount",
+          "label": "Amount in the foreign currency",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000000000,
+          "default": 10000.0
+        },
+        {
+          "name": "kind",
+          "label": "This is money you",
+          "type": "select",
+          "default": "receive",
+          "options": [
+            {
+              "value": "receive",
+              "label": "Will receive (receivable)"
+            },
+            {
+              "value": "pay",
+              "label": "Will pay (payable)"
+            }
+          ]
+        },
+        {
+          "name": "booked_rate",
+          "label": "Rate when booked (home per 1 foreign)",
+          "type": "number",
+          "min": 1e-07,
+          "max": 1000000,
+          "default": 4.1
+        },
+        {
+          "name": "settle_rate",
+          "label": "Rate when settled or at period end",
+          "type": "number",
+          "min": 1e-07,
+          "max": 1000000,
+          "default": 4.2
+        },
+        {
+          "name": "home",
+          "label": "Home currency",
+          "type": "text",
+          "required": false,
+          "default": "USD",
+          "placeholder": "USD",
+          "example": "USD"
+        },
+        {
+          "name": "foreign",
+          "label": "Foreign currency",
+          "type": "text",
+          "required": false,
+          "default": "EUR",
+          "placeholder": "EUR",
+          "example": "EUR"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "acct_020",
+    "slug": "retained-earnings-statement-calculator",
+    "categoryCode": "cat_accounting",
+    "name": "Retained Earnings Statement Calculator",
+    "khName": "ឧបករណ៍គណនារបាយការណ៍ប្រាក់ចំណេញរក្សាទុក",
+    "shortDescription": "Roll opening retained earnings forward with net income, dividends and adjustments to get the closing balance and payout ratio.",
+    "khShortDesc": "បន្តប្រាក់ចំណេញរក្សាទុកដើមគ្រាជាមួយប្រាក់ចំណេញសុទ្ធ ភាគលាភ និងការកែតម្រូវ ដើម្បីបានសមតុល្យចុងគ្រា និងអត្រាបែងចែក។",
+    "limitations": "Numbers are limited to sensible ranges and results are rounded to cents. These are planning aids, not tax or legal advice: check local rules and your own contracts.",
+    "group": "calc",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "retained-earnings-statement-calculator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "opening",
+          "label": "Opening retained earnings",
+          "type": "number",
+          "min": -1000000000,
+          "max": 1000000000,
+          "default": 40000.0
+        },
+        {
+          "name": "net_income",
+          "label": "Net income (loss is negative)",
+          "type": "number",
+          "min": -1000000000,
+          "max": 1000000000,
+          "default": 25000.0
+        },
+        {
+          "name": "dividends",
+          "label": "Dividends paid",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 8000.0
+        },
+        {
+          "name": "adjustments",
+          "label": "Prior-period adjustments (+ or -)",
+          "type": "number",
+          "min": -1000000000,
+          "max": 1000000000,
+          "default": 0.0
+        },
+        {
+          "name": "period",
+          "label": "Period",
+          "type": "text",
+          "required": false,
+          "default": "Year ended 31 December 2026",
+          "placeholder": "Year ended",
+          "example": "Year ended 31 December 2026"
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

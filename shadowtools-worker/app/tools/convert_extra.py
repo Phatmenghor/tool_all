@@ -1,4 +1,4 @@
-"""Additional PDF <-> format conversions (WebP, TIFF, BMP, GIF, HEIC, SVG, HTML, TXT, CSV, MD, EPUB, RTF, JSON, XML, PDF/A)."""
+"""Additional PDF <-> format conversions (WebP, TIFF, SVG, HTML, TXT, CSV, Markdown, JSON, PDF/A)."""
 from __future__ import annotations
 
 import csv
@@ -8,7 +8,6 @@ import json
 import os
 import subprocess
 import tempfile
-import xml.etree.ElementTree as ET
 
 import pymupdf
 from PIL import Image, ImageOps
@@ -66,21 +65,6 @@ def _pdf_to_raster(files, options, limits: Limits, fmt: str, ext: str, mime: str
 
 
 def pdf_to_webp(files, extra, options, limits): return _pdf_to_raster(files, options, limits, "WEBP", "webp", "image/webp")
-def pdf_to_tiff(files, extra, options, limits): return _pdf_to_raster(files, options, limits, "TIFF", "tiff", "image/tiff")
-def pdf_to_bmp(files, extra, options, limits): return _pdf_to_raster(files, options, limits, "BMP", "bmp", "image/bmp")
-def pdf_to_gif(files, extra, options, limits): return _pdf_to_raster(files, options, limits, "GIF", "gif", "image/gif")
-
-
-def pdf_to_svg(files, extra, options, limits: Limits) -> Result:
-    o = Opts(options)
-    doc = pdf_in(files, limits)
-    pages = parse_pages(o.str("pages"), doc.page_count)
-    base = stem(files[0][0])
-    entries = [(f"{base}_page_{pno + 1}.svg", doc[pno].get_svg_image(text_as_path=False).encode("utf-8")) for pno in pages]
-    doc.close()
-    if len(entries) == 1:
-        return Result(entries[0][1], entries[0][0], "image/svg+xml", {"pages": 1})
-    return zip_result(entries, f"{base}_svg.zip", limits)
 
 
 def pdf_to_html(files, extra, options, limits: Limits) -> Result:
@@ -137,63 +121,6 @@ def pdf_to_markdown(files, extra, options, limits: Limits) -> Result:
     return Result(md.encode("utf-8"), f"{stem(files[0][0])}.md", "text/markdown; charset=utf-8", {"pages": len(pages)})
 
 
-def pdf_to_epub(files, extra, options, limits: Limits) -> Result:
-    from ebooklib import epub
-    o = Opts(options)
-    doc = pdf_in(files, limits)
-    pages = parse_pages(o.str("pages"), doc.page_count)
-    title = (doc.metadata or {}).get("title") or stem(files[0][0])
-    book = epub.EpubBook()
-    book.set_identifier(f"shadowtools-{stem(files[0][0])}")
-    book.set_title(title)
-    book.set_language("en")
-    chapters = []
-    for pno in pages:
-        c = epub.EpubHtml(title=f"Page {pno + 1}", file_name=f"page_{pno + 1}.xhtml", lang="en")
-        paragraphs = "".join(f"<p>{html.escape(line)}</p>" for line in doc[pno].get_text("text").splitlines() if line.strip())
-        c.content = f"<h1>Page {pno + 1}</h1>{paragraphs or '<p>(Empty page)</p>'}"
-        book.add_item(c)
-        chapters.append(c)
-    doc.close()
-    book.toc = tuple(chapters)
-    book.add_item(epub.EpubNcx())
-    book.add_item(epub.EpubNav())
-    book.spine = ["nav", *chapters]
-    with tempfile.NamedTemporaryFile(suffix=".epub") as tf:
-        epub.write_epub(tf.name, book)
-        tf.seek(0)
-        data = tf.read()
-    return Result(data, f"{stem(files[0][0])}.epub", "application/epub+zip", {"pages": len(pages)})
-
-
-def _rtf_escape(s: str) -> str:
-    out = []
-    for ch in s:
-        code = ord(ch)
-        if ch in ("\\", "{", "}"):
-            out.append("\\" + ch)
-        elif code > 127:
-            out.append(f"\\u{code}?")
-        else:
-            out.append(ch)
-    return "".join(out)
-
-
-def pdf_to_rtf(files, extra, options, limits: Limits) -> Result:
-    o = Opts(options)
-    doc = pdf_in(files, limits)
-    pages = parse_pages(o.str("pages"), doc.page_count)
-    body = []
-    for pno in pages:
-        for line in doc[pno].get_text("text").splitlines():
-            body.append(_rtf_escape(line) + "\\par")
-        if pno != pages[-1]:
-            body.append("\\page")
-    doc.close()
-    rtf = "{\\rtf1\\ansi\\deff0\n" + "\n".join(body) + "\n}"
-    return Result(rtf.encode("utf-8"), f"{stem(files[0][0])}.rtf", "application/rtf", {"pages": len(pages)})
-
-
 def pdf_to_json(files, extra, options, limits: Limits) -> Result:
     o = Opts(options)
     doc = pdf_in(files, limits)
@@ -214,25 +141,6 @@ def pdf_to_json(files, extra, options, limits: Limits) -> Result:
     }
     doc.close()
     return Result(json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8"), f"{stem(files[0][0])}.json", "application/json", {"pages": len(pages)})
-
-
-def pdf_to_xml(files, extra, options, limits: Limits) -> Result:
-    o = Opts(options)
-    doc = pdf_in(files, limits)
-    pages = parse_pages(o.str("pages"), doc.page_count)
-    root = ET.Element("document", {"page_count": str(doc.page_count)})
-    meta_el = ET.SubElement(root, "metadata")
-    for k, v in (doc.metadata or {}).items():
-        if v:
-            el = ET.SubElement(meta_el, k.lower())
-            el.text = str(v)
-    pages_el = ET.SubElement(root, "pages")
-    for pno in pages:
-        p_el = ET.SubElement(pages_el, "page", {"number": str(pno + 1), "width": str(round(doc[pno].rect.width, 2)), "height": str(round(doc[pno].rect.height, 2))})
-        p_el.text = doc[pno].get_text("text")
-    doc.close()
-    xml_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
-    return Result(xml_bytes, f"{stem(files[0][0])}.xml", "application/xml", {"pages": len(pages)})
 
 
 def pdf_to_pdfa(files, extra, options, limits: Limits) -> Result:
@@ -285,9 +193,6 @@ def _images_to_pdf(files, options, limits: Limits, accept: list[str]) -> Result:
 
 def webp_to_pdf(files, extra, options, limits): return _images_to_pdf(files, options, limits, [".webp"])
 def tiff_to_pdf(files, extra, options, limits): return _images_to_pdf(files, options, limits, [".tiff", ".tif"])
-def bmp_to_pdf(files, extra, options, limits): return _images_to_pdf(files, options, limits, [".bmp"])
-def gif_to_pdf(files, extra, options, limits): return _images_to_pdf(files, options, limits, [".gif"])
-def heic_to_pdf(files, extra, options, limits): return _images_to_pdf(files, options, limits, [".heic", ".heif"])
 
 
 def svg_to_pdf(files, extra, options, limits: Limits) -> Result:
@@ -296,27 +201,6 @@ def svg_to_pdf(files, extra, options, limits: Limits) -> Result:
     out = cairosvg.svg2pdf(bytestring=files[0][1])
     open_pdf(out, limits).close()
     return pdf_result(out, f"{stem(files[0][0])}.pdf", limits)
-
-
-def csv_to_pdf(files, extra, options, limits: Limits) -> Result:
-    from reportlab.lib import colors
-    from reportlab.lib.pagesizes import A4, landscape
-    from reportlab.platypus import SimpleDocTemplate, Table, TableStyle
-    need_files(files, 1, 1, [".csv"], limits)
-    text = files[0][1].decode("utf-8", errors="replace")
-    rows = list(csv.reader(io.StringIO(text)))[:500]
-    if not rows:
-        raise ToolError("EMPTY_CSV", "The CSV file has no rows.")
-    buf = io.BytesIO()
-    doc = SimpleDocTemplate(buf, pagesize=landscape(A4))
-    tbl = Table(rows)
-    tbl.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#e2e8f0")),
-        ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
-        ("FONTSIZE", (0, 0), (-1, -1), 8),
-    ]))
-    doc.build([tbl])
-    return pdf_result(buf.getvalue(), f"{stem(files[0][0])}.pdf", limits, {"rows": len(rows)})
 
 
 def _html_story_to_pdf(body_html: str, filename: str, limits: Limits) -> Result:
@@ -337,7 +221,8 @@ def _html_story_to_pdf(body_html: str, filename: str, limits: Limits) -> Result:
 
 
 def markdown_to_pdf(files, extra, options, limits: Limits) -> Result:
-    import markdown as md_lib
+    from markdown_it import MarkdownIt
+
     o = Opts(options)
     if files:
         need_files(files, 1, 1, [".md", ".markdown", ".txt"], limits)
@@ -346,21 +231,8 @@ def markdown_to_pdf(files, extra, options, limits: Limits) -> Result:
     else:
         raw = o.str("markdown", required=True, max_len=200_000)
         name = "markdown.pdf"
-    rendered = md_lib.markdown(raw, extensions=["tables", "fenced_code"])
+    # raw HTML inside the Markdown is escaped, never passed through
+    rendered = MarkdownIt("commonmark", {"html": False}).enable("table").enable("strikethrough").render(raw)
     return _html_story_to_pdf(rendered, name, limits)
 
 
-def epub_to_pdf(files, extra, options, limits: Limits) -> Result:
-    import re
-    import zipfile
-    need_files(files, 1, 1, [".epub"], limits)
-    chunks = []
-    with zipfile.ZipFile(io.BytesIO(files[0][1]), "r") as zf:
-        for name in sorted(zf.namelist()):
-            if name.lower().endswith((".xhtml", ".html", ".htm")) and "nav" not in name.lower():
-                raw = zf.read(name).decode("utf-8", errors="replace")
-                m = re.search(r"<body[^>]*>([\s\S]*?)</body>", raw, re.IGNORECASE)
-                chunks.append(m.group(1) if m else raw)
-    if not chunks:
-        raise ToolError("EMPTY_EPUB", "No readable chapters were found in this EPUB.")
-    return _html_story_to_pdf("\n".join(chunks), f"{stem(files[0][0])}.pdf", limits)

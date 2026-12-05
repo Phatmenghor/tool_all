@@ -66,7 +66,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws IOException, ServletException {
         String ip = ClientIpUtils.getClientIp(request);
-        boolean authPath = request.getRequestURI().startsWith("/api/v1/auth/login") || request.getRequestURI().startsWith("/api/v1/auth/register");
+        boolean authPath = request.getRequestURI().startsWith("/api/v1/auth/login") || request.getRequestURI().startsWith("/api/v1/auth/register")
+                || request.getRequestURI().startsWith("/api/v1/auth/google")
+                || request.getRequestURI().startsWith("/api/v1/auth/otp");
         int limit = authPath ? props.getRateLimit().getAuthRequestsPerMinute() : props.getRateLimit().getRequestsPerMinute();
 
         if (allowRequest(ip, authPath, limit)) {

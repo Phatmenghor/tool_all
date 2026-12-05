@@ -37,10 +37,55 @@ class JobApiTest extends AbstractApiTest {
                 .andExpect(header().string("Content-Disposition", org.hamcrest.Matchers.containsString("attachment"))).andReturn();
         assertThat(dl.getResponse().getContentAsString()).isEqualTo("%PDF-1.4 RESULT");
 
-        // the worker received: the shared key, the tool, both files, and the plan's limits
+        // the worker received: the shared key, the tool, both files, and the configured limits
         var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process")).findFirst().orElseThrow();
         assertThat(call.headers().getFirst("X-Worker-Key")).isEqualTo(WORKER_KEY);
         assertThat(call.body()).contains("name=\"tool\"").contains("merge-pdf").contains("a.pdf").contains("b.pdf").contains("maxPages").contains("15728640");
+    }
+
+    private MockMultipartFile image(String name, String format, String mime) throws Exception {
+        var img = new java.awt.image.BufferedImage(40, 30, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        var out = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(img, format, out);
+        return new MockMultipartFile("files", name, mime, out.toByteArray());
+    }
+
+    @Test
+    void imageToolJobIsAcceptedAndForwardedToTheWorker() throws Exception {
+        mvc.perform(job("jpg-to-png", "{}", ip(), image("photo.jpg", "jpg", "image/jpeg"))).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.status").value("COMPLETED"));
+        var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process") && q.body().contains("jpg-to-png")).findFirst().orElseThrow();
+        assertThat(call.body()).contains("name=\"tool\"").contains("photo.jpg");
+    }
+
+    @Test
+    void developerToolJobTakesTextOnlyAndIsForwardedToTheWorker() throws Exception {
+        mvc.perform(job("json-formatter", "{\"input\":\"{\\\"a\\\":1}\",\"indent\":\"2\"}", ip())).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.status").value("COMPLETED"));
+        var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process") && q.body().contains("json-formatter")).findFirst().orElseThrow();
+        assertThat(call.body()).contains("name=\"tool\"").contains("name=\"options\"").contains("indent");
+        // a developer tool does not accept an uploaded file
+        mvc.perform(job("json-formatter", "{\"input\":\"{}\"}", ip(), pdf("a.pdf"))).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void textToolJobTakesTextOnlyAndIsForwardedToTheWorker() throws Exception {
+        mvc.perform(job("remove-extra-spaces", "{\"input\":\"a    b\",\"trimLines\":true}", ip())).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.status").value("COMPLETED"));
+        var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process") && q.body().contains("remove-extra-spaces")).findFirst().orElseThrow();
+        assertThat(call.body()).contains("name=\"tool\"").contains("name=\"options\"").contains("trimLines");
+        // a text tool does not accept an uploaded file
+        mvc.perform(job("remove-extra-spaces", "{\"input\":\"a\"}", ip(), pdf("a.pdf"))).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void imageToolRejectsWrongExtensionAndFakeImages() throws Exception {
+        // a PDF is not an accepted type for an image tool
+        mvc.perform(job("jpg-to-png", "{}", ip(), pdf("doc.pdf"))).andExpect(status().isBadRequest());
+        // a PDF renamed to .jpg fails the content-signature check
+        mvc.perform(job("jpg-to-png", "{}", ip(), new MockMultipartFile("files", "fake.jpg", "image/jpeg", "%PDF-1.4 fake".getBytes()))).andExpect(status().isBadRequest());
+        // a PNG uploaded to a JPG-only tool is refused
+        mvc.perform(job("jpg-to-png", "{}", ip(), image("a.png", "png", "image/png"))).andExpect(status().isBadRequest());
     }
 
     @Test
@@ -136,7 +181,7 @@ class JobApiTest extends AbstractApiTest {
         JsonNode d = body(mvc.perform(admin(get("/api/v1/admin/dashboard"))).andExpect(status().isOk()).andReturn()).path("data");
         assertThat(d.path("workerReachable").asBoolean()).isTrue();
         assertThat(d.path("jobsLast24h").asInt()).isGreaterThanOrEqualTo(1);
-        assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(187);
+        assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(957);
         assertThat(d.path("topTools7d")).isNotEmpty();
     }
 }

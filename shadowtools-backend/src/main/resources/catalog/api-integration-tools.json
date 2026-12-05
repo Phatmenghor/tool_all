@@ -1,0 +1,1419 @@
+[
+  {
+    "code": "api_001",
+    "slug": "openapi-swagger-validator-lister",
+    "categoryCode": "cat_api",
+    "name": "OpenAPI / Swagger Validator & Endpoint Lister",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់ OpenAPI / Swagger និងរាយ Endpoint",
+    "shortDescription": "Read an OpenAPI 3.x or Swagger 2.0 document (YAML or JSON), check the required fields, and list every endpoint and method with its operationId, tags and deprecation status.",
+    "khShortDesc": "អានឯកសារ OpenAPI 3.x ឬ Swagger 2.0 (YAML ឬ JSON) ពិនិត្យវាលដែលតម្រូវ ហើយរាយ endpoint និង method ទាំងអស់ជាមួយ operationId tags និងស្ថានភាពលែងប្រើ។",
+    "limitations": "Paste up to 200,000 characters. The text is read in memory and never stored.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "openapi-swagger-validator-lister",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "spec",
+          "label": "OpenAPI / Swagger (YAML or JSON)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "openapi: 3.0.3",
+          "example": "openapi: 3.0.3\ninfo:\n  title: Shop API\n  version: 1.0.0\npaths:\n  /users/{id}:\n    get:\n      operationId: getUser\n      tags: [users]\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: {type: string}\n      responses:\n        '200': {description: OK}\n  /orders:\n    post:\n      operationId: createOrder\n      responses:\n        '201': {description: Created}\n    get:\n      deprecated: true\n      responses: {}\n"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_002",
+    "slug": "postman-collection-converter",
+    "categoryCode": "cat_api",
+    "name": "Postman Collection Converter",
+    "khName": "ឧបករណ៍បំលែង Postman Collection",
+    "shortDescription": "Read a Postman Collection v2.1 JSON and turn every request into curl, fetch or Python Requests code, keeping folder names, headers, auth and body.",
+    "khShortDesc": "អាន Postman Collection v2.1 JSON ហើយបំលែងសំណើទាំងអស់ទៅជាកូដ curl fetch ឬ Python Requests ដោយរក្សាឈ្មោះថតឯកសារ header auth និង body។",
+    "limitations": "Paste up to 200,000 characters. The tool only rewrites text and never sends a call to any server. Check secrets in the output before you share it.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "postman-collection-converter",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "collection",
+          "label": "Postman Collection v2.1 JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "{\"info\": {\"name\": \"Shop\", \"schema\": \"https://schema.getpostman.com/json/collecti",
+          "example": "{\"info\": {\"name\": \"Shop\", \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"}, \"item\": [{\"name\": \"Users\", \"item\": [{\"name\": \"Create user\", \"request\": {\"method\": \"POST\", \"header\": [{\"key\": \"Content-Type\", \"value\": \"application/json\"}], \"body\": {\"mode\": \"raw\", \"raw\": \"{\\\"name\\\": \\\"Dara\\\"}\"}, \"url\": {\"raw\": \"https://api.example.com/users\"}}}]}, {\"name\": \"List orders\", \"request\": {\"method\": \"GET\", \"header\": [], \"auth\": {\"type\": \"bearer\", \"bearer\": [{\"key\": \"token\", \"value\": \"TOKEN\"}]}, \"url\": \"https://api.example.com/orders?limit=5\"}}]}"
+        },
+        {
+          "name": "lang",
+          "label": "Output as",
+          "type": "select",
+          "default": "curl",
+          "options": [
+            {
+              "value": "curl",
+              "label": "curl"
+            },
+            {
+              "value": "fetch",
+              "label": "JavaScript fetch"
+            },
+            {
+              "value": "python",
+              "label": "Python Requests"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_003",
+    "slug": "curl-to-multi-language-converter",
+    "categoryCode": "cat_api",
+    "name": "curl to Code Converter",
+    "khName": "ឧបករណ៍បំលែង curl ទៅកូដភាសាផ្សេងៗ",
+    "shortDescription": "Convert a curl command into Python Requests, Go net/http, PHP cURL, Java HttpClient or Axios code, keeping the method, headers, auth and body.",
+    "khShortDesc": "បំលែងពាក្យបញ្ជា curl ទៅជាកូដ Python Requests Go net/http PHP cURL Java HttpClient ឬ Axios ដោយរក្សា method header auth និង body។",
+    "limitations": "Paste up to 200,000 characters. The tool only rewrites text and never sends a call to any server. Check secrets in the output before you share it.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "curl-to-multi-language-converter",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "curl",
+          "label": "curl command",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "curl -X POST https://api.example.com/users \\",
+          "example": "curl -X POST https://api.example.com/users \\\n  -H 'Content-Type: application/json' \\\n  -H 'Authorization: Bearer TOKEN' \\\n  -d '{\"name\": \"Dara\", \"active\": true}'"
+        },
+        {
+          "name": "lang",
+          "label": "Convert to",
+          "type": "select",
+          "default": "python",
+          "options": [
+            {
+              "value": "python",
+              "label": "Python Requests"
+            },
+            {
+              "value": "go",
+              "label": "Go net/http"
+            },
+            {
+              "value": "php",
+              "label": "PHP cURL"
+            },
+            {
+              "value": "java",
+              "label": "Java HttpClient"
+            },
+            {
+              "value": "axios",
+              "label": "JavaScript Axios"
+            },
+            {
+              "value": "fetch",
+              "label": "JavaScript fetch"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_004",
+    "slug": "webhook-hmac-signature-verifier",
+    "categoryCode": "cat_api",
+    "name": "Webhook HMAC Signature Verifier",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់ហត្ថលេខា HMAC របស់ Webhook",
+    "shortDescription": "Compute and verify webhook signatures for GitHub (X-Hub-Signature-256), Stripe (t=...,v1=...) and Shopify (base64 HMAC), or a generic HMAC-SHA256. The secret is never shown in the result.",
+    "khShortDesc": "គណនា និងផ្ទៀងផ្ទាត់ហត្ថលេខា webhook របស់ GitHub (X-Hub-Signature-256) Stripe (t=...,v1=...) និង Shopify (HMAC base64) ឬ HMAC-SHA256 ទូទៅ។ សម្ងាត់មិនត្រូវបានបង្ហាញក្នុងលទ្ធផលទេ។",
+    "limitations": "Fill in the fields. The result is plain text that you copy into your own code or config. Nothing is sent anywhere.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "webhook-hmac-signature-verifier",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "provider",
+          "label": "Provider",
+          "type": "select",
+          "default": "github",
+          "options": [
+            {
+              "value": "github",
+              "label": "GitHub"
+            },
+            {
+              "value": "stripe",
+              "label": "Stripe"
+            },
+            {
+              "value": "shopify",
+              "label": "Shopify"
+            },
+            {
+              "value": "generic",
+              "label": "Generic HMAC-SHA256 (hex)"
+            }
+          ]
+        },
+        {
+          "name": "secret",
+          "label": "Webhook secret",
+          "type": "text",
+          "required": false,
+          "default": "It's a Secret to Everybody",
+          "placeholder": "whsec_...",
+          "example": "It's a Secret to Everybody"
+        },
+        {
+          "name": "payload",
+          "label": "Raw body exactly as received",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Hello, World!",
+          "example": "Hello, World!"
+        },
+        {
+          "name": "signature",
+          "label": "Signature header value (optional)",
+          "type": "text",
+          "required": false,
+          "default": "sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17",
+          "placeholder": "sha256=...",
+          "example": "sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17"
+        },
+        {
+          "name": "timestamp",
+          "label": "Timestamp (Stripe only, empty = use the one in the header)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "1700000000",
+          "example": "1700000000"
+        },
+        {
+          "name": "tolerance",
+          "label": "Stripe: allowed age in seconds (0 = skip check)",
+          "type": "number",
+          "min": 0,
+          "max": 86400,
+          "default": 0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_005",
+    "slug": "graphql-query-formatter-minifier",
+    "categoryCode": "cat_api",
+    "name": "GraphQL Query Formatter & Minifier",
+    "khName": "ឧបករណ៍ធ្វើទ្រង់ទ្រាយ និងបង្រួម GraphQL Query",
+    "shortDescription": "Format, indent or minify GraphQL queries, mutations and fragments, drop comments, and list the operation names found.",
+    "khShortDesc": "ធ្វើទ្រង់ទ្រាយ ចូលបន្ទាត់ ឬបង្រួម GraphQL query mutation និង fragment លុបមតិយោបល់ ហើយរាយឈ្មោះ operation ដែលរកឃើញ។",
+    "limitations": "Paste up to 200,000 characters. The tool only rewrites text and never sends a call to any server. Check secrets in the output before you share it.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "graphql-query-formatter-minifier",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "query",
+          "label": "GraphQL",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "query GetUser($id: ID!, $first: Int = 10) { user(id: $id) { id, name # name",
+          "example": "query GetUser($id: ID!, $first: Int = 10) { user(id: $id) { id, name # name\n friends(first: $first, filter: {active: true}) { edges { node { ...F } } } ... on Admin { level } } }\nfragment F on User { id }"
+        },
+        {
+          "name": "mode",
+          "label": "Do",
+          "type": "select",
+          "default": "format",
+          "options": [
+            {
+              "value": "format",
+              "label": "Format (indent)"
+            },
+            {
+              "value": "minify",
+              "label": "Minify"
+            }
+          ]
+        },
+        {
+          "name": "indent",
+          "label": "Indent (spaces)",
+          "type": "number",
+          "min": 1,
+          "max": 8,
+          "default": 2
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_006",
+    "slug": "graphql-sdl-to-typescript-converter",
+    "categoryCode": "cat_api",
+    "name": "GraphQL SDL to TypeScript",
+    "khName": "ឧបករណ៍បំលែង GraphQL SDL ទៅ TypeScript",
+    "shortDescription": "Convert GraphQL schema definitions (type, input, interface, enum, union, scalar) into TypeScript interfaces, enums and type aliases.",
+    "khShortDesc": "បំលែងនិយមន័យ schema របស់ GraphQL (type input interface enum union scalar) ទៅជា interface enum និង type alias របស់ TypeScript។",
+    "limitations": "Paste up to 200,000 characters. The tool only rewrites text and never sends a call to any server. Check secrets in the output before you share it.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "graphql-sdl-to-typescript-converter",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "sdl",
+          "label": "GraphQL SDL",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "\"\"\"A user\"\"\"",
+          "example": "\"\"\"A user\"\"\"\ntype User implements Node {\n  id: ID!\n  name: String\n  age: Int!\n  tags: [String!]!\n  posts(first: Int): [Post]\n  role: Role!\n  created: DateTime!\n}\ninterface Node { id: ID! }\ntype Post { id: ID! title: String! }\ninput NewUser { name: String! email: String }\nenum Role { ADMIN USER }\nunion Result = User | Post\nscalar DateTime"
+        },
+        {
+          "name": "nullable",
+          "label": "Nullable fields",
+          "type": "select",
+          "default": "null",
+          "options": [
+            {
+              "value": "null",
+              "label": "T | null"
+            },
+            {
+              "value": "optional",
+              "label": "Optional (field?: T)"
+            }
+          ]
+        },
+        {
+          "name": "scalar_type",
+          "label": "Custom scalars become",
+          "type": "select",
+          "default": "string",
+          "options": [
+            {
+              "value": "string",
+              "label": "string"
+            },
+            {
+              "value": "unknown",
+              "label": "unknown"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_007",
+    "slug": "json-to-openapi-schema-generator",
+    "categoryCode": "cat_api",
+    "name": "JSON to OpenAPI Schema Generator",
+    "khName": "ឧបករណ៍បង្កើត OpenAPI Schema ពី JSON",
+    "shortDescription": "Infer an OpenAPI 3.0 components.schemas definition from a sample JSON payload: types, formats (date-time, uuid, email, uri), required fields and optional examples. Output as YAML or JSON.",
+    "khShortDesc": "ទាយនិយមន័យ components.schemas របស់ OpenAPI 3.0 ពីទិន្នន័យ JSON គំរូ៖ ប្រភេទ ទ្រង់ទ្រាយ (date-time uuid email uri) វាលចាំបាច់ និងឧទាហរណ៍ស្រេចចិត្ត។ លទ្ធផលជា YAML ឬ JSON។",
+    "limitations": "Paste up to 200,000 characters. The tool only rewrites text and never sends a call to any server. Check secrets in the output before you share it.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-to-openapi-schema-generator",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "json",
+          "label": "Sample JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "{\"id\": 42, \"email\": \"a@example.com\", \"createdAt\": \"2026-01-05T10:00:00Z\", \"profi",
+          "example": "{\"id\": 42, \"email\": \"a@example.com\", \"createdAt\": \"2026-01-05T10:00:00Z\", \"profile\": {\"age\": 30, \"bio\": null}, \"tags\": [\"a\", \"b\"], \"orders\": [{\"id\": \"d290f1ee-6c54-4b01-90e6-d701748f0851\", \"total\": 9.5}]}"
+        },
+        {
+          "name": "name",
+          "label": "Schema name",
+          "type": "text",
+          "required": false,
+          "default": "User",
+          "placeholder": "User",
+          "example": "User"
+        },
+        {
+          "name": "format",
+          "label": "Output",
+          "type": "select",
+          "default": "yaml",
+          "options": [
+            {
+              "value": "yaml",
+              "label": "YAML"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        },
+        {
+          "name": "hoist",
+          "label": "Move nested objects into their own schemas ($ref)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "example",
+          "label": "Add example values",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_008",
+    "slug": "rest-api-pagination-envelope-builder",
+    "categoryCode": "cat_api",
+    "name": "REST Pagination & Problem Details Builder",
+    "khName": "ឧបករណ៍បង្កើត Pagination និង Problem Details សម្រាប់ REST API",
+    "shortDescription": "Generate offset or cursor pagination responses (with links and Link header) or an RFC 9457 / RFC 7807 application/problem+json error body, ready to copy into your API docs or tests.",
+    "khShortDesc": "បង្កើតការឆ្លើយតប pagination បែប offset ឬ cursor (ជាមួយតំណ និង Link header) ឬខ្លឹមសារកំហុស RFC 9457 / RFC 7807 application/problem+json សម្រាប់ចម្លងទៅឯកសារ API ឬតេស្ត។",
+    "limitations": "Fill in the fields. The result is plain text that you copy into your own code or config. Nothing is sent anywhere.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rest-api-pagination-envelope-builder",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "Build",
+          "type": "select",
+          "default": "offset",
+          "options": [
+            {
+              "value": "offset",
+              "label": "Offset / page pagination"
+            },
+            {
+              "value": "cursor",
+              "label": "Cursor pagination"
+            },
+            {
+              "value": "problem",
+              "label": "Problem Details error"
+            }
+          ]
+        },
+        {
+          "name": "base_url",
+          "label": "Resource URL",
+          "type": "text",
+          "required": false,
+          "default": "https://api.example.com/v1/users",
+          "placeholder": "https://api.example.com/v1/users",
+          "example": "https://api.example.com/v1/users"
+        },
+        {
+          "name": "page",
+          "label": "Page number (offset)",
+          "type": "number",
+          "min": 1,
+          "max": 1000000,
+          "default": 2
+        },
+        {
+          "name": "size",
+          "label": "Page size / limit",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 20
+        },
+        {
+          "name": "total",
+          "label": "Total items (offset)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 95
+        },
+        {
+          "name": "after_id",
+          "label": "Last item ID of this page (cursor)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 40
+        },
+        {
+          "name": "status",
+          "label": "Status code (problem)",
+          "type": "number",
+          "min": 400,
+          "max": 599,
+          "default": 422
+        },
+        {
+          "name": "title",
+          "label": "Title (problem)",
+          "type": "text",
+          "required": false,
+          "default": "Validation failed",
+          "placeholder": "Validation failed",
+          "example": "Validation failed"
+        },
+        {
+          "name": "detail",
+          "label": "Detail (problem)",
+          "type": "text",
+          "required": false,
+          "default": "The request body has 2 invalid fields.",
+          "placeholder": "What went wrong",
+          "example": "The request body has 2 invalid fields."
+        },
+        {
+          "name": "type_uri",
+          "label": "Type URI (problem, empty = about:blank)",
+          "type": "text",
+          "required": false,
+          "default": "https://api.example.com/problems/validation",
+          "example": "https://api.example.com/problems/validation"
+        },
+        {
+          "name": "field_errors",
+          "label": "Field errors (problem): field: message",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "email: must be a valid email",
+          "example": "email: must be a valid email\nage: must be at least 18"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_009",
+    "slug": "oauth2-pkce-auth-url-builder",
+    "categoryCode": "cat_api",
+    "name": "OAuth 2.0 PKCE & Authorize URL Builder",
+    "khName": "ឧបករណ៍បង្កើត OAuth 2.0 PKCE និង Authorize URL",
+    "shortDescription": "Create a PKCE code_verifier, its S256 code_challenge, a state value and a complete OAuth 2.0 authorization URL. The verifier can be random or one you supply.",
+    "khShortDesc": "បង្កើត code_verifier របស់ PKCE, code_challenge S256 តម្លៃ state និង URL អនុញ្ញាត OAuth 2.0 ពេញលេញ។ verifier អាចចៃដន្យ ឬជាតម្លៃដែលអ្នកផ្តល់។",
+    "limitations": "Fill in the fields. The result is plain text that you copy into your own code or config. Nothing is sent anywhere.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "oauth2-pkce-auth-url-builder",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "authorize_url",
+          "label": "Authorization endpoint",
+          "type": "text",
+          "required": false,
+          "default": "https://auth.example.com/oauth2/authorize",
+          "placeholder": "https://auth.example.com/authorize",
+          "example": "https://auth.example.com/oauth2/authorize"
+        },
+        {
+          "name": "client_id",
+          "label": "Client ID",
+          "type": "text",
+          "required": false,
+          "default": "my-client-id",
+          "placeholder": "my-client-id",
+          "example": "my-client-id"
+        },
+        {
+          "name": "redirect_uri",
+          "label": "Redirect URI",
+          "type": "text",
+          "required": false,
+          "default": "https://app.example.com/callback",
+          "placeholder": "https://app.example.com/callback",
+          "example": "https://app.example.com/callback"
+        },
+        {
+          "name": "scope",
+          "label": "Scope (space separated)",
+          "type": "text",
+          "required": false,
+          "default": "openid profile email",
+          "placeholder": "openid profile",
+          "example": "openid profile email"
+        },
+        {
+          "name": "verifier",
+          "label": "Your code_verifier (optional)",
+          "type": "text",
+          "required": false,
+          "default": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+          "example": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
+        },
+        {
+          "name": "generate",
+          "label": "Generate a new random verifier instead",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "state",
+          "label": "State (empty = random)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "example": "xyz"
+        },
+        {
+          "name": "nonce",
+          "label": "Add an OpenID Connect nonce",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_010",
+    "slug": "curl-command-builder",
+    "categoryCode": "cat_api",
+    "name": "curl Command Builder",
+    "khName": "ឧបករណ៍បង្កើតពាក្យបញ្ជា curl",
+    "shortDescription": "Build a clean, correctly quoted curl command from the method, URL, headers, authentication and a JSON, form or raw body.",
+    "khShortDesc": "បង្កើតពាក្យបញ្ជា curl ស្អាត និងដាក់សញ្ញាសម្រង់ត្រឹមត្រូវពី method URL header ការផ្ទៀងផ្ទាត់ និង body JSON form ឬ raw។",
+    "limitations": "Fill in the fields. The result is plain text that you copy into your own code or config. Nothing is sent anywhere.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "curl-command-builder",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "method",
+          "label": "Method",
+          "type": "select",
+          "default": "POST",
+          "options": [
+            {
+              "value": "GET",
+              "label": "GET"
+            },
+            {
+              "value": "POST",
+              "label": "POST"
+            },
+            {
+              "value": "PUT",
+              "label": "PUT"
+            },
+            {
+              "value": "PATCH",
+              "label": "PATCH"
+            },
+            {
+              "value": "DELETE",
+              "label": "DELETE"
+            },
+            {
+              "value": "HEAD",
+              "label": "HEAD"
+            },
+            {
+              "value": "OPTIONS",
+              "label": "OPTIONS"
+            }
+          ]
+        },
+        {
+          "name": "url",
+          "label": "URL",
+          "type": "text",
+          "required": false,
+          "default": "https://api.example.com/users",
+          "placeholder": "https://api.example.com/users",
+          "example": "https://api.example.com/users"
+        },
+        {
+          "name": "headers",
+          "label": "Headers (Name: value, one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Accept: application/json",
+          "example": "Accept: application/json\nX-Request-Id: 123"
+        },
+        {
+          "name": "auth",
+          "label": "Authentication",
+          "type": "select",
+          "default": "bearer",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "bearer",
+              "label": "Bearer token"
+            },
+            {
+              "value": "basic",
+              "label": "Basic user:password"
+            }
+          ]
+        },
+        {
+          "name": "credential",
+          "label": "Token, or user:password",
+          "type": "text",
+          "required": false,
+          "default": "TOKEN",
+          "placeholder": "TOKEN",
+          "example": "TOKEN"
+        },
+        {
+          "name": "body_type",
+          "label": "Body",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "none",
+              "label": "No body"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            },
+            {
+              "value": "form",
+              "label": "Form fields (key=value per line)"
+            },
+            {
+              "value": "raw",
+              "label": "Raw text"
+            }
+          ]
+        },
+        {
+          "name": "body",
+          "label": "Body",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "{\"name\": \"Dara\", \"active\": true}",
+          "example": "{\"name\": \"Dara\", \"active\": true}"
+        },
+        {
+          "name": "follow",
+          "label": "Follow redirects (-L)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "compressed",
+          "label": "Ask for compressed response",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "silent",
+          "label": "Silent with errors (-sS)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_011",
+    "slug": "api-rate-limit-backoff-calculator",
+    "categoryCode": "cat_api",
+    "name": "API Rate Limit & Backoff Calculator",
+    "khName": "ឧបករណ៍គណនា Rate Limit និង Backoff របស់ API",
+    "shortDescription": "Compute an exponential backoff retry schedule (none, full, equal or seeded jitter) and a token-bucket's burst size, refill time and the number of calls allowed in a time window.",
+    "khShortDesc": "គណនាកាលវិភាគសាកល្បងឡើងវិញបែប exponential backoff (គ្មាន full equal ឬ jitter តាម seed) និងទំហំ burst ពេលបំពេញឡើងវិញរបស់ token bucket និងចំនួនការហៅដែលអនុញ្ញាតក្នុងរយៈពេលមួយ។",
+    "limitations": "Fill in the fields. The result is plain text that you copy into your own code or config. Nothing is sent anywhere.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "api-rate-limit-backoff-calculator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "base_ms",
+          "label": "First delay (ms)",
+          "type": "number",
+          "min": 1,
+          "max": 3600000,
+          "default": 500
+        },
+        {
+          "name": "factor",
+          "label": "Multiplier per retry",
+          "type": "number",
+          "min": 1.0,
+          "max": 10.0,
+          "default": 2.0
+        },
+        {
+          "name": "retries",
+          "label": "Number of retries",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "default": 6
+        },
+        {
+          "name": "cap_ms",
+          "label": "Longest single delay (ms)",
+          "type": "number",
+          "min": 1,
+          "max": 86400000,
+          "default": 30000
+        },
+        {
+          "name": "jitter",
+          "label": "Jitter",
+          "type": "select",
+          "default": "full",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "full",
+              "label": "Full: random 0 to delay"
+            },
+            {
+              "value": "equal",
+              "label": "Equal: half fixed + half random"
+            },
+            {
+              "value": "decorrelated",
+              "label": "Decorrelated"
+            }
+          ]
+        },
+        {
+          "name": "seed",
+          "label": "Seed for the sample column",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 7
+        },
+        {
+          "name": "capacity",
+          "label": "Token bucket size (burst)",
+          "type": "number",
+          "min": 1,
+          "max": 10000000,
+          "default": 100
+        },
+        {
+          "name": "refill",
+          "label": "Tokens added per second",
+          "type": "number",
+          "min": 0.001,
+          "max": 10000000,
+          "default": 10.0
+        },
+        {
+          "name": "window",
+          "label": "Window (seconds)",
+          "type": "number",
+          "min": 1,
+          "max": 86400,
+          "default": 60
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_012",
+    "slug": "http-cache-control-header-builder",
+    "categoryCode": "cat_api",
+    "name": "HTTP Cache-Control Header Builder",
+    "khName": "ឧបករណ៍បង្កើត HTTP Cache-Control Header",
+    "shortDescription": "Build Cache-Control, ETag, Vary and CDN headers from a caching strategy: immutable assets, revalidation, private API, no-store or CDN stale-while-revalidate. Conflicting directives are flagged.",
+    "khShortDesc": "បង្កើត header Cache-Control ETag Vary និង CDN ពីយុទ្ធសាស្ត្រ cache៖ asset មិនផ្លាស់ប្តូរ ការផ្ទៀងផ្ទាត់ API ឯកជន no-store ឬ CDN stale-while-revalidate។ បង្ហាញ directive ដែលប៉ះទង្គិចគ្នា។",
+    "limitations": "Fill in the fields. The result is plain text that you copy into your own code or config. Nothing is sent anywhere.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "http-cache-control-header-builder",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "preset",
+          "label": "Strategy",
+          "type": "select",
+          "default": "cdn-swr",
+          "options": [
+            {
+              "value": "custom",
+              "label": "Custom (use the fields below)"
+            },
+            {
+              "value": "immutable",
+              "label": "Fingerprinted assets (1 year, immutable)"
+            },
+            {
+              "value": "revalidate",
+              "label": "Always revalidate (ETag)"
+            },
+            {
+              "value": "api-private",
+              "label": "Private API response"
+            },
+            {
+              "value": "no-store",
+              "label": "Never store"
+            },
+            {
+              "value": "cdn-swr",
+              "label": "CDN with stale-while-revalidate"
+            }
+          ]
+        },
+        {
+          "name": "vis",
+          "label": "Who may cache (custom)",
+          "type": "select",
+          "default": "public",
+          "options": [
+            {
+              "value": "public",
+              "label": "public"
+            },
+            {
+              "value": "private",
+              "label": "private"
+            },
+            {
+              "value": "none",
+              "label": "not set"
+            }
+          ]
+        },
+        {
+          "name": "max_age",
+          "label": "max-age seconds (custom)",
+          "type": "number",
+          "min": 0,
+          "max": 31536000,
+          "default": 60
+        },
+        {
+          "name": "s_maxage",
+          "label": "s-maxage seconds for shared caches (0 = omit)",
+          "type": "number",
+          "min": 0,
+          "max": 31536000,
+          "default": 0
+        },
+        {
+          "name": "swr",
+          "label": "stale-while-revalidate seconds (0 = omit)",
+          "type": "number",
+          "min": 0,
+          "max": 31536000,
+          "default": 0
+        },
+        {
+          "name": "sie",
+          "label": "stale-if-error seconds (0 = omit)",
+          "type": "number",
+          "min": 0,
+          "max": 31536000,
+          "default": 0
+        },
+        {
+          "name": "no_cache",
+          "label": "no-cache (custom)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "no_store",
+          "label": "no-store (custom)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "must",
+          "label": "must-revalidate (custom)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "immutable",
+          "label": "immutable (custom)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "body",
+          "label": "Sample body to create an ETag from (optional)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "<html>Hello</html>",
+          "example": "<html>Hello</html>"
+        },
+        {
+          "name": "etag",
+          "label": "ETag type",
+          "type": "select",
+          "default": "strong",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "strong",
+              "label": "Strong"
+            },
+            {
+              "value": "weak",
+              "label": "Weak (W/)"
+            }
+          ]
+        },
+        {
+          "name": "vary",
+          "label": "Vary (comma separated)",
+          "type": "text",
+          "required": false,
+          "default": "Accept-Encoding",
+          "placeholder": "Accept-Encoding, Accept-Language",
+          "example": "Accept-Encoding"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_013",
+    "slug": "json-rpc-request-response-validator",
+    "categoryCode": "cat_api",
+    "name": "JSON-RPC 2.0 Validator",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់ JSON-RPC 2.0",
+    "shortDescription": "Validate JSON-RPC 2.0 calls, notifications, batches and responses against the specification and list every problem with its position.",
+    "khShortDesc": "ផ្ទៀងផ្ទាត់ JSON-RPC 2.0 request notification batch និង response តាមលក្ខណៈបច្ចេកទេស ហើយរាយរាល់បញ្ហាជាមួយទីតាំង។",
+    "limitations": "Paste up to 200,000 characters. The text is read in memory and never stored.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-rpc-request-response-validator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "payload",
+          "label": "JSON-RPC message or batch",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "[{\"jsonrpc\": \"2.0\", \"method\": \"subtract\", \"params\": [42, 23], \"id\": 1}, {\"jsonrp",
+          "example": "[{\"jsonrpc\": \"2.0\", \"method\": \"subtract\", \"params\": [42, 23], \"id\": 1}, {\"jsonrpc\": \"2.0\", \"method\": \"notify\", \"params\": {\"a\": 1}}, {\"jsonrpc\": \"2.0\", \"result\": 19, \"id\": 2}, {\"jsonrpc\": \"1.0\", \"method\": 5, \"id\": 3}, {\"jsonrpc\": \"2.0\", \"error\": {\"code\": \"x\"}, \"id\": null}]"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_014",
+    "slug": "grpc-proto-to-json-template",
+    "categoryCode": "cat_api",
+    "name": "Protobuf to JSON Template",
+    "khName": "ឧបករណ៍បំលែង Protobuf ទៅគំរូ JSON",
+    "shortDescription": "Read .proto message definitions and produce a sample JSON payload (with repeated, map, nested and enum fields) plus a table of field names, numbers and types.",
+    "khShortDesc": "អាននិយមន័យ message របស់ .proto ហើយបង្កើត JSON គំរូ (ជាមួយ repeated map nested និង enum) និងតារាងឈ្មោះវាល លេខ និងប្រភេទ។",
+    "limitations": "Paste up to 200,000 characters. The tool only rewrites text and never sends a call to any server. Check secrets in the output before you share it.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "grpc-proto-to-json-template",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "proto",
+          "label": ".proto text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "syntax = \"proto3\";",
+          "example": "syntax = \"proto3\";\npackage shop;\nenum Status { UNKNOWN = 0; ACTIVE = 1; }\nmessage Address { string street = 1; string city = 2; }\nmessage User {\n  int64 id = 1;\n  string display_name = 2;\n  bool active = 3;\n  repeated string tags = 4;\n  map<string, int32> scores = 5;\n  Address home = 6;\n  Status status = 7;\n  oneof contact { string email = 8; string phone = 9; }\n  google.protobuf.Timestamp created_at = 10;\n}"
+        },
+        {
+          "name": "message",
+          "label": "Message name (empty = first message)",
+          "type": "text",
+          "required": false,
+          "default": "User",
+          "placeholder": "User",
+          "example": "User"
+        },
+        {
+          "name": "camel",
+          "label": "Use JSON names (camelCase)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_015",
+    "slug": "api-latency-percentile-sla-calculator",
+    "categoryCode": "cat_api",
+    "name": "API Latency Percentile & SLA Calculator",
+    "khName": "ឧបករណ៍គណនា Latency Percentile និង SLA របស់ API",
+    "shortDescription": "Compute p50, p90, p95, p99, mean, min, max and standard deviation from latency samples, then check them against a latency target and an SLO to see compliance and error-budget burn.",
+    "khShortDesc": "គណនា p50 p90 p95 p99 មធ្យម អប្បបរមា អតិបរមា និងគម្លាតស្តង់ដារពីសំណាក latency ហើយប្រៀបធៀបជាមួយគោលដៅ latency និង SLO ដើម្បីមើលការអនុលោម និងអត្រាប្រើថវិកាកំហុស។",
+    "limitations": "Fill in the fields. The result is plain text that you copy into your own code or config. Nothing is sent anywhere.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "api-latency-percentile-sla-calculator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "samples",
+          "label": "Latency samples in ms (spaces, commas or new lines)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "12 15 11 18 250 14 16 13 17 19 22 21 95 14 12 16 18 15 13 480",
+          "example": "12 15 11 18 250 14 16 13 17 19 22 21 95 14 12 16 18 15 13 480"
+        },
+        {
+          "name": "method",
+          "label": "Percentile method",
+          "type": "select",
+          "default": "nearest",
+          "options": [
+            {
+              "value": "nearest",
+              "label": "Nearest rank"
+            },
+            {
+              "value": "linear",
+              "label": "Linear interpolation"
+            }
+          ]
+        },
+        {
+          "name": "target_ms",
+          "label": "Latency target (ms)",
+          "type": "number",
+          "min": 0.01,
+          "max": 100000000,
+          "default": 200.0
+        },
+        {
+          "name": "slo",
+          "label": "SLO: share of calls that must meet it (%)",
+          "type": "number",
+          "min": 50.0,
+          "max": 99.9999,
+          "default": 99.0
+        },
+        {
+          "name": "failed",
+          "label": "Extra failed calls not in the samples",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_016",
+    "slug": "multipart-form-urlencoded-builder",
+    "categoryCode": "cat_api",
+    "name": "Form-urlencoded & Multipart Builder",
+    "khName": "ឧបករណ៍បង្កើត Form-urlencoded និង Multipart",
+    "shortDescription": "Encode or decode application/x-www-form-urlencoded data, or preview a multipart/form-data body with its boundary, headers and byte length.",
+    "khShortDesc": "អ៊ិនកូដ ឬឌីកូដទិន្នន័យ application/x-www-form-urlencoded ឬមើលជាមុនខ្លឹមសារ multipart/form-data ជាមួយ boundary header និងប្រវែងបៃ។",
+    "limitations": "Fill in the fields. The result is plain text that you copy into your own code or config. Nothing is sent anywhere.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "multipart-form-urlencoded-builder",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "Do",
+          "type": "select",
+          "default": "encode",
+          "options": [
+            {
+              "value": "encode",
+              "label": "Encode fields (key=value lines) to urlencoded"
+            },
+            {
+              "value": "decode",
+              "label": "Decode an urlencoded string"
+            },
+            {
+              "value": "multipart",
+              "label": "Preview a multipart/form-data body"
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "label": "Data",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "name=Dara Sok",
+          "example": "name=Dara Sok\nemail=dara@example.com\nnote=a&b=c\nfile:avatar|me.png|image/png|(binary data here)"
+        },
+        {
+          "name": "plus",
+          "label": "Use + for spaces (otherwise %20)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "boundary",
+          "label": "Boundary (multipart)",
+          "type": "text",
+          "required": false,
+          "default": "----ShadowToolsBoundary7MA4YWxkTrZu0gW",
+          "placeholder": "----MyBoundary",
+          "example": "----ShadowToolsBoundary7MA4YWxkTrZu0gW"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_017",
+    "slug": "sse-event-stream-parser",
+    "categoryCode": "cat_api",
+    "name": "SSE Event Stream Parser",
+    "khName": "ឧបករណ៍វិភាគ SSE Event Stream",
+    "shortDescription": "Parse raw text/event-stream chunks (id, event, data, retry and comments) into structured events, joining multi-line data and detecting JSON payloads.",
+    "khShortDesc": "វិភាគ text/event-stream ដើម (id event data retry និងមតិយោបល់) ទៅជាព្រឹត្តិការណ៍មានរចនាសម្ព័ន្ធ ដោយបូកបញ្ចូលទិន្នន័យច្រើនបន្ទាត់ និងរកឃើញ JSON។",
+    "limitations": "Paste up to 200,000 characters. The text is read in memory and never stored.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sse-event-stream-parser",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "stream",
+          "label": "Raw event stream",
+          "type": "textarea",
+          "required": true,
+          "placeholder": ": keep-alive",
+          "example": ": keep-alive\n\nid: 1\nevent: message\ndata: {\"user\": \"dara\", \"text\": \"hi\"}\n\nid: 2\nretry: 5000\ndata: line one\ndata: line two\n\nevent: done\ndata: [DONE]\n"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_018",
+    "slug": "http-raw-request-response-parser",
+    "categoryCode": "cat_api",
+    "name": "Raw HTTP Request & Response Parser",
+    "khName": "ឧបករណ៍វិភាគ HTTP Request និង Response ដើម",
+    "shortDescription": "Parse raw HTTP/1.1 wire text of a request or a response into method, path, query, status, headers and body, with chunked body decoding and a Content-Length check.",
+    "khShortDesc": "វិភាគអត្ថបទ HTTP/1.1 ដើមនៃ request ឬ response ទៅជា method path query status header និង body ជាមួយការឌីកូដ chunked និងការពិនិត្យ Content-Length។",
+    "limitations": "Paste up to 200,000 characters. The text is read in memory and never stored.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "http-raw-request-response-parser",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "raw",
+          "label": "Raw HTTP message",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "POST /api/users?id=7&x=1 HTTP/1.1",
+          "example": "POST /api/users?id=7&x=1 HTTP/1.1\nHost: api.example.com\nContent-Type: application/json\nContent-Length: 16\nAuthorization: Bearer abc\n\n{\"name\": \"Dara\"}\n"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_019",
+    "slug": "api-versioning-deprecation-header-builder",
+    "categoryCode": "cat_api",
+    "name": "API Deprecation & Sunset Header Builder",
+    "khName": "ឧបករណ៍បង្កើត Header Deprecation និង Sunset របស់ API",
+    "shortDescription": "Generate Sunset (RFC 8594), Deprecation and Link headers (successor-version, deprecation, sunset policy) for an API version that is being retired, with date checks.",
+    "khShortDesc": "បង្កើត header Sunset (RFC 8594) Deprecation និង Link (successor-version deprecation sunset policy) សម្រាប់កំណែ API ដែលកំពុងត្រូវបានបញ្ឈប់ ជាមួយការពិនិត្យកាលបរិច្ឆេទ។",
+    "limitations": "Fill in the fields. The result is plain text that you copy into your own code or config. Nothing is sent anywhere.",
+    "group": "build",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "api-versioning-deprecation-header-builder",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "deprecation",
+          "label": "Deprecated on (YYYY-MM-DD, empty = not yet)",
+          "type": "text",
+          "required": false,
+          "default": "2026-06-01",
+          "placeholder": "2026-06-01",
+          "example": "2026-06-01"
+        },
+        {
+          "name": "sunset",
+          "label": "Sunset (shutdown) on (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2027-01-01",
+          "placeholder": "2027-01-01",
+          "example": "2027-01-01"
+        },
+        {
+          "name": "successor",
+          "label": "Successor version URL",
+          "type": "text",
+          "required": false,
+          "default": "https://api.example.com/v2/users",
+          "placeholder": "https://api.example.com/v2/users",
+          "example": "https://api.example.com/v2/users"
+        },
+        {
+          "name": "docs",
+          "label": "Deprecation notice URL (optional)",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/docs/api-v1-deprecation",
+          "example": "https://example.com/docs/api-v1-deprecation"
+        },
+        {
+          "name": "policy",
+          "label": "Sunset policy URL (optional)",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/docs/api-lifecycle",
+          "example": "https://example.com/docs/api-lifecycle"
+        },
+        {
+          "name": "dep_format",
+          "label": "Deprecation header form",
+          "type": "select",
+          "default": "date",
+          "options": [
+            {
+              "value": "date",
+              "label": "Date (@unix timestamp, RFC 9745)"
+            },
+            {
+              "value": "true",
+              "label": "true (older style)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "api_020",
+    "slug": "graphql-variables-extractor",
+    "categoryCode": "cat_api",
+    "name": "GraphQL Variables Extractor",
+    "khName": "ឧបករណ៍ទាញយក Variables របស់ GraphQL",
+    "shortDescription": "Find every $variable declared in a GraphQL query or mutation with its type, required flag and default value, and build a template variables JSON to start from.",
+    "khShortDesc": "រក $variable ទាំងអស់ដែលបានប្រកាសក្នុង GraphQL query ឬ mutation ជាមួយប្រភេទ ស្ថានភាពចាំបាច់ និងតម្លៃលំនាំដើម ហើយបង្កើត JSON variables គំរូដើម្បីចាប់ផ្តើម។",
+    "limitations": "Paste up to 200,000 characters. The tool only rewrites text and never sends a call to any server. Check secrets in the output before you share it.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "graphql-variables-extractor",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "query",
+          "label": "GraphQL operation",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "query Search($term: String!, $first: Int = 10, $tags: [String!], $filter: PostFi",
+          "example": "query Search($term: String!, $first: Int = 10, $tags: [String!], $filter: PostFilterInput, $after: ID) {\n  search(term: $term, first: $first, tags: $tags, filter: $filter, after: $after) { id }\n}\nmutation Like($id: ID!, $on: Boolean = true) { like(id: $id, on: $on) { id } }"
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

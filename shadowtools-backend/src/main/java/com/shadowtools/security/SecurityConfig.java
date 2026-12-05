@@ -37,6 +37,10 @@ public class SecurityConfig {
     private final JWTAuthenticationFilter jwtAuthenticationFilter;
     private final AppProperties appProperties;
 
+    /** The standalone OTP test endpoints are public only while this flag is on (local / test); off in production. */
+    @org.springframework.beans.factory.annotation.Value("${app.otp.expose-test-endpoints:false}")
+    private boolean exposeOtpTestEndpoints;
+
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
@@ -51,14 +55,15 @@ public class SecurityConfig {
                         .frameOptions(f -> f.deny())
                         .httpStrictTransportSecurity(hsts -> hsts.includeSubDomains(true).maxAgeInSeconds(31536000))
                         .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN)))
-                .authorizeHttpRequests(auth -> auth
+                .authorizeHttpRequests(auth -> { if (exposeOtpTestEndpoints) auth.requestMatchers(HttpMethod.POST, "/api/v1/auth/otp/send", "/api/v1/auth/otp/verify").permitAll();
+                    auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register", "/api/v1/auth/refresh").permitAll()
+                        .requestMatchers("/api/v1/auth/login", "/api/v1/auth/register", "/api/v1/auth/refresh", "/api/v1/auth/google").permitAll()
                         .requestMatchers("/api/v1/public/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info", "/actuator/prometheus").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasAuthority(com.shadowtools.shared.constants.Access.ADMIN_AUTHORITY)
-                        .anyRequest().authenticated())
+                        .anyRequest().authenticated(); })
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }

@@ -13,6 +13,7 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
 
     Optional<User> findByIdAndIsDeletedFalse(UUID id);
 
+    Optional<User> findByGoogleSubAndIsDeletedFalse(String googleSub);
     Optional<User> findByEmailIgnoreCaseAndIsDeletedFalse(String email);
 
     boolean existsByEmailIgnoreCase(String email);

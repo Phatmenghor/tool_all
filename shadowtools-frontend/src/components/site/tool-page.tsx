@@ -8,6 +8,8 @@ import { ToolCard } from "@/components/site/tool-card";
 import { AppBadge, AppLink } from "@/components/custom";
 import { ToolContentPayload, ToolDetailsSection } from "@/components/site/tool-details-section";
 import { toolVisual } from "@/lib/tool-visual";
+import { buildToolGuide } from "@/lib/tool-guide";
+import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { FavoriteToolButton } from "@/components/site/favorite-tool-button";
 import { AdSlot } from "@/components/site/ad-slot";
 import { ROUTES } from "@/constants/app-routes/routes";
@@ -51,47 +53,44 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
   const adsEnabled = settings["ads.enabled"] === "true";
   const { tool, definition } = d;
   const path = ROUTES.PUBLIC.TOOL(tool.slug);
-  const faq = definition.faq ?? [];
+  // Same FAQ the guide card shows, so the FAQPage JSON-LD always matches the visible content (and the active language).
+  const faq = buildToolGuide({ tool, definition, limitations: d.limitations, locale }).faqs;
   const live = isLive(tool.status);
   const visual = toolVisual(tool.slug);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-6">
+      <ScrollToTop />
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: tool.categoryName, path: ROUTES.PUBLIC.CATEGORY(tool.categorySlug) }, { name: tool.name, path }])} />
       {faq.length > 0 && live && <JsonLd data={faqLd(faq)} />}
       {live && <JsonLd data={softwareLd(tool.name, d.seoDescription || tool.shortDescription || tool.name, path, "BusinessApplication")} />}
 
-      <header className="rounded-2xl border border-border bg-card p-5 shadow-2xs sm:p-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <AppLink
-            href={ROUTES.PUBLIC.TOOLS}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{t("nav.tools")}</span>
-          </AppLink>
-          <FavoriteToolButton toolId={tool.id} />
-        </div>
-
-        <div className="flex items-start gap-4">
-          <span
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white sm:h-14 sm:w-14"
-            style={{ background: visual.gradient, boxShadow: visual.glow }}
-          >
-            <visual.Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.9} />
-          </span>
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">{tool.name}</h1>
-              {!live && <AppBadge variant="outline">{tool.status === "BLOCKED" ? "Unavailable" : "Coming soon"}</AppBadge>}
-            </div>
-            {tool.shortDescription && (
-              <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {tool.shortDescription}
-              </p>
-            )}
+      <header className="flex items-center gap-3 rounded-2xl border border-border bg-card px-3 py-2.5 shadow-2xs sm:gap-4 sm:px-4 sm:py-3">
+        <AppLink
+          href={ROUTES.PUBLIC.TOOLS}
+          aria-label={t("nav.tools")}
+          className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-border px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span className="hidden sm:inline">{t("nav.tools")}</span>
+        </AppLink>
+        <span
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
+          style={{ background: visual.gradient, boxShadow: visual.glow }}
+          aria-hidden="true"
+        >
+          <visual.Icon className="h-5 w-5" strokeWidth={1.9} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <h1 className="text-base font-bold leading-snug tracking-tight text-foreground sm:text-xl">{tool.name}</h1>
+            {!live && <AppBadge variant="outline">{tool.status === "BLOCKED" ? "Unavailable" : "Coming soon"}</AppBadge>}
           </div>
+          {tool.shortDescription && (
+            <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:line-clamp-1 sm:text-sm">{tool.shortDescription}</p>
+          )}
         </div>
+        <FavoriteToolButton toolId={tool.id} compact />
       </header>
 
       <ToolWorkspace detail={d} />
@@ -100,15 +99,10 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
 
       <ToolDetailsSection
         locale={locale}
+        tool={tool}
         limitations={d.limitations}
         definition={definition}
         content={content}
-        labels={{
-          howTo: t("tool.howTo"),
-          formats: t("tool.formats"),
-          limitations: t("tool.limitations"),
-          faq: t("tool.faq"),
-        }}
       />
 
       {d.related.length > 0 && (

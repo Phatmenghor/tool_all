@@ -1,0 +1,2293 @@
+[
+  {
+    "code": "calc_001",
+    "slug": "scientific-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Scientific Calculator",
+    "khName": "ម៉ាស៊ីនគិតលេខវិទ្យាសាស្ត្រ",
+    "shortDescription": "Type a calculation such as (12 + 8) * 3 / 4 or sqrt(144) + 2^10 and get the answer. It knows sin, cos, tan, logs, powers, roots, factorials, pi and e.",
+    "khShortDesc": "វាយប្រមាណវិធីដូចជា (12 + 8) * 3 / 4 ឬ sqrt(144) + 2^10 ហើយទទួលបានចម្លើយ។ វាស្គាល់ sin, cos, tan, លោការីត ស្វ័យគុណ ឬស ហ្វាក់តូរីយ៉ែល pi និង e។",
+    "limitations": "Only numbers, the listed functions and the constants pi, e and tau are allowed. Nothing you type is ever run as code. Very large powers, long or deeply nested expressions are refused. A comma separates function arguments, so type 1000 and not 1,000.",
+    "group": "math",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "scientific-calculator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "expression",
+          "label": "Calculation",
+          "type": "text",
+          "required": true,
+          "default": "(12 + 8) * 3 / 4",
+          "placeholder": "(12 + 8) * 3 / 4",
+          "example": "sqrt(144) + 2^10 / 4",
+          "help": "Use + - * / ^ % and brackets. Functions: sin cos tan asin acos atan sinh cosh tanh sqrt cbrt exp ln log log10 log2 abs floor ceil round fact comb perm gcd lcm min max pow hypot. Constants: pi e tau."
+        },
+        {
+          "name": "angle",
+          "label": "Angles are in",
+          "type": "select",
+          "default": "deg",
+          "options": [
+            {
+              "value": "deg",
+              "label": "Degrees"
+            },
+            {
+              "value": "rad",
+              "label": "Radians"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_002",
+    "slug": "percentage-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Percentage Calculator",
+    "khName": "ម៉ាស៊ីនគិតភាគរយ",
+    "shortDescription": "Work out a percent of a number, what percent one number is of another, a percent change, or a price after a percent increase or decrease.",
+    "khShortDesc": "គណនាភាគរយនៃចំនួនមួយ ចំនួនមួយជាប៉ុន្មានភាគរយនៃចំនួនមួយទៀត ការប្តូរភាគរយ ឬតម្លៃក្រោយបង្កើន ឬបន្ថយភាគរយ។",
+    "limitations": "You cannot divide by 0: the second number cannot be 0 for 'what percent', and the first cannot be 0 for 'percent change'.",
+    "group": "math",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "percentage-calculator",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What do you want to know?",
+          "type": "select",
+          "default": "percentOf",
+          "options": [
+            {
+              "value": "percentOf",
+              "label": "A % of a number (A% of B)"
+            },
+            {
+              "value": "whatPercent",
+              "label": "A is what % of B"
+            },
+            {
+              "value": "change",
+              "label": "% change from A to B"
+            },
+            {
+              "value": "increase",
+              "label": "B increased by A%"
+            },
+            {
+              "value": "decrease",
+              "label": "B decreased by A%"
+            },
+            {
+              "value": "reverse",
+              "label": "A is B% of what number"
+            }
+          ]
+        },
+        {
+          "name": "valueA",
+          "label": "First number (A)",
+          "type": "number",
+          "min": -1000000000000000,
+          "max": 1000000000000000,
+          "default": 15,
+          "required": true
+        },
+        {
+          "name": "valueB",
+          "label": "Second number (B)",
+          "type": "number",
+          "min": -1000000000000000,
+          "max": 1000000000000000,
+          "default": 200,
+          "required": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_003",
+    "slug": "fraction-ratio-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Fraction & Ratio Calculator",
+    "khName": "ម៉ាស៊ីនគិតប្រភាគ និងសមាមាត្រ",
+    "shortDescription": "Add, subtract, multiply and divide fractions, simplify them, switch between fractions and decimals, and simplify or split a ratio.",
+    "khShortDesc": "បូក ដក គុណ ចែកប្រភាគ សម្រួលប្រភាគ ប្តូររវាងប្រភាគ និងទសភាគ ព្រមទាំងសម្រួល ឬបែងចែកតាមសមាមាត្រ។",
+    "limitations": "A fraction can have up to 30 digits in each part. A denominator of 0 is refused. Repeating decimals are shown in brackets, for example 0.(3).",
+    "group": "math",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "fraction-ratio-calculator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "add",
+          "options": [
+            {
+              "value": "add",
+              "label": "Add two fractions"
+            },
+            {
+              "value": "subtract",
+              "label": "Subtract"
+            },
+            {
+              "value": "multiply",
+              "label": "Multiply"
+            },
+            {
+              "value": "divide",
+              "label": "Divide"
+            },
+            {
+              "value": "simplify",
+              "label": "Simplify a fraction"
+            },
+            {
+              "value": "toDecimal",
+              "label": "Fraction to decimal"
+            },
+            {
+              "value": "fromDecimal",
+              "label": "Decimal to fraction"
+            },
+            {
+              "value": "ratioSimplify",
+              "label": "Simplify a ratio"
+            },
+            {
+              "value": "ratioSplit",
+              "label": "Split a total by a ratio"
+            }
+          ]
+        },
+        {
+          "name": "fractionA",
+          "label": "First fraction",
+          "type": "text",
+          "required": false,
+          "default": "3/4",
+          "placeholder": "3/4 or 1 1/2",
+          "help": "Write 3/4, a mixed number such as 1 1/2, a whole number or a decimal."
+        },
+        {
+          "name": "fractionB",
+          "label": "Second fraction",
+          "type": "text",
+          "required": false,
+          "default": "1/2",
+          "placeholder": "1/2"
+        },
+        {
+          "name": "decimal",
+          "label": "Decimal (for decimal to fraction)",
+          "type": "text",
+          "required": false,
+          "default": "0.125",
+          "placeholder": "0.125"
+        },
+        {
+          "name": "ratio",
+          "label": "Ratio",
+          "type": "text",
+          "required": false,
+          "default": "12:18:30",
+          "placeholder": "12:18:30",
+          "help": "Two to ten numbers separated by a colon."
+        },
+        {
+          "name": "total",
+          "label": "Total to split (for a ratio)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 100
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_004",
+    "slug": "average-statistics-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Average & Statistics Calculator",
+    "khName": "ម៉ាស៊ីនគិតមធ្យម និងស្ថិតិ",
+    "shortDescription": "Paste a list of numbers and get the mean, median, mode, range, standard deviation, variance, quartiles and a frequency table.",
+    "khShortDesc": "បិទភ្ជាប់បញ្ជីលេខ ហើយទទួលបានមធ្យម មេដ្យាន ម៉ូដ ជួរ គម្លាតស្តង់ដារ វ៉ារ្យង់ កាទីល និងតារាងប្រេកង់។",
+    "limitations": "Up to 10,000 numbers. The geometric and harmonic means need every number to be above 0. The sample statistics need at least 2 numbers.",
+    "group": "math",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "average-statistics-calculator",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "numbers",
+          "label": "Numbers",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "12, 15, 15, 18, 22",
+          "example": "12, 15, 15, 18, 22, 25, 30, 30, 41",
+          "rows": 6,
+          "help": "Separate numbers with commas, spaces or new lines. Up to 10,000 numbers."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_005",
+    "slug": "prime-gcd-lcm-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Prime, GCD & LCM Calculator",
+    "khName": "ម៉ាស៊ីនគិតចំនួនបឺម តួចែករួម និងពហុគុណរួម",
+    "shortDescription": "Check if a number is prime, split it into prime factors, find the greatest common divisor and least common multiple, list primes, or list all divisors.",
+    "khShortDesc": "ពិនិត្យថាចំនួនមួយជាចំនួនបឺមឬអត់ ញែកជាកត្តាបឺម រកតួចែករួមធំបំផុត និងពហុគុណរួមតូចបំផុត រាយចំនួនបឺម ឬរាយតួចែកទាំងអស់។",
+    "limitations": "Whole numbers only. Factoring is stopped after a few seconds for very hard numbers so the tool never hangs. The prime list shows the first 2,000 primes.",
+    "group": "math",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "prime-gcd-lcm-calculator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "primeCheck",
+          "options": [
+            {
+              "value": "primeCheck",
+              "label": "Is it prime? (and the next prime)"
+            },
+            {
+              "value": "factorize",
+              "label": "Prime factors"
+            },
+            {
+              "value": "gcdLcm",
+              "label": "GCD and LCM of several numbers"
+            },
+            {
+              "value": "primesUpTo",
+              "label": "List the primes up to a number"
+            },
+            {
+              "value": "divisors",
+              "label": "All divisors"
+            }
+          ]
+        },
+        {
+          "name": "number",
+          "label": "Number",
+          "type": "text",
+          "required": false,
+          "default": "360",
+          "placeholder": "360",
+          "help": "A whole number. Prime checks and factors work up to 1,000,000,000,000,000,000; divisors up to 1,000,000,000,000; the prime list up to 1,000,000."
+        },
+        {
+          "name": "numbers",
+          "label": "Numbers for GCD and LCM",
+          "type": "text",
+          "required": false,
+          "default": "12 18 30",
+          "placeholder": "12 18 30",
+          "help": "Two to twenty whole numbers separated by spaces or commas."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_006",
+    "slug": "quadratic-equation-solver",
+    "categoryCode": "cat_calc",
+    "name": "Quadratic Equation Solver",
+    "khName": "ម៉ាស៊ីនដោះស្រាយសមីការដឺក្រេទី២",
+    "shortDescription": "Solve ax² + bx + c = 0. You get both roots (real or complex), the discriminant, the vertex and the axis of symmetry.",
+    "khShortDesc": "ដោះស្រាយ ax² + bx + c = 0។ អ្នកទទួលបានឫសទាំងពីរ (ពិត ឬកុំផ្លិច) ឌីស្គ្រីមីណង់ ចំណុចកំពូល និងអ័ក្សស៊ីមេទ្រី។",
+    "limitations": "a cannot be 0. Roots are shown to 10 decimal places. Complex roots are written like -1 + 2i.",
+    "group": "math",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "quadratic-equation-solver",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "a",
+          "label": "a (the number with x²)",
+          "type": "number",
+          "min": -1000000000000000,
+          "max": 1000000000000000,
+          "default": 1,
+          "required": true,
+          "help": "It cannot be 0."
+        },
+        {
+          "name": "b",
+          "label": "b (the number with x)",
+          "type": "number",
+          "min": -1000000000000000,
+          "max": 1000000000000000,
+          "default": -3
+        },
+        {
+          "name": "c",
+          "label": "c (the plain number)",
+          "type": "number",
+          "min": -1000000000000000,
+          "max": 1000000000000000,
+          "default": 2
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_007",
+    "slug": "loan-emi-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Loan EMI Calculator",
+    "khName": "ម៉ាស៊ីនគិតការបង់ប្រាក់កម្ចីប្រចាំខែ (EMI)",
+    "shortDescription": "Find your monthly loan payment, the total interest and the full repayment schedule. Add an extra monthly payment to see how much interest and time you save.",
+    "khShortDesc": "រកការបង់ប្រចាំខែនៃកម្ចី ការប្រាក់សរុប និងតារាងបង់សងពេញលេញ។ បន្ថែមការបង់បន្ថែមប្រចាំខែ ដើម្បីមើលថាសន្សំការប្រាក់ និងពេលវេលាបានប៉ុន្មាន។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments).",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "loan-emi-calculator",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "principal",
+          "label": "Loan amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 100000,
+          "required": true
+        },
+        {
+          "name": "annualRate",
+          "label": "Yearly interest rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 8.5,
+          "required": true
+        },
+        {
+          "name": "term",
+          "label": "Loan term",
+          "type": "number",
+          "min": 0,
+          "max": 1200,
+          "default": 5,
+          "required": true
+        },
+        {
+          "name": "termUnit",
+          "label": "Term is in",
+          "type": "select",
+          "default": "years",
+          "options": [
+            {
+              "value": "years",
+              "label": "Years"
+            },
+            {
+              "value": "months",
+              "label": "Months"
+            }
+          ]
+        },
+        {
+          "name": "extraPayment",
+          "label": "Extra payment each month",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 0
+        },
+        {
+          "name": "scheduleView",
+          "label": "Schedule",
+          "type": "select",
+          "default": "yearly",
+          "options": [
+            {
+              "value": "yearly",
+              "label": "Year by year"
+            },
+            {
+              "value": "monthly",
+              "label": "Month by month"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_008",
+    "slug": "mortgage-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Mortgage Calculator",
+    "khName": "ម៉ាស៊ីនគិតកម្ចីទិញផ្ទះ",
+    "shortDescription": "Estimate your monthly home loan payment with down payment, property tax, insurance, HOA and PMI, plus the total interest and a yearly schedule.",
+    "khShortDesc": "ប៉ាន់ស្មានការបង់ប្រចាំខែនៃកម្ចីទិញផ្ទះ រួមទាំងប្រាក់កក់ ពន្ធទ្រព្យសម្បត្តិ ធានារ៉ាប់រង HOA និង PMI ព្រមទាំងការប្រាក់សរុប និងតារាងប្រចាំឆ្នាំ។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments).",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "mortgage-calculator",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "homePrice",
+          "label": "Home price",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 400000,
+          "required": true
+        },
+        {
+          "name": "downPaymentType",
+          "label": "Down payment is a",
+          "type": "select",
+          "default": "percent",
+          "options": [
+            {
+              "value": "percent",
+              "label": "Percent of the price"
+            },
+            {
+              "value": "amount",
+              "label": "Money amount"
+            }
+          ]
+        },
+        {
+          "name": "downPayment",
+          "label": "Down payment",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 20
+        },
+        {
+          "name": "annualRate",
+          "label": "Yearly interest rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 6.5,
+          "required": true
+        },
+        {
+          "name": "term",
+          "label": "Loan term (years)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 30,
+          "required": true
+        },
+        {
+          "name": "propertyTaxYearly",
+          "label": "Property tax each year",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 0
+        },
+        {
+          "name": "insuranceYearly",
+          "label": "Home insurance each year",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 0
+        },
+        {
+          "name": "hoaMonthly",
+          "label": "HOA fee each month",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 0
+        },
+        {
+          "name": "pmiRate",
+          "label": "PMI rate each year (%)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0,
+          "help": "Charged only when you borrow more than 80% of the price."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_009",
+    "slug": "compound-interest-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Compound Interest Calculator",
+    "khName": "ម៉ាស៊ីនគិតការប្រាក់ផ្សំ",
+    "shortDescription": "See how savings or an investment grow with compound interest, with optional monthly deposits. You get the final value, the interest earned and a year-by-year table.",
+    "khShortDesc": "មើលពីរបៀបដែលប្រាក់សន្សំ ឬការវិនិយោគរីកចម្រើនដោយការប្រាក់ផ្សំ ជាមួយការដាក់ប្រចាំខែជាជម្រើស។ អ្នកទទួលបានតម្លៃចុងក្រោយ ការប្រាក់ដែលទទួលបាន និងតារាងប្រចាំឆ្នាំ។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments). Returns are not guaranteed.",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compound-interest-calculator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "principal",
+          "label": "Starting amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 10000
+        },
+        {
+          "name": "monthlyContribution",
+          "label": "Deposit each month",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 200
+        },
+        {
+          "name": "annualRate",
+          "label": "Yearly interest rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 7,
+          "required": true
+        },
+        {
+          "name": "years",
+          "label": "Years",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10,
+          "required": true
+        },
+        {
+          "name": "compounding",
+          "label": "Interest is added",
+          "type": "select",
+          "default": "monthly",
+          "options": [
+            {
+              "value": "daily",
+              "label": "Daily"
+            },
+            {
+              "value": "weekly",
+              "label": "Weekly"
+            },
+            {
+              "value": "monthly",
+              "label": "Monthly"
+            },
+            {
+              "value": "quarterly",
+              "label": "Every 3 months"
+            },
+            {
+              "value": "semiannually",
+              "label": "Twice a year"
+            },
+            {
+              "value": "annually",
+              "label": "Once a year"
+            }
+          ]
+        },
+        {
+          "name": "contributionTiming",
+          "label": "Deposits are made",
+          "type": "select",
+          "default": "end",
+          "options": [
+            {
+              "value": "end",
+              "label": "At the end of each month"
+            },
+            {
+              "value": "start",
+              "label": "At the start of each month"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_010",
+    "slug": "simple-interest-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Simple Interest Calculator",
+    "khName": "ម៉ាស៊ីនគិតការប្រាក់សាមញ្ញ",
+    "shortDescription": "Work out simple interest and the total amount for any time in years, months or days, with a year-by-year table.",
+    "khShortDesc": "គណនាការប្រាក់សាមញ្ញ និងចំនួនសរុបសម្រាប់រយៈពេលជាឆ្នាំ ខែ ឬថ្ងៃ ជាមួយតារាងប្រចាំឆ្នាំ។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments).",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "simple-interest-calculator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "principal",
+          "label": "Amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 5000,
+          "required": true
+        },
+        {
+          "name": "annualRate",
+          "label": "Yearly interest rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 6,
+          "required": true
+        },
+        {
+          "name": "time",
+          "label": "Time",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 3,
+          "required": true
+        },
+        {
+          "name": "timeUnit",
+          "label": "Time is in",
+          "type": "select",
+          "default": "years",
+          "options": [
+            {
+              "value": "years",
+              "label": "Years"
+            },
+            {
+              "value": "months",
+              "label": "Months"
+            },
+            {
+              "value": "days",
+              "label": "Days"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_011",
+    "slug": "roi-investment-calculator",
+    "categoryCode": "cat_calc",
+    "name": "ROI Investment Calculator",
+    "khName": "ម៉ាស៊ីនគិតផលចំណេញពីការវិនិយោគ (ROI)",
+    "shortDescription": "Find the profit, return on investment (ROI) and yearly return of an investment from what you put in and what it is worth now.",
+    "khShortDesc": "រកប្រាក់ចំណេញ ផលចំណេញពីការវិនិយោគ (ROI) និងផលចំណេញប្រចាំឆ្នាំ ពីអ្វីដែលអ្នកដាក់ចូល និងតម្លៃបច្ចុប្បន្ន។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments). Past results do not promise future returns.",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "roi-investment-calculator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "initialInvestment",
+          "label": "Amount invested",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 10000,
+          "required": true
+        },
+        {
+          "name": "extraCosts",
+          "label": "Extra costs (fees, repairs)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 0
+        },
+        {
+          "name": "finalValue",
+          "label": "Final value",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 15000,
+          "required": true
+        },
+        {
+          "name": "years",
+          "label": "Years held (optional)",
+          "type": "number",
+          "min": 0,
+          "max": 200,
+          "default": 3,
+          "help": "Used to work out the return per year."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_012",
+    "slug": "profit-margin-markup-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Profit Margin & Markup Calculator",
+    "khName": "ម៉ាស៊ីនគិតរឹមចំណេញ និងការបូកតម្លៃ",
+    "shortDescription": "Work out profit, margin and markup from cost and price, or find the selling price or cost you need to reach a margin or markup.",
+    "khShortDesc": "គណនាប្រាក់ចំណេញ រឹមចំណេញ និងការបូកតម្លៃ ពីតម្លៃដើម និងតម្លៃលក់ ឬរកតម្លៃលក់ ឬតម្លៃដើមដែលត្រូវការ ដើម្បីឈានដល់រឹម ឬការបូកតម្លៃដែលចង់បាន។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments). Margin is profit divided by the selling price; markup is profit divided by the cost.",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "profit-margin-markup-calculator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What do you know?",
+          "type": "select",
+          "default": "fromCostPrice",
+          "options": [
+            {
+              "value": "fromCostPrice",
+              "label": "Cost and selling price"
+            },
+            {
+              "value": "fromCostMargin",
+              "label": "Cost and the margin I want"
+            },
+            {
+              "value": "fromCostMarkup",
+              "label": "Cost and the markup I want"
+            },
+            {
+              "value": "fromPriceMargin",
+              "label": "Selling price and the margin I want"
+            }
+          ]
+        },
+        {
+          "name": "cost",
+          "label": "Cost",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 60
+        },
+        {
+          "name": "sellingPrice",
+          "label": "Selling price",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 100
+        },
+        {
+          "name": "marginPercent",
+          "label": "Profit margin (%)",
+          "type": "number",
+          "min": 0,
+          "max": 99.99,
+          "default": 40
+        },
+        {
+          "name": "markupPercent",
+          "label": "Markup (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 50
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_013",
+    "slug": "discount-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Discount Calculator",
+    "khName": "ម៉ាស៊ីនគិតការបញ្ចុះតម្លៃ",
+    "shortDescription": "Find the sale price and how much you save after a discount, with an optional second discount and tax.",
+    "khShortDesc": "រកតម្លៃលក់ និងចំនួនទឹកប្រាក់ដែលសន្សំបានក្រោយការបញ្ចុះតម្លៃ ជាមួយការបញ្ចុះតម្លៃទីពីរ និងពន្ធតាមជម្រើស។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments).",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "discount-calculator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "originalPrice",
+          "label": "Original price",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 200,
+          "required": true
+        },
+        {
+          "name": "discountPercent",
+          "label": "Discount (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 25,
+          "required": true
+        },
+        {
+          "name": "extraDiscountPercent",
+          "label": "Extra discount on top (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "taxPercent",
+          "label": "Tax added after the discount (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_014",
+    "slug": "sales-tax-vat-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Sales Tax & VAT Calculator",
+    "khName": "ម៉ាស៊ីនគិតពន្ធលក់ និងអាករលើតម្លៃបន្ថែម (VAT)",
+    "shortDescription": "Add sales tax or VAT to a price, or take it out of a price that already includes it, and see the tax amount.",
+    "khShortDesc": "បន្ថែមពន្ធលក់ ឬ VAT លើតម្លៃ ឬដកវាចេញពីតម្លៃដែលរួមបញ្ចូលរួចហើយ ហើយមើលចំនួនពន្ធ។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments). Check the tax rule for your country.",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sales-tax-vat-calculator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "add",
+          "options": [
+            {
+              "value": "add",
+              "label": "Add tax to the price"
+            },
+            {
+              "value": "remove",
+              "label": "Take tax out of the price"
+            }
+          ]
+        },
+        {
+          "name": "amount",
+          "label": "Amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 100,
+          "required": true
+        },
+        {
+          "name": "ratePercent",
+          "label": "Tax rate (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10,
+          "required": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_015",
+    "slug": "tip-bill-split-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Tip & Bill Split Calculator",
+    "khName": "ម៉ាស៊ីនគិតប្រាក់ថែម និងបែងចែកវិក្កយបត្រ",
+    "shortDescription": "Add a tip to a bill and split the total between friends. You can round each share up to a whole amount.",
+    "khShortDesc": "បន្ថែមប្រាក់ថែមលើវិក្កយបត្រ ហើយបែងចែកចំនួនសរុបរវាងមិត្តភក្តិ។ អ្នកអាចបង្គត់ចំណែកនីមួយៗឡើងទៅជាចំនួនគត់។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments).",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "tip-bill-split-calculator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "bill",
+          "label": "Bill amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 120,
+          "required": true
+        },
+        {
+          "name": "tipPercent",
+          "label": "Tip (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 15
+        },
+        {
+          "name": "people",
+          "label": "Number of people",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 4
+        },
+        {
+          "name": "roundPerPerson",
+          "label": "Round each share",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Do not round"
+            },
+            {
+              "value": "up",
+              "label": "Up to the next whole amount"
+            },
+            {
+              "value": "nearest",
+              "label": "To the nearest whole amount"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_016",
+    "slug": "salary-hourly-converter",
+    "categoryCode": "cat_calc",
+    "name": "Salary & Hourly Pay Converter",
+    "khName": "ម៉ាស៊ីនបម្លែងប្រាក់ខែ និងប្រាក់ម៉ោង",
+    "shortDescription": "Convert pay between hourly, daily, weekly, every two weeks, monthly and yearly, using your own working hours.",
+    "khShortDesc": "បម្លែងប្រាក់ឈ្នួលរវាងម៉ោង ថ្ងៃ សប្តាហ៍ រៀងរាល់ពីរសប្តាហ៍ ខែ និងឆ្នាំ ដោយប្រើម៉ោងធ្វើការរបស់អ្នក។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments). Amounts are before tax.",
+    "group": "money",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "salary-hourly-converter",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "amount",
+          "label": "Pay amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 25,
+          "required": true
+        },
+        {
+          "name": "from",
+          "label": "That amount is paid",
+          "type": "select",
+          "default": "hourly",
+          "options": [
+            {
+              "value": "hourly",
+              "label": "Per hour"
+            },
+            {
+              "value": "daily",
+              "label": "Per day"
+            },
+            {
+              "value": "weekly",
+              "label": "Per week"
+            },
+            {
+              "value": "monthly",
+              "label": "Per month"
+            },
+            {
+              "value": "yearly",
+              "label": "Per year"
+            }
+          ]
+        },
+        {
+          "name": "hoursPerWeek",
+          "label": "Hours worked each week",
+          "type": "number",
+          "min": 1,
+          "max": 168,
+          "default": 40
+        },
+        {
+          "name": "daysPerWeek",
+          "label": "Days worked each week",
+          "type": "number",
+          "min": 1,
+          "max": 7,
+          "default": 5
+        },
+        {
+          "name": "weeksPerYear",
+          "label": "Paid weeks each year",
+          "type": "number",
+          "min": 1,
+          "max": 52,
+          "default": 52
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_017",
+    "slug": "age-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Age Calculator",
+    "khName": "ម៉ាស៊ីនគិតអាយុ",
+    "shortDescription": "Find an exact age in years, months and days, the total days lived, the weekday you were born and the days until the next birthday.",
+    "khShortDesc": "រកអាយុពិតប្រាកដជាឆ្នាំ ខែ ថ្ងៃ ចំនួនថ្ងៃសរុបដែលបានរស់ ថ្ងៃនៃសប្តាហ៍ដែលកើត និងចំនួនថ្ងៃរហូតដល់ថ្ងៃកំណើតបន្ទាប់។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999). The calendar used is the Gregorian one. Results are for general use, not legal deadlines.",
+    "group": "date",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "age-calculator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "birthDate",
+          "label": "Date of birth",
+          "type": "text",
+          "required": true,
+          "default": "1995-08-20",
+          "placeholder": "YYYY-MM-DD",
+          "example": "1995-08-20",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "onDate",
+          "label": "Age on this date (empty means today)",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-31",
+          "help": "Leave empty to use today."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_018",
+    "slug": "date-difference-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Date Difference Calculator",
+    "khName": "ម៉ាស៊ីនគិតចម្ងាយរវាងកាលបរិច្ឆេទ",
+    "shortDescription": "Count the years, months, days and working days between two dates, or add or subtract time from a date to find a new date.",
+    "khShortDesc": "រាប់ឆ្នាំ ខែ ថ្ងៃ និងថ្ងៃធ្វើការរវាងកាលបរិច្ឆេទពីរ ឬបូក ឬដកពេលវេលាពីកាលបរិច្ឆេទ ដើម្បីរកកាលបរិច្ឆេទថ្មី។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999). The calendar used is the Gregorian one. Results are for general use, not legal deadlines. Working days count Monday to Friday and do not know public holidays.",
+    "group": "date",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "date-difference-calculator",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "difference",
+          "options": [
+            {
+              "value": "difference",
+              "label": "Time between two dates"
+            },
+            {
+              "value": "add",
+              "label": "Add time to a date"
+            },
+            {
+              "value": "subtract",
+              "label": "Subtract time from a date"
+            }
+          ]
+        },
+        {
+          "name": "startDate",
+          "label": "Start date",
+          "type": "text",
+          "required": true,
+          "default": "2026-01-01",
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-01-01",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "endDate",
+          "label": "End date (for the time between)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-31",
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-31",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "years",
+          "label": "Years (to add or subtract)",
+          "type": "number",
+          "min": 0,
+          "max": 9999,
+          "default": 0
+        },
+        {
+          "name": "months",
+          "label": "Months",
+          "type": "number",
+          "min": 0,
+          "max": 99999,
+          "default": 0
+        },
+        {
+          "name": "weeks",
+          "label": "Weeks",
+          "type": "number",
+          "min": 0,
+          "max": 999999,
+          "default": 0
+        },
+        {
+          "name": "days",
+          "label": "Days",
+          "type": "number",
+          "min": 0,
+          "max": 9999999,
+          "default": 0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_019",
+    "slug": "time-duration-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Time Duration Calculator",
+    "khName": "ម៉ាស៊ីនគិតរយៈពេល",
+    "shortDescription": "Find the hours between a start and end time (even past midnight, with a break), or add up a list of durations such as 1:30 and 2h 15m.",
+    "khShortDesc": "រកម៉ោងរវាងពេលចាប់ផ្តើម និងពេលបញ្ចប់ (សូម្បីតែហួសពាក់កណ្តាលអធ្រាត្រ ជាមួយការសម្រាក) ឬបូករយៈពេលជាបញ្ជី ដូចជា 1:30 និង 2h 15m។",
+    "limitations": "Times are on a 24-hour clock. If the end is earlier than the start, it is taken as the next day. Up to 500 durations can be added at once.",
+    "group": "date",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "time-duration-calculator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "between",
+          "options": [
+            {
+              "value": "between",
+              "label": "Time between two clock times"
+            },
+            {
+              "value": "sum",
+              "label": "Add up a list of durations"
+            }
+          ]
+        },
+        {
+          "name": "startTime",
+          "label": "Start time",
+          "type": "text",
+          "required": false,
+          "default": "09:00",
+          "placeholder": "09:00",
+          "help": "24-hour like 17:45, or 5:45 PM."
+        },
+        {
+          "name": "endTime",
+          "label": "End time",
+          "type": "text",
+          "required": false,
+          "default": "17:30",
+          "placeholder": "17:30"
+        },
+        {
+          "name": "breakMinutes",
+          "label": "Break (minutes)",
+          "type": "number",
+          "min": 0,
+          "max": 1440,
+          "default": 30
+        },
+        {
+          "name": "durations",
+          "label": "Durations (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "1:30\n2h 15m\n45m",
+          "example": "1:30\n2h 15m\n45m\n30s",
+          "rows": 5,
+          "help": "Use 1:30, 2:15:30, 1h 30m, 90m or 45s. Up to 500 lines."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_020",
+    "slug": "gpa-grade-calculator",
+    "categoryCode": "cat_calc",
+    "name": "GPA & Grade Calculator",
+    "khName": "ម៉ាស៊ីនគិតពិន្ទុ GPA និងនិទ្ទេស",
+    "shortDescription": "Work out your semester GPA from courses, grades and credits, and your running GPA with your earlier results.",
+    "khShortDesc": "គណនា GPA ឆមាសរបស់អ្នកពីមុខវិជ្ជា និទ្ទេស និងក្រេឌីត និង GPA បន្តរបស់អ្នកជាមួយលទ្ធផលមុនៗ។",
+    "limitations": "Up to 200 courses. Each line needs a name, a grade and the credits. Schools use different scales, so check yours before you rely on the result.",
+    "group": "date",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gpa-grade-calculator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "scale",
+          "label": "Grade scale",
+          "type": "select",
+          "default": "4.0plusminus",
+          "options": [
+            {
+              "value": "4.0plusminus",
+              "label": "4.0 scale with + and -"
+            },
+            {
+              "value": "4.0plain",
+              "label": "4.0 scale, letters only"
+            },
+            {
+              "value": "5.0",
+              "label": "5.0 scale (A to F)"
+            },
+            {
+              "value": "percent",
+              "label": "Percent scores (0 to 100)"
+            }
+          ]
+        },
+        {
+          "name": "courses",
+          "label": "Courses (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Math, A, 3",
+          "example": "Math, A, 3\nEnglish, B+, 4\nArt, C, 2\nScience, A-, 3",
+          "rows": 6,
+          "help": "Write Name, Grade, Credits on each line. With percent scores write the number, for example Math, 91, 3."
+        },
+        {
+          "name": "previousGpa",
+          "label": "Your GPA so far (optional)",
+          "type": "number",
+          "min": 0,
+          "max": 5
+        },
+        {
+          "name": "previousCredits",
+          "label": "Credits so far (optional)",
+          "type": "number",
+          "min": 0,
+          "max": 10000
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_021",
+    "slug": "bmi-calculator",
+    "categoryCode": "cat_calc",
+    "name": "BMI Calculator",
+    "khName": "ម៉ាស៊ីនគិតសន្ទស្សន៍ម៉ាសរាងកាយ (BMI)",
+    "shortDescription": "Work out your body mass index from weight and height, see the category, your healthy weight range and how far you are from it.",
+    "khShortDesc": "គណនាសន្ទស្សន៍ម៉ាសរាងកាយរបស់អ្នកពីទម្ងន់ និងកម្ពស់ មើលប្រភេទ ជួរទម្ងន់ដែលមានសុខភាពល្អ និងចម្ងាយពីវា។",
+    "limitations": "These results are estimates for general information. They are not medical advice, so ask a doctor or dietitian before you change your diet or training. Values outside human or physical ranges are refused.",
+    "group": "health",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bmi-calculator",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "units",
+          "label": "Units",
+          "type": "select",
+          "default": "metric",
+          "options": [
+            {
+              "value": "metric",
+              "label": "Metric (kg, cm)"
+            },
+            {
+              "value": "imperial",
+              "label": "Imperial (lb, feet and inches)"
+            }
+          ]
+        },
+        {
+          "name": "weight",
+          "label": "Weight (kg, or lb for imperial)",
+          "type": "number",
+          "min": 0,
+          "max": 1500,
+          "default": 70,
+          "required": true
+        },
+        {
+          "name": "height",
+          "label": "Height (cm, for metric)",
+          "type": "number",
+          "min": 0,
+          "max": 300,
+          "default": 175
+        },
+        {
+          "name": "heightFeet",
+          "label": "Height: feet (for imperial)",
+          "type": "number",
+          "min": 0,
+          "max": 9,
+          "default": 5
+        },
+        {
+          "name": "heightInches",
+          "label": "Height: inches (for imperial)",
+          "type": "number",
+          "min": 0,
+          "max": 120,
+          "default": 9
+        },
+        {
+          "name": "standard",
+          "label": "Categories",
+          "type": "select",
+          "default": "who",
+          "options": [
+            {
+              "value": "who",
+              "label": "WHO (international)"
+            },
+            {
+              "value": "asian",
+              "label": "Asian-Pacific (lower limits)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_022",
+    "slug": "bmr-calorie-calculator",
+    "categoryCode": "cat_calc",
+    "name": "BMR & Calorie Calculator",
+    "khName": "ម៉ាស៊ីនគិត BMR និងកាឡូរីប្រចាំថ្ងៃ",
+    "shortDescription": "Estimate the calories your body burns at rest (BMR) and the calories you need each day to lose, keep or gain weight.",
+    "khShortDesc": "ប៉ាន់ស្មានកាឡូរីដែលរាងកាយដុតនៅពេលសម្រាក (BMR) និងកាឡូរីដែលអ្នកត្រូវការរាល់ថ្ងៃ ដើម្បីបន្ថយ រក្សា ឬបង្កើនទម្ងន់។",
+    "limitations": "These results are estimates for general information. They are not medical advice, so ask a doctor or dietitian before you change your diet or training. Values outside human or physical ranges are refused.",
+    "group": "health",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bmr-calorie-calculator",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "units",
+          "label": "Units",
+          "type": "select",
+          "default": "metric",
+          "options": [
+            {
+              "value": "metric",
+              "label": "Metric (kg, cm)"
+            },
+            {
+              "value": "imperial",
+              "label": "Imperial (lb, feet and inches)"
+            }
+          ]
+        },
+        {
+          "name": "sex",
+          "label": "Sex used in the formula",
+          "type": "select",
+          "default": "male",
+          "options": [
+            {
+              "value": "male",
+              "label": "Male"
+            },
+            {
+              "value": "female",
+              "label": "Female"
+            }
+          ]
+        },
+        {
+          "name": "age",
+          "label": "Age (years)",
+          "type": "number",
+          "min": 15,
+          "max": 100,
+          "default": 30,
+          "required": true
+        },
+        {
+          "name": "weight",
+          "label": "Weight (kg, or lb for imperial)",
+          "type": "number",
+          "min": 0,
+          "max": 1500,
+          "default": 70,
+          "required": true
+        },
+        {
+          "name": "height",
+          "label": "Height (cm, for metric)",
+          "type": "number",
+          "min": 0,
+          "max": 300,
+          "default": 175
+        },
+        {
+          "name": "heightFeet",
+          "label": "Height: feet (for imperial)",
+          "type": "number",
+          "min": 0,
+          "max": 9,
+          "default": 5
+        },
+        {
+          "name": "heightInches",
+          "label": "Height: inches (for imperial)",
+          "type": "number",
+          "min": 0,
+          "max": 120,
+          "default": 9
+        },
+        {
+          "name": "formula",
+          "label": "Formula",
+          "type": "select",
+          "default": "mifflin",
+          "options": [
+            {
+              "value": "mifflin",
+              "label": "Mifflin-St Jeor (recommended)"
+            },
+            {
+              "value": "harris",
+              "label": "Revised Harris-Benedict"
+            }
+          ]
+        },
+        {
+          "name": "activity",
+          "label": "How active are you?",
+          "type": "select",
+          "default": "light",
+          "options": [
+            {
+              "value": "sedentary",
+              "label": "Little or no exercise"
+            },
+            {
+              "value": "light",
+              "label": "Light exercise 1-3 days a week"
+            },
+            {
+              "value": "moderate",
+              "label": "Moderate exercise 3-5 days a week"
+            },
+            {
+              "value": "active",
+              "label": "Hard exercise 6-7 days a week"
+            },
+            {
+              "value": "veryActive",
+              "label": "Very hard exercise or a physical job"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_023",
+    "slug": "body-fat-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Body Fat Calculator",
+    "khName": "ម៉ាស៊ីនគិតអត្រាខ្លាញ់ក្នុងរាងកាយ",
+    "shortDescription": "Estimate your body fat percentage from tape measurements (US Navy method) or from your BMI, with fat mass and lean mass.",
+    "khShortDesc": "ប៉ាន់ស្មានភាគរយខ្លាញ់ក្នុងរាងកាយពីការវាស់ដោយខ្សែ (វិធីសាស្ត្រកងទ័ពជើងទឹកអាមេរិក) ឬពី BMI ព្រមទាំងម៉ាសខ្លាញ់ និងម៉ាសសាច់។",
+    "limitations": "These results are estimates for general information. They are not medical advice, so ask a doctor or dietitian before you change your diet or training. Values outside human or physical ranges are refused. The BMI method is rougher than the tape method.",
+    "group": "health",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "body-fat-calculator",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "method",
+          "label": "Method",
+          "type": "select",
+          "default": "navy",
+          "options": [
+            {
+              "value": "navy",
+              "label": "US Navy tape measure"
+            },
+            {
+              "value": "bmi",
+              "label": "From BMI and age"
+            }
+          ]
+        },
+        {
+          "name": "sex",
+          "label": "Sex used in the formula",
+          "type": "select",
+          "default": "male",
+          "options": [
+            {
+              "value": "male",
+              "label": "Male"
+            },
+            {
+              "value": "female",
+              "label": "Female"
+            }
+          ]
+        },
+        {
+          "name": "units",
+          "label": "Units",
+          "type": "select",
+          "default": "metric",
+          "options": [
+            {
+              "value": "metric",
+              "label": "Metric (cm, kg)"
+            },
+            {
+              "value": "imperial",
+              "label": "Imperial (inches, lb)"
+            }
+          ]
+        },
+        {
+          "name": "height",
+          "label": "Height (cm, or inches)",
+          "type": "number",
+          "min": 0,
+          "max": 300,
+          "default": 175,
+          "required": true
+        },
+        {
+          "name": "neck",
+          "label": "Neck (cm, or inches)",
+          "type": "number",
+          "min": 0,
+          "max": 300,
+          "default": 38
+        },
+        {
+          "name": "waist",
+          "label": "Waist at the navel (cm, or inches)",
+          "type": "number",
+          "min": 0,
+          "max": 300,
+          "default": 85
+        },
+        {
+          "name": "hip",
+          "label": "Hips at the widest (cm, or inches; women)",
+          "type": "number",
+          "min": 0,
+          "max": 300,
+          "default": 95
+        },
+        {
+          "name": "weight",
+          "label": "Weight (kg, or lb)",
+          "type": "number",
+          "min": 0,
+          "max": 1500,
+          "default": 70,
+          "help": "Optional with the tape method; needed for fat and lean mass."
+        },
+        {
+          "name": "age",
+          "label": "Age (for the BMI method)",
+          "type": "number",
+          "min": 15,
+          "max": 100,
+          "default": 30
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_024",
+    "slug": "unit-converter",
+    "categoryCode": "cat_calc",
+    "name": "Unit Converter",
+    "khName": "ម៉ាស៊ីនបម្លែងឯកតា",
+    "shortDescription": "Convert length, mass, volume, area, speed, time, data, energy, pressure and temperature, and see the answer in every unit of that kind.",
+    "khShortDesc": "បម្លែងប្រវែង ម៉ាស មាឌ ក្រឡាផ្ទៃ ល្បឿន ពេលវេលា ទិន្នន័យ ថាមពល សម្ពាធ និងសីតុណ្ហភាព ហើយមើលចម្លើយក្នុងឯកតាទាំងអស់នៃប្រភេទនោះ។",
+    "limitations": "Time uses an average month (30.44 days) and year (365.24 days). Data uses 1 KB = 1,000 bytes and 1 KiB = 1,024 bytes. Temperatures below absolute zero are refused. Answers are shown to about 10 decimals.",
+    "group": "health",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "unit-converter",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "category",
+          "label": "Kind of unit",
+          "type": "select",
+          "default": "length",
+          "options": [
+            {
+              "value": "length",
+              "label": "Length"
+            },
+            {
+              "value": "mass",
+              "label": "Mass / weight"
+            },
+            {
+              "value": "volume",
+              "label": "Volume"
+            },
+            {
+              "value": "area",
+              "label": "Area"
+            },
+            {
+              "value": "speed",
+              "label": "Speed"
+            },
+            {
+              "value": "time",
+              "label": "Time"
+            },
+            {
+              "value": "data",
+              "label": "Data size"
+            },
+            {
+              "value": "energy",
+              "label": "Energy"
+            },
+            {
+              "value": "pressure",
+              "label": "Pressure"
+            },
+            {
+              "value": "temperature",
+              "label": "Temperature"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "number",
+          "min": -1000000000000000,
+          "max": 1000000000000000,
+          "default": 1,
+          "required": true
+        },
+        {
+          "name": "fromUnit",
+          "label": "From unit",
+          "type": "text",
+          "required": false,
+          "placeholder": "km",
+          "help": "Length: mm cm m km in ft yd mi. Mass: mg g kg t oz lb st. Volume: ml l m3 tsp tbsp floz cup pt qt gal. Area: m2 ha km2 ft2 acre. Speed: mps kph mph knot. Time: ms s min h day week month year. Data: bit B KB MB GB TB KiB MiB GiB. Energy: J kJ cal kcal Wh kWh BTU. Pressure: Pa kPa bar psi atm mmHg. Temperature: C F K. Full names such as miles or kilograms work too. Leave empty to use a common pair."
+        },
+        {
+          "name": "toUnit",
+          "label": "To unit",
+          "type": "text",
+          "required": false,
+          "placeholder": "mi"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_025",
+    "slug": "fuel-trip-cost-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Fuel & Trip Cost Calculator",
+    "khName": "ម៉ាស៊ីនគិតថ្លៃប្រេងសម្រាប់ដំណើរ",
+    "shortDescription": "Work out how much fuel and money a trip needs from the distance, your car's fuel use and the fuel price, and split it between passengers.",
+    "khShortDesc": "គណនាថាដំណើរមួយត្រូវការប្រេង និងលុយប៉ុន្មាន ពីចម្ងាយ ការប្រើប្រេងរបស់ឡាន និងតម្លៃប្រេង ហើយបែងចែករវាងអ្នកដំណើរ។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments). Real fuel use changes with speed, load and traffic.",
+    "group": "health",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "fuel-trip-cost-calculator",
+    "status": "READY",
+    "sortOrder": 25,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "distance",
+          "label": "Distance",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 300,
+          "required": true
+        },
+        {
+          "name": "distanceUnit",
+          "label": "Distance is in",
+          "type": "select",
+          "default": "km",
+          "options": [
+            {
+              "value": "km",
+              "label": "Kilometers"
+            },
+            {
+              "value": "mi",
+              "label": "Miles"
+            }
+          ]
+        },
+        {
+          "name": "efficiency",
+          "label": "Fuel use of the car",
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 7.5,
+          "required": true
+        },
+        {
+          "name": "efficiencyUnit",
+          "label": "Fuel use is given as",
+          "type": "select",
+          "default": "l100km",
+          "options": [
+            {
+              "value": "l100km",
+              "label": "Liters per 100 km"
+            },
+            {
+              "value": "kmpl",
+              "label": "Kilometers per liter"
+            },
+            {
+              "value": "mpg",
+              "label": "Miles per US gallon"
+            }
+          ]
+        },
+        {
+          "name": "fuelPrice",
+          "label": "Fuel price",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 1.5,
+          "required": true
+        },
+        {
+          "name": "priceUnit",
+          "label": "Price is per",
+          "type": "select",
+          "default": "liter",
+          "options": [
+            {
+              "value": "liter",
+              "label": "Liter"
+            },
+            {
+              "value": "gallon",
+              "label": "US gallon"
+            }
+          ]
+        },
+        {
+          "name": "roundTrip",
+          "label": "Count the way back too",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "passengers",
+          "label": "People sharing the cost",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 1
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_026",
+    "slug": "electricity-cost-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Electricity Cost Calculator",
+    "khName": "ម៉ាស៊ីនគិតថ្លៃអគ្គិសនី",
+    "shortDescription": "Find out what an appliance costs to run per hour, day, month and year from its power, hours of use and your price per kWh.",
+    "khShortDesc": "ដឹងថាឧបករណ៍មួយអស់ប៉ុន្មានក្នុងមួយម៉ោង ថ្ងៃ ខែ និងឆ្នាំ ពីថាមពល ម៉ោងប្រើប្រាស់ និងតម្លៃក្នុងមួយ kWh របស់អ្នក។",
+    "limitations": "Money is worked out with exact decimal maths and rounded half-up to 2 places. Results are estimates for planning, not a bank offer or financial advice. Terms are limited to 100 years (1,200 payments). Real use varies, for example a fridge or air conditioner does not run all the time.",
+    "group": "health",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "electricity-cost-calculator",
+    "status": "READY",
+    "sortOrder": 26,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "power",
+          "label": "Power",
+          "type": "number",
+          "min": 0,
+          "max": 10000000,
+          "default": 1500,
+          "required": true
+        },
+        {
+          "name": "powerUnit",
+          "label": "Power is in",
+          "type": "select",
+          "default": "W",
+          "options": [
+            {
+              "value": "W",
+              "label": "Watts"
+            },
+            {
+              "value": "kW",
+              "label": "Kilowatts"
+            }
+          ]
+        },
+        {
+          "name": "hoursPerDay",
+          "label": "Hours used each day",
+          "type": "number",
+          "min": 0,
+          "max": 24,
+          "default": 2,
+          "required": true
+        },
+        {
+          "name": "daysPerMonth",
+          "label": "Days used each month",
+          "type": "number",
+          "min": 1,
+          "max": 31,
+          "default": 30
+        },
+        {
+          "name": "pricePerKwh",
+          "label": "Price per kWh",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 0.15,
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "label": "Number of devices",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "default": 1
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_027",
+    "slug": "geometry-area-volume-calculator",
+    "categoryCode": "cat_calc",
+    "name": "Geometry Area & Volume Calculator",
+    "khName": "ម៉ាស៊ីនគិតក្រឡាផ្ទៃ និងមាឌធរណីមាត្រ",
+    "shortDescription": "Pick a shape and enter its sizes to get the area, perimeter, surface area and volume. It covers circles, triangles, boxes, cylinders, cones, spheres and more.",
+    "khShortDesc": "ជ្រើសរើសរូបរាង ហើយបញ្ចូលទំហំរបស់វា ដើម្បីទទួលបានក្រឡាផ្ទៃ បរិមាត្រ ក្រឡាផ្ទៃសរុប និងមាឌ។ វាគ្របដណ្តប់រង្វង់ ត្រីកោណ ប្រអប់ ស៊ីឡាំង កោន ស្វែរ និងច្រើនទៀត។",
+    "limitations": "Only the sizes your shape needs are used. All sizes must be above 0, in the same unit. Areas are in square units and volumes in cubic units of that unit. Answers use pi to about 6 decimals.",
+    "group": "health",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "geometry-area-volume-calculator",
+    "status": "READY",
+    "sortOrder": 27,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "shape",
+          "label": "Shape",
+          "type": "select",
+          "default": "circle",
+          "options": [
+            {
+              "value": "circle",
+              "label": "Circle"
+            },
+            {
+              "value": "ellipse",
+              "label": "Ellipse"
+            },
+            {
+              "value": "rectangle",
+              "label": "Rectangle"
+            },
+            {
+              "value": "square",
+              "label": "Square"
+            },
+            {
+              "value": "triangle",
+              "label": "Triangle (base and height)"
+            },
+            {
+              "value": "triangleSides",
+              "label": "Triangle (three sides)"
+            },
+            {
+              "value": "trapezoid",
+              "label": "Trapezoid"
+            },
+            {
+              "value": "parallelogram",
+              "label": "Parallelogram"
+            },
+            {
+              "value": "regularPolygon",
+              "label": "Regular polygon"
+            },
+            {
+              "value": "sphere",
+              "label": "Sphere"
+            },
+            {
+              "value": "cube",
+              "label": "Cube"
+            },
+            {
+              "value": "cuboid",
+              "label": "Box (cuboid)"
+            },
+            {
+              "value": "cylinder",
+              "label": "Cylinder"
+            },
+            {
+              "value": "cone",
+              "label": "Cone"
+            },
+            {
+              "value": "pyramid",
+              "label": "Square pyramid"
+            }
+          ]
+        },
+        {
+          "name": "radius",
+          "label": "Radius",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 5,
+          "help": "Circle, ellipse, sphere, cylinder, cone."
+        },
+        {
+          "name": "radius2",
+          "label": "Second radius",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 3,
+          "help": "Ellipse only."
+        },
+        {
+          "name": "length",
+          "label": "Length",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 10,
+          "help": "Rectangle, box."
+        },
+        {
+          "name": "width",
+          "label": "Width",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 6,
+          "help": "Rectangle, box."
+        },
+        {
+          "name": "height",
+          "label": "Height",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 8,
+          "help": "Triangle, trapezoid, parallelogram, box, cylinder, cone, pyramid."
+        },
+        {
+          "name": "side",
+          "label": "Side",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 4,
+          "help": "Square, cube, regular polygon, side a of a triangle, slanted side of a parallelogram."
+        },
+        {
+          "name": "side2",
+          "label": "Side b",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 5,
+          "help": "Triangle with three sides."
+        },
+        {
+          "name": "side3",
+          "label": "Side c",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 6,
+          "help": "Triangle with three sides."
+        },
+        {
+          "name": "base",
+          "label": "Base",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 6,
+          "help": "Triangle, trapezoid, parallelogram, pyramid (side of the square base)."
+        },
+        {
+          "name": "base2",
+          "label": "Second base",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 8,
+          "help": "Trapezoid."
+        },
+        {
+          "name": "sides",
+          "label": "Number of sides",
+          "type": "number",
+          "min": 3,
+          "max": 1000,
+          "default": 6,
+          "help": "Regular polygon."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "calc_028",
+    "slug": "random-number-generator",
+    "categoryCode": "cat_calc",
+    "name": "Random Number Generator",
+    "khName": "កម្មវិធីបង្កើតលេខចៃដន្យ",
+    "shortDescription": "Pick random whole numbers or decimals in a range. Choose how many, avoid repeats, sort them, or use a seed to get the same numbers again.",
+    "khShortDesc": "ជ្រើសរើសលេខចៃដន្យជាចំនួនគត់ ឬទសភាគក្នុងចន្លោះមួយ។ ជ្រើសរើសចំនួន ជៀសវាងការស្ទួន តម្រៀប ឬប្រើ seed ដើម្បីទទួលបានលេខដដែលម្តងទៀត។",
+    "limitations": "Up to 1,000 numbers at a time. Without a seed the numbers come from the operating system's secure random source. A seed makes them repeatable, so do not use a seed for passwords, codes or draws that must be fair and unpredictable.",
+    "group": "health",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-number-generator",
+    "status": "READY",
+    "sortOrder": 28,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "min",
+          "label": "Smallest number",
+          "type": "number",
+          "min": -1000000000000000,
+          "max": 1000000000000000,
+          "default": 1
+        },
+        {
+          "name": "max",
+          "label": "Largest number",
+          "type": "number",
+          "min": -1000000000000000,
+          "max": 1000000000000000,
+          "default": 100
+        },
+        {
+          "name": "count",
+          "label": "How many numbers",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 5
+        },
+        {
+          "name": "decimals",
+          "label": "Decimal places",
+          "type": "number",
+          "min": 0,
+          "max": 8,
+          "default": 0
+        },
+        {
+          "name": "unique",
+          "label": "No repeats",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "sorted",
+          "label": "Sort from smallest to largest",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "my-seed",
+          "help": "Same seed and same settings give the same numbers. Leave empty for secure random numbers."
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

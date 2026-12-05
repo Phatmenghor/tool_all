@@ -62,7 +62,7 @@ export default function AdminToolsPage() {
           </div>
         }
       />
-      <DataTableWithPagination tableTitle="Tools" detailHide={["code", "usable", "tier", "premium", "categorySlug", "categoryIcon"]} totalElements={data?.totalElements} data={content} columns={columns} loading={isLoading} emptyMessage="No tools found" getRowKey={(t) => t.id}
+      <DataTableWithPagination tableTitle="Tools" detailHide={["code", "usable", "categorySlug", "categoryIcon"]} totalElements={data?.totalElements} data={content} columns={columns} loading={isLoading} emptyMessage="No tools found" getRowKey={(t) => t.id}
         currentPage={filters.pageNo} totalPages={pagination.totalPages} onPageChange={(p) => { dispatch(toolsActions.setPageNo(p)); handlePageChange(p); }} />
       <ToolModal
         open={modal.open}

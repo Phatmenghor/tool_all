@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Commit everything with an auto-generated message and push.   Optional: ./git-push.sh "my own message"
+set -euo pipefail
+cd "$(dirname "$0")"
+b=$(git rev-parse --abbrev-ref HEAD)
+git add -A
+git reset -q -- .env 2>/dev/null || true   # secrets never go to git
+if git diff --cached --quiet; then echo "==> Nothing new to commit"; else
+  if [ -n "${1:-}" ]; then msg="$1"; else
+    added=$(git diff --cached --name-status | grep -c '^A' || true)
+    mod=$(git diff --cached --name-status | grep -c '^M' || true)
+    del=$(git diff --cached --name-status | grep -c '^D' || true)
+    areas=$(git diff --cached --name-only | awk -F/ 'NF>1{print $1} NF==1{print "root"}' | sort | uniq -c | sort -rn | head -3 | awk '{print $2}' | paste -sd, - | sed 's/,/, /g')
+    msg="update ${areas}: ${added} added, ${mod} modified, ${del} deleted ($(date '+%Y-%m-%d %H:%M'))"
+  fi
+  git commit -q -m "$msg"
+  echo "==> Committed: $msg"
+fi
+echo "==> Pushing $b"
+git push -u origin "$b"
+echo "==> Push done"

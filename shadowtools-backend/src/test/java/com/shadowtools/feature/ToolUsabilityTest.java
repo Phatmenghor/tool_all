@@ -58,8 +58,8 @@ class ToolUsabilityTest extends AbstractApiTest {
         cat.setStatus(CategoryStatus.ACTIVE);
 
         ToolDefinition base = new ToolDefinition();
-        base.setSlug("pdf-password-strength-checker");
-        base.setEngineCode("pdf-password-strength-checker");
+        base.setSlug("pdf-reader");
+        base.setEngineCode("pdf-reader");
         base.setStrategy("CLIENT_SIDE");
         base.setStatus(ToolStatus.READY);
         base.setCategory(cat);
@@ -98,7 +98,7 @@ class ToolUsabilityTest extends AbstractApiTest {
         preset.setEnabled(true);
         preset.setPublished(true);
         preset.setArchived(false);
-        assertThat(toolUsability.effectiveEngineCode(preset)).isEqualTo("pdf-password-strength-checker");
+        assertThat(toolUsability.effectiveEngineCode(preset)).isEqualTo("pdf-reader");
         assertThat(toolUsability.isPubliclyVisibleAndUsable(preset, emptyWorker)).isTrue();
     }
 

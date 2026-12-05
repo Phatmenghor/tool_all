@@ -15,6 +15,7 @@ public interface UserMapper {
 
     @Mapping(target = "roleName", source = "role", qualifiedByName = "roleNameOf")
     @Mapping(target = "adminAccess", source = "role", qualifiedByName = "adminAccessOf")
+    @Mapping(target = "googleLinked", expression = "java(user.getGoogleSub() != null)")
     UserResponse toResponse(User user);
 
     List<UserResponse> toResponseList(List<User> users);

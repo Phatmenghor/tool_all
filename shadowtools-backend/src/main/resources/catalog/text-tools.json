@@ -1,0 +1,2476 @@
+[
+  {
+    "code": "text_001",
+    "slug": "remove-extra-spaces",
+    "categoryCode": "cat_text",
+    "name": "Remove Extra Spaces",
+    "khName": "លុបចន្លោះលើស",
+    "shortDescription": "Turn double and triple spaces into one, trim every line and fix odd no-break spaces, so pasted text looks clean.",
+    "khShortDesc": "ប្តូរចន្លោះពីរ ឬបីជាមួយ កាត់ចន្លោះដើម និងចុងបន្ទាត់ និងកែចន្លោះចម្លែក ដើម្បីឲ្យអក្សរដែលបិទភ្ជាប់មើលទៅស្អាត។",
+    "limitations": "Text up to 1,000,000 characters per run. The result is shown as text that you can copy or download.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-extra-spaces",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text with extra spaces here",
+          "example": "  Hello     world,   this   text   has   too    many spaces.  \n\tSecond   line   with  a tab.  ",
+          "rows": 8
+        },
+        {
+          "name": "trimLines",
+          "label": "Trim spaces at the start and end of every line",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "keepIndent",
+          "label": "Keep the indentation at the start of lines",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "fixSpecial",
+          "label": "Treat no-break and wide spaces as normal spaces",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_002",
+    "slug": "remove-line-breaks",
+    "categoryCode": "cat_text",
+    "name": "Remove Line Breaks",
+    "khName": "លុបការចុះបន្ទាត់",
+    "shortDescription": "Join broken lines into one flowing paragraph, for text copied from a PDF, an email or a chat.",
+    "khShortDesc": "ភ្ជាប់បន្ទាត់ដែលដាច់ៗ ឲ្យទៅជាកថាខណ្ឌតែមួយ សម្រាប់អក្សរដែលចម្លងពី PDF អ៊ីមែល ឬការជជែក។",
+    "limitations": "Text up to 1,000,000 characters per run. The result is shown as text that you can copy or download.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-line-breaks",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text with line breaks here",
+          "example": "This sentence was copied\nfrom a PDF and every line\nends too early.\n\nThis is a new paragraph\nwith two lines.",
+          "rows": 8
+        },
+        {
+          "name": "replaceWith",
+          "label": "Replace each line break with",
+          "type": "select",
+          "default": "space",
+          "options": [
+            {
+              "value": "space",
+              "label": "A space"
+            },
+            {
+              "value": "nothing",
+              "label": "Nothing (join directly)"
+            },
+            {
+              "value": "comma",
+              "label": "A comma and a space"
+            },
+            {
+              "value": "custom",
+              "label": "My own text"
+            }
+          ]
+        },
+        {
+          "name": "custom",
+          "label": "My own text",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example  |  ",
+          "example": " | "
+        },
+        {
+          "name": "keepParagraphs",
+          "label": "Keep blank lines between paragraphs",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "trim",
+          "label": "Trim spaces around every line",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_003",
+    "slug": "add-line-breaks",
+    "categoryCode": "cat_text",
+    "name": "Add Line Breaks",
+    "khName": "បន្ថែមការចុះបន្ទាត់",
+    "shortDescription": "Wrap long text at a set width, or start a new line after every sentence, every few words or after a character you choose.",
+    "khShortDesc": "ចុះបន្ទាត់អក្សរវែងតាមទទឹងដែលកំណត់ ឬចុះបន្ទាត់ថ្មីបន្ទាប់ពីប្រយោគនីមួយៗ ពាក្យមួយចំនួន ឬតួអក្សរដែលអ្នកជ្រើស។",
+    "limitations": "Sentences are found by . ! ? and the Khmer full stops, so an abbreviation such as Mr. also starts a new line.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-line-breaks",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your text here",
+          "example": "Shadow Tools is a free set of online tools. It works in your browser. You do not need to sign up! Try it now.",
+          "rows": 8
+        },
+        {
+          "name": "mode",
+          "label": "Start a new line",
+          "type": "select",
+          "default": "width",
+          "options": [
+            {
+              "value": "width",
+              "label": "When a line gets too long"
+            },
+            {
+              "value": "sentence",
+              "label": "After every sentence"
+            },
+            {
+              "value": "words",
+              "label": "After every few words"
+            },
+            {
+              "value": "delimiter",
+              "label": "After a character or text"
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "label": "Maximum line width (characters)",
+          "type": "number",
+          "min": 10,
+          "max": 500,
+          "default": 80
+        },
+        {
+          "name": "words",
+          "label": "Words per line",
+          "type": "number",
+          "min": 1,
+          "max": 200,
+          "default": 10
+        },
+        {
+          "name": "delimiter",
+          "label": "Break after this text",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example a comma , or a semicolon ;",
+          "example": ","
+        },
+        {
+          "name": "keepDelimiter",
+          "label": "Keep that text at the end of the line",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_004",
+    "slug": "remove-empty-lines",
+    "categoryCode": "cat_text",
+    "name": "Remove Empty Lines",
+    "khName": "លុបបន្ទាត់ទទេ",
+    "shortDescription": "Delete blank lines, or keep just one blank line between blocks of text.",
+    "khShortDesc": "លុបបន្ទាត់ទទេ ឬទុកបន្ទាត់ទទេតែមួយរវាងប្លុកអក្សរ។",
+    "limitations": "Text up to 1,000,000 characters per run. The result is shown as text that you can copy or download.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-empty-lines",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text with blank lines here",
+          "example": "First line\n\n\nSecond line\n   \nThird line\n\n\n\nLast line",
+          "rows": 8
+        },
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "Remove all empty lines"
+            },
+            {
+              "value": "collapse",
+              "label": "Keep at most one empty line in a row"
+            }
+          ]
+        },
+        {
+          "name": "whitespaceOnly",
+          "label": "Treat lines that only contain spaces as empty",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "trimEnds",
+          "label": "Also remove empty lines at the very start and end (when keeping one)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_005",
+    "slug": "strip-punctuation-symbols",
+    "categoryCode": "cat_text",
+    "name": "Remove Punctuation and Symbols",
+    "khName": "លុបសញ្ញាវណ្ណយុត្តិ និងនិមិត្តសញ្ញា",
+    "shortDescription": "Strip commas, full stops, quotes, brackets and symbols such as $ and +, in any language, and choose which characters to keep.",
+    "khShortDesc": "លុបក្បៀស ចុច សញ្ញាសម្រង់ វង់ក្រចក និងនិមិត្តសញ្ញាដូចជា $ និង + ក្នុងភាសាណាក៏បាន ហើយជ្រើសតួអក្សរដែលចង់រក្សាទុក។",
+    "limitations": "Letters, digits and Khmer vowel signs are never removed. The Khmer full stops are removed as punctuation.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "strip-punctuation-symbols",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your text here",
+          "example": "Hello, World! It's 50% off - today only (limited stock) & more... សួស្តី។",
+          "rows": 8
+        },
+        {
+          "name": "remove",
+          "label": "Remove",
+          "type": "select",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "Punctuation and symbols"
+            },
+            {
+              "value": "punctuation",
+              "label": "Punctuation only"
+            },
+            {
+              "value": "symbols",
+              "label": "Symbols only (such as $ + = <)"
+            }
+          ]
+        },
+        {
+          "name": "keep",
+          "label": "Characters to keep (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example '-",
+          "example": "'-",
+          "help": "Type every character you want to keep, with no spaces between them."
+        },
+        {
+          "name": "replaceWith",
+          "label": "Replace each removed character with",
+          "type": "select",
+          "default": "nothing",
+          "options": [
+            {
+              "value": "nothing",
+              "label": "Nothing"
+            },
+            {
+              "value": "space",
+              "label": "A space"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_006",
+    "slug": "normalize-unicode-text",
+    "categoryCode": "cat_text",
+    "name": "Normalize Unicode Text",
+    "khName": "រៀបចំអក្សរ Unicode ឲ្យត្រឹមត្រូវ",
+    "shortDescription": "Fix text that looks the same but is built differently: combine accents, remove invisible characters, straighten curly quotes and more.",
+    "khShortDesc": "កែអក្សរដែលមើលទៅដូចគ្នាតែសាងសង់ខុសគ្នា៖ បញ្ចូលសញ្ញាសំឡេង លុបតួអក្សរមើលមិនឃើញ ធ្វើឲ្យសញ្ញាសម្រង់កោងត្រង់ និងច្រើនទៀត។",
+    "limitations": "Removing all invisible characters can break Khmer, Persian and Indic words that use joiners, so the default keeps them.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "normalize-unicode-text",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text with strange characters here",
+          "example": "Café “quoted” — text… with odd spaces and a zero-width​ space",
+          "rows": 8
+        },
+        {
+          "name": "form",
+          "label": "Unicode form",
+          "type": "select",
+          "default": "NFC",
+          "options": [
+            {
+              "value": "NFC",
+              "label": "NFC - combine letters and accents (best for most uses)"
+            },
+            {
+              "value": "NFD",
+              "label": "NFD - split letters and accents"
+            },
+            {
+              "value": "NFKC",
+              "label": "NFKC - also turn fancy letters into plain ones"
+            },
+            {
+              "value": "NFKD",
+              "label": "NFKD - split and turn fancy letters into plain ones"
+            }
+          ]
+        },
+        {
+          "name": "invisible",
+          "label": "Invisible characters",
+          "type": "select",
+          "default": "safe",
+          "options": [
+            {
+              "value": "safe",
+              "label": "Remove unwanted marks (keeps the joiners that Khmer needs)"
+            },
+            {
+              "value": "none",
+              "label": "Keep everything"
+            },
+            {
+              "value": "all",
+              "label": "Remove all, including zero-width spaces and joiners"
+            }
+          ]
+        },
+        {
+          "name": "fixSpaces",
+          "label": "Turn odd spaces into normal spaces",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "simplifyPunctuation",
+          "label": "Straighten curly quotes, long dashes and the ellipsis",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "stripAccents",
+          "label": "Remove accents from Latin letters (e with an accent becomes e)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_007",
+    "slug": "find-and-replace-text",
+    "categoryCode": "cat_text",
+    "name": "Find and Replace Text",
+    "khName": "ស្វែងរក និងជំនួសអក្សរ",
+    "shortDescription": "Replace every match of a word or phrase in one go. Plain text by default, with optional whole-word and pattern (regex) modes.",
+    "khShortDesc": "ជំនួសរាល់ពាក្យ ឬឃ្លាដែលត្រូវគ្នាក្នុងពេលតែមួយ។ លំនាំដើមជាអក្សរធម្មតា ហើយមានជម្រើសពាក្យទាំងមូល និងលំនាំ (regex)។",
+    "limitations": "Pattern mode accepts up to 200,000 characters of text and patterns up to 1,000 characters, and stops patterns that run too long. Use \\1 and \\2 in the replacement to reuse groups.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "find-and-replace-text",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your text here",
+          "example": "The cat sat on the mat. Cat naps are long, and a cat loves a warm mat.",
+          "rows": 8
+        },
+        {
+          "name": "find",
+          "label": "Find",
+          "type": "text",
+          "required": true,
+          "placeholder": "The word or text to find",
+          "example": "cat"
+        },
+        {
+          "name": "replace",
+          "label": "Replace with",
+          "type": "text",
+          "required": false,
+          "placeholder": "Leave empty to delete the match",
+          "example": "dog"
+        },
+        {
+          "name": "mode",
+          "label": "Match",
+          "type": "select",
+          "default": "plain",
+          "options": [
+            {
+              "value": "plain",
+              "label": "Exact text"
+            },
+            {
+              "value": "word",
+              "label": "Whole words only"
+            },
+            {
+              "value": "regex",
+              "label": "Pattern (regex)"
+            }
+          ]
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Match upper and lower case exactly",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "multiline",
+          "label": "In pattern mode, ^ and $ match every line",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "maxReplacements",
+          "label": "Replace only the first matches (0 = replace all)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 0
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_008",
+    "slug": "indent-unindent-text",
+    "categoryCode": "cat_text",
+    "name": "Indent or Unindent Text",
+    "khName": "ចូល ឬដកការចូលបន្ទាត់អក្សរ",
+    "shortDescription": "Add spaces or tabs to the start of every line, or remove them again, for code, lists and quotes.",
+    "khShortDesc": "បន្ថែមចន្លោះ ឬ tab នៅដើមបន្ទាត់នីមួយៗ ឬដកវាចេញ សម្រាប់កូដ បញ្ជី និងការដកស្រង់។",
+    "limitations": "Text up to 1,000,000 characters per run. The result is shown as text that you can copy or download.",
+    "group": "clean",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "indent-unindent-text",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your text here",
+          "example": "first line\nsecond line\n\nfourth line",
+          "rows": 8
+        },
+        {
+          "name": "action",
+          "label": "Action",
+          "type": "select",
+          "default": "indent",
+          "options": [
+            {
+              "value": "indent",
+              "label": "Indent (add)"
+            },
+            {
+              "value": "unindent",
+              "label": "Unindent (remove)"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "label": "How many spaces or tabs",
+          "type": "number",
+          "min": 1,
+          "max": 16,
+          "default": 4
+        },
+        {
+          "name": "style",
+          "label": "Indent with",
+          "type": "select",
+          "default": "spaces",
+          "options": [
+            {
+              "value": "spaces",
+              "label": "Spaces"
+            },
+            {
+              "value": "tabs",
+              "label": "Tabs"
+            }
+          ]
+        },
+        {
+          "name": "skipEmpty",
+          "label": "Leave empty lines untouched",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_009",
+    "slug": "reverse-text",
+    "categoryCode": "cat_text",
+    "name": "Reverse Text",
+    "khName": "បញ្ច្រាសអក្សរ",
+    "shortDescription": "Flip text backwards, reverse the order of words or lines, or reverse the letters inside each word. Accents and Khmer syllables stay intact.",
+    "khShortDesc": "បញ្ច្រាសអក្សរទៅក្រោយ ប្តូរលំដាប់ពាក្យ ឬបន្ទាត់ ឬបញ្ច្រាសអក្សរក្នុងពាក្យនីមួយៗ។ សញ្ញាសំឡេង និងព្យាង្គខ្មែរនៅដដែល។",
+    "limitations": "Text up to 1,000,000 characters per run. Lines can end with Windows, Mac or Linux line breaks.",
+    "group": "lines",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "reverse-text",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type or paste text to reverse",
+          "example": "Hello World\nShadow Tools is fun",
+          "rows": 6
+        },
+        {
+          "name": "mode",
+          "label": "Reverse",
+          "type": "select",
+          "default": "characters",
+          "options": [
+            {
+              "value": "characters",
+              "label": "Every character (hello becomes olleh)"
+            },
+            {
+              "value": "words",
+              "label": "The order of words on each line"
+            },
+            {
+              "value": "lines",
+              "label": "The order of lines"
+            },
+            {
+              "value": "letters-in-words",
+              "label": "The letters inside each word"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_010",
+    "slug": "shuffle-lines",
+    "categoryCode": "cat_text",
+    "name": "Shuffle Lines",
+    "khName": "លាយបន្ទាត់",
+    "shortDescription": "Put the lines of a list in random order, for raffles, quizzes and fair draws. Add a seed to get the same order again.",
+    "khShortDesc": "តម្រៀបបន្ទាត់នៃបញ្ជីតាមលំដាប់ចៃដន្យ សម្រាប់ការចាប់ឆ្នោត សំណួរ និងការចាប់ជ្រើសរើសដោយយុត្តិធម៌។ ដាក់ seed ដើម្បីបានលំដាប់ដដែលម្តងទៀត។",
+    "limitations": "Text up to 1,000,000 characters per run. Lines can end with Windows, Mac or Linux line breaks.",
+    "group": "lines",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "shuffle-lines",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Lines",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste a list, one item on each line",
+          "example": "Sok\nDara\nSreyleak\nVisal\nMony\nChenda",
+          "rows": 8
+        },
+        {
+          "name": "keepFirst",
+          "label": "Keep the first line in place (for example a header)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "removeEmpty",
+          "label": "Remove empty lines",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Any word or number",
+          "help": "Use the same seed to get the same order again. Leave it empty for a different order every time."
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_011",
+    "slug": "add-line-numbers",
+    "categoryCode": "cat_text",
+    "name": "Add Line Numbers",
+    "khName": "បន្ថែមលេខបន្ទាត់",
+    "shortDescription": "Number every line of your text with the style, start number and step you choose.",
+    "khShortDesc": "ដាក់លេខលើបន្ទាត់នីមួយៗនៃអក្សររបស់អ្នក តាមរបៀប លេខចាប់ផ្តើម និងជំហានដែលអ្នកជ្រើស។",
+    "limitations": "Text up to 1,000,000 characters per run. Lines can end with Windows, Mac or Linux line breaks.",
+    "group": "lines",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-line-numbers",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your lines here",
+          "example": "Buy rice\nCall the bank\n\nSend the report\nBook a ticket",
+          "rows": 8
+        },
+        {
+          "name": "start",
+          "label": "Start at",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000,
+          "default": 1
+        },
+        {
+          "name": "step",
+          "label": "Step",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 1
+        },
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "select",
+          "default": "dot",
+          "options": [
+            {
+              "value": "dot",
+              "label": "1. text"
+            },
+            {
+              "value": "paren",
+              "label": "1) text"
+            },
+            {
+              "value": "colon",
+              "label": "1: text"
+            },
+            {
+              "value": "dash",
+              "label": "1 - text"
+            },
+            {
+              "value": "space",
+              "label": "1 text"
+            },
+            {
+              "value": "tab",
+              "label": "1 (tab) text"
+            },
+            {
+              "value": "custom",
+              "label": "My own separator"
+            }
+          ]
+        },
+        {
+          "name": "custom",
+          "label": "My own separator",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example  |  ",
+          "example": " | "
+        },
+        {
+          "name": "pad",
+          "label": "Line up the numbers",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "No padding"
+            },
+            {
+              "value": "spaces",
+              "label": "Pad with spaces"
+            },
+            {
+              "value": "zeros",
+              "label": "Pad with zeros (001, 002)"
+            }
+          ]
+        },
+        {
+          "name": "skipEmpty",
+          "label": "Do not number empty lines",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_012",
+    "slug": "add-prefix-suffix-lines",
+    "categoryCode": "cat_text",
+    "name": "Add Prefix or Suffix to Lines",
+    "khName": "បន្ថែមអក្សរមុខ ឬក្រោយបន្ទាត់",
+    "shortDescription": "Put the same text at the start, the end or both ends of every line, for quotes, bullets, SQL lists and code.",
+    "khShortDesc": "ដាក់អក្សរដូចគ្នានៅដើម ចុង ឬទាំងពីរនៃបន្ទាត់នីមួយៗ សម្រាប់សញ្ញាសម្រង់ ចំណុច បញ្ជី SQL និងកូដ។",
+    "limitations": "Type a prefix, a suffix or both. Spaces you type are kept.",
+    "group": "lines",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-prefix-suffix-lines",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Lines",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your lines here",
+          "example": "apple\nbanana\n\ncherry",
+          "rows": 8
+        },
+        {
+          "name": "prefix",
+          "label": "Text at the start of every line",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example '",
+          "example": "'"
+        },
+        {
+          "name": "suffix",
+          "label": "Text at the end of every line",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example ',",
+          "example": "',"
+        },
+        {
+          "name": "skipEmpty",
+          "label": "Leave empty lines untouched",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "trim",
+          "label": "Trim spaces around every line first",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_013",
+    "slug": "filter-lines",
+    "categoryCode": "cat_text",
+    "name": "Filter Lines",
+    "khName": "ច្រោះបន្ទាត់",
+    "shortDescription": "Keep only the lines that contain a word, start or end with it, match it exactly or fit a pattern, or remove those lines instead.",
+    "khShortDesc": "រក្សាតែបន្ទាត់ដែលមានពាក្យ ចាប់ផ្តើម ឬបញ្ចប់ដោយពាក្យនោះ ត្រូវគ្នាពិតប្រាកដ ឬត្រូវនឹងលំនាំ ឬលុបបន្ទាត់ទាំងនោះវិញ។",
+    "limitations": "Pattern mode accepts up to 200,000 characters of text and patterns up to 1,000 characters, and stops patterns that run too long.",
+    "group": "lines",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "filter-lines",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Lines",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your lines here",
+          "example": "2024-05-01 INFO Server started\n2024-05-01 ERROR Disk is full\n2024-05-02 INFO User signed in\n2024-05-02 ERROR Payment failed",
+          "rows": 8
+        },
+        {
+          "name": "pattern",
+          "label": "Look for",
+          "type": "text",
+          "required": true,
+          "placeholder": "The word, text or pattern to look for",
+          "example": "ERROR"
+        },
+        {
+          "name": "mode",
+          "label": "A line matches when it",
+          "type": "select",
+          "default": "contains",
+          "options": [
+            {
+              "value": "contains",
+              "label": "Contains the text"
+            },
+            {
+              "value": "starts",
+              "label": "Starts with the text"
+            },
+            {
+              "value": "ends",
+              "label": "Ends with the text"
+            },
+            {
+              "value": "equals",
+              "label": "Is exactly the text"
+            },
+            {
+              "value": "regex",
+              "label": "Fits the pattern (regex)"
+            }
+          ]
+        },
+        {
+          "name": "action",
+          "label": "Then",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep the matching lines"
+            },
+            {
+              "value": "remove",
+              "label": "Remove the matching lines"
+            }
+          ]
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Match upper and lower case exactly",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_014",
+    "slug": "extract-column-from-text",
+    "categoryCode": "cat_text",
+    "name": "Extract Column from Text",
+    "khName": "ទាញយកជួរឈរពីអក្សរ",
+    "shortDescription": "Pull one or more columns out of CSV, TSV or any delimited text. Quoted CSV values are handled correctly.",
+    "khShortDesc": "ទាញយកជួរឈរមួយ ឬច្រើនពី CSV, TSV ឬអក្សរដែលបំបែកដោយសញ្ញា។ តម្លៃ CSV ដែលមានសញ្ញាសម្រង់ត្រូវបានគ្រប់គ្រងត្រឹមត្រូវ។",
+    "limitations": "Text up to 1,000,000 characters per run. Lines can end with Windows, Mac or Linux line breaks.",
+    "group": "lines",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-column-from-text",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Table text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste CSV, TSV or other columns here",
+          "example": "name,age,city\nSok,30,Phnom Penh\nDara,25,Siem Reap\nVisal,41,Battambang",
+          "rows": 8
+        },
+        {
+          "name": "columns",
+          "label": "Column number(s)",
+          "type": "text",
+          "required": true,
+          "placeholder": "2 or 1,3 or 2-4 or last",
+          "example": "1,3",
+          "help": "Columns start at 1. Use last for the final column."
+        },
+        {
+          "name": "delimiter",
+          "label": "Columns are separated by",
+          "type": "select",
+          "default": "comma",
+          "options": [
+            {
+              "value": "comma",
+              "label": "Commas"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolons"
+            },
+            {
+              "value": "tab",
+              "label": "Tabs"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipes |"
+            },
+            {
+              "value": "space",
+              "label": "Single spaces"
+            },
+            {
+              "value": "whitespace",
+              "label": "Any spaces or tabs"
+            },
+            {
+              "value": "custom",
+              "label": "My own text"
+            }
+          ]
+        },
+        {
+          "name": "custom",
+          "label": "My own separator",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example ::",
+          "example": "::"
+        },
+        {
+          "name": "skipHeader",
+          "label": "Skip the first line (header)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "outputSeparator",
+          "label": "Separate several columns with",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "The same separator"
+            },
+            {
+              "value": "tab",
+              "label": "Tabs"
+            },
+            {
+              "value": "comma",
+              "label": "Commas"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolons"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipes"
+            },
+            {
+              "value": "space",
+              "label": "Spaces"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_015",
+    "slug": "join-split-text",
+    "categoryCode": "cat_text",
+    "name": "Join or Split Text",
+    "khName": "ភ្ជាប់ ឬបំបែកអក្សរ",
+    "shortDescription": "Join lines into one list (with optional quotes for SQL or code), or split a list into one item per line.",
+    "khShortDesc": "ភ្ជាប់បន្ទាត់ជាបញ្ជីតែមួយ (មានជម្រើសសញ្ញាសម្រង់សម្រាប់ SQL ឬកូដ) ឬបំបែកបញ្ជីជាមួយធាតុក្នុងមួយបន្ទាត់។",
+    "limitations": "Text up to 1,000,000 characters per run. Lines can end with Windows, Mac or Linux line breaks.",
+    "group": "lines",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "join-split-text",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste lines to join, or a list to split",
+          "example": "apple\nbanana\ncherry",
+          "rows": 8
+        },
+        {
+          "name": "action",
+          "label": "Action",
+          "type": "select",
+          "default": "join",
+          "options": [
+            {
+              "value": "join",
+              "label": "Join lines into one list"
+            },
+            {
+              "value": "split",
+              "label": "Split a list into lines"
+            }
+          ]
+        },
+        {
+          "name": "delimiter",
+          "label": "Separator",
+          "type": "select",
+          "default": "comma",
+          "options": [
+            {
+              "value": "comma",
+              "label": "Comma ,"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ;"
+            },
+            {
+              "value": "space",
+              "label": "Space"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe |"
+            },
+            {
+              "value": "newline",
+              "label": "New line"
+            },
+            {
+              "value": "custom",
+              "label": "My own text"
+            }
+          ]
+        },
+        {
+          "name": "custom",
+          "label": "My own separator",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example  |  ",
+          "example": " | "
+        },
+        {
+          "name": "quote",
+          "label": "Wrap each item in (when joining)",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Nothing"
+            },
+            {
+              "value": "single",
+              "label": "Single quotes 'a'"
+            },
+            {
+              "value": "double",
+              "label": "Double quotes \"a\""
+            },
+            {
+              "value": "backtick",
+              "label": "Backticks `a`"
+            }
+          ]
+        },
+        {
+          "name": "addSpace",
+          "label": "Add a space after the separator (when joining)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "trim",
+          "label": "Trim spaces around every item",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "skipEmpty",
+          "label": "Skip empty items",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_016",
+    "slug": "compare-lists",
+    "categoryCode": "cat_text",
+    "name": "Compare Two Lists",
+    "khName": "ប្រៀបធៀបបញ្ជីពីរ",
+    "shortDescription": "See which items are only in list A, only in list B or in both, with a simple summary or any one part on its own.",
+    "khShortDesc": "មើលថាធាតុមួយណាមានតែក្នុងបញ្ជី A មានតែក្នុងបញ្ជី B ឬមានក្នុងទាំងពីរ ជាមួយសេចក្តីសង្ខេបសាមញ្ញ ឬផ្នែកណាមួយដោយឡែក។",
+    "limitations": "Both lists together can have up to 1,000,000 characters. An item that appears many times is counted once.",
+    "group": "lines",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compare-lists",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "List A",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the first list, one item on each line",
+          "example": "apple\nbanana\ncherry\ndurian",
+          "rows": 7
+        },
+        {
+          "name": "listB",
+          "label": "List B",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the second list, one item on each line",
+          "example": "Banana\ncherry\nelderberry\nfig",
+          "rows": 7
+        },
+        {
+          "name": "mode",
+          "label": "Show",
+          "type": "select",
+          "default": "summary",
+          "options": [
+            {
+              "value": "summary",
+              "label": "Summary of all three groups"
+            },
+            {
+              "value": "only-a",
+              "label": "Only in list A"
+            },
+            {
+              "value": "only-b",
+              "label": "Only in list B"
+            },
+            {
+              "value": "common",
+              "label": "In both lists"
+            },
+            {
+              "value": "union",
+              "label": "Everything (A and B together)"
+            },
+            {
+              "value": "different",
+              "label": "In one list but not the other"
+            }
+          ]
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Match upper and lower case exactly",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "trim",
+          "label": "Ignore spaces around items",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "skipEmpty",
+          "label": "Ignore empty lines",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_017",
+    "slug": "extract-emails",
+    "categoryCode": "cat_text",
+    "name": "Extract Email Addresses",
+    "khName": "ទាញយកអាសយដ្ឋានអ៊ីមែល",
+    "shortDescription": "Find every email address in any text, such as a web page, a document or a mailing list, and list them without duplicates.",
+    "khShortDesc": "ស្វែងរកអាសយដ្ឋានអ៊ីមែលទាំងអស់ក្នុងអក្សរណាមួយ ដូចជាគេហទំព័រ ឯកសារ ឬបញ្ជីអ្នកទទួល ហើយរាយបញ្ជីដោយមិនស្ទួន។",
+    "limitations": "Only complete addresses with a domain and an ending such as .com are listed.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-emails",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text that contains email addresses",
+          "example": "Contact sales@shadowtools.dev or Support <help@shadowtools.dev>.\nOld address: info@example.co.uk. Sales@shadowtools.dev wrote again.",
+          "rows": 8
+        },
+        {
+          "name": "unique",
+          "label": "Remove duplicates",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "sort",
+          "label": "Order",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Keep the order found"
+            },
+            {
+              "value": "az",
+              "label": "A to Z"
+            },
+            {
+              "value": "za",
+              "label": "Z to A"
+            }
+          ]
+        },
+        {
+          "name": "listFormat",
+          "label": "Show the list as",
+          "type": "select",
+          "default": "lines",
+          "options": [
+            {
+              "value": "lines",
+              "label": "One per line"
+            },
+            {
+              "value": "comma",
+              "label": "Separated by commas"
+            },
+            {
+              "value": "json",
+              "label": "JSON list"
+            }
+          ]
+        },
+        {
+          "name": "lowercase",
+          "label": "Make every address lowercase",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_018",
+    "slug": "extract-urls",
+    "categoryCode": "cat_text",
+    "name": "Extract URLs",
+    "khName": "ទាញយក URL",
+    "shortDescription": "Pull every web address (http, https, ftp and www) out of any text, without the trailing punctuation.",
+    "khShortDesc": "ទាញយកអាសយដ្ឋានគេហទំព័រទាំងអស់ (http, https, ftp និង www) ពីអក្សរណាមួយ ដោយមិនមានសញ្ញាវណ្ណយុត្តិនៅចុង។",
+    "limitations": "Links are only read as text and are never opened.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-urls",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text that contains links",
+          "example": "Read https://shadowtools.dev/tools?lang=en, then see (http://example.org/page_(1)) and www.example.com.\nFiles: ftp://files.example.com/a.zip!",
+          "rows": 8
+        },
+        {
+          "name": "unique",
+          "label": "Remove duplicates",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "sort",
+          "label": "Order",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Keep the order found"
+            },
+            {
+              "value": "az",
+              "label": "A to Z"
+            },
+            {
+              "value": "za",
+              "label": "Z to A"
+            }
+          ]
+        },
+        {
+          "name": "listFormat",
+          "label": "Show the list as",
+          "type": "select",
+          "default": "lines",
+          "options": [
+            {
+              "value": "lines",
+              "label": "One per line"
+            },
+            {
+              "value": "comma",
+              "label": "Separated by commas"
+            },
+            {
+              "value": "json",
+              "label": "JSON list"
+            }
+          ]
+        },
+        {
+          "name": "includeWww",
+          "label": "Also list addresses that start with www. and have no http",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_019",
+    "slug": "extract-phone-numbers",
+    "categoryCode": "cat_text",
+    "name": "Extract Phone Numbers",
+    "khName": "ទាញយកលេខទូរស័ព្ទ",
+    "shortDescription": "Find phone numbers in any text, including international formats such as +855 and Khmer digits, and skip dates and prices.",
+    "khShortDesc": "ស្វែងរកលេខទូរស័ព្ទក្នុងអក្សរណាមួយ រួមទាំងទម្រង់អន្តរជាតិដូចជា +855 និងលេខខ្មែរ ហើយរំលងកាលបរិច្ឆេទ និងតម្លៃ។",
+    "limitations": "Numbers are recognised by their shape, so a long ID number can sometimes look like a phone number.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-phone-numbers",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text that contains phone numbers",
+          "example": "Call +855 12 345 678 or 012-345-678, office (023) 123 456.\nInvoice date 2024-01-15, price 3.14159265, order 12345.",
+          "rows": 8
+        },
+        {
+          "name": "unique",
+          "label": "Remove duplicates",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "sort",
+          "label": "Order",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Keep the order found"
+            },
+            {
+              "value": "az",
+              "label": "A to Z"
+            },
+            {
+              "value": "za",
+              "label": "Z to A"
+            }
+          ]
+        },
+        {
+          "name": "listFormat",
+          "label": "Show the list as",
+          "type": "select",
+          "default": "lines",
+          "options": [
+            {
+              "value": "lines",
+              "label": "One per line"
+            },
+            {
+              "value": "comma",
+              "label": "Separated by commas"
+            },
+            {
+              "value": "json",
+              "label": "JSON list"
+            }
+          ]
+        },
+        {
+          "name": "minDigits",
+          "label": "Smallest number of digits",
+          "type": "number",
+          "min": 6,
+          "max": 15,
+          "default": 7
+        },
+        {
+          "name": "onlyInternational",
+          "label": "Only numbers that start with + or 00",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "normalize",
+          "label": "Write each number",
+          "type": "select",
+          "default": "original",
+          "options": [
+            {
+              "value": "original",
+              "label": "As it was written"
+            },
+            {
+              "value": "digits",
+              "label": "Digits only (keeping the +)"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_020",
+    "slug": "extract-numbers",
+    "categoryCode": "cat_text",
+    "name": "Extract Numbers",
+    "khName": "ទាញយកលេខ",
+    "shortDescription": "List every number in a text, with an optional sum, average, smallest and largest.",
+    "khShortDesc": "រាយបញ្ជីលេខទាំងអស់ក្នុងអក្សរ ជាមួយជម្រើសផលបូក មធ្យមភាគ តូចបំផុត និងធំបំផុត។",
+    "limitations": "Only plain digits are read (no 1e5 style numbers). The sum uses every number found.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-numbers",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text that contains numbers",
+          "example": "Total: 1,234.50 dollars and -7 points, also 3.5% growth and 42 items.",
+          "rows": 8
+        },
+        {
+          "name": "kind",
+          "label": "List",
+          "type": "select",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "All numbers"
+            },
+            {
+              "value": "integers",
+              "label": "Whole numbers only"
+            },
+            {
+              "value": "decimals",
+              "label": "Decimal numbers only"
+            }
+          ]
+        },
+        {
+          "name": "thousands",
+          "label": "Read 1,234 as one number (comma as thousands separator)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "stripCommas",
+          "label": "Remove the thousands commas in the result",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "stats",
+          "label": "Also show count, sum, average, smallest and largest",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "unique",
+          "label": "Remove duplicates",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "sort",
+          "label": "Order",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Keep the order found"
+            },
+            {
+              "value": "az",
+              "label": "A to Z"
+            },
+            {
+              "value": "za",
+              "label": "Z to A"
+            }
+          ]
+        },
+        {
+          "name": "listFormat",
+          "label": "Show the list as",
+          "type": "select",
+          "default": "lines",
+          "options": [
+            {
+              "value": "lines",
+              "label": "One per line"
+            },
+            {
+              "value": "comma",
+              "label": "Separated by commas"
+            },
+            {
+              "value": "json",
+              "label": "JSON list"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_021",
+    "slug": "extract-hashtags-mentions",
+    "categoryCode": "cat_text",
+    "name": "Extract Hashtags and Mentions",
+    "khName": "ទាញយក Hashtag និង Mention",
+    "shortDescription": "Collect all #hashtags and @mentions from a post, a comment thread or any text, in any language.",
+    "khShortDesc": "ប្រមូល #hashtag និង @mention ទាំងអស់ពីការផុសផ្សាយ ការបញ្ចេញមតិ ឬអក្សរណាមួយ ក្នុងភាសាណាក៏បាន។",
+    "limitations": "Tags made of digits only (such as #123), email addresses and web page anchors are not counted.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-hashtags-mentions",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste a post or comments here",
+          "example": "Loving #Cambodia and #ក្រុងភ្នំពេញ! Thanks @sok.dara and @shadow_tools\nPrice #123 is not a tag. #Cambodia again",
+          "rows": 8
+        },
+        {
+          "name": "kind",
+          "label": "List",
+          "type": "select",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "Hashtags and mentions"
+            },
+            {
+              "value": "hashtags",
+              "label": "Hashtags only"
+            },
+            {
+              "value": "mentions",
+              "label": "Mentions only"
+            }
+          ]
+        },
+        {
+          "name": "keepSymbol",
+          "label": "Keep the # and @ sign",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "lowercase",
+          "label": "Make everything lowercase",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "unique",
+          "label": "Remove duplicates",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "sort",
+          "label": "Order",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Keep the order found"
+            },
+            {
+              "value": "az",
+              "label": "A to Z"
+            },
+            {
+              "value": "za",
+              "label": "Z to A"
+            }
+          ]
+        },
+        {
+          "name": "listFormat",
+          "label": "Show the list as",
+          "type": "select",
+          "default": "lines",
+          "options": [
+            {
+              "value": "lines",
+              "label": "One per line"
+            },
+            {
+              "value": "comma",
+              "label": "Separated by commas"
+            },
+            {
+              "value": "json",
+              "label": "JSON list"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_022",
+    "slug": "word-frequency-counter",
+    "categoryCode": "cat_text",
+    "name": "Word Frequency Counter",
+    "khName": "រាប់ប្រេកង់ពាក្យ",
+    "shortDescription": "Count how often each word appears and see the most used words with their share of the text.",
+    "khShortDesc": "រាប់ចំនួនដងដែលពាក្យនីមួយៗបង្ហាញខ្លួន ហើយមើលពាក្យដែលប្រើច្រើនបំផុតជាមួយភាគរយក្នុងអក្សរ។",
+    "limitations": "Words are separated by spaces and punctuation. Khmer is written without spaces, so a run of Khmer text counts as one word until a space or mark separates it.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-frequency-counter",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your text here",
+          "example": "The quick brown fox jumps over the lazy dog. The dog barks, and the fox runs away. The end.",
+          "rows": 8
+        },
+        {
+          "name": "top",
+          "label": "Show the top",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 50
+        },
+        {
+          "name": "minLength",
+          "label": "Ignore words shorter than (letters)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 1
+        },
+        {
+          "name": "minCount",
+          "label": "Only words used at least (times)",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 1
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Count The and the as different words",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "ignoreCommon",
+          "label": "Skip common English words (the, and, of ...)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "format",
+          "label": "Show the result as",
+          "type": "select",
+          "default": "table",
+          "options": [
+            {
+              "value": "table",
+              "label": "Table"
+            },
+            {
+              "value": "csv",
+              "label": "CSV"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_023",
+    "slug": "text-readability-analyzer",
+    "categoryCode": "cat_text",
+    "name": "Text Readability Analyzer",
+    "khName": "វិភាគភាពងាយអាននៃអក្សរ",
+    "shortDescription": "Check how easy your English text is to read with Flesch, Flesch-Kincaid, Gunning Fog, SMOG and more, plus word counts and reading time.",
+    "khShortDesc": "ពិនិត្យថាអក្សរអង់គ្លេសរបស់អ្នកងាយអានប៉ុណ្ណា ជាមួយ Flesch, Flesch-Kincaid, Gunning Fog, SMOG និងច្រើនទៀត រួមទាំងចំនួនពាក្យ និងរយៈពេលអាន។",
+    "limitations": "The scores are estimates made for English. For other languages, such as Khmer, only the counts and reading time are shown.",
+    "group": "extract",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "text-readability-analyzer",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your English text here",
+          "example": "The cat sat on the mat. The dog barked at the cat. It was a sunny day, and everyone in the village felt happy.",
+          "rows": 8
+        },
+        {
+          "name": "readingSpeed",
+          "label": "Your reading speed (words per minute)",
+          "type": "number",
+          "min": 50,
+          "max": 600,
+          "default": 200
+        },
+        {
+          "name": "format",
+          "label": "Show the result as",
+          "type": "select",
+          "default": "text",
+          "options": [
+            {
+              "value": "text",
+              "label": "Readable report"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_024",
+    "slug": "text-repeater",
+    "categoryCode": "cat_text",
+    "name": "Text Repeater",
+    "khName": "ម៉ាស៊ីនធ្វើអក្សរឲ្យច្រំដែល",
+    "shortDescription": "Repeat a word, a sentence or a block of text as many times as you need, with the separator you choose.",
+    "khShortDesc": "ធ្វើពាក្យ ប្រយោគ ឬប្លុកអក្សរឡើងវិញច្រើនដងតាមត្រូវការ ជាមួយសញ្ញាបំបែកដែលអ្នកជ្រើស។",
+    "limitations": "Up to 10,000 repeats and 1,000,000 characters in the result, so a very large request is refused before it is built.",
+    "group": "transform",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "text-repeater",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text to repeat",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type the text to repeat",
+          "example": "Hello!",
+          "rows": 4
+        },
+        {
+          "name": "count",
+          "label": "How many times",
+          "type": "number",
+          "min": 1,
+          "max": 10000,
+          "default": 3,
+          "required": true
+        },
+        {
+          "name": "separator",
+          "label": "Put between each copy",
+          "type": "select",
+          "default": "newline",
+          "options": [
+            {
+              "value": "newline",
+              "label": "A new line"
+            },
+            {
+              "value": "space",
+              "label": "A space"
+            },
+            {
+              "value": "comma",
+              "label": "A comma and a space"
+            },
+            {
+              "value": "none",
+              "label": "Nothing"
+            },
+            {
+              "value": "custom",
+              "label": "My own text"
+            }
+          ]
+        },
+        {
+          "name": "custom",
+          "label": "My own text",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example  -  (use \\n for a new line)",
+          "example": " - "
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_025",
+    "slug": "fancy-unicode-text",
+    "categoryCode": "cat_text",
+    "name": "Fancy Unicode Text",
+    "khName": "អក្សរ Unicode ស្អាតៗ",
+    "shortDescription": "Turn plain text into bold, italic, script, gothic, bubble, square and other fancy styles you can paste into bios and posts.",
+    "khShortDesc": "ប្តូរអក្សរធម្មតាទៅជាបែបដិត ទ្រេត ដៃសរសេរ ហ្គោធិក ពពុះ ការេ និងបែបស្អាតៗផ្សេងទៀត ដែលអ្នកអាចបិទភ្ជាប់ក្នុងប្រូហ្វាល និងការផុសផ្សាយ។",
+    "limitations": "Only English letters and digits change style. Khmer and other scripts stay as they are. Some apps and fonts cannot show every style.",
+    "group": "transform",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "fancy-unicode-text",
+    "status": "READY",
+    "sortOrder": 25,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type your text here",
+          "example": "Shadow Tools 2024",
+          "rows": 4
+        },
+        {
+          "name": "style",
+          "label": "Style",
+          "type": "select",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "Show every style"
+            },
+            {
+              "value": "bold",
+              "label": "Bold"
+            },
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "bold-italic",
+              "label": "Bold italic"
+            },
+            {
+              "value": "script",
+              "label": "Script"
+            },
+            {
+              "value": "bold-script",
+              "label": "Bold script"
+            },
+            {
+              "value": "fraktur",
+              "label": "Fraktur (gothic)"
+            },
+            {
+              "value": "bold-fraktur",
+              "label": "Bold fraktur"
+            },
+            {
+              "value": "double-struck",
+              "label": "Double-struck"
+            },
+            {
+              "value": "monospace",
+              "label": "Monospace"
+            },
+            {
+              "value": "sans",
+              "label": "Sans-serif"
+            },
+            {
+              "value": "sans-bold",
+              "label": "Sans-serif bold"
+            },
+            {
+              "value": "sans-italic",
+              "label": "Sans-serif italic"
+            },
+            {
+              "value": "sans-bold-italic",
+              "label": "Sans-serif bold italic"
+            },
+            {
+              "value": "circled",
+              "label": "Circled"
+            },
+            {
+              "value": "negative-circled",
+              "label": "Black circled"
+            },
+            {
+              "value": "squared",
+              "label": "Squared"
+            },
+            {
+              "value": "negative-squared",
+              "label": "Black squared"
+            },
+            {
+              "value": "fullwidth",
+              "label": "Fullwidth"
+            },
+            {
+              "value": "small-caps",
+              "label": "Small caps"
+            },
+            {
+              "value": "strikethrough",
+              "label": "Strikethrough"
+            },
+            {
+              "value": "underline",
+              "label": "Underline"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_026",
+    "slug": "upside-down-text",
+    "categoryCode": "cat_text",
+    "name": "Upside Down Text",
+    "khName": "អក្សរក្រឡាប់ក្បាល",
+    "shortDescription": "Flip text upside down and backwards so it reads correctly when you turn your screen around.",
+    "khShortDesc": "ក្រឡាប់អក្សរពីលើចុះក្រោម និងពីក្រោយមកមុខ ដើម្បីឲ្យអានបានត្រឹមត្រូវពេលអ្នកបង្វិលអេក្រង់។",
+    "limitations": "Only English letters, digits and common punctuation can be flipped. Other characters stay as they are.",
+    "group": "transform",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "upside-down-text",
+    "status": "READY",
+    "sortOrder": 26,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type your text here",
+          "example": "Hello World! 123",
+          "rows": 4
+        },
+        {
+          "name": "reverse",
+          "label": "Also reverse the order of the letters (reads correctly when turned)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_027",
+    "slug": "morse-code-converter",
+    "categoryCode": "cat_text",
+    "name": "Morse Code Converter",
+    "khName": "បំលែងកូដ Morse",
+    "shortDescription": "Turn text into Morse code, or Morse code back into text. The direction is detected automatically.",
+    "khShortDesc": "បំលែងអក្សរទៅជាកូដ Morse ឬកូដ Morse ត្រឡប់ជាអក្សរ។ ទិសដៅត្រូវបានរកឃើញដោយស្វ័យប្រវត្តិ។",
+    "limitations": "Letters, digits and common punctuation are supported. Separate letters with a space and words with / or three spaces.",
+    "group": "transform",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "morse-code-converter",
+    "status": "READY",
+    "sortOrder": 27,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text or Morse code",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type text, or paste Morse code like ... --- ...",
+          "example": "SOS Help is on the way",
+          "rows": 5
+        },
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "encode",
+              "label": "Text to Morse"
+            },
+            {
+              "value": "decode",
+              "label": "Morse to text"
+            }
+          ]
+        },
+        {
+          "name": "unknown",
+          "label": "If something cannot be converted",
+          "type": "select",
+          "default": "skip",
+          "options": [
+            {
+              "value": "skip",
+              "label": "Skip it"
+            },
+            {
+              "value": "error",
+              "label": "Show an error"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_028",
+    "slug": "rot13-caesar-cipher",
+    "categoryCode": "cat_text",
+    "name": "ROT13 and Caesar Cipher",
+    "khName": "កូដសម្ងាត់ ROT13 និង Caesar",
+    "shortDescription": "Encode or decode text with ROT13, ROT5, ROT18, ROT47 or a Caesar shift of your choice, or try every shift at once.",
+    "khShortDesc": "អ៊ិនកូដ ឬឌីកូដអក្សរជាមួយ ROT13, ROT5, ROT18, ROT47 ឬ Caesar ដែលអ្នកជ្រើស ឬសាកល្បងគ្រប់ការផ្លាស់ទីក្នុងពេលតែមួយ។",
+    "limitations": "These ciphers are for fun and puzzles only. They are not secure encryption and must never protect real secrets.",
+    "group": "transform",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rot13-caesar-cipher",
+    "status": "READY",
+    "sortOrder": 28,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type or paste text here",
+          "example": "Hello, World! The secret is 2024.",
+          "rows": 5
+        },
+        {
+          "name": "cipher",
+          "label": "Cipher",
+          "type": "select",
+          "default": "rot13",
+          "options": [
+            {
+              "value": "rot13",
+              "label": "ROT13 (letters, same step to decode)"
+            },
+            {
+              "value": "caesar",
+              "label": "Caesar shift (choose the shift)"
+            },
+            {
+              "value": "rot5",
+              "label": "ROT5 (digits only)"
+            },
+            {
+              "value": "rot18",
+              "label": "ROT18 (letters and digits)"
+            },
+            {
+              "value": "rot47",
+              "label": "ROT47 (all visible characters)"
+            }
+          ]
+        },
+        {
+          "name": "shift",
+          "label": "Caesar shift (1 to 25)",
+          "type": "number",
+          "min": 1,
+          "max": 25,
+          "default": 3
+        },
+        {
+          "name": "direction",
+          "label": "Caesar direction",
+          "type": "select",
+          "default": "encode",
+          "options": [
+            {
+              "value": "encode",
+              "label": "Encode"
+            },
+            {
+              "value": "decode",
+              "label": "Decode"
+            }
+          ]
+        },
+        {
+          "name": "bruteForce",
+          "label": "Caesar: show all 25 shifts (to decode an unknown message)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_029",
+    "slug": "nato-phonetic-converter",
+    "categoryCode": "cat_text",
+    "name": "NATO Phonetic Alphabet Converter",
+    "khName": "បំលែងអក្ខរក្រម NATO",
+    "shortDescription": "Spell any text with the NATO phonetic alphabet (Alpha, Bravo, Charlie...), or turn it back into letters.",
+    "khShortDesc": "អក្ខរាវិរុទ្ធអក្សរណាមួយដោយប្រើអក្ខរក្រមសូរស័ព្ទ NATO (Alpha, Bravo, Charlie...) ឬបំលែងវាត្រឡប់ជាអក្សរ។",
+    "limitations": "Only English letters and digits are spelled. Words are separated by / in the result.",
+    "group": "transform",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "nato-phonetic-converter",
+    "status": "READY",
+    "sortOrder": 29,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type the text to spell",
+          "example": "Shadow 24",
+          "rows": 4
+        },
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "select",
+          "default": "encode",
+          "options": [
+            {
+              "value": "encode",
+              "label": "Text to NATO words"
+            },
+            {
+              "value": "decode",
+              "label": "NATO words to text"
+            }
+          ]
+        },
+        {
+          "name": "spelling",
+          "label": "Spelling of the words",
+          "type": "select",
+          "default": "common",
+          "options": [
+            {
+              "value": "common",
+              "label": "Common (Alpha, Juliet)"
+            },
+            {
+              "value": "icao",
+              "label": "Official ICAO (Alfa, Juliett, Niner)"
+            }
+          ]
+        },
+        {
+          "name": "case",
+          "label": "Letter case",
+          "type": "select",
+          "default": "capitalized",
+          "options": [
+            {
+              "value": "capitalized",
+              "label": "Capitalized"
+            },
+            {
+              "value": "upper",
+              "label": "UPPERCASE"
+            },
+            {
+              "value": "lower",
+              "label": "lowercase"
+            }
+          ]
+        },
+        {
+          "name": "unknown",
+          "label": "If something cannot be converted",
+          "type": "select",
+          "default": "skip",
+          "options": [
+            {
+              "value": "skip",
+              "label": "Skip it"
+            },
+            {
+              "value": "error",
+              "label": "Show an error"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "text_030",
+    "slug": "random-text-picker",
+    "categoryCode": "cat_text",
+    "name": "Random Text Picker",
+    "khName": "ជ្រើសរើសអក្សរចៃដន្យ",
+    "shortDescription": "Pick one or more random items from a list, for giveaways, decisions and teams. Choose whether items can repeat.",
+    "khShortDesc": "ជ្រើសរើសធាតុចៃដន្យមួយ ឬច្រើនពីបញ្ជី សម្រាប់ការចាប់ឆ្នោត ការសម្រេចចិត្ត និងក្រុម។ ជ្រើសថាតើធាតុអាចស្ទួនបានឬអត់។",
+    "limitations": "Empty lines are ignored. Picks are made with a secure random generator unless you type a seed.",
+    "group": "transform",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "random-text-picker",
+    "status": "READY",
+    "sortOrder": 30,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "List of items",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your list, one item on each line",
+          "example": "Sok\nDara\nSreyleak\nVisal\nMony\nChenda",
+          "rows": 7
+        },
+        {
+          "name": "count",
+          "label": "How many to pick",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 1
+        },
+        {
+          "name": "unique",
+          "label": "No repeats (each item can be picked once)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "seed",
+          "label": "Seed (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "Any word or number",
+          "help": "Use the same seed to get the same pick again. Leave it empty for a fresh random pick."
+        }
+      ],
+      "output": "text"
+    }
+  }
+]

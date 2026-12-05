@@ -1,5 +1,6 @@
 package com.shadowtools.config;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -9,7 +10,6 @@ import com.shadowtools.features.catalog.dto.CatalogDtos.ToolDetail;
 import com.shadowtools.features.catalog.dto.CatalogDtos.ToolSummary;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.cache.RedisCacheManagerBuilderCustomizer;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.cache.Cache;
 import org.springframework.cache.annotation.CachingConfigurer;
 import org.springframework.cache.annotation.EnableCaching;
@@ -33,12 +33,16 @@ import java.util.List;
 @Slf4j
 public class RedisCacheConfig implements CachingConfigurer {
 
+    /**
+     * NOTE: deliberately NOT {@code @ConditionalOnBean(RedisConnectionFactory.class)}. On a user @Configuration that condition is
+     * evaluated before Spring Boot's Redis auto-configuration has registered the connection factory, so it was always false: the
+     * customizer vanished and Boot fell back to its default JDK value serializer, which cannot write our (non-Serializable) records
+     * and failed with "Cannot serialize" on every sync=true @Cacheable call. The customizer is only consumed when Boot builds a
+     * RedisCacheManager, so registering it unconditionally is harmless for other cache types.
+     */
     @Bean
-    @ConditionalOnBean(RedisConnectionFactory.class)
     public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
-        ObjectMapper om = new ObjectMapper()
-                .registerModule(new JavaTimeModule())
-                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        ObjectMapper om = cacheMapper();
 
         JavaType categoryListType = om.getTypeFactory().constructCollectionType(List.class, CategorySummary.class);
         JavaType toolListType = om.getTypeFactory().constructCollectionType(List.class, ToolSummary.class);
@@ -54,13 +58,26 @@ public class RedisCacheConfig implements CachingConfigurer {
                 .withCacheConfiguration("publicSettings", jsonConfig(om, settingsMapType, Duration.ofMinutes(5)));
     }
 
+    /** The exact mapper used for every cache value (package-visible so the unit test round-trips with the same settings). */
+    static ObjectMapper cacheMapper() {
+        return new ObjectMapper()
+                .registerModule(new JavaTimeModule())
+                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+    }
+
+    /** The exact serializer used for a cache whose values have the given type. */
+    static Jackson2JsonRedisSerializer<Object> valueSerializer(ObjectMapper om, JavaType type) {
+        return new Jackson2JsonRedisSerializer<>(om, type);
+    }
+
     private static RedisCacheConfiguration jsonConfig(ObjectMapper om, JavaType type, Duration ttl) {
         return RedisCacheConfiguration.defaultCacheConfig()
                 .entryTtl(ttl)
                 .disableCachingNullValues()
                 .prefixCacheNameWith("shadowtools:")
                 .serializeValuesWith(RedisSerializationContext.SerializationPair
-                        .fromSerializer(new Jackson2JsonRedisSerializer<>(om, type)));
+                        .fromSerializer(valueSerializer(om, type)));
     }
 
     @Override

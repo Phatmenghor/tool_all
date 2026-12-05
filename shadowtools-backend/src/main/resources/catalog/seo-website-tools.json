@@ -1,0 +1,1473 @@
+[
+  {
+    "code": "seo_001",
+    "slug": "xml-sitemap-generator",
+    "categoryCode": "cat_seo",
+    "name": "XML Sitemap Generator",
+    "khName": "ឧបករណ៍បង្កើត XML Sitemap",
+    "shortDescription": "Turn a list of page addresses into a valid sitemap.xml with change frequency, priority and last-modified date, and see the counts.",
+    "khShortDesc": "បម្លែងបញ្ជីអាសយដ្ឋានទំព័រទៅជា sitemap.xml ត្រឹមត្រូវ ជាមួយប្រេកង់ផ្លាស់ប្តូរ អាទិភាព និងកាលបរិច្ឆេទកែចុងក្រោយ ព្រមទាំងមើលចំនួន។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "xml-sitemap-generator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "urls",
+          "label": "Page addresses (one per line, optional: url | lastmod | changefreq | priority)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "https://example.com/",
+          "example": "https://example.com/\nhttps://example.com/about | 2026-01-15 | monthly | 0.8\nhttps://example.com/blog/hello"
+        },
+        {
+          "name": "changefreq",
+          "label": "Default change frequency",
+          "type": "select",
+          "default": "weekly",
+          "options": [
+            {
+              "value": "none",
+              "label": "Do not write"
+            },
+            {
+              "value": "always",
+              "label": "Always"
+            },
+            {
+              "value": "hourly",
+              "label": "Hourly"
+            },
+            {
+              "value": "daily",
+              "label": "Daily"
+            },
+            {
+              "value": "weekly",
+              "label": "Weekly"
+            },
+            {
+              "value": "monthly",
+              "label": "Monthly"
+            },
+            {
+              "value": "yearly",
+              "label": "Yearly"
+            },
+            {
+              "value": "never",
+              "label": "Never"
+            }
+          ]
+        },
+        {
+          "name": "priority",
+          "label": "Default priority",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "help": "0.0 to 1.0. Use 0 to leave it out."
+        },
+        {
+          "name": "lastmod",
+          "label": "Default last modified (YYYY-MM-DD, empty = none)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "2026-01-15",
+          "example": ""
+        },
+        {
+          "name": "dedupe",
+          "label": "Remove repeated addresses",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_002",
+    "slug": "xml-sitemap-validator",
+    "categoryCode": "cat_seo",
+    "name": "XML Sitemap Validator",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់ XML Sitemap",
+    "shortDescription": "Paste a sitemap.xml and check its syntax, namespace, addresses, dates, priorities, duplicates and the 50,000 address limit.",
+    "khShortDesc": "បិទភ្ជាប់ sitemap.xml ហើយពិនិត្យវាក្យសម្ព័ន្ធ namespace អាសយដ្ឋាន កាលបរិច្ឆេទ អាទិភាព ស្ទួន និងដែនកំណត់ ៥០,០០០ អាសយដ្ឋាន។",
+    "limitations": "Paste up to a few hundred kilobytes of text or HTML. The tool reads only what you paste; it never opens the live page, so it cannot see scripts that add content later.",
+    "group": "audit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "xml-sitemap-validator",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "sitemap",
+          "label": "Sitemap XML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+          "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/</loc><lastmod>2026-01-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n  <url><loc>https://example.com/about</loc></url>\n</urlset>"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_003",
+    "slug": "robots-txt-generator",
+    "categoryCode": "cat_seo",
+    "name": "Robots.txt Generator",
+    "khName": "ឧបករណ៍បង្កើត Robots.txt",
+    "shortDescription": "Build a robots.txt from a preset (WordPress, Next.js, block AI crawlers, block all) plus your own Disallow, Allow and Sitemap lines.",
+    "khShortDesc": "បង្កើត robots.txt ពីគំរូ (WordPress Next.js ទប់ស្កាត់ AI crawler ទប់ស្កាត់ទាំងអស់) បូកជាមួយបន្ទាត់ Disallow Allow និង Sitemap របស់អ្នក។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "robots-txt-generator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "preset",
+          "label": "Preset",
+          "type": "select",
+          "default": "wordpress",
+          "options": [
+            {
+              "value": "allow-all",
+              "label": "Allow everything"
+            },
+            {
+              "value": "wordpress",
+              "label": "WordPress"
+            },
+            {
+              "value": "nextjs",
+              "label": "Next.js"
+            },
+            {
+              "value": "disallow-ai",
+              "label": "Allow search, block AI crawlers"
+            },
+            {
+              "value": "block-all",
+              "label": "Block everything"
+            }
+          ]
+        },
+        {
+          "name": "user_agent",
+          "label": "User-agent for the main rules",
+          "type": "text",
+          "required": false,
+          "default": "*",
+          "placeholder": "*",
+          "example": "*"
+        },
+        {
+          "name": "disallow",
+          "label": "Extra Disallow paths (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "/private/",
+          "example": "/private/\n/tmp/"
+        },
+        {
+          "name": "allow",
+          "label": "Extra Allow paths (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "/private/public/",
+          "example": "/private/public/"
+        },
+        {
+          "name": "sitemaps",
+          "label": "Sitemap addresses (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "https://example.com/sitemap.xml",
+          "example": "https://example.com/sitemap.xml"
+        },
+        {
+          "name": "crawl_delay",
+          "label": "Crawl-delay in seconds (0 = none)",
+          "type": "number",
+          "min": 0,
+          "max": 120,
+          "default": 0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_004",
+    "slug": "robots-txt-path-tester",
+    "categoryCode": "cat_seo",
+    "name": "Robots.txt Path Tester",
+    "khName": "ឧបករណ៍សាកល្បងផ្លូវ Robots.txt",
+    "shortDescription": "Paste a robots.txt and a list of paths, and see for any crawler whether each path is allowed or blocked and which rule decided it.",
+    "khShortDesc": "បិទភ្ជាប់ robots.txt និងបញ្ជីផ្លូវ ហើយមើលថាសម្រាប់ crawler ណាមួយ ផ្លូវនីមួយៗត្រូវបានអនុញ្ញាត ឬទប់ស្កាត់ និងច្បាប់ណាជាអ្នកសម្រេច។",
+    "limitations": "Paste up to a few hundred kilobytes of text or HTML. The tool reads only what you paste; it never opens the live page, so it cannot see scripts that add content later.",
+    "group": "audit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "robots-txt-path-tester",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "robots",
+          "label": "robots.txt content",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "User-agent: *",
+          "example": "User-agent: *\nDisallow: /private/\nAllow: /private/public/\nDisallow: /*.pdf$\n\nUser-agent: Googlebot-Image\nDisallow: /photos/"
+        },
+        {
+          "name": "paths",
+          "label": "Paths to test (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "/",
+          "example": "/\n/private/secret.html\n/private/public/page.html\n/files/report.pdf\n/photos/cat.jpg"
+        },
+        {
+          "name": "user_agent",
+          "label": "Crawler name",
+          "type": "text",
+          "required": false,
+          "default": "Googlebot",
+          "placeholder": "Googlebot",
+          "example": "Googlebot"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_005",
+    "slug": "open-graph-twitter-card-generator",
+    "categoryCode": "cat_seo",
+    "name": "Open Graph & Twitter Card Generator",
+    "khName": "ឧបករណ៍បង្កើត Open Graph និង Twitter Card",
+    "shortDescription": "Generate og: and twitter: meta tags for a page and check the title and description lengths that social sites show.",
+    "khShortDesc": "បង្កើតស្លាក meta og: និង twitter: សម្រាប់ទំព័រ ហើយពិនិត្យប្រវែងចំណងជើង និងការពិពណ៌នាដែលគេហទំព័រសង្គមបង្ហាញ។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "open-graph-twitter-card-generator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "default": "ShadowTools - free online tools",
+          "placeholder": "Page title",
+          "example": "ShadowTools - free online tools"
+        },
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Free, private tools for files, images, text and developers.",
+          "example": "Free, private tools for files, images, text and developers."
+        },
+        {
+          "name": "url",
+          "label": "Page address",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/",
+          "placeholder": "https://example.com/",
+          "example": "https://example.com/"
+        },
+        {
+          "name": "image",
+          "label": "Image address",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/card.png",
+          "placeholder": "https://example.com/card.png",
+          "example": "https://example.com/card.png"
+        },
+        {
+          "name": "site_name",
+          "label": "Site name",
+          "type": "text",
+          "required": false,
+          "default": "ShadowTools",
+          "example": "ShadowTools"
+        },
+        {
+          "name": "type",
+          "label": "Content type",
+          "type": "select",
+          "default": "website",
+          "options": [
+            {
+              "value": "website",
+              "label": "Website"
+            },
+            {
+              "value": "article",
+              "label": "Article"
+            },
+            {
+              "value": "product",
+              "label": "Product"
+            },
+            {
+              "value": "profile",
+              "label": "Profile"
+            }
+          ]
+        },
+        {
+          "name": "card",
+          "label": "Twitter card",
+          "type": "select",
+          "default": "summary_large_image",
+          "options": [
+            {
+              "value": "summary",
+              "label": "Summary"
+            },
+            {
+              "value": "summary_large_image",
+              "label": "Large image"
+            }
+          ]
+        },
+        {
+          "name": "twitter_site",
+          "label": "Twitter handle (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "@shadowtools",
+          "example": ""
+        },
+        {
+          "name": "locale",
+          "label": "Locale",
+          "type": "text",
+          "required": false,
+          "default": "en_US",
+          "placeholder": "en_US",
+          "example": "en_US"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_006",
+    "slug": "json-ld-schema-generator",
+    "categoryCode": "cat_seo",
+    "name": "JSON-LD Schema Generator",
+    "khName": "ឧបករណ៍បង្កើត JSON-LD Schema",
+    "shortDescription": "Create JSON-LD structured data for an Article, Product, FAQ page, Local Business or Organization, ready to paste into your page.",
+    "khShortDesc": "បង្កើតទិន្នន័យរចនាសម្ព័ន្ធ JSON-LD សម្រាប់អត្ថបទ ផលិតផល ទំព័រសំណួរ អាជីវកម្មក្នុងតំបន់ ឬអង្គការ ត្រៀមបិទភ្ជាប់ក្នុងទំព័រ។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-ld-schema-generator",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "type",
+          "label": "Schema type",
+          "type": "select",
+          "default": "Article",
+          "options": [
+            {
+              "value": "Article",
+              "label": "Article"
+            },
+            {
+              "value": "Product",
+              "label": "Product"
+            },
+            {
+              "value": "FAQPage",
+              "label": "FAQ page"
+            },
+            {
+              "value": "LocalBusiness",
+              "label": "Local business"
+            },
+            {
+              "value": "Organization",
+              "label": "Organization"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "label": "Name or headline",
+          "type": "text",
+          "required": false,
+          "default": "Ten tips for faster websites",
+          "placeholder": "Name",
+          "example": "Ten tips for faster websites"
+        },
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "A short guide to making pages load faster.",
+          "example": "A short guide to making pages load faster."
+        },
+        {
+          "name": "url",
+          "label": "Page address",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/blog/faster",
+          "placeholder": "https://example.com/",
+          "example": "https://example.com/blog/faster"
+        },
+        {
+          "name": "image",
+          "label": "Image address",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/cover.jpg",
+          "example": "https://example.com/cover.jpg"
+        },
+        {
+          "name": "author",
+          "label": "Author or brand",
+          "type": "text",
+          "required": false,
+          "default": "Sok Dara",
+          "example": "Sok Dara"
+        },
+        {
+          "name": "date",
+          "label": "Date published (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-01-15",
+          "placeholder": "2026-01-15",
+          "example": "2026-01-15"
+        },
+        {
+          "name": "price",
+          "label": "Price (products)",
+          "type": "text",
+          "required": false,
+          "default": "19.99",
+          "placeholder": "19.99",
+          "example": "19.99"
+        },
+        {
+          "name": "currency",
+          "label": "Currency code",
+          "type": "text",
+          "required": false,
+          "default": "USD",
+          "placeholder": "USD",
+          "example": "USD"
+        },
+        {
+          "name": "address",
+          "label": "Address (business)",
+          "type": "text",
+          "required": false,
+          "default": "12 Main Street, Phnom Penh",
+          "example": "12 Main Street, Phnom Penh"
+        },
+        {
+          "name": "phone",
+          "label": "Phone (business)",
+          "type": "text",
+          "required": false,
+          "default": "+855 12 345 678",
+          "example": "+855 12 345 678"
+        },
+        {
+          "name": "faq",
+          "label": "Questions (one per line: question | answer)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "What is a sitemap? | A file listing the pages of a site.",
+          "example": "What is a sitemap? | A file listing the pages of a site.\nIs it free? | Yes."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_007",
+    "slug": "serp-snippet-pixel-previewer",
+    "categoryCode": "cat_seo",
+    "name": "SERP Snippet Pixel Previewer",
+    "khName": "ឧបករណ៍មើលទំហំភីកសែល SERP Snippet",
+    "shortDescription": "Measure your title and meta description in pixels and see whether Google would cut them off, with a preview of the result.",
+    "khShortDesc": "វាស់ចំណងជើង និង meta description របស់អ្នកជាភីកសែល ហើយមើលថា Google នឹងកាត់វាចោលឬទេ ព្រមទាំងមើលគំរូលទ្ធផល។",
+    "limitations": "Paste up to a few hundred kilobytes of text or HTML. The tool reads only what you paste; it never opens the live page, so it cannot see scripts that add content later.",
+    "group": "audit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "serp-snippet-pixel-previewer",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Title tag",
+          "type": "text",
+          "required": false,
+          "default": "Free Online Tools for Files, Images and Text | ShadowTools",
+          "placeholder": "Title",
+          "example": "Free Online Tools for Files, Images and Text | ShadowTools"
+        },
+        {
+          "name": "description",
+          "label": "Meta description",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Convert, compress and edit files, images and text online. Private, fast and free",
+          "example": "Convert, compress and edit files, images and text online. Private, fast and free, with no sign-up needed."
+        },
+        {
+          "name": "url",
+          "label": "Page address",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/tools",
+          "placeholder": "https://example.com/",
+          "example": "https://example.com/tools"
+        },
+        {
+          "name": "device",
+          "label": "Device",
+          "type": "select",
+          "default": "desktop",
+          "options": [
+            {
+              "value": "desktop",
+              "label": "Desktop"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_008",
+    "slug": "keyword-density-ngram-analyzer",
+    "categoryCode": "cat_seo",
+    "name": "Keyword Density & N-gram Analyzer",
+    "khName": "ឧបករណ៍វិភាគដង់ស៊ីតេពាក្យគន្លឹះ",
+    "shortDescription": "Count how often each word, two-word or three-word phrase appears in your text, with density percentages and an optional stop-word filter.",
+    "khShortDesc": "រាប់ថាតើពាក្យ ឃ្លាពីរពាក្យ ឬបីពាក្យនីមួយៗលេចឡើងប៉ុន្មានដង ជាមួយភាគរយដង់ស៊ីតេ និងតម្រងពាក្យទូទៅ។",
+    "limitations": "Paste up to a few hundred kilobytes of text or HTML. The tool reads only what you paste; it never opens the live page, so it cannot see scripts that add content later.",
+    "group": "audit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "keyword-density-ngram-analyzer",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "text",
+          "label": "Text to analyse",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "SEO tools help you improve your website. Good SEO tools are free and private. Us",
+          "example": "SEO tools help you improve your website. Good SEO tools are free and private. Use SEO tools to check your pages and improve your website every week."
+        },
+        {
+          "name": "n",
+          "label": "Phrase length",
+          "type": "select",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "One word"
+            },
+            {
+              "value": "2",
+              "label": "Two words"
+            },
+            {
+              "value": "3",
+              "label": "Three words"
+            }
+          ]
+        },
+        {
+          "name": "stopwords",
+          "label": "Ignore common words (the, and, of ...)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "min_count",
+          "label": "Show phrases used at least",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 2
+        },
+        {
+          "name": "top",
+          "label": "How many rows",
+          "type": "number",
+          "min": 1,
+          "max": 200,
+          "default": 20
+        },
+        {
+          "name": "lowercase",
+          "label": "Ignore capital letters",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_009",
+    "slug": "canonical-hreflang-tag-generator",
+    "categoryCode": "cat_seo",
+    "name": "Canonical & Hreflang Tag Generator",
+    "khName": "ឧបករណ៍បង្កើតស្លាក Canonical និង Hreflang",
+    "shortDescription": "Create the rel=canonical link and a complete, reciprocal set of hreflang tags for every language version of a page.",
+    "khShortDesc": "បង្កើតតំណ rel=canonical និងសំណុំស្លាក hreflang ពេញលេញសម្រាប់គ្រប់ភាសានៃទំព័រ។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "canonical-hreflang-tag-generator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "canonical",
+          "label": "Canonical address",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/en/page",
+          "placeholder": "https://example.com/page",
+          "example": "https://example.com/en/page"
+        },
+        {
+          "name": "alternates",
+          "label": "Language versions (one per line: language | address)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "en | https://example.com/en/page",
+          "example": "en | https://example.com/en/page\nkm | https://example.com/km/page\nfr-CA | https://example.com/fr-ca/page"
+        },
+        {
+          "name": "x_default",
+          "label": "x-default address (optional)",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/en/page",
+          "example": "https://example.com/en/page"
+        },
+        {
+          "name": "self_reference",
+          "label": "Remind me if the canonical address is not in the language list",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_010",
+    "slug": "html-heading-structure-auditor",
+    "categoryCode": "cat_seo",
+    "name": "HTML Heading Structure Auditor",
+    "khName": "ឧបករណ៍ត្រួតពិនិត្យរចនាសម្ព័ន្ធចំណងជើង HTML",
+    "shortDescription": "Paste HTML and see the H1 to H6 outline, missing or multiple H1 tags, skipped levels and empty headings.",
+    "khShortDesc": "បិទភ្ជាប់ HTML ហើយមើលគ្រោង H1 ដល់ H6 ស្លាក H1 ដែលបាត់ ឬច្រើន កម្រិតដែលរំលង និងចំណងជើងទទេ។",
+    "limitations": "Paste up to a few hundred kilobytes of text or HTML. The tool reads only what you paste; it never opens the live page, so it cannot see scripts that add content later.",
+    "group": "audit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "html-heading-structure-auditor",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "html",
+          "label": "HTML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "<h1>Guide to SEO</h1>",
+          "example": "<h1>Guide to SEO</h1>\n<h2>Basics</h2>\n<h4>Keywords</h4>\n<h2>Advanced</h2>\n<h2></h2>"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_011",
+    "slug": "html-link-extractor-auditor",
+    "categoryCode": "cat_seo",
+    "name": "HTML Link Extractor & Auditor",
+    "khName": "ឧបករណ៍ទាញ និងត្រួតពិនិត្យតំណ HTML",
+    "shortDescription": "Extract every link from pasted HTML and sort them into internal, external, nofollow, email, phone and anchor links, flagging empty anchor text.",
+    "khShortDesc": "ទាញតំណទាំងអស់ពី HTML ដែលបិទភ្ជាប់ ហើយបែងចែកជាតំណផ្ទៃក្នុង ខាងក្រៅ nofollow អ៊ីមែល ទូរស័ព្ទ និង anchor ព្រមទាំងចង្អុលអក្សរតំណទទេ។",
+    "limitations": "Paste up to a few hundred kilobytes of text or HTML. The tool reads only what you paste; it never opens the live page, so it cannot see scripts that add content later.",
+    "group": "audit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "html-link-extractor-auditor",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "html",
+          "label": "HTML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "<a href=\"/about\">About us</a>",
+          "example": "<a href=\"/about\">About us</a>\n<a href=\"https://example.com/pricing\">Pricing</a>\n<a href=\"https://other.org/x\" rel=\"nofollow\" target=\"_blank\">Partner</a>\n<a href=\"mailto:hi@example.com\">Email</a>\n<a href=\"/contact\"></a>\n<a href=\"#top\">Top</a>"
+        },
+        {
+          "name": "site",
+          "label": "Your site address (to tell internal from external)",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com",
+          "placeholder": "https://example.com",
+          "example": "https://example.com"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_012",
+    "slug": "html-image-alt-auditor",
+    "categoryCode": "cat_seo",
+    "name": "HTML Image Alt Text Auditor",
+    "khName": "ឧបករណ៍ត្រួតពិនិត្យអក្សរ Alt រូបភាព HTML",
+    "shortDescription": "Check every image in pasted HTML for missing or empty alt text, lazy loading and width and height attributes.",
+    "khShortDesc": "ពិនិត្យរូបភាពនីមួយៗក្នុង HTML ដែលបិទភ្ជាប់ រកអក្សរ alt បាត់ ឬទទេ lazy loading និងគុណលក្ខណៈ width និង height។",
+    "limitations": "Paste up to a few hundred kilobytes of text or HTML. The tool reads only what you paste; it never opens the live page, so it cannot see scripts that add content later.",
+    "group": "audit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "html-image-alt-auditor",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "html",
+          "label": "HTML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "<img src=\"/logo.png\" alt=\"ShadowTools logo\" width=\"120\" height=\"40\">",
+          "example": "<img src=\"/logo.png\" alt=\"ShadowTools logo\" width=\"120\" height=\"40\">\n<img src=\"/hero.jpg\">\n<img src=\"/spacer.gif\" alt=\"\">\n<img src=\"/photo.jpg\" alt=\"photo\" loading=\"lazy\">"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_013",
+    "slug": "redirect-rules-generator",
+    "categoryCode": "cat_seo",
+    "name": "Redirect Rules Generator",
+    "khName": "ឧបករណ៍បង្កើតច្បាប់ Redirect",
+    "shortDescription": "Turn a list of old and new addresses into redirect rules for Apache .htaccess, Nginx, Vercel and Netlify, and spot loops and chains.",
+    "khShortDesc": "បម្លែងបញ្ជីអាសយដ្ឋានចាស់ និងថ្មីទៅជាច្បាប់ redirect សម្រាប់ Apache .htaccess Nginx Vercel និង Netlify ព្រមទាំងរក loop និងច្រវាក់។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "redirect-rules-generator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "pairs",
+          "label": "Old and new addresses (one per line: /old -> /new)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "/old-page -> /new-page",
+          "example": "/old-page -> /new-page\n/blog/2020/post -> https://example.com/articles/post\n/shop -> /store"
+        },
+        {
+          "name": "code",
+          "label": "Redirect type",
+          "type": "select",
+          "default": "301",
+          "options": [
+            {
+              "value": "301",
+              "label": "301 Permanent"
+            },
+            {
+              "value": "302",
+              "label": "302 Temporary"
+            },
+            {
+              "value": "307",
+              "label": "307 Temporary (keeps method)"
+            },
+            {
+              "value": "308",
+              "label": "308 Permanent (keeps method)"
+            }
+          ]
+        },
+        {
+          "name": "target",
+          "label": "Server",
+          "type": "select",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "All four"
+            },
+            {
+              "value": "apache",
+              "label": "Apache .htaccess"
+            },
+            {
+              "value": "nginx",
+              "label": "Nginx"
+            },
+            {
+              "value": "vercel",
+              "label": "Vercel"
+            },
+            {
+              "value": "netlify",
+              "label": "Netlify"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_014",
+    "slug": "utm-campaign-url-builder",
+    "categoryCode": "cat_seo",
+    "name": "UTM Campaign URL Builder",
+    "khName": "ឧបករណ៍បង្កើត UTM Campaign URL",
+    "shortDescription": "Add UTM tracking parameters to one or many addresses, or read the UTM values out of existing links.",
+    "khShortDesc": "បន្ថែមប៉ារ៉ាម៉ែត្រតាមដាន UTM ទៅអាសយដ្ឋានមួយ ឬច្រើន ឬអានតម្លៃ UTM ពីតំណដែលមានស្រាប់។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "utm-campaign-url-builder",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "build",
+          "options": [
+            {
+              "value": "build",
+              "label": "Add UTM parameters"
+            },
+            {
+              "value": "parse",
+              "label": "Read UTM parameters"
+            }
+          ]
+        },
+        {
+          "name": "urls",
+          "label": "Addresses (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "https://example.com/pricing",
+          "example": "https://example.com/pricing\nhttps://example.com/blog?ref=home"
+        },
+        {
+          "name": "source",
+          "label": "Source",
+          "type": "text",
+          "required": false,
+          "default": "newsletter",
+          "placeholder": "newsletter",
+          "example": "newsletter"
+        },
+        {
+          "name": "medium",
+          "label": "Medium",
+          "type": "text",
+          "required": false,
+          "default": "email",
+          "placeholder": "email",
+          "example": "email"
+        },
+        {
+          "name": "campaign",
+          "label": "Campaign",
+          "type": "text",
+          "required": false,
+          "default": "spring-sale",
+          "placeholder": "spring-sale",
+          "example": "spring-sale"
+        },
+        {
+          "name": "term",
+          "label": "Term (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "running shoes",
+          "example": ""
+        },
+        {
+          "name": "content",
+          "label": "Content (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "blue-button",
+          "example": ""
+        },
+        {
+          "name": "campaign_id",
+          "label": "Campaign ID (optional)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "spring_2026",
+          "example": ""
+        },
+        {
+          "name": "lowercase",
+          "label": "Make values lowercase",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_015",
+    "slug": "security-txt-generator",
+    "categoryCode": "cat_seo",
+    "name": "security.txt Generator",
+    "khName": "ឧបករណ៍បង្កើត security.txt",
+    "shortDescription": "Create an RFC 9116 security.txt file with Contact, Expires, Encryption, Policy and Canonical lines, and check the required fields.",
+    "khShortDesc": "បង្កើតឯកសារ security.txt តាម RFC 9116 ជាមួយបន្ទាត់ Contact Expires Encryption Policy និង Canonical ហើយពិនិត្យវាលដែលតម្រូវ។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "security-txt-generator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "contact",
+          "label": "Contact (one per line: mailto:, https:// or tel:)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "mailto:security@example.com",
+          "example": "mailto:security@example.com\nhttps://example.com/report"
+        },
+        {
+          "name": "days",
+          "label": "Valid for how many days",
+          "type": "number",
+          "min": 1,
+          "max": 365,
+          "default": 365,
+          "help": "RFC 9116 asks for less than one year."
+        },
+        {
+          "name": "expires",
+          "label": "Or an exact expiry date (YYYY-MM-DD, overrides days)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "2030-06-30",
+          "example": ""
+        },
+        {
+          "name": "encryption",
+          "label": "Encryption key address",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "https://example.com/pgp-key.txt",
+          "example": ""
+        },
+        {
+          "name": "policy",
+          "label": "Policy address",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "https://example.com/policy",
+          "example": ""
+        },
+        {
+          "name": "acknowledgments",
+          "label": "Acknowledgments address",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "https://example.com/thanks",
+          "example": ""
+        },
+        {
+          "name": "languages",
+          "label": "Preferred languages",
+          "type": "text",
+          "required": false,
+          "default": "en, km",
+          "placeholder": "en",
+          "example": "en, km"
+        },
+        {
+          "name": "canonical",
+          "label": "Canonical address of this file",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/.well-known/security.txt",
+          "example": "https://example.com/.well-known/security.txt"
+        },
+        {
+          "name": "hiring",
+          "label": "Hiring address",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "https://example.com/jobs",
+          "example": ""
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_016",
+    "slug": "ads-txt-app-ads-generator",
+    "categoryCode": "cat_seo",
+    "name": "ads.txt & app-ads.txt Generator",
+    "khName": "ឧបករណ៍បង្កើត ads.txt និង app-ads.txt",
+    "shortDescription": "Validate and tidy ads.txt or app-ads.txt lines: check the format, relationship, duplicates and variables, then copy the cleaned file.",
+    "khShortDesc": "ផ្ទៀងផ្ទាត់ និងរៀបចំបន្ទាត់ ads.txt ឬ app-ads.txt៖ ពិនិត្យទម្រង់ ទំនាក់ទំនង ស្ទួន និងអថេរ ហើយចម្លងឯកសារដែលស្អាត។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ads-txt-app-ads-generator",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "lines",
+          "label": "Lines (domain, account ID, DIRECT or RESELLER, certification ID)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0",
+          "example": "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\nappnexus.com, 1234, RESELLER\nCONTACT=ads@example.com\nsubdomain=news.example.com"
+        },
+        {
+          "name": "sort",
+          "label": "Order",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep my order"
+            },
+            {
+              "value": "domain",
+              "label": "Sort by domain"
+            }
+          ]
+        },
+        {
+          "name": "dedupe",
+          "label": "Remove duplicate lines",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "comments",
+          "label": "Keep comments",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_017",
+    "slug": "http-security-headers-checker",
+    "categoryCode": "cat_seo",
+    "name": "HTTP Security Headers Checker",
+    "khName": "ឧបករណ៍ពិនិត្យ HTTP Security Headers",
+    "shortDescription": "Paste the response headers of a page and get a score and advice for HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy and version leaks.",
+    "khShortDesc": "បិទភ្ជាប់ headers ឆ្លើយតបនៃទំព័រ ហើយទទួលពិន្ទុ និងដំបូន្មានអំពី HSTS CSP X-Frame-Options X-Content-Type-Options Referrer-Policy Permissions-Policy និងការលេចធ្លាយកំណែ។",
+    "limitations": "Paste up to a few hundred kilobytes of text or HTML. The tool reads only what you paste; it never opens the live page, so it cannot see scripts that add content later.",
+    "group": "audit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "http-security-headers-checker",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "headers",
+          "label": "Response headers (as copied from the browser or curl -I)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "HTTP/1.1 200 OK",
+          "example": "HTTP/1.1 200 OK\nStrict-Transport-Security: max-age=31536000; includeSubDomains\nContent-Security-Policy: default-src 'self'; frame-ancestors 'none'\nX-Content-Type-Options: nosniff\nReferrer-Policy: strict-origin-when-cross-origin\nPermissions-Policy: camera=(), microphone=()\nCross-Origin-Opener-Policy: same-origin\nServer: nginx"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_018",
+    "slug": "cookie-set-cookie-parser",
+    "categoryCode": "cat_seo",
+    "name": "Set-Cookie Parser & Auditor",
+    "khName": "ឧបករណ៍វិភាគ និងត្រួតពិនិត្យ Set-Cookie",
+    "shortDescription": "Paste Set-Cookie header lines and see every attribute (Secure, HttpOnly, SameSite, Max-Age, Domain, Path), the lifetime, and security problems for each cookie.",
+    "khShortDesc": "បិទភ្ជាប់បន្ទាត់ Set-Cookie ហើយមើលគ្រប់គុណលក្ខណៈ (Secure HttpOnly SameSite Max-Age Domain Path) អាយុកាល និងបញ្ហាសុវត្ថិភាពនៃ cookie នីមួយៗ។",
+    "limitations": "Paste up to a few hundred kilobytes of text or HTML. The tool reads only what you paste; it never opens the live page, so it cannot see scripts that add content later.",
+    "group": "audit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "cookie-set-cookie-parser",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "cookies",
+          "label": "Set-Cookie lines (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Set-Cookie: sessionid=abc123; Path=/; Secure; HttpOnly; SameSite=Lax",
+          "example": "Set-Cookie: sessionid=abc123; Path=/; Secure; HttpOnly; SameSite=Lax\nSet-Cookie: theme=dark; Max-Age=31536000; Path=/\nSet-Cookie: __Host-token=xyz; Secure; Path=/; SameSite=Strict; HttpOnly"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_019",
+    "slug": "manifest-webmanifest-generator",
+    "categoryCode": "cat_seo",
+    "name": "Web App Manifest Generator",
+    "khName": "ឧបករណ៍បង្កើត Web App Manifest",
+    "shortDescription": "Create a PWA manifest.webmanifest file with icons, colours and display mode, plus the link and meta tags to put in your page head.",
+    "khShortDesc": "បង្កើតឯកសារ PWA manifest.webmanifest ជាមួយរូបតំណាង ពណ៌ និងរបៀបបង្ហាញ ព្រមទាំង tag link និង meta សម្រាប់ដាក់ក្នុង head។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "manifest-webmanifest-generator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "name",
+          "label": "App name",
+          "type": "text",
+          "required": false,
+          "default": "ShadowTools",
+          "placeholder": "My App",
+          "example": "ShadowTools"
+        },
+        {
+          "name": "short_name",
+          "label": "Short name (up to 12 letters)",
+          "type": "text",
+          "required": false,
+          "default": "Shadow",
+          "placeholder": "My App",
+          "example": "Shadow"
+        },
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "text",
+          "required": false,
+          "default": "Free online file tools",
+          "placeholder": "What the app does",
+          "example": "Free online file tools"
+        },
+        {
+          "name": "start_url",
+          "label": "Start address",
+          "type": "text",
+          "required": false,
+          "default": "/",
+          "placeholder": "/",
+          "example": "/"
+        },
+        {
+          "name": "scope",
+          "label": "Scope",
+          "type": "text",
+          "required": false,
+          "default": "/",
+          "placeholder": "/",
+          "example": "/"
+        },
+        {
+          "name": "display",
+          "label": "Display mode",
+          "type": "select",
+          "default": "standalone",
+          "options": [
+            {
+              "value": "standalone",
+              "label": "Standalone (looks like an app)"
+            },
+            {
+              "value": "fullscreen",
+              "label": "Fullscreen"
+            },
+            {
+              "value": "minimal-ui",
+              "label": "Minimal UI"
+            },
+            {
+              "value": "browser",
+              "label": "Browser tab"
+            }
+          ]
+        },
+        {
+          "name": "orientation",
+          "label": "Orientation",
+          "type": "select",
+          "default": "any",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any"
+            },
+            {
+              "value": "portrait",
+              "label": "Portrait"
+            },
+            {
+              "value": "landscape",
+              "label": "Landscape"
+            }
+          ]
+        },
+        {
+          "name": "theme_color",
+          "label": "Theme colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563eb",
+          "placeholder": "#2563eb",
+          "example": "#2563eb"
+        },
+        {
+          "name": "background_color",
+          "label": "Background colour",
+          "type": "text",
+          "required": false,
+          "default": "#ffffff",
+          "placeholder": "#ffffff",
+          "example": "#ffffff"
+        },
+        {
+          "name": "lang",
+          "label": "Language code",
+          "type": "text",
+          "required": false,
+          "default": "en",
+          "placeholder": "en",
+          "example": "en"
+        },
+        {
+          "name": "icon_path",
+          "label": "Icon path pattern (use {size})",
+          "type": "text",
+          "required": false,
+          "default": "/icons/icon-{size}.png",
+          "placeholder": "/icons/icon-{size}.png",
+          "example": "/icons/icon-{size}.png"
+        },
+        {
+          "name": "sizes",
+          "label": "Icon sizes (comma separated)",
+          "type": "text",
+          "required": false,
+          "default": "192,512",
+          "placeholder": "192,512",
+          "example": "192,512"
+        },
+        {
+          "name": "maskable",
+          "label": "Also add a maskable version of the largest icon",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "seo_020",
+    "slug": "rss-atom-feed-generator",
+    "categoryCode": "cat_seo",
+    "name": "RSS & Atom Feed Generator",
+    "khName": "ឧបករណ៍បង្កើត RSS និង Atom Feed",
+    "shortDescription": "Build a valid RSS 2.0 or Atom feed from a list of posts (title, address, date, summary), with correct dates and escaped text.",
+    "khShortDesc": "បង្កើត RSS 2.0 ឬ Atom feed ត្រឹមត្រូវពីបញ្ជីអត្ថបទ (ចំណងជើង អាសយដ្ឋាន កាលបរិច្ឆេទ សេចក្តីសង្ខេប) ជាមួយកាលបរិច្ឆេទត្រឹមត្រូវ និងអត្ថបទដែលបានគេចចេញ។",
+    "limitations": "Text boxes are limited (lists up to 5,000 lines). Nothing is fetched from the internet: the tool only formats what you type. Always test the result on your own site before publishing it.",
+    "group": "generate",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rss-atom-feed-generator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "format",
+          "label": "Feed type",
+          "type": "select",
+          "default": "rss",
+          "options": [
+            {
+              "value": "rss",
+              "label": "RSS 2.0"
+            },
+            {
+              "value": "atom",
+              "label": "Atom 1.0"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "label": "Feed title",
+          "type": "text",
+          "required": false,
+          "default": "My Blog",
+          "placeholder": "My Blog",
+          "example": "My Blog"
+        },
+        {
+          "name": "link",
+          "label": "Website address",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/",
+          "placeholder": "https://example.com/",
+          "example": "https://example.com/"
+        },
+        {
+          "name": "description",
+          "label": "Feed description",
+          "type": "text",
+          "required": false,
+          "default": "Latest posts",
+          "placeholder": "Latest posts",
+          "example": "Latest posts"
+        },
+        {
+          "name": "language",
+          "label": "Language",
+          "type": "text",
+          "required": false,
+          "default": "en",
+          "placeholder": "en",
+          "example": "en"
+        },
+        {
+          "name": "author",
+          "label": "Author name",
+          "type": "text",
+          "required": false,
+          "default": "Jane Doe",
+          "placeholder": "Jane Doe",
+          "example": "Jane Doe"
+        },
+        {
+          "name": "feed_url",
+          "label": "Feed address (for Atom self link)",
+          "type": "text",
+          "required": false,
+          "default": "https://example.com/feed.xml",
+          "placeholder": "https://example.com/feed.xml",
+          "example": "https://example.com/feed.xml"
+        },
+        {
+          "name": "items",
+          "label": "Posts (one per line: Title | Address | YYYY-MM-DD | Summary)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Hello world | https://example.com/hello | 2026-01-05 | Our first post",
+          "example": "Hello world | https://example.com/hello | 2026-01-05 | Our first post\nSecond post | https://example.com/second | 2026-02-10 | More news & updates"
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

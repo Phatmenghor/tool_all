@@ -1,0 +1,1404 @@
+[
+  {
+    "code": "proj_001",
+    "slug": "timesheet-billable-hours-generator",
+    "categoryCode": "cat_project",
+    "name": "Timesheet & Billable Hours Generator",
+    "khName": "ឧបករណ៍បង្កើតតារាងម៉ោងធ្វើការ និងម៉ោងគិតថ្លៃ",
+    "shortDescription": "Turn daily time entries into regular and overtime hours, a billable total and a timesheet as JSON, CSV or PDF.",
+    "khShortDesc": "បំលែងកំណត់ត្រាម៉ោងប្រចាំថ្ងៃទៅជាម៉ោងធម្មតា និងម៉ោងបន្ថែម សរុបគិតថ្លៃ និងតារាងម៉ោងជា JSON CSV ឬ PDF។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "timesheet-billable-hours-generator",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "entries",
+          "label": "Entries (date | start-end | break minutes | project | billable yes/no)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "2026-03-02 | 09:00-18:00 | 60 | Website | yes",
+          "example": "2026-03-02 | 09:00-18:00 | 60 | Website | yes\n2026-03-03 | 08:00-19:00 | 60 | Website | yes\n2026-03-04 | 09:00-13:00 | 0 | Admin | no\n2026-03-05 | 09:30-17:30 | 30 | App | yes"
+        },
+        {
+          "name": "name",
+          "label": "Name on the timesheet",
+          "type": "text",
+          "required": false,
+          "default": "Sok Dara",
+          "placeholder": "Name",
+          "example": "Sok Dara"
+        },
+        {
+          "name": "daily_limit",
+          "label": "Regular hours per day",
+          "type": "number",
+          "min": 1,
+          "max": 24,
+          "default": 8.0
+        },
+        {
+          "name": "weekly_limit",
+          "label": "Regular hours per week",
+          "type": "number",
+          "min": 1,
+          "max": 168,
+          "default": 40.0
+        },
+        {
+          "name": "rate",
+          "label": "Hourly rate (optional)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 50.0
+        },
+        {
+          "name": "ot_mult",
+          "label": "Overtime pay multiplier",
+          "type": "number",
+          "min": 1,
+          "max": 5,
+          "default": 1.5
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Report on screen"
+            },
+            {
+              "value": "csv",
+              "label": "CSV file"
+            },
+            {
+              "value": "pdf",
+              "label": "PDF timesheet"
+            }
+          ]
+        }
+      ],
+      "output": "json|csv|pdf"
+    }
+  },
+  {
+    "code": "proj_002",
+    "slug": "project-milestone-deadline-planner",
+    "categoryCode": "cat_project",
+    "name": "Project Milestone & Deadline Planner",
+    "khName": "ឧបករណ៍គ្រោងចំណុចសំខាន់ និងកាលកំណត់គម្រោង",
+    "shortDescription": "From tasks with durations and dependencies, find the critical path, each task's start and finish dates, slack and the project end date.",
+    "khShortDesc": "ពីកិច្ចការដែលមានរយៈពេល និងភាពអាស្រ័យ រកផ្លូវសំខាន់ កាលបរិច្ឆេទចាប់ផ្តើម និងបញ្ចប់ ពេលទំនេរ និងកាលបរិច្ឆេទបញ្ចប់គម្រោង។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "project-milestone-deadline-planner",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "start",
+          "label": "Project start (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-02",
+          "placeholder": "2026-03-02",
+          "example": "2026-03-02"
+        },
+        {
+          "name": "tasks",
+          "label": "Tasks (id | name | working days | depends on ids, comma separated)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "A | Design | 3 |",
+          "example": "A | Design | 3 |\nB | Build front end | 2 | A\nC | Build back end | 4 | A\nD | Launch | 1 | B, C"
+        },
+        {
+          "name": "weekends",
+          "label": "Count weekends as working days",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "deadline",
+          "label": "Deadline (optional, YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "2026-03-20",
+          "example": "2026-03-20"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_003",
+    "slug": "sprint-velocity-capacity-planner",
+    "categoryCode": "cat_project",
+    "name": "Sprint Velocity & Capacity Planner",
+    "khName": "ឧបករណ៍គ្រោងល្បឿន និងសមត្ថភាពស្ព្រីន",
+    "shortDescription": "Work out team capacity in hours and a realistic story-point commitment from members, time off, focus factor and past velocities.",
+    "khShortDesc": "គណនាសមត្ថភាពក្រុមជាម៉ោង និងចំនួន story point ដែលអាចធ្វើបានពីសមាជិក ថ្ងៃឈប់ កត្តាផ្តោតអារម្មណ៍ និងល្បឿនកន្លងមក។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sprint-velocity-capacity-planner",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "members",
+          "label": "Team (name | days in sprint | days off | hours per day, optional)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Dara | 10 | 0 | 6",
+          "example": "Dara | 10 | 0 | 6\nMaly | 10 | 2 | 6\nVuthy | 10 | 0 | 6"
+        },
+        {
+          "name": "focus",
+          "label": "Focus factor (share of time on sprint work)",
+          "type": "number",
+          "min": 0.1,
+          "max": 1.0,
+          "default": 0.7
+        },
+        {
+          "name": "velocities",
+          "label": "Past velocities (points, comma or line separated)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "21, 18, 24, 20",
+          "example": "21, 18, 24, 20"
+        },
+        {
+          "name": "window",
+          "label": "Average the last N sprints",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 3
+        },
+        {
+          "name": "hours_per_point",
+          "label": "Hours per point (optional, 0 = skip)",
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_004",
+    "slug": "raci-responsibility-matrix-builder",
+    "categoryCode": "cat_project",
+    "name": "RACI Responsibility Matrix Builder",
+    "khName": "ឧបករណ៍បង្កើតតារាង RACI ទទួលខុសត្រូវ",
+    "shortDescription": "Check a tasks-by-roles RACI chart (one Accountable, at least one Responsible) and get it as a Markdown, HTML or CSV table.",
+    "khShortDesc": "ពិនិត្យតារាង RACI កិច្ចការតាមតួនាទី (មាន Accountable មួយ និង Responsible យ៉ាងតិចមួយ) ហើយទទួលបានជាតារាង Markdown HTML ឬ CSV។",
+    "limitations": "Text boxes are limited to 5,000 lines. Documents are made on our server and deleted shortly after.",
+    "group": "docs",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "raci-responsibility-matrix-builder",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "matrix",
+          "label": "Matrix (CSV: task, then one column per person or role; cells R, A, C, I)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "task,PM,Dev,QA,Client",
+          "example": "task,PM,Dev,QA,Client\nWrite spec,A,R,C,I\nBuild feature,A,R,I,\nTest release,I,C,R,\nSign off,R,,C,A"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Report with table"
+            },
+            {
+              "value": "md",
+              "label": "Markdown file"
+            },
+            {
+              "value": "html",
+              "label": "HTML file"
+            },
+            {
+              "value": "csv",
+              "label": "CSV file"
+            }
+          ]
+        }
+      ],
+      "output": "json|md|html|csv"
+    }
+  },
+  {
+    "code": "proj_005",
+    "slug": "pert-three-point-estimator",
+    "categoryCode": "cat_project",
+    "name": "PERT Three-Point Estimator",
+    "khName": "ឧបករណ៍ប៉ាន់ស្មាន PERT បីចំណុច",
+    "shortDescription": "From optimistic, most likely and pessimistic estimates, get the expected duration, standard deviation and a 95% range for each task and the whole project.",
+    "khShortDesc": "ពីការប៉ាន់ស្មានសុទិដ្ឋិនិយម ទំនងបំផុត និងទុទិដ្ឋិនិយម ទទួលបានរយៈពេលរំពឹងទុក គម្លាតស្តង់ដារ និងជួរ ៩៥% សម្រាប់កិច្ចការនីមួយៗ និងគម្រោងទាំងមូល។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pert-three-point-estimator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "tasks",
+          "label": "Tasks (name | optimistic | most likely | pessimistic)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Design | 2 | 4 | 12",
+          "example": "Design | 2 | 4 | 12\nBuild | 5 | 8 | 17\nTest | 2 | 3 | 8"
+        },
+        {
+          "name": "unit",
+          "label": "Unit",
+          "type": "text",
+          "required": false,
+          "default": "days",
+          "placeholder": "days",
+          "example": "days"
+        },
+        {
+          "name": "deadline",
+          "label": "Deadline in the same unit (optional, 0 = none)",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_006",
+    "slug": "meeting-agenda-minutes-formatter",
+    "categoryCode": "cat_project",
+    "name": "Meeting Agenda & Minutes Formatter",
+    "khName": "ឧបករណ៍រៀបចំរបៀបវារៈ និងកំណត់ហេតុប្រជុំ",
+    "shortDescription": "Turn agenda items, notes, decisions and action items into clean meeting minutes as Markdown or a PDF.",
+    "khShortDesc": "បំលែងរបៀបវារៈ កំណត់ចំណាំ ការសម្រេចចិត្ត និងសកម្មភាពទៅជាកំណត់ហេតុប្រជុំស្អាតជា Markdown ឬ PDF។",
+    "limitations": "Text boxes are limited to 5,000 lines. Documents are made on our server and deleted shortly after.",
+    "group": "docs",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "meeting-agenda-minutes-formatter",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Meeting title",
+          "type": "text",
+          "required": false,
+          "default": "Weekly project sync",
+          "placeholder": "Title",
+          "example": "Weekly project sync"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-06",
+          "placeholder": "2026-03-06",
+          "example": "2026-03-06"
+        },
+        {
+          "name": "time",
+          "label": "Time or place (optional)",
+          "type": "text",
+          "required": false,
+          "default": "10:00, Room 2",
+          "example": "10:00, Room 2"
+        },
+        {
+          "name": "attendees",
+          "label": "Attendees (one per line or comma separated)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Dara",
+          "example": "Dara\nMaly\nVuthy"
+        },
+        {
+          "name": "agenda",
+          "label": "Agenda items (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Status update",
+          "example": "Status update\nBudget review\nNext steps"
+        },
+        {
+          "name": "notes",
+          "label": "Discussion notes",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Budget is on track. Design review moved to Friday.",
+          "example": "Budget is on track. Design review moved to Friday."
+        },
+        {
+          "name": "decisions",
+          "label": "Decisions (one per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Launch date stays 2026-04-01",
+          "example": "Launch date stays 2026-04-01"
+        },
+        {
+          "name": "actions",
+          "label": "Action items (owner | task | due date)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Dara | Send revised plan | 2026-03-09",
+          "example": "Dara | Send revised plan | 2026-03-09\nMaly | Book the review room | 2026-03-08"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown"
+            },
+            {
+              "value": "pdf",
+              "label": "PDF"
+            }
+          ]
+        }
+      ],
+      "output": "md|pdf"
+    }
+  },
+  {
+    "code": "proj_007",
+    "slug": "eisenhower-task-prioritizer",
+    "categoryCode": "cat_project",
+    "name": "Eisenhower Task Prioritizer",
+    "khName": "ឧបករណ៍តម្រៀបអាទិភាពកិច្ចការ Eisenhower",
+    "shortDescription": "Score tasks for urgency and importance and sort them into the four Eisenhower quadrants: do first, schedule, delegate and drop.",
+    "khShortDesc": "ដាក់ពិន្ទុកិច្ចការតាមភាពបន្ទាន់ និងសារៈសំខាន់ ហើយតម្រៀបទៅក្នុងបួនប្រភេទ Eisenhower៖ ធ្វើមុន កំណត់ពេល ប្រគល់ និងបោះបង់។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "eisenhower-task-prioritizer",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "tasks",
+          "label": "Tasks (name | urgency 1-10 | importance 1-10)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Fix payment bug | 9 | 9",
+          "example": "Fix payment bug | 9 | 9\nPlan next quarter | 3 | 9\nReply to routine emails | 7 | 3\nBrowse social media | 4 | 1\nPrepare client demo | 8 | 8"
+        },
+        {
+          "name": "threshold",
+          "label": "A score at or above this counts as high",
+          "type": "number",
+          "min": 1,
+          "max": 10,
+          "default": 5
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_008",
+    "slug": "habit-tracker-printable-pdf",
+    "categoryCode": "cat_project",
+    "name": "Habit Tracker Printable PDF",
+    "khName": "ឧបករណ៍បង្កើតតារាងតាមដានទម្លាប់ PDF",
+    "shortDescription": "Make a printable habit tracker grid for a month or a week with your own habits and tick boxes.",
+    "khShortDesc": "បង្កើតតារាងតាមដានទម្លាប់ដែលអាចបោះពុម្ពបានសម្រាប់មួយខែ ឬមួយសប្តាហ៍ ជាមួយទម្លាប់របស់អ្នក និងប្រអប់ធីក។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "print",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "habit-tracker-printable-pdf",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "habits",
+          "label": "Habits (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Drink 2 litres of water",
+          "example": "Drink 2 litres of water\nExercise 30 minutes\nRead 20 pages\nMeditate\nNo sugar"
+        },
+        {
+          "name": "span",
+          "label": "Period",
+          "type": "select",
+          "default": "month",
+          "options": [
+            {
+              "value": "month",
+              "label": "A whole month"
+            },
+            {
+              "value": "week",
+              "label": "One week"
+            }
+          ]
+        },
+        {
+          "name": "month",
+          "label": "Month (YYYY-MM) or week start (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-02",
+          "placeholder": "2026-02",
+          "example": "2026-02"
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "default": "Habit tracker",
+          "placeholder": "Habit tracker",
+          "example": "Habit tracker"
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "extra_rows",
+          "label": "Empty extra rows",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 2
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "proj_009",
+    "slug": "daily-weekly-planner-pdf",
+    "categoryCode": "cat_project",
+    "name": "Daily & Weekly Planner PDF",
+    "khName": "ឧបករណ៍បង្កើតកាលវិភាគប្រចាំថ្ងៃ និងសប្តាហ៍ PDF",
+    "shortDescription": "Make a printable daily or weekly planner with time blocks, your top three goals and a notes area.",
+    "khShortDesc": "បង្កើតកាលវិភាគប្រចាំថ្ងៃ ឬសប្តាហ៍ដែលអាចបោះពុម្ពបាន ជាមួយប្លុកម៉ោង គោលដៅសំខាន់បីរបស់អ្នក និងកន្លែងកំណត់ចំណាំ។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "print",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "daily-weekly-planner-pdf",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "kind",
+          "label": "Planner",
+          "type": "select",
+          "default": "daily",
+          "options": [
+            {
+              "value": "daily",
+              "label": "Daily"
+            },
+            {
+              "value": "weekly",
+              "label": "Weekly (Monday to Sunday)"
+            }
+          ]
+        },
+        {
+          "name": "date",
+          "label": "Date or week start (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-02",
+          "placeholder": "2026-03-02",
+          "example": "2026-03-02"
+        },
+        {
+          "name": "start_hour",
+          "label": "First hour",
+          "type": "number",
+          "min": 0,
+          "max": 23,
+          "default": 7
+        },
+        {
+          "name": "end_hour",
+          "label": "Last hour",
+          "type": "number",
+          "min": 1,
+          "max": 24,
+          "default": 21
+        },
+        {
+          "name": "step",
+          "label": "Block length",
+          "type": "select",
+          "default": "60",
+          "options": [
+            {
+              "value": "30",
+              "label": "30 minutes"
+            },
+            {
+              "value": "60",
+              "label": "1 hour"
+            }
+          ]
+        },
+        {
+          "name": "goals",
+          "label": "Top 3 goals (one per line, optional)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Finish proposal",
+          "example": "Finish proposal\nWorkout\nCall the bank"
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "default": "Planner",
+          "placeholder": "Planner",
+          "example": "Planner"
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "proj_010",
+    "slug": "okr-goal-progress-calculator",
+    "categoryCode": "cat_project",
+    "name": "OKR Goal Progress Calculator",
+    "khName": "ឧបករណ៍គណនាវឌ្ឍនភាពគោលដៅ OKR",
+    "shortDescription": "Score objectives and weighted key results from start, current and target values and get overall progress with an on-track, at-risk or off-track status.",
+    "khShortDesc": "ដាក់ពិន្ទុគោលដៅ និងលទ្ធផលគន្លឹះដែលមានទម្ងន់ ពីតម្លៃចាប់ផ្តើម បច្ចុប្បន្ន និងគោលដៅ ហើយទទួលបានវឌ្ឍនភាពសរុប និងស្ថានភាព។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "okr-goal-progress-calculator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "rows",
+          "label": "Key results (CSV: objective, key_result, start, current, target, weight)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "objective,key_result,start,current,target,weight",
+          "example": "objective,key_result,start,current,target,weight\nGrow revenue,Monthly sales,0,50,100,1\nGrow revenue,Cut refund rate (%),10,5,0,1\nImprove quality,Bugs fixed,0,12,10,2"
+        },
+        {
+          "name": "good",
+          "label": "On track at or above (%)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 70.0
+        },
+        {
+          "name": "risk",
+          "label": "At risk at or above (%)",
+          "type": "number",
+          "min": 0,
+          "max": 99,
+          "default": 40.0
+        },
+        {
+          "name": "cap",
+          "label": "Cap each key result at 100%",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_011",
+    "slug": "checklist-markdown-to-printable-pdf",
+    "categoryCode": "cat_project",
+    "name": "Checklist to Printable PDF",
+    "khName": "ឧបករណ៍បំលែងបញ្ជីត្រួតពិនិត្យទៅជា PDF បោះពុម្ព",
+    "shortDescription": "Turn a nested Markdown-style checklist into a clean printable PDF with tick boxes, sections and indentation.",
+    "khShortDesc": "បំលែងបញ្ជីត្រួតពិនិត្យបែប Markdown ដែលមានកម្រិតទៅជា PDF ស្អាតសម្រាប់បោះពុម្ពជាមួយប្រអប់ធីក ផ្នែក និងការចូលបន្ទាត់។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "print",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "checklist-markdown-to-printable-pdf",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "default": "Launch checklist",
+          "placeholder": "Title",
+          "example": "Launch checklist"
+        },
+        {
+          "name": "items",
+          "label": "Checklist (use - [ ] for items, # for headings, indent by 2 spaces)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "# Before launch",
+          "example": "# Before launch\n- [ ] Final testing\n  - [ ] Payment flow\n  - [ ] Mobile layout\n- [x] Backup the database\n# After launch\n- [ ] Announce on social media\n- [ ] Monitor errors"
+        },
+        {
+          "name": "show_done",
+          "label": "Show items marked [x] as ticked",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "font",
+          "label": "Text size (pt)",
+          "type": "number",
+          "min": 8,
+          "max": 18,
+          "default": 11
+        },
+        {
+          "name": "accent",
+          "label": "Accent colour",
+          "type": "text",
+          "required": false,
+          "default": "#2563EB",
+          "placeholder": "#2563EB",
+          "example": "#2563EB"
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  },
+  {
+    "code": "proj_012",
+    "slug": "team-standup-report-formatter",
+    "categoryCode": "cat_project",
+    "name": "Team Standup Report Formatter",
+    "khName": "ឧបករណ៍រៀបចំរបាយការណ៍ប្រជុំប្រចាំថ្ងៃរបស់ក្រុម",
+    "shortDescription": "Turn each person's yesterday, today and blockers into a tidy digest for Slack, Markdown or plain text.",
+    "khShortDesc": "បំលែងអ្វីដែលបានធ្វើម្សិលមិញ ថ្ងៃនេះ និងឧបសគ្គរបស់មនុស្សម្នាក់ៗទៅជាសេចក្តីសង្ខេបស្អាតសម្រាប់ Slack Markdown ឬអក្សរធម្មតា។",
+    "limitations": "Text boxes are limited to 5,000 lines. Documents are made on our server and deleted shortly after.",
+    "group": "docs",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "team-standup-report-formatter",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "team",
+          "label": "Team name",
+          "type": "text",
+          "required": false,
+          "default": "Platform team",
+          "placeholder": "Team",
+          "example": "Platform team"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-06",
+          "placeholder": "2026-03-06",
+          "example": "2026-03-06"
+        },
+        {
+          "name": "members",
+          "label": "Members (name | yesterday | today | blockers) separate items with ;",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Dara | Fixed login bug; Reviewed PR 12 | Start payment API | None",
+          "example": "Dara | Fixed login bug; Reviewed PR 12 | Start payment API | None\nMaly | Wrote test plan | Run QA on release; Update docs | Waiting for staging access\nVuthy | Deployed v1.2 | Monitor errors | none"
+        },
+        {
+          "name": "style",
+          "label": "Format",
+          "type": "select",
+          "default": "slack",
+          "options": [
+            {
+              "value": "slack",
+              "label": "Slack"
+            },
+            {
+              "value": "markdown",
+              "label": "Markdown"
+            },
+            {
+              "value": "plain",
+              "label": "Plain text"
+            }
+          ]
+        },
+        {
+          "name": "blockers_first",
+          "label": "Show blockers at the top",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_013",
+    "slug": "risk-matrix-score-calculator",
+    "categoryCode": "cat_project",
+    "name": "Risk Matrix & Score Calculator",
+    "khName": "ឧបករណ៍គណនាម៉ាទ្រីស និងពិន្ទុហានិភ័យ",
+    "shortDescription": "Score risks as likelihood times impact, sort a risk register and draw the 5 by 5 risk matrix as an SVG or PNG.",
+    "khShortDesc": "ដាក់ពិន្ទុហានិភ័យជាភាពទំនងគុណផលប៉ះពាល់ តម្រៀបបញ្ជីហានិភ័យ និងគូរម៉ាទ្រីសហានិភ័យ 5 គុណ 5 ជា SVG ឬ PNG។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "risk-matrix-score-calculator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "risks",
+          "label": "Risks (name | likelihood 1-5 | impact 1-5 | owner, optional)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Key developer leaves | 3 | 4 | PM",
+          "example": "Key developer leaves | 3 | 4 | PM\nServer outage | 2 | 5 | Ops\nScope creep | 4 | 3 | PM\nLate vendor delivery | 3 | 2 | Buyer\nData breach | 1 | 5 | Security"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Register on screen"
+            },
+            {
+              "value": "svg",
+              "label": "Matrix as SVG"
+            },
+            {
+              "value": "png",
+              "label": "Matrix as PNG"
+            }
+          ]
+        }
+      ],
+      "output": "json|svg|png"
+    }
+  },
+  {
+    "code": "proj_014",
+    "slug": "decision-weighted-scoring-matrix",
+    "categoryCode": "cat_project",
+    "name": "Decision Weighted Scoring Matrix",
+    "khName": "ឧបករណ៍ម៉ាទ្រីសដាក់ពិន្ទុជម្រើសតាមទម្ងន់",
+    "shortDescription": "Rank options by scoring them against weighted criteria, with a clear winner, margins and each criterion's contribution.",
+    "khShortDesc": "ចាត់ថ្នាក់ជម្រើសដោយដាក់ពិន្ទុតាមលក្ខណៈវិនិច្ឆ័យដែលមានទម្ងន់ ជាមួយអ្នកឈ្នះច្បាស់លាស់ គម្លាត និងការរួមចំណែករបស់លក្ខណៈវិនិច្ឆ័យនីមួយៗ។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "decision-weighted-scoring-matrix",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "criteria",
+          "label": "Criteria (name | weight)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Price | 3",
+          "example": "Price | 3\nQuality | 5\nSpeed | 2"
+        },
+        {
+          "name": "scores",
+          "label": "Scores (CSV: option, then one score per criterion in the same order)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "option,Price,Quality,Speed",
+          "example": "option,Price,Quality,Speed\nVendor A,8,6,7\nVendor B,5,9,6\nVendor C,9,5,9"
+        },
+        {
+          "name": "scale",
+          "label": "Highest possible score",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 10.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_015",
+    "slug": "pomodoro-session-log-calculator",
+    "categoryCode": "cat_project",
+    "name": "Pomodoro Session Planner & Log",
+    "khName": "ឧបករណ៍គ្រោង និងកត់ត្រា Pomodoro",
+    "shortDescription": "Plan a run of pomodoros with short and long breaks: get the clock times of every block, the finish time and your focus ratio.",
+    "khShortDesc": "គ្រោងស៊េរី pomodoro ជាមួយការសម្រាកខ្លី និងវែង៖ ទទួលបានម៉ោងនៃប្លុកនីមួយៗ ម៉ោងបញ្ចប់ និងសមាមាត្រផ្តោតអារម្មណ៍។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pomodoro-session-log-calculator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "Pomodoros to do",
+          "type": "number",
+          "min": 1,
+          "max": 40,
+          "default": 8
+        },
+        {
+          "name": "work",
+          "label": "Focus minutes",
+          "type": "number",
+          "min": 5,
+          "max": 120,
+          "default": 25
+        },
+        {
+          "name": "short_break",
+          "label": "Short break (min)",
+          "type": "number",
+          "min": 1,
+          "max": 60,
+          "default": 5
+        },
+        {
+          "name": "long_break",
+          "label": "Long break (min)",
+          "type": "number",
+          "min": 1,
+          "max": 120,
+          "default": 15
+        },
+        {
+          "name": "long_every",
+          "label": "Long break after every N pomodoros",
+          "type": "number",
+          "min": 2,
+          "max": 12,
+          "default": 4
+        },
+        {
+          "name": "start",
+          "label": "Start time (HH:MM)",
+          "type": "text",
+          "required": false,
+          "default": "09:00",
+          "placeholder": "09:00",
+          "example": "09:00"
+        },
+        {
+          "name": "task",
+          "label": "Task name (optional)",
+          "type": "text",
+          "required": false,
+          "default": "Write the report",
+          "example": "Write the report"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_016",
+    "slug": "kanban-wip-limit-throughput-calculator",
+    "categoryCode": "cat_project",
+    "name": "Kanban WIP Limit & Throughput Calculator",
+    "khName": "ឧបករណ៍គណនាដែនកំណត់ WIP និងបរិមាណចេញរបស់ Kanban",
+    "shortDescription": "Use Little's Law to link work in progress, throughput and cycle time, and check your board columns against their WIP limits.",
+    "khShortDesc": "ប្រើច្បាប់ Little ដើម្បីភ្ជាប់ការងារកំពុងធ្វើ បរិមាណចេញ និងរយៈពេលវដ្ត ហើយពិនិត្យជួរឈរក្តារ Kanban ទល់នឹងដែនកំណត់ WIP។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "kanban-wip-limit-throughput-calculator",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "solve",
+          "label": "Find",
+          "type": "select",
+          "default": "cycle",
+          "options": [
+            {
+              "value": "cycle",
+              "label": "Average cycle time"
+            },
+            {
+              "value": "wip",
+              "label": "WIP needed"
+            },
+            {
+              "value": "throughput",
+              "label": "Throughput"
+            }
+          ]
+        },
+        {
+          "name": "wip",
+          "label": "Work in progress (cards)",
+          "type": "number",
+          "min": 0.01,
+          "max": 100000,
+          "default": 12.0
+        },
+        {
+          "name": "throughput",
+          "label": "Throughput (cards finished per week)",
+          "type": "number",
+          "min": 0.01,
+          "max": 100000,
+          "default": 4.0
+        },
+        {
+          "name": "cycle",
+          "label": "Average cycle time (weeks)",
+          "type": "number",
+          "min": 0.01,
+          "max": 1000,
+          "default": 3.0
+        },
+        {
+          "name": "columns",
+          "label": "Board columns (name | cards now | WIP limit)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "To do | 14 | 0",
+          "example": "To do | 14 | 0\nDoing | 5 | 3\nReview | 2 | 3\nDone | 40 | 0"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_017",
+    "slug": "meeting-cost-calculator",
+    "categoryCode": "cat_project",
+    "name": "Meeting Cost Calculator",
+    "khName": "ឧបករណ៍គណនាថ្លៃប្រជុំ",
+    "shortDescription": "See what a meeting really costs in salary time, per minute, per year if it repeats, and what you save by trimming it.",
+    "khShortDesc": "មើលថាតើកិច្ចប្រជុំចំណាយអស់ប៉ុន្មានជាពេលវេលាប្រាក់ខែ ក្នុងមួយនាទី ក្នុងមួយឆ្នាំបើធ្វើដដែលៗ និងអ្វីដែលអ្នកសន្សំបានពេលកាត់បន្ថយ។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "meeting-cost-calculator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "people",
+          "label": "Attendees (role | how many | cost per hour)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Manager | 2 | 60",
+          "example": "Manager | 2 | 60\nDeveloper | 5 | 40"
+        },
+        {
+          "name": "minutes",
+          "label": "Meeting length (minutes)",
+          "type": "number",
+          "min": 1,
+          "max": 1440,
+          "default": 60
+        },
+        {
+          "name": "per_week",
+          "label": "Times per week",
+          "type": "number",
+          "min": 0.1,
+          "max": 50,
+          "default": 1.0
+        },
+        {
+          "name": "weeks",
+          "label": "Weeks per year",
+          "type": "number",
+          "min": 1,
+          "max": 52,
+          "default": 48
+        },
+        {
+          "name": "trim",
+          "label": "Minutes you could cut",
+          "type": "number",
+          "min": 0,
+          "max": 1440,
+          "default": 15
+        },
+        {
+          "name": "currency",
+          "label": "Currency symbol",
+          "type": "text",
+          "required": false,
+          "default": "$",
+          "placeholder": "$",
+          "example": "$"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_018",
+    "slug": "story-point-velocity-forecaster",
+    "categoryCode": "cat_project",
+    "name": "Story Point Velocity Forecaster",
+    "khName": "ឧបករណ៍ព្យាករណ៍ Story Point តាមល្បឿន",
+    "shortDescription": "Forecast when a backlog will be done from past sprint velocities, with best, likely and worst-case finish dates.",
+    "khShortDesc": "ព្យាករណ៍ពេលដែល backlog នឹងបញ្ចប់ ពីល្បឿនស្ព្រីនកន្លងមក ជាមួយកាលបរិច្ឆេទបញ្ចប់ល្អបំផុត ទំនង និងអាក្រក់បំផុត។",
+    "limitations": "Lists can hold up to 500 rows. Dates must be YYYY-MM-DD and numbers must be real numbers in a sensible range. These are planning aids: check them against your own project rules.",
+    "group": "plan",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "story-point-velocity-forecaster",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "remaining",
+          "label": "Story points left in the backlog",
+          "type": "number",
+          "min": 1,
+          "max": 1000000,
+          "default": 100
+        },
+        {
+          "name": "velocities",
+          "label": "Past velocities (points, comma or line separated)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "20, 25, 15, 20",
+          "example": "20, 25, 15, 20"
+        },
+        {
+          "name": "window",
+          "label": "Use the last N sprints",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 4
+        },
+        {
+          "name": "sprint_weeks",
+          "label": "Sprint length (weeks)",
+          "type": "number",
+          "min": 1,
+          "max": 6,
+          "default": 2
+        },
+        {
+          "name": "start",
+          "label": "Next sprint starts (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2027-01-04",
+          "placeholder": "2027-01-04",
+          "example": "2027-01-04"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "proj_019",
+    "slug": "retrospective-action-board-formatter",
+    "categoryCode": "cat_project",
+    "name": "Retrospective Action Board Formatter",
+    "khName": "ឧបករណ៍រៀបចំក្តារសកម្មភាពពិនិត្យឡើងវិញ",
+    "shortDescription": "Sort sprint retrospective notes into What went well, What to improve and Action items with owners and due dates, as Markdown, HTML or CSV.",
+    "khShortDesc": "តម្រៀបកំណត់ត្រាពិនិត្យស្ព្រីនទៅជា អ្វីដែលល្អ អ្វីដែលត្រូវកែលម្អ និងសកម្មភាព ជាមួយអ្នកទទួលខុសត្រូវ និងកាលកំណត់ ជា Markdown HTML ឬ CSV។",
+    "limitations": "Text boxes are limited to 5,000 lines. Documents are made on our server and deleted shortly after.",
+    "group": "docs",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "retrospective-action-board-formatter",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "notes",
+          "label": "Notes (+ went well, - to improve, > action | owner | due date)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "+ Demos were clear",
+          "example": "+ Demos were clear\n+ Fast deploys\n- Code reviews are slow\n- Too many meetings\n> Set a 24h review rule | Dara | 2027-01-15\n> Cancel the Friday sync | Maly | 2027-01-08"
+        },
+        {
+          "name": "sprint",
+          "label": "Sprint name",
+          "type": "text",
+          "required": false,
+          "default": "Sprint 14",
+          "placeholder": "Sprint",
+          "example": "Sprint 14"
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "md",
+          "options": [
+            {
+              "value": "md",
+              "label": "Markdown file"
+            },
+            {
+              "value": "html",
+              "label": "HTML file"
+            },
+            {
+              "value": "csv",
+              "label": "CSV file (actions)"
+            },
+            {
+              "value": "json",
+              "label": "Report on screen"
+            }
+          ]
+        }
+      ],
+      "output": "md|html|csv|json"
+    }
+  },
+  {
+    "code": "proj_020",
+    "slug": "swot-analysis-matrix-pdf",
+    "categoryCode": "cat_project",
+    "name": "SWOT Analysis Matrix PDF",
+    "khName": "ឧបករណ៍បង្កើតតារាង SWOT PDF",
+    "shortDescription": "Turn your strengths, weaknesses, opportunities and threats into a clean two-by-two SWOT matrix PDF for printing or sharing.",
+    "khShortDesc": "បំលែងចំណុចខ្លាំង ចំណុចខ្សោយ ឱកាស និងការគំរាមកំហែងរបស់អ្នក ទៅជាតារាង SWOT 2x2 PDF ស្អាតសម្រាប់បោះពុម្ព ឬចែករំលែក។",
+    "limitations": "Text boxes are limited (up to 200 item lines). The PDF is made on our server from what you type and deleted shortly after. Check amounts, dates and tax rules before you send a document.",
+    "group": "print",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "swot-analysis-matrix-pdf",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "default": "SWOT: New cafe",
+          "placeholder": "Title",
+          "example": "SWOT: New cafe"
+        },
+        {
+          "name": "strengths",
+          "label": "Strengths (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Prime location",
+          "example": "Prime location\nExperienced barista"
+        },
+        {
+          "name": "weaknesses",
+          "label": "Weaknesses (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Small budget",
+          "example": "Small budget\nNo online presence"
+        },
+        {
+          "name": "opportunities",
+          "label": "Opportunities (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Growing tourism",
+          "example": "Growing tourism\nOffice delivery"
+        },
+        {
+          "name": "threats",
+          "label": "Threats (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "New competitor nearby",
+          "example": "New competitor nearby\nRising rent"
+        },
+        {
+          "name": "orientation",
+          "label": "Page",
+          "type": "select",
+          "default": "landscape",
+          "options": [
+            {
+              "value": "landscape",
+              "label": "Landscape"
+            },
+            {
+              "value": "portrait",
+              "label": "Portrait"
+            }
+          ]
+        },
+        {
+          "name": "paper",
+          "label": "Paper size",
+          "type": "select",
+          "default": "A4",
+          "options": [
+            {
+              "value": "A4",
+              "label": "A4"
+            },
+            {
+              "value": "LETTER",
+              "label": "US Letter"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
+    }
+  }
+]

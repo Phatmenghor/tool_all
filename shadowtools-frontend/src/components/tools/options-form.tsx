@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { OptionField } from "@/types/catalog";
 
 export type OptionValues = Record<string, string | number | boolean | undefined>;
@@ -54,6 +55,7 @@ interface Props {
 }
 
 export function OptionsForm({ fields, values, onChange, disabled }: Props) {
+  const { t } = useOptionalI18n();
   const set = (name: string, v: string | number | boolean | undefined) => onChange({ ...values, [name]: v });
   return (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -69,21 +71,30 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
               </div>
             ) : (
               <>
-                <Label htmlFor={id} className="text-sm">{f.label}{f.required && <span className="text-destructive"> *</span>}</Label>
+                <div className="flex items-center justify-between gap-2">
+                  <Label htmlFor={id} className="text-sm">{f.label}{f.required && <span className="text-destructive"> *</span>}</Label>
+                  {f.example !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password") && !disabled && (
+                    <button type="button" onClick={() => set(f.name, f.example)} className="text-xs font-medium text-primary underline-offset-2 hover:underline">
+                      {t("workspace.tryExample")}
+                    </button>
+                  )}
+                </div>
                 {f.type === "select" ? (
                   <Select value={String(values[f.name] ?? "")} onValueChange={(v) => set(f.name, v)} disabled={disabled}>
                     <SelectTrigger id={id}><SelectValue /></SelectTrigger>
                     <SelectContent>{f.options?.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
                   </Select>
                 ) : f.type === "textarea" ? (
-                  <Textarea id={id} rows={8} placeholder={`Enter ${f.label.toLowerCase()}`} value={String(values[f.name] ?? "")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled} className="font-mono text-sm" />
+                  <Textarea id={id} rows={f.rows ?? 8} placeholder={f.placeholder ?? `Enter ${f.label.toLowerCase()}`} value={String(values[f.name] ?? "")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled}
+                    spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-describedby={f.help ? `${id}-help` : undefined} className="max-h-[480px] min-h-[140px] font-mono text-sm leading-relaxed" />
                 ) : f.type === "color" ? (
                   <Input id={id} type="color" value={String(values[f.name] ?? "#000000")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled} className="h-10 w-20 p-1" />
                 ) : (
                   <Input
                     id={id}
                     type={f.type === "number" ? "number" : f.type === "password" ? "password" : "text"}
-                    placeholder={`Enter ${f.label.toLowerCase()}`}
+                    placeholder={f.placeholder ?? `Enter ${f.label.toLowerCase()}`}
+                    spellCheck={f.type === "password" || f.name !== "input" ? false : undefined}
                     value={String(values[f.name] ?? "")}
                     min={f.min}
                     max={f.max}

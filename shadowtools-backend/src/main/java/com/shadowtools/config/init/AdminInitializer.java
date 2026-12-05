@@ -24,7 +24,6 @@ public class AdminInitializer implements ApplicationRunner {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final com.shadowtools.features.auth.repository.RoleRepository roleRepository;
-    private final com.shadowtools.features.subscription.service.PlanLimitService planLimitService;
 
     @Override
     @Transactional
@@ -38,7 +37,6 @@ public class AdminInitializer implements ApplicationRunner {
         admin.setPassword(passwordEncoder.encode(init.getAdminPassword()));
         // the seeded system role with admin access
         admin.setRole(roleRepository.findByCodeIgnoreCaseAndIsDeletedFalse("ADMIN").orElseThrow().getCode());
-        admin.setPlan(planLimitService.defaultPlanCode());
         admin.setStatus(Status.ACTIVE);
         userRepository.save(admin);
         log.info("Created initial admin account: {}", init.getAdminEmail());

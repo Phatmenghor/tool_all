@@ -1,0 +1,1276 @@
+[
+  {
+    "code": "geo_001",
+    "slug": "coordinate-format-converter",
+    "categoryCode": "cat_geo",
+    "name": "Coordinate Format Converter",
+    "khName": "ឧបករណ៍បំលែងទម្រង់កូអរដោនេ",
+    "shortDescription": "Convert one coordinate between decimal degrees, degrees-minutes-seconds, degrees-decimal-minutes, UTM and Plus Code.",
+    "khShortDesc": "បំលែងកូអរដោនេមួយរវាងដឺក្រេទសភាគ ដឺក្រេ-នាទី-វិនាទី ដឺក្រេ-នាទីទសភាគ UTM និង Plus Code។",
+    "limitations": "Paste up to 5,000 lines or upload a file of up to a few megabytes. Latitude must be between -90 and 90 and longitude between -180 and 180. Everything is calculated on our server with maths only: there is no map and no internet lookup.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "coordinate-format-converter",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "coordinate",
+          "label": "Coordinate (any format)",
+          "type": "text",
+          "required": false,
+          "default": "11.5564, 104.9282",
+          "placeholder": "11°33'23.0\"N 104°55'41.5\"E",
+          "example": "11.5564, 104.9282"
+        },
+        {
+          "name": "order",
+          "label": "If it has no N/S/E/W, the order is",
+          "type": "select",
+          "default": "lat-lon",
+          "options": [
+            {
+              "value": "lat-lon",
+              "label": "Latitude, longitude"
+            },
+            {
+              "value": "lon-lat",
+              "label": "Longitude, latitude"
+            }
+          ]
+        },
+        {
+          "name": "decimals",
+          "label": "Decimal places",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 6
+        },
+        {
+          "name": "plus_length",
+          "label": "Plus Code length",
+          "type": "number",
+          "min": 2,
+          "max": 15,
+          "default": 10
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_002",
+    "slug": "geodesic-distance-bearing-calculator",
+    "categoryCode": "cat_geo",
+    "name": "Distance & Bearing Calculator",
+    "khName": "ឧបករណ៍គណនាចម្ងាយ និងទិសដៅ",
+    "shortDescription": "Get the distance between two points by Haversine and by Vincenty, in km, miles and nautical miles, plus the initial and final compass bearing.",
+    "khShortDesc": "ទទួលបានចម្ងាយរវាងចំណុចពីរតាម Haversine និង Vincenty ជា គីឡូម៉ែត្រ ម៉ែល និងម៉ាយល៍ទឹក ព្រមទាំងទិសដៅត្រីវិស័យដំបូង និងចុងក្រោយ។",
+    "limitations": "Latitude and longitude are checked, and up to 5,000 points are allowed. The Earth is modelled as the WGS 84 ellipsoid or a sphere of 6,371 km, so results are accurate for planning but not for surveying.",
+    "group": "measure",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "geodesic-distance-bearing-calculator",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "a",
+          "label": "Point A",
+          "type": "text",
+          "required": false,
+          "default": "40.6413, -73.7781",
+          "placeholder": "40.6413, -73.7781",
+          "example": "40.6413, -73.7781"
+        },
+        {
+          "name": "b",
+          "label": "Point B",
+          "type": "text",
+          "required": false,
+          "default": "51.4700, -0.4543",
+          "placeholder": "51.4700, -0.4543",
+          "example": "51.4700, -0.4543"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_003",
+    "slug": "gps-polygon-area-perimeter-calculator",
+    "categoryCode": "cat_geo",
+    "name": "GPS Polygon Area & Perimeter",
+    "khName": "ឧបករណ៍គណនាក្រឡាផ្ទៃ និងបរិមាត្រពហុកោណ GPS",
+    "shortDescription": "Measure the area and perimeter of a plot from its GPS corner points, in square metres, hectares, square kilometres and acres.",
+    "khShortDesc": "វាស់ក្រឡាផ្ទៃ និងបរិមាត្រនៃដីពីចំណុចជ្រុង GPS របស់វា ជាម៉ែត្រការ៉េ ហិកតា គីឡូម៉ែត្រការ៉េ និងអាក។",
+    "limitations": "Latitude and longitude are checked, and up to 5,000 points are allowed. The Earth is modelled as the WGS 84 ellipsoid or a sphere of 6,371 km, so results are accurate for planning but not for surveying.",
+    "group": "measure",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gps-polygon-area-perimeter-calculator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "points",
+          "label": "Corner points (lat, lon), one per line, in order around the edge",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "11.5000, 104.9000",
+          "example": "11.5000, 104.9000\n11.5000, 104.9100\n11.5100, 104.9100\n11.5100, 104.9000"
+        },
+        {
+          "name": "order",
+          "label": "If there is no N/S/E/W, the order is",
+          "type": "select",
+          "default": "lat-lon",
+          "options": [
+            {
+              "value": "lat-lon",
+              "label": "Latitude, longitude"
+            },
+            {
+              "value": "lon-lat",
+              "label": "Longitude, latitude"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_004",
+    "slug": "geographic-midpoint-bounding-box",
+    "categoryCode": "cat_geo",
+    "name": "Geographic Midpoint & Bounding Box",
+    "khName": "ឧបករណ៍រកចំណុចកណ្តាលភូមិសាស្ត្រ និងប្រអប់ព័ទ្ធជុំវិញ",
+    "shortDescription": "Find the geographic centre, the simple average and the bounding box of a list of coordinates, also across the 180° line.",
+    "khShortDesc": "រកចំណុចកណ្តាលភូមិសាស្ត្រ មធ្យមធម្មតា និងប្រអប់ព័ទ្ធជុំវិញនៃបញ្ជីកូអរដោនេ ទាំងឆ្លងកាត់បន្ទាត់ 180°។",
+    "limitations": "Latitude and longitude are checked, and up to 5,000 points are allowed. The Earth is modelled as the WGS 84 ellipsoid or a sphere of 6,371 km, so results are accurate for planning but not for surveying.",
+    "group": "measure",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "geographic-midpoint-bounding-box",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "points",
+          "label": "Coordinates (lat, lon), one per line",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "11.5564, 104.9282",
+          "example": "11.5564, 104.9282\n13.3633, 103.8564\n10.6104, 103.5296\n12.5657, 104.9910"
+        },
+        {
+          "name": "order",
+          "label": "If there is no N/S/E/W, the order is",
+          "type": "select",
+          "default": "lat-lon",
+          "options": [
+            {
+              "value": "lat-lon",
+              "label": "Latitude, longitude"
+            },
+            {
+              "value": "lon-lat",
+              "label": "Longitude, latitude"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_005",
+    "slug": "destination-point-bearing-calculator",
+    "categoryCode": "cat_geo",
+    "name": "Destination Point Calculator",
+    "khName": "ឧបករណ៍គណនាចំណុចគោលដៅតាមទិសដៅ",
+    "shortDescription": "From a start point, a compass bearing and a distance, find where you end up, on the WGS 84 ellipsoid or a sphere.",
+    "khShortDesc": "ពីចំណុចចាប់ផ្តើម ទិសដៅត្រីវិស័យ និងចម្ងាយ រកកន្លែងដែលអ្នកទៅដល់ លើ ellipsoid WGS 84 ឬស្វ៊ែរ។",
+    "limitations": "Latitude and longitude are checked, and up to 5,000 points are allowed. The Earth is modelled as the WGS 84 ellipsoid or a sphere of 6,371 km, so results are accurate for planning but not for surveying.",
+    "group": "measure",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "destination-point-bearing-calculator",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "start",
+          "label": "Start point",
+          "type": "text",
+          "required": false,
+          "default": "11.5564, 104.9282",
+          "placeholder": "11.5564, 104.9282",
+          "example": "11.5564, 104.9282"
+        },
+        {
+          "name": "bearing",
+          "label": "Bearing (degrees clockwise from north)",
+          "type": "number",
+          "min": 0,
+          "max": 360,
+          "default": 45.0
+        },
+        {
+          "name": "distance",
+          "label": "Distance",
+          "type": "number",
+          "min": 0,
+          "max": 20015,
+          "default": 100.0
+        },
+        {
+          "name": "unit",
+          "label": "Distance unit",
+          "type": "select",
+          "default": "km",
+          "options": [
+            {
+              "value": "km",
+              "label": "Kilometres"
+            },
+            {
+              "value": "mi",
+              "label": "Miles"
+            },
+            {
+              "value": "nmi",
+              "label": "Nautical miles"
+            },
+            {
+              "value": "m",
+              "label": "Metres"
+            },
+            {
+              "value": "ft",
+              "label": "Feet"
+            }
+          ]
+        },
+        {
+          "name": "model",
+          "label": "Earth model",
+          "type": "select",
+          "default": "ellipsoid",
+          "options": [
+            {
+              "value": "ellipsoid",
+              "label": "WGS 84 ellipsoid (Vincenty)"
+            },
+            {
+              "value": "sphere",
+              "label": "Sphere (6,371 km)"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_006",
+    "slug": "gpx-kml-geojson-converter",
+    "categoryCode": "cat_geo",
+    "name": "GPX, KML & GeoJSON Converter",
+    "khName": "ឧបករណ៍បំលែង GPX KML និង GeoJSON",
+    "shortDescription": "Convert between GPX, KML and GeoJSON files safely (XML is read with protection against entity attacks).",
+    "khShortDesc": "បំលែងរវាងឯកសារ GPX KML និង GeoJSON ដោយសុវត្ថិភាព (XML ត្រូវបានអានដោយមានការការពារប្រឆាំងការវាយប្រហារ entity)។",
+    "limitations": "Paste up to 5,000 lines or upload a file of up to a few megabytes. Latitude must be between -90 and 90 and longitude between -180 and 180. Everything is calculated on our server with maths only: there is no map and no internet lookup.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gpx-kml-geojson-converter",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": {
+        "label": "File (or paste the text below)",
+        "accept": [
+          ".gpx",
+          ".kml",
+          ".geojson",
+          ".json",
+          ".xml",
+          ".txt"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "content",
+          "label": "Or paste the GPX, KML or GeoJSON text",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"",
+          "example": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"Royal Palace\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[104.9310,11.5640]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Riverside walk\"},\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[104.9310,11.5640],[104.9340,11.5600],[104.9380,11.5560]]}}]}"
+        },
+        {
+          "name": "to",
+          "label": "Convert to",
+          "type": "select",
+          "default": "kml",
+          "options": [
+            {
+              "value": "geojson",
+              "label": "GeoJSON"
+            },
+            {
+              "value": "kml",
+              "label": "KML"
+            },
+            {
+              "value": "gpx",
+              "label": "GPX"
+            }
+          ]
+        }
+      ],
+      "output": "geojson|kml|gpx"
+    }
+  },
+  {
+    "code": "geo_007",
+    "slug": "gpx-track-stats-analyzer",
+    "categoryCode": "cat_geo",
+    "name": "GPX Track Stats Analyzer",
+    "khName": "ឧបករណ៍វិភាគស្ថិតិផ្លូវ GPX",
+    "shortDescription": "Read a GPX or KML track and get total distance, elevation gain and loss, duration, moving time, average and maximum speed and pace.",
+    "khShortDesc": "អាន track GPX ឬ KML ហើយទទួលបានចម្ងាយសរុប កម្ពស់ឡើង និងចុះ រយៈពេល ពេលធ្វើចលនា ល្បឿនមធ្យម និងអតិបរមា និង pace។",
+    "limitations": "Uploads must be GPX, KML or GeoJSON text files (read safely: external entities and scripts are not allowed) with up to 200,000 points. Sun times are calculated, not looked up, and are accurate to about a minute.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gpx-track-stats-analyzer",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": {
+        "label": "File (or paste the text below)",
+        "accept": [
+          ".gpx",
+          ".kml",
+          ".geojson",
+          ".json",
+          ".xml",
+          ".txt"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "content",
+          "label": "Or paste the GPX or KML text",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "<gpx version=\"1.1\"><trk><trkseg><trkpt lat=\"0\" lon=\"0\"><ele>10</ele><time>2026-0",
+          "example": "<gpx version=\"1.1\"><trk><trkseg><trkpt lat=\"0\" lon=\"0\"><ele>10</ele><time>2026-03-01T06:00:00Z</time></trkpt><trkpt lat=\"0\" lon=\"0.01\"><ele>25</ele><time>2026-03-01T06:05:00Z</time></trkpt><trkpt lat=\"0\" lon=\"0.02\"><ele>20</ele><time>2026-03-01T06:10:00Z</time></trkpt></trkseg></trk></gpx>"
+        },
+        {
+          "name": "min_ele",
+          "label": "Ignore elevation changes smaller than (m)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 0.0
+        },
+        {
+          "name": "moving_kmh",
+          "label": "Count as moving above (km/h)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 1.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_008",
+    "slug": "geojson-validator-simplifier",
+    "categoryCode": "cat_geo",
+    "name": "GeoJSON Validator & Simplifier",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់ និងសម្រួល GeoJSON",
+    "shortDescription": "Check a GeoJSON file for mistakes, count its geometries and vertices, and shrink lines and polygons with Douglas-Peucker simplification.",
+    "khShortDesc": "ពិនិត្យឯកសារ GeoJSON រកកំហុស រាប់ធរណីមាត្រ និងចំណុចកំពូល ហើយបង្រួមបន្ទាត់ និងពហុកោណដោយការសម្រួល Douglas-Peucker។",
+    "limitations": "Paste up to 5,000 lines or upload a file of up to a few megabytes. Latitude must be between -90 and 90 and longitude between -180 and 180. Everything is calculated on our server with maths only: there is no map and no internet lookup.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "geojson-validator-simplifier",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": {
+        "label": "File (or paste the text below)",
+        "accept": [
+          ".gpx",
+          ".kml",
+          ".geojson",
+          ".json",
+          ".xml",
+          ".txt"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "content",
+          "label": "Or paste the GeoJSON",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{},\"geome",
+          "example": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{},\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[104.90,11.50],[104.91,11.5000001],[104.92,11.50],[104.93,11.52],[104.94,11.50]]}}]}"
+        },
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "validate",
+          "options": [
+            {
+              "value": "validate",
+              "label": "Validate only"
+            },
+            {
+              "value": "simplify",
+              "label": "Validate and simplify"
+            }
+          ]
+        },
+        {
+          "name": "tolerance",
+          "label": "Simplify tolerance (metres)",
+          "type": "number",
+          "min": 0.01,
+          "max": 100000,
+          "default": 5.0
+        }
+      ],
+      "output": "json|geojson"
+    }
+  },
+  {
+    "code": "geo_009",
+    "slug": "magnetic-sun-azimuth-solar-noon-helper",
+    "categoryCode": "cat_geo",
+    "name": "Sun Position & Solar Noon Helper",
+    "khName": "ឧបករណ៍ជំនួយទីតាំងព្រះអាទិត្យ និងថ្ងៃត្រង់ព្រះអាទិត្យ",
+    "shortDescription": "For a place and date, get solar noon, sunrise, sunset, the sun's elevation and azimuth at a chosen time, and the shadow length ratio, with an optional compass declination.",
+    "khShortDesc": "សម្រាប់កន្លែង និងកាលបរិច្ឆេទ ទទួលបានថ្ងៃត្រង់ព្រះអាទិត្យ ពេលថ្ងៃរះ ថ្ងៃលិច កម្ពស់ និង azimuth នៃព្រះអាទិត្យនៅម៉ោងដែលបានជ្រើស និងសមាមាត្រប្រវែងស្រមោល ជាមួយ declination ត្រីវិស័យជាជម្រើស។",
+    "limitations": "Uploads must be GPX, KML or GeoJSON text files (read safely: external entities and scripts are not allowed) with up to 200,000 points. Sun times are calculated, not looked up, and are accurate to about a minute.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "magnetic-sun-azimuth-solar-noon-helper",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "place",
+          "label": "Place (lat, lon)",
+          "type": "text",
+          "required": false,
+          "default": "11.5564, 104.9282",
+          "placeholder": "11.5564, 104.9282",
+          "example": "11.5564, 104.9282"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-03-21",
+          "placeholder": "2026-03-21",
+          "example": "2026-03-21"
+        },
+        {
+          "name": "time",
+          "label": "Local time (HH:MM)",
+          "type": "text",
+          "required": false,
+          "default": "15:30",
+          "placeholder": "15:30",
+          "example": "15:30"
+        },
+        {
+          "name": "utc_offset",
+          "label": "Time zone offset from UTC (hours)",
+          "type": "number",
+          "min": -12,
+          "max": 14,
+          "default": 7.0
+        },
+        {
+          "name": "declination",
+          "label": "Magnetic declination (degrees, east is +, optional)",
+          "type": "number",
+          "min": -60,
+          "max": 60,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_010",
+    "slug": "great-circle-flight-path-points",
+    "categoryCode": "cat_geo",
+    "name": "Great-Circle Flight Path Points",
+    "khName": "ឧបករណ៍គណនាចំណុចផ្លូវហោះហើរវង់ធំ",
+    "shortDescription": "Generate evenly spaced waypoints along the shortest (great-circle) route between two places, with distance and bearing at each point.",
+    "khShortDesc": "បង្កើតចំណុចចាត់ទុកស្មើគ្នាតាមផ្លូវខ្លីបំផុត (វង់ធំ) រវាងកន្លែងពីរ ជាមួយចម្ងាយ និងទិសដៅនៅចំណុចនីមួយៗ។",
+    "limitations": "Latitude and longitude are checked, and up to 5,000 points are allowed. The Earth is modelled as the WGS 84 ellipsoid or a sphere of 6,371 km, so results are accurate for planning but not for surveying.",
+    "group": "measure",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "great-circle-flight-path-points",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "origin",
+          "label": "Origin",
+          "type": "text",
+          "required": false,
+          "default": "11.5564, 104.9282",
+          "placeholder": "11.5564, 104.9282",
+          "example": "11.5564, 104.9282"
+        },
+        {
+          "name": "destination",
+          "label": "Destination",
+          "type": "text",
+          "required": false,
+          "default": "51.4700, -0.4543",
+          "placeholder": "51.4700, -0.4543",
+          "example": "51.4700, -0.4543"
+        },
+        {
+          "name": "segments",
+          "label": "Number of segments",
+          "type": "number",
+          "min": 1,
+          "max": 500,
+          "default": 10
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Report on screen"
+            },
+            {
+              "value": "csv",
+              "label": "CSV file"
+            },
+            {
+              "value": "geojson",
+              "label": "GeoJSON line"
+            }
+          ]
+        }
+      ],
+      "output": "json|csv|geojson"
+    }
+  },
+  {
+    "code": "geo_011",
+    "slug": "antipode-point-calculator",
+    "categoryCode": "cat_geo",
+    "name": "Antipode Point Calculator",
+    "khName": "ឧបករណ៍គណនាចំណុចផ្ទុយនៃផែនដី",
+    "shortDescription": "Find the exact opposite point on Earth for any coordinate, in several formats.",
+    "khShortDesc": "រកចំណុចផ្ទុយពិតប្រាកដនៅលើផែនដីសម្រាប់កូអរដោនេណាមួយ ជាទម្រង់ជាច្រើន។",
+    "limitations": "Latitude and longitude are checked, and up to 5,000 points are allowed. The Earth is modelled as the WGS 84 ellipsoid or a sphere of 6,371 km, so results are accurate for planning but not for surveying.",
+    "group": "measure",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "antipode-point-calculator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "coordinate",
+          "label": "Coordinate",
+          "type": "text",
+          "required": false,
+          "default": "11.5564, 104.9282",
+          "placeholder": "11.5564, 104.9282",
+          "example": "11.5564, 104.9282"
+        },
+        {
+          "name": "decimals",
+          "label": "Decimal places",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 6
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_012",
+    "slug": "batch-coordinate-parser-cleaner",
+    "categoryCode": "cat_geo",
+    "name": "Batch Coordinate Parser & Cleaner",
+    "khName": "ឧបករណ៍អាន និងសម្អាតកូអរដោនេច្រើនបន្ទាត់",
+    "shortDescription": "Clean messy coordinate lines in mixed formats (decimal, DMS, degrees and decimal minutes, UTM, Plus Codes) into tidy decimal degrees as CSV or JSON.",
+    "khShortDesc": "សម្អាតបន្ទាត់កូអរដោនេរញ៉េរញ៉ៃជាទម្រង់ចម្រុះ (ទសភាគ DMS ដឺក្រេ និងនាទីទសភាគ UTM Plus Code) ទៅជាដឺក្រេទសភាគរៀបរយ ជា CSV ឬ JSON។",
+    "limitations": "Paste up to 5,000 lines or upload a file of up to a few megabytes. Latitude must be between -90 and 90 and longitude between -180 and 180. Everything is calculated on our server with maths only: there is no map and no internet lookup.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "batch-coordinate-parser-cleaner",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": {
+        "label": "File (or paste the text below)",
+        "accept": [
+          ".gpx",
+          ".kml",
+          ".geojson",
+          ".json",
+          ".xml",
+          ".txt"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lines",
+          "label": "Coordinates, one per line",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "11.5564, 104.9282",
+          "example": "11.5564, 104.9282\n11°33'23.0\"N 104°55'41.5\"E\n13 21.800 N, 103 51.384 E\n48P 492170 1278900\n7P2M9R8F+W7\n91.5, 20\nnot a coordinate"
+        },
+        {
+          "name": "order",
+          "label": "If there is no N/S/E/W, the order is",
+          "type": "select",
+          "default": "lat-lon",
+          "options": [
+            {
+              "value": "lat-lon",
+              "label": "Latitude, longitude"
+            },
+            {
+              "value": "lon-lat",
+              "label": "Longitude, latitude"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "Report on screen"
+            },
+            {
+              "value": "csv",
+              "label": "CSV file"
+            }
+          ]
+        },
+        {
+          "name": "decimals",
+          "label": "Decimal places",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 6
+        },
+        {
+          "name": "skip_bad",
+          "label": "Skip bad lines instead of stopping",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json|csv"
+    }
+  },
+  {
+    "code": "geo_013",
+    "slug": "geohash-encoder-decoder",
+    "categoryCode": "cat_geo",
+    "name": "Geohash Encoder & Decoder",
+    "khName": "ឧបករណ៍អ៊ិនកូដ និងឌីកូដ Geohash",
+    "shortDescription": "Turn a latitude and longitude into a geohash of any precision, or decode a geohash into its centre, box and the 8 neighbouring cells.",
+    "khShortDesc": "បំលែងរយៈទទឹង និងរយៈបណ្តោយទៅជា geohash ដែលមានភាពជាក់លាក់ណាមួយ ឬឌីកូដ geohash ទៅជាកណ្តាល ប្រអប់ និងក្រឡាជិតខាង ៨។",
+    "limitations": "Paste up to 5,000 lines or upload a file of up to a few megabytes. Latitude must be between -90 and 90 and longitude between -180 and 180. Everything is calculated on our server with maths only: there is no map and no internet lookup.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "geohash-encoder-decoder",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "encode",
+          "options": [
+            {
+              "value": "encode",
+              "label": "Coordinates to geohash"
+            },
+            {
+              "value": "decode",
+              "label": "Geohash to coordinates"
+            }
+          ]
+        },
+        {
+          "name": "place",
+          "label": "Place (lat, lon) for encoding",
+          "type": "text",
+          "required": false,
+          "default": "57.64911, 10.40744",
+          "placeholder": "57.64911, 10.40744",
+          "example": "57.64911, 10.40744"
+        },
+        {
+          "name": "precision",
+          "label": "Geohash length (1 to 12)",
+          "type": "number",
+          "min": 1,
+          "max": 12,
+          "default": 9
+        },
+        {
+          "name": "geohash",
+          "label": "Geohash for decoding",
+          "type": "text",
+          "required": false,
+          "default": "u4pruydqq",
+          "placeholder": "u4pruydqq",
+          "example": "u4pruydqq"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_014",
+    "slug": "country-capital-timezone-lookup",
+    "categoryCode": "cat_geo",
+    "name": "Country, Capital & Time Zone Lookup",
+    "khName": "ឧបករណ៍រកប្រទេស រដ្ឋធានី និងល្វែងម៉ោង",
+    "shortDescription": "Look up a country, capital city, ISO code or calling code to get the capital, UTC offset, phone code and currency, and see the time difference to another place.",
+    "khShortDesc": "ស្វែងរកប្រទេស ទីក្រុងធំ លេខកូដ ISO ឬកូដទូរស័ព្ទ ដើម្បីទទួលបានរដ្ឋធានី ម៉ោង UTC កូដទូរស័ព្ទ និងរូបិយប័ណ្ណ ព្រមទាំងមើលភាពខុសគ្នានៃម៉ោង។",
+    "limitations": "Uploads must be GPX, KML or GeoJSON text files (read safely: external entities and scripts are not allowed) with up to 200,000 points. Sun times are calculated, not looked up, and are accurate to about a minute.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "country-capital-timezone-lookup",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "query",
+          "label": "Country, capital, code or +calling code",
+          "type": "text",
+          "required": false,
+          "default": "Cambodia",
+          "placeholder": "Japan, Paris, TH, +61",
+          "example": "Cambodia"
+        },
+        {
+          "name": "compare_to",
+          "label": "Compare time with (country, optional)",
+          "type": "text",
+          "required": false,
+          "default": "Japan",
+          "example": "Japan"
+        },
+        {
+          "name": "limit",
+          "label": "Most results",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 10
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_015",
+    "slug": "sunrise-sunset-golden-hour-calculator",
+    "categoryCode": "cat_geo",
+    "name": "Sunrise, Sunset & Golden Hour Calculator",
+    "khName": "ឧបករណ៍គណនាថ្ងៃរះ ថ្ងៃលិច និងម៉ោងមាស",
+    "shortDescription": "Get sunrise, sunset, golden hour and blue hour times for any place and date, for photos, drones and travel planning.",
+    "khShortDesc": "ទទួលបានម៉ោងថ្ងៃរះ ថ្ងៃលិច ម៉ោងមាស និងម៉ោងខៀវ សម្រាប់កន្លែង និងកាលបរិច្ឆេទណាមួយ សម្រាប់ថតរូប ដ្រូន និងផែនការដំណើរ។",
+    "limitations": "Uploads must be GPX, KML or GeoJSON text files (read safely: external entities and scripts are not allowed) with up to 200,000 points. Sun times are calculated, not looked up, and are accurate to about a minute.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sunrise-sunset-golden-hour-calculator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "place",
+          "label": "Place (lat, lon)",
+          "type": "text",
+          "required": false,
+          "default": "11.5564, 104.9282",
+          "placeholder": "11.5564, 104.9282",
+          "example": "11.5564, 104.9282"
+        },
+        {
+          "name": "date",
+          "label": "Date (YYYY-MM-DD)",
+          "type": "text",
+          "required": false,
+          "default": "2026-12-21",
+          "placeholder": "2026-12-21",
+          "example": "2026-12-21"
+        },
+        {
+          "name": "utc_offset",
+          "label": "Time zone offset from UTC (hours)",
+          "type": "number",
+          "min": -12,
+          "max": 14,
+          "default": 7.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_016",
+    "slug": "map-scale-ground-distance-calculator",
+    "categoryCode": "cat_geo",
+    "name": "Map Scale & Ground Distance Calculator",
+    "khName": "ឧបករណ៍គណនាមាត្រដ្ឋានផែនទី និងចម្ងាយជាក់ស្តែង",
+    "shortDescription": "Convert a length measured on a map to real ground distance, find how long a distance looks on a map, or work out the scale from two lengths.",
+    "khShortDesc": "បំលែងប្រវែងវាស់លើផែនទីទៅចម្ងាយជាក់ស្តែង រកប្រវែងលើផែនទី ឬរកមាត្រដ្ឋានពីប្រវែងពីរ។",
+    "limitations": "Latitude and longitude are checked, and up to 5,000 points are allowed. The Earth is modelled as the WGS 84 ellipsoid or a sphere of 6,371 km, so results are accurate for planning but not for surveying.",
+    "group": "measure",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "map-scale-ground-distance-calculator",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "Find",
+          "type": "select",
+          "default": "ground",
+          "options": [
+            {
+              "value": "ground",
+              "label": "Ground distance from map length"
+            },
+            {
+              "value": "map",
+              "label": "Map length from ground distance"
+            },
+            {
+              "value": "scale",
+              "label": "The scale from both lengths"
+            }
+          ]
+        },
+        {
+          "name": "scale",
+          "label": "Scale 1 : N (N =)",
+          "type": "number",
+          "min": 1,
+          "max": 1000000000,
+          "default": 50000
+        },
+        {
+          "name": "map_length",
+          "label": "Length on the map",
+          "type": "number",
+          "min": 0.0001,
+          "max": 1000000000,
+          "default": 4.0
+        },
+        {
+          "name": "map_unit",
+          "label": "Map unit",
+          "type": "select",
+          "default": "cm",
+          "options": [
+            {
+              "value": "mm",
+              "label": "mm"
+            },
+            {
+              "value": "cm",
+              "label": "cm"
+            },
+            {
+              "value": "in",
+              "label": "inches"
+            }
+          ]
+        },
+        {
+          "name": "ground",
+          "label": "Ground distance",
+          "type": "number",
+          "min": 0.0001,
+          "max": 1000000000,
+          "default": 2.0
+        },
+        {
+          "name": "ground_unit",
+          "label": "Ground unit",
+          "type": "select",
+          "default": "km",
+          "options": [
+            {
+              "value": "m",
+              "label": "metres"
+            },
+            {
+              "value": "km",
+              "label": "kilometres"
+            },
+            {
+              "value": "mi",
+              "label": "miles"
+            },
+            {
+              "value": "ft",
+              "label": "feet"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_017",
+    "slug": "elevation-slope-grade-calculator",
+    "categoryCode": "cat_geo",
+    "name": "Elevation, Slope & Grade Calculator",
+    "khName": "ឧបករណ៍គណនាកម្ពស់ ជម្រាល និងថ្នាក់ជម្រាល",
+    "shortDescription": "Turn rise and run into slope percent, angle and ratio, or find the rise from a grade, and check it against ramp and road limits.",
+    "khShortDesc": "បំលែងកម្ពស់ឡើង និងចម្ងាយផ្ដេកទៅជាភាគរយជម្រាល មុំ និងសមាមាត្រ ឬរកកម្ពស់ពីថ្នាក់ជម្រាល ហើយពិនិត្យតាមដែនកំណត់ផ្លូវទំនោរ និងផ្លូវថ្នល់។",
+    "limitations": "Latitude and longitude are checked, and up to 5,000 points are allowed. The Earth is modelled as the WGS 84 ellipsoid or a sphere of 6,371 km, so results are accurate for planning but not for surveying.",
+    "group": "measure",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "elevation-slope-grade-calculator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "Start from",
+          "type": "select",
+          "default": "rise_run",
+          "options": [
+            {
+              "value": "rise_run",
+              "label": "Rise and run"
+            },
+            {
+              "value": "grade",
+              "label": "Grade % and run"
+            },
+            {
+              "value": "angle",
+              "label": "Angle and run"
+            }
+          ]
+        },
+        {
+          "name": "rise",
+          "label": "Rise (height gained)",
+          "type": "number",
+          "min": -1000000,
+          "max": 1000000,
+          "default": 5.0
+        },
+        {
+          "name": "run",
+          "label": "Run (horizontal distance)",
+          "type": "number",
+          "min": 0.0001,
+          "max": 1000000000,
+          "default": 100.0
+        },
+        {
+          "name": "grade",
+          "label": "Grade (%)",
+          "type": "number",
+          "min": -1000,
+          "max": 1000,
+          "default": 5.0
+        },
+        {
+          "name": "angle",
+          "label": "Angle (degrees)",
+          "type": "number",
+          "min": -89,
+          "max": 89,
+          "default": 3.0
+        },
+        {
+          "name": "unit",
+          "label": "Unit for rise and run",
+          "type": "select",
+          "default": "m",
+          "options": [
+            {
+              "value": "m",
+              "label": "Metres"
+            },
+            {
+              "value": "ft",
+              "label": "Feet"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_018",
+    "slug": "geojson-bounding-box-centroid-extractor",
+    "categoryCode": "cat_geo",
+    "name": "GeoJSON Bounding Box & Centroid Extractor",
+    "khName": "ឧបករណ៍ទាញយកប្រអប់ព័ទ្ធ និងចំណុចកណ្តាល GeoJSON",
+    "shortDescription": "Read a GeoJSON file or text and get its bounding box, centre, centroid, feature counts and vertex count, with a ready-to-paste bbox.",
+    "khShortDesc": "អាន GeoJSON ហើយទទួលបានប្រអប់ព័ទ្ធ ចំណុចកណ្តាល centroid ចំនួនលក្ខណៈ និងចំនួនចំណុចកំពូល ជាមួយ bbox ដែលអាចចម្លងបាន។",
+    "limitations": "Uploads must be GPX, KML or GeoJSON text files (read safely: external entities and scripts are not allowed) with up to 200,000 points. Sun times are calculated, not looked up, and are accurate to about a minute.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "geojson-bounding-box-centroid-extractor",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": {
+        "label": "File (or paste the text below)",
+        "accept": [
+          ".gpx",
+          ".kml",
+          ".geojson",
+          ".json",
+          ".xml",
+          ".txt"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "content",
+          "label": "Paste the GeoJSON",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"",
+          "example": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"A\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[104.9282,11.5564]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Zone\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[104.8,11.4],[105.0,11.4],[105.0,11.6],[104.8,11.6],[104.8,11.4]]]}}]}"
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_019",
+    "slug": "nautical-knots-distance-eta-calculator",
+    "categoryCode": "cat_geo",
+    "name": "Nautical Knots, Distance & ETA Calculator",
+    "khName": "ឧបករណ៍គណនាថ្នាំងសមុទ្រ ចម្ងាយ និងម៉ោងមកដល់",
+    "shortDescription": "Work out travel time and arrival time for a boat or plane from distance and speed, with current or wind adjustment and fuel use.",
+    "khShortDesc": "គណនារយៈពេលធ្វើដំណើរ និងម៉ោងមកដល់សម្រាប់ទូក ឬយន្តហោះ ពីចម្ងាយ និងល្បឿន ជាមួយការកែតម្រូវចរន្ត ឬខ្យល់ និងការប្រើប្រាស់ឥន្ធនៈ។",
+    "limitations": "Latitude and longitude are checked, and up to 5,000 points are allowed. The Earth is modelled as the WGS 84 ellipsoid or a sphere of 6,371 km, so results are accurate for planning but not for surveying.",
+    "group": "measure",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "nautical-knots-distance-eta-calculator",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "distance",
+          "label": "Distance",
+          "type": "number",
+          "min": 0.001,
+          "max": 1000000,
+          "default": 120.0
+        },
+        {
+          "name": "distance_unit",
+          "label": "Distance unit",
+          "type": "select",
+          "default": "nm",
+          "options": [
+            {
+              "value": "nm",
+              "label": "Nautical miles"
+            },
+            {
+              "value": "km",
+              "label": "Kilometres"
+            },
+            {
+              "value": "mi",
+              "label": "Miles"
+            }
+          ]
+        },
+        {
+          "name": "speed",
+          "label": "Speed through the water or air",
+          "type": "number",
+          "min": 0.01,
+          "max": 5000,
+          "default": 15.0
+        },
+        {
+          "name": "speed_unit",
+          "label": "Speed unit",
+          "type": "select",
+          "default": "kn",
+          "options": [
+            {
+              "value": "kn",
+              "label": "Knots"
+            },
+            {
+              "value": "kmh",
+              "label": "km/h"
+            },
+            {
+              "value": "mph",
+              "label": "mph"
+            }
+          ]
+        },
+        {
+          "name": "current",
+          "label": "Current or wind along your route (+ helps, - hurts, in the speed unit)",
+          "type": "number",
+          "min": -1000,
+          "max": 1000,
+          "default": 0.0
+        },
+        {
+          "name": "departure",
+          "label": "Departure (YYYY-MM-DD HH:MM)",
+          "type": "text",
+          "required": false,
+          "default": "2027-01-10 08:00",
+          "placeholder": "2027-01-10 08:00",
+          "example": "2027-01-10 08:00"
+        },
+        {
+          "name": "burn",
+          "label": "Fuel burn per hour (optional)",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 0.0
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "geo_020",
+    "slug": "dms-batch-coordinate-validator",
+    "categoryCode": "cat_geo",
+    "name": "DMS & Coordinate Batch Validator",
+    "khName": "ឧបករណ៍ផ្ទៀងផ្ទាត់កូអរដោនេ DMS ច្រើនបន្ទាត់",
+    "shortDescription": "Check a list of coordinates line by line and say exactly what is wrong: out of range, swapped order, bad minutes, missing hemisphere, duplicates or (0, 0).",
+    "khShortDesc": "ពិនិត្យបញ្ជីកូអរដោនេម្តងមួយបន្ទាត់ ហើយប្រាប់ច្បាស់ថាអ្វីខុស៖ ក្រៅដែនកំណត់ ដាក់ច្រឡំលំដាប់ នាទីមិនត្រឹមត្រូវ ខ្វះទិស ស្ទួន ឬ (0, 0)។",
+    "limitations": "Paste up to 5,000 lines or upload a file of up to a few megabytes. Latitude must be between -90 and 90 and longitude between -180 and 180. Everything is calculated on our server with maths only: there is no map and no internet lookup.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "dms-batch-coordinate-validator",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": {
+        "label": "File (or paste the text below)",
+        "accept": [
+          ".gpx",
+          ".kml",
+          ".geojson",
+          ".json",
+          ".xml",
+          ".txt"
+        ],
+        "min": 0,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "lines",
+          "label": "Coordinates, one per line",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "11.5564, 104.9282",
+          "example": "11.5564, 104.9282\n11°33'23\"N 104°55'41\"E\n104.9282, 11.5564\n0, 0\n11°75'00\"N 104°00'00\"E\n11.5564, 104.9282\nhello"
+        },
+        {
+          "name": "order",
+          "label": "Order when there is no N/S/E/W",
+          "type": "select",
+          "default": "lat-lon",
+          "options": [
+            {
+              "value": "lat-lon",
+              "label": "Latitude, longitude"
+            },
+            {
+              "value": "lon-lat",
+              "label": "Longitude, latitude"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

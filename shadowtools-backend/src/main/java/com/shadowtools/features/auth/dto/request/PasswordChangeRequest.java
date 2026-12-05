@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Data
 public class PasswordChangeRequest {
-    @NotBlank private String currentPassword;
+    /** Required only when the account already has a password (Google-only accounts set their first one without it). */
+    private String currentPassword;
     @NotBlank @Size(min = 8, max = 100) private String newPassword;
 }

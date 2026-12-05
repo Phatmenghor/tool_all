@@ -1,0 +1,2088 @@
+[
+  {
+    "code": "audio_001",
+    "slug": "audio-format-converter",
+    "categoryCode": "cat_audio",
+    "name": "Audio Format Converter",
+    "khName": "ឧបករណ៍បំលែងទម្រង់សំឡេង",
+    "shortDescription": "Convert audio between MP3, WAV, FLAC, OGG, M4A, OPUS and AAC with your choice of bitrate, sample rate and channels.",
+    "khShortDesc": "បំលែងសំឡេងរវាង MP3 WAV FLAC OGG M4A OPUS និង AAC ជាមួយការជ្រើសរើស bitrate sample rate និងឆានែល។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files (the file's real content is checked, so a renamed file is refused). Audio can be up to 60 minutes. Files are processed on our server with ffmpeg and deleted shortly afterwards.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-format-converter",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "to",
+          "label": "Convert to",
+          "type": "select",
+          "default": "mp3",
+          "options": [
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        },
+        {
+          "name": "bitrate",
+          "label": "Bitrate (lossy formats)",
+          "type": "select",
+          "default": "192",
+          "options": [
+            {
+              "value": "32",
+              "label": "32 kbps"
+            },
+            {
+              "value": "48",
+              "label": "48 kbps"
+            },
+            {
+              "value": "64",
+              "label": "64 kbps"
+            },
+            {
+              "value": "96",
+              "label": "96 kbps"
+            },
+            {
+              "value": "128",
+              "label": "128 kbps"
+            },
+            {
+              "value": "160",
+              "label": "160 kbps"
+            },
+            {
+              "value": "192",
+              "label": "192 kbps"
+            },
+            {
+              "value": "256",
+              "label": "256 kbps"
+            },
+            {
+              "value": "320",
+              "label": "320 kbps"
+            }
+          ]
+        },
+        {
+          "name": "samplerate",
+          "label": "Sample rate",
+          "type": "select",
+          "default": "0",
+          "options": [
+            {
+              "value": "0",
+              "label": "Keep original"
+            },
+            {
+              "value": "8000",
+              "label": "8 kHz"
+            },
+            {
+              "value": "16000",
+              "label": "16 kHz"
+            },
+            {
+              "value": "22050",
+              "label": "22.05 kHz"
+            },
+            {
+              "value": "32000",
+              "label": "32 kHz"
+            },
+            {
+              "value": "44100",
+              "label": "44.1 kHz"
+            },
+            {
+              "value": "48000",
+              "label": "48 kHz"
+            }
+          ]
+        },
+        {
+          "name": "channels",
+          "label": "Channels",
+          "type": "select",
+          "default": "0",
+          "options": [
+            {
+              "value": "0",
+              "label": "Keep original"
+            },
+            {
+              "value": "1",
+              "label": "Mono"
+            },
+            {
+              "value": "2",
+              "label": "Stereo"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_002",
+    "slug": "audio-trimmer-cutter",
+    "categoryCode": "cat_audio",
+    "name": "Audio Trimmer & Cutter",
+    "khName": "ឧបករណ៍កាត់សំឡេង",
+    "shortDescription": "Cut an audio clip between a start and end time, with an optional fade-in and fade-out.",
+    "khShortDesc": "កាត់ក្លីបសំឡេងរវាងម៉ោងចាប់ផ្តើម និងបញ្ចប់ ជាមួយ fade-in និង fade-out ជាជម្រើស។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-trimmer-cutter",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "start",
+          "label": "Start time (e.g. 0:30 or 12.5)",
+          "type": "text",
+          "required": false,
+          "default": "0:00",
+          "placeholder": "0:30",
+          "example": "0:00"
+        },
+        {
+          "name": "end",
+          "label": "End time (empty = to the end)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "1:45",
+          "example": "0:01"
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        },
+        {
+          "name": "fade_in",
+          "label": "Fade in (seconds)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 0.0
+        },
+        {
+          "name": "fade_out",
+          "label": "Fade out (seconds)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 0.0
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_003",
+    "slug": "audio-merger-joiner",
+    "categoryCode": "cat_audio",
+    "name": "Audio Merger & Joiner",
+    "khName": "ឧបករណ៍ភ្ជាប់ឯកសារសំឡេង",
+    "shortDescription": "Join 2 to 20 audio files into one, in the order you upload them, with an optional crossfade between tracks.",
+    "khShortDesc": "ភ្ជាប់ឯកសារសំឡេង 2 ដល់ 20 ជាមួយគ្នា តាមលំដាប់ដែលអ្នកអាប់ឡូត ជាមួយ crossfade រវាងបទជាជម្រើស។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-merger-joiner",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": {
+        "label": "Audio files (2 to 20)",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 2,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "mp3",
+          "options": [
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        },
+        {
+          "name": "bitrate",
+          "label": "Bitrate (lossy formats)",
+          "type": "select",
+          "default": "192",
+          "options": [
+            {
+              "value": "32",
+              "label": "32 kbps"
+            },
+            {
+              "value": "48",
+              "label": "48 kbps"
+            },
+            {
+              "value": "64",
+              "label": "64 kbps"
+            },
+            {
+              "value": "96",
+              "label": "96 kbps"
+            },
+            {
+              "value": "128",
+              "label": "128 kbps"
+            },
+            {
+              "value": "160",
+              "label": "160 kbps"
+            },
+            {
+              "value": "192",
+              "label": "192 kbps"
+            },
+            {
+              "value": "256",
+              "label": "256 kbps"
+            },
+            {
+              "value": "320",
+              "label": "320 kbps"
+            }
+          ]
+        },
+        {
+          "name": "crossfade",
+          "label": "Crossfade between tracks (seconds, 0 = none)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0.0
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_004",
+    "slug": "audio-compressor-size-reducer",
+    "categoryCode": "cat_audio",
+    "name": "Audio Compressor & Size Reducer",
+    "khName": "ឧបករណ៍បង្រួមទំហំសំឡេង",
+    "shortDescription": "Make an audio file smaller with a quality preset, or aim for a target size in megabytes.",
+    "khShortDesc": "ធ្វើឱ្យឯកសារសំឡេងតូចជាងមុនដោយការកំណត់ទុកជាមុន ឬផ្តោតលើទំហំគោលដៅជា MB។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files (the file's real content is checked, so a renamed file is refused). Audio can be up to 60 minutes. Files are processed on our server with ffmpeg and deleted shortly afterwards.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-compressor-size-reducer",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "How to shrink",
+          "type": "select",
+          "default": "preset",
+          "options": [
+            {
+              "value": "preset",
+              "label": "Quality preset"
+            },
+            {
+              "value": "target",
+              "label": "Target size"
+            }
+          ]
+        },
+        {
+          "name": "preset",
+          "label": "Preset",
+          "type": "select",
+          "default": "small",
+          "options": [
+            {
+              "value": "voice",
+              "label": "Voice / podcast: 32 kbps mono"
+            },
+            {
+              "value": "small",
+              "label": "Small: 64 kbps"
+            },
+            {
+              "value": "standard",
+              "label": "Standard: 128 kbps"
+            },
+            {
+              "value": "high",
+              "label": "High quality: 192 kbps"
+            }
+          ]
+        },
+        {
+          "name": "target_mb",
+          "label": "Target size (MB)",
+          "type": "number",
+          "min": 0.05,
+          "max": 500,
+          "default": 1.0
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "mp3",
+          "options": [
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_005",
+    "slug": "audio-volume-normalizer-booster",
+    "categoryCode": "cat_audio",
+    "name": "Audio Volume Normalizer & Booster",
+    "khName": "ឧបករណ៍ធ្វើឱ្យសំឡេងឆ្លាស់ និងបង្កើនកម្រិត",
+    "shortDescription": "Raise or lower the volume by decibels, normalise to a target loudness (EBU R128 LUFS), or bring the loudest peak to a set level.",
+    "khShortDesc": "បង្កើន ឬបន្ថយកម្រិតសំឡេងជាដេស៊ីបែល ធ្វើឱ្យស្មើតាមកម្រិតខ្លាំងគោលដៅ (EBU R128 LUFS) ឬនាំកំពូលខ្លាំងបំផុតទៅកម្រិតកំណត់។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-volume-normalizer-booster",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Method",
+          "type": "select",
+          "default": "gain",
+          "options": [
+            {
+              "value": "gain",
+              "label": "Change volume by dB"
+            },
+            {
+              "value": "loudnorm",
+              "label": "Normalise loudness (LUFS)"
+            },
+            {
+              "value": "peak",
+              "label": "Normalise the peak"
+            }
+          ]
+        },
+        {
+          "name": "gain_db",
+          "label": "Gain (dB, + louder, - quieter)",
+          "type": "number",
+          "min": -40,
+          "max": 40,
+          "default": 6.0
+        },
+        {
+          "name": "target_lufs",
+          "label": "Target loudness (LUFS)",
+          "type": "number",
+          "min": -30,
+          "max": -5,
+          "default": -16.0
+        },
+        {
+          "name": "peak_db",
+          "label": "Target peak (dBFS)",
+          "type": "number",
+          "min": -20,
+          "max": 0,
+          "default": -1.0
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        },
+        {
+          "name": "limit",
+          "label": "Prevent clipping when boosting",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_006",
+    "slug": "audio-speed-pitch-changer",
+    "categoryCode": "cat_audio",
+    "name": "Audio Speed & Pitch Changer",
+    "khName": "ឧបករណ៍ប្តូរល្បឿន និងកម្រិតសំឡេង",
+    "shortDescription": "Speed audio up or slow it down from 0.5x to 2x, keeping the pitch the same or letting the pitch change with the speed.",
+    "khShortDesc": "ធ្វើឱ្យសំឡេងលឿន ឬយឺតពី 0.5x ដល់ 2x ដោយរក្សាកម្រិតសំឡេងដដែល ឬឱ្យកម្រិតប្តូរតាមល្បឿន។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-speed-pitch-changer",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "speed",
+          "label": "Speed (0.5 = half, 2 = double)",
+          "type": "number",
+          "min": 0.5,
+          "max": 2.0,
+          "default": 1.25
+        },
+        {
+          "name": "pitch",
+          "label": "Pitch",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep the pitch (tempo only)"
+            },
+            {
+              "value": "change",
+              "label": "Pitch changes with the speed"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_007",
+    "slug": "audio-reverse-loop-maker",
+    "categoryCode": "cat_audio",
+    "name": "Audio Reverse & Loop Maker",
+    "khName": "ឧបករណ៍បញ្ច្រាស និងធ្វើសំឡេងឡើងវិញ",
+    "shortDescription": "Play audio backwards, or repeat it a number of times for a seamless loop.",
+    "khShortDesc": "ចាក់សំឡេងថយក្រោយ ឬធ្វើវាម្តងទៀតច្រើនដងសម្រាប់ loop ដែលបន្តគ្នា។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-reverse-loop-maker",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "reverse",
+          "options": [
+            {
+              "value": "reverse",
+              "label": "Reverse"
+            },
+            {
+              "value": "loop",
+              "label": "Repeat (loop)"
+            }
+          ]
+        },
+        {
+          "name": "times",
+          "label": "Total plays when looping (2 to 20)",
+          "type": "number",
+          "min": 2,
+          "max": 20,
+          "default": 3
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_008",
+    "slug": "audio-silence-trimmer-splitter",
+    "categoryCode": "cat_audio",
+    "name": "Audio Silence Trimmer & Splitter",
+    "khName": "ឧបករណ៍កាត់ភាពស្ងាត់ និងបំបែកសំឡេង",
+    "shortDescription": "Find silence in audio and trim it from the start and end, remove silence inside, split the file at silences into a ZIP, or just list where the silences are.",
+    "khShortDesc": "រកភាពស្ងាត់ក្នុងសំឡេង ហើយកាត់ចេញពីដើម និងចុង លុបភាពស្ងាត់ខាងក្នុង បំបែកឯកសារតាមភាពស្ងាត់ជា ZIP ឬគ្រាន់តែបង្ហាញកន្លែងស្ងាត់។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-silence-trimmer-splitter",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "ends",
+          "options": [
+            {
+              "value": "ends",
+              "label": "Trim silence at the start and end"
+            },
+            {
+              "value": "all",
+              "label": "Remove all silence"
+            },
+            {
+              "value": "split",
+              "label": "Split at silences (ZIP)"
+            },
+            {
+              "value": "report",
+              "label": "Only list the silences"
+            }
+          ]
+        },
+        {
+          "name": "threshold",
+          "label": "Silence threshold (dB, lower = stricter)",
+          "type": "number",
+          "min": -80,
+          "max": -10,
+          "default": -40
+        },
+        {
+          "name": "min_silence",
+          "label": "Shortest silence to catch (seconds)",
+          "type": "number",
+          "min": 0.1,
+          "max": 10,
+          "default": 0.5
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio|zip|json"
+    }
+  },
+  {
+    "code": "audio_009",
+    "slug": "audio-fade-in-out-editor",
+    "categoryCode": "cat_audio",
+    "name": "Audio Fade In & Out Editor",
+    "khName": "ឧបករណ៍បន្ថែម Fade-in និង Fade-out សំឡេង",
+    "shortDescription": "Add a smooth fade-in at the start and a fade-out at the end of an audio file, with a choice of fade curve.",
+    "khShortDesc": "បន្ថែម fade-in រលូនដើម និង fade-out នៅចុងនៃឯកសារសំឡេង ជាមួយការជ្រើសរើសខ្សែកោង fade។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-fade-in-out-editor",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "fade_in",
+          "label": "Fade in (seconds)",
+          "type": "number",
+          "min": 0,
+          "max": 60,
+          "default": 1.0
+        },
+        {
+          "name": "fade_out",
+          "label": "Fade out (seconds)",
+          "type": "number",
+          "min": 0,
+          "max": 60,
+          "default": 1.0
+        },
+        {
+          "name": "curve",
+          "label": "Fade curve",
+          "type": "select",
+          "default": "tri",
+          "options": [
+            {
+              "value": "tri",
+              "label": "Linear"
+            },
+            {
+              "value": "qsin",
+              "label": "Quarter sine (smooth)"
+            },
+            {
+              "value": "hsin",
+              "label": "Half sine"
+            },
+            {
+              "value": "esin",
+              "label": "Exponential sine"
+            },
+            {
+              "value": "log",
+              "label": "Logarithmic"
+            },
+            {
+              "value": "exp",
+              "label": "Exponential"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_010",
+    "slug": "audio-channel-mono-stereo-converter",
+    "categoryCode": "cat_audio",
+    "name": "Audio Channel Mono/Stereo Converter",
+    "khName": "ឧបករណ៍បំលែងឆានែលសំឡេង Mono/Stereo",
+    "shortDescription": "Convert stereo to mono or mono to stereo, swap the left and right channels, or extract just the left or right channel.",
+    "khShortDesc": "បំលែង stereo ទៅ mono ឬ mono ទៅ stereo ប្តូរឆានែលឆ្វេង និងស្តាំ ឬស្រង់តែឆានែលឆ្វេង ឬស្តាំ។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files (the file's real content is checked, so a renamed file is refused). Audio can be up to 60 minutes. Files are processed on our server with ffmpeg and deleted shortly afterwards.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-channel-mono-stereo-converter",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "mono",
+          "options": [
+            {
+              "value": "mono",
+              "label": "Stereo mixed down to mono"
+            },
+            {
+              "value": "stereo",
+              "label": "Mono copied to left and right"
+            },
+            {
+              "value": "swap",
+              "label": "Left and right swapped"
+            },
+            {
+              "value": "left",
+              "label": "Left channel only"
+            },
+            {
+              "value": "right",
+              "label": "Right channel only"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_011",
+    "slug": "audio-ringtone-maker",
+    "categoryCode": "cat_audio",
+    "name": "Ringtone Maker",
+    "khName": "ឧបករណ៍បង្កើតសំឡេងរោទ៍",
+    "shortDescription": "Cut a clip of up to 40 seconds from a song, add a fade, and save it as an iPhone M4R, MP3 or OGG ringtone.",
+    "khShortDesc": "កាត់ក្លីបរហូតដល់ 40 វិនាទីពីចម្រៀង បន្ថែម fade ហើយរក្សាទុកជាសំឡេងរោទ៍ M4R សម្រាប់ iPhone MP3 ឬ OGG។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files (the file's real content is checked, so a renamed file is refused). Audio can be up to 60 minutes. Files are processed on our server with ffmpeg and deleted shortly afterwards.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-ringtone-maker",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "start",
+          "label": "Start time (e.g. 0:45)",
+          "type": "text",
+          "required": false,
+          "default": "0:00",
+          "placeholder": "0:45",
+          "example": "0:00"
+        },
+        {
+          "name": "length",
+          "label": "Length (seconds, up to 40)",
+          "type": "number",
+          "min": 1,
+          "max": 40,
+          "default": 30.0
+        },
+        {
+          "name": "fade",
+          "label": "Fade in and out (seconds)",
+          "type": "number",
+          "min": 0,
+          "max": 5,
+          "default": 1.0
+        },
+        {
+          "name": "to",
+          "label": "Ringtone format",
+          "type": "select",
+          "default": "m4r",
+          "options": [
+            {
+              "value": "m4r",
+              "label": "M4R (iPhone)"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3 (Android)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG (Android)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_012",
+    "slug": "audio-waveform-spectrogram-image-generator",
+    "categoryCode": "cat_audio",
+    "name": "Audio Waveform & Spectrogram Image",
+    "khName": "ឧបករណ៍បង្កើតរូបភាព Waveform និង Spectrogram",
+    "shortDescription": "Draw a crisp PNG picture of an audio file as a waveform or a spectrogram (frequency over time).",
+    "khShortDesc": "គូររូបភាព PNG ច្បាស់នៃឯកសារសំឡេងជា waveform ឬ spectrogram (ប្រេកង់តាមពេលវេលា)។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files. Images use the first 30 minutes (10 minutes for a spectrogram). Files are read on our server, never shared, and deleted shortly afterwards.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-waveform-spectrogram-image-generator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "kind",
+          "label": "Picture",
+          "type": "select",
+          "default": "waveform",
+          "options": [
+            {
+              "value": "waveform",
+              "label": "Waveform"
+            },
+            {
+              "value": "spectrogram",
+              "label": "Spectrogram"
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "label": "Width (pixels)",
+          "type": "number",
+          "min": 300,
+          "max": 3000,
+          "default": 1200
+        },
+        {
+          "name": "height",
+          "label": "Height (pixels)",
+          "type": "number",
+          "min": 100,
+          "max": 1200,
+          "default": 300
+        },
+        {
+          "name": "color",
+          "label": "Waveform colour (hex)",
+          "type": "text",
+          "required": false,
+          "default": "#2563eb",
+          "placeholder": "#2563eb",
+          "example": "#2563eb"
+        },
+        {
+          "name": "background",
+          "label": "Background colour (hex)",
+          "type": "text",
+          "required": false,
+          "default": "#ffffff",
+          "placeholder": "#ffffff",
+          "example": "#ffffff"
+        }
+      ],
+      "output": "png"
+    }
+  },
+  {
+    "code": "audio_013",
+    "slug": "audio-metadata-tag-editor",
+    "categoryCode": "cat_audio",
+    "name": "Audio Metadata Tag Editor",
+    "khName": "ឧបករណ៍កែសម្រួលព័ត៌មានសំឡេង (Tags)",
+    "shortDescription": "View the title, artist, album, year, genre and comment tags of an audio file, or edit or clear them without re-encoding the sound.",
+    "khShortDesc": "មើលស្លាកចំណងជើង សិល្បករ អាល់ប៊ុម ឆ្នាំ ប្រភេទ និងមតិយោបល់នៃឯកសារសំឡេង ឬកែ ឬសម្អាតដោយមិនបំលែងសំឡេងឡើងវិញ។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files. Images use the first 30 minutes (10 minutes for a spectrogram). Files are read on our server, never shared, and deleted shortly afterwards.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-metadata-tag-editor",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "What to do",
+          "type": "select",
+          "default": "view",
+          "options": [
+            {
+              "value": "view",
+              "label": "View tags"
+            },
+            {
+              "value": "edit",
+              "label": "Edit tags"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "Song title",
+          "example": ""
+        },
+        {
+          "name": "artist",
+          "label": "Artist",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "Artist",
+          "example": ""
+        },
+        {
+          "name": "album",
+          "label": "Album",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "Album",
+          "example": ""
+        },
+        {
+          "name": "year",
+          "label": "Year",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "2026",
+          "example": ""
+        },
+        {
+          "name": "genre",
+          "label": "Genre",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "Pop",
+          "example": ""
+        },
+        {
+          "name": "comment",
+          "label": "Comment",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "A short note",
+          "example": ""
+        },
+        {
+          "name": "track",
+          "label": "Track number",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "1",
+          "example": ""
+        },
+        {
+          "name": "clear",
+          "label": "Remove all existing tags first",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "json|audio"
+    }
+  },
+  {
+    "code": "audio_014",
+    "slug": "audio-inspector-ffprobe",
+    "categoryCode": "cat_audio",
+    "name": "Audio Inspector",
+    "khName": "ឧបករណ៍ពិនិត្យព័ត៌មានលម្អិតនៃសំឡេង",
+    "shortDescription": "Read an audio file's codec, bitrate, sample rate, channels, duration and tags, plus loudness (LUFS), loudness range and peak levels.",
+    "khShortDesc": "អានកូដេក bitrate sample rate ឆានែល រយៈពេល និងស្លាកនៃឯកសារសំឡេង ព្រមទាំងកម្រិតខ្លាំង (LUFS) ជួរខ្លាំង និងកម្រិតកំពូល។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files. Images use the first 30 minutes (10 minutes for a spectrogram). Files are read on our server, never shared, and deleted shortly afterwards.",
+    "group": "analyze",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-inspector-ffprobe",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "loudness",
+          "label": "Also measure loudness (takes longer on long files)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "audio_015",
+    "slug": "audio-noise-reduction-highpass-filter",
+    "categoryCode": "cat_audio",
+    "name": "Audio Noise Reduction & Filter",
+    "khName": "ឧបករណ៍កាត់បន្ថយសំឡេងរំខាន និងតម្រងសំឡេង",
+    "shortDescription": "Clean up hum, rumble and hiss with a high-pass filter, a low-pass filter and an adjustable noise reducer.",
+    "khShortDesc": "សម្អាតសំឡេងរំខាន ដូចជាសំឡេងអេឡិចត្រូនិច និងសំឡេងខ្យល់ ដោយតម្រង high-pass តម្រង low-pass និងការកាត់បន្ថយសំឡេងរំខានដែលកែបាន។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-noise-reduction-highpass-filter",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "highpass",
+          "label": "Cut sounds below (Hz, 0 = off)",
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 80
+        },
+        {
+          "name": "lowpass",
+          "label": "Cut sounds above (Hz, 0 = off)",
+          "type": "number",
+          "min": 0,
+          "max": 20000,
+          "default": 0
+        },
+        {
+          "name": "denoise",
+          "label": "Hiss reduction",
+          "type": "select",
+          "default": "light",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off"
+            },
+            {
+              "value": "light",
+              "label": "Light"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "strong",
+              "label": "Strong"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_016",
+    "slug": "audio-bass-treble-equalizer",
+    "categoryCode": "cat_audio",
+    "name": "Audio Bass & Treble Equalizer",
+    "khName": "ឧបករណ៍កែសំឡេងបាស និង Treble",
+    "shortDescription": "Boost or cut the bass, middle and treble of any audio file with simple dB sliders.",
+    "khShortDesc": "បង្កើន ឬបន្ថយបាស កណ្តាល និង treble នៃឯកសារសំឡេងដោយតម្លៃ dB ងាយៗ។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-bass-treble-equalizer",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "bass",
+          "label": "Bass at 100 Hz (dB)",
+          "type": "number",
+          "min": -15,
+          "max": 15,
+          "default": 4.0
+        },
+        {
+          "name": "mid",
+          "label": "Middle at 1 kHz (dB)",
+          "type": "number",
+          "min": -15,
+          "max": 15,
+          "default": 0.0
+        },
+        {
+          "name": "treble",
+          "label": "Treble at 8 kHz (dB)",
+          "type": "number",
+          "min": -15,
+          "max": 15,
+          "default": 2.0
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_017",
+    "slug": "audio-stereo-panner-balance",
+    "categoryCode": "cat_audio",
+    "name": "Audio Stereo Panner & Balance",
+    "khName": "ឧបករណ៍កែតុល្យភាពឆ្វេងស្តាំនៃសំឡេង",
+    "shortDescription": "Move a sound to the left or right speaker. Mono files become stereo with the pan you choose.",
+    "khShortDesc": "ផ្លាស់ទីសំឡេងទៅឆ្វេង ឬស្តាំ។ ឯកសារ mono ក្លាយជា stereo តាមការ pan ដែលអ្នកជ្រើស។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-stereo-panner-balance",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "pan",
+          "label": "Pan (-100 = full left, 0 = centre, 100 = full right)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": -50
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_018",
+    "slug": "audio-vocal-karaoke-reducer",
+    "categoryCode": "cat_audio",
+    "name": "Audio Vocal Remover (Karaoke)",
+    "khName": "ឧបករណ៍កាត់សំឡេងសំដីចេញ (Karaoke)",
+    "shortDescription": "Reduce the centre-panned voice in a stereo song to make a karaoke-style track. Works best on older stereo mixes and cannot remove every voice.",
+    "khShortDesc": "កាត់បន្ថយសំឡេងអ្នកចម្រៀងដែលនៅកណ្តាលក្នុងបទ stereo ដើម្បីបង្កើតបទ karaoke។ ដំណើរការល្អជាមួយបទចាស់ ហើយមិនអាចលុបសំឡេងទាំងអស់បានទេ។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-vocal-karaoke-reducer",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "bass",
+          "label": "Low notes",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep the bass and kick (below 200 Hz)"
+            },
+            {
+              "value": "none",
+              "label": "Remove everything in the centre"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  },
+  {
+    "code": "audio_019",
+    "slug": "audio-split-into-equal-segments",
+    "categoryCode": "cat_audio",
+    "name": "Audio Splitter into Equal Segments",
+    "khName": "ឧបករណ៍បំបែកសំឡេងជាផ្នែកស្មើគ្នា",
+    "shortDescription": "Cut one long audio file into equal parts, by number of parts or by length of each part, and download them as a ZIP.",
+    "khShortDesc": "កាត់ឯកសារសំឡេងវែងមួយជាផ្នែកស្មើគ្នា តាមចំនួនផ្នែក ឬប្រវែងនីមួយៗ ហើយទាញយកជា ZIP។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-split-into-equal-segments",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": {
+        "label": "Audio file",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Split by",
+          "type": "select",
+          "default": "parts",
+          "options": [
+            {
+              "value": "parts",
+              "label": "Number of parts"
+            },
+            {
+              "value": "seconds",
+              "label": "Length of each part (seconds)"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Number of parts, or seconds per part",
+          "type": "number",
+          "min": 0.5,
+          "max": 36000,
+          "default": 3.0
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "same",
+          "options": [
+            {
+              "value": "same",
+              "label": "Same format as the original"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "audio_020",
+    "slug": "audio-mix-voiceover-background",
+    "categoryCode": "cat_audio",
+    "name": "Mix Voiceover with Background Music",
+    "khName": "ឧបករណ៍លាយសំឡេងនិយាយជាមួយតន្ត្រីផ្ទៃខាងក្រោយ",
+    "shortDescription": "Mix a voice recording (first file) with background music (second file). The music can lower itself while you speak and loops to fit the voice.",
+    "khShortDesc": "លាយសំឡេងនិយាយ (ឯកសារទីមួយ) ជាមួយតន្ត្រីផ្ទៃខាងក្រោយ (ឯកសារទីពីរ)។ តន្ត្រីអាចរំលោះពេលអ្នកនិយាយ ហើយវិលតាមប្រវែងសំឡេង។",
+    "limitations": "Upload MP3, WAV, FLAC, OGG, M4A, AAC, OPUS or WMA files of up to 60 minutes (10 minutes for reverse). Editing re-encodes lossy formats, so quality can drop slightly. Files are deleted shortly after processing.",
+    "group": "edit",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "audio-mix-voiceover-background",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": {
+        "label": "Voice first, music second",
+        "accept": [
+          ".mp3",
+          ".wav",
+          ".flac",
+          ".ogg",
+          ".m4a",
+          ".aac",
+          ".opus",
+          ".wma"
+        ],
+        "min": 2,
+        "max": 2
+      },
+      "options": [
+        {
+          "name": "music_volume",
+          "label": "Music volume (% of original)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 25
+        },
+        {
+          "name": "duck",
+          "label": "Lower the music while the voice is speaking",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "loop",
+          "label": "Repeat the music if it is shorter than the voice",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "fade_out",
+          "label": "Music fade out at the end (seconds)",
+          "type": "number",
+          "min": 0,
+          "max": 30,
+          "default": 2.0
+        },
+        {
+          "name": "to",
+          "label": "Save as",
+          "type": "select",
+          "default": "mp3",
+          "options": [
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV (lossless)"
+            },
+            {
+              "value": "flac",
+              "label": "FLAC (lossless)"
+            },
+            {
+              "value": "ogg",
+              "label": "OGG Vorbis"
+            },
+            {
+              "value": "m4a",
+              "label": "M4A (AAC)"
+            },
+            {
+              "value": "opus",
+              "label": "OPUS"
+            },
+            {
+              "value": "aac",
+              "label": "AAC (ADTS)"
+            }
+          ]
+        }
+      ],
+      "output": "audio"
+    }
+  }
+]

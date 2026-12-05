@@ -13,8 +13,6 @@ import com.shadowtools.features.catalog.service.ToolUsability;
 import com.shadowtools.features.jobs.dto.JobDtos.*;
 import com.shadowtools.features.jobs.models.ProcessingJob;
 import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
-import com.shadowtools.features.subscription.models.SubscriptionPlan;
-import com.shadowtools.features.subscription.service.PlanLimitService;
 import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.PaginationResponse;
 import com.shadowtools.shared.mapper.PaginationMapper;
@@ -56,11 +54,12 @@ public class JobServiceImpl implements JobService {
             Map.entry(".tif", Set.of("image/tiff")),
             Map.entry(".bmp", Set.of("image/bmp", "image/x-ms-bmp")),
             Map.entry(".gif", Set.of("image/gif")),
+            Map.entry(".ico", Set.of("image/vnd.microsoft.icon", "image/x-icon", "image/x-ico")),
             Map.entry(".heic", Set.of("image/heic", "image/heif", "application/octet-stream")),
             Map.entry(".heif", Set.of("image/heif", "image/heic", "application/octet-stream")),
             Map.entry(".svg", Set.of("image/svg+xml", "text/plain", "application/xml", "text/xml")),
-            Map.entry(".txt", Set.of("text/plain")),
-            Map.entry(".csv", Set.of("text/csv", "text/plain")),
+            Map.entry(".txt", Set.of("text/plain", "text/csv", "text/tab-separated-values")),
+            Map.entry(".csv", Set.of("text/csv", "text/plain", "text/tab-separated-values")),
             Map.entry(".md", Set.of("text/markdown", "text/plain")),
             Map.entry(".markdown", Set.of("text/markdown", "text/plain")),
             Map.entry(".html", Set.of("text/html", "text/plain", "application/xhtml+xml")),
@@ -84,7 +83,7 @@ public class JobServiceImpl implements JobService {
     private final ToolUsability toolUsability;
     private final EngineRegistry engineRegistry;
     private final WorkerClient workerClient;
-    private final PlanLimitService planLimitService;
+    private final ProcessingLimitService limitService;
     private final SecurityUtils securityUtils;
     private final PaginationMapper paginationMapper;
     private final AppProperties props;
@@ -109,12 +108,12 @@ public class JobServiceImpl implements JobService {
         String engineCode = toolUsability.effectiveEngineCode(tool);
         engineRegistry.requireRegistered(engineCode);
         Optional<User> user = securityUtils.getCurrentUserOptional();
-        SubscriptionPlan plan = planLimitService.planFor(user);
+        ProcessingLimitService.Limits limits = limitService.limits(user);
 
         JsonNode def = definition(tool);
-        validateFiles(def, files, plan);
+        validateFiles(def, files, limits);
         JsonNode options = parseOptions(optionsJson);
-        String subject = planLimitService.subjectKey(user, clientIp);
+        String subject = limitService.subjectKey(user, clientIp);
 
         long inBytes = files.stream().mapToLong(MultipartFile::getSize).sum();
         UUID jobId = jobState.start(tool.getSlug(), user.map(User::getId).orElse(null), subject, files.size(), inBytes);
@@ -124,10 +123,10 @@ public class JobServiceImpl implements JobService {
             List<WorkerClient.UploadPart> parts = new ArrayList<>();
             for (MultipartFile f : files) parts.add(new WorkerClient.UploadPart(safeName(f.getOriginalFilename()), f.getBytes()));
             WorkerClient.UploadPart extraPart = (extra != null && !extra.isEmpty()) ? new WorkerClient.UploadPart(safeName(extra.getOriginalFilename()), extra.getBytes()) : null;
-            String limits = mapper.writeValueAsString(Map.of(
-                    "maxFileBytes", plan.getMaxFileMb() * 1024L * 1024L, "maxPages", plan.getMaxPages(), "maxDpi", plan.getPremiumTools() ? 300 : 150,
-                    "maxOutputBytes", plan.getMaxFileMb() * 1024L * 1024L * 4));
-            WorkerClient.WorkerResult result = workerClient.process(tool.getSlug(), parts, mapper.writeValueAsString(options), limits, extraName, extraPart);
+            String workerLimits = mapper.writeValueAsString(Map.of(
+                    "maxFileBytes", limits.maxFileMb() * 1024L * 1024L, "maxPages", limits.maxPages(), "maxDpi", limitService.maxDpi(),
+                    "maxOutputBytes", limits.maxFileMb() * 1024L * 1024L * 4));
+            WorkerClient.WorkerResult result = workerClient.process(tool.getSlug(), parts, mapper.writeValueAsString(options), workerLimits, extraName, extraPart);
 
             String storageName = UUID.randomUUID().toString().replace("-", "");
             Files.write(resolve(storageName), result.data());
@@ -175,7 +174,7 @@ public class JobServiceImpl implements JobService {
         }
     }
 
-    private void validateFiles(JsonNode def, List<MultipartFile> files, SubscriptionPlan plan) {
+    private void validateFiles(JsonNode def, List<MultipartFile> files, ProcessingLimitService.Limits limits) {
         JsonNode rules = def.path("files");
         int min = rules.isMissingNode() || rules.isNull() ? 0 : rules.path("min").asInt(1);
         int max = rules.isMissingNode() || rules.isNull() ? 0 : rules.path("max").asInt(1);
@@ -185,11 +184,11 @@ public class JobServiceImpl implements JobService {
         }
         Set<String> acceptedExts = new HashSet<>();
         rules.path("accept").forEach(a -> acceptedExts.add(a.asText("").toLowerCase(Locale.ROOT)));
-        long limit = plan.getMaxFileMb() * 1024L * 1024L;
+        long limit = limits.maxFileMb() * 1024L * 1024L;
         for (MultipartFile f : files) {
             if (f.isEmpty()) throw BusinessException.badRequest("An uploaded file is empty.", "EMPTY_FILE", null);
             if (f.getSize() > limit) {
-                throw BusinessException.of("File '" + safeName(f.getOriginalFilename()) + "' is larger than the " + plan.getMaxFileMb() + " MB limit of the " + plan.getCode() + " plan.",
+                throw BusinessException.of("File '" + safeName(f.getOriginalFilename()) + "' is larger than the " + limits.maxFileMb() + " MB upload limit.",
                         HttpStatus.PAYLOAD_TOO_LARGE, "FILE_TOO_LARGE");
             }
             validateSignature(f, acceptedExts);
@@ -198,6 +197,9 @@ public class JobServiceImpl implements JobService {
 
     private void validateSignature(MultipartFile file, Set<String> acceptedExts) {
         if (acceptedExts.isEmpty()) return;
+        // "*" = any file type (File & Archive Tools). The engine checks the real content itself (magic bytes, safe archive reading),
+        // and PDF / image tools never use the wildcard, so their extension and signature checks below are unchanged.
+        if (acceptedExts.contains("*")) return;
         String name = safeName(file.getOriginalFilename()).toLowerCase(Locale.ROOT);
         int dot = name.lastIndexOf('.');
         String ext = dot >= 0 ? name.substring(dot) : "";

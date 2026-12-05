@@ -14,7 +14,7 @@ import {
 
 const usersSlice = createCrudSlice<AdminUserResponseModel, UserFilters>({
   name: "users",
-  initialFilters: { search: "", pageNo: 1, role: "ALL", status: "ALL" },
+  initialFilters: { search: "", pageNo: 1, role: "ALL", status: "ALL", authProvider: "ALL" },
   thunks: {
     fetchAll: fetchAllUsersService,
     fetchById: fetchUserByIdService,

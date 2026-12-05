@@ -6,6 +6,7 @@ import com.shadowtools.features.auth.dto.response.UserResponse;
 
 public interface AuthService {
     LoginResponse login(LoginRequest request);
+    LoginResponse googleLogin(GoogleLoginRequest request);
     UserResponse register(RegisterRequest request);
     LoginResponse refresh(RefreshTokenRequest request);
     void logout(String accessToken);

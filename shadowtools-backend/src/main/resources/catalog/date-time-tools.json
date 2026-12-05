@@ -1,0 +1,2006 @@
+[
+  {
+    "code": "time_001",
+    "slug": "timezone-converter",
+    "categoryCode": "cat_time",
+    "name": "Timezone Converter",
+    "khName": "ឧបករណ៍បំប្លែងល្វែងម៉ោង",
+    "shortDescription": "Turn a date and time in one place into the local time in many other places at once, with the UTC offset, the zone abbreviation and whether it lands on another day.",
+    "khShortDesc": "បំប្លែងកាលបរិច្ឆេទ និងម៉ោងនៅកន្លែងមួយ ទៅជាម៉ោងក្នុងតំបន់ជាច្រើនក្នុងពេលតែមួយ ព្រមទាំងបង្ហាញ UTC offset អក្សរកាត់ល្វែងម៉ោង និងថាតើធ្លាក់លើថ្ងៃផ្សេងឬអត់។",
+    "limitations": "Time zones must be real IANA names (for example Asia/Phnom_Penh), a friendly name such as London, or a fixed offset such as UTC+7. Up to 24 zones at a time. A clock time that does not exist because the clocks jump forward is refused. Daylight-saving rules come from the server's time zone data and are reliable for years 1900 to 2100.",
+    "group": "zones",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "timezone-converter",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "dateTime",
+          "label": "Date and time",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD HH:MM",
+          "example": "2026-12-04 09:00",
+          "help": "Write year-month-day, and add the time if you need it: 2026-12-31 09:30."
+        },
+        {
+          "name": "fromZone",
+          "label": "From time zone",
+          "type": "text",
+          "required": true,
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "Asia/Phnom_Penh",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        },
+        {
+          "name": "toZones",
+          "label": "Convert to (one time zone per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "America/New_York\nEurope/London",
+          "example": "America/New_York\nEurope/London\nAsia/Tokyo",
+          "rows": 5,
+          "help": "Up to 24 time zones."
+        },
+        {
+          "name": "ambiguous",
+          "label": "If the clock time happens twice",
+          "type": "select",
+          "default": "earlier",
+          "options": [
+            {
+              "value": "earlier",
+              "label": "Use the first time"
+            },
+            {
+              "value": "later",
+              "label": "Use the second time"
+            }
+          ],
+          "help": "Only matters in the hour when the clocks go back."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_002",
+    "slug": "world-clock-meeting-planner",
+    "categoryCode": "cat_time",
+    "name": "World Clock Meeting Planner",
+    "khName": "ឧបករណ៍រៀបចំការប្រជុំតាមនាឡិកាពិភពលោក",
+    "shortDescription": "Find meeting start times that fit inside everyone's working hours across several time zones, and see the local time for each person.",
+    "khShortDesc": "រកម៉ោងចាប់ផ្តើមប្រជុំដែលស្ថិតក្នុងម៉ោងធ្វើការរបស់មនុស្សគ្រប់គ្នាតាមល្វែងម៉ោងផ្សេងៗ ហើយមើលម៉ោងក្នុងតំបន់របស់អ្នកម្នាក់ៗ។",
+    "limitations": "Time zones must be real IANA names (for example Asia/Phnom_Penh), a friendly name such as London, or a fixed offset such as UTC+7. Up to 24 zones at a time. A clock time that does not exist because the clocks jump forward is refused. Daylight-saving rules come from the server's time zone data and are reliable for years 1900 to 2100.",
+    "group": "zones",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "world-clock-meeting-planner",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "zones",
+          "label": "Time zones (one per line, at least 2)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Asia/Phnom_Penh\nEurope/London",
+          "example": "Asia/Phnom_Penh\nAsia/Singapore\nAsia/Tokyo",
+          "rows": 5,
+          "help": "The first one is the zone the start times are listed in."
+        },
+        {
+          "name": "date",
+          "label": "Meeting date",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-04",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "workStart",
+          "label": "Work day starts",
+          "type": "text",
+          "required": false,
+          "default": "09:00",
+          "placeholder": "HH:MM",
+          "help": "24-hour clock, for example 09:00."
+        },
+        {
+          "name": "workEnd",
+          "label": "Work day ends",
+          "type": "text",
+          "required": false,
+          "default": "17:00",
+          "placeholder": "HH:MM",
+          "help": "24-hour clock, for example 09:00."
+        },
+        {
+          "name": "durationMinutes",
+          "label": "Meeting length (minutes)",
+          "type": "number",
+          "min": 15,
+          "max": 480,
+          "default": 60
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_003",
+    "slug": "utc-iso8601-converter",
+    "categoryCode": "cat_time",
+    "name": "UTC & ISO 8601 Converter",
+    "khName": "ឧបករណ៍បំប្លែង UTC និង ISO 8601",
+    "shortDescription": "Convert between ISO 8601 date-times, UTC and Unix timestamps, and see the same moment in any time zone.",
+    "khShortDesc": "បំប្លែងរវាងទម្រង់ ISO 8601 UTC និង Unix timestamp ព្រមទាំងមើលពេលវេលាដូចគ្នានៅក្នុងល្វែងម៉ោងណាមួយ។",
+    "limitations": "Time zones must be real IANA names (for example Asia/Phnom_Penh), a friendly name such as London, or a fixed offset such as UTC+7. Up to 24 zones at a time. A clock time that does not exist because the clocks jump forward is refused. Daylight-saving rules come from the server's time zone data and are reliable for years 1900 to 2100.",
+    "group": "zones",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "utc-iso8601-converter",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "ISO 8601 date-time or Unix timestamp",
+          "type": "text",
+          "required": true,
+          "placeholder": "2026-12-04T09:30:00+07:00",
+          "example": "2026-12-04T09:30:00+07:00",
+          "help": "Examples: 2026-12-04T02:30:00Z, 2026-12-04 09:30+07:00 or 1796351400 (seconds or milliseconds)."
+        },
+        {
+          "name": "zone",
+          "label": "Show it in this time zone",
+          "type": "text",
+          "required": false,
+          "default": "UTC",
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "UTC",
+          "help": "Also used to read a date-time that has no offset."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_004",
+    "slug": "dst-transition-checker",
+    "categoryCode": "cat_time",
+    "name": "DST Transition Checker",
+    "khName": "ឧបករណ៍ពិនិត្យការប្តូរម៉ោងរដូវ (DST)",
+    "shortDescription": "See when a place changes its clocks in a given year, how big the jump is, and whether daylight saving time is on for a date you choose.",
+    "khShortDesc": "មើលថាតើតំបន់មួយប្តូរម៉ោងនៅពេលណាក្នុងឆ្នាំណាមួយ ប្តូរប៉ុន្មាននាទី និងថាតើម៉ោងរដូវក្តៅកំពុងប្រើនៅកាលបរិច្ឆេទដែលអ្នកជ្រើសរើសឬអត់។",
+    "limitations": "Time zones must be real IANA names (for example Asia/Phnom_Penh), a friendly name such as London, or a fixed offset such as UTC+7. Up to 24 zones at a time. A clock time that does not exist because the clocks jump forward is refused. Daylight-saving rules come from the server's time zone data and are reliable for years 1900 to 2100.",
+    "group": "zones",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "dst-transition-checker",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "zone",
+          "label": "Time zone",
+          "type": "text",
+          "required": true,
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "America/New_York",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        },
+        {
+          "name": "year",
+          "label": "Year",
+          "type": "number",
+          "min": 1900,
+          "max": 2100,
+          "default": 2026,
+          "required": true
+        },
+        {
+          "name": "checkDate",
+          "label": "Check one date (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD HH:MM",
+          "example": "2026-07-01",
+          "help": "Write year-month-day, and add the time if you need it: 2026-12-31 09:30."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_005",
+    "slug": "military-time-converter",
+    "categoryCode": "cat_time",
+    "name": "Military Time Converter",
+    "khName": "ឧបករណ៍បំប្លែងម៉ោងយោធា",
+    "shortDescription": "Switch between 12-hour clock time and 24-hour military time, and see how it is said aloud.",
+    "khShortDesc": "ប្តូររវាងម៉ោង ១២ ម៉ោង និងម៉ោងយោធា ២៤ ម៉ោង ហើយមើលរបៀបនិយាយម៉ោងនោះឱ្យឮ។",
+    "limitations": "Enter one time at a time. Both 12-hour times (with AM or PM) and 24-hour times are understood. 24:00 is read as 00:00.",
+    "group": "zones",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "military-time-converter",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "time",
+          "label": "Time",
+          "type": "text",
+          "required": true,
+          "placeholder": "6:30 PM or 1830",
+          "example": "6:30 PM",
+          "help": "Try 6:30 PM, 18:30, 1830 or 0000."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_006",
+    "slug": "add-subtract-time-calculator",
+    "categoryCode": "cat_time",
+    "name": "Add / Subtract Time Calculator",
+    "khName": "ឧបករណ៍បូក ដកពេលវេលា",
+    "shortDescription": "Add or subtract years, months, weeks, days, hours, minutes and seconds from a date and time, with daylight saving handled for the time zone you pick.",
+    "khShortDesc": "បូក ឬដក ឆ្នាំ ខែ សប្តាហ៍ ថ្ងៃ ម៉ោង នាទី និងវិនាទី ពីកាលបរិច្ឆេទ និងម៉ោងមួយ ដោយគិតពីការប្តូរម៉ោងរដូវសម្រាប់ល្វែងម៉ោងដែលអ្នកជ្រើសរើស។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999), times use a 24-hour clock. At most 500 dates are generated, 200 holidays are read and working-day ranges are limited to 100 years. Results are for planning, not legal deadlines.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-subtract-time-calculator",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "start",
+          "label": "Start date and time",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD HH:MM",
+          "example": "2026-12-04 09:00",
+          "help": "Write year-month-day, and add the time if you need it: 2026-12-31 09:30."
+        },
+        {
+          "name": "operation",
+          "label": "Operation",
+          "type": "select",
+          "default": "add",
+          "options": [
+            {
+              "value": "add",
+              "label": "Add"
+            },
+            {
+              "value": "subtract",
+              "label": "Subtract"
+            }
+          ]
+        },
+        {
+          "name": "years",
+          "label": "Years",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 0
+        },
+        {
+          "name": "months",
+          "label": "Months",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 0
+        },
+        {
+          "name": "weeks",
+          "label": "Weeks",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 0
+        },
+        {
+          "name": "days",
+          "label": "Days",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 30
+        },
+        {
+          "name": "hours",
+          "label": "Hours",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 0
+        },
+        {
+          "name": "minutes",
+          "label": "Minutes",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 0
+        },
+        {
+          "name": "seconds",
+          "label": "Seconds",
+          "type": "number",
+          "min": 0,
+          "max": 1000000,
+          "default": 0
+        },
+        {
+          "name": "zone",
+          "label": "Time zone",
+          "type": "text",
+          "required": false,
+          "default": "UTC",
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "UTC",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_007",
+    "slug": "working-days-calculator",
+    "categoryCode": "cat_time",
+    "name": "Working Days Calculator",
+    "khName": "ឧបករណ៍គណនាថ្ងៃធ្វើការ",
+    "shortDescription": "Count the working days between two dates, or find the date after a number of working days, skipping weekends and the holidays you list.",
+    "khShortDesc": "រាប់ថ្ងៃធ្វើការរវាងកាលបរិច្ឆេទពីរ ឬរកកាលបរិច្ឆេទបន្ទាប់ពីចំនួនថ្ងៃធ្វើការមួយ ដោយរំលងចុងសប្តាហ៍ និងថ្ងៃឈប់សម្រាកដែលអ្នកបញ្ចូល។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999), times use a 24-hour clock. At most 500 dates are generated, 200 holidays are read and working-day ranges are limited to 100 years. Results are for planning, not legal deadlines.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "working-days-calculator",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "startDate",
+          "label": "Start date",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-01",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "endDate",
+          "label": "End date",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-31",
+          "help": "Leave empty if you add working days below."
+        },
+        {
+          "name": "addWorkingDays",
+          "label": "Or: add this many working days to the start date",
+          "type": "number",
+          "min": -50000,
+          "max": 50000,
+          "default": 0,
+          "help": "Use a negative number to go back. When it is not 0, the end date is ignored."
+        },
+        {
+          "name": "weekend",
+          "label": "Weekend days",
+          "type": "select",
+          "default": "sat-sun",
+          "options": [
+            {
+              "value": "sat-sun",
+              "label": "Saturday and Sunday"
+            },
+            {
+              "value": "fri-sat",
+              "label": "Friday and Saturday"
+            },
+            {
+              "value": "sun-only",
+              "label": "Sunday only"
+            },
+            {
+              "value": "none",
+              "label": "No weekend"
+            }
+          ]
+        },
+        {
+          "name": "includeEnd",
+          "label": "Count the end date too",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "holidays",
+          "label": "Holidays (one date per line)",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "2026-12-25 Christmas",
+          "example": "2026-12-25 Christmas",
+          "rows": 5,
+          "help": "Write YYYY-MM-DD at the start of each line. A note after the date is fine. Up to 200 holidays."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_008",
+    "slug": "countdown-target-calculator",
+    "categoryCode": "cat_time",
+    "name": "Countdown to a Date Calculator",
+    "khName": "ឧបករណ៍រាប់ថយក្រោយទៅកាលបរិច្ឆេទគោលដៅ",
+    "shortDescription": "See how many days, hours and minutes are left until a target date and time, or how long ago it was.",
+    "khShortDesc": "មើលថាសល់ប៉ុន្មានថ្ងៃ ម៉ោង និងនាទី រហូតដល់កាលបរិច្ឆេទ និងម៉ោងគោលដៅ ឬថាកន្លងផុតមកប៉ុន្មានហើយ។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999), times use a 24-hour clock. At most 500 dates are generated, 200 holidays are read and working-day ranges are limited to 100 years. Results are for planning, not legal deadlines.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "countdown-target-calculator",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "target",
+          "label": "Target date and time",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD HH:MM",
+          "example": "2027-01-01 00:00",
+          "help": "Write year-month-day, and add the time if you need it: 2026-12-31 09:30."
+        },
+        {
+          "name": "zone",
+          "label": "Time zone",
+          "type": "text",
+          "required": false,
+          "default": "Asia/Phnom_Penh",
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "Asia/Phnom_Penh",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        },
+        {
+          "name": "now",
+          "label": "Count from (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD HH:MM",
+          "example": "2026-12-04 20:00",
+          "help": "Leave empty to count from the current time."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_009",
+    "slug": "recurring-dates-generator",
+    "categoryCode": "cat_time",
+    "name": "Recurring Dates Generator",
+    "khName": "ឧបករណ៍បង្កើតកាលបរិច្ឆេទដែលកើតឡើងម្តងទៀត",
+    "shortDescription": "List repeating dates (daily, weekly, every two weeks, monthly, quarterly or yearly) from a start date, with the option to move weekend dates to a weekday.",
+    "khShortDesc": "បង្កើតបញ្ជីកាលបរិច្ឆេទដែលកើតឡើងម្តងទៀត (រាល់ថ្ងៃ សប្តាហ៍ ២ សប្តាហ៍ ខែ ត្រីមាស ឬឆ្នាំ) ពីថ្ងៃចាប់ផ្តើម ហើយអាចប្តូរថ្ងៃចុងសប្តាហ៍ទៅថ្ងៃធ្វើការ។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999), times use a 24-hour clock. At most 500 dates are generated, 200 holidays are read and working-day ranges are limited to 100 years. Results are for planning, not legal deadlines.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "recurring-dates-generator",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "startDate",
+          "label": "Start date",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-01-31",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "frequency",
+          "label": "Repeats",
+          "type": "select",
+          "default": "monthly",
+          "options": [
+            {
+              "value": "daily",
+              "label": "Every day"
+            },
+            {
+              "value": "weekly",
+              "label": "Every week"
+            },
+            {
+              "value": "biweekly",
+              "label": "Every 2 weeks"
+            },
+            {
+              "value": "monthly",
+              "label": "Every month"
+            },
+            {
+              "value": "quarterly",
+              "label": "Every 3 months"
+            },
+            {
+              "value": "yearly",
+              "label": "Every year"
+            }
+          ]
+        },
+        {
+          "name": "count",
+          "label": "How many dates",
+          "type": "number",
+          "min": 1,
+          "max": 500,
+          "default": 12
+        },
+        {
+          "name": "endDate",
+          "label": "Stop after (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2027-12-31",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "weekendRule",
+          "label": "If a date lands on a weekend",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep it"
+            },
+            {
+              "value": "previous",
+              "label": "Move to the Friday before"
+            },
+            {
+              "value": "next",
+              "label": "Move to the Monday after"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_010",
+    "slug": "pay-period-schedule-generator",
+    "categoryCode": "cat_time",
+    "name": "Pay Period Schedule Generator",
+    "khName": "ឧបករណ៍បង្កើតតារាងរយៈពេលបើកប្រាក់ខែ",
+    "shortDescription": "Build a payroll calendar: weekly, every two weeks, twice a month or monthly, with period start and end dates and pay dates moved off weekends.",
+    "khShortDesc": "បង្កើតប្រតិទិនបើកប្រាក់ខែ៖ ប្រចាំសប្តាហ៍ រៀងរាល់ ២ សប្តាហ៍ ពីរដងក្នុងមួយខែ ឬប្រចាំខែ ជាមួយថ្ងៃចាប់ផ្តើម និងបញ្ចប់នៃរយៈពេល និងថ្ងៃបើកប្រាក់ដែលប្តូរចេញពីចុងសប្តាហ៍។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999), times use a 24-hour clock. At most 500 dates are generated, 200 holidays are read and working-day ranges are limited to 100 years. Results are for planning, not legal deadlines. Semi-monthly pay uses the 15th and the last day of each month.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pay-period-schedule-generator",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "firstPayDate",
+          "label": "First pay date",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-04",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "frequency",
+          "label": "Paid",
+          "type": "select",
+          "default": "biweekly",
+          "options": [
+            {
+              "value": "weekly",
+              "label": "Every week"
+            },
+            {
+              "value": "biweekly",
+              "label": "Every 2 weeks"
+            },
+            {
+              "value": "semi-monthly",
+              "label": "Twice a month (15th and last day)"
+            },
+            {
+              "value": "monthly",
+              "label": "Once a month"
+            }
+          ]
+        },
+        {
+          "name": "periods",
+          "label": "How many pay dates",
+          "type": "number",
+          "min": 1,
+          "max": 500,
+          "default": 26
+        },
+        {
+          "name": "weekendRule",
+          "label": "If a date lands on a weekend",
+          "type": "select",
+          "default": "previous",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep it"
+            },
+            {
+              "value": "previous",
+              "label": "Move to the Friday before"
+            },
+            {
+              "value": "next",
+              "label": "Move to the Monday after"
+            }
+          ]
+        },
+        {
+          "name": "payLagDays",
+          "label": "Days between period end and pay day",
+          "type": "number",
+          "min": 0,
+          "max": 60,
+          "default": 0,
+          "help": "Use 0 if people are paid on the last day of the period."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_011",
+    "slug": "week-number-calculator",
+    "categoryCode": "cat_time",
+    "name": "Week Number Calculator",
+    "khName": "ឧបករណ៍គណនាលេខសប្តាហ៍",
+    "shortDescription": "Find the ISO week number of any date, or the dates of a given week, together with the day of the year and days left in the year.",
+    "khShortDesc": "រកលេខសប្តាហ៍ ISO នៃកាលបរិច្ឆេទណាមួយ ឬកាលបរិច្ឆេទនៃសប្តាហ៍ណាមួយ ព្រមទាំងថ្ងៃទីប៉ុន្មានក្នុងឆ្នាំ និងថ្ងៃដែលនៅសល់។",
+    "limitations": "ISO weeks start on Monday and week 1 is the week with the first Thursday of the year. The US week number (weeks start on Sunday, week 1 contains 1 January) is shown too.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "week-number-calculator",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "date",
+          "label": "Date",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-04",
+          "help": "Leave empty to look up a week by number instead."
+        },
+        {
+          "name": "year",
+          "label": "Year (when looking up a week)",
+          "type": "number",
+          "min": 1,
+          "max": 9999
+        },
+        {
+          "name": "weekNumber",
+          "label": "Week number (when looking up a week)",
+          "type": "number",
+          "min": 1,
+          "max": 53
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_012",
+    "slug": "quarter-fiscal-year-calculator",
+    "categoryCode": "cat_time",
+    "name": "Quarter & Fiscal Year Calculator",
+    "khName": "ឧបករណ៍គណនាត្រីមាស និងឆ្នាំសារពើពន្ធ",
+    "shortDescription": "Find the calendar quarter and fiscal year of a date, with the start and end of each fiscal quarter for the year your business starts in any month.",
+    "khShortDesc": "រកត្រីមាសតាមប្រតិទិន និងឆ្នាំសារពើពន្ធនៃកាលបរិច្ឆេទមួយ ព្រមទាំងថ្ងៃចាប់ផ្តើម និងបញ្ចប់នៃត្រីមាសនីមួយៗ សម្រាប់អាជីវកម្មដែលចាប់ផ្តើមឆ្នាំនៅខែណាក៏បាន។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999), times use a 24-hour clock. At most 500 dates are generated, 200 holidays are read and working-day ranges are limited to 100 years. Results are for planning, not legal deadlines.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "quarter-fiscal-year-calculator",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "date",
+          "label": "Date",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-04",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "fiscalStartMonth",
+          "label": "Fiscal year starts in",
+          "type": "select",
+          "default": "7",
+          "options": [
+            {
+              "value": "1",
+              "label": "January"
+            },
+            {
+              "value": "2",
+              "label": "February"
+            },
+            {
+              "value": "3",
+              "label": "March"
+            },
+            {
+              "value": "4",
+              "label": "April"
+            },
+            {
+              "value": "5",
+              "label": "May"
+            },
+            {
+              "value": "6",
+              "label": "June"
+            },
+            {
+              "value": "7",
+              "label": "July"
+            },
+            {
+              "value": "8",
+              "label": "August"
+            },
+            {
+              "value": "9",
+              "label": "September"
+            },
+            {
+              "value": "10",
+              "label": "October"
+            },
+            {
+              "value": "11",
+              "label": "November"
+            },
+            {
+              "value": "12",
+              "label": "December"
+            }
+          ]
+        },
+        {
+          "name": "naming",
+          "label": "Name the fiscal year by its",
+          "type": "select",
+          "default": "end",
+          "options": [
+            {
+              "value": "end",
+              "label": "Ending year (FY2027 = Jul 2026 to Jun 2027)"
+            },
+            {
+              "value": "start",
+              "label": "Starting year"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_013",
+    "slug": "leap-year-checker",
+    "categoryCode": "cat_time",
+    "name": "Leap Year Checker",
+    "khName": "ឧបករណ៍ពិនិត្យឆ្នាំអធិកសុរទិន",
+    "shortDescription": "Check if a year is a leap year and why, see the nearest leap years, or list every leap year in a range.",
+    "khShortDesc": "ពិនិត្យថាតើឆ្នាំមួយជាឆ្នាំអធិកសុរទិនឬអត់ និងមូលហេតុ មើលឆ្នាំអធិកសុរទិនជិតបំផុត ឬរាយឆ្នាំអធិកសុរទិនទាំងអស់ក្នុងចន្លោះមួយ។",
+    "limitations": "Calendars use the Gregorian system (years 1 to 9999). Moon phase, sunrise and sunset are astronomical estimates: moon phases are usually within a day and sun times within a couple of minutes, and they ignore hills, buildings and weather. Roman numerals cover 1 to 3999.",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "leap-year-checker",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "year",
+          "label": "Year",
+          "type": "number",
+          "min": 1,
+          "max": 9999,
+          "default": 2028,
+          "required": true
+        },
+        {
+          "name": "toYear",
+          "label": "List leap years up to (optional)",
+          "type": "number",
+          "min": 1,
+          "max": 9999,
+          "help": "Fill this in to list every leap year from the year above to this one. Up to 2,000 years."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_014",
+    "slug": "monthly-calendar-generator",
+    "categoryCode": "cat_time",
+    "name": "Monthly Calendar Generator",
+    "khName": "ឧបករណ៍បង្កើតប្រតិទិនប្រចាំខែ",
+    "shortDescription": "Show any month as a clean calendar grid with ISO week numbers, starting the week on Monday or Sunday.",
+    "khShortDesc": "បង្ហាញខែណាមួយជាតារាងប្រតិទិនស្អាត ជាមួយលេខសប្តាហ៍ ISO ដោយចាប់ផ្តើមសប្តាហ៍នៅថ្ងៃច័ន្ទ ឬថ្ងៃអាទិត្យ។",
+    "limitations": "Calendars use the Gregorian system (years 1 to 9999). Moon phase, sunrise and sunset are astronomical estimates: moon phases are usually within a day and sun times within a couple of minutes, and they ignore hills, buildings and weather. Roman numerals cover 1 to 3999.",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "monthly-calendar-generator",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "year",
+          "label": "Year",
+          "type": "number",
+          "min": 1,
+          "max": 9999,
+          "default": 2026,
+          "required": true
+        },
+        {
+          "name": "month",
+          "label": "Month",
+          "type": "select",
+          "default": "12",
+          "options": [
+            {
+              "value": "1",
+              "label": "January"
+            },
+            {
+              "value": "2",
+              "label": "February"
+            },
+            {
+              "value": "3",
+              "label": "March"
+            },
+            {
+              "value": "4",
+              "label": "April"
+            },
+            {
+              "value": "5",
+              "label": "May"
+            },
+            {
+              "value": "6",
+              "label": "June"
+            },
+            {
+              "value": "7",
+              "label": "July"
+            },
+            {
+              "value": "8",
+              "label": "August"
+            },
+            {
+              "value": "9",
+              "label": "September"
+            },
+            {
+              "value": "10",
+              "label": "October"
+            },
+            {
+              "value": "11",
+              "label": "November"
+            },
+            {
+              "value": "12",
+              "label": "December"
+            }
+          ]
+        },
+        {
+          "name": "weekStart",
+          "label": "Week starts on",
+          "type": "select",
+          "default": "monday",
+          "options": [
+            {
+              "value": "monday",
+              "label": "Monday"
+            },
+            {
+              "value": "sunday",
+              "label": "Sunday"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_015",
+    "slug": "yearly-calendar-generator",
+    "categoryCode": "cat_time",
+    "name": "Yearly Calendar Generator",
+    "khName": "ឧបករណ៍បង្កើតប្រតិទិនប្រចាំឆ្នាំ",
+    "shortDescription": "See a whole year at a glance: days, weekdays, weekends, first and last day and ISO weeks for every month.",
+    "khShortDesc": "មើលឆ្នាំទាំងមូលក្នុងមួយភ្លែត៖ ចំនួនថ្ងៃ ថ្ងៃធ្វើការ ចុងសប្តាហ៍ ថ្ងៃដំបូង និងចុងក្រោយ និងសប្តាហ៍ ISO នៃគ្រប់ខែ។",
+    "limitations": "Calendars use the Gregorian system (years 1 to 9999). Moon phase, sunrise and sunset are astronomical estimates: moon phases are usually within a day and sun times within a couple of minutes, and they ignore hills, buildings and weather. Roman numerals cover 1 to 3999.",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "yearly-calendar-generator",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "year",
+          "label": "Year",
+          "type": "number",
+          "min": 1,
+          "max": 9999,
+          "default": 2026,
+          "required": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_016",
+    "slug": "day-of-week-finder",
+    "categoryCode": "cat_time",
+    "name": "Day of the Week Finder",
+    "khName": "ឧបករណ៍រកថ្ងៃក្នុងសប្តាហ៍",
+    "shortDescription": "Find what day of the week any date falls on, or find dates like the 4th Thursday of November or the last Friday of a month.",
+    "khShortDesc": "រកថាកាលបរិច្ឆេទណាមួយធ្លាក់លើថ្ងៃអ្វីក្នុងសប្តាហ៍ ឬរកកាលបរិច្ឆេទដូចជា ថ្ងៃព្រហស្បតិ៍ទី ៤ នៃខែវិច្ឆិកា ឬថ្ងៃសុក្រចុងក្រោយនៃខែ។",
+    "limitations": "Calendars use the Gregorian system (years 1 to 9999). Moon phase, sunrise and sunset are astronomical estimates: moon phases are usually within a day and sun times within a couple of minutes, and they ignore hills, buildings and weather. Roman numerals cover 1 to 3999.",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "day-of-week-finder",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "date",
+          "label": "Date",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-04",
+          "help": "Leave empty to find the Nth weekday of a month instead."
+        },
+        {
+          "name": "year",
+          "label": "Year (Nth weekday)",
+          "type": "number",
+          "min": 1,
+          "max": 9999
+        },
+        {
+          "name": "month",
+          "label": "Month (Nth weekday)",
+          "type": "select",
+          "default": "11",
+          "options": [
+            {
+              "value": "1",
+              "label": "January"
+            },
+            {
+              "value": "2",
+              "label": "February"
+            },
+            {
+              "value": "3",
+              "label": "March"
+            },
+            {
+              "value": "4",
+              "label": "April"
+            },
+            {
+              "value": "5",
+              "label": "May"
+            },
+            {
+              "value": "6",
+              "label": "June"
+            },
+            {
+              "value": "7",
+              "label": "July"
+            },
+            {
+              "value": "8",
+              "label": "August"
+            },
+            {
+              "value": "9",
+              "label": "September"
+            },
+            {
+              "value": "10",
+              "label": "October"
+            },
+            {
+              "value": "11",
+              "label": "November"
+            },
+            {
+              "value": "12",
+              "label": "December"
+            }
+          ]
+        },
+        {
+          "name": "weekday",
+          "label": "Weekday (Nth weekday)",
+          "type": "select",
+          "default": "thursday",
+          "options": [
+            {
+              "value": "monday",
+              "label": "Monday"
+            },
+            {
+              "value": "tuesday",
+              "label": "Tuesday"
+            },
+            {
+              "value": "wednesday",
+              "label": "Wednesday"
+            },
+            {
+              "value": "thursday",
+              "label": "Thursday"
+            },
+            {
+              "value": "friday",
+              "label": "Friday"
+            },
+            {
+              "value": "saturday",
+              "label": "Saturday"
+            },
+            {
+              "value": "sunday",
+              "label": "Sunday"
+            }
+          ]
+        },
+        {
+          "name": "nth",
+          "label": "Which one (Nth weekday)",
+          "type": "select",
+          "default": "4",
+          "options": [
+            {
+              "value": "1",
+              "label": "1st"
+            },
+            {
+              "value": "2",
+              "label": "2nd"
+            },
+            {
+              "value": "3",
+              "label": "3rd"
+            },
+            {
+              "value": "4",
+              "label": "4th"
+            },
+            {
+              "value": "5",
+              "label": "5th"
+            },
+            {
+              "value": "last",
+              "label": "Last"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_017",
+    "slug": "moon-phase-calculator",
+    "categoryCode": "cat_time",
+    "name": "Moon Phase Calculator",
+    "khName": "ឧបករណ៍គណនាដំណាក់កាលព្រះច័ន្ទ",
+    "shortDescription": "See the moon's phase, how much of it is lit and its age for any date, plus the next full moon and new moon.",
+    "khShortDesc": "មើលដំណាក់កាលព្រះច័ន្ទ ចំណែកដែលភ្លឺ និងអាយុរបស់វា នៅកាលបរិច្ឆេទណាមួយ ព្រមទាំងពេញបូណ៌មី និងថ្ងៃព្រះច័ន្ទងងឹតបន្ទាប់។",
+    "limitations": "Calendars use the Gregorian system (years 1 to 9999). Moon phase, sunrise and sunset are astronomical estimates: moon phases are usually within a day and sun times within a couple of minutes, and they ignore hills, buildings and weather. Roman numerals cover 1 to 3999.",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "moon-phase-calculator",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "date",
+          "label": "Date (UTC)",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD HH:MM",
+          "example": "2026-12-04",
+          "help": "Leave empty to use the current time."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_018",
+    "slug": "sunrise-sunset-calculator",
+    "categoryCode": "cat_time",
+    "name": "Sunrise & Sunset Calculator",
+    "khName": "ឧបករណ៍គណនាម៉ោងថ្ងៃរះ និងថ្ងៃលិច",
+    "shortDescription": "Work out sunrise, sunset, solar noon and day length for any place and date from its latitude and longitude.",
+    "khShortDesc": "គណនាម៉ោងថ្ងៃរះ ថ្ងៃលិច ថ្ងៃត្រង់ និងរយៈពេលពេលថ្ងៃ សម្រាប់ទីកន្លែង និងកាលបរិច្ឆេទណាមួយ ដោយប្រើ latitude និង longitude។",
+    "limitations": "Calendars use the Gregorian system (years 1 to 9999). Moon phase, sunrise and sunset are astronomical estimates: moon phases are usually within a day and sun times within a couple of minutes, and they ignore hills, buildings and weather. Roman numerals cover 1 to 3999.",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sunrise-sunset-calculator",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "date",
+          "label": "Date",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD",
+          "example": "2026-12-04",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        },
+        {
+          "name": "latitude",
+          "label": "Latitude",
+          "type": "number",
+          "min": -90,
+          "max": 90,
+          "default": 11.5564,
+          "required": true,
+          "help": "North is positive, south is negative. Phnom Penh is about 11.56."
+        },
+        {
+          "name": "longitude",
+          "label": "Longitude",
+          "type": "number",
+          "min": -180,
+          "max": 180,
+          "default": 104.9282,
+          "required": true,
+          "help": "East is positive, west is negative. Phnom Penh is about 104.93."
+        },
+        {
+          "name": "zone",
+          "label": "Show times in",
+          "type": "text",
+          "required": false,
+          "default": "Asia/Phnom_Penh",
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "Asia/Phnom_Penh",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_019",
+    "slug": "roman-numeral-date-converter",
+    "categoryCode": "cat_time",
+    "name": "Roman Numeral Date Converter",
+    "khName": "ឧបករណ៍បំប្លែងកាលបរិច្ឆេទជាលេខរ៉ូម៉ាំង",
+    "shortDescription": "Turn a date or a year into Roman numerals, or read Roman numerals back as a number or date.",
+    "khShortDesc": "បំប្លែងកាលបរិច្ឆេទ ឬឆ្នាំទៅជាលេខរ៉ូម៉ាំង ឬអានលេខរ៉ូម៉ាំងត្រឡប់មកជាលេខ ឬកាលបរិច្ឆេទវិញ។",
+    "limitations": "Roman numerals cover 1 to 3999. Only the standard form is accepted, so IIII is refused and IV is the right way to write 4.",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "roman-numeral-date-converter",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Date, number or Roman numeral",
+          "type": "text",
+          "required": true,
+          "placeholder": "2026-12-04, 1994 or MMXXVI",
+          "example": "2026-12-04",
+          "help": "A date (2026-12-04), a number from 1 to 3999 or a Roman numeral such as MCMXCIV."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_020",
+    "slug": "time-unit-converter",
+    "categoryCode": "cat_time",
+    "name": "Time Unit Converter",
+    "khName": "ឧបករណ៍បំប្លែងឯកតាពេលវេលា",
+    "shortDescription": "Convert between milliseconds, seconds, minutes, hours, days, weeks, months, years, decades and centuries, with a table of every unit.",
+    "khShortDesc": "បំប្លែងរវាងមីលីវិនាទី វិនាទី នាទី ម៉ោង ថ្ងៃ សប្តាហ៍ ខែ ឆ្នាំ ទសវត្សរ៍ និងសតវត្ស ព្រមទាំងតារាងឯកតាទាំងអស់។",
+    "limitations": "Amounts from 0 up to 1,000,000,000,000,000. A month is 30.44 days and a year is 365.2425 days (the Gregorian average).",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "time-unit-converter",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Amount",
+          "type": "number",
+          "min": 0,
+          "max": 1000000000000000,
+          "default": 90,
+          "required": true
+        },
+        {
+          "name": "from",
+          "label": "From",
+          "type": "select",
+          "default": "minute",
+          "options": [
+            {
+              "value": "millisecond",
+              "label": "Milliseconds"
+            },
+            {
+              "value": "second",
+              "label": "Seconds"
+            },
+            {
+              "value": "minute",
+              "label": "Minutes"
+            },
+            {
+              "value": "hour",
+              "label": "Hours"
+            },
+            {
+              "value": "day",
+              "label": "Days"
+            },
+            {
+              "value": "week",
+              "label": "Weeks"
+            },
+            {
+              "value": "fortnight",
+              "label": "Fortnights (2 weeks)"
+            },
+            {
+              "value": "month",
+              "label": "Months"
+            },
+            {
+              "value": "year",
+              "label": "Years"
+            },
+            {
+              "value": "decade",
+              "label": "Decades"
+            },
+            {
+              "value": "century",
+              "label": "Centuries"
+            }
+          ]
+        },
+        {
+          "name": "to",
+          "label": "To",
+          "type": "select",
+          "default": "hour",
+          "options": [
+            {
+              "value": "millisecond",
+              "label": "Milliseconds"
+            },
+            {
+              "value": "second",
+              "label": "Seconds"
+            },
+            {
+              "value": "minute",
+              "label": "Minutes"
+            },
+            {
+              "value": "hour",
+              "label": "Hours"
+            },
+            {
+              "value": "day",
+              "label": "Days"
+            },
+            {
+              "value": "week",
+              "label": "Weeks"
+            },
+            {
+              "value": "fortnight",
+              "label": "Fortnights (2 weeks)"
+            },
+            {
+              "value": "month",
+              "label": "Months"
+            },
+            {
+              "value": "year",
+              "label": "Years"
+            },
+            {
+              "value": "decade",
+              "label": "Decades"
+            },
+            {
+              "value": "century",
+              "label": "Centuries"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_021",
+    "slug": "time-zone-difference-calculator",
+    "categoryCode": "cat_time",
+    "name": "Time Zone Difference Calculator",
+    "khName": "ឧបករណ៍គណនាភាពខុសគ្នានៃល្វែងម៉ោង",
+    "shortDescription": "Find the exact hour and minute difference between two time zones on any date, with each zone's UTC offset and the matching clock time.",
+    "khShortDesc": "រកភាពខុសគ្នាច្បាស់លាស់ជាម៉ោង និងនាទីរវាងល្វែងម៉ោងពីរនៅកាលបរិច្ឆេទណាមួយ ជាមួយ UTC offset នៃល្វែងម៉ោងនីមួយៗ និងម៉ោងដែលត្រូវគ្នា។",
+    "limitations": "Time zones must be real IANA names (for example Asia/Phnom_Penh), a friendly name such as London, or a fixed offset such as UTC+7. Up to 24 zones at a time. A clock time that does not exist because the clocks jump forward is refused. Daylight-saving rules come from the server's time zone data and are reliable for years 1900 to 2100.",
+    "group": "zones",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "time-zone-difference-calculator",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "fromZone",
+          "label": "First time zone",
+          "type": "text",
+          "required": true,
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "Asia/Phnom_Penh",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        },
+        {
+          "name": "toZone",
+          "label": "Second time zone",
+          "type": "text",
+          "required": true,
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "America/New_York",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        },
+        {
+          "name": "dateTime",
+          "label": "Date and time (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD HH:MM",
+          "example": "2026-12-04 09:00",
+          "help": "The difference can change with daylight saving, so pick the date you care about. Leave empty for now."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_022",
+    "slug": "business-hours-checker",
+    "categoryCode": "cat_time",
+    "name": "Business Hours Checker",
+    "khName": "ឧបករណ៍ពិនិត្យម៉ោងធ្វើការ",
+    "shortDescription": "Check if a moment in your time zone falls inside a business's opening hours in another time zone, and when it next opens or closes.",
+    "khShortDesc": "ពិនិត្យថាតើពេលវេលាមួយក្នុងល្វែងម៉ោងរបស់អ្នក ធ្លាក់ក្នុងម៉ោងបើករបស់អាជីវកម្មក្នុងល្វែងម៉ោងផ្សេងឬអត់ និងពេលណាវាបើក ឬបិទបន្ទាប់។",
+    "limitations": "Time zones must be real IANA names (for example Asia/Phnom_Penh), a friendly name such as London, or a fixed offset such as UTC+7. Up to 24 zones at a time. A clock time that does not exist because the clocks jump forward is refused. Daylight-saving rules come from the server's time zone data and are reliable for years 1900 to 2100.",
+    "group": "zones",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "business-hours-checker",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "dateTime",
+          "label": "Your date and time",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD HH:MM",
+          "example": "2026-12-04 23:30",
+          "help": "Write year-month-day, and add the time if you need it: 2026-12-31 09:30."
+        },
+        {
+          "name": "fromZone",
+          "label": "Your time zone",
+          "type": "text",
+          "required": true,
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "Asia/Phnom_Penh",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        },
+        {
+          "name": "businessZone",
+          "label": "Business time zone",
+          "type": "text",
+          "required": true,
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "America/New_York",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        },
+        {
+          "name": "openTime",
+          "label": "Opens at",
+          "type": "text",
+          "required": false,
+          "default": "09:00",
+          "placeholder": "HH:MM",
+          "help": "24-hour clock, for example 09:00."
+        },
+        {
+          "name": "closeTime",
+          "label": "Closes at",
+          "type": "text",
+          "required": false,
+          "default": "17:00",
+          "placeholder": "HH:MM",
+          "help": "24-hour clock, for example 09:00."
+        },
+        {
+          "name": "openDays",
+          "label": "Open on",
+          "type": "select",
+          "default": "mon-fri",
+          "options": [
+            {
+              "value": "mon-fri",
+              "label": "Monday to Friday"
+            },
+            {
+              "value": "mon-sat",
+              "label": "Monday to Saturday"
+            },
+            {
+              "value": "sun-thu",
+              "label": "Sunday to Thursday"
+            },
+            {
+              "value": "every-day",
+              "label": "Every day"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_023",
+    "slug": "epoch-batch-converter",
+    "categoryCode": "cat_time",
+    "name": "Epoch Batch Converter",
+    "khName": "ឧបករណ៍បំប្លែង Epoch ជាបាច់",
+    "shortDescription": "Convert a whole list of Unix timestamps (seconds, milliseconds or microseconds) to ISO 8601 and readable dates, or the other way round, one per line.",
+    "khShortDesc": "បំប្លែងបញ្ជី Unix timestamp ទាំងមូល (វិនាទី មីលីវិនាទី ឬមីក្រូវិនាទី) ទៅជា ISO 8601 និងកាលបរិច្ឆេទដែលអាចអានបាន ឬបញ្ច្រាស់វិញ ម្តងមួយបន្ទាត់។",
+    "limitations": "Time zones must be real IANA names (for example Asia/Phnom_Penh), a friendly name such as London, or a fixed offset such as UTC+7. Up to 24 zones at a time. A clock time that does not exist because the clocks jump forward is refused. Daylight-saving rules come from the server's time zone data and are reliable for years 1900 to 2100. Up to 1,000 lines at a time.",
+    "group": "zones",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "epoch-batch-converter",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "values",
+          "label": "Timestamps or dates (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "1700000000\n2026-12-04T09:30:00+07:00",
+          "example": "1700000000\n1700000000000\n2026-12-04T09:30:00+07:00",
+          "rows": 6,
+          "help": "Up to 1,000 lines. Bad lines are marked and the rest are still converted."
+        },
+        {
+          "name": "unit",
+          "label": "Unit of the numbers",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect it"
+            },
+            {
+              "value": "s",
+              "label": "Seconds"
+            },
+            {
+              "value": "ms",
+              "label": "Milliseconds"
+            },
+            {
+              "value": "us",
+              "label": "Microseconds"
+            }
+          ]
+        },
+        {
+          "name": "zone",
+          "label": "Show local time in",
+          "type": "text",
+          "required": false,
+          "default": "UTC",
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "Asia/Phnom_Penh",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_024",
+    "slug": "date-format-converter",
+    "categoryCode": "cat_time",
+    "name": "Date Format Converter",
+    "khName": "ឧបករណ៍បំប្លែងទម្រង់កាលបរិច្ឆេទ",
+    "shortDescription": "Turn dates into ISO 8601, MM/DD/YYYY, DD/MM/YYYY, RFC 2822, SQL and long formats, or into your own pattern such as %d %B %Y.",
+    "khShortDesc": "បំប្លែងកាលបរិច្ឆេទទៅជាទម្រង់ ISO 8601 MM/DD/YYYY DD/MM/YYYY RFC 2822 SQL និងទម្រង់វែង ឬទម្រង់ផ្ទាល់ខ្លួនរបស់អ្នកដូចជា %d %B %Y។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999), times use a 24-hour clock. At most 500 dates are generated, 200 holidays are read and working-day ranges are limited to 100 years. Results are for planning, not legal deadlines. Only the listed pattern codes are allowed. Up to 1,000 lines at a time.",
+    "group": "zones",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "date-format-converter",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "dates",
+          "label": "Dates (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "12/25/2026\n25.12.2026 14:30\nDecember 4, 2026",
+          "example": "12/25/2026\n25.12.2026 14:30\nDecember 4, 2026",
+          "rows": 5,
+          "help": "Up to 1,000 lines. ISO, 12/25/2026, 25.12.2026, RFC 2822 and 'December 4, 2026' are understood."
+        },
+        {
+          "name": "order",
+          "label": "For dates like 03/04/2026 read it as",
+          "type": "select",
+          "default": "mdy",
+          "options": [
+            {
+              "value": "mdy",
+              "label": "Month first (MM/DD/YYYY)"
+            },
+            {
+              "value": "dmy",
+              "label": "Day first (DD/MM/YYYY)"
+            }
+          ],
+          "help": "Only used when the date could be read either way. 25/12/2026 is always day first."
+        },
+        {
+          "name": "inputPattern",
+          "label": "Input pattern (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "%d-%b-%y",
+          "help": "Use this when your dates have an unusual shape. Codes: %Y %y %m %d %H %M %S %B %b %A %a %I %p %j."
+        },
+        {
+          "name": "outputPattern",
+          "label": "Your own output pattern (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "%A, %d %B %Y",
+          "help": "Codes: %Y %y %m %d %H %M %S %B %b %A %a %I %p %j. Up to 40 characters."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_025",
+    "slug": "period-progress-calculator",
+    "categoryCode": "cat_time",
+    "name": "Period Progress Calculator",
+    "khName": "ឧបករណ៍គណនាវឌ្ឍនភាពនៃរយៈពេល",
+    "shortDescription": "See exactly how much of the current week, month, quarter and year has passed on any date, with the days that remain.",
+    "khShortDesc": "មើលថាសប្តាហ៍ ខែ ត្រីមាស និងឆ្នាំបច្ចុប្បន្នកន្លងផុតប៉ុន្មានភាគរយនៅកាលបរិច្ឆេទណាមួយ ជាមួយចំនួនថ្ងៃដែលនៅសល់។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999), times use a 24-hour clock. At most 500 dates are generated, 200 holidays are read and working-day ranges are limited to 100 years. Results are for planning, not legal deadlines.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "period-progress-calculator",
+    "status": "READY",
+    "sortOrder": 25,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "date",
+          "label": "Date (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "YYYY-MM-DD HH:MM",
+          "example": "2026-12-04 15:00",
+          "help": "Leave empty to use the current date and time (UTC)."
+        },
+        {
+          "name": "weekStart",
+          "label": "Week starts on",
+          "type": "select",
+          "default": "monday",
+          "options": [
+            {
+              "value": "monday",
+              "label": "Monday"
+            },
+            {
+              "value": "sunday",
+              "label": "Sunday"
+            }
+          ]
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_026",
+    "slug": "sleep-cycle-bedtime-calculator",
+    "categoryCode": "cat_time",
+    "name": "Sleep Cycle Bedtime Calculator",
+    "khName": "ឧបករណ៍គណនាម៉ោងចូលគេងតាមវដ្តនៃការដេក",
+    "shortDescription": "Find bedtimes that wake you at the end of a 90-minute sleep cycle, or the best wake-up times from the time you go to bed.",
+    "khShortDesc": "រកម៉ោងចូលគេងដែលដាស់អ្នកនៅចុងវដ្តដេក ៩០ នាទី ឬម៉ោងភ្ញាក់ដែលល្អបំផុតពីម៉ោងដែលអ្នកចូលគេង។",
+    "limitations": "Sleep cycles are a general guide for adults, not medical advice. Sleep needs differ from person to person, so talk to a doctor about long-term sleep problems.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sleep-cycle-bedtime-calculator",
+    "status": "READY",
+    "sortOrder": 26,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "I want to know",
+          "type": "select",
+          "default": "bedtime",
+          "options": [
+            {
+              "value": "bedtime",
+              "label": "When to go to bed"
+            },
+            {
+              "value": "wakeup",
+              "label": "When to wake up"
+            }
+          ]
+        },
+        {
+          "name": "time",
+          "label": "Wake-up time or bedtime",
+          "type": "text",
+          "required": true,
+          "placeholder": "07:00",
+          "example": "07:00",
+          "help": "24-hour clock. If you pick 'When to go to bed' this is the time you want to wake up."
+        },
+        {
+          "name": "fallAsleepMinutes",
+          "label": "Minutes it takes you to fall asleep",
+          "type": "number",
+          "min": 0,
+          "max": 120,
+          "default": 15
+        },
+        {
+          "name": "cycleMinutes",
+          "label": "Length of one sleep cycle (minutes)",
+          "type": "number",
+          "min": 60,
+          "max": 120,
+          "default": 90
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_027",
+    "slug": "work-schedule-block-builder",
+    "categoryCode": "cat_time",
+    "name": "Work Schedule Block Builder",
+    "khName": "ឧបករណ៍បង្កើតប្លុកកាលវិភាគការងារ",
+    "shortDescription": "Build a timed plan of work sessions and breaks from a start time, session length, break length and number of blocks, with an optional long break.",
+    "khShortDesc": "បង្កើតផែនការពេលវេលានៃវគ្គធ្វើការ និងការសម្រាក ពីម៉ោងចាប់ផ្តើម រយៈពេលវគ្គ រយៈពេលសម្រាក និងចំនួនប្លុក ជាមួយការសម្រាកវែងជាជម្រើស។",
+    "limitations": "Up to 100 work blocks. A plan that runs past midnight is marked (+1d). Times are clock times without a date or time zone.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "work-schedule-block-builder",
+    "status": "READY",
+    "sortOrder": 27,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "startTime",
+          "label": "Start time",
+          "type": "text",
+          "required": true,
+          "placeholder": "09:00",
+          "example": "09:00",
+          "help": "24-hour clock."
+        },
+        {
+          "name": "sessionMinutes",
+          "label": "Work session (minutes)",
+          "type": "number",
+          "min": 5,
+          "max": 480,
+          "default": 50
+        },
+        {
+          "name": "breakMinutes",
+          "label": "Break (minutes)",
+          "type": "number",
+          "min": 0,
+          "max": 240,
+          "default": 10
+        },
+        {
+          "name": "blocks",
+          "label": "Number of work blocks",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 4
+        },
+        {
+          "name": "longBreakEvery",
+          "label": "Long break after every N blocks (0 = never)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "longBreakMinutes",
+          "label": "Long break (minutes)",
+          "type": "number",
+          "min": 0,
+          "max": 480,
+          "default": 30
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_028",
+    "slug": "chronological-date-sorter",
+    "categoryCode": "cat_time",
+    "name": "Chronological Date Sorter",
+    "khName": "ឧបករណ៍តម្រៀបកាលបរិច្ឆេទតាមលំដាប់ពេលវេលា",
+    "shortDescription": "Clean up a messy list of dates in mixed formats: read them, remove duplicates and sort them from oldest to newest or newest to oldest.",
+    "khShortDesc": "សម្អាតបញ្ជីកាលបរិច្ឆេទដែលច្របូកច្របល់ក្នុងទម្រង់ផ្សេងៗ៖ អាន លុបការស្ទួន និងតម្រៀបពីចាស់ទៅថ្មី ឬថ្មីទៅចាស់។",
+    "limitations": "Dates must be real calendar dates written as YYYY-MM-DD (years 1 to 9999), times use a 24-hour clock. At most 500 dates are generated, 200 holidays are read and working-day ranges are limited to 100 years. Results are for planning, not legal deadlines. Up to 1,000 lines at a time.",
+    "group": "schedules",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "chronological-date-sorter",
+    "status": "READY",
+    "sortOrder": 28,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "dates",
+          "label": "Dates (one per line)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "2026-12-04\n12/25/2025\nDecember 4, 2026\n1 Jan 2020",
+          "example": "2026-12-04\n12/25/2025\nDecember 4, 2026\n1 Jan 2020",
+          "rows": 6,
+          "help": "Up to 1,000 lines. Lines that are not dates are listed instead of stopping the sort."
+        },
+        {
+          "name": "direction",
+          "label": "Sort",
+          "type": "select",
+          "default": "asc",
+          "options": [
+            {
+              "value": "asc",
+              "label": "Oldest first"
+            },
+            {
+              "value": "desc",
+              "label": "Newest first"
+            }
+          ]
+        },
+        {
+          "name": "order",
+          "label": "For dates like 03/04/2026 read it as",
+          "type": "select",
+          "default": "mdy",
+          "options": [
+            {
+              "value": "mdy",
+              "label": "Month first (MM/DD/YYYY)"
+            },
+            {
+              "value": "dmy",
+              "label": "Day first (DD/MM/YYYY)"
+            }
+          ]
+        },
+        {
+          "name": "removeDuplicates",
+          "label": "Remove duplicate dates",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_029",
+    "slug": "zodiac-birthstone-finder",
+    "categoryCode": "cat_time",
+    "name": "Zodiac & Birthstone Finder",
+    "khName": "ឧបករណ៍រកសញ្ញារាសី ត្បូងកំណើត និងផ្កាកំណើត",
+    "shortDescription": "Find the Western zodiac sign, Chinese zodiac animal, birthstone and birth flower for any birth date.",
+    "khShortDesc": "រកសញ្ញារាសីលោកខាងលិច សត្វឆ្នាំចិន ត្បូងកំណើត និងផ្កាកំណើត សម្រាប់ថ្ងៃកំណើតណាមួយ។",
+    "limitations": "For fun and general interest. Chinese zodiac years change at the lunar new year, which is worked out from the moon's cycle and can be a day off in rare years. Birthstones and flowers follow the modern list.",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "zodiac-birthstone-finder",
+    "status": "READY",
+    "sortOrder": 29,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "birthDate",
+          "label": "Birth date",
+          "type": "text",
+          "required": true,
+          "placeholder": "YYYY-MM-DD",
+          "example": "1995-08-14",
+          "help": "Write the date as year-month-day, for example 2026-12-31."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "time_030",
+    "slug": "solstice-equinox-finder",
+    "categoryCode": "cat_time",
+    "name": "Solstice & Equinox Finder",
+    "khName": "ឧបករណ៍រកថ្ងៃអយនាន្ត និងវិសុវកាល",
+    "shortDescription": "Find the dates and times of the March and September equinoxes and the June and December solstices for any year, in UTC and your time zone.",
+    "khShortDesc": "រកកាលបរិច្ឆេទ និងម៉ោងនៃវិសុវកាលខែមីនា និងកញ្ញា និងអយនាន្តខែមិថុនា និងធ្នូ សម្រាប់ឆ្នាំណាមួយ ជាម៉ោង UTC និងល្វែងម៉ោងរបស់អ្នក។",
+    "limitations": "Calendars use the Gregorian system (years 1 to 9999). Moon phase, sunrise and sunset are astronomical estimates: moon phases are usually within a day and sun times within a couple of minutes, and they ignore hills, buildings and weather. Roman numerals cover 1 to 3999. Season times are accurate to about a minute for years 1000 to 3000.",
+    "group": "calendars",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "solstice-equinox-finder",
+    "status": "READY",
+    "sortOrder": 30,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "year",
+          "label": "Year",
+          "type": "number",
+          "min": 1,
+          "max": 9999,
+          "default": 2026,
+          "required": true
+        },
+        {
+          "name": "zone",
+          "label": "Show local time in",
+          "type": "text",
+          "required": false,
+          "default": "UTC",
+          "placeholder": "Asia/Phnom_Penh",
+          "example": "Asia/Phnom_Penh",
+          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

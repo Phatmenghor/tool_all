@@ -1,0 +1,4047 @@
+[
+  {
+    "code": "devt_001",
+    "slug": "json-formatter",
+    "categoryCode": "cat_dev",
+    "name": "JSON Formatter",
+    "khName": "រៀបចំ JSON",
+    "shortDescription": "Beautify messy JSON with clean indentation, optional sorted keys and a clear error message with the line and column.",
+    "khShortDesc": "រៀបចំ JSON ដែលមិនទាន់ស្អាតឲ្យមានការចូលបន្ទាត់ត្រឹមត្រូវ អាចតម្រៀបគ្រាប់ចុច និងបង្ហាញកំហុសជាមួយបន្ទាត់ និងជួរឈរ។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-formatter",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your JSON here, for example {\"name\":\"Sok\",\"age\":30}",
+          "example": "{\"name\":\"Sok\",\"tags\":[\"a\",\"b\"],\"address\":{\"city\":\"Phnom Penh\",\"zip\":null}}"
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "8",
+              "label": "8 spaces"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            }
+          ]
+        },
+        {
+          "name": "sortKeys",
+          "label": "Sort keys alphabetically",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_002",
+    "slug": "json-minifier",
+    "categoryCode": "cat_dev",
+    "name": "JSON Minifier",
+    "khName": "បង្រួម JSON",
+    "shortDescription": "Remove every space and line break so your JSON is as small as possible, and see how many bytes you saved.",
+    "khShortDesc": "លុបចន្លោះ និងការចុះបន្ទាត់ទាំងអស់ ដើម្បីឲ្យ JSON តូចបំផុត ហើយមើលថាអ្នកសន្សំបានប៉ុន្មានបៃ។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-minifier",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your JSON here",
+          "example": "{\n  \"name\": \"Sok\",\n  \"tags\": [\"a\", \"b\"],\n  \"active\": true\n}"
+        },
+        {
+          "name": "sortKeys",
+          "label": "Sort keys alphabetically",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_003",
+    "slug": "json-schema-validator",
+    "categoryCode": "cat_dev",
+    "name": "JSON Schema Validator",
+    "khName": "ផ្ទៀងផ្ទាត់ JSON Schema",
+    "shortDescription": "Check a JSON document against a JSON Schema and see every problem together with the path where it happens.",
+    "khShortDesc": "ពិនិត្យឯកសារ JSON ជាមួយ JSON Schema ហើយមើលរាល់បញ្ហា រួមជាមួយផ្លូវដែលវាកើតឡើង។",
+    "limitations": "Only local references (starting with #) are supported - nothing is downloaded. Very complex patterns in the schema are refused for safety.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-schema-validator",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JSON document to check",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the JSON you want to validate",
+          "example": "{\"name\":\"S\",\"age\":-1}"
+        },
+        {
+          "name": "schema",
+          "label": "JSON Schema",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the JSON Schema",
+          "example": "{\n  \"type\": \"object\",\n  \"required\": [\"name\", \"age\"],\n  \"properties\": {\n    \"name\": {\"type\": \"string\", \"minLength\": 2},\n    \"age\": {\"type\": \"integer\", \"minimum\": 0}\n  }\n}"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_004",
+    "slug": "json-to-yaml",
+    "categoryCode": "cat_dev",
+    "name": "JSON to YAML",
+    "khName": "បំលែង JSON ទៅជា YAML",
+    "shortDescription": "Turn JSON into clean, readable YAML for config files, Kubernetes manifests and CI pipelines.",
+    "khShortDesc": "បំលែង JSON ទៅជា YAML ដែលស្អាត និងងាយអាន សម្រាប់ឯកសារកំណត់រចនាសម្ព័ន្ធ Kubernetes និង CI។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-to-yaml",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your JSON here",
+          "example": "{\"name\":\"web\",\"replicas\":3,\"ports\":[80,443],\"env\":{\"DEBUG\":false}}"
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            }
+          ]
+        },
+        {
+          "name": "sortKeys",
+          "label": "Sort keys alphabetically",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_005",
+    "slug": "yaml-to-json",
+    "categoryCode": "cat_dev",
+    "name": "YAML to JSON",
+    "khName": "បំលែង YAML ទៅជា JSON",
+    "shortDescription": "Convert YAML (including several documents separated by ---) to JSON. Only safe YAML is read.",
+    "khShortDesc": "បំលែង YAML (រួមទាំងឯកសារច្រើនដែលបំបែកដោយ ---) ទៅជា JSON។ ប្រព័ន្ធអាន YAML ដែលមានសុវត្ថិភាពតែប៉ុណ្ណោះ។",
+    "limitations": "Safe YAML only: custom object tags (such as !!python/object) are refused. Documents that expand to a huge size are refused.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "yaml-to-json",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "YAML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your YAML here",
+          "example": "name: web\nreplicas: 3\nports:\n  - 80\n  - 443\nenv:\n  DEBUG: false\n"
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "8",
+              "label": "8 spaces"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            }
+          ]
+        },
+        {
+          "name": "sortKeys",
+          "label": "Sort keys alphabetically",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_006",
+    "slug": "json-to-csv",
+    "categoryCode": "cat_dev",
+    "name": "JSON to CSV",
+    "khName": "បំលែង JSON ទៅជា CSV",
+    "shortDescription": "Turn a JSON array into a CSV table you can open in Excel. Nested objects become columns like address.city.",
+    "khShortDesc": "បំលែងអារេ JSON ទៅជាតារាង CSV ដែលអ្នកអាចបើកក្នុង Excel។ Object ដែលនៅក្នុងគ្នាក្លាយជាជួរឈរដូចជា address.city។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-to-csv",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JSON array",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste a JSON array, for example [{\"id\":1,\"name\":\"Sok\"}]",
+          "example": "[{\"id\":1,\"name\":\"Sok\",\"address\":{\"city\":\"Phnom Penh\"}},{\"id\":2,\"name\":\"Dara\",\"address\":{\"city\":\"Siem Reap\"}}]"
+        },
+        {
+          "name": "delimiter",
+          "label": "Separator",
+          "type": "select",
+          "default": "comma",
+          "options": [
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "flatten",
+          "label": "Flatten nested objects into columns",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "escapeFormulas",
+          "label": "Protect against spreadsheet formulas (adds ' before = + - @)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_007",
+    "slug": "csv-to-json",
+    "categoryCode": "cat_dev",
+    "name": "CSV to JSON",
+    "khName": "បំលែង CSV ទៅជា JSON",
+    "shortDescription": "Turn CSV rows into a JSON array. The separator is found automatically and numbers can be converted for you.",
+    "khShortDesc": "បំលែងជួរ CSV ទៅជាអារេ JSON។ ប្រព័ន្ធរកឃើញសញ្ញាបំបែកដោយស្វ័យប្រវត្តិ ហើយអាចបំលែងលេខឲ្យអ្នកបាន។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "csv-to-json",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "CSV",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your CSV here (first row = column names)",
+          "example": "id,name,city\n1,Sok,Phnom Penh\n2,Dara,Siem Reap\n"
+        },
+        {
+          "name": "delimiter",
+          "label": "Separator",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "comma",
+              "label": "Comma ( , )"
+            },
+            {
+              "value": "semicolon",
+              "label": "Semicolon ( ; )"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            },
+            {
+              "value": "pipe",
+              "label": "Pipe ( | )"
+            }
+          ]
+        },
+        {
+          "name": "header",
+          "label": "First row contains column names",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "inferTypes",
+          "label": "Convert numbers, true/false and null",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "8",
+              "label": "8 spaces"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_008",
+    "slug": "json-to-xml",
+    "categoryCode": "cat_dev",
+    "name": "JSON to XML",
+    "khName": "បំលែង JSON ទៅជា XML",
+    "shortDescription": "Convert JSON to well-formed XML. Keys starting with @ become attributes and #text becomes the element text.",
+    "khShortDesc": "បំលែង JSON ទៅជា XML ត្រឹមត្រូវ។ គ្រាប់ចុចដែលចាប់ផ្តើមដោយ @ ក្លាយជា attribute ហើយ #text ក្លាយជាអត្ថបទរបស់ element។",
+    "limitations": "Names that are not valid in XML are cleaned automatically. Characters that XML cannot hold are removed.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-to-xml",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your JSON here",
+          "example": "{\"user\":{\"@id\":\"7\",\"name\":\"Sok\",\"tags\":[\"a\",\"b\"]}}"
+        },
+        {
+          "name": "rootName",
+          "label": "Root element name",
+          "type": "text",
+          "required": false,
+          "default": "root"
+        },
+        {
+          "name": "itemName",
+          "label": "Name for list items",
+          "type": "text",
+          "required": false,
+          "default": "item"
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            }
+          ]
+        },
+        {
+          "name": "declaration",
+          "label": "Add the <?xml ...?> line",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_009",
+    "slug": "xml-to-json",
+    "categoryCode": "cat_dev",
+    "name": "XML to JSON",
+    "khName": "បំលែង XML ទៅជា JSON",
+    "shortDescription": "Convert XML to JSON, keeping attributes as @name. Repeated elements become lists.",
+    "khShortDesc": "បំលែង XML ទៅជា JSON ដោយរក្សា attribute ជា @name។ Element ដែលស្ទួនក្លាយជាបញ្ជី។",
+    "limitations": "DOCTYPE and ENTITY declarations are refused for safety (they can be used to read files or exhaust memory).",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "xml-to-json",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "XML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your XML here",
+          "example": "<order id=\"7\"><item sku=\"a\">Pen</item><item sku=\"b\">Book</item><total>12.5</total></order>"
+        },
+        {
+          "name": "keepAttributes",
+          "label": "Keep attributes (as @name)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "parseValues",
+          "label": "Convert numbers and true/false",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "8",
+              "label": "8 spaces"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_010",
+    "slug": "json-to-toml",
+    "categoryCode": "cat_dev",
+    "name": "JSON to TOML",
+    "khName": "បំលែង JSON ទៅជា TOML",
+    "shortDescription": "Convert a JSON object to TOML, the format used by pyproject.toml, Cargo.toml and many config files.",
+    "khShortDesc": "បំលែង Object JSON ទៅជា TOML ដែលប្រើក្នុង pyproject.toml, Cargo.toml និងឯកសារកំណត់រចនាសម្ព័ន្ធជាច្រើន។",
+    "limitations": "The top level must be a JSON object. TOML cannot store null values.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-to-toml",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JSON object",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste a JSON object here",
+          "example": "{\"title\":\"My app\",\"owner\":{\"name\":\"Sok\",\"age\":30},\"ports\":[80,443]}"
+        },
+        {
+          "name": "skipNulls",
+          "label": "Skip null values (TOML has no null)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_011",
+    "slug": "toml-to-json",
+    "categoryCode": "cat_dev",
+    "name": "TOML to JSON",
+    "khName": "បំលែង TOML ទៅជា JSON",
+    "shortDescription": "Read TOML and get JSON back. Dates and times are written in ISO format.",
+    "khShortDesc": "អាន TOML ហើយទទួលបាន JSON វិញ។ កាលបរិច្ឆេទ និងម៉ោងត្រូវបានសរសេរជាទម្រង់ ISO។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "toml-to-json",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "TOML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your TOML here",
+          "example": "title = \"My app\"\nreleased = 2026-01-31T08:30:00Z\n\n[owner]\nname = \"Sok\"\nports = [80, 443]\n"
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "8",
+              "label": "8 spaces"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            }
+          ]
+        },
+        {
+          "name": "sortKeys",
+          "label": "Sort keys alphabetically",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_012",
+    "slug": "json-to-typescript",
+    "categoryCode": "cat_dev",
+    "name": "JSON to TypeScript",
+    "khName": "បំលែង JSON ទៅជា TypeScript",
+    "shortDescription": "Generate TypeScript interfaces or types from a JSON sample, including nested objects, lists and optional fields.",
+    "khShortDesc": "បង្កើត TypeScript interface ឬ type ពីគំរូ JSON រួមទាំង object ក្នុងគ្នា បញ្ជី និង field ជាជម្រើស។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-to-typescript",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JSON sample",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste a JSON sample here",
+          "example": "{\"id\":1,\"name\":\"Sok\",\"tags\":[\"a\"],\"owner\":{\"email\":\"s@x.dev\",\"verified\":true},\"items\":[{\"sku\":\"a\",\"qty\":1},{\"sku\":\"b\",\"price\":2.5}]}"
+        },
+        {
+          "name": "rootName",
+          "label": "Name of the main type",
+          "type": "text",
+          "required": false,
+          "default": "Root"
+        },
+        {
+          "name": "style",
+          "label": "Write as",
+          "type": "select",
+          "default": "interface",
+          "options": [
+            {
+              "value": "interface",
+              "label": "interface"
+            },
+            {
+              "value": "type",
+              "label": "type"
+            }
+          ]
+        },
+        {
+          "name": "exportTypes",
+          "label": "Add the export keyword",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "readonly",
+          "label": "Make fields readonly",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_013",
+    "slug": "xml-formatter",
+    "categoryCode": "cat_dev",
+    "name": "XML Formatter",
+    "khName": "រៀបចំ XML",
+    "shortDescription": "Indent XML so it is easy to read, or squeeze it into one line. Broken XML is reported with its line and column.",
+    "khShortDesc": "រៀបចំ XML ឲ្យមានការចូលបន្ទាត់ងាយអាន ឬបង្រួមវាជាបន្ទាត់តែមួយ។ XML ខូចនឹងបង្ហាញជាមួយបន្ទាត់ និងជួរឈរ។",
+    "limitations": "DOCTYPE and ENTITY declarations are refused for safety.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "xml-formatter",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "XML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your XML here",
+          "example": "<?xml version=\"1.0\"?><catalog><book id=\"1\"><title>Shadow</title><price>9.5</price></book><!-- more --></catalog>"
+        },
+        {
+          "name": "mode",
+          "label": "Mode",
+          "type": "select",
+          "default": "pretty",
+          "options": [
+            {
+              "value": "pretty",
+              "label": "Make it readable"
+            },
+            {
+              "value": "minify",
+              "label": "Make it one line"
+            }
+          ]
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            }
+          ]
+        },
+        {
+          "name": "declaration",
+          "label": "Keep the <?xml ...?> line",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_014",
+    "slug": "yaml-formatter",
+    "categoryCode": "cat_dev",
+    "name": "YAML Formatter",
+    "khName": "រៀបចំ YAML",
+    "shortDescription": "Tidy up YAML with consistent indentation and optional sorted keys. Only safe YAML is accepted.",
+    "khShortDesc": "រៀបចំ YAML ឲ្យមានការចូលបន្ទាត់ស្មើគ្នា និងអាចតម្រៀបគ្រាប់ចុច។ ទទួលតែ YAML ដែលមានសុវត្ថិភាព។",
+    "limitations": "Comments are not kept when YAML is re-written. Custom object tags are refused for safety.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "yaml-formatter",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "YAML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your YAML here",
+          "example": "b:   2\na:\n    - 1\n    -   2\nname:  \"Shadow\"\n"
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            }
+          ]
+        },
+        {
+          "name": "sortKeys",
+          "label": "Sort keys alphabetically",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_015",
+    "slug": "sql-formatter",
+    "categoryCode": "cat_dev",
+    "name": "SQL Formatter",
+    "khName": "រៀបចំ SQL",
+    "shortDescription": "Format SQL queries with line breaks and indentation, and choose how keywords are written.",
+    "khShortDesc": "រៀបចំសំណួរ SQL ជាមួយការចុះបន្ទាត់ និងការចូលបន្ទាត់ ហើយជ្រើសរើសរបៀបសរសេរពាក្យគន្លឹះ។",
+    "limitations": "Only formats the text; the SQL is never run. Works with common SQL; vendor-specific syntax may be laid out simply.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sql-formatter",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "SQL",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your SQL here",
+          "example": "select id,name from users u join orders o on o.uid=u.id where u.age>18 and o.total>10 order by name"
+        },
+        {
+          "name": "keywordCase",
+          "label": "Keywords",
+          "type": "select",
+          "default": "upper",
+          "options": [
+            {
+              "value": "upper",
+              "label": "UPPERCASE"
+            },
+            {
+              "value": "lower",
+              "label": "lowercase"
+            },
+            {
+              "value": "capitalize",
+              "label": "Capitalized"
+            },
+            {
+              "value": "preserve",
+              "label": "Keep as written"
+            }
+          ]
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "8",
+              "label": "8 spaces"
+            }
+          ]
+        },
+        {
+          "name": "stripComments",
+          "label": "Remove comments",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "commaFirst",
+          "label": "Put commas at the start of lines",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_016",
+    "slug": "env-to-json",
+    "categoryCode": "cat_dev",
+    "name": ".env to JSON",
+    "khName": "បំលែង .env ទៅជា JSON",
+    "shortDescription": "Turn a .env file into JSON. Quotes, export lines and comments are understood. Nothing is expanded or executed.",
+    "khShortDesc": "បំលែងឯកសារ .env ទៅជា JSON។ ប្រព័ន្ធយល់ពីសញ្ញាសម្រង់ ខ្សែ export និងមតិយោបល់។ គ្មានអ្វីត្រូវបានពង្រីក ឬដំណើរការទេ។",
+    "limitations": "Variables like $HOME are kept as plain text (never expanded). Do not paste real secrets into any website you do not trust.",
+    "group": "data",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "env-to-json",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": ".env contents",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the contents of your .env file",
+          "example": "# database\nDB_HOST=localhost\nDB_PORT=5432\nexport DEBUG=true\nGREETING=\"hello world\"\nSECRET='abc # not a comment'\n"
+        },
+        {
+          "name": "parseTypes",
+          "label": "Convert numbers and true/false",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "sortKeys",
+          "label": "Sort keys alphabetically",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "8",
+              "label": "8 spaces"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_017",
+    "slug": "base64-encoder",
+    "categoryCode": "cat_dev",
+    "name": "Base64 Encoder",
+    "khName": "អ៊ិនកូដ Base64",
+    "shortDescription": "Encode any text to Base64, with URL-safe and no-padding options.",
+    "khShortDesc": "អ៊ិនកូដអត្ថបទទៅជា Base64 ជាមួយជម្រើស URL-safe និងមិនមាន padding។",
+    "limitations": "Text up to 1,000,000 characters per run. Everything is read as UTF-8 text.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "base64-encoder",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text to encode",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type or paste text here",
+          "example": "Hello, World! សួស្តី"
+        },
+        {
+          "name": "urlSafe",
+          "label": "URL-safe alphabet (- and _ instead of + and /)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "padding",
+          "label": "Add = padding",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "lineWrap",
+          "label": "Line breaks",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "No line breaks"
+            },
+            {
+              "value": "64",
+              "label": "Every 64 characters"
+            },
+            {
+              "value": "76",
+              "label": "Every 76 characters (MIME)"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_018",
+    "slug": "base64-decoder",
+    "categoryCode": "cat_dev",
+    "name": "Base64 Decoder",
+    "khName": "ឌីកូដ Base64",
+    "shortDescription": "Decode Base64 (standard or URL-safe, with or without padding, or a data: link) back to text or hex.",
+    "khShortDesc": "ឌីកូដ Base64 (ធម្មតា ឬ URL-safe មាន ឬគ្មាន padding ឬតំណ data:) ត្រឡប់ជាអត្ថបទ ឬ hex។",
+    "limitations": "Text up to 1,000,000 characters per run. Everything is read as UTF-8 text.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "base64-decoder",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Base64",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste Base64 here",
+          "example": "SGVsbG8sIFdvcmxkISDhnpbhn5LhnpXhnrrhnpHhnrg="
+        },
+        {
+          "name": "output",
+          "label": "Show result as",
+          "type": "select",
+          "default": "text",
+          "options": [
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "hex",
+              "label": "Hex bytes"
+            }
+          ]
+        },
+        {
+          "name": "charset",
+          "label": "Text encoding",
+          "type": "select",
+          "default": "utf-8",
+          "options": [
+            {
+              "value": "utf-8",
+              "label": "UTF-8"
+            },
+            {
+              "value": "latin-1",
+              "label": "Latin-1"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_019",
+    "slug": "url-encoder",
+    "categoryCode": "cat_dev",
+    "name": "URL Encoder",
+    "khName": "អ៊ិនកូដ URL",
+    "shortDescription": "Percent-encode text so it is safe inside a URL, query string or form.",
+    "khShortDesc": "អ៊ិនកូដអត្ថបទជា percent-encoding ដើម្បីឲ្យមានសុវត្ថិភាពក្នុង URL, query string ឬ form។",
+    "limitations": "Text up to 1,000,000 characters per run. Everything is read as UTF-8 text.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "url-encoder",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text to encode",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type or paste text here",
+          "example": "name=សុខ & city=Phnom Penh/Cambodia?"
+        },
+        {
+          "name": "mode",
+          "label": "Mode",
+          "type": "select",
+          "default": "component",
+          "options": [
+            {
+              "value": "component",
+              "label": "Part of a URL (encodeURIComponent)"
+            },
+            {
+              "value": "uri",
+              "label": "Whole URL (encodeURI)"
+            },
+            {
+              "value": "form",
+              "label": "Form data (space becomes +)"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_020",
+    "slug": "url-decoder",
+    "categoryCode": "cat_dev",
+    "name": "URL Decoder",
+    "khName": "ឌីកូដ URL",
+    "shortDescription": "Decode percent-encoded text such as %20 and %E1%9E%80 back to readable text.",
+    "khShortDesc": "ឌីកូដអត្ថបទ percent-encoding ដូចជា %20 និង %E1%9E%80 ត្រឡប់ជាអត្ថបទដែលអាចអានបាន។",
+    "limitations": "Text up to 1,000,000 characters per run. Everything is read as UTF-8 text.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "url-decoder",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Encoded text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste encoded text here",
+          "example": "name%3D%E1%9E%9F%E1%9E%BB%E1%9E%81%20%26%20city%3DPhnom%20Penh"
+        },
+        {
+          "name": "mode",
+          "label": "Mode",
+          "type": "select",
+          "default": "component",
+          "options": [
+            {
+              "value": "component",
+              "label": "Normal (+ stays +)"
+            },
+            {
+              "value": "form",
+              "label": "Form data (+ becomes a space)"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_021",
+    "slug": "html-entity-encoder",
+    "categoryCode": "cat_dev",
+    "name": "HTML Entity Encoder",
+    "khName": "អ៊ិនកូដ HTML Entity",
+    "shortDescription": "Replace special characters with HTML entities such as &lt; and &amp; so text is safe to show inside HTML.",
+    "khShortDesc": "ជំនួសតួអក្សរពិសេសដោយ HTML entity ដូចជា &lt; និង &amp; ដើម្បីឲ្យអត្ថបទមានសុវត្ថិភាពក្នុង HTML។",
+    "limitations": "Text up to 1,000,000 characters per run. Everything is read as UTF-8 text.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "html-entity-encoder",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text to encode",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text or HTML here",
+          "example": "<a href=\"x\">Café & \"quotes\"</a>"
+        },
+        {
+          "name": "mode",
+          "label": "Encode",
+          "type": "select",
+          "default": "special",
+          "options": [
+            {
+              "value": "special",
+              "label": "Only < > & \" '"
+            },
+            {
+              "value": "non-ascii",
+              "label": "Special characters and non-English letters"
+            },
+            {
+              "value": "all",
+              "label": "Every character"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Style",
+          "type": "select",
+          "default": "named",
+          "options": [
+            {
+              "value": "named",
+              "label": "Names where possible (&eacute;)"
+            },
+            {
+              "value": "decimal",
+              "label": "Numbers (&#233;)"
+            },
+            {
+              "value": "hex",
+              "label": "Hex numbers (&#xE9;)"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_022",
+    "slug": "html-entity-decoder",
+    "categoryCode": "cat_dev",
+    "name": "HTML Entity Decoder",
+    "khName": "ឌីកូដ HTML Entity",
+    "shortDescription": "Turn HTML entities like &amp;, &copy; and &#233; back into normal characters.",
+    "khShortDesc": "បំលែង HTML entity ដូចជា &amp; &copy; និង &#233; ត្រឡប់ជាតួអក្សរធម្មតា។",
+    "limitations": "The result is shown as plain text and is never run as HTML.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "html-entity-decoder",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text with entities",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste text with HTML entities here",
+          "example": "&lt;b&gt;Caf&eacute; &amp; Bar&lt;/b&gt; &copy; 2026 &#x263A;"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_023",
+    "slug": "jwt-decoder",
+    "categoryCode": "cat_dev",
+    "name": "JWT Decoder",
+    "khName": "ឌីកូដ JWT",
+    "shortDescription": "Read the header and payload of a JSON Web Token and see its expiry. The signature is only checked if you give a secret.",
+    "khShortDesc": "អានផ្នែក header និង payload នៃ JSON Web Token ហើយមើលពេលផុតកំណត់។ ហត្ថលេខាត្រូវបានពិនិត្យតែនៅពេលអ្នកដាក់ secret ប៉ុណ្ណោះ។",
+    "limitations": "Decoding only reads the token - it does NOT verify it unless you enter a secret for HS256, HS384 or HS512. Other algorithms (RS256, ES256...) are decoded but not verified.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "jwt-decoder",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JWT",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste a token like eyJhbGciOi...",
+          "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlNvayIsImlhdCI6MTUxNjIzOTAyMn0.ydMIWPrCo2iz8bUt2u_Bq1fLZR7M63xg4zt4VFRB-HE"
+        },
+        {
+          "name": "secret",
+          "label": "Secret (optional, to verify HS256 / HS384 / HS512)",
+          "type": "password",
+          "required": false,
+          "help": "Leave empty to only decode. Decoding alone does not prove a token is genuine."
+        },
+        {
+          "name": "checkTime",
+          "label": "Check exp and nbf against the current time",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_024",
+    "slug": "jwt-generator",
+    "categoryCode": "cat_dev",
+    "name": "JWT Generator",
+    "khName": "បង្កើត JWT",
+    "shortDescription": "Create a signed HS256, HS384 or HS512 JSON Web Token from your own payload and secret, for testing.",
+    "khShortDesc": "បង្កើត JSON Web Token ដែលមានហត្ថលេខា HS256, HS384 ឬ HS512 ពី payload និង secret របស់អ្នក សម្រាប់សាកល្បង។",
+    "limitations": "Meant for testing and learning. Only HMAC algorithms are supported. Never reuse a secret from a real system on a website you do not control.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "jwt-generator",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "payload",
+          "label": "Payload (JSON object)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the JSON payload",
+          "example": "{\"sub\":\"1234567890\",\"name\":\"Sok\",\"role\":\"admin\"}"
+        },
+        {
+          "name": "secret",
+          "label": "Secret",
+          "type": "password",
+          "required": true,
+          "example": "change-this-to-a-long-random-secret-123456",
+          "help": "Use at least 32 random characters."
+        },
+        {
+          "name": "algorithm",
+          "label": "Algorithm",
+          "type": "select",
+          "default": "HS256",
+          "options": [
+            {
+              "value": "HS256",
+              "label": "HS256"
+            },
+            {
+              "value": "HS384",
+              "label": "HS384"
+            },
+            {
+              "value": "HS512",
+              "label": "HS512"
+            }
+          ]
+        },
+        {
+          "name": "expiresInMinutes",
+          "label": "Expires in (minutes, optional)",
+          "type": "number",
+          "min": 1,
+          "max": 5256000
+        },
+        {
+          "name": "issuedAt",
+          "label": "Add the issued-at time (iat)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_025",
+    "slug": "unicode-escape-converter",
+    "categoryCode": "cat_dev",
+    "name": "Unicode Escape Converter",
+    "khName": "បំលែង Unicode Escape",
+    "shortDescription": "Turn text into \\u escape sequences (JavaScript, Python, HTML...) and turn escape sequences back into text.",
+    "khShortDesc": "បំលែងអត្ថបទទៅជា \\u escape sequence (JavaScript, Python, HTML...) និងបំលែង escape sequence ត្រឡប់ជាអត្ថបទ។",
+    "limitations": "Text up to 1,000,000 characters per run. Everything is read as UTF-8 text.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "unicode-escape-converter",
+    "status": "READY",
+    "sortOrder": 25,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type or paste text here",
+          "example": "Café ☕ សួស្តី 😀"
+        },
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "select",
+          "default": "escape",
+          "options": [
+            {
+              "value": "escape",
+              "label": "Text to escape sequences"
+            },
+            {
+              "value": "unescape",
+              "label": "Escape sequences to text"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "Escape style",
+          "type": "select",
+          "default": "js",
+          "options": [
+            {
+              "value": "js",
+              "label": "JavaScript / JSON  \\u00E9"
+            },
+            {
+              "value": "es6",
+              "label": "ES6  \\u{1F600}"
+            },
+            {
+              "value": "python",
+              "label": "Python  \\u00E9 \\U0001F600"
+            },
+            {
+              "value": "u+",
+              "label": "Code points  U+00E9"
+            },
+            {
+              "value": "html",
+              "label": "HTML  &#xE9;"
+            }
+          ]
+        },
+        {
+          "name": "onlyNonAscii",
+          "label": "Leave plain English letters and digits as they are",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_026",
+    "slug": "hex-text-converter",
+    "categoryCode": "cat_dev",
+    "name": "Hex and Text Converter",
+    "khName": "បំលែង Hex និងអក្សរ",
+    "shortDescription": "Convert text to hexadecimal bytes and hex back to text (UTF-8).",
+    "khShortDesc": "បំលែងអត្ថបទទៅជាបៃ hexadecimal និងបំលែង hex ត្រឡប់ជាអត្ថបទ (UTF-8)។",
+    "limitations": "Text up to 1,000,000 characters per run. Everything is read as UTF-8 text.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "hex-text-converter",
+    "status": "READY",
+    "sortOrder": 26,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text or hex",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type text, or paste hex like 48 65 6c 6c 6f",
+          "example": "Hello, សួស្តី"
+        },
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "select",
+          "default": "text-to-hex",
+          "options": [
+            {
+              "value": "text-to-hex",
+              "label": "Text to hex"
+            },
+            {
+              "value": "hex-to-text",
+              "label": "Hex to text"
+            }
+          ]
+        },
+        {
+          "name": "separator",
+          "label": "Separator (text to hex)",
+          "type": "select",
+          "default": "space",
+          "options": [
+            {
+              "value": "space",
+              "label": "Space"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "colon",
+              "label": "Colon"
+            },
+            {
+              "value": "comma",
+              "label": "Comma"
+            },
+            {
+              "value": "0x",
+              "label": "0x prefix"
+            }
+          ]
+        },
+        {
+          "name": "uppercase",
+          "label": "Uppercase letters (A-F)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_027",
+    "slug": "binary-text-converter",
+    "categoryCode": "cat_dev",
+    "name": "Binary and Text Converter",
+    "khName": "បំលែង Binary និងអក្សរ",
+    "shortDescription": "Convert text to 8-bit binary and binary back to text (UTF-8).",
+    "khShortDesc": "បំលែងអត្ថបទទៅជា binary 8-bit និងបំលែង binary ត្រឡប់ជាអត្ថបទ (UTF-8)។",
+    "limitations": "Text up to 1,000,000 characters per run. Everything is read as UTF-8 text.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "binary-text-converter",
+    "status": "READY",
+    "sortOrder": 27,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text or binary",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type text, or paste binary like 01001000 01101001",
+          "example": "Hi សួស្តី"
+        },
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "select",
+          "default": "text-to-binary",
+          "options": [
+            {
+              "value": "text-to-binary",
+              "label": "Text to binary"
+            },
+            {
+              "value": "binary-to-text",
+              "label": "Binary to text"
+            }
+          ]
+        },
+        {
+          "name": "separator",
+          "label": "Separator (text to binary)",
+          "type": "select",
+          "default": "space",
+          "options": [
+            {
+              "value": "space",
+              "label": "Space between bytes"
+            },
+            {
+              "value": "none",
+              "label": "No separator"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_028",
+    "slug": "json-escape-unescape",
+    "categoryCode": "cat_dev",
+    "name": "JSON Escape / Unescape",
+    "khName": "Escape និង Unescape JSON",
+    "shortDescription": "Escape text so it can sit inside a JSON string (quotes, new lines, tabs) or unescape it back.",
+    "khShortDesc": "Escape អត្ថបទឲ្យអាចដាក់ក្នុងខ្សែ JSON (សញ្ញាសម្រង់ ការចុះបន្ទាត់ tab) ឬ unescape ត្រឡប់វិញ។",
+    "limitations": "Text up to 1,000,000 characters per run. Everything is read as UTF-8 text.",
+    "group": "encoding",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-escape-unescape",
+    "status": "READY",
+    "sortOrder": 28,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type or paste text here",
+          "example": "He said \"hello\"\nNew line and a tab:\tdone"
+        },
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "select",
+          "default": "escape",
+          "options": [
+            {
+              "value": "escape",
+              "label": "Escape"
+            },
+            {
+              "value": "unescape",
+              "label": "Unescape"
+            }
+          ]
+        },
+        {
+          "name": "asciiOnly",
+          "label": "Write non-English letters as \\uXXXX (escape only)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "wrapQuotes",
+          "label": "Wrap the result in double quotes (escape only)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_029",
+    "slug": "hash-generator",
+    "categoryCode": "cat_dev",
+    "name": "Hash Generator",
+    "khName": "បង្កើត Hash",
+    "shortDescription": "Get MD5, SHA-1, SHA-2, SHA-3 and BLAKE2 hashes of your text, one at a time or all together.",
+    "khShortDesc": "ទទួលបាន hash MD5, SHA-1, SHA-2, SHA-3 និង BLAKE2 នៃអត្ថបទរបស់អ្នក ម្តងមួយ ឬទាំងអស់គ្នា។",
+    "limitations": "MD5 and SHA-1 are fine for checksums but are not safe for passwords or signatures. Do not hash passwords here for storage.",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "hash-generator",
+    "status": "READY",
+    "sortOrder": 29,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text to hash",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Type or paste text here",
+          "example": "Hello, World!"
+        },
+        {
+          "name": "algorithm",
+          "label": "Algorithm",
+          "type": "select",
+          "default": "sha256",
+          "options": [
+            {
+              "value": "sha256",
+              "label": "SHA-256"
+            },
+            {
+              "value": "all",
+              "label": "Show all"
+            },
+            {
+              "value": "md5",
+              "label": "MD5"
+            },
+            {
+              "value": "sha1",
+              "label": "SHA-1"
+            },
+            {
+              "value": "sha224",
+              "label": "SHA-224"
+            },
+            {
+              "value": "sha384",
+              "label": "SHA-384"
+            },
+            {
+              "value": "sha512",
+              "label": "SHA-512"
+            },
+            {
+              "value": "sha3-256",
+              "label": "SHA-3 256"
+            },
+            {
+              "value": "sha3-512",
+              "label": "SHA-3 512"
+            },
+            {
+              "value": "blake2b",
+              "label": "BLAKE2b"
+            },
+            {
+              "value": "blake2s",
+              "label": "BLAKE2s"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Output",
+          "type": "select",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "Hex"
+            },
+            {
+              "value": "base64",
+              "label": "Base64"
+            }
+          ]
+        },
+        {
+          "name": "uppercase",
+          "label": "Uppercase hex",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_030",
+    "slug": "hmac-generator",
+    "categoryCode": "cat_dev",
+    "name": "HMAC Generator",
+    "khName": "បង្កើត HMAC",
+    "shortDescription": "Create an HMAC signature of a message with your secret key, as used by webhooks and API signatures.",
+    "khShortDesc": "បង្កើតហត្ថលេខា HMAC នៃសារជាមួយ secret key របស់អ្នក ដូចដែលប្រើក្នុង webhook និងហត្ថលេខា API។",
+    "limitations": "Everything runs on the server without any outside services. Results are shown as text that you can copy or download.",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "hmac-generator",
+    "status": "READY",
+    "sortOrder": 30,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Message",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Type or paste the message",
+          "example": "what do ya want for nothing?"
+        },
+        {
+          "name": "secret",
+          "label": "Secret key",
+          "type": "password",
+          "required": true,
+          "example": "Jefe"
+        },
+        {
+          "name": "algorithm",
+          "label": "Algorithm",
+          "type": "select",
+          "default": "sha256",
+          "options": [
+            {
+              "value": "sha256",
+              "label": "HMAC-SHA256"
+            },
+            {
+              "value": "sha1",
+              "label": "HMAC-SHA1"
+            },
+            {
+              "value": "sha384",
+              "label": "HMAC-SHA384"
+            },
+            {
+              "value": "sha512",
+              "label": "HMAC-SHA512"
+            },
+            {
+              "value": "md5",
+              "label": "HMAC-MD5"
+            }
+          ]
+        },
+        {
+          "name": "encoding",
+          "label": "Output",
+          "type": "select",
+          "default": "hex",
+          "options": [
+            {
+              "value": "hex",
+              "label": "Hex"
+            },
+            {
+              "value": "base64",
+              "label": "Base64"
+            }
+          ]
+        },
+        {
+          "name": "uppercase",
+          "label": "Uppercase hex",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_031",
+    "slug": "uuid-generator",
+    "categoryCode": "cat_dev",
+    "name": "UUID Generator",
+    "khName": "បង្កើត UUID",
+    "shortDescription": "Generate random (v4), time-ordered (v7), time-based (v1) or name-based (v3, v5) UUIDs, up to 1,000 at once.",
+    "khShortDesc": "បង្កើត UUID ចៃដន្យ (v4) តាមលំដាប់ពេល (v7) តាមម៉ោង (v1) ឬតាមឈ្មោះ (v3 v5) រហូតដល់ 1,000 ក្នុងពេលតែមួយ។",
+    "limitations": "Randomness comes from the secure random generator of the server. v1 never includes a real device address.",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "uuid-generator",
+    "status": "READY",
+    "sortOrder": 31,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "version",
+          "label": "Version",
+          "type": "select",
+          "default": "v4",
+          "options": [
+            {
+              "value": "v4",
+              "label": "v4 - random"
+            },
+            {
+              "value": "v7",
+              "label": "v7 - time-ordered (good for databases)"
+            },
+            {
+              "value": "v1",
+              "label": "v1 - time-based"
+            },
+            {
+              "value": "v3",
+              "label": "v3 - name-based (MD5)"
+            },
+            {
+              "value": "v5",
+              "label": "v5 - name-based (SHA-1)"
+            },
+            {
+              "value": "nil",
+              "label": "Nil (all zeros)"
+            }
+          ]
+        },
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 1
+        },
+        {
+          "name": "hyphens",
+          "label": "Keep the hyphens",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "uppercase",
+          "label": "Uppercase",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "namespace",
+          "label": "Namespace (v3 and v5)",
+          "type": "select",
+          "default": "dns",
+          "options": [
+            {
+              "value": "dns",
+              "label": "DNS"
+            },
+            {
+              "value": "url",
+              "label": "URL"
+            },
+            {
+              "value": "oid",
+              "label": "OID"
+            },
+            {
+              "value": "x500",
+              "label": "X.500"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "label": "Name (v3 and v5)",
+          "type": "text",
+          "required": false,
+          "placeholder": "python.org"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_032",
+    "slug": "ulid-generator",
+    "categoryCode": "cat_dev",
+    "name": "ULID Generator",
+    "khName": "បង្កើត ULID",
+    "shortDescription": "Generate sortable ULIDs: 26 characters that start with the time they were created.",
+    "khShortDesc": "បង្កើត ULID ដែលអាចតម្រៀបបាន៖ ២៦ តួអក្សរដែលចាប់ផ្តើមដោយពេលវេលាដែលវាត្រូវបានបង្កើត។",
+    "limitations": "Everything runs on the server without any outside services. Results are shown as text that you can copy or download.",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ulid-generator",
+    "status": "READY",
+    "sortOrder": 32,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 1
+        },
+        {
+          "name": "lowercase",
+          "label": "Lowercase",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "timestamp",
+          "label": "Fixed time in milliseconds (optional)",
+          "type": "number",
+          "min": 0,
+          "max": 281474976710655,
+          "help": "Leave empty to use the current time."
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_033",
+    "slug": "password-generator",
+    "categoryCode": "cat_dev",
+    "name": "Password Generator",
+    "khName": "បង្កើតពាក្យសម្ងាត់",
+    "shortDescription": "Create strong random passwords with the length and characters you choose.",
+    "khShortDesc": "បង្កើតពាក្យសម្ងាត់ចៃដន្យដ៏រឹងមាំ តាមប្រវែង និងតួអក្សរដែលអ្នកជ្រើសរើស។",
+    "limitations": "Passwords are made with a secure random generator and are not stored. Copy them straight into a password manager.",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "password-generator",
+    "status": "READY",
+    "sortOrder": 33,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "length",
+          "label": "Length",
+          "type": "number",
+          "min": 4,
+          "max": 256,
+          "default": 16
+        },
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 1
+        },
+        {
+          "name": "lowercase",
+          "label": "Lowercase letters (a-z)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "uppercase",
+          "label": "Uppercase letters (A-Z)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "digits",
+          "label": "Numbers (0-9)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "symbols",
+          "label": "Symbols (!@#$...)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "excludeAmbiguous",
+          "label": "Avoid look-alike characters (O 0 l 1 I)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_034",
+    "slug": "password-strength-analyzer",
+    "categoryCode": "cat_dev",
+    "name": "Password Strength Analyzer",
+    "khName": "វិភាគភាពរឹងមាំនៃពាក្យសម្ងាត់",
+    "shortDescription": "See how strong a password is, how long it would take to guess and what to improve.",
+    "khShortDesc": "មើលថាពាក្យសម្ងាត់រឹងមាំប៉ុណ្ណា ត្រូវការពេលប៉ុន្មានដើម្បីទាយ និងអ្វីដែលគួរកែលម្អ។",
+    "limitations": "This is an estimate based on length, character mix and common patterns. Do not test a password you still use on any site you do not trust.",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "password-strength-analyzer",
+    "status": "READY",
+    "sortOrder": 34,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Password to check",
+          "type": "password",
+          "required": true,
+          "example": "correct-horse-battery-staple-9!",
+          "help": "The password is analysed and never stored or echoed back."
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_035",
+    "slug": "basic-auth-header-generator",
+    "categoryCode": "cat_dev",
+    "name": "Basic Auth Header Generator",
+    "khName": "បង្កើត Basic Auth Header",
+    "shortDescription": "Build the HTTP Authorization: Basic header for a username and password, ready for curl or fetch.",
+    "khShortDesc": "បង្កើត HTTP header Authorization: Basic សម្រាប់ឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ រួចរាល់សម្រាប់ curl ឬ fetch។",
+    "limitations": "Basic Auth is only Base64, not encryption - always send it over HTTPS. A username cannot contain a colon.",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "basic-auth-header-generator",
+    "status": "READY",
+    "sortOrder": 35,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "username",
+          "label": "Username",
+          "type": "text",
+          "required": true,
+          "example": "Aladdin"
+        },
+        {
+          "name": "password",
+          "label": "Password",
+          "type": "password",
+          "required": false,
+          "example": "open sesame"
+        },
+        {
+          "name": "format",
+          "label": "Output",
+          "type": "select",
+          "default": "header",
+          "options": [
+            {
+              "value": "header",
+              "label": "Authorization header"
+            },
+            {
+              "value": "base64",
+              "label": "Base64 only"
+            },
+            {
+              "value": "curl",
+              "label": "curl command"
+            },
+            {
+              "value": "fetch",
+              "label": "fetch() snippet"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_036",
+    "slug": "rsa-keypair-generator",
+    "categoryCode": "cat_dev",
+    "name": "RSA Key Pair Generator",
+    "khName": "បង្កើតគូសោ RSA",
+    "shortDescription": "Generate an RSA public and private key in PEM format, with an optional passphrase to protect the private key.",
+    "khShortDesc": "បង្កើតសោសាធារណៈ និងសោឯកជន RSA ជាទម្រង់ PEM ជាមួយ passphrase ជាជម្រើសដើម្បីការពារសោឯកជន។",
+    "limitations": "The key is created on our server for convenience and is not stored. For production systems, generate keys on your own machine instead.",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rsa-keypair-generator",
+    "status": "READY",
+    "sortOrder": 36,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "keySize",
+          "label": "Key size",
+          "type": "select",
+          "default": "2048",
+          "options": [
+            {
+              "value": "2048",
+              "label": "2048 bits"
+            },
+            {
+              "value": "3072",
+              "label": "3072 bits"
+            },
+            {
+              "value": "4096",
+              "label": "4096 bits (slower)"
+            }
+          ]
+        },
+        {
+          "name": "privateFormat",
+          "label": "Private key format",
+          "type": "select",
+          "default": "pkcs8",
+          "options": [
+            {
+              "value": "pkcs8",
+              "label": "PKCS#8 (BEGIN PRIVATE KEY)"
+            },
+            {
+              "value": "pkcs1",
+              "label": "PKCS#1 (BEGIN RSA PRIVATE KEY)"
+            }
+          ]
+        },
+        {
+          "name": "passphrase",
+          "label": "Passphrase for the private key (optional)",
+          "type": "password",
+          "required": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_037",
+    "slug": "x509-certificate-decoder",
+    "categoryCode": "cat_dev",
+    "name": "X.509 Certificate Decoder",
+    "khName": "ឌីកូដវិញ្ញាបនបត្រ X.509",
+    "shortDescription": "Read a PEM certificate: who it was issued to and by, when it expires, the names it covers and its fingerprints.",
+    "khShortDesc": "អានវិញ្ញាបនបត្រ PEM៖ ចេញឲ្យអ្នកណា និងដោយអ្នកណា ពេលផុតកំណត់ ឈ្មោះដែលវាគ្របដណ្តប់ និងស្នាមម្រាមដៃរបស់វា។",
+    "limitations": "Paste certificates only. A private key is refused on purpose. Up to 10 certificates (a chain) per run.",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "x509-certificate-decoder",
+    "status": "READY",
+    "sortOrder": 37,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Certificate (PEM)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste -----BEGIN CERTIFICATE----- ... -----END CERTIFICATE-----",
+          "example": "-----BEGIN CERTIFICATE-----\nMIIB4TCCAYagAwIBAgIDWhflMAoGCCqGSM49BAMCME4xCzAJBgNVBAYTAktIMR0w\nGwYDVQQKDBRTaGFkb3cgVG9vbHMgRXhhbXBsZTEgMB4GA1UEAwwXZXhhbXBsZS5z\naGFkb3d0b29scy5kZXYwIBcNMjQwMTAxMDAwMDAwWhgPMjEyNDAxMDEwMDAwMDBa\nME4xCzAJBgNVBAYTAktIMR0wGwYDVQQKDBRTaGFkb3cgVG9vbHMgRXhhbXBsZTEg\nMB4GA1UEAwwXZXhhbXBsZS5zaGFkb3d0b29scy5kZXYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATemLIi7zaPJZznZiSKqIkE/2z0besmVQjDd3HXrfKYZ79Qq6tG\nrn4GGfpdR65T++Yv9JZk8JalApSNHwg3upzuo1EwTzA/BgNVHREEODA2ghdleGFt\ncGxlLnNoYWRvd3Rvb2xzLmRldoIbd3d3LmV4YW1wbGUuc2hhZG93dG9vbHMuZGV2\nMAwGA1UdEwEB/wQCMAAwCgYIKoZIzj0EAwIDSQAwRgIhAKRFizILtg1atQ5oqvoG\nPDEiQpNBwuWrSUtw5b9gnU96AiEA9JXSxFz8eqTSJO4zBe1PoV9rcEGRBZ0N+tYb\nmiet+y4=\n-----END CERTIFICATE-----",
+          "rows": 12
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_038",
+    "slug": "chmod-calculator",
+    "categoryCode": "cat_dev",
+    "name": "Chmod Calculator",
+    "khName": "ម៉ាស៊ីនគិតលេខ Chmod",
+    "shortDescription": "Convert Unix file permissions between numbers (755) and letters (rwxr-xr-x) and see what each one allows.",
+    "khShortDesc": "បំលែងការអនុញ្ញាតឯកសារ Unix រវាងលេខ (755) និងអក្សរ (rwxr-xr-x) ហើយមើលថាអ្វីដែលវាអនុញ្ញាត។",
+    "limitations": "Understands octal (755, 4755), symbolic (rwxr-xr-x, -rw-r--r--) and clauses such as u=rwx,g=rx,o=rx (applied from no permissions).",
+    "group": "security",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "chmod-calculator",
+    "status": "READY",
+    "sortOrder": 38,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Permission",
+          "type": "text",
+          "required": true,
+          "placeholder": "755, rwxr-xr-x or u=rwx,g=rx,o=rx",
+          "example": "755"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_039",
+    "slug": "regex-tester",
+    "categoryCode": "cat_dev",
+    "name": "Regex Tester",
+    "khName": "សាកល្បង Regex",
+    "shortDescription": "Test a regular expression on your text: see every match, groups and an optional replacement result.",
+    "khShortDesc": "សាកល្បង regular expression លើអត្ថបទរបស់អ្នក៖ មើលរាល់ការត្រូវគ្នា group និងលទ្ធផលជំនួសជាជម្រើស។",
+    "limitations": "Pattern up to 1,000 characters and text up to 200,000. A pattern that takes more than 2 seconds is stopped to protect against catastrophic backtracking.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "regex-tester",
+    "status": "READY",
+    "sortOrder": 39,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "pattern",
+          "label": "Pattern",
+          "type": "text",
+          "required": true,
+          "placeholder": "(?P<user>\\w+)@(\\w+)\\.com",
+          "example": "(?P<user>\\w+)@(\\w+)\\.com"
+        },
+        {
+          "name": "input",
+          "label": "Text to test",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the text to search",
+          "example": "contact: sok@shadow.com, dara@tools.com; bad@example.org"
+        },
+        {
+          "name": "ignoreCase",
+          "label": "Ignore upper/lower case",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "multiline",
+          "label": "^ and $ match at every line",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "dotAll",
+          "label": "Dot also matches new lines",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "replacement",
+          "label": "Replace with (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "\\g<user> at \\2"
+        },
+        {
+          "name": "maxMatches",
+          "label": "Show at most this many matches",
+          "type": "number",
+          "min": 1,
+          "max": 5000,
+          "default": 500
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_040",
+    "slug": "text-diff-checker",
+    "categoryCode": "cat_dev",
+    "name": "Text Diff Checker",
+    "khName": "ប្រៀបធៀបអត្ថបទ",
+    "shortDescription": "Compare two texts line by line and get a clear list of what was added and removed.",
+    "khShortDesc": "ប្រៀបធៀបអត្ថបទពីរតាមបន្ទាត់ ហើយទទួលបានបញ្ជីច្បាស់លាស់អំពីអ្វីដែលបានបន្ថែម និងលុបចេញ។",
+    "limitations": "Up to 10,000 lines per text.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "text-diff-checker",
+    "status": "READY",
+    "sortOrder": 40,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "original",
+          "label": "Original text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the original text",
+          "example": "apple\nbanana\ncherry\ndate\n"
+        },
+        {
+          "name": "modified",
+          "label": "Changed text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the changed text",
+          "example": "apple\nbanana split\ncherry\ndate\nelderberry\n"
+        },
+        {
+          "name": "ignoreWhitespace",
+          "label": "Ignore extra spaces",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "ignoreCase",
+          "label": "Ignore upper/lower case",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "contextLines",
+          "label": "Lines of context around changes",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 3
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_041",
+    "slug": "json-diff-checker",
+    "categoryCode": "cat_dev",
+    "name": "JSON Diff Checker",
+    "khName": "ប្រៀបធៀប JSON",
+    "shortDescription": "Compare two JSON documents by meaning, not by spacing or key order, and list every added, removed or changed value.",
+    "khShortDesc": "ប្រៀបធៀបឯកសារ JSON ពីរតាមអត្ថន័យ មិនមែនតាមចន្លោះ ឬលំដាប់គ្រាប់ចុចទេ ហើយរាយរាល់តម្លៃដែលបានបន្ថែម លុប ឬផ្លាស់ប្តូរ។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "json-diff-checker",
+    "status": "READY",
+    "sortOrder": 41,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "original",
+          "label": "Original JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the original JSON",
+          "example": "{\"name\":\"Sok\",\"age\":30,\"tags\":[\"a\",\"b\"],\"address\":{\"city\":\"PP\"}}"
+        },
+        {
+          "name": "modified",
+          "label": "Changed JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste the changed JSON",
+          "example": "{\"name\":\"Sok\",\"age\":31,\"tags\":[\"a\",\"c\"],\"address\":{\"city\":\"SR\"},\"active\":true}"
+        },
+        {
+          "name": "ignoreArrayOrder",
+          "label": "Ignore the order of items in lists",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_042",
+    "slug": "case-converter",
+    "categoryCode": "cat_dev",
+    "name": "Case Converter",
+    "khName": "បំលែងទម្រង់អក្សរ",
+    "shortDescription": "Change text to camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case and more.",
+    "khShortDesc": "ប្តូរអត្ថបទទៅជា camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case និងផ្សេងទៀត។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "case-converter",
+    "status": "READY",
+    "sortOrder": 42,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type or paste text here, one name per line",
+          "example": "user first name\nparseHTTPResponse\nORDER_TOTAL_PRICE"
+        },
+        {
+          "name": "case",
+          "label": "Convert to",
+          "type": "select",
+          "default": "camel",
+          "options": [
+            {
+              "value": "camel",
+              "label": "camelCase"
+            },
+            {
+              "value": "pascal",
+              "label": "PascalCase"
+            },
+            {
+              "value": "snake",
+              "label": "snake_case"
+            },
+            {
+              "value": "kebab",
+              "label": "kebab-case"
+            },
+            {
+              "value": "constant",
+              "label": "CONSTANT_CASE"
+            },
+            {
+              "value": "dot",
+              "label": "dot.case"
+            },
+            {
+              "value": "path",
+              "label": "path/case"
+            },
+            {
+              "value": "title",
+              "label": "Title Case"
+            },
+            {
+              "value": "sentence",
+              "label": "Sentence case"
+            },
+            {
+              "value": "train",
+              "label": "Train-Case"
+            },
+            {
+              "value": "upper",
+              "label": "UPPERCASE"
+            },
+            {
+              "value": "lower",
+              "label": "lowercase"
+            }
+          ]
+        },
+        {
+          "name": "perLine",
+          "label": "Convert each line separately",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_043",
+    "slug": "slug-generator",
+    "categoryCode": "cat_dev",
+    "name": "Slug Generator",
+    "khName": "បង្កើត Slug",
+    "shortDescription": "Turn titles into clean URL slugs. Accents are removed and spaces become hyphens.",
+    "khShortDesc": "បំលែងចំណងជើងទៅជា URL slug ស្អាត។ ស្រៈចុះឡើងត្រូវបានដកចេញ ហើយចន្លោះក្លាយជាសញ្ញាដក។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "slug-generator",
+    "status": "READY",
+    "sortOrder": 43,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type or paste titles here, one per line",
+          "example": "Hello, World! Ça va très bien?\nMy First Blog Post"
+        },
+        {
+          "name": "separator",
+          "label": "Separator",
+          "type": "select",
+          "default": "-",
+          "options": [
+            {
+              "value": "-",
+              "label": "Hyphen ( - )"
+            },
+            {
+              "value": "_",
+              "label": "Underscore ( _ )"
+            }
+          ]
+        },
+        {
+          "name": "lowercase",
+          "label": "Lowercase",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "transliterate",
+          "label": "Replace accents (é becomes e)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "keepUnicode",
+          "label": "Keep letters from other scripts (such as Khmer)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "maxLength",
+          "label": "Maximum length (0 = no limit)",
+          "type": "number",
+          "min": 0,
+          "max": 500,
+          "default": 0
+        },
+        {
+          "name": "perLine",
+          "label": "One slug per line",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_044",
+    "slug": "lorem-ipsum-generator",
+    "categoryCode": "cat_dev",
+    "name": "Lorem Ipsum Generator",
+    "khName": "បង្កើត Lorem Ipsum",
+    "shortDescription": "Create placeholder text for designs and demos: paragraphs, sentences or words.",
+    "khShortDesc": "បង្កើតអត្ថបទគំរូសម្រាប់ការរចនា និងការបង្ហាញ៖ កថាខណ្ឌ ប្រយោគ ឬពាក្យ។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "lorem-ipsum-generator",
+    "status": "READY",
+    "sortOrder": 44,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "unit",
+          "label": "Create",
+          "type": "select",
+          "default": "paragraphs",
+          "options": [
+            {
+              "value": "paragraphs",
+              "label": "Paragraphs"
+            },
+            {
+              "value": "sentences",
+              "label": "Sentences"
+            },
+            {
+              "value": "words",
+              "label": "Words"
+            }
+          ]
+        },
+        {
+          "name": "count",
+          "label": "How many",
+          "type": "number",
+          "min": 1,
+          "max": 5000,
+          "default": 3
+        },
+        {
+          "name": "startWithLorem",
+          "label": "Start with \"Lorem ipsum dolor sit amet\"",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "seed",
+          "label": "Variation number (same number = same text)",
+          "type": "number",
+          "min": 0,
+          "max": 2147483647,
+          "default": 1
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_045",
+    "slug": "line-sorter-deduplicator",
+    "categoryCode": "cat_dev",
+    "name": "Line Sorter and Deduplicator",
+    "khName": "តម្រៀប និងលុបបន្ទាត់ស្ទួន",
+    "shortDescription": "Sort lines, remove duplicates and empty lines, and trim spaces in one go.",
+    "khShortDesc": "តម្រៀបបន្ទាត់ លុបបន្ទាត់ស្ទួន និងបន្ទាត់ទទេ ហើយកាត់ចន្លោះក្នុងពេលតែមួយ។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "line-sorter-deduplicator",
+    "status": "READY",
+    "sortOrder": 45,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Lines",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste one item per line",
+          "example": "banana\napple\nCherry\napple\n\nbanana\nfile10\nfile2"
+        },
+        {
+          "name": "sort",
+          "label": "Sort",
+          "type": "select",
+          "default": "asc",
+          "options": [
+            {
+              "value": "asc",
+              "label": "A to Z"
+            },
+            {
+              "value": "desc",
+              "label": "Z to A"
+            },
+            {
+              "value": "natural",
+              "label": "Natural (file2 before file10)"
+            },
+            {
+              "value": "length",
+              "label": "By length"
+            },
+            {
+              "value": "reverse",
+              "label": "Reverse the order"
+            },
+            {
+              "value": "none",
+              "label": "Keep the order"
+            }
+          ]
+        },
+        {
+          "name": "dedupe",
+          "label": "Remove duplicate lines",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Treat upper and lower case as different",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "trim",
+          "label": "Trim spaces at the start and end",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "removeEmpty",
+          "label": "Remove empty lines",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_046",
+    "slug": "word-char-byte-counter",
+    "categoryCode": "cat_dev",
+    "name": "Word, Character and Byte Counter",
+    "khName": "រាប់ពាក្យ តួអក្សរ និងបៃ",
+    "shortDescription": "Count words, characters, lines, sentences and the bytes your text uses in UTF-8 and UTF-16.",
+    "khShortDesc": "រាប់ពាក្យ តួអក្សរ បន្ទាត់ ប្រយោគ និងបៃដែលអត្ថបទរបស់អ្នកប្រើក្នុង UTF-8 និង UTF-16។",
+    "limitations": "Words are counted between spaces. Khmer, Thai and Chinese are written without spaces, so use the character counts for them.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-char-byte-counter",
+    "status": "READY",
+    "sortOrder": 46,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type or paste text here",
+          "example": "Hello world. This is a short example.\n\nSecond paragraph: សួស្តី!"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_047",
+    "slug": "curl-to-fetch-converter",
+    "categoryCode": "cat_dev",
+    "name": "cURL to Fetch Converter",
+    "khName": "បំលែង cURL ទៅជា Fetch",
+    "shortDescription": "Paste a curl command and get the same request as JavaScript fetch() code.",
+    "khShortDesc": "បិទភ្ជាប់ពាក្យបញ្ជា curl ហើយទទួលបានសំណើដូចគ្នាជាកូដ JavaScript fetch()។",
+    "limitations": "The command is only read as text - it is never run. Browsers ignore some headers (such as Cookie and User-Agent) in fetch().",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "curl-to-fetch-converter",
+    "status": "READY",
+    "sortOrder": 47,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "curl command",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste a curl command here",
+          "example": "curl -X POST 'https://api.example.com/v1/users' \\\n  -H 'Content-Type: application/json' \\\n  -H 'Authorization: Bearer TOKEN' \\\n  -d '{\"name\":\"Sok\",\"role\":\"admin\"}'"
+        },
+        {
+          "name": "style",
+          "label": "Code style",
+          "type": "select",
+          "default": "async",
+          "options": [
+            {
+              "value": "async",
+              "label": "async / await"
+            },
+            {
+              "value": "promise",
+              "label": ".then() chain"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_048",
+    "slug": "cron-expression-parser",
+    "categoryCode": "cat_dev",
+    "name": "Cron Expression Parser",
+    "khName": "វិភាគ Cron Expression",
+    "shortDescription": "Explain a cron expression in plain English and list the next times it will run (in UTC).",
+    "khShortDesc": "ពន្យល់ cron expression ជាភាសាអង់គ្លេសងាយយល់ ហើយរាយបញ្ជីពេលវេលាបន្ទាប់ដែលវានឹងដំណើរការ (ជាម៉ោង UTC)។",
+    "limitations": "Standard 5-field cron, optional seconds, month and day names, ranges, lists and steps, and macros such as @daily. All times are UTC.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "cron-expression-parser",
+    "status": "READY",
+    "sortOrder": 48,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Cron expression",
+          "type": "text",
+          "required": true,
+          "placeholder": "*/15 9-17 * * 1-5",
+          "example": "*/15 9-17 * * 1-5"
+        },
+        {
+          "name": "withSeconds",
+          "label": "The expression starts with a seconds field (6 fields)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "count",
+          "label": "Show this many next runs",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 5
+        },
+        {
+          "name": "startFrom",
+          "label": "Start from (UTC, optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "2026-12-04 08:00",
+          "help": "Leave empty to start from now."
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_049",
+    "slug": "semver-comparator",
+    "categoryCode": "cat_dev",
+    "name": "SemVer Comparator",
+    "khName": "ប្រៀបធៀប SemVer",
+    "shortDescription": "Compare two semantic versions, check them against a range like ^1.2.0 and see the next version.",
+    "khShortDesc": "ប្រៀបធៀប semantic version ពីរ ពិនិត្យជាមួយជួរដូចជា ^1.2.0 ហើយមើលកំណែបន្ទាប់។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "semver-comparator",
+    "status": "READY",
+    "sortOrder": 49,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "versionA",
+          "label": "Version A",
+          "type": "text",
+          "required": true,
+          "placeholder": "1.2.3",
+          "example": "1.2.3"
+        },
+        {
+          "name": "versionB",
+          "label": "Version B (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "1.10.0",
+          "example": "1.10.0"
+        },
+        {
+          "name": "range",
+          "label": "Range to test (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "^1.0.0 || >=3.0.0",
+          "example": "^1.0.0"
+        },
+        {
+          "name": "bump",
+          "label": "Next version of A",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Do not calculate"
+            },
+            {
+              "value": "major",
+              "label": "Major"
+            },
+            {
+              "value": "minor",
+              "label": "Minor"
+            },
+            {
+              "value": "patch",
+              "label": "Patch"
+            },
+            {
+              "value": "prerelease",
+              "label": "Pre-release"
+            }
+          ]
+        },
+        {
+          "name": "prereleaseId",
+          "label": "Pre-release label (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "beta"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_050",
+    "slug": "ascii-table-generator",
+    "categoryCode": "cat_dev",
+    "name": "ASCII Table Generator",
+    "khName": "បង្កើតតារាង ASCII",
+    "shortDescription": "Create an ASCII table with decimal, hex, octal and binary values, as text, Markdown, CSV or JSON.",
+    "khShortDesc": "បង្កើតតារាង ASCII ជាមួយតម្លៃ decimal, hex, octal និង binary ជាអត្ថបទ Markdown CSV ឬ JSON។",
+    "limitations": "Text up to 1,000,000 characters per run. Results are shown as text that you can copy or download.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ascii-table-generator",
+    "status": "READY",
+    "sortOrder": 50,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "start",
+          "label": "From (0-255)",
+          "type": "number",
+          "min": 0,
+          "max": 255,
+          "default": 0
+        },
+        {
+          "name": "end",
+          "label": "To (0-255)",
+          "type": "number",
+          "min": 0,
+          "max": 255,
+          "default": 127
+        },
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "table",
+          "options": [
+            {
+              "value": "table",
+              "label": "Plain text table"
+            },
+            {
+              "value": "markdown",
+              "label": "Markdown"
+            },
+            {
+              "value": "csv",
+              "label": "CSV"
+            },
+            {
+              "value": "json",
+              "label": "JSON"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_051",
+    "slug": "markdown-to-html",
+    "categoryCode": "cat_dev",
+    "name": "Markdown to HTML",
+    "khName": "បំលែង Markdown ទៅជា HTML",
+    "shortDescription": "Turn Markdown into HTML. Tables and strikethrough are supported, and raw HTML inside the Markdown is made harmless.",
+    "khShortDesc": "បំលែង Markdown ទៅជា HTML។ គាំទ្រតារាង និងអក្សរគូសបន្ទាត់កណ្តាល ហើយ HTML ដើមក្នុង Markdown ត្រូវបានធ្វើឲ្យគ្មានគ្រោះថ្នាក់។",
+    "limitations": "Raw HTML in the Markdown is shown as text, and javascript: links are removed. The result is shown as text and never run in the page.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "markdown-to-html",
+    "status": "READY",
+    "sortOrder": 51,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Markdown",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your Markdown here",
+          "example": "# Hello\n\nSome **bold** text, a [link](https://example.com) and `code`.\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n"
+        },
+        {
+          "name": "gfm",
+          "label": "Tables and ~~strikethrough~~",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "lineBreaks",
+          "label": "Turn single line breaks into <br>",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "fullDocument",
+          "label": "Wrap in a full HTML page",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "title",
+          "label": "Page title (full page only)",
+          "type": "text",
+          "required": false,
+          "default": "Document"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_052",
+    "slug": "html-to-markdown",
+    "categoryCode": "cat_dev",
+    "name": "HTML to Markdown",
+    "khName": "បំលែង HTML ទៅជា Markdown",
+    "shortDescription": "Turn HTML into clean Markdown: headings, lists, links, images, code blocks and tables.",
+    "khShortDesc": "បំលែង HTML ទៅជា Markdown ស្អាត៖ ក្បាលអត្ថបទ បញ្ជី តំណ រូបភាព code block និងតារាង។",
+    "limitations": "Scripts, styles, iframes and javascript: links are dropped.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "html-to-markdown",
+    "status": "READY",
+    "sortOrder": 52,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "HTML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your HTML here",
+          "example": "<h1>Title</h1><p>Hello <strong>bold</strong> and <a href=\"https://example.com\">a link</a>.</p><ul><li>one</li><li>two</li></ul>"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_053",
+    "slug": "html-minifier",
+    "categoryCode": "cat_dev",
+    "name": "HTML Minifier",
+    "khName": "បង្រួម HTML",
+    "shortDescription": "Make HTML smaller by removing comments and extra spaces, and minify inline CSS and JavaScript.",
+    "khShortDesc": "ធ្វើឲ្យ HTML តូចជាងមុនដោយលុបមតិយោបល់ និងចន្លោះលើស ហើយបង្រួម CSS និង JavaScript ក្នុងទំព័រ។",
+    "limitations": "Spaces inside <pre> and <textarea> are kept. The result is shown as text and never run in the page.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "html-minifier",
+    "status": "READY",
+    "sortOrder": 53,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "HTML",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your HTML here",
+          "example": "<!DOCTYPE html>\n<html>\n  <head>\n    <!-- comment -->\n    <style>\n      body  { margin: 0; }\n    </style>\n  </head>\n  <body>\n    <p>Hello    <b>world</b></p>\n  </body>\n</html>"
+        },
+        {
+          "name": "keepComments",
+          "label": "Keep comments",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "minifyInline",
+          "label": "Minify inline <style> and <script>",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_054",
+    "slug": "css-minifier",
+    "categoryCode": "cat_dev",
+    "name": "CSS Minifier",
+    "khName": "បង្រួម CSS",
+    "shortDescription": "Remove comments and whitespace from CSS to make your stylesheet smaller.",
+    "khShortDesc": "លុបមតិយោបល់ និងចន្លោះចេញពី CSS ដើម្បីធ្វើឲ្យ stylesheet របស់អ្នកតូចជាងមុន។",
+    "limitations": "Text up to 1,000,000 characters per run. HTML and SVG results are shown as plain text, never run in the page.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "css-minifier",
+    "status": "READY",
+    "sortOrder": 54,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "CSS",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your CSS here",
+          "example": "/* header */\nbody {\n  margin: 0;\n  color: #ffffff;\n}\n\n.a , .b { padding : 0px 10px ; }\n"
+        },
+        {
+          "name": "keepBangComments",
+          "label": "Keep /*! important */ comments",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_055",
+    "slug": "js-minifier",
+    "categoryCode": "cat_dev",
+    "name": "JavaScript Minifier",
+    "khName": "បង្រួម JavaScript",
+    "shortDescription": "Remove comments and extra whitespace from JavaScript. Strings, template literals and regular expressions are left untouched.",
+    "khShortDesc": "លុបមតិយោបល់ និងចន្លោះលើសចេញពី JavaScript។ string, template literal និង regular expression មិនត្រូវបានប៉ះពាល់ទេ។",
+    "limitations": "Removes comments and whitespace only - variable names are not shortened. Unbalanced brackets are reported.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "js-minifier",
+    "status": "READY",
+    "sortOrder": 55,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "JavaScript",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your JavaScript here",
+          "example": "// add two numbers\nfunction add ( a , b ) {\n  /* sum */\n  return a + b ;\n}\nconsole.log( add( 1 , 2 ) ) ;\n"
+        },
+        {
+          "name": "keepBangComments",
+          "label": "Keep /*! license */ comments",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_056",
+    "slug": "color-converter",
+    "categoryCode": "cat_dev",
+    "name": "Color Converter",
+    "khName": "បំលែងពណ៌",
+    "shortDescription": "Convert a colour between HEX, RGB, HSL, HSV and CMYK, and find the closest CSS colour name.",
+    "khShortDesc": "បំលែងពណ៌រវាង HEX, RGB, HSL, HSV និង CMYK ហើយរកឈ្មោះពណ៌ CSS ដែលជិតបំផុត។",
+    "limitations": "Text up to 1,000,000 characters per run. HTML and SVG results are shown as plain text, never run in the page.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-converter",
+    "status": "READY",
+    "sortOrder": 56,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Colour",
+          "type": "text",
+          "required": true,
+          "placeholder": "#3366ff, rgb(51,102,255), hsl(225,100%,60%) or tomato",
+          "example": "#3366ff"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_057",
+    "slug": "wcag-contrast-checker",
+    "categoryCode": "cat_dev",
+    "name": "WCAG Contrast Checker",
+    "khName": "ពិនិត្យកម្រិតពណ៌ WCAG",
+    "shortDescription": "Check whether text and background colours are easy enough to read, with WCAG AA and AAA results.",
+    "khShortDesc": "ពិនិត្យថាតើពណ៌អក្សរ និងផ្ទៃខាងក្រោយងាយអានគ្រប់គ្រាន់ឬអត់ ជាមួយលទ្ធផល WCAG AA និង AAA។",
+    "limitations": "Text up to 1,000,000 characters per run. HTML and SVG results are shown as plain text, never run in the page.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "wcag-contrast-checker",
+    "status": "READY",
+    "sortOrder": 57,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "foreground",
+          "label": "Text colour",
+          "type": "text",
+          "required": true,
+          "default": "#777777",
+          "placeholder": "#000000 or rgb(0,0,0) or black"
+        },
+        {
+          "name": "background",
+          "label": "Background colour",
+          "type": "text",
+          "required": true,
+          "default": "#ffffff",
+          "placeholder": "#ffffff"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_058",
+    "slug": "meta-tag-generator",
+    "categoryCode": "cat_dev",
+    "name": "Meta Tag Generator",
+    "khName": "បង្កើត Meta Tag",
+    "shortDescription": "Create SEO, Open Graph and Twitter card meta tags for your page, safely escaped and ready to paste into <head>.",
+    "khShortDesc": "បង្កើត meta tag សម្រាប់ SEO, Open Graph និង Twitter card សម្រាប់ទំព័ររបស់អ្នក ដោយមានសុវត្ថិភាព រួចរាល់សម្រាប់បិទភ្ជាប់ក្នុង <head>។",
+    "limitations": "Addresses must start with http:// or https://. Everything is escaped so it is safe to paste. The result is shown as text.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "meta-tag-generator",
+    "status": "READY",
+    "sortOrder": 58,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "title",
+          "label": "Page title",
+          "type": "text",
+          "required": true,
+          "placeholder": "Shadow Tools - free online tools",
+          "example": "Shadow Tools - free online tools"
+        },
+        {
+          "name": "description",
+          "label": "Description",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "A short summary of the page (about 150 characters)",
+          "example": "Free tools for PDFs, images and developers. No sign-up needed."
+        },
+        {
+          "name": "url",
+          "label": "Page address",
+          "type": "text",
+          "required": false,
+          "placeholder": "https://example.com/page",
+          "example": "https://shadowtools.example/"
+        },
+        {
+          "name": "image",
+          "label": "Share image address",
+          "type": "text",
+          "required": false,
+          "placeholder": "https://example.com/og.png"
+        },
+        {
+          "name": "siteName",
+          "label": "Site name",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "author",
+          "label": "Author",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "keywords",
+          "label": "Keywords (comma separated)",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "twitterHandle",
+          "label": "Twitter / X handle",
+          "type": "text",
+          "required": false,
+          "placeholder": "@yourname"
+        },
+        {
+          "name": "themeColor",
+          "label": "Theme colour",
+          "type": "text",
+          "required": false,
+          "placeholder": "#336699"
+        },
+        {
+          "name": "locale",
+          "label": "Language and country",
+          "type": "text",
+          "required": false,
+          "placeholder": "en_US"
+        },
+        {
+          "name": "robots",
+          "label": "Search engines",
+          "type": "select",
+          "default": "index, follow",
+          "options": [
+            {
+              "value": "index, follow",
+              "label": "Index and follow links"
+            },
+            {
+              "value": "noindex, follow",
+              "label": "Do not index, follow links"
+            },
+            {
+              "value": "index, nofollow",
+              "label": "Index, do not follow links"
+            },
+            {
+              "value": "noindex, nofollow",
+              "label": "Do not index or follow"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "label": "Content type",
+          "type": "select",
+          "default": "website",
+          "options": [
+            {
+              "value": "website",
+              "label": "Website"
+            },
+            {
+              "value": "article",
+              "label": "Article"
+            },
+            {
+              "value": "profile",
+              "label": "Profile"
+            },
+            {
+              "value": "product",
+              "label": "Product"
+            }
+          ]
+        },
+        {
+          "name": "twitterCard",
+          "label": "Twitter / X card",
+          "type": "select",
+          "default": "summary_large_image",
+          "options": [
+            {
+              "value": "summary_large_image",
+              "label": "Large image"
+            },
+            {
+              "value": "summary",
+              "label": "Small summary"
+            }
+          ]
+        },
+        {
+          "name": "canonical",
+          "label": "Add a canonical link",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_059",
+    "slug": "svg-optimizer",
+    "categoryCode": "cat_dev",
+    "name": "SVG Optimizer",
+    "khName": "បង្រួម SVG",
+    "shortDescription": "Make SVG files smaller: remove editor data, comments and metadata, round numbers and strip anything unsafe.",
+    "khShortDesc": "ធ្វើឲ្យឯកសារ SVG តូចជាងមុន៖ ដកទិន្នន័យកម្មវិធីកែសម្រួល មតិយោបល់ និង metadata បង្គត់លេខ ហើយដកអ្វីៗដែលមិនមានសុវត្ថិភាព។",
+    "limitations": "DOCTYPE and ENTITY declarations are refused. The result is shown as text and downloaded as a file - it is never drawn into the page.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "svg-optimizer",
+    "status": "READY",
+    "sortOrder": 59,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "SVG code",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste your SVG code here",
+          "example": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100.000\" height=\"50.5000\" viewBox=\"0 0 100 50.5\">\n  <!-- icon -->\n  <title>Logo</title>\n  <path d=\"M 10.123456,20.000 L 30.5,40.987654 z\" fill=\"#ff0000\"/>\n  <circle cx=\"50.00001\" cy=\"25\" r=\"10.5\"/>\n</svg>"
+        },
+        {
+          "name": "precision",
+          "label": "Decimal places to keep",
+          "type": "number",
+          "min": 0,
+          "max": 8,
+          "default": 3
+        },
+        {
+          "name": "removeMetadata",
+          "label": "Remove title, description and metadata",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "removeEmptyGroups",
+          "label": "Remove empty groups",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "removeScripts",
+          "label": "Remove scripts, event handlers and external links (recommended)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_060",
+    "slug": "qr-code-generator",
+    "categoryCode": "cat_dev",
+    "name": "QR Code Generator",
+    "khName": "បង្កើត QR Code",
+    "shortDescription": "Create a QR code for a link, text, Wi-Fi details or anything else, as PNG or SVG with your colours.",
+    "khShortDesc": "បង្កើត QR code សម្រាប់តំណ អត្ថបទ ព័ត៌មាន Wi-Fi ឬអ្វីផ្សេងទៀត ជា PNG ឬ SVG ជាមួយពណ៌របស់អ្នក។",
+    "limitations": "Up to about 2,000 characters. Keep strong contrast between the two colours so phones can scan it.",
+    "group": "web",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "qr-code-generator",
+    "status": "READY",
+    "sortOrder": 60,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Text or link",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Type a link or any text",
+          "example": "https://shadowtools.example/",
+          "rows": 4
+        },
+        {
+          "name": "errorCorrection",
+          "label": "Error correction",
+          "type": "select",
+          "default": "M",
+          "options": [
+            {
+              "value": "L",
+              "label": "Low (7%)"
+            },
+            {
+              "value": "M",
+              "label": "Medium (15%)"
+            },
+            {
+              "value": "Q",
+              "label": "Quartile (25%)"
+            },
+            {
+              "value": "H",
+              "label": "High (30%)"
+            }
+          ]
+        },
+        {
+          "name": "format",
+          "label": "File type",
+          "type": "select",
+          "default": "png",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG image"
+            },
+            {
+              "value": "svg",
+              "label": "SVG image"
+            }
+          ]
+        },
+        {
+          "name": "scale",
+          "label": "Size of each square (pixels)",
+          "type": "number",
+          "min": 1,
+          "max": 40,
+          "default": 8
+        },
+        {
+          "name": "border",
+          "label": "Quiet border (squares)",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 4
+        },
+        {
+          "name": "dark",
+          "label": "Square colour",
+          "type": "color",
+          "default": "#000000"
+        },
+        {
+          "name": "light",
+          "label": "Background colour",
+          "type": "color",
+          "default": "#ffffff"
+        }
+      ],
+      "output": "png|svg"
+    }
+  },
+  {
+    "code": "devt_061",
+    "slug": "unix-timestamp-converter",
+    "categoryCode": "cat_dev",
+    "name": "Unix Timestamp Converter",
+    "khName": "បំលែង Unix Timestamp",
+    "shortDescription": "Convert a Unix timestamp (seconds, milliseconds, microseconds) to a date, or a date to a timestamp.",
+    "khShortDesc": "បំលែង Unix timestamp (វិនាទី មីលីវិនាទី មីក្រូវិនាទី) ទៅជាកាលបរិច្ឆេទ ឬកាលបរិច្ឆេទទៅជា timestamp។",
+    "limitations": "Years 1 to 9999. A date without a time zone is read in the offset you choose (UTC by default).",
+    "group": "net",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "unix-timestamp-converter",
+    "status": "READY",
+    "sortOrder": 61,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Timestamp or date",
+          "type": "text",
+          "required": true,
+          "placeholder": "1700000000, 2026-01-31T08:30:00Z or now",
+          "example": "1700000000"
+        },
+        {
+          "name": "unit",
+          "label": "Timestamp unit",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "s",
+              "label": "Seconds"
+            },
+            {
+              "value": "ms",
+              "label": "Milliseconds"
+            },
+            {
+              "value": "us",
+              "label": "Microseconds"
+            },
+            {
+              "value": "ns",
+              "label": "Nanoseconds"
+            }
+          ]
+        },
+        {
+          "name": "timezone",
+          "label": "Also show time in (UTC offset)",
+          "type": "text",
+          "required": false,
+          "default": "UTC",
+          "placeholder": "UTC, +07:00 or -05:30"
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_062",
+    "slug": "url-parser",
+    "categoryCode": "cat_dev",
+    "name": "URL Parser",
+    "khName": "វិភាគ URL",
+    "shortDescription": "Split a URL into scheme, host, port, path, query parameters and fragment.",
+    "khShortDesc": "បំបែក URL ជា scheme, host, port, path, query parameter និង fragment។",
+    "limitations": "The URL is only read as text - it is never opened. Passwords inside URLs are hidden in the result.",
+    "group": "net",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "url-parser",
+    "status": "READY",
+    "sortOrder": 62,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "URL",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste a URL here",
+          "example": "https://user:pw@sub.example.com:8443/a/b%20c/?q=1&q=2&lang=km#section",
+          "rows": 3
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_063",
+    "slug": "query-string-to-json",
+    "categoryCode": "cat_dev",
+    "name": "Query String to JSON",
+    "khName": "បំលែង Query String ទៅជា JSON",
+    "shortDescription": "Turn a query string or URL into JSON, or turn JSON back into a query string.",
+    "khShortDesc": "បំលែង query string ឬ URL ទៅជា JSON ឬបំលែង JSON ត្រឡប់ជា query string។",
+    "limitations": "Short inputs only. Reference tables are built in, so nothing is looked up online.",
+    "group": "net",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "query-string-to-json",
+    "status": "READY",
+    "sortOrder": 63,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Query string, URL or JSON",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste ?a=1&b=2 or a full URL",
+          "example": "https://example.com/search?q=shadow+tools&tag=a&tag=b&page=2&user[name]=sok"
+        },
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "select",
+          "default": "qs-to-json",
+          "options": [
+            {
+              "value": "qs-to-json",
+              "label": "Query string to JSON"
+            },
+            {
+              "value": "json-to-qs",
+              "label": "JSON to query string"
+            }
+          ]
+        },
+        {
+          "name": "duplicates",
+          "label": "Repeated keys",
+          "type": "select",
+          "default": "array",
+          "options": [
+            {
+              "value": "array",
+              "label": "Make a list"
+            },
+            {
+              "value": "last",
+              "label": "Keep the last"
+            },
+            {
+              "value": "first",
+              "label": "Keep the first"
+            }
+          ]
+        },
+        {
+          "name": "parseValues",
+          "label": "Convert numbers and true/false",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "nested",
+          "label": "Understand user[name]=x as nested objects",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "indent",
+          "label": "Indentation",
+          "type": "select",
+          "default": "2",
+          "options": [
+            {
+              "value": "2",
+              "label": "2 spaces"
+            },
+            {
+              "value": "4",
+              "label": "4 spaces"
+            },
+            {
+              "value": "8",
+              "label": "8 spaces"
+            },
+            {
+              "value": "tab",
+              "label": "Tab"
+            }
+          ]
+        },
+        {
+          "name": "arrayStyle",
+          "label": "Lists in a query string",
+          "type": "select",
+          "default": "repeat",
+          "options": [
+            {
+              "value": "repeat",
+              "label": "a=1&a=2"
+            },
+            {
+              "value": "brackets",
+              "label": "a[]=1&a[]=2"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_064",
+    "slug": "subnet-cidr-calculator",
+    "categoryCode": "cat_dev",
+    "name": "Subnet and CIDR Calculator",
+    "khName": "ម៉ាស៊ីនគិតលេខ Subnet និង CIDR",
+    "shortDescription": "Work out the network, mask, broadcast, first and last host and host count of an IPv4 or IPv6 block, and split it into smaller subnets.",
+    "khShortDesc": "គណនា network, mask, broadcast, host ដំបូង និងចុងក្រោយ និងចំនួន host នៃប្លុក IPv4 ឬ IPv6 ហើយបំបែកវាជា subnet តូចៗ។",
+    "limitations": "Short inputs only. Reference tables are built in, so nothing is looked up online.",
+    "group": "net",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "subnet-cidr-calculator",
+    "status": "READY",
+    "sortOrder": 64,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "IP address with prefix",
+          "type": "text",
+          "required": true,
+          "placeholder": "192.168.1.10/24, 10.0.0.5 255.255.0.0 or 2001:db8::/32",
+          "example": "192.168.1.10/24"
+        },
+        {
+          "name": "splitPrefix",
+          "label": "Split into subnets of this prefix (optional)",
+          "type": "number",
+          "min": 1,
+          "max": 128,
+          "help": "For example 26 splits a /24 into four /26 subnets (up to 1,024)."
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_065",
+    "slug": "number-base-converter",
+    "categoryCode": "cat_dev",
+    "name": "Number Base Converter",
+    "khName": "បំលែងប្រព័ន្ធលេខ",
+    "shortDescription": "Convert whole numbers between binary, octal, decimal, hexadecimal and any base up to 36, including very large numbers.",
+    "khShortDesc": "បំលែងចំនួនគត់រវាង binary, octal, decimal, hexadecimal និងមូលដ្ឋានណាក៏បានរហូតដល់ 36 រួមទាំងចំនួនធំខ្លាំង។",
+    "limitations": "Whole numbers only, up to 2,000 digits.",
+    "group": "net",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "number-base-converter",
+    "status": "READY",
+    "sortOrder": 65,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Number",
+          "type": "text",
+          "required": true,
+          "placeholder": "255, 0xFF, 0b1010 or -42",
+          "example": "255"
+        },
+        {
+          "name": "fromBase",
+          "label": "Number is written in",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect (0x, 0b, 0o or decimal)"
+            },
+            {
+              "value": "2",
+              "label": "Binary (2)"
+            },
+            {
+              "value": "8",
+              "label": "Octal (8)"
+            },
+            {
+              "value": "10",
+              "label": "Decimal (10)"
+            },
+            {
+              "value": "16",
+              "label": "Hexadecimal (16)"
+            },
+            {
+              "value": "32",
+              "label": "Base 32"
+            },
+            {
+              "value": "36",
+              "label": "Base 36"
+            }
+          ]
+        },
+        {
+          "name": "customBase",
+          "label": "Also show in base (2-36, optional)",
+          "type": "number",
+          "min": 2,
+          "max": 36
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_066",
+    "slug": "http-status-code-lookup",
+    "categoryCode": "cat_dev",
+    "name": "HTTP Status Code Lookup",
+    "khName": "ស្វែងរកកូដស្ថានភាព HTTP",
+    "shortDescription": "Look up what an HTTP status code means, list a whole class like 4xx, or search by word such as redirect.",
+    "khShortDesc": "ស្វែងរកអត្ថន័យនៃកូដស្ថានភាព HTTP រាយបញ្ជីថ្នាក់ទាំងមូលដូចជា 4xx ឬស្វែងរកតាមពាក្យដូចជា redirect។",
+    "limitations": "A built-in reference table, so no internet is needed.",
+    "group": "net",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "http-status-code-lookup",
+    "status": "READY",
+    "sortOrder": 66,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Code, class or word",
+          "type": "text",
+          "required": false,
+          "placeholder": "404, 4xx or redirect (empty = all codes)",
+          "example": "404"
+        },
+        {
+          "name": "format",
+          "label": "Show as",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "JSON"
+            },
+            {
+              "value": "table",
+              "label": "Markdown table"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_067",
+    "slug": "mime-type-lookup",
+    "categoryCode": "cat_dev",
+    "name": "MIME Type Lookup",
+    "khName": "ស្វែងរក MIME Type",
+    "shortDescription": "Find the MIME type for a file extension, or the extensions for a MIME type.",
+    "khShortDesc": "ស្វែងរក MIME type សម្រាប់ផ្នែកបន្តឯកសារ ឬផ្នែកបន្តសម្រាប់ MIME type។",
+    "limitations": "A built-in table of common types, so no internet is needed.",
+    "group": "net",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "mime-type-lookup",
+    "status": "READY",
+    "sortOrder": 67,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "Extension, MIME type or word",
+          "type": "text",
+          "required": false,
+          "placeholder": ".png, image/png or video (empty = all)",
+          "example": ".png"
+        },
+        {
+          "name": "format",
+          "label": "Show as",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "JSON"
+            },
+            {
+              "value": "table",
+              "label": "Markdown table"
+            }
+          ]
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
+    "code": "devt_068",
+    "slug": "user-agent-parser",
+    "categoryCode": "cat_dev",
+    "name": "User-Agent Parser",
+    "khName": "វិភាគ User-Agent",
+    "shortDescription": "Read a browser User-Agent string and see the browser, engine, operating system, device type and whether it is a bot.",
+    "khShortDesc": "អាន User-Agent របស់ browser ហើយមើល browser, engine, ប្រព័ន្ធប្រតិបត្តិការ ប្រភេទឧបករណ៍ និងថាតើវាជា bot ឬអត់។",
+    "limitations": "Detection is based on common patterns, so unusual or spoofed User-Agents may not be recognised.",
+    "group": "net",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "user-agent-parser",
+    "status": "READY",
+    "sortOrder": 68,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "input",
+          "label": "User-Agent",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "Paste a User-Agent string here",
+          "example": "Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.43 Mobile Safari/537.36",
+          "rows": 4
+        }
+      ],
+      "output": "text"
+    }
+  }
+]

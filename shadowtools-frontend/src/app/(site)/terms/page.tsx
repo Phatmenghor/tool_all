@@ -14,7 +14,7 @@ export default function Page() {
         <li>Do not use the service to break the law, attack the service, or bypass its limits.</li>
       </ul>
       <h2>Limits and availability</h2>
-      <p>Each plan has file-size, page and daily limits. We may change limits and may suspend accounts that abuse the service. The service is provided as is; conversions between formats cannot always be perfect and each tool page lists its known limitations.</p>
+      <p>The service is free and has file-size and page limits. We may change limits and may suspend accounts that abuse the service. The service is provided as is; conversions between formats cannot always be perfect and each tool page lists its known limitations.</p>
       <h2>Paid plans</h2>
       <p>Online payments are not enabled yet. Any paid access is arranged directly with us.</p>
     </StaticPage>

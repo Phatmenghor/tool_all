@@ -11,7 +11,7 @@ import { selectFavorites } from "@/redux/features/account/store/selectors/accoun
 import { addFavoriteToolService, fetchFavoriteIdsService, removeFavoriteToolService } from "@/redux/features/account/store/thunks/account-thunks";
 import { getToken } from "@/utils/local-storage/token";
 
-export function FavoriteToolButton({ toolId }: { toolId: string }) {
+export function FavoriteToolButton({ toolId, compact = false }: { toolId: string; compact?: boolean }) {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const pathname = usePathname();
@@ -35,8 +35,9 @@ export function FavoriteToolButton({ toolId }: { toolId: string }) {
   };
 
   return (
-    <AppButton variant={saved ? "default" : "outline"} size="sm" onClick={toggle} aria-pressed={saved} className="gap-2">
-      <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} aria-hidden="true" /> {saved ? "Saved" : "Save tool"}
+    <AppButton variant={saved ? "default" : "outline"} size="sm" onClick={toggle} aria-pressed={saved} aria-label={saved ? "Saved" : "Save tool"} className="shrink-0 gap-2">
+      <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
+      <span className={compact ? "hidden sm:inline" : undefined}>{saved ? "Saved" : "Save tool"}</span>
     </AppButton>
   );
 }

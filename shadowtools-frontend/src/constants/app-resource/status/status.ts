@@ -26,12 +26,6 @@ export enum ToolStatus {
   DISABLED = "DISABLED",
 }
 
-export enum ToolTier {
-  FREE = "FREE",
-  FREEMIUM = "FREEMIUM",
-  PRO = "PRO",
-}
-
 export enum JobStatus {
   ALL = "ALL",
   QUEUED = "QUEUED",

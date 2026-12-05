@@ -7,7 +7,7 @@ def test_health_reports_tools_and_needs_no_key(client):
     r = client.get("/health")
     assert r.status_code == 200
     body = r.json()["data"]
-    assert body["status"] == "UP" and body["tools"]["merge-pdf"] is True and len(body["tools"]) == 182
+    assert body["status"] == "UP" and body["tools"]["merge-pdf"] is True and len(body["tools"]) == 956
 
 
 def test_requires_worker_key(call):

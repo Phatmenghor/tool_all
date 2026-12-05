@@ -1,0 +1,3495 @@
+[
+  {
+    "code": "imgt_001",
+    "slug": "jpg-to-png",
+    "categoryCode": "cat_image",
+    "name": "JPG to PNG",
+    "khName": "បំលែង JPG ទៅជា PNG",
+    "shortDescription": "Convert JPG images to PNG in seconds.",
+    "khShortDesc": "បំលែងរូបភាព JPG ទៅជា PNG យ៉ាងលឿន។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "jpg-to-png",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": {
+        "label": "JPG images",
+        "accept": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_002",
+    "slug": "png-to-jpg",
+    "categoryCode": "cat_image",
+    "name": "PNG to JPG",
+    "khName": "បំលែង PNG ទៅជា JPG",
+    "shortDescription": "Convert PNG images to JPG in seconds. Transparent areas are filled with a colour you choose.",
+    "khShortDesc": "បំលែងរូបភាព PNG ទៅជា JPG យ៉ាងលឿន។ តំបន់ថ្លាត្រូវបានបំពេញដោយពណ៌ដែលអ្នកជ្រើស។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "png-to-jpg",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": {
+        "label": "PNG images",
+        "accept": [
+          ".png"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 90
+        },
+        {
+          "name": "background",
+          "label": "Background colour for transparent areas",
+          "type": "color",
+          "default": "#ffffff"
+        }
+      ],
+      "output": "jpg|zip"
+    }
+  },
+  {
+    "code": "imgt_003",
+    "slug": "webp-to-png",
+    "categoryCode": "cat_image",
+    "name": "WebP to PNG",
+    "khName": "បំលែង WebP ទៅជា PNG",
+    "shortDescription": "Convert WebP images to PNG in seconds.",
+    "khShortDesc": "បំលែងរូបភាព WebP ទៅជា PNG យ៉ាងលឿន។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "webp-to-png",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": {
+        "label": "WebP images",
+        "accept": [
+          ".webp"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "frames",
+          "label": "Animated or multi-page files",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "First frame only"
+            },
+            {
+              "value": "all",
+              "label": "Every frame (ZIP)"
+            }
+          ]
+        }
+      ],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_004",
+    "slug": "png-to-webp",
+    "categoryCode": "cat_image",
+    "name": "PNG to WebP",
+    "khName": "បំលែង PNG ទៅជា WebP",
+    "shortDescription": "Convert PNG images to WebP in seconds. Smaller files, great for websites.",
+    "khShortDesc": "បំលែងរូបភាព PNG ទៅជា WebP យ៉ាងលឿន។ ឯកសារតូចជាង សមស្រប់គេហទំព័រ។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "png-to-webp",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": {
+        "label": "PNG images",
+        "accept": [
+          ".png"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 85
+        },
+        {
+          "name": "lossless",
+          "label": "Lossless (larger file, exact pixels)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "webp|zip"
+    }
+  },
+  {
+    "code": "imgt_005",
+    "slug": "webp-to-jpg",
+    "categoryCode": "cat_image",
+    "name": "WebP to JPG",
+    "khName": "បំលែង WebP ទៅជា JPG",
+    "shortDescription": "Convert WebP images to JPG in seconds.",
+    "khShortDesc": "បំលែងរូបភាព WebP ទៅជា JPG យ៉ាងលឿន។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "webp-to-jpg",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": {
+        "label": "WebP images",
+        "accept": [
+          ".webp"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 90
+        },
+        {
+          "name": "background",
+          "label": "Background colour for transparent areas",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "frames",
+          "label": "Animated or multi-page files",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "First frame only"
+            },
+            {
+              "value": "all",
+              "label": "Every frame (ZIP)"
+            }
+          ]
+        }
+      ],
+      "output": "jpg|zip"
+    }
+  },
+  {
+    "code": "imgt_006",
+    "slug": "jpg-to-webp",
+    "categoryCode": "cat_image",
+    "name": "JPG to WebP",
+    "khName": "បំលែង JPG ទៅជា WebP",
+    "shortDescription": "Convert JPG images to WebP in seconds. Smaller files, great for websites.",
+    "khShortDesc": "បំលែងរូបភាព JPG ទៅជា WebP យ៉ាងលឿន។ ឯកសារតូចជាង សមស្រប់គេហទំព័រ។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "jpg-to-webp",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": {
+        "label": "JPG images",
+        "accept": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 85
+        },
+        {
+          "name": "lossless",
+          "label": "Lossless (larger file, exact pixels)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "webp|zip"
+    }
+  },
+  {
+    "code": "imgt_007",
+    "slug": "bmp-to-png",
+    "categoryCode": "cat_image",
+    "name": "BMP to PNG",
+    "khName": "បំលែង BMP ទៅជា PNG",
+    "shortDescription": "Convert BMP images to PNG in seconds.",
+    "khShortDesc": "បំលែងរូបភាព BMP ទៅជា PNG យ៉ាងលឿន។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bmp-to-png",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": {
+        "label": "BMP images",
+        "accept": [
+          ".bmp"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_008",
+    "slug": "bmp-to-jpg",
+    "categoryCode": "cat_image",
+    "name": "BMP to JPG",
+    "khName": "បំលែង BMP ទៅជា JPG",
+    "shortDescription": "Convert BMP images to JPG in seconds.",
+    "khShortDesc": "បំលែងរូបភាព BMP ទៅជា JPG យ៉ាងលឿន។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bmp-to-jpg",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": {
+        "label": "BMP images",
+        "accept": [
+          ".bmp"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 90
+        }
+      ],
+      "output": "jpg|zip"
+    }
+  },
+  {
+    "code": "imgt_009",
+    "slug": "tiff-to-png",
+    "categoryCode": "cat_image",
+    "name": "TIFF to PNG",
+    "khName": "បំលែង TIFF ទៅជា PNG",
+    "shortDescription": "Convert TIFF images to PNG in seconds.",
+    "khShortDesc": "បំលែងរូបភាព TIFF ទៅជា PNG យ៉ាងលឿន។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "tiff-to-png",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": {
+        "label": "TIFF images",
+        "accept": [
+          ".tif",
+          ".tiff"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "frames",
+          "label": "Animated or multi-page files",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "First frame only"
+            },
+            {
+              "value": "all",
+              "label": "Every frame (ZIP)"
+            }
+          ]
+        }
+      ],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_010",
+    "slug": "tiff-to-jpg",
+    "categoryCode": "cat_image",
+    "name": "TIFF to JPG",
+    "khName": "បំលែង TIFF ទៅជា JPG",
+    "shortDescription": "Convert TIFF images to JPG in seconds.",
+    "khShortDesc": "បំលែងរូបភាព TIFF ទៅជា JPG យ៉ាងលឿន។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "tiff-to-jpg",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": {
+        "label": "TIFF images",
+        "accept": [
+          ".tif",
+          ".tiff"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 90
+        },
+        {
+          "name": "background",
+          "label": "Background colour for transparent areas",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "frames",
+          "label": "Animated or multi-page files",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "First frame only"
+            },
+            {
+              "value": "all",
+              "label": "Every frame (ZIP)"
+            }
+          ]
+        }
+      ],
+      "output": "jpg|zip"
+    }
+  },
+  {
+    "code": "imgt_011",
+    "slug": "gif-to-png",
+    "categoryCode": "cat_image",
+    "name": "GIF to PNG",
+    "khName": "បំលែង GIF ទៅជា PNG",
+    "shortDescription": "Convert GIF images to PNG in seconds.",
+    "khShortDesc": "បំលែងរូបភាព GIF ទៅជា PNG យ៉ាងលឿន។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-to-png",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": {
+        "label": "GIF images",
+        "accept": [
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "frames",
+          "label": "Animated or multi-page files",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "First frame only"
+            },
+            {
+              "value": "all",
+              "label": "Every frame (ZIP)"
+            }
+          ]
+        }
+      ],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_012",
+    "slug": "gif-to-jpg",
+    "categoryCode": "cat_image",
+    "name": "GIF to JPG",
+    "khName": "បំលែង GIF ទៅជា JPG",
+    "shortDescription": "Convert GIF images to JPG in seconds.",
+    "khShortDesc": "បំលែងរូបភាព GIF ទៅជា JPG យ៉ាងលឿន។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gif-to-jpg",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": {
+        "label": "GIF images",
+        "accept": [
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 90
+        },
+        {
+          "name": "background",
+          "label": "Background colour for transparent areas",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "frames",
+          "label": "Animated or multi-page files",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "First frame only"
+            },
+            {
+              "value": "all",
+              "label": "Every frame (ZIP)"
+            }
+          ]
+        }
+      ],
+      "output": "jpg|zip"
+    }
+  },
+  {
+    "code": "imgt_013",
+    "slug": "heic-to-jpg",
+    "categoryCode": "cat_image",
+    "name": "HEIC to JPG",
+    "khName": "បំលែង HEIC ទៅជា JPG",
+    "shortDescription": "Convert HEIC images to JPG in seconds. Works with iPhone photos.",
+    "khShortDesc": "បំលែងរូបភាព HEIC ទៅជា JPG យ៉ាងលឿន។ ប្រើបានជាមួយរូបថត iPhone។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "heic-to-jpg",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": {
+        "label": "HEIC images",
+        "accept": [
+          ".heic",
+          ".heif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 92
+        }
+      ],
+      "output": "jpg|zip"
+    }
+  },
+  {
+    "code": "imgt_014",
+    "slug": "heic-to-png",
+    "categoryCode": "cat_image",
+    "name": "HEIC to PNG",
+    "khName": "បំលែង HEIC ទៅជា PNG",
+    "shortDescription": "Convert HEIC images to PNG in seconds. Works with iPhone photos.",
+    "khShortDesc": "បំលែងរូបភាព HEIC ទៅជា PNG យ៉ាងលឿន។ ប្រើបានជាមួយរូបថត iPhone។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "heic-to-png",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": {
+        "label": "HEIC images",
+        "accept": [
+          ".heic",
+          ".heif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_015",
+    "slug": "svg-to-png",
+    "categoryCode": "cat_image",
+    "name": "SVG to PNG",
+    "khName": "បំលែង SVG ទៅជា PNG",
+    "shortDescription": "Turn an SVG vector graphic into a PNG image at the size you need.",
+    "khShortDesc": "បំលែងរូបភាព SVG ទៅជា PNG តាមទំហំដែលអ្នកត្រូវការ។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "svg-to-png",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": {
+        "label": "SVG files",
+        "accept": [
+          ".svg"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "width",
+          "label": "Output width (px)",
+          "type": "number",
+          "min": 16,
+          "max": 4096,
+          "default": 1024
+        }
+      ],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_016",
+    "slug": "svg-to-jpg",
+    "categoryCode": "cat_image",
+    "name": "SVG to JPG",
+    "khName": "បំលែង SVG ទៅជា JPG",
+    "shortDescription": "Turn an SVG vector graphic into a JPG image at the size you need.",
+    "khShortDesc": "បំលែងរូបភាព SVG ទៅជា JPG តាមទំហំដែលអ្នកត្រូវការ។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "svg-to-jpg",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": {
+        "label": "SVG files",
+        "accept": [
+          ".svg"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "width",
+          "label": "Output width (px)",
+          "type": "number",
+          "min": 16,
+          "max": 4096,
+          "default": 1024
+        },
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 92
+        },
+        {
+          "name": "background",
+          "label": "Background colour for transparent areas",
+          "type": "color",
+          "default": "#ffffff"
+        }
+      ],
+      "output": "jpg|zip"
+    }
+  },
+  {
+    "code": "imgt_017",
+    "slug": "ico-converter",
+    "categoryCode": "cat_image",
+    "name": "ICO Converter",
+    "khName": "បំលែងរូបភាពទៅជា ICO",
+    "shortDescription": "Make a Windows icon (.ico) from a JPG, PNG, WebP or other image.",
+    "khShortDesc": "បង្កើតរូបតំណាង Windows (.ico) ពីរូបភាព JPG, PNG, WebP ឬប្រភេទផ្សេងទៀត។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ico-converter",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "sizes",
+          "label": "Icon sizes",
+          "type": "select",
+          "default": "web",
+          "options": [
+            {
+              "value": "web",
+              "label": "Web (16, 32, 48)"
+            },
+            {
+              "value": "classic",
+              "label": "All classic sizes (16 to 256)"
+            },
+            {
+              "value": "small",
+              "label": "Small (16, 32)"
+            },
+            {
+              "value": "large",
+              "label": "Large (256)"
+            }
+          ]
+        }
+      ],
+      "output": "ico|zip"
+    }
+  },
+  {
+    "code": "imgt_018",
+    "slug": "ico-to-png",
+    "categoryCode": "cat_image",
+    "name": "ICO to PNG",
+    "khName": "បំលែង ICO ទៅជា PNG",
+    "shortDescription": "Open a .ico icon file and save it as a PNG image.",
+    "khShortDesc": "បើកឯកសាររូបតំណាង .ico ហើយរក្សាទុកជារូបភាព PNG។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ico-to-png",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": {
+        "label": "ICO files",
+        "accept": [
+          ".ico"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "size",
+          "label": "Size to save",
+          "type": "select",
+          "default": "largest",
+          "options": [
+            {
+              "value": "largest",
+              "label": "Largest"
+            },
+            {
+              "value": "16",
+              "label": "16 px"
+            },
+            {
+              "value": "32",
+              "label": "32 px"
+            },
+            {
+              "value": "48",
+              "label": "48 px"
+            },
+            {
+              "value": "64",
+              "label": "64 px"
+            },
+            {
+              "value": "128",
+              "label": "128 px"
+            },
+            {
+              "value": "256",
+              "label": "256 px"
+            }
+          ]
+        },
+        {
+          "name": "all_sizes",
+          "label": "Save every size in the icon (ZIP)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_019",
+    "slug": "image-to-base64",
+    "categoryCode": "cat_image",
+    "name": "Image to Base64",
+    "khName": "បំលែងរូបភាពទៅជា Base64",
+    "shortDescription": "Turn an image into Base64 text you can paste into code, CSS or HTML.",
+    "khShortDesc": "បំលែងរូបភាពទៅជាអក្សរ Base64 ដែលអាចបិទភ្ជាប់ក្នុងកូដ CSS ឬ HTML។",
+    "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "image-to-base64",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": {
+        "label": "Image",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "style",
+          "label": "Output style",
+          "type": "select",
+          "default": "data_uri",
+          "options": [
+            {
+              "value": "data_uri",
+              "label": "Data URI"
+            },
+            {
+              "value": "raw",
+              "label": "Plain Base64"
+            },
+            {
+              "value": "css",
+              "label": "CSS background"
+            },
+            {
+              "value": "html",
+              "label": "HTML img tag"
+            }
+          ]
+        }
+      ],
+      "output": "txt"
+    }
+  },
+  {
+    "code": "imgt_020",
+    "slug": "base64-to-image",
+    "categoryCode": "cat_image",
+    "name": "Base64 to Image",
+    "khName": "បំលែង Base64 ទៅជារូបភាព",
+    "shortDescription": "Paste Base64 text or a data URI and get the image file back.",
+    "khShortDesc": "បិទភ្ជាប់អក្សរ Base64 ឬ Data URI ហើយទទួលបានឯកសាររូបភាពវិញ។",
+    "limitations": "Text up to about 2 MB. The result must be a real image, otherwise it is rejected.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "base64-to-image",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "data",
+          "label": "Base64 text or data URI",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "format",
+          "label": "Save as",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Same as original"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG"
+            },
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "webp",
+              "label": "WebP"
+            }
+          ]
+        }
+      ],
+      "output": "png|jpg|webp|gif"
+    }
+  },
+  {
+    "code": "imgt_021",
+    "slug": "compress-image",
+    "categoryCode": "cat_image",
+    "name": "Compress Image",
+    "khName": "បង្រួមទំហំរូបភាព",
+    "shortDescription": "Make JPG, PNG and WebP images smaller while keeping them sharp.",
+    "khShortDesc": "បង្រួមទំហំរូបភាព JPG PNG និង WebP ឱ្យតូចជាងមុន ខណៈរក្សាភាពច្បាស់។",
+    "limitations": "Up to 20 images per run. Metadata such as camera details is removed to save space.",
+    "group": "compress",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compress-image",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 75
+        },
+        {
+          "name": "max_width",
+          "label": "Shrink to a maximum width (px, optional)",
+          "type": "number",
+          "min": 16,
+          "max": 20000
+        },
+        {
+          "name": "format",
+          "label": "Save as",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Same as original"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG"
+            },
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "webp",
+              "label": "WebP"
+            }
+          ]
+        }
+      ],
+      "output": "jpg|png|webp|zip"
+    }
+  },
+  {
+    "code": "imgt_022",
+    "slug": "compress-jpg",
+    "categoryCode": "cat_image",
+    "name": "Compress JPG",
+    "khName": "បង្រួមទំហំ JPG",
+    "shortDescription": "Shrink JPG photos for email and websites. Optionally aim for a target size in KB.",
+    "khShortDesc": "បង្រួមរូបថត JPG សម្រាប់អ៊ីមែល និងគេហទំព័រ។ អាចកំណត់ទំហំគោលដៅជា KB។",
+    "limitations": "Up to 20 images per run. Metadata such as camera details is removed to save space.",
+    "group": "compress",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compress-jpg",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": {
+        "label": "JPG images",
+        "accept": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 75
+        },
+        {
+          "name": "target_kb",
+          "label": "Target size per image (KB, optional)",
+          "type": "number",
+          "min": 5,
+          "max": 50000
+        },
+        {
+          "name": "max_width",
+          "label": "Shrink to a maximum width (px, optional)",
+          "type": "number",
+          "min": 16,
+          "max": 20000
+        },
+        {
+          "name": "progressive",
+          "label": "Progressive JPG (loads gradually)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "jpg|zip"
+    }
+  },
+  {
+    "code": "imgt_023",
+    "slug": "compress-png",
+    "categoryCode": "cat_image",
+    "name": "Compress PNG",
+    "khName": "បង្រួមទំហំ PNG",
+    "shortDescription": "Reduce PNG file size by using fewer colours, with transparency kept.",
+    "khShortDesc": "បង្រួមទំហំ PNG ដោយប្រើពណ៌តិចជាងមុន ហើយរក្សាតំបន់ថ្លា។",
+    "limitations": "Up to 20 images per run. Metadata such as camera details is removed to save space.",
+    "group": "compress",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compress-png",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": {
+        "label": "PNG images",
+        "accept": [
+          ".png"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "colors",
+          "label": "Colours",
+          "type": "select",
+          "default": "256",
+          "options": [
+            {
+              "value": "lossless",
+              "label": "Lossless (smallest saving)"
+            },
+            {
+              "value": "256",
+              "label": "256 colours"
+            },
+            {
+              "value": "128",
+              "label": "128 colours"
+            },
+            {
+              "value": "64",
+              "label": "64 colours"
+            },
+            {
+              "value": "32",
+              "label": "32 colours"
+            }
+          ]
+        },
+        {
+          "name": "max_width",
+          "label": "Shrink to a maximum width (px, optional)",
+          "type": "number",
+          "min": 16,
+          "max": 20000
+        }
+      ],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_024",
+    "slug": "compress-webp",
+    "categoryCode": "cat_image",
+    "name": "Compress WebP",
+    "khName": "បង្រួមទំហំ WebP",
+    "shortDescription": "Make WebP images smaller with adjustable quality.",
+    "khShortDesc": "បង្រួមទំហំរូបភាព WebP ដោយអាចកែគុណភាព។",
+    "limitations": "Up to 20 images per run. Metadata such as camera details is removed to save space.",
+    "group": "compress",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "compress-webp",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": {
+        "label": "WebP images",
+        "accept": [
+          ".webp"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 75
+        },
+        {
+          "name": "lossless",
+          "label": "Lossless",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "max_width",
+          "label": "Shrink to a maximum width (px, optional)",
+          "type": "number",
+          "min": 16,
+          "max": 20000
+        }
+      ],
+      "output": "webp|zip"
+    }
+  },
+  {
+    "code": "imgt_025",
+    "slug": "optimize-image-for-web",
+    "categoryCode": "cat_image",
+    "name": "Optimize Image for Web",
+    "khName": "បង្កើនប្រសិទ្ធភាពរូបភាពសម្រាប់គេហទំព័រ",
+    "shortDescription": "Resize and compress photos so your web pages load fast.",
+    "khShortDesc": "កែទំហំ និងបង្រួមរូបថត ដើម្បីឱ្យគេហទំព័រផ្ទុកបានលឿន។",
+    "limitations": "Up to 20 images per run. Metadata such as camera details is removed to save space.",
+    "group": "compress",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "optimize-image-for-web",
+    "status": "READY",
+    "sortOrder": 25,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "format",
+          "label": "Format",
+          "type": "select",
+          "default": "webp",
+          "options": [
+            {
+              "value": "webp",
+              "label": "WebP (smallest)"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG"
+            },
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "keep",
+              "label": "Same as original"
+            }
+          ]
+        },
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 80
+        },
+        {
+          "name": "max_width",
+          "label": "Maximum width (px)",
+          "type": "number",
+          "min": 16,
+          "max": 20000,
+          "default": 1920
+        }
+      ],
+      "output": "webp|jpg|png|zip"
+    }
+  },
+  {
+    "code": "imgt_026",
+    "slug": "resize-image",
+    "categoryCode": "cat_image",
+    "name": "Resize Image",
+    "khName": "ប្តូរទំហំរូបភាព",
+    "shortDescription": "Change the width and height of an image by pixels or percent.",
+    "khShortDesc": "ប្តូរទទឹង និងកម្ពស់នៃរូបភាព ជាភីកសែល ឬភាគរយ។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "resize-image",
+    "status": "READY",
+    "sortOrder": 26,
+    "definition": {
+      "files": {
+        "label": "Image",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Resize by",
+          "type": "select",
+          "default": "pixels",
+          "options": [
+            {
+              "value": "pixels",
+              "label": "Pixels"
+            },
+            {
+              "value": "percent",
+              "label": "Percent"
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "label": "Width (px)",
+          "type": "number",
+          "min": 1,
+          "max": 20000,
+          "default": 1024
+        },
+        {
+          "name": "height",
+          "label": "Height (px)",
+          "type": "number",
+          "min": 1,
+          "max": 20000
+        },
+        {
+          "name": "keep_aspect",
+          "label": "Keep the original proportions",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "percent",
+          "label": "Percent (when resizing by percent)",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 50
+        },
+        {
+          "name": "no_upscale",
+          "label": "Never make an image bigger",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "jpg|png|webp|gif|bmp|tiff"
+    }
+  },
+  {
+    "code": "imgt_027",
+    "slug": "bulk-resize-images",
+    "categoryCode": "cat_image",
+    "name": "Bulk Resize Images",
+    "khName": "ប្តូរទំហំរូបភាពច្រើនក្នុងពេលតែមួយ",
+    "shortDescription": "Resize up to 50 images at once and download them as a ZIP.",
+    "khShortDesc": "ប្តូរទំហំរូបភាពរហូតដល់ទៅ ៥០ ក្នុងពេលតែមួយ ហើយទាញយកជា ZIP។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "bulk-resize-images",
+    "status": "READY",
+    "sortOrder": 27,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 50
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Resize by",
+          "type": "select",
+          "default": "pixels",
+          "options": [
+            {
+              "value": "pixels",
+              "label": "Pixels"
+            },
+            {
+              "value": "percent",
+              "label": "Percent"
+            }
+          ]
+        },
+        {
+          "name": "width",
+          "label": "Width (px)",
+          "type": "number",
+          "min": 1,
+          "max": 20000,
+          "default": 1024
+        },
+        {
+          "name": "height",
+          "label": "Height (px)",
+          "type": "number",
+          "min": 1,
+          "max": 20000
+        },
+        {
+          "name": "keep_aspect",
+          "label": "Keep the original proportions",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "percent",
+          "label": "Percent (when resizing by percent)",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 50
+        },
+        {
+          "name": "no_upscale",
+          "label": "Never make an image bigger",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_028",
+    "slug": "crop-image",
+    "categoryCode": "cat_image",
+    "name": "Crop Image",
+    "khName": "កាត់រូបភាព",
+    "shortDescription": "Cut out the part of an image you want to keep.",
+    "khShortDesc": "កាត់យកផ្នែកនៃរូបភាពដែលអ្នកចង់រក្សា។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "crop-image",
+    "status": "READY",
+    "sortOrder": 28,
+    "definition": {
+      "files": {
+        "label": "Image",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "unit",
+          "label": "Measure in",
+          "type": "select",
+          "default": "percent",
+          "options": [
+            {
+              "value": "percent",
+              "label": "Percent"
+            },
+            {
+              "value": "pixels",
+              "label": "Pixels"
+            }
+          ]
+        },
+        {
+          "name": "x",
+          "label": "Left edge",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 10
+        },
+        {
+          "name": "y",
+          "label": "Top edge",
+          "type": "number",
+          "min": 0,
+          "max": 100000,
+          "default": 10
+        },
+        {
+          "name": "width",
+          "label": "Crop width",
+          "type": "number",
+          "min": 0.01,
+          "max": 100000,
+          "default": 80
+        },
+        {
+          "name": "height",
+          "label": "Crop height",
+          "type": "number",
+          "min": 0.01,
+          "max": 100000,
+          "default": 80
+        }
+      ],
+      "output": "jpg|png|webp|gif|bmp|tiff"
+    }
+  },
+  {
+    "code": "imgt_029",
+    "slug": "aspect-ratio-cropper",
+    "categoryCode": "cat_image",
+    "name": "Aspect Ratio Cropper",
+    "khName": "កាត់រូបភាពតាមសមាមាត្រ",
+    "shortDescription": "Crop images to 1:1, 4:3, 16:9 and other common shapes.",
+    "khShortDesc": "កាត់រូបភាពតាមសមាមាត្រដូចជា 1:1, 4:3, 16:9 និងផ្សេងទៀត។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "aspect-ratio-cropper",
+    "status": "READY",
+    "sortOrder": 29,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "ratio",
+          "label": "Aspect ratio",
+          "type": "select",
+          "default": "1:1",
+          "options": [
+            {
+              "value": "1:1",
+              "label": "1:1"
+            },
+            {
+              "value": "4:3",
+              "label": "4:3"
+            },
+            {
+              "value": "3:4",
+              "label": "3:4"
+            },
+            {
+              "value": "16:9",
+              "label": "16:9"
+            },
+            {
+              "value": "9:16",
+              "label": "9:16"
+            },
+            {
+              "value": "4:5",
+              "label": "4:5"
+            },
+            {
+              "value": "5:4",
+              "label": "5:4"
+            },
+            {
+              "value": "3:2",
+              "label": "3:2"
+            },
+            {
+              "value": "2:3",
+              "label": "2:3"
+            }
+          ]
+        },
+        {
+          "name": "anchor",
+          "label": "Keep this part",
+          "type": "select",
+          "default": "center",
+          "options": [
+            {
+              "value": "center",
+              "label": "Centre"
+            },
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            },
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_030",
+    "slug": "rotate-image",
+    "categoryCode": "cat_image",
+    "name": "Rotate Image",
+    "khName": "បង្វិលរូបភាព",
+    "shortDescription": "Turn images clockwise by 90 degrees or any angle you choose.",
+    "khShortDesc": "បង្វិលរូបភាពតាមទិសទ្រនិចនាឡិកា ៩០ ដឺក្រេ ឬមុំណាមួយ។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rotate-image",
+    "status": "READY",
+    "sortOrder": 30,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "angle",
+          "label": "Angle (degrees, clockwise)",
+          "type": "number",
+          "min": -360,
+          "max": 360,
+          "default": 90
+        },
+        {
+          "name": "background",
+          "label": "Fill colour for empty corners",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "transparent",
+          "label": "Use transparent corners",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_031",
+    "slug": "flip-image",
+    "categoryCode": "cat_image",
+    "name": "Flip Image",
+    "khName": "ត្រឡប់រូបភាព",
+    "shortDescription": "Mirror an image left to right or top to bottom.",
+    "khShortDesc": "ត្រឡប់រូបភាពពីឆ្វេងទៅស្តាំ ឬពីលើចុះក្រោម។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "flip-image",
+    "status": "READY",
+    "sortOrder": 31,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "select",
+          "default": "horizontal",
+          "options": [
+            {
+              "value": "horizontal",
+              "label": "Left to right"
+            },
+            {
+              "value": "vertical",
+              "label": "Top to bottom"
+            },
+            {
+              "value": "both",
+              "label": "Both"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_032",
+    "slug": "auto-orient-image",
+    "categoryCode": "cat_image",
+    "name": "Auto Orient Image",
+    "khName": "កែទិសដៅរូបភាពដោយស្វ័យប្រវត្តិ",
+    "shortDescription": "Fix photos that appear sideways by using the rotation saved by the camera.",
+    "khShortDesc": "កែរូបថតដែលបង្ហាញផ្អៀង ដោយប្រើទិសដៅដែលកាមេរ៉ាបានរក្សាទុក។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "auto-orient-image",
+    "status": "READY",
+    "sortOrder": 32,
+    "definition": {
+      "files": {
+        "label": "Photos",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_033",
+    "slug": "straighten-image",
+    "categoryCode": "cat_image",
+    "name": "Straighten Image",
+    "khName": "កែរូបភាពទំនេរឱ្យត្រង់",
+    "shortDescription": "Level a tilted photo by rotating it a few degrees and trimming the empty corners.",
+    "khShortDesc": "កែរូបថតដែលទំនេរឱ្យត្រង់ ដោយបង្វិលបន្តិច និងកាត់ជ្រុងទំនេរចោល។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "straighten-image",
+    "status": "READY",
+    "sortOrder": 33,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "angle",
+          "label": "Tilt to fix (degrees, -45 to 45)",
+          "type": "number",
+          "min": -45,
+          "max": 45,
+          "default": 2
+        },
+        {
+          "name": "crop",
+          "label": "Trim the empty corners",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "background",
+          "label": "Fill colour for empty corners",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "transparent",
+          "label": "Use transparent corners",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_034",
+    "slug": "add-image-border",
+    "categoryCode": "cat_image",
+    "name": "Add Image Border",
+    "khName": "បន្ថែមស៊ុមរូបភាព",
+    "shortDescription": "Add a coloured frame around your image.",
+    "khShortDesc": "បន្ថែមស៊ុមពណ៌ជុំវិញរូបភាព។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-image-border",
+    "status": "READY",
+    "sortOrder": 34,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "width",
+          "label": "Border width (px)",
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "default": 20
+        },
+        {
+          "name": "color",
+          "label": "Border colour",
+          "type": "color",
+          "default": "#000000"
+        },
+        {
+          "name": "style",
+          "label": "Border position",
+          "type": "select",
+          "default": "outside",
+          "options": [
+            {
+              "value": "outside",
+              "label": "Outside (makes image bigger)"
+            },
+            {
+              "value": "inside",
+              "label": "Inside (keeps size)"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_035",
+    "slug": "pad-image-to-square",
+    "categoryCode": "cat_image",
+    "name": "Pad Image to Square",
+    "khName": "បន្ថែមគែមឱ្យរូបភាពទៅជាការ៉េ",
+    "shortDescription": "Add space around an image to make it square without cropping.",
+    "khShortDesc": "បន្ថែមគែមជុំវិញរូបភាពឱ្យទៅជាការ៉េ ដោយមិនកាត់ចោល។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pad-image-to-square",
+    "status": "READY",
+    "sortOrder": 35,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "size",
+          "label": "Square size (px, 0 = automatic)",
+          "type": "number",
+          "min": 0,
+          "max": 20000,
+          "default": 0
+        },
+        {
+          "name": "background",
+          "label": "Padding colour",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "transparent",
+          "label": "Transparent padding",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_036",
+    "slug": "trim-image-whitespace",
+    "categoryCode": "cat_image",
+    "name": "Trim Image Whitespace",
+    "khName": "កាត់គែមទំនេរនៃរូបភាព",
+    "shortDescription": "Remove empty borders or transparent edges around an image.",
+    "khShortDesc": "លុបគែមទំនេរ ឬគែមថ្លាជុំវិញរូបភាព។",
+    "limitations": "Large images are limited to about 60 megapixels. Output keeps the original format unless you change it.",
+    "group": "geometry",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "trim-image-whitespace",
+    "status": "READY",
+    "sortOrder": 36,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "tolerance",
+          "label": "Tolerance (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 10
+        },
+        {
+          "name": "padding",
+          "label": "Keep a margin (px)",
+          "type": "number",
+          "min": 0,
+          "max": 1000,
+          "default": 0
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_037",
+    "slug": "grayscale-image",
+    "categoryCode": "cat_image",
+    "name": "Grayscale Image",
+    "khName": "ប្តូររូបភាពទៅជាពណ៌ប្រផេះ",
+    "shortDescription": "Turn colour photos into black and white shades of gray.",
+    "khShortDesc": "ប្តូររូបថតពណ៌ទៅជាពណ៌ប្រផេះ។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "grayscale-image",
+    "status": "READY",
+    "sortOrder": 37,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "strength",
+          "label": "Strength (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 100
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_038",
+    "slug": "black-and-white-image",
+    "categoryCode": "cat_image",
+    "name": "Black and White Image",
+    "khName": "ប្តូររូបភាពទៅជាខ្មៅ និងស",
+    "shortDescription": "Make a pure black-and-white image with an adjustable threshold.",
+    "khShortDesc": "បង្កើតរូបភាពខ្មៅសសុទ្ធ ដោយអាចកែកម្រិតបាន។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "black-and-white-image",
+    "status": "READY",
+    "sortOrder": 38,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "threshold",
+          "label": "Threshold (0-255)",
+          "type": "number",
+          "min": 0,
+          "max": 255,
+          "default": 128
+        },
+        {
+          "name": "dither",
+          "label": "Style",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Clean cut"
+            },
+            {
+              "value": "dither",
+              "label": "Dotted (dither)"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_039",
+    "slug": "invert-image-colors",
+    "categoryCode": "cat_image",
+    "name": "Invert Image Colors",
+    "khName": "បញ្ច្រាសពណ៌រូបភាព",
+    "shortDescription": "Swap every colour for its opposite, like a photo negative.",
+    "khShortDesc": "ប្តូរពណ៌នីមួយៗទៅជាពណ៌ផ្ទុយ ដូចជាហ្វីលអវិជ្ជមាន។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "invert-image-colors",
+    "status": "READY",
+    "sortOrder": 39,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "strength",
+          "label": "Strength (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 100
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_040",
+    "slug": "sepia-filter",
+    "categoryCode": "cat_image",
+    "name": "Sepia Filter",
+    "khName": "តម្រងពណ៌ស៊ីពៀ",
+    "shortDescription": "Give photos a warm, old-fashioned brown tone.",
+    "khShortDesc": "ផ្តល់ពណ៌ត្នោតក្តៅបែបបុរាណដល់រូបថត។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sepia-filter",
+    "status": "READY",
+    "sortOrder": 40,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "strength",
+          "label": "Strength (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 100
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_041",
+    "slug": "blur-image",
+    "categoryCode": "cat_image",
+    "name": "Blur Image",
+    "khName": "ធ្វើឱ្យរូបភាពព្រិល",
+    "shortDescription": "Soften a whole image with an adjustable blur.",
+    "khShortDesc": "ធ្វើឱ្យរូបភាពទាំងមូលស្រទន់ ដោយអាចកែកម្រិតព្រិល។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "blur-image",
+    "status": "READY",
+    "sortOrder": 41,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "radius",
+          "label": "Blur amount",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 5
+        },
+        {
+          "name": "kind",
+          "label": "Blur type",
+          "type": "select",
+          "default": "gaussian",
+          "options": [
+            {
+              "value": "gaussian",
+              "label": "Smooth (Gaussian)"
+            },
+            {
+              "value": "box",
+              "label": "Box"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_042",
+    "slug": "sharpen-image",
+    "categoryCode": "cat_image",
+    "name": "Sharpen Image",
+    "khName": "ធ្វើឱ្យរូបភាពកាន់តែច្បាស់",
+    "shortDescription": "Bring out edges and fine detail in soft photos.",
+    "khShortDesc": "ធ្វើឱ្យគែម និងព័ត៌មានលម្អិតក្នុងរូបថតស្រទន់កាន់តែលេចធ្លោ។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sharpen-image",
+    "status": "READY",
+    "sortOrder": 42,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "amount",
+          "label": "Amount (%)",
+          "type": "number",
+          "min": 0,
+          "max": 500,
+          "default": 150
+        },
+        {
+          "name": "radius",
+          "label": "Radius",
+          "type": "number",
+          "min": 0.1,
+          "max": 50,
+          "default": 2
+        },
+        {
+          "name": "threshold",
+          "label": "Threshold",
+          "type": "number",
+          "min": 0,
+          "max": 255,
+          "default": 3
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_043",
+    "slug": "adjust-brightness-contrast",
+    "categoryCode": "cat_image",
+    "name": "Adjust Brightness and Contrast",
+    "khName": "កែពន្លឺ និងកម្រិតពណ៌ផ្ទុយ",
+    "shortDescription": "Make photos lighter, darker, flatter or punchier.",
+    "khShortDesc": "ធ្វើឱ្យរូបថតភ្លឺជាង ងងឹតជាង ឬមានពណ៌ផ្ទុយខ្លាំងជាងមុន។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "adjust-brightness-contrast",
+    "status": "READY",
+    "sortOrder": 43,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "brightness",
+          "label": "Brightness (-100 to 100)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "contrast",
+          "label": "Contrast (-100 to 100)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": 0
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_044",
+    "slug": "adjust-saturation-hue",
+    "categoryCode": "cat_image",
+    "name": "Adjust Saturation and Hue",
+    "khName": "កែភាពស្រស់នៃពណ៌ និងស្រមោលពណ៌",
+    "shortDescription": "Make colours richer or paler, or shift them around the colour wheel.",
+    "khShortDesc": "ធ្វើឱ្យពណ៌ស្រស់ជាង ឬស្លេកជាង ឬប្តូរស្រមោលពណ៌។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "adjust-saturation-hue",
+    "status": "READY",
+    "sortOrder": 44,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "saturation",
+          "label": "Saturation (-100 to 100)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "hue",
+          "label": "Hue shift (-180 to 180)",
+          "type": "number",
+          "min": -180,
+          "max": 180,
+          "default": 0
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_045",
+    "slug": "gamma-correction",
+    "categoryCode": "cat_image",
+    "name": "Gamma Correction",
+    "khName": "កែ Gamma រូបភាព",
+    "shortDescription": "Lighten or darken the mid-tones without losing highlights.",
+    "khShortDesc": "ធ្វើឱ្យពណ៌កណ្តាលភ្លឺ ឬងងឹត ដោយមិនបាត់ផ្នែកភ្លឺខ្លាំង។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "gamma-correction",
+    "status": "READY",
+    "sortOrder": 45,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "gamma",
+          "label": "Gamma (0.1 to 5)",
+          "type": "number",
+          "min": 0.1,
+          "max": 5,
+          "default": 1.0
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_046",
+    "slug": "pixelate-image",
+    "categoryCode": "cat_image",
+    "name": "Pixelate Image",
+    "khName": "ធ្វើឱ្យរូបភាពជាប្លុកភីកសែល",
+    "shortDescription": "Turn an image into big blocky pixels.",
+    "khShortDesc": "ប្តូររូបភាពទៅជាប្លុកភីកសែលធំៗ។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pixelate-image",
+    "status": "READY",
+    "sortOrder": 46,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "block",
+          "label": "Block size (px)",
+          "type": "number",
+          "min": 2,
+          "max": 500,
+          "default": 12
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_047",
+    "slug": "vignette-filter",
+    "categoryCode": "cat_image",
+    "name": "Vignette Filter",
+    "khName": "តម្រង Vignette",
+    "shortDescription": "Darken the edges of a photo to draw the eye to the centre.",
+    "khShortDesc": "ធ្វើឱ្យគែមរូបថតងងឹត ដើម្បីទាញការចាប់អារម្មណ៍ទៅកណ្តាល។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "vignette-filter",
+    "status": "READY",
+    "sortOrder": 47,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "strength",
+          "label": "Strength (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 60
+        },
+        {
+          "name": "size",
+          "label": "Clear centre size (%)",
+          "type": "number",
+          "min": 10,
+          "max": 100,
+          "default": 50
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_048",
+    "slug": "duotone-filter",
+    "categoryCode": "cat_image",
+    "name": "Duotone Filter",
+    "khName": "តម្រងពណ៌ពីរ (Duotone)",
+    "shortDescription": "Recolour a photo using just two colours, one for shadows and one for highlights.",
+    "khShortDesc": "ដាក់ពណ៌ឡើងវិញលើរូបថតដោយប្រើតែពីរពណ៌ មួយសម្រាប់ស្រមោល មួយសម្រាប់ផ្នែកភ្លឺ។",
+    "limitations": "Up to 20 images per run. Transparency is kept for PNG and WebP.",
+    "group": "filters",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "duotone-filter",
+    "status": "READY",
+    "sortOrder": 48,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "dark",
+          "label": "Shadow colour",
+          "type": "color",
+          "default": "#1b1464"
+        },
+        {
+          "name": "light",
+          "label": "Highlight colour",
+          "type": "color",
+          "default": "#fbc531"
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_049",
+    "slug": "watermark-image",
+    "categoryCode": "cat_image",
+    "name": "Watermark Image",
+    "khName": "ដាក់ស្លាកទឹកលើរូបភាព",
+    "shortDescription": "Stamp your name or brand text on photos, in one place or tiled across the image.",
+    "khShortDesc": "ដាក់ឈ្មោះ ឬអក្សរម៉ាកយីហោលើរូបថត ក្នុងទីតាំងមួយ ឬរាយពេញរូបភាព។",
+    "limitations": "Text drawing supports Latin, Greek and Cyrillic letters. Khmer, Chinese and other scripts may not draw correctly.",
+    "group": "privacy",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "watermark-image",
+    "status": "READY",
+    "sortOrder": 49,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "text",
+          "label": "Watermark text",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "layout",
+          "label": "Layout",
+          "type": "select",
+          "default": "single",
+          "options": [
+            {
+              "value": "single",
+              "label": "One watermark"
+            },
+            {
+              "value": "tile",
+              "label": "Repeat across the image"
+            }
+          ]
+        },
+        {
+          "name": "position",
+          "label": "Position",
+          "type": "select",
+          "default": "bottom-right",
+          "options": [
+            {
+              "value": "center",
+              "label": "Centre"
+            },
+            {
+              "value": "top-left",
+              "label": "Top left"
+            },
+            {
+              "value": "top-center",
+              "label": "Top centre"
+            },
+            {
+              "value": "top-right",
+              "label": "Top right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "Bottom left"
+            },
+            {
+              "value": "bottom-center",
+              "label": "Bottom centre"
+            },
+            {
+              "value": "bottom-right",
+              "label": "Bottom right"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "label": "Text size (% of image)",
+          "type": "number",
+          "min": 1,
+          "max": 50,
+          "default": 8
+        },
+        {
+          "name": "opacity",
+          "label": "Opacity (%)",
+          "type": "number",
+          "min": 5,
+          "max": 100,
+          "default": 50
+        },
+        {
+          "name": "color",
+          "label": "Colour",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "angle",
+          "label": "Angle (degrees)",
+          "type": "number",
+          "min": -180,
+          "max": 180,
+          "default": 0
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_050",
+    "slug": "add-text-to-image",
+    "categoryCode": "cat_image",
+    "name": "Add Text to Image",
+    "khName": "បន្ថែមអក្សរលើរូបភាព",
+    "shortDescription": "Write a caption or title on top of an image.",
+    "khShortDesc": "សរសេរចំណងជើង ឬអក្សរពន្យល់នៅលើរូបភាព។",
+    "limitations": "Text drawing supports Latin, Greek and Cyrillic letters. Khmer, Chinese and other scripts may not draw correctly.",
+    "group": "privacy",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "add-text-to-image",
+    "status": "READY",
+    "sortOrder": 50,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "position",
+          "label": "Position",
+          "type": "select",
+          "default": "bottom-center",
+          "options": [
+            {
+              "value": "center",
+              "label": "Centre"
+            },
+            {
+              "value": "top-left",
+              "label": "Top left"
+            },
+            {
+              "value": "top-center",
+              "label": "Top centre"
+            },
+            {
+              "value": "top-right",
+              "label": "Top right"
+            },
+            {
+              "value": "bottom-left",
+              "label": "Bottom left"
+            },
+            {
+              "value": "bottom-center",
+              "label": "Bottom centre"
+            },
+            {
+              "value": "bottom-right",
+              "label": "Bottom right"
+            }
+          ]
+        },
+        {
+          "name": "size",
+          "label": "Text size (% of image height)",
+          "type": "number",
+          "min": 1,
+          "max": 60,
+          "default": 6
+        },
+        {
+          "name": "color",
+          "label": "Text colour",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "align",
+          "label": "Alignment",
+          "type": "select",
+          "default": "center",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Centre"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "name": "outline",
+          "label": "Add an outline so it is easy to read",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "outline_color",
+          "label": "Outline colour",
+          "type": "color",
+          "default": "#000000"
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_051",
+    "slug": "blur-image-region",
+    "categoryCode": "cat_image",
+    "name": "Blur Image Region",
+    "khName": "លាក់តំបន់នៃរូបភាព",
+    "shortDescription": "Hide faces, plates or private details by blurring, pixelating or covering an area.",
+    "khShortDesc": "លាក់មុខ ស្លាកលេខ ឬព័ត៌មានឯកជន ដោយធ្វើឱ្យព្រិល ជាប្លុកភីកសែល ឬគ្របពណ៌ខ្មៅ។",
+    "limitations": "Text drawing supports Latin, Greek and Cyrillic letters. Khmer, Chinese and other scripts may not draw correctly.",
+    "group": "privacy",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "blur-image-region",
+    "status": "READY",
+    "sortOrder": 51,
+    "definition": {
+      "files": {
+        "label": "Image",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "x",
+          "label": "Left edge (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 25
+        },
+        {
+          "name": "y",
+          "label": "Top edge (%)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 25
+        },
+        {
+          "name": "width",
+          "label": "Area width (%)",
+          "type": "number",
+          "min": 0.1,
+          "max": 100,
+          "default": 50
+        },
+        {
+          "name": "height",
+          "label": "Area height (%)",
+          "type": "number",
+          "min": 0.1,
+          "max": 100,
+          "default": 30
+        },
+        {
+          "name": "style",
+          "label": "Hide with",
+          "type": "select",
+          "default": "blur",
+          "options": [
+            {
+              "value": "blur",
+              "label": "Blur"
+            },
+            {
+              "value": "pixelate",
+              "label": "Pixel blocks"
+            },
+            {
+              "value": "black",
+              "label": "Solid black"
+            }
+          ]
+        },
+        {
+          "name": "strength",
+          "label": "Strength",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 30
+        }
+      ],
+      "output": "jpg|png|webp|gif|bmp|tiff"
+    }
+  },
+  {
+    "code": "imgt_052",
+    "slug": "strip-image-metadata",
+    "categoryCode": "cat_image",
+    "name": "Strip Image Metadata",
+    "khName": "លុបទិន្នន័យលាក់កំបាំងក្នុងរូបភាព",
+    "shortDescription": "Remove GPS location, camera details and other hidden data before you share a photo.",
+    "khShortDesc": "លុបទីតាំង GPS ព័ត៌មានកាមេរ៉ា និងទិន្នន័យលាក់កំបាំងផ្សេងទៀត មុនចែករំលែករូបថត។",
+    "limitations": "Text drawing supports Latin, Greek and Cyrillic letters. Khmer, Chinese and other scripts may not draw correctly.",
+    "group": "privacy",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "strip-image-metadata",
+    "status": "READY",
+    "sortOrder": 52,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "format",
+          "label": "Save as",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Same as original"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG"
+            },
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "webp",
+              "label": "WebP"
+            }
+          ]
+        },
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 95
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_053",
+    "slug": "image-metadata-viewer",
+    "categoryCode": "cat_image",
+    "name": "Image Metadata Viewer",
+    "khName": "មើលទិន្នន័យលាក់កំបាំងក្នុងរូបភាព",
+    "shortDescription": "See what is hidden inside a photo: size, camera, date and GPS location.",
+    "khShortDesc": "មើលអ្វីដែលលាក់នៅក្នុងរូបថត៖ ទំហំ កាមេរ៉ា កាលបរិច្ឆេទ និងទីតាំង GPS។",
+    "limitations": "Text drawing supports Latin, Greek and Cyrillic letters. Khmer, Chinese and other scripts may not draw correctly.",
+    "group": "privacy",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "image-metadata-viewer",
+    "status": "READY",
+    "sortOrder": 53,
+    "definition": {
+      "files": {
+        "label": "Image",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "imgt_054",
+    "slug": "merge-images",
+    "categoryCode": "cat_image",
+    "name": "Merge Images",
+    "khName": "ដាក់រូបភាពបញ្ចូលគ្នា",
+    "shortDescription": "Join several images into one, stacked top to bottom or side by side.",
+    "khShortDesc": "ភ្ជាប់រូបភាពច្រើនជារូបតែមួយ តម្រៀបពីលើចុះក្រោម ឬជាប់គ្នាពីឆ្វេងទៅស្តាំ។",
+    "limitations": "Large images are limited to about 60 megapixels per image.",
+    "group": "compose",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "merge-images",
+    "status": "READY",
+    "sortOrder": 54,
+    "definition": {
+      "files": {
+        "label": "Images (2 or more)",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 2,
+        "max": 30
+      },
+      "options": [
+        {
+          "name": "direction",
+          "label": "Direction",
+          "type": "select",
+          "default": "vertical",
+          "options": [
+            {
+              "value": "vertical",
+              "label": "Top to bottom"
+            },
+            {
+              "value": "horizontal",
+              "label": "Left to right"
+            }
+          ]
+        },
+        {
+          "name": "gap",
+          "label": "Space between images (px)",
+          "type": "number",
+          "min": 0,
+          "max": 500,
+          "default": 0
+        },
+        {
+          "name": "fit",
+          "label": "Sizes",
+          "type": "select",
+          "default": "fit",
+          "options": [
+            {
+              "value": "fit",
+              "label": "Match sizes"
+            },
+            {
+              "value": "original",
+              "label": "Keep original sizes"
+            }
+          ]
+        },
+        {
+          "name": "background",
+          "label": "Background colour",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "transparent",
+          "label": "Transparent background",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "format",
+          "label": "Save as",
+          "type": "select",
+          "default": "png",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG"
+            },
+            {
+              "value": "webp",
+              "label": "WebP"
+            }
+          ]
+        }
+      ],
+      "output": "png|jpg|webp"
+    }
+  },
+  {
+    "code": "imgt_055",
+    "slug": "image-collage-maker",
+    "categoryCode": "cat_image",
+    "name": "Image Collage Maker",
+    "khName": "បង្កើតរូបភាពបង្គុំ (Collage)",
+    "shortDescription": "Arrange several photos in a neat grid collage.",
+    "khShortDesc": "រៀបរូបថតច្រើនជាក្រឡាចត្រង្គស្អាត។",
+    "limitations": "Large images are limited to about 60 megapixels per image.",
+    "group": "compose",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "image-collage-maker",
+    "status": "READY",
+    "sortOrder": 55,
+    "definition": {
+      "files": {
+        "label": "Images (2 or more)",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 2,
+        "max": 30
+      },
+      "options": [
+        {
+          "name": "columns",
+          "label": "Columns (0 = automatic)",
+          "type": "number",
+          "min": 0,
+          "max": 10,
+          "default": 0
+        },
+        {
+          "name": "cell_size",
+          "label": "Cell size (px)",
+          "type": "number",
+          "min": 50,
+          "max": 2000,
+          "default": 400
+        },
+        {
+          "name": "gap",
+          "label": "Space between photos (px)",
+          "type": "number",
+          "min": 0,
+          "max": 200,
+          "default": 10
+        },
+        {
+          "name": "mode",
+          "label": "Photo fit",
+          "type": "select",
+          "default": "fill",
+          "options": [
+            {
+              "value": "fill",
+              "label": "Fill the cell (crops)"
+            },
+            {
+              "value": "fit",
+              "label": "Fit inside the cell"
+            }
+          ]
+        },
+        {
+          "name": "background",
+          "label": "Background colour",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "name": "transparent",
+          "label": "Transparent background",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "format",
+          "label": "Save as",
+          "type": "select",
+          "default": "png",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG"
+            },
+            {
+              "value": "webp",
+              "label": "WebP"
+            }
+          ]
+        }
+      ],
+      "output": "png|jpg|webp"
+    }
+  },
+  {
+    "code": "imgt_056",
+    "slug": "split-image-grid",
+    "categoryCode": "cat_image",
+    "name": "Split Image Grid",
+    "khName": "បំបែករូបភាពជាក្រឡា",
+    "shortDescription": "Cut one image into a grid of equal pieces, such as a 3x3 Instagram grid.",
+    "khShortDesc": "កាត់រូបភាពមួយជាបំណែកស្មើគ្នា ដូចជាក្រឡា 3x3 សម្រាប់ Instagram។",
+    "limitations": "Large images are limited to about 60 megapixels per image.",
+    "group": "compose",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "split-image-grid",
+    "status": "READY",
+    "sortOrder": 56,
+    "definition": {
+      "files": {
+        "label": "Image",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "columns",
+          "label": "Columns",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 3
+        },
+        {
+          "name": "rows",
+          "label": "Rows",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": 3
+        },
+        {
+          "name": "format",
+          "label": "Save as",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Same as original"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG"
+            },
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "webp",
+              "label": "WebP"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_057",
+    "slug": "round-image-corners",
+    "categoryCode": "cat_image",
+    "name": "Round Image Corners",
+    "khName": "ធ្វើឱ្យជ្រុងរូបភាពមូល",
+    "shortDescription": "Round the corners of an image or cut it into a circle, with a transparent background.",
+    "khShortDesc": "ធ្វើឱ្យជ្រុងរូបភាពមូល ឬកាត់ជារង្វង់ ដោយមានផ្ទៃថ្លា។",
+    "limitations": "Large images are limited to about 60 megapixels per image.",
+    "group": "compose",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "round-image-corners",
+    "status": "READY",
+    "sortOrder": 57,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "shape",
+          "label": "Shape",
+          "type": "select",
+          "default": "rounded",
+          "options": [
+            {
+              "value": "rounded",
+              "label": "Rounded corners"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            }
+          ]
+        },
+        {
+          "name": "radius",
+          "label": "Corner radius (% of the shorter side)",
+          "type": "number",
+          "min": 0,
+          "max": 50,
+          "default": 20
+        }
+      ],
+      "output": "png|zip"
+    }
+  },
+  {
+    "code": "imgt_058",
+    "slug": "change-image-dpi",
+    "categoryCode": "cat_image",
+    "name": "Change Image DPI",
+    "khName": "ប្តូរ DPI នៃរូបភាព",
+    "shortDescription": "Set the print resolution (DPI) of an image without changing its pixels.",
+    "khShortDesc": "កំណត់គុណភាពបោះពុម្ព (DPI) នៃរូបភាព ដោយមិនប្តូរចំនួនភីកសែល។",
+    "limitations": "Large images are limited to about 60 megapixels per image.",
+    "group": "compose",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "change-image-dpi",
+    "status": "READY",
+    "sortOrder": 58,
+    "definition": {
+      "files": {
+        "label": "Images",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "dpi",
+          "label": "DPI",
+          "type": "number",
+          "min": 36,
+          "max": 1200,
+          "default": 300
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_059",
+    "slug": "favicon-generator",
+    "categoryCode": "cat_image",
+    "name": "Favicon Generator",
+    "khName": "បង្កើត Favicon",
+    "shortDescription": "Make every favicon size for your website from a single image, ready to upload.",
+    "khShortDesc": "បង្កើតទំហំ favicon ទាំងអស់សម្រាប់គេហទំព័រពីរូបភាពតែមួយ ហើយរួចរាល់សម្រាប់ផ្ទុកឡើង។",
+    "limitations": "Large images are limited to about 60 megapixels per image.",
+    "group": "compose",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "favicon-generator",
+    "status": "READY",
+    "sortOrder": 59,
+    "definition": {
+      "files": {
+        "label": "Logo or image",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "rounded",
+          "label": "Round the corners",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "imgt_060",
+    "slug": "color-palette-extractor",
+    "categoryCode": "cat_image",
+    "name": "Color Palette Extractor",
+    "khName": "ស្រង់ក្រុមពណ៌ពីរូបភាព",
+    "shortDescription": "Find the main colours in an image and copy their HEX codes.",
+    "khShortDesc": "រកពណ៌សំខាន់ៗក្នុងរូបភាព ហើយចម្លងកូដ HEX របស់ពួកវា។",
+    "limitations": "Large images are limited to about 60 megapixels per image.",
+    "group": "compose",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "color-palette-extractor",
+    "status": "READY",
+    "sortOrder": 60,
+    "definition": {
+      "files": {
+        "label": "Image",
+        "accept": [
+          ".jpg",
+          ".jpeg",
+          ".png",
+          ".webp",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".gif"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "colors",
+          "label": "Number of colours",
+          "type": "number",
+          "min": 2,
+          "max": 16,
+          "default": 6
+        },
+        {
+          "name": "output",
+          "label": "Result",
+          "type": "select",
+          "default": "json",
+          "options": [
+            {
+              "value": "json",
+              "label": "HEX codes (JSON)"
+            },
+            {
+              "value": "png",
+              "label": "Colour swatch image"
+            }
+          ]
+        }
+      ],
+      "output": "json|png"
+    }
+  }
+]

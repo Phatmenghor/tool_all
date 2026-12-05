@@ -14,6 +14,8 @@ jwt:
   expiration: 3600000
   refresh-token-expiration: 604800000
 app:
+  limits: { max-file-mb: 15, max-pages: 50, max-dpi: 150, batch-enabled: true }
+  otp: { expose-test-endpoints: true }
   cors-allowed-origins: "http://localhost:3000"
   rate-limit: { enabled: false }
   init: { create-admin: true, admin-email: admin@test.local, admin-password: AdminPass123! }

@@ -20,6 +20,8 @@ interface Props {
 
 /** Click, keyboard (Enter/Space) and drag-and-drop file picker with ordering for multi-file tools. Validation messages are announced via aria-live. */
 export function FileDropzone({ label, accept, max, files, onChange, disabled, maxFileMb }: Props) {
+  // File & Archive Tools accept "*": any file type (the server still checks the real content)
+  const anyType = accept.includes("*");
   const { t } = useOptionalI18n();
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -32,7 +34,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
     const ok: File[] = [];
     for (const f of incoming) {
       const ext = `.${f.name.split(".").pop()?.toLowerCase() ?? ""}`;
-      if (!accept.includes(ext)) problems.push(t("workspace.notSupported", { name: f.name, accept: accept.join(", ") }));
+      if (!anyType && !accept.includes(ext)) problems.push(t("workspace.notSupported", { name: f.name, accept: accept.join(", ") }));
       else if (f.size === 0) problems.push(t("workspace.emptyFile", { name: f.name }));
       else if (f.size > maxFileMb * 1024 * 1024) problems.push(t("workspace.tooLarge", { name: f.name, mb: maxFileMb }));
       else ok.push(f);
@@ -84,7 +86,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
         <UploadCloud className="h-9 w-9 text-primary" aria-hidden="true" />
         <p className="font-medium">{dragging ? t("workspace.dropHere") : multiple ? t("workspace.dropFiles") : t("workspace.dropOneFile")}</p>
         <p id={`${inputId}-hint`} className="text-xs text-muted-foreground">
-          {label} · {accept.join(", ")} · {t("workspace.upToMb", { mb: maxFileMb })}{multiple ? ` · ${t("workspace.maxFiles", { max })}` : ""}
+          {label} · {anyType ? t("workspace.anyFileType") : accept.join(", ")} · {t("workspace.upToMb", { mb: maxFileMb })}{multiple ? ` · ${t("workspace.maxFiles", { max })}` : ""}
         </p>
         <input
           ref={inputRef}
@@ -92,7 +94,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
           type="file"
           className="sr-only"
           tabIndex={-1}
-          accept={accept.join(",")}
+          accept={anyType ? undefined : accept.join(",")}
           multiple={multiple}
           disabled={disabled}
           onChange={(e) => {

@@ -15,6 +15,7 @@ public class AppProperties {
     private Storage storage = new Storage();
     private RateLimit rateLimit = new RateLimit();
     private Site site = new Site();
+    private Limits limits = new Limits();
     private List<String> corsAllowedOrigins = List.of("http://localhost:3000");
 
     @Data
@@ -47,6 +48,15 @@ public class AppProperties {
         private int requestsPerMinute = 240;
         private int authRequestsPerMinute = 20;
         private int jobsPerMinute = 20;
+    }
+
+    /** Global technical limits for uploads (there are no plans: every visitor gets the same). */
+    @Data
+    public static class Limits {
+        private int maxFileMb = 100;
+        private int maxPages = 200;
+        private int maxDpi = 300;
+        private boolean batchEnabled = true;
     }
 
     @Data

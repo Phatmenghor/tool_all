@@ -111,7 +111,6 @@ public class CatalogServiceImpl implements CatalogService {
         if (f.getGroupSlug() != null && !f.getGroupSlug().isBlank())
             s = s.and((r, q, cb) -> cb.equal(r.get("group").get("slug"), f.getGroupSlug()));
         if (f.getStatus() != null) s = s.and((r, q, cb) -> cb.equal(r.get("status"), f.getStatus()));
-        if (f.getTier() != null) s = s.and((r, q, cb) -> cb.equal(r.get("tier"), f.getTier()));
         if (Boolean.TRUE.equals(f.getUsableOnly())) s = s.and((r, q, cb) -> r.get("status").in(USABLE));
         if (f.getSearch() != null && !f.getSearch().isBlank()) {
             String p = "%" + f.getSearch().toLowerCase(Locale.ROOT).replace("%", "").replace("_", "") + "%";
@@ -431,7 +430,7 @@ public class CatalogServiceImpl implements CatalogService {
                 t.getCategory().getIcon(),
                 nonBlank(tr != null ? tr.getShortDescription() : null, t.getShortDescription()),
                 toolUsability.effectiveStrategy(t), toolUsability.effectiveEngineCode(t),
-                t.getTier(), Boolean.TRUE.equals(t.getPremium()), t.getStatus(), usable, Boolean.TRUE.equals(t.getFeatured()),
+                t.getStatus(), usable, Boolean.TRUE.equals(t.getFeatured()),
                 admin ? t.getCreatedAt() : null, admin ? t.getUpdatedAt() : null, admin ? t.getCreatedBy() : null, admin ? t.getUpdatedBy() : null);
     }
 

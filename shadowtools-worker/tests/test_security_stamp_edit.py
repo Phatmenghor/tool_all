@@ -72,13 +72,9 @@ def test_sign_with_text_and_image(call):
     assert call("sign-pdf", [("d.pdf", pdf)], {"mode": "text", "text": "x", "page": 9}).status_code == 400
 
 
-def test_edit_add_text_and_redaction_really_removes_text(call):
+def test_redact_really_removes_text(call):
     pdf = make_pdf(1, "TOPSECRET")
-    r = ok(call("edit-pdf", [("d.pdf", pdf)], {"edit_type": "text", "pages": "1", "text": "Added note", "x": 20, "y": 50, "width": 50, "height": 10}))
-    assert "Added note" in pdf_text(r.content)
-    # the inserted text sits at (72,72)pt on a 595x842 page => ~12%x8.5%
-    red = ok(call("edit-pdf", [("d.pdf", pdf)], {"edit_type": "redact", "pages": "1", "x": 5, "y": 5, "width": 60, "height": 8}))
+    red = ok(call("redact-pdf", [("d.pdf", pdf)], {"terms": "TOPSECRET"}))
     assert "TOPSECRET" not in pdf_text(red.content), "redacted text must be gone from the file, not just covered"
-    for kind in ("highlight", "whiteout"):
-        ok(call("edit-pdf", [("d.pdf", pdf)], {"edit_type": kind, "pages": "1"}))
-    assert call("edit-pdf", [("d.pdf", pdf)], {"edit_type": "text", "pages": "1"}).json()["data"]["errorCode"] == "MISSING_OPTION"
+    assert call("redact-pdf", [("d.pdf", pdf)], {}).json()["data"]["errorCode"] == "MISSING_OPTION"
+

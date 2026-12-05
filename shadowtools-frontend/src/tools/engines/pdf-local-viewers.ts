@@ -23,6 +23,3 @@ function makeLocalPdfViewer(engineCode: string, modeLabel: string): ClientTool {
 }
 
 export const pdfReader = makeLocalPdfViewer("pdf-reader", "Standard Reader");
-export const pdfReadingMode = makeLocalPdfViewer("pdf-reading-mode", "Focused Reading Mode");
-export const pdfPresentationMode = makeLocalPdfViewer("pdf-presentation-mode", "Presentation Mode");
-export const pdfPageThumbnailViewer = makeLocalPdfViewer("pdf-page-thumbnail-viewer", "Page & Thumbnail Viewer");

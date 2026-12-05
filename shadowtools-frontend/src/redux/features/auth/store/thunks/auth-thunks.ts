@@ -20,6 +20,16 @@ export const loginService = createApiThunk<UserAuthResponseModel, LoginCredentia
   { logError: false } // wrong password / wrong portal are normal user errors, shown as a toast
 );
 
+/** Continue with Google: exchanges the Google ID token (credential) for the same session as a normal login. */
+export const googleLoginService = createApiThunk<UserAuthResponseModel, string>(
+  "auth/googleLogin",
+  async (idToken) => {
+    const response = await axiosClient.post("/api/v1/auth/google", { idToken });
+    return response.data.data;
+  },
+  { logError: false }
+);
+
 export const registerService = createApiThunk<UserResponseModel, RegisterRequest>(
   "auth/register",
   async (data) => {

@@ -15,11 +15,14 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { getFieldError } from "@/utils/common/get-field-error";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
-import { changePasswordService, updateProfileService } from "@/redux/features/auth/store/thunks/auth-thunks";
+import { Pill, SignInPill, useSignInRows } from "@/components/profile/sign-in-badges";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { changePasswordService, getProfileService, updateProfileService } from "@/redux/features/auth/store/thunks/auth-thunks";
 import {
   ChangePasswordFormData,
   ProfileFormData,
   changePasswordSchema,
+  setPasswordSchema,
   profileSchema,
 } from "@/redux/features/auth/store/models/schema/auth-schema";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
@@ -60,10 +63,25 @@ function Row({ label, value }: { label: string; value?: ReactNode }) {
 
 const fmtDate = (v?: string | null) => (v ? new Date(v + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : null);
 
+export function SignInSecuritySummary({ user }: { user: NonNullable<ReturnType<typeof useAuthState>["currentUser"]> }) {
+  const r = useSignInRows(user);
+  return (
+    <dl data-testid="signin-security">
+      <Row label={r.t("signIn.method")} value={<SignInPill user={user} />} />
+      <Row label={r.t("signIn.emailStatus")} value={<Pill tone={r.verified ? "ok" : "warn"} testId="email-status">{r.verified ? r.t("signIn.verified") : r.t("signIn.unverified")}</Pill>} />
+      <Row label={r.t("signIn.googleAccount")} value={<Pill tone={r.linked ? "ok" : "muted"} testId="google-status">{r.linked ? r.t("signIn.connected") : r.t("signIn.notConnected")}</Pill>} />
+      <Row label={r.t("signIn.password")} value={<Pill tone={r.hasPassword ? "ok" : "warn"} testId="password-status">{r.hasPassword ? r.t("signIn.passwordSet") : r.t("signIn.passwordNone")}</Pill>} />
+    </dl>
+  );
+}
+
 export function ProfileForms() {
   const { currentUser, dispatch } = useAuthState();
   const [editInfo, setEditInfo] = useState(false);
   const [editPassword, setEditPassword] = useState(false);
+  const { t } = useOptionalI18n();
+  // Google-only accounts have no password yet: they set a first one without a "current password"
+  const hasPassword = currentUser?.hasPassword !== false;
 
   const profileForm = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
@@ -71,7 +89,8 @@ export function ProfileForms() {
     mode: "onChange",
   });
   const passwordForm = useForm<ChangePasswordFormData>({
-    resolver: zodResolver(changePasswordSchema),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    resolver: (values, context, options) => (zodResolver(hasPassword ? changePasswordSchema : setPasswordSchema) as any)(values, context, options),
     defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
     mode: "onChange",
   });
@@ -116,8 +135,9 @@ export function ProfileForms() {
 
   const changePassword = async (d: ChangePasswordFormData) => {
     try {
-      await dispatch(changePasswordService({ currentPassword: d.currentPassword, newPassword: d.newPassword })).unwrap();
-      showToast.success("Password changed");
+      await dispatch(changePasswordService(hasPassword ? { currentPassword: d.currentPassword, newPassword: d.newPassword } : { newPassword: d.newPassword })).unwrap();
+      showToast.success(hasPassword ? "Password changed" : t("auth.passwordSet"));
+      if (!hasPassword) await dispatch(getProfileService());
       passwordForm.reset();
       setEditPassword(false);
     } catch (e) {
@@ -201,25 +221,35 @@ export function ProfileForms() {
         )}
       </Card>
 
+      {/* ───── Sign-in & Security ───── */}
+      {currentUser && (
+        <Card title={t("signIn.title")}>
+          <SignInSecuritySummary user={currentUser} />
+        </Card>
+      )}
+
       {/* ───── Password ───── */}
       <Card
-        title="Password"
-        hint={editPassword ? "Press Enter to save." : undefined}
-        action={!editPassword ? <EditButton onClick={() => setEditPassword(true)} label="Change" /> : undefined}
+        title={hasPassword ? "Password" : t("auth.setPassword")}
+        hint={editPassword ? "Press Enter to save." : hasPassword ? undefined : t("auth.setPasswordHint")}
+        action={!editPassword ? <EditButton onClick={() => setEditPassword(true)} label={hasPassword ? "Change" : t("auth.setPassword")} /> : undefined}
       >
         {editPassword ? (
           <form onSubmit={passwordForm.handleSubmit(changePassword)} className="space-y-4" noValidate>
-            <PasswordField control={passwordForm.control} name="currentPassword" label="Current password" placeholder="Enter your current password" required error={getFieldError(passwordForm.formState.errors.currentPassword)} />
+            {hasPassword && <PasswordField control={passwordForm.control} name="currentPassword" label="Current password" placeholder="Enter your current password" required error={getFieldError(passwordForm.formState.errors.currentPassword)} />}
             <PasswordField control={passwordForm.control} name="newPassword" label="New password" placeholder="Enter your new password" required error={getFieldError(passwordForm.formState.errors.newPassword)} />
             <PasswordField control={passwordForm.control} name="confirmPassword" label="Confirm new password" placeholder="Confirm your new password" required error={getFieldError(passwordForm.formState.errors.confirmPassword)} />
             <div className="flex justify-end gap-2">
               <AppButton type="button" variant="secondary" onClick={() => { passwordForm.reset(); setEditPassword(false); }} disabled={passwordForm.formState.isSubmitting}>Cancel</AppButton>
-              <AppButton type="submit" loading={passwordForm.formState.isSubmitting} disabled={!passwordForm.formState.isDirty}>Change password</AppButton>
+              <AppButton type="submit" loading={passwordForm.formState.isSubmitting} disabled={!passwordForm.formState.isDirty}>{hasPassword ? "Change password" : t("auth.setPassword")}</AppButton>
             </div>
           </form>
         ) : (
           <dl>
-            <Row label="Password" value={<span className="tracking-widest">••••••••</span>} />
+            <Row label="Password" value={hasPassword ? <span className="tracking-widest">••••••••</span> : null} />
+            {currentUser?.googleLinked && (
+              <Row label="Google" value={<span data-testid="google-connected" className="inline-flex items-center rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">{t("auth.googleConnected")}</span>} />
+            )}
           </dl>
         )}
       </Card>

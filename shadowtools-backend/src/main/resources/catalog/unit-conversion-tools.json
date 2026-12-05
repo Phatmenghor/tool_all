@@ -1,0 +1,5095 @@
+[
+  {
+    "code": "unit_001",
+    "slug": "length-distance-converter",
+    "categoryCode": "cat_unit",
+    "name": "Length & Distance Converter",
+    "khName": "ឧបករណ៍បំលែងប្រវែង និងចម្ងាយ",
+    "shortDescription": "Convert between metres, kilometres, miles, feet, inches, nautical miles and more, with exact factors and a table of every length unit at once.",
+    "khShortDesc": "បំលែងរវាងម៉ែត្រ គីឡូម៉ែត្រ ម៉ាយល៍ ហ្វីត អ៊ីង ម៉ាយល៍សមុទ្រ និងច្រើនទៀត ដោយប្រើមេគុណដែលត្រឹមត្រូវ ព្រមទាំងបង្ហាញតារាងឯកតាប្រវែងទាំងអស់ក្នុងពេលតែមួយ។",
+    "limitations": "Converted with exact decimal maths and internationally defined factors (for example 1 in = 2.54 cm, 1 lb = 0.45359237 kg), so there are no rounding surprises. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Answers show up to 12 significant digits (3 to 30 on request). A light year uses the exact 9,460,730,472,580,800 m; an astronomical unit uses the exact 149,597,870,700 m.",
+    "group": "physical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "length-distance-converter",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Length",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 42.195",
+          "example": "42.195",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "km",
+          "options": [
+            {
+              "value": "nm",
+              "label": "Nanometre (nm)"
+            },
+            {
+              "value": "um",
+              "label": "Micrometre (µm)"
+            },
+            {
+              "value": "mm",
+              "label": "Millimetre (mm)"
+            },
+            {
+              "value": "cm",
+              "label": "Centimetre (cm)"
+            },
+            {
+              "value": "m",
+              "label": "Metre (m)"
+            },
+            {
+              "value": "km",
+              "label": "Kilometre (km)"
+            },
+            {
+              "value": "in",
+              "label": "Inch (in)"
+            },
+            {
+              "value": "ft",
+              "label": "Foot (ft)"
+            },
+            {
+              "value": "yd",
+              "label": "Yard (yd)"
+            },
+            {
+              "value": "mi",
+              "label": "Mile (mi)"
+            },
+            {
+              "value": "nmi",
+              "label": "Nautical mile (nmi)"
+            },
+            {
+              "value": "mil",
+              "label": "Thou (mil) (mil)"
+            },
+            {
+              "value": "fathom",
+              "label": "Fathom (ftm)"
+            },
+            {
+              "value": "furlong",
+              "label": "Furlong (fur)"
+            },
+            {
+              "value": "angstrom",
+              "label": "Ångström (Å)"
+            },
+            {
+              "value": "au",
+              "label": "Astronomical unit (au)"
+            },
+            {
+              "value": "ly",
+              "label": "Light year (ly)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "mi",
+          "options": [
+            {
+              "value": "nm",
+              "label": "Nanometre (nm)"
+            },
+            {
+              "value": "um",
+              "label": "Micrometre (µm)"
+            },
+            {
+              "value": "mm",
+              "label": "Millimetre (mm)"
+            },
+            {
+              "value": "cm",
+              "label": "Centimetre (cm)"
+            },
+            {
+              "value": "m",
+              "label": "Metre (m)"
+            },
+            {
+              "value": "km",
+              "label": "Kilometre (km)"
+            },
+            {
+              "value": "in",
+              "label": "Inch (in)"
+            },
+            {
+              "value": "ft",
+              "label": "Foot (ft)"
+            },
+            {
+              "value": "yd",
+              "label": "Yard (yd)"
+            },
+            {
+              "value": "mi",
+              "label": "Mile (mi)"
+            },
+            {
+              "value": "nmi",
+              "label": "Nautical mile (nmi)"
+            },
+            {
+              "value": "mil",
+              "label": "Thou (mil) (mil)"
+            },
+            {
+              "value": "fathom",
+              "label": "Fathom (ftm)"
+            },
+            {
+              "value": "furlong",
+              "label": "Furlong (fur)"
+            },
+            {
+              "value": "angstrom",
+              "label": "Ångström (Å)"
+            },
+            {
+              "value": "au",
+              "label": "Astronomical unit (au)"
+            },
+            {
+              "value": "ly",
+              "label": "Light year (ly)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_002",
+    "slug": "weight-mass-converter",
+    "categoryCode": "cat_unit",
+    "name": "Weight & Mass Converter",
+    "khName": "ឧបករណ៍បំលែងទម្ងន់ និងម៉ាស",
+    "shortDescription": "Convert kilograms, grams, pounds, ounces, stones, tonnes and carats exactly (1 lb = 0.45359237 kg).",
+    "khShortDesc": "បំលែងគីឡូក្រាម ក្រាម ផោន អោន ស្តូន តោន និងការ៉ាត់ ដោយភាពត្រឹមត្រូវ (1 ផោន = 0.45359237 គីឡូក្រាម)។",
+    "limitations": "Converted with exact decimal maths and internationally defined factors (for example 1 in = 2.54 cm, 1 lb = 0.45359237 kg), so there are no rounding surprises. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Answers show up to 12 significant digits (3 to 30 on request). Everyday weight and mass are treated as the same thing on Earth.",
+    "group": "physical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "weight-mass-converter",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Weight or mass",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 70",
+          "example": "70",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "kg",
+          "options": [
+            {
+              "value": "ug",
+              "label": "Microgram (µg)"
+            },
+            {
+              "value": "mg",
+              "label": "Milligram (mg)"
+            },
+            {
+              "value": "g",
+              "label": "Gram (g)"
+            },
+            {
+              "value": "kg",
+              "label": "Kilogram (kg)"
+            },
+            {
+              "value": "t",
+              "label": "Metric tonne (t)"
+            },
+            {
+              "value": "oz",
+              "label": "Ounce (oz)"
+            },
+            {
+              "value": "lb",
+              "label": "Pound (lb)"
+            },
+            {
+              "value": "st",
+              "label": "Stone (st)"
+            },
+            {
+              "value": "ton_us",
+              "label": "Short ton (ton (US))"
+            },
+            {
+              "value": "ton_uk",
+              "label": "Long ton (ton (UK))"
+            },
+            {
+              "value": "ct",
+              "label": "Carat (ct)"
+            },
+            {
+              "value": "gr",
+              "label": "Grain (gr)"
+            },
+            {
+              "value": "ozt",
+              "label": "Troy ounce (oz t)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "lb",
+          "options": [
+            {
+              "value": "ug",
+              "label": "Microgram (µg)"
+            },
+            {
+              "value": "mg",
+              "label": "Milligram (mg)"
+            },
+            {
+              "value": "g",
+              "label": "Gram (g)"
+            },
+            {
+              "value": "kg",
+              "label": "Kilogram (kg)"
+            },
+            {
+              "value": "t",
+              "label": "Metric tonne (t)"
+            },
+            {
+              "value": "oz",
+              "label": "Ounce (oz)"
+            },
+            {
+              "value": "lb",
+              "label": "Pound (lb)"
+            },
+            {
+              "value": "st",
+              "label": "Stone (st)"
+            },
+            {
+              "value": "ton_us",
+              "label": "Short ton (ton (US))"
+            },
+            {
+              "value": "ton_uk",
+              "label": "Long ton (ton (UK))"
+            },
+            {
+              "value": "ct",
+              "label": "Carat (ct)"
+            },
+            {
+              "value": "gr",
+              "label": "Grain (gr)"
+            },
+            {
+              "value": "ozt",
+              "label": "Troy ounce (oz t)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_003",
+    "slug": "temperature-converter",
+    "categoryCode": "cat_unit",
+    "name": "Temperature Converter",
+    "khName": "ឧបករណ៍បំលែងសីតុណ្ហភាព",
+    "shortDescription": "Convert Celsius, Fahrenheit, Kelvin, Rankine and Réaumur, with the formula shown. Temperatures below absolute zero are refused.",
+    "khShortDesc": "បំលែងរវាងសែលស្យូស ហ្វារិនហៃ កែលវិន រ៉ានគីន និងរ៉េអូមឺរ ព្រមទាំងបង្ហាញរូបមន្ត។ សីតុណ្ហភាពក្រោមសូន្យដាច់ខាតនឹងត្រូវបដិសេធ។",
+    "limitations": "Converted with exact decimal maths and internationally defined factors (for example 1 in = 2.54 cm, 1 lb = 0.45359237 kg), so there are no rounding surprises. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Answers show up to 12 significant digits (3 to 30 on request). Anything below absolute zero (0 K, −273.15 °C, −459.67 °F) is refused with the code BELOW_ABSOLUTE_ZERO.",
+    "group": "physical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "temperature-converter",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Temperature",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 100",
+          "example": "100",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "C",
+          "options": [
+            {
+              "value": "C",
+              "label": "Celsius (°C)"
+            },
+            {
+              "value": "F",
+              "label": "Fahrenheit (°F)"
+            },
+            {
+              "value": "K",
+              "label": "Kelvin (K)"
+            },
+            {
+              "value": "R",
+              "label": "Rankine (°R)"
+            },
+            {
+              "value": "Re",
+              "label": "Réaumur (°Ré)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "F",
+          "options": [
+            {
+              "value": "C",
+              "label": "Celsius (°C)"
+            },
+            {
+              "value": "F",
+              "label": "Fahrenheit (°F)"
+            },
+            {
+              "value": "K",
+              "label": "Kelvin (K)"
+            },
+            {
+              "value": "R",
+              "label": "Rankine (°R)"
+            },
+            {
+              "value": "Re",
+              "label": "Réaumur (°Ré)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_004",
+    "slug": "area-converter",
+    "categoryCode": "cat_unit",
+    "name": "Area Converter",
+    "khName": "ឧបករណ៍បំលែងផ្ទៃក្រឡា",
+    "shortDescription": "Convert square metres, hectares, acres, square feet, square kilometres and square miles. Land and room sizes made simple.",
+    "khShortDesc": "បំលែងម៉ែត្រការ៉េ ហិកតា អាក្រ ហ្វីតការ៉េ គីឡូម៉ែត្រការ៉េ និងម៉ាយល៍ការ៉េ។ ងាយស្រួលសម្រាប់វាស់ដី និងបន្ទប់។",
+    "limitations": "Converted with exact decimal maths and internationally defined factors (for example 1 in = 2.54 cm, 1 lb = 0.45359237 kg), so there are no rounding surprises. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Answers show up to 12 significant digits (3 to 30 on request). An area cannot be negative.",
+    "group": "physical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "area-converter",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Area",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 100",
+          "example": "100",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "m2",
+          "options": [
+            {
+              "value": "mm2",
+              "label": "Square millimetre (mm²)"
+            },
+            {
+              "value": "cm2",
+              "label": "Square centimetre (cm²)"
+            },
+            {
+              "value": "m2",
+              "label": "Square metre (m²)"
+            },
+            {
+              "value": "ha",
+              "label": "Hectare (ha)"
+            },
+            {
+              "value": "km2",
+              "label": "Square kilometre (km²)"
+            },
+            {
+              "value": "in2",
+              "label": "Square inch (in²)"
+            },
+            {
+              "value": "ft2",
+              "label": "Square foot (ft²)"
+            },
+            {
+              "value": "yd2",
+              "label": "Square yard (yd²)"
+            },
+            {
+              "value": "ac",
+              "label": "Acre (ac)"
+            },
+            {
+              "value": "mi2",
+              "label": "Square mile (mi²)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "ft2",
+          "options": [
+            {
+              "value": "mm2",
+              "label": "Square millimetre (mm²)"
+            },
+            {
+              "value": "cm2",
+              "label": "Square centimetre (cm²)"
+            },
+            {
+              "value": "m2",
+              "label": "Square metre (m²)"
+            },
+            {
+              "value": "ha",
+              "label": "Hectare (ha)"
+            },
+            {
+              "value": "km2",
+              "label": "Square kilometre (km²)"
+            },
+            {
+              "value": "in2",
+              "label": "Square inch (in²)"
+            },
+            {
+              "value": "ft2",
+              "label": "Square foot (ft²)"
+            },
+            {
+              "value": "yd2",
+              "label": "Square yard (yd²)"
+            },
+            {
+              "value": "ac",
+              "label": "Acre (ac)"
+            },
+            {
+              "value": "mi2",
+              "label": "Square mile (mi²)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_005",
+    "slug": "volume-capacity-converter",
+    "categoryCode": "cat_unit",
+    "name": "Volume & Capacity Converter",
+    "khName": "ឧបករណ៍បំលែងមាឌ និងចំណុះ",
+    "shortDescription": "Convert litres, millilitres, cubic metres, US and UK gallons, quarts, pints, cups, cubic feet and oil barrels.",
+    "khShortDesc": "បំលែងលីត្រ មីលីលីត្រ ម៉ែត្រគូប ហ្គាឡុងអាមេរិក និងអង់គ្លេស ក្វាត ផាញ់ កែវ ហ្វីតគូប និងបារ៉ែលប្រេង។",
+    "limitations": "Converted with exact decimal maths and internationally defined factors (for example 1 in = 2.54 cm, 1 lb = 0.45359237 kg), so there are no rounding surprises. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Answers show up to 12 significant digits (3 to 30 on request). US and imperial (UK) gallons, pints and fluid ounces are different sizes and are labelled separately. A volume cannot be negative.",
+    "group": "physical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "volume-capacity-converter",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Volume",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 10",
+          "example": "10",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "l",
+          "options": [
+            {
+              "value": "ml",
+              "label": "Millilitre (mL)"
+            },
+            {
+              "value": "l",
+              "label": "Litre (L)"
+            },
+            {
+              "value": "m3",
+              "label": "Cubic metre (m³)"
+            },
+            {
+              "value": "cm3",
+              "label": "Cubic centimetre (cm³)"
+            },
+            {
+              "value": "us_tsp",
+              "label": "US teaspoon (tsp (US))"
+            },
+            {
+              "value": "us_tbsp",
+              "label": "US tablespoon (tbsp (US))"
+            },
+            {
+              "value": "us_floz",
+              "label": "US fluid ounce (fl oz (US))"
+            },
+            {
+              "value": "us_cup",
+              "label": "US cup (cup (US))"
+            },
+            {
+              "value": "us_pt",
+              "label": "US pint (pt (US))"
+            },
+            {
+              "value": "us_qt",
+              "label": "US quart (qt (US))"
+            },
+            {
+              "value": "us_gal",
+              "label": "US gallon (gal (US))"
+            },
+            {
+              "value": "imp_floz",
+              "label": "Imperial fluid ounce (fl oz (UK))"
+            },
+            {
+              "value": "imp_pt",
+              "label": "Imperial pint (pt (UK))"
+            },
+            {
+              "value": "imp_qt",
+              "label": "Imperial quart (qt (UK))"
+            },
+            {
+              "value": "imp_gal",
+              "label": "Imperial gallon (gal (UK))"
+            },
+            {
+              "value": "ft3",
+              "label": "Cubic foot (ft³)"
+            },
+            {
+              "value": "in3",
+              "label": "Cubic inch (in³)"
+            },
+            {
+              "value": "bbl",
+              "label": "Oil barrel (42 US gal) (bbl)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "us_gal",
+          "options": [
+            {
+              "value": "ml",
+              "label": "Millilitre (mL)"
+            },
+            {
+              "value": "l",
+              "label": "Litre (L)"
+            },
+            {
+              "value": "m3",
+              "label": "Cubic metre (m³)"
+            },
+            {
+              "value": "cm3",
+              "label": "Cubic centimetre (cm³)"
+            },
+            {
+              "value": "us_tsp",
+              "label": "US teaspoon (tsp (US))"
+            },
+            {
+              "value": "us_tbsp",
+              "label": "US tablespoon (tbsp (US))"
+            },
+            {
+              "value": "us_floz",
+              "label": "US fluid ounce (fl oz (US))"
+            },
+            {
+              "value": "us_cup",
+              "label": "US cup (cup (US))"
+            },
+            {
+              "value": "us_pt",
+              "label": "US pint (pt (US))"
+            },
+            {
+              "value": "us_qt",
+              "label": "US quart (qt (US))"
+            },
+            {
+              "value": "us_gal",
+              "label": "US gallon (gal (US))"
+            },
+            {
+              "value": "imp_floz",
+              "label": "Imperial fluid ounce (fl oz (UK))"
+            },
+            {
+              "value": "imp_pt",
+              "label": "Imperial pint (pt (UK))"
+            },
+            {
+              "value": "imp_qt",
+              "label": "Imperial quart (qt (UK))"
+            },
+            {
+              "value": "imp_gal",
+              "label": "Imperial gallon (gal (UK))"
+            },
+            {
+              "value": "ft3",
+              "label": "Cubic foot (ft³)"
+            },
+            {
+              "value": "in3",
+              "label": "Cubic inch (in³)"
+            },
+            {
+              "value": "bbl",
+              "label": "Oil barrel (42 US gal) (bbl)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_006",
+    "slug": "speed-velocity-converter",
+    "categoryCode": "cat_unit",
+    "name": "Speed & Velocity Converter",
+    "khName": "ឧបករណ៍បំលែងល្បឿន",
+    "shortDescription": "Convert km/h, mph, m/s, knots, feet per second and Mach for driving, flying, sailing and sport.",
+    "khShortDesc": "បំលែងគីឡូម៉ែត្រក្នុងមួយម៉ោង ម៉ាយល៍ក្នុងមួយម៉ោង ម៉ែត្រក្នុងមួយវិនាទី ណុត និងម៉ាក់ សម្រាប់ការបើកបរ ការហោះហើរ ការជិះទូក និងកីឡា។",
+    "limitations": "Converted with exact decimal maths and internationally defined factors (for example 1 in = 2.54 cm, 1 lb = 0.45359237 kg), so there are no rounding surprises. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Answers show up to 12 significant digits (3 to 30 on request). Mach is shown at sea level and 15 °C (340.29 m/s); the real speed of sound changes with temperature and height.",
+    "group": "physical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "speed-velocity-converter",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Speed",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 100",
+          "example": "100",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "kmh",
+          "options": [
+            {
+              "value": "ms",
+              "label": "Metre per second (m/s)"
+            },
+            {
+              "value": "kmh",
+              "label": "Kilometre per hour (km/h)"
+            },
+            {
+              "value": "mph",
+              "label": "Mile per hour (mph)"
+            },
+            {
+              "value": "kn",
+              "label": "Knot (kn)"
+            },
+            {
+              "value": "fts",
+              "label": "Foot per second (ft/s)"
+            },
+            {
+              "value": "cms",
+              "label": "Centimetre per second (cm/s)"
+            },
+            {
+              "value": "mach",
+              "label": "Mach (sea level, 15 °C) (Mach)"
+            },
+            {
+              "value": "c",
+              "label": "Speed of light (c)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "mph",
+          "options": [
+            {
+              "value": "ms",
+              "label": "Metre per second (m/s)"
+            },
+            {
+              "value": "kmh",
+              "label": "Kilometre per hour (km/h)"
+            },
+            {
+              "value": "mph",
+              "label": "Mile per hour (mph)"
+            },
+            {
+              "value": "kn",
+              "label": "Knot (kn)"
+            },
+            {
+              "value": "fts",
+              "label": "Foot per second (ft/s)"
+            },
+            {
+              "value": "cms",
+              "label": "Centimetre per second (cm/s)"
+            },
+            {
+              "value": "mach",
+              "label": "Mach (sea level, 15 °C) (Mach)"
+            },
+            {
+              "value": "c",
+              "label": "Speed of light (c)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_007",
+    "slug": "angle-converter",
+    "categoryCode": "cat_unit",
+    "name": "Angle Converter",
+    "khName": "ឧបករណ៍បំលែងមុំ",
+    "shortDescription": "Convert degrees, radians, gradians, arcminutes, arcseconds and full turns.",
+    "khShortDesc": "បំលែងដឺក្រេ រ៉ាដ្យង់ ក្រាដ្យង់ នាទីមុំ វិនាទីមុំ និងរង្វិលពេញមួយជុំ។",
+    "limitations": "Converted with exact decimal maths and internationally defined factors (for example 1 in = 2.54 cm, 1 lb = 0.45359237 kg), so there are no rounding surprises. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Answers show up to 12 significant digits (3 to 30 on request). Radians use π to 50 digits.",
+    "group": "physical",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "angle-converter",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Angle",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 180",
+          "example": "180",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "deg",
+          "options": [
+            {
+              "value": "deg",
+              "label": "Degree (°)"
+            },
+            {
+              "value": "rad",
+              "label": "Radian (rad)"
+            },
+            {
+              "value": "grad",
+              "label": "Gradian (gon) (gon)"
+            },
+            {
+              "value": "arcmin",
+              "label": "Arcminute (′)"
+            },
+            {
+              "value": "arcsec",
+              "label": "Arcsecond (″)"
+            },
+            {
+              "value": "turn",
+              "label": "Full turn (revolution) (turn)"
+            },
+            {
+              "value": "mrad",
+              "label": "Milliradian (mrad)"
+            },
+            {
+              "value": "mil",
+              "label": "NATO mil (1/6400 turn) (mil)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "rad",
+          "options": [
+            {
+              "value": "deg",
+              "label": "Degree (°)"
+            },
+            {
+              "value": "rad",
+              "label": "Radian (rad)"
+            },
+            {
+              "value": "grad",
+              "label": "Gradian (gon) (gon)"
+            },
+            {
+              "value": "arcmin",
+              "label": "Arcminute (′)"
+            },
+            {
+              "value": "arcsec",
+              "label": "Arcsecond (″)"
+            },
+            {
+              "value": "turn",
+              "label": "Full turn (revolution) (turn)"
+            },
+            {
+              "value": "mrad",
+              "label": "Milliradian (mrad)"
+            },
+            {
+              "value": "mil",
+              "label": "NATO mil (1/6400 turn) (mil)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_008",
+    "slug": "pressure-converter",
+    "categoryCode": "cat_unit",
+    "name": "Pressure Converter",
+    "khName": "ឧបករណ៍បំលែងសម្ពាធ",
+    "shortDescription": "Convert pascals, bar, atmospheres, psi, mmHg, torr and more for tyres, weather and engineering.",
+    "khShortDesc": "បំលែងប៉ាស្កាល់ បារ អាត់ម៉ូស្ហ្វែរ psi mmHg ទ័រ និងច្រើនទៀត សម្រាប់កង់ ធាតុអាកាស និងវិស្វកម្ម។",
+    "limitations": "Converted with exact decimal maths using standard definitions (standard gravity 9.80665 m/s², 1 cal = 4.184 J, international BTU). Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. These are conversions, not engineering safety checks: always follow your own standards for design work. Values are absolute pressure; a gauge reading is measured from the air around it.",
+    "group": "engineering",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "pressure-converter",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Pressure",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 2.5",
+          "example": "2.5",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "bar",
+          "options": [
+            {
+              "value": "pa",
+              "label": "Pascal (Pa)"
+            },
+            {
+              "value": "hpa",
+              "label": "Hectopascal (hPa)"
+            },
+            {
+              "value": "kpa",
+              "label": "Kilopascal (kPa)"
+            },
+            {
+              "value": "mpa",
+              "label": "Megapascal (MPa)"
+            },
+            {
+              "value": "gpa",
+              "label": "Gigapascal (GPa)"
+            },
+            {
+              "value": "bar",
+              "label": "Bar (bar)"
+            },
+            {
+              "value": "mbar",
+              "label": "Millibar (mbar)"
+            },
+            {
+              "value": "atm",
+              "label": "Standard atmosphere (atm)"
+            },
+            {
+              "value": "at",
+              "label": "Technical atmosphere (at)"
+            },
+            {
+              "value": "torr",
+              "label": "Torr"
+            },
+            {
+              "value": "mmhg",
+              "label": "Millimetre of mercury (mmHg)"
+            },
+            {
+              "value": "inhg",
+              "label": "Inch of mercury (inHg)"
+            },
+            {
+              "value": "psi",
+              "label": "Pound per square inch (psi)"
+            },
+            {
+              "value": "ksi",
+              "label": "Kilopound per square inch (ksi)"
+            },
+            {
+              "value": "mmh2o",
+              "label": "Millimetre of water (mmH₂O)"
+            },
+            {
+              "value": "inh2o",
+              "label": "Inch of water (4 °C) (inH₂O)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "psi",
+          "options": [
+            {
+              "value": "pa",
+              "label": "Pascal (Pa)"
+            },
+            {
+              "value": "hpa",
+              "label": "Hectopascal (hPa)"
+            },
+            {
+              "value": "kpa",
+              "label": "Kilopascal (kPa)"
+            },
+            {
+              "value": "mpa",
+              "label": "Megapascal (MPa)"
+            },
+            {
+              "value": "gpa",
+              "label": "Gigapascal (GPa)"
+            },
+            {
+              "value": "bar",
+              "label": "Bar (bar)"
+            },
+            {
+              "value": "mbar",
+              "label": "Millibar (mbar)"
+            },
+            {
+              "value": "atm",
+              "label": "Standard atmosphere (atm)"
+            },
+            {
+              "value": "at",
+              "label": "Technical atmosphere (at)"
+            },
+            {
+              "value": "torr",
+              "label": "Torr"
+            },
+            {
+              "value": "mmhg",
+              "label": "Millimetre of mercury (mmHg)"
+            },
+            {
+              "value": "inhg",
+              "label": "Inch of mercury (inHg)"
+            },
+            {
+              "value": "psi",
+              "label": "Pound per square inch (psi)"
+            },
+            {
+              "value": "ksi",
+              "label": "Kilopound per square inch (ksi)"
+            },
+            {
+              "value": "mmh2o",
+              "label": "Millimetre of water (mmH₂O)"
+            },
+            {
+              "value": "inh2o",
+              "label": "Inch of water (4 °C) (inH₂O)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_009",
+    "slug": "energy-work-converter",
+    "categoryCode": "cat_unit",
+    "name": "Energy & Work Converter",
+    "khName": "ឧបករណ៍បំលែងថាមពល និងការងារ",
+    "shortDescription": "Convert joules, calories, kilowatt-hours, BTU, electronvolts and foot-pounds of energy and work.",
+    "khShortDesc": "បំលែងជូល កាឡូរី គីឡូវ៉ាត់ម៉ោង BTU អេឡិចត្រុងវ៉ុល និងហ្វីត-ផោន សម្រាប់ថាមពល និងការងារ។",
+    "limitations": "Converted with exact decimal maths using standard definitions (standard gravity 9.80665 m/s², 1 cal = 4.184 J, international BTU). Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. These are conversions, not engineering safety checks: always follow your own standards for design work. A food Calorie is a kilocalorie (4,184 J).",
+    "group": "engineering",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "energy-work-converter",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Energy",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 1",
+          "example": "1",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "kwh",
+          "options": [
+            {
+              "value": "j",
+              "label": "Joule (J)"
+            },
+            {
+              "value": "kj",
+              "label": "Kilojoule (kJ)"
+            },
+            {
+              "value": "mj",
+              "label": "Megajoule (MJ)"
+            },
+            {
+              "value": "gj",
+              "label": "Gigajoule (GJ)"
+            },
+            {
+              "value": "cal",
+              "label": "Calorie (thermochemical) (cal)"
+            },
+            {
+              "value": "kcal",
+              "label": "Kilocalorie (food Calorie) (kcal)"
+            },
+            {
+              "value": "wh",
+              "label": "Watt-hour (Wh)"
+            },
+            {
+              "value": "kwh",
+              "label": "Kilowatt-hour (kWh)"
+            },
+            {
+              "value": "btu",
+              "label": "British thermal unit (IT) (BTU)"
+            },
+            {
+              "value": "therm",
+              "label": "Therm (US) (thm)"
+            },
+            {
+              "value": "ftlb",
+              "label": "Foot-pound force (ft·lbf)"
+            },
+            {
+              "value": "ev",
+              "label": "Electronvolt (eV)"
+            },
+            {
+              "value": "erg",
+              "label": "Erg (erg)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "mj",
+          "options": [
+            {
+              "value": "j",
+              "label": "Joule (J)"
+            },
+            {
+              "value": "kj",
+              "label": "Kilojoule (kJ)"
+            },
+            {
+              "value": "mj",
+              "label": "Megajoule (MJ)"
+            },
+            {
+              "value": "gj",
+              "label": "Gigajoule (GJ)"
+            },
+            {
+              "value": "cal",
+              "label": "Calorie (thermochemical) (cal)"
+            },
+            {
+              "value": "kcal",
+              "label": "Kilocalorie (food Calorie) (kcal)"
+            },
+            {
+              "value": "wh",
+              "label": "Watt-hour (Wh)"
+            },
+            {
+              "value": "kwh",
+              "label": "Kilowatt-hour (kWh)"
+            },
+            {
+              "value": "btu",
+              "label": "British thermal unit (IT) (BTU)"
+            },
+            {
+              "value": "therm",
+              "label": "Therm (US) (thm)"
+            },
+            {
+              "value": "ftlb",
+              "label": "Foot-pound force (ft·lbf)"
+            },
+            {
+              "value": "ev",
+              "label": "Electronvolt (eV)"
+            },
+            {
+              "value": "erg",
+              "label": "Erg (erg)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_010",
+    "slug": "power-converter",
+    "categoryCode": "cat_unit",
+    "name": "Power Converter",
+    "khName": "ឧបករណ៍បំលែងអានុភាព",
+    "shortDescription": "Convert watts, kilowatts, horsepower (mechanical and metric), BTU per hour and refrigeration tons.",
+    "khShortDesc": "បំលែងវ៉ាត់ គីឡូវ៉ាត់ កម្លាំងសេះ (មេកានិច និងម៉ែត្រិក) BTU ក្នុងមួយម៉ោង និងតោនទូរទឹកកក។",
+    "limitations": "Converted with exact decimal maths using standard definitions (standard gravity 9.80665 m/s², 1 cal = 4.184 J, international BTU). Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. These are conversions, not engineering safety checks: always follow your own standards for design work.",
+    "group": "engineering",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "power-converter",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Power",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 100",
+          "example": "100",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "kw",
+          "options": [
+            {
+              "value": "milliwatt",
+              "label": "Milliwatt (mW)"
+            },
+            {
+              "value": "w",
+              "label": "Watt (W)"
+            },
+            {
+              "value": "kw",
+              "label": "Kilowatt (kW)"
+            },
+            {
+              "value": "megawatt",
+              "label": "Megawatt (MW)"
+            },
+            {
+              "value": "gw",
+              "label": "Gigawatt (GW)"
+            },
+            {
+              "value": "hp",
+              "label": "Horsepower (mechanical) (hp)"
+            },
+            {
+              "value": "hp_metric",
+              "label": "Horsepower (metric) (PS)"
+            },
+            {
+              "value": "btu_h",
+              "label": "BTU per hour (BTU/h)"
+            },
+            {
+              "value": "cal_s",
+              "label": "Calorie per second (cal/s)"
+            },
+            {
+              "value": "kcal_h",
+              "label": "Kilocalorie per hour (kcal/h)"
+            },
+            {
+              "value": "ftlb_s",
+              "label": "Foot-pound per second (ft·lbf/s)"
+            },
+            {
+              "value": "tr",
+              "label": "Ton of refrigeration (TR)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "hp",
+          "options": [
+            {
+              "value": "milliwatt",
+              "label": "Milliwatt (mW)"
+            },
+            {
+              "value": "w",
+              "label": "Watt (W)"
+            },
+            {
+              "value": "kw",
+              "label": "Kilowatt (kW)"
+            },
+            {
+              "value": "megawatt",
+              "label": "Megawatt (MW)"
+            },
+            {
+              "value": "gw",
+              "label": "Gigawatt (GW)"
+            },
+            {
+              "value": "hp",
+              "label": "Horsepower (mechanical) (hp)"
+            },
+            {
+              "value": "hp_metric",
+              "label": "Horsepower (metric) (PS)"
+            },
+            {
+              "value": "btu_h",
+              "label": "BTU per hour (BTU/h)"
+            },
+            {
+              "value": "cal_s",
+              "label": "Calorie per second (cal/s)"
+            },
+            {
+              "value": "kcal_h",
+              "label": "Kilocalorie per hour (kcal/h)"
+            },
+            {
+              "value": "ftlb_s",
+              "label": "Foot-pound per second (ft·lbf/s)"
+            },
+            {
+              "value": "tr",
+              "label": "Ton of refrigeration (TR)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_011",
+    "slug": "force-converter",
+    "categoryCode": "cat_unit",
+    "name": "Force Converter",
+    "khName": "ឧបករណ៍បំលែងកម្លាំង",
+    "shortDescription": "Convert newtons, kilonewtons, kilogram-force, pound-force, dynes and kips.",
+    "khShortDesc": "បំលែងញូតុន គីឡូញូតុន គីឡូក្រាម-កម្លាំង ផោន-កម្លាំង ឌីន និងគីប។",
+    "limitations": "Converted with exact decimal maths using standard definitions (standard gravity 9.80665 m/s², 1 cal = 4.184 J, international BTU). Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. These are conversions, not engineering safety checks: always follow your own standards for design work.",
+    "group": "engineering",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "force-converter",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Force",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 100",
+          "example": "100",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "n",
+          "options": [
+            {
+              "value": "n",
+              "label": "Newton (N)"
+            },
+            {
+              "value": "kn",
+              "label": "Kilonewton (kN)"
+            },
+            {
+              "value": "mn",
+              "label": "Meganewton (MN)"
+            },
+            {
+              "value": "dyn",
+              "label": "Dyne (dyn)"
+            },
+            {
+              "value": "kgf",
+              "label": "Kilogram-force (kgf)"
+            },
+            {
+              "value": "tf",
+              "label": "Tonne-force (tf)"
+            },
+            {
+              "value": "lbf",
+              "label": "Pound-force (lbf)"
+            },
+            {
+              "value": "ozf",
+              "label": "Ounce-force (ozf)"
+            },
+            {
+              "value": "pdl",
+              "label": "Poundal (pdl)"
+            },
+            {
+              "value": "kip",
+              "label": "Kip (1000 lbf) (kip)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "lbf",
+          "options": [
+            {
+              "value": "n",
+              "label": "Newton (N)"
+            },
+            {
+              "value": "kn",
+              "label": "Kilonewton (kN)"
+            },
+            {
+              "value": "mn",
+              "label": "Meganewton (MN)"
+            },
+            {
+              "value": "dyn",
+              "label": "Dyne (dyn)"
+            },
+            {
+              "value": "kgf",
+              "label": "Kilogram-force (kgf)"
+            },
+            {
+              "value": "tf",
+              "label": "Tonne-force (tf)"
+            },
+            {
+              "value": "lbf",
+              "label": "Pound-force (lbf)"
+            },
+            {
+              "value": "ozf",
+              "label": "Ounce-force (ozf)"
+            },
+            {
+              "value": "pdl",
+              "label": "Poundal (pdl)"
+            },
+            {
+              "value": "kip",
+              "label": "Kip (1000 lbf) (kip)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_012",
+    "slug": "torque-converter",
+    "categoryCode": "cat_unit",
+    "name": "Torque Converter",
+    "khName": "ឧបករណ៍បំលែងកម្លាំងបង្វិល",
+    "shortDescription": "Convert newton-metres, pound-feet, kilogram-force metres and more for wheel nuts and engines.",
+    "khShortDesc": "បំលែងញូតុន-ម៉ែត្រ ផោន-ហ្វីត គីឡូក្រាម-កម្លាំងម៉ែត្រ និងច្រើនទៀត សម្រាប់ការរឹតគ្រាប់ និងម៉ាស៊ីន។",
+    "limitations": "Converted with exact decimal maths using standard definitions (standard gravity 9.80665 m/s², 1 cal = 4.184 J, international BTU). Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. These are conversions, not engineering safety checks: always follow your own standards for design work.",
+    "group": "engineering",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "torque-converter",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Torque",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 100",
+          "example": "100",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "nm",
+          "options": [
+            {
+              "value": "nm",
+              "label": "Newton-metre (N·m)"
+            },
+            {
+              "value": "knm",
+              "label": "Kilonewton-metre (kN·m)"
+            },
+            {
+              "value": "ncm",
+              "label": "Newton-centimetre (N·cm)"
+            },
+            {
+              "value": "nmm",
+              "label": "Newton-millimetre (N·mm)"
+            },
+            {
+              "value": "kgfm",
+              "label": "Kilogram-force metre (kgf·m)"
+            },
+            {
+              "value": "kgfcm",
+              "label": "Kilogram-force centimetre (kgf·cm)"
+            },
+            {
+              "value": "lbfft",
+              "label": "Pound-force foot (lbf·ft)"
+            },
+            {
+              "value": "lbfin",
+              "label": "Pound-force inch (lbf·in)"
+            },
+            {
+              "value": "ozfin",
+              "label": "Ounce-force inch (ozf·in)"
+            },
+            {
+              "value": "dyncm",
+              "label": "Dyne-centimetre (dyn·cm)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "lbfft",
+          "options": [
+            {
+              "value": "nm",
+              "label": "Newton-metre (N·m)"
+            },
+            {
+              "value": "knm",
+              "label": "Kilonewton-metre (kN·m)"
+            },
+            {
+              "value": "ncm",
+              "label": "Newton-centimetre (N·cm)"
+            },
+            {
+              "value": "nmm",
+              "label": "Newton-millimetre (N·mm)"
+            },
+            {
+              "value": "kgfm",
+              "label": "Kilogram-force metre (kgf·m)"
+            },
+            {
+              "value": "kgfcm",
+              "label": "Kilogram-force centimetre (kgf·cm)"
+            },
+            {
+              "value": "lbfft",
+              "label": "Pound-force foot (lbf·ft)"
+            },
+            {
+              "value": "lbfin",
+              "label": "Pound-force inch (lbf·in)"
+            },
+            {
+              "value": "ozfin",
+              "label": "Ounce-force inch (ozf·in)"
+            },
+            {
+              "value": "dyncm",
+              "label": "Dyne-centimetre (dyn·cm)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_013",
+    "slug": "density-converter",
+    "categoryCode": "cat_unit",
+    "name": "Density Converter",
+    "khName": "ឧបករណ៍បំលែងដង់ស៊ីតេ",
+    "shortDescription": "Convert kg/m³, g/cm³, g/mL, lb/ft³ and lb/gal for materials, liquids and cooking.",
+    "khShortDesc": "បំលែង kg/m³ g/cm³ g/mL lb/ft³ និង lb/gal សម្រាប់វត្ថុធាតុ វត្ថុរាវ និងការធ្វើម្ហូប។",
+    "limitations": "Converted with exact decimal maths using standard definitions (standard gravity 9.80665 m/s², 1 cal = 4.184 J, international BTU). Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. These are conversions, not engineering safety checks: always follow your own standards for design work. A density cannot be negative.",
+    "group": "engineering",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "density-converter",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Density",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 1",
+          "example": "1",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "gcm3",
+          "options": [
+            {
+              "value": "kgm3",
+              "label": "Kilogram per cubic metre (kg/m³)"
+            },
+            {
+              "value": "gl",
+              "label": "Gram per litre (g/L)"
+            },
+            {
+              "value": "gml",
+              "label": "Gram per millilitre (g/mL)"
+            },
+            {
+              "value": "gcm3",
+              "label": "Gram per cubic centimetre (g/cm³)"
+            },
+            {
+              "value": "kgl",
+              "label": "Kilogram per litre (kg/L)"
+            },
+            {
+              "value": "tm3",
+              "label": "Tonne per cubic metre (t/m³)"
+            },
+            {
+              "value": "lbft3",
+              "label": "Pound per cubic foot (lb/ft³)"
+            },
+            {
+              "value": "lbin3",
+              "label": "Pound per cubic inch (lb/in³)"
+            },
+            {
+              "value": "lbgal",
+              "label": "Pound per US gallon (lb/gal (US))"
+            },
+            {
+              "value": "lbgal_uk",
+              "label": "Pound per UK gallon (lb/gal (UK))"
+            },
+            {
+              "value": "ozin3",
+              "label": "Ounce per cubic inch (oz/in³)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "lbft3",
+          "options": [
+            {
+              "value": "kgm3",
+              "label": "Kilogram per cubic metre (kg/m³)"
+            },
+            {
+              "value": "gl",
+              "label": "Gram per litre (g/L)"
+            },
+            {
+              "value": "gml",
+              "label": "Gram per millilitre (g/mL)"
+            },
+            {
+              "value": "gcm3",
+              "label": "Gram per cubic centimetre (g/cm³)"
+            },
+            {
+              "value": "kgl",
+              "label": "Kilogram per litre (kg/L)"
+            },
+            {
+              "value": "tm3",
+              "label": "Tonne per cubic metre (t/m³)"
+            },
+            {
+              "value": "lbft3",
+              "label": "Pound per cubic foot (lb/ft³)"
+            },
+            {
+              "value": "lbin3",
+              "label": "Pound per cubic inch (lb/in³)"
+            },
+            {
+              "value": "lbgal",
+              "label": "Pound per US gallon (lb/gal (US))"
+            },
+            {
+              "value": "lbgal_uk",
+              "label": "Pound per UK gallon (lb/gal (UK))"
+            },
+            {
+              "value": "ozin3",
+              "label": "Ounce per cubic inch (oz/in³)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_014",
+    "slug": "flow-rate-converter",
+    "categoryCode": "cat_unit",
+    "name": "Flow Rate Converter",
+    "khName": "ឧបករណ៍បំលែងអត្រាលំហូរ",
+    "shortDescription": "Convert L/min, m³/h, gallons per minute, CFM and more for pumps, pipes and airflow.",
+    "khShortDesc": "បំលែង L/min m³/h ហ្គាឡុងក្នុងមួយនាទី CFM និងច្រើនទៀត សម្រាប់ម៉ាស៊ីនបូម បំពង់ និងលំហូរខ្យល់។",
+    "limitations": "Converted with exact decimal maths using standard definitions (standard gravity 9.80665 m/s², 1 cal = 4.184 J, international BTU). Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. These are conversions, not engineering safety checks: always follow your own standards for design work. A flow rate cannot be negative.",
+    "group": "engineering",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "flow-rate-converter",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Flow rate",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 100",
+          "example": "100",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "lmin",
+          "options": [
+            {
+              "value": "m3s",
+              "label": "Cubic metre per second (m³/s)"
+            },
+            {
+              "value": "m3min",
+              "label": "Cubic metre per minute (m³/min)"
+            },
+            {
+              "value": "m3h",
+              "label": "Cubic metre per hour (m³/h)"
+            },
+            {
+              "value": "ls",
+              "label": "Litre per second (L/s)"
+            },
+            {
+              "value": "lmin",
+              "label": "Litre per minute (L/min)"
+            },
+            {
+              "value": "lh",
+              "label": "Litre per hour (L/h)"
+            },
+            {
+              "value": "mls",
+              "label": "Millilitre per second (mL/s)"
+            },
+            {
+              "value": "mlmin",
+              "label": "Millilitre per minute (mL/min)"
+            },
+            {
+              "value": "usgpm",
+              "label": "US gallon per minute (gal/min (US))"
+            },
+            {
+              "value": "usgph",
+              "label": "US gallon per hour (gal/h (US))"
+            },
+            {
+              "value": "impgpm",
+              "label": "UK gallon per minute (gal/min (UK))"
+            },
+            {
+              "value": "ft3s",
+              "label": "Cubic foot per second (ft³/s)"
+            },
+            {
+              "value": "cfm",
+              "label": "Cubic foot per minute (CFM)"
+            },
+            {
+              "value": "bpd",
+              "label": "Oil barrel per day (bbl/day)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "usgpm",
+          "options": [
+            {
+              "value": "m3s",
+              "label": "Cubic metre per second (m³/s)"
+            },
+            {
+              "value": "m3min",
+              "label": "Cubic metre per minute (m³/min)"
+            },
+            {
+              "value": "m3h",
+              "label": "Cubic metre per hour (m³/h)"
+            },
+            {
+              "value": "ls",
+              "label": "Litre per second (L/s)"
+            },
+            {
+              "value": "lmin",
+              "label": "Litre per minute (L/min)"
+            },
+            {
+              "value": "lh",
+              "label": "Litre per hour (L/h)"
+            },
+            {
+              "value": "mls",
+              "label": "Millilitre per second (mL/s)"
+            },
+            {
+              "value": "mlmin",
+              "label": "Millilitre per minute (mL/min)"
+            },
+            {
+              "value": "usgpm",
+              "label": "US gallon per minute (gal/min (US))"
+            },
+            {
+              "value": "usgph",
+              "label": "US gallon per hour (gal/h (US))"
+            },
+            {
+              "value": "impgpm",
+              "label": "UK gallon per minute (gal/min (UK))"
+            },
+            {
+              "value": "ft3s",
+              "label": "Cubic foot per second (ft³/s)"
+            },
+            {
+              "value": "cfm",
+              "label": "Cubic foot per minute (CFM)"
+            },
+            {
+              "value": "bpd",
+              "label": "Oil barrel per day (bbl/day)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_015",
+    "slug": "frequency-converter",
+    "categoryCode": "cat_unit",
+    "name": "Frequency Converter",
+    "khName": "ឧបករណ៍បំលែងប្រេកង់",
+    "shortDescription": "Convert Hz, kHz, MHz, GHz, rpm and radians per second, with the wave period and wavelength.",
+    "khShortDesc": "បំលែង Hz kHz MHz GHz rpm និងរ៉ាដ្យង់ក្នុងមួយវិនាទី ព្រមទាំងបង្ហាញខួប និងប្រវែងរលក។",
+    "limitations": "Converted with exact decimal maths using standard definitions (standard gravity 9.80665 m/s², 1 cal = 4.184 J, international BTU). Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. These are conversions, not engineering safety checks: always follow your own standards for design work. Wavelength is for light or radio waves travelling at the speed of light.",
+    "group": "engineering",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "frequency-converter",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Frequency",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 2.4",
+          "example": "2.4",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "mhz",
+          "options": [
+            {
+              "value": "millihertz",
+              "label": "Millihertz (mHz)"
+            },
+            {
+              "value": "hz",
+              "label": "Hertz (Hz)"
+            },
+            {
+              "value": "khz",
+              "label": "Kilohertz (kHz)"
+            },
+            {
+              "value": "mhz",
+              "label": "Megahertz (MHz)"
+            },
+            {
+              "value": "ghz",
+              "label": "Gigahertz (GHz)"
+            },
+            {
+              "value": "thz",
+              "label": "Terahertz (THz)"
+            },
+            {
+              "value": "rpm",
+              "label": "Revolutions per minute (rpm)"
+            },
+            {
+              "value": "rads",
+              "label": "Radians per second (rad/s)"
+            },
+            {
+              "value": "degs",
+              "label": "Degrees per second (°/s)"
+            },
+            {
+              "value": "bpm",
+              "label": "Beats per minute (bpm)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "hz",
+          "options": [
+            {
+              "value": "millihertz",
+              "label": "Millihertz (mHz)"
+            },
+            {
+              "value": "hz",
+              "label": "Hertz (Hz)"
+            },
+            {
+              "value": "khz",
+              "label": "Kilohertz (kHz)"
+            },
+            {
+              "value": "mhz",
+              "label": "Megahertz (MHz)"
+            },
+            {
+              "value": "ghz",
+              "label": "Gigahertz (GHz)"
+            },
+            {
+              "value": "thz",
+              "label": "Terahertz (THz)"
+            },
+            {
+              "value": "rpm",
+              "label": "Revolutions per minute (rpm)"
+            },
+            {
+              "value": "rads",
+              "label": "Radians per second (rad/s)"
+            },
+            {
+              "value": "degs",
+              "label": "Degrees per second (°/s)"
+            },
+            {
+              "value": "bpm",
+              "label": "Beats per minute (bpm)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_016",
+    "slug": "fuel-economy-converter",
+    "categoryCode": "cat_unit",
+    "name": "Fuel Economy Converter",
+    "khName": "ឧបករណ៍បំលែងការប្រើប្រាស់ឥន្ធនៈ",
+    "shortDescription": "Convert mpg (US and UK), L/100 km, km/L and miles per litre. Handles the reciprocal maths correctly.",
+    "khShortDesc": "បំលែង mpg (អាមេរិក និងអង់គ្លេស) L/100 km km/L និងម៉ាយល៍ក្នុងមួយលីត្រ ដោយគណនាត្រឹមត្រូវសម្រាប់ឯកតាបញ្ច្រាស។",
+    "limitations": "Converted with exact decimal maths using standard definitions (standard gravity 9.80665 m/s², 1 cal = 4.184 J, international BTU). Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. These are conversions, not engineering safety checks: always follow your own standards for design work. Fuel economy must be greater than zero, because L/100 km and mpg are reciprocals of each other.",
+    "group": "engineering",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "fuel-economy-converter",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Fuel economy",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 30",
+          "example": "30",
+          "help": "Must be greater than zero."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "mpg_us",
+          "options": [
+            {
+              "value": "kml",
+              "label": "Kilometres per litre (km/L)"
+            },
+            {
+              "value": "l100km",
+              "label": "Litres per 100 kilometres (L/100 km)"
+            },
+            {
+              "value": "mpg_us",
+              "label": "Miles per US gallon (mpg (US))"
+            },
+            {
+              "value": "mpg_uk",
+              "label": "Miles per UK gallon (mpg (UK))"
+            },
+            {
+              "value": "mil",
+              "label": "Miles per litre (mi/L)"
+            },
+            {
+              "value": "gal100mi",
+              "label": "US gallons per 100 miles (gal/100 mi (US))"
+            },
+            {
+              "value": "kmgal",
+              "label": "Kilometres per US gallon (km/gal (US))"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "l100km",
+          "options": [
+            {
+              "value": "kml",
+              "label": "Kilometres per litre (km/L)"
+            },
+            {
+              "value": "l100km",
+              "label": "Litres per 100 kilometres (L/100 km)"
+            },
+            {
+              "value": "mpg_us",
+              "label": "Miles per US gallon (mpg (US))"
+            },
+            {
+              "value": "mpg_uk",
+              "label": "Miles per UK gallon (mpg (UK))"
+            },
+            {
+              "value": "mil",
+              "label": "Miles per litre (mi/L)"
+            },
+            {
+              "value": "gal100mi",
+              "label": "US gallons per 100 miles (gal/100 mi (US))"
+            },
+            {
+              "value": "kmgal",
+              "label": "Kilometres per US gallon (km/gal (US))"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_017",
+    "slug": "data-storage-converter",
+    "categoryCode": "cat_unit",
+    "name": "Data Storage Converter",
+    "khName": "ឧបករណ៍បំលែងទំហំទិន្នន័យ",
+    "shortDescription": "Convert bits, bytes, KB, MB, GB, TB and KiB, MiB, GiB, TiB. Keeps the decimal (1,000) and binary (1,024) standards apart.",
+    "khShortDesc": "បំលែងប៊ីត បៃ KB MB GB TB និង KiB MiB GiB TiB ដោយញែកស្តង់ដារទសភាគ (1,000) និងគោលពីរ (1,024) ឱ្យច្បាស់។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Sizes and speeds must not be zero or negative where that makes no sense. Decimal (SI) units use powers of 1,000 (1 GB = 1,000,000,000 bytes); binary (IEC) units use powers of 1,024 (1 GiB = 1,073,741,824 bytes). A size cannot be negative.",
+    "group": "digital",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "data-storage-converter",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Data size",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 1",
+          "example": "1",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "GiB",
+          "options": [
+            {
+              "value": "bit",
+              "label": "Bit (bit)"
+            },
+            {
+              "value": "nibble",
+              "label": "Nibble (4 bits) (nibble)"
+            },
+            {
+              "value": "byte",
+              "label": "Byte (B)"
+            },
+            {
+              "value": "kB",
+              "label": "Kilobyte (1,000 B) (kB)"
+            },
+            {
+              "value": "MB",
+              "label": "Megabyte (10⁶ B) (MB)"
+            },
+            {
+              "value": "GB",
+              "label": "Gigabyte (10⁹ B) (GB)"
+            },
+            {
+              "value": "TB",
+              "label": "Terabyte (10¹² B) (TB)"
+            },
+            {
+              "value": "PB",
+              "label": "Petabyte (10¹⁵ B) (PB)"
+            },
+            {
+              "value": "EB",
+              "label": "Exabyte (10¹⁸ B) (EB)"
+            },
+            {
+              "value": "KiB",
+              "label": "Kibibyte (1,024 B) (KiB)"
+            },
+            {
+              "value": "MiB",
+              "label": "Mebibyte (2²⁰ B) (MiB)"
+            },
+            {
+              "value": "GiB",
+              "label": "Gibibyte (2³⁰ B) (GiB)"
+            },
+            {
+              "value": "TiB",
+              "label": "Tebibyte (2⁴⁰ B) (TiB)"
+            },
+            {
+              "value": "PiB",
+              "label": "Pebibyte (2⁵⁰ B) (PiB)"
+            },
+            {
+              "value": "EiB",
+              "label": "Exbibyte (2⁶⁰ B) (EiB)"
+            },
+            {
+              "value": "kbit",
+              "label": "Kilobit (kbit)"
+            },
+            {
+              "value": "Mbit",
+              "label": "Megabit (Mbit)"
+            },
+            {
+              "value": "Gbit",
+              "label": "Gigabit (Gbit)"
+            },
+            {
+              "value": "Tbit",
+              "label": "Terabit (Tbit)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "GB",
+          "options": [
+            {
+              "value": "bit",
+              "label": "Bit (bit)"
+            },
+            {
+              "value": "nibble",
+              "label": "Nibble (4 bits) (nibble)"
+            },
+            {
+              "value": "byte",
+              "label": "Byte (B)"
+            },
+            {
+              "value": "kB",
+              "label": "Kilobyte (1,000 B) (kB)"
+            },
+            {
+              "value": "MB",
+              "label": "Megabyte (10⁶ B) (MB)"
+            },
+            {
+              "value": "GB",
+              "label": "Gigabyte (10⁹ B) (GB)"
+            },
+            {
+              "value": "TB",
+              "label": "Terabyte (10¹² B) (TB)"
+            },
+            {
+              "value": "PB",
+              "label": "Petabyte (10¹⁵ B) (PB)"
+            },
+            {
+              "value": "EB",
+              "label": "Exabyte (10¹⁸ B) (EB)"
+            },
+            {
+              "value": "KiB",
+              "label": "Kibibyte (1,024 B) (KiB)"
+            },
+            {
+              "value": "MiB",
+              "label": "Mebibyte (2²⁰ B) (MiB)"
+            },
+            {
+              "value": "GiB",
+              "label": "Gibibyte (2³⁰ B) (GiB)"
+            },
+            {
+              "value": "TiB",
+              "label": "Tebibyte (2⁴⁰ B) (TiB)"
+            },
+            {
+              "value": "PiB",
+              "label": "Pebibyte (2⁵⁰ B) (PiB)"
+            },
+            {
+              "value": "EiB",
+              "label": "Exbibyte (2⁶⁰ B) (EiB)"
+            },
+            {
+              "value": "kbit",
+              "label": "Kilobit (kbit)"
+            },
+            {
+              "value": "Mbit",
+              "label": "Megabit (Mbit)"
+            },
+            {
+              "value": "Gbit",
+              "label": "Gigabit (Gbit)"
+            },
+            {
+              "value": "Tbit",
+              "label": "Terabit (Tbit)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_018",
+    "slug": "data-transfer-rate-converter",
+    "categoryCode": "cat_unit",
+    "name": "Data Transfer Rate Converter",
+    "khName": "ឧបករណ៍បំលែងល្បឿនផ្ទេរទិន្នន័យ",
+    "shortDescription": "Convert Mbit/s, MB/s, Gbit/s and MiB/s, so internet speeds match download speeds.",
+    "khShortDesc": "បំលែង Mbit/s MB/s Gbit/s និង MiB/s ដើម្បីឱ្យល្បឿនអ៊ីនធឺណិតត្រូវនឹងល្បឿនទាញយក។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Sizes and speeds must not be zero or negative where that makes no sense. 8 bits = 1 byte, so 100 Mbit/s is 12.5 MB/s. A rate cannot be negative.",
+    "group": "digital",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "data-transfer-rate-converter",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Transfer rate",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 100",
+          "example": "100",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "Mbps",
+          "options": [
+            {
+              "value": "bps",
+              "label": "Bit per second (bit/s)"
+            },
+            {
+              "value": "kbps",
+              "label": "Kilobit per second (kbit/s)"
+            },
+            {
+              "value": "Mbps",
+              "label": "Megabit per second (Mbit/s)"
+            },
+            {
+              "value": "Gbps",
+              "label": "Gigabit per second (Gbit/s)"
+            },
+            {
+              "value": "Tbps",
+              "label": "Terabit per second (Tbit/s)"
+            },
+            {
+              "value": "Bps",
+              "label": "Byte per second (B/s)"
+            },
+            {
+              "value": "kBps",
+              "label": "Kilobyte per second (kB/s)"
+            },
+            {
+              "value": "MBps",
+              "label": "Megabyte per second (MB/s)"
+            },
+            {
+              "value": "GBps",
+              "label": "Gigabyte per second (GB/s)"
+            },
+            {
+              "value": "KiBps",
+              "label": "Kibibyte per second (KiB/s)"
+            },
+            {
+              "value": "MiBps",
+              "label": "Mebibyte per second (MiB/s)"
+            },
+            {
+              "value": "GiBps",
+              "label": "Gibibyte per second (GiB/s)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "MBps",
+          "options": [
+            {
+              "value": "bps",
+              "label": "Bit per second (bit/s)"
+            },
+            {
+              "value": "kbps",
+              "label": "Kilobit per second (kbit/s)"
+            },
+            {
+              "value": "Mbps",
+              "label": "Megabit per second (Mbit/s)"
+            },
+            {
+              "value": "Gbps",
+              "label": "Gigabit per second (Gbit/s)"
+            },
+            {
+              "value": "Tbps",
+              "label": "Terabit per second (Tbit/s)"
+            },
+            {
+              "value": "Bps",
+              "label": "Byte per second (B/s)"
+            },
+            {
+              "value": "kBps",
+              "label": "Kilobyte per second (kB/s)"
+            },
+            {
+              "value": "MBps",
+              "label": "Megabyte per second (MB/s)"
+            },
+            {
+              "value": "GBps",
+              "label": "Gigabyte per second (GB/s)"
+            },
+            {
+              "value": "KiBps",
+              "label": "Kibibyte per second (KiB/s)"
+            },
+            {
+              "value": "MiBps",
+              "label": "Mebibyte per second (MiB/s)"
+            },
+            {
+              "value": "GiBps",
+              "label": "Gibibyte per second (GiB/s)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_019",
+    "slug": "css-typography-unit-converter",
+    "categoryCode": "cat_unit",
+    "name": "CSS & Typography Unit Converter",
+    "khName": "ឧបករណ៍បំលែងឯកតា CSS និងអក្សរ",
+    "shortDescription": "Convert px, rem, em, pt, %, vw, vh, cm, mm and inches for web design, using your own base font size and screen size.",
+    "khShortDesc": "បំលែង px rem em pt % vw vh cm mm និងអ៊ីង សម្រាប់ការរចនាវេប ដោយប្រើទំហំអក្សរមូលដ្ឋាន និងទំហំអេក្រង់ផ្ទាល់ខ្លួន។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Sizes and speeds must not be zero or negative where that makes no sense. Font sizes and viewport sizes must be greater than zero. Absolute units follow the CSS standard (1 in = 96 px = 72 pt), so cm and mm on screen are not guaranteed to match a real ruler.",
+    "group": "digital",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "css-typography-unit-converter",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Size",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 24",
+          "example": "24",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "px",
+          "options": [
+            {
+              "value": "px",
+              "label": "Pixel (px)"
+            },
+            {
+              "value": "pt",
+              "label": "Point (1/72 in) (pt)"
+            },
+            {
+              "value": "pc",
+              "label": "Pica (12 pt) (pc)"
+            },
+            {
+              "value": "in",
+              "label": "Inch (96 px) (in)"
+            },
+            {
+              "value": "cm",
+              "label": "Centimetre (cm)"
+            },
+            {
+              "value": "mm",
+              "label": "Millimetre (mm)"
+            },
+            {
+              "value": "q",
+              "label": "Quarter-millimetre (Q)"
+            },
+            {
+              "value": "em",
+              "label": "em (parent font size) (em)"
+            },
+            {
+              "value": "rem",
+              "label": "rem (root font size) (rem)"
+            },
+            {
+              "value": "pct",
+              "label": "Percent of font size (%)"
+            },
+            {
+              "value": "vw",
+              "label": "1% of viewport width (vw)"
+            },
+            {
+              "value": "vh",
+              "label": "1% of viewport height (vh)"
+            },
+            {
+              "value": "vmin",
+              "label": "1% of the smaller viewport side (vmin)"
+            },
+            {
+              "value": "vmax",
+              "label": "1% of the larger viewport side (vmax)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "rem",
+          "options": [
+            {
+              "value": "px",
+              "label": "Pixel (px)"
+            },
+            {
+              "value": "pt",
+              "label": "Point (1/72 in) (pt)"
+            },
+            {
+              "value": "pc",
+              "label": "Pica (12 pt) (pc)"
+            },
+            {
+              "value": "in",
+              "label": "Inch (96 px) (in)"
+            },
+            {
+              "value": "cm",
+              "label": "Centimetre (cm)"
+            },
+            {
+              "value": "mm",
+              "label": "Millimetre (mm)"
+            },
+            {
+              "value": "q",
+              "label": "Quarter-millimetre (Q)"
+            },
+            {
+              "value": "em",
+              "label": "em (parent font size) (em)"
+            },
+            {
+              "value": "rem",
+              "label": "rem (root font size) (rem)"
+            },
+            {
+              "value": "pct",
+              "label": "Percent of font size (%)"
+            },
+            {
+              "value": "vw",
+              "label": "1% of viewport width (vw)"
+            },
+            {
+              "value": "vh",
+              "label": "1% of viewport height (vh)"
+            },
+            {
+              "value": "vmin",
+              "label": "1% of the smaller viewport side (vmin)"
+            },
+            {
+              "value": "vmax",
+              "label": "1% of the larger viewport side (vmax)"
+            }
+          ]
+        },
+        {
+          "name": "base_font_px",
+          "label": "Root font size (px, for rem)",
+          "type": "number",
+          "min": 1,
+          "max": 10000,
+          "default": 16,
+          "help": "The font size of the html element. Browsers use 16 px by default."
+        },
+        {
+          "name": "parent_font_px",
+          "label": "Parent font size (px, for em and %)",
+          "type": "number",
+          "min": 1,
+          "max": 10000,
+          "default": 16,
+          "help": "The font size of the element's parent."
+        },
+        {
+          "name": "viewport_width_px",
+          "label": "Viewport width (px)",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "default": 1920,
+          "help": "The browser window width, used for vw, vmin and vmax."
+        },
+        {
+          "name": "viewport_height_px",
+          "label": "Viewport height (px)",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "default": 1080,
+          "help": "The browser window height, used for vh, vmin and vmax."
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_020",
+    "slug": "resolution-dpi-ppi-converter",
+    "categoryCode": "cat_unit",
+    "name": "Resolution DPI/PPI Converter",
+    "khName": "ឧបករណ៍បំលែងភាពច្បាស់ DPI/PPI",
+    "shortDescription": "Convert pixels, inches and centimetres at any DPI, or work out a screen's pixel density (PPI) from its size.",
+    "khShortDesc": "បំលែងភីកសែល អ៊ីង និងសង់ទីម៉ែត្រតាម DPI ណាមួយ ឬគណនាដង់ស៊ីតេភីកសែល (PPI) របស់អេក្រង់ពីទំហំរបស់វា។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Sizes and speeds must not be zero or negative where that makes no sense. DPI, screen sizes and the diagonal must be greater than zero; a length cannot be negative.",
+    "group": "digital",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "resolution-dpi-ppi-converter",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "What do you want to do?",
+          "type": "select",
+          "default": "convert",
+          "options": [
+            {
+              "value": "convert",
+              "label": "Convert pixels, inches and cm at a DPI"
+            },
+            {
+              "value": "screen_ppi",
+              "label": "Find a screen's pixel density (PPI)"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Length (for the converter)",
+          "type": "text",
+          "required": false,
+          "placeholder": "For example 2400",
+          "example": "2400",
+          "help": "Used when converting pixels, inches and cm. Not needed for the screen PPI calculation."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "px",
+          "options": [
+            {
+              "value": "px",
+              "label": "Pixels (px)"
+            },
+            {
+              "value": "in",
+              "label": "Inches (in)"
+            },
+            {
+              "value": "cm",
+              "label": "Centimetres (cm)"
+            },
+            {
+              "value": "mm",
+              "label": "Millimetres (mm)"
+            },
+            {
+              "value": "pt",
+              "label": "Points (1/72 in) (pt)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "in",
+          "options": [
+            {
+              "value": "px",
+              "label": "Pixels (px)"
+            },
+            {
+              "value": "in",
+              "label": "Inches (in)"
+            },
+            {
+              "value": "cm",
+              "label": "Centimetres (cm)"
+            },
+            {
+              "value": "mm",
+              "label": "Millimetres (mm)"
+            },
+            {
+              "value": "pt",
+              "label": "Points (1/72 in) (pt)"
+            }
+          ]
+        },
+        {
+          "name": "dpi",
+          "label": "Resolution (DPI or PPI)",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "default": 300,
+          "help": "300 is sharp for print; 72 or 96 is typical for screens."
+        },
+        {
+          "name": "width_px",
+          "label": "Screen width (pixels)",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "default": 1920,
+          "help": "Used only for the screen PPI calculation."
+        },
+        {
+          "name": "height_px",
+          "label": "Screen height (pixels)",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "default": 1080,
+          "help": "Used only for the screen PPI calculation."
+        },
+        {
+          "name": "diagonal_in",
+          "label": "Screen diagonal (inches)",
+          "type": "number",
+          "min": 0.1,
+          "max": 1000,
+          "default": 24,
+          "help": "Used only for the screen PPI calculation."
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_021",
+    "slug": "electrical-unit-converter",
+    "categoryCode": "cat_unit",
+    "name": "Electrical Unit Converter",
+    "khName": "ឧបករណ៍បំលែងឯកតាអគ្គិសនី",
+    "shortDescription": "Convert volts, amps, ohms, farads, henries, coulombs, mAh and siemens, including milli, micro and kilo units.",
+    "khShortDesc": "បំលែងវ៉ុល អំពែរ អូម ហ្វារ៉ាដ អង់រី កូឡុំ mAh និងស៊ីម៉ិន រួមទាំងឯកតាមីលី មីក្រូ និងគីឡូ។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Different kinds of quantity are never mixed: a unit of the wrong kind is refused with a clear message. Pick two units of the same kind (for example volts and millivolts); volts cannot be converted into amps without Ohm's law.",
+    "group": "everyday",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "electrical-unit-converter",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 250",
+          "example": "250",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "mA",
+          "options": [
+            {
+              "value": "uV",
+              "label": "Voltage - Microvolt (µV)"
+            },
+            {
+              "value": "mV",
+              "label": "Voltage - Millivolt (mV)"
+            },
+            {
+              "value": "V",
+              "label": "Voltage - Volt (V)"
+            },
+            {
+              "value": "kV",
+              "label": "Voltage - Kilovolt (kV)"
+            },
+            {
+              "value": "MV",
+              "label": "Voltage - Megavolt (MV)"
+            },
+            {
+              "value": "uA",
+              "label": "Current - Microampere (µA)"
+            },
+            {
+              "value": "mA",
+              "label": "Current - Milliampere (mA)"
+            },
+            {
+              "value": "A",
+              "label": "Current - Ampere (A)"
+            },
+            {
+              "value": "kA",
+              "label": "Current - Kiloampere (kA)"
+            },
+            {
+              "value": "mohm",
+              "label": "Resistance - Milliohm (mΩ)"
+            },
+            {
+              "value": "ohm",
+              "label": "Resistance - Ohm (Ω)"
+            },
+            {
+              "value": "kohm",
+              "label": "Resistance - Kilohm (kΩ)"
+            },
+            {
+              "value": "Mohm",
+              "label": "Resistance - Megohm (MΩ)"
+            },
+            {
+              "value": "Gohm",
+              "label": "Resistance - Gigaohm (GΩ)"
+            },
+            {
+              "value": "pF",
+              "label": "Capacitance - Picofarad (pF)"
+            },
+            {
+              "value": "nF",
+              "label": "Capacitance - Nanofarad (nF)"
+            },
+            {
+              "value": "uF",
+              "label": "Capacitance - Microfarad (µF)"
+            },
+            {
+              "value": "mF",
+              "label": "Capacitance - Millifarad (mF)"
+            },
+            {
+              "value": "F",
+              "label": "Capacitance - Farad (F)"
+            },
+            {
+              "value": "nH",
+              "label": "Inductance - Nanohenry (nH)"
+            },
+            {
+              "value": "uH",
+              "label": "Inductance - Microhenry (µH)"
+            },
+            {
+              "value": "mH",
+              "label": "Inductance - Millihenry (mH)"
+            },
+            {
+              "value": "H",
+              "label": "Inductance - Henry (H)"
+            },
+            {
+              "value": "nC",
+              "label": "Charge - Nanocoulomb (nC)"
+            },
+            {
+              "value": "uC",
+              "label": "Charge - Microcoulomb (µC)"
+            },
+            {
+              "value": "mC",
+              "label": "Charge - Millicoulomb (mC)"
+            },
+            {
+              "value": "C",
+              "label": "Charge - Coulomb (C)"
+            },
+            {
+              "value": "mAh",
+              "label": "Charge - Milliampere-hour (mAh)"
+            },
+            {
+              "value": "Ah",
+              "label": "Charge - Ampere-hour (Ah)"
+            },
+            {
+              "value": "uS",
+              "label": "Conductance - Microsiemens (µS)"
+            },
+            {
+              "value": "mS",
+              "label": "Conductance - Millisiemens (mS)"
+            },
+            {
+              "value": "S",
+              "label": "Conductance - Siemens (S)"
+            },
+            {
+              "value": "kS",
+              "label": "Conductance - Kilosiemens (kS)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "A",
+          "options": [
+            {
+              "value": "uV",
+              "label": "Voltage - Microvolt (µV)"
+            },
+            {
+              "value": "mV",
+              "label": "Voltage - Millivolt (mV)"
+            },
+            {
+              "value": "V",
+              "label": "Voltage - Volt (V)"
+            },
+            {
+              "value": "kV",
+              "label": "Voltage - Kilovolt (kV)"
+            },
+            {
+              "value": "MV",
+              "label": "Voltage - Megavolt (MV)"
+            },
+            {
+              "value": "uA",
+              "label": "Current - Microampere (µA)"
+            },
+            {
+              "value": "mA",
+              "label": "Current - Milliampere (mA)"
+            },
+            {
+              "value": "A",
+              "label": "Current - Ampere (A)"
+            },
+            {
+              "value": "kA",
+              "label": "Current - Kiloampere (kA)"
+            },
+            {
+              "value": "mohm",
+              "label": "Resistance - Milliohm (mΩ)"
+            },
+            {
+              "value": "ohm",
+              "label": "Resistance - Ohm (Ω)"
+            },
+            {
+              "value": "kohm",
+              "label": "Resistance - Kilohm (kΩ)"
+            },
+            {
+              "value": "Mohm",
+              "label": "Resistance - Megohm (MΩ)"
+            },
+            {
+              "value": "Gohm",
+              "label": "Resistance - Gigaohm (GΩ)"
+            },
+            {
+              "value": "pF",
+              "label": "Capacitance - Picofarad (pF)"
+            },
+            {
+              "value": "nF",
+              "label": "Capacitance - Nanofarad (nF)"
+            },
+            {
+              "value": "uF",
+              "label": "Capacitance - Microfarad (µF)"
+            },
+            {
+              "value": "mF",
+              "label": "Capacitance - Millifarad (mF)"
+            },
+            {
+              "value": "F",
+              "label": "Capacitance - Farad (F)"
+            },
+            {
+              "value": "nH",
+              "label": "Inductance - Nanohenry (nH)"
+            },
+            {
+              "value": "uH",
+              "label": "Inductance - Microhenry (µH)"
+            },
+            {
+              "value": "mH",
+              "label": "Inductance - Millihenry (mH)"
+            },
+            {
+              "value": "H",
+              "label": "Inductance - Henry (H)"
+            },
+            {
+              "value": "nC",
+              "label": "Charge - Nanocoulomb (nC)"
+            },
+            {
+              "value": "uC",
+              "label": "Charge - Microcoulomb (µC)"
+            },
+            {
+              "value": "mC",
+              "label": "Charge - Millicoulomb (mC)"
+            },
+            {
+              "value": "C",
+              "label": "Charge - Coulomb (C)"
+            },
+            {
+              "value": "mAh",
+              "label": "Charge - Milliampere-hour (mAh)"
+            },
+            {
+              "value": "Ah",
+              "label": "Charge - Ampere-hour (Ah)"
+            },
+            {
+              "value": "uS",
+              "label": "Conductance - Microsiemens (µS)"
+            },
+            {
+              "value": "mS",
+              "label": "Conductance - Millisiemens (mS)"
+            },
+            {
+              "value": "S",
+              "label": "Conductance - Siemens (S)"
+            },
+            {
+              "value": "kS",
+              "label": "Conductance - Kilosiemens (kS)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_022",
+    "slug": "luminance-illuminance-converter",
+    "categoryCode": "cat_unit",
+    "name": "Luminance & Illuminance Converter",
+    "khName": "ឧបករណ៍បំលែងពន្លឺភ្លឺ និងពន្លឺបំភ្លឺ",
+    "shortDescription": "Convert lux, foot-candles, nits (cd/m²), foot-lamberts and more for lighting and screens.",
+    "khShortDesc": "បំលែងឡុច ហ្វីត-ខែនដល នីត (cd/m²) ហ្វីត-ឡាំប៊ឺត និងច្រើនទៀត សម្រាប់ការបំភ្លឺ និងអេក្រង់។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Different kinds of quantity are never mixed: a unit of the wrong kind is refused with a clear message. Illuminance (lux, foot-candle) and luminance (nit, cd/m²) are different quantities and cannot be converted into each other.",
+    "group": "everyday",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "luminance-illuminance-converter",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 50",
+          "example": "50",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "fc",
+          "options": [
+            {
+              "value": "mlx",
+              "label": "Illuminance - Millilux (mlx)"
+            },
+            {
+              "value": "lx",
+              "label": "Illuminance - Lux (lx)"
+            },
+            {
+              "value": "klx",
+              "label": "Illuminance - Kilolux (klx)"
+            },
+            {
+              "value": "fc",
+              "label": "Illuminance - Foot-candle (fc)"
+            },
+            {
+              "value": "ph",
+              "label": "Illuminance - Phot (ph)"
+            },
+            {
+              "value": "cdm2",
+              "label": "Luminance - Candela per square metre (cd/m²)"
+            },
+            {
+              "value": "nit",
+              "label": "Luminance - Nit (nit)"
+            },
+            {
+              "value": "kcdm2",
+              "label": "Luminance - Kilocandela per square metre (kcd/m²)"
+            },
+            {
+              "value": "cdft2",
+              "label": "Luminance - Candela per square foot (cd/ft²)"
+            },
+            {
+              "value": "cdin2",
+              "label": "Luminance - Candela per square inch (cd/in²)"
+            },
+            {
+              "value": "fl",
+              "label": "Luminance - Foot-lambert (fL)"
+            },
+            {
+              "value": "sb",
+              "label": "Luminance - Stilb (sb)"
+            },
+            {
+              "value": "lambert",
+              "label": "Luminance - Lambert (L)"
+            },
+            {
+              "value": "asb",
+              "label": "Luminance - Apostilb (asb)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "lx",
+          "options": [
+            {
+              "value": "mlx",
+              "label": "Illuminance - Millilux (mlx)"
+            },
+            {
+              "value": "lx",
+              "label": "Illuminance - Lux (lx)"
+            },
+            {
+              "value": "klx",
+              "label": "Illuminance - Kilolux (klx)"
+            },
+            {
+              "value": "fc",
+              "label": "Illuminance - Foot-candle (fc)"
+            },
+            {
+              "value": "ph",
+              "label": "Illuminance - Phot (ph)"
+            },
+            {
+              "value": "cdm2",
+              "label": "Luminance - Candela per square metre (cd/m²)"
+            },
+            {
+              "value": "nit",
+              "label": "Luminance - Nit (nit)"
+            },
+            {
+              "value": "kcdm2",
+              "label": "Luminance - Kilocandela per square metre (kcd/m²)"
+            },
+            {
+              "value": "cdft2",
+              "label": "Luminance - Candela per square foot (cd/ft²)"
+            },
+            {
+              "value": "cdin2",
+              "label": "Luminance - Candela per square inch (cd/in²)"
+            },
+            {
+              "value": "fl",
+              "label": "Luminance - Foot-lambert (fL)"
+            },
+            {
+              "value": "sb",
+              "label": "Luminance - Stilb (sb)"
+            },
+            {
+              "value": "lambert",
+              "label": "Luminance - Lambert (L)"
+            },
+            {
+              "value": "asb",
+              "label": "Luminance - Apostilb (asb)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_023",
+    "slug": "sound-decibel-converter",
+    "categoryCode": "cat_unit",
+    "name": "Sound & Decibel Converter",
+    "khName": "ឧបករណ៍បំលែងសំឡេង និងដេស៊ីប៊ែល",
+    "shortDescription": "Convert sound level (dB SPL) to pressure and intensity, decibels to power and voltage ratios, and dBm to milliwatts.",
+    "khShortDesc": "បំលែងកម្រិតសំឡេង (dB SPL) ទៅជាសម្ពាធ និងអាំងតង់ស៊ីតេ ដេស៊ីប៊ែលទៅជាសមាមាត្រថាមពល និងវ៉ុល និង dBm ទៅមីលីវ៉ាត់។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Different kinds of quantity are never mixed: a unit of the wrong kind is refused with a clear message. Decibel values must be between −400 and 400; ratios, pressures, intensities and powers must be greater than zero because a logarithm needs a positive number. Sound level uses the standard 20 µPa and 10⁻¹² W/m² references.",
+    "group": "everyday",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "sound-decibel-converter",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "mode",
+          "label": "Conversion",
+          "type": "select",
+          "default": "spl_to_pa",
+          "options": [
+            {
+              "value": "spl_to_pa",
+              "label": "Sound level (dB SPL) to pressure (Pa)"
+            },
+            {
+              "value": "pa_to_spl",
+              "label": "Pressure (Pa) to sound level (dB SPL)"
+            },
+            {
+              "value": "spl_to_intensity",
+              "label": "Sound level (dB) to intensity (W/m²)"
+            },
+            {
+              "value": "intensity_to_spl",
+              "label": "Intensity (W/m²) to sound level (dB)"
+            },
+            {
+              "value": "db_to_power",
+              "label": "Decibels to power ratio"
+            },
+            {
+              "value": "power_to_db",
+              "label": "Power ratio to decibels"
+            },
+            {
+              "value": "db_to_voltage",
+              "label": "Decibels to voltage (amplitude) ratio"
+            },
+            {
+              "value": "voltage_to_db",
+              "label": "Voltage (amplitude) ratio to decibels"
+            },
+            {
+              "value": "dbm_to_mw",
+              "label": "dBm to milliwatts (mW)"
+            },
+            {
+              "value": "mw_to_dbm",
+              "label": "Milliwatts (mW) to dBm"
+            },
+            {
+              "value": "dbm_to_dbw",
+              "label": "dBm to dBW"
+            },
+            {
+              "value": "dbw_to_dbm",
+              "label": "dBW to dBm"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 94",
+          "example": "94",
+          "help": "The number to convert, in the unit on the left of the conversion you chose."
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show typical sounds",
+          "type": "boolean",
+          "default": true,
+          "help": "For sound levels, lists what common sounds measure."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_024",
+    "slug": "radiation-dose-converter",
+    "categoryCode": "cat_unit",
+    "name": "Radiation Dose Converter",
+    "khName": "ឧបករណ៍បំលែងកម្រិតវិទ្យុសកម្ម",
+    "shortDescription": "Convert grays, sieverts, rem, rad, becquerels, curies and roentgens, and keep different kinds of dose apart.",
+    "khShortDesc": "បំលែងហ្គ្រេ ស៊ីវើត រ៉ែម រ៉ាត ប៊ិចកឺរែល គុយរី និងរ៉ុងហ្សិន ព្រមទាំងញែកប្រភេទកម្រិតវិទ្យុសកម្មផ្សេងៗគ្នាឱ្យច្បាស់។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Different kinds of quantity are never mixed: a unit of the wrong kind is refused with a clear message. Only units of the same kind are converted: gray (absorbed dose), sievert (equivalent dose), becquerel (activity) and roentgen (exposure) need extra information to convert between kinds. For information only, not medical or safety advice.",
+    "group": "everyday",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "radiation-dose-converter",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 5",
+          "example": "5",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "mSv",
+          "options": [
+            {
+              "value": "nGy",
+              "label": "Absorbed dose - Nanogray (nGy)"
+            },
+            {
+              "value": "uGy",
+              "label": "Absorbed dose - Microgray (µGy)"
+            },
+            {
+              "value": "mGy",
+              "label": "Absorbed dose - Milligray (mGy)"
+            },
+            {
+              "value": "Gy",
+              "label": "Absorbed dose - Gray (Gy)"
+            },
+            {
+              "value": "kGy",
+              "label": "Absorbed dose - Kilogray (kGy)"
+            },
+            {
+              "value": "rad",
+              "label": "Absorbed dose - Rad (rad)"
+            },
+            {
+              "value": "mrad",
+              "label": "Absorbed dose - Millirad (mrad)"
+            },
+            {
+              "value": "erg_g",
+              "label": "Absorbed dose - Erg per gram (erg/g)"
+            },
+            {
+              "value": "nSv",
+              "label": "Equivalent dose - Nanosievert (nSv)"
+            },
+            {
+              "value": "uSv",
+              "label": "Equivalent dose - Microsievert (µSv)"
+            },
+            {
+              "value": "mSv",
+              "label": "Equivalent dose - Millisievert (mSv)"
+            },
+            {
+              "value": "Sv",
+              "label": "Equivalent dose - Sievert (Sv)"
+            },
+            {
+              "value": "rem",
+              "label": "Equivalent dose - Rem (rem)"
+            },
+            {
+              "value": "mrem",
+              "label": "Equivalent dose - Millirem (mrem)"
+            },
+            {
+              "value": "Bq",
+              "label": "Activity - Becquerel (Bq)"
+            },
+            {
+              "value": "kBq",
+              "label": "Activity - Kilobecquerel (kBq)"
+            },
+            {
+              "value": "MBq",
+              "label": "Activity - Megabecquerel (MBq)"
+            },
+            {
+              "value": "GBq",
+              "label": "Activity - Gigabecquerel (GBq)"
+            },
+            {
+              "value": "TBq",
+              "label": "Activity - Terabecquerel (TBq)"
+            },
+            {
+              "value": "dpm",
+              "label": "Activity - Disintegrations per minute (dpm)"
+            },
+            {
+              "value": "nCi",
+              "label": "Activity - Nanocurie (nCi)"
+            },
+            {
+              "value": "uCi",
+              "label": "Activity - Microcurie (µCi)"
+            },
+            {
+              "value": "mCi",
+              "label": "Activity - Millicurie (mCi)"
+            },
+            {
+              "value": "Ci",
+              "label": "Activity - Curie (Ci)"
+            },
+            {
+              "value": "C_kg",
+              "label": "Exposure - Coulomb per kilogram (C/kg)"
+            },
+            {
+              "value": "mC_kg",
+              "label": "Exposure - Millicoulomb per kilogram (mC/kg)"
+            },
+            {
+              "value": "R",
+              "label": "Exposure - Roentgen (R)"
+            },
+            {
+              "value": "mR",
+              "label": "Exposure - Milliroentgen (mR)"
+            },
+            {
+              "value": "uSv_h",
+              "label": "Dose rate - Microsievert per hour (µSv/h)"
+            },
+            {
+              "value": "mSv_h",
+              "label": "Dose rate - Millisievert per hour (mSv/h)"
+            },
+            {
+              "value": "Sv_h",
+              "label": "Dose rate - Sievert per hour (Sv/h)"
+            },
+            {
+              "value": "mrem_h",
+              "label": "Dose rate - Millirem per hour (mrem/h)"
+            },
+            {
+              "value": "rem_h",
+              "label": "Dose rate - Rem per hour (rem/h)"
+            },
+            {
+              "value": "uSv_y",
+              "label": "Dose rate - Microsievert per year (µSv/year)"
+            },
+            {
+              "value": "mSv_y",
+              "label": "Dose rate - Millisievert per year (mSv/year)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "mrem",
+          "options": [
+            {
+              "value": "nGy",
+              "label": "Absorbed dose - Nanogray (nGy)"
+            },
+            {
+              "value": "uGy",
+              "label": "Absorbed dose - Microgray (µGy)"
+            },
+            {
+              "value": "mGy",
+              "label": "Absorbed dose - Milligray (mGy)"
+            },
+            {
+              "value": "Gy",
+              "label": "Absorbed dose - Gray (Gy)"
+            },
+            {
+              "value": "kGy",
+              "label": "Absorbed dose - Kilogray (kGy)"
+            },
+            {
+              "value": "rad",
+              "label": "Absorbed dose - Rad (rad)"
+            },
+            {
+              "value": "mrad",
+              "label": "Absorbed dose - Millirad (mrad)"
+            },
+            {
+              "value": "erg_g",
+              "label": "Absorbed dose - Erg per gram (erg/g)"
+            },
+            {
+              "value": "nSv",
+              "label": "Equivalent dose - Nanosievert (nSv)"
+            },
+            {
+              "value": "uSv",
+              "label": "Equivalent dose - Microsievert (µSv)"
+            },
+            {
+              "value": "mSv",
+              "label": "Equivalent dose - Millisievert (mSv)"
+            },
+            {
+              "value": "Sv",
+              "label": "Equivalent dose - Sievert (Sv)"
+            },
+            {
+              "value": "rem",
+              "label": "Equivalent dose - Rem (rem)"
+            },
+            {
+              "value": "mrem",
+              "label": "Equivalent dose - Millirem (mrem)"
+            },
+            {
+              "value": "Bq",
+              "label": "Activity - Becquerel (Bq)"
+            },
+            {
+              "value": "kBq",
+              "label": "Activity - Kilobecquerel (kBq)"
+            },
+            {
+              "value": "MBq",
+              "label": "Activity - Megabecquerel (MBq)"
+            },
+            {
+              "value": "GBq",
+              "label": "Activity - Gigabecquerel (GBq)"
+            },
+            {
+              "value": "TBq",
+              "label": "Activity - Terabecquerel (TBq)"
+            },
+            {
+              "value": "dpm",
+              "label": "Activity - Disintegrations per minute (dpm)"
+            },
+            {
+              "value": "nCi",
+              "label": "Activity - Nanocurie (nCi)"
+            },
+            {
+              "value": "uCi",
+              "label": "Activity - Microcurie (µCi)"
+            },
+            {
+              "value": "mCi",
+              "label": "Activity - Millicurie (mCi)"
+            },
+            {
+              "value": "Ci",
+              "label": "Activity - Curie (Ci)"
+            },
+            {
+              "value": "C_kg",
+              "label": "Exposure - Coulomb per kilogram (C/kg)"
+            },
+            {
+              "value": "mC_kg",
+              "label": "Exposure - Millicoulomb per kilogram (mC/kg)"
+            },
+            {
+              "value": "R",
+              "label": "Exposure - Roentgen (R)"
+            },
+            {
+              "value": "mR",
+              "label": "Exposure - Milliroentgen (mR)"
+            },
+            {
+              "value": "uSv_h",
+              "label": "Dose rate - Microsievert per hour (µSv/h)"
+            },
+            {
+              "value": "mSv_h",
+              "label": "Dose rate - Millisievert per hour (mSv/h)"
+            },
+            {
+              "value": "Sv_h",
+              "label": "Dose rate - Sievert per hour (Sv/h)"
+            },
+            {
+              "value": "mrem_h",
+              "label": "Dose rate - Millirem per hour (mrem/h)"
+            },
+            {
+              "value": "rem_h",
+              "label": "Dose rate - Rem per hour (rem/h)"
+            },
+            {
+              "value": "uSv_y",
+              "label": "Dose rate - Microsievert per year (µSv/year)"
+            },
+            {
+              "value": "mSv_y",
+              "label": "Dose rate - Millisievert per year (mSv/year)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_025",
+    "slug": "cooking-measurement-converter",
+    "categoryCode": "cat_unit",
+    "name": "Cooking Measurement Converter",
+    "khName": "ឧបករណ៍បំលែងរង្វាស់ចម្អិនអាហារ",
+    "shortDescription": "Convert cups, spoons, millilitres, grams and ounces, change oven temperatures and gas marks, and turn cups of flour or sugar into grams.",
+    "khShortDesc": "បំលែងកែវ ស្លាបព្រា មីលីលីត្រ ក្រាម និងអោន ប្តូរសីតុណ្ហភាពឡ និងកម្រិតហ្គាស ព្រមទាំងបំលែងកែវម្សៅ ឬស្ករទៅជាក្រាម។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Different kinds of quantity are never mixed: a unit of the wrong kind is refused with a clear message. Ingredient weights are typical averages (scooped and levelled) and vary 5-15% with packing and brand. Gas marks are fixed steps from 1/4 to 9, so other temperatures show the nearest gas mark.",
+    "group": "everyday",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "cooking-measurement-converter",
+    "status": "READY",
+    "sortOrder": 25,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Amount",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 2",
+          "example": "2",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from",
+          "type": "select",
+          "default": "us_cup",
+          "options": [
+            {
+              "value": "us_tsp",
+              "label": "Volume - Teaspoon (US) (tsp)"
+            },
+            {
+              "value": "us_tbsp",
+              "label": "Volume - Tablespoon (US) (tbsp)"
+            },
+            {
+              "value": "us_floz",
+              "label": "Volume - Fluid ounce (US) (fl oz)"
+            },
+            {
+              "value": "us_cup",
+              "label": "Volume - Cup (US) (cup)"
+            },
+            {
+              "value": "us_pt",
+              "label": "Volume - Pint (US) (pt)"
+            },
+            {
+              "value": "us_qt",
+              "label": "Volume - Quart (US) (qt)"
+            },
+            {
+              "value": "us_gal",
+              "label": "Volume - Gallon (US) (gal)"
+            },
+            {
+              "value": "metric_cup",
+              "label": "Volume - Metric cup (250 mL) (cup (metric))"
+            },
+            {
+              "value": "ml",
+              "label": "Volume - Millilitre (mL)"
+            },
+            {
+              "value": "cl",
+              "label": "Volume - Centilitre (cL)"
+            },
+            {
+              "value": "dl",
+              "label": "Volume - Decilitre (dL)"
+            },
+            {
+              "value": "l",
+              "label": "Volume - Litre (L)"
+            },
+            {
+              "value": "mg",
+              "label": "Weight - Milligram (mg)"
+            },
+            {
+              "value": "g",
+              "label": "Weight - Gram (g)"
+            },
+            {
+              "value": "kg",
+              "label": "Weight - Kilogram (kg)"
+            },
+            {
+              "value": "oz",
+              "label": "Weight - Ounce (oz)"
+            },
+            {
+              "value": "lb",
+              "label": "Weight - Pound (lb)"
+            },
+            {
+              "value": "oven_c",
+              "label": "Oven temperature - Degrees Celsius (°C)"
+            },
+            {
+              "value": "oven_f",
+              "label": "Oven temperature - Degrees Fahrenheit (°F)"
+            },
+            {
+              "value": "gas_mark",
+              "label": "Oven temperature - Gas mark"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to",
+          "type": "select",
+          "default": "ml",
+          "options": [
+            {
+              "value": "us_tsp",
+              "label": "Volume - Teaspoon (US) (tsp)"
+            },
+            {
+              "value": "us_tbsp",
+              "label": "Volume - Tablespoon (US) (tbsp)"
+            },
+            {
+              "value": "us_floz",
+              "label": "Volume - Fluid ounce (US) (fl oz)"
+            },
+            {
+              "value": "us_cup",
+              "label": "Volume - Cup (US) (cup)"
+            },
+            {
+              "value": "us_pt",
+              "label": "Volume - Pint (US) (pt)"
+            },
+            {
+              "value": "us_qt",
+              "label": "Volume - Quart (US) (qt)"
+            },
+            {
+              "value": "us_gal",
+              "label": "Volume - Gallon (US) (gal)"
+            },
+            {
+              "value": "metric_cup",
+              "label": "Volume - Metric cup (250 mL) (cup (metric))"
+            },
+            {
+              "value": "ml",
+              "label": "Volume - Millilitre (mL)"
+            },
+            {
+              "value": "cl",
+              "label": "Volume - Centilitre (cL)"
+            },
+            {
+              "value": "dl",
+              "label": "Volume - Decilitre (dL)"
+            },
+            {
+              "value": "l",
+              "label": "Volume - Litre (L)"
+            },
+            {
+              "value": "mg",
+              "label": "Weight - Milligram (mg)"
+            },
+            {
+              "value": "g",
+              "label": "Weight - Gram (g)"
+            },
+            {
+              "value": "kg",
+              "label": "Weight - Kilogram (kg)"
+            },
+            {
+              "value": "oz",
+              "label": "Weight - Ounce (oz)"
+            },
+            {
+              "value": "lb",
+              "label": "Weight - Pound (lb)"
+            },
+            {
+              "value": "oven_c",
+              "label": "Oven temperature - Degrees Celsius (°C)"
+            },
+            {
+              "value": "oven_f",
+              "label": "Oven temperature - Degrees Fahrenheit (°F)"
+            },
+            {
+              "value": "gas_mark",
+              "label": "Oven temperature - Gas mark"
+            }
+          ]
+        },
+        {
+          "name": "ingredient",
+          "label": "Ingredient (for cups to grams)",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None - convert volume to volume or weight to weight"
+            },
+            {
+              "value": "water",
+              "label": "Water"
+            },
+            {
+              "value": "milk",
+              "label": "Milk"
+            },
+            {
+              "value": "flour",
+              "label": "All-purpose flour"
+            },
+            {
+              "value": "sugar",
+              "label": "Granulated sugar"
+            },
+            {
+              "value": "brown_sugar",
+              "label": "Brown sugar (packed)"
+            },
+            {
+              "value": "powdered_sugar",
+              "label": "Powdered sugar"
+            },
+            {
+              "value": "butter",
+              "label": "Butter"
+            },
+            {
+              "value": "oil",
+              "label": "Cooking oil"
+            },
+            {
+              "value": "honey",
+              "label": "Honey"
+            },
+            {
+              "value": "rice",
+              "label": "Uncooked rice"
+            },
+            {
+              "value": "salt",
+              "label": "Table salt"
+            },
+            {
+              "value": "oats",
+              "label": "Rolled oats"
+            },
+            {
+              "value": "cocoa",
+              "label": "Cocoa powder"
+            }
+          ],
+          "help": "Needed only when you convert between volume (cups, spoons, mL) and weight (grams, ounces)."
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_026",
+    "slug": "clothing-shoe-size-converter",
+    "categoryCode": "cat_unit",
+    "name": "Clothing & Shoe Size Converter",
+    "khName": "ឧបករណ៍បំលែងទំហំសម្លៀកបំពាក់ និងស្បែកជើង",
+    "shortDescription": "Convert shoe sizes (US, UK, EU, foot length) and clothing sizes (US, UK, EU, XS to XXL). Sizes are approximate.",
+    "khShortDesc": "បំលែងទំហំស្បែកជើង (US UK EU និងប្រវែងជើង) និងទំហំសម្លៀកបំពាក់ (US UK EU និង XS ដល់ XXL)។ ទំហំគឺប្រហាក់ប្រហែល។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Different kinds of quantity are never mixed: a unit of the wrong kind is refused with a clear message. Size charts differ between brands and countries, so these are close estimates, not guarantees. Foot length must be 8 to 40 cm; sizes must be greater than zero.",
+    "group": "everyday",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "clothing-shoe-size-converter",
+    "status": "READY",
+    "sortOrder": 26,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "category",
+          "label": "What are you sizing?",
+          "type": "select",
+          "default": "mens-shoes",
+          "options": [
+            {
+              "value": "mens-shoes",
+              "label": "Men's shoes"
+            },
+            {
+              "value": "womens-shoes",
+              "label": "Women's shoes"
+            },
+            {
+              "value": "womens-clothing",
+              "label": "Women's clothing (dresses, tops)"
+            },
+            {
+              "value": "mens-tops",
+              "label": "Men's tops and jackets"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "label": "Size",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 9 or M",
+          "example": "9",
+          "help": "A number such as 9 or 42.5, or a letter size (XS, S, M, L, XL, XXL) for clothing."
+        },
+        {
+          "name": "from_system",
+          "label": "From system",
+          "type": "select",
+          "default": "US",
+          "options": [
+            {
+              "value": "US",
+              "label": "US"
+            },
+            {
+              "value": "UK",
+              "label": "UK"
+            },
+            {
+              "value": "EU",
+              "label": "EU"
+            },
+            {
+              "value": "CM",
+              "label": "Foot length (cm)"
+            },
+            {
+              "value": "LETTER",
+              "label": "Letter size (XS to XXL)"
+            }
+          ],
+          "help": "Foot length is for shoes only; letter sizes are for clothing only."
+        },
+        {
+          "name": "to_system",
+          "label": "To system",
+          "type": "select",
+          "default": "EU",
+          "options": [
+            {
+              "value": "US",
+              "label": "US"
+            },
+            {
+              "value": "UK",
+              "label": "UK"
+            },
+            {
+              "value": "EU",
+              "label": "EU"
+            },
+            {
+              "value": "CM",
+              "label": "Foot length (cm)"
+            },
+            {
+              "value": "LETTER",
+              "label": "Letter size (XS to XXL)"
+            }
+          ]
+        },
+        {
+          "name": "all_units",
+          "label": "Show every system",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_027",
+    "slug": "paper-size-converter",
+    "categoryCode": "cat_unit",
+    "name": "Paper Size Converter",
+    "khName": "ឧបករណ៍បំលែងទំហំក្រដាស",
+    "shortDescription": "See the exact size of A0 to A10, B, C and US paper (Letter, Legal, Tabloid) in mm, cm, inches, points and pixels, and compare two sizes.",
+    "khShortDesc": "មើលទំហំពិតប្រាកដនៃក្រដាស A0 ដល់ A10 B C និងក្រដាសអាមេរិក (Letter, Legal, Tabloid) ជាមីលីម៉ែត្រ សង់ទីម៉ែត្រ អ៊ីង ពិន្ទុ និងភីកសែល ព្រមទាំងប្រៀបធៀបទំហំពីរ។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Different kinds of quantity are never mixed: a unit of the wrong kind is refused with a clear message. ISO sizes (A, B, C) and US sizes are exact standard sizes. DPI must be greater than zero.",
+    "group": "everyday",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "paper-size-converter",
+    "status": "READY",
+    "sortOrder": 27,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "size",
+          "label": "Paper size",
+          "type": "select",
+          "default": "a4",
+          "options": [
+            {
+              "value": "a0",
+              "label": "A0"
+            },
+            {
+              "value": "a1",
+              "label": "A1"
+            },
+            {
+              "value": "a2",
+              "label": "A2"
+            },
+            {
+              "value": "a3",
+              "label": "A3"
+            },
+            {
+              "value": "a4",
+              "label": "A4"
+            },
+            {
+              "value": "a5",
+              "label": "A5"
+            },
+            {
+              "value": "a6",
+              "label": "A6"
+            },
+            {
+              "value": "a7",
+              "label": "A7"
+            },
+            {
+              "value": "a8",
+              "label": "A8"
+            },
+            {
+              "value": "a9",
+              "label": "A9"
+            },
+            {
+              "value": "a10",
+              "label": "A10"
+            },
+            {
+              "value": "b0",
+              "label": "B0"
+            },
+            {
+              "value": "b1",
+              "label": "B1"
+            },
+            {
+              "value": "b2",
+              "label": "B2"
+            },
+            {
+              "value": "b3",
+              "label": "B3"
+            },
+            {
+              "value": "b4",
+              "label": "B4"
+            },
+            {
+              "value": "b5",
+              "label": "B5"
+            },
+            {
+              "value": "b6",
+              "label": "B6"
+            },
+            {
+              "value": "c4",
+              "label": "C4 envelope"
+            },
+            {
+              "value": "c5",
+              "label": "C5 envelope"
+            },
+            {
+              "value": "c6",
+              "label": "C6 envelope"
+            },
+            {
+              "value": "dl",
+              "label": "DL envelope"
+            },
+            {
+              "value": "letter",
+              "label": "US Letter"
+            },
+            {
+              "value": "legal",
+              "label": "US Legal"
+            },
+            {
+              "value": "tabloid",
+              "label": "Tabloid / Ledger"
+            },
+            {
+              "value": "executive",
+              "label": "Executive"
+            },
+            {
+              "value": "statement",
+              "label": "Statement / Half Letter"
+            },
+            {
+              "value": "junior_legal",
+              "label": "Junior Legal"
+            },
+            {
+              "value": "folio",
+              "label": "Folio"
+            }
+          ]
+        },
+        {
+          "name": "compare_to",
+          "label": "Compare with",
+          "type": "select",
+          "default": "letter",
+          "options": [
+            {
+              "value": "none",
+              "label": "No comparison"
+            },
+            {
+              "value": "a0",
+              "label": "A0"
+            },
+            {
+              "value": "a1",
+              "label": "A1"
+            },
+            {
+              "value": "a2",
+              "label": "A2"
+            },
+            {
+              "value": "a3",
+              "label": "A3"
+            },
+            {
+              "value": "a4",
+              "label": "A4"
+            },
+            {
+              "value": "a5",
+              "label": "A5"
+            },
+            {
+              "value": "a6",
+              "label": "A6"
+            },
+            {
+              "value": "a7",
+              "label": "A7"
+            },
+            {
+              "value": "a8",
+              "label": "A8"
+            },
+            {
+              "value": "a9",
+              "label": "A9"
+            },
+            {
+              "value": "a10",
+              "label": "A10"
+            },
+            {
+              "value": "b0",
+              "label": "B0"
+            },
+            {
+              "value": "b1",
+              "label": "B1"
+            },
+            {
+              "value": "b2",
+              "label": "B2"
+            },
+            {
+              "value": "b3",
+              "label": "B3"
+            },
+            {
+              "value": "b4",
+              "label": "B4"
+            },
+            {
+              "value": "b5",
+              "label": "B5"
+            },
+            {
+              "value": "b6",
+              "label": "B6"
+            },
+            {
+              "value": "c4",
+              "label": "C4 envelope"
+            },
+            {
+              "value": "c5",
+              "label": "C5 envelope"
+            },
+            {
+              "value": "c6",
+              "label": "C6 envelope"
+            },
+            {
+              "value": "dl",
+              "label": "DL envelope"
+            },
+            {
+              "value": "letter",
+              "label": "US Letter"
+            },
+            {
+              "value": "legal",
+              "label": "US Legal"
+            },
+            {
+              "value": "tabloid",
+              "label": "Tabloid / Ledger"
+            },
+            {
+              "value": "executive",
+              "label": "Executive"
+            },
+            {
+              "value": "statement",
+              "label": "Statement / Half Letter"
+            },
+            {
+              "value": "junior_legal",
+              "label": "Junior Legal"
+            },
+            {
+              "value": "folio",
+              "label": "Folio"
+            }
+          ]
+        },
+        {
+          "name": "unit",
+          "label": "Show the size in",
+          "type": "select",
+          "default": "mm",
+          "options": [
+            {
+              "value": "mm",
+              "label": "Millimetres"
+            },
+            {
+              "value": "cm",
+              "label": "Centimetres"
+            },
+            {
+              "value": "in",
+              "label": "Inches"
+            },
+            {
+              "value": "pt",
+              "label": "Points (1/72 in)"
+            },
+            {
+              "value": "px",
+              "label": "Pixels (at your DPI)"
+            }
+          ]
+        },
+        {
+          "name": "orientation",
+          "label": "Orientation",
+          "type": "select",
+          "default": "portrait",
+          "options": [
+            {
+              "value": "portrait",
+              "label": "Portrait (tall)"
+            },
+            {
+              "value": "landscape",
+              "label": "Landscape (wide)"
+            }
+          ]
+        },
+        {
+          "name": "dpi",
+          "label": "Resolution for pixels (DPI)",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "default": 300,
+          "help": "Used for the pixel size and when you pick pixels."
+        },
+        {
+          "name": "all_units",
+          "label": "List every paper size",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "unit_028",
+    "slug": "metric-si-prefix-converter",
+    "categoryCode": "cat_unit",
+    "name": "Metric & SI Prefix Converter",
+    "khName": "ឧបករណ៍បំលែងបុព្វបទម៉ែត្រ និង SI",
+    "shortDescription": "Convert between SI prefixes from yotta (10²⁴) to yocto (10⁻²⁴), such as kilo to mega or micro to nano, with scientific notation.",
+    "khShortDesc": "បំលែងរវាងបុព្វបទ SI ពី yotta (10²⁴) ដល់ yocto (10⁻²⁴) ដូចជា kilo ទៅ mega ឬ micro ទៅ nano ជាមួយនឹងសញ្ញាណវិទ្យាសាស្ត្រ។",
+    "limitations": "Calculated with exact decimal maths, no AI and no network. Numbers up to 1e60 are accepted; words, NaN and Infinity are refused. Different kinds of quantity are never mixed: a unit of the wrong kind is refused with a clear message. Very small and very large answers are shown in scientific notation (for example 1e-9).",
+    "group": "everyday",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "metric-si-prefix-converter",
+    "status": "READY",
+    "sortOrder": 28,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "text",
+          "required": true,
+          "placeholder": "For example 2.5",
+          "example": "2.5",
+          "help": "A plain number such as 12.5, -3 or 1e6. Commas for thousands are fine."
+        },
+        {
+          "name": "from_unit",
+          "label": "Convert from prefix",
+          "type": "select",
+          "default": "kilo",
+          "options": [
+            {
+              "value": "yotta",
+              "label": "yotta (10²⁴) (Y)"
+            },
+            {
+              "value": "zetta",
+              "label": "zetta (10²¹) (Z)"
+            },
+            {
+              "value": "exa",
+              "label": "exa (10¹⁸) (E)"
+            },
+            {
+              "value": "peta",
+              "label": "peta (10¹⁵) (P)"
+            },
+            {
+              "value": "tera",
+              "label": "tera (10¹²) (T)"
+            },
+            {
+              "value": "giga",
+              "label": "giga (10⁹) (G)"
+            },
+            {
+              "value": "mega",
+              "label": "mega (10⁶) (M)"
+            },
+            {
+              "value": "kilo",
+              "label": "kilo (10³) (k)"
+            },
+            {
+              "value": "hecto",
+              "label": "hecto (10²) (h)"
+            },
+            {
+              "value": "deca",
+              "label": "deca (10¹) (da)"
+            },
+            {
+              "value": "base",
+              "label": "no prefix (10⁰)"
+            },
+            {
+              "value": "deci",
+              "label": "deci (10⁻¹) (d)"
+            },
+            {
+              "value": "centi",
+              "label": "centi (10⁻²) (c)"
+            },
+            {
+              "value": "milli",
+              "label": "milli (10⁻³) (m)"
+            },
+            {
+              "value": "micro",
+              "label": "micro (10⁻⁶) (µ)"
+            },
+            {
+              "value": "nano",
+              "label": "nano (10⁻⁹) (n)"
+            },
+            {
+              "value": "pico",
+              "label": "pico (10⁻¹²) (p)"
+            },
+            {
+              "value": "femto",
+              "label": "femto (10⁻¹⁵) (f)"
+            },
+            {
+              "value": "atto",
+              "label": "atto (10⁻¹⁸) (a)"
+            },
+            {
+              "value": "zepto",
+              "label": "zepto (10⁻²¹) (z)"
+            },
+            {
+              "value": "yocto",
+              "label": "yocto (10⁻²⁴) (y)"
+            }
+          ]
+        },
+        {
+          "name": "to_unit",
+          "label": "Convert to prefix",
+          "type": "select",
+          "default": "base",
+          "options": [
+            {
+              "value": "yotta",
+              "label": "yotta (10²⁴) (Y)"
+            },
+            {
+              "value": "zetta",
+              "label": "zetta (10²¹) (Z)"
+            },
+            {
+              "value": "exa",
+              "label": "exa (10¹⁸) (E)"
+            },
+            {
+              "value": "peta",
+              "label": "peta (10¹⁵) (P)"
+            },
+            {
+              "value": "tera",
+              "label": "tera (10¹²) (T)"
+            },
+            {
+              "value": "giga",
+              "label": "giga (10⁹) (G)"
+            },
+            {
+              "value": "mega",
+              "label": "mega (10⁶) (M)"
+            },
+            {
+              "value": "kilo",
+              "label": "kilo (10³) (k)"
+            },
+            {
+              "value": "hecto",
+              "label": "hecto (10²) (h)"
+            },
+            {
+              "value": "deca",
+              "label": "deca (10¹) (da)"
+            },
+            {
+              "value": "base",
+              "label": "no prefix (10⁰)"
+            },
+            {
+              "value": "deci",
+              "label": "deci (10⁻¹) (d)"
+            },
+            {
+              "value": "centi",
+              "label": "centi (10⁻²) (c)"
+            },
+            {
+              "value": "milli",
+              "label": "milli (10⁻³) (m)"
+            },
+            {
+              "value": "micro",
+              "label": "micro (10⁻⁶) (µ)"
+            },
+            {
+              "value": "nano",
+              "label": "nano (10⁻⁹) (n)"
+            },
+            {
+              "value": "pico",
+              "label": "pico (10⁻¹²) (p)"
+            },
+            {
+              "value": "femto",
+              "label": "femto (10⁻¹⁵) (f)"
+            },
+            {
+              "value": "atto",
+              "label": "atto (10⁻¹⁸) (a)"
+            },
+            {
+              "value": "zepto",
+              "label": "zepto (10⁻²¹) (z)"
+            },
+            {
+              "value": "yocto",
+              "label": "yocto (10⁻²⁴) (y)"
+            }
+          ]
+        },
+        {
+          "name": "digits",
+          "label": "Significant digits",
+          "type": "number",
+          "min": 3,
+          "max": 30,
+          "default": 12,
+          "help": "How many meaningful digits to show in the answers."
+        },
+        {
+          "name": "all_units",
+          "label": "Show the value in every unit",
+          "type": "boolean",
+          "default": true,
+          "help": "Adds a table with the same amount in all the units."
+        }
+      ],
+      "output": "json"
+    }
+  }
+]

@@ -22,6 +22,7 @@ export interface UpdateProfileRequest {
 }
 
 export interface ChangePasswordRequest {
-  currentPassword: string;
+  /** Omitted when a Google-only account sets its first password. */
+  currentPassword?: string;
   newPassword: string;
 }

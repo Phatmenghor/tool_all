@@ -1,0 +1,1543 @@
+[
+  {
+    "code": "office_001",
+    "slug": "word-to-txt",
+    "categoryCode": "cat_office",
+    "name": "Word to TXT",
+    "khName": "បំលែង Word ទៅ TXT",
+    "shortDescription": "Get the plain text out of a Word document: headings, paragraphs, lists and tables, with no formatting.",
+    "khShortDesc": "ទាញយកអត្ថបទធម្មតាពីឯកសារ Word៖ ចំណងជើង កថាខណ្ឌ បញ្ជី និងតារាង ដោយគ្មានទម្រង់។",
+    "limitations": "Reads the text only; pictures, fonts and layout are left out. Files are checked for ZIP bombs and unsafe content before they are opened.",
+    "group": "word",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-to-txt",
+    "status": "READY",
+    "sortOrder": 1,
+    "definition": {
+      "files": {
+        "label": "Word document",
+        "accept": [
+          ".docx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "includeTables",
+          "label": "Include tables",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "blankLines",
+          "label": "Keep a blank line between paragraphs",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "txt"
+    }
+  },
+  {
+    "code": "office_002",
+    "slug": "word-to-html",
+    "categoryCode": "cat_office",
+    "name": "Word to HTML",
+    "khName": "បំលែង Word ទៅ HTML",
+    "shortDescription": "Turn a Word document into a clean, safe web page with headings, lists, tables, links and pictures.",
+    "khShortDesc": "បំលែងឯកសារ Word ទៅជាទំព័របណ្តាញស្អាត និងមានសុវត្ថិភាព ជាមួយចំណងជើង បញ្ជី តារាង តំណ និងរូបភាព។",
+    "limitations": "Only .docx files are read (not the old .doc). Password-protected files and files with macros are refused. Up to 5 million characters and 300 pictures.",
+    "group": "word",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-to-html",
+    "status": "READY",
+    "sortOrder": 2,
+    "definition": {
+      "files": {
+        "label": "Word document",
+        "accept": [
+          ".docx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "fullPage",
+          "label": "Make a complete web page (not just the body)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "images",
+          "label": "Pictures",
+          "type": "select",
+          "default": "embed",
+          "options": [
+            {
+              "value": "embed",
+              "label": "Keep pictures inside the page"
+            },
+            {
+              "value": "omit",
+              "label": "Leave pictures out"
+            }
+          ]
+        }
+      ],
+      "output": "html"
+    }
+  },
+  {
+    "code": "office_003",
+    "slug": "word-to-markdown",
+    "categoryCode": "cat_office",
+    "name": "Word to Markdown",
+    "khName": "បំលែង Word ទៅ Markdown",
+    "shortDescription": "Convert a Word document to Markdown: headings, bold, italics, links, lists and tables.",
+    "khShortDesc": "បំលែងឯកសារ Word ទៅជា Markdown៖ ចំណងជើង អក្សរដិត អក្សរទ្រេត តំណ បញ្ជី និងតារាង។",
+    "limitations": "Only .docx files are read (not the old .doc). Password-protected files and files with macros are refused. Up to 5 million characters and 300 pictures.",
+    "group": "word",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-to-markdown",
+    "status": "READY",
+    "sortOrder": 3,
+    "definition": {
+      "files": {
+        "label": "Word document",
+        "accept": [
+          ".docx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "images",
+          "label": "Pictures",
+          "type": "select",
+          "default": "placeholder",
+          "options": [
+            {
+              "value": "placeholder",
+              "label": "Show a [image] note"
+            },
+            {
+              "value": "omit",
+              "label": "Leave pictures out"
+            }
+          ]
+        }
+      ],
+      "output": "md"
+    }
+  },
+  {
+    "code": "office_004",
+    "slug": "word-to-rtf",
+    "categoryCode": "cat_office",
+    "name": "Word to RTF",
+    "khName": "បំលែង Word ទៅ RTF",
+    "shortDescription": "Save a Word document as RTF, a format almost every word processor can open.",
+    "khShortDesc": "រក្សាទុកឯកសារ Word ជា RTF ដែលជាទម្រង់ដែលកម្មវិធីសរសេរអត្ថបទស្ទើរតែទាំងអស់អាចបើកបាន។",
+    "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-to-rtf",
+    "status": "READY",
+    "sortOrder": 4,
+    "definition": {
+      "files": {
+        "label": "Word document",
+        "accept": [
+          ".docx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "rtf"
+    }
+  },
+  {
+    "code": "office_005",
+    "slug": "word-to-odt",
+    "categoryCode": "cat_office",
+    "name": "Word to ODT",
+    "khName": "បំលែង Word ទៅ ODT",
+    "shortDescription": "Save a Word document as an OpenDocument text file for LibreOffice and other open-source office apps.",
+    "khShortDesc": "រក្សាទុកឯកសារ Word ជាឯកសារអត្ថបទ OpenDocument សម្រាប់ LibreOffice និងកម្មវិធីការិយាល័យបើកចំហផ្សេងទៀត។",
+    "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-to-odt",
+    "status": "READY",
+    "sortOrder": 5,
+    "definition": {
+      "files": {
+        "label": "Word document",
+        "accept": [
+          ".docx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "odt"
+    }
+  },
+  {
+    "code": "office_006",
+    "slug": "txt-to-word",
+    "categoryCode": "cat_office",
+    "name": "TXT to Word",
+    "khName": "បំលែង TXT ទៅ Word",
+    "shortDescription": "Turn a plain text file into a Word document. Khmer and other languages are kept.",
+    "khShortDesc": "បំលែងឯកសារអត្ថបទធម្មតាទៅជាឯកសារ Word។ ភាសាខ្មែរ និងភាសាផ្សេងទៀតត្រូវបានរក្សាទុក។",
+    "limitations": "UTF-8, UTF-16 and common legacy encodings are detected. Up to 5 million characters.",
+    "group": "word",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "txt-to-word",
+    "status": "READY",
+    "sortOrder": 6,
+    "definition": {
+      "files": {
+        "label": "Text file",
+        "accept": [
+          ".txt",
+          ".text",
+          ".log"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "Paragraphs",
+          "type": "select",
+          "default": "paragraph",
+          "options": [
+            {
+              "value": "paragraph",
+              "label": "A blank line starts a new paragraph"
+            },
+            {
+              "value": "line",
+              "label": "Every line is its own paragraph"
+            }
+          ]
+        },
+        {
+          "name": "font",
+          "label": "Font",
+          "type": "select",
+          "default": "Calibri",
+          "options": [
+            {
+              "value": "Calibri",
+              "label": "Calibri"
+            },
+            {
+              "value": "Arial",
+              "label": "Arial"
+            },
+            {
+              "value": "Times New Roman",
+              "label": "Times New Roman"
+            },
+            {
+              "value": "Cambria",
+              "label": "Cambria"
+            },
+            {
+              "value": "Georgia",
+              "label": "Georgia"
+            },
+            {
+              "value": "Verdana",
+              "label": "Verdana"
+            }
+          ]
+        },
+        {
+          "name": "fontSize",
+          "label": "Font size (pt)",
+          "type": "number",
+          "min": 8,
+          "max": 24,
+          "default": 11
+        }
+      ],
+      "output": "docx"
+    }
+  },
+  {
+    "code": "office_007",
+    "slug": "markdown-to-word",
+    "categoryCode": "cat_office",
+    "name": "Markdown to Word",
+    "khName": "បំលែង Markdown ទៅ Word",
+    "shortDescription": "Turn Markdown into a Word document with real headings, bullet and numbered lists, tables and links.",
+    "khShortDesc": "បំលែង Markdown ទៅជាឯកសារ Word ជាមួយចំណងជើង បញ្ជីចំណុច បញ្ជីលេខ តារាង និងតំណពិតប្រាកដ។",
+    "limitations": "Raw HTML inside the Markdown is shown as text, never run. Only http, https and mailto links are kept.",
+    "group": "word",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "markdown-to-word",
+    "status": "READY",
+    "sortOrder": 7,
+    "definition": {
+      "files": {
+        "label": "Markdown file",
+        "accept": [
+          ".md",
+          ".markdown",
+          ".txt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "font",
+          "label": "Font",
+          "type": "select",
+          "default": "Calibri",
+          "options": [
+            {
+              "value": "Calibri",
+              "label": "Calibri"
+            },
+            {
+              "value": "Arial",
+              "label": "Arial"
+            },
+            {
+              "value": "Times New Roman",
+              "label": "Times New Roman"
+            },
+            {
+              "value": "Cambria",
+              "label": "Cambria"
+            },
+            {
+              "value": "Georgia",
+              "label": "Georgia"
+            },
+            {
+              "value": "Verdana",
+              "label": "Verdana"
+            }
+          ]
+        },
+        {
+          "name": "fontSize",
+          "label": "Font size (pt)",
+          "type": "number",
+          "min": 8,
+          "max": 24,
+          "default": 11
+        }
+      ],
+      "output": "docx"
+    }
+  },
+  {
+    "code": "office_008",
+    "slug": "html-to-word",
+    "categoryCode": "cat_office",
+    "name": "HTML to Word",
+    "khName": "បំលែង HTML ទៅ Word",
+    "shortDescription": "Turn a saved web page into a Word document. Scripts, forms and unsafe content are removed first.",
+    "khShortDesc": "បំលែងទំព័របណ្តាញដែលបានរក្សាទុកទៅជាឯកសារ Word។ ស្គ្រីប ទម្រង់បែបបទ និងមាតិកាមិនសុវត្ថិភាពត្រូវបានលុបជាមុន។",
+    "limitations": "Scripts, styles, frames, forms and event handlers are removed. Only embedded PNG, JPEG and GIF pictures are kept. Nothing is fetched from the internet.",
+    "group": "word",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "html-to-word",
+    "status": "READY",
+    "sortOrder": 8,
+    "definition": {
+      "files": {
+        "label": "HTML file",
+        "accept": [
+          ".html",
+          ".htm"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "font",
+          "label": "Font",
+          "type": "select",
+          "default": "Calibri",
+          "options": [
+            {
+              "value": "Calibri",
+              "label": "Calibri"
+            },
+            {
+              "value": "Arial",
+              "label": "Arial"
+            },
+            {
+              "value": "Times New Roman",
+              "label": "Times New Roman"
+            },
+            {
+              "value": "Cambria",
+              "label": "Cambria"
+            },
+            {
+              "value": "Georgia",
+              "label": "Georgia"
+            },
+            {
+              "value": "Verdana",
+              "label": "Verdana"
+            }
+          ]
+        },
+        {
+          "name": "fontSize",
+          "label": "Font size (pt)",
+          "type": "number",
+          "min": 8,
+          "max": 24,
+          "default": 11
+        }
+      ],
+      "output": "docx"
+    }
+  },
+  {
+    "code": "office_009",
+    "slug": "odt-to-word",
+    "categoryCode": "cat_office",
+    "name": "ODT to Word",
+    "khName": "បំលែង ODT ទៅ Word",
+    "shortDescription": "Open an OpenDocument text file as a Word document.",
+    "khShortDesc": "បើកឯកសារអត្ថបទ OpenDocument ជាឯកសារ Word។",
+    "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "odt-to-word",
+    "status": "READY",
+    "sortOrder": 9,
+    "definition": {
+      "files": {
+        "label": "ODT file",
+        "accept": [
+          ".odt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "docx"
+    }
+  },
+  {
+    "code": "office_010",
+    "slug": "rtf-to-word",
+    "categoryCode": "cat_office",
+    "name": "RTF to Word",
+    "khName": "បំលែង RTF ទៅ Word",
+    "shortDescription": "Turn an RTF file into a Word document.",
+    "khShortDesc": "បំលែងឯកសារ RTF ទៅជាឯកសារ Word។",
+    "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rtf-to-word",
+    "status": "READY",
+    "sortOrder": 10,
+    "definition": {
+      "files": {
+        "label": "RTF file",
+        "accept": [
+          ".rtf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "docx"
+    }
+  },
+  {
+    "code": "office_011",
+    "slug": "merge-word-documents",
+    "categoryCode": "cat_office",
+    "name": "Merge Word Documents",
+    "khName": "បញ្ចូលឯកសារ Word ចូលគ្នា",
+    "shortDescription": "Join 2 to 20 Word documents into one, in the order you give them.",
+    "khShortDesc": "ភ្ជាប់ឯកសារ Word ចំនួន ២ ដល់ ២០ ចូលជាមួយគ្នា តាមលំដាប់ដែលអ្នកដាក់។",
+    "limitations": "Text, headings, lists, tables, links and pictures are carried over. Page layout, headers, footers and styles of the originals are not.",
+    "group": "word",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "merge-word-documents",
+    "status": "READY",
+    "sortOrder": 11,
+    "definition": {
+      "files": {
+        "label": "Word documents",
+        "accept": [
+          ".docx"
+        ],
+        "min": 2,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "pageBreak",
+          "label": "Start each document on a new page",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "font",
+          "label": "Font",
+          "type": "select",
+          "default": "Calibri",
+          "options": [
+            {
+              "value": "Calibri",
+              "label": "Calibri"
+            },
+            {
+              "value": "Arial",
+              "label": "Arial"
+            },
+            {
+              "value": "Times New Roman",
+              "label": "Times New Roman"
+            },
+            {
+              "value": "Cambria",
+              "label": "Cambria"
+            },
+            {
+              "value": "Georgia",
+              "label": "Georgia"
+            },
+            {
+              "value": "Verdana",
+              "label": "Verdana"
+            }
+          ]
+        },
+        {
+          "name": "fontSize",
+          "label": "Font size (pt)",
+          "type": "number",
+          "min": 8,
+          "max": 24,
+          "default": 11
+        }
+      ],
+      "output": "docx"
+    }
+  },
+  {
+    "code": "office_012",
+    "slug": "extract-images-from-word",
+    "categoryCode": "cat_office",
+    "name": "Extract Images from Word",
+    "khName": "ទាញយករូបភាពពី Word",
+    "shortDescription": "Save every picture inside a Word document as its own file, in a ZIP.",
+    "khShortDesc": "រក្សាទុករូបភាពទាំងអស់នៅក្នុងឯកសារ Word ជាឯកសារដាច់ដោយឡែក ក្នុង ZIP។",
+    "limitations": "Each picture is checked before it is saved. SVG files are never extracted.",
+    "group": "word",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-images-from-word",
+    "status": "READY",
+    "sortOrder": 12,
+    "definition": {
+      "files": {
+        "label": "Word document",
+        "accept": [
+          ".docx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "format",
+          "label": "Picture format",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep the original format"
+            },
+            {
+              "value": "png",
+              "label": "Convert all to PNG"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "office_013",
+    "slug": "rtf-to-txt",
+    "categoryCode": "cat_office",
+    "name": "RTF to TXT",
+    "khName": "បំលែង RTF ទៅ TXT",
+    "shortDescription": "Read the plain text of an RTF file, including accents and Khmer, without opening a word processor.",
+    "khShortDesc": "អានអត្ថបទធម្មតានៃឯកសារ RTF រួមទាំងអក្សរមានសញ្ញា និងអក្សរខ្មែរ ដោយមិនចាំបាច់បើកកម្មវិធីសរសេរអត្ថបទ។",
+    "limitations": "Files that link to outside content (linked objects, pictures by path, templates) are refused. Up to 60 MB.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "rtf-to-txt",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": {
+        "label": "RTF file",
+        "accept": [
+          ".rtf"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "txt"
+    }
+  },
+  {
+    "code": "office_014",
+    "slug": "odt-to-txt",
+    "categoryCode": "cat_office",
+    "name": "ODT to TXT",
+    "khName": "បំលែង ODT ទៅ TXT",
+    "shortDescription": "Get the plain text out of an OpenDocument text file: headings, paragraphs, lists and tables.",
+    "khShortDesc": "ទាញយកអត្ថបទធម្មតាពីឯកសារអត្ថបទ OpenDocument៖ ចំណងជើង កថាខណ្ឌ បញ្ជី និងតារាង។",
+    "limitations": "Reads the text only; pictures, fonts and layout are left out. Files are checked for ZIP bombs and unsafe content before they are opened.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "odt-to-txt",
+    "status": "READY",
+    "sortOrder": 14,
+    "definition": {
+      "files": {
+        "label": "ODT file",
+        "accept": [
+          ".odt"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "blankLines",
+          "label": "Keep a blank line between paragraphs",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "txt"
+    }
+  },
+  {
+    "code": "office_015",
+    "slug": "word-inspector",
+    "categoryCode": "cat_office",
+    "name": "Word Inspector",
+    "khName": "ពិនិត្យឯកសារ Word",
+    "shortDescription": "See what is inside a Word document: author, dates, word count, headings, tables, pictures, comments, tracked changes and anything that looks risky.",
+    "khShortDesc": "មើលអ្វីដែលមាននៅក្នុងឯកសារ Word៖ អ្នកនិពន្ធ កាលបរិច្ឆេទ ចំនួនពាក្យ ចំណងជើង តារាង រូបភាព មតិយោបល់ ការកែតម្រូវ និងអ្វីដែលមើលទៅមានហានិភ័យ។",
+    "limitations": "Only reads the file. Nothing is run or changed.",
+    "group": "text",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "word-inspector",
+    "status": "READY",
+    "sortOrder": 15,
+    "definition": {
+      "files": {
+        "label": "Word document",
+        "accept": [
+          ".docx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "office_016",
+    "slug": "merge-excel-workbooks",
+    "categoryCode": "cat_office",
+    "name": "Merge Excel Workbooks",
+    "khName": "បញ្ចូលសៀវភៅ Excel ចូលគ្នា",
+    "shortDescription": "Join 2 to 20 workbooks: keep every sheet side by side, or stack the first sheets into one long table.",
+    "khShortDesc": "ភ្ជាប់សៀវភៅ Excel ចំនួន ២ ដល់ ២០៖ រក្សាគ្រប់សន្លឹកទាំងអស់ ឬបន្តជួរនៃសន្លឹកដំបូងចូលជាតារាងវែងមួយ។",
+    "limitations": "Only .xlsx files are read: the last saved value of each cell, never formulas or macros. Styles, charts and pictures are not carried over. Up to 10 million cells.",
+    "group": "excel",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "merge-excel-workbooks",
+    "status": "READY",
+    "sortOrder": 16,
+    "definition": {
+      "files": {
+        "label": "Excel workbooks",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 2,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "mode",
+          "label": "How to merge",
+          "type": "select",
+          "default": "sheets",
+          "options": [
+            {
+              "value": "sheets",
+              "label": "Keep every sheet (one sheet per original)"
+            },
+            {
+              "value": "stack",
+              "label": "Stack the first sheets into one table"
+            }
+          ]
+        },
+        {
+          "name": "header",
+          "label": "The first row is a header (stack mode keeps it once)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "addSource",
+          "label": "Add a column with the source file name (stack mode)",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "output": "xlsx"
+    }
+  },
+  {
+    "code": "office_017",
+    "slug": "split-excel-sheets",
+    "categoryCode": "cat_office",
+    "name": "Split Excel Sheets",
+    "khName": "បំបែកសន្លឹក Excel",
+    "shortDescription": "Save each sheet of a workbook as its own file, in a ZIP.",
+    "khShortDesc": "រក្សាទុកសន្លឹកនីមួយៗនៃសៀវភៅជាឯកសារដាច់ដោយឡែក ក្នុង ZIP។",
+    "limitations": "Only .xlsx files are read: the last saved value of each cell, never formulas or macros. Styles, charts and pictures are not carried over. Up to 10 million cells.",
+    "group": "excel",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "split-excel-sheets",
+    "status": "READY",
+    "sortOrder": 17,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "format",
+          "label": "Save each sheet as",
+          "type": "select",
+          "default": "xlsx",
+          "options": [
+            {
+              "value": "xlsx",
+              "label": "Excel workbook (.xlsx)"
+            },
+            {
+              "value": "csv",
+              "label": "CSV file (.csv)"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "office_018",
+    "slug": "excel-to-html",
+    "categoryCode": "cat_office",
+    "name": "Excel to HTML",
+    "khName": "បំលែង Excel ទៅ HTML",
+    "shortDescription": "Turn a sheet into a clean HTML table. All text is escaped, so it is safe to publish.",
+    "khShortDesc": "បំលែងសន្លឹកទៅជាតារាង HTML ស្អាត។ អត្ថបទទាំងអស់ត្រូវបានការពារ ដូច្នេះមានសុវត្ថិភាពក្នុងការផ្សព្វផ្សាយ។",
+    "limitations": "Only .xlsx files are read: the last saved value of each cell, never formulas or macros. Styles, charts and pictures are not carried over. Up to 10 million cells. Shows up to 50,000 rows per sheet.",
+    "group": "excel",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "excel-to-html",
+    "status": "READY",
+    "sortOrder": 18,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "sheet",
+          "label": "Sheet (name or number, optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "First sheet",
+          "help": "Leave empty for the first sheet."
+        },
+        {
+          "name": "allSheets",
+          "label": "Include every sheet",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "fullPage",
+          "label": "Make a complete web page",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "html"
+    }
+  },
+  {
+    "code": "office_019",
+    "slug": "excel-to-markdown",
+    "categoryCode": "cat_office",
+    "name": "Excel to Markdown",
+    "khName": "បំលែង Excel ទៅ Markdown",
+    "shortDescription": "Turn a sheet into a Markdown table, ready for GitHub, wikis and documents.",
+    "khShortDesc": "បំលែងសន្លឹកទៅជាតារាង Markdown រួចរាល់សម្រាប់ GitHub វិគី និងឯកសារ។",
+    "limitations": "Only .xlsx files are read: the last saved value of each cell, never formulas or macros. Styles, charts and pictures are not carried over. Up to 10 million cells. Shows up to 50,000 rows per sheet.",
+    "group": "excel",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "excel-to-markdown",
+    "status": "READY",
+    "sortOrder": 19,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "sheet",
+          "label": "Sheet (name or number, optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "First sheet",
+          "help": "Leave empty for the first sheet."
+        },
+        {
+          "name": "allSheets",
+          "label": "Include every sheet",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "md"
+    }
+  },
+  {
+    "code": "office_020",
+    "slug": "excel-to-ods",
+    "categoryCode": "cat_office",
+    "name": "Excel to ODS",
+    "khName": "បំលែង Excel ទៅ ODS",
+    "shortDescription": "Save an Excel workbook as an OpenDocument spreadsheet for LibreOffice Calc.",
+    "khShortDesc": "រក្សាទុកសៀវភៅ Excel ជាសៀវភៅបញ្ជី OpenDocument សម្រាប់ LibreOffice Calc។",
+    "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "excel-to-ods",
+    "status": "READY",
+    "sortOrder": 20,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "ods"
+    }
+  },
+  {
+    "code": "office_021",
+    "slug": "ods-to-excel",
+    "categoryCode": "cat_office",
+    "name": "ODS to Excel",
+    "khName": "បំលែង ODS ទៅ Excel",
+    "shortDescription": "Open an OpenDocument spreadsheet as an Excel workbook.",
+    "khShortDesc": "បើកសៀវភៅបញ្ជី OpenDocument ជាសៀវភៅ Excel។",
+    "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "ods-to-excel",
+    "status": "READY",
+    "sortOrder": 21,
+    "definition": {
+      "files": {
+        "label": "ODS file",
+        "accept": [
+          ".ods"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "xlsx"
+    }
+  },
+  {
+    "code": "office_022",
+    "slug": "clean-excel-whitespace",
+    "categoryCode": "cat_office",
+    "name": "Clean Excel Whitespace",
+    "khName": "សម្អាតចន្លោះក្នុង Excel",
+    "shortDescription": "Remove extra spaces, non-breaking spaces and invisible characters from every text cell.",
+    "khShortDesc": "លុបចន្លោះលើស ចន្លោះមិនបំបែក និងតួអក្សរមើលមិនឃើញពីក្រឡាអត្ថបទទាំងអស់។",
+    "limitations": "Only .xlsx files are read: the last saved value of each cell, never formulas or macros. Styles, charts and pictures are not carried over. Up to 10 million cells.",
+    "group": "excel",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "clean-excel-whitespace",
+    "status": "READY",
+    "sortOrder": 22,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "trim",
+          "label": "Trim spaces at the start and end",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "collapse",
+          "label": "Turn runs of spaces into one space",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "removeInvisible",
+          "label": "Remove invisible and control characters",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "removeLineBreaks",
+          "label": "Turn line breaks inside cells into spaces",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "allSheets",
+          "label": "Clean every sheet",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "sheet",
+          "label": "Sheet (name or number, optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "First sheet",
+          "help": "Leave empty for the first sheet."
+        }
+      ],
+      "output": "xlsx"
+    }
+  },
+  {
+    "code": "office_023",
+    "slug": "remove-duplicate-excel-rows",
+    "categoryCode": "cat_office",
+    "name": "Remove Duplicate Excel Rows",
+    "khName": "លុបជួរស្ទួនក្នុង Excel",
+    "shortDescription": "Remove rows that repeat. Compare whole rows, or only the columns you choose.",
+    "khShortDesc": "លុបជួរដែលស្ទួន។ ប្រៀបធៀបជួរទាំងមូល ឬតែជួរឈរដែលអ្នកជ្រើស។",
+    "limitations": "Only .xlsx files are read: the last saved value of each cell, never formulas or macros. Styles, charts and pictures are not carried over. Up to 10 million cells.",
+    "group": "excel",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-duplicate-excel-rows",
+    "status": "READY",
+    "sortOrder": 23,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "sheet",
+          "label": "Sheet (name or number, optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "First sheet",
+          "help": "Leave empty for the first sheet."
+        },
+        {
+          "name": "columns",
+          "label": "Compare only these columns (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "A, C or Name, Email",
+          "help": "Use column letters, numbers or header names, separated by commas. Leave empty to compare whole rows."
+        },
+        {
+          "name": "header",
+          "label": "The first row is a header",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "keep",
+          "label": "Keep",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "The first of each group"
+            },
+            {
+              "value": "last",
+              "label": "The last of each group"
+            }
+          ]
+        },
+        {
+          "name": "caseSensitive",
+          "label": "Treat A and a as different",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "trimSpaces",
+          "label": "Ignore spaces at the start and end",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "xlsx"
+    }
+  },
+  {
+    "code": "office_024",
+    "slug": "excel-formula-to-values",
+    "categoryCode": "cat_office",
+    "name": "Excel Formulas to Values",
+    "khName": "បំលែងរូបមន្ត Excel ទៅជាតម្លៃ",
+    "shortDescription": "Replace every formula with its last saved result, so the numbers stay the same wherever you send the file.",
+    "khShortDesc": "ជំនួសរូបមន្តនីមួយៗដោយលទ្ធផលដែលបានរក្សាទុកចុងក្រោយ ដើម្បីឲ្យលេខនៅដដែលទោះផ្ញើឯកសារទៅណា។",
+    "limitations": "Only .xlsx files are read: the last saved value of each cell, never formulas or macros. Styles, charts and pictures are not carried over. Up to 10 million cells. A workbook that was never saved in Excel has no results to keep: the tool tells you how many cells are affected.",
+    "group": "excel",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "excel-formula-to-values",
+    "status": "READY",
+    "sortOrder": 24,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "xlsx"
+    }
+  },
+  {
+    "code": "office_025",
+    "slug": "excel-sheet-inspector",
+    "categoryCode": "cat_office",
+    "name": "Excel Sheet Inspector",
+    "khName": "ពិនិត្យសន្លឹក Excel",
+    "shortDescription": "See what is inside a workbook: sheets, sizes, column types, hidden sheets, formulas, links, comments and anything that looks risky.",
+    "khShortDesc": "មើលអ្វីដែលមាននៅក្នុងសៀវភៅ៖ សន្លឹក ទំហំ ប្រភេទជួរឈរ សន្លឹកលាក់ រូបមន្ត តំណ មតិយោបល់ និងអ្វីដែលមើលទៅមានហានិភ័យ។",
+    "limitations": "Only reads the file. Nothing is run or changed.",
+    "group": "excel",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "excel-sheet-inspector",
+    "status": "READY",
+    "sortOrder": 25,
+    "definition": {
+      "files": {
+        "label": "Excel workbook",
+        "accept": [
+          ".xlsx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "previewRows",
+          "label": "Rows to preview per sheet",
+          "type": "number",
+          "min": 0,
+          "max": 20,
+          "default": 5
+        }
+      ],
+      "output": "json"
+    }
+  },
+  {
+    "code": "office_026",
+    "slug": "powerpoint-to-txt",
+    "categoryCode": "cat_office",
+    "name": "PowerPoint to TXT",
+    "khName": "បំលែង PowerPoint ទៅ TXT",
+    "shortDescription": "Get the text of every slide: titles, bullets, tables and speaker notes.",
+    "khShortDesc": "ទាញយកអត្ថបទនៃស្លាយនីមួយៗ៖ ចំណងជើង ចំណុច តារាង និងកំណត់ចំណាំអ្នកនិយាយ។",
+    "limitations": "Only .pptx files are read (not the old .ppt). Password-protected files and files with macros are refused. Up to 500 slides.",
+    "group": "ppt",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "powerpoint-to-txt",
+    "status": "READY",
+    "sortOrder": 26,
+    "definition": {
+      "files": {
+        "label": "PowerPoint file",
+        "accept": [
+          ".pptx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "slideHeadings",
+          "label": "Mark each slide (--- Slide 1: Title ---)",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "includeTables",
+          "label": "Include tables",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "includeNotes",
+          "label": "Include speaker notes",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "txt"
+    }
+  },
+  {
+    "code": "office_027",
+    "slug": "powerpoint-to-images",
+    "categoryCode": "cat_office",
+    "name": "PowerPoint to Images",
+    "khName": "បំលែង PowerPoint ទៅរូបភាព",
+    "shortDescription": "Turn each slide into a PNG or JPG picture, in a ZIP.",
+    "khShortDesc": "បំលែងស្លាយនីមួយៗទៅជារូបភាព PNG ឬ JPG ក្នុង ZIP។",
+    "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused. Up to 100 slides at a time.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "powerpoint-to-images",
+    "status": "READY",
+    "sortOrder": 27,
+    "definition": {
+      "files": {
+        "label": "PowerPoint file",
+        "accept": [
+          ".pptx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "format",
+          "label": "Picture format",
+          "type": "select",
+          "default": "png",
+          "options": [
+            {
+              "value": "png",
+              "label": "PNG (sharp)"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG (smaller)"
+            }
+          ]
+        },
+        {
+          "name": "dpi",
+          "label": "Resolution (DPI)",
+          "type": "number",
+          "min": 50,
+          "max": 200,
+          "default": 110
+        },
+        {
+          "name": "firstSlide",
+          "label": "First slide",
+          "type": "number",
+          "min": 1,
+          "max": 500,
+          "default": 1
+        },
+        {
+          "name": "lastSlide",
+          "label": "Last slide (0 = the end)",
+          "type": "number",
+          "min": 0,
+          "max": 500,
+          "default": 0
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "office_028",
+    "slug": "images-to-powerpoint",
+    "categoryCode": "cat_office",
+    "name": "Images to PowerPoint",
+    "khName": "បំលែងរូបភាពទៅ PowerPoint",
+    "shortDescription": "Put pictures into a presentation, one picture per slide, in the order you give them.",
+    "khShortDesc": "ដាក់រូបភាពចូលក្នុងបទបង្ហាញ មួយរូបភាពក្នុងមួយស្លាយ តាមលំដាប់ដែលអ្នកដាក់។",
+    "limitations": "Every picture is checked before it is used. Pictures above 60 megapixels are skipped.",
+    "group": "ppt",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "images-to-powerpoint",
+    "status": "READY",
+    "sortOrder": 28,
+    "definition": {
+      "files": {
+        "label": "Pictures",
+        "accept": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".gif",
+          ".bmp",
+          ".tif",
+          ".tiff",
+          ".webp"
+        ],
+        "min": 1,
+        "max": 200
+      },
+      "options": [
+        {
+          "name": "slideSize",
+          "label": "Slide shape",
+          "type": "select",
+          "default": "16:9",
+          "options": [
+            {
+              "value": "16:9",
+              "label": "Widescreen 16:9"
+            },
+            {
+              "value": "4:3",
+              "label": "Standard 4:3"
+            }
+          ]
+        },
+        {
+          "name": "fit",
+          "label": "Fit",
+          "type": "select",
+          "default": "contain",
+          "options": [
+            {
+              "value": "contain",
+              "label": "Show the whole picture"
+            },
+            {
+              "value": "cover",
+              "label": "Fill the slide (crop the edges)"
+            }
+          ]
+        }
+      ],
+      "output": "pptx"
+    }
+  },
+  {
+    "code": "office_029",
+    "slug": "extract-images-from-powerpoint",
+    "categoryCode": "cat_office",
+    "name": "Extract Images from PowerPoint",
+    "khName": "ទាញយករូបភាពពី PowerPoint",
+    "shortDescription": "Save every picture inside a presentation as its own file, in a ZIP.",
+    "khShortDesc": "រក្សាទុករូបភាពទាំងអស់នៅក្នុងបទបង្ហាញជាឯកសារដាច់ដោយឡែក ក្នុង ZIP។",
+    "limitations": "Each picture is checked before it is saved. SVG, audio and video are never extracted.",
+    "group": "ppt",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "extract-images-from-powerpoint",
+    "status": "READY",
+    "sortOrder": 29,
+    "definition": {
+      "files": {
+        "label": "PowerPoint file",
+        "accept": [
+          ".pptx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [
+        {
+          "name": "format",
+          "label": "Picture format",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep the original format"
+            },
+            {
+              "value": "png",
+              "label": "Convert all to PNG"
+            }
+          ]
+        }
+      ],
+      "output": "zip"
+    }
+  },
+  {
+    "code": "office_030",
+    "slug": "merge-powerpoint-presentations",
+    "categoryCode": "cat_office",
+    "name": "Merge PowerPoint Presentations",
+    "khName": "បញ្ចូលបទបង្ហាញ PowerPoint ចូលគ្នា",
+    "shortDescription": "Join 2 to 20 presentations into one. Text, tables, pictures and notes are carried over.",
+    "khShortDesc": "ភ្ជាប់បទបង្ហាញចំនួន ២ ដល់ ២០ ចូលជាមួយគ្នា។ អត្ថបទ តារាង រូបភាព និងកំណត់ចំណាំត្រូវបានយកទៅជាមួយ។",
+    "limitations": "Slides are rebuilt from their text, tables and pictures. Themes, animations, transitions, charts and videos are not carried over.",
+    "group": "ppt",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "merge-powerpoint-presentations",
+    "status": "READY",
+    "sortOrder": 30,
+    "definition": {
+      "files": {
+        "label": "PowerPoint files",
+        "accept": [
+          ".pptx"
+        ],
+        "min": 2,
+        "max": 20
+      },
+      "options": [
+        {
+          "name": "slideSize",
+          "label": "Slide size",
+          "type": "select",
+          "default": "first",
+          "options": [
+            {
+              "value": "first",
+              "label": "Use the size of the first presentation"
+            },
+            {
+              "value": "16:9",
+              "label": "Widescreen 16:9"
+            },
+            {
+              "value": "4:3",
+              "label": "Standard 4:3"
+            }
+          ]
+        },
+        {
+          "name": "includeNotes",
+          "label": "Keep speaker notes",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "pptx"
+    }
+  },
+  {
+    "code": "office_031",
+    "slug": "powerpoint-to-odp",
+    "categoryCode": "cat_office",
+    "name": "PowerPoint to ODP",
+    "khName": "បំលែង PowerPoint ទៅ ODP",
+    "shortDescription": "Save a presentation as an OpenDocument presentation for LibreOffice Impress.",
+    "khShortDesc": "រក្សាទុកបទបង្ហាញជាបទបង្ហាញ OpenDocument សម្រាប់ LibreOffice Impress។",
+    "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "powerpoint-to-odp",
+    "status": "READY",
+    "sortOrder": 31,
+    "definition": {
+      "files": {
+        "label": "PowerPoint file",
+        "accept": [
+          ".pptx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "odp"
+    }
+  },
+  {
+    "code": "office_032",
+    "slug": "odp-to-powerpoint",
+    "categoryCode": "cat_office",
+    "name": "ODP to PowerPoint",
+    "khName": "បំលែង ODP ទៅ PowerPoint",
+    "shortDescription": "Open an OpenDocument presentation as a PowerPoint file.",
+    "khShortDesc": "បើកបទបង្ហាញ OpenDocument ជាឯកសារ PowerPoint។",
+    "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused.",
+    "group": "convert",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "odp-to-powerpoint",
+    "status": "READY",
+    "sortOrder": 32,
+    "definition": {
+      "files": {
+        "label": "ODP file",
+        "accept": [
+          ".odp"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "pptx"
+    }
+  },
+  {
+    "code": "office_033",
+    "slug": "powerpoint-inspector",
+    "categoryCode": "cat_office",
+    "name": "PowerPoint Inspector",
+    "khName": "ពិនិត្យបទបង្ហាញ PowerPoint",
+    "shortDescription": "See what is inside a presentation: slides, words, pictures, tables, notes, hidden slides, links and anything that looks risky.",
+    "khShortDesc": "មើលអ្វីដែលមាននៅក្នុងបទបង្ហាញ៖ ស្លាយ ពាក្យ រូបភាព តារាង កំណត់ចំណាំ ស្លាយលាក់ តំណ និងអ្វីដែលមើលទៅមានហានិភ័យ។",
+    "limitations": "Only reads the file. Nothing is run or changed.",
+    "group": "ppt",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "powerpoint-inspector",
+    "status": "READY",
+    "sortOrder": 33,
+    "definition": {
+      "files": {
+        "label": "PowerPoint file",
+        "accept": [
+          ".pptx"
+        ],
+        "min": 1,
+        "max": 1
+      },
+      "options": [],
+      "output": "json"
+    }
+  },
+  {
+    "code": "office_034",
+    "slug": "remove-office-metadata",
+    "categoryCode": "cat_office",
+    "name": "Remove Office Metadata",
+    "khName": "លុបទិន្នន័យលាក់ក្នុងឯកសារការិយាល័យ",
+    "shortDescription": "Clean the hidden details from Word, Excel, PowerPoint and OpenDocument files: author, company, reviewer names, thumbnails and saved paths.",
+    "khShortDesc": "សម្អាតព័ត៌មានលាក់ពីឯកសារ Word, Excel, PowerPoint និង OpenDocument៖ អ្នកនិពន្ធ ក្រុមហ៊ុន ឈ្មោះអ្នកពិនិត្យ រូបតូច និងផ្លូវរក្សាទុក។",
+    "limitations": "Removes author, company, reviewer names, thumbnails, saved paths and revision data. The visible content is not changed. Macro and password-protected files are refused.",
+    "group": "privacy",
+    "strategy": "SERVER_PYTHON",
+    "engineCode": "remove-office-metadata",
+    "status": "READY",
+    "sortOrder": 34,
+    "definition": {
+      "files": {
+        "label": "Office files",
+        "accept": [
+          ".docx",
+          ".xlsx",
+          ".pptx",
+          ".odt",
+          ".ods",
+          ".odp"
+        ],
+        "min": 1,
+        "max": 10
+      },
+      "options": [
+        {
+          "name": "keepTitle",
+          "label": "Keep the document title",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "anonymizeReviewers",
+          "label": "Replace reviewer names in comments with 'Author'",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "file|zip"
+    }
+  }
+]

@@ -8,7 +8,6 @@ export type ToolStatus =
   | "BLOCKED";
 
 export type CategoryStatus = "PLANNED" | "ACTIVE" | "DISABLED";
-export type ToolTier = "FREE" | "FREEMIUM" | "PRO" | "BUSINESS";
 export type JobStatus = "QUEUED" | "PROCESSING" | "COMPLETED" | "FAILED" | "EXPIRED";
 
 export interface CategorySummary {
@@ -37,8 +36,6 @@ export interface ToolSummary {
   shortDescription?: string | null;
   strategy?: string;
   engineCode?: string | null;
-  tier: ToolTier;
-  premium: boolean;
   status: ToolStatus;
   usable: boolean;
   featured: boolean;
@@ -53,6 +50,12 @@ export interface OptionField {
   min?: number;
   max?: number;
   help?: string;
+  /** Grey hint inside an empty text box. */
+  placeholder?: string;
+  /** A ready-made sample the "Try an example" button fills in. */
+  example?: string;
+  /** Visible lines of a textarea. */
+  rows?: number;
   options?: { value: string; label: string }[];
 }
 
@@ -88,25 +91,9 @@ export interface CategoryDetail {
   relatedCategories: CategorySummary[];
 }
 
-export interface Plan {
-  code: string;
-  name: string;
-  priceCents: number;
-  currency: string;
-  maxFileMb: number;
-  maxPages: number;
-  adsEnabled: boolean;
-  premiumTools: boolean;
-  batchEnabled: boolean;
-  description?: string | null;
-}
-
 export interface PlanLimits {
-  plan: string;
   maxFileMb: number;
   maxPages: number;
-  adsEnabled: boolean;
-  premiumTools: boolean;
   batchEnabled: boolean;
   authenticated: boolean;
 }
