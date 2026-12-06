@@ -81,7 +81,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             max_file_bytes=min(int(lim_raw.get("maxFileBytes", 15 * 1024 * 1024)), cfg.hard_max_file_bytes),
             max_pages=min(int(lim_raw.get("maxPages", 50)), cfg.hard_max_pages),
             max_dpi=min(int(lim_raw.get("maxDpi", 150)), cfg.hard_max_dpi),
-            max_output_bytes=min(int(lim_raw.get("maxOutputBytes", 100 * 1024 * 1024)), cfg.hard_max_file_bytes))
+            max_output_bytes=min(int(lim_raw.get("maxOutputBytes", 100 * 1024 * 1024)), cfg.hard_max_file_bytes),
+            max_batch_bytes=max(1, int(lim_raw.get("maxBatchBytes", 500 * 1024 * 1024))))
 
         async def read(up: UploadFile) -> tuple[str, bytes]:
             data = await up.read(lim.max_file_bytes + 1)  # never buffer more than the limit
@@ -89,12 +90,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 raise ToolError("FILE_TOO_LARGE", f"File is larger than the {lim.max_file_bytes // (1024 * 1024)} MB limit.", 413)
             return up.filename or "file", data
 
-        loaded = [await read(f) for f in files]
+        loaded = []
+        batch_total = 0
+        for f in files:
+            item = await read(f)
+            batch_total += len(item[1])
+            if batch_total > lim.max_batch_bytes:
+                raise ToolError("BATCH_TOO_LARGE", f"The files together are larger than the {lim.max_batch_bytes // (1024 * 1024)} MB batch limit.", 413)
+            loaded.append(item)
         if tool in NO_FILE_TOOLS and loaded:
             raise ToolError("WRONG_FILE_COUNT", "This tool does not take files.")
         extras = {extra_name: await read(extra)} if extra is not None and extra_name else {}
         result = await asyncio.get_running_loop().run_in_executor(
-            None, partial(run_limited, tool, loaded, extras, opts, lim, cfg.timeout_seconds, cfg.memory_limit_mb))
+            None, partial(run_limited, tool, loaded, extras, opts, lim, cfg.timeout_seconds * min(max(len(loaded), 1), 5), cfg.memory_limit_mb))
         safe_name = "".join(c for c in result.filename if c.isalnum() or c in "._- ")[:120] or "result"
         return Response(result.data, media_type=result.mime, headers={
             "X-Result-Filename": safe_name, "X-Result-Meta": json.dumps(result.meta, separators=(",", ":"))})

@@ -221,7 +221,7 @@ public class CatalogSyncService implements ApplicationRunner {
             "extract-pdf-text", "{\"files\":{\"label\":\"PDF file\",\"accept\":[\".pdf\"],\"min\":1,\"max\":1},\"options\":[{\"name\":\"pages\",\"label\":\"Pages (optional)\",\"type\":\"pageRange\"}],\"output\":\"json\"}",
             "remove-pdf-metadata", "{\"files\":{\"label\":\"PDF file\",\"accept\":[\".pdf\"],\"min\":1,\"max\":1},\"options\":[],\"output\":\"pdf\"}",
             "reverse-pdf-pages", "{\"files\":{\"label\":\"PDF file\",\"accept\":[\".pdf\"],\"min\":1,\"max\":1},\"options\":[],\"output\":\"pdf\"}",
-            "convert-pdf-to-grayscale", "{\"files\":{\"label\":\"PDF file\",\"accept\":[\".pdf\"],\"min\":1,\"max\":1},\"options\":[{\"name\":\"dpi\",\"label\":\"DPI\",\"type\":\"select\",\"default\":\"150\",\"options\":[{\"value\":\"72\",\"label\":\"72 DPI\"},{\"value\":\"150\",\"label\":\"150 DPI\"},{\"value\":\"300\",\"label\":\"300 DPI\"}]}],\"output\":\"pdf\"}"
+            "convert-pdf-to-grayscale", "{\"files\":{\"label\":\"PDF files\",\"accept\":[\".pdf\"],\"min\":1,\"max\":50},\"options\":[{\"name\":\"dpi\",\"label\":\"DPI\",\"type\":\"select\",\"default\":\"150\",\"options\":[{\"value\":\"72\",\"label\":\"72 DPI\"},{\"value\":\"150\",\"label\":\"150 DPI\"},{\"value\":\"300\",\"label\":\"300 DPI\"}]}],\"output\":\"pdf\"}"
     );
 
     @Override
@@ -251,6 +251,9 @@ public class CatalogSyncService implements ApplicationRunner {
             boolean archived = p.path("archived").asBoolean(false);
             String engineCode = p.path("engineCode").isNull() ? null : p.path("engineCode").asText();
 
+            String strategy = p.path("strategy").isNull() || p.path("strategy").asText("").isBlank()
+                    ? null : p.path("strategy").asText();
+
             ToolCategory targetCat = resolveCategory(cats, groupCode, slug);
 
             ToolDefinition td = toolsByCode.get(code);
@@ -260,11 +263,14 @@ public class CatalogSyncService implements ApplicationRunner {
                 td.setCode(code);
                 td.setName(p.path("name").asText());
                 td.setSlug(slug);
-                td.setStrategy("SERVER_PYTHON");
+                td.setStrategy(strategy != null ? strategy : "SERVER_PYTHON");
                 td.setSortOrder(p.path("sortOrder").asInt());
                 td.setStatus(st);
                 td.setEnabled(!archived);
                 td.setPublished(st.isUsable() && !archived);
+                if (strategy != null) {
+                    td.setStrategy(strategy);
+                }
                 td.setArchived(archived);
                 td.setEngineCode(engineCode);
                 if (PHASE2_DEFINITIONS.containsKey(slug)) {
@@ -289,6 +295,9 @@ public class CatalogSyncService implements ApplicationRunner {
                 }
                 if (td.getDefinitionJson() == null && baselineBySlug.containsKey(slug)) {
                     applyBaselineJson(td, baselineBySlug.get(slug));
+                }
+                if (strategy != null) {
+                    td.setStrategy(strategy);
                 }
                 td.setArchived(archived);
                 if (archived) {

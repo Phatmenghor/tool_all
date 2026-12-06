@@ -18,11 +18,9 @@ public interface CatalogService {
 
     /** Admin-only: any non-deleted tool by slug, regardless of status / published / enabled / engine. Never cached, never public. */
     ToolDetail getToolForAdmin(String slug, String locale);
-    /** Admin: both locales' editable texts ("en" falls back to the tool's own fields, "kh" to empty). */
+    /** Admin: both locales' editable header texts ("en" falls back to the tool's own fields, "kh" to empty). */
     java.util.Map<String, ToolTranslationDto> getToolTranslations(UUID toolId);
     void updateToolTranslations(UUID toolId, ToolTranslationsUpdate update);
-    /** Admin: replaces definition_json (validated object, size-limited). */
-    void updateToolDefinition(UUID toolId, com.fasterxml.jackson.databind.JsonNode definition);
 
     List<ToolSummary> getPopular(int limit);
     List<ToolSummary> getPopular(int limit, String locale);
@@ -34,6 +32,9 @@ public interface CatalogService {
 
     // admin
     ToolSummary updateTool(UUID id, ToolAdminUpdate update);
+
+    /** Atomically replaces translations / sections / faqs. */
+    ToolSummary updateToolFull(UUID id, ToolFullUpdate update);
     CategorySummary updateCategory(UUID id, CategoryAdminUpdate update);
     List<CategorySummary> getAllCategoriesForAdmin();
     PaginationResponse<CategorySummary> searchCategories(CategoryFilterRequest filter);

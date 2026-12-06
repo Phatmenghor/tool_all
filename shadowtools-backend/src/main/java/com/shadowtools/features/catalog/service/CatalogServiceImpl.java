@@ -113,6 +113,15 @@ public class CatalogServiceImpl implements CatalogService {
         if (f.getGroupSlug() != null && !f.getGroupSlug().isBlank())
             s = s.and((r, q, cb) -> cb.equal(r.get("group").get("slug"), f.getGroupSlug()));
         if (f.getStatus() != null) s = s.and((r, q, cb) -> cb.equal(r.get("status"), f.getStatus()));
+        if (f.getStrategy() != null && !f.getStrategy().isBlank()) {
+            String st = f.getStrategy().trim().toUpperCase(Locale.ROOT);
+            s = switch (st) {
+                case "PYTHON" -> s.and((r, q, cb) -> cb.or(cb.isNull(r.get("strategy")), r.get("strategy").in(List.of("SERVER_PYTHON", "PYTHON_WORKER"))));
+                case "SPRING" -> s.and((r, q, cb) -> r.get("strategy").in(List.of("JAVA_BACKEND", "SERVER_JAVA")));
+                case "FRONTEND" -> s.and((r, q, cb) -> cb.equal(r.get("strategy"), "CLIENT_SIDE"));
+                default -> s.and((r, q, cb) -> cb.equal(r.get("strategy"), st));
+            };
+        }
         if (Boolean.TRUE.equals(f.getUsableOnly())) s = s.and((r, q, cb) -> r.get("status").in(USABLE));
         if (f.getSearch() != null && !f.getSearch().isBlank()) {
             String p = "%" + f.getSearch().toLowerCase(Locale.ROOT).replace("%", "").replace("_", "") + "%";
@@ -245,13 +254,6 @@ public class CatalogServiceImpl implements CatalogService {
                 t.setSlug(newSlug);
             }
         }
-        if (u.getStrategy() != null && !u.getStrategy().isBlank()) t.setStrategy(u.getStrategy().trim());
-        if (u.getEngineCode() != null) t.setEngineCode(blankToNull(u.getEngineCode()));
-        if (u.getLimitations() != null) t.setLimitations(blankToNull(u.getLimitations()));
-        if (u.getVersionLabel() != null && !u.getVersionLabel().isBlank()) t.setVersionLabel(u.getVersionLabel().trim());
-        if (u.getPublished() != null) t.setPublished(u.getPublished());
-        if (u.getEnabled() != null) t.setEnabled(u.getEnabled());
-        if (u.getActive() != null) t.setActive(u.getActive());
         if (u.getStatus() != null) {
             if ((u.getStatus() == ToolStatus.READY || u.getStatus() == ToolStatus.TESTED || u.getStatus() == ToolStatus.IMPLEMENTED)
                     && !toolUsability.isEngineAvailable(t)) {
@@ -265,11 +267,28 @@ public class CatalogServiceImpl implements CatalogService {
         toolTranslationRepository.findByToolIdAndLocale(id, "en").ifPresent(en -> {
             if (u.getName() != null && !u.getName().isBlank()) en.setName(t.getName());
             if (u.getShortDescription() != null) en.setShortDescription(t.getShortDescription());
-            if (u.getLimitations() != null) en.setLimitations(t.getLimitations());
             toolTranslationRepository.save(en);
         });
         auditLogService.record(securityUtils.getCurrentUser().getEmail(), "UPDATE", "TOOL", t.getId().toString(), t.getCode() + " status=" + t.getStatus());
         return tool(t, workerClient.availableTools(), true);
+    }
+
+    @Override
+    @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "categories", allEntries = true),
+            @CacheEvict(cacheNames = "toolDetail", allEntries = true),
+            @CacheEvict(cacheNames = "popularTools", allEntries = true),
+            @CacheEvict(cacheNames = "recentTools", allEntries = true)
+    })
+    public ToolSummary updateToolFull(UUID id, ToolFullUpdate body) {
+        ToolDefinition t = toolRepository.findByIdAndIsDeletedFalse(id).orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        if (body.translations() != null) updateToolTranslations(id, body.translations());
+        if (body.sections() != null) toolContentService.syncSections(id, body.sections());
+        if (body.faqs() != null) toolContentService.syncFaqs(id, body.faqs());
+        ToolDefinition fresh = toolRepository.findByIdAndIsDeletedFalse(id).orElse(t);
+        auditLogService.record(securityUtils.getCurrentUser().getEmail(), "UPDATE_FULL", "TOOL", fresh.getId().toString(), fresh.getSlug());
+        return tool(fresh, workerClient.availableTools(), true);
     }
 
     @Override
@@ -383,52 +402,10 @@ public class CatalogServiceImpl implements CatalogService {
         t.setName(r.getName().trim());
         t.setSlug(r.getSlug());
         t.setShortDescription(blankToNull(r.getShortDescription()));
-        t.setStrategy(r.getStrategy() != null && !r.getStrategy().isBlank() ? r.getStrategy().trim() : "CUSTOM");
-        t.setEngineCode(blankToNull(r.getEngineCode()));
-        t.setLimitations(blankToNull(r.getLimitations()));
-        t.setVersionLabel(r.getVersionLabel() != null && !r.getVersionLabel().isBlank() ? r.getVersionLabel().trim() : "1.0.0");
-        t.setPublished(Boolean.TRUE.equals(r.getPublished()));
-        t.setEnabled(r.getEnabled() == null || Boolean.TRUE.equals(r.getEnabled()));
-        t.setActive(r.getActive() == null || Boolean.TRUE.equals(r.getActive()));
-        if (r.getDefinition() != null) {
-            t.setDefinitionJson(serializeDefinition(r.getDefinition()));
-        }
-        ToolStatus desiredStatus = r.getStatus() != null ? r.getStatus() : ToolStatus.PLANNED;
-        if ((desiredStatus == ToolStatus.READY || desiredStatus == ToolStatus.TESTED || desiredStatus == ToolStatus.IMPLEMENTED)
-                && !toolUsability.isEngineAvailable(t)) {
-            throw BusinessException.unprocessable("This tool has no processing implementation, so it cannot be marked " + desiredStatus);
-        }
-        t.setStatus(desiredStatus);
-        if (r.getTranslations() != null && r.getTranslations().en() != null) {
-            ToolTranslationDto en = r.getTranslations().en();
-            if (en.name() != null && en.name().trim().length() >= 2) t.setName(en.name().trim());
-            if (en.shortDescription() != null) t.setShortDescription(blankToNull(en.shortDescription()));
-            if (en.seoTitle() != null) t.setSeoTitle(blankToNull(en.seoTitle()));
-            if (en.seoDescription() != null) t.setSeoDescription(blankToNull(en.seoDescription()));
-            if (en.keywords() != null) t.setKeywords(blankToNull(en.keywords()));
-            if (en.limitations() != null) t.setLimitations(blankToNull(en.limitations()));
-        }
+        t.setStrategy("CUSTOM");
+        t.setStatus(ToolStatus.PLANNED); // a new tool is always "planned": only the processing service can make it usable
         t = toolRepository.saveAndFlush(t);
-        if (r.getTranslations() != null) {
-            if (r.getTranslations().en() != null) applyTranslation(t, "en", r.getTranslations().en());
-            if (r.getTranslations().kh() != null) applyTranslation(t, "kh", r.getTranslations().kh());
-        }
-        if (r.getSections() != null && !r.getSections().isEmpty()) {
-            for (ToolContentService.SectionDto sec : r.getSections()) {
-                if (sec.titleEn() != null && !sec.titleEn().isBlank() && sec.sectionKey() != null && !sec.sectionKey().isBlank()) {
-                    toolContentService.saveSection(t.getId(), sec);
-                }
-            }
-        } else {
-            toolContentSeeder.seedStarter(t);   // editable starter guide (EN + KH) from the first minute
-        }
-        if (r.getFaqs() != null && !r.getFaqs().isEmpty()) {
-            for (ToolContentService.FaqItemDto faq : r.getFaqs()) {
-                if (faq.questionEn() != null && !faq.questionEn().isBlank() && faq.answerHtmlEn() != null && !faq.answerHtmlEn().isBlank()) {
-                    toolContentService.saveFaq(t.getId(), faq);
-                }
-            }
-        }
+        toolContentSeeder.seedStarter(t);   // editable starter guide (EN + KH) from the first minute
         auditLogService.record(securityUtils.getCurrentUser().getEmail(), "CREATE", "TOOL", t.getId().toString(), t.getCode());
         return tool(t, workerClient.availableTools(), true);
     }
@@ -455,16 +432,23 @@ public class CatalogServiceImpl implements CatalogService {
     @Override
     public Map<String, ToolTranslationDto> getToolTranslations(UUID toolId) {
         ToolDefinition t = toolRepository.findByIdAndIsDeletedFalse(toolId).orElseThrow(() -> BusinessException.notFound("Tool not found"));
-        ToolTranslationDto fallback = new ToolTranslationDto(t.getName(), t.getShortDescription(), null, t.getSeoTitle(), t.getSeoDescription(), t.getKeywords(), t.getLimitations());
+        ToolTranslationDto fallback = new ToolTranslationDto(t.getName(), t.getShortDescription(), t.getSeoTitle(), t.getSeoDescription());
         Map<String, ToolTranslationDto> out = new LinkedHashMap<>();
-        out.put("en", toolTranslationRepository.findByToolIdAndLocale(toolId, "en").map(x -> toDto(x, t)).orElse(fallback));
-        out.put("kh", toolTranslationRepository.findByToolIdAndLocale(toolId, "kh").map(x -> toDto(x, null)).orElse(new ToolTranslationDto(null, null, null, null, null, null, null)));
+        out.put("en", toolTranslationRepository.findByToolIdAndLocale(toolId, "en")
+                .map(tr -> new ToolTranslationDto(
+                        nonBlank(tr.getName(), t.getName()),
+                        nonBlank(tr.getShortDescription(), t.getShortDescription()),
+                        nonBlank(tr.getSeoTitle(), t.getSeoTitle()),
+                        nonBlank(tr.getSeoDescription(), t.getSeoDescription())))
+                .orElse(fallback));
+        out.put("kh", toolTranslationRepository.findByToolIdAndLocale(toolId, "kh")
+                .map(CatalogServiceImpl::toDto)
+                .orElse(new ToolTranslationDto(null, null, null, null)));
         return out;
     }
 
-    private static ToolTranslationDto toDto(ToolTranslation x, ToolDefinition enFallback) {
-        String lim = x.getLimitations() != null ? x.getLimitations() : (enFallback != null ? enFallback.getLimitations() : null);
-        return new ToolTranslationDto(x.getName(), x.getShortDescription(), x.getDescription(), x.getSeoTitle(), x.getSeoDescription(), x.getKeywords(), lim);
+    private static ToolTranslationDto toDto(ToolTranslation x) {
+        return new ToolTranslationDto(x.getName(), x.getShortDescription(), x.getSeoTitle(), x.getSeoDescription());
     }
 
     @Override
@@ -479,13 +463,10 @@ public class CatalogServiceImpl implements CatalogService {
         ToolDefinition t = toolRepository.findByIdAndIsDeletedFalse(toolId).orElseThrow(() -> BusinessException.notFound("Tool not found"));
         if (u.en() != null) {
             applyTranslation(t, "en", u.en());
-            // the English texts also live on the tool itself (public listing, SEO, search): keep both in step
             if (u.en().name() != null && u.en().name().trim().length() >= 2) t.setName(u.en().name().trim());
             if (u.en().shortDescription() != null) t.setShortDescription(blankToNull(u.en().shortDescription()));
-            if (u.en().seoTitle() != null) t.setSeoTitle(blankToNull(u.en().seoTitle()));
-            if (u.en().seoDescription() != null) t.setSeoDescription(blankToNull(u.en().seoDescription()));
-            if (u.en().keywords() != null) t.setKeywords(blankToNull(u.en().keywords()));
-            if (u.en().limitations() != null) t.setLimitations(blankToNull(u.en().limitations()));
+            t.setSeoTitle(blankToNull(u.en().seoTitle()));
+            t.setSeoDescription(blankToNull(u.en().seoDescription()));
             toolRepository.save(t);
         }
         if (u.kh() != null) applyTranslation(t, "kh", u.kh());
@@ -501,44 +482,14 @@ public class CatalogServiceImpl implements CatalogService {
         });
         tr.setName(blankToNull(d.name()));
         tr.setShortDescription(blankToNull(d.shortDescription()));
-        tr.setDescription(blankToNull(d.description()));
         tr.setSeoTitle(blankToNull(d.seoTitle()));
         tr.setSeoDescription(blankToNull(d.seoDescription()));
-        tr.setKeywords(blankToNull(d.keywords()));
-        tr.setLimitations(blankToNull(d.limitations()));
         tr.setNeedsReview(false);
         toolTranslationRepository.save(tr);
     }
 
     private static String blankToNull(String v) {
         return v == null || v.isBlank() ? null : v.trim();
-    }
-
-    private String serializeDefinition(JsonNode definition) {
-        if (definition == null || !definition.isObject()) throw BusinessException.badRequest("The definition must be a JSON object", "INVALID_DEFINITION", null);
-        String json;
-        try {
-            json = mapper.writeValueAsString(definition);
-        } catch (Exception e) {
-            throw BusinessException.badRequest("The definition is not valid JSON", "INVALID_DEFINITION", null);
-        }
-        if (json.length() > 500_000) throw BusinessException.badRequest("The definition is too large", "INVALID_DEFINITION", null);
-        return json;
-    }
-
-    @Override
-    @Transactional
-    @Caching(evict = {
-            @CacheEvict(cacheNames = "toolDetail", allEntries = true),
-            @CacheEvict(cacheNames = "popularTools", allEntries = true),
-            @CacheEvict(cacheNames = "recentTools", allEntries = true)
-    })
-    public void updateToolDefinition(UUID toolId, JsonNode definition) {
-        String json = serializeDefinition(definition);
-        ToolDefinition t = toolRepository.findByIdAndIsDeletedFalse(toolId).orElseThrow(() -> BusinessException.notFound("Tool not found"));
-        t.setDefinitionJson(json);
-        toolRepository.save(t);
-        auditLogService.record(securityUtils.getCurrentUser().getEmail(), "UPDATE", "TOOL_DEFINITION", t.getId().toString(), t.getCode());
     }
 
     // ───────────── mapping ─────────────

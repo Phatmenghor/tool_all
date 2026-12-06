@@ -2,13 +2,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Input } from "@/components/ui/input";
+import { AppInput } from "@/components/custom";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Checkbox } from "@/components/ui/checkbox";
 
-const labelCls = "text-xs font-medium text-muted-foreground";
+const labelCls = "text-xs font-medium text-foreground/80";
 
 export function FieldShell({ id, label, required, hint, className, children }: { id?: string; label: string; required?: boolean; hint?: ReactNode; className?: string; children: ReactNode }) {
   return (
@@ -22,10 +22,10 @@ export function FieldShell({ id, label, required, hint, className, children }: {
   );
 }
 
-export function TextInput({ id, label, value, onChange, disabled, placeholder, required, className }: { id: string; label: string; value: string; onChange: (v: string) => void; disabled?: boolean; placeholder?: string; required?: boolean; className?: string }) {
+export function TextInput({ id, label, value, onChange, disabled, placeholder, required, className, type = "text", min, max, step, lang }: { id: string; label: string; value: string; onChange: (v: string) => void; disabled?: boolean; placeholder?: string; required?: boolean; className?: string; type?: string; min?: number; max?: number; step?: number; lang?: string }) {
   return (
     <FieldShell id={id} label={label} required={required} className={className}>
-      <Input id={id} value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled} placeholder={placeholder ?? `Enter ${label.toLowerCase()}`} autoComplete="off" />
+      <AppInput id={id} type={type} min={min} max={max} step={step} lang={lang} value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled} placeholder={placeholder ?? `Enter ${label.toLowerCase()}`} autoComplete="off" className="h-10" />
     </FieldShell>
   );
 }
@@ -53,9 +53,9 @@ export function SelectInput({ id, label, value, onChange, options, disabled, pla
   );
 }
 
-export function CheckInput({ label, hint, checked, onChange, disabled }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
+export function CheckInput({ label, hint, checked, onChange, disabled, className }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; className?: string }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-border p-3">
+    <label className={`flex cursor-pointer items-center gap-3 rounded-2xl border border-border p-3 ${className ?? ""}`}>
       <Checkbox checked={checked} onCheckedChange={(c) => onChange(c === true)} disabled={disabled} />
       <span>
         <span className="block text-sm font-medium">{label}</span>
@@ -66,14 +66,17 @@ export function CheckInput({ label, hint, checked, onChange, disabled }: { label
 }
 
 /** Titled group of fields inside a form modal (General, SEO & Content ...). */
-export function FormSection({ title, description, children, className }: { title: string; description?: string; children: ReactNode; className?: string }) {
+export function FormSection({ title, description, aside, children, className }: { title: string; description?: string; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`space-y-4 ${className ?? ""}`} aria-label={title}>
-      <div className="border-b border-border/60 pb-2">
-        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-        {description && <p className="text-xs text-muted-foreground">{description}</p>}
+    <section className={`space-y-5 ${className ?? ""}`} aria-label={title}>
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-3">
+        <div className="min-w-0 space-y-0.5">
+          <h3 className="text-[15px] font-semibold tracking-tight text-foreground">{title}</h3>
+          {description && <p className="text-xs text-muted-foreground">{description}</p>}
+        </div>
+        {aside && <div className="shrink-0">{aside}</div>}
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">{children}</div>
+      <div className="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">{children}</div>
     </section>
   );
 }

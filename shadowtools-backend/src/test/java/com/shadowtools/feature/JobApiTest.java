@@ -132,7 +132,7 @@ class JobApiTest extends AbstractApiTest {
         mvc.perform(job("no-such-tool", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
         mvc.perform(job("summarize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
         mvc.perform(job("optimize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound()); // archived
-        mvc.perform(job("sign-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())         // implemented, but stub worker does not report it
+        mvc.perform(job("ocr-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())          // implemented SERVER_PYTHON tool, but stub worker does not report it
                 .andExpect(jsonPath("$.data.errorCode").value("TOOL_UNAVAILABLE"));
         assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process"))).isEmpty();             // never reached the worker
     }
@@ -183,5 +183,77 @@ class JobApiTest extends AbstractApiTest {
         assertThat(d.path("jobsLast24h").asInt()).isGreaterThanOrEqualTo(1);
         assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(957);
         assertThat(d.path("topTools7d")).isNotEmpty();
+    }
+
+    // ───────────────────────── multi-file batches ─────────────────────────
+
+    @Test
+    void multiFilePdfToolForwardsEveryFileAndBatchLimitsToTheWorker() throws Exception {
+        mvc.perform(job("compress-pdf", "{}", ip(), pdf("a.pdf"), pdf("b.pdf"), pdf("c.pdf"))).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.status").value("COMPLETED"));
+        var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process") && q.body().contains("compress-pdf")).findFirst().orElseThrow();
+        assertThat(call.body()).contains("a.pdf").contains("b.pdf").contains("c.pdf");
+        // batch ceilings are passed to the worker: combined input 20 MB and combined result 80 MB (see application-test.yaml)
+        assertThat(call.body()).contains("\"maxBatchBytes\":20971520").contains("\"maxOutputBytes\":83886080");
+    }
+
+    @Test
+    void singleFileJobKeepsThePerFileOutputCeiling() throws Exception {
+        mvc.perform(job("compress-pdf", "{}", ip(), pdf("only.pdf"))).andExpect(status().isCreated());
+        var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process") && q.body().contains("compress-pdf")).findFirst().orElseThrow();
+        assertThat(call.body()).contains("\"maxOutputBytes\":62914560");   // 4 x 15 MB, unchanged for a single file
+    }
+
+    @Test
+    void multiFileResultMetaItemsAreReturnedOnTheJobResponse() throws Exception {
+        WORKER.respond(WorkerStubs.okWithMeta("{\"filesCount\":2,\"succeeded\":2,\"failed\":0,\"items\":[{\"input\":\"a.pdf\",\"output\":\"a_compressed.pdf\",\"sizeBytes\":10,\"status\":\"ok\"},{\"input\":\"b.pdf\",\"output\":\"b_compressed.pdf\",\"sizeBytes\":12,\"status\":\"ok\"}]}"));
+        JsonNode j = body(mvc.perform(job("compress-pdf", "{}", ip(), pdf("a.pdf"), pdf("b.pdf"))).andExpect(status().isCreated()).andReturn()).path("data");
+        JsonNode meta = new com.fasterxml.jackson.databind.ObjectMapper().readTree(j.path("metaJson").asText());
+        assertThat(meta.path("filesProcessed").asInt(meta.path("filesCount").asInt())).isEqualTo(2);
+        assertThat(meta.path("items")).hasSize(2);
+        assertThat(meta.path("items").get(1).path("output").asText()).isEqualTo("b_compressed.pdf");
+    }
+
+    @Test
+    void oversizedMetaIsSlimmedInsteadOfFailingTheJob() throws Exception {
+        StringBuilder items = new StringBuilder();
+        for (int i = 0; i < 100; i++) {
+            if (i > 0) items.append(',');
+            items.append("{\"input\":\"file").append(i).append(".pdf\",\"output\":\"file").append(i).append("_compressed.pdf\",\"sizeBytes\":1,\"status\":\"ok\",\"meta\":{\"note\":\"")
+                    .append("x".repeat(250)).append("\"}}");
+        }
+        WORKER.respond(WorkerStubs.okWithMeta("{\"filesCount\":100,\"items\":[" + items + "]}"));
+        JsonNode j = body(mvc.perform(job("compress-pdf", "{}", ip(), pdf("a.pdf"), pdf("b.pdf"))).andExpect(status().isCreated()).andReturn()).path("data");
+        String metaJson = j.path("metaJson").asText();
+        assertThat(metaJson.length()).isLessThanOrEqualTo(20000);
+        JsonNode meta = new com.fasterxml.jackson.databind.ObjectMapper().readTree(metaJson);
+        assertThat(meta.path("filesCount").asInt()).isEqualTo(100);
+        assertThat(meta.path("items").size() == 100 && !meta.path("items").get(0).has("meta") || meta.path("itemsOmitted").asBoolean()).isTrue();
+    }
+
+    @Test
+    void batchTotalAboveTheCeilingIsRejectedWithoutReachingTheWorker() throws Exception {
+        byte[] twelveMb = new byte[12 * 1024 * 1024];   // each file is under the 15 MB per-file limit, together they exceed the 20 MB batch ceiling
+        System.arraycopy("%PDF-1.4".getBytes(), 0, twelveMb, 0, 8);
+        mvc.perform(job("compress-pdf", "{}", ip(), new MockMultipartFile("files", "a.pdf", "application/pdf", twelveMb), new MockMultipartFile("files", "b.pdf", "application/pdf", twelveMb)))
+                .andExpect(status().isPayloadTooLarge()).andExpect(jsonPath("$.data.errorCode").value("BATCH_TOO_LARGE"));
+        assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process"))).isEmpty();
+    }
+
+    @Test
+    void multiFileStillEnforcesPerFileTypeAndSizeRules() throws Exception {
+        mvc.perform(job("compress-pdf", "{}", ip(), pdf("a.pdf"), new MockMultipartFile("files", "note.txt", "text/plain", "hello".getBytes())))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.data.errorCode").value("UNSUPPORTED_FILE_TYPE"));
+        mvc.perform(job("compress-pdf", "{}", ip(), pdf("a.pdf"), new MockMultipartFile("files", "fake.pdf", "application/pdf", "not a pdf at all".getBytes())))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.data.errorCode").value("INVALID_FILE_SIGNATURE"));
+        mvc.perform(job("compress-pdf", "{}", ip(), pdf("a.pdf"), new MockMultipartFile("files", "big.pdf", "application/pdf", new byte[16 * 1024 * 1024])))
+                .andExpect(status().isPayloadTooLarge()).andExpect(jsonPath("$.data.errorCode").value("FILE_TOO_LARGE"));
+    }
+
+    @Test
+    void moreThanFiftyFilesAreRejected() throws Exception {
+        MockMultipartFile[] many = new MockMultipartFile[51];
+        for (int i = 0; i < many.length; i++) many[i] = pdf("f" + i + ".pdf");
+        mvc.perform(job("compress-pdf", "{}", ip(), many)).andExpect(status().isBadRequest()).andExpect(jsonPath("$.data.errorCode").value("WRONG_FILE_COUNT"));
     }
 }

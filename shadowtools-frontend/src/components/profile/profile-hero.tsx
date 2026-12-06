@@ -5,6 +5,7 @@
 import { useRef } from "react";
 import { Camera, Loader2 } from "lucide-react";
 import { AppImage } from "@/components/custom/app-image";
+import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ProfileAvatar } from "@/components/profile/profile-parts";
 import { useProfileImages } from "@/components/profile/use-profile-images";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
@@ -19,7 +20,7 @@ function coverFallback(seed: string) {
 
 export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bottom" | "all"; className?: string }) {
   const { currentUser } = useAuthState();
-  const { busy, change } = useProfileImages();
+  const { busy, progress, change } = useProfileImages();
   const coverInput = useRef<HTMLInputElement>(null);
   const avatarInput = useRef<HTMLInputElement>(null);
   if (!currentUser) return null;
@@ -48,7 +49,9 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
           className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-xl bg-background px-3 py-2 text-sm font-semibold shadow-lg ring-1 ring-border hover:bg-muted"
         >
           {busy === "coverUrl" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
-          <span className="hidden sm:inline">{currentUser.coverUrl ? "Edit cover photo" : "Add cover photo"}</span>
+          <span className="hidden sm:inline">
+            {busy === "coverUrl" ? `${progress}%` : currentUser.coverUrl ? "Edit cover photo" : "Add cover photo"}
+          </span>
         </button>
         <input ref={coverInput} type="file" accept="image/*" hidden onChange={(e) => { change("coverUrl", e.target.files?.[0]); e.target.value = ""; }} />
       </div>
@@ -76,6 +79,14 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
           </p>
         </div>
       </header>
+      {busy && progress > 0 && (
+        <div className="mt-3 px-4 sm:px-0">
+          <ActivityProgress
+            label={busy === "avatarUrl" ? "Uploading profile photo…" : "Uploading cover photo…"}
+            percent={progress}
+          />
+        </div>
+      )}
     </div>
   );
 }

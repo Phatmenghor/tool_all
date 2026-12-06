@@ -32,7 +32,6 @@ export async function toolMetadata(category: string | undefined, tool: string): 
   return {
     title,
     description,
-    keywords: d.keywords?.split(",").map((k) => k.trim()),
     alternates: { canonical: path },
     // Only working tools are indexed; planned / blocked tool pages stay browsable but out of search results.
     robots: isLive(d.tool.status) ? { index: true, follow: true } : { index: false, follow: true },
@@ -68,32 +67,37 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
       {faq.length > 0 && live && <JsonLd data={faqLd(faq)} />}
       {live && <JsonLd data={softwareLd(tool.name, d.seoDescription || tool.shortDescription || tool.name, path, "BusinessApplication")} />}
 
-      <header className="flex items-center gap-3 rounded-2xl border border-border bg-card px-3 py-2.5 shadow-2xs sm:gap-4 sm:px-4 sm:py-3">
+      <header className="flex items-center gap-2.5 rounded-2xl border border-border bg-card px-2.5 py-2 shadow-2xs sm:gap-4 sm:px-4 sm:py-3">
         <AppLink
           href={ROUTES.PUBLIC.TOOLS}
+          title={t("nav.tools")}
           aria-label={t("nav.tools")}
-          className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-border px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-0 rounded-full border border-border px-0 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:w-auto sm:gap-1.5 sm:px-3"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden sm:inline">{t("nav.tools")}</span>
+          <span className="sr-only sm:not-sr-only">{t("nav.tools")}</span>
         </AppLink>
         <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10"
           style={{ background: visual.gradient, boxShadow: visual.glow }}
           aria-hidden="true"
         >
-          <visual.Icon className="h-5 w-5" strokeWidth={1.9} />
+          <visual.Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.9} />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <h1 className="text-base font-bold leading-snug tracking-tight text-foreground sm:text-xl">{tool.name}</h1>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-x-2.5 sm:gap-y-1">
+            <h1 className="truncate text-sm font-bold leading-snug tracking-tight text-foreground sm:text-xl">
+              {tool.name}
+            </h1>
             {!live && <AppBadge variant="outline">{tool.status === "BLOCKED" ? "Unavailable" : "Coming soon"}</AppBadge>}
           </div>
           {tool.shortDescription && (
-            <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:line-clamp-1 sm:text-sm">{tool.shortDescription}</p>
+            <p className="line-clamp-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              {tool.shortDescription}
+            </p>
           )}
         </div>
-        <FavoriteToolButton toolId={tool.id} compact />
+        <FavoriteToolButton tool={tool} compact />
       </header>
 
       <ToolWorkspace detail={d} />
@@ -102,8 +106,6 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
 
       <ToolDetailsSection
         locale={locale}
-        tool={tool}
-        limitations={d.limitations}
         definition={definition}
         content={content}
       />

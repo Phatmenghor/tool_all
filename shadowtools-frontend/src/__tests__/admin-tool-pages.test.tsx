@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import PreviewPage from "@/app/(dashboard)/admin/tools/[slug]/page";
 import EditPage from "@/app/(dashboard)/admin/tools/[slug]/edit/page";
 
@@ -13,7 +13,12 @@ const preview = vi.hoisted(() => ({
   translations: { en: { name: "Retention Builder" }, kh: { name: "អ្នកបង្កើត" } },
 }));
 
-vi.mock("next/navigation", () => ({ useParams: () => ({ slug: "retention-builder" }), useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }), usePathname: () => "/admin/tools/retention-builder" }));
+vi.mock("next/navigation", () => ({
+  useParams: () => ({ slug: "retention-builder" }),
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }),
+  usePathname: () => "/admin/tools/retention-builder",
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("@/hooks/use-router", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }) }));
 vi.mock("@/redux/store", () => ({ useAppDispatch: () => vi.fn(), useAppSelector: (sel: (s: unknown) => unknown) => sel({ admin: { categories: [{ id: "c1", name: "Data", slug: "data" }] } }) }));
 vi.mock("@/redux/features/admin/store/thunks/admin-thunks", () => ({ fetchAdminCategoriesService: () => ({ type: "x" }) }));
@@ -30,6 +35,7 @@ describe("Admin tool pages", () => {
   it("Preview page: preview only, with an Edit link and an Open public page link, and no edit tabs", async () => {
     render(<PreviewPage />);
     await waitFor(() => expect(screen.getByTestId("workspace")).toBeInTheDocument());
+    expect(screen.getByRole("button", { name: "Preview language" })).toHaveTextContent("English");
     expect(screen.getByRole("link", { name: /Edit tool/ })).toHaveAttribute("href", "/admin/tools/retention-builder/edit");
     expect(screen.getByRole("link", { name: /Open public page/ })).toHaveAttribute("href", "/retention-builder");
     expect(screen.queryByRole("tab")).toBeNull();
@@ -39,13 +45,20 @@ describe("Admin tool pages", () => {
     expect(screen.getByText("About")).toBeInTheDocument(); // customer guide card from the database content
   });
 
-  it("Edit page: three edit tabs and a Preview link back to /admin/tools/[slug]", async () => {
+  it("Edit page: 3 tabs (no JSON tab), switches tab panels, and has no header status row", async () => {
     render(<EditPage />);
     await waitFor(() => expect(screen.getAllByRole("tab").length).toBe(3));
-    expect(screen.getAllByRole("tab").map((x) => x.textContent)).toEqual(["General, Text & Definition", "Guide & Content (EN / KH)", "FAQs (EN / KH)"]);
+    expect(screen.getAllByRole("tab").map((x) => x.textContent)).toEqual(["Header", "Guide & Content (EN / KH)", "FAQs (EN / KH)"]);
+    expect(screen.getByTestId("text-tab")).toBeInTheDocument();
+    expect(screen.queryByTestId("json-tab")).toBeNull();
+    expect(screen.queryByTestId("tool-status-row")).toBeNull();
     expect(screen.getByRole("link", { name: /Preview tool/ })).toHaveAttribute("href", "/admin/tools/retention-builder");
     expect(screen.getByRole("heading", { name: "Edit: Retention Builder" })).toBeInTheDocument();
-    expect(screen.getByTestId("general-settings-card")).toBeInTheDocument();
-    expect(screen.getByTestId("definition-editor")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Guide & Content (EN / KH)" }));
+    await waitFor(() => expect(screen.getByTestId("guide-tab")).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole("tab", { name: "FAQs (EN / KH)" }));
+    await waitFor(() => expect(screen.getByTestId("faq-tab")).toBeInTheDocument());
   });
 });

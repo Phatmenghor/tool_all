@@ -1,0 +1,294 @@
+/**
+ * Browser-side converters for the remaining PDF category tools: TIFF -> PDF, Markdown -> PDF, PDF -> HTML,
+ * PDF -> Excel, PDF -> PowerPoint. Heavy libraries (utif2, marked, exceljs, pptxgenjs, pako) are imported lazily
+ * inside each function so they never reach the initial page bundle.
+ */
+import { PDFDocument, StandardFonts, rgb, type PDFFont } from "@cantoo/pdf-lib";
+import { encodePng, extractImagesFromPdf } from "./extract-images-engine";
+import { extractTablesFromPdf, DEFAULT_EXTRACT_TABLES_OPTIONS, type ExtractedPdfTable } from "@/tools/engines/extract-pdf-tables";
+import { PAPER_SIZES, extractPdfPagesText, pdfBlob, renderPdfPagesToImages, stemOf, type PaperSizePreset, type RenderedPageImage } from "./pdf-shared";
+import type { GeneratedPdfOutput } from "./organize-engines";
+
+const readBytes = async (b: Blob): Promise<Uint8Array> => {
+  if (typeof b.arrayBuffer === "function") return new Uint8Array(await b.arrayBuffer());
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(new Uint8Array(r.result as ArrayBuffer)); r.onerror = () => rej(r.error); r.readAsArrayBuffer(b); });
+};
+const readText = async (b: Blob): Promise<string> => new TextDecoder("utf-8").decode(await readBytes(b));
+
+// ───────────────────────── TIFF -> PDF ─────────────────────────
+
+export interface TiffFrame { width: number; height: number; png: Uint8Array }
+
+/** Every frame (page) of a TIFF as a PNG. Multi-page TIFFs yield several frames. */
+export async function decodeTiffFrames(file: Blob): Promise<TiffFrame[]> {
+  const UTIF = (await import("utif2")).default as unknown as {
+    decode: (b: ArrayBuffer | Uint8Array) => { width: number; height: number; t256?: number[]; t257?: number[] }[];
+    decodeImage: (b: ArrayBuffer | Uint8Array, ifd: unknown) => void;
+    toRGBA8: (ifd: unknown) => Uint8Array;
+  };
+  const bytes = await readBytes(file);
+  let ifds: ReturnType<typeof UTIF.decode>;
+  try { ifds = UTIF.decode(bytes); } catch { throw new Error("This file is not a valid TIFF image."); }
+  const frames: TiffFrame[] = [];
+  for (const ifd of ifds) {
+    if (!ifd || !(ifd.t256 || ifd.width)) continue;
+    UTIF.decodeImage(bytes, ifd);
+    const width = ifd.width, height = ifd.height;
+    if (!width || !height) continue;
+    const rgba = UTIF.toRGBA8(ifd);
+    frames.push({ width, height, png: await encodePng({ width, height, colorType: 6, bitDepth: 8, data: rgba }) });
+  }
+  if (frames.length === 0) throw new Error("No readable pages were found in this TIFF.");
+  return frames;
+}
+
+export async function tiffToPdf(
+  files: File[],
+  options: { pageSize: PaperSizePreset; margin: number; combine: boolean },
+  onProgress?: (pct: number) => void,
+): Promise<GeneratedPdfOutput[]> {
+  const out: GeneratedPdfOutput[] = [];
+  const build = async (sources: { name: string; frames: TiffFrame[] }[], outName: string) => {
+    const doc = await PDFDocument.create();
+    const margin = Math.max(0, Math.min(72, options.margin ?? 16));
+    for (const src of sources) {
+      for (const f of src.frames) {
+        const img = await doc.embedPng(f.png);
+        const [pw, ph] = options.pageSize === "fit" ? [f.width + margin * 2, f.height + margin * 2] : PAPER_SIZES[options.pageSize] ?? PAPER_SIZES.A4;
+        const page = doc.addPage([pw, ph]);
+        const scale = Math.min(Math.max(20, pw - margin * 2) / f.width, Math.max(20, ph - margin * 2) / f.height);
+        page.drawImage(img, { x: (pw - f.width * scale) / 2, y: (ph - f.height * scale) / 2, width: f.width * scale, height: f.height * scale });
+      }
+    }
+    return { filename: outName, blob: pdfBlob(await doc.save()), pageCount: doc.getPageCount() } as GeneratedPdfOutput;
+  };
+  const decoded: { name: string; frames: TiffFrame[] }[] = [];
+  for (let i = 0; i < files.length; i++) {
+    decoded.push({ name: files[i].name, frames: await decodeTiffFrames(files[i]) });
+    onProgress?.(Math.round(((i + 1) / files.length) * 60));
+  }
+  if (options.combine) out.push(await build(decoded, decoded.length === 1 ? `${stemOf(decoded[0].name)}.pdf` : "tiff_combined.pdf"));
+  else for (const d of decoded) out.push(await build([d], `${stemOf(d.name)}.pdf`));
+  onProgress?.(100);
+  return out;
+}
+
+// ───────────────────────── Markdown -> PDF ─────────────────────────
+
+type MdToken = { type: string; raw?: string; text?: string; depth?: number; tokens?: MdToken[]; items?: MdToken[]; ordered?: boolean; start?: number | ""; lang?: string; href?: string; header?: { text: string }[]; rows?: { text: string }[][] };
+interface Run { text: string; bold?: boolean; italic?: boolean; code?: boolean }
+
+const WIN_ANSI = /[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/g;
+const clean = (s: string) => s.replace(/‘|’/g, "'").replace(/“|”/g, '"').replace(/–|—/g, "-").replace(/•/g, "*").replace(/…/g, "...").replace(WIN_ANSI, "?");
+const decodeEntities = (s: string) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+function inlineRuns(tokens: MdToken[] | undefined, base: Omit<Run, "text"> = {}): Run[] {
+  const runs: Run[] = [];
+  for (const t of tokens ?? []) {
+    switch (t.type) {
+      case "strong": runs.push(...inlineRuns(t.tokens, { ...base, bold: true })); break;
+      case "em": runs.push(...inlineRuns(t.tokens, { ...base, italic: true })); break;
+      case "codespan": runs.push({ text: decodeEntities(t.text ?? ""), ...base, code: true }); break;
+      case "link": runs.push(...inlineRuns(t.tokens, base), { text: ` (${t.href})`, ...base }); break;
+      case "br": runs.push({ text: "\n", ...base }); break;
+      case "image": runs.push({ text: `[image: ${t.text ?? ""}]`, ...base, italic: true }); break;
+      case "del": runs.push(...inlineRuns(t.tokens, base)); break;
+      default: runs.push({ text: decodeEntities(t.text ?? t.raw ?? ""), ...base });
+    }
+  }
+  return runs;
+}
+
+export async function markdownToPdf(source: { name: string; content: string }, options: { pageSize: Exclude<PaperSizePreset, "fit">; fontSize: number }): Promise<GeneratedPdfOutput> {
+  const { marked } = await import("marked");
+  const tokens = marked.lexer(source.content) as unknown as MdToken[];
+  const doc = await PDFDocument.create();
+  const fonts = {
+    regular: await doc.embedFont(StandardFonts.Helvetica), bold: await doc.embedFont(StandardFonts.HelveticaBold),
+    italic: await doc.embedFont(StandardFonts.HelveticaOblique), boldItalic: await doc.embedFont(StandardFonts.HelveticaBoldOblique), mono: await doc.embedFont(StandardFonts.Courier),
+  };
+  const [pw, ph] = PAPER_SIZES[options.pageSize] ?? PAPER_SIZES.A4;
+  const margin = 54, maxW = pw - margin * 2;
+  const body = Math.max(8, Math.min(20, options.fontSize || 11));
+  let page = doc.addPage([pw, ph]);
+  let y = ph - margin;
+  const ink = rgb(0.1, 0.1, 0.14);
+  const ensure = (h: number) => { if (y - h < margin) { page = doc.addPage([pw, ph]); y = ph - margin; } };
+  const fontOf = (r: Run): PDFFont => (r.code ? fonts.mono : r.bold && r.italic ? fonts.boldItalic : r.bold ? fonts.bold : r.italic ? fonts.italic : fonts.regular);
+
+  /** Word-wraps styled runs and draws them. `indent` shifts the left edge; returns nothing, moves `y`. */
+  const paragraph = (runs: Run[], size: number, indent = 0, color = ink, bullet?: string) => {
+    const width = maxW - indent;
+    type Word = { text: string; font: PDFFont; w: number };
+    const words: Word[] = [];
+    for (const r of runs) for (const part of clean(r.text).split(/(\s+)/)) {
+      if (!part) continue;
+      if (part.includes("\n")) { words.push({ text: "\n", font: fontOf(r), w: 0 }); continue; }
+      const f = fontOf(r);
+      words.push({ text: part, font: f, w: f.widthOfTextAtSize(part, size) });
+    }
+    const lines: Word[][] = [[]];
+    let cur = 0;
+    for (const w of words) {
+      if (w.text === "\n") { lines.push([]); cur = 0; continue; }
+      if (/^\s+$/.test(w.text) && cur === 0) continue;
+      if (cur + w.w > width && lines[lines.length - 1].length && !/^\s+$/.test(w.text)) { lines.push([]); cur = 0; }
+      lines[lines.length - 1].push(w); cur += w.w;
+    }
+    const lh = size * 1.4;
+    lines.forEach((ln, i) => {
+      ensure(lh);
+      y -= lh;
+      let x = margin + indent;
+      if (i === 0 && bullet) page.drawText(clean(bullet), { x: x - size * 1.4, y, size, font: fonts.regular, color });
+      for (const w of ln) { page.drawText(w.text, { x, y, size, font: w.font, color }); x += w.w; }
+    });
+  };
+  const gap = (h: number) => { y -= h; };
+
+  const block = (list: MdToken[], indent = 0) => {
+    for (const t of list) {
+      switch (t.type) {
+        case "heading": {
+          const size = [0, 22, 18, 15, 13, 12, 11][t.depth ?? 1] ?? 12;
+          ensure(size * 2); gap(size * 0.6);
+          paragraph(inlineRuns(t.tokens, { bold: true }), size, indent);
+          if ((t.depth ?? 1) <= 2) { page.drawLine({ start: { x: margin, y: y - 3 }, end: { x: pw - margin, y: y - 3 }, thickness: 0.5, color: rgb(0.8, 0.8, 0.84) }); gap(4); }
+          gap(size * 0.3); break;
+        }
+        case "paragraph": paragraph(inlineRuns(t.tokens), body, indent); gap(body * 0.6); break;
+        case "text": paragraph(inlineRuns(t.tokens ?? [{ type: "text", text: t.text }]), body, indent); break;
+        case "space": gap(body * 0.4); break;
+        case "hr": ensure(12); gap(6); page.drawLine({ start: { x: margin, y }, end: { x: pw - margin, y }, thickness: 0.8, color: rgb(0.7, 0.7, 0.75) }); gap(8); break;
+        case "code": {
+          const lines = clean(t.text ?? "").split("\n");
+          const size = body - 1, lh = size * 1.35;
+          gap(2);
+          for (const l of lines) {
+            ensure(lh); y -= lh;
+            page.drawRectangle({ x: margin + indent, y: y - 2.5, width: maxW - indent, height: lh, color: rgb(0.95, 0.95, 0.97) });
+            page.drawText(l.slice(0, Math.floor((maxW - indent - 8) / (size * 0.6))), { x: margin + indent + 4, y, size, font: fonts.mono, color: ink });
+          }
+          gap(body * 0.7); break;
+        }
+        case "blockquote": block(t.tokens ?? [], indent + 14); break;
+        case "list": {
+          let n = typeof t.start === "number" ? t.start : 1;
+          for (const item of t.items ?? []) {
+            const label = t.ordered ? `${n++}.` : "-";
+            const inner = (item.tokens ?? []).filter((x) => x.type !== "space");
+            const first = inner[0] && (inner[0].type === "text" || inner[0].type === "paragraph") ? inner[0] : null;
+            paragraph(first ? inlineRuns(first.tokens ?? [{ type: "text", text: first.text }]) : [{ text: "" }], body, indent + 18, ink, label);
+            block(inner.slice(first ? 1 : 0), indent + 18);
+          }
+          gap(body * 0.4); break;
+        }
+        case "table": {
+          const header = (t.header ?? []).map((c) => c.text), rows = (t.rows ?? []).map((r) => r.map((c) => c.text));
+          const cols = Math.max(header.length, ...rows.map((r) => r.length), 1), cw = (maxW - indent) / cols, size = body - 1, lh = size * 1.5;
+          const row = (cells: string[], bold: boolean) => {
+            ensure(lh); y -= lh;
+            cells.forEach((c, i) => page.drawText(clean(decodeEntities(c)).slice(0, Math.max(1, Math.floor(cw / (size * 0.5)))), { x: margin + indent + i * cw + 2, y, size, font: bold ? fonts.bold : fonts.regular, color: ink }));
+            page.drawLine({ start: { x: margin + indent, y: y - 3 }, end: { x: pw - margin, y: y - 3 }, thickness: 0.4, color: rgb(0.8, 0.8, 0.84) });
+          };
+          row(header, true); rows.forEach((r) => row(r, false)); gap(body * 0.6); break;
+        }
+        case "html": break;
+        default: if (t.raw?.trim()) paragraph([{ text: t.raw }], body, indent);
+      }
+    }
+  };
+  block(tokens);
+  return { filename: `${stemOf(source.name)}.pdf`, blob: pdfBlob(await doc.save()), pageCount: doc.getPageCount() };
+}
+
+// ───────────────────────── PDF -> HTML ─────────────────────────
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export async function pdfToHtmlResult(file: File, options: { pages?: string; password?: string; includeImages?: boolean }, onProgress?: (pct: number) => void): Promise<{ filename: string; html: string; pageCount: number; images: number }> {
+  const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, (p) => onProgress?.(Math.round(p * 0.7)));
+  const byPage = new Map<number, string[]>();
+  let imageCount = 0;
+  if (options.includeImages !== false) {
+    try {
+      const ex = await extractImagesFromPdf(file, { password: options.password, minSize: 24 });
+      let total = 0;
+      for (const im of ex.images) {
+        total += im.blob.size;
+        if (total > 20 * 1024 * 1024) break;
+        const bytes = await readBytes(im.blob);
+        let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        const mime = im.format === "jpg" ? "image/jpeg" : "image/png";
+        if (im.format === "jp2") continue;
+        const arr = byPage.get(im.pageNumber) ?? [];
+        arr.push(`<figure><img alt="${esc(im.filename)}" width="${im.width}" height="${im.height}" src="data:${mime};base64,${btoa(bin)}"></figure>`);
+        byPage.set(im.pageNumber, arr); imageCount++;
+      }
+    } catch { /* pictures are optional */ }
+  }
+  const title = stemOf(file.name);
+  const sections = res.pages.map((p) => {
+    const heads = new Set(p.headings ?? []);
+    const body = p.lines.map((l) => (heads.has(l) ? `<h2>${esc(l)}</h2>` : `<p>${esc(l)}</p>`)).join("\n    ");
+    return `  <section id="page-${p.page}" aria-label="Page ${p.page}">\n    <h3 class="pg">Page ${p.page}</h3>\n    ${body}\n    ${(byPage.get(p.page) ?? []).join("\n    ")}\n  </section>`;
+  }).join("\n");
+  const html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(title)}</title>\n<style>body{font:16px/1.6 system-ui,sans-serif;max-width:780px;margin:2rem auto;padding:0 1rem;color:#1a1a22}section{border-top:1px solid #ddd;padding:1rem 0}.pg{color:#777;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}img{max-width:100%;height:auto}figure{margin:1rem 0}</style>\n</head>\n<body>\n  <h1>${esc(title)}</h1>\n${sections}\n</body>\n</html>\n`;
+  onProgress?.(100);
+  return { filename: `${title}.html`, html, pageCount: res.pageCount, images: imageCount };
+}
+
+// ───────────────────────── PDF -> Excel ─────────────────────────
+
+export async function pdfToXlsxResult(file: File, options: { pages?: string; password?: string }, onProgress?: (pct: number) => void): Promise<{ filename: string; blob: Blob; sheets: number; tables: number }> {
+  const extracted = await extractTablesFromPdf(file, { ...DEFAULT_EXTRACT_TABLES_OPTIONS, pages: options.pages ?? "" }, options.password, (p) => onProgress?.(Math.round(p * 0.7)));
+  let tables: ExtractedPdfTable[] = extracted.tables;
+  let fromText = false;
+  if (tables.length === 0) {
+    fromText = true;
+    const txt = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true });
+    tables = txt.pages.filter((p) => p.lines.length).map((p, i) => ({ id: `p${p.page}-t${i + 1}`, page: p.page, table: 1, rows: p.lines.map((l) => l.split(/\s{2,}|\t/).map((c) => c.trim())) }));
+  }
+  if (tables.length === 0) throw new Error("No tables or text were found in this PDF.");
+  const ExcelJS = (await import("exceljs")).default;
+  const wb = new ExcelJS.Workbook();
+  wb.creator = "ShadowTools";
+  for (const t of tables) {
+    const ws = wb.addWorksheet(`p${t.page}_t${t.table}`.slice(0, 31));
+    for (const r of t.rows) ws.addRow(r.map((c) => { const n = c.replace(/,/g, ""); return c !== "" && /^-?\d+(\.\d+)?$/.test(n) ? Number(n) : c; }));
+    ws.columns.forEach((col) => { let m = 8; col.eachCell?.({ includeEmpty: false }, (cell) => { m = Math.max(m, Math.min(60, String(cell.value ?? "").length + 2)); }); col.width = m; });
+  }
+  const buf = await wb.xlsx.writeBuffer();
+  onProgress?.(100);
+  return { filename: `${stemOf(file.name)}.xlsx`, blob: new Blob([buf as ArrayBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), sheets: tables.length, tables: fromText ? 0 : tables.length };
+}
+
+// ───────────────────────── PDF -> PowerPoint ─────────────────────────
+
+const toDataUrl = (blob: Blob) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result as string); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+
+/** One slide per page, sized like the page, each showing the page as a crisp image (same approach as the server engine). */
+export async function pdfToPptxResult(
+  file: File,
+  options: { dpi?: number; pages?: string; password?: string; render?: (file: File, o: { dpi: number; pages?: string; password?: string }) => Promise<RenderedPageImage[]> },
+  onProgress?: (pct: number) => void,
+): Promise<{ filename: string; blob: Blob; slides: number }> {
+  const dpi = options.dpi ?? 150;
+  const render = options.render ?? ((f, o) => renderPdfPagesToImages(f, stemOf(f.name), { format: "png", dpi: o.dpi, pages: o.pages, password: o.password }, (p) => onProgress?.(Math.round(p * 0.8))));
+  const imgs = await render(file, { dpi, pages: options.pages, password: options.password });
+  if (imgs.length === 0) throw new Error("This PDF has no pages to convert.");
+  const PptxGen = (await import("pptxgenjs")).default;
+  const pptx = new PptxGen();
+  const wIn = imgs[0].width / dpi, hIn = imgs[0].height / dpi;
+  pptx.defineLayout({ name: "PDFPAGE", width: wIn, height: hIn });
+  pptx.layout = "PDFPAGE";
+  for (const im of imgs) {
+    const slide = pptx.addSlide();
+    slide.addImage({ data: await toDataUrl(im.blob), x: 0, y: 0, w: wIn, h: hIn });
+  }
+  const out = (await pptx.write({ outputType: "arraybuffer" })) as ArrayBuffer;
+  onProgress?.(100);
+  return { filename: `${stemOf(file.name)}.pptx`, blob: new Blob([out], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" }), slides: imgs.length };
+}
+
+export { readText as readTextFile };

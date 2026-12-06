@@ -2,12 +2,10 @@ package com.shadowtools.features.catalog.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.shadowtools.features.catalog.models.ToolContentSection;
 import com.shadowtools.features.catalog.models.ToolDefinition;
 import com.shadowtools.features.catalog.models.ToolFaq;
 import com.shadowtools.features.catalog.repository.ToolContentSectionRepository;
-import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
 import com.shadowtools.features.catalog.repository.ToolFaqRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,7 +36,6 @@ public class ToolContentSeeder {
 
     private final ToolContentSectionRepository sectionRepository;
     private final ToolFaqRepository faqRepository;
-    private final ToolDefinitionRepository toolRepository;
     private final ObjectMapper mapper;
 
     private volatile JsonNode seed;
@@ -75,7 +72,6 @@ public class ToolContentSeeder {
             JsonNode entry = all.get(td.getSlug());
             boolean changed = seedSections(td, entry, sections.getOrDefault(td.getId(), List.of()), sectionOut);
             changed |= seedFaqs(td, entry, faqs.getOrDefault(td.getId(), List.of()), faqOut);
-            if (entry != null) backfillWorkspace(td, entry.get("workspace"));
             if (changed) touched++;
         }
         sectionRepository.saveAll(sectionOut);
@@ -212,22 +208,6 @@ public class ToolContentSeeder {
             changed = true;
         }
         return changed;
-    }
-
-    // ───────────────────────── workspace ─────────────────────────
-
-    /** Adds `workspace` (input label / placeholder / examples, EN + KH) to definition_json when the tool does not have it yet. */
-    private void backfillWorkspace(ToolDefinition td, JsonNode workspace) {
-        if (workspace == null || workspace.isNull()) return;
-        try {
-            JsonNode def = td.getDefinitionJson() == null || td.getDefinitionJson().isBlank() ? mapper.createObjectNode() : mapper.readTree(td.getDefinitionJson());
-            if (!(def instanceof ObjectNode obj) || obj.has("workspace")) return;
-            obj.set("workspace", workspace);
-            td.setDefinitionJson(mapper.writeValueAsString(obj));
-            toolRepository.save(td);
-        } catch (Exception e) {
-            log.warn("Workspace backfill skipped for {}: {}", td.getSlug(), e.getMessage());
-        }
     }
 
     private static String text(JsonNode n, String field) {

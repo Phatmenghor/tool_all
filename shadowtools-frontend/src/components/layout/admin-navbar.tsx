@@ -19,8 +19,8 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
   const breadcrumbs = getAdminBreadcrumbs(pathname);
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-card/95 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-card/85 sm:px-6">
-      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+    <header className="sticky top-0 z-20 flex h-14 items-center gap-2.5 border-b border-border bg-card/95 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-card/85 sm:gap-3 sm:px-6">
+      <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
         <AppButton
           variant="ghost"
           size="icon"
@@ -30,6 +30,12 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
         >
           <Menu className="h-4 w-4" />
         </AppButton>
+
+        {breadcrumbs.length > 0 && (
+          <span className="truncate text-sm font-semibold text-foreground sm:hidden">
+            {breadcrumbs[breadcrumbs.length - 1]?.label}
+          </span>
+        )}
 
         <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-sm sm:flex">
           {breadcrumbs.map((crumb, index) => {

@@ -36,23 +36,29 @@ public final class CatalogDtos {
     public record ToolDetail(ToolSummary tool, JsonNode definition, String limitations, String seoTitle, String seoDescription, String keywords,
                              String canonicalUrl, String version, String presetOfSlug, JsonNode presetOptions, List<ToolSummary> related) {}
 
-    /** One locale's editable tool texts (tool_translations). */
-    public record ToolTranslationDto(@Size(max = 160) String name, @Size(max = 500) String shortDescription, @Size(max = 2000) String description,
-                                     @Size(max = 255) String seoTitle, @Size(max = 400) String seoDescription, @Size(max = 500) String keywords,
-                                     @Size(max = 1000) String limitations) {}
+    /** One locale's editable header + SEO texts (tool_translations). */
+    public record ToolTranslationDto(
+            @Size(max = 160) String name,
+            @Size(max = 500) String shortDescription,
+            @Size(max = 255) String seoTitle,
+            @Size(max = 400) String seoDescription
+    ) {}
 
     /** PUT /admin/tools/{id}/translations body. */
     public record ToolTranslationsUpdate(@jakarta.validation.Valid ToolTranslationDto en, @jakarta.validation.Valid ToolTranslationDto kh) {}
 
-    /** PUT /admin/tools/{id}/definition body: the structured definition (files, options, workspace, output, ...). */
-    public record ToolDefinitionUpdate(@jakarta.validation.constraints.NotNull JsonNode definition) {}
+    /** PUT /admin/tools/{id}/full body: clean dynamic content (header + guide sections + FAQs), replaced atomically. */
+    public record ToolFullUpdate(
+            @jakarta.validation.Valid ToolTranslationsUpdate translations,
+            List<com.shadowtools.features.catalog.service.ToolContentService.SectionDto> sections,
+            List<com.shadowtools.features.catalog.service.ToolContentService.FaqItemDto> faqs
+    ) {}
 
-    /** Staff preview: the customer detail + ALL content (hidden items too), both locales' texts and honest availability flags. */
+    /** Staff preview: the customer detail + ALL content (hidden items too), both locales' header texts and honest availability flags. */
     public record AdminToolPreviewResponse(ToolDetail detail, boolean engineAvailable, boolean publiclyVisible,
                                            String effectiveEngineCode, String effectiveStrategy,
                                            com.shadowtools.features.catalog.service.ToolContentService.ToolContentDto content,
-                                           Map<String, ToolTranslationDto> translations,
-                                           boolean published, boolean enabled, boolean active) {}
+                                           Map<String, ToolTranslationDto> translations) {}
 
 
     @Data @EqualsAndHashCode(callSuper = true)
@@ -60,6 +66,7 @@ public final class CatalogDtos {
         private String categorySlug;
         private String groupSlug;
         private ToolStatus status;
+        private String strategy;
         /** Public endpoints ignore this and only show active tools. */
         private Boolean active;
         private Boolean usableOnly;
@@ -72,13 +79,6 @@ public final class CatalogDtos {
         @Size(max = 100) @Pattern(regexp = "^[a-z0-9]+(-[a-z0-9]+)*$", message = "Slug: lowercase letters, digits and dashes") private String slug;
         @Size(max = 500) private String shortDescription;
         private ToolStatus status;
-        @Size(max = 30) private String strategy;
-        @Size(max = 80) private String engineCode;
-        @Size(max = 1000) private String limitations;
-        @Size(max = 20) private String versionLabel;
-        private Boolean published;
-        private Boolean enabled;
-        private Boolean active;
     }
 
     @Data
@@ -117,18 +117,6 @@ public final class CatalogDtos {
         @NotBlank @Size(min = 2, max = 160) private String name;
         @NotBlank @Size(max = 100) @Pattern(regexp = "^[a-z0-9]+(-[a-z0-9]+)*$", message = "Slug: lowercase letters, digits and dashes") private String slug;
         @Size(max = 500) private String shortDescription;
-        private ToolStatus status;
-        @Size(max = 30) private String strategy;
-        @Size(max = 80) private String engineCode;
-        @Size(max = 1000) private String limitations;
-        @Size(max = 20) private String versionLabel;
-        private Boolean published;
-        private Boolean enabled;
-        private Boolean active;
-        @jakarta.validation.Valid private ToolTranslationsUpdate translations;
-        private JsonNode definition;
-        private List<com.shadowtools.features.catalog.service.ToolContentService.SectionDto> sections;
-        private List<com.shadowtools.features.catalog.service.ToolContentService.FaqItemDto> faqs;
     }
 
     public record SitemapEntry(String path, String lastModified) {}

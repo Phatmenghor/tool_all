@@ -6,7 +6,7 @@ import { ArrowRight, BookOpen, CircleHelp, Info, ShieldCheck } from "lucide-reac
 import { AppBadge, AppCard } from "@/components/custom";
 import { GuideCollapsible } from "@/components/site/guide-collapsible";
 import { translator, type Locale } from "@/i18n";
-import { ToolDefinitionJson, ToolSummary } from "@/types/catalog";
+import { ToolDefinitionJson } from "@/types/catalog";
 
 export interface ToolSectionItem {
   id: string;
@@ -14,8 +14,6 @@ export interface ToolSectionItem {
   sectionType: string;
   titleEn: string;
   titleKh?: string | null;
-  subtitleEn?: string | null;
-  subtitleKh?: string | null;
   bodyHtmlEn?: string | null;
   bodyHtmlKh?: string | null;
   sortOrder?: number;
@@ -40,8 +38,6 @@ export interface ToolContentPayload {
 
 interface ToolDetailsSectionProps {
   locale: Locale;
-  tool?: Pick<ToolSummary, "name" | "slug" | "strategy">;
-  limitations?: string | null;
   definition: ToolDefinitionJson;
   content: ToolContentPayload;
 }
@@ -78,12 +74,10 @@ export function ToolDetailsSection({ locale, definition, content }: ToolDetailsS
 
   const renderSection = (s: ToolSectionItem) => {
     const title = pick(isKh, s.titleKh, s.titleEn);
-    const subtitle = pick(isKh, s.subtitleKh, s.subtitleEn);
     const html = pick(isKh, s.bodyHtmlKh, s.bodyHtmlEn);
     if (!title && !html) return null;
     return (
       <GuideCollapsible key={s.id} defaultOpen title={title || t("guide.aboutTitle")} icon={<Info className="h-4 w-4 text-primary" aria-hidden="true" />}>
-        {subtitle && <p>{subtitle}</p>}
         {html && <div className="rt-content prose prose-sm max-w-none leading-relaxed text-muted-foreground dark:prose-invert" dangerouslySetInnerHTML={{ __html: html }} />}
       </GuideCollapsible>
     );

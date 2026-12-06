@@ -215,6 +215,6 @@ describe("File & Archive Tools results", () => {
   it("offers a binary result (gzip, merged file) as a download only", () => {
     render(<ResultPanel result={job({ tool: "gzip-compress-file", filename: "a.txt.gz", contentType: "application/gzip", sizeBytes: 300, metaJson: JSON.stringify({ sizeBefore: 1000, sizeAfter: 300, savedPercent: 70 }) })} isJson={false} isText={false} />);
     expect(screen.getByRole("link", { name: /download/i })).toHaveAttribute("download", "a.txt.gz");
-    expect(screen.getByText("Saved (%):")).toBeInTheDocument();
+    expect(screen.getByText("Saved 70%")).toBeInTheDocument();
   });
 });

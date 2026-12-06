@@ -3,7 +3,6 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { GuideTab } from "@/components/admin/tool-studio/guide-tab";
 import { FaqTab } from "@/components/admin/tool-studio/faq-tab";
 import { TextTab } from "@/components/admin/tool-studio/text-tab";
-import { DefinitionEditor } from "@/components/admin/tool-studio/definition-editor";
 import { moved, toKey } from "@/components/admin/tool-studio/studio-common";
 import { RichTextEditor } from "@/components/shared/editor/rich-text-editor";
 import type { AdminFaq, AdminSection } from "@/models/catalog/catalog.model";
@@ -11,7 +10,7 @@ import type { AdminFaq, AdminSection } from "@/models/catalog/catalog.model";
 const api = vi.hoisted(() => ({
   saveSection: vi.fn(async () => ({})), deleteSection: vi.fn(async () => ({})), reorderSections: vi.fn(async () => ({})),
   saveFaq: vi.fn(async () => ({})), deleteFaq: vi.fn(async () => ({})), reorderFaqs: vi.fn(async () => ({})),
-  saveTranslations: vi.fn(async () => ({})), saveDefinition: vi.fn(async () => ({})),
+  saveTranslations: vi.fn(async () => ({})),
 }));
 vi.mock("@/components/admin/tool-studio/studio-common", async (orig) => ({ ...(await orig<typeof import("@/components/admin/tool-studio/studio-common")>()), studioApi: api }));
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
@@ -22,7 +21,7 @@ const sections: AdminSection[] = [
 ];
 const faqs: AdminFaq[] = [
   { id: "f1", questionEn: "Q1?", answerHtmlEn: "<p>A1</p>", sortOrder: 1, active: true },
-  { id: "f2", questionEn: "Q2?", answerHtmlEn: "<p>A2</p>", sortOrder: 2, active: true },
+  { id: "f2", questionEn: "Q2?", answerHtmlEn: "<p>A2</p>", sortOrder: 2, active: false },
 ];
 
 describe("studio helpers", () => {
@@ -33,52 +32,102 @@ describe("studio helpers", () => {
   });
 });
 
-describe("Admin Tool Studio tabs", () => {
+describe("Admin Tool Studio managers", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("lists sections, reorders, toggles visibility and shows hidden state", async () => {
+  it("lists sections, filters by search, reorders, and toggles visibility", async () => {
     const onChanged = vi.fn();
     render(<GuideTab toolId="T" sections={sections} onChanged={onChanged} />);
     expect(screen.getByText("About")).toBeInTheDocument();
     expect(screen.getByText("របៀបប្រើ")).toBeInTheDocument();
     expect(screen.getByText("Hidden")).toBeInTheDocument();
+
     fireEvent.click(screen.getAllByLabelText("Move down")[0]);
     await waitFor(() => expect(api.reorderSections).toHaveBeenCalledWith("T", ["s2", "s1"]));
+
     fireEvent.click(screen.getByLabelText("Show"));
     await waitFor(() => expect(api.saveSection).toHaveBeenCalledWith("T", expect.objectContaining({ id: "s2", visible: true })));
     expect(onChanged).toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText("Search sections..."), { target: { value: "About" } });
+    expect(screen.queryByText("How to use")).toBeNull();
+    expect(screen.getByText("About")).toBeInTheDocument();
   });
 
-  it("creates a section from the editor", async () => {
+  it("opens EntityFormModal for sections with top visibility select, numeric sort order, and no sectionKey or checkbox", async () => {
     render(<GuideTab toolId="T" sections={[]} onChanged={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: /Add section/ }));
+    const modal = screen.getByTestId("app-modal");
+    expect(modal).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Section key/i)).toBeNull();
+    expect(modal.querySelectorAll('[role="checkbox"], input[type="checkbox"]').length).toBe(0);
+    expect(screen.getByRole("combobox", { name: "Visible to customers" })).toBeInTheDocument();
+
+    const sortInput = screen.getByLabelText("Sort order") as HTMLInputElement;
+    expect(sortInput.type).toBe("number");
+    fireEvent.change(sortInput, { target: { value: "4" } });
     fireEvent.change(screen.getByLabelText(/Title \(English\)/), { target: { value: "Good to know" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
-    await waitFor(() => expect(api.saveSection).toHaveBeenCalledWith("T", expect.objectContaining({ titleEn: "Good to know", sectionKey: "good_to_know", visible: true })));
+    fireEvent.click(screen.getByRole("button", { name: "Create section" }));
+
+    await waitFor(() =>
+      expect(api.saveSection).toHaveBeenCalledWith(
+        "T",
+        expect.objectContaining({ titleEn: "Good to know", sectionKey: "good_to_know", sortOrder: 4, visible: true })
+      )
+    );
   });
 
-  it("lists FAQs, reorders and deactivates", async () => {
+  it("lists FAQs, filters by search, reorders, and opens EntityFormModal with top status select and numeric sort order", async () => {
     render(<FaqTab toolId="T" faqs={faqs} onChanged={vi.fn()} />);
     fireEvent.click(screen.getAllByLabelText("Move up")[1]);
     await waitFor(() => expect(api.reorderFaqs).toHaveBeenCalledWith("T", ["f2", "f1"]));
-    fireEvent.click(screen.getAllByLabelText("Deactivate")[0]);
+    fireEvent.click(screen.getByLabelText("Deactivate"));
     await waitFor(() => expect(api.saveFaq).toHaveBeenCalledWith("T", expect.objectContaining({ id: "f1", active: false })));
+
+    fireEvent.change(screen.getByLabelText("Search FAQs..."), { target: { value: "Q2" } });
+    expect(screen.queryByText("Q1?")).toBeNull();
+    expect(screen.getByText("Q2?")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Add FAQ/ }));
+    const modal = screen.getByTestId("app-modal");
+    expect(modal).toBeInTheDocument();
+    expect(modal.querySelectorAll('[role="checkbox"], input[type="checkbox"]').length).toBe(0);
+    expect(screen.getByRole("combobox", { name: "Shown to customers" })).toBeInTheDocument();
+    const sortInput = screen.getByLabelText("Sort order") as HTMLInputElement;
+    expect(sortInput.type).toBe("number");
   });
 
-  it("saves translations and the definition (options + workspace) with Khmer fields", async () => {
-    const definition = { files: null, options: [{ name: "text", label: "Text", type: "text" as const }], workspace: { inputLabelEn: "In" } };
-    render(<TextTab toolId="T" translations={{ en: { name: "Tool" }, kh: {} }} definition={definition} onChanged={vi.fn()} />);
-    fireEvent.change(screen.getByLabelText("Name · Khmer"), { target: { value: "ឧបករណ៍" } });
-    fireEvent.click(screen.getAllByRole("button", { name: "Save" })[0]);
-    await waitFor(() => expect(api.saveTranslations).toHaveBeenCalledWith("T", expect.objectContaining({ kh: expect.objectContaining({ name: "ឧបករណ៍" }), en: expect.objectContaining({ name: "Tool" }) })));
-    fireEvent.change(screen.getByLabelText("Label · Khmer"), { target: { value: "អត្ថបទ" } });
-    fireEvent.click(screen.getAllByRole("button", { name: "Save" })[1]);
-    await waitFor(() => expect(api.saveDefinition).toHaveBeenCalledWith("T", expect.objectContaining({ options: [expect.objectContaining({ name: "text", labelKh: "អត្ថបទ" })] })));
+  it("saves clean EN/KH header (name, shortDescription, seoTitle, seoDescription) and catalog settings", async () => {
+    const onSaveGeneral = vi.fn(async () => {});
+    const onChanged = vi.fn();
+    render(
+      <TextTab
+        toolId="T"
+        translations={{ en: { name: "JSON Formatter", shortDescription: "Beautify JSON.", seoTitle: "JSON SEO", seoDescription: "JSON Desc" }, kh: {} }}
+        general={{ categoryId: "c1", slug: "json-formatter", status: "READY" }}
+        categories={[{ id: "c1", name: "Dev Tools", slug: "dev-tools" } as never]}
+        onSaveGeneral={onSaveGeneral}
+        onChanged={onChanged}
+      />
+    );
+    fireEvent.change(screen.getByLabelText("Name · Khmer"), { target: { value: "កម្មវិធីរៀបចំ JSON" } });
+    fireEvent.change(screen.getByLabelText("Short description · Khmer"), { target: { value: "រៀបចំ JSON ស្អាត" } });
+    fireEvent.change(screen.getByLabelText("SEO title · Khmer"), { target: { value: "រៀបចំ JSON SEO" } });
+    fireEvent.change(screen.getByLabelText("SEO description · Khmer"), { target: { value: "ពិពណ៌នា SEO" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() =>
+      expect(api.saveTranslations).toHaveBeenCalledWith("T", {
+        en: { name: "JSON Formatter", shortDescription: "Beautify JSON.", seoTitle: "JSON SEO", seoDescription: "JSON Desc" },
+        kh: { name: "កម្មវិធីរៀបចំ JSON", shortDescription: "រៀបចំ JSON ស្អាត", seoTitle: "រៀបចំ JSON SEO", seoDescription: "ពិពណ៌នា SEO" },
+      })
+    );
+    expect(onSaveGeneral).not.toHaveBeenCalled();
+    expect(onChanged).toHaveBeenCalled();
   });
 });
 
 describe("RichTextEditor", () => {
-  it("renders the formatting toolbar and toggles the HTML source view", async () => {
+  it("renders the clean formatting toolbar and toggles the HTML source view", async () => {
     const onChange = vi.fn();
     render(<RichTextEditor value="<p>Hello</p>" onChange={onChange} label="Body" />);
     await waitFor(() => expect(screen.getByRole("toolbar")).toBeInTheDocument());
@@ -93,26 +142,28 @@ describe("RichTextEditor", () => {
 });
 
 describe("no raw <select> in the studio forms", () => {
-  it("GuideTab editor, TextTab (General + DefinitionEditor) render zero native selects", () => {
-    const general = { name: "T", slug: "t", categoryId: "c1", status: "READY", strategy: "SERVER_PYTHON", engineCode: "t", versionLabel: "1.0.0", published: true, enabled: true, active: true };
-    const def = { files: null, options: [{ name: "mode", label: "Mode", type: "select" as const, options: [{ value: "a", label: "A" }] }] };
-    const text = render(<TextTab toolId="T" translations={{ en: { name: "T" }, kh: {} }} definition={def} general={general} categories={[{ id: "c1", name: "Cat", slug: "cat" } as never]} onSaveGeneral={async () => {}} onChanged={vi.fn()} />);
-    expect(text.container.querySelectorAll("select").length).toBe(0);
-    expect(text.container.querySelector("[data-testid=general-settings-card]")).not.toBeNull();
+  it("TextTab, GuideTab modal, and FaqTab modal render zero native selects", () => {
+    const text = render(
+      <TextTab
+        toolId="T"
+        translations={{ en: { name: "T" }, kh: {} }}
+        general={{ categoryId: "c1", slug: "t", status: "READY" }}
+        categories={[{ id: "c1", name: "Cat", slug: "cat" } as never]}
+        onSaveGeneral={async () => {}}
+        onChanged={vi.fn()}
+      />
+    );
+    expect(text.container.querySelectorAll('select:not([aria-hidden="true"])').length).toBe(0);
     text.unmount();
+
     const guide = render(<GuideTab toolId="T" sections={[]} onChanged={vi.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: /Add section/ }));
-    expect(guide.container.querySelectorAll("select").length).toBe(0);
-  });
-});
+    expect(document.body.querySelectorAll('select:not([aria-hidden="true"])').length).toBe(0);
+    guide.unmount();
 
-describe("DefinitionEditor", () => {
-  it("adds option fields and toggles file rules cleanly", () => {
-    const onChange = vi.fn();
-    render(<DefinitionEditor definition={{ files: null, options: [], output: "text" }} onChange={onChange} />);
-    fireEvent.click(screen.getByRole("button", { name: /Add option/i }));
-    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({
-      options: [expect.objectContaining({ name: "option_1", type: "text" })],
-    }));
+    const faq = render(<FaqTab toolId="T" faqs={[]} onChanged={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: /Add FAQ/ }));
+    expect(document.body.querySelectorAll('select:not([aria-hidden="true"])').length).toBe(0);
+    faq.unmount();
   });
 });

@@ -93,22 +93,23 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
                     .andExpect(jsonPath("$.data.content.sections.length()").value(4))
                     .andExpect(jsonPath("$.data.translations.en.name").value("Preview Test"));
 
-            String tr = "{\"en\":{\"name\":\"Preview Test 2\",\"shortDescription\":\"Clean\",\"description\":\"Long\",\"limitations\":\"EN lim\",\"seoTitle\":\"Spaces\"},\"kh\":{\"name\":\"សាកល្បង\",\"limitations\":\"KH lim\"}}";
+            String tr = "{\"en\":{\"name\":\"Preview Test 2\",\"shortDescription\":\"Clean\",\"seoTitle\":\"Preview SEO EN\",\"seoDescription\":\"SEO Desc EN\"},\"kh\":{\"name\":\"សាកល្បង\",\"shortDescription\":\"ខ្លី KH\",\"seoTitle\":\"ចំណងជើង SEO\",\"seoDescription\":\"ការពិពណ៌នា SEO\"}}";
             mvc.perform(admin(put("/api/v1/admin/tools/" + id + "/translations")).contentType(MediaType.APPLICATION_JSON).content(tr))
                     .andExpect(status().isOk()).andExpect(jsonPath("$.data.kh.name").value("សាកល្បង"))
-                    .andExpect(jsonPath("$.data.kh.limitations").value("KH lim"))
-                    .andExpect(jsonPath("$.data.en.seoTitle").value("Spaces"));
+                    .andExpect(jsonPath("$.data.kh.shortDescription").value("ខ្លី KH"))
+                    .andExpect(jsonPath("$.data.en.seoTitle").value("Preview SEO EN"))
+                    .andExpect(jsonPath("$.data.kh.seoTitle").value("ចំណងជើង SEO"))
+                    .andExpect(jsonPath("$.data.en.name").value("Preview Test 2"));
             mvc.perform(bearer(put("/api/v1/admin/tools/" + id + "/translations").contentType(MediaType.APPLICATION_JSON).content(tr), newUser().get("token")))
                     .andExpect(status().isForbidden());
+            mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug)).header("Accept-Language", "en"))
+                    .andExpect(jsonPath("$.data.detail.seoTitle").value("Preview SEO EN"))
+                    .andExpect(jsonPath("$.data.detail.seoDescription").value("SEO Desc EN"));
             mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug)).header("Accept-Language", "kh"))
                     .andExpect(jsonPath("$.data.detail.tool.name").value("សាកល្បង"))
-                    .andExpect(jsonPath("$.data.detail.limitations").value("KH lim"));
-
-            mvc.perform(admin(put("/api/v1/admin/tools/" + id)).contentType(MediaType.APPLICATION_JSON)
-                    .content("{\"strategy\":\"CLIENT_SIDE\",\"engineCode\":\"json-formatter\",\"versionLabel\":\"2.0.0\",\"published\":false,\"enabled\":true}"))
-                    .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.data.strategy").value("CLIENT_SIDE"))
-                    .andExpect(jsonPath("$.data.engineCode").value("json-formatter"));
+                    .andExpect(jsonPath("$.data.detail.tool.shortDescription").value("ខ្លី KH"))
+                    .andExpect(jsonPath("$.data.detail.seoTitle").value("ចំណងជើង SEO"))
+                    .andExpect(jsonPath("$.data.detail.seoDescription").value("ការពិពណ៌នា SEO"));
 
             // a hidden section shows in the admin preview but never in the public content API
             String section = "{\"sectionKey\":\"hidden_x\",\"sectionType\":\"HTML\",\"titleEn\":\"Hidden\",\"bodyHtmlEn\":\"<p class=\\\"rt-callout\\\">x</p>\",\"sortOrder\":9,\"visible\":false}";
@@ -116,68 +117,72 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
             String adminContent = mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug))).andReturn().getResponse().getContentAsString();
             assertThat(adminContent).contains("hidden_x");
             mvc.perform(get("/api/v1/public/tools/" + slug + "/content")).andExpect(status().isNotFound());   // not public at all
-
-            String def = "{\"definition\":{\"files\":null,\"options\":[{\"name\":\"input\",\"label\":\"Text\",\"labelKh\":\"អត្ថបទ\",\"type\":\"textarea\"}],\"output\":\"text\"}}";
-            mvc.perform(admin(put("/api/v1/admin/tools/" + id + "/definition")).contentType(MediaType.APPLICATION_JSON).content(def)).andExpect(status().isOk());
-            mvc.perform(admin(put("/api/v1/admin/tools/" + id + "/definition")).contentType(MediaType.APPLICATION_JSON).content("{\"definition\":\"nope\"}")).andExpect(status().isBadRequest());
-            mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug))).andExpect(status().isOk())
-                    .andExpect(jsonPath("$.data.detail.definition.options[0].labelKh").value("អត្ថបទ"));
         } finally {
             mvc.perform(admin(delete("/api/v1/admin/tools/" + id)));
         }
     }
 
     @Test
-    void fullCreateToolSavesTranslationsDefinitionSectionsAndFaqsInOneCall() throws Exception {
+    void fullUpdateReplacesTranslationsSectionsAndFaqsAtomically() throws Exception {
         String catId = body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn()).path("data").get(0).path("id").asText();
-        String slug = "full-create-" + uid();
-        String payload = """
-                {
-                  "categoryId": "%s",
-                  "name": "Full Tool",
-                  "slug": "%s",
-                  "shortDescription": "Short EN",
-                  "strategy": "CLIENT_SIDE",
-                  "engineCode": "json-formatter",
-                  "versionLabel": "1.2.0",
-                  "published": false,
-                  "enabled": true,
-                  "active": true,
-                  "translations": {
-                    "en": {"name": "Full Tool", "shortDescription": "Short EN", "description": "Long EN", "limitations": "Limit EN", "seoTitle": "SEO EN"},
-                    "kh": {"name": "ឧបករណ៍ពេញ", "shortDescription": "ខ្លី KH", "limitations": "ដែនកំណត់ KH"}
-                  },
-                  "definition": {
-                    "files": {"label": "Files", "labelKh": "ឯកសារ", "accept": [".pdf"], "min": 1, "max": 5},
-                    "options": [{"name": "mode", "label": "Mode", "labelKh": "របៀប", "type": "select", "options": [{"value": "a", "label": "A", "labelKh": "ក"}]}],
-                    "output": "pdf"
-                  },
-                  "sections": [
-                    {"sectionKey": "how_to_use", "sectionType": "STEPS", "titleEn": "How to use", "titleKh": "របៀបប្រើ", "bodyHtmlEn": "<ol><li>Step 1</li></ol>", "bodyHtmlKh": "<ol><li>ជំហាន ១</li></ol>", "sortOrder": 1, "visible": true}
-                  ],
-                  "faqs": [
-                    {"questionEn": "Q1?", "questionKh": "ស១?", "answerHtmlEn": "<p>A1</p>", "answerHtmlKh": "<p>ច១</p>", "sortOrder": 1, "active": true}
-                  ]
-                }
-                """.formatted(catId, slug);
-        String created = mvc.perform(admin(post("/api/v1/admin/tools")).contentType(MediaType.APPLICATION_JSON).content(payload))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.data.slug").value(slug))
-                .andExpect(jsonPath("$.data.strategy").value("CLIENT_SIDE"))
-                .andReturn().getResponse().getContentAsString();
+        String slug = "full-update-" + uid();
+        String created = mvc.perform(admin(post("/api/v1/admin/tools")).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"categoryId\":\"" + catId + "\",\"name\":\"Full Update\",\"slug\":\"" + slug + "\",\"shortDescription\":\"x\"}"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         String id = json.readTree(created).path("data").path("id").asText();
         try {
-            mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug)).header("Accept-Language", "kh"))
+            String payload = """
+                    {
+                      "translations": {
+                        "en": {"name": "Full Update EN", "shortDescription": "Short EN", "seoTitle": "Full SEO EN", "seoDescription": "Full SEO Desc EN"},
+                        "kh": {"name": "ធ្វើបច្ចុប្បន្នភាព", "shortDescription": "ខ្លី KH", "seoTitle": "SEO ខ្មែរ", "seoDescription": "ពិពណ៌នា SEO"}
+                      },
+                      "sections": [
+                        {"sectionKey": "how_to_use", "sectionType": "STEPS", "titleEn": "How", "titleKh": "របៀប", "bodyHtmlEn": "<ol><li>One</li></ol><script>alert(1)</script>", "bodyHtmlKh": "<p>ក</p>", "sortOrder": 1, "visible": true},
+                        {"sectionKey": "custom_key", "sectionType": "HTML", "titleEn": "Custom", "bodyHtmlEn": "<p>c</p>", "sortOrder": 0, "visible": true}
+                      ],
+                      "faqs": [
+                        {"questionEn": "Q1?", "questionKh": "សំណួរ?", "answerHtmlEn": "<p>A1</p><script>x()</script>", "answerHtmlKh": "<p>ចម្លើយ</p>", "sortOrder": 1, "active": true}
+                      ]
+                    }
+                    """;
+            mvc.perform(admin(put("/api/v1/admin/tools/" + id + "/full")).contentType(MediaType.APPLICATION_JSON).content(payload))
                     .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.data.detail.version").value("1.2.0"))
-                    .andExpect(jsonPath("$.data.detail.limitations").value("ដែនកំណត់ KH"))
-                    .andExpect(jsonPath("$.data.detail.definition.files.labelKh").value("ឯកសារ"))
-                    .andExpect(jsonPath("$.data.translations.en.description").value("Long EN"))
-                    .andExpect(jsonPath("$.data.translations.kh.limitations").value("ដែនកំណត់ KH"))
-                    .andExpect(jsonPath("$.data.content.sections[0].sectionKey").value("how_to_use"))
-                    .andExpect(jsonPath("$.data.content.faqs[0].questionKh").value("ស១?"));
+                    .andExpect(jsonPath("$.data.name").value("Full Update EN"));
+            String preview = mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug))).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.translations.en.name").value("Full Update EN"))
+                    .andExpect(jsonPath("$.data.translations.en.seoTitle").value("Full SEO EN"))
+                    .andExpect(jsonPath("$.data.translations.kh.shortDescription").value("ខ្លី KH"))
+                    .andExpect(jsonPath("$.data.translations.kh.seoTitle").value("SEO ខ្មែរ"))
+                    .andExpect(jsonPath("$.data.translations.kh.seoDescription").value("ពិពណ៌នា SEO"))
+                    .andExpect(jsonPath("$.data.content.sections.length()").value(2))
+                    .andExpect(jsonPath("$.data.content.faqs.length()").value(1))
+                    .andReturn().getResponse().getContentAsString();
+            assertThat(preview).doesNotContain("<script");
+            assertThat(preview).contains("custom_key").doesNotContain("good_to_know").doesNotContain("\"privacy\"");
+
+            // replacing again with a smaller set soft-deletes what is no longer listed; a removed key can come back
+            String smaller = "{\"sections\":[{\"sectionKey\":\"about\",\"sectionType\":\"HTML\",\"titleEn\":\"About\",\"bodyHtmlEn\":\"<p>a</p>\",\"sortOrder\":1,\"visible\":true}],\"faqs\":[]}";
+            mvc.perform(admin(put("/api/v1/admin/tools/" + id + "/full")).contentType(MediaType.APPLICATION_JSON).content(smaller)).andExpect(status().isOk());
+            mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug))).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.content.sections.length()").value(1))
+                    .andExpect(jsonPath("$.data.content.sections[0].sectionKey").value("about"))
+                    .andExpect(jsonPath("$.data.content.faqs.length()").value(0));
+
+            mvc.perform(bearer(put("/api/v1/admin/tools/" + id + "/full").contentType(MediaType.APPLICATION_JSON).content(smaller), newUser().get("token")))
+                    .andExpect(status().isForbidden());
         } finally {
             mvc.perform(admin(delete("/api/v1/admin/tools/" + id)));
         }
+    }
+
+    @Test
+    void previewJobAcceptsAMultiFileBatchExactlyLikeThePublicEndpoint() throws Exception {
+        mvc.perform(admin(previewJob("compress-pdf", pdf("a.pdf"), pdf("b.pdf"), pdf("c.pdf")))).andExpect(status().isCreated());
+        var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process") && q.body().contains("compress-pdf")).findFirst().orElseThrow();
+        assertThat(call.body()).contains("a.pdf").contains("b.pdf").contains("c.pdf").contains("maxBatchBytes");
+        // the same limits apply: a non-PDF in the batch is refused
+        mvc.perform(admin(previewJob("compress-pdf", pdf("a.pdf"), new MockMultipartFile("files", "x.txt", "text/plain", "hi".getBytes()))))
+                .andExpect(status().isBadRequest());
     }
 }

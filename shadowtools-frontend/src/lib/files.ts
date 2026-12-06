@@ -1,4 +1,5 @@
 /* Image helpers: upload (single / multiple) and responsive URLs. Images live in the database; one GET endpoint serves any size. */
+import { clampPercent } from "@/lib/progress";
 import { axiosClientWithAuth } from "@/utils/axios";
 
 export type ImageSize = "thumb" | "medium" | "large";
@@ -40,10 +41,19 @@ export function validateImage(file: File): string | null {
   return null;
 }
 
-export async function uploadImage(file: File): Promise<UploadedImage> {
+export async function uploadImage(file: File, onProgress?: (pct: number) => void): Promise<UploadedImage> {
   const body = new FormData();
   body.append("file", file);
-  return (await axiosClientWithAuth.post("/api/v1/files/upload", body)).data.data;
+  onProgress?.(1);
+  const res = await axiosClientWithAuth.post("/api/v1/files/upload", body, {
+    onUploadProgress: (e) => {
+      if (e.total && e.total > 0) {
+        onProgress?.(clampPercent(Math.round((e.loaded / e.total) * 100), 1, 99));
+      }
+    },
+  });
+  onProgress?.(100);
+  return res.data.data;
 }
 
 export async function uploadImages(files: File[]): Promise<UploadedImage[]> {

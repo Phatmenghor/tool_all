@@ -76,18 +76,17 @@ export interface ToolWorkspaceConfig {
   inputLabelKh?: string | null;
   inputPlaceholderEn?: string | null;
   inputPlaceholderKh?: string | null;
-  examples?: { label: string; labelKh?: string | null; text: string; textKh?: string | null; options?: Record<string, unknown> }[];
+  examples?: { label: string; labelKh?: string | null; text: string; options?: Record<string, unknown> }[];
 }
 
 export interface ToolDefinitionJson {
-  files: { label: string; labelKh?: string | null; accept: string[]; min: number; max: number } | null;
+  files: { label: string; accept: string[]; min: number; max: number } | null;
   options: OptionField[];
   output?: string;
   howTo?: string[];
   faq?: { q: string; a: string }[];
   requires?: string | null;
-  extraFile?: { name: string; label: string; labelKh?: string | null; accept: string[]; required: boolean } | null;
-  limitations?: string | null;
+  extraFile?: { name: string; label: string; accept: string[]; required: boolean } | null;
   engine?: string | null;
   workspace?: ToolWorkspaceConfig;
 }
@@ -95,10 +94,8 @@ export interface ToolDefinitionJson {
 export interface ToolDetail {
   tool: ToolSummary;
   definition: ToolDefinitionJson;
-  limitations?: string | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
-  keywords?: string | null;
   canonicalUrl: string;
   version: string;
   presetOfSlug?: string | null;
@@ -143,9 +140,6 @@ export interface AdminToolPreview {
   effectiveStrategy: string;
   content: { sections: AdminSection[]; faqs: AdminFaq[] };
   translations?: Record<string, ToolTranslation>;
-  published?: boolean;
-  enabled?: boolean;
-  active?: boolean;
 }
 
 export interface AdminSection {
@@ -154,8 +148,6 @@ export interface AdminSection {
   sectionType: string;
   titleEn: string;
   titleKh?: string | null;
-  subtitleEn?: string | null;
-  subtitleKh?: string | null;
   bodyHtmlEn?: string | null;
   bodyHtmlKh?: string | null;
   sortOrder: number;
@@ -175,9 +167,6 @@ export interface AdminFaq {
 export interface ToolTranslation {
   name?: string | null;
   shortDescription?: string | null;
-  description?: string | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
-  keywords?: string | null;
-  limitations?: string | null;
 }

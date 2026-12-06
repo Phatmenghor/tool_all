@@ -17,23 +17,22 @@ export function defaultsFor(fields: OptionField[]): OptionValues {
 }
 
 /** Returns a user-facing reason why the options are not valid yet, or null when they are. Mirrors (never replaces) server validation. */
-export function validateOptions(fields: OptionField[], values: OptionValues, locale: "en" | "kh" = "en"): string | null {
+export function validateOptions(fields: OptionField[], values: OptionValues): string | null {
   for (const f of fields) {
-    const lbl = locale === "kh" && f.labelKh && f.labelKh.trim() ? f.labelKh : f.label;
     const v = values[f.name];
     const empty = v === undefined || v === "" || v === null;
     if (f.type === "boolean") {
-      if (f.required && v !== true) return `Please confirm: ${lbl}`;
+      if (f.required && v !== true) return `Please confirm: ${f.label}`;
       continue;
     }
-    if (f.required && empty) return `${lbl} is required`;
+    if (f.required && empty) return `${f.label} is required`;
     if (!empty && f.type === "number") {
       const n = Number(v);
-      if (Number.isNaN(n)) return `${lbl} must be a number`;
-      if (f.min !== undefined && n < f.min) return `${lbl} must be at least ${f.min}`;
-      if (f.max !== undefined && n > f.max) return `${lbl} must be at most ${f.max}`;
+      if (Number.isNaN(n)) return `${f.label} must be a number`;
+      if (f.min !== undefined && n < f.min) return `${f.label} must be at least ${f.min}`;
+      if (f.max !== undefined && n > f.max) return `${f.label} must be at most ${f.max}`;
     }
-    if (!empty && f.type === "password" && f.min && String(v).length < f.min) return `${lbl} must be at least ${f.min} characters`;
+    if (!empty && f.type === "password" && f.min && String(v).length < f.min) return `${f.label} must be at least ${f.min} characters`;
   }
   return null;
 }
@@ -61,7 +60,7 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
   const L = (kh_: string | undefined, en: string | undefined) => (kh && kh_ && kh_.trim() ? kh_ : en);
   const set = (name: string, v: string | number | boolean | undefined) => onChange({ ...values, [name]: v });
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
       {fields.map((f) => {
         const id = `opt-${f.name}`;
         const label = L(f.labelKh, f.label) ?? f.label;
@@ -70,7 +69,7 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
         const example = L(f.exampleKh, f.example);
         const wide = f.type === "textarea" || f.type === "boolean" || f.type === "pageRange" && false;
         return (
-          <div key={f.name} className={wide ? "space-y-2 sm:col-span-2" : "space-y-2"}>
+          <div key={f.name} className={wide ? "space-y-2 md:col-span-2" : "space-y-2"}>
             {f.type === "boolean" ? (
               <div className="flex items-start gap-2">
                 <Checkbox id={id} checked={values[f.name] === true} onCheckedChange={(c) => set(f.name, c === true)} disabled={disabled} />
@@ -79,7 +78,7 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
             ) : (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <Label htmlFor={id} className="text-sm">{label}{f.required && <span className="text-destructive"> *</span>}</Label>
+                  <Label htmlFor={id} className="text-xs font-medium text-foreground/80">{label}{f.required && <span className="text-destructive"> *</span>}</Label>
                   {example !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password") && !disabled && (
                     <button type="button" onClick={() => set(f.name, example)} className="text-xs font-medium text-primary underline-offset-2 hover:underline">
                       {t("workspace.tryExample")}

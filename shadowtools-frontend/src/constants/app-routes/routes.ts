@@ -5,6 +5,8 @@ export const ROUTES = {
   PUBLIC: {
     HOME: "/",
     TOOLS: "/tools",
+    FAVORITES: "/favorites",
+    PROFILE: "/profile",
     CATEGORIES: "/categories",
     CATEGORY: (slug: string) => `/tools?category=${slug}`,
     TOOL: (slug: string) => `/${slug}`,

@@ -11,10 +11,10 @@ export const fetchFavoriteIdsService = createApiThunk<ToolSummary[], void>(
   { logError: false }
 );
 
-export const addFavoriteToolService = createApiThunk<string, string>("account/addFavorite", async (toolId) => {
-  await axiosClientWithAuth.put(`/api/v1/account/favorites/${toolId}`);
-  return toolId;
-});
+export const addFavoriteToolService = createApiThunk<ToolSummary | undefined, string>(
+  "account/addFavorite",
+  async (toolId) => (await axiosClientWithAuth.put(`/api/v1/account/favorites/${toolId}`)).data?.data
+);
 
 export const removeFavoriteToolService = createApiThunk<string, string>("account/removeFavorite", async (toolId) => {
   await axiosClientWithAuth.delete(`/api/v1/account/favorites/${toolId}`);

@@ -8,9 +8,9 @@ import {
   updateAdminToolService,
 } from "../thunks/tooladmin-thunks";
 
-export interface ToolFilters { search: string; pageNo: number; pageSize: number; categorySlug: string; status: string }
+export interface ToolFilters { search: string; pageNo: number; pageSize: number; categorySlug: string; status: string; strategy: string }
 
-export const TOOL_DEFAULT_FILTERS: ToolFilters = { search: "", pageNo: 1, pageSize: 15, categorySlug: "ALL", status: "ALL" };
+export const TOOL_DEFAULT_FILTERS: ToolFilters = { search: "", pageNo: 1, pageSize: 15, categorySlug: "ALL", status: "ALL", strategy: "ALL" };
 
 const toolsSlice = createCrudSlice<ToolSummary, ToolFilters>({
   name: "adminTools",

@@ -81,9 +81,9 @@ export function useI18n(): I18nContextValue {
 
 const FALLBACK_T = translator(DEFAULT_LOCALE);
 
-export function useOptionalI18n(): { locale: Locale; t: (key: string, vars?: Record<string, string | number>) => string } {
+export function useOptionalI18n(): { locale: Locale; setLocale: (next: Locale) => void; t: (key: string, vars?: Record<string, string | number>) => string } {
   const ctx = useContext(I18nContext);
-  return ctx ? { locale: ctx.locale, t: ctx.t } : { locale: DEFAULT_LOCALE, t: FALLBACK_T };
+  return ctx ? { locale: ctx.locale, setLocale: ctx.setLocale, t: ctx.t } : { locale: DEFAULT_LOCALE, setLocale: () => undefined, t: FALLBACK_T };
 }
 
 /** Renders children in a fixed language WITHOUT touching cookies, storage or the document (admin EN / KH preview). */

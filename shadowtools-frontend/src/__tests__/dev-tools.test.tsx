@@ -157,12 +157,12 @@ describe("Developer Tools results", () => {
   it("previews a QR code picture in an <img> and offers the download", () => {
     render(<ResultPanel result={job({ tool: "qr-code-generator", filename: "qr-code.png", contentType: "image/png" })} isJson={false} />);
     expect(screen.getByRole("img", { name: "qr-code.png" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /qr-code\.png/i })).toHaveAttribute("download", "qr-code.png");
+    expect(screen.getByRole("link", { name: /download result/i })).toHaveAttribute("download", "qr-code.png");
   });
 
   it("keeps the PDF result panel working", () => {
     render(<ResultPanel result={job({ tool: "merge-pdf", filename: "merged.pdf", contentType: "application/pdf" })} isJson={false} />);
-    expect(screen.getByRole("link", { name: /merged\.pdf/i })).toHaveAttribute("download", "merged.pdf");
+    expect(screen.getByRole("link", { name: /download pdf/i })).toHaveAttribute("download", "merged.pdf");
     expect(screen.queryByTestId("text-result")).not.toBeInTheDocument();
   });
 });

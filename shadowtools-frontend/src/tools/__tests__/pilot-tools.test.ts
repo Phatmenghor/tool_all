@@ -5,8 +5,11 @@ import { pdfReader } from "@/tools/engines/pdf-local-viewers";
 import { CLIENT_ENGINE_CODES, loadClientTool } from "@/tools/registry";
 
 describe("PDF client-side tools & manifest parity", () => {
-  it("pdf-reader is the only client-side PDF tool", () => {
-    expect(CLIENT_ENGINE_CODES).toEqual(["pdf-reader"]);
+  it("registers all 47 PDF client-side tools including core dedicated UIs and migrated batch tools", () => {
+    expect(CLIENT_ENGINE_CODES).toHaveLength(47);
+    for (const core of ["extract-pdf-tables", "n-up-pdf", "pdf-booklet-maker", "pdf-metadata-editor", "pdf-reader", "merge-pdf", "split-pdf", "protect-pdf", "unlock-pdf", "fill-pdf-forms"]) {
+      expect(CLIENT_ENGINE_CODES).toContain(core);
+    }
   });
 
   it("manifest matches CLIENT_ENGINE_CODES", () => {

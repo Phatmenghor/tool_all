@@ -111,14 +111,17 @@ describe("Image Tools in the workspace", () => {
     ["encoded.txt", "text/plain"], ["favicon.ico", "image/x-icon"], ["photo.webp", "image/webp"],
   ])("offers a download for %s results", (filename, mime) => {
     render(<ResultPanel result={job({ filename, contentType: mime })} isJson={false} />);
-    const link = screen.getByRole("link", { name: new RegExp(filename.replace(".", "\\."), "i") });
+    const link = screen.getByRole("link", { name: /^download/i });
     expect(link).toHaveAttribute("download", filename);
     expect(link.getAttribute("href")).toContain("/api/v1/public/jobs/j1/download?token=t");
   });
 
   it("shows readable labels for image result details", () => {
     render(<ResultPanel result={job({ metaJson: JSON.stringify({ originalBytes: 204800, newBytes: 51200, savedPercent: 75, files: 3, dpi: 300, hasLocation: false }) })} isJson={false} />);
-    for (const label of ["Size before", "Size after", "Saved (%)", "Files in ZIP", "DPI", "Contains a location"]) expect(screen.getByText(`${label}:`)).toBeInTheDocument();
+    for (const label of ["Size before", "Size after", "DPI", "Contains a location"]) expect(screen.getByText(`${label}:`)).toBeInTheDocument();
+    // the key numbers are chips now, not raw "Saved (%): 75" / "Files in ZIP: 3" text
+    expect(screen.getByText("Saved 75%")).toBeInTheDocument();
+    expect(screen.getByText("3 files")).toBeInTheDocument();
     expect(screen.getByText("200.0 KB")).toBeInTheDocument();
     expect(screen.getByText("50.0 KB")).toBeInTheDocument();
   });

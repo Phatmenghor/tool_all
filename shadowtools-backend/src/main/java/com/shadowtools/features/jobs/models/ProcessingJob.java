@@ -32,7 +32,7 @@ public class ProcessingJob extends BaseUUIDEntity {
     @Column(name = "token_hash", length = 64) private String tokenHash;
     @Column(name = "error_code", length = 60) private String errorCode;
     @Column(name = "error_message", length = 500) private String errorMessage;
-    @Column(name = "meta_json", length = 2000) private String metaJson;
+    @Column(name = "meta_json", length = 20000) private String metaJson;
     @Column(name = "duration_ms") private Long durationMs;
     @Column(name = "progress", nullable = false) private Integer progress = 0;
     @Column(name = "completed_at") private LocalDateTime completedAt;

@@ -1,4 +1,4 @@
-/* The ONE profile menu for the public navbar (Facebook-style). */
+/* The ONE profile menu for the public navbar (Facebook-style). Always opens the dedicated Public Customer Profile. */
 "use client";
 
 import { useState } from "react";
@@ -7,18 +7,22 @@ import { Heart, History, LayoutDashboard, LogOut } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { canAccessAdmin } from "@/lib/access";
+import { selectFavorites } from "@/redux/features/account/store/selectors/account-selectors";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 import { logoutService } from "@/redux/features/auth/store/thunks/auth-thunks";
+import { useAppSelector } from "@/redux/store";
 import { LogoutConfirm, MenuRow, ProfileAvatar, ProfileCard, ThemeSegment } from "./profile-parts";
 
 export interface PublicProfileLabels {
   history?: string;
+  favorites?: string;
   signOut?: string;
 }
 
 export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
   const router = useRouter();
   const { currentUser, dispatch } = useAuthState();
+  const favoriteCount = useAppSelector(selectFavorites).length;
   const [confirm, setConfirm] = useState(false);
   const name = currentUser?.displayName || "Account";
   const isAdmin = canAccessAdmin(currentUser);
@@ -45,15 +49,19 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
             src={currentUser?.avatarUrl}
             roleName={currentUser?.roleName ?? currentUser?.role}
             actionLabel="See your profile"
-            onAction={() => router.push(isAdmin ? ROUTES.DASHBOARD.PROFILE : ROUTES.ACCOUNT.INDEX)}
+            onAction={() => router.push(ROUTES.ACCOUNT.INDEX)}
           />
           <div className="mt-2 space-y-0.5">
-            {!isAdmin && (
-              <>
-                <MenuRow icon={<History className={icon} />} label={labels?.history || "My history"} onSelect={() => router.push(ROUTES.ACCOUNT.HISTORY)} />
-                <MenuRow icon={<Heart className={icon} />} label="Favorites" onSelect={() => router.push(ROUTES.ACCOUNT.FAVORITES)} />
-              </>
-            )}
+            <MenuRow
+              icon={<Heart className={icon} />}
+              label={favoriteCount > 0 ? `${labels?.favorites || "Favorites"} (${favoriteCount})` : labels?.favorites || "Favorites"}
+              onSelect={() => router.push(ROUTES.ACCOUNT.FAVORITES)}
+            />
+            <MenuRow
+              icon={<History className={icon} />}
+              label={labels?.history || "My history"}
+              onSelect={() => router.push(ROUTES.ACCOUNT.HISTORY)}
+            />
             {isAdmin && (
               <MenuRow icon={<LayoutDashboard className={icon} />} label="Admin console" onSelect={() => router.push(ROUTES.DASHBOARD.INDEX)} />
             )}

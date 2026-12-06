@@ -19,6 +19,17 @@ for (const m of blockMatch[1].matchAll(/"([a-z0-9-]+)"\s*:/g)) {
   codes.push(m[1]);
 }
 
+const pdfCatalogPath = path.join(root, "src/tools/pdf/catalog.ts");
+if (fs.existsSync(pdfCatalogPath)) {
+  const catSrc = fs.readFileSync(pdfCatalogPath, "utf8");
+  const catMatch = catSrc.match(/export const MIGRATED_PDF_TOOLS[^=]*=\s*\{([\s\S]*?)\n\};/);
+  if (catMatch) {
+    for (const m of catMatch[1].matchAll(/^\s+"([a-z0-9-]+)":\s*\{/gm)) {
+      codes.push(m[1]);
+    }
+  }
+}
+
 const unique = [...new Set(codes)].sort();
 const json = JSON.stringify(unique, null, 2) + "\n";
 
@@ -28,6 +39,17 @@ fs.writeFileSync(frontendManifest, json, "utf8");
 const backendManifest = path.resolve(root, "../shadowtools-backend/src/main/resources/catalog/client-manifest.json");
 if (fs.existsSync(path.dirname(backendManifest))) {
   fs.writeFileSync(backendManifest, json, "utf8");
+}
+
+const workerCandidates = [
+  path.join(root, "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs"),
+  path.join(root, "node_modules/pdfjs-dist/build/pdf.worker.min.mjs"),
+];
+const workerSrc = workerCandidates.find((p) => fs.existsSync(p));
+if (workerSrc) {
+  const publicDir = path.join(root, "public");
+  fs.mkdirSync(publicDir, { recursive: true });
+  fs.copyFileSync(workerSrc, path.join(publicDir, "pdf.worker.min.mjs"));
 }
 
 console.log(`Generated client-manifest.json with ${unique.length} engine(s): ${unique.join(", ")}`);

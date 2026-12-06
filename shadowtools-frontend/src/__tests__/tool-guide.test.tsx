@@ -13,7 +13,6 @@ const pdfToWord: ToolDefinitionJson = {
   howTo: ["Upload a text-based PDF."],
   faq: [{ q: "Will the layout be identical?", a: "Simple documents convert well." }],
 };
-const tool = { name: "PDF to Word", slug: "pdf-to-word", strategy: "SERVER_PYTHON" };
 
 describe("GuideCollapsible", () => {
   it("keeps content in the DOM, toggles aria-expanded and inert", () => {
@@ -25,6 +24,34 @@ describe("GuideCollapsible", () => {
     fireEvent.click(btn);
     expect(btn).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("Hidden body").closest("[role=region]")).not.toHaveAttribute("inert");
+  });
+
+  it("toggles when clicking directly on the left icon, title, or chevron, and uses min-h-0 clip wrapper for smooth grid collapse", () => {
+    render(
+      <GuideCollapsible title="Smooth FAQ" icon={<span data-testid="guide-icon">i</span>}>
+        Answer content
+      </GuideCollapsible>,
+    );
+    const btn = screen.getByRole("button", { name: /Smooth FAQ/ });
+    const icon = screen.getByTestId("guide-icon");
+    const title = screen.getByText("Smooth FAQ");
+    const chevron = btn.querySelector("svg")!;
+    const region = screen.getByText("Answer content").closest("[role=region]")!;
+
+    expect(region).toHaveClass("grid-rows-[0fr]");
+    expect(region.firstElementChild).toHaveClass("min-h-0", "overflow-hidden");
+
+    fireEvent.click(icon);
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    expect(region).toHaveClass("grid-rows-[1fr]");
+
+    fireEvent.click(chevron);
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+    expect(region).toHaveClass("grid-rows-[0fr]");
+
+    fireEvent.click(title);
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    expect(region).toHaveClass("grid-rows-[1fr]");
   });
 });
 
@@ -56,7 +83,7 @@ const db = {
 
 describe("ToolDetailsSection (100% database driven)", () => {
   it("renders sections, FAQs, format pills and privacy from the database, hiding hidden/inactive rows", () => {
-    render(<ToolDetailsSection locale="en" tool={tool} definition={pdfToWord} limitations={null} content={db} />);
+    render(<ToolDetailsSection locale="en" definition={pdfToWord} content={db} />);
     expect(screen.getByText("Upload")).toBeInTheDocument();
     expect(screen.getByText("About body EN")).toBeInTheDocument();
     expect(screen.getByText("Editor tip")).toBeInTheDocument();
@@ -74,7 +101,7 @@ describe("ToolDetailsSection (100% database driven)", () => {
   });
 
   it("shows Khmer copy and falls back to English per field when Khmer is blank", () => {
-    render(<ToolDetailsSection locale="kh" tool={tool} definition={pdfToWord} limitations={null} content={db} />);
+    render(<ToolDetailsSection locale="kh" definition={pdfToWord} content={db} />);
     expect(screen.getByText("ផ្ទុកឡើង")).toBeInTheDocument();
     expect(screen.getByText("About body KH")).toBeInTheDocument();
     expect(screen.getByText("Private KH")).toBeInTheDocument();
@@ -84,7 +111,7 @@ describe("ToolDetailsSection (100% database driven)", () => {
   });
 
   it("renders nothing when the database has no content and the tool has no formats", () => {
-    const { container } = render(<ToolDetailsSection locale="en" tool={tool} definition={{ files: null, options: [] }} limitations={null} content={{ sections: [], faqs: [] }} />);
+    const { container } = render(<ToolDetailsSection locale="en" definition={{ files: null, options: [] }} content={{ sections: [], faqs: [] }} />);
     expect(container).toBeEmptyDOMElement();
   });
 });

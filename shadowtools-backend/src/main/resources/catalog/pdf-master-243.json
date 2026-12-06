@@ -25,7 +25,8 @@
     "mergedIntoSlug": null,
     "khName": "បំលែង PDF ទៅជា Excel",
     "khShortDesc": "ទាញយកតារាងពី PDF ទៅជាឯកសារ Excel (.xlsx)។",
-    "sortOrder": 2
+    "sortOrder": 2,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 3,
@@ -39,7 +40,8 @@
     "mergedIntoSlug": null,
     "khName": "បំលែង PDF ទៅជា PowerPoint",
     "khShortDesc": "បំលែងទំព័រ PDF នីមួយៗទៅជាស្លាយ PowerPoint (.pptx)។",
-    "sortOrder": 3
+    "sortOrder": 3,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 4,
@@ -53,7 +55,8 @@
     "mergedIntoSlug": null,
     "khName": "បំលែង PDF ទៅជា JPG",
     "khShortDesc": "បំលែងទំព័រ PDF ទៅជារូបភាព JPG គុណភាពខ្ពស់។",
-    "sortOrder": 4
+    "sortOrder": 4,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 5,
@@ -67,7 +70,8 @@
     "mergedIntoSlug": null,
     "khName": "បំលែង PDF ទៅជា PNG",
     "khShortDesc": "បំលែងទំព័រ PDF ទៅជារូបភាព PNG។",
-    "sortOrder": 5
+    "sortOrder": 5,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 21,
@@ -123,7 +127,8 @@
     "mergedIntoSlug": null,
     "khName": "បំលែង JPG ទៅជា PDF",
     "khShortDesc": "បញ្ចូលរូបភាព JPG ទៅជាឯកសារ PDF តែមួយ។",
-    "sortOrder": 24
+    "sortOrder": 24,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 25,
@@ -137,7 +142,8 @@
     "mergedIntoSlug": null,
     "khName": "បំលែង PNG ទៅជា PDF",
     "khShortDesc": "បំលែងរូបភាព PNG ទៅជាឯកសារ PDF។",
-    "sortOrder": 25
+    "sortOrder": 25,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 32,
@@ -165,7 +171,8 @@
     "mergedIntoSlug": null,
     "khName": "បំលែងអក្សរទៅជា PDF",
     "khShortDesc": "បង្កើតឯកសារ PDF ពីអត្ថបទធម្មតា រួមទាំងភាសាខ្មែរ។",
-    "sortOrder": 33
+    "sortOrder": 33,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 41,
@@ -179,7 +186,8 @@
     "mergedIntoSlug": null,
     "khName": "បញ្ចូល PDF ចូលគ្នា",
     "khShortDesc": "រួមបញ្ចូលឯកសារ PDF ច្រើនទៅជាឯកសារតែមួយ។",
-    "sortOrder": 41
+    "sortOrder": 41,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 42,
@@ -193,7 +201,8 @@
     "mergedIntoSlug": null,
     "khName": "បំបែក PDF",
     "khShortDesc": "បំបែកឯកសារ PDF តាមទំព័រ ឬជួរទំព័រដែលអ្នកជ្រើស។",
-    "sortOrder": 42
+    "sortOrder": 42,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 44,
@@ -207,7 +216,8 @@
     "mergedIntoSlug": null,
     "khName": "លុបទំព័រ PDF",
     "khShortDesc": "លុបទំព័រដែលមិនត្រូវការចេញពីឯកសារ PDF។",
-    "sortOrder": 44
+    "sortOrder": 44,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 45,
@@ -221,7 +231,8 @@
     "mergedIntoSlug": null,
     "khName": "ទាញយកទំព័រ PDF",
     "khShortDesc": "ដកស្រង់ទំព័រដែលអ្នកត្រូវការចេញពីឯកសារ PDF។",
-    "sortOrder": 45
+    "sortOrder": 45,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 46,
@@ -235,7 +246,8 @@
     "mergedIntoSlug": null,
     "khName": "រៀបចំលំដាប់ទំព័រ PDF",
     "khShortDesc": "ផ្លាស់ប្តូរលំដាប់ទំព័រក្នុងឯកសារ PDF តាមចិត្ត។",
-    "sortOrder": 46
+    "sortOrder": 46,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 47,
@@ -249,7 +261,8 @@
     "mergedIntoSlug": null,
     "khName": "បង្វិលទំព័រ PDF",
     "khShortDesc": "បង្វិលទំព័រ PDF 90, 180 ឬ 270 ដឺក្រេ។",
-    "sortOrder": 47
+    "sortOrder": 47,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 50,
@@ -263,7 +276,8 @@
     "mergedIntoSlug": null,
     "khName": "ត្រឡប់លំដាប់ទំព័រ PDF",
     "khShortDesc": "រៀបចំទំព័រ PDF ពីក្រោយមកមុខវិញ។",
-    "sortOrder": 50
+    "sortOrder": 50,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 55,
@@ -277,7 +291,8 @@
     "mergedIntoSlug": null,
     "khName": "បន្ថែមលេខទំព័រ PDF",
     "khShortDesc": "ដាក់លេខទំព័រដោយស្វ័យប្រវត្តិលើឯកសារ PDF។",
-    "sortOrder": 55
+    "sortOrder": 55,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 70,
@@ -291,7 +306,8 @@
     "mergedIntoSlug": null,
     "khName": "បន្ថែម Watermark លើ PDF",
     "khShortDesc": "ដាក់សញ្ញាសម្គាល់អក្សរ ឬរូបភាពលើទំព័រ PDF។",
-    "sortOrder": 70
+    "sortOrder": 70,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 77,
@@ -305,7 +321,8 @@
     "mergedIntoSlug": null,
     "khName": "ការពារ PDF ដោយពាក្យសម្ងាត់",
     "khShortDesc": "ចាក់សោឯកសារ PDF ដោយពាក្យសម្ងាត់ និងការអ៊ិនគ្រីប។",
-    "sortOrder": 77
+    "sortOrder": 77,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 78,
@@ -319,7 +336,8 @@
     "mergedIntoSlug": null,
     "khName": "ដោះសោ PDF",
     "khShortDesc": "ដកពាក្យសម្ងាត់ចេញពីឯកសារ PDF ដែលអ្នកមានសិទ្ធិប្រើ។",
-    "sortOrder": 78
+    "sortOrder": 78,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 91,
@@ -361,7 +379,8 @@
     "mergedIntoSlug": null,
     "khName": "លុបទិន្នន័យមេតា PDF",
     "khShortDesc": "សម្អាតព័ត៌មានអ្នកនិពន្ធ និងទិន្នន័យមេតាចេញពី PDF។",
-    "sortOrder": 101
+    "sortOrder": 101,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 163,
@@ -375,7 +394,8 @@
     "mergedIntoSlug": null,
     "khName": "ចុះហត្ថលេខា PDF",
     "khShortDesc": "បន្ថែមហត្ថលេខាអក្សរ ឬរូបភាពលើឯកសារ PDF។",
-    "sortOrder": 163
+    "sortOrder": 163,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 171,
@@ -389,7 +409,8 @@
     "mergedIntoSlug": null,
     "khName": "ទាញយកអក្សរពី PDF",
     "khShortDesc": "ដកស្រង់អត្ថបទពីទំព័រ PDF ទៅជាទិន្នន័យ JSON។",
-    "sortOrder": 171
+    "sortOrder": 171,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 186,
@@ -403,7 +424,8 @@
     "mergedIntoSlug": null,
     "khName": "ប្រៀបធៀបឯកសារ PDF",
     "khShortDesc": "រកភាពខុសគ្នារវាងឯកសារ PDF ពីរ។",
-    "sortOrder": 186
+    "sortOrder": 186,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 234,
@@ -417,6 +439,7 @@
     "mergedIntoSlug": null,
     "khName": "មើលទិន្នន័យមេតា PDF",
     "khShortDesc": "ពិនិត្យព័ត៌មានលម្អិត ទំហំទំព័រ និងទិន្នន័យមេតា PDF។",
-    "sortOrder": 234
+    "sortOrder": 234,
+    "strategy": "CLIENT_SIDE"
   }
 ]

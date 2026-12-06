@@ -256,10 +256,13 @@ class CatalogApiTest extends AbstractApiTest {
         for (String gone : new String[]{"pdf-to-tiff", "edit-pdf", "pdf-password-strength-checker", "pdf-presentation-mode", "rtf-to-pdf", "organize-pdf-pages", "compare-pdf-text"}) {
             mvc.perform(get("/api/v1/public/tools/" + gone)).andExpect(status().isNotFound());
         }
-        // the only client-side PDF tool left is the reader
-        JsonNode reader = body(mvc.perform(get("/api/v1/public/tools/pdf-reader")).andExpect(status().isOk()).andReturn()).path("data").path("tool");
-        assertThat(reader.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
-        assertThat(reader.path("usable").asBoolean()).isTrue();
+        // client-side PDF tools are active and usable directly from client-manifest.json
+        for (String clientSlug : new String[]{"pdf-reader", "pdf-metadata-editor", "n-up-pdf", "pdf-booklet-maker", "extract-pdf-tables",
+                "extract-pdf-images", "tiff-to-pdf", "markdown-to-pdf", "pdf-to-html", "pdf-to-excel", "pdf-to-powerpoint"}) {
+            JsonNode t = body(mvc.perform(get("/api/v1/public/tools/" + clientSlug)).andExpect(status().isOk()).andReturn()).path("data").path("tool");
+            assertThat(t.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
+            assertThat(t.path("usable").asBoolean()).isTrue();
+        }
     }
 
     @Test
@@ -353,5 +356,51 @@ class CatalogApiTest extends AbstractApiTest {
     void adminEndpointsRequireStaff() throws Exception {
         mvc.perform(post("/api/v1/admin/tools/all").contentType(MediaType.APPLICATION_JSON).content("{}")).andExpect(status().isUnauthorized());
         mvc.perform(bearer(post("/api/v1/admin/tools/all").contentType(MediaType.APPLICATION_JSON).content("{}"), newUser().get("token"))).andExpect(status().isForbidden());
+    }
+
+    private static final java.util.List<String> MULTI_FILE_PDF_TOOLS = java.util.List.of("compress-pdf", "convert-pdf-to-grayscale", "excel-to-pdf",
+            "extract-pdf-images", "flatten-pdf", "markdown-to-pdf", "ocr-pdf", "pdf-to-excel", "pdf-to-html", "pdf-to-pdfa", "pdf-to-powerpoint",
+            "pdf-to-word", "powerpoint-to-pdf", "redact-pdf", "remove-watermark", "repair-pdf", "svg-to-pdf", "verify-pdf-signature", "word-to-pdf");
+
+    /** Flyway V32 + catalog JSON: the curated single-input PDF tools take up to 50 files (min stays 1) with a plural label. */
+    @Test
+    void curatedPdfToolsAcceptUpToFiftyFiles() throws Exception {
+        for (String slug : MULTI_FILE_PDF_TOOLS) {
+            JsonNode files = body(mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug))).andExpect(status().isOk()).andReturn())
+                    .path("data").path("detail").path("definition").path("files");
+            assertThat(files.path("max").asInt()).as(slug + " files.max").isEqualTo(50);
+            assertThat(files.path("min").asInt()).as(slug + " files.min").isEqualTo(1);
+            assertThat(files.path("label").asText()).as(slug + " label").endsWith("files");
+        }
+    }
+
+    @Test
+    void intentionallyFixedFileCountToolsAreUnchanged() throws Exception {
+        JsonNode merge = body(mvc.perform(admin(get("/api/v1/admin/tools/preview/merge-pdf"))).andReturn()).path("data").path("detail").path("definition").path("files");
+        assertThat(merge.path("min").asInt()).isEqualTo(2);
+        JsonNode rotate = body(mvc.perform(admin(get("/api/v1/admin/tools/preview/rotate-pdf"))).andReturn()).path("data").path("detail").path("definition").path("files");
+        assertThat(rotate.path("max").asInt()).isEqualTo(1);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
+
+    /** Runs the real V32 migration statements against rows that still hold the old single-file definition. */
+    @Test
+    void flywayV32RewritesOldSingleFileDefinitionsAndLeavesOtherToolsAlone() throws Exception {
+        String old = "{\"files\":{\"label\":\"PDF file\",\"accept\":[\".pdf\"],\"min\":1,\"max\":1},\"options\":[],\"output\":\"pdf\"}";
+        String rotateBefore = jdbc.queryForObject("select definition_json from tool_definitions where slug = 'rotate-pdf'", String.class);
+        jdbc.update("update tool_definitions set definition_json = ? where slug = 'flatten-pdf'", old);
+
+        String sql = new String(new org.springframework.core.io.ClassPathResource("db/migration/V32__pdf_multifile_batch.sql").getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        int ran = 0;
+        for (String block : sql.split(";\\s*\\n")) {
+            String stmt = java.util.Arrays.stream(block.split("\\n")).filter(l -> !l.trim().startsWith("--")).collect(java.util.stream.Collectors.joining("\n")).trim();
+            if (stmt.toUpperCase().startsWith("UPDATE")) { jdbc.execute(stmt); ran++; }
+        }
+        assertThat(ran).isGreaterThanOrEqualTo(6);
+
+        String flatten = jdbc.queryForObject("select definition_json from tool_definitions where slug = 'flatten-pdf'", String.class);
+        assertThat(flatten).contains("\"label\":\"PDF files\"").contains("\"max\":50").doesNotContain("\"max\":1}");
+        assertThat(jdbc.queryForObject("select definition_json from tool_definitions where slug = 'rotate-pdf'", String.class)).isEqualTo(rotateBefore);   // not a multi-file tool
     }
 }

@@ -31,6 +31,8 @@ public class WorkerClient {
     private final AppProperties props;
     private final ObjectMapper mapper;
     private final RestClient client;
+    /** Same worker, longer read timeout: a multi-file batch runs several conversions in one request. */
+    private final RestClient batchClient;
 
     private volatile Map<String, Boolean> cachedTools = Map.of();
     private volatile Instant cachedAt = Instant.EPOCH;
@@ -42,6 +44,11 @@ public class WorkerClient {
         f.setConnectTimeout(3_000);
         f.setReadTimeout((int) Duration.ofSeconds(props.getWorker().getTimeoutSeconds()).toMillis());
         this.client = RestClient.builder().baseUrl(props.getWorker().getBaseUrl()).requestFactory(f)
+                .defaultHeader("X-Worker-Key", props.getWorker().getApiKey()).build();
+        SimpleClientHttpRequestFactory bf = new SimpleClientHttpRequestFactory();
+        bf.setConnectTimeout(3_000);
+        bf.setReadTimeout((int) Duration.ofSeconds(props.getWorker().getTimeoutSeconds() * 5L + 30).toMillis());
+        this.batchClient = RestClient.builder().baseUrl(props.getWorker().getBaseUrl()).requestFactory(bf)
                 .defaultHeader("X-Worker-Key", props.getWorker().getApiKey()).build();
     }
 
@@ -72,7 +79,7 @@ public class WorkerClient {
             form.add("extra", resource(extra));
         }
         try {
-            return client.post().uri("/v1/process").contentType(MediaType.MULTIPART_FORM_DATA).body(form)
+            return (files.size() > 1 ? batchClient : client).post().uri("/v1/process").contentType(MediaType.MULTIPART_FORM_DATA).body(form)
                     .exchange((req, res) -> {
                         byte[] bytes = res.getBody().readAllBytes();
                         if (res.getStatusCode().is2xxSuccessful()) {

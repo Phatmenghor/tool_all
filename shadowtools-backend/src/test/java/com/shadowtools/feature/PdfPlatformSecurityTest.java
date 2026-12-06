@@ -107,7 +107,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         ToolDefinition merge = toolRepository.findBySlug("merge-pdf").get(0);
         ToolContentService.SectionDto saved = contentService.saveSection(
                 merge.getId(),
-                new ToolContentService.SectionDto(null, "guide", "HTML", "Guide", "Guide KH", null, null,
+                new ToolContentService.SectionDto(null, "guide", "HTML", "Guide", "Guide KH",
                         "<p>Good</p><img/src=x/onerror=alert(1)><a href=javascript:alert(2)>bad</a>",
                         "<p>Kh</p><svg/onload=alert(3)>", 1, true));
         assertThat(saved.bodyHtmlEn()).doesNotContain("onerror", "javascript:");
@@ -183,10 +183,10 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         ToolDefinition merge = toolRepository.findBySlug("merge-pdf").get(0);
         ToolContentService.SectionDto s1 = contentService.saveSection(
                 merge.getId(),
-                new ToolContentService.SectionDto(null, "sec-a", "HTML", "A", null, null, null, "<p>A</p>", null, 1, true));
+                new ToolContentService.SectionDto(null, "sec-a", "HTML", "A", null, "<p>A</p>", null, 1, true));
         ToolContentService.SectionDto s2 = contentService.saveSection(
                 merge.getId(),
-                new ToolContentService.SectionDto(null, "sec-b", "HTML", "B", null, null, null, "<p>B</p>", null, 2, true));
+                new ToolContentService.SectionDto(null, "sec-b", "HTML", "B", null, "<p>B</p>", null, 2, true));
 
         contentService.reorderSections(merge.getId(), List.of(s2.id(), s1.id()));
         List<ToolContentService.SectionDto> afterReorder = contentService.getPublicContent("merge-pdf").sections();

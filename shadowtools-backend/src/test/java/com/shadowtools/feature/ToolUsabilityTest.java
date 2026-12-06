@@ -109,8 +109,15 @@ class ToolUsabilityTest extends AbstractApiTest {
                     .andExpect(status().isOk())
                     .andReturn().getResponse().getContentAsString();
             var data = mapper.readTree(bodyStr).path("data").path("tool");
-            assertThat(data.path("strategy").asText()).isEqualTo("SERVER_PYTHON");
+            assertThat(data.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
             assertThat(data.path("engineCode").asText()).isEqualTo(slug);
+        }
+        for (String slug : Set.of("compress-pdf", "pdf-to-word")) {
+            String bodyStr = mvc.perform(get("/api/v1/public/tools/" + slug))
+                    .andExpect(status().isOk())
+                    .andReturn().getResponse().getContentAsString();
+            var data = mapper.readTree(bodyStr).path("data").path("tool");
+            assertThat(data.path("strategy").asText()).isEqualTo("SERVER_PYTHON");
         }
     }
 }

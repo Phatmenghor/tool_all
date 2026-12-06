@@ -15,6 +15,7 @@ class Limits:
     max_pages: int
     max_dpi: int = 300
     max_output_bytes: int = 300 * 1024 * 1024
+    max_batch_bytes: int = 500 * 1024 * 1024  # total of all files in one multi-file job
 
 
 def sniff(data: bytes) -> str | None:

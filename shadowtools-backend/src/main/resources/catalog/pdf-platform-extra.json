@@ -7,7 +7,7 @@
     "khName": "បំលែង PDF ទៅជា WebP",
     "shortDescription": "Convert PDF pages into WEBP images.",
     "khShortDesc": "បំលែងទំព័រ PDF ទៅជារូបភាព WEBP។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "pdf-to-webp",
     "status": "READY",
     "definition": {
@@ -17,7 +17,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -58,17 +58,17 @@
     "khName": "បំលែង PDF ទៅជា HTML",
     "shortDescription": "Convert PDF pages into clean HTML markup.",
     "khShortDesc": "បំលែង PDF ទៅជាឯកសារ HTML។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "pdf-to-html",
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [
         {
@@ -89,7 +89,7 @@
     "khName": "បំលែង PDF ទៅជា TXT",
     "shortDescription": "Extract plain text from a PDF into a downloadable .txt file.",
     "khShortDesc": "ទាញយកអក្សរពី PDF ជាឯកសារ .txt។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "pdf-to-txt",
     "status": "READY",
     "definition": {
@@ -99,7 +99,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -120,7 +120,7 @@
     "khName": "បំលែង PDF ទៅជា CSV",
     "shortDescription": "Extract structured tables from a PDF into CSV files.",
     "khShortDesc": "ទាញយកតារាងពី PDF ទៅជាឯកសារ CSV។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "pdf-to-csv",
     "status": "READY",
     "definition": {
@@ -130,7 +130,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -151,7 +151,7 @@
     "khName": "បំលែង PDF ទៅជា Markdown",
     "shortDescription": "Convert PDF content into clean Markdown (.md).",
     "khShortDesc": "បំលែង PDF ទៅជាឯកសារ Markdown (.md)។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "pdf-to-markdown",
     "status": "READY",
     "definition": {
@@ -161,7 +161,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -182,7 +182,7 @@
     "khName": "បំលែង PDF ទៅជា JSON",
     "shortDescription": "Export PDF metadata, pages, text, and links as JSON.",
     "khShortDesc": "នាំចេញទិន្នន័យ PDF ជាទម្រង់ JSON។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "pdf-to-json",
     "status": "READY",
     "definition": {
@@ -192,7 +192,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -218,12 +218,12 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "pdf"
@@ -237,7 +237,7 @@
     "khName": "បំលែង WebP ទៅជា PDF",
     "shortDescription": "Convert WebP images into a PDF document.",
     "khShortDesc": "បំលែង WebP images ទៅជាឯកសារ PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "webp-to-pdf",
     "status": "READY",
     "definition": {
@@ -247,7 +247,7 @@
           ".webp"
         ],
         "min": 1,
-        "max": 50
+        "max": 100
       },
       "options": [
         {
@@ -282,7 +282,7 @@
     "khName": "បំលែង TIFF ទៅជា PDF",
     "shortDescription": "Convert TIFF images into a PDF document.",
     "khShortDesc": "បំលែង TIFF images ទៅជាឯកសារ PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "tiff-to-pdf",
     "status": "READY",
     "definition": {
@@ -333,12 +333,12 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "SVG file",
+        "label": "SVG files",
         "accept": [
           ".svg"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "pdf"
@@ -352,19 +352,19 @@
     "khName": "បំលែង Markdown ទៅជា PDF",
     "shortDescription": "Convert Markdown (.md) files into a styled PDF.",
     "khShortDesc": "បំលែងឯកសារ Markdown ទៅជា PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "markdown-to-pdf",
     "status": "READY",
     "definition": {
       "files": {
-        "label": "Markdown file",
+        "label": "Markdown files",
         "accept": [
           ".md",
           ".markdown",
           ".txt"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "pdf"
@@ -383,13 +383,13 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "Word document",
+        "label": "Word files",
         "accept": [
           ".docx",
           ".doc"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "pdf"
@@ -408,13 +408,13 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "Excel workbook",
+        "label": "Excel files",
         "accept": [
           ".xlsx",
           ".xls"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "pdf"
@@ -433,13 +433,13 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PowerPoint presentation",
+        "label": "PowerPoint files",
         "accept": [
           ".pptx",
           ".ppt"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "pdf"
@@ -453,7 +453,7 @@
     "khName": "កាត់គែម PDF",
     "shortDescription": "Crop PDF page margins by percentage.",
     "khShortDesc": "កាត់គែមទំព័រ PDF តាមភាគរយ។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "crop-pdf",
     "status": "READY",
     "definition": {
@@ -463,7 +463,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -516,7 +516,7 @@
     "khName": "ផ្លាស់ប្តូរទំហំទំព័រ PDF",
     "shortDescription": "Resize PDF pages to A4, Letter, Legal, A3, or A5.",
     "khShortDesc": "ប្តូរទំហំទំព័រ PDF ទៅជា A4, Letter, Legal, A3 ឬ A5។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "resize-pdf-pages",
     "status": "READY",
     "definition": {
@@ -526,7 +526,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -569,7 +569,7 @@
     "khName": "បន្ថែមក្បាល និងបាតទំព័រ",
     "shortDescription": "Add custom header and footer text with page numbers.",
     "khShortDesc": "បន្ថែមអក្សរក្បាល និងបាតទំព័រលើ PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "add-headers-and-footers",
     "status": "READY",
     "definition": {
@@ -579,7 +579,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -614,7 +614,7 @@
     "khName": "បំបែក PDF តាមទំហំឯកសារ",
     "shortDescription": "Split a PDF into parts under a target MB size.",
     "khShortDesc": "បំបែក PDF ជាផ្នែកៗតាមទំហំ MB។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "split-pdf-by-file-size",
     "status": "READY",
     "definition": {
@@ -624,7 +624,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -647,7 +647,7 @@
     "khName": "បំបែក PDF តាមចំនួនទំព័រ",
     "shortDescription": "Split a PDF every N pages.",
     "khShortDesc": "បំបែក PDF រៀងរាល់ N ទំព័រ។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "split-pdf-by-page-count",
     "status": "READY",
     "definition": {
@@ -657,7 +657,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -680,7 +680,7 @@
     "khName": "បន្ថែមអក្សរទៅ PDF",
     "shortDescription": "Place custom text at chosen coordinates on PDF pages.",
     "khShortDesc": "បន្ថែមអក្សរទៅលើទំព័រ PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "add-text-to-pdf",
     "status": "READY",
     "definition": {
@@ -690,7 +690,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -748,7 +748,7 @@
     "khName": "បន្ថែមរូបភាពទៅ PDF",
     "shortDescription": "Overlay a PNG, JPG, or WebP image onto PDF pages.",
     "khShortDesc": "ដាក់រូបភាព PNG/JPG/WebP ទៅលើ PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "add-images-to-pdf",
     "status": "READY",
     "definition": {
@@ -758,7 +758,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "extraFile": {
         "name": "image",
@@ -819,12 +819,12 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [
         {
@@ -851,12 +851,12 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [
         {
@@ -913,12 +913,12 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "pdf"
@@ -937,12 +937,12 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "pdf"
@@ -961,12 +961,12 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [
         {
@@ -997,7 +997,7 @@
     "khName": "បំពេញទម្រង់ PDF",
     "shortDescription": "Populate PDF AcroForm fields from a JSON object.",
     "khShortDesc": "បំពេញវាលទម្រង់ PDF ពីទិន្នន័យ JSON។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "fill-pdf-forms",
     "status": "READY",
     "definition": {
@@ -1007,7 +1007,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -1029,7 +1029,7 @@
     "khName": "បង្រួមទម្រង់ PDF",
     "shortDescription": "Bake filled AcroForm fields permanently into page content.",
     "khShortDesc": "បង្រួមទិន្នន័យទម្រង់ PDF ទៅជាអក្សរអចិន្ត្រៃយ៍។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "flatten-pdf-forms",
     "status": "READY",
     "definition": {
@@ -1039,7 +1039,7 @@
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [],
       "output": "pdf"
@@ -1058,12 +1058,12 @@
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "json"
@@ -1077,17 +1077,17 @@
     "khName": "ទាញយករូបភាពពី PDF",
     "shortDescription": "Extract PDF Images from a PDF document.",
     "khShortDesc": "Extract PDF Images ចេញពីឯកសារ PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "extract-pdf-images",
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 50
       },
       "options": [],
       "output": "png|zip"
@@ -1099,19 +1099,19 @@
     "categoryCode": "grp_pdf_11",
     "name": "Extract PDF Tables",
     "khName": "ទាញយកតារាងពី PDF",
-    "shortDescription": "Extract PDF Tables from a PDF document.",
-    "khShortDesc": "Extract PDF Tables ចេញពីឯកសារ PDF។",
-    "strategy": "SERVER_PYTHON",
+    "shortDescription": "Extract bordered or borderless tables from one or more PDF files directly in your browser with spreadsheet/JSON/CSV editing, Excel copy, and ZIP export.",
+    "khShortDesc": "ទាញយកតារាងពីឯកសារ PDF មួយ ឬច្រើនដោយផ្ទាល់ក្នុងកម្មវិធីរុករក ជាមួយការកែតារាង Table/JSON/CSV ចម្លងទៅ Excel និងនាំចេញ ZIP។",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "extract-pdf-tables",
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -1119,9 +1119,65 @@
           "label": "Pages (optional)",
           "type": "pageRange",
           "required": false
+        },
+        {
+          "name": "detectionMode",
+          "label": "Detection mode",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto (lines + columns)"
+            },
+            {
+              "value": "lattice",
+              "label": "Bordered tables (lattice)"
+            },
+            {
+              "value": "stream",
+              "label": "Borderless tables (stream)"
+            }
+          ]
+        },
+        {
+          "name": "trimMode",
+          "label": "Empty rows & cells",
+          "type": "select",
+          "default": "clean",
+          "options": [
+            {
+              "value": "clean",
+              "label": "Trim & drop empty rows"
+            },
+            {
+              "value": "raw",
+              "label": "Keep original spacing"
+            }
+          ]
+        },
+        {
+          "name": "exportFormat",
+          "label": "Export format",
+          "type": "select",
+          "default": "both",
+          "options": [
+            {
+              "value": "both",
+              "label": "CSV + JSON (.zip)"
+            },
+            {
+              "value": "csv",
+              "label": "CSV tables only"
+            },
+            {
+              "value": "json",
+              "label": "JSON only"
+            }
+          ]
         }
       ],
-      "output": "json"
+      "output": "csv|json|zip"
     }
   },
   {
@@ -1130,15 +1186,102 @@
     "categoryCode": "grp_pdf_13",
     "name": "PDF Reader",
     "khName": "កម្មវិធីអាន PDF",
-    "shortDescription": "Open and view local PDF files directly in your browser (PDF Reader).",
-    "khShortDesc": "បើក និងអានឯកសារ PDF នៅក្នុងកម្មវិធីរុករក (PDF Reader)។",
+    "shortDescription": "Open, read, inspect properties, and navigate multi-PDF documents directly in your browser with page stepper, zoom controls, inline unlock, and fullscreen mode.",
+    "khShortDesc": "បើក អាន ពិនិត្យព័ត៌មាន និងប្តូរទំព័រ PDF ដោយផ្ទាល់លើកម្មវិធីរុករក ជាមួយការផ្ទុកឯកសារច្រើន ពង្រីកបង្រួម ដោះសោ និងមើលពេញអេក្រង់។",
     "strategy": "CLIENT_SIDE",
     "engineCode": "pdf-reader",
     "status": "READY",
     "definition": {
-      "files": null,
-      "options": [],
-      "output": "text"
+      "files": {
+        "label": "PDF files",
+        "accept": [
+          ".pdf"
+        ],
+        "min": 1,
+        "max": 100
+      },
+      "options": [
+        {
+          "name": "viewMode",
+          "label": "Default view",
+          "type": "select",
+          "default": "FitH",
+          "options": [
+            {
+              "value": "FitH",
+              "label": "Fit width"
+            },
+            {
+              "value": "Fit",
+              "label": "Fit full page"
+            },
+            {
+              "value": "FitV",
+              "label": "Fit height"
+            },
+            {
+              "value": "75",
+              "label": "75%"
+            },
+            {
+              "value": "100",
+              "label": "100%"
+            },
+            {
+              "value": "125",
+              "label": "125%"
+            },
+            {
+              "value": "150",
+              "label": "150%"
+            }
+          ]
+        },
+        {
+          "name": "startPage",
+          "label": "Start page",
+          "type": "number",
+          "default": 1,
+          "min": 1
+        },
+        {
+          "name": "showToolbar",
+          "label": "PDF toolbar",
+          "type": "select",
+          "default": "show",
+          "options": [
+            {
+              "value": "show",
+              "label": "Show built-in toolbar"
+            },
+            {
+              "value": "hide",
+              "label": "Hide built-in toolbar"
+            }
+          ]
+        },
+        {
+          "name": "viewerHeight",
+          "label": "Reader height",
+          "type": "select",
+          "default": "standard",
+          "options": [
+            {
+              "value": "compact",
+              "label": "Compact (560px)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard (720px)"
+            },
+            {
+              "value": "tall",
+              "label": "Tall (880px)"
+            }
+          ]
+        }
+      ],
+      "output": "pdf"
     }
   },
   {
@@ -1147,22 +1290,123 @@
     "categoryCode": "grp_pdf_15",
     "name": "PDF Booklet Maker",
     "khName": "បង្កើតសៀវភៅតូច PDF",
-    "shortDescription": "Impose PDF pages into a 2-up saddle-stitch booklet layout.",
-    "khShortDesc": "រៀបចំទំព័រ PDF ជាទម្រង់សៀវភៅតូច។",
-    "strategy": "SERVER_PYTHON",
+    "shortDescription": "Impose PDF pages into a 2-up saddle-stitch booklet layout directly on your device with cover padding, binding direction, multi-PDF upload, and ZIP export.",
+    "khShortDesc": "រៀបចំទំព័រ PDF ជាទម្រង់សៀវភៅតូច 2-up ផ្ទាល់លើឧបករណ៍ ជាមួយការផ្គូផ្គងទំព័រ ផ្ទុកឯកសារច្រើន និងទាញយក ZIP។",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "pdf-booklet-maker",
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
-      "options": [],
-      "output": "pdf"
+      "options": [
+        {
+          "name": "pageSize",
+          "label": "Paper size",
+          "type": "select",
+          "default": "a4",
+          "options": [
+            {
+              "value": "a4",
+              "label": "A4 Landscape"
+            },
+            {
+              "value": "letter",
+              "label": "Letter Landscape"
+            },
+            {
+              "value": "legal",
+              "label": "Legal Landscape"
+            },
+            {
+              "value": "source",
+              "label": "Match 2 × source page"
+            }
+          ]
+        },
+        {
+          "name": "binding",
+          "label": "Binding side",
+          "type": "select",
+          "default": "ltr",
+          "options": [
+            {
+              "value": "ltr",
+              "label": "Left binding (LTR)"
+            },
+            {
+              "value": "rtl",
+              "label": "Right binding (RTL)"
+            }
+          ]
+        },
+        {
+          "name": "padding",
+          "label": "Blank page padding",
+          "type": "select",
+          "default": "end",
+          "options": [
+            {
+              "value": "end",
+              "label": "At end of booklet"
+            },
+            {
+              "value": "beforeBackCover",
+              "label": "Before back cover"
+            }
+          ]
+        },
+        {
+          "name": "margin",
+          "label": "Margin & fold gutter",
+          "type": "select",
+          "default": "small",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ]
+        },
+        {
+          "name": "guides",
+          "label": "Fold & page guides",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "fold",
+              "label": "Center fold line"
+            },
+            {
+              "value": "both",
+              "label": "Page borders + fold line"
+            }
+          ]
+        }
+      ],
+      "output": "pdf|zip"
     }
   },
   {
@@ -1171,19 +1415,19 @@
     "categoryCode": "grp_pdf_15",
     "name": "N-up PDF",
     "khName": "ដាក់ទំព័រ PDF ច្រើនក្នុងមួយសន្លឹក",
-    "shortDescription": "Arrange 2 or 4 PDF pages per sheet.",
-    "khShortDesc": "ដាក់ ២ ឬ ៤ ទំព័រ PDF ក្នុងមួយសន្លឹក។",
-    "strategy": "SERVER_PYTHON",
+    "shortDescription": "Arrange 1, 2, 3, 4, 6, 9, or 16 PDF pages per sheet directly on your device with source-page matching, multi-PDF upload, and ZIP export.",
+    "khShortDesc": "ដាក់ ១, ២, ៣, ៤, ៦, ៩ ឬ ១៦ ទំព័រ PDF ក្នុងមួយសន្លឹក ផ្គូផ្គងទំហំទំព័រដើម ផ្ទុកឯកសារច្រើន និងទាញយក ZIP។",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "n-up-pdf",
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -1193,17 +1437,145 @@
           "default": "2",
           "options": [
             {
+              "value": "1",
+              "label": "1-up (1 × 1)"
+            },
+            {
               "value": "2",
-              "label": "2-up"
+              "label": "2-up (2 × 1)"
+            },
+            {
+              "value": "3",
+              "label": "3-up (3 × 1)"
             },
             {
               "value": "4",
-              "label": "4-up"
+              "label": "4-up (2 × 2)"
+            },
+            {
+              "value": "6",
+              "label": "6-up (3 × 2)"
+            },
+            {
+              "value": "9",
+              "label": "9-up (3 × 3)"
+            },
+            {
+              "value": "16",
+              "label": "16-up (4 × 4)"
+            }
+          ]
+        },
+        {
+          "name": "pageSize",
+          "label": "Paper size",
+          "type": "select",
+          "default": "a4",
+          "options": [
+            {
+              "value": "a4",
+              "label": "A4"
+            },
+            {
+              "value": "letter",
+              "label": "Letter"
+            },
+            {
+              "value": "legal",
+              "label": "Legal"
+            },
+            {
+              "value": "source",
+              "label": "Match source page"
+            }
+          ]
+        },
+        {
+          "name": "orientation",
+          "label": "Orientation",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto (fit layout)"
+            },
+            {
+              "value": "match",
+              "label": "Follow PDF page"
+            },
+            {
+              "value": "portrait",
+              "label": "Portrait"
+            },
+            {
+              "value": "landscape",
+              "label": "Landscape"
+            }
+          ]
+        },
+        {
+          "name": "order",
+          "label": "Page order",
+          "type": "select",
+          "default": "ltr",
+          "options": [
+            {
+              "value": "ltr",
+              "label": "Left to right"
+            },
+            {
+              "value": "ttb",
+              "label": "Top to bottom"
+            },
+            {
+              "value": "rtl",
+              "label": "Right to left"
+            }
+          ]
+        },
+        {
+          "name": "margin",
+          "label": "Margin & spacing",
+          "type": "select",
+          "default": "small",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ]
+        },
+        {
+          "name": "border",
+          "label": "Page border",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "thin",
+              "label": "Thin border"
             }
           ]
         }
       ],
-      "output": "pdf"
+      "output": "pdf|zip"
     }
   },
   {
@@ -1212,19 +1584,19 @@
     "categoryCode": "grp_pdf_info",
     "name": "PDF Metadata Editor",
     "khName": "កែសម្រួល Metadata PDF",
-    "shortDescription": "Inspect or update PDF properties (PDF Metadata Editor).",
-    "khShortDesc": "ពិនិត្យ ឬកែសម្រួល (PDF Metadata Editor)។",
-    "strategy": "SERVER_PYTHON",
+    "shortDescription": "Inspect and batch-edit PDF metadata (title, author, subject, keywords, creator, producer) directly on your device with multi-PDF upload and no size limit.",
+    "khShortDesc": "ពិនិត្យ និងកែសម្រួល Metadata របស់ឯកសារ PDF ច្រើនក្នុងពេលតែមួយលើឧបករណ៍របស់អ្នកផ្ទាល់ ដោយគ្មានដែនកំណត់ទំហំ។",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "pdf-metadata-editor",
     "status": "READY",
     "definition": {
       "files": {
-        "label": "PDF file",
+        "label": "PDF files",
         "accept": [
           ".pdf"
         ],
         "min": 1,
-        "max": 1
+        "max": 100
       },
       "options": [
         {
@@ -1240,9 +1612,37 @@
           "type": "text",
           "default": "",
           "required": false
+        },
+        {
+          "name": "subject",
+          "label": "Subject",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "keywords",
+          "label": "Keywords",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "creator",
+          "label": "Creator (Application)",
+          "type": "text",
+          "default": "",
+          "required": false
+        },
+        {
+          "name": "producer",
+          "label": "Producer",
+          "type": "text",
+          "default": "",
+          "required": false
         }
       ],
-      "output": "pdf"
+      "output": "pdf|zip"
     }
   }
 ]

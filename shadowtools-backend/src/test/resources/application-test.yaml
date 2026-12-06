@@ -14,7 +14,7 @@ jwt:
   expiration: 3600000
   refresh-token-expiration: 604800000
 app:
-  limits: { max-file-mb: 15, max-pages: 50, max-dpi: 150, batch-enabled: true }
+  limits: { max-file-mb: 15, max-pages: 50, max-dpi: 150, batch-enabled: true, max-batch-mb: 20, max-batch-output-mb: 80 }
   otp: { expose-test-endpoints: true }
   cors-allowed-origins: "http://localhost:3000"
   rate-limit: { enabled: false }

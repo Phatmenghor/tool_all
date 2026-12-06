@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+
+from ._common import multi_file
 from typing import Callable
 
 from . import (
@@ -89,31 +91,31 @@ class Tool:
 
 REGISTRY: dict[str, Tool] = {
     # Convert PDF
-    "pdf-to-word": Tool(convert.pdf_to_word),
-    "pdf-to-excel": Tool(convert.pdf_to_excel),
-    "pdf-to-powerpoint": Tool(convert.pdf_to_powerpoint),
+    "pdf-to-word": Tool(multi_file(convert.pdf_to_word, accept=[".pdf"])),
+    "pdf-to-excel": Tool(multi_file(convert.pdf_to_excel, accept=[".pdf"])),
+    "pdf-to-powerpoint": Tool(multi_file(convert.pdf_to_powerpoint, accept=[".pdf"])),
     "pdf-to-png": Tool(convert.pdf_to_png),
     "pdf-to-jpg": Tool(convert.pdf_to_jpg),
     "pdf-to-webp": Tool(convert_extra.pdf_to_webp),
-    "pdf-to-html": Tool(convert_extra.pdf_to_html),
+    "pdf-to-html": Tool(multi_file(convert_extra.pdf_to_html, accept=[".pdf"])),
     "pdf-to-txt": Tool(convert_extra.pdf_to_txt),
     "pdf-to-csv": Tool(convert_extra.pdf_to_csv),
     "pdf-to-markdown": Tool(convert_extra.pdf_to_markdown),
     "pdf-to-json": Tool(convert_extra.pdf_to_json),
-    "pdf-to-pdfa": Tool(convert_extra.pdf_to_pdfa),
+    "pdf-to-pdfa": Tool(multi_file(convert_extra.pdf_to_pdfa, accept=[".pdf"])),
 
     # Convert to PDF
     "jpg-to-pdf": Tool(convert.jpg_to_pdf),
     "png-to-pdf": Tool(convert.png_to_pdf),
     "webp-to-pdf": Tool(convert_extra.webp_to_pdf),
     "tiff-to-pdf": Tool(convert_extra.tiff_to_pdf),
-    "svg-to-pdf": Tool(convert_extra.svg_to_pdf),
+    "svg-to-pdf": Tool(multi_file(convert_extra.svg_to_pdf, accept=[".svg"])),
     "html-to-pdf": Tool(html_text.html_to_pdf),
     "text-to-pdf": Tool(html_text.text_to_pdf),
-    "markdown-to-pdf": Tool(convert_extra.markdown_to_pdf),
-    "word-to-pdf": Tool(office.word_to_pdf, "libreoffice"),
-    "excel-to-pdf": Tool(office.excel_to_pdf, "libreoffice"),
-    "powerpoint-to-pdf": Tool(office.powerpoint_to_pdf, "libreoffice"),
+    "markdown-to-pdf": Tool(multi_file(convert_extra.markdown_to_pdf, accept=[".md", ".markdown", ".txt"])),
+    "word-to-pdf": Tool(multi_file(office.word_to_pdf, accept=[".docx", ".doc"]), "libreoffice"),
+    "excel-to-pdf": Tool(multi_file(office.excel_to_pdf, accept=[".xlsx", ".xls"]), "libreoffice"),
+    "powerpoint-to-pdf": Tool(multi_file(office.powerpoint_to_pdf, accept=[".pptx", ".ppt"]), "libreoffice"),
 
     # Organize PDF
     "merge-pdf": Tool(pages.merge),
@@ -133,23 +135,23 @@ REGISTRY: dict[str, Tool] = {
     # Edit PDF
     "add-text-to-pdf": Tool(edit_extra.add_text_to_pdf),
     "add-images-to-pdf": Tool(edit_extra.add_images_to_pdf),
-    "remove-watermark": Tool(edit_extra.remove_watermark),
+    "remove-watermark": Tool(multi_file(edit_extra.remove_watermark, accept=[".pdf"])),
     "watermark-pdf": Tool(stamp.watermark),
 
     # PDF Security
     "unlock-pdf": Tool(security.unlock),
     "protect-pdf": Tool(security.protect),
-    "redact-pdf": Tool(soe.redact_pdf),
+    "redact-pdf": Tool(multi_file(soe.redact_pdf, accept=[".pdf"])),
 
     # Compress & Optimize
-    "compress-pdf": Tool(pages.compress),
-    "convert-pdf-to-grayscale": Tool(pages.grayscale),
-    "flatten-pdf": Tool(soe.flatten_pdf),
-    "repair-pdf": Tool(soe.repair_pdf),
+    "compress-pdf": Tool(multi_file(pages.compress, accept=[".pdf"])),
+    "convert-pdf-to-grayscale": Tool(multi_file(pages.grayscale, accept=[".pdf"])),
+    "flatten-pdf": Tool(multi_file(soe.flatten_pdf, accept=[".pdf"])),
+    "repair-pdf": Tool(multi_file(soe.repair_pdf, accept=[".pdf"])),
     "remove-pdf-metadata": Tool(info.remove_metadata),
 
     # OCR & Scanning
-    "ocr-pdf": Tool(ocr.ocr_pdf),
+    "ocr-pdf": Tool(multi_file(ocr.ocr_pdf, accept=[".pdf"])),
 
     # PDF Forms
     "fill-pdf-forms": Tool(fs.fill_pdf_forms),
@@ -157,11 +159,11 @@ REGISTRY: dict[str, Tool] = {
 
     # PDF Signatures
     "sign-pdf": Tool(stamp.sign),
-    "verify-pdf-signature": Tool(fs.verify_pdf_signature),
+    "verify-pdf-signature": Tool(multi_file(fs.verify_pdf_signature, accept=[".pdf"], mode="json", zip_name="signature_report.json")),
 
     # Extract PDF Data
     "extract-pdf-text": Tool(info.extract_text),
-    "extract-pdf-images": Tool(ecia.extract_pdf_images),
+    "extract-pdf-images": Tool(multi_file(ecia.extract_pdf_images, accept=[".pdf"], folders=True, zip_name="extracted_images.zip")),
     "extract-pdf-tables": Tool(ecia.extract_pdf_tables),
 
     # Compare

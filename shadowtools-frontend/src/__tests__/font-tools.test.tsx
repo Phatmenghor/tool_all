@@ -116,7 +116,7 @@ describe("Font Tools result panel", () => {
     expect(screen.getByText("Size before:")).toBeTruthy();
     expect(screen.getByText("Size after:")).toBeTruthy();
     expect(screen.getByText("Glyphs after:")).toBeTruthy();
-    expect(screen.getByRole("link", { name: /a-subset\.ttf/ })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /download result/i })).toBeTruthy();
   });
 
   it("previews a PNG specimen in a picture instead of reading it as JSON", async () => {

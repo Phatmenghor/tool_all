@@ -41,23 +41,28 @@ public class AccountController {
     private final WorkerClient workerClient;
     private final ToolUsability toolUsability;
 
+    private ToolSummary toSummary(ToolDefinition t, Map<String, Boolean> avail) {
+        return new ToolSummary(t.getId(), t.getCode(), t.getName(), t.getSlug(),
+                t.getCategory().getSlug(), t.getCategory().getName(), t.getCategory().getIcon(),
+                t.getShortDescription(), toolUsability.effectiveStrategy(t), toolUsability.effectiveEngineCode(t),
+                t.getStatus(), toolUsability.isPubliclyVisibleAndUsable(t, avail),
+                null, null, null, null);
+    }
+
     @GetMapping("/favorites")
     @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<List<ToolSummary>>> favorites() {
         Map<String, Boolean> avail = workerClient.availableTools();
-        List<ToolSummary> tools = favoriteRepository.findByUserIdOrderByCreatedAtDesc(securityUtils.getCurrentUser().getId()).stream().map(f -> {
-            ToolDefinition t = f.getTool();
-            return new ToolSummary(t.getId(), t.getCode(), t.getName(), t.getSlug(), t.getCategory().getSlug(), t.getCategory().getName(), t.getCategory().getIcon(),
-                    t.getShortDescription(), toolUsability.effectiveStrategy(t), toolUsability.effectiveEngineCode(t),
-                    t.getStatus(), toolUsability.isPubliclyVisibleAndUsable(t, avail),
-                    null, null, null, null);
-        }).toList();
+        List<ToolSummary> tools = favoriteRepository.findByUserIdOrderByCreatedAtDesc(securityUtils.getCurrentUser().getId())
+                .stream()
+                .map(f -> toSummary(f.getTool(), avail))
+                .toList();
         return ResponseEntity.ok(ApiResponse.success("Favorites retrieved successfully", tools));
     }
 
     @PutMapping("/favorites/{toolId}")
     @Transactional
-    public ResponseEntity<ApiResponse<Void>> addFavorite(@PathVariable UUID toolId) {
+    public ResponseEntity<ApiResponse<ToolSummary>> addFavorite(@PathVariable UUID toolId) {
         UUID uid = securityUtils.getCurrentUser().getId();
         ToolDefinition tool = toolRepository.findByIdAndIsDeletedFalse(toolId).orElseThrow(() -> BusinessException.notFound("Tool not found"));
         if (!favoriteRepository.existsByUserIdAndToolId(uid, toolId)) {
@@ -66,7 +71,7 @@ public class AccountController {
             f.setTool(tool);
             favoriteRepository.save(f);
         }
-        return ResponseEntity.ok(ApiResponse.success("Added to favorites"));
+        return ResponseEntity.ok(ApiResponse.success("Added to favorites", toSummary(tool, workerClient.availableTools())));
     }
 
     @DeleteMapping("/favorites/{toolId}")

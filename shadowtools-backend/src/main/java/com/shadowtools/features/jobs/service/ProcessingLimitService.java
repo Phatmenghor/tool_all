@@ -15,13 +15,13 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ProcessingLimitService {
 
-    public record Limits(int maxFileMb, int maxPages, boolean batchEnabled, boolean authenticated) {}
+    public record Limits(int maxFileMb, int maxPages, boolean batchEnabled, boolean authenticated, int maxBatchMb, int maxBatchOutputMb) {}
 
     private final AppProperties props;
 
     public Limits limits(Optional<User> user) {
         AppProperties.Limits l = props.getLimits();
-        return new Limits(l.getMaxFileMb(), l.getMaxPages(), l.isBatchEnabled(), user.isPresent());
+        return new Limits(l.getMaxFileMb(), l.getMaxPages(), l.isBatchEnabled(), user.isPresent(), Math.max(l.getMaxBatchMb(), l.getMaxFileMb()), Math.max(l.getMaxBatchOutputMb(), l.getMaxFileMb() * 4));
     }
 
     /** Highest render resolution the worker may use (passed to it with every job). */

@@ -14,7 +14,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -34,8 +36,7 @@ public class ToolContentService {
     private final SecurityUtils securityUtils;
 
     public record SectionDto(UUID id, String sectionKey, String sectionType, String titleEn, String titleKh,
-                             String subtitleEn, String subtitleKh, String bodyHtmlEn, String bodyHtmlKh,
-                             int sortOrder, boolean visible) {}
+                             String bodyHtmlEn, String bodyHtmlKh, int sortOrder, boolean visible) {}
 
     public record FaqItemDto(UUID id, String questionEn, String questionKh, String answerHtmlEn,
                              String answerHtmlKh, int sortOrder, boolean active) {}
@@ -74,7 +75,7 @@ public class ToolContentService {
                 .filter(s -> includeHidden || Boolean.TRUE.equals(s.getVisible()))
                 .map(s -> new SectionDto(
                         s.getId(), s.getSectionKey(), s.getSectionType(),
-                        s.getTitleEn(), s.getTitleKh(), s.getSubtitleEn(), s.getSubtitleKh(),
+                        s.getTitleEn(), s.getTitleKh(),
                         sanitizer.sanitize(s.getBodyHtmlEn()),
                         sanitizer.sanitize(s.getBodyHtmlKh()),
                         s.getSortOrder(), Boolean.TRUE.equals(s.getVisible())))
@@ -108,8 +109,6 @@ public class ToolContentService {
         s.setSectionType(input.sectionType() == null || input.sectionType().isBlank() ? "HTML" : input.sectionType());
         s.setTitleEn(input.titleEn());
         s.setTitleKh(input.titleKh());
-        s.setSubtitleEn(input.subtitleEn());
-        s.setSubtitleKh(input.subtitleKh());
         s.setBodyHtmlEn(sanitizer.sanitize(input.bodyHtmlEn()));
         s.setBodyHtmlKh(sanitizer.sanitize(input.bodyHtmlKh()));
         s.setSortOrder(input.sortOrder());
@@ -117,7 +116,7 @@ public class ToolContentService {
         ToolContentSection saved = sectionRepository.save(s);
         audit(isNew ? "CREATE" : "UPDATE", "TOOL_SECTION", saved.getId().toString(), tool.getSlug() + ":" + saved.getSectionKey());
         return new SectionDto(saved.getId(), saved.getSectionKey(), saved.getSectionType(),
-                saved.getTitleEn(), saved.getTitleKh(), saved.getSubtitleEn(), saved.getSubtitleKh(),
+                saved.getTitleEn(), saved.getTitleKh(),
                 sanitizer.sanitize(saved.getBodyHtmlEn()), sanitizer.sanitize(saved.getBodyHtmlKh()),
                 saved.getSortOrder(), Boolean.TRUE.equals(saved.getVisible()));
     }
@@ -193,6 +192,72 @@ public class ToolContentService {
             }
         }
         audit("REORDER", "TOOL_FAQ", toolId.toString(), "count=" + orderedIds.size());
+    }
+
+    /** Replaces the tool's sections with {@code desired}: upsert by sectionKey (reviving soft-deleted rows), soft-delete the rest. */
+    @Transactional
+    public void syncSections(UUID toolId, List<SectionDto> desired) {
+        ToolDefinition tool = toolRepository.findByIdAndIsDeletedFalse(toolId)
+                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        Set<String> keys = new HashSet<>();
+        for (int i = 0; i < desired.size(); i++) {
+            SectionDto in = desired.get(i);
+            String key = in.sectionKey() == null ? "" : in.sectionKey().trim();
+            if (key.isEmpty() || key.length() > 60) throw BusinessException.badRequest("Every section needs a sectionKey (max 60 characters)", "INVALID_SECTION", null);
+            if (!keys.add(key)) throw BusinessException.badRequest("Duplicate sectionKey: " + key, "INVALID_SECTION", null);
+            ToolContentSection s = sectionRepository.findByToolIdAndSectionKey(toolId, key).orElseGet(() -> {
+                ToolContentSection created = new ToolContentSection();
+                created.setTool(tool);
+                created.setSectionKey(key);
+                return created;
+            });
+            s.setIsDeleted(false);
+            s.setSectionType(in.sectionType() == null || in.sectionType().isBlank() ? "HTML" : in.sectionType());
+            s.setTitleEn(in.titleEn());
+            s.setTitleKh(in.titleKh());
+            s.setBodyHtmlEn(sanitizer.sanitize(in.bodyHtmlEn()));
+            s.setBodyHtmlKh(sanitizer.sanitize(in.bodyHtmlKh()));
+            s.setSortOrder(in.sortOrder() <= 0 ? i + 1 : in.sortOrder());
+            s.setVisible(in.visible());
+            sectionRepository.save(s);
+        }
+        for (ToolContentSection existing : sectionRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(toolId)) {
+            if (!keys.contains(existing.getSectionKey())) {
+                existing.setIsDeleted(true);
+                sectionRepository.save(existing);
+            }
+        }
+        audit("SYNC", "TOOL_SECTION", toolId.toString(), tool.getSlug() + " count=" + desired.size());
+    }
+
+    /** Replaces the tool's FAQs with {@code desired}: upsert by id (owned by this tool) or create, soft-delete the rest. */
+    @Transactional
+    public void syncFaqs(UUID toolId, List<FaqItemDto> desired) {
+        ToolDefinition tool = toolRepository.findByIdAndIsDeletedFalse(toolId)
+                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        List<ToolFaq> live = faqRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(toolId);
+        Set<UUID> kept = new HashSet<>();
+        for (int i = 0; i < desired.size(); i++) {
+            FaqItemDto in = desired.get(i);
+            if (in.questionEn() == null || in.questionEn().isBlank()) throw BusinessException.badRequest("Every FAQ needs an English question", "INVALID_FAQ", null);
+            ToolFaq f = in.id() == null ? null : live.stream().filter(x -> x.getId().equals(in.id())).findFirst().orElse(null);
+            if (f == null) f = new ToolFaq();
+            f.setTool(tool);
+            f.setQuestionEn(in.questionEn());
+            f.setQuestionKh(in.questionKh());
+            f.setAnswerHtmlEn(sanitizer.sanitize(in.answerHtmlEn()));
+            f.setAnswerHtmlKh(sanitizer.sanitize(in.answerHtmlKh()));
+            f.setSortOrder(in.sortOrder() <= 0 ? i + 1 : in.sortOrder());
+            f.setActive(in.active());
+            kept.add(faqRepository.save(f).getId());
+        }
+        for (ToolFaq existing : live) {
+            if (!kept.contains(existing.getId())) {
+                existing.setIsDeleted(true);
+                faqRepository.save(existing);
+            }
+        }
+        audit("SYNC", "TOOL_FAQ", toolId.toString(), tool.getSlug() + " count=" + desired.size());
     }
 
     private void audit(String action, String entity, String entityId, String details) {

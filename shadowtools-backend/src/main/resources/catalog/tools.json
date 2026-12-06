@@ -15,12 +15,12 @@
     "premium": false,
     "shortDescription": "Convert a PDF into an editable Word (.docx) document, keeping text, images and basic tables.",
     "files": {
-      "label": "PDF file",
+      "label": "PDF files",
       "accept": [
         ".pdf"
       ],
       "min": 1,
-      "max": 1
+      "max": 50
     },
     "options": [
       {
@@ -82,13 +82,13 @@
     "premium": false,
     "shortDescription": "Convert a Word (.docx / .doc) document to PDF.",
     "files": {
-      "label": "Word document",
+      "label": "Word files",
       "accept": [
         ".docx",
         ".doc"
       ],
       "min": 1,
-      "max": 1
+      "max": 50
     },
     "options": [],
     "output": "pdf",
@@ -119,7 +119,7 @@
     "categoryId": "cat_pdf",
     "name": "PDF to Excel",
     "slug": "pdf-to-excel",
-    "strategy": "PYTHON_WORKER",
+    "strategy": "CLIENT_SIDE",
     "engine": "PyMuPDF table finder / pdfplumber + openpyxl",
     "tier": "FREEMIUM",
     "limitations": "Best for bordered/structured digital tables; borderless or scanned tables may merge cells inaccurately.",
@@ -130,12 +130,12 @@
     "premium": false,
     "shortDescription": "Extract tables from a PDF into an Excel (.xlsx) workbook, one sheet per table.",
     "files": {
-      "label": "PDF file",
+      "label": "PDF files",
       "accept": [
         ".pdf"
       ],
       "min": 1,
-      "max": 1
+      "max": 50
     },
     "options": [
       {
@@ -189,13 +189,13 @@
     "premium": false,
     "shortDescription": "Convert an Excel workbook (.xlsx / .xls) to PDF.",
     "files": {
-      "label": "Excel workbook",
+      "label": "Excel files",
       "accept": [
         ".xlsx",
         ".xls"
       ],
       "min": 1,
-      "max": 1
+      "max": 50
     },
     "options": [],
     "output": "pdf",
@@ -226,7 +226,7 @@
     "categoryId": "cat_pdf",
     "name": "PDF to PowerPoint",
     "slug": "pdf-to-powerpoint",
-    "strategy": "PYTHON_WORKER",
+    "strategy": "CLIENT_SIDE",
     "engine": "PyMuPDF + python-pptx",
     "tier": "FREEMIUM",
     "limitations": "Converts pages into editable text/image slides or high-DPI slide backgrounds; native animations/SmartArt cannot be reconstructed from flat PDF.",
@@ -237,12 +237,12 @@
     "premium": false,
     "shortDescription": "Turn each PDF page into a PowerPoint (.pptx) slide.",
     "files": {
-      "label": "PDF file",
+      "label": "PDF files",
       "accept": [
         ".pdf"
       ],
       "min": 1,
-      "max": 1
+      "max": 50
     },
     "options": [
       {
@@ -306,13 +306,13 @@
     "premium": false,
     "shortDescription": "Convert a PowerPoint (.pptx / .ppt) presentation to PDF.",
     "files": {
-      "label": "Presentation",
+      "label": "PowerPoint files",
       "accept": [
         ".pptx",
         ".ppt"
       ],
       "min": 1,
-      "max": 1
+      "max": 50
     },
     "options": [],
     "output": "pdf",
@@ -671,12 +671,12 @@
     "premium": false,
     "shortDescription": "Reduce PDF file size by recompressing images and cleaning unused data.",
     "files": {
-      "label": "PDF file",
+      "label": "PDF files",
       "accept": [
         ".pdf"
       ],
       "min": 1,
-      "max": 1
+      "max": 50
     },
     "options": [
       {

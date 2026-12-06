@@ -18,7 +18,6 @@ export const studioApi = {
   deleteFaq: (toolId: string, id: string) => axiosClientWithAuth.delete(API_ENDPOINTS.ADMIN.TOOL_FAQ_BY_ID(toolId, id)),
   reorderFaqs: (toolId: string, orderedIds: string[]) => axiosClientWithAuth.put(API_ENDPOINTS.ADMIN.TOOL_FAQS_REORDER(toolId), { orderedIds }),
   saveTranslations: (toolId: string, body: unknown) => axiosClientWithAuth.put(API_ENDPOINTS.ADMIN.TOOL_TRANSLATIONS(toolId), body),
-  saveDefinition: (toolId: string, definition: unknown) => axiosClientWithAuth.put(API_ENDPOINTS.ADMIN.TOOL_DEFINITION(toolId), { definition }),
 };
 
 /** Bilingual EN + KH field pair. Renders two FieldShells (a fragment) so it lays out 2-per-row inside a FormSection grid. */
@@ -58,5 +57,3 @@ export const stripHtml = (h?: string | null) => (h ?? "").replace(/<[^>]*>/g, " 
 
 export const SECTION_TYPES = ["HTML", "STEPS", "PRIVACY"] as const;
 export const TOOL_STATUSES = ["PLANNED", "DESIGNED", "IN_PROGRESS", "IMPLEMENTED", "TESTED", "READY", "BLOCKED"] as const;
-export const TOOL_STRATEGIES = ["SERVER_PYTHON", "CLIENT_SIDE", "HYBRID", "JAVA_BACKEND", "CUSTOM"] as const;
-export const OPTION_TYPES = ["textarea", "text", "number", "select", "boolean", "password", "color", "pageRange"] as const;

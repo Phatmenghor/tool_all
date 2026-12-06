@@ -139,16 +139,18 @@ public class JobServiceImpl implements JobService {
             List<WorkerClient.UploadPart> parts = new ArrayList<>();
             for (MultipartFile f : files) parts.add(new WorkerClient.UploadPart(safeName(f.getOriginalFilename()), f.getBytes()));
             WorkerClient.UploadPart extraPart = (extra != null && !extra.isEmpty()) ? new WorkerClient.UploadPart(safeName(extra.getOriginalFilename()), extra.getBytes()) : null;
+            // Single file: result may be up to 4x the per-file limit. Multi-file: the combined result (zip) may use the batch output ceiling.
+            long outputMb = files.size() > 1 ? limits.maxBatchOutputMb() : limits.maxFileMb() * 4L;
             String workerLimits = mapper.writeValueAsString(Map.of(
                     "maxFileBytes", limits.maxFileMb() * 1024L * 1024L, "maxPages", limits.maxPages(), "maxDpi", limitService.maxDpi(),
-                    "maxOutputBytes", limits.maxFileMb() * 1024L * 1024L * 4));
+                    "maxOutputBytes", outputMb * 1024L * 1024L, "maxBatchBytes", limits.maxBatchMb() * 1024L * 1024L));
             WorkerClient.WorkerResult result = workerClient.process(tool.getSlug(), parts, mapper.writeValueAsString(options), workerLimits, extraName, extraPart);
 
             String storageName = UUID.randomUUID().toString().replace("-", "");
             Files.write(resolve(storageName), result.data());
             String token = newToken();
             ProcessingJob job = jobState.complete(jobId, storageName, sha256(token), result.filename() == null ? "result" : result.filename(), result.contentType(),
-                    result.data().length, result.metaJson(), System.currentTimeMillis() - started, LocalDateTime.now().plusMinutes(props.getStorage().getTtlMinutes()));
+                    result.data().length, fitMeta(result.metaJson()), System.currentTimeMillis() - started, LocalDateTime.now().plusMinutes(props.getStorage().getTtlMinutes()));
             if (countUsage) jobState.bumpToolUse(tool.getSlug());
             return toResponse(job, token);
         } catch (BusinessException e) {
@@ -162,6 +164,37 @@ public class JobServiceImpl implements JobService {
             jobState.fail(jobId, "INTERNAL_ERROR", "Something went wrong while processing your file.", System.currentTimeMillis() - started);
             throw BusinessException.of("Something went wrong while processing your file.", HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR");
         }
+    }
+
+    private static final int META_MAX_CHARS = 19_000;
+
+    /** meta_json is bounded; a huge multi-file report keeps its summary but drops per-item details instead of failing the job. */
+    String fitMeta(String metaJson) {
+        if (metaJson == null || metaJson.length() <= META_MAX_CHARS) return metaJson;
+        try {
+            com.fasterxml.jackson.databind.node.ObjectNode n = (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(metaJson);
+            JsonNode items = n.path("items");
+            if (items.isArray()) {
+                n.putArray("items").addAll(slimItems(mapper, items));
+            }
+            String slim = mapper.writeValueAsString(n);
+            if (slim.length() <= META_MAX_CHARS) return slim;
+            n.remove("items");
+            n.put("itemsOmitted", true);
+            return mapper.writeValueAsString(n);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    static java.util.List<JsonNode> slimItems(ObjectMapper mapper, JsonNode items) {
+        java.util.List<JsonNode> out = new ArrayList<>();
+        for (JsonNode i : items) {
+            com.fasterxml.jackson.databind.node.ObjectNode o = mapper.createObjectNode();
+            for (String k : new String[]{"input", "output", "inputBytes", "sizeBytes", "status", "count"}) if (i.has(k)) o.set(k, i.get(k));
+            out.add(o);
+        }
+        return out;
     }
 
     private ToolDefinition resolveUsableTool(String slug) {
@@ -201,6 +234,11 @@ public class JobServiceImpl implements JobService {
         Set<String> acceptedExts = new HashSet<>();
         rules.path("accept").forEach(a -> acceptedExts.add(a.asText("").toLowerCase(Locale.ROOT)));
         long limit = limits.maxFileMb() * 1024L * 1024L;
+        long total = files.stream().mapToLong(MultipartFile::getSize).sum();
+        if (files.size() > 1 && total > limits.maxBatchMb() * 1024L * 1024L) {
+            throw BusinessException.of("The files together are larger than the " + limits.maxBatchMb() + " MB batch limit.",
+                    HttpStatus.PAYLOAD_TOO_LARGE, "BATCH_TOO_LARGE");
+        }
         for (MultipartFile f : files) {
             if (f.isEmpty()) throw BusinessException.badRequest("An uploaded file is empty.", "EMPTY_FILE", null);
             if (f.getSize() > limit) {

@@ -1,8 +1,9 @@
 /* PublicNavbar: slim public header with navigation, search, language, theme and the account menu. */
 "use client";
 
-import { useState } from "react";
-import { Menu, Zap } from "lucide-react";
+import { useContext, useState, useSyncExternalStore } from "react";
+import { Heart, Menu, Zap } from "lucide-react";
+import { ReactReduxContext } from "react-redux";
 import { AppButton, AppLink } from "@/components/custom";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { PublicProfile } from "@/components/profile/public-profile";
@@ -11,6 +12,8 @@ import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import type { RootState } from "@/redux/store";
+import type { ToolSummary } from "@/types/catalog";
 import { Locale } from "@/i18n";
 import { SITE_NAME } from "@/lib/site";
 
@@ -18,22 +21,35 @@ export interface HeaderLabels {
   tools: string;
   categories: string;
   history: string;
+  favorites?: string;
   signIn: string;
   signOut: string;
   search: string;
 }
 
+const EMPTY_FAVS: ToolSummary[] = [];
+const noopSub = () => () => {};
+
 export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale: Locale }) {
   const { isAuthenticated } = useAuthState();
   const [open, setOpen] = useState(false);
+  const reduxCtx = useContext(ReactReduxContext);
+  const store = reduxCtx?.store;
+  const favCount = useSyncExternalStore(
+    store ? store.subscribe : noopSub,
+    () => (store ? (store.getState() as RootState).account?.favorites?.length ?? 0 : EMPTY_FAVS.length),
+    () => 0,
+  );
 
+  const favLabel = labels.favorites || "Favorites";
   const nav = [
-    { href: ROUTES.PUBLIC.TOOLS, label: labels.tools },
+    { href: ROUTES.PUBLIC.TOOLS, label: labels.tools, badge: 0, isFav: false },
+    { href: ROUTES.PUBLIC.FAVORITES, label: favLabel, badge: isAuthenticated ? favCount : 0, isFav: true },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <AppButton variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
@@ -47,8 +63,16 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
             </div>
             <nav className="mt-4 flex flex-col gap-1" aria-label="Mobile">
               {nav.map((n) => (
-                <AppLink key={n.href} href={n.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 text-sm font-medium hover:bg-accent">
-                  {n.label}
+                <AppLink key={n.href} href={n.href} onClick={() => setOpen(false)} className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium hover:bg-accent">
+                  <span className="inline-flex items-center gap-2">
+                    {n.isFav && <Heart className="h-4 w-4 text-rose-500" aria-hidden="true" />}
+                    {n.label}
+                  </span>
+                  {n.badge > 0 && (
+                    <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-primary">
+                      {n.badge}
+                    </span>
+                  )}
                 </AppLink>
               ))}
             </nav>
@@ -64,8 +88,14 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
 
         <nav className="ml-3 hidden items-center gap-1 md:flex" aria-label="Main">
           {nav.map((n) => (
-            <AppLink key={n.href} href={n.href} className="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground">
-              {n.label}
+            <AppLink key={n.href} href={n.href} className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground">
+              {n.isFav && <Heart className="h-3.5 w-3.5 text-rose-500" aria-hidden="true" />}
+              <span>{n.label}</span>
+              {n.badge > 0 && (
+                <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[11px] font-semibold leading-none tabular-nums text-primary">
+                  {n.badge}
+                </span>
+              )}
             </AppLink>
           ))}
         </nav>
@@ -75,6 +105,19 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5 lg:ml-2">
+          <AppLink
+            href={ROUTES.PUBLIC.FAVORITES}
+            title={favLabel}
+            aria-label={favLabel}
+            className="relative inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden"
+          >
+            <Heart className="h-4 w-4 text-rose-500" aria-hidden="true" />
+            {isAuthenticated && favCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-semibold leading-none text-white">
+                {favCount > 99 ? "99+" : favCount}
+              </span>
+            )}
+          </AppLink>
           <LocaleSwitcher current={locale} />
           <ThemeToggle />
 

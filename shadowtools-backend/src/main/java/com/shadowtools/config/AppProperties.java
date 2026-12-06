@@ -57,6 +57,10 @@ public class AppProperties {
         private int maxPages = 200;
         private int maxDpi = 300;
         private boolean batchEnabled = true;
+        /** Ceiling for the combined size of all files in one multi-file job (each file is still bound by maxFileMb). */
+        private int maxBatchMb = 400;
+        /** Ceiling for one multi-file job's total result (zip) size. */
+        private int maxBatchOutputMb = 600;
     }
 
     @Data

@@ -141,6 +141,7 @@ export function DashboardSidebar({
                     <AppButton
                       type="button"
                       variant="ghost"
+                      aria-expanded={sectionOpen}
                       onClick={() => toggleSection(route.title)}
                       className={cn(
                         "w-full justify-between rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:bg-accent/70 hover:text-foreground transition-colors",
@@ -148,42 +149,50 @@ export function DashboardSidebar({
                       )}
                     >
                       <span className="flex items-center gap-2.5">
-                        {route.icon && <route.icon className="h-3.5 w-3.5 shrink-0" />}
+                        {route.icon && <route.icon className="pointer-events-none h-3.5 w-3.5 shrink-0" />}
                         <span>{route.title}</span>
                       </span>
                       <ChevronDown
                         className={cn(
-                          "h-3.5 w-3.5 shrink-0 transition-transform duration-200",
+                          "pointer-events-none h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-out",
                           sectionOpen ? "rotate-0" : "-rotate-90"
                         )}
                       />
                     </AppButton>
 
-                    {sectionOpen && (
-                      <div className="mt-1 ml-3 flex flex-col gap-0.5 border-l border-border/60 pl-2.5">
-                        {subItems.map((sub) => (
-                          <AppButton
-                            key={sub.title}
-                            variant="ghost"
-                            asChild
-                            className={cn(
-                              "h-9 w-full justify-start rounded-xl px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
-                              isActive(sub.href) &&
-                                "bg-[hsl(var(--sidebar-accent))] font-semibold text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]"
-                            )}
-                          >
-                            <AppLink
-                              href={sub.href || "#"}
-                              onClick={() => isMobile && onToggle()}
-                              className="flex items-center gap-2.5"
+                    <div
+                      inert={!sectionOpen}
+                      className={cn(
+                        "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+                        sectionOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      )}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="mt-1 ml-3 flex flex-col gap-0.5 border-l border-border/60 pl-2.5">
+                          {subItems.map((sub) => (
+                            <AppButton
+                              key={sub.title}
+                              variant="ghost"
+                              asChild
+                              className={cn(
+                                "h-9 w-full justify-start rounded-xl px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                                isActive(sub.href) &&
+                                  "bg-[hsl(var(--sidebar-accent))] font-semibold text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]"
+                              )}
                             >
-                              {sub.icon && <sub.icon className="h-4 w-4 shrink-0" />}
-                              <span className="truncate">{sub.title}</span>
-                            </AppLink>
-                          </AppButton>
-                        ))}
+                              <AppLink
+                                href={sub.href || "#"}
+                                onClick={() => isMobile && onToggle()}
+                                className="flex items-center gap-2.5"
+                              >
+                                {sub.icon && <sub.icon className="h-4 w-4 shrink-0" />}
+                                <span className="truncate">{sub.title}</span>
+                              </AppLink>
+                            </AppButton>
+                          ))}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               }

@@ -1,43 +1,126 @@
 "use client";
 
+import { useContext, useSyncExternalStore, type MouseEvent } from "react";
 import { Heart } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { ReactReduxContext } from "react-redux";
 import { useRouter } from "@/hooks/use-router";
 import { AppButton } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { selectFavorites } from "@/redux/features/account/store/selectors/account-selectors";
-import { addFavoriteToolService, fetchFavoriteIdsService, removeFavoriteToolService } from "@/redux/features/account/store/thunks/account-thunks";
+import { toggleFavoriteOptimistic } from "@/lib/favorites-sync";
+import { cn } from "@/lib/utils";
+import type { RootState } from "@/redux/store";
+import type { ToolSummary } from "@/types/catalog";
 import { getToken } from "@/utils/local-storage/token";
 
-export function FavoriteToolButton({ toolId, compact = false }: { toolId: string; compact?: boolean }) {
-  const dispatch = useAppDispatch();
+export interface FavoriteToolButtonProps {
+  tool?: ToolSummary;
+  toolId?: string;
+  compact?: boolean;
+  iconOnly?: boolean;
+  className?: string;
+}
+
+const EMPTY_FAVORITES: ToolSummary[] = [];
+const noopSubscribe = () => () => {};
+
+function buildFallbackSummary(id: string): ToolSummary {
+  return {
+    id,
+    code: id,
+    name: "Saved tool",
+    slug: id,
+    categorySlug: "tools",
+    categoryName: "Tools",
+    status: "READY",
+    usable: true,
+  };
+}
+
+export function FavoriteToolButton({
+  tool,
+  toolId,
+  compact = false,
+  iconOnly = false,
+  className,
+}: FavoriteToolButtonProps) {
+  const reduxCtx = useContext(ReactReduxContext);
+  const store = reduxCtx?.store;
+  const targetId = tool?.id ?? toolId ?? "";
   const router = useRouter();
   const pathname = usePathname();
-  const saved = useAppSelector(selectFavorites).some((t) => t.id === toolId);
 
-  const toggle = async () => {
+  const favorites = useSyncExternalStore(
+    store ? store.subscribe : noopSubscribe,
+    () => (store ? (store.getState() as RootState).account?.favorites ?? EMPTY_FAVORITES : EMPTY_FAVORITES),
+    () => EMPTY_FAVORITES,
+  );
+
+  const saved = Boolean(targetId && favorites.some((t) => t.id === targetId));
+
+  const handleToggle = (e: MouseEvent<HTMLButtonElement>) => {
+    if (iconOnly) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (!targetId) return;
     if (!getToken()) {
-      router.push(`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(pathname)}`);
+      router.push(`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(pathname || ROUTES.PUBLIC.TOOLS)}`);
       return;
     }
-    try {
-      if (saved) await dispatch(removeFavoriteToolService(toolId)).unwrap();
-      else {
-        await dispatch(addFavoriteToolService(toolId)).unwrap();
-        await dispatch(fetchFavoriteIdsService());
-      }
-      showToast.success(saved ? "Removed from saved tools" : "Saved to your tools");
-    } catch (e) {
-      showToast.error((e as string) || "Could not update saved tools");
-    }
+    if (!store) return;
+
+    const latestFavorites = (store.getState() as RootState).account?.favorites ?? EMPTY_FAVORITES;
+    const summary = tool ?? buildFallbackSummary(targetId);
+
+    const { nextSaved } = toggleFavoriteOptimistic({
+      dispatch: store.dispatch,
+      favorites: latestFavorites,
+      tool: summary,
+      onError: (msg) => showToast.error(msg || "Could not update saved tools"),
+    });
+    showToast.success(nextSaved ? "Saved to favorites" : "Removed from favorites");
   };
 
+  if (iconOnly) {
+    return (
+      <button
+        type="button"
+        onClick={handleToggle}
+        aria-pressed={saved}
+        aria-label={saved ? `Remove ${tool?.name ?? "tool"} from favorites` : `Save ${tool?.name ?? "tool"} to favorites`}
+        title={saved ? "Saved to favorites" : "Save to favorites"}
+        className={cn(
+          "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          saved
+            ? "bg-rose-500/15 text-rose-500 hover:bg-rose-500/25"
+            : "bg-muted/80 text-muted-foreground hover:bg-rose-500/15 hover:text-rose-500",
+          className,
+        )}
+      >
+        <Heart className={cn("h-4 w-4 transition-transform duration-150", saved && "scale-110 fill-current")} aria-hidden="true" />
+      </button>
+    );
+  }
+
   return (
-    <AppButton variant={saved ? "default" : "outline"} size="sm" onClick={toggle} aria-pressed={saved} aria-label={saved ? "Saved" : "Save tool"} className="shrink-0 gap-2">
-      <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
-      <span className={compact ? "hidden sm:inline" : undefined}>{saved ? "Saved" : "Save tool"}</span>
+    <AppButton
+      variant={saved ? "soft" : "outline"}
+      size="sm"
+      onClick={handleToggle}
+      aria-pressed={saved}
+      title={saved ? "Saved" : "Save tool"}
+      aria-label={saved ? "Saved" : "Save tool"}
+      className={cn(
+        "shrink-0",
+        compact ? "h-9 w-9 gap-0 rounded-full px-0 sm:h-8 sm:w-auto sm:gap-2 sm:rounded-lg sm:px-3" : "gap-2",
+        saved && "text-rose-600 dark:text-rose-400",
+        className,
+      )}
+    >
+      <Heart className={cn("h-4 w-4", saved && "fill-current")} aria-hidden="true" />
+      <span className={compact ? "sr-only sm:not-sr-only" : undefined}>{saved ? "Saved" : "Save tool"}</span>
     </AppButton>
   );
 }

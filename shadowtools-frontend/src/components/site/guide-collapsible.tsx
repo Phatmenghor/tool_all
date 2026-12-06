@@ -34,16 +34,19 @@ export function GuideCollapsible({
           aria-controls={`${id}-panel`}
           onClick={() => setOpen((o) => !o)}
           className={cn(
-            "flex w-full items-center justify-between gap-3 rounded-lg text-left leading-relaxed transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            variant === "section" ? "py-3 text-sm font-semibold text-foreground" : "py-2.5 text-sm font-medium text-foreground",
+            "group -mx-1.5 flex w-full cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-1.5 text-left leading-relaxed transition-colors duration-200 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            variant === "section" ? "py-3.5 text-sm font-semibold text-foreground" : "py-3 text-sm font-medium text-foreground",
           )}
         >
           <span className="flex min-w-0 items-center gap-2.5">
-            {icon}
+            {icon && <span className="pointer-events-none inline-flex shrink-0 items-center">{icon}</span>}
             <span className="min-w-0">{title}</span>
           </span>
           <ChevronDown
-            className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 motion-reduce:transition-none", open && "rotate-180")}
+            className={cn(
+              "pointer-events-none h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-out group-hover:text-primary motion-reduce:transition-none",
+              open && "rotate-180 text-primary",
+            )}
             aria-hidden="true"
           />
         </button>
@@ -58,8 +61,8 @@ export function GuideCollapsible({
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
-        <div className="overflow-hidden">
-          <div className="space-y-3 pb-3 text-sm leading-relaxed text-muted-foreground">{children}</div>
+        <div className="min-h-0 overflow-hidden">
+          <div className="space-y-3 pb-3.5 pt-0.5 text-sm leading-relaxed text-muted-foreground">{children}</div>
         </div>
       </div>
     </div>

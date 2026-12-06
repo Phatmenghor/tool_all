@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "@/hooks/use-router";
 import { toolsTableColumns } from "@/components/tables";
-import { TOOL_STATUS_FILTER } from "@/constants/filters";
+import { TOOL_STATUS_FILTER, TOOL_STRATEGY_FILTER } from "@/constants/filters";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
@@ -41,6 +41,7 @@ export default function AdminToolsPage() {
         search, pageNo: f.pageNo, pageSize: f.pageSize,
         categorySlug: f.categorySlug === "ALL" ? undefined : f.categorySlug,
         status: f.status === "ALL" ? undefined : f.status,
+        strategy: f.strategy === "ALL" ? undefined : f.strategy,
         ...sort,
       })),
     itemLabel: (t) => t.name,
@@ -74,6 +75,8 @@ export default function AdminToolsPage() {
               options={[{ value: "ALL", label: "All categories" }, ...categories.map((c) => ({ value: c.slug, label: c.name }))]} />
             <CustomSelect label="Status" value={filters.status} onValueChange={(v) => dispatch(toolsActions.setFilters({ status: v }))}
               options={TOOL_STATUS_FILTER} />
+            <CustomSelect label="Runtime" value={filters.strategy} onValueChange={(v) => dispatch(toolsActions.setFilters({ strategy: v }))}
+              options={TOOL_STRATEGY_FILTER} />
           </>
         }
       />

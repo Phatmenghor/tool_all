@@ -1,12 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Loader2, Sparkles } from "lucide-react";
-import { AppAlert, AppAlertTitle, AppButton, AppCard, AppProgress } from "@/components/custom";
+import { AlertTriangle, Eye, Sparkles } from "lucide-react";
+import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
+import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
+import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { OptionsForm, OptionValues, defaultsFor, serializeOptions, validateOptions } from "@/components/tools/options-form";
+import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { ResultPanel } from "@/components/tools/result-panel";
+import { clampPercent, createSmoothProgress, type SmoothProgressController } from "@/lib/progress";
+import { cn } from "@/lib/utils";
+import { getCustomToolUi } from "@/tools/ui-registry";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage, NETWORK_MESSAGE } from "@/lib/errors";
 import { useAppSelector } from "@/redux/store";
@@ -50,26 +56,31 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<JobResponse | null>(null);
   const [error, setError] = useState<{ message: string; code?: string } | null>(null);
+  const [previewTarget, setPreviewTarget] = useState<FilePreviewTarget | null>(null);
   const xhrRef = useRef<XMLHttpRequest | null>(null);
+  const smoothRef = useRef<SmoothProgressController | null>(null);
 
-  useEffect(() => () => xhrRef.current?.abort(), []);
+  useEffect(() => () => {
+    xhrRef.current?.abort();
+    smoothRef.current?.stop();
+  }, []);
 
+  const resultRef = useScrollToResult<HTMLDivElement>((phase === "done" && !!result) || (phase === "error" && !!error));
   const busy = phase === "uploading" || phase === "processing";
   const maxFileMb = limits?.maxFileMb ?? 15;
-  const isKh = locale === "kh";
-  const fileLabel = (isKh && fileRules?.labelKh?.trim() ? fileRules.labelKh : fileRules?.label) ?? "";
-  const extraLabel = (isKh && definition.extraFile?.labelKh?.trim() ? definition.extraFile.labelKh : definition.extraFile?.label) ?? "";
 
   const reason = useMemo(() => {
     if (fileRules) {
-      if (files.length < fileRules.min) return fileRules.min === 1 ? t("workspace.addOneFile", { label: fileLabel.toLowerCase() }) : t("workspace.addMinFiles", { min: fileRules.min });
+      if (files.length < fileRules.min) return fileRules.min === 1 ? t("workspace.addOneFile", { label: fileRules.label.toLowerCase() }) : t("workspace.addMinFiles", { min: fileRules.min });
     }
-    if (definition.extraFile?.required && !extra) return t("workspace.addExtra", { label: extraLabel });
-    if (definition.extraFile && values["mode"] === "image" && !extra) return t("workspace.addExtra", { label: extraLabel });
-    return validateOptions(fields, values, locale);
-  }, [fileRules, fileLabel, files.length, definition.extraFile, extraLabel, extra, fields, values, locale, t]);
+    if (definition.extraFile?.required && !extra) return t("workspace.addExtra", { label: definition.extraFile.label });
+    if (definition.extraFile && values["mode"] === "image" && !extra) return t("workspace.addExtra", { label: definition.extraFile.label });
+    return validateOptions(fields, values);
+  }, [fileRules, files.length, definition.extraFile, extra, fields, values, t]);
 
   const reset = () => {
+    smoothRef.current?.stop();
+    smoothRef.current = null;
     setPhase("idle");
     setResult(null);
     setError(null);
@@ -78,6 +89,7 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
 
   const submit = () => {
     reset();
+    setProgress(1);
     const form = new FormData();
     form.append("tool", tool.slug);
     form.append("options", JSON.stringify(serializeOptions(fields, values)));
@@ -92,17 +104,35 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
     xhr.setRequestHeader("Accept-Language", locale);
     const token = getToken();
     if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
-    xhr.upload.onprogress = (e) => e.lengthComputable && setProgress(Math.round((e.loaded / e.total) * 100));
-    xhr.upload.onload = () => { setProgress(100); setPhase("processing"); };
-    xhr.onerror = () => { setPhase("error"); setError({ message: NETWORK_MESSAGE }); };
-    xhr.onabort = () => setPhase("idle");
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable && e.total > 0) {
+        setProgress(clampPercent(Math.round((e.loaded / e.total) * 100), 1, 100));
+      }
+    };
+    xhr.upload.onload = () => {
+      setPhase("processing");
+      smoothRef.current?.stop();
+      smoothRef.current = createSmoothProgress((pct) => setProgress(pct), { start: 1, ceiling: 94, intervalMs: 140 });
+    };
+    xhr.onerror = () => {
+      smoothRef.current?.stop();
+      setPhase("error");
+      setError({ message: NETWORK_MESSAGE });
+    };
+    xhr.onabort = () => {
+      smoothRef.current?.stop();
+      setPhase("idle");
+    };
     xhr.onload = () => {
       let body: { success?: boolean; message?: string; data?: JobResponse & { errorCode?: string } } = {};
       try { body = JSON.parse(xhr.responseText); } catch { /* non-JSON error page */ }
       if (xhr.status >= 200 && xhr.status < 300 && body.success && body.data) {
+        smoothRef.current?.finish();
+        setProgress(100);
         setResult(body.data);
         setPhase("done");
       } else {
+        smoothRef.current?.stop();
         setPhase("error");
         setError({ message: getErrorMessage({ response: { status: xhr.status, data: body } }), code: (body.data as { errorCode?: string } | undefined)?.errorCode });
       }
@@ -128,25 +158,31 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
     );
   }
 
+  const isExplicitServer = tool.strategy === "SERVER_PYTHON" || tool.strategy === "PYTHON_WORKER";
+  const CustomUi = !isExplicitServer ? (getCustomToolUi(tool.engineCode || tool.slug) ?? getCustomToolUi(tool.slug)) : null;
+  if (CustomUi) {
+    return <CustomUi detail={detail} previewMode={previewMode} />;
+  }
+
   if (tool.strategy === "CLIENT_SIDE" || (tool.strategy === "HYBRID" && !fileRules)) {
     return <ClientToolWorkspace detail={detail} />;
   }
 
   return (
-    <AppCard className="space-y-6 rounded-3xl p-5 sm:p-8">
+    <AppCard className="space-y-5 rounded-3xl border-border/80 p-4 shadow-2xs sm:space-y-7 sm:p-6 md:p-8">
       {limits && fileRules && (
         <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground" aria-live="polite">
-          <span>up to {limits.maxFileMb} MB · {limits.maxPages} pages</span>
+          <span>{t("workspace.limits", { mb: limits.maxFileMb, pages: limits.maxPages })}</span>
         </p>
       )}
 
       {fileRules && (
-        <FileDropzone label={fileLabel} accept={fileRules.accept} max={fileRules.max} files={files} onChange={(f) => { setFiles(f); if (phase !== "uploading") reset(); }} disabled={busy} maxFileMb={maxFileMb} />
+        <FileDropzone label={fileRules.label} accept={fileRules.accept} max={fileRules.max} files={files} onChange={(f) => { setFiles(f); if (phase !== "uploading") reset(); }} disabled={busy} maxFileMb={maxFileMb} />
       )}
 
       {definition.extraFile && (
         <div className="space-y-2">
-          <label htmlFor="extra-file" className="text-sm font-medium">{extraLabel}</label>
+          <label htmlFor="extra-file" className="text-sm font-medium">{definition.extraFile.label}</label>
           <input id="extra-file" type="file" accept={definition.extraFile.accept.join(",")} disabled={busy}
             onChange={(e) => setExtra(e.target.files?.[0] ?? null)} className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-primary-foreground" />
         </div>
@@ -154,43 +190,69 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
 
       {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={busy} />}
 
-      <div className="space-y-3">
+      <div className="space-y-3 border-t border-border/50 pt-4 sm:pt-5">
         {previewMode && engineAvailable === false && (
           <AppAlert role="status" data-testid="engine-missing-notice">
             <AlertTriangle className="h-4 w-4" />
             <AppAlertTitle>{t("admin.toolPreview.engineMissingNotice")}</AppAlertTitle>
           </AppAlert>
         )}
-        <AppButton size="lg" className="w-full sm:w-auto" loading={busy} disabled={!!reason} onClick={submit}>
-          {phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isText ? t("workspace.run") : isJson ? t("workspace.analyse") : t("workspace.processFile")}
-        </AppButton>
-        {!busy && reason && <p className="text-sm text-muted-foreground">{reason}</p>}
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
+            {!busy && reason ? reason : !busy && files.length > 1 ? t("workspace.batchHint", { count: files.length }) : ""}
+          </p>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5">
+            {fileRules && files[0] && isPreviewableFile(files[0].name) && (
+              <AppButton
+                type="button"
+                variant="secondary"
+                size="default"
+                className="w-full sm:w-auto"
+                disabled={busy}
+                leftIcon={<Eye className="h-4 w-4" />}
+                onClick={() => setPreviewTarget({ file: files[0], filename: files[0].name })}
+              >
+                {t("nUp.previewFile")}
+              </AppButton>
+            )}
+            <AppButton size="default" className={cn("w-full sm:w-auto", !(fileRules && files[0] && isPreviewableFile(files[0].name)) && "col-span-2 sm:col-span-1")} loading={busy} disabled={!!reason} leftIcon={<Sparkles className="h-4 w-4" />} onClick={submit}>
+              {phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isText ? t("workspace.run") : isJson ? t("workspace.analyse") : files.length > 1 ? t("workspace.processFiles", { count: files.length }) : t("workspace.processFile")}
+            </AppButton>
+          </div>
+        </div>
       </div>
 
+      <FilePreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
+
       {phase === "uploading" && (
-        <div className="space-y-1" role="status" aria-live="polite">
-          <AppProgress value={progress} aria-label="Upload progress" />
-          <p className="text-xs text-muted-foreground">{t("workspace.uploadingProgress", { size: formatBytes(files.reduce((s, f) => s + f.size, 0)), progress })}</p>
-        </div>
+        <ActivityProgress
+          label={t("workspace.uploading")}
+          detail={t("workspace.uploadingProgress", { size: formatBytes(files.reduce((s, f) => s + f.size, 0)), progress })}
+          percent={progress}
+        />
       )}
       {phase === "processing" && (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground" role="status" aria-live="polite">
-          <Loader2 className="h-4 w-4 animate-spin" /> {t(isText ? "workspace.processingText" : "workspace.processingLong")}
-        </p>
+        <ActivityProgress
+          label={t("workspace.processing")}
+          detail={t(isText ? "workspace.processingText" : "workspace.processingLong")}
+          percent={progress}
+        />
       )}
 
       {phase === "error" && error && (
-        <AppAlert variant="destructive" role="alert">
+        <AppAlert ref={resultRef} className="scroll-mt-20" variant="destructive" role="alert">
           <AlertTriangle className="h-4 w-4" />
           <AppAlertTitle>{error.message}</AppAlertTitle>
         </AppAlert>
       )}
 
       {phase === "done" && result && (
-        <>
+        <div ref={resultRef} className="scroll-mt-20 space-y-4" data-testid="result-anchor">
           <ResultPanel result={result} isJson={jsonCapable && /\.json$/i.test(result.filename ?? "")} isText={isText} />
-          <AppButton variant="outline" onClick={() => { setFiles([]); setExtra(null); reset(); }}>{isText ? t("workspace.editInput") : "Start over"}</AppButton>
-        </>
+          <div className="flex justify-end">
+            <AppButton variant="secondary" size="default" onClick={() => { setFiles([]); setExtra(null); reset(); }}>{isText ? t("workspace.editInput") : "Start over"}</AppButton>
+          </div>
+        </div>
       )}
     </AppCard>
   );

@@ -7,7 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ArrowLeft, ChevronDown, ChevronUp, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import React, { useId, useState } from "react";
 import { AppButton, AppCard, AppCardContent, AppInput, AppLink } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -81,6 +81,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
 
   const hasNew = !!((buttonText && buttonHref) || customAddNewButton || (buttonText && openModal));
   const showTopRow = !!(back || isMobile || title || hasNew);
+  const hasBodyBelowTitle = !!(onSearchChange || customSelect || children || children1);
 
   const newButton = (
     <>
@@ -99,7 +100,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
           </Tooltip>
         </TooltipProvider>
       )}
-      {customAddNewButton && <div className="shrink-0">{customAddNewButton}</div>}
+      {customAddNewButton && <div className="min-w-0 max-w-full max-sm:w-full">{customAddNewButton}</div>}
       {buttonText && openModal && (
         <TooltipProvider>
           <Tooltip>
@@ -131,14 +132,14 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
         <AppCardContent className="space-y-3 py-4">
           {/* Title (left) + primary action (right): the New button never shares a row with search or filters */}
           {showTopRow && (
-            <div className="flex min-w-0 flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-3">
+            <div className={cn("flex min-w-0 flex-wrap items-center justify-between gap-4", hasBodyBelowTitle && "border-b border-border/60 pb-3")}>
               <div className="flex min-w-0 items-center gap-2">
                 {(back || isMobile) && (
                   <ActionButton size="icon" icon={<ArrowLeft className="h-4 w-4" />} tooltip="Back" onClick={() => router.back()} variant="ghost" />
                 )}
                 {title && <h1 className="truncate text-lg font-bold tracking-tight text-foreground">{title}</h1>}
               </div>
-              {hasNew && <div className="flex shrink-0 items-center gap-2">{newButton}</div>}
+              {hasNew && <div className="flex min-w-0 max-w-full items-center gap-2 max-sm:w-full max-sm:[&>*]:min-w-0 max-sm:[&>*]:flex-1">{newButton}</div>}
             </div>
           )}
 
@@ -197,7 +198,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                       {activeFilterCount > 0 && (
                         <span data-testid="filters-badge" className="rounded-full bg-primary px-1.5 text-xs font-semibold leading-5 text-primary-foreground">{activeFilterCount}</span>
                       )}
-                      {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                      <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")} />
                     </AppButton>
                     {activeFilterCount > 0 && onClearFilters && (
                       <AppButton type="button" variant="ghost" data-testid="filters-reset" className="h-10 px-3 py-0" onClick={onClearFilters}>

@@ -92,4 +92,24 @@ describe("admin routes and table links", () => {
     fireEvent.click(buttons[0]);
     expect(onPreview).toHaveBeenCalledWith(row);
   });
+
+  it("renders Python, Spring, Frontend, and Hybrid runtime pills in the admin tools table", () => {
+    const cols = toolsTableColumns({ onEdit: vi.fn(), onDelete: vi.fn() });
+    const runtimeCol = cols.find((c) => c.key === "strategy");
+    expect(runtimeCol).toBeDefined();
+    expect(runtimeCol?.label).toBe("Runtime");
+
+    const base = { ...detail().tool, createdAt: "2026-01-01T00:00:00Z" } as ToolDetail["tool"];
+    const { rerender, getByTestId } = render(<div>{runtimeCol!.render!({ ...base, strategy: "SERVER_PYTHON" }, 0)}</div>);
+    expect(getByTestId("runtime-python")).toHaveTextContent("Python");
+
+    rerender(<div>{runtimeCol!.render!({ ...base, strategy: "JAVA_BACKEND" }, 0)}</div>);
+    expect(getByTestId("runtime-spring")).toHaveTextContent("Spring");
+
+    rerender(<div>{runtimeCol!.render!({ ...base, strategy: "CLIENT_SIDE" }, 0)}</div>);
+    expect(getByTestId("runtime-frontend")).toHaveTextContent("Frontend");
+
+    rerender(<div>{runtimeCol!.render!({ ...base, strategy: "HYBRID" }, 0)}</div>);
+    expect(getByTestId("runtime-hybrid")).toHaveTextContent("Frontend + Python");
+  });
 });

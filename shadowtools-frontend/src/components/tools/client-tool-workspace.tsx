@@ -1,10 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { saveBlobAs } from "@/lib/download";
+import { useScrollToResult } from "@/hooks/use-scroll-to-result";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Check, Copy, Download, Play, RotateCcw, Sparkles } from "lucide-react";
 import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
+import { ActivityProgress } from "@/components/tools/activity-progress";
 import { OptionsForm, OptionValues, defaultsFor } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { createSmoothProgress } from "@/lib/progress";
 import { loadClientTool } from "@/tools/registry";
 import type { ClientTool, ClientToolOutput } from "@/tools/types";
 import type { ToolDetail } from "@/types/catalog";
@@ -32,6 +36,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const inputLabel = (kh && ws?.inputLabelKh?.trim() ? ws.inputLabelKh : ws?.inputLabelEn?.trim()) || null;
   const inputPlaceholder = (kh && ws?.inputPlaceholderKh?.trim() ? ws.inputPlaceholderKh : ws?.inputPlaceholderEn?.trim()) || null;
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [engine, setEngine] = useState<ClientTool | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [text, setText] = useState("");
@@ -41,6 +46,10 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const [output, setOutput] = useState<ClientToolOutput | null>(null);
   const [runError, setRunError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
+  const outRef = useScrollToResult<HTMLDivElement>(!!output && !running && !engine?.liveRun);
+  const [runProgress, setRunProgress] = useState(0);
+  const [downloading, setDownloading] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState(0);
   const [copied, setCopied] = useState(false);
 
   // A different tool (slug / engine) must never inherit the previous tool's input, output or options.
@@ -76,8 +85,8 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
 
   const examples = useMemo(() => {
     const db = (ws?.examples ?? []).filter((e) => e && e.text);
-    if (db.length > 0) return db.map((e) => ({ label: (kh && e.labelKh?.trim() ? e.labelKh : e.label) || e.label, text: e.text, textKh: e.textKh, options: e.options as Record<string, unknown> | undefined }));
-    return (engine?.examples ?? []) as { label: string; text: string; textKh?: string | null; options?: Record<string, unknown> }[];
+    if (db.length > 0) return db.map((e) => ({ label: (kh && e.labelKh?.trim() ? e.labelKh : e.label) || e.label, text: e.text, options: e.options as Record<string, unknown> | undefined }));
+    return (engine?.examples ?? []) as { label: string; text: string; options?: Record<string, unknown> }[];
   }, [ws, kh, engine]);
 
   const execute = useCallback(
@@ -85,10 +94,13 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
       if (!activeEngine) return;
       setRunning(true);
       setRunError(null);
+      const ctrl = createSmoothProgress((pct) => setRunProgress(pct), { start: 1, ceiling: 90, intervalMs: 60 });
       try {
         const res = await activeEngine.run({ text: nextText, options: nextValues, files: filesArg ?? localFiles });
+        ctrl.finish();
         setOutput(res);
       } catch (err) {
+        ctrl.stop();
         setOutput(null);
         setRunError(err instanceof Error ? err.message : "Processing failed.");
       } finally {
@@ -128,24 +140,32 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
     }
   };
 
-  const handleDownload = () => {
-    if (!output?.file && !output?.text) return;
-    const blob =
-      output.file?.content instanceof Blob
-        ? output.file.content
-        : new Blob([output.file?.content ?? output.text ?? ""], { type: output.file?.mime ?? "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = output.file?.name ?? engine?.downloadFilename ?? `${tool.slug}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+  const handleDownload = async () => {
+    if ((!output?.file && !output?.text) || downloading) return;
+    setDownloading(true);
+    const ctrl = createSmoothProgress((pct) => setDownloadProgress(pct), { start: 1, ceiling: 92, intervalMs: 40 });
+    try {
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 250));
+      ctrl.finish();
+      const blob =
+        output.file?.content instanceof Blob
+          ? output.file.content
+          : new Blob([output.file?.content ?? output.text ?? ""], { type: output.file?.mime ?? "text/plain;charset=utf-8" });
+      saveBlobAs(blob, output.file?.name ?? engine?.downloadFilename ?? `${tool.slug}.txt`);
+    } catch (err) {
+      setRunError(err instanceof Error ? err.message : "Could not save the file.");
+    } finally {
+      setDownloading(false);
+      setDownloadProgress(0);
+    }
   };
 
   const handleReset = () => {
     setText("");
+    setLocalFiles([]);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
     setValues(mergeDefaults(fields, presetOptions));
     setOutput(null);
     setRunError(null);
@@ -161,7 +181,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   }
 
   return (
-    <AppCard className="space-y-6 rounded-3xl p-5 sm:p-8">
+    <AppCard className="space-y-5 rounded-3xl border-border/80 p-4 shadow-2xs sm:space-y-7 sm:p-6 md:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
@@ -176,10 +196,9 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
                 type="button"
                   onClick={() => {
                     const nextOpts = mergeDefaults(fields, { ...(presetOptions ?? {}), ...(ex.options ?? {}) });
-                    const nextText = kh && ex.textKh && ex.textKh.trim() ? ex.textKh : ex.text;
-                    setText(nextText);
+                    setText(ex.text);
                     setValues(nextOpts);
-                    void execute(nextText, nextOpts, engine);
+                    void execute(ex.text, nextOpts, engine);
                   }}
                 className="rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium transition hover:bg-muted"
               >
@@ -198,6 +217,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
             {t("workspace.selectLocalFile", { accept: engine.fileAccept })}
           </label>
           <input
+            ref={fileInputRef}
             id="client-local-file"
             type="file"
             accept={engine.fileAccept}
@@ -241,7 +261,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           </div>
         )}
 
-        <div className="space-y-2">
+        <div ref={outRef} className="scroll-mt-20 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label htmlFor="client-tool-output" className="text-sm font-medium">
               {engine?.outputLabel ?? t("workspace.output")}
@@ -249,12 +269,24 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
             <div className="flex items-center gap-2">
               {output?.text && (
                 <>
-                  <AppButton type="button" size="sm" variant="outline" onClick={handleCopy}>
-                    {copied ? <Check className="mr-1.5 h-3.5 w-3.5" /> : <Copy className="mr-1.5 h-3.5 w-3.5" />}
+                  <AppButton
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                    onClick={handleCopy}
+                  >
                     {copied ? t("workspace.copied") : t("workspace.copy")}
                   </AppButton>
-                  <AppButton type="button" size="sm" variant="outline" onClick={handleDownload}>
-                    <Download className="mr-1.5 h-3.5 w-3.5" />
+                  <AppButton
+                    type="button"
+                    size="sm"
+                    variant="soft"
+                    loading={downloading}
+                    loadingText={t("workspace.downloading")}
+                    leftIcon={<Download className="h-3.5 w-3.5" />}
+                    onClick={() => void handleDownload()}
+                  >
                     {t("workspace.download")}
                   </AppButton>
                 </>
@@ -283,6 +315,9 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
         </div>
       )}
 
+      {running && <ActivityProgress label={t("workspace.processing")} percent={runProgress} />}
+      {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
+
       {runError && (
         <AppAlert variant="destructive" role="alert">
           <AlertTriangle className="h-4 w-4" />
@@ -290,17 +325,22 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
         </AppAlert>
       )}
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-border/50 pt-5">
+        <AppButton type="button" variant="secondary" size="default" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={handleReset}>
+          {t("workspace.clear")}
+        </AppButton>
         {!engine?.liveRun && (
-          <AppButton type="button" size="lg" loading={running} disabled={!engine} onClick={() => void execute(text, values, engine)}>
-            <Play className="mr-2 h-4 w-4" />
+          <AppButton
+            type="button"
+            size="default"
+            loading={running}
+            disabled={!engine}
+            leftIcon={<Play className="h-4 w-4" />}
+            onClick={() => void execute(text, values, engine)}
+          >
             {t("workspace.run")}
           </AppButton>
         )}
-        <AppButton type="button" variant="outline" onClick={handleReset}>
-          <RotateCcw className="mr-2 h-4 w-4" />
-          {t("workspace.clear")}
-        </AppButton>
       </div>
     </AppCard>
   );

@@ -26,6 +26,14 @@ export const CATEGORY_STATUS_FILTER = withAll("All status", CATEGORY_STATUS_OPTI
 export const TOOL_STATUS_OPTIONS = opts(["PLANNED", "DESIGNED", "IN_PROGRESS", "IMPLEMENTED", "TESTED", "READY", "BLOCKED"]);
 export const TOOL_STATUS_FILTER = withAll("All statuses", TOOL_STATUS_OPTIONS);
 
+export const TOOL_STRATEGY_OPTIONS: FilterOption[] = [
+  { value: "FRONTEND", label: "Frontend" },
+  { value: "PYTHON", label: "Python" },
+  { value: "SPRING", label: "Spring" },
+  { value: "HYBRID", label: "Frontend + Python" },
+];
+export const TOOL_STRATEGY_FILTER = withAll("All runtimes", TOOL_STRATEGY_OPTIONS);
+
 /* ── audit logs ── */
 export const AUDIT_ACTION_FILTER = withAll("All actions", opts(["CREATE", "UPDATE", "DELETE", "LOGIN", "RESET_PASSWORD"]));
 export const AUDIT_ENTITY_FILTER = withAll("All entities", [

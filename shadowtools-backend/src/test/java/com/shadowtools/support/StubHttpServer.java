@@ -13,7 +13,9 @@ import java.util.function.Function;
 public class StubHttpServer implements AutoCloseable {
 
     public record Req(String method, String uri, String body, com.sun.net.httpserver.Headers headers) {}
-    public record Res(int status, String body) {}
+    public record Res(int status, String body, String meta) {
+        public Res(int status, String body) { this(status, body, "{\"pages\":2}"); }
+    }
 
     private final HttpServer server;
     public final List<Req> requests = new CopyOnWriteArrayList<>();
@@ -35,7 +37,7 @@ public class StubHttpServer implements AutoCloseable {
             ex.getResponseHeaders().add("Content-Type", isJson ? "application/json" : "application/pdf");
             if (res.status() == 200 && !isJson) {
                 ex.getResponseHeaders().add("X-Result-Filename", "result.pdf");
-                ex.getResponseHeaders().add("X-Result-Meta", "{\"pages\":2}");
+                ex.getResponseHeaders().add("X-Result-Meta", res.meta());
             }
             ex.sendResponseHeaders(res.status(), bytes.length);
             ex.getResponseBody().write(bytes);

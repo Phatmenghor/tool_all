@@ -71,8 +71,7 @@ public class AdminController {
         var def = toolRepository.findBySlug(slug).stream().filter(x -> !Boolean.TRUE.equals(x.getIsDeleted())).findFirst().orElseThrow();
         AdminToolPreviewResponse out = new AdminToolPreviewResponse(detail, toolUsability.isEngineAvailable(def), toolUsability.isPubliclyVisibleAndUsable(def),
                 toolUsability.effectiveEngineCode(def), toolUsability.effectiveStrategy(def), content,
-                catalogService.getToolTranslations(def.getId()),
-                Boolean.TRUE.equals(def.getPublished()), Boolean.TRUE.equals(def.getEnabled()), Boolean.TRUE.equals(def.getActive()));
+                catalogService.getToolTranslations(def.getId()));
         return ResponseEntity.ok(ApiResponse.success("Tool preview retrieved successfully", out));
     }
 
@@ -82,10 +81,10 @@ public class AdminController {
         return ResponseEntity.ok(ApiResponse.success("Tool texts saved successfully", catalogService.getToolTranslations(id)));
     }
 
-    @PutMapping("/tools/{id}/definition")
-    public ResponseEntity<ApiResponse<Void>> updateDefinition(@PathVariable UUID id, @Valid @RequestBody ToolDefinitionUpdate body) {
-        catalogService.updateToolDefinition(id, body.definition());
-        return ResponseEntity.ok(ApiResponse.success("Tool definition saved successfully"));
+    /** Developer Full JSON editor: EN/KH header translations + sections + FAQs in ONE atomic call (all HTML is sanitized). */
+    @PutMapping("/tools/{id}/full")
+    public ResponseEntity<ApiResponse<ToolSummary>> updateFull(@PathVariable UUID id, @Valid @RequestBody ToolFullUpdate body) {
+        return ResponseEntity.ok(ApiResponse.success("Tool updated successfully", catalogService.updateToolFull(id, body)));
     }
 
     /** Staff live test: same multipart contract as the public job endpoint, but allowed for tools that are not public. */

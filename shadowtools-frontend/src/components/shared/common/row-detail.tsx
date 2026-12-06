@@ -15,7 +15,7 @@ const AUDIT_KEYS = ["createdAt", "createdBy", "updatedAt", "updatedBy"];
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 const URL_RE = /^https?:\/\/\S+$/i;
 /** Fields that are long-form content: always full width. */
-const WIDE_KEYS = new Set(["description", "shortDescription", "seoDescription", "introContent", "details", "value", "limitations", "definition", "presetOptions"]);
+const WIDE_KEYS = new Set(["description", "shortDescription", "seoDescription", "introContent", "details", "value", "definition", "presetOptions"]);
 const CONDITION_KEYS = new Set(["status", "action", "entityType"]);
 const LABELS: Record<string, string> = { lastLoginAt: "Last sign-in", actorEmail: "Actor", engineCode: "Engine", categoryName: "Category", implementedTools: "Live tools", plannedTools: "Planned tools" };
 

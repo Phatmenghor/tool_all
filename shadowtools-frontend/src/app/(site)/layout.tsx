@@ -17,7 +17,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       {!maintenance && <AnnouncementBanner message={settings["site.announcement"]} />}
       <PublicNavbar
         locale={locale}
-        labels={{ tools: t("nav.tools"), categories: t("nav.categories"), history: t("nav.history"), signIn: t("nav.signIn"), signOut: t("nav.signOut"), search: t("hero.searchPlaceholder") }}
+        labels={{ tools: t("nav.tools"), categories: t("nav.categories"), favorites: t("nav.favorites"), history: t("nav.history"), signIn: t("nav.signIn"), signOut: t("nav.signOut"), search: t("hero.searchPlaceholder") }}
       />
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {maintenance ? (

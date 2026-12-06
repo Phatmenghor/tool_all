@@ -34,9 +34,11 @@ describe("curated PDF Tools (62)", () => {
     }
   });
 
-  it("keeps pdf-reader as the only client-side tool", () => {
-    expect(CLIENT_ENGINE_CODES).toEqual(["pdf-reader"]);
-    expect(PDF_62).toContain("pdf-reader");
+  it("registers the 47 frontend PDF tools inside PDF_62", () => {
+    expect(CLIENT_ENGINE_CODES).toHaveLength(47);
+    for (const code of CLIENT_ENGINE_CODES) {
+      expect(PDF_62).toContain(code);
+    }
   });
 
   it("gives every PDF tool an icon and colours", () => {
@@ -58,6 +60,6 @@ describe("curated PDF Tools (62)", () => {
     const read = (f: string) => JSON.parse(readFileSync(resolve(root, f), "utf8")) as { slug: string }[];
     const slugs = new Set([...read("pdf-master-243.json"), ...read("pdf-platform-extra.json")].map((e) => e.slug));
     expect([...slugs].sort()).toEqual([...PDF_62].sort());
-    expect(JSON.parse(readFileSync(resolve(root, "client-manifest.json"), "utf8"))).toEqual(["pdf-reader"]);
+    expect(JSON.parse(readFileSync(resolve(root, "client-manifest.json"), "utf8"))).toEqual([...CLIENT_ENGINE_CODES].sort());
   });
 });

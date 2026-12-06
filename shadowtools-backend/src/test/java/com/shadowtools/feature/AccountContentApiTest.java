@@ -17,7 +17,10 @@ class AccountContentApiTest extends AbstractApiTest {
         var u = newUser();
         var other = newUser();
         String id = toolId("merge-pdf");
-        for (int i = 0; i < 2; i++) mvc.perform(bearer(put("/api/v1/account/favorites/" + id), u.get("token"))).andExpect(status().isOk());
+        for (int i = 0; i < 2; i++) {
+            JsonNode added = body(mvc.perform(bearer(put("/api/v1/account/favorites/" + id), u.get("token"))).andExpect(status().isOk()).andReturn()).path("data");
+            assertThat(added.path("slug").asText()).isEqualTo("merge-pdf");
+        }
         JsonNode mine = body(mvc.perform(bearer(get("/api/v1/account/favorites"), u.get("token"))).andReturn()).path("data");
         assertThat(mine).hasSize(1);
         assertThat(mine.get(0).path("slug").asText()).isEqualTo("merge-pdf");

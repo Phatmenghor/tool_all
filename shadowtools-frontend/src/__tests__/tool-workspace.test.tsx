@@ -10,9 +10,9 @@ const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, a
 
 function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   return {
-    tool: { id: "1", code: "pdf_009", name: "Merge PDF", slug: "merge-pdf", categorySlug: "pdf-tools", categoryName: "PDF Tools", status: "IMPLEMENTED", usable: true, ...over },
+    tool: { id: "1", code: "pdf_024", name: "Compress PDF", slug: "compress-pdf", categorySlug: "pdf-tools", categoryName: "PDF Tools", strategy: "SERVER_PYTHON", status: "IMPLEMENTED", usable: true, ...over },
     definition: { files: { label: "PDF files", accept: [".pdf"], min: 2, max: 20 }, options: [], output: "pdf" },
-    canonicalUrl: "https://x.test/tools/pdf-tools/merge-pdf", version: "1.0.0", related: [],
+    canonicalUrl: "https://x.test/tools/pdf-tools/compress-pdf", version: "1.0.0", related: [],
   };
 }
 
@@ -45,7 +45,7 @@ describe("ToolWorkspace for a working tool", () => {
   it("shows the plan limits and the real upload rules", () => {
     renderTool(detail());
     expect(screen.getByText(/up to 15 MB · 50 pages/)).toBeInTheDocument();
-    expect(screen.getByText(/\.pdf · up to 15 MB · max 20 files/)).toBeInTheDocument();
+    expect(screen.getByText(/Up to 20 files · \.pdf · 15 MB each/)).toBeInTheDocument();
   });
 
   it("keeps the action disabled and says why until enough files are added", () => {
