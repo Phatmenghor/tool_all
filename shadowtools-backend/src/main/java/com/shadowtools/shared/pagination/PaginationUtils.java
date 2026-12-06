@@ -11,7 +11,7 @@ public final class PaginationUtils {
 
     private PaginationUtils() {}
 
-    private static final int MAX_PAGE_SIZE = 101;
+    private static final int MAX_PAGE_SIZE = 100;
     private static final int DEFAULT_PAGE_SIZE = 15;
     private static final int DEFAULT_PAGE_NUMBER = 0;
 
@@ -22,7 +22,7 @@ public final class PaginationUtils {
         if (pageSize != null && pageSize <= 0) {
             throw new ValidationException("Page size must be greater than 0");
         }
-        if (pageSize != null && pageSize >= MAX_PAGE_SIZE) {
+        if (pageSize != null && pageSize > MAX_PAGE_SIZE) {
             throw new ValidationException("Page size cannot exceed " + MAX_PAGE_SIZE);
         }
     }
@@ -51,6 +51,16 @@ public final class PaginationUtils {
         }
 
         return PageRequest.of(normalizedPageNo, normalizedPageSize, Sort.by(direction, sortBy));
+    }
+
+    /**
+     * Pageable whose sort field is checked against a whitelist. An unknown / blank sortBy (or one that is not a real column)
+     * silently falls back to the endpoint's safe default instead of failing the request.
+     */
+    public static Pageable createPageable(Integer pageNo, Integer pageSize, String sortBy, String sortDirection,
+                                          java.util.Set<String> allowed, String defaultSort, String defaultDirection) {
+        boolean ok = sortBy != null && allowed.contains(sortBy);
+        return createPageable(pageNo, pageSize, ok ? sortBy : defaultSort, ok ? sortDirection : defaultDirection);
     }
 
     public static Pageable createPageable(Integer pageNo, Integer pageSize) {

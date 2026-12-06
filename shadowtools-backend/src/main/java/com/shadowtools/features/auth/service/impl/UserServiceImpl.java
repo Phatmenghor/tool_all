@@ -46,7 +46,8 @@ public class UserServiceImpl implements UserService {
     @Transactional(readOnly = true)
     public PaginationResponse<UserResponse> getAllUsers(UserFilterRequest filter) {
         Pageable pageable = PaginationUtils.createPageable(
-                filter.getPageNo(), filter.getPageSize(), filter.getSortBy(), filter.getSortDirection());
+                filter.getPageNo(), filter.getPageSize(), filter.getSortBy(), filter.getSortDirection(),
+                java.util.Set.of("createdAt", "updatedAt", "lastLoginAt"), "createdAt", "DESC");
         Page<User> page = userRepository.findAll(
                 UserSpecification.filter(filter.getSearch(), filter.getRole(), filter.getStatus(), filter.getAuthProvider()), pageable);
         return userMapper.toPaginationResponse(page, paginationMapper);

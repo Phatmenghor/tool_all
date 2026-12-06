@@ -14,5 +14,6 @@ export default function GlobalError({
     console.warn("Unhandled route error:", error?.digest || error?.message);
   }, [error]);
 
-  return <ErrorState onRetry={reset} />;
+  const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+  return <ErrorState variant={offline ? "offline" : "error"} digest={error?.digest} onRetry={reset} />;
 }

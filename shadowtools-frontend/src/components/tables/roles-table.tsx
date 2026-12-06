@@ -1,8 +1,8 @@
 import { Edit, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
+import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { TableColumn } from "@/components/shared/common/data-table";
 import { isStaffRole } from "@/lib/access";
-import { getRoleColor } from "@/utils/styles/enum-style";
 import type { RoleModel } from "@/redux/features/users/hooks/use-roles";
 
 export const rolesTableColumns = (h: { onEdit: (r: RoleModel) => void; onDelete: (r: RoleModel) => void }): TableColumn<RoleModel>[] => [
@@ -10,7 +10,7 @@ export const rolesTableColumns = (h: { onEdit: (r: RoleModel) => void; onDelete:
     key: "name",
     label: "Name",
     render: (r) => (
-      <span className={`text-sm ${getRoleColor(isStaffRole(r.code))}`}>{r.name}</span>
+      <span className="text-sm font-medium text-foreground">{r.name}</span>
     ),
   },
   {
@@ -21,6 +21,7 @@ export const rolesTableColumns = (h: { onEdit: (r: RoleModel) => void; onDelete:
     ),
   },
   { key: "userCount", label: "Users", render: (r) => <span className="text-sm">{r.userCount}</span> },
+  { key: "createdAt", label: "Created", sortable: true, render: (r) => <span className="text-sm text-muted-foreground">{dateTimeFormat(r.createdAt)}</span> },
   {
     key: "actions",
     label: "Actions",

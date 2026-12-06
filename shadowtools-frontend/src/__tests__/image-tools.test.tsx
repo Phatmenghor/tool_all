@@ -9,7 +9,6 @@ import { ResultPanel } from "@/components/tools/result-panel";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import accountReducer from "@/redux/features/account/store/slice/account-slice";
 import type { JobResponse, PlanLimits, ToolDetail } from "@/types/catalog";
-import { buildToolGuide } from "@/lib/tool-guide";
 import { IMAGE_GROUPS, IMAGE_TOOL_SLUGS, imageExtraKey, imageGroupOf } from "@/lib/image-tools";
 import { toolVisual } from "@/lib/tool-visual";
 import type { ToolDefinitionJson } from "@/types/catalog";
@@ -60,83 +59,6 @@ describe("Image Tools icons", () => {
   });
 });
 
-describe("Image Tools guide copy", () => {
-  for (const locale of ["en", "kh"] as const) {
-    it(`writes a full, key-free, PDF-free guide for all 60 tools (${locale})`, () => {
-      for (const slug of SLUGS) {
-        const g = buildToolGuide({ tool: { name: `Tool ${slug}`, slug, strategy: "SERVER_PYTHON" }, definition: generic(slug), locale });
-        const all = [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])];
-        expect(g.steps.length, slug).toBeGreaterThanOrEqual(4);
-        expect(g.faqs.length, slug).toBeGreaterThanOrEqual(6);
-        expect(g.limits.length, slug).toBeGreaterThanOrEqual(4);
-        expect(g.about, slug).toContain(`Tool ${slug}`);
-        for (const s of all) {
-          expect(s, slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, slug).not.toContain("{{");
-          expect(s.trim().length, slug).toBeGreaterThan(5);
-          expect(s, slug).not.toMatch(/\bpdf\b/i);
-        }
-        if (locale === "kh") expect(g.steps[0], slug).toMatch(KHMER);
-      }
-    });
-  }
-
-  it("adds tool-specific advice where it matters", () => {
-    const g = (slug: string, locale: "en" | "kh" = "en", def = generic(slug)) => buildToolGuide({ tool: { name: slug, slug, strategy: "SERVER_PYTHON" }, definition: def, locale });
-    expect(g("heic-to-jpg").faqs[0].q).toMatch(/HEIC/);
-    expect(g("svg-to-png").limits.join(" ")).toMatch(/scripts/i);
-    expect(g("watermark-image").limits.join(" ")).toMatch(/Khmer/);
-    expect(g("watermark-image", "kh").limits.join(" ")).toMatch(KHMER);
-    expect(g("change-image-dpi").faqs[0].a).toMatch(/pixels stay exactly the same/);
-    expect(g("favicon-generator").faqs[0].a).toMatch(/favicon\.ico/);
-    expect(g("jpg-to-png").limits.join(" ")).toMatch(/transparent/i);
-  });
-
-  it("explains how to start when a tool takes text instead of a file", () => {
-    const def: ToolDefinitionJson = { files: null as never, options: [{ name: "data", label: "Base64 text or data URI", type: "textarea" }], output: "png|jpg|webp|gif" };
-    const g = buildToolGuide({ tool: { name: "Base64 to Image", slug: "base64-to-image", strategy: "SERVER_PYTHON" }, definition: def, locale: "en" });
-    expect(g.steps[0]).toContain("Base64 text or data URI");
-    expect(g.steps[0]).not.toMatch(/drag|upload box/i);
-  });
-
-  it("mentions the ZIP only when several files can come back", () => {
-    const one = buildToolGuide({ tool: { name: "Crop Image", slug: "crop-image", strategy: "SERVER_PYTHON" }, definition: { files: { label: "Image", accept: [".png"], min: 1, max: 1 }, options: [], output: "png" }, locale: "en" });
-    const many = buildToolGuide({ tool: { name: "Blur Image", slug: "blur-image", strategy: "SERVER_PYTHON" }, definition: generic("blur-image"), locale: "en" });
-    expect(one.steps.join(" ")).not.toMatch(/ZIP/);
-    expect(many.steps.join(" ")).toMatch(/ZIP/);
-    expect(one.limits.join(" ")).not.toMatch(/at a time/);
-    expect(many.limits.join(" ")).toMatch(/up to 20 pictures at a time/);
-  });
-
-  it("leaves the PDF guide untouched", () => {
-    const g = buildToolGuide({ tool: { name: "Merge PDF", slug: "merge-pdf", strategy: "SERVER_PYTHON" }, definition: { files: { label: "PDF files", accept: [".pdf"], min: 2, max: 20 }, options: [], output: "pdf" }, locale: "en" });
-    expect(g.limits.join(" ")).toMatch(/Password-protected/);
-    expect(g.faqs.map((f) => f.q).join(" ")).not.toMatch(/original picture/);
-  });
-});
-
-describe("backend image catalog", () => {
-  const path = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog/image-tools.json");
-  const run = existsSync(path) ? it : it.skip;
-
-  run("matches the frontend's 60 image slugs and renders a guide for every real definition in both languages", () => {
-    const catalog = JSON.parse(readFileSync(path, "utf8")) as { slug: string; name: string; khName: string; definition: ToolDefinitionJson }[];
-    expect(catalog.map((c) => c.slug).sort()).toEqual([...SLUGS].sort());
-    for (const c of catalog) {
-      expect(c.khName).toMatch(KHMER);
-      for (const locale of ["en", "kh"] as const) {
-        const g = buildToolGuide({ tool: { name: c.name, slug: c.slug, strategy: "SERVER_PYTHON" }, definition: c.definition, locale });
-        expect(g.steps.length, c.slug).toBeGreaterThanOrEqual(4);
-        expect(g.outputFormats.length, c.slug).toBeGreaterThan(0);
-        for (const s of [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])]) {
-          expect(s, c.slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, c.slug).not.toContain("{{");
-        }
-      }
-    }
-  });
-});
-
 describe("Image Tools in the workspace", () => {
   const file = (name: string, type = "image/png") => new File([new Uint8Array(50)], name, { type });
   const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
@@ -154,7 +76,7 @@ describe("Image Tools in the workspace", () => {
 
   function detail(over: Partial<ToolDetail["definition"]>): ToolDetail {
     return {
-      tool: { id: "1", code: "imgt_001", name: "Resize Image", slug: "resize-image", categorySlug: "image-tools", categoryName: "Image Tools", status: "READY", usable: true, featured: false },
+      tool: { id: "1", code: "imgt_001", name: "Resize Image", slug: "resize-image", categorySlug: "image-tools", categoryName: "Image Tools", status: "READY", usable: true },
       definition: { files: { label: "Image", accept: [".jpg", ".png"], min: 1, max: 1 }, options: [], output: "png", ...over },
       canonicalUrl: "https://x.test/resize-image", version: "1.0.0", related: [],
     };

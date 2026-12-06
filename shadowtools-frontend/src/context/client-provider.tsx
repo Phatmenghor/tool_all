@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { AuthBootstrap } from "@/components/shared/common/auth-bootstrap";
+import { OfflineBanner } from "@/components/site/offline-banner";
 import { ThemeProvider, useTheme } from "@/context/theme-provider";
 import { I18nProvider } from "@/context/i18n-provider";
 import { DEFAULT_LOCALE, type Locale } from "@/i18n";
@@ -43,6 +44,7 @@ export function ClientProviders({ children, initialLocale = DEFAULT_LOCALE }: Cl
       <ThemeProvider>
         <I18nProvider initialLocale={initialLocale}>
           <AuthBootstrap />
+          <OfflineBanner />
           {children}
           <ThemedToasters />
         </I18nProvider>

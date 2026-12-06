@@ -5,11 +5,11 @@ import { NextRequest, NextResponse } from "next/server";
 const PROTECTED_PREFIXES = ["/admin", "/account"];
 
 export default function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
-  const token = req.cookies.get("st-auth-token")?.value;
-  if (PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`)) && !token) {
+  const { pathname, search } = req.nextUrl;
+  const hasSession = Boolean(req.cookies.get("st-auth-token")?.value || req.cookies.get("st-refresh-token")?.value);
+  if (PROTECTED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`)) && !hasSession) {
     const url = new URL("/login", req.url);
-    url.searchParams.set("next", pathname);
+    url.searchParams.set("next", search ? `${pathname}${search}` : pathname);
     return NextResponse.redirect(url);
   }
   return NextResponse.next();

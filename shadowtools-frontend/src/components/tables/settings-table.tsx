@@ -1,11 +1,13 @@
 import { Edit, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
+import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { TableColumn } from "@/components/shared/common/data-table";
 import type { SiteSetting } from "@/redux/features/admin/store/thunks/admin-thunks";
 
 export const settingsTableColumns = (h: { onEdit: (s: SiteSetting) => void; onDelete: (s: SiteSetting) => void }): TableColumn<SiteSetting>[] => [
   { key: "setting", label: "Setting", render: (s) => <div><div className="text-sm font-medium">{s.key}</div><div className="text-xs text-muted-foreground">{s.description}</div></div> },
   { key: "value", label: "Value", truncate: true, maxWidth: "320px", render: (s) => <span className="text-sm">{s.value || <span className="text-muted-foreground">Not set</span>}</span> },
+  { key: "createdAt", label: "Created", sortable: true, render: (s) => <span className="text-sm text-muted-foreground">{dateTimeFormat(s.createdAt)}</span> },
   {
     key: "actions",
     label: "Actions",

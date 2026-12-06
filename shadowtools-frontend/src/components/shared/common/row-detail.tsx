@@ -5,60 +5,135 @@ import { useState, type ReactNode } from "react";
 import { Eye } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { AppImage } from "@/components/custom/app-image";
-import { DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
+import { AuditSection, DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
+import type { AppModalSize } from "@/components/custom/app-modal";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 
 const HIDDEN_KEYS = new Set(["password", "version", "isDeleted", "deletedAt", "deletedBy", "passwordHash", "tokenHash", "authority"]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const AUDIT_KEYS = ["createdAt", "createdBy", "updatedAt", "updatedBy"];
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+const URL_RE = /^https?:\/\/\S+$/i;
+/** Fields that are long-form content: always full width. */
+const WIDE_KEYS = new Set(["description", "shortDescription", "seoDescription", "introContent", "details", "value", "limitations", "definition", "presetOptions"]);
+const CONDITION_KEYS = new Set(["status", "action", "entityType"]);
+const LABELS: Record<string, string> = { lastLoginAt: "Last sign-in", actorEmail: "Actor", engineCode: "Engine", categoryName: "Category", implementedTools: "Live tools", plannedTools: "Planned tools" };
 
 const humanize = (key: string) =>
+  LABELS[key] ??
   key
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[_-]+/g, " ")
     .replace(/^./, (c) => c.toUpperCase());
 
-function formatValue(key: string, value: unknown): ReactNode {
-  if (value === null || value === undefined || value === "") return <span className="text-muted-foreground">—</span>;
-  if (typeof value === "boolean") return value ? "Yes" : "No";
-  if (typeof value === "number") return value.toLocaleString();
+const TEXT_TONE: Record<string, string> = {
+  ACTIVE: "text-emerald-700 dark:text-emerald-400",
+  READY: "text-emerald-700 dark:text-emerald-400",
+  IMPLEMENTED: "text-emerald-700 dark:text-emerald-400",
+  TESTED: "text-emerald-700 dark:text-emerald-400",
+  CREATE: "text-emerald-700 dark:text-emerald-400",
+  LOGIN: "text-blue-700 dark:text-blue-400",
+  UPDATE: "text-amber-700 dark:text-amber-400",
+  PLANNED: "text-amber-700 dark:text-amber-400",
+  DRAFT: "text-amber-700 dark:text-amber-400",
+  DELETE: "text-destructive",
+  FAILED: "text-destructive",
+  BLOCKED: "text-destructive",
+  INACTIVE: "text-muted-foreground",
+  DISABLED: "text-muted-foreground",
+};
+
+function ConditionText({ children, tone }: { children: ReactNode; tone?: string }) {
+  return <span className={`font-semibold ${tone ?? "text-foreground"}`}>{children}</span>;
+}
+
+function CodeBlock({ text }: { text: string }) {
+  return (
+    <pre data-testid="code-block" className="max-h-72 overflow-auto whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-foreground">
+      {text}
+    </pre>
+  );
+}
+
+function tryJson(v: string): unknown | undefined {
+  const t = v.trim();
+  if (!(t.startsWith("{") || t.startsWith("["))) return undefined;
+  try {
+    return JSON.parse(t);
+  } catch {
+    return undefined;
+  }
+}
+
+/** Formats one field. `wide` = give it the full modal width. */
+export function formatValue(key: string, value: unknown): { node: ReactNode; wide: boolean } {
+  if (value === null || value === undefined || value === "") return { node: <span className="text-muted-foreground">—</span>, wide: false };
+  if (typeof value === "boolean") {
+    return { node: <ConditionText tone={value ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground"}>{value ? "Yes" : "No"}</ConditionText>, wide: false };
+  }
+  if (typeof value === "number") return { node: value.toLocaleString(), wide: false };
   if (typeof value === "string") {
-    if (ISO_DATE.test(value)) return dateTimeFormat(value);
+    if (CONDITION_KEYS.has(key)) return { node: <ConditionText tone={TEXT_TONE[value.toUpperCase()]}>{value}</ConditionText>, wide: false };
+    if (ISO_DATE.test(value)) return { node: dateTimeFormat(value), wide: false };
     if (/(avatar|cover|image|photo|icon).*url$/i.test(key) || value.startsWith("/api/v1/public/files/")) {
-      return <AppImage src={value} alt={humanize(key)} size="medium" frameClassName="h-28 w-48" />;
+      return { node: <AppImage src={value} alt={humanize(key)} size="medium" frameClassName="h-28 w-48" />, wide: false };
     }
-    return <span className="break-words">{value}</span>;
+    if (URL_RE.test(value)) return { node: <a href={value} target="_blank" rel="noopener noreferrer" className="break-all text-primary hover:underline">{value}</a>, wide: value.length > 60 };
+    const json = tryJson(value);
+    if (json !== undefined) return { node: <CodeBlock text={JSON.stringify(json, null, 2)} />, wide: true };
+    if (WIDE_KEYS.has(key) || value.length > 80 || value.includes("\n")) {
+      return { node: <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">{value}</p>, wide: true };
+    }
+    return { node: <span className="break-words">{value}</span>, wide: false };
   }
-  if (Array.isArray(value)) {
-    if (value.every((v) => typeof v !== "object" || v === null)) return value.length ? value.join(", ") : <span className="text-muted-foreground">None</span>;
-    return <pre className="max-h-48 overflow-auto rounded-lg bg-muted p-2 text-xs">{JSON.stringify(value, null, 2)}</pre>;
+  if (Array.isArray(value) && value.every((v) => typeof v !== "object" || v === null)) {
+    return value.length ? { node: value.join(", "), wide: value.join(", ").length > 80 } : { node: <span className="text-muted-foreground">None</span>, wide: false };
   }
-  return <pre className="max-h-48 overflow-auto rounded-lg bg-muted p-2 text-xs">{JSON.stringify(value, null, 2)}</pre>;
+  return { node: <CodeBlock text={JSON.stringify(value, null, 2)} />, wide: true };
+}
+
+/** Picks the modal width from the content: nested data / long text / many fields get more room. */
+export function detailSizeFor(entries: [string, unknown][]): AppModalSize {
+  const nested = entries.some(([, v]) => typeof v === "object" && v !== null) || entries.some(([, v]) => typeof v === "string" && tryJson(v) !== undefined);
+  const long = entries.some(([, v]) => typeof v === "string" && v.length > 160);
+  if (nested) return "full";
+  if (long || entries.length > 10) return "3xl";
+  return "2xl";
 }
 
 /** Controlled record detail dialog (Information + Audit sections). Used by RowDetail and by pages that load the record first. */
 export function RecordDetailModal({ data, title, onClose, onEdit, hide = [], auditKeys = AUDIT_KEYS }: { data: unknown; title: string; onClose: () => void; onEdit?: () => void; hide?: string[]; auditKeys?: string[] }) {
   if (!data || typeof data !== "object") return null;
+  const record = data as Record<string, unknown>;
   // database ids are never shown: hide id fields (id, userId, ...) and any UUID value
-  const entries = Object.entries(data as Record<string, unknown>).filter(
+  const entries = Object.entries(record).filter(
     ([k, v]) => !HIDDEN_KEYS.has(k) && !hide.includes(k) && k !== "id" && !/Id$/.test(k) && !(typeof v === "string" && UUID.test(v))
   );
+  const audit = [...auditKeys, ...("lastLoginAt" in record && !auditKeys.includes("lastLoginAt") ? ["lastLoginAt"] : [])];
+  const info = entries.filter(([k]) => !audit.includes(k));
+  const status = typeof record.status === "string" ? record.status : undefined;
   return (
-    <DetailModal isOpen onClose={onClose} title={title} size="2xl" onEdit={onEdit}>
+    <DetailModal
+      isOpen
+      onClose={onClose}
+      title={title}
+      size={detailSizeFor(info)}
+      onEdit={onEdit}
+      badge={status ? <span className={`text-xs font-semibold uppercase tracking-wide ${TEXT_TONE[status.toUpperCase()] ?? "text-foreground"}`}>{status}</span> : undefined}
+    >
       <div className="space-y-4">
         <DetailSection title="Information" columns={2}>
-          {entries.filter(([k]) => !auditKeys.includes(k)).map(([key, value]) => (
-            <DetailItem key={key} label={humanize(key)} value={formatValue(key, value)} className={typeof value === "string" && value.length > 90 ? "md:col-span-2" : undefined} />
-          ))}
+          {info.map(([key, value]) => {
+            const f = formatValue(key, value);
+            return <DetailItem key={key} label={humanize(key)} value={f.node} wide={f.wide} />;
+          })}
         </DetailSection>
-        {entries.some(([k]) => auditKeys.includes(k)) && (
-          <DetailSection title="Audit" columns={2}>
-            {auditKeys.filter((k) => entries.some(([e]) => e === k)).map((k) => (
-              <DetailItem key={k} label={humanize(k)} value={formatValue(k, (data as Record<string, unknown>)[k])} />
-            ))}
-          </DetailSection>
-        )}
+        <AuditSection
+          items={audit.map((k) => {
+            const v = record[k];
+            return { label: humanize(k), value: typeof v === "string" && ISO_DATE.test(v) ? dateTimeFormat(v) : (v as ReactNode) ?? undefined };
+          })}
+        />
       </div>
     </DetailModal>
   );

@@ -7,7 +7,12 @@ import { AppButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
 import { Eye } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
-import { RowDetail } from "./row-detail";
+import { RecordDetailModal, RowDetail } from "./row-detail";
+import { useOptionalI18n } from "@/context/i18n-provider";
+
+export const DEFAULT_PAGE_SIZE_OPTIONS = [5, 10, 15, 25, 50, 100];
+/** The page-size selector only appears once there are at least this many rows in total. */
+export const PAGE_SIZE_MIN_TOTAL = 5;
 
 export interface TableColumn<T = any> {
   key: string;
@@ -20,6 +25,8 @@ export interface TableColumn<T = any> {
   minWidth?: string;
   width?: string;
   isPinnedRight?: boolean;
+  /** Field name sent to the API when this column is sorted (defaults to `key`). */
+  sortField?: string;
 }
 
 interface DataTableWithPaginationProps<T = any> {
@@ -27,8 +34,17 @@ interface DataTableWithPaginationProps<T = any> {
   columns: TableColumn<T>[];
   /** Eye action on every row that opens a detail dialog (default on). */
   viewable?: boolean;
-  /** Rows per page, used to number the automatic # column across pages (default 15). */
+  /** Rows per page: numbers the # column across pages and sets how many skeleton rows show while loading (default 15). */
   pageSize?: number;
+  /** Choices in the "Rows per page" selector (default 5, 10, 15, 25, 50, 100). */
+  pageSizeOptions?: number[];
+  /** Called with the new size. The selector is only shown when this is provided AND total rows >= 5. */
+  onPageSizeChange?: (size: number) => void;
+  /** Controlled eye action: the row key whose detail dialog is open (kept in the encrypted ?q= by the page) and its change handler. */
+  viewKey?: string | null;
+  onViewKeyChange?: (key: string | null) => void;
+  /** Adds an Edit button to the controlled detail dialog: switches from Detail to the page's Edit modal. */
+  onEditRow?: (item: T) => void;
   /** Custom detail handler for the eye action (replaces the generic detail dialog). */
   onView?: (item: T) => void;
   /** Field names to leave out of the detail dialog (internal / duplicate fields). */
@@ -62,7 +78,12 @@ export function DataTableWithPagination<T = any>({
   columns: baseColumns,
   viewable = true,
   pageSize = 15,
+  pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
+  onPageSizeChange,
   onView,
+  viewKey,
+  onViewKeyChange,
+  onEditRow,
   detailHide,
   detailAudit,
   loading = false,
@@ -83,8 +104,15 @@ export function DataTableWithPagination<T = any>({
   showPagination = true,
 }: DataTableWithPaginationProps<T>) {
   const tableData: T[] = Array.isArray(data) ? data : [];
+  const { t } = useOptionalI18n();
+  const total = totalElements ?? tableData.length;
+  const showPageSize = !!onPageSizeChange && total >= PAGE_SIZE_MIN_TOTAL;
+  const sizeChoices = pageSizeOptions.includes(pageSize) ? pageSizeOptions : [...pageSizeOptions, pageSize].sort((a, b) => a - b);
+  const firstRow = total === 0 ? 0 : (Math.max(1, currentPage) - 1) * pageSize + 1;
+  const lastRow = Math.min(total, (Math.max(1, currentPage) - 1) * pageSize + tableData.length);
 
-  const eye = (item: T) =>
+  const eye = (item: T, index = 0) =>
+    onViewKeyChange && !onView ? <ActionButton icon={<Eye className="h-4 w-4" />} tooltip="View details" onClick={() => onViewKeyChange(String(getRowKey(item, index)))} /> :
     onView ? <ActionButton icon={<Eye className="h-4 w-4" />} tooltip="View details" onClick={() => onView(item)} /> : <RowDetail data={item} hide={detailHide} auditKeys={detailAudit} title={tableTitle ? `${tableTitle} details` : "Details"} />;
 
   // Every action cell starts with the eye (view details); tables without actions get an Actions column.
@@ -102,7 +130,7 @@ export function DataTableWithPagination<T = any>({
               ...c,
               render: (item: T, index: number) => (
                 <div className="flex items-center gap-2">
-                  {eye(item)}
+                  {eye(item, index)}
                   {c.render?.(item, index)}
                 </div>
               ),
@@ -110,7 +138,7 @@ export function DataTableWithPagination<T = any>({
           : c
       );
     }
-    return [...withIndex, { key: "actions", label: "Actions", render: (item: T) => eye(item) }];
+    return [...withIndex, { key: "actions", label: "Actions", render: (item: T, index: number) => eye(item, index) }];
   }, [baseColumns, viewable, tableTitle, onView, detailHide, detailAudit, currentPage, pageSize]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -165,7 +193,8 @@ export function DataTableWithPagination<T = any>({
   };
 
   const renderHeaderCell = (column: TableColumn<T>) => {
-    const isSorted = sortKey === column.key;
+    const sortField = column.sortField ?? column.key;
+    const isSorted = sortKey === sortField;
     const sortable = column.sortable && onSortChange;
 
     return (
@@ -185,7 +214,7 @@ export function DataTableWithPagination<T = any>({
         {sortable ? (
           <button
             type="button"
-            onClick={() => onSortChange(column.key)}
+            onClick={() => onSortChange(sortField)}
             className="inline-flex items-center gap-1.5 font-semibold text-muted-foreground transition-colors hover:text-foreground"
           >
             <span>{column.label}</span>
@@ -215,8 +244,8 @@ export function DataTableWithPagination<T = any>({
               <tr>{columns.map(renderHeaderCell)}</tr>
             </thead>
             <tbody>
-              {[...Array(8)].map((_, i) => (
-                <tr key={i} className="border-b border-border/40 last:border-0">
+              {Array.from({ length: Math.max(1, pageSize) }, (_, i) => (
+                <tr key={i} data-testid="skeleton-row" className="border-b border-border/40 last:border-0">
                   {columns.map((column) => (
                     <td
                       key={column.key}
@@ -357,12 +386,32 @@ export function DataTableWithPagination<T = any>({
         </div>
       </div>
 
-      {showPagination && totalPages > 1 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <p className="text-xs text-muted-foreground">
-            Page {currentPage} of {totalPages}
-          </p>
-          <div className="flex items-center gap-1">
+      {showPagination && (totalPages > 1 || showPageSize) && (
+        <div className="flex min-w-0 flex-col items-center justify-between gap-3 px-1 sm:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground sm:justify-start">
+            {showPageSize && (
+              <label className="flex items-center gap-2">
+                <span>{t("table.rowsPerPage")}</span>
+                <select
+                  data-testid="page-size-select"
+                  aria-label={t("table.rowsPerPage")}
+                  value={pageSize}
+                  onChange={(e) => onPageSizeChange?.(Number(e.target.value))}
+                  className="h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:ring-2 focus:ring-ring"
+                >
+                  {sizeChoices.map((n) => (
+                    <option key={n} value={n}>{n}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {total > 0 && (
+              <span data-testid="showing-range">{t("table.showing", { from: firstRow, to: lastRow, total })}</span>
+            )}
+            {totalPages > 1 && <span>{t("table.page", { page: currentPage, pages: totalPages })}</span>}
+          </div>
+          {totalPages > 1 && (
+          <div className="flex flex-wrap items-center justify-center gap-1">
             <AppButton
               variant="outline"
               size="sm"
@@ -403,8 +452,13 @@ export function DataTableWithPagination<T = any>({
               <ChevronRight className={classes.icon} />
             </AppButton>
           </div>
+          )}
         </div>
       )}
+      {viewKey != null && onViewKeyChange && (() => {
+        const i = tableData.findIndex((r, idx) => String(getRowKey(r, idx)) === viewKey);
+        return i >= 0 ? <RecordDetailModal data={tableData[i]} hide={detailHide} auditKeys={detailAudit} title={tableTitle ? `${tableTitle} details` : "Details"} onClose={() => onViewKeyChange(null)} onEdit={onEditRow ? () => onEditRow(tableData[i]) : undefined} /> : null;
+      })()}
     </div>
   );
 }

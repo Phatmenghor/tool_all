@@ -13,6 +13,13 @@ import { useDispatch, useSelector } from "react-redux";
 // (store -> reducers -> slices -> this file -> store).
 import type { AppDispatch, RootState } from "@/redux/store";
 
+/** Every list filter model carries these three; pageSize defaults to 15 and is sent to the API. */
+export interface BaseFilters {
+  search: string;
+  pageNo: number;
+  pageSize?: number;
+}
+
 export interface PagedData<T> extends Pagination {
   content: T[];
 }
@@ -24,7 +31,7 @@ export interface CrudOperationStates {
   isFetchingDetail: boolean;
 }
 
-export interface CrudState<T, F extends { search: string; pageNo: number }> {
+export interface CrudState<T, F extends BaseFilters> {
   data: PagedData<T> | null;
   selected: T | null;
   isLoading: boolean;
@@ -44,7 +51,7 @@ export interface CrudThunks<T> {
   remove?: Thunk<string, T>;
 }
 
-export function createCrudSlice<T extends { id: string }, F extends { search: string; pageNo: number }>(options: {
+export function createCrudSlice<T extends { id: string }, F extends BaseFilters>(options: {
   name: string;
   initialFilters: F;
   thunks: CrudThunks<T>;
@@ -65,11 +72,20 @@ export function createCrudSlice<T extends { id: string }, F extends { search: st
     initialState,
     reducers: {
       setSearchFilter: (state, action: PayloadAction<string>) => {
+        // typing never moves the page: the list hook returns to page 1 only when the *applied* (debounced, trimmed) search changes
         state.filters.search = action.payload;
-        state.filters.pageNo = 1;
       },
       setPageNo: (state, action: PayloadAction<number>) => {
         state.filters.pageNo = action.payload;
+      },
+      /** Rows per page; always returns to page 1. */
+      setPageSize: (state, action: PayloadAction<number>) => {
+        state.filters.pageSize = action.payload;
+        state.filters.pageNo = 1;
+      },
+      /** Replace ALL filters (initial values + the given overrides). Used to restore the view stored in the encrypted URL. */
+      hydrateFilters: (state, action: PayloadAction<Partial<F>>) => {
+        state.filters = { ...initialFilters, ...action.payload } as never;
       },
       /** Merge extra filter fields (status, categoryId ...) and go back to page 1. */
       setFilters: (state, action: PayloadAction<Partial<F>>) => {
@@ -188,7 +204,7 @@ export function createCrudSlice<T extends { id: string }, F extends { search: st
 }
 
 /** Selectors for a slice mounted at `state[key]`. */
-export function createCrudSelectors<T, F extends { search: string; pageNo: number }>(key: string) {
+export function createCrudSelectors<T, F extends BaseFilters>(key: string) {
   const selectState = (state: RootState) => (state as unknown as Record<string, CrudState<T, F>>)[key];
   const selectData = (state: RootState) => selectState(state).data;
   return {
@@ -215,7 +231,7 @@ export function createCrudSelectors<T, F extends { search: string; pageNo: numbe
 }
 
 /** `useXState()` hook factory, same return shape as E_MENU's `useProvinceState`. */
-export function createCrudStateHook<T, F extends { search: string; pageNo: number }>(
+export function createCrudStateHook<T, F extends BaseFilters>(
   selectors: ReturnType<typeof createCrudSelectors<T, F>>
 ) {
   return function useCrudState() {

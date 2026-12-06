@@ -3,7 +3,7 @@ import { ActionButton } from "@/components/button/action-button";
 import { TableColumn } from "@/components/shared/common/data-table";
 import { CustomAvatar } from "@/components/shared/avator/custom-avator";
 import { resolveImageUrl } from "@/lib/files";
-import { SignInPill, VerifiedMark } from "@/components/profile/sign-in-badges";
+import { SignInPill } from "@/components/profile/sign-in-badges";
 import { indexDisplay } from "@/utils/common/common";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import { getRoleColor, getStatusColor } from "@/utils/styles/enum-style";
@@ -29,7 +29,7 @@ export const usersTableColumns = ({ data, currentUserId, handlers }: Options): T
         <CustomAvatar size="sm" name={u.displayName} imageUrl={resolveImageUrl(u.avatarUrl, "thumb")} />
         <div className="min-w-0">
           <div className="truncate text-sm font-medium">{u.displayName}</div>
-          <div className="flex items-center gap-1 truncate text-xs text-muted-foreground"><span className="truncate">{u.email}</span><VerifiedMark verified={u.emailVerified} /></div>
+          <div className="truncate text-xs text-muted-foreground">{u.email}</div>
         </div>
       </div>
     ),
@@ -37,8 +37,8 @@ export const usersTableColumns = ({ data, currentUserId, handlers }: Options): T
   { key: "signIn", label: "Sign-in", render: (u) => <SignInPill user={u} /> },
   { key: "role", label: "Role", render: (u) => <span className={`text-sm ${getRoleColor(u.adminAccess)}`}>{u.roleName ?? u.role}</span> },
   { key: "status", label: "Status", render: (u) => <span className={`text-sm ${getStatusColor(u.status)}`}>{u.status}</span> },
-  { key: "lastLoginAt", label: "Last login", render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.lastLoginAt)}</span> },
-  { key: "createdAt", label: "Joined", render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.createdAt)}</span> },
+  { key: "lastLoginAt", label: "Last login", sortable: true, render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.lastLoginAt)}</span> },
+  { key: "createdAt", label: "Joined", sortable: true, render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.createdAt)}</span> },
   {
     key: "actions",
     label: "Actions",

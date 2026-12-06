@@ -95,7 +95,7 @@ public class ContentController {
     @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<PaginationResponse<SiteSetting>>> searchSettings(@Valid @RequestBody SettingFilterRequest f) {
         String q = "%" + (f.getSearch() == null ? "" : f.getSearch().trim().toLowerCase().replace("%", "").replace("_", "")) + "%";
-        var page = settingRepository.search(q, PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), "key", "ASC"));
+        var page = settingRepository.search(q, PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), f.getSortBy(), f.getSortDirection(), java.util.Set.of("createdAt", "updatedAt"), "key", "ASC"));
         return ResponseEntity.ok(ApiResponse.success("Settings retrieved successfully", PaginationResponse.<SiteSetting>builder()
                 .content(page.getContent()).pageNo(f.getPageNo()).pageSize(f.getPageSize()).totalElements(page.getTotalElements())
                 .totalPages(page.getTotalPages()).first(page.isFirst()).last(page.isLast()).hasNext(page.hasNext()).hasPrevious(page.hasPrevious()).build()));

@@ -59,6 +59,7 @@ public class CatalogSyncService implements ApplicationRunner {
     private final ObjectMapper mapper;
     private final JdbcTemplate jdbc;
     private final Environment env;
+    private final ToolContentSeeder toolContentSeeder;
 
     // Start-up caches: the whole registry is preloaded once so the sync does not issue ~6,000 single-row SELECTs / merges.
     private final Map<String, ToolDefinition> toolsByCode = new HashMap<>();
@@ -407,78 +408,7 @@ public class CatalogSyncService implements ApplicationRunner {
     }
 
     private void seedDefaultToolContent(java.util.Collection<ToolDefinition> tools) {
-        Set<UUID> withSections = new HashSet<>();
-        sectionRepository.findAll().forEach(x -> { if (!Boolean.TRUE.equals(x.getIsDeleted())) withSections.add(x.getTool().getId()); });
-        Set<UUID> withFaqs = new HashSet<>();
-        faqRepository.findAll().forEach(x -> { if (!Boolean.TRUE.equals(x.getIsDeleted())) withFaqs.add(x.getTool().getId()); });
-        for (ToolDefinition td : tools) {
-            if (!Boolean.TRUE.equals(td.getPublished()) || Boolean.TRUE.equals(td.getArchived())) continue;
-            String acceptText = ".PDF";
-            String outputText = "PDF";
-            try {
-                JsonNode def = td.getDefinitionJson() == null ? null : mapper.readTree(td.getDefinitionJson());
-                if (def != null) {
-                    JsonNode acc = def.path("files").path("accept");
-                    if (def.has("files") && def.path("files").isNull()) acceptText = "text";
-                    if (acc.isArray() && !acc.isEmpty()) {
-                        List<String> exts = new java.util.ArrayList<>();
-                        acc.forEach(n -> exts.add(n.asText().toUpperCase()));
-                        acceptText = String.join(", ", exts);
-                    }
-                    String out = def.path("output").asText("");
-                    if (!out.isBlank()) outputText = out.replace("|", " or ").toUpperCase();
-                }
-            } catch (Exception ignored) {}
-
-            if (!withSections.contains(td.getId())) {
-                ToolContentSection overview = new ToolContentSection();
-                overview.setTool(td);
-                overview.setSectionKey("overview");
-                overview.setSectionType("HTML");
-                overview.setTitleEn("About " + td.getName());
-                overview.setTitleKh("អំពី " + td.getName());
-                String desc = td.getShortDescription() != null ? td.getShortDescription() : td.getName();
-                overview.setBodyHtmlEn("<p>" + desc + " Upload " + acceptText + " files and get clean " + outputText + " results in seconds, with no software installation required.</p>");
-                overview.setBodyHtmlKh("<p>" + desc + " បង្ហោះឯកសារ " + acceptText + " ដើម្បីទទួលបានលទ្ធផល " + outputText + " យ៉ាងឆាប់រហ័ស ដោយមិនចាំបាច់ដំឡើងកម្មវិធីបន្ថែមឡើយ។</p>");
-                overview.setSortOrder(1);
-                overview.setVisible(true);
-                sectionRepository.save(overview);
-
-                ToolContentSection privacy = new ToolContentSection();
-                privacy.setTool(td);
-                privacy.setSectionKey("privacy");
-                privacy.setSectionType("HTML");
-                privacy.setTitleEn("Privacy & Zero Permanent Storage");
-                privacy.setTitleKh("ឯកជនភាព និងមិនរក្សាទុកឯកសារ");
-                privacy.setBodyHtmlEn("<p>Your documents are secret and private. Every file is validated by signature, processed in an isolated sandbox, never shared or used for AI training, and automatically deleted shortly after download.</p>");
-                privacy.setBodyHtmlKh("<p>ឯកសាររបស់អ្នកត្រូវបានរក្សាជាការសម្ងាត់ និងដំណើរការដោយឯកជនភាព។ ឯកសារបណ្តោះអាសន្នត្រូវបានលុបចោលដោយស្វ័យប្រវត្តិបន្ទាប់ពីទាញយករួច។</p>");
-                privacy.setSortOrder(2);
-                privacy.setVisible(true);
-                sectionRepository.save(privacy);
-            }
-
-            if (!withFaqs.contains(td.getId())) {
-                ToolFaq f1 = new ToolFaq();
-                f1.setTool(td);
-                f1.setQuestionEn("Are my files kept private when using " + td.getName() + "?");
-                f1.setQuestionKh("តើឯកសាររបស់ខ្ញុំមានសុវត្ថិភាព និងរក្សាការសម្ងាត់នៅពេលប្រើ " + td.getName() + " ដែរឬទេ?");
-                f1.setAnswerHtmlEn("<p>Yes. Files are processed in an isolated environment, never stored permanently, and automatically removed after processing completes.</p>");
-                f1.setAnswerHtmlKh("<p>បាទ/ចាស។ ឯកសារត្រូវបានដំណើរការដោយឯកជនភាព និងលុបចោលដោយស្វ័យប្រវត្តិបន្ទាប់ពីដំណើរការចប់។</p>");
-                f1.setSortOrder(1);
-                f1.setActive(true);
-                faqRepository.save(f1);
-
-                ToolFaq f2 = new ToolFaq();
-                f2.setTool(td);
-                f2.setQuestionEn("What input and output formats does " + td.getName() + " use?");
-                f2.setQuestionKh("តើ " + td.getName() + " គាំទ្រប្រភេទឯកសារអ្វីខ្លះ?");
-                f2.setAnswerHtmlEn("<p>This tool accepts " + acceptText + " input and outputs " + outputText + ".</p>");
-                f2.setAnswerHtmlKh("<p>ឧបករណ៍នេះទទួលយកឯកសារ " + acceptText + " និងបង្កើតលទ្ធផលជា " + outputText + "។</p>");
-                f2.setSortOrder(2);
-                f2.setActive(true);
-                faqRepository.save(f2);
-            }
-        }
+        toolContentSeeder.seedAll(tools);
     }
 
     /** Loads the Image Tools registry (catalog/image-tools.json): 60 READY, enabled, published SERVER_PYTHON tools in cat_image. */
@@ -595,7 +525,6 @@ public class CatalogSyncService implements ApplicationRunner {
         td.setSeoTitle(t.path("seoTitle").asText(null));
         td.setSeoDescription(t.path("seoDescription").asText(null));
         td.setKeywords(t.path("keywords").asText(null));
-        td.setFeatured(t.path("featured").asBoolean(false));
         td.setRelatedSlugs(String.join(",", StreamSupport.stream(t.path("related").spliterator(), false).map(JsonNode::asText).toList()));
         try {
             td.setDefinitionJson(mapper.writeValueAsString(t));

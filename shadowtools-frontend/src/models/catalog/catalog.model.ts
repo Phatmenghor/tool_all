@@ -23,6 +23,10 @@ export interface CategorySummary {
   seoTitle?: string | null;
   seoDescription?: string | null;
   introContent?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  createdBy?: string | null;
+  updatedBy?: string | null;
 }
 
 export interface ToolSummary {
@@ -38,7 +42,10 @@ export interface ToolSummary {
   engineCode?: string | null;
   status: ToolStatus;
   usable: boolean;
-  featured: boolean;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  createdBy?: string | null;
+  updatedBy?: string | null;
 }
 
 export interface OptionField {
@@ -50,25 +57,39 @@ export interface OptionField {
   min?: number;
   max?: number;
   help?: string;
+  /** Khmer copy (falls back to the English field when blank). */
+  labelKh?: string;
+  placeholderKh?: string;
+  helpKh?: string;
+  exampleKh?: string;
   /** Grey hint inside an empty text box. */
   placeholder?: string;
   /** A ready-made sample the "Try an example" button fills in. */
   example?: string;
   /** Visible lines of a textarea. */
   rows?: number;
-  options?: { value: string; label: string }[];
+  options?: { value: string; labelKh?: string; label: string }[];
+}
+
+export interface ToolWorkspaceConfig {
+  inputLabelEn?: string | null;
+  inputLabelKh?: string | null;
+  inputPlaceholderEn?: string | null;
+  inputPlaceholderKh?: string | null;
+  examples?: { label: string; labelKh?: string | null; text: string; textKh?: string | null; options?: Record<string, unknown> }[];
 }
 
 export interface ToolDefinitionJson {
-  files: { label: string; accept: string[]; min: number; max: number } | null;
+  files: { label: string; labelKh?: string | null; accept: string[]; min: number; max: number } | null;
   options: OptionField[];
   output?: string;
   howTo?: string[];
   faq?: { q: string; a: string }[];
   requires?: string | null;
-  extraFile?: { name: string; label: string; accept: string[]; required: boolean } | null;
+  extraFile?: { name: string; label: string; labelKh?: string | null; accept: string[]; required: boolean } | null;
   limitations?: string | null;
   engine?: string | null;
+  workspace?: ToolWorkspaceConfig;
 }
 
 export interface ToolDetail {
@@ -112,4 +133,51 @@ export interface JobResponse {
   errorMessage?: string | null;
   durationMs?: number | null;
   createdAt: string;
+}
+
+export interface AdminToolPreview {
+  detail: ToolDetail;
+  engineAvailable: boolean;
+  publiclyVisible: boolean;
+  effectiveEngineCode: string;
+  effectiveStrategy: string;
+  content: { sections: AdminSection[]; faqs: AdminFaq[] };
+  translations?: Record<string, ToolTranslation>;
+  published?: boolean;
+  enabled?: boolean;
+  active?: boolean;
+}
+
+export interface AdminSection {
+  id?: string | null;
+  sectionKey: string;
+  sectionType: string;
+  titleEn: string;
+  titleKh?: string | null;
+  subtitleEn?: string | null;
+  subtitleKh?: string | null;
+  bodyHtmlEn?: string | null;
+  bodyHtmlKh?: string | null;
+  sortOrder: number;
+  visible: boolean;
+}
+
+export interface AdminFaq {
+  id?: string | null;
+  questionEn: string;
+  questionKh?: string | null;
+  answerHtmlEn: string;
+  answerHtmlKh?: string | null;
+  sortOrder: number;
+  active: boolean;
+}
+
+export interface ToolTranslation {
+  name?: string | null;
+  shortDescription?: string | null;
+  description?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  keywords?: string | null;
+  limitations?: string | null;
 }

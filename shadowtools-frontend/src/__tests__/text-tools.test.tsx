@@ -11,7 +11,6 @@ import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { CategoryIcon } from "@/components/site/category-icon";
 import accountReducer from "@/redux/features/account/store/slice/account-slice";
 import type { JobResponse, OptionField, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/types/catalog";
-import { buildToolGuide } from "@/lib/tool-guide";
 import { DEV_TOOL_SLUGS, devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { TEXT_GROUPS, TEXT_TOOL_SLUGS, textExtraKey, textGroupOf } from "@/lib/text-tools";
@@ -82,110 +81,6 @@ describe("Text Tools icons", () => {
   });
 });
 
-describe("Text Tools guide copy", () => {
-  for (const locale of ["en", "kh"] as const) {
-    it(`writes a full, key-free, file-free guide with a tool-specific note for all 30 tools (${locale})`, () => {
-      for (const slug of SLUGS) {
-        const g = buildToolGuide({ tool: { name: `Tool ${slug}`, slug, strategy: "SERVER_PYTHON" }, definition: textDef(), locale });
-        const all = [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a]), g.privacy];
-        expect(g.steps.length, slug).toBe(4);
-        expect(g.limits.length, slug).toBe(5);        // tool note + 2 group notes + size + local
-        expect(g.faqs.length, slug).toBe(5);          // tool question + 2 group questions + private + error
-        expect(g.about, slug).toContain(`Tool ${slug}`);
-        expect(g.inputFormats, slug).toEqual([]);
-        expect(g.outputFormats, slug).toEqual([]);
-        expect(g.clientSide, slug).toBe(false);
-        for (const s of all) {
-          expect(s, slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, slug).not.toContain("{{");
-          expect(s.trim().length, slug).toBeGreaterThan(5);
-        }
-        if (locale === "kh") {
-          expect(g.steps[0], slug).toMatch(KHMER);
-          expect(g.about, slug).toMatch(KHMER);
-          expect(g.limits[0], slug).toMatch(KHMER);
-          expect(g.faqs[0].q, slug).toMatch(KHMER);
-          expect(g.privacy, slug).toMatch(KHMER);
-        }
-      }
-    });
-  }
-
-  it("speaks about text, not documents or developers", () => {
-    const g = buildToolGuide({ tool: { name: "Remove Extra Spaces", slug: "remove-extra-spaces", strategy: "SERVER_PYTHON" }, definition: textDef(), locale: "en" });
-    expect(g.steps[0]).toMatch(/Paste or type your text/);
-    expect(g.steps.join(" ")).toMatch(/Copy/);
-    expect(g.limits.join(" ")).not.toMatch(/JWT|YAML|XXE|PDF/);
-    expect(g.privacy).toMatch(/not stored/);
-    expect(g.faqs.map((f) => f.q).join(" ")).not.toMatch(/PDF|JSON|image/i);
-  });
-
-  it("adds tool-specific advice where it matters", () => {
-    const g = (slug: string, locale: "en" | "kh" = "en") => buildToolGuide({ tool: { name: slug, slug, strategy: "SERVER_PYTHON" }, definition: textDef(), locale });
-    expect(g("find-and-replace-text").limits.join(" ")).toMatch(/200,000 characters/);
-    expect(g("find-and-replace-text").faqs[0].a).toMatch(/\\1/);
-    expect(g("text-repeater").limits.join(" ")).toMatch(/10,000 times/);
-    expect(g("text-repeater", "kh").limits.join(" ")).toMatch(/10,000/);
-    expect(g("normalize-unicode-text").limits.join(" ")).toMatch(/Khmer/);
-    expect(g("word-frequency-counter").limits.join(" ")).toMatch(/Khmer is written without spaces/);
-    expect(g("rot13-caesar-cipher").limits.join(" ")).toMatch(/never use them for secrets/);
-    expect(g("rot13-caesar-cipher", "kh").limits.join(" ")).toMatch(/រក្សាសម្ងាត់/);
-    expect(g("random-text-picker").faqs[0].q).toMatch(/random/i);
-    expect(g("extract-phone-numbers").faqs[0].a).toMatch(/never calls/);
-    expect(g("text-readability-analyzer").faqs[0].q).toMatch(/Flesch/);
-  });
-
-  it("leaves the PDF, Image and Developer guides untouched", () => {
-    const pdf = buildToolGuide({ tool: { name: "Merge PDF", slug: "merge-pdf", strategy: "SERVER_PYTHON" }, definition: { files: { label: "PDF files", accept: [".pdf"], min: 2, max: 20 }, options: [], output: "pdf" }, locale: "en" });
-    expect(pdf.limits.join(" ")).toMatch(/Password-protected/);
-    const img = buildToolGuide({ tool: { name: "Crop", slug: "crop-image", strategy: "SERVER_PYTHON" }, definition: { files: { label: "Image", accept: [".png"], min: 1, max: 1 }, options: [], output: "png" }, locale: "en" });
-    expect(img.faqs.map((f) => f.q).join(" ")).toMatch(/original picture/);
-    const dev = buildToolGuide({ tool: { name: "JWT Decoder", slug: "jwt-decoder", strategy: "SERVER_PYTHON" }, definition: textDef(), locale: "en" });
-    expect(dev.limits.join(" ")).toMatch(/signature is NOT verified/);
-    expect(dev.faqs.map((f) => f.q).join(" ")).toMatch(/Is my text stored or shared/);
-  });
-});
-
-describe("backend text catalog", () => {
-  const path = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog/text-tools.json");
-  const run = existsSync(path) ? it : it.skip;
-  type Entry = { slug: string; name: string; khName: string; shortDescription: string; khShortDesc: string; limitations: string; categoryCode: string; strategy: string; status: string; definition: ToolDefinitionJson };
-
-  run("matches the frontend's 30 slugs and renders a guide for every real definition in both languages", () => {
-    const catalog = JSON.parse(readFileSync(path, "utf8")) as Entry[];
-    expect(catalog.map((c) => c.slug)).toEqual(SLUGS);
-    for (const c of catalog) {
-      expect(c.categoryCode).toBe("cat_text");
-      expect(c.status).toBe("READY");
-      expect(c.strategy).toBe("SERVER_PYTHON");
-      expect(c.khName).toMatch(KHMER);
-      expect(c.khShortDesc).toMatch(KHMER);
-      expect(c.limitations.length).toBeGreaterThan(20);
-      expect(c.definition.files, c.slug).toBeNull();
-      expect(c.definition.output, c.slug).toBe("text");
-      const main = c.definition.options[0];
-      expect(main.name, c.slug).toBe("input");
-      expect(main.type, c.slug).toBe("textarea");
-      expect(main.placeholder, c.slug).toBeTruthy();
-      expect(main.example, c.slug).toBeTruthy();
-      expect(main.rows, c.slug).toBeGreaterThanOrEqual(4);
-      for (const f of c.definition.options) {
-        expect(f.label.length, `${c.slug}.${f.name}`).toBeGreaterThan(1);
-        if ((f.type === "textarea" || f.type === "text") && f.required) expect(f.example ?? f.default, `${c.slug}.${f.name}`).toBeTruthy();
-        if (f.type === "select") expect((f.options ?? []).length, `${c.slug}.${f.name}`).toBeGreaterThan(1);
-      }
-      for (const locale of ["en", "kh"] as const) {
-        const g = buildToolGuide({ tool: { name: c.name, slug: c.slug, strategy: "SERVER_PYTHON" }, definition: c.definition, locale });
-        expect(g.steps.length, c.slug).toBeGreaterThanOrEqual(3);
-        for (const s of [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])]) {
-          expect(s, c.slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, c.slug).not.toContain("{{");
-        }
-      }
-    }
-  });
-});
-
 describe("Text Tools options form", () => {
   const fields: OptionField[] = [
     { name: "input", label: "Text", type: "textarea", required: true, placeholder: "Paste text with extra spaces here", example: "a    b", rows: 8 },
@@ -210,7 +105,7 @@ describe("Text Tools options form", () => {
 describe("Text Tools in the workspace", () => {
   const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
   const detail = (over: Partial<ToolDetail["definition"]> = {}): ToolDetail => ({
-    tool: { id: "1", code: "text_001", name: "Remove Extra Spaces", slug: "remove-extra-spaces", categorySlug: "text-tools", categoryName: "Text Tools", status: "READY", usable: true, featured: false },
+    tool: { id: "1", code: "text_001", name: "Remove Extra Spaces", slug: "remove-extra-spaces", categorySlug: "text-tools", categoryName: "Text Tools", status: "READY", usable: true },
     definition: textDef(over), canonicalUrl: "https://x.test/remove-extra-spaces", version: "1.0.0", related: [],
   });
   const renderTool = (d: ToolDetail) => {

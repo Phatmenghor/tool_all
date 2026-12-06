@@ -19,10 +19,11 @@ const API = "/api/v1/admin/roles";
 
 export default function AdminRolesPage() {
   const list = useServerList<RoleModel>({ endpoint: `${API}/all` });
-  const [modal, setModal] = useState<{ open: boolean; role: RoleModel | null }>({ open: false, role: null });
+  const editing = list.ui.action === "edit" ? list.items.find((r) => r.id === list.ui.id) ?? null : null;
+  const modalOpen = list.ui.action === "create" || !!editing;
   const [deleting, setDeleting] = useState<RoleModel | null>(null);
 
-  const columns = useMemo(() => rolesTableColumns({ onEdit: (r) => setModal({ open: true, role: r }), onDelete: setDeleting }), []);
+  const columns = useMemo(() => rolesTableColumns({ onEdit: (r) => list.openAction("edit", r.id), onDelete: setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = async (payload: RolePayload, id?: string) => {
     if (id) await axiosClientWithAuth.put(`${API}/${id}`, payload);
@@ -41,7 +42,8 @@ export default function AdminRolesPage() {
         buttonText="New"
         buttonTooltip="Create a role"
         buttonIcon={<Plus className="h-4 w-4" />}
-        openModal={() => setModal({ open: true, role: null })}
+        openModal={() => list.openAction("create")}
+        {...list.headerProps}
       />
       <DataTableWithPagination
         tableTitle="Roles"
@@ -54,9 +56,14 @@ export default function AdminRolesPage() {
         currentPage={list.page}
         totalPages={list.totalPages}
         pageSize={list.pageSize}
+        onPageSizeChange={list.setPageSize}
         onPageChange={list.setPage}
+        viewKey={list.ui.action === "view" ? list.ui.id ?? null : null}
+        onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
+        onEditRow={(r) => list.openAction("edit", r.id)}
+        {...list.sortProps}
       />
-      <RoleModal isOpen={modal.open} role={modal.role} onClose={() => setModal({ open: false, role: null })} onSave={save} />
+      <RoleModal isOpen={modalOpen} role={editing} onClose={list.closeAction} onSave={save} />
       <DeleteConfirmationModal
         isOpen={!!deleting}
         onClose={() => setDeleting(null)}

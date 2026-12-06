@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildToolGuide } from "@/lib/tool-guide";
 import { devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { toolVisual } from "@/lib/tool-visual";
@@ -51,25 +50,7 @@ describe("curated PDF Tools (62)", () => {
   });
 
   for (const locale of ["en", "kh"] as const) {
-    it(`builds a complete guide for all 62 tools (${locale})`, () => {
-      for (const s of PDF_62) {
-        const g = buildToolGuide({ tool: { name: `Tool ${s}`, slug: s, strategy: s === "pdf-reader" ? "CLIENT_SIDE" : "SERVER_PYTHON" }, definition: def(s), locale });
-        expect(g.steps.length, s).toBeGreaterThanOrEqual(s === "pdf-reader" ? 2 : 3);
-        expect(g.faqs.length, s).toBeGreaterThanOrEqual(s === "pdf-reader" ? 2 : 3);
-        for (const t of [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])]) {
-          expect(t, s).not.toMatch(/guide\.[a-z]/i);
-          expect(t, s).not.toContain("{{");
-        }
-      }
-    });
   }
-
-  it("keeps the bespoke pdf-to-word guide", () => {
-    const g = buildToolGuide({ tool: { name: "PDF to Word", slug: "pdf-to-word", strategy: "SERVER_PYTHON" }, definition: def("pdf-to-word"), locale: "en" });
-    expect(g.about.length).toBeGreaterThan(40);
-    const kh = buildToolGuide({ tool: { name: "PDF to Word", slug: "pdf-to-word", strategy: "SERVER_PYTHON" }, definition: def("pdf-to-word"), locale: "kh" });
-    expect(kh.about).toMatch(KHMER);
-  });
 
   const root = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog");
   const run = existsSync(resolve(root, "pdf-master-243.json")) ? it : it.skip;

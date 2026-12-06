@@ -23,9 +23,6 @@ export const catalogServerService = {
   getRecentTools: (limit = 8) =>
     serverGet<ToolSummary[]>(`${API_ENDPOINTS.PUBLIC.TOOLS_RECENT}?limit=${limit}`),
 
-  getFeaturedTools: (limit = 4) =>
-    serverGet<ToolSummary[]>(`${API_ENDPOINTS.PUBLIC.TOOLS_FEATURED}?limit=${limit}`),
-
   searchTools: (search: string, pageSize = 60) =>
     serverPost<Paged<ToolSummary>>(API_ENDPOINTS.PUBLIC.TOOLS_ALL, { search, pageSize }, 0),
 

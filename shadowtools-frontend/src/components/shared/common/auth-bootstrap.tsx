@@ -2,24 +2,58 @@
 
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { getToken } from "@/utils/local-storage/token";
+import { getRefreshToken, getToken } from "@/utils/local-storage/token";
 import { getUserInfo } from "@/utils/local-storage/userInfo";
+import { AUTH_REFRESHED_EVENT, refreshAuthSession } from "@/utils/axios";
+import type { UserAuthResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
 import { logout, setUser } from "@/redux/features/auth/store/slice/auth-slice";
 import { getProfileService } from "@/redux/features/auth/store/thunks/auth-thunks";
 import { fetchFavoriteIdsService } from "@/redux/features/account/store/thunks/account-thunks";
 import { resetAccount } from "@/redux/features/account/store/slice/account-slice";
 
-/** Restores the session from the auth cookie, refreshes the profile and loads favourites. */
+/** Restores the session from cookies/storage, silently exchanges refresh tokens when needed, and syncs profile/favourites. */
 export function AuthBootstrap() {
   const dispatch = useAppDispatch();
   const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated);
   const userId = useAppSelector((s) => s.auth.user?.user.id);
 
   useEffect(() => {
+    const onRefreshed = (e: Event) => {
+      const session = (e as CustomEvent<UserAuthResponseModel>).detail;
+      if (session?.accessToken) dispatch(setUser(session));
+    };
+    window.addEventListener(AUTH_REFRESHED_EVENT, onRefreshed);
+
+    let cancelled = false;
     const token = getToken();
+    const refreshToken = getRefreshToken();
     const info = getUserInfo();
-    if (token && info) dispatch(setUser(info));
-    else if (!token) dispatch(logout());
+
+    if (token && info) {
+      dispatch(setUser({ ...info, accessToken: token, refreshToken: refreshToken ?? info.refreshToken }));
+    } else if (token) {
+      dispatch(getProfileService());
+    } else if (refreshToken) {
+      refreshAuthSession().then((session) => {
+        if (cancelled) return;
+        if (session) {
+          dispatch(setUser(session));
+        } else {
+          dispatch(logout());
+          const path = window.location.pathname;
+          if (path.startsWith("/admin") || path.startsWith("/account")) {
+            window.location.href = `/login?next=${encodeURIComponent(path + window.location.search)}`;
+          }
+        }
+      });
+    } else {
+      dispatch(logout());
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener(AUTH_REFRESHED_EVENT, onRefreshed);
+    };
   }, [dispatch]);
 
   useEffect(() => {

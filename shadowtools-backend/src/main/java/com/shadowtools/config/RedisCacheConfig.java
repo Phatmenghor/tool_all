@@ -54,7 +54,6 @@ public class RedisCacheConfig implements CachingConfigurer {
                 .withCacheConfiguration("toolDetail", jsonConfig(om, om.constructType(ToolDetail.class), Duration.ofMinutes(2)))
                 .withCacheConfiguration("popularTools", jsonConfig(om, toolListType, Duration.ofMinutes(1)))
                 .withCacheConfiguration("recentTools", jsonConfig(om, toolListType, Duration.ofMinutes(1)))
-                .withCacheConfiguration("featuredTools", jsonConfig(om, toolListType, Duration.ofMinutes(2)))
                 .withCacheConfiguration("publicSettings", jsonConfig(om, settingsMapType, Duration.ofMinutes(5)));
     }
 

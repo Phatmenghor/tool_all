@@ -15,7 +15,16 @@ export interface AdminDashboard {
   workerReachable: boolean;
 }
 
-export interface SiteSetting { id: string; key: string; value: string | null; description?: string }
+export interface SiteSetting {
+  id: string;
+  key: string;
+  value: string | null;
+  description?: string;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  createdBy?: string | null;
+  updatedBy?: string | null;
+}
 
 export const fetchAdminDashboardService = createApiThunk<AdminDashboard, void>(
   "admin/dashboard",

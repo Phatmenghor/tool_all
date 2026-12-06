@@ -3,9 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import { TextArea, TextInput } from "@/components/admin/entity-fields";
 import { getErrorMessage } from "@/lib/errors";
 import { showToast } from "@/components/shared/common/show-toast";
 import type { RoleModel, RolePayload } from "../hooks/use-roles";
@@ -16,8 +14,6 @@ type Props = {
   onClose: () => void;
   onSave: (payload: RolePayload, id?: string) => Promise<void>;
 };
-
-const labelCls = "text-xs font-medium text-muted-foreground";
 
 export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
   const isCreate = !role;
@@ -52,6 +48,8 @@ export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
     }
   };
 
+  const dirty = isCreate ? !!(name || code || description) : name !== (role?.name ?? "") || description !== (role?.description ?? "");
+
   return (
     <EntityFormModal
       isOpen={isOpen}
@@ -59,24 +57,15 @@ export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
       isCreate={isCreate}
       entityName="role"
       isSubmitting={busy}
-      isDirty={isCreate ? !!(name || code) : true}
+      isDirty={dirty}
       error={error}
       onSubmit={submit}
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="role-name" className={labelCls}>Name <span className="ml-1 text-destructive">*</span></Label>
-          <Input id="role-name" value={name} onChange={(e) => setName(e.target.value)} disabled={busy} placeholder="Enter name" autoComplete="off" />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="role-code" className={labelCls}>Code <span className="ml-1 text-destructive">*</span></Label>
-          <Input id="role-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} disabled={busy || !isCreate} placeholder="Enter code (e.g. SUPPORT)" autoComplete="off" />
-        </div>
-        <div className="space-y-2 md:col-span-2">
-          <Label htmlFor="role-desc" className={labelCls}>Description</Label>
-          <Textarea id="role-desc" rows={3} maxLength={500} value={description} onChange={(e) => setDescription(e.target.value)} disabled={busy} placeholder="Enter description" />
-          <p className="text-right text-xs text-muted-foreground">{description.length}/500</p>
-        </div>
+        <TextInput id="role-name" label="Name" required value={name} onChange={setName} disabled={busy} />
+        <TextInput id="role-code" label="Code" required value={code} onChange={(v) => setCode(v.toUpperCase())} disabled={busy || !isCreate} placeholder="Enter code (e.g. SUPPORT)" />
+        {!isCreate && <p className="text-xs text-muted-foreground md:col-span-2">The code is read-only: it is what users and permissions refer to.</p>}
+        <TextArea id="role-desc" label="Description" value={description} onChange={setDescription} disabled={busy} rows={3} max={500} className="md:col-span-2" />
       </div>
     </EntityFormModal>
   );

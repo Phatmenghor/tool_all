@@ -10,7 +10,7 @@ export const auditTableColumns = (data: AllAuditLogResponseModel | null): TableC
     label: "#",
     render: (_, index) => <span className="font-medium">{indexDisplay(data?.pageNo || 1, data?.pageSize || 15, index + 1)}</span>,
   },
-  { key: "createdAt", label: "When", render: (l) => <span className="text-sm text-muted-foreground">{dateTimeFormat(l.createdAt)}</span> },
+  { key: "createdAt", label: "When", sortable: true, render: (l) => <span className="text-sm text-muted-foreground">{dateTimeFormat(l.createdAt)}</span> },
   { key: "actorEmail", label: "Actor", truncate: true, render: (l) => <span className="text-sm">{l.actorEmail}</span> },
   { key: "action", label: "Action", render: (l) => <span className={`text-sm font-medium ${getStatusColor(l.action === "DELETE" ? "FAILED" : l.action === "UPDATE" ? "DRAFT" : "ACTIVE")}`}>{l.action}</span> },
   { key: "entityType", label: "Entity", render: (l) => <span className="text-xs font-medium">{l.entityType}</span> },

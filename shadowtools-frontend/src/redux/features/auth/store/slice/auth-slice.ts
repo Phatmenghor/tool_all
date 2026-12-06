@@ -2,7 +2,7 @@
  * Auth Feature - Redux Slice
  */
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { clearToken, getToken, storeToken } from "@/utils/local-storage/token";
+import { clearToken, getToken, hasAuthSession, storeRefreshToken, storeToken } from "@/utils/local-storage/token";
 import { clearUserInfo, storeUserInfo } from "@/utils/local-storage/userInfo";
 import { UserAuthResponseModel } from "../models/response/auth-response";
 import { AuthState } from "../models/type/auth-types";
@@ -61,7 +61,8 @@ const authSlice = createSlice({
           // Replace (never keep) any profile cached from a previous session, otherwise role checks use the old user.
           state.profile = action.payload.user;
           state.isAuthenticated = !!action.payload.accessToken;
-          storeToken(action.payload.accessToken);
+          storeToken(action.payload.accessToken, action.payload.expiresIn);
+          storeRefreshToken(action.payload.refreshToken);
           storeUserInfo(action.payload);
         })
         .addCase(thunk.rejected, (state, action) => {
@@ -84,7 +85,8 @@ const authSlice = createSlice({
           // Replace (never keep) any profile cached from a previous session, otherwise role checks use the old user.
           state.profile = action.payload.user;
           state.isAuthenticated = !!action.payload.accessToken;
-          storeToken(action.payload.accessToken);
+          storeToken(action.payload.accessToken, action.payload.expiresIn);
+          storeRefreshToken(action.payload.refreshToken);
           storeUserInfo(action.payload);
         })
         .addCase(thunk.rejected, (state, action) => {
@@ -127,11 +129,12 @@ const authSlice = createSlice({
       .addCase(getProfileService.fulfilled, (state, action) => {
         state.isProfileLoading = false;
         state.profile = action.payload;
+        if (getToken()) state.isAuthenticated = true;
       })
       .addCase(getProfileService.rejected, (state, action) => {
         state.isProfileLoading = false;
         state.error = action.payload as string;
-        if (!getToken()) {
+        if (!hasAuthSession()) {
           state.isAuthenticated = false;
           state.user = null;
           state.profile = null;

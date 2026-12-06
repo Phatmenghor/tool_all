@@ -21,10 +21,11 @@ const API = "/api/v1/admin/categories";
 
 export default function AdminCategoriesPage() {
   const list = useServerList<CategorySummary, { status: string }>({ endpoint: `${API}/all`, filters: { status: "ALL" } });
-  const [modal, setModal] = useState<{ open: boolean; category: CategorySummary | null }>({ open: false, category: null });
+  const editing = list.ui.action === "edit" ? list.items.find((c) => c.id === list.ui.id) ?? null : null;
+  const modalOpen = list.ui.action === "create" || !!editing;
   const [deleting, setDeleting] = useState<CategorySummary | null>(null);
 
-  const columns = useMemo(() => categoriesTableColumns({ onEdit: (c) => setModal({ open: true, category: c }), onDelete: setDeleting }), []);
+  const columns = useMemo(() => categoriesTableColumns({ onEdit: (c) => list.openAction("edit", c.id), onDelete: setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
@@ -37,8 +38,13 @@ export default function AdminCategoriesPage() {
         buttonText="New"
         buttonTooltip="Create a category"
         buttonIcon={<Plus className="h-3 w-3" />}
-        openModal={() => setModal({ open: true, category: null })}
-        customSelect={<CustomSelect label="Status" options={CATEGORY_STATUS_FILTER} value={list.filters.status} onValueChange={(v) => list.setFilter("status", v)} />}
+        openModal={() => list.openAction("create")}
+        {...list.headerProps}
+        customSelect={
+          <>
+            <CustomSelect label="Status" options={CATEGORY_STATUS_FILTER} value={list.filters.status} onValueChange={(v) => list.setFilter("status", v)} />
+          </>
+        }
       />
       <DataTableWithPagination
         tableTitle="Categories"
@@ -51,13 +57,18 @@ export default function AdminCategoriesPage() {
         currentPage={list.page}
         totalPages={list.totalPages}
         pageSize={list.pageSize}
+        onPageSizeChange={list.setPageSize}
         onPageChange={list.setPage}
         detailHide={["code", "icon"]}
+        viewKey={list.ui.action === "view" ? list.ui.id ?? null : null}
+        onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
+        onEditRow={(r) => list.openAction("edit", r.id)}
+        {...list.sortProps}
       />
       <CategoryModal
-        open={modal.open}
-        category={modal.category}
-        onClose={() => setModal({ open: false, category: null })}
+        open={modalOpen}
+        category={editing}
+        onClose={list.closeAction}
         onSave={async (id, payload) => {
           if (id) await axiosClientWithAuth.put(`${API}/${id}`, payload);
           else await axiosClientWithAuth.post(API, payload);

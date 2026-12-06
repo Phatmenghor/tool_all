@@ -47,7 +47,8 @@ public class AuditLogServiceImpl implements AuditLogService {
     public PaginationResponse<AuditLogResponse> getAll(AuditLogFilterRequest filter) {
         Page<AuditLog> page = auditLogRepository.findAll(
                 AuditLogSpecification.filter(filter.getSearch(), filter.getAction(), filter.getEntityType()),
-                PaginationUtils.createPageable(filter.getPageNo(), filter.getPageSize(), filter.getSortBy(), filter.getSortDirection()));
+                PaginationUtils.createPageable(filter.getPageNo(), filter.getPageSize(), filter.getSortBy(), filter.getSortDirection(),
+                        java.util.Set.of("createdAt"), "createdAt", "DESC"));
         return auditLogMapper.toPaginationResponse(page, paginationMapper);
     }
 }

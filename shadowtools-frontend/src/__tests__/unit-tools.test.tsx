@@ -5,7 +5,6 @@ import { render, screen } from "@testing-library/react";
 import { ResultPanel } from "@/components/tools/result-panel";
 import { CategoryIcon } from "@/components/site/category-icon";
 import type { JobResponse, ToolDefinitionJson } from "@/types/catalog";
-import { buildToolGuide } from "@/lib/tool-guide";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -88,50 +87,6 @@ describe("Unit Conversion Tools icons", () => {
   });
 });
 
-describe("Unit Conversion Tools guide copy", () => {
-  for (const locale of ["en", "kh"] as const) {
-    it(`writes a full, key-free guide with a tool-specific note for all 28 tools (${locale})`, () => {
-      for (const slug of SLUGS) {
-        const g = buildToolGuide({ tool: { name: `Tool ${slug}`, slug, strategy: "SERVER_PYTHON" }, definition: def(), locale });
-        const all = [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a]), g.privacy];
-        expect(g.steps.length, slug).toBe(4);
-        expect(g.limits.length, slug).toBe(5);
-        expect(g.faqs.length, slug).toBe(5);
-        expect(g.about, slug).toContain(`Tool ${slug}`);
-        expect(g.inputFormats, slug).toEqual([]);
-        for (const s of all) {
-          expect(s, slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, slug).not.toContain("{{");
-          expect(s.trim().length, slug).toBeGreaterThan(5);
-        }
-        if (locale === "kh") for (const s of [g.steps[1], g.about, g.limits[0], g.faqs[0].q, g.faqs[0].a, g.privacy]) expect(s, slug).toMatch(KHMER);
-      }
-    });
-  }
-
-  it("adds each tool's own limit and question to the guide", () => {
-    const en = JSON.parse(readFileSync(resolve(__dirname, "../i18n/messages/en.json"), "utf8")) as { guide: { unit: { x: Record<string, { limit: string; q: string; a: string }> } } };
-    const questions = new Set<string>();
-    for (const slug of SLUGS) {
-      const x = en.guide.unit.x[unitExtraKey(slug)];
-      expect(x, slug).toBeTruthy();
-      const g = buildToolGuide({ tool: { name: slug, slug, strategy: "SERVER_PYTHON" }, definition: def(), locale: "en" });
-      expect(g.limits, slug).toContain(x.limit);
-      expect(g.faqs.map((f) => f.q), slug).toContain(x.q);
-      expect(g.faqs.find((f) => f.q === x.q)?.a, slug).toBe(x.a);
-      questions.add(x.q);
-    }
-    expect(questions.size).toBe(28);
-  });
-
-  it("tells people to fill in the boxes and read the answer here", () => {
-    const g = buildToolGuide({ tool: { name: "Length & Distance Converter", slug: "length-distance-converter", strategy: "SERVER_PYTHON" }, definition: def(), locale: "en" });
-    expect(g.steps[0]).toMatch(/Fill in/i);
-    expect(g.steps[0]).not.toMatch(/Add your/i);
-    expect(g.steps[3]).toMatch(/read them here/i);
-  });
-});
-
 describe("Unit Conversion Tools result panel", () => {
   const job = (over: Partial<JobResponse>): JobResponse => ({ id: "j", tool: "length-distance-converter", status: "SUCCEEDED", filename: "r.json", downloadUrl: "/d/1", ...over }) as JobResponse;
 
@@ -174,37 +129,3 @@ describe("Unit Conversion Tools result panel", () => {
   });
 });
 
-describe("backend Unit Conversion catalog", () => {
-  const path = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog/unit-conversion-tools.json");
-  const run = existsSync(path) ? it : it.skip;
-  type Entry = { slug: string; name: string; khName: string; shortDescription: string; khShortDesc: string; limitations: string; categoryCode: string; strategy: string; status: string; definition: ToolDefinitionJson };
-
-  run("matches the frontend's 28 slugs and renders a guide for every real definition in both languages", () => {
-    const catalog = JSON.parse(readFileSync(path, "utf8")) as Entry[];
-    expect(catalog.map((c) => c.slug).sort()).toEqual([...SLUGS].sort());
-    for (const c of catalog) {
-      expect(c.categoryCode).toBe("cat_unit");
-      expect(c.status).toBe("READY");
-      expect(c.strategy).toBe("SERVER_PYTHON");
-      expect(c.khName).toMatch(KHMER);
-      expect(c.khShortDesc).toMatch(KHMER);
-      expect(c.limitations.length).toBeGreaterThan(20);
-      expect(c.definition.files, c.slug).toBeNull();
-      expect(c.definition.output, c.slug).toBe("json");
-      for (const f of c.definition.options) {
-        expect(f.label.length, `${c.slug}.${f.name}`).toBeGreaterThan(1);
-        if (f.type === "select") expect((f.options ?? []).length, `${c.slug}.${f.name}`).toBeGreaterThan(1);
-        if (f.type === "number") expect(f.min !== undefined && f.max !== undefined, `${c.slug}.${f.name}`).toBe(true);
-        if (f.type === "text") expect(f.placeholder || f.default !== undefined || f.example !== undefined, `${c.slug}.${f.name}`).toBeTruthy();
-      }
-      for (const locale of ["en", "kh"] as const) {
-        const g = buildToolGuide({ tool: { name: c.name, slug: c.slug, strategy: "SERVER_PYTHON" }, definition: c.definition, locale });
-        expect(g.steps.length, c.slug).toBe(4);
-        for (const s of [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])]) {
-          expect(s, c.slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, c.slug).not.toContain("{{");
-        }
-      }
-    }
-  });
-});

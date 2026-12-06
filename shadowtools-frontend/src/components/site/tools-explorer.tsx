@@ -2,7 +2,7 @@
  * Everything goes through the API: searching, picking a category and changing page each call it. */
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, Search, X } from "lucide-react";
 import { AppCombobox } from "@/components/custom/app-combobox";
 import { AppSkeleton, ToolGridSkeleton } from "@/components/custom/app-skeleton";
@@ -11,7 +11,8 @@ import { ToolGrid } from "@/components/site/tool-grid";
 import { CustomPagination } from "@/components/shared/common/custom-pagination";
 import { useI18n } from "@/context/i18n-provider";
 import { usePublicCategories } from "@/hooks/use-public-categories";
-import { useDebounce } from "@/utils/debounce/debounce";
+import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
+import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { categoryGradient } from "@/lib/category-tone";
 import { axiosClient } from "@/utils/axios";
 import type { Paged, ToolSummary } from "@/types/catalog";
@@ -27,15 +28,39 @@ interface GroupChip {
 
 export function ToolsExplorer({ initialCategory = "", initialGroup = "", initialQuery = "" }: { initialCategory?: string; initialGroup?: string; initialQuery?: string }) {
   const { t, locale } = useI18n();
-  const [category, setCategory] = useState(initialCategory);
-  const [group, setGroup] = useState(initialGroup);
+  // category / group / search / page live in the encrypted ?q= token; the old plain ?category= ?group= ?q=word links still work once
+  const defaults = useMemo(() => ({ search: "", category: "", group: "", pageNo: 1 }), []);
+  const { initial, write } = useEncryptedRouteState(
+    defaults,
+    (st) => { submitted.current = st.search; setQuery(st.search); setCategory(st.category); setGroup(st.group); setPageState({ page: st.pageNo, forSearch: st.search.trim() }); },
+    { legacyParams: ["category", "group"] }
+  );
+  const start = initial ?? { search: initialQuery, category: initialCategory, group: initialGroup, pageNo: 1 };
+  const submitted = useRef<string>(start.search);
+  const [category, setCategory] = useState(start.category);
+  const [group, setGroup] = useState(start.group);
   const [groups, setGroups] = useState<GroupChip[]>([]);
   const [loadingGroups, setLoadingGroups] = useState(true);
-  const [query, setQuery] = useState(initialQuery);
-  const [page, setPage] = useState(1);
+  const [query, setQuery] = useState(start.search);
+  const [pageState, setPageState] = useState({ page: start.pageNo, forSearch: start.search.trim() });
   const [data, setData] = useState<Paged<ToolSummary> | null>(null);
   const [loading, setLoading] = useState(true);
-  const debounced = useDebounce(query, 350);
+  const typed = useDebounce(query, SEARCH_DEBOUNCE_MS);
+  const debounced = query === submitted.current ? query : typed;
+  const trimmed = debounced.trim();
+  // page returns to 1 only when the applied (debounced, trimmed) search changed
+  const page = pageState.forSearch === trimmed ? pageState.page : 1;
+  const setPage = (n: number) => setPageState({ page: n, forSearch: trimmed });
+
+  useEffect(() => {
+    write({ search: trimmed, category, group, pageNo: page });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [trimmed, category, group, page]);
+
+  const submitSearch = (e: FormEvent) => {
+    e.preventDefault();
+    submitted.current = query; // Enter with an unchanged trimmed search is a no-op (dedupe key)
+  };
   const request = useRef(0);
   const { categories, loading: loadingCategories, search: searchCategories } = usePublicCategories();
 
@@ -62,7 +87,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
     setLoading(true);
     try {
       const res = await axiosClient.post<{ data: Paged<ToolSummary> }>("/api/v1/public/tools/all", {
-        search: debounced.trim(),
+        search: trimmed,
         categorySlug: category || undefined,
         groupSlug: group || undefined,
         pageNo: page,
@@ -74,11 +99,15 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
     } finally {
       if (id === request.current) setLoading(false);
     }
-  }, [debounced, category, group, page, locale]);
+  }, [trimmed, category, group, page, locale]);
 
+  const lastFetchedKeyRef = useRef<string | null>(null);
   useEffect(() => {
+    const key = JSON.stringify([trimmed, category, group, page, locale]);
+    if (lastFetchedKeyRef.current === key) return;
+    lastFetchedKeyRef.current = key;
     load();
-  }, [load]);
+  }, [load, trimmed, category, group, page, locale]);
 
   const total = data?.totalElements ?? 0;
 
@@ -119,24 +148,29 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
             </div>
           )}
 
-          <div className="relative sm:w-72">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              value={query}
-              onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-              placeholder={t("catalog.searchTools")}
-              aria-label={t("catalog.searchTools")}
-              maxLength={100}
-              className="h-11 w-full rounded-full bg-card pl-11 pr-10 text-sm ring-1 ring-border/70 outline-none transition placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
-            />
-            {loading ? (
-              <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
-            ) : query ? (
-              <button type="button" aria-label={t("catalog.clearSearch")} onClick={() => { setQuery(""); setPage(1); }} className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent">
-                <X className="h-3 w-3" />
-              </button>
-            ) : null}
-          </div>
+          <form role="search" onSubmit={submitSearch} className="flex items-center gap-2 sm:w-96">
+            <div className="relative min-w-0 flex-1">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t("catalog.searchTools")}
+                aria-label={t("catalog.searchTools")}
+                maxLength={100}
+                className="h-11 w-full rounded-full bg-card pl-11 pr-10 text-sm ring-1 ring-border/70 outline-none transition placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
+              />
+              {loading ? (
+                <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
+              ) : query ? (
+                <button type="button" aria-label={t("catalog.clearSearch")} onClick={() => { setQuery(""); submitted.current = ""; }} className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent">
+                  <X className="h-3 w-3" />
+                </button>
+              ) : null}
+            </div>
+            <button type="submit" data-testid="catalog-search-submit" className="h-11 shrink-0 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition hover:opacity-90">
+              {t("common.search")}
+            </button>
+          </form>
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import { AuditLogResponseModel } from "../response/audit-response";
 export interface AuditFilters {
   search: string;
   pageNo: number;
+  pageSize: number;
   action: string;
   entityType: string;
 }

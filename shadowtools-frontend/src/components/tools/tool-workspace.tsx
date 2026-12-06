@@ -22,7 +22,17 @@ type Phase = "idle" | "uploading" | "processing" | "done" | "error";
  * Generic tool UI driven entirely by the tool's catalog definition (file rules + option schema). Every real step is
  * shown honestly: the progress bar is the browser's actual upload progress; afterwards "Processing" is a busy state, not a percentage.
  */
-export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
+export interface ToolWorkspaceProps {
+  detail: ToolDetail;
+  /** Admin preview: always render the real workspace, even when the tool is not public / not usable. */
+  previewMode?: boolean;
+  /** Where the job is posted (default: the public endpoint). */
+  submitEndpoint?: string;
+  /** Preview only: false = the processing engine is not registered on the worker yet. */
+  engineAvailable?: boolean;
+}
+
+export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/api/v1/public/jobs", engineAvailable }: ToolWorkspaceProps) {
   const { t, locale } = useOptionalI18n();
   const { tool, definition } = detail;
   const limits = useAppSelector(selectPlanLimits);
@@ -46,15 +56,18 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
 
   const busy = phase === "uploading" || phase === "processing";
   const maxFileMb = limits?.maxFileMb ?? 15;
+  const isKh = locale === "kh";
+  const fileLabel = (isKh && fileRules?.labelKh?.trim() ? fileRules.labelKh : fileRules?.label) ?? "";
+  const extraLabel = (isKh && definition.extraFile?.labelKh?.trim() ? definition.extraFile.labelKh : definition.extraFile?.label) ?? "";
 
   const reason = useMemo(() => {
     if (fileRules) {
-      if (files.length < fileRules.min) return fileRules.min === 1 ? t("workspace.addOneFile", { label: fileRules.label.toLowerCase() }) : t("workspace.addMinFiles", { min: fileRules.min });
+      if (files.length < fileRules.min) return fileRules.min === 1 ? t("workspace.addOneFile", { label: fileLabel.toLowerCase() }) : t("workspace.addMinFiles", { min: fileRules.min });
     }
-    if (definition.extraFile?.required && !extra) return t("workspace.addExtra", { label: definition.extraFile.label });
-    if (definition.extraFile && values["mode"] === "image" && !extra) return t("workspace.addExtra", { label: definition.extraFile.label });
-    return validateOptions(fields, values);
-  }, [fileRules, files.length, definition.extraFile, extra, fields, values, t]);
+    if (definition.extraFile?.required && !extra) return t("workspace.addExtra", { label: extraLabel });
+    if (definition.extraFile && values["mode"] === "image" && !extra) return t("workspace.addExtra", { label: extraLabel });
+    return validateOptions(fields, values, locale);
+  }, [fileRules, fileLabel, files.length, definition.extraFile, extraLabel, extra, fields, values, locale, t]);
 
   const reset = () => {
     setPhase("idle");
@@ -75,7 +88,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
     }
     const xhr = new XMLHttpRequest();
     xhrRef.current = xhr;
-    xhr.open("POST", `${API}/api/v1/public/jobs`);
+    xhr.open("POST", `${API}${submitEndpoint}`);
     xhr.setRequestHeader("Accept-Language", locale);
     const token = getToken();
     if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
@@ -98,7 +111,7 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
     xhr.send(form);
   };
 
-  if (!tool.usable) {
+  if (!tool.usable && !previewMode) {
     const planned = tool.status === "PLANNED" || tool.status === "DESIGNED" || tool.status === "IN_PROGRESS";
     return (
       <AppCard className="border-dashed p-8 text-center" role="status">
@@ -128,12 +141,12 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
       )}
 
       {fileRules && (
-        <FileDropzone label={fileRules.label} accept={fileRules.accept} max={fileRules.max} files={files} onChange={(f) => { setFiles(f); if (phase !== "uploading") reset(); }} disabled={busy} maxFileMb={maxFileMb} />
+        <FileDropzone label={fileLabel} accept={fileRules.accept} max={fileRules.max} files={files} onChange={(f) => { setFiles(f); if (phase !== "uploading") reset(); }} disabled={busy} maxFileMb={maxFileMb} />
       )}
 
       {definition.extraFile && (
         <div className="space-y-2">
-          <label htmlFor="extra-file" className="text-sm font-medium">{definition.extraFile.label}</label>
+          <label htmlFor="extra-file" className="text-sm font-medium">{extraLabel}</label>
           <input id="extra-file" type="file" accept={definition.extraFile.accept.join(",")} disabled={busy}
             onChange={(e) => setExtra(e.target.files?.[0] ?? null)} className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-primary-foreground" />
         </div>
@@ -142,6 +155,12 @@ export function ToolWorkspace({ detail }: { detail: ToolDetail }) {
       {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={busy} />}
 
       <div className="space-y-3">
+        {previewMode && engineAvailable === false && (
+          <AppAlert role="status" data-testid="engine-missing-notice">
+            <AlertTriangle className="h-4 w-4" />
+            <AppAlertTitle>{t("admin.toolPreview.engineMissingNotice")}</AppAlertTitle>
+          </AppAlert>
+        )}
         <AppButton size="lg" className="w-full sm:w-auto" loading={busy} disabled={!!reason} onClick={submit}>
           {phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isText ? t("workspace.run") : isJson ? t("workspace.analyse") : t("workspace.processFile")}
         </AppButton>

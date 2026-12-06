@@ -263,13 +263,11 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @Test
-    void popularRecentFeaturedOnlyIncludeUsableTools() throws Exception {
+    void popularAndRecentOnlyIncludeUsableTools() throws Exception {
         for (String path : new String[]{"popular", "recent"}) {
             JsonNode list = body(mvc.perform(get("/api/v1/public/tools/" + path + "?limit=50")).andReturn()).path("data");
             for (JsonNode t : list) assertThat(t.path("status").asText()).isIn("IMPLEMENTED", "TESTED", "READY");
         }
-        JsonNode featured = body(mvc.perform(get("/api/v1/public/tools/featured")).andReturn()).path("data");
-        assertThat(featured).isNotEmpty();
     }
 
     @Test
@@ -286,7 +284,7 @@ class CatalogApiTest extends AbstractApiTest {
     @Test
     void adminCanManageStatusAndAuditLogsRecordChanges() throws Exception {
         String merge = toolId("merge-pdf");
-        mvc.perform(admin(put("/api/v1/admin/tools/" + merge)).contentType(MediaType.APPLICATION_JSON).content("{\"featured\":true}")).andExpect(status().isOk());
+        mvc.perform(admin(put("/api/v1/admin/tools/" + merge)).contentType(MediaType.APPLICATION_JSON).content("{\"status\":\"READY\"}")).andExpect(status().isOk());
         mvc.perform(get("/api/v1/public/tools/merge-pdf")).andExpect(status().isOk());
         MvcResult audit = mvc.perform(admin(post("/api/v1/admin/audit-logs/all")).contentType(MediaType.APPLICATION_JSON)
                 .content("{\"entityType\":\"tool\",\"pageSize\":5}")).andReturn();

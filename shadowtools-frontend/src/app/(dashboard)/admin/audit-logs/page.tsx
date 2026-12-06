@@ -1,42 +1,44 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
-import { useDebounce } from "@/utils/debounce/debounce";
-import { usePagination } from "@/redux/store/use-pagination";
+import { useCrudListPage } from "@/redux/store/use-crud-list-page";
 import { useAuditState } from "@/redux/features/audit/store/state/audit-state";
 import { fetchAllAuditLogService } from "@/redux/features/audit/store/thunks/audit-thunks";
-import { setFilters, setPageNo, setSearchFilter } from "@/redux/features/audit/store/slice/audit-slice";
+import { AUDIT_DEFAULT_FILTERS, hydrateFilters, setFilters, setPageNo, setPageSize, setSearchFilter } from "@/redux/features/audit/store/slice/audit-slice";
 import { auditTableColumns } from "@/components/tables";
 import { AUDIT_ACTION_FILTER, AUDIT_ENTITY_FILTER } from "@/constants/filters";
-import { useSearchParams } from "next/navigation";
-
 
 export default function AuditLogsPage() {
   const { data, content, isLoading, filters, pagination, dispatch } = useAuditState();
-  const searchParams = useSearchParams();
-  const debouncedSearch = useDebounce(filters.search, 400);
-  const { handlePageChange } = usePagination({ baseRoute: ROUTES.DASHBOARD.AUDIT_LOGS, defaultPageSize: 15 });
 
-  useEffect(() => {
-    const p = Number(searchParams.get("pageNo")) || 1;
-    if (p !== pagination.currentPage) dispatch(setPageNo(p));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
-
-  useEffect(() => {
-    dispatch(
-      fetchAllAuditLogService({
-        search: debouncedSearch,
-        pageNo: filters.pageNo,
-        action: filters.action === "ALL" ? undefined : filters.action,
-        entityType: filters.entityType === "ALL" ? undefined : filters.entityType,
-      })
-    );
-  }, [dispatch, debouncedSearch, filters.pageNo, filters.action, filters.entityType]);
+  const page = useCrudListPage({
+    filters,
+    defaults: AUDIT_DEFAULT_FILTERS,
+    pagination,
+    contentLength: content.length,
+    items: content,
+    loading: isLoading,
+    dispatch,
+    setPageNo,
+    hydrateFilters,
+    fetchList: (f, search, sort) =>
+      dispatch(
+        fetchAllAuditLogService({
+          search,
+          pageNo: f.pageNo,
+          pageSize: f.pageSize,
+          action: f.action === "ALL" ? undefined : f.action,
+          entityType: f.entityType === "ALL" ? undefined : f.entityType,
+          ...sort,
+        })
+      ),
+    itemLabel: (l: { id: string }) => l.id,
+    entityName: "Audit log",
+  });
 
   const columns = useMemo(() => auditTableColumns(data), [data]);
 
@@ -49,24 +51,31 @@ export default function AuditLogsPage() {
           searchValue={filters.search}
           searchPlaceholder="Search by actor or details..."
           onSearchChange={(e) => dispatch(setSearchFilter(e.target.value))}
+          {...page.headerProps}
           customSelect={
-            <div className="flex gap-2">
+            <>
               <CustomSelect label="Action" options={AUDIT_ACTION_FILTER} value={filters.action} onValueChange={(v) => dispatch(setFilters({ action: v }))} />
               <CustomSelect label="Entity" options={AUDIT_ENTITY_FILTER} value={filters.entityType} onValueChange={(v) => dispatch(setFilters({ entityType: v }))} />
-            </div>
+            </>
           }
         />
         <DataTableWithPagination
           tableTitle="Audit log"
           detailAudit={["actorEmail", "createdAt"]}
+          totalElements={pagination.totalElements}
           data={content}
           columns={columns}
           loading={isLoading}
           emptyMessage="No audit entries found"
           getRowKey={(l) => l.id}
+          pageSize={filters.pageSize}
+          onPageSizeChange={(n) => dispatch(setPageSize(n))}
           currentPage={filters.pageNo}
           totalPages={pagination.totalPages}
-          onPageChange={handlePageChange}
+          onPageChange={page.handlePageChange}
+          viewKey={page.ui.action === "view" ? page.ui.id ?? null : null}
+          onViewKeyChange={(k) => (k ? page.handlers.openAction("view", k) : page.handlers.closeAction())}
+          {...page.sortProps}
         />
       </div>
     </div>

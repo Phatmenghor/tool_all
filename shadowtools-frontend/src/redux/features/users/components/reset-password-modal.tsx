@@ -4,9 +4,9 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, KeyRound } from "lucide-react";
 import { AppButton } from "@/components/custom/app-button";
-import { DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
+import { DetailItem, DetailSection } from "@/components/shared/modal/detail-modal";
 import { showToast } from "@/components/shared/common/show-toast";
-import { ProfileAvatar } from "@/components/profile/profile-parts";
+import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, AppModalIcon } from "@/components/custom/app-modal";
 import { useAppDispatch } from "@/redux/store";
 import { resetUserPasswordService } from "../store/thunks/users-thunks";
 import type { AdminUserResponseModel } from "../store/models/response/users-response";
@@ -48,45 +48,47 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
   };
 
   return (
-    <DetailModal
-      isOpen
-      onClose={onClose}
-      title="Reset password"
-      description={user.email}
-      size="md"
-      leading={<ProfileAvatar name={user.displayName} src={user.avatarUrl} className="h-10 w-10" />}
-      closeLabel={newPassword ? "Done" : "Cancel"}
-      primary={
-        !newPassword ? (
+    <AppModal open onClose={onClose} size="md">
+      <AppModalHeader
+        title="Reset password"
+        description={user.email}
+        leading={newPassword ? <AppModalIcon tone="primary"><KeyRound /></AppModalIcon> : <AppModalIcon tone="warning"><KeyRound /></AppModalIcon>}
+      />
+      <AppModalBody>
+        {newPassword ? (
+          <div className="space-y-4">
+            <p className="text-sm text-muted-foreground">The password was reset. Share it with the user and ask them to change it after signing in.</p>
+            <DetailSection title="New password">
+              <div className="flex items-center justify-between gap-3 py-3">
+                <code className="text-lg font-semibold tracking-wider">{newPassword}</code>
+                <AppButton type="button" variant="outline" size="sm" onClick={copy} leftIcon={copied ? <Check /> : <Copy />}>
+                  {copied ? "Copied" : "Copy"}
+                </AppButton>
+              </div>
+            </DetailSection>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <p className="text-sm">
+              This sets <span className="font-semibold">{user.displayName}</span>&apos;s password to the <span className="font-semibold">default password</span>. Their current password will stop working immediately.
+            </p>
+            <DetailSection title="User">
+              <DetailItem label="Name" value={user.displayName} />
+              <DetailItem label="Email" value={user.email} />
+            </DetailSection>
+          </div>
+        )}
+      </AppModalBody>
+      <AppModalFooter>
+        <AppButton type="button" variant="outline" onClick={onClose} disabled={busy}>
+          {newPassword ? "Done" : "Cancel"}
+        </AppButton>
+        {!newPassword && (
           <AppButton type="button" onClick={reset} loading={busy} leftIcon={<KeyRound />}>
             Reset password
           </AppButton>
-        ) : undefined
-      }
-    >
-      {newPassword ? (
-        <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">The password was reset. Share it with the user and ask them to change it after signing in.</p>
-          <DetailSection title="New password">
-            <div className="flex items-center justify-between gap-3 py-3">
-              <code className="text-lg font-semibold tracking-wider">{newPassword}</code>
-              <AppButton type="button" variant="outline" size="sm" onClick={copy} leftIcon={copied ? <Check /> : <Copy />}>
-                {copied ? "Copied" : "Copy"}
-              </AppButton>
-            </div>
-          </DetailSection>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          <p className="text-sm">
-            This sets <span className="font-semibold">{user.displayName}</span>&apos;s password to the <span className="font-semibold">default password</span>. Their current password will stop working immediately.
-          </p>
-          <DetailSection title="User">
-            <DetailItem label="Name" value={user.displayName} />
-            <DetailItem label="Email" value={user.email} />
-          </DetailSection>
-        </div>
-      )}
-    </DetailModal>
+        )}
+      </AppModalFooter>
+    </AppModal>
   );
 }

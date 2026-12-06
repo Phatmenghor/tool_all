@@ -32,7 +32,6 @@ public class ToolDefinition extends BaseUUIDEntity {
     @Column(name = "enabled", nullable = false) private Boolean enabled = true;
     @Column(name = "published", nullable = false) private Boolean published = false;
     @Column(name = "archived", nullable = false) private Boolean archived = false;
-    @Column(name = "featured", nullable = false) private Boolean featured = false;
     @Column(name = "new_flag", nullable = false) private Boolean newFlag = false;
     @Column(name = "popular_flag", nullable = false) private Boolean popularFlag = false;
     @Column(name = "icon", length = 60) private String icon;

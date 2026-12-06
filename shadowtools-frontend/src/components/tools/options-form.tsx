@@ -17,22 +17,23 @@ export function defaultsFor(fields: OptionField[]): OptionValues {
 }
 
 /** Returns a user-facing reason why the options are not valid yet, or null when they are. Mirrors (never replaces) server validation. */
-export function validateOptions(fields: OptionField[], values: OptionValues): string | null {
+export function validateOptions(fields: OptionField[], values: OptionValues, locale: "en" | "kh" = "en"): string | null {
   for (const f of fields) {
+    const lbl = locale === "kh" && f.labelKh && f.labelKh.trim() ? f.labelKh : f.label;
     const v = values[f.name];
     const empty = v === undefined || v === "" || v === null;
     if (f.type === "boolean") {
-      if (f.required && v !== true) return `Please confirm: ${f.label}`;
+      if (f.required && v !== true) return `Please confirm: ${lbl}`;
       continue;
     }
-    if (f.required && empty) return `${f.label} is required`;
+    if (f.required && empty) return `${lbl} is required`;
     if (!empty && f.type === "number") {
       const n = Number(v);
-      if (Number.isNaN(n)) return `${f.label} must be a number`;
-      if (f.min !== undefined && n < f.min) return `${f.label} must be at least ${f.min}`;
-      if (f.max !== undefined && n > f.max) return `${f.label} must be at most ${f.max}`;
+      if (Number.isNaN(n)) return `${lbl} must be a number`;
+      if (f.min !== undefined && n < f.min) return `${lbl} must be at least ${f.min}`;
+      if (f.max !== undefined && n > f.max) return `${lbl} must be at most ${f.max}`;
     }
-    if (!empty && f.type === "password" && f.min && String(v).length < f.min) return `${f.label} must be at least ${f.min} characters`;
+    if (!empty && f.type === "password" && f.min && String(v).length < f.min) return `${lbl} must be at least ${f.min} characters`;
   }
   return null;
 }
@@ -55,26 +56,32 @@ interface Props {
 }
 
 export function OptionsForm({ fields, values, onChange, disabled }: Props) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
+  const kh = locale === "kh";
+  const L = (kh_: string | undefined, en: string | undefined) => (kh && kh_ && kh_.trim() ? kh_ : en);
   const set = (name: string, v: string | number | boolean | undefined) => onChange({ ...values, [name]: v });
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {fields.map((f) => {
         const id = `opt-${f.name}`;
+        const label = L(f.labelKh, f.label) ?? f.label;
+        const placeholder = L(f.placeholderKh, f.placeholder);
+        const help = L(f.helpKh, f.help);
+        const example = L(f.exampleKh, f.example);
         const wide = f.type === "textarea" || f.type === "boolean" || f.type === "pageRange" && false;
         return (
           <div key={f.name} className={wide ? "space-y-2 sm:col-span-2" : "space-y-2"}>
             {f.type === "boolean" ? (
               <div className="flex items-start gap-2">
                 <Checkbox id={id} checked={values[f.name] === true} onCheckedChange={(c) => set(f.name, c === true)} disabled={disabled} />
-                <Label htmlFor={id} className="text-sm font-normal leading-snug">{f.label}{f.required && <span className="text-destructive"> *</span>}</Label>
+                <Label htmlFor={id} className="text-sm font-normal leading-snug">{label}{f.required && <span className="text-destructive"> *</span>}</Label>
               </div>
             ) : (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <Label htmlFor={id} className="text-sm">{f.label}{f.required && <span className="text-destructive"> *</span>}</Label>
-                  {f.example !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password") && !disabled && (
-                    <button type="button" onClick={() => set(f.name, f.example)} className="text-xs font-medium text-primary underline-offset-2 hover:underline">
+                  <Label htmlFor={id} className="text-sm">{label}{f.required && <span className="text-destructive"> *</span>}</Label>
+                  {example !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password") && !disabled && (
+                    <button type="button" onClick={() => set(f.name, example)} className="text-xs font-medium text-primary underline-offset-2 hover:underline">
                       {t("workspace.tryExample")}
                     </button>
                   )}
@@ -82,18 +89,18 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
                 {f.type === "select" ? (
                   <Select value={String(values[f.name] ?? "")} onValueChange={(v) => set(f.name, v)} disabled={disabled}>
                     <SelectTrigger id={id}><SelectValue /></SelectTrigger>
-                    <SelectContent>{f.options?.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
+                    <SelectContent>{f.options?.map((o) => <SelectItem key={o.value} value={o.value}>{L(o.labelKh, o.label)}</SelectItem>)}</SelectContent>
                   </Select>
                 ) : f.type === "textarea" ? (
-                  <Textarea id={id} rows={f.rows ?? 8} placeholder={f.placeholder ?? `Enter ${f.label.toLowerCase()}`} value={String(values[f.name] ?? "")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled}
-                    spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-describedby={f.help ? `${id}-help` : undefined} className="max-h-[480px] min-h-[140px] font-mono text-sm leading-relaxed" />
+                  <Textarea id={id} rows={f.rows ?? 8} placeholder={placeholder ?? `Enter ${label.toLowerCase()}`} value={String(values[f.name] ?? "")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled}
+                    spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-describedby={help ? `${id}-help` : undefined} className="max-h-[480px] min-h-[140px] font-mono text-sm leading-relaxed" />
                 ) : f.type === "color" ? (
                   <Input id={id} type="color" value={String(values[f.name] ?? "#000000")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled} className="h-10 w-20 p-1" />
                 ) : (
                   <Input
                     id={id}
                     type={f.type === "number" ? "number" : f.type === "password" ? "password" : "text"}
-                    placeholder={f.placeholder ?? `Enter ${f.label.toLowerCase()}`}
+                    placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
                     spellCheck={f.type === "password" || f.name !== "input" ? false : undefined}
                     value={String(values[f.name] ?? "")}
                     min={f.min}
@@ -101,10 +108,10 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
                     autoComplete={f.type === "password" ? "off" : undefined}
                     onChange={(e) => set(f.name, e.target.value)}
                     disabled={disabled}
-                    aria-describedby={f.help ? `${id}-help` : undefined}
+                    aria-describedby={help ? `${id}-help` : undefined}
                   />
                 )}
-                {f.help && <p id={`${id}-help`} className="text-xs text-muted-foreground">{f.help}</p>}
+                {help && <p id={`${id}-help`} className="text-xs text-muted-foreground">{help}</p>}
               </>
             )}
           </div>

@@ -24,9 +24,9 @@ describe("users table sign-in column", () => {
     expect(screen.getByTestId("signin-email")).toHaveTextContent("Email");
     expect(screen.getByTestId("signin-both")).toHaveTextContent("Google + Email");
   });
-  it("shows the verified checkmark only for verified emails", () => {
+  it("does not show an email verification icon inside the users table user cell", () => {
     const { rerender } = render(<div>{cell(google, "user")}</div>);
-    expect(screen.getByTestId("email-verified-mark")).toBeInTheDocument();
+    expect(screen.queryByTestId("email-verified-mark")).not.toBeInTheDocument();
     rerender(<div>{cell(local, "user")}</div>);
     expect(screen.queryByTestId("email-verified-mark")).not.toBeInTheDocument();
   });

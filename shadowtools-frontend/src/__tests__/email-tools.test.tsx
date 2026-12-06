@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { CategoryIcon } from "@/components/site/category-icon";
 import type { ToolDefinitionJson } from "@/types/catalog";
-import { buildToolGuide } from "@/lib/tool-guide";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -64,69 +63,3 @@ describe("Email & Communication Tools icons", () => {
   });
 });
 
-describe("Email & Communication Tools guide copy", () => {
-  for (const locale of ["en", "kh"] as const) {
-    it(`writes a full, key-free guide for every tool (${locale})`, () => {
-      for (const slug of SLUGS) {
-        const g = buildToolGuide({ tool: { name: `Tool ${slug}`, slug, strategy: "SERVER_PYTHON" }, definition: def(), locale });
-        const all = [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a]), g.privacy];
-        expect(g.steps.length, slug).toBe(4);
-        expect(g.limits.length, slug).toBeGreaterThanOrEqual(4);
-        expect(g.faqs.length, slug).toBeGreaterThanOrEqual(4);
-        expect(g.about, slug).toContain(`Tool ${slug}`);
-        for (const s of all) {
-          expect(s, slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, slug).not.toContain("{{");
-          expect(s.trim().length, slug).toBeGreaterThan(5);
-        }
-        if (locale === "kh") for (const s of [g.steps[1], g.about, g.limits[0], g.faqs[0].q, g.faqs[0].a, g.privacy]) expect(s, slug).toMatch(KHMER);
-      }
-    });
-  }
-});
-
-describe("backend Email & Communication Tools catalog", () => {
-  const path = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog/email-communication-tools.json");
-  const run = existsSync(path) ? it : it.skip;
-  type Entry = { slug: string; name: string; khName: string; shortDescription: string; khShortDesc: string; limitations: string; categoryCode: string; strategy: string; status: string; definition: ToolDefinitionJson };
-
-  run("matches the frontend's 18 slugs and renders a guide for every real definition in both languages", () => {
-    const catalog = JSON.parse(readFileSync(path, "utf8")) as Entry[];
-    expect(catalog.map((x) => x.slug).sort()).toEqual([...SLUGS].sort());
-    for (const x of catalog) {
-      expect(x.categoryCode).toBe("cat_email");
-      expect(x.status).toBe("READY");
-      expect(x.strategy).toBe("SERVER_PYTHON");
-      expect(x.khName).toMatch(KHMER);
-      expect(x.khShortDesc).toMatch(KHMER);
-      expect(x.limitations.length).toBeGreaterThan(20);
-      if (x.definition.files) {
-        expect(x.definition.files.min, x.slug).toBeGreaterThanOrEqual(0);
-        expect(x.definition.files.accept.length, x.slug).toBeGreaterThan(0);
-      }
-      for (const f of x.definition.options) {
-        expect(f.label.length, `${x.slug}.${f.name}`).toBeGreaterThan(1);
-        if (f.type === "select") expect((f.options ?? []).length, `${x.slug}.${f.name}`).toBeGreaterThan(1);
-        if (f.type === "number") expect(f.min !== undefined && f.max !== undefined, `${x.slug}.${f.name}`).toBe(true);
-        if (f.type === "text" || f.type === "textarea") expect(f.placeholder || f.default !== undefined || f.example !== undefined, `${x.slug}.${f.name}`).toBeTruthy();
-      }
-      for (const locale of ["en", "kh"] as const) {
-        const g = buildToolGuide({ tool: { name: x.name, slug: x.slug, strategy: "SERVER_PYTHON" }, definition: x.definition, locale });
-        expect(g.steps.length, x.slug).toBe(4);
-        for (const s of [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])]) {
-          expect(s, x.slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, x.slug).not.toContain("{{");
-        }
-      }
-    }
-  });
-
-  const syncPath = resolve(__dirname, "../../../shadowtools-backend/src/main/java/com/shadowtools/features/catalog/service/CatalogSyncService.java");
-  (existsSync(syncPath) ? it : it.skip)("seeds the category with its icon and a description under the 400-character database limit", () => {
-    const sync = readFileSync(syncPath, "utf8");
-    const m = sync.match(/new CategorySeed\("cat_email", "email-communication-tools", [^\n]*"Mail",\n\s*"([^"]+)"/);
-    expect(m).toBeTruthy();
-    expect(m![1].length).toBeLessThan(400);
-    expect(sync).toMatch(/new CategorySeed\("cat_email"[\s\S]*?, 35, 18\)/);
-  });
-});

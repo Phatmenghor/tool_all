@@ -1,0 +1,166 @@
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import axios, { AxiosError, AxiosHeaders, type InternalAxiosRequestConfig } from "axios";
+
+vi.mock("sonner", () => ({ toast: { message: vi.fn(), error: vi.fn(), success: vi.fn() } }));
+
+import {
+  clearToken,
+  getRefreshToken,
+  getToken,
+  hasAuthSession,
+  storeRefreshToken,
+  storeToken,
+} from "@/utils/local-storage/token";
+import { clearUserInfo, getUserInfo, storeUserInfo } from "@/utils/local-storage/userInfo";
+import { AUTH_REFRESHED_EVENT, axiosClientWithAuth } from "@/utils/axios";
+
+function ensureMemoryLocalStorage() {
+  if (typeof window.localStorage?.clear === "function") return;
+  const mem = new Map<string, string>();
+  Object.defineProperty(window, "localStorage", {
+    configurable: true,
+    value: {
+      getItem: (k: string) => (mem.has(k) ? mem.get(k)! : null),
+      setItem: (k: string, v: string) => { mem.set(k, String(v)); },
+      removeItem: (k: string) => { mem.delete(k); },
+      clear: () => { mem.clear(); },
+      key: (i: number) => Array.from(mem.keys())[i] ?? null,
+      get length() { return mem.size; },
+    },
+  });
+}
+
+function resetBrowserAuth() {
+  ensureMemoryLocalStorage();
+  clearToken();
+  clearUserInfo();
+  document.cookie = "st-auth-token=; path=/; max-age=0";
+  document.cookie = "st-refresh-token=; path=/; max-age=0";
+  document.cookie = "st-user-info=; path=/; max-age=0";
+  window.localStorage.clear();
+}
+
+describe("persistent token cookies and auto-refresh", () => {
+  beforeAll(() => {
+    ensureMemoryLocalStorage();
+  });
+
+  beforeEach(() => {
+    resetBrowserAuth();
+    vi.restoreAllMocks();
+  });
+
+  afterEach(() => {
+    resetBrowserAuth();
+    axiosClientWithAuth.defaults.adapter = undefined;
+  });
+
+  it("persists access/refresh tokens and detects refresh-only sessions", () => {
+    expect(hasAuthSession()).toBe(false);
+
+    storeToken("access-1", 86400);
+    storeRefreshToken("refresh-1", 604800);
+    expect(getToken()).toBe("access-1");
+    expect(getRefreshToken()).toBe("refresh-1");
+    expect(hasAuthSession()).toBe(true);
+
+    // Simulate access cookie expiring while refresh cookie still exists
+    document.cookie = "st-auth-token=; path=/; max-age=0";
+    expect(getToken()).toBeUndefined();
+    expect(hasAuthSession()).toBe(true);
+  });
+
+  it("stores user info in localStorage instead of exceeding cookie limits", () => {
+    const session = {
+      accessToken: "acc",
+      refreshToken: "ref",
+      tokenType: "Bearer",
+      expiresIn: 86400,
+      user: { id: "u1", email: "a@b.c", displayName: "Admin", role: "ADMIN", status: "ACTIVE" as const, createdAt: "2026-12-05" },
+    };
+    storeUserInfo(session);
+    expect(getUserInfo()?.user.email).toBe("a@b.c");
+    expect(document.cookie).not.toContain("st-user-info=");
+    expect(getRefreshToken()).toBe("ref");
+  });
+
+  it("intercepts concurrent 401s, performs a single refresh call, and retries with new Bearer token", async () => {
+    storeToken("expired-access");
+    storeRefreshToken("valid-refresh");
+
+    const refreshedSession = {
+      accessToken: "fresh-access",
+      refreshToken: "fresh-refresh",
+      tokenType: "Bearer",
+      expiresIn: 86400,
+      user: { id: "u1", email: "admin@test.local", displayName: "Admin", role: "ADMIN", status: "ACTIVE" as const, createdAt: "2026-12-05" },
+    };
+
+    const refreshSpy = vi.spyOn(axios, "post").mockResolvedValue({ data: { data: refreshedSession } });
+    const onRefreshed = vi.fn();
+    window.addEventListener(AUTH_REFRESHED_EVENT, onRefreshed);
+
+    let apiAttempts = 0;
+    axiosClientWithAuth.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
+      apiAttempts += 1;
+      const auth = config.headers?.Authorization ?? config.headers?.get?.("Authorization");
+      if (auth === "Bearer expired-access") {
+        throw new AxiosError(
+          "Unauthorized",
+          "401",
+          config,
+          {},
+          { status: 401, statusText: "Unauthorized", headers: new AxiosHeaders(), config, data: { success: false } }
+        );
+      }
+      return {
+        status: 200,
+        statusText: "OK",
+        headers: new AxiosHeaders(),
+        config,
+        data: { ok: true, usedAuth: auth },
+      };
+    };
+
+    const [r1, r2] = await Promise.all([
+      axiosClientWithAuth.get("/api/v1/users/profile"),
+      axiosClientWithAuth.post("/api/v1/admin/users/all", {}),
+    ]);
+
+    expect(refreshSpy).toHaveBeenCalledTimes(1);
+    expect(refreshSpy).toHaveBeenCalledWith(
+      expect.stringContaining("/api/v1/auth/refresh"),
+      { refreshToken: "valid-refresh" },
+      expect.any(Object)
+    );
+    expect(apiAttempts).toBe(4); // 2 initial 401s + 2 retried 200s
+    expect(r1.data).toEqual({ ok: true, usedAuth: "Bearer fresh-access" });
+    expect(r2.data).toEqual({ ok: true, usedAuth: "Bearer fresh-access" });
+    expect(getToken()).toBe("fresh-access");
+    expect(getRefreshToken()).toBe("fresh-refresh");
+    expect(onRefreshed).toHaveBeenCalledTimes(1);
+
+    window.removeEventListener(AUTH_REFRESHED_EVENT, onRefreshed);
+  });
+
+  it("clears tokens when /api/v1/auth/refresh fails", async () => {
+    storeToken("expired-access");
+    storeRefreshToken("bad-refresh");
+
+    vi.spyOn(axios, "post").mockRejectedValue(new Error("Refresh expired"));
+    axiosClientWithAuth.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
+      throw new AxiosError(
+        "Unauthorized",
+        "401",
+        config,
+        {},
+        { status: 401, statusText: "Unauthorized", headers: new AxiosHeaders(), config, data: { success: false } }
+      );
+    };
+
+    await expect(axiosClientWithAuth.get("/api/v1/users/profile")).rejects.toThrow();
+    expect(getToken()).toBeUndefined();
+    expect(getRefreshToken()).toBeUndefined();
+    expect(hasAuthSession()).toBe(false);
+  });
+});

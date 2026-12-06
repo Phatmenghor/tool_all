@@ -50,7 +50,7 @@ public class AccountController {
             return new ToolSummary(t.getId(), t.getCode(), t.getName(), t.getSlug(), t.getCategory().getSlug(), t.getCategory().getName(), t.getCategory().getIcon(),
                     t.getShortDescription(), toolUsability.effectiveStrategy(t), toolUsability.effectiveEngineCode(t),
                     t.getStatus(), toolUsability.isPubliclyVisibleAndUsable(t, avail),
-                    Boolean.TRUE.equals(t.getFeatured()), null, null, null, null);
+                    null, null, null, null);
         }).toList();
         return ResponseEntity.ok(ApiResponse.success("Favorites retrieved successfully", tools));
     }

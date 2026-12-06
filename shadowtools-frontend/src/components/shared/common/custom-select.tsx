@@ -43,7 +43,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   };
 
   return (
-    <div className="space-y-1 w-full">
+    <div className="w-full min-w-0 flex-1 basis-[150px] max-w-full space-y-1 lg:max-w-[240px]">
       {label && (
         <Label className="text-xs font-medium text-muted-foreground">
           {label}
@@ -52,7 +52,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
       )}
       <Select value={value} onValueChange={onValueChange} disabled={disabled}>
         <SelectTrigger
-          className={`min-w-[150px] ${sizeClasses[size]} ${className}`}
+          className={`w-full min-w-0 ${sizeClasses[size]} ${className}`}
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>

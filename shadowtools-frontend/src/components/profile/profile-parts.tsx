@@ -4,16 +4,7 @@
 import type { ReactNode } from "react";
 import { ChevronRight, LogOut, Monitor, Moon, Sun } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { ConfirmModal } from "@/components/shared/modal/confirm-modal";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { useTheme, type ThemeMode } from "@/context/theme-provider";
 import { getInitials } from "@/lib/access";
@@ -137,20 +128,17 @@ export function LogoutConfirm({
   confirmLabel?: string;
 }) {
   return (
-    <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="rounded-2xl sm:max-w-md">
-        <AlertDialogHeader>
-          <AlertDialogTitle>Sign out</AlertDialogTitle>
-          <AlertDialogDescription>{description}</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel className="rounded-xl">Stay signed in</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm} className="rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90">
-            <LogOut className="mr-2 h-4 w-4" />
-            {confirmLabel}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <ConfirmModal
+      isOpen={open}
+      onClose={() => onOpenChange(false)}
+      onConfirm={() => { onConfirm(); onOpenChange(false); }}
+      title="Sign out"
+      description={description}
+      variant="warning"
+      destructive
+      confirmLabel={confirmLabel}
+      cancelLabel="Stay signed in"
+      confirmIcon={<LogOut />}
+    />
   );
 }

@@ -2,8 +2,8 @@
 "use client";
 
 import { AppImage } from "@/components/custom/app-image";
-import { DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
-import { Pill, SignInPill, useSignInRows } from "@/components/profile/sign-in-badges";
+import { AuditSection, DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
+import { Pill, useSignInRows } from "@/components/profile/sign-in-badges";
 import { ProfileAvatar } from "@/components/profile/profile-parts";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import { getRoleColor, getStatusColor } from "@/utils/styles/enum-style";
@@ -19,14 +19,14 @@ const fmtDate = (v?: string | null) => (v ? new Date(v + "T00:00:00").toLocaleDa
 
 function SignInSection({ user }: { user: AdminUserResponseModel }) {
   const r = useSignInRows(user);
+  const p = user.authProvider ?? "LOCAL";
+  const providerTone = p === "GOOGLE" ? "google" : p === "BOTH" ? "both" : "email";
   return (
-    <DetailSection title={r.t("signIn.blockTitle")} className="md:col-span-2">
-      <div className="grid md:grid-cols-2 md:gap-x-8">
-        <DetailItem label={r.t("signIn.method")} value={<span className="inline-flex items-center gap-2"><SignInPill user={user} /><span data-testid="signin-method">{r.method}</span></span>} />
-        <DetailItem label={r.t("signIn.googleLinked")} value={<Pill tone={r.linked ? "ok" : "muted"} testId="google-linked">{r.linked ? r.t("signIn.connected") : r.t("signIn.notLinked")}</Pill>} />
-        <DetailItem label={r.t("signIn.emailVerified")} value={<Pill tone={r.verified ? "ok" : "warn"} testId="email-verified">{r.verified ? r.t("signIn.verified") : r.t("signIn.unverified")}</Pill>} />
-        <DetailItem label={r.t("signIn.password")} value={<Pill tone={r.hasPassword ? "ok" : "muted"} testId="password-state">{r.hasPassword ? r.t("signIn.passwordSetShort") : r.t("signIn.passwordNotSet")}</Pill>} />
-      </div>
+    <DetailSection title={r.t("signIn.blockTitle")} columns={2}>
+      <DetailItem label={r.t("signIn.method")} value={<Pill tone={providerTone} testId="signin-method">{r.method}</Pill>} />
+      <DetailItem label={r.t("signIn.googleLinked")} value={<Pill tone={r.linked ? "ok" : "muted"} testId="google-linked">{r.linked ? r.t("signIn.connected") : r.t("signIn.notLinked")}</Pill>} />
+      <DetailItem label={r.t("signIn.emailVerified")} value={<Pill tone={r.verified ? "ok" : "warn"} testId="email-verified">{r.verified ? r.t("signIn.verified") : r.t("signIn.unverified")}</Pill>} />
+      <DetailItem label={r.t("signIn.password")} value={<Pill tone={r.hasPassword ? "ok" : "muted"} testId="password-state">{r.hasPassword ? r.t("signIn.passwordSetShort") : r.t("signIn.passwordNotSet")}</Pill>} />
     </DetailSection>
   );
 }
@@ -38,6 +38,7 @@ export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResp
       isOpen
       onClose={onClose}
       title="User details"
+      badge={<span className={`text-xs font-semibold uppercase tracking-wide ${getStatusColor(user.status)}`}>{user.status}</span>}
       size="2xl"
       flush
       onEdit={() => onEdit(user)}
@@ -55,38 +56,42 @@ export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResp
         </div>
       </div>
 
-      {user.description && <p className="mx-6 mt-4 whitespace-pre-line rounded-2xl bg-muted/40 p-4 text-sm ring-1 ring-border/50">{user.description}</p>}
-
-      {/* details */}
-      <div className="grid gap-4 p-6 md:grid-cols-2">
-        <DetailSection title="Account">
+      {/* details: unified 2-per-row responsive sections */}
+      <div className="space-y-4 p-6">
+        <DetailSection title="Account" columns={2}>
           <DetailItem label="Email" value={user.email} />
+          <DetailItem label="Name" value={user.displayName} />
           <DetailItem label="Role" value={<span className={getRoleColor(user.adminAccess)}>{user.roleName ?? user.role}</span>} />
           <DetailItem label="Status" value={<span className={getStatusColor(user.status)}>{user.status}</span>} />
         </DetailSection>
 
         <SignInSection user={user} />
 
-        <DetailSection title="Profile">
+        <DetailSection title="Profile" columns={2}>
           <DetailItem label="Job title" value={user.jobTitle} />
           <DetailItem label="Location" value={user.location} />
           <DetailItem label="Phone" value={user.phoneNumber} />
           <DetailItem label="Birthday" value={fmtDate(user.birthDate)} />
           <DetailItem
             label="Website"
-            value={user.website ? <a href={user.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{user.website}</a> : null}
+            value={user.website ? <a href={user.website} target="_blank" rel="noopener noreferrer" className="break-all text-primary hover:underline">{user.website}</a> : null}
+          />
+          <DetailItem
+            label="Description"
+            wide
+            value={user.description ? <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">{user.description}</p> : null}
           />
         </DetailSection>
 
-        <DetailSection title="Audit" className="md:col-span-2">
-          <div className="grid md:grid-cols-2 md:gap-x-8">
-            <DetailItem label="Created at" value={user.createdAt ? dateTimeFormat(user.createdAt) : null} />
-            <DetailItem label="Created by" value={user.createdBy} />
-            <DetailItem label="Updated at" value={user.updatedAt ? dateTimeFormat(user.updatedAt) : null} />
-            <DetailItem label="Updated by" value={user.updatedBy} />
-            <DetailItem label="Last sign-in" value={user.lastLoginAt ? dateTimeFormat(user.lastLoginAt) : null} />
-          </div>
-        </DetailSection>
+        <AuditSection
+          items={[
+            { label: "Created at", value: user.createdAt ? dateTimeFormat(user.createdAt) : null },
+            { label: "Created by", value: user.createdBy },
+            { label: "Updated at", value: user.updatedAt ? dateTimeFormat(user.updatedAt) : null },
+            { label: "Updated by", value: user.updatedBy },
+            { label: "Last sign-in", value: user.lastLoginAt ? dateTimeFormat(user.lastLoginAt) : null },
+          ]}
+        />
       </div>
     </DetailModal>
   );

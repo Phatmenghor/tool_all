@@ -104,7 +104,23 @@ public class JobServiceImpl implements JobService {
 
     @Override
     public JobResponse submit(String toolSlug, List<MultipartFile> files, String optionsJson, String extraName, MultipartFile extra, String clientIp) {
-        ToolDefinition tool = resolveUsableTool(toolSlug);
+        return executeJob(resolveUsableTool(toolSlug), files, optionsJson, extraName, extra, clientIp, true);
+    }
+
+    @Override
+    public JobResponse submitPreview(String toolSlug, List<MultipartFile> files, String optionsJson, String extraName, MultipartFile extra, String clientIp) {
+        ToolDefinition tool = toolRepository.findBySlug(toolSlug).stream()
+                .filter(x -> !Boolean.TRUE.equals(x.getIsDeleted()))
+                .findFirst()
+                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        if (!toolUsability.isEngineAvailable(tool)) {
+            throw BusinessException.of("Engine '" + toolUsability.effectiveEngineCode(tool) + "' is not available on the processing worker yet.",
+                    HttpStatus.SERVICE_UNAVAILABLE, "TOOL_UNAVAILABLE");
+        }
+        return executeJob(tool, files, optionsJson, extraName, extra, clientIp, false);
+    }
+
+    private JobResponse executeJob(ToolDefinition tool, List<MultipartFile> files, String optionsJson, String extraName, MultipartFile extra, String clientIp, boolean countUsage) {
         String engineCode = toolUsability.effectiveEngineCode(tool);
         engineRegistry.requireRegistered(engineCode);
         Optional<User> user = securityUtils.getCurrentUserOptional();
@@ -133,7 +149,7 @@ public class JobServiceImpl implements JobService {
             String token = newToken();
             ProcessingJob job = jobState.complete(jobId, storageName, sha256(token), result.filename() == null ? "result" : result.filename(), result.contentType(),
                     result.data().length, result.metaJson(), System.currentTimeMillis() - started, LocalDateTime.now().plusMinutes(props.getStorage().getTtlMinutes()));
-            jobState.bumpToolUse(tool.getSlug());
+            if (countUsage) jobState.bumpToolUse(tool.getSlug());
             return toResponse(job, token);
         } catch (BusinessException e) {
             jobState.fail(jobId, e.getErrorCode(), e.getMessage(), System.currentTimeMillis() - started);

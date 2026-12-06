@@ -4,7 +4,6 @@ import { afterEach, beforeEach, vi } from "vitest";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { GuideCollapsible } from "@/components/site/guide-collapsible";
 import { ToolDetailsSection } from "@/components/site/tool-details-section";
-import { buildToolGuide } from "@/lib/tool-guide";
 import type { ToolDefinitionJson } from "@/types/catalog";
 
 const pdfToWord: ToolDefinitionJson = {
@@ -15,42 +14,6 @@ const pdfToWord: ToolDefinitionJson = {
   faq: [{ q: "Will the layout be identical?", a: "Simple documents convert well." }],
 };
 const tool = { name: "PDF to Word", slug: "pdf-to-word", strategy: "SERVER_PYTHON" };
-const merge: ToolDefinitionJson = { files: { label: "PDF files", accept: [".pdf"], min: 2, max: 20 }, options: [], output: "pdf" };
-
-describe("buildToolGuide", () => {
-  it("uses the friendly bespoke copy for pdf-to-word (en)", () => {
-    const g = buildToolGuide({ tool, definition: pdfToWord, locale: "en" });
-    expect(g.steps).toHaveLength(4);
-    expect(g.steps.join(" ")).not.toContain("Upload a text-based PDF.");
-    expect(g.limits.join(" ")).toMatch(/scanned PDF/i);
-    expect(g.faqs[0].q).toBe("Will the layout match my PDF exactly?");
-    expect(g.inputFormats).toEqual([".PDF"]);
-    expect(g.outputFormats).toEqual([".DOCX"]);
-  });
-
-  it("returns Khmer copy for the same tool with no untranslated keys", () => {
-    const g = buildToolGuide({ tool, definition: pdfToWord, locale: "kh" });
-    for (const s of [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])]) {
-      expect(s).not.toMatch(/^guide\./);
-      expect(s).not.toContain("{{");
-    }
-    expect(g.steps[0]).toMatch(/[ក-៿]/);
-  });
-
-  it("builds generic steps from the definition for other tools", () => {
-    const g = buildToolGuide({ tool: { name: "Merge PDF", slug: "merge-pdf", strategy: "SERVER_PYTHON" }, definition: merge, locale: "en" });
-    expect(g.steps[0]).toContain("at least 2 files");
-    expect(g.steps.length).toBeGreaterThanOrEqual(4);
-    expect(g.limits.length).toBeGreaterThan(0);
-  });
-
-  it("describes browser-only tools as local", () => {
-    const g = buildToolGuide({ tool: { name: "PDF Reader", slug: "pdf-reader", strategy: "CLIENT_SIDE" }, definition: { ...merge, files: { label: "PDF file", accept: [".pdf"], min: 1, max: 1 }, output: undefined }, locale: "en" });
-    expect(g.clientSide).toBe(true);
-    expect(g.privacy).toMatch(/browser/i);
-    expect(g.limits.join(" ")).not.toMatch(/Your plan sets/);
-  });
-});
 
 describe("GuideCollapsible", () => {
   it("keeps content in the DOM, toggles aria-expanded and inert", () => {
@@ -73,43 +36,56 @@ describe("GuideCollapsible default state", () => {
   });
 });
 
-describe("ToolDetailsSection", () => {
-  it("opens About and Good to know by default and keeps every FAQ closed", () => {
-    render(<ToolDetailsSection locale="en" tool={tool} definition={pdfToWord} limitations={null} content={{ sections: [], faqs: [] }} />);
-    expect(screen.getByRole("button", { name: /About this tool/ })).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("button", { name: /Good to know/ })).toHaveAttribute("aria-expanded", "true");
-    const faqSection = screen.getByRole("heading", { name: /Questions people ask/ }).closest("section") as HTMLElement;
-    const faqButtons = Array.from(faqSection.querySelectorAll("button[aria-expanded]"));
-    expect(faqButtons.length).toBeGreaterThanOrEqual(5);
-    faqButtons.forEach((b) => expect(b).toHaveAttribute("aria-expanded", "false"));
-    fireEvent.click(faqButtons[0]);
-    expect(faqButtons[0]).toHaveAttribute("aria-expanded", "true");
+const sec = (o: Partial<import("@/components/site/tool-details-section").ToolSectionItem> & { id: string; sectionKey: string }) =>
+  ({ sectionType: "HTML", titleEn: "T", ...o }) as import("@/components/site/tool-details-section").ToolSectionItem;
+
+const db = {
+  sections: [
+    sec({ id: "1", sectionKey: "how_to_use", sectionType: "STEPS", sortOrder: 1, titleEn: "How to use", titleKh: "របៀបប្រើ", bodyHtmlEn: "<ol><li>Upload</li><li>Convert</li></ol>", bodyHtmlKh: "<ol><li>ផ្ទុកឡើង</li></ol>" }),
+    sec({ id: "2", sectionKey: "about", sortOrder: 2, titleEn: "About PDF to Word", titleKh: "អំពី", bodyHtmlEn: "<p>About body EN</p>", bodyHtmlKh: "<p>About body KH</p>" }),
+    sec({ id: "3", sectionKey: "tips", sortOrder: 3, titleEn: "Editor tip", bodyHtmlEn: "<p>Hand written tip</p>", bodyHtmlKh: null }),
+    sec({ id: "4", sectionKey: "hidden", sortOrder: 4, titleEn: "Secret section", bodyHtmlEn: "<p>x</p>", visible: false }),
+    sec({ id: "5", sectionKey: "privacy", sectionType: "PRIVACY", sortOrder: 5, titleEn: "Privacy", bodyHtmlEn: "<p>Private EN</p>", bodyHtmlKh: "<p>Private KH</p>" }),
+  ],
+  faqs: [
+    { id: "f1", sortOrder: 1, questionEn: "Custom question?", questionKh: "សំណួរ?", answerHtmlEn: "<p>Custom answer</p>", answerHtmlKh: "<p>ចម្លើយ</p>" },
+    { id: "f2", sortOrder: 2, questionEn: "English only?", questionKh: null, answerHtmlEn: "<p>EN answer</p>", answerHtmlKh: null },
+    { id: "f3", sortOrder: 3, questionEn: "Inactive question", answerHtmlEn: "<p>no</p>", active: false },
+  ],
+};
+
+describe("ToolDetailsSection (100% database driven)", () => {
+  it("renders sections, FAQs, format pills and privacy from the database, hiding hidden/inactive rows", () => {
+    render(<ToolDetailsSection locale="en" tool={tool} definition={pdfToWord} limitations={null} content={db} />);
+    expect(screen.getByText("Upload")).toBeInTheDocument();
+    expect(screen.getByText("About body EN")).toBeInTheDocument();
+    expect(screen.getByText("Editor tip")).toBeInTheDocument();
+    expect(screen.queryByText("Secret section")).toBeNull();
+    expect(screen.getByText("Private EN")).toBeInTheDocument();
+    expect(screen.getByText(".PDF")).toBeInTheDocument();
+    expect(screen.getByText(".DOCX")).toBeInTheDocument();
+    expect(screen.getByText("Custom question?")).toBeInTheDocument();
+    expect(screen.queryByText("Inactive question")).toBeNull();
+    expect(screen.getByRole("button", { name: /About PDF to Word/ })).toHaveAttribute("aria-expanded", "true");
+    const faqBtn = screen.getByRole("button", { name: /Custom question/ });
+    expect(faqBtn).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(faqBtn);
+    expect(faqBtn).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("renders one card, ignores boilerplate DB content and keeps edited content", () => {
-    render(
-      <ToolDetailsSection
-        locale="en"
-        tool={tool}
-        definition={pdfToWord}
-        limitations={null}
-        content={{
-          sections: [
-            { id: "1", sectionKey: "overview", sectionType: "HTML", titleEn: "About PDF to Word", bodyHtmlEn: "<p>x Upload .PDF files and get clean DOCX results in seconds, with no software installation required.</p>" },
-            { id: "2", sectionKey: "tips", sectionType: "HTML", titleEn: "Editor tip", bodyHtmlEn: "<p>Hand written tip</p>" },
-          ],
-          faqs: [
-            { id: "f1", questionEn: "Are my files kept private when using PDF to Word?", answerHtmlEn: "<p>generic</p>" },
-            { id: "f2", questionEn: "Custom question?", answerHtmlEn: "<p>Custom answer</p>" },
-          ],
-        }}
-      />,
-    );
-    expect(screen.getByRole("heading", { name: /How to use/i })).toBeInTheDocument();
-    expect(screen.getByText("Editor tip")).toBeInTheDocument();
-    expect(screen.getByText("Custom question?")).toBeInTheDocument();
-    expect(screen.queryByText(/kept private when using/)).toBeNull();
-    expect(screen.getByText("Will the layout match my PDF exactly?")).toBeInTheDocument();
+  it("shows Khmer copy and falls back to English per field when Khmer is blank", () => {
+    render(<ToolDetailsSection locale="kh" tool={tool} definition={pdfToWord} limitations={null} content={db} />);
+    expect(screen.getByText("ផ្ទុកឡើង")).toBeInTheDocument();
+    expect(screen.getByText("About body KH")).toBeInTheDocument();
+    expect(screen.getByText("Private KH")).toBeInTheDocument();
+    expect(screen.getByText("សំណួរ?")).toBeInTheDocument();
+    expect(screen.getByText("Hand written tip")).toBeInTheDocument(); // KH body null -> EN
+    expect(screen.getByText("English only?")).toBeInTheDocument(); // KH question null -> EN
+  });
+
+  it("renders nothing when the database has no content and the tool has no formats", () => {
+    const { container } = render(<ToolDetailsSection locale="en" tool={tool} definition={{ files: null, options: [] }} limitations={null} content={{ sections: [], faqs: [] }} />);
+    expect(container).toBeEmptyDOMElement();
   });
 });
 

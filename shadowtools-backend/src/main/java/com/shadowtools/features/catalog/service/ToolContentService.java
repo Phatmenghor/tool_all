@@ -50,10 +50,28 @@ public class ToolContentService {
                         && !Boolean.TRUE.equals(x.getArchived())
                         && x.getStatus().isUsable())
                 .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        return contentOf(t, false);
+    }
 
+    /** Staff: ALL sections and FAQs (hidden / inactive too) for one tool. */
+    public ToolContentDto getAdminContent(UUID toolId) {
+        ToolDefinition t = toolRepository.findByIdAndIsDeletedFalse(toolId).orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        return contentOf(t, true);
+    }
+
+    /** Staff preview: ALL sections + FAQs for any non-deleted tool, even when it is not public yet. */
+    public ToolContentDto getPreviewContent(String slug) {
+        ToolDefinition t = toolRepository.findBySlug(slug).stream()
+                .filter(x -> !Boolean.TRUE.equals(x.getIsDeleted()))
+                .findFirst()
+                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        return contentOf(t, true);
+    }
+
+    private ToolContentDto contentOf(ToolDefinition t, boolean includeHidden) {
         List<SectionDto> sections = sectionRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(t.getId())
                 .stream()
-                .filter(s -> Boolean.TRUE.equals(s.getVisible()))
+                .filter(s -> includeHidden || Boolean.TRUE.equals(s.getVisible()))
                 .map(s -> new SectionDto(
                         s.getId(), s.getSectionKey(), s.getSectionType(),
                         s.getTitleEn(), s.getTitleKh(), s.getSubtitleEn(), s.getSubtitleKh(),
@@ -64,7 +82,7 @@ public class ToolContentService {
 
         List<FaqItemDto> faqs = faqRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(t.getId())
                 .stream()
-                .filter(f -> Boolean.TRUE.equals(f.getActive()))
+                .filter(f -> includeHidden || Boolean.TRUE.equals(f.getActive()))
                 .map(f -> new FaqItemDto(
                         f.getId(), f.getQuestionEn(), f.getQuestionKh(),
                         sanitizer.sanitize(f.getAnswerHtmlEn()),

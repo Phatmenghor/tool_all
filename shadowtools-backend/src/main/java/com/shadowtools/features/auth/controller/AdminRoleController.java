@@ -55,7 +55,7 @@ public class AdminRoleController {
     @Transactional(readOnly = true)
     public ResponseEntity<ApiResponse<com.shadowtools.shared.dto.PaginationResponse<RoleResponse>>> search(@Valid @RequestBody RoleFilterRequest f) {
         String q = "%" + (f.getSearch() == null ? "" : f.getSearch().trim().toLowerCase().replace("%", "").replace("_", "")) + "%";
-        var page = roleRepository.search(q, com.shadowtools.shared.pagination.PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), "createdAt", "ASC"));
+        var page = roleRepository.search(q, com.shadowtools.shared.pagination.PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), f.getSortBy(), f.getSortDirection(), java.util.Set.of("createdAt", "updatedAt"), "createdAt", "ASC"));
         return ResponseEntity.ok(ApiResponse.success("Roles retrieved successfully", paginationMapper.toPaginationResponse(page, list -> list.stream().map(this::toResponse).toList())));
     }
 

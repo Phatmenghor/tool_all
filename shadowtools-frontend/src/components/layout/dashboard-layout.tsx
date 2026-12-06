@@ -51,7 +51,7 @@ export default function DashboardLayout({
         )}
       >
         <AdminNavbar onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} />
-        <main className="dashboard-main w-full flex-1 p-4 sm:p-6">
+        <main className="dashboard-main w-full min-w-0 max-w-full flex-1 overflow-x-hidden p-4 sm:p-6">
           {children}
         </main>
       </div>

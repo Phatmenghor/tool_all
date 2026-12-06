@@ -11,6 +11,9 @@ import java.util.UUID;
 public interface JobService {
     JobResponse submit(String toolSlug, List<MultipartFile> files, String optionsJson, String extraName, MultipartFile extra, String clientIp);
 
+    /** Admin live test: runs any non-deleted tool whose engine exists, bypassing publish / status gates. Does not count public usage. */
+    JobResponse submitPreview(String toolSlug, List<MultipartFile> files, String optionsJson, String extraName, MultipartFile extra, String clientIp);
+
     JobResponse status(UUID id, String token);
 
     record Download(Resource resource, String filename, String contentType, long size) {}

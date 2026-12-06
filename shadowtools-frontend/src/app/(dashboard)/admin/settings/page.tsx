@@ -18,11 +18,12 @@ import type { SiteSetting } from "@/redux/features/admin/store/thunks/admin-thun
 const API = "/api/v1/admin/settings";
 
 export default function AdminSettingsPage() {
-  const list = useServerList<SiteSetting>({ endpoint: `${API}/all` });
-  const [modal, setModal] = useState<{ open: boolean; setting: SiteSetting | null }>({ open: false, setting: null });
+  const list = useServerList<SiteSetting>({ endpoint: `${API}/all`, idKey: "key" });
+  const editing = list.ui.action === "edit" ? list.items.find((x) => x.key === list.ui.id) ?? null : null;
+  const modalOpen = list.ui.action === "create" || !!editing;
   const [deleting, setDeleting] = useState<SiteSetting | null>(null);
 
-  const columns = useMemo(() => settingsTableColumns({ onEdit: (s) => setModal({ open: true, setting: s }), onDelete: setDeleting }), []);
+  const columns = useMemo(() => settingsTableColumns({ onEdit: (s) => list.openAction("edit", s.key), onDelete: setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
@@ -35,7 +36,8 @@ export default function AdminSettingsPage() {
         buttonText="New"
         buttonTooltip="Create a setting"
         buttonIcon={<Plus className="h-3 w-3" />}
-        openModal={() => setModal({ open: true, setting: null })}
+        openModal={() => list.openAction("create")}
+        {...list.headerProps}
       />
       <DataTableWithPagination
         tableTitle="Settings"
@@ -48,12 +50,17 @@ export default function AdminSettingsPage() {
         currentPage={list.page}
         totalPages={list.totalPages}
         pageSize={list.pageSize}
+        onPageSizeChange={list.setPageSize}
         onPageChange={list.setPage}
+        viewKey={list.ui.action === "view" ? list.ui.id ?? null : null}
+        onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
+        onEditRow={(r) => list.openAction("edit", r.key)}
+        {...list.sortProps}
       />
       <SettingModal
-        open={modal.open}
-        setting={modal.setting}
-        onClose={() => setModal({ open: false, setting: null })}
+        open={modalOpen}
+        setting={editing}
+        onClose={list.closeAction}
         onSave={async (payload, isCreate) => {
           if (isCreate) await axiosClientWithAuth.post(API, payload);
           else await axiosClientWithAuth.put(`${API}/${payload.key}`, { value: payload.value, description: payload.description });

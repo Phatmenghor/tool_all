@@ -8,11 +8,13 @@ import {
   updateAdminToolService,
 } from "../thunks/tooladmin-thunks";
 
-export interface ToolFilters { search: string; pageNo: number; categorySlug: string; status: string }
+export interface ToolFilters { search: string; pageNo: number; pageSize: number; categorySlug: string; status: string }
+
+export const TOOL_DEFAULT_FILTERS: ToolFilters = { search: "", pageNo: 1, pageSize: 15, categorySlug: "ALL", status: "ALL" };
 
 const toolsSlice = createCrudSlice<ToolSummary, ToolFilters>({
   name: "adminTools",
-  initialFilters: { search: "", pageNo: 1, categorySlug: "ALL", status: "ALL" },
+  initialFilters: TOOL_DEFAULT_FILTERS,
   thunks: { fetchAll: fetchAdminToolsService, update: updateAdminToolService },
 });
 

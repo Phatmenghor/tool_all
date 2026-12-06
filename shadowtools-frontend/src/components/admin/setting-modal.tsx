@@ -49,10 +49,10 @@ export function SettingModal({ open, setting, onClose, onSave }: Props) {
   const dirty = isCreate ? !!(key || value) : value !== (setting?.value ?? "") || description !== (setting?.description ?? "");
 
   return (
-    <EntityFormModal isOpen={open} onClose={onClose} isCreate={isCreate} entityName="setting" isSubmitting={busy} isDirty={dirty} error={error} onSubmit={submit}>
+    <EntityFormModal isOpen={open} onClose={onClose} isCreate={isCreate} entityName="setting" isSubmitting={busy} isDirty={dirty} error={error} onSubmit={submit} size="lg">
       <div className="grid grid-cols-1 gap-4">
         <TextInput id="setting-key" label="Key" required value={key} onChange={setKey} disabled={busy || !isCreate} placeholder="Enter key (e.g. site.announcement)" />
-        <TextInput id="setting-value" label="Value" value={value} onChange={setValue} disabled={busy} />
+        <TextArea id="setting-value" label="Value" value={value} onChange={setValue} disabled={busy} rows={4} max={2000} />
         <TextArea id="setting-desc" label="Description" value={description} onChange={setDescription} disabled={busy} max={255} rows={2} />
       </div>
     </EntityFormModal>

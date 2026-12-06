@@ -10,7 +10,6 @@ import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { CategoryIcon } from "@/components/site/category-icon";
 import accountReducer from "@/redux/features/account/store/slice/account-slice";
 import type { JobResponse, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/types/catalog";
-import { buildToolGuide } from "@/lib/tool-guide";
 import { devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { textGroupOf } from "@/lib/text-tools";
@@ -82,117 +81,6 @@ describe("File & Archive Tools icons", () => {
   });
 });
 
-describe("File & Archive Tools guide copy", () => {
-  for (const locale of ["en", "kh"] as const) {
-    it(`writes a full, key-free guide with a tool-specific note for all 28 tools (${locale})`, () => {
-      for (const slug of SLUGS) {
-        const g = buildToolGuide({ tool: { name: `Tool ${slug}`, slug, strategy: "SERVER_PYTHON" }, definition: fileDef(), locale });
-        const all = [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a]), g.privacy];
-        expect(g.steps.length, slug).toBe(4);
-        expect(g.limits.length, slug).toBe(5);       // tool note + 2 group notes + size + local
-        expect(g.faqs.length, slug).toBe(5);         // tool question + 2 group questions + private + error
-        expect(g.about, slug).toContain(`Tool ${slug}`);
-        expect(g.inputFormats, slug).toEqual([]);    // "*" (any file) is not shown as a format pill
-        expect(g.outputFormats, slug).toEqual([".ZIP"]);
-        expect(g.clientSide, slug).toBe(false);
-        for (const s of all) {
-          expect(s, slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, slug).not.toContain("{{");
-          expect(s, slug).not.toContain("*");
-          expect(s.trim().length, slug).toBeGreaterThan(5);
-        }
-        if (locale === "kh") {
-          for (const s of [g.steps[1], g.about, g.limits[0], g.faqs[0].q, g.faqs[0].a, g.privacy]) expect(s, slug).toMatch(KHMER);
-        }
-      }
-    });
-  }
-
-  it("says 'any file' when a tool takes any file type", () => {
-    const g = buildToolGuide({ tool: { name: "File Hash Generator", slug: "file-hash-generator", strategy: "SERVER_PYTHON" }, definition: fileDef({ output: "text" }), locale: "en" });
-    expect(g.steps[0]).toMatch(/any file/);
-    expect(g.steps[3]).toMatch(/Copy/);
-    expect(g.outputFormats).toEqual([]);
-  });
-
-  it("lists real extensions for tools that need a specific type, including TAR.GZ", () => {
-    const g = buildToolGuide({ tool: { name: "ZIP to TAR.GZ", slug: "zip-to-tar-gz", strategy: "SERVER_PYTHON" }, definition: fileDef({ files: { label: "ZIP file", accept: [".zip"], min: 1, max: 1 }, output: "tar.gz" }), locale: "en" });
-    expect(g.inputFormats).toEqual([".ZIP"]);
-    expect(g.outputFormats).toEqual([".TAR.GZ"]);
-    expect(g.steps[0]).toMatch(/\.ZIP/);
-  });
-
-  it("paste-only tools (Base64 decoder) get a paste step instead of an upload step", () => {
-    const g = buildToolGuide({
-      tool: { name: "Base64 File Decoder", slug: "base64-file-decoder", strategy: "SERVER_PYTHON" },
-      definition: fileDef({ files: null as never, options: [{ name: "input", label: "Base64 text or data URI", type: "textarea", required: true, rows: 8 }], output: "file" }),
-      locale: "en",
-    });
-    expect(g.steps[0]).toMatch(/Paste or type/);
-    expect(g.steps[0]).toContain("Base64 text or data URI");
-  });
-
-  it("adds tool-specific advice where it matters", () => {
-    const g = (slug: string, locale: "en" | "kh" = "en") => buildToolGuide({ tool: { name: slug, slug, strategy: "SERVER_PYTHON" }, definition: fileDef(), locale });
-    expect(g("extract-zip-archive").faqs[0].a).toMatch(/ZIP bombs/);
-    expect(g("zip-inspector").faqs[0].a).toMatch(/not a virus scan/);
-    expect(g("file-hash-generator").limits.join(" ")).toMatch(/MD5 and SHA-1/);
-    expect(g("csv-to-excel").faqs[0].a).toMatch(/leading zeros/);
-    expect(g("excel-to-csv").faqs[0].a).toMatch(/formula/);
-    expect(g("sqlite-db-inspector").limits.join(" ")).toMatch(/read-only/);
-    expect(g("sqlite-db-inspector", "kh").limits.join(" ")).toMatch(/១០០/);
-    expect(g("file-encoding-converter").limits.join(" ")).toMatch(/Khmer/);
-    expect(g("split-file-into-chunks").limits.join(" ")).toMatch(/200 pieces/);
-  });
-
-  it("leaves the PDF, Image, Developer and Text guides untouched", () => {
-    const pdf = buildToolGuide({ tool: { name: "Merge PDF", slug: "merge-pdf", strategy: "SERVER_PYTHON" }, definition: { files: { label: "PDF files", accept: [".pdf"], min: 2, max: 20 }, options: [], output: "pdf" }, locale: "en" });
-    expect(pdf.limits.join(" ")).toMatch(/Password-protected/);
-    expect(pdf.inputFormats).toEqual([".PDF"]);
-    const dev = buildToolGuide({ tool: { name: "JWT Decoder", slug: "jwt-decoder", strategy: "SERVER_PYTHON" }, definition: fileDef({ files: null as never, output: "text" }), locale: "en" });
-    expect(dev.limits.join(" ")).toMatch(/signature is NOT verified/);
-    const text = buildToolGuide({ tool: { name: "Reverse", slug: "reverse-text", strategy: "SERVER_PYTHON" }, definition: fileDef({ files: null as never, output: "text" }), locale: "en" });
-    expect(text.faqs.map((f) => f.q).join(" ")).toMatch(/Is my text stored or shared/);
-  });
-});
-
-describe("backend file catalog", () => {
-  const path = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog/file-archive-tools.json");
-  const run = existsSync(path) ? it : it.skip;
-  type Entry = { slug: string; name: string; khName: string; shortDescription: string; khShortDesc: string; limitations: string; categoryCode: string; strategy: string; status: string; definition: ToolDefinitionJson };
-
-  run("matches the frontend's 28 slugs and renders a guide for every real definition in both languages", () => {
-    const catalog = JSON.parse(readFileSync(path, "utf8")) as Entry[];
-    expect(catalog.map((c) => c.slug)).toEqual(SLUGS);
-    for (const c of catalog) {
-      expect(c.categoryCode).toBe("cat_file");
-      expect(c.status).toBe("READY");
-      expect(c.strategy).toBe("SERVER_PYTHON");
-      expect(c.khName).toMatch(KHMER);
-      expect(c.khShortDesc).toMatch(KHMER);
-      expect(c.limitations.length).toBeGreaterThan(20);
-      expect(c.definition.output, c.slug).toBeTruthy();
-      if (c.slug === "base64-file-decoder") expect(c.definition.files, c.slug).toBeNull();
-      else {
-        expect(c.definition.files, c.slug).toBeTruthy();
-        expect(c.definition.files!.accept.length, c.slug).toBeGreaterThan(0);
-      }
-      for (const f of c.definition.options) {
-        expect(f.label.length, `${c.slug}.${f.name}`).toBeGreaterThan(1);
-        if (f.type === "select") expect((f.options ?? []).length, `${c.slug}.${f.name}`).toBeGreaterThan(1);
-      }
-      for (const locale of ["en", "kh"] as const) {
-        const g = buildToolGuide({ tool: { name: c.name, slug: c.slug, strategy: "SERVER_PYTHON" }, definition: c.definition, locale });
-        expect(g.steps.length, c.slug).toBeGreaterThanOrEqual(3);
-        for (const s of [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])]) {
-          expect(s, c.slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, c.slug).not.toContain("{{");
-        }
-      }
-    }
-  });
-});
-
 describe("File & Archive Tools dropzone", () => {
   const file = (name: string, size = 10) => new File([new Uint8Array(size).fill(1)], name);
   const drop = (zone: HTMLElement, files: File[]) => fireEvent.drop(zone, { dataTransfer: { files } });
@@ -227,7 +115,7 @@ describe("File & Archive Tools dropzone", () => {
 describe("File & Archive Tools in the workspace", () => {
   const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
   const detail = (over: Partial<ToolDetail["definition"]> = {}): ToolDetail => ({
-    tool: { id: "1", code: "file_001", name: "Create ZIP Archive", slug: "create-zip-archive", categorySlug: "file-archive-tools", categoryName: "File & Archive Tools", status: "READY", usable: true, featured: false },
+    tool: { id: "1", code: "file_001", name: "Create ZIP Archive", slug: "create-zip-archive", categorySlug: "file-archive-tools", categoryName: "File & Archive Tools", status: "READY", usable: true },
     definition: fileDef(over), canonicalUrl: "https://x.test/create-zip-archive", version: "1.0.0", related: [],
   });
   const renderTool = (d: ToolDetail) => {

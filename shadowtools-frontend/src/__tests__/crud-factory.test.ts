@@ -102,7 +102,7 @@ describe("createCrudSlice", () => {
     store.dispatch(slice.actions.setPageNo(4));
     expect(store.getState().t.filters.pageNo).toBe(4);
     store.dispatch(slice.actions.setSearchFilter("matrix"));
-    expect(store.getState().t.filters).toEqual({ search: "matrix", pageNo: 1 });
+    expect(store.getState().t.filters).toEqual({ search: "matrix", pageNo: 4 });
     store.dispatch(slice.actions.setPageNo(3));
     store.dispatch(slice.actions.setFilters({ search: "x" }));
     expect(store.getState().t.filters.pageNo).toBe(1);

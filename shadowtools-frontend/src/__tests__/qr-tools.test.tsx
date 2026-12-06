@@ -5,7 +5,6 @@ import { render } from "@testing-library/react";
 import { ResultPanel } from "@/components/tools/result-panel";
 import { CategoryIcon } from "@/components/site/category-icon";
 import type { JobResponse, ToolDefinitionJson } from "@/types/catalog";
-import { buildToolGuide } from "@/lib/tool-guide";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -76,45 +75,6 @@ describe("QR & Barcode Tools icons", () => {
   });
 });
 
-describe("QR & Barcode Tools guide copy", () => {
-  for (const locale of ["en", "kh"] as const) {
-    it(`writes a full, key-free guide with a tool-specific note for all 22 tools (${locale})`, () => {
-      for (const slug of SLUGS) {
-        const g = buildToolGuide({ tool: { name: `Tool ${slug}`, slug, strategy: "SERVER_PYTHON" }, definition: def(), locale });
-        const all = [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a]), g.privacy];
-        expect(g.steps.length, slug).toBe(4);
-        expect(g.limits.length, slug).toBe(5);
-        expect(g.faqs.length, slug).toBe(5);
-        expect(g.about, slug).toContain(`Tool ${slug}`);
-        expect(g.inputFormats, slug).toEqual([".PNG", ".JPG"]);
-        expect(g.outputFormats, slug).toEqual([".PNG", ".SVG"]);
-        for (const s of all) {
-          expect(s, slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, slug).not.toContain("{{");
-          expect(s.trim().length, slug).toBeGreaterThan(5);
-        }
-        if (locale === "kh") for (const s of [g.steps[1], g.about, g.limits[0], g.faqs[0].q, g.faqs[0].a, g.privacy]) expect(s, slug).toMatch(KHMER);
-      }
-    });
-  }
-
-  it("handles generators that take no upload", () => {
-    const g = buildToolGuide({ tool: { name: "Wi-Fi QR Code Generator", slug: "wifi-qr-generator", strategy: "SERVER_PYTHON" }, definition: def({ files: null as unknown as undefined }), locale: "en" });
-    expect(g.steps.length).toBe(4);
-    expect(g.steps[0]).not.toMatch(/Add your/i);
-    expect(g.steps[0]).toMatch(/Fill in/i);
-  });
-
-  it("tells people to read a report for scanners and to download for files", () => {
-    const rep = buildToolGuide({ tool: { name: "QR Code Scanner", slug: "qr-code-scanner", strategy: "SERVER_PYTHON" }, definition: def({ output: "json" }), locale: "en" });
-    expect(rep.steps[3]).toMatch(/read it here/i);
-    const file = buildToolGuide({ tool: { name: "Barcode Scanner", slug: "barcode-scanner", strategy: "SERVER_PYTHON" }, definition: def({ files: { label: "Pictures", accept: [".png"], min: 2, max: 2 } }), locale: "en" });
-    expect(file.steps[0]).toMatch(/2/);
-    expect(file.steps[3]).toMatch(/Download/);
-    expect(file.limits.join(" ")).toMatch(/2 files/);
-  });
-});
-
 describe("QR & Barcode Tools result panel", () => {
   const job = (over: Partial<JobResponse>): JobResponse => ({ id: "j", tool: "x", status: "SUCCEEDED", ...over }) as JobResponse;
 
@@ -144,36 +104,3 @@ describe("QR & Barcode Tools result panel", () => {
   });
 });
 
-describe("backend QR & Barcode catalog", () => {
-  const path = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog/qr-barcode-tools.json");
-  const run = existsSync(path) ? it : it.skip;
-  type Entry = { slug: string; name: string; khName: string; shortDescription: string; khShortDesc: string; limitations: string; categoryCode: string; strategy: string; status: string; definition: ToolDefinitionJson };
-
-  run("matches the frontend's 22 slugs and renders a guide for every real definition in both languages", () => {
-    const catalog = JSON.parse(readFileSync(path, "utf8")) as Entry[];
-    expect([...catalog.map((c) => c.slug)].sort()).toEqual([...SLUGS].sort());
-    for (const c of catalog) {
-      expect(c.categoryCode).toBe("cat_qr");
-      expect(c.status).toBe("READY");
-      expect(c.strategy).toBe("SERVER_PYTHON");
-      expect(c.khName).toMatch(KHMER);
-      expect(c.khShortDesc).toMatch(KHMER);
-      expect(c.limitations.length).toBeGreaterThan(20);
-      if (c.definition.files) expect(c.definition.files.accept.length, c.slug).toBeGreaterThan(0);
-      else expect(["styled-qr-code-generator", "qr-code-scanner", "barcode-scanner", "qr-from-pdf-scanner"]).not.toContain(c.slug);
-      expect(c.definition.output, c.slug).toBeTruthy();
-      for (const f of c.definition.options) {
-        expect(f.label.length, `${c.slug}.${f.name}`).toBeGreaterThan(1);
-        if (f.type === "select") expect((f.options ?? []).length, `${c.slug}.${f.name}`).toBeGreaterThan(1);
-      }
-      for (const locale of ["en", "kh"] as const) {
-        const g = buildToolGuide({ tool: { name: c.name, slug: c.slug, strategy: "SERVER_PYTHON" }, definition: c.definition, locale });
-        expect(g.steps.length, c.slug).toBeGreaterThanOrEqual(3);
-        for (const s of [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])]) {
-          expect(s, c.slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, c.slug).not.toContain("{{");
-        }
-      }
-    }
-  });
-});

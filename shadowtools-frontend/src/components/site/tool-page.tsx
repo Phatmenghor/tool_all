@@ -6,9 +6,8 @@ import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { JsonLd } from "@/components/site/json-ld";
 import { ToolCard } from "@/components/site/tool-card";
 import { AppBadge, AppLink } from "@/components/custom";
-import { ToolContentPayload, ToolDetailsSection } from "@/components/site/tool-details-section";
+import { pick, ToolContentPayload, ToolDetailsSection } from "@/components/site/tool-details-section";
 import { toolVisual } from "@/lib/tool-visual";
-import { buildToolGuide } from "@/lib/tool-guide";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { FavoriteToolButton } from "@/components/site/favorite-tool-button";
 import { AdSlot } from "@/components/site/ad-slot";
@@ -53,8 +52,12 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
   const adsEnabled = settings["ads.enabled"] === "true";
   const { tool, definition } = d;
   const path = ROUTES.PUBLIC.TOOL(tool.slug);
-  // Same FAQ the guide card shows, so the FAQPage JSON-LD always matches the visible content (and the active language).
-  const faq = buildToolGuide({ tool, definition, limitations: d.limitations, locale }).faqs;
+  // Same FAQ the guide card shows (straight from the database), so the FAQPage JSON-LD always matches the visible content and language.
+  const stripTags = (h: string) => h.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const faq = (content.faqs ?? [])
+    .filter((f) => f.active !== false)
+    .map((f) => ({ q: pick(locale === "kh", f.questionKh, f.questionEn), a: stripTags(pick(locale === "kh", f.answerHtmlKh, f.answerHtmlEn)) }))
+    .filter((f) => f.q && f.a);
   const live = isLive(tool.status);
   const visual = toolVisual(tool.slug);
 

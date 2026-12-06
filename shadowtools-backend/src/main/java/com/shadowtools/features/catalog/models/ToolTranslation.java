@@ -38,6 +38,9 @@ public class ToolTranslation extends BaseUUIDEntity {
     @Column(name = "keywords", length = 500)
     private String keywords;
 
+    @Column(name = "limitations", length = 1000)
+    private String limitations;
+
     @Column(name = "needs_review", nullable = false)
     private Boolean needsReview = false;
 }

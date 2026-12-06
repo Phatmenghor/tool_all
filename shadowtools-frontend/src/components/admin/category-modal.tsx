@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { showToast } from "@/components/shared/common/show-toast";
-import { SelectInput, slugify, TextArea, TextInput } from "@/components/admin/entity-fields";
+import { FormSection, SelectInput, slugify, TextArea, TextInput } from "@/components/admin/entity-fields";
 import type { CategorySummary } from "@/types/catalog";
 
 const STATUS = ["PLANNED", "ACTIVE", "DISABLED"].map((s) => ({ value: s, label: s }));
@@ -42,12 +42,11 @@ export function CategoryModal({ open, category, onClose, onSave }: Props) {
   const submit = async (e?: React.BaseSyntheticEvent) => {
     e?.preventDefault();
     if (form.name.trim().length < 2) return setError("Name must be at least 2 characters");
-    if (isCreate && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(form.slug)) return setError("Slug: lowercase letters, digits and dashes");
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(form.slug.trim())) return setError("Slug: lowercase letters, digits and dashes");
     setBusy(true);
     setError(null);
     try {
-      const payload: Record<string, unknown> = { ...form };
-      if (!isCreate) { delete payload.slug; delete payload.icon; }
+      const payload: Record<string, unknown> = { ...form, name: form.name.trim(), slug: form.slug.trim() };
       await onSave(category?.id ?? null, payload);
       showToast.success(`${form.name} ${isCreate ? "created" : "updated"} successfully`);
       onClose();
@@ -59,20 +58,20 @@ export function CategoryModal({ open, category, onClose, onSave }: Props) {
   };
 
   return (
-    <EntityFormModal isOpen={open} onClose={onClose} isCreate={isCreate} entityName="category" isSubmitting={busy} isDirty={JSON.stringify(form) !== initial} error={error} onSubmit={submit} className="max-w-3xl">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <TextInput id="cat-name" label="Name" required value={form.name} onChange={set("name")} disabled={busy} />
-        <SelectInput id="cat-status" label="Status" value={form.status} onChange={set("status")} options={STATUS} disabled={busy} />
-        {isCreate && (
-          <>
-            <TextInput id="cat-slug" label="Slug" required value={form.slug} onChange={(v) => { setSlugTouched(true); set("slug")(slugify(v)); }} disabled={busy} placeholder="Enter slug (e.g. image-tools)" />
-            <TextInput id="cat-icon" label="Icon" value={form.icon} onChange={set("icon")} disabled={busy} placeholder="Enter icon name (e.g. FileText)" />
-          </>
-        )}
-        <TextArea id="cat-desc" label="Description" value={form.description} onChange={set("description")} disabled={busy} className="md:col-span-2" />
-        <TextInput id="cat-seo" label="SEO title" value={form.seoTitle} onChange={set("seoTitle")} disabled={busy} className="md:col-span-2" />
-        <TextArea id="cat-seod" label="SEO description" value={form.seoDescription} onChange={set("seoDescription")} disabled={busy} max={400} className="md:col-span-2" />
-        <TextArea id="cat-intro" label="Intro content" value={form.introContent} onChange={set("introContent")} disabled={busy} rows={5} max={4000} className="md:col-span-2" />
+    <EntityFormModal isOpen={open} onClose={onClose} isCreate={isCreate} entityName="category" isSubmitting={busy} isDirty={JSON.stringify(form) !== initial} error={error} onSubmit={submit} size="2xl">
+      <div className="space-y-6">
+        <FormSection title="General">
+          <TextInput id="cat-name" label="Name" required value={form.name} onChange={set("name")} disabled={busy} />
+          <SelectInput id="cat-status" label="Status" value={form.status} onChange={set("status")} options={STATUS} disabled={busy} />
+          <TextInput id="cat-slug" label="Slug" required value={form.slug} onChange={(v) => { setSlugTouched(true); set("slug")(slugify(v)); }} disabled={busy} placeholder="Enter slug (e.g. image-tools)" />
+          <TextInput id="cat-icon" label="Icon" value={form.icon} onChange={set("icon")} disabled={busy} placeholder="Enter icon name (e.g. FileText)" />
+          <TextArea id="cat-desc" label="Description" value={form.description} onChange={set("description")} disabled={busy} className="md:col-span-2" />
+        </FormSection>
+        <FormSection title="SEO & Content" description="Shown on the public category page and in search results.">
+          <TextInput id="cat-seo" label="SEO title" value={form.seoTitle} onChange={set("seoTitle")} disabled={busy} className="md:col-span-2" />
+          <TextArea id="cat-seod" label="SEO description" value={form.seoDescription} onChange={set("seoDescription")} disabled={busy} max={400} className="md:col-span-2" />
+          <TextArea id="cat-intro" label="Intro content" value={form.introContent} onChange={set("introContent")} disabled={busy} rows={5} max={4000} className="md:col-span-2" />
+        </FormSection>
       </div>
     </EntityFormModal>
   );

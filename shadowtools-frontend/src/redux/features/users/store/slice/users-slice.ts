@@ -12,9 +12,11 @@ import {
   updateUserService,
 } from "../thunks/users-thunks";
 
+export const USER_DEFAULT_FILTERS: UserFilters = { search: "", pageNo: 1, pageSize: 15, role: "ALL", status: "ALL", authProvider: "ALL" };
+
 const usersSlice = createCrudSlice<AdminUserResponseModel, UserFilters>({
   name: "users",
-  initialFilters: { search: "", pageNo: 1, role: "ALL", status: "ALL", authProvider: "ALL" },
+  initialFilters: USER_DEFAULT_FILTERS,
   thunks: {
     fetchAll: fetchAllUsersService,
     fetchById: fetchUserByIdService,
@@ -24,6 +26,6 @@ const usersSlice = createCrudSlice<AdminUserResponseModel, UserFilters>({
   },
 });
 
-export const { setSearchFilter, setPageNo, setFilters, clearError, clearSelected, resetFilters, resetState } =
+export const { setSearchFilter, setPageNo, setFilters, clearError, clearSelected, setPageSize, hydrateFilters, resetFilters, resetState } =
   usersSlice.actions;
 export default usersSlice.reducer;

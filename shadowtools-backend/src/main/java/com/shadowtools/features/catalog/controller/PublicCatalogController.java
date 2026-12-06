@@ -72,14 +72,6 @@ public class PublicCatalogController {
         return ResponseEntity.ok(ApiResponse.success("Recent tools retrieved successfully", catalogService.getRecent(limit, normLocale(lang, acceptLang))));
     }
 
-    @GetMapping("/tools/featured")
-    public ResponseEntity<ApiResponse<List<ToolSummary>>> featured(
-            @RequestParam(defaultValue = "8") @Min(1) @Max(50) int limit,
-            @RequestParam(required = false) String lang,
-            @RequestHeader(value = "Accept-Language", required = false) String acceptLang) {
-        return ResponseEntity.ok(ApiResponse.success("Featured tools retrieved successfully", catalogService.getFeatured(limit, normLocale(lang, acceptLang))));
-    }
-
     @GetMapping("/tools/{slug}")
     public ResponseEntity<ApiResponse<ToolDetail>> tool(
             @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 100) String slug,

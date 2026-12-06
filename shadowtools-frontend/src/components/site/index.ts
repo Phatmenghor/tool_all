@@ -11,6 +11,7 @@ export { FavoriteToolButton } from "./favorite-tool-button";
 export { JsonLd } from "./json-ld";
 export { LocaleSwitcher } from "./locale-switcher";
 export { FadeIn, StaggerGrid, StaggerItem, Tilt3D } from "./motion-primitives";
+export { OfflineBanner } from "./offline-banner";
 export { PageSection } from "./page-section";
 export { SearchBox } from "./search-box";
 export { SiteFooter } from "./site-footer";

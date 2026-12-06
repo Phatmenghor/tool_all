@@ -7,16 +7,16 @@ export type AuthProvider = "LOCAL" | "GOOGLE" | "BOTH";
 export interface AuthInfo { authProvider?: AuthProvider; emailVerified?: boolean; hasPassword?: boolean; googleLinked?: boolean }
 
 const TONE = {
-  google: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-  email: "bg-slate-500/10 text-slate-600 dark:text-slate-300",
-  both: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
-  ok: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  warn: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  muted: "bg-muted text-muted-foreground",
+  google: "text-blue-700 dark:text-blue-400",
+  email: "text-muted-foreground",
+  both: "text-violet-700 dark:text-violet-400",
+  ok: "text-emerald-700 dark:text-emerald-400",
+  warn: "text-amber-700 dark:text-amber-400",
+  muted: "text-muted-foreground",
 };
 
 export function Pill({ tone, children, testId }: { tone: keyof typeof TONE; children: React.ReactNode; testId?: string }) {
-  return <span data-testid={testId} className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${TONE[tone]}`}>{children}</span>;
+  return <span data-testid={testId} className={`inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium ${TONE[tone]}`}>{children}</span>;
 }
 
 /** Sign-in method pill: Google / Email / Google + Email (older rows without authProvider count as Email). */
@@ -32,7 +32,7 @@ export function SignInPill({ user }: { user: AuthInfo }) {
 export function VerifiedMark({ verified }: { verified?: boolean }) {
   const { t } = useOptionalI18n();
   if (!verified) return null;
-  return <span data-testid="email-verified-mark" title={t("signIn.verified")} aria-label={t("signIn.verified")} className="inline-flex text-emerald-500"><Check className="h-3.5 w-3.5" /></span>;
+  return <span data-testid="email-verified-mark" title={t("signIn.verified")} aria-label={t("signIn.verified")} className="inline-flex text-emerald-700 dark:text-emerald-400"><Check className="h-3.5 w-3.5" /></span>;
 }
 
 export function useSignInRows(user: AuthInfo) {

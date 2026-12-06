@@ -1,14 +1,10 @@
 "use client";
 
 import React from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
-import Loading from "@/components/shared/common/loading";
-import { CancelButton } from "@/components/shared/form-field/cancel-button";
-import { SubmitButton } from "@/components/shared/form-field/submid-button";
-import { FormHeader } from "@/components/shared/form-field/form-header";
-import { FormBody } from "@/components/shared/form-field/form-body";
-import { FormFooter } from "@/components/shared/form-field/form-footer";
-import { cn } from "@/lib/utils";
+import { Pencil, Plus } from "lucide-react";
+import { AppButton } from "@/components/custom/app-button";
+import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, AppModalIcon, type AppModalSize } from "@/components/custom/app-modal";
+import { AppSkeleton } from "@/components/custom/app-skeleton";
 
 interface EntityFormModalProps {
   isOpen: boolean;
@@ -21,13 +17,22 @@ interface EntityFormModalProps {
   isFetchingDetail?: boolean;
   error?: string | null;
   onSubmit: (e?: React.BaseSyntheticEvent) => void | Promise<void>;
+  size?: AppModalSize;
+  /** Replaces the default round icon badge. */
+  icon?: React.ReactNode;
+  title?: string;
+  description?: string;
+  /** Mode badge next to the title (defaults to "New" / "Editing"). */
+  badge?: React.ReactNode;
+  submitLabel?: string;
+  cancelLabel?: string;
   className?: string;
   children: React.ReactNode;
 }
 
 /**
- * Create/edit dialog shell composed from E_MENU's form-field pieces (FormHeader / FormBody / FormFooter /
- * CancelButton / SubmitButton). Every entity modal in E_MENU repeats this exact structure; here it lives once.
+ * Create / edit dialog built on AppModal: Header (icon, title, description) + <form> wrapping scrollable Body and sticky Footer
+ * (Cancel + Submit with spinner). Looks 1:1 like the detail and confirm modals.
  */
 export function EntityFormModal({
   isOpen,
@@ -39,57 +44,49 @@ export function EntityFormModal({
   isFetchingDetail = false,
   error,
   onSubmit,
+  size = "lg",
+  icon,
+  title,
+  description,
+  badge,
+  submitLabel,
+  cancelLabel = "Cancel",
   className,
   children,
 }: EntityFormModalProps) {
+  const canSubmit = !isSubmitting && (isCreate || isDirty);
+  const hint = isSubmitting
+    ? isCreate ? `Creating ${entityName}...` : `Updating ${entityName}...`
+    : isDirty ? "You have unsaved changes" : isCreate ? undefined : "No changes made";
   return (
-    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent
-        className={cn(
-          "max-w-2xl max-h-[92vh] p-0 gap-0 flex flex-col overflow-hidden rounded-[20px] border border-border bg-card text-card-foreground shadow-2xl transition-all",
-          className
-        )}
-      >
-        <FormHeader
-          title={isCreate ? `Create new ${entityName}` : `Update ${entityName}`}
-          description={isCreate ? `Fill out the form to create a new ${entityName}` : `Update the ${entityName} information below`}
-          showAvatar={false}
-          isCreate={isCreate}
-        />
-
-        {!isCreate && isFetchingDetail ? (
-          <div className="p-6 flex items-center justify-center min-h-[240px] flex-1">
-            <Loading />
+    <AppModal open={isOpen} onClose={onClose} size={size} className={className}>
+      <AppModalHeader
+        title={title ?? (isCreate ? `Create new ${entityName}` : `Update ${entityName}`)}
+        description={description ?? (isCreate ? `Fill out the form to create a new ${entityName}` : `Update the ${entityName} information below`)}
+        leading={icon ?? <AppModalIcon tone={isCreate ? "primary" : "edit"}>{isCreate ? <Plus /> : <Pencil />}</AppModalIcon>}
+        badge={badge ?? <span className={`shrink-0 text-xs font-semibold uppercase tracking-wide ${isCreate ? "text-primary" : "text-amber-700 dark:text-amber-400"}`}>{isCreate ? "New" : "Editing"}</span>}
+      />
+      {!isCreate && isFetchingDetail ? (
+        <AppModalBody>
+          <div data-testid="form-loading" className="space-y-4">
+            <AppSkeleton className="h-10 w-full" />
+            <AppSkeleton className="h-10 w-full" />
+            <AppSkeleton className="h-24 w-full" />
           </div>
-        ) : (
-          <form onSubmit={onSubmit} className="flex flex-col flex-1 overflow-hidden">
-            <FormBody>
-              {error && (
-                <div className="p-4 bg-destructive/10 border border-destructive rounded-lg" role="alert">
-                  <p className="text-sm text-destructive font-medium">{error}</p>
-                </div>
-              )}
-              {children}
-            </FormBody>
-            <FormFooter
-              isSubmitting={isSubmitting}
-              isDirty={isDirty}
-              isCreate={isCreate}
-              createMessage={`Creating ${entityName}...`}
-              updateMessage={`Updating ${entityName}...`}
-            >
-              <CancelButton onClick={onClose} disabled={isSubmitting} />
-              <SubmitButton
-                isSubmitting={isSubmitting}
-                isDirty={isDirty}
-                isCreate={isCreate}
-                createText={`Create ${entityName}`}
-                updateText={`Update ${entityName}`}
-              />
-            </FormFooter>
-          </form>
-        )}
-      </DialogContent>
-    </Dialog>
+        </AppModalBody>
+      ) : (
+        <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col" noValidate>
+          <AppModalBody error={error}>{children}</AppModalBody>
+          <AppModalFooter hint={hint}>
+            <AppButton type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
+              {cancelLabel}
+            </AppButton>
+            <AppButton type="submit" loading={isSubmitting} loadingText={isCreate ? "Creating..." : "Updating..."} disabled={!canSubmit}>
+              {submitLabel ?? (isCreate ? `Create ${entityName}` : `Update ${entityName}`)}
+            </AppButton>
+          </AppModalFooter>
+        </form>
+      )}
+    </AppModal>
   );
 }

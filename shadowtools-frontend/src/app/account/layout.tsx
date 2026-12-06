@@ -10,7 +10,7 @@ import { ProfileHero } from "@/components/profile/profile-hero";
 import { AccountPageSkeleton } from "@/components/custom";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
-import { getToken } from "@/utils/local-storage/token";
+import { hasAuthSession } from "@/utils/local-storage/token";
 import { canAccessAdmin } from "@/lib/access";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +29,7 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
 
   const staff = canAccessAdmin(currentUser);
   useEffect(() => {
-    if (!getToken()) router.replace(`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(pathname)}`);
+    if (!hasAuthSession()) router.replace(`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(pathname)}`);
     else if (staff) router.replace(ROUTES.DASHBOARD.PROFILE); // staff have their own profile inside the admin console
   }, [router, pathname, staff]);
 

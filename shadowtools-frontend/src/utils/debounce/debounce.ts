@@ -34,3 +34,6 @@ export function debounce<
     timeoutId = setTimeout(() => func(...args), delay);
   };
 }
+
+/** Delay (ms) before a typed search is sent to the API. */
+export const SEARCH_DEBOUNCE_MS = 600;

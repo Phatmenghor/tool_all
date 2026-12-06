@@ -6,6 +6,17 @@ import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.catalog.dto.CatalogDtos.*;
 import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
 import com.shadowtools.features.catalog.service.CatalogService;
+import com.shadowtools.features.catalog.service.ToolContentService;
+import com.shadowtools.features.catalog.service.ToolUsability;
+import com.shadowtools.features.jobs.dto.JobDtos.JobResponse;
+import com.shadowtools.shared.utils.ClientIpUtils;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.web.multipart.MultipartFile;
 import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
 import com.shadowtools.features.jobs.service.JobService;
 import com.shadowtools.features.jobs.service.WorkerClient;
@@ -41,10 +52,59 @@ public class AdminController {
     private final WorkerClient workerClient;
     private final AuditLogService auditLogService;
     private final SecurityUtils securityUtils;
+    private final ToolUsability toolUsability;
+    private final ToolContentService toolContentService;
 
     @PostMapping("/tools/all")
     public ResponseEntity<ApiResponse<PaginationResponse<ToolSummary>>> tools(@Valid @RequestBody ToolFilterRequest filter) {
         return ResponseEntity.ok(ApiResponse.success("Tools retrieved successfully", catalogService.searchTools(filter, true)));
+    }
+
+    /** Staff preview of ANY non-deleted tool (also PLANNED / unpublished / disabled): detail + guide content + availability flags in one call. */
+    @GetMapping("/tools/preview/{slug}")
+    @Transactional(readOnly = true)
+    public ResponseEntity<ApiResponse<AdminToolPreviewResponse>> previewTool(
+            @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 100) String slug,
+            @RequestHeader(value = "Accept-Language", required = false) String acceptLang) {
+        ToolDetail detail = catalogService.getToolForAdmin(slug, normLocale(acceptLang));
+        var content = toolContentService.getPreviewContent(slug);
+        var def = toolRepository.findBySlug(slug).stream().filter(x -> !Boolean.TRUE.equals(x.getIsDeleted())).findFirst().orElseThrow();
+        AdminToolPreviewResponse out = new AdminToolPreviewResponse(detail, toolUsability.isEngineAvailable(def), toolUsability.isPubliclyVisibleAndUsable(def),
+                toolUsability.effectiveEngineCode(def), toolUsability.effectiveStrategy(def), content,
+                catalogService.getToolTranslations(def.getId()),
+                Boolean.TRUE.equals(def.getPublished()), Boolean.TRUE.equals(def.getEnabled()), Boolean.TRUE.equals(def.getActive()));
+        return ResponseEntity.ok(ApiResponse.success("Tool preview retrieved successfully", out));
+    }
+
+    @PutMapping("/tools/{id}/translations")
+    public ResponseEntity<ApiResponse<Map<String, ToolTranslationDto>>> updateTranslations(@PathVariable UUID id, @Valid @RequestBody ToolTranslationsUpdate body) {
+        catalogService.updateToolTranslations(id, body);
+        return ResponseEntity.ok(ApiResponse.success("Tool texts saved successfully", catalogService.getToolTranslations(id)));
+    }
+
+    @PutMapping("/tools/{id}/definition")
+    public ResponseEntity<ApiResponse<Void>> updateDefinition(@PathVariable UUID id, @Valid @RequestBody ToolDefinitionUpdate body) {
+        catalogService.updateToolDefinition(id, body.definition());
+        return ResponseEntity.ok(ApiResponse.success("Tool definition saved successfully"));
+    }
+
+    /** Staff live test: same multipart contract as the public job endpoint, but allowed for tools that are not public. */
+    @PostMapping(value = "/tools/preview/jobs", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ApiResponse<JobResponse>> previewJob(
+            @RequestParam("tool") @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 100) String tool,
+            @RequestParam(value = "options", required = false) @Size(max = 2_100_000) String options,
+            @RequestPart(value = "files", required = false) List<MultipartFile> files,
+            @RequestParam(value = "extraName", required = false) @Size(max = 60) String extraName,
+            @RequestPart(value = "extra", required = false) MultipartFile extra,
+            HttpServletRequest request) {
+        JobResponse job = jobService.submitPreview(tool, files == null ? List.of() : files, options, extraName, extra, ClientIpUtils.getClientIp(request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Preview processing completed", job));
+    }
+
+    private static String normLocale(String acceptLang) {
+        if (acceptLang == null) return "en";
+        String low = acceptLang.trim().toLowerCase(Locale.ROOT);
+        return low.startsWith("km") || low.startsWith("kh") ? "kh" : "en";
     }
 
     @PutMapping("/tools/{id}")

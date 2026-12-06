@@ -25,7 +25,7 @@ class RedisCacheConfigTest {
 
     private static ToolSummary tool(String slug) {
         return new ToolSummary(UUID.randomUUID(), "T_" + slug, "Tool " + slug, slug, "cat-a", "Cat A", "Table2", "Short text",
-                "WORKER", "engine-" + slug, ToolStatus.READY, true, true,
+                "WORKER", "engine-" + slug, ToolStatus.READY, true,
                 LocalDateTime.of(2026, 12, 5, 10, 30, 15), LocalDateTime.of(2026, 12, 5, 11, 0), null, null);
     }
 

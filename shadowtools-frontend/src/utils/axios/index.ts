@@ -4,8 +4,9 @@ import axios, {
   AxiosResponse,
   InternalAxiosRequestConfig,
 } from "axios";
-import { clearToken, getToken } from "../local-storage/token";
-import { clearUserInfo } from "../local-storage/userInfo";
+import { clearToken, getRefreshToken, getToken, storeRefreshToken, storeToken } from "../local-storage/token";
+import { clearUserInfo, storeUserInfo } from "../local-storage/userInfo";
+import type { UserAuthResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
 import { toast } from "sonner";
 
 // Define types
@@ -14,11 +15,60 @@ type RequestMetadata = {
   requestId: string;
 };
 
-// Extend AxiosRequestConfig to include metadata
+// Extend AxiosRequestConfig to include metadata and retry flag
 declare module "axios" {
   interface InternalAxiosRequestConfig {
     metadata?: RequestMetadata;
+    _retry?: boolean;
   }
+}
+
+export const AUTH_REFRESHED_EVENT = "st:auth-refreshed";
+
+const SKIP_REFRESH_PATHS = [
+  "/api/v1/auth/login",
+  "/api/v1/auth/google",
+  "/api/v1/auth/refresh",
+  "/api/v1/auth/logout",
+];
+
+let activeRefreshPromise: Promise<UserAuthResponseModel | null> | null = null;
+
+/**
+ * Single-flight refresh of the access/refresh token pair using POST /api/v1/auth/refresh.
+ * Concurrent 401 responses await the same in-flight promise so only one refresh request runs.
+ */
+export async function refreshAuthSession(): Promise<UserAuthResponseModel | null> {
+  if (typeof window === "undefined") return null;
+  if (activeRefreshPromise) return activeRefreshPromise;
+
+  const refreshToken = getRefreshToken();
+  if (!refreshToken) return null;
+
+  activeRefreshPromise = (async () => {
+    try {
+      const baseURL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
+      const res = await axios.post<{ data?: UserAuthResponseModel }>(
+        `${baseURL}/api/v1/auth/refresh`,
+        { refreshToken },
+        { timeout: 15000, headers: { "Content-Type": "application/json" } }
+      );
+      const session = res.data?.data;
+      if (!session?.accessToken) return null;
+
+      storeToken(session.accessToken, session.expiresIn);
+      storeRefreshToken(session.refreshToken);
+      storeUserInfo(session);
+      window.dispatchEvent(new CustomEvent(AUTH_REFRESHED_EVENT, { detail: session }));
+      return session;
+    } catch {
+      return null;
+    } finally {
+      activeRefreshPromise = null;
+    }
+  })();
+
+  return activeRefreshPromise;
 }
 
 // Environment detection
@@ -444,19 +494,32 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
 
       return response;
     },
-    (error: unknown) => {
+    async (error: unknown) => {
       const err = error as AxiosError;
+      const originalConfig = err.config as InternalAxiosRequestConfig | undefined;
 
       if (err.response?.status === 401 && isBrowser) {
-        // Token missing / expired / revoked: always drop stale credentials. Only protected areas bounce to the sign-in page;
-        // public pages (tools, pricing ...) keep working anonymously.
+        const reqUrl = originalConfig?.url ?? "";
+        const skipRefresh = SKIP_REFRESH_PATHS.some((p) => reqUrl.includes(p));
+
+        if (requiresAuth && originalConfig && !originalConfig._retry && !skipRefresh) {
+          originalConfig._retry = true;
+          const refreshed = await refreshAuthSession();
+          if (refreshed?.accessToken) {
+            originalConfig.headers = originalConfig.headers || {};
+            originalConfig.headers["Authorization"] = `Bearer ${refreshed.accessToken}`;
+            return axiosInstance(originalConfig);
+          }
+        }
+
+        // Refresh unavailable or failed: drop stale credentials and bounce protected areas to sign-in.
         const path = window.location.pathname;
         clearToken();
         clearUserInfo();
         const protectedArea = path.startsWith("/admin") || path.startsWith("/account");
         if (protectedArea) {
           toast.message("Please sign in to continue");
-          window.location.href = `/login?next=${encodeURIComponent(path)}`;
+          window.location.href = `/login?next=${encodeURIComponent(path + window.location.search)}`;
         }
       }
       const requestId = err.config?.metadata?.requestId || "unknown";

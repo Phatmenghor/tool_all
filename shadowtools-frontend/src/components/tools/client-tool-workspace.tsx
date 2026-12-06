@@ -22,10 +22,15 @@ function mergeDefaults(fields: ToolDetail["definition"]["options"], presetOption
 }
 
 export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
+  const kh = locale === "kh";
   const { tool, definition, presetOptions } = detail;
   const fields = useMemo(() => definition.options ?? [], [definition.options]);
   const engineCode = tool.engineCode || tool.slug;
+  // Database-first copy (definition.workspace); the engine's built-in strings are only a fallback.
+  const ws = definition.workspace;
+  const inputLabel = (kh && ws?.inputLabelKh?.trim() ? ws.inputLabelKh : ws?.inputLabelEn?.trim()) || null;
+  const inputPlaceholder = (kh && ws?.inputPlaceholderKh?.trim() ? ws.inputPlaceholderKh : ws?.inputPlaceholderEn?.trim()) || null;
 
   const [engine, setEngine] = useState<ClientTool | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -37,6 +42,18 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const [runError, setRunError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  // A different tool (slug / engine) must never inherit the previous tool's input, output or options.
+  useEffect(() => {
+    setText("");
+    setLocalFiles([]);
+    setOutput(null);
+    setRunError(null);
+    setLoadError(null);
+    setEngine(null);
+    setValues(mergeDefaults(fields, presetOptions));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tool.slug, engineCode]);
 
   useEffect(() => {
     let cancelled = false;
@@ -56,6 +73,12 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
       cancelled = true;
     };
   }, [engineCode]);
+
+  const examples = useMemo(() => {
+    const db = (ws?.examples ?? []).filter((e) => e && e.text);
+    if (db.length > 0) return db.map((e) => ({ label: (kh && e.labelKh?.trim() ? e.labelKh : e.label) || e.label, text: e.text, textKh: e.textKh, options: e.options as Record<string, unknown> | undefined }));
+    return (engine?.examples ?? []) as { label: string; text: string; textKh?: string | null; options?: Record<string, unknown> }[];
+  }, [ws, kh, engine]);
 
   const execute = useCallback(
     async (nextText: string, nextValues: OptionValues, activeEngine: ClientTool | null, filesArg?: File[]) => {
@@ -144,19 +167,20 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
           Runs locally in your browser — your data never leaves this device
         </p>
-        {engine?.examples && engine.examples.length > 0 && (
+        {examples.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted-foreground">Examples:</span>
-            {engine.examples.map((ex) => (
+            {examples.map((ex) => (
               <button
                 key={ex.label}
                 type="button"
-                onClick={() => {
-                  const nextOpts = mergeDefaults(fields, { ...(presetOptions ?? {}), ...(ex.options ?? {}) });
-                  setText(ex.text);
-                  setValues(nextOpts);
-                  void execute(ex.text, nextOpts, engine);
-                }}
+                  onClick={() => {
+                    const nextOpts = mergeDefaults(fields, { ...(presetOptions ?? {}), ...(ex.options ?? {}) });
+                    const nextText = kh && ex.textKh && ex.textKh.trim() ? ex.textKh : ex.text;
+                    setText(nextText);
+                    setValues(nextOpts);
+                    void execute(nextText, nextOpts, engine);
+                  }}
                 className="rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium transition hover:bg-muted"
               >
                 {ex.label}
@@ -202,7 +226,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label htmlFor="client-tool-input" className="text-sm font-medium">
-                {engine?.inputLabel ?? t("workspace.input")}
+                {inputLabel ?? engine?.inputLabel ?? t("workspace.input")}
               </label>
               <span className="text-xs text-muted-foreground">{t("workspace.chars", { count: text.length })}</span>
             </div>
@@ -210,7 +234,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
               id="client-tool-input"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={engine?.inputPlaceholder ?? t("workspace.inputPlaceholder")}
+              placeholder={inputPlaceholder ?? engine?.inputPlaceholder ?? t("workspace.inputPlaceholder")}
               rows={10}
               className="w-full rounded-2xl border bg-background p-4 font-mono text-sm outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
             />

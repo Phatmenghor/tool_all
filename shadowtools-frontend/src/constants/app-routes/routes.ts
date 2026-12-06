@@ -20,6 +20,8 @@ export const ROUTES = {
   DASHBOARD: {
     INDEX: "/admin",
     TOOLS: "/admin/tools",
+    TOOL_PREVIEW: (slug: string) => `/admin/tools/${slug}`,
+    TOOL_EDIT: (slug: string) => `/admin/tools/${slug}/edit`,
     CATEGORIES: "/admin/categories",
     USERS: "/admin/users",
     ROLES: "/admin/roles",
@@ -86,6 +88,17 @@ const ADMIN_LABELS: Record<string, string> = {
 export function getAdminBreadcrumbs(pathname: string): AdminBreadcrumb[] {
   const crumbs: AdminBreadcrumb[] = [{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }];
   if (!pathname || pathname === ROUTES.DASHBOARD.INDEX) return crumbs;
+  const editSlug = /^\/admin\/tools\/([^/]+)\/edit\/?$/.exec(pathname)?.[1];
+  if (editSlug) {
+    const slug = decodeURIComponent(editSlug);
+    crumbs.push({ label: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS }, { label: slug, href: ROUTES.DASHBOARD.TOOL_PREVIEW(slug) }, { label: "Edit" });
+    return crumbs;
+  }
+  const toolSlug = /^\/admin\/tools\/([^/]+)\/?$/.exec(pathname)?.[1];
+  if (toolSlug) {
+    crumbs.push({ label: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS }, { label: decodeURIComponent(toolSlug) });
+    return crumbs;
+  }
   const label = ADMIN_LABELS[pathname];
   if (label) {
     crumbs.push({ label });

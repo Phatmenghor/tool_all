@@ -9,7 +9,6 @@ import { ResultPanel } from "@/components/tools/result-panel";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import accountReducer from "@/redux/features/account/store/slice/account-slice";
 import type { JobResponse, OptionField, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/types/catalog";
-import { buildToolGuide } from "@/lib/tool-guide";
 import { DEV_GROUPS, DEV_TOOL_SLUGS, devExtraKey, devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { toolVisual } from "@/lib/tool-visual";
@@ -60,86 +59,6 @@ describe("Developer Tools icons", () => {
   });
 });
 
-describe("Developer Tools guide copy", () => {
-  for (const locale of ["en", "kh"] as const) {
-    it(`writes a full, key-free, file-free guide for all 68 tools (${locale})`, () => {
-      for (const slug of SLUGS) {
-        const g = buildToolGuide({ tool: { name: `Tool ${slug}`, slug, strategy: "SERVER_PYTHON" }, definition: textDef({ output: slug === "qr-code-generator" ? "png|svg" : "text" }), locale });
-        const all = [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a]), g.privacy];
-        expect(g.steps.length, slug).toBeGreaterThanOrEqual(3);
-        expect(g.faqs.length, slug).toBeGreaterThanOrEqual(4);
-        expect(g.limits.length, slug).toBeGreaterThanOrEqual(4);
-        expect(g.about, slug).toContain(`Tool ${slug}`);
-        expect(g.inputFormats, slug).toEqual([]);
-        for (const s of all) {
-          expect(s, slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, slug).not.toContain("{{");
-          expect(s.trim().length, slug).toBeGreaterThan(5);
-        }
-        if (locale === "kh") { expect(g.steps[0], slug).toMatch(KHMER); expect(g.about, slug).toMatch(KHMER); }
-      }
-    });
-  }
-
-  it("adds tool-specific advice where it matters", () => {
-    const g = (slug: string, locale: "en" | "kh" = "en") => buildToolGuide({ tool: { name: slug, slug, strategy: "SERVER_PYTHON" }, definition: textDef(), locale });
-    expect(g("jwt-decoder").limits.join(" ")).toMatch(/signature is NOT verified/);
-    expect(g("jwt-decoder", "kh").limits.join(" ")).toMatch(/ហត្ថលេខា/);
-    expect(g("regex-tester").limits.join(" ")).toMatch(/2 seconds/);
-    expect(g("yaml-to-json").faqs[0].a).toMatch(/safe|plain data/i);
-    expect(g("xml-to-json").limits.join(" ")).toMatch(/XXE/);
-    expect(g("markdown-to-html").limits.join(" ")).toMatch(/javascript:/);
-    expect(g("hash-generator").faqs[0].q).toMatch(/hash/i);
-  });
-
-  it("shows no file formats for text output and keeps PNG/SVG for the QR code", () => {
-    const text = buildToolGuide({ tool: { name: "JSON Formatter", slug: "json-formatter", strategy: "SERVER_PYTHON" }, definition: textDef(), locale: "en" });
-    expect(text.outputFormats).toEqual([]);
-    expect(text.steps.join(" ")).toMatch(/Copy/);
-    const qr = buildToolGuide({ tool: { name: "QR", slug: "qr-code-generator", strategy: "SERVER_PYTHON" }, definition: textDef({ output: "png|svg" }), locale: "en" });
-    expect(qr.outputFormats).toEqual([".PNG", ".SVG"]);
-    expect(qr.steps.join(" ")).toMatch(/Download/);
-  });
-
-  it("leaves the PDF and Image guides untouched", () => {
-    const pdf = buildToolGuide({ tool: { name: "Merge PDF", slug: "merge-pdf", strategy: "SERVER_PYTHON" }, definition: { files: { label: "PDF files", accept: [".pdf"], min: 2, max: 20 }, options: [], output: "pdf" }, locale: "en" });
-    expect(pdf.limits.join(" ")).toMatch(/Password-protected/);
-    const img = buildToolGuide({ tool: { name: "Crop", slug: "crop-image", strategy: "SERVER_PYTHON" }, definition: { files: { label: "Image", accept: [".png"], min: 1, max: 1 }, options: [], output: "png" }, locale: "en" });
-    expect(img.faqs.map((f) => f.q).join(" ")).toMatch(/original picture/);
-  });
-});
-
-describe("backend developer catalog", () => {
-  const path = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog/developer-tools.json");
-  const run = existsSync(path) ? it : it.skip;
-  type Entry = { slug: string; name: string; khName: string; shortDescription: string; khShortDesc: string; categoryCode: string; strategy: string; status: string; definition: ToolDefinitionJson };
-
-  run("matches the frontend's 68 slugs and renders a guide for every real definition in both languages", () => {
-    const catalog = JSON.parse(readFileSync(path, "utf8")) as Entry[];
-    expect(catalog.map((c) => c.slug).sort()).toEqual([...SLUGS].sort());
-    for (const c of catalog) {
-      expect(c.categoryCode).toBe("cat_dev");
-      expect(c.status).toBe("READY");
-      expect(c.khName).toMatch(KHMER);
-      expect(c.khShortDesc).toMatch(KHMER);
-      expect(c.definition.files, c.slug).toBeNull();
-      expect(["text", "png|svg"]).toContain(c.definition.output);
-      for (const f of c.definition.options) {
-        expect(f.label.length, `${c.slug}.${f.name}`).toBeGreaterThan(1);
-        if ((f.type === "textarea" || f.type === "text") && f.required) expect(f.example ?? f.default, `${c.slug}.${f.name}`).toBeTruthy();
-      }
-      for (const locale of ["en", "kh"] as const) {
-        const g = buildToolGuide({ tool: { name: c.name, slug: c.slug, strategy: "SERVER_PYTHON" }, definition: c.definition, locale });
-        expect(g.steps.length, c.slug).toBeGreaterThanOrEqual(3);
-        for (const s of [g.about, ...g.steps, ...g.limits, ...g.faqs.flatMap((f) => [f.q, f.a])]) {
-          expect(s, c.slug).not.toMatch(/guide\.[a-z]/i);
-          expect(s, c.slug).not.toContain("{{");
-        }
-      }
-    }
-  });
-});
-
 describe("Developer Tools options form", () => {
   const fields: OptionField[] = [
     { name: "input", label: "JSON", type: "textarea", required: true, placeholder: "Paste your JSON here", example: '{"a":1}', rows: 10 },
@@ -173,7 +92,7 @@ describe("Developer Tools options form", () => {
 describe("Developer Tools in the workspace", () => {
   const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
   const detail = (over: Partial<ToolDetail["definition"]> = {}): ToolDetail => ({
-    tool: { id: "1", code: "devt_001", name: "JSON Formatter", slug: "json-formatter", categorySlug: "developer-tools", categoryName: "Developer Tools", status: "READY", usable: true, featured: false },
+    tool: { id: "1", code: "devt_001", name: "JSON Formatter", slug: "json-formatter", categorySlug: "developer-tools", categoryName: "Developer Tools", status: "READY", usable: true },
     definition: textDef(over), canonicalUrl: "https://x.test/json-formatter", version: "1.0.0", related: [],
   });
   const renderTool = (d: ToolDetail) => {

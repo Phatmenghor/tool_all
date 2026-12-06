@@ -65,6 +65,33 @@ export function CheckInput({ label, hint, checked, onChange, disabled }: { label
   );
 }
 
+/** Titled group of fields inside a form modal (General, SEO & Content ...). */
+export function FormSection({ title, description, children, className }: { title: string; description?: string; children: ReactNode; className?: string }) {
+  return (
+    <section className={`space-y-4 ${className ?? ""}`} aria-label={title}>
+      <div className="border-b border-border/60 pb-2">
+        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        {description && <p className="text-xs text-muted-foreground">{description}</p>}
+      </div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">{children}</div>
+    </section>
+  );
+}
+
+/** Read-only summary of the record being edited (shown at the top of an Edit form). */
+export function SummaryCard({ items, className }: { items: { label: string; value?: ReactNode }[]; className?: string }) {
+  return (
+    <dl data-testid="edit-summary" className={`grid grid-cols-1 gap-x-6 gap-y-2 rounded-xl border border-border/70 bg-muted/30 p-3.5 text-sm sm:grid-cols-2 ${className ?? ""}`}>
+      {items.map((i) => (
+        <div key={i.label} className="min-w-0">
+          <dt className="text-xs text-muted-foreground">{i.label}</dt>
+          <dd className="truncate font-medium">{i.value || "—"}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /** "Image Tools" -> "image-tools" */
 export const slugify = (v: string) =>
   v

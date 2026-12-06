@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Plus } from "lucide-react";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { STATUS_FILTER } from "@/constants/filters";
@@ -10,11 +10,12 @@ import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
+import { USER_DEFAULT_FILTERS } from "@/redux/features/users/store/slice/users-slice";
 import { useCrudListPage } from "@/redux/store/use-crud-list-page";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 import { useUsersState } from "@/redux/features/users/store/state/users-state";
 import { deleteUserService, fetchAllUsersService } from "@/redux/features/users/store/thunks/users-thunks";
-import { setFilters, setPageNo, setSearchFilter } from "@/redux/features/users/store/slice/users-slice";
+import { hydrateFilters, setFilters, setPageNo, setPageSize, setSearchFilter } from "@/redux/features/users/store/slice/users-slice";
 import { usersTableColumns } from "@/components/tables/users-table";
 import { AdminUserResponseModel } from "@/redux/features/users/store/models/response/users-response";
 import { UserFilters } from "@/redux/features/users/store/models/type/users-type";
@@ -33,34 +34,39 @@ export default function UsersPage() {
     { value: "GOOGLE", label: t("signIn.google") },
     { value: "BOTH", label: t("signIn.both") },
   ], [t]);
-  const [viewing, setViewing] = useState<AdminUserResponseModel | null>(null);
-  const [resetting, setResetting] = useState<AdminUserResponseModel | null>(null);
 
   const page = useCrudListPage<AdminUserResponseModel, UserFilters>({
-    baseRoute: ROUTES.DASHBOARD.USERS,
     filters,
+    defaults: USER_DEFAULT_FILTERS,
+    hydrateFilters,
     pagination,
     contentLength: content.length,
+    items: content,
+    loading: isLoading,
     dispatch,
     setPageNo,
-    fetchList: (f, search) =>
+    fetchList: (f, search, sort) =>
       dispatch(
         fetchAllUsersService({
           search,
           pageNo: f.pageNo,
+          pageSize: f.pageSize,
           role: f.role === "ALL" ? undefined : f.role,
           status: f.status === "ALL" ? undefined : f.status,
           authProvider: f.authProvider === "ALL" ? undefined : f.authProvider,
+          ...sort,
         })
       ),
-    deps: [filters.role, filters.status, filters.authProvider],
     remove: (id) => dispatch(deleteUserService(id)).unwrap(),
     itemLabel: (u) => u.displayName,
     entityName: "User",
   });
 
+  const viewing = page.ui.action === "view" ? content.find((u) => u.id === page.ui.id) ?? null : null;
+  const resetting = page.ui.action === "resetPassword" ? content.find((u) => u.id === page.ui.id) ?? null : null;
+
   const columns = useMemo(
-    () => usersTableColumns({ data, currentUserId: currentUser?.id, handlers: { handleEdit: page.handlers.openEdit, handleDelete: page.handlers.openDelete, handleResetPassword: setResetting } }),
+    () => usersTableColumns({ data, currentUserId: currentUser?.id, handlers: { handleEdit: page.handlers.openEdit, handleDelete: page.handlers.openDelete, handleResetPassword: (u) => page.handlers.openAction("resetPassword", u.id) } }),
     [data, currentUser?.id, page.handlers]
   );
 
@@ -76,13 +82,14 @@ export default function UsersPage() {
           buttonIcon={<Plus className="w-3 h-3" />}
           buttonText="New"
           onSearchChange={(e) => dispatch(setSearchFilter(e.target.value))}
+          {...page.headerProps}
           openModal={page.handlers.openCreate}
           customSelect={
-            <div className="flex gap-2">
+            <>
               <CustomSelect label="Role" options={roleFilterOptions} value={filters.role} onValueChange={(v) => dispatch(setFilters({ role: v }))} />
               <CustomSelect label="Status" options={STATUS_FILTER} value={filters.status} onValueChange={(v) => dispatch(setFilters({ status: v }))} />
               <CustomSelect label={t("signIn.filterLabel")} options={authOptions} value={filters.authProvider} onValueChange={(v) => dispatch(setFilters({ authProvider: v }))} />
-            </div>
+            </>
           }
         />
         <DataTableWithPagination
@@ -93,15 +100,18 @@ export default function UsersPage() {
           loading={isLoading}
           emptyMessage="No users found"
           getRowKey={(u) => u.id}
+          pageSize={filters.pageSize}
+          onPageSizeChange={(n) => dispatch(setPageSize(n))}
           currentPage={filters.pageNo}
           totalPages={pagination.totalPages}
           onPageChange={page.handlePageChange}
-          onView={setViewing}
+          onView={(u) => page.handlers.openAction("view", u.id)}
+          {...page.sortProps}
         />
       </div>
 
-      <UserDetailModal user={viewing} onClose={() => setViewing(null)} onEdit={(u) => { setViewing(null); page.handlers.openEdit(u); }} />
-      <ResetPasswordModal user={resetting} onClose={() => setResetting(null)} />
+      <UserDetailModal user={viewing} onClose={page.handlers.closeAction} onEdit={(u) => page.handlers.openEdit(u)} />
+      <ResetPasswordModal user={resetting} onClose={page.handlers.closeAction} />
       <UserModal isOpen={page.modal.isOpen} onClose={page.handlers.closeModal} userId={page.modal.id} mode={page.modal.mode} />
       <DeleteConfirmationModal
         isOpen={page.del.isOpen}

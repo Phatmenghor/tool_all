@@ -85,3 +85,19 @@ export function useOptionalI18n(): { locale: Locale; t: (key: string, vars?: Rec
   const ctx = useContext(I18nContext);
   return ctx ? { locale: ctx.locale, t: ctx.t } : { locale: DEFAULT_LOCALE, t: FALLBACK_T };
 }
+
+/** Renders children in a fixed language WITHOUT touching cookies, storage or the document (admin EN / KH preview). */
+export function I18nPreviewScope({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const parent = useContext(I18nContext);
+  const value = useMemo<I18nContextValue>(
+    () => ({
+      locale,
+      setLocale: parent?.setLocale ?? (() => undefined),
+      t: translator(locale),
+      formatDate: (d, o) => formatLocalizedDate(d, locale, o),
+      formatNumber: (n, o) => formatLocalizedNumber(n, locale, o),
+    }),
+    [locale, parent],
+  );
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}

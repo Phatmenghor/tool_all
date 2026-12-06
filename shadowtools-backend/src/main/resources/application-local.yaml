@@ -22,7 +22,7 @@ server:
 jwt:
   # DEV ONLY. The prod profile has no default and the app refuses to start without JWT_SECRET (>= 64 chars).
   secret: "${JWT_SECRET:local-development-only-secret-do-not-use-in-production-0123456789abcdef}"
-  expiration: "${JWT_EXPIRATION:3600000}"
+  expiration: "${JWT_EXPIRATION:86400000}"
   refresh-token-expiration: "${JWT_REFRESH_EXPIRATION:604800000}"
 
 app:

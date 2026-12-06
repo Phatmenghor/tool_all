@@ -1,5 +1,6 @@
 import { Edit, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
+import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { TableColumn } from "@/components/shared/common/data-table";
 import { CategoryIcon } from "@/components/site/category-icon";
 import { getStatusColor } from "@/utils/styles/enum-style";
@@ -14,6 +15,7 @@ export const categoriesTableColumns = (h: { onEdit: (c: CategorySummary) => void
   { key: "slug", label: "Slug", render: (c) => <span className="text-sm text-muted-foreground">/{c.slug}</span> },
   { key: "tools", label: "Tools (live / planned)", render: (c) => <span className="text-sm font-medium">{c.implementedTools} / {c.plannedTools}</span> },
   { key: "status", label: "Status", render: (c) => <span className={`text-sm ${getStatusColor(c.status === "ACTIVE" ? "ACTIVE" : c.status === "PLANNED" ? "DRAFT" : "INACTIVE")}`}>{c.status}</span> },
+  { key: "createdAt", label: "Created", sortable: true, render: (c) => <span className="text-sm text-muted-foreground">{dateTimeFormat(c.createdAt)}</span> },
   {
     key: "actions",
     label: "Actions",

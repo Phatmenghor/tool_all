@@ -42,10 +42,6 @@ public interface ToolDefinitionRepository extends JpaRepository<ToolDefinition, 
     @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.enabled = true and t.published = true and t.archived = false and t.status in :usable order by t.createdAt desc, t.sortOrder desc")
     List<ToolDefinition> findRecent(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable, Pageable pageable);
 
-    @EntityGraph(attributePaths = {"category", "presetOf"})
-    @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.enabled = true and t.published = true and t.archived = false and t.featured = true and t.status in :usable order by t.sortOrder")
-    List<ToolDefinition> findFeatured(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable, Pageable pageable);
-
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update ToolDefinition t set t.useCount = t.useCount + 1 where t.slug = :slug")
     int incrementUse(@Param("slug") String slug);
