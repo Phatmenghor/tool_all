@@ -539,7 +539,8 @@ def test_catalog_matches_registry():
     tools = json.loads(CATALOG.read_text(encoding="utf-8"))
     assert [t["slug"] for t in tools] == CALC_SLUGS
     for t in tools:
-        assert t["status"] == "READY" and t["categoryCode"] == "cat_calc" and t["strategy"] == "SERVER_PYTHON" and t["engineCode"] == t["slug"]
+        # batch 1 browser migration: calculators run CLIENT_SIDE; these worker engines stay as the fallback / parity baseline
+        assert t["status"] == "READY" and t["categoryCode"] == "cat_calc" and t["strategy"] == "CLIENT_SIDE" and t["engineCode"] == t["slug"]
         assert t["khName"] and t["khShortDesc"] and re.search("[ក-៿]", t["khName"]) and re.search("[ក-៿]", t["khShortDesc"])
         assert t["definition"]["files"] is None and t["slug"] in NO_FILE_TOOLS
         assert t["definition"]["output"]

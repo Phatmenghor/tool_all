@@ -264,6 +264,18 @@ class CatalogApiTest extends AbstractApiTest {
             assertThat(t.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
             assertThat(t.path("usable").asBoolean()).isTrue();
         }
+        // batch 1 of the browser migration: every Calculator Tool runs client-side and stays usable without the worker
+        for (String calcSlug : new String[]{"scientific-calculator", "percentage-calculator", "fraction-ratio-calculator", "average-statistics-calculator",
+                "prime-gcd-lcm-calculator", "quadratic-equation-solver", "loan-emi-calculator", "mortgage-calculator", "compound-interest-calculator",
+                "simple-interest-calculator", "roi-investment-calculator", "profit-margin-markup-calculator", "discount-calculator", "sales-tax-vat-calculator",
+                "tip-bill-split-calculator", "salary-hourly-converter", "age-calculator", "date-difference-calculator", "time-duration-calculator",
+                "gpa-grade-calculator", "bmi-calculator", "bmr-calorie-calculator", "body-fat-calculator", "unit-converter", "fuel-trip-cost-calculator",
+                "electricity-cost-calculator", "geometry-area-volume-calculator", "random-number-generator"}) {
+            JsonNode t = body(mvc.perform(get("/api/v1/public/tools/" + calcSlug)).andExpect(status().isOk()).andReturn()).path("data").path("tool");
+            assertThat(t.path("strategy").asText()).as(calcSlug).isEqualTo("CLIENT_SIDE");
+            assertThat(t.path("engineCode").asText()).as(calcSlug).isEqualTo(calcSlug);
+            assertThat(t.path("usable").asBoolean()).as(calcSlug).isTrue();
+        }
     }
 
     @Test

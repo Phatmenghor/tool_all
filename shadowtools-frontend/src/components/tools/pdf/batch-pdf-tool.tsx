@@ -21,14 +21,13 @@ import {
   Trash2,
   UploadCloud,
 } from "lucide-react";
-import { FormSection, SelectInput, TextInput } from "@/components/admin/entity-fields";
+import { CheckInput, FormSection, SelectInput, TextArea, TextInput } from "@/components/admin/entity-fields";
 import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppInput } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import { PreviewModal } from "@/components/tools/preview-modal";
 import { TableResultEditor, type EditableTable } from "@/components/tools/table-result-editor";
-import { Checkbox } from "@/components/ui/checkbox";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { createSmoothProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -319,6 +318,15 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
     if (minFiles === 0 && validItems.length === 0 && !pastedText.trim()) {
       setRunError("Please upload one or more .txt files or paste text below.");
       return;
+    }
+    for (const f of config.options) {
+      if (!f.required) continue;
+      const v = values[f.key];
+      const empty = f.type === "checkbox" ? v !== true : v === undefined || v === null || String(v).trim() === "";
+      if (empty) {
+        setRunError(`${f.label} is required.`);
+        return;
+      }
     }
     setRunning(true);
     setRunError(null);
@@ -831,14 +839,14 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
               const cur = formValues[field.name] ?? field.value;
               if (field.kind === "checkbox") {
                 return (
-                  <label key={field.name} className="flex items-center gap-2 rounded-xl border border-border/60 bg-background/60 px-3 py-2 text-xs font-medium">
-                    <Checkbox
-                      checked={Boolean(cur)}
-                      disabled={busy}
-                      onCheckedChange={(checked) => setFormValues((prev) => ({ ...prev, [field.name]: Boolean(checked) }))}
-                    />
-                    <span>{field.name}</span>
-                  </label>
+                  <CheckInput
+                    key={field.name}
+                    id={`acro-${field.name}`}
+                    label={field.name}
+                    checked={Boolean(cur)}
+                    disabled={busy}
+                    onChange={(checked) => setFormValues((prev) => ({ ...prev, [field.name]: checked }))}
+                  />
                 );
               }
               if ((field.kind === "dropdown" || field.kind === "radio") && field.options?.length) {
@@ -879,6 +887,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                     key={f.key}
                     id={`opt-${f.key}`}
                     label={f.label}
+                    required={f.required}
                     value={String(val ?? f.default ?? f.options[0]?.value ?? "")}
                     disabled={busy}
                     options={f.options}
@@ -888,32 +897,32 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
               }
               if (f.type === "checkbox") {
                 return (
-                  <label key={f.key} className="flex items-center gap-2.5 self-end rounded-xl border border-border/60 bg-background/60 px-3 py-2.5 text-xs font-medium">
-                    <Checkbox
-                      checked={Boolean(val)}
-                      disabled={busy}
-                      onCheckedChange={(checked) => setValues((prev) => ({ ...prev, [f.key]: Boolean(checked) }))}
-                    />
-                    <span>{f.label}</span>
-                  </label>
+                  <CheckInput
+                    key={f.key}
+                    id={`opt-${f.key}`}
+                    label={f.label}
+                    required={f.required}
+                    checked={Boolean(val)}
+                    disabled={busy}
+                    onChange={(checked) => setValues((prev) => ({ ...prev, [f.key]: checked }))}
+                  />
                 );
               }
               if (f.type === "textarea") {
                 return (
-                  <div key={f.key} className="space-y-1.5 sm:col-span-2">
-                    <label htmlFor={`opt-${f.key}`} className="block text-xs font-medium text-muted-foreground">
-                      {f.label}
-                    </label>
-                    <textarea
-                      id={`opt-${f.key}`}
-                      rows={3}
-                      disabled={busy}
-                      value={String(val ?? "")}
-                      placeholder={f.placeholder}
-                      onChange={(e) => setValues((prev) => ({ ...prev, [f.key]: e.target.value }))}
-                      className="w-full rounded-xl border border-border/70 bg-background p-3 text-sm outline-none focus:border-primary/70 focus:ring-2 focus:ring-primary/20"
-                    />
-                  </div>
+                  <TextArea
+                    key={f.key}
+                    id={`opt-${f.key}`}
+                    label={f.label}
+                    required={f.required}
+                    rows={3}
+                    showCount={false}
+                    disabled={busy}
+                    value={String(val ?? "")}
+                    placeholder={f.placeholder}
+                    onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: v }))}
+                    className="md:col-span-2"
+                  />
                 );
               }
               return (
@@ -921,6 +930,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                   key={f.key}
                   id={`opt-${f.key}`}
                   label={f.label}
+                  required={f.required}
                   type={f.type === "number" ? "number" : f.type === "color" ? "color" : "text"}
                   min={f.min}
                   max={f.max}
@@ -944,27 +954,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                 ? "Upload .txt file(s) or paste text above"
                 : `Select at least ${minFiles} file(s)`}
             </p>
-            <div className={cn("gap-2 sm:flex sm:items-center sm:gap-2.5", isPdfInput && validItems[0] ? "grid grid-cols-2" : "flex")}>
-              {isPdfInput && validItems[0] && (
-                <AppButton
-                  type="button"
-                  variant="secondary"
-                  size="default"
-                  className="w-full sm:w-auto"
-                  disabled={busy}
-                  leftIcon={<Eye className="h-4 w-4" />}
-                  onClick={() =>
-                    openPdfModal(
-                      "footer-preview",
-                      validItems[0].file.name,
-                      `${formatBytes(validItems[0].file.size)} · ${validItems[0].pageCount ?? ""} pages`,
-                      validItems[0].file,
-                    )
-                  }
-                >
-                  {t("nUp.previewFile")}
-                </AppButton>
-              )}
+            <div className="flex items-center gap-2.5">
               <AppButton
                 type="button"
                 size="default"

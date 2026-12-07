@@ -1,0 +1,4104 @@
+[
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "(12 + 8) * 3 / 4"
+  },
+  "ok": {
+   "expression": "(12 + 8) * 3 / 4",
+   "angleUnit": "degrees",
+   "answer": "15",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "sqrt(144) + 2^10 / 4"
+  },
+  "ok": {
+   "expression": "sqrt(144) + 2^10 / 4",
+   "angleUnit": "degrees",
+   "answer": "268",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "sin(30) + cos(60)",
+   "angle": "deg"
+  },
+  "ok": {
+   "expression": "sin(30) + cos(60)",
+   "angleUnit": "degrees",
+   "answer": "1",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "sin(pi/6)",
+   "angle": "rad"
+  },
+  "ok": {
+   "expression": "sin(pi/6)",
+   "angleUnit": "radians",
+   "answer": "0.5",
+   "isWholeNumber": false
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "fact(30)"
+  },
+  "ok": {
+   "expression": "fact(30)",
+   "angleUnit": "degrees",
+   "answer": "265252859812191058636308480000000",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "2^200"
+  },
+  "ok": {
+   "expression": "2^200",
+   "angleUnit": "degrees",
+   "answer": "1.606938044258e+60",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "-2**2 + 7 // 2 - 7 % 3 + (-7) % 3"
+  },
+  "ok": {
+   "expression": "-2**2 + 7 // 2 - 7 % 3 + (-7) % 3",
+   "angleUnit": "degrees",
+   "answer": "0",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "log(1000, 10) + ln(e) + log2(8) + log10(0.001)"
+  },
+  "ok": {
+   "expression": "log(1000, 10) + ln(e) + log2(8) + log10(0.001)",
+   "angleUnit": "degrees",
+   "answer": "4",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "comb(10, 3) + perm(5, 2) + gcd(12, 18) + lcm(4, 6)"
+  },
+  "ok": {
+   "expression": "comb(10, 3) + perm(5, 2) + gcd(12, 18) + lcm(4, 6)",
+   "angleUnit": "degrees",
+   "answer": "158",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "round(2.5) + round(3.5) + round(2.675, 2)"
+  },
+  "ok": {
+   "expression": "round(2.5) + round(3.5) + round(2.675, 2)",
+   "angleUnit": "degrees",
+   "answer": "8.67",
+   "isWholeNumber": false
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "min(3, 1.5, 9) * max(2, 4) + abs(-3) + floor(2.7) + ceil(2.1)"
+  },
+  "ok": {
+   "expression": "min(3, 1.5, 9) * max(2, 4) + abs(-3) + floor(2.7) + ceil(2.1)",
+   "angleUnit": "degrees",
+   "answer": "14",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "1/3"
+  },
+  "ok": {
+   "expression": "1/3",
+   "angleUnit": "degrees",
+   "answer": "0.333333333333",
+   "isWholeNumber": false
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "1e-15 + 0"
+  },
+  "ok": {
+   "expression": "1e-15 + 0",
+   "angleUnit": "degrees",
+   "answer": "0",
+   "isWholeNumber": false
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "123456789012345.678"
+  },
+  "ok": {
+   "expression": "123456789012345.678",
+   "angleUnit": "degrees",
+   "answer": "1.23456789012e+14",
+   "isWholeNumber": false
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "2 ** -1 + 10 / 4 + hypot(3, 4) + cbrt(-27)"
+  },
+  "ok": {
+   "expression": "2 ** -1 + 10 / 4 + hypot(3, 4) + cbrt(-27)",
+   "angleUnit": "degrees",
+   "answer": "5",
+   "isWholeNumber": true
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "1/0"
+  },
+  "error": {
+   "code": "DIVISION_BY_ZERO",
+   "message": "Division by zero: the divisor in your expression is 0."
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "sqrt(-1)"
+  },
+  "error": {
+   "code": "INVALID_EXPRESSION",
+   "message": "The square root of a negative number is not a real number."
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "__import__('os')"
+  },
+  "error": {
+   "code": "INVALID_EXPRESSION",
+   "message": "That expression contains characters that are not allowed."
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "foo + 1"
+  },
+  "error": {
+   "code": "INVALID_EXPRESSION",
+   "message": "'foo' is not allowed. You can use the constants pi, e and tau and the listed functions."
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "bar(2)"
+  },
+  "error": {
+   "code": "INVALID_EXPRESSION",
+   "message": "Only the listed maths functions can be used, for example sqrt(16) or sin(30)."
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "2 ** 99999"
+  },
+  "error": {
+   "code": "NUMBER_TOO_LARGE",
+   "message": "The result is too large to calculate safely. Try smaller numbers or exponents."
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "(1 + 2"
+  },
+  "error": {
+   "code": "INVALID_EXPRESSION",
+   "message": "That is not a valid calculation. Check the brackets and operators."
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "asin(2)"
+  },
+  "error": {
+   "code": "INVALID_EXPRESSION",
+   "message": "asin needs a number between -1 and 1."
+  }
+ },
+ {
+  "slug": "scientific-calculator",
+  "options": {
+   "expression": "(-8) ** (1/3)"
+  },
+  "error": {
+   "code": "INVALID_EXPRESSION",
+   "message": "A negative number raised to a fractional power has no real answer."
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "percentOf",
+   "valueA": 15,
+   "valueB": 200
+  },
+  "ok": {
+   "question": "15% of 200",
+   "answer": "30",
+   "resultValue": 30
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "whatPercent",
+   "valueA": "30",
+   "valueB": "120"
+  },
+  "ok": {
+   "question": "30 is what % of 120",
+   "answer": "25%",
+   "resultValue": 25
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "change",
+   "valueA": 80,
+   "valueB": 100
+  },
+  "ok": {
+   "question": "change from 80 to 100",
+   "answer": "25%",
+   "resultValue": 25,
+   "direction": "increase",
+   "difference": 20
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "change",
+   "valueA": 100,
+   "valueB": 80
+  },
+  "ok": {
+   "question": "change from 100 to 80",
+   "answer": "-20%",
+   "resultValue": -20,
+   "direction": "decrease",
+   "difference": -20
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "increase",
+   "valueA": 12.5,
+   "valueB": 80
+  },
+  "ok": {
+   "question": "80 increased by 12.5%",
+   "answer": "90",
+   "resultValue": 90,
+   "difference": 10
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "decrease",
+   "valueA": 33.333,
+   "valueB": 1000
+  },
+  "ok": {
+   "question": "1000 decreased by 33.333%",
+   "answer": "666.67",
+   "resultValue": 666.67,
+   "difference": -333.33
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "reverse",
+   "valueA": 45,
+   "valueB": 15
+  },
+  "ok": {
+   "question": "45 is 15% of what number",
+   "answer": "300",
+   "resultValue": 300
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "whatPercent",
+   "valueA": 3,
+   "valueB": 0
+  },
+  "error": {
+   "code": "DIVISION_BY_ZERO",
+   "message": "This would divide by zero: the second number cannot be 0."
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "percentOf",
+   "valueA": "abc",
+   "valueB": 1
+  },
+  "error": {
+   "code": "INVALID_OPTION",
+   "message": "The first number must be a number such as 1250.50 (letters, NaN and Infinity are not allowed)."
+  }
+ },
+ {
+  "slug": "percentage-calculator",
+  "options": {
+   "mode": "percentOf",
+   "valueA": "1,250.50",
+   "valueB": 10
+  },
+  "ok": {
+   "question": "1250.5% of 10",
+   "answer": "125.05",
+   "resultValue": 125.05
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "add",
+   "fractionA": "3/4",
+   "fractionB": "1/2"
+  },
+  "ok": {
+   "calculation": "3/4 + 1/2",
+   "result": "5/4",
+   "asMixedNumber": "1 1/4",
+   "asDecimal": "1.25",
+   "decimalPattern": "1.25",
+   "asPercent": "125%"
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "subtract",
+   "fractionA": "1 1/2",
+   "fractionB": "2/3"
+  },
+  "ok": {
+   "calculation": "3/2 - 2/3",
+   "result": "5/6",
+   "asMixedNumber": "5/6",
+   "asDecimal": "0.838383",
+   "decimalPattern": "0.8(3)",
+   "asPercent": "83.333333%"
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "multiply",
+   "fractionA": "-3/7",
+   "fractionB": "14/9"
+  },
+  "ok": {
+   "calculation": "-3/7 × 14/9",
+   "result": "-2/3",
+   "asMixedNumber": "-2/3",
+   "asDecimal": "-0.666",
+   "decimalPattern": "-0.(6)",
+   "asPercent": "-66.666667%"
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "divide",
+   "fractionA": "5/6",
+   "fractionB": "0.25"
+  },
+  "ok": {
+   "calculation": "5/6 ÷ 1/4",
+   "result": "10/3",
+   "asMixedNumber": "3 1/3",
+   "asDecimal": "3.333",
+   "decimalPattern": "3.(3)",
+   "asPercent": "333.333333%"
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "simplify",
+   "fractionA": "42/56"
+  },
+  "ok": {
+   "input": "42/56",
+   "result": "3/4",
+   "asMixedNumber": "3/4",
+   "asDecimal": "0.75",
+   "decimalPattern": "0.75",
+   "asPercent": "75%"
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "toDecimal",
+   "fractionA": "1/7"
+  },
+  "ok": {
+   "input": "1/7",
+   "result": "1/7",
+   "asMixedNumber": "1/7",
+   "asDecimal": "0.142857142857",
+   "decimalPattern": "0.(142857)",
+   "asPercent": "14.285714%"
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "toDecimal",
+   "fractionA": "1/3"
+  },
+  "ok": {
+   "input": "1/3",
+   "result": "1/3",
+   "asMixedNumber": "1/3",
+   "asDecimal": "0.333",
+   "decimalPattern": "0.(3)",
+   "asPercent": "33.333333%"
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "fromDecimal",
+   "decimal": "0.125"
+  },
+  "ok": {
+   "input": "0.125",
+   "result": "1/8",
+   "asMixedNumber": "1/8",
+   "asDecimal": "0.125",
+   "decimalPattern": "0.125",
+   "asPercent": "12.5%"
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "ratioSimplify",
+   "ratio": "12:18:30"
+  },
+  "ok": {
+   "ratio": "2:3:5",
+   "divisor": 6,
+   "parts": 3
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "ratioSplit",
+   "ratio": "2:3:5",
+   "total": 100
+  },
+  "ok": {
+   "ratio": "2:3:5",
+   "divisor": 1,
+   "parts": 3,
+   "total": "100.00",
+   "shares": [
+    {
+     "part": 1,
+     "ratio": 2,
+     "share": "20.00",
+     "percent": 20
+    },
+    {
+     "part": 2,
+     "ratio": 3,
+     "share": "30.00",
+     "percent": 30
+    },
+    {
+     "part": 3,
+     "ratio": 5,
+     "share": "50.00",
+     "percent": 50
+    }
+   ]
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "ratioSplit",
+   "ratio": "1:1:1",
+   "total": 100
+  },
+  "ok": {
+   "ratio": "1:1:1",
+   "divisor": 1,
+   "parts": 3,
+   "total": "100.00",
+   "shares": [
+    {
+     "part": 1,
+     "ratio": 1,
+     "share": "33.33",
+     "percent": 33.33
+    },
+    {
+     "part": 2,
+     "ratio": 1,
+     "share": "33.33",
+     "percent": 33.33
+    },
+    {
+     "part": 3,
+     "ratio": 1,
+     "share": "33.33",
+     "percent": 33.33
+    }
+   ]
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "divide",
+   "fractionA": "1/2",
+   "fractionB": "0"
+  },
+  "error": {
+   "code": "DIVISION_BY_ZERO",
+   "message": "You cannot divide by 0."
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "add",
+   "fractionA": "3/0",
+   "fractionB": "1"
+  },
+  "error": {
+   "code": "DIVISION_BY_ZERO",
+   "message": "The first fraction has a denominator of 0."
+  }
+ },
+ {
+  "slug": "fraction-ratio-calculator",
+  "options": {
+   "mode": "add",
+   "fractionA": "abc",
+   "fractionB": "1"
+  },
+  "error": {
+   "code": "INVALID_OPTION",
+   "message": "The first fraction must look like 3/4, 1 1/2, 2 or 0.75."
+  }
+ },
+ {
+  "slug": "average-statistics-calculator",
+  "options": {
+   "numbers": "4 8 15 16 23 42"
+  },
+  "ok": {
+   "count": 6,
+   "sum": 108,
+   "mean": 18,
+   "median": 15.5,
+   "mode": "none (every value is different)",
+   "min": 4,
+   "max": 42,
+   "range": 38,
+   "populationVariance": 151.66666667,
+   "populationStdDev": 12.31530213,
+   "sampleVariance": 182,
+   "sampleStdDev": 13.49073756,
+   "q1": 9.75,
+   "q3": 21.25,
+   "iqr": 11.5,
+   "geometricMean": 13.96549685,
+   "harmonicMean": 10.49952448,
+   "frequency": [
+    {
+     "value": "4",
+     "times": 1,
+     "percent": 16.67
+    },
+    {
+     "value": "8",
+     "times": 1,
+     "percent": 16.67
+    },
+    {
+     "value": "15",
+     "times": 1,
+     "percent": 16.67
+    },
+    {
+     "value": "16",
+     "times": 1,
+     "percent": 16.67
+    },
+    {
+     "value": "23",
+     "times": 1,
+     "percent": 16.67
+    },
+    {
+     "value": "42",
+     "times": 1,
+     "percent": 16.67
+    }
+   ]
+  }
+ },
+ {
+  "slug": "average-statistics-calculator",
+  "options": {
+   "numbers": "1, 2, 2, 3, 3, 3, 4.5; -1"
+  },
+  "ok": {
+   "count": 8,
+   "sum": 17.5,
+   "mean": 2.1875,
+   "median": 2.5,
+   "mode": "3",
+   "min": -1,
+   "max": 4.5,
+   "range": 5.5,
+   "populationVariance": 2.37109375,
+   "populationStdDev": 1.53983562,
+   "sampleVariance": 2.70982143,
+   "sampleStdDev": 1.64615353,
+   "q1": 1.75,
+   "q3": 3,
+   "iqr": 1.25,
+   "frequency": [
+    {
+     "value": "3",
+     "times": 3,
+     "percent": 37.5
+    },
+    {
+     "value": "2",
+     "times": 2,
+     "percent": 25
+    },
+    {
+     "value": "-1",
+     "times": 1,
+     "percent": 12.5
+    },
+    {
+     "value": "1",
+     "times": 1,
+     "percent": 12.5
+    },
+    {
+     "value": "4.5",
+     "times": 1,
+     "percent": 12.5
+    }
+   ]
+  }
+ },
+ {
+  "slug": "average-statistics-calculator",
+  "options": {
+   "numbers": "7"
+  },
+  "ok": {
+   "count": 1,
+   "sum": 7,
+   "mean": 7,
+   "median": 7,
+   "mode": "none (every value is different)",
+   "min": 7,
+   "max": 7,
+   "range": 0,
+   "populationVariance": 0,
+   "populationStdDev": 0,
+   "q1": 7,
+   "q3": 7,
+   "iqr": 0,
+   "geometricMean": 7.0,
+   "harmonicMean": 7.0,
+   "frequency": [
+    {
+     "value": "7",
+     "times": 1,
+     "percent": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "average-statistics-calculator",
+  "options": {
+   "numbers": "1.0 1 2.50 2.5 10"
+  },
+  "ok": {
+   "count": 5,
+   "sum": 17,
+   "mean": 3.4,
+   "median": 2.5,
+   "mode": "1, 2.5",
+   "min": 1,
+   "max": 10,
+   "range": 9,
+   "populationVariance": 11.34,
+   "populationStdDev": 3.36749165,
+   "sampleVariance": 14.175,
+   "sampleStdDev": 3.76497012,
+   "q1": 1,
+   "q3": 2.5,
+   "iqr": 1.5,
+   "geometricMean": 2.28652526,
+   "harmonicMean": 1.72413793,
+   "frequency": [
+    {
+     "value": "1",
+     "times": 2,
+     "percent": 40
+    },
+    {
+     "value": "2.5",
+     "times": 2,
+     "percent": 40
+    },
+    {
+     "value": "10",
+     "times": 1,
+     "percent": 20
+    }
+   ]
+  }
+ },
+ {
+  "slug": "average-statistics-calculator",
+  "options": {
+   "numbers": "1 two 3"
+  },
+  "error": {
+   "code": "INVALID_OPTION",
+   "message": "'two' must be a number such as 1250.50 (letters, NaN and Infinity are not allowed)."
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "primeCheck",
+   "number": "360"
+  },
+  "ok": {
+   "number": 360,
+   "isPrime": false,
+   "nextPrime": 367,
+   "previousPrime": 359,
+   "smallestFactor": 2
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "primeCheck",
+   "number": "97"
+  },
+  "ok": {
+   "number": 97,
+   "isPrime": true,
+   "nextPrime": 101,
+   "previousPrime": 89
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "primeCheck",
+   "number": "1"
+  },
+  "ok": {
+   "number": 1,
+   "isPrime": false,
+   "nextPrime": 2,
+   "previousPrime": "none"
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "primeCheck",
+   "number": "1000000007"
+  },
+  "ok": {
+   "number": 1000000007,
+   "isPrime": true,
+   "nextPrime": 1000000009,
+   "previousPrime": 999999937
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "factorize",
+   "number": "360"
+  },
+  "ok": {
+   "number": 360,
+   "isPrime": false,
+   "primeFactors": "2^3 × 3^2 × 5",
+   "distinctPrimes": 3,
+   "factorsTable": [
+    {
+     "prime": 2,
+     "power": 3
+    },
+    {
+     "prime": 3,
+     "power": 2
+    },
+    {
+     "prime": 5,
+     "power": 1
+    }
+   ]
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "factorize",
+   "number": "600851475143"
+  },
+  "ok": {
+   "number": 600851475143,
+   "isPrime": false,
+   "primeFactors": "71 × 839 × 1471 × 6857",
+   "distinctPrimes": 4,
+   "factorsTable": [
+    {
+     "prime": 71,
+     "power": 1
+    },
+    {
+     "prime": 839,
+     "power": 1
+    },
+    {
+     "prime": 1471,
+     "power": 1
+    },
+    {
+     "prime": 6857,
+     "power": 1
+    }
+   ]
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "factorize",
+   "number": "1"
+  },
+  "ok": {
+   "number": 1,
+   "isPrime": false,
+   "primeFactors": "1 has no prime factors",
+   "distinctPrimes": 0,
+   "factorsTable": []
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "gcdLcm",
+   "numbers": "12 18 30"
+  },
+  "ok": {
+   "numbers": "12, 18, 30",
+   "gcd": 6,
+   "lcm": "180",
+   "coprime": false
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "gcdLcm",
+   "numbers": "7, 13"
+  },
+  "ok": {
+   "numbers": "7, 13",
+   "gcd": 1,
+   "lcm": "91",
+   "coprime": true
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "primesUpTo",
+   "number": "100"
+  },
+  "ok": {
+   "upTo": 100,
+   "primeCount": 25,
+   "largestPrime": 97,
+   "primes": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97",
+   "shown": 25
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "divisors",
+   "number": "360"
+  },
+  "ok": {
+   "number": 360,
+   "divisorCount": 24,
+   "sumOfDivisors": 1170,
+   "primeFactors": "2^3 × 3^2 × 5",
+   "divisors": "1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360"
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "primeCheck",
+   "number": "2000000000000000000"
+  },
+  "error": {
+   "code": "NUMBER_TOO_LARGE",
+   "message": "The number is too large. The limit is 1,000,000,000,000,000,000."
+  }
+ },
+ {
+  "slug": "prime-gcd-lcm-calculator",
+  "options": {
+   "mode": "primeCheck",
+   "number": "2.5"
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "The number must be a whole number."
+  }
+ },
+ {
+  "slug": "quadratic-equation-solver",
+  "options": {
+   "a": 1,
+   "b": -3,
+   "c": 2
+  },
+  "ok": {
+   "equation": "1x² + -3x + 2 = 0",
+   "discriminant": 1,
+   "rootType": "two different real roots",
+   "x1": "1",
+   "x2": "2",
+   "vertexX": 1.5,
+   "vertexY": -0.25,
+   "axisOfSymmetry": "x = 1.5",
+   "yIntercept": 2,
+   "opens": "upwards (minimum)"
+  }
+ },
+ {
+  "slug": "quadratic-equation-solver",
+  "options": {
+   "a": 1,
+   "b": 2,
+   "c": 1
+  },
+  "ok": {
+   "equation": "1x² + 2x + 1 = 0",
+   "discriminant": 0,
+   "rootType": "one repeated real root",
+   "x1": "-1",
+   "x2": "-1",
+   "vertexX": -1,
+   "vertexY": 0,
+   "axisOfSymmetry": "x = -1",
+   "yIntercept": 1,
+   "opens": "upwards (minimum)"
+  }
+ },
+ {
+  "slug": "quadratic-equation-solver",
+  "options": {
+   "a": 1,
+   "b": 2,
+   "c": 5
+  },
+  "ok": {
+   "equation": "1x² + 2x + 5 = 0",
+   "discriminant": -16,
+   "rootType": "two complex roots",
+   "x1": "-1 + 2i",
+   "x2": "-1 - 2i",
+   "vertexX": -1,
+   "vertexY": 4,
+   "axisOfSymmetry": "x = -1",
+   "yIntercept": 5,
+   "opens": "upwards (minimum)"
+  }
+ },
+ {
+  "slug": "quadratic-equation-solver",
+  "options": {
+   "a": -2,
+   "b": 4,
+   "c": 7
+  },
+  "ok": {
+   "equation": "-2x² + 4x + 7 = 0",
+   "discriminant": 72,
+   "rootType": "two different real roots",
+   "x1": "-1.1213203436",
+   "x2": "3.1213203436",
+   "vertexX": 1,
+   "vertexY": 9,
+   "axisOfSymmetry": "x = 1",
+   "yIntercept": 7,
+   "opens": "downwards (maximum)"
+  }
+ },
+ {
+  "slug": "quadratic-equation-solver",
+  "options": {
+   "a": 0,
+   "b": 4,
+   "c": 7
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "a cannot be 0. With a = 0 the equation is a straight line, not a quadratic."
+  }
+ },
+ {
+  "slug": "loan-emi-calculator",
+  "options": {
+   "principal": 100000,
+   "annualRate": 8.5,
+   "term": 5,
+   "termUnit": "years"
+  },
+  "ok": {
+   "loanAmount": "100000.00",
+   "monthlyPayment": "2051.65",
+   "totalInterest": "23099.28",
+   "totalPayment": "123099.28",
+   "interestShare": 18.76,
+   "monthsToPay": 60,
+   "payoffTime": "5 years",
+   "schedule": [
+    {
+     "year": 1,
+     "payment": "24619.80",
+     "principal": "16762.85",
+     "interest": "7856.95",
+     "balance": "83237.15"
+    },
+    {
+     "year": 2,
+     "payment": "24619.80",
+     "principal": "18244.54",
+     "interest": "6375.26",
+     "balance": "64992.61"
+    },
+    {
+     "year": 3,
+     "payment": "24619.80",
+     "principal": "19857.20",
+     "interest": "4762.60",
+     "balance": "45135.41"
+    },
+    {
+     "year": 4,
+     "payment": "24619.80",
+     "principal": "21612.40",
+     "interest": "3007.40",
+     "balance": "23523.01"
+    },
+    {
+     "year": 5,
+     "payment": "24620.08",
+     "principal": "23523.01",
+     "interest": "1097.07",
+     "balance": "0.00"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "loan-emi-calculator",
+  "options": {
+   "principal": 25000,
+   "annualRate": 0,
+   "term": 24,
+   "termUnit": "months",
+   "scheduleView": "monthly"
+  },
+  "ok": {
+   "loanAmount": "25000.00",
+   "monthlyPayment": "1041.67",
+   "totalInterest": "0.00",
+   "totalPayment": "25000.00",
+   "interestShare": 0,
+   "monthsToPay": 24,
+   "payoffTime": "2 years",
+   "schedule": [
+    {
+     "month": 1,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "23958.33"
+    },
+    {
+     "month": 2,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "22916.66"
+    },
+    {
+     "month": 3,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "21874.99"
+    },
+    {
+     "month": 4,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "20833.32"
+    },
+    {
+     "month": 5,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "19791.65"
+    },
+    {
+     "month": 6,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "18749.98"
+    },
+    {
+     "month": 7,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "17708.31"
+    },
+    {
+     "month": 8,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "16666.64"
+    },
+    {
+     "month": 9,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "15624.97"
+    },
+    {
+     "month": 10,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "14583.30"
+    },
+    {
+     "month": 11,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "13541.63"
+    },
+    {
+     "month": 12,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "12499.96"
+    },
+    {
+     "month": 13,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "11458.29"
+    },
+    {
+     "month": 14,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "10416.62"
+    },
+    {
+     "month": 15,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "9374.95"
+    },
+    {
+     "month": 16,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "8333.28"
+    },
+    {
+     "month": 17,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "7291.61"
+    },
+    {
+     "month": 18,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "6249.94"
+    },
+    {
+     "month": 19,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "5208.27"
+    },
+    {
+     "month": 20,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "4166.60"
+    },
+    {
+     "month": 21,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "3124.93"
+    },
+    {
+     "month": 22,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "2083.26"
+    },
+    {
+     "month": 23,
+     "payment": "1041.67",
+     "principal": "1041.67",
+     "interest": "0.00",
+     "balance": "1041.59"
+    },
+    {
+     "month": 24,
+     "payment": "1041.59",
+     "principal": "1041.59",
+     "interest": "0.00",
+     "balance": "0.00"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "loan-emi-calculator",
+  "options": {
+   "principal": 100000,
+   "annualRate": 6,
+   "term": 10,
+   "extraPayment": 200
+  },
+  "ok": {
+   "loanAmount": "100000.00",
+   "monthlyPayment": "1110.21",
+   "totalInterest": "26265.67",
+   "totalPayment": "126265.67",
+   "interestShare": 20.8,
+   "monthsToPay": 97,
+   "payoffTime": "8 years 1 month",
+   "extraPayment": "200.00",
+   "interestSaved": "6958.66",
+   "monthsSaved": 23,
+   "schedule": [
+    {
+     "year": 1,
+     "payment": "15722.52",
+     "principal": "9994.39",
+     "interest": "5728.13",
+     "balance": "90005.61"
+    },
+    {
+     "year": 2,
+     "payment": "15722.52",
+     "principal": "10610.82",
+     "interest": "5111.70",
+     "balance": "79394.79"
+    },
+    {
+     "year": 3,
+     "payment": "15722.52",
+     "principal": "11265.28",
+     "interest": "4457.24",
+     "balance": "68129.51"
+    },
+    {
+     "year": 4,
+     "payment": "15722.52",
+     "principal": "11960.11",
+     "interest": "3762.41",
+     "balance": "56169.40"
+    },
+    {
+     "year": 5,
+     "payment": "15722.52",
+     "principal": "12697.77",
+     "interest": "3024.75",
+     "balance": "43471.63"
+    },
+    {
+     "year": 6,
+     "payment": "15722.52",
+     "principal": "13480.95",
+     "interest": "2241.57",
+     "balance": "29990.68"
+    },
+    {
+     "year": 7,
+     "payment": "15722.52",
+     "principal": "14312.42",
+     "interest": "1410.10",
+     "balance": "15678.26"
+    },
+    {
+     "year": 8,
+     "payment": "15722.52",
+     "principal": "15195.17",
+     "interest": "527.35",
+     "balance": "483.09"
+    },
+    {
+     "year": 9,
+     "payment": "485.51",
+     "principal": "483.09",
+     "interest": "2.42",
+     "balance": "0.00"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "loan-emi-calculator",
+  "options": {
+   "principal": 1000,
+   "annualRate": 5,
+   "term": 101
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "The term must be between 1 month and 100 years (1,200 months)."
+  }
+ },
+ {
+  "slug": "mortgage-calculator",
+  "options": {
+   "homePrice": 400000,
+   "downPaymentType": "percent",
+   "downPayment": 20,
+   "annualRate": 6.5,
+   "term": 30
+  },
+  "ok": {
+   "homePrice": "400000.00",
+   "downPayment": "80000.00",
+   "downPaymentPercent": 20,
+   "loanAmount": "320000.00",
+   "loanToValuePercent": 80,
+   "principalAndInterest": "2022.62",
+   "propertyTaxMonthly": "0.00",
+   "insuranceMonthly": "0.00",
+   "hoaMonthly": "0.00",
+   "pmiMonthly": "0.00",
+   "totalMonthlyPayment": "2022.62",
+   "totalInterest": "408140.64",
+   "totalOfPayments": "728140.64",
+   "payoffTime": "30 years",
+   "schedule": [
+    {
+     "year": 1,
+     "payment": "24271.44",
+     "principal": "3576.76",
+     "interest": "20694.68",
+     "balance": "316423.24"
+    },
+    {
+     "year": 2,
+     "payment": "24271.44",
+     "principal": "3816.28",
+     "interest": "20455.16",
+     "balance": "312606.96"
+    },
+    {
+     "year": 3,
+     "payment": "24271.44",
+     "principal": "4071.88",
+     "interest": "20199.56",
+     "balance": "308535.08"
+    },
+    {
+     "year": 4,
+     "payment": "24271.44",
+     "principal": "4344.57",
+     "interest": "19926.87",
+     "balance": "304190.51"
+    },
+    {
+     "year": 5,
+     "payment": "24271.44",
+     "principal": "4635.54",
+     "interest": "19635.90",
+     "balance": "299554.97"
+    },
+    {
+     "year": 6,
+     "payment": "24271.44",
+     "principal": "4946.00",
+     "interest": "19325.44",
+     "balance": "294608.97"
+    },
+    {
+     "year": 7,
+     "payment": "24271.44",
+     "principal": "5277.22",
+     "interest": "18994.22",
+     "balance": "289331.75"
+    },
+    {
+     "year": 8,
+     "payment": "24271.44",
+     "principal": "5630.65",
+     "interest": "18640.79",
+     "balance": "283701.10"
+    },
+    {
+     "year": 9,
+     "payment": "24271.44",
+     "principal": "6007.75",
+     "interest": "18263.69",
+     "balance": "277693.35"
+    },
+    {
+     "year": 10,
+     "payment": "24271.44",
+     "principal": "6410.11",
+     "interest": "17861.33",
+     "balance": "271283.24"
+    },
+    {
+     "year": 11,
+     "payment": "24271.44",
+     "principal": "6839.41",
+     "interest": "17432.03",
+     "balance": "264443.83"
+    },
+    {
+     "year": 12,
+     "payment": "24271.44",
+     "principal": "7297.46",
+     "interest": "16973.98",
+     "balance": "257146.37"
+    },
+    {
+     "year": 13,
+     "payment": "24271.44",
+     "principal": "7786.17",
+     "interest": "16485.27",
+     "balance": "249360.20"
+    },
+    {
+     "year": 14,
+     "payment": "24271.44",
+     "principal": "8307.62",
+     "interest": "15963.82",
+     "balance": "241052.58"
+    },
+    {
+     "year": 15,
+     "payment": "24271.44",
+     "principal": "8864.02",
+     "interest": "15407.42",
+     "balance": "232188.56"
+    },
+    {
+     "year": 16,
+     "payment": "24271.44",
+     "principal": "9457.63",
+     "interest": "14813.81",
+     "balance": "222730.93"
+    },
+    {
+     "year": 17,
+     "payment": "24271.44",
+     "principal": "10091.05",
+     "interest": "14180.39",
+     "balance": "212639.88"
+    },
+    {
+     "year": 18,
+     "payment": "24271.44",
+     "principal": "10766.86",
+     "interest": "13504.58",
+     "balance": "201873.02"
+    },
+    {
+     "year": 19,
+     "payment": "24271.44",
+     "principal": "11487.93",
+     "interest": "12783.51",
+     "balance": "190385.09"
+    },
+    {
+     "year": 20,
+     "payment": "24271.44",
+     "principal": "12257.30",
+     "interest": "12014.14",
+     "balance": "178127.79"
+    },
+    {
+     "year": 21,
+     "payment": "24271.44",
+     "principal": "13078.20",
+     "interest": "11193.24",
+     "balance": "165049.59"
+    },
+    {
+     "year": 22,
+     "payment": "24271.44",
+     "principal": "13954.06",
+     "interest": "10317.38",
+     "balance": "151095.53"
+    },
+    {
+     "year": 23,
+     "payment": "24271.44",
+     "principal": "14888.61",
+     "interest": "9382.83",
+     "balance": "136206.92"
+    },
+    {
+     "year": 24,
+     "payment": "24271.44",
+     "principal": "15885.71",
+     "interest": "8385.73",
+     "balance": "120321.21"
+    },
+    {
+     "year": 25,
+     "payment": "24271.44",
+     "principal": "16949.60",
+     "interest": "7321.84",
+     "balance": "103371.61"
+    },
+    {
+     "year": 26,
+     "payment": "24271.44",
+     "principal": "18084.76",
+     "interest": "6186.68",
+     "balance": "85286.85"
+    },
+    {
+     "year": 27,
+     "payment": "24271.44",
+     "principal": "19295.92",
+     "interest": "4975.52",
+     "balance": "65990.93"
+    },
+    {
+     "year": 28,
+     "payment": "24271.44",
+     "principal": "20588.22",
+     "interest": "3683.22",
+     "balance": "45402.71"
+    },
+    {
+     "year": 29,
+     "payment": "24271.44",
+     "principal": "21967.04",
+     "interest": "2304.40",
+     "balance": "23435.67"
+    },
+    {
+     "year": 30,
+     "payment": "24268.88",
+     "principal": "23435.67",
+     "interest": "833.21",
+     "balance": "0.00"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "mortgage-calculator",
+  "options": {
+   "homePrice": 300000,
+   "downPaymentType": "amount",
+   "downPayment": 15000,
+   "annualRate": 7,
+   "term": 15,
+   "propertyTaxYearly": 3600,
+   "insuranceYearly": 1200,
+   "hoaMonthly": 50,
+   "pmiRate": 0.5
+  },
+  "ok": {
+   "homePrice": "300000.00",
+   "downPayment": "15000.00",
+   "downPaymentPercent": 5,
+   "loanAmount": "285000.00",
+   "loanToValuePercent": 95,
+   "principalAndInterest": "2561.66",
+   "propertyTaxMonthly": "300.00",
+   "insuranceMonthly": "100.00",
+   "hoaMonthly": "50.00",
+   "pmiMonthly": "118.75",
+   "totalMonthlyPayment": "3130.41",
+   "totalInterest": "176098.98",
+   "totalOfPayments": "461098.98",
+   "payoffTime": "15 years",
+   "schedule": [
+    {
+     "year": 1,
+     "payment": "30739.92",
+     "principal": "11142.91",
+     "interest": "19597.01",
+     "balance": "273857.09"
+    },
+    {
+     "year": 2,
+     "payment": "30739.92",
+     "principal": "11948.42",
+     "interest": "18791.50",
+     "balance": "261908.67"
+    },
+    {
+     "year": 3,
+     "payment": "30739.92",
+     "principal": "12812.20",
+     "interest": "17927.72",
+     "balance": "249096.47"
+    },
+    {
+     "year": 4,
+     "payment": "30739.92",
+     "principal": "13738.38",
+     "interest": "17001.54",
+     "balance": "235358.09"
+    },
+    {
+     "year": 5,
+     "payment": "30739.92",
+     "principal": "14731.55",
+     "interest": "16008.37",
+     "balance": "220626.54"
+    },
+    {
+     "year": 6,
+     "payment": "30739.92",
+     "principal": "15796.50",
+     "interest": "14943.42",
+     "balance": "204830.04"
+    },
+    {
+     "year": 7,
+     "payment": "30739.92",
+     "principal": "16938.41",
+     "interest": "13801.51",
+     "balance": "187891.63"
+    },
+    {
+     "year": 8,
+     "payment": "30739.92",
+     "principal": "18162.87",
+     "interest": "12577.05",
+     "balance": "169728.76"
+    },
+    {
+     "year": 9,
+     "payment": "30739.92",
+     "principal": "19475.88",
+     "interest": "11264.04",
+     "balance": "150252.88"
+    },
+    {
+     "year": 10,
+     "payment": "30739.92",
+     "principal": "20883.79",
+     "interest": "9856.13",
+     "balance": "129369.09"
+    },
+    {
+     "year": 11,
+     "payment": "30739.92",
+     "principal": "22393.50",
+     "interest": "8346.42",
+     "balance": "106975.59"
+    },
+    {
+     "year": 12,
+     "payment": "30739.92",
+     "principal": "24012.32",
+     "interest": "6727.60",
+     "balance": "82963.27"
+    },
+    {
+     "year": 13,
+     "payment": "30739.92",
+     "principal": "25748.18",
+     "interest": "4991.74",
+     "balance": "57215.09"
+    },
+    {
+     "year": 14,
+     "payment": "30739.92",
+     "principal": "27609.52",
+     "interest": "3130.40",
+     "balance": "29605.57"
+    },
+    {
+     "year": 15,
+     "payment": "30740.10",
+     "principal": "29605.57",
+     "interest": "1134.53",
+     "balance": "0.00"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "mortgage-calculator",
+  "options": {
+   "homePrice": 300000,
+   "downPaymentType": "percent",
+   "downPayment": 100,
+   "annualRate": 7,
+   "term": 15
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "The loan amount is 0, so there is nothing to calculate. Lower the down payment."
+  }
+ },
+ {
+  "slug": "compound-interest-calculator",
+  "options": {
+   "principal": 10000,
+   "monthlyContribution": 200,
+   "annualRate": 7,
+   "years": 10
+  },
+  "ok": {
+   "startingAmount": "10000.00",
+   "futureValue": "54713.58",
+   "totalContributions": "34000.00",
+   "totalInterest": "20713.58",
+   "effectiveAnnualRatePercent": 7.229,
+   "compounding": "monthly",
+   "months": 120,
+   "yearByYear": [
+    {
+     "year": 1,
+     "startBalance": "10000.00",
+     "contributions": "2400.00",
+     "interest": "801.42",
+     "endBalance": "13201.42"
+    },
+    {
+     "year": 2,
+     "startBalance": "13201.42",
+     "contributions": "2400.00",
+     "interest": "1032.85",
+     "endBalance": "16634.27"
+    },
+    {
+     "year": 3,
+     "startBalance": "16634.27",
+     "contributions": "2400.00",
+     "interest": "1281.01",
+     "endBalance": "20315.28"
+    },
+    {
+     "year": 4,
+     "startBalance": "20315.28",
+     "contributions": "2400.00",
+     "interest": "1547.11",
+     "endBalance": "24262.39"
+    },
+    {
+     "year": 5,
+     "startBalance": "24262.39",
+     "contributions": "2400.00",
+     "interest": "1832.45",
+     "endBalance": "28494.83"
+    },
+    {
+     "year": 6,
+     "startBalance": "28494.83",
+     "contributions": "2400.00",
+     "interest": "2138.41",
+     "endBalance": "33033.24"
+    },
+    {
+     "year": 7,
+     "startBalance": "33033.24",
+     "contributions": "2400.00",
+     "interest": "2466.49",
+     "endBalance": "37899.74"
+    },
+    {
+     "year": 8,
+     "startBalance": "37899.74",
+     "contributions": "2400.00",
+     "interest": "2818.29",
+     "endBalance": "43118.03"
+    },
+    {
+     "year": 9,
+     "startBalance": "43118.03",
+     "contributions": "2400.00",
+     "interest": "3195.52",
+     "endBalance": "48713.55"
+    },
+    {
+     "year": 10,
+     "startBalance": "48713.55",
+     "contributions": "2400.00",
+     "interest": "3600.02",
+     "endBalance": "54713.58"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "compound-interest-calculator",
+  "options": {
+   "principal": 5000,
+   "monthlyContribution": 0,
+   "annualRate": 5,
+   "years": 2.5,
+   "compounding": "daily",
+   "contributionTiming": "start"
+  },
+  "ok": {
+   "startingAmount": "5000.00",
+   "futureValue": "5665.69",
+   "totalContributions": "5000.00",
+   "totalInterest": "665.69",
+   "effectiveAnnualRatePercent": 5.1267,
+   "compounding": "daily",
+   "months": 30,
+   "yearByYear": [
+    {
+     "year": 1,
+     "startBalance": "5000.00",
+     "contributions": "0.00",
+     "interest": "256.34",
+     "endBalance": "5256.34"
+    },
+    {
+     "year": 2,
+     "startBalance": "5256.34",
+     "contributions": "0.00",
+     "interest": "269.48",
+     "endBalance": "5525.82"
+    },
+    {
+     "year": 3,
+     "startBalance": "5525.82",
+     "contributions": "0.00",
+     "interest": "139.88",
+     "endBalance": "5665.69"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "compound-interest-calculator",
+  "options": {
+   "principal": 0,
+   "monthlyContribution": 100,
+   "annualRate": 4,
+   "years": 3,
+   "compounding": "annually",
+   "contributionTiming": "start"
+  },
+  "ok": {
+   "startingAmount": "0.00",
+   "futureValue": "3826.60",
+   "totalContributions": "3600.00",
+   "totalInterest": "226.60",
+   "effectiveAnnualRatePercent": 4,
+   "compounding": "annually",
+   "months": 36,
+   "yearByYear": [
+    {
+     "year": 1,
+     "startBalance": "0.00",
+     "contributions": "1200.00",
+     "interest": "25.84",
+     "endBalance": "1225.84"
+    },
+    {
+     "year": 2,
+     "startBalance": "1225.84",
+     "contributions": "1200.00",
+     "interest": "74.88",
+     "endBalance": "2500.72"
+    },
+    {
+     "year": 3,
+     "startBalance": "2500.72",
+     "contributions": "1200.00",
+     "interest": "125.87",
+     "endBalance": "3826.60"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "compound-interest-calculator",
+  "options": {
+   "principal": 0,
+   "monthlyContribution": 0,
+   "annualRate": 4,
+   "years": 3
+  },
+  "error": {
+   "code": "MISSING_OPTION",
+   "message": "Please enter a starting amount or a monthly contribution."
+  }
+ },
+ {
+  "slug": "simple-interest-calculator",
+  "options": {
+   "principal": 5000,
+   "annualRate": 6,
+   "time": 3
+  },
+  "ok": {
+   "principal": "5000.00",
+   "interest": "900.00",
+   "totalAmount": "5900.00",
+   "timeInYears": 3,
+   "interestPerYear": "300.00",
+   "yearByYear": [
+    {
+     "year": 1,
+     "interestThisYear": "300.00",
+     "totalSoFar": "5300.00"
+    },
+    {
+     "year": 2,
+     "interestThisYear": "300.00",
+     "totalSoFar": "5600.00"
+    },
+    {
+     "year": 3,
+     "interestThisYear": "300.00",
+     "totalSoFar": "5900.00"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "simple-interest-calculator",
+  "options": {
+   "principal": 5000,
+   "annualRate": 6,
+   "time": 30,
+   "timeUnit": "months"
+  },
+  "ok": {
+   "principal": "5000.00",
+   "interest": "750.00",
+   "totalAmount": "5750.00",
+   "timeInYears": 2.5,
+   "interestPerYear": "300.00",
+   "yearByYear": [
+    {
+     "year": 1,
+     "interestThisYear": "300.00",
+     "totalSoFar": "5300.00"
+    },
+    {
+     "year": 2,
+     "interestThisYear": "300.00",
+     "totalSoFar": "5600.00"
+    },
+    {
+     "year": 3,
+     "interestThisYear": "150.00",
+     "totalSoFar": "5750.00"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "simple-interest-calculator",
+  "options": {
+   "principal": 1200,
+   "annualRate": 12,
+   "time": 90,
+   "timeUnit": "days"
+  },
+  "ok": {
+   "principal": "1200.00",
+   "interest": "35.51",
+   "totalAmount": "1235.51",
+   "timeInYears": 0.246575,
+   "interestPerYear": "144.00",
+   "yearByYear": [
+    {
+     "year": 1,
+     "interestThisYear": "35.51",
+     "totalSoFar": "1235.51"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "roi-investment-calculator",
+  "options": {
+   "initialInvestment": 10000,
+   "finalValue": 15000,
+   "years": 3
+  },
+  "ok": {
+   "totalCost": "10000.00",
+   "finalValue": "15000.00",
+   "netProfit": "5000.00",
+   "roiPercent": 50,
+   "multiple": 1.5,
+   "result": "profit",
+   "annualisedReturnPercent": 14.4714,
+   "years": 3,
+   "profitPerYear": "1666.67"
+  }
+ },
+ {
+  "slug": "roi-investment-calculator",
+  "options": {
+   "initialInvestment": 10000,
+   "extraCosts": 500,
+   "finalValue": 9000
+  },
+  "ok": {
+   "totalCost": "10500.00",
+   "finalValue": "9000.00",
+   "netProfit": "-1500.00",
+   "roiPercent": -14.2857,
+   "multiple": 0.8571,
+   "result": "loss"
+  }
+ },
+ {
+  "slug": "roi-investment-calculator",
+  "options": {
+   "initialInvestment": 10000,
+   "finalValue": 0,
+   "years": 2
+  },
+  "ok": {
+   "totalCost": "10000.00",
+   "finalValue": "0.00",
+   "netProfit": "-10000.00",
+   "roiPercent": -100,
+   "multiple": 0,
+   "result": "loss",
+   "years": 2,
+   "profitPerYear": "-5000.00"
+  }
+ },
+ {
+  "slug": "profit-margin-markup-calculator",
+  "options": {
+   "mode": "fromCostPrice",
+   "cost": 60,
+   "sellingPrice": 100
+  },
+  "ok": {
+   "cost": "60.00",
+   "sellingPrice": "100.00",
+   "profit": "40.00",
+   "marginPercent": 40,
+   "markupPercent": 66.6667,
+   "note": "Margin is profit as a share of the selling price. Markup is profit as a share of the cost."
+  }
+ },
+ {
+  "slug": "profit-margin-markup-calculator",
+  "options": {
+   "mode": "fromCostMargin",
+   "cost": 60,
+   "marginPercent": 40
+  },
+  "ok": {
+   "cost": "60.00",
+   "sellingPrice": "100.00",
+   "profit": "40.00",
+   "marginPercent": 40,
+   "markupPercent": 66.6667,
+   "note": "Margin is profit as a share of the selling price. Markup is profit as a share of the cost."
+  }
+ },
+ {
+  "slug": "profit-margin-markup-calculator",
+  "options": {
+   "mode": "fromCostMarkup",
+   "cost": 60,
+   "markupPercent": 50
+  },
+  "ok": {
+   "cost": "60.00",
+   "sellingPrice": "90.00",
+   "profit": "30.00",
+   "marginPercent": 33.3333,
+   "markupPercent": 50,
+   "note": "Margin is profit as a share of the selling price. Markup is profit as a share of the cost."
+  }
+ },
+ {
+  "slug": "profit-margin-markup-calculator",
+  "options": {
+   "mode": "fromPriceMargin",
+   "sellingPrice": 100,
+   "marginPercent": 25
+  },
+  "ok": {
+   "cost": "75.00",
+   "sellingPrice": "100.00",
+   "profit": "25.00",
+   "marginPercent": 25,
+   "markupPercent": 33.3333,
+   "note": "Margin is profit as a share of the selling price. Markup is profit as a share of the cost."
+  }
+ },
+ {
+  "slug": "discount-calculator",
+  "options": {
+   "originalPrice": 200,
+   "discountPercent": 25
+  },
+  "ok": {
+   "originalPrice": "200.00",
+   "priceAfterDiscount": "150.00",
+   "youSave": "50.00",
+   "totalDiscountPercent": 25
+  }
+ },
+ {
+  "slug": "discount-calculator",
+  "options": {
+   "originalPrice": 199.99,
+   "discountPercent": 20,
+   "extraDiscountPercent": 10,
+   "taxPercent": 8.25
+  },
+  "ok": {
+   "originalPrice": "199.99",
+   "priceAfterDiscount": "143.99",
+   "youSave": "56.00",
+   "totalDiscountPercent": 28,
+   "taxAmount": "11.88",
+   "finalPriceWithTax": "155.87"
+  }
+ },
+ {
+  "slug": "discount-calculator",
+  "options": {
+   "originalPrice": 0,
+   "discountPercent": 20
+  },
+  "ok": {
+   "originalPrice": "0.00",
+   "priceAfterDiscount": "0.00",
+   "youSave": "0.00",
+   "totalDiscountPercent": 0
+  }
+ },
+ {
+  "slug": "sales-tax-vat-calculator",
+  "options": {
+   "mode": "add",
+   "amount": 100,
+   "ratePercent": 10
+  },
+  "ok": {
+   "priceBeforeTax": "100.00",
+   "taxAmount": "10.00",
+   "priceWithTax": "110.00",
+   "ratePercent": 10,
+   "mode": "tax added to the price"
+  }
+ },
+ {
+  "slug": "sales-tax-vat-calculator",
+  "options": {
+   "mode": "remove",
+   "amount": 119,
+   "ratePercent": 19
+  },
+  "ok": {
+   "priceBeforeTax": "100.00",
+   "taxAmount": "19.00",
+   "priceWithTax": "119.00",
+   "ratePercent": 19,
+   "mode": "tax taken out of the price"
+  }
+ },
+ {
+  "slug": "tip-bill-split-calculator",
+  "options": {
+   "bill": 120,
+   "tipPercent": 15,
+   "people": 4
+  },
+  "ok": {
+   "bill": "120.00",
+   "tipPercent": 15,
+   "tipAmount": "18.00",
+   "totalWithTip": "138.00",
+   "people": 4,
+   "eachPersonPays": "34.50",
+   "tipPerPerson": "4.50",
+   "totalPaidAfterRounding": "138.00",
+   "extraTipFromRounding": "0.00"
+  }
+ },
+ {
+  "slug": "tip-bill-split-calculator",
+  "options": {
+   "bill": 87.45,
+   "tipPercent": 18,
+   "people": 3,
+   "roundPerPerson": "up"
+  },
+  "ok": {
+   "bill": "87.45",
+   "tipPercent": 18,
+   "tipAmount": "15.74",
+   "totalWithTip": "103.19",
+   "people": 3,
+   "eachPersonPays": "35.00",
+   "tipPerPerson": "5.25",
+   "totalPaidAfterRounding": "105.00",
+   "extraTipFromRounding": "1.81"
+  }
+ },
+ {
+  "slug": "tip-bill-split-calculator",
+  "options": {
+   "bill": 87.45,
+   "tipPercent": 18,
+   "people": 3,
+   "roundPerPerson": "nearest"
+  },
+  "ok": {
+   "bill": "87.45",
+   "tipPercent": 18,
+   "tipAmount": "15.74",
+   "totalWithTip": "103.19",
+   "people": 3,
+   "eachPersonPays": "34.00",
+   "tipPerPerson": "5.25",
+   "totalPaidAfterRounding": "102.00",
+   "extraTipFromRounding": "-1.19"
+  }
+ },
+ {
+  "slug": "tip-bill-split-calculator",
+  "options": {
+   "bill": 50,
+   "people": 0
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "The number of people must be between 1 and 1000."
+  }
+ },
+ {
+  "slug": "salary-hourly-converter",
+  "options": {
+   "amount": 25,
+   "from": "hourly"
+  },
+  "ok": {
+   "hourly": "25.00",
+   "daily": "200.00",
+   "weekly": "1000.00",
+   "everyTwoWeeks": "2000.00",
+   "monthly": "4333.33",
+   "yearly": "52000.00",
+   "basis": "40 hours a week, 5 days a week, 52 paid weeks a year"
+  }
+ },
+ {
+  "slug": "salary-hourly-converter",
+  "options": {
+   "amount": 85000,
+   "from": "yearly",
+   "hoursPerWeek": 37.5,
+   "daysPerWeek": 5,
+   "weeksPerYear": 48
+  },
+  "ok": {
+   "hourly": "47.22",
+   "daily": "354.17",
+   "weekly": "1770.83",
+   "everyTwoWeeks": "3541.67",
+   "monthly": "7083.33",
+   "yearly": "85000.00",
+   "basis": "37.5 hours a week, 5 days a week, 48 paid weeks a year"
+  }
+ },
+ {
+  "slug": "salary-hourly-converter",
+  "options": {
+   "amount": 25,
+   "from": "hourly",
+   "hoursPerWeek": 168,
+   "daysPerWeek": 5
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "That is more than 24 hours a day. Check the hours per week and days per week."
+  }
+ },
+ {
+  "slug": "age-calculator",
+  "options": {
+   "birthDate": "1995-08-20",
+   "onDate": "2026-12-07"
+  },
+  "ok": {
+   "birthDate": "1995-08-20",
+   "onDate": "2026-12-07",
+   "age": "31 years, 3 months, 17 days",
+   "years": 31,
+   "months": 375,
+   "weeks": 1633,
+   "days": 11432,
+   "hours": 274368,
+   "minutes": 16462080,
+   "bornOnA": "Sunday",
+   "nextBirthday": "2027-08-20",
+   "daysUntilNextBirthday": 256,
+   "nextBirthdayWeekday": "Friday"
+  }
+ },
+ {
+  "slug": "age-calculator",
+  "options": {
+   "birthDate": "2000-02-29",
+   "onDate": "2026-03-01"
+  },
+  "ok": {
+   "birthDate": "2000-02-29",
+   "onDate": "2026-03-01",
+   "age": "26 years, 0 months, 0 days",
+   "years": 26,
+   "months": 312,
+   "weeks": 1356,
+   "days": 9497,
+   "hours": 227928,
+   "minutes": 13675680,
+   "bornOnA": "Tuesday",
+   "nextBirthday": "2026-03-01",
+   "daysUntilNextBirthday": 0,
+   "nextBirthdayWeekday": "Sunday"
+  }
+ },
+ {
+  "slug": "age-calculator",
+  "options": {
+   "birthDate": "2000-02-29",
+   "onDate": "2027-02-28"
+  },
+  "ok": {
+   "birthDate": "2000-02-29",
+   "onDate": "2027-02-28",
+   "age": "26 years, 11 months, 30 days",
+   "years": 26,
+   "months": 323,
+   "weeks": 1408,
+   "days": 9861,
+   "hours": 236664,
+   "minutes": 14199840,
+   "bornOnA": "Tuesday",
+   "nextBirthday": "2027-03-01",
+   "daysUntilNextBirthday": 1,
+   "nextBirthdayWeekday": "Monday"
+  }
+ },
+ {
+  "slug": "age-calculator",
+  "options": {
+   "birthDate": "2027-01-01",
+   "onDate": "2026-12-07"
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "The birth date must be on or before the date you calculate on."
+  }
+ },
+ {
+  "slug": "age-calculator",
+  "options": {
+   "birthDate": "2026-02-30",
+   "onDate": "2026-12-07"
+  },
+  "error": {
+   "code": "INVALID_DATE",
+   "message": "Please enter the birth date as YYYY-MM-DD, for example 2026-12-31 (it must be a real date)."
+  }
+ },
+ {
+  "slug": "date-difference-calculator",
+  "options": {
+   "mode": "difference",
+   "startDate": "2026-01-01",
+   "endDate": "2026-12-31"
+  },
+  "ok": {
+   "from": "2026-01-01",
+   "to": "2026-12-31",
+   "direction": "end is after start",
+   "difference": "0 years, 11 months, 30 days",
+   "totalDays": 364,
+   "totalWeeks": 52,
+   "weeksAndDays": "52 weeks, 0 days",
+   "totalMonths": 11,
+   "businessDays": 260,
+   "weekendDays": 104
+  }
+ },
+ {
+  "slug": "date-difference-calculator",
+  "options": {
+   "mode": "difference",
+   "startDate": "2026-03-31",
+   "endDate": "2024-01-15"
+  },
+  "ok": {
+   "from": "2026-03-31",
+   "to": "2024-01-15",
+   "direction": "end is before start (shown as a positive gap)",
+   "difference": "2 years, 2 months, 16 days",
+   "totalDays": 806,
+   "totalWeeks": 115,
+   "weeksAndDays": "115 weeks, 1 days",
+   "totalMonths": 26,
+   "businessDays": 576,
+   "weekendDays": 230
+  }
+ },
+ {
+  "slug": "date-difference-calculator",
+  "options": {
+   "mode": "add",
+   "startDate": "2026-01-31",
+   "months": 1,
+   "days": 3
+  },
+  "ok": {
+   "startDate": "2026-01-31",
+   "operation": "add 0y 1m 0w 3d",
+   "resultDate": "2026-03-03",
+   "weekday": "Tuesday",
+   "daysFromStart": 31,
+   "dayOfYear": 62
+  }
+ },
+ {
+  "slug": "date-difference-calculator",
+  "options": {
+   "mode": "subtract",
+   "startDate": "2024-02-29",
+   "years": 1,
+   "weeks": 2
+  },
+  "ok": {
+   "startDate": "2024-02-29",
+   "operation": "subtract 1y 0m 2w 0d",
+   "resultDate": "2023-02-14",
+   "weekday": "Tuesday",
+   "daysFromStart": -380,
+   "dayOfYear": 45
+  }
+ },
+ {
+  "slug": "date-difference-calculator",
+  "options": {
+   "mode": "add",
+   "startDate": "9999-12-01",
+   "months": 1
+  },
+  "error": {
+   "code": "INVALID_DATE",
+   "message": "That date is outside the supported years (1 to 9999)."
+  }
+ },
+ {
+  "slug": "date-difference-calculator",
+  "options": {
+   "mode": "add",
+   "startDate": "2026-01-01"
+  },
+  "error": {
+   "code": "MISSING_OPTION",
+   "message": "Please enter some years, months, weeks or days to add or subtract."
+  }
+ },
+ {
+  "slug": "time-duration-calculator",
+  "options": {
+   "mode": "between",
+   "startTime": "09:00",
+   "endTime": "17:30",
+   "breakMinutes": 30
+  },
+  "ok": {
+   "duration": "8:00:00",
+   "hours": 8,
+   "minutes": 480,
+   "seconds": 28800,
+   "crossesMidnight": false,
+   "breakMinutes": 30
+  }
+ },
+ {
+  "slug": "time-duration-calculator",
+  "options": {
+   "mode": "between",
+   "startTime": "10:15 PM",
+   "endTime": "6:05 AM",
+   "breakMinutes": 0
+  },
+  "ok": {
+   "duration": "7:50:00",
+   "hours": 7.8333,
+   "minutes": 470,
+   "seconds": 28200,
+   "crossesMidnight": true,
+   "breakMinutes": 0
+  }
+ },
+ {
+  "slug": "time-duration-calculator",
+  "options": {
+   "mode": "sum",
+   "durations": "1:30\n2h 15m\n90m\n45s\n0:00:59"
+  },
+  "ok": {
+   "entries": 5,
+   "total": "5:16:44",
+   "totalHours": 5.2789,
+   "totalMinutes": 316,
+   "totalSeconds": 19004,
+   "totalDays": 0.22,
+   "average": "1:03:20",
+   "items": [
+    {
+     "line": 1,
+     "text": "1:30",
+     "duration": "1:30:00"
+    },
+    {
+     "line": 2,
+     "text": "2h 15m",
+     "duration": "2:15:00"
+    },
+    {
+     "line": 3,
+     "text": "90m",
+     "duration": "1:30:00"
+    },
+    {
+     "line": 4,
+     "text": "45s",
+     "duration": "0:00:45"
+    },
+    {
+     "line": 5,
+     "text": "0:00:59",
+     "duration": "0:00:59"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "time-duration-calculator",
+  "options": {
+   "mode": "sum",
+   "durations": "1.5h, 2d; 3:61"
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "'3:61' has minutes or seconds above 59."
+  }
+ },
+ {
+  "slug": "time-duration-calculator",
+  "options": {
+   "mode": "between",
+   "startTime": "25:00",
+   "endTime": "10:00"
+  },
+  "error": {
+   "code": "INVALID_DATE",
+   "message": "The start time is not a real time of day."
+  }
+ },
+ {
+  "slug": "gpa-grade-calculator",
+  "options": {
+   "scale": "4.0plusminus",
+   "courses": "Math, A, 3\nPhysics, B+, 4\nHistory; C-; 2"
+  },
+  "ok": {
+   "scale": "4.0plusminus",
+   "semesterGpa": 3.178,
+   "totalCredits": 9,
+   "totalQualityPoints": 28.6,
+   "courses": [
+    {
+     "course": "Math",
+     "grade": "A",
+     "credits": 3,
+     "gradePoints": 4,
+     "qualityPoints": 12
+    },
+    {
+     "course": "Physics",
+     "grade": "B+",
+     "credits": 4,
+     "gradePoints": 3.3,
+     "qualityPoints": 13.2
+    },
+    {
+     "course": "History",
+     "grade": "C-",
+     "credits": 2,
+     "gradePoints": 1.7,
+     "qualityPoints": 3.4
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gpa-grade-calculator",
+  "options": {
+   "scale": "percent",
+   "courses": "Math, 95%, 3\nArt, 71, 2",
+   "previousGpa": 3.2,
+   "previousCredits": 30
+  },
+  "ok": {
+   "scale": "percent",
+   "semesterGpa": 3.08,
+   "totalCredits": 5,
+   "totalQualityPoints": 15.4,
+   "cumulativeGpa": 3.183,
+   "cumulativeCredits": 35,
+   "courses": [
+    {
+     "course": "Math",
+     "grade": "95%",
+     "credits": 3,
+     "gradePoints": 4,
+     "qualityPoints": 12
+    },
+    {
+     "course": "Art",
+     "grade": "71",
+     "credits": 2,
+     "gradePoints": 1.7,
+     "qualityPoints": 3.4
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gpa-grade-calculator",
+  "options": {
+   "scale": "5.0",
+   "courses": "Math, E, 3"
+  },
+  "ok": {
+   "scale": "5.0",
+   "semesterGpa": 1,
+   "totalCredits": 3,
+   "totalQualityPoints": 3,
+   "courses": [
+    {
+     "course": "Math",
+     "grade": "E",
+     "credits": 3,
+     "gradePoints": 1,
+     "qualityPoints": 3
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gpa-grade-calculator",
+  "options": {
+   "scale": "4.0plain",
+   "courses": "Math, Z, 3"
+  },
+  "error": {
+   "code": "INVALID_OPTION",
+   "message": "Line 1: grade 'Z' is not on this scale. Use one of: A+, A, A-, B+, B, B-, C+, C, C-, D+, D, D-, F."
+  }
+ },
+ {
+  "slug": "bmi-calculator",
+  "options": {
+   "units": "metric",
+   "weight": 70,
+   "height": 175
+  },
+  "ok": {
+   "bmi": 22.9,
+   "category": "Healthy weight",
+   "standard": "WHO",
+   "healthyWeightRange": "56.7 kg to 76.5 kg",
+   "healthyBmiRange": "18.5 to 24.9",
+   "toReachHealthy": "you are already in the healthy range",
+   "ranges": [
+    {
+     "category": "Underweight",
+     "bmiFrom": "0",
+     "bmiTo": "18.5"
+    },
+    {
+     "category": "Healthy weight",
+     "bmiFrom": "18.5",
+     "bmiTo": "25"
+    },
+    {
+     "category": "Overweight",
+     "bmiFrom": "25",
+     "bmiTo": "30"
+    },
+    {
+     "category": "Obese class I",
+     "bmiFrom": "30",
+     "bmiTo": "35"
+    },
+    {
+     "category": "Obese class II",
+     "bmiFrom": "35",
+     "bmiTo": "40"
+    },
+    {
+     "category": "Obese class III",
+     "bmiFrom": "40",
+     "bmiTo": "above"
+    }
+   ],
+   "note": "BMI is a screening number only. It does not measure body fat, muscle or health. Ask a doctor for advice."
+  }
+ },
+ {
+  "slug": "bmi-calculator",
+  "options": {
+   "units": "imperial",
+   "weight": 210,
+   "heightFeet": 5,
+   "heightInches": 9,
+   "standard": "asian"
+  },
+  "ok": {
+   "bmi": 31.0,
+   "category": "Obese class I",
+   "standard": "Asian-Pacific",
+   "healthyWeightRange": "125.3 lb to 155.6 lb",
+   "healthyBmiRange": "18.5 to 22.9",
+   "toReachHealthy": "lose about 54.4 lb",
+   "ranges": [
+    {
+     "category": "Underweight",
+     "bmiFrom": "0",
+     "bmiTo": "18.5"
+    },
+    {
+     "category": "Healthy weight",
+     "bmiFrom": "18.5",
+     "bmiTo": "23"
+    },
+    {
+     "category": "Overweight",
+     "bmiFrom": "23",
+     "bmiTo": "27.5"
+    },
+    {
+     "category": "Obese class I",
+     "bmiFrom": "27.5",
+     "bmiTo": "32.5"
+    },
+    {
+     "category": "Obese class II",
+     "bmiFrom": "32.5",
+     "bmiTo": "37.5"
+    },
+    {
+     "category": "Obese class III",
+     "bmiFrom": "37.5",
+     "bmiTo": "above"
+    }
+   ],
+   "note": "BMI is a screening number only. It does not measure body fat, muscle or health. Ask a doctor for advice."
+  }
+ },
+ {
+  "slug": "bmi-calculator",
+  "options": {
+   "units": "metric",
+   "weight": 45,
+   "height": 180
+  },
+  "ok": {
+   "bmi": 13.9,
+   "category": "Underweight",
+   "standard": "WHO",
+   "healthyWeightRange": "59.9 kg to 81 kg",
+   "healthyBmiRange": "18.5 to 24.9",
+   "toReachHealthy": "gain about 14.9 kg",
+   "ranges": [
+    {
+     "category": "Underweight",
+     "bmiFrom": "0",
+     "bmiTo": "18.5"
+    },
+    {
+     "category": "Healthy weight",
+     "bmiFrom": "18.5",
+     "bmiTo": "25"
+    },
+    {
+     "category": "Overweight",
+     "bmiFrom": "25",
+     "bmiTo": "30"
+    },
+    {
+     "category": "Obese class I",
+     "bmiFrom": "30",
+     "bmiTo": "35"
+    },
+    {
+     "category": "Obese class II",
+     "bmiFrom": "35",
+     "bmiTo": "40"
+    },
+    {
+     "category": "Obese class III",
+     "bmiFrom": "40",
+     "bmiTo": "above"
+    }
+   ],
+   "note": "BMI is a screening number only. It does not measure body fat, muscle or health. Ask a doctor for advice."
+  }
+ },
+ {
+  "slug": "bmi-calculator",
+  "options": {
+   "units": "metric",
+   "weight": 70,
+   "height": 30
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "The height must be between 50 cm (1 ft 8 in) and 272 cm (8 ft 11 in)."
+  }
+ },
+ {
+  "slug": "bmr-calorie-calculator",
+  "options": {
+   "units": "metric",
+   "sex": "male",
+   "age": 30,
+   "weight": 70,
+   "height": 175
+  },
+  "ok": {
+   "bmrCaloriesPerDay": 1649,
+   "maintenanceCaloriesPerDay": 2267,
+   "activityLevel": "light",
+   "activityMultiplier": 1.375,
+   "formula": "Mifflin-St Jeor",
+   "goals": [
+    {
+     "goal": "Lose weight steadily (about 0.5 kg / 1 lb a week)",
+     "caloriesPerDay": 1767
+    },
+    {
+     "goal": "Maintain weight",
+     "caloriesPerDay": 2267
+    },
+    {
+     "goal": "Gain weight steadily (about 0.5 kg / 1 lb a week)",
+     "caloriesPerDay": 2767
+    }
+   ],
+   "note": "These are estimates for healthy adults. Do not eat below 1,200 (women) or 1,500 (men) calories a day without a doctor's advice."
+  }
+ },
+ {
+  "slug": "bmr-calorie-calculator",
+  "options": {
+   "units": "imperial",
+   "sex": "female",
+   "age": 42,
+   "weight": 150,
+   "heightFeet": 5,
+   "heightInches": 5,
+   "formula": "harris",
+   "activity": "veryActive"
+  },
+  "ok": {
+   "bmrCaloriesPerDay": 1406,
+   "maintenanceCaloriesPerDay": 2672,
+   "activityLevel": "veryActive",
+   "activityMultiplier": 1.9,
+   "formula": "Revised Harris-Benedict",
+   "goals": [
+    {
+     "goal": "Lose weight steadily (about 0.5 kg / 1 lb a week)",
+     "caloriesPerDay": 2172
+    },
+    {
+     "goal": "Maintain weight",
+     "caloriesPerDay": 2672
+    },
+    {
+     "goal": "Gain weight steadily (about 0.5 kg / 1 lb a week)",
+     "caloriesPerDay": 3172
+    }
+   ],
+   "note": "These are estimates for healthy adults. Do not eat below 1,200 (women) or 1,500 (men) calories a day without a doctor's advice."
+  }
+ },
+ {
+  "slug": "body-fat-calculator",
+  "options": {
+   "method": "navy",
+   "sex": "male",
+   "height": 175,
+   "neck": 38,
+   "waist": 85,
+   "weight": 70
+  },
+  "ok": {
+   "bodyFatPercent": 16.9,
+   "category": "Fitness",
+   "method": "US Navy tape measure",
+   "fatMass": "11.9 kg",
+   "leanMass": "58.1 kg",
+   "note": "This is an estimate. A DEXA scan or a doctor gives a more exact figure."
+  }
+ },
+ {
+  "slug": "body-fat-calculator",
+  "options": {
+   "method": "navy",
+   "sex": "female",
+   "units": "imperial",
+   "height": 65,
+   "neck": 13,
+   "waist": 30,
+   "hip": 38
+  },
+  "ok": {
+   "bodyFatPercent": 28.3,
+   "category": "Average",
+   "method": "US Navy tape measure",
+   "note": "This is an estimate. A DEXA scan or a doctor gives a more exact figure."
+  }
+ },
+ {
+  "slug": "body-fat-calculator",
+  "options": {
+   "method": "bmi",
+   "sex": "female",
+   "height": 165,
+   "weight": 60,
+   "age": 35
+  },
+  "ok": {
+   "bodyFatPercent": 29.1,
+   "category": "Average",
+   "method": "BMI-based estimate",
+   "fatMass": "17.5 kg",
+   "leanMass": "42.5 kg",
+   "note": "This is an estimate. A DEXA scan or a doctor gives a more exact figure."
+  }
+ },
+ {
+  "slug": "body-fat-calculator",
+  "options": {
+   "method": "navy",
+   "sex": "male",
+   "height": 175,
+   "neck": 40,
+   "waist": 38
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "The waist must be larger than the neck."
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "length",
+   "value": 1
+  },
+  "ok": {
+   "category": "length",
+   "value": "1",
+   "from": "km",
+   "to": "mi",
+   "converted": "0.6213711922",
+   "sentence": "1 km = 0.6213711922 mi",
+   "oneFromEquals": "1 km = 0.6213711922 mi",
+   "allUnits": [
+    {
+     "unit": "mm",
+     "value": "1000000"
+    },
+    {
+     "unit": "cm",
+     "value": "100000"
+    },
+    {
+     "unit": "m",
+     "value": "1000"
+    },
+    {
+     "unit": "km",
+     "value": "1"
+    },
+    {
+     "unit": "in",
+     "value": "39370.0787401575"
+    },
+    {
+     "unit": "ft",
+     "value": "3280.8398950131"
+    },
+    {
+     "unit": "yd",
+     "value": "1093.6132983377"
+    },
+    {
+     "unit": "mi",
+     "value": "0.6213711922"
+    },
+    {
+     "unit": "nmi",
+     "value": "0.5399568035"
+    },
+    {
+     "unit": "um",
+     "value": "1000000000"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "length",
+   "value": 5,
+   "fromUnit": "Miles",
+   "toUnit": "kilometres"
+  },
+  "ok": {
+   "category": "length",
+   "value": "5",
+   "from": "mi",
+   "to": "km",
+   "converted": "8.04672",
+   "sentence": "5 mi = 8.04672 km",
+   "oneFromEquals": "1 mi = 1.609344 km",
+   "allUnits": [
+    {
+     "unit": "mm",
+     "value": "8046720"
+    },
+    {
+     "unit": "cm",
+     "value": "804672"
+    },
+    {
+     "unit": "m",
+     "value": "8046.72"
+    },
+    {
+     "unit": "km",
+     "value": "8.04672"
+    },
+    {
+     "unit": "in",
+     "value": "316800"
+    },
+    {
+     "unit": "ft",
+     "value": "26400"
+    },
+    {
+     "unit": "yd",
+     "value": "8800"
+    },
+    {
+     "unit": "mi",
+     "value": "5"
+    },
+    {
+     "unit": "nmi",
+     "value": "4.3448812095"
+    },
+    {
+     "unit": "um",
+     "value": "8046720000"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "mass",
+   "value": 12.5,
+   "fromUnit": "st",
+   "toUnit": "kg"
+  },
+  "ok": {
+   "category": "mass",
+   "value": "12.5",
+   "from": "st",
+   "to": "kg",
+   "converted": "79.37866475",
+   "sentence": "12.5 st = 79.37866475 kg",
+   "oneFromEquals": "1 st = 6.35029318 kg",
+   "allUnits": [
+    {
+     "unit": "mg",
+     "value": "79378664.75"
+    },
+    {
+     "unit": "g",
+     "value": "79378.66475"
+    },
+    {
+     "unit": "kg",
+     "value": "79.37866475"
+    },
+    {
+     "unit": "t",
+     "value": "0.0793786648"
+    },
+    {
+     "unit": "oz",
+     "value": "2800"
+    },
+    {
+     "unit": "lb",
+     "value": "175"
+    },
+    {
+     "unit": "st",
+     "value": "12.5"
+    },
+    {
+     "unit": "ton",
+     "value": "0.0875"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "temperature",
+   "value": 100,
+   "fromUnit": "C",
+   "toUnit": "F"
+  },
+  "ok": {
+   "category": "temperature",
+   "value": "100",
+   "from": "C",
+   "to": "F",
+   "converted": "212",
+   "sentence": "100 C = 212 F",
+   "allUnits": [
+    {
+     "unit": "C",
+     "value": "100"
+    },
+    {
+     "unit": "F",
+     "value": "212"
+    },
+    {
+     "unit": "K",
+     "value": "373.15"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "temperature",
+   "value": -500,
+   "fromUnit": "C",
+   "toUnit": "K"
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "That is below absolute zero (-273.15 °C), which is not possible."
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "data",
+   "value": 1,
+   "fromUnit": "TiB",
+   "toUnit": "bit"
+  },
+  "ok": {
+   "category": "data",
+   "value": "1",
+   "from": "TiB",
+   "to": "bit",
+   "converted": "8.796093022e+12",
+   "sentence": "1 TiB = 8.796093022e+12 bit",
+   "oneFromEquals": "1 TiB = 8.796093022e+12 bit",
+   "allUnits": [
+    {
+     "unit": "bit",
+     "value": "8.796093022e+12"
+    },
+    {
+     "unit": "B",
+     "value": "1.099511628e+12"
+    },
+    {
+     "unit": "KB",
+     "value": "1099511627.776"
+    },
+    {
+     "unit": "MB",
+     "value": "1099511.627776"
+    },
+    {
+     "unit": "GB",
+     "value": "1099.511627776"
+    },
+    {
+     "unit": "TB",
+     "value": "1.0995116278"
+    },
+    {
+     "unit": "PB",
+     "value": "0.0010995116"
+    },
+    {
+     "unit": "KiB",
+     "value": "1073741824"
+    },
+    {
+     "unit": "MiB",
+     "value": "1048576"
+    },
+    {
+     "unit": "GiB",
+     "value": "1024"
+    },
+    {
+     "unit": "TiB",
+     "value": "1"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "speed",
+   "value": 30,
+   "fromUnit": "knots",
+   "toUnit": "km/h"
+  },
+  "ok": {
+   "category": "speed",
+   "value": "30",
+   "from": "knot",
+   "to": "kph",
+   "converted": "55.56",
+   "sentence": "30 knot = 55.56 kph",
+   "oneFromEquals": "1 knot = 1.852 kph",
+   "allUnits": [
+    {
+     "unit": "mps",
+     "value": "15.4333333333"
+    },
+    {
+     "unit": "kph",
+     "value": "55.56"
+    },
+    {
+     "unit": "mph",
+     "value": "34.5233834407"
+    },
+    {
+     "unit": "knot",
+     "value": "30"
+    },
+    {
+     "unit": "fps",
+     "value": "50.634295713"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "energy",
+   "value": 2,
+   "fromUnit": "Cal",
+   "toUnit": "kJ"
+  },
+  "ok": {
+   "category": "energy",
+   "value": "2",
+   "from": "cal",
+   "to": "kJ",
+   "converted": "0.008368",
+   "sentence": "2 cal = 0.008368 kJ",
+   "oneFromEquals": "1 cal = 0.004184 kJ",
+   "allUnits": [
+    {
+     "unit": "J",
+     "value": "8.368"
+    },
+    {
+     "unit": "kJ",
+     "value": "0.008368"
+    },
+    {
+     "unit": "cal",
+     "value": "2"
+    },
+    {
+     "unit": "kcal",
+     "value": "0.002"
+    },
+    {
+     "unit": "Wh",
+     "value": "0.0023244444"
+    },
+    {
+     "unit": "kWh",
+     "value": "0.0000023244"
+    },
+    {
+     "unit": "BTU",
+     "value": "0.0079313337"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "volume",
+   "value": 1e-06,
+   "fromUnit": "ml",
+   "toUnit": "galuk"
+  },
+  "ok": {
+   "category": "volume",
+   "value": "0.000001",
+   "from": "ml",
+   "to": "galuk",
+   "converted": "2.199692483e-10",
+   "sentence": "0.000001 ml = 2.199692483e-10 galuk",
+   "oneFromEquals": "1 ml = 0.0002199692 galuk",
+   "allUnits": [
+    {
+     "unit": "ml",
+     "value": "0.000001"
+    },
+    {
+     "unit": "l",
+     "value": "0.000000001"
+    },
+    {
+     "unit": "m3",
+     "value": "1e-12"
+    },
+    {
+     "unit": "tsp",
+     "value": "0.0000002029"
+    },
+    {
+     "unit": "tbsp",
+     "value": "0.0000000676"
+    },
+    {
+     "unit": "floz",
+     "value": "0.0000000338"
+    },
+    {
+     "unit": "cup",
+     "value": "0.0000000042"
+    },
+    {
+     "unit": "pt",
+     "value": "0.0000000021"
+    },
+    {
+     "unit": "qt",
+     "value": "0.0000000011"
+    },
+    {
+     "unit": "gal",
+     "value": "2.641720524e-10"
+    },
+    {
+     "unit": "galuk",
+     "value": "2.199692483e-10"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "area",
+   "value": 1000000000,
+   "fromUnit": "km2",
+   "toUnit": "mm2"
+  },
+  "ok": {
+   "category": "area",
+   "value": "1000000000",
+   "from": "km2",
+   "to": "mm2",
+   "converted": "1e+21",
+   "sentence": "1000000000 km2 = 1e+21 mm2",
+   "oneFromEquals": "1 km2 = 1e+12 mm2",
+   "allUnits": [
+    {
+     "unit": "mm2",
+     "value": "1e+21"
+    },
+    {
+     "unit": "cm2",
+     "value": "1e+19"
+    },
+    {
+     "unit": "m2",
+     "value": "1e+15"
+    },
+    {
+     "unit": "ha",
+     "value": "100000000000"
+    },
+    {
+     "unit": "km2",
+     "value": "1000000000"
+    },
+    {
+     "unit": "in2",
+     "value": "1.5500031e+18"
+    },
+    {
+     "unit": "ft2",
+     "value": "1.076391042e+16"
+    },
+    {
+     "unit": "yd2",
+     "value": "1.195990046e+15"
+    },
+    {
+     "unit": "acre",
+     "value": "247105381467.1653422482"
+    },
+    {
+     "unit": "mi2",
+     "value": "386102158.5424458473"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-converter",
+  "options": {
+   "category": "length",
+   "value": 1,
+   "fromUnit": "furlong",
+   "toUnit": "m"
+  },
+  "error": {
+   "code": "INVALID_OPTION",
+   "message": "'furlong' is not a length unit I know. Try one of: mm, cm, m, km, in, ft, yd, mi, nmi, um."
+  }
+ },
+ {
+  "slug": "fuel-trip-cost-calculator",
+  "options": {
+   "distance": 300,
+   "efficiency": 7.5,
+   "fuelPrice": 1.5
+  },
+  "ok": {
+   "tripDistance": "300 km (186.41 mi)",
+   "fuelNeededLiters": 22.5,
+   "fuelNeededGallons": 5.94,
+   "totalFuelCost": "33.75",
+   "costPerKm": "0.11",
+   "costPerMile": "0.18",
+   "eachPersonPays": "33.75",
+   "co2Kg": 52.0,
+   "note": "CO2 is an estimate for petrol (2.31 kg per liter)."
+  }
+ },
+ {
+  "slug": "fuel-trip-cost-calculator",
+  "options": {
+   "distance": 120,
+   "distanceUnit": "mi",
+   "efficiency": 32,
+   "efficiencyUnit": "mpg",
+   "fuelPrice": 3.79,
+   "priceUnit": "gallon",
+   "roundTrip": true,
+   "passengers": 3
+  },
+  "ok": {
+   "tripDistance": "386.24 km (240 mi)",
+   "fuelNeededLiters": 28.39,
+   "fuelNeededGallons": 7.5,
+   "totalFuelCost": "28.43",
+   "costPerKm": "0.07",
+   "costPerMile": "0.12",
+   "eachPersonPays": "9.48",
+   "co2Kg": 65.6,
+   "note": "CO2 is an estimate for petrol (2.31 kg per liter)."
+  }
+ },
+ {
+  "slug": "fuel-trip-cost-calculator",
+  "options": {
+   "distance": 250,
+   "efficiency": 14,
+   "efficiencyUnit": "kmpl",
+   "fuelPrice": 1.2
+  },
+  "ok": {
+   "tripDistance": "250 km (155.34 mi)",
+   "fuelNeededLiters": 17.86,
+   "fuelNeededGallons": 4.72,
+   "totalFuelCost": "21.43",
+   "costPerKm": "0.09",
+   "costPerMile": "0.14",
+   "eachPersonPays": "21.43",
+   "co2Kg": 41.3,
+   "note": "CO2 is an estimate for petrol (2.31 kg per liter)."
+  }
+ },
+ {
+  "slug": "electricity-cost-calculator",
+  "options": {
+   "power": 1500,
+   "hoursPerDay": 2,
+   "pricePerKwh": 0.15
+  },
+  "ok": {
+   "powerUsed": "1500 W",
+   "kwhPerDay": 3,
+   "kwhPerMonth": 90,
+   "kwhPerYear": 1080,
+   "costPerHour": "0.23",
+   "costPerDay": "0.45",
+   "costPerMonth": "13.50",
+   "costPerYear": "162.00"
+  }
+ },
+ {
+  "slug": "electricity-cost-calculator",
+  "options": {
+   "power": 0.12,
+   "powerUnit": "kW",
+   "hoursPerDay": 24,
+   "daysPerMonth": 31,
+   "pricePerKwh": 0.31,
+   "quantity": 3
+  },
+  "ok": {
+   "powerUsed": "360 W",
+   "kwhPerDay": 8.64,
+   "kwhPerMonth": 267.84,
+   "kwhPerYear": 3214.08,
+   "costPerHour": "0.11",
+   "costPerDay": "2.68",
+   "costPerMonth": "83.03",
+   "costPerYear": "996.36"
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "circle",
+   "radius": 5
+  },
+  "ok": {
+   "shape": "circle",
+   "area": 78.539816,
+   "circumference": 31.415927,
+   "diameter": 10
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "ellipse",
+   "radius": 5,
+   "radius2": 3
+  },
+  "ok": {
+   "shape": "ellipse",
+   "area": 47.12389,
+   "perimeterApprox": 25.526986
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "rectangle",
+   "length": 10,
+   "width": 6
+  },
+  "ok": {
+   "shape": "rectangle",
+   "area": 60,
+   "perimeter": 32,
+   "diagonal": 11.661904
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "square",
+   "side": 4
+  },
+  "ok": {
+   "shape": "square",
+   "area": 16,
+   "perimeter": 16,
+   "diagonal": 5.656854
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "triangle",
+   "base": 6,
+   "height": 8
+  },
+  "ok": {
+   "shape": "triangle",
+   "area": 24
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "triangleSides",
+   "side": 4,
+   "side2": 5,
+   "side3": 6
+  },
+  "ok": {
+   "shape": "triangleSides",
+   "area": 9.921567,
+   "perimeter": 15,
+   "heightOnSideA": 4.960784
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "triangleSides",
+   "side": 1,
+   "side2": 2,
+   "side3": 6
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "These three sides cannot make a triangle: each side must be shorter than the other two added together."
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "trapezoid",
+   "base": 6,
+   "base2": 8,
+   "height": 8
+  },
+  "ok": {
+   "shape": "trapezoid",
+   "area": 56
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "parallelogram",
+   "base": 6,
+   "height": 8,
+   "side": 5
+  },
+  "ok": {
+   "shape": "parallelogram",
+   "area": 48,
+   "perimeter": 22
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "regularPolygon",
+   "sides": 6,
+   "side": 4
+  },
+  "ok": {
+   "shape": "regularPolygon",
+   "sides": 6,
+   "area": 41.569219,
+   "perimeter": 24,
+   "apothem": 3.464102
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "sphere",
+   "radius": 5
+  },
+  "ok": {
+   "shape": "sphere",
+   "volume": 523.598776,
+   "surfaceArea": 314.159265,
+   "diameter": 10
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "cube",
+   "side": 4
+  },
+  "ok": {
+   "shape": "cube",
+   "volume": 64,
+   "surfaceArea": 96,
+   "spaceDiagonal": 6.928203
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "cuboid",
+   "length": 10,
+   "width": 6,
+   "height": 8
+  },
+  "ok": {
+   "shape": "cuboid",
+   "volume": 480,
+   "surfaceArea": 376,
+   "spaceDiagonal": 14.142136
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "cylinder",
+   "radius": 5,
+   "height": 8
+  },
+  "ok": {
+   "shape": "cylinder",
+   "volume": 628.318531,
+   "lateralArea": 251.327412,
+   "surfaceArea": 408.407045
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "cone",
+   "radius": 5,
+   "height": 8
+  },
+  "ok": {
+   "shape": "cone",
+   "volume": 209.43951,
+   "slantHeight": 9.433981,
+   "surfaceArea": 226.728445
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "pyramid",
+   "base": 6,
+   "height": 8
+  },
+  "ok": {
+   "shape": "pyramid",
+   "volume": 96,
+   "slantHeight": 8.544004,
+   "surfaceArea": 138.528045
+  }
+ },
+ {
+  "slug": "geometry-area-volume-calculator",
+  "options": {
+   "shape": "sphere",
+   "radius": 999999999
+  },
+  "error": {
+   "code": "NUMBER_TOO_LARGE",
+   "message": "The numbers are too large or too complicated to calculate safely."
+  }
+ },
+ {
+  "slug": "random-number-generator",
+  "options": {
+   "min": 1,
+   "max": 100,
+   "count": 5,
+   "seed": "shadowtools"
+  },
+  "ok": {
+   "count": 5,
+   "range": "1 to 100",
+   "numbers": "49, 83, 28, 15, 66",
+   "sum": "241",
+   "average": "48.2",
+   "uniqueNumbers": false,
+   "source": "repeatable (seed given)"
+  }
+ },
+ {
+  "slug": "random-number-generator",
+  "options": {
+   "min": 1,
+   "max": 49,
+   "count": 6,
+   "unique": true,
+   "sorted": true,
+   "seed": "lotto"
+  },
+  "ok": {
+   "count": 6,
+   "range": "1 to 49",
+   "numbers": "11, 33, 37, 41, 42, 45",
+   "sum": "209",
+   "average": "34.83",
+   "uniqueNumbers": true,
+   "source": "repeatable (seed given)"
+  }
+ },
+ {
+  "slug": "random-number-generator",
+  "options": {
+   "min": 1,
+   "max": 10000,
+   "count": 30,
+   "unique": true,
+   "seed": "big-set"
+  },
+  "ok": {
+   "count": 30,
+   "range": "1 to 10000",
+   "numbers": "2232, 9763, 1396, 3281, 9936, 8917, 7953, 4490, 7881, 7407, 25, 3424, 4496, 4247, 2565, 5738, 8717, 9952, 4741, 9017, 2023, 7982, 3215, 6430, 5716, 9859, 6739, 1564, 252, 7885",
+   "sum": "167843",
+   "average": "5594.77",
+   "uniqueNumbers": true,
+   "source": "repeatable (seed given)"
+  }
+ },
+ {
+  "slug": "random-number-generator",
+  "options": {
+   "min": 0,
+   "max": 1,
+   "count": 4,
+   "decimals": 3,
+   "seed": "decimals"
+  },
+  "ok": {
+   "count": 4,
+   "range": "0.000 to 1.000",
+   "numbers": "0.067, 0.718, 0.640, 0.034",
+   "sum": "1.459",
+   "average": "0.365",
+   "uniqueNumbers": false,
+   "source": "repeatable (seed given)"
+  }
+ },
+ {
+  "slug": "random-number-generator",
+  "options": {
+   "min": -1000000000000,
+   "max": 1000000000000,
+   "count": 3,
+   "decimals": 8,
+   "seed": "wide"
+  },
+  "ok": {
+   "count": 3,
+   "range": "-1000000000000.00000000 to 1000000000000.00000000",
+   "numbers": "-774155819152.41663388, -946430556139.06073663, 319620998115.32846594",
+   "sum": "-1400965377176.14890457",
+   "average": "-466988459058.71630152",
+   "uniqueNumbers": false,
+   "source": "repeatable (seed given)"
+  }
+ },
+ {
+  "slug": "random-number-generator",
+  "options": {
+   "min": 5,
+   "max": 5,
+   "count": 1,
+   "seed": "one"
+  },
+  "ok": {
+   "count": 1,
+   "range": "5 to 5",
+   "numbers": "5",
+   "sum": "5",
+   "average": "5",
+   "uniqueNumbers": false,
+   "source": "repeatable (seed given)",
+   "number": "5"
+  }
+ },
+ {
+  "slug": "random-number-generator",
+  "options": {
+   "min": 1,
+   "max": 3,
+   "count": 5,
+   "unique": true,
+   "seed": "x"
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "You asked for 5 different numbers but the range only has 3. Widen the range or lower the count."
+  }
+ },
+ {
+  "slug": "random-number-generator",
+  "options": {
+   "min": 10,
+   "max": 1,
+   "count": 1
+  },
+  "error": {
+   "code": "INVALID_RANGE",
+   "message": "The minimum cannot be bigger than the maximum."
+  }
+ }
+]

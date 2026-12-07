@@ -1,6 +1,8 @@
 export interface ClientToolOutput {
   text?: string;
   html?: string;
+  /** A structured report (calculators, converters, …) shown with the same KeyValueReport as server JSON results. */
+  json?: Record<string, unknown>;
   file?: { name: string; content: string | Blob; mime: string };
   stats?: { label: string; value: string | number }[];
   meta?: Record<string, unknown>;

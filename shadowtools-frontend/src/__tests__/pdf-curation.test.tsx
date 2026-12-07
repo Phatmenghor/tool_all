@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { toolVisual } from "@/lib/tool-visual";
+import { CLIENT_CATEGORY_OF } from "@/tools/client";
 import { CLIENT_ENGINE_CODES } from "@/tools/registry";
 import type { ToolDefinitionJson } from "@/types/catalog";
 
@@ -35,8 +36,10 @@ describe("curated PDF Tools (62)", () => {
   });
 
   it("registers the 54 frontend PDF tools inside PDF_62", () => {
-    expect(CLIENT_ENGINE_CODES).toHaveLength(54);
-    for (const code of CLIENT_ENGINE_CODES) {
+    // category-level migrations (calculators, …) share the registry; the PDF ones are everything else
+    const pdfCodes = CLIENT_ENGINE_CODES.filter((c) => !(c in CLIENT_CATEGORY_OF));
+    expect(pdfCodes).toHaveLength(54);
+    for (const code of pdfCodes) {
       expect(PDF_62).toContain(code);
     }
   });

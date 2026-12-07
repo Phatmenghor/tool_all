@@ -30,17 +30,18 @@ export function TextInput({ id, label, value, onChange, disabled, placeholder, r
   );
 }
 
-export function TextArea({ id, label, value, onChange, disabled, rows = 3, max = 1000, className }: { id: string; label: string; value: string; onChange: (v: string) => void; disabled?: boolean; rows?: number; max?: number; className?: string }) {
+export function TextArea({ id, label, value, onChange, disabled, placeholder, required, rows = 3, max = 1000, showCount = true, className, readOnly, hint, textareaClassName }: { id: string; label: string; value: string; onChange: (v: string) => void; disabled?: boolean; placeholder?: string; required?: boolean; rows?: number; max?: number; showCount?: boolean; className?: string; readOnly?: boolean; /** Replaces the default "n/max" counter. */ hint?: ReactNode; textareaClassName?: string }) {
+  const counter = showCount ? <p className="text-right text-xs text-muted-foreground">{value.length}/{max}</p> : undefined;
   return (
-    <FieldShell id={id} label={label} className={className} hint={<p className="text-right text-xs text-muted-foreground">{value.length}/{max}</p>}>
-      <Textarea id={id} rows={rows} maxLength={max} value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled} placeholder={`Enter ${label.toLowerCase()}`} />
+    <FieldShell id={id} label={label} required={required} className={className} hint={hint ?? counter}>
+      <Textarea id={id} rows={rows} maxLength={max} value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled} readOnly={readOnly} placeholder={placeholder ?? `Enter ${label.toLowerCase()}`} className={textareaClassName} />
     </FieldShell>
   );
 }
 
-export function SelectInput({ id, label, value, onChange, options, disabled, placeholder, className }: { id: string; label: string; value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; disabled?: boolean; placeholder?: string; className?: string }) {
+export function SelectInput({ id, label, value, onChange, options, disabled, placeholder, required, className }: { id: string; label: string; value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; disabled?: boolean; placeholder?: string; required?: boolean; className?: string }) {
   return (
-    <FieldShell id={id} label={label} className={className}>
+    <FieldShell id={id} label={label} required={required} className={className}>
       <Select value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger id={id}><SelectValue placeholder={placeholder ?? `Select ${label.toLowerCase()}`} /></SelectTrigger>
         <SelectContent>
@@ -53,13 +54,16 @@ export function SelectInput({ id, label, value, onChange, options, disabled, pla
   );
 }
 
-export function CheckInput({ label, hint, checked, onChange, disabled, className }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; className?: string }) {
+export function CheckInput({ id, label, hint, checked, onChange, disabled, required, className }: { id?: string; label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; required?: boolean; className?: string }) {
   return (
-    <label className={`flex cursor-pointer items-center gap-3 rounded-2xl border border-border p-3 ${className ?? ""}`}>
-      <Checkbox checked={checked} onCheckedChange={(c) => onChange(c === true)} disabled={disabled} />
-      <span>
-        <span className="block text-sm font-medium">{label}</span>
-        {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
+    <label htmlFor={id} className={`flex w-full cursor-pointer items-center gap-2.5 self-end rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] px-3.5 text-sm font-medium transition-colors hover:border-border hover:bg-[var(--bg-surface-hover)] ${hint ? "min-h-10 py-2" : "h-10"} ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className ?? ""}`}>
+      <Checkbox id={id} checked={checked} onCheckedChange={(c) => onChange(c === true)} disabled={disabled} />
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-medium">
+          {label}
+          {required && <span className="ml-1 text-destructive" aria-hidden="true">*</span>}
+        </span>
+        {hint && <span className="block text-xs font-normal text-muted-foreground">{hint}</span>}
       </span>
     </label>
   );

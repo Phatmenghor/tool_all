@@ -1,7 +1,7 @@
 "use client";
 
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
+import { CheckInput } from "@/components/admin/entity-fields";
+import { AppButton, AppInput } from "@/components/custom";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -71,18 +71,22 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
         return (
           <div key={f.name} className={wide ? "space-y-2 md:col-span-2" : "space-y-2"}>
             {f.type === "boolean" ? (
-              <div className="flex items-start gap-2">
-                <Checkbox id={id} checked={values[f.name] === true} onCheckedChange={(c) => set(f.name, c === true)} disabled={disabled} />
-                <Label htmlFor={id} className="text-sm font-normal leading-snug">{label}{f.required && <span className="text-destructive"> *</span>}</Label>
-              </div>
+              <CheckInput
+                id={id}
+                label={label}
+                required={f.required}
+                checked={values[f.name] === true}
+                onChange={(c) => set(f.name, c)}
+                disabled={disabled}
+              />
             ) : (
               <>
                 <div className="flex items-center justify-between gap-2">
                   <Label htmlFor={id} className="text-xs font-medium text-foreground/80">{label}{f.required && <span className="text-destructive"> *</span>}</Label>
                   {example !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password") && !disabled && (
-                    <button type="button" onClick={() => set(f.name, example)} className="text-xs font-medium text-primary underline-offset-2 hover:underline">
+                    <AppButton type="button" variant="link" size="sm" onClick={() => set(f.name, example)} className="h-auto p-0 text-xs">
                       {t("workspace.tryExample")}
-                    </button>
+                    </AppButton>
                   )}
                 </div>
                 {f.type === "select" ? (
@@ -94,9 +98,9 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
                   <Textarea id={id} rows={f.rows ?? 8} placeholder={placeholder ?? `Enter ${label.toLowerCase()}`} value={String(values[f.name] ?? "")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled}
                     spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-describedby={help ? `${id}-help` : undefined} className="max-h-[480px] min-h-[140px] font-mono text-sm leading-relaxed" />
                 ) : f.type === "color" ? (
-                  <Input id={id} type="color" value={String(values[f.name] ?? "#000000")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled} className="h-10 w-20 p-1" />
+                  <AppInput id={id} type="color" value={String(values[f.name] ?? "#000000")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled} className="h-10 w-20 p-1" />
                 ) : (
-                  <Input
+                  <AppInput
                     id={id}
                     type={f.type === "number" ? "number" : f.type === "password" ? "password" : "text"}
                     placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}

@@ -3,10 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { pdfReader } from "@/tools/engines/pdf-local-viewers";
 import { CLIENT_ENGINE_CODES, loadClientTool } from "@/tools/registry";
+import { CLIENT_CATEGORY_OF } from "@/tools/client";
+import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 
 describe("PDF client-side tools & manifest parity", () => {
   it("registers all 54 PDF client-side tools including core dedicated UIs and migrated batch tools", () => {
-    expect(CLIENT_ENGINE_CODES).toHaveLength(54);
+    expect(CLIENT_ENGINE_CODES.filter((c) => !(c in CLIENT_CATEGORY_OF))).toHaveLength(54);
+    // + batch 1 of the browser migration: the 28 Calculator Tools
+    expect(CLIENT_ENGINE_CODES).toHaveLength(54 + CLIENT_CATEGORY_SLUGS["calculator-tools"].length);
     for (const core of ["extract-pdf-tables", "n-up-pdf", "pdf-booklet-maker", "pdf-metadata-editor", "pdf-reader", "merge-pdf", "split-pdf", "protect-pdf", "unlock-pdf", "fill-pdf-forms"]) {
       expect(CLIENT_ENGINE_CODES).toContain(core);
     }

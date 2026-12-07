@@ -30,6 +30,20 @@ if (fs.existsSync(pdfCatalogPath)) {
   }
 }
 
+// category-level migrations (calculators, …): every quoted slug inside CLIENT_CATEGORY_SLUGS
+const categorySlugsPath = path.join(root, "src/tools/client/slugs.ts");
+if (fs.existsSync(categorySlugsPath)) {
+  const slugSrc = fs.readFileSync(categorySlugsPath, "utf8");
+  const slugMatch = slugSrc.match(/export const CLIENT_CATEGORY_SLUGS\s*=\s*\{([\s\S]*?)\n\}/);
+  if (!slugMatch) {
+    console.error("Could not parse CLIENT_CATEGORY_SLUGS in src/tools/client/slugs.ts");
+    process.exit(1);
+  }
+  for (const m of slugMatch[1].matchAll(/^\s+"([a-z0-9-]+)",?\s*$/gm)) {
+    codes.push(m[1]);
+  }
+}
+
 const unique = [...new Set(codes)].sort();
 const json = JSON.stringify(unique, null, 2) + "\n";
 

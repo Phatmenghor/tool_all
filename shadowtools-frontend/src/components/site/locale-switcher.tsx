@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronDown, Globe } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { AppButton } from "@/components/custom";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,7 +43,7 @@ export function LocaleSwitcher({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
+        <AppButton
           type="button"
           variant={variant}
           size="sm"
@@ -60,7 +60,7 @@ export function LocaleSwitcher({
             {LABEL[active]}
           </span>
           {variant === "outline" && <ChevronDown className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />}
-        </Button>
+        </AppButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
         {LOCALES.map((l) => (

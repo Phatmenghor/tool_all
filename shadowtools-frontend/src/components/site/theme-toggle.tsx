@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { AppButton } from "@/components/custom";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,7 +32,7 @@ export function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
+        <AppButton
           type="button"
           variant="ghost"
           size="icon"
@@ -40,7 +40,7 @@ export function ThemeToggle() {
           className="rounded-full"
         >
           <ActiveIcon className="h-4 w-4 transition-transform duration-200" />
-        </Button>
+        </AppButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
         {OPTIONS.map(({ value, labelKey, icon: Icon }) => (

@@ -7,6 +7,7 @@ export interface PdfToolOptionField {
   type: "text" | "textarea" | "number" | "select" | "checkbox" | "color";
   default?: string | number | boolean;
   placeholder?: string;
+  required?: boolean;
   min?: number;
   max?: number;
   step?: number;
@@ -721,7 +722,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     dropHint: "Encrypted directly in your browser — your password never leaves your device",
     submitLabel: "Protect PDF",
     options: [
-      { key: "userPassword", label: "Open password", type: "text", default: "", placeholder: "Enter password" },
+      { key: "userPassword", label: "Open password", type: "text", default: "", placeholder: "Enter password", required: true },
       { key: "ownerPassword", label: "Owner password (optional)", type: "text", default: "", placeholder: "Optional permissions password" },
       { key: "allowPrinting", label: "Allow printing", type: "checkbox", default: true },
       { key: "allowCopying", label: "Allow copying text", type: "checkbox", default: false },

@@ -208,7 +208,7 @@ function DataTable({ table, label, friendly = false }: { table: { columns: strin
   );
 }
 
-function KeyValueReport({ data, friendly = false, swatches = false }: { data: Record<string, unknown>; friendly?: boolean; swatches?: boolean }) {
+export function KeyValueReport({ data, friendly = false, swatches = false }: { data: Record<string, unknown>; friendly?: boolean; swatches?: boolean }) {
   if ("result" in data && typeof data.result === "string") {
     const meta = Object.entries(data).filter(([k, v]) => k !== "result" && k !== "structured" && v !== null && v !== undefined);
     return (
@@ -412,6 +412,14 @@ function asExtractedTables(json: Record<string, unknown> | null): EditableTable[
   return out;
 }
 
+/** How a JSON report for `slug` is shown: friendly labels for the calculator-style families, colour swatches for colour tools. */
+export function reportStyleFor(slug: string): { friendly: boolean; swatches: boolean } {
+  return {
+    friendly: calcGroupOf(slug) !== null || timeGroupOf(slug) !== null || unitGroupOf(slug) !== null || randomGroupOf(slug) !== null || colorGroupOf(slug) !== null || fontGroupOf(slug) !== null || extraToolOf(slug) !== null,
+    swatches: colorGroupOf(slug) !== null,
+  };
+}
+
 export function ResultPanel({ result, isJson, isText = false }: { result: JobResponse; isJson: boolean; isText?: boolean }) {
   const { t } = useOptionalI18n();
   const [json, setJson] = useState<Record<string, unknown> | null>(null);
@@ -588,7 +596,7 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
             }
           />
         )
-        : json ? <KeyValueReport data={json} friendly={calcGroupOf(result.tool) !== null || timeGroupOf(result.tool) !== null || unitGroupOf(result.tool) !== null || randomGroupOf(result.tool) !== null || colorGroupOf(result.tool) !== null || fontGroupOf(result.tool) !== null || extraToolOf(result.tool) !== null} swatches={colorGroupOf(result.tool) !== null} /> : null
+        : json ? <KeyValueReport data={json} {...reportStyleFor(result.tool)} /> : null
       ) : null}
 
       {!isJson && url && /\.(mp3|wav|ogg|m4a|flac|opus|aac)$/i.test(result.filename ?? "") && <audio controls src={url} className="w-full" aria-label="Audio preview" />}
