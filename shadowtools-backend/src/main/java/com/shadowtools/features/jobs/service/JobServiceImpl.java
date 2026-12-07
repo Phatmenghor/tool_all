@@ -128,6 +128,10 @@ public class JobServiceImpl implements JobService {
 
         JsonNode def = definition(tool);
         validateFiles(def, files, limits);
+        if (extra != null && !extra.isEmpty() && extra.getSize() > limits.maxFileMb() * 1024L * 1024L) {
+            throw BusinessException.of("File '" + safeName(extra.getOriginalFilename()) + "' is larger than the " + limits.maxFileMb() + " MB upload limit.",
+                    HttpStatus.PAYLOAD_TOO_LARGE, "FILE_TOO_LARGE");
+        }
         JsonNode options = parseOptions(optionsJson);
         String subject = limitService.subjectKey(user, clientIp);
 

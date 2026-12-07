@@ -1447,7 +1447,7 @@
     "categoryId": "cat_pdf",
     "name": "HTML to PDF",
     "slug": "html-to-pdf",
-    "strategy": "PYTHON_WORKER",
+    "strategy": "CLIENT_SIDE",
     "engine": "WeasyPrint / sanitized HTML",
     "tier": "FREEMIUM",
     "limitations": "Converts raw HTML/CSS markup only (no remote URL fetching in v1 to prevent SSRF; external network resources blocked in sandbox).",

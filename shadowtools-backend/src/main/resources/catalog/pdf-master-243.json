@@ -157,7 +157,8 @@
     "mergedIntoSlug": null,
     "khName": "បំលែង HTML ទៅជា PDF",
     "khShortDesc": "បំលែងកូដ HTML ទៅជាឯកសារ PDF។",
-    "sortOrder": 32
+    "sortOrder": 32,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 33,
@@ -365,7 +366,8 @@
     "mergedIntoSlug": null,
     "khName": "បំលែង PDF ទៅជាស-ខ្មៅ",
     "khShortDesc": "បំលែងទំព័រ PDF ពណ៌ទៅជាទម្រង់ប្រផេះ (Grayscale)។",
-    "sortOrder": 99
+    "sortOrder": 99,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 101,

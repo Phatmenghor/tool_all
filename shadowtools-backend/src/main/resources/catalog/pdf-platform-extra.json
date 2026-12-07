@@ -328,7 +328,7 @@
     "khName": "បំលែង SVG ទៅជា PDF",
     "shortDescription": "Convert an SVG vector graphic into a PDF.",
     "khShortDesc": "បំលែងរូបភាព SVG ទៅជា PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "svg-to-pdf",
     "status": "READY",
     "definition": {
@@ -846,7 +846,7 @@
     "khName": "លាក់ព័ត៌មានសម្ងាត់ PDF",
     "shortDescription": "Permanently redact matching terms or emails/phones from a PDF.",
     "khShortDesc": "លុបព័ត៌មានសម្ងាត់ជាអចិន្ត្រៃយ៍ចេញពី PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "redact-pdf",
     "status": "READY",
     "definition": {
@@ -908,7 +908,7 @@
     "khName": "បង្រួមស្រទាប់ PDF (Flatten)",
     "shortDescription": "Flatten PDF cleanly on our secure worker.",
     "khShortDesc": "ដំណើរការ Flatten PDF លើឯកសារ PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "flatten-pdf",
     "status": "READY",
     "definition": {
@@ -956,7 +956,7 @@
     "khName": "OCR PDF (ស្គាល់អក្សរ)",
     "shortDescription": "Run Tesseract OCR / scan processing (OCR PDF).",
     "khShortDesc": "ដំណើរការ OCR និងស្កេន (OCR PDF)។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "ocr-pdf",
     "status": "READY",
     "definition": {
@@ -1053,7 +1053,7 @@
     "khName": "ផ្ទៀងផ្ទាត់ហត្ថលេខា PDF",
     "shortDescription": "Inspect PDF signature widgets and PKCS#7 ByteRange structure.",
     "khShortDesc": "ពិនិត្យហត្ថលេខា និងរចនាសម្ព័ន្ធ PKCS#7 ក្នុង PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "verify-pdf-signature",
     "status": "READY",
     "definition": {

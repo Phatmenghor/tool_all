@@ -34,8 +34,8 @@ describe("curated PDF Tools (62)", () => {
     }
   });
 
-  it("registers the 47 frontend PDF tools inside PDF_62", () => {
-    expect(CLIENT_ENGINE_CODES).toHaveLength(47);
+  it("registers the 54 frontend PDF tools inside PDF_62", () => {
+    expect(CLIENT_ENGINE_CODES).toHaveLength(54);
     for (const code of CLIENT_ENGINE_CODES) {
       expect(PDF_62).toContain(code);
     }

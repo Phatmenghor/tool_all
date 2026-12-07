@@ -2,6 +2,8 @@ package com.shadowtools.features.catalog.controller;
 
 import com.shadowtools.features.catalog.dto.CatalogDtos.*;
 import com.shadowtools.features.catalog.service.CatalogService;
+import com.shadowtools.features.jobs.service.ProcessingLimitService;
+import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.dto.PaginationResponse;
 import jakarta.validation.Valid;
@@ -24,6 +26,8 @@ import java.util.List;
 public class PublicCatalogController {
 
     private final CatalogService catalogService;
+    private final ProcessingLimitService limitService;
+    private final SecurityUtils securityUtils;
 
     private static String normLocale(String lang, String acceptLang) {
         String candidate = (lang != null && !lang.isBlank()) ? lang : acceptLang;
@@ -84,5 +88,11 @@ public class PublicCatalogController {
     @GetMapping("/sitemap")
     public ResponseEntity<ApiResponse<List<SitemapEntry>>> sitemap() {
         return ResponseEntity.ok(ApiResponse.success("Sitemap entries retrieved successfully", catalogService.getSitemapEntries()));
+    }
+
+    /** Active upload and processing limits (single source of truth for the frontend workspace). */
+    @GetMapping("/limits")
+    public ResponseEntity<ApiResponse<ProcessingLimitService.Limits>> limits() {
+        return ResponseEntity.ok(ApiResponse.success("Limits retrieved successfully", limitService.limits(securityUtils.getCurrentUserOptional())));
     }
 }

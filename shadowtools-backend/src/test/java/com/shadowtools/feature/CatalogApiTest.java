@@ -258,7 +258,8 @@ class CatalogApiTest extends AbstractApiTest {
         }
         // client-side PDF tools are active and usable directly from client-manifest.json
         for (String clientSlug : new String[]{"pdf-reader", "pdf-metadata-editor", "n-up-pdf", "pdf-booklet-maker", "extract-pdf-tables",
-                "extract-pdf-images", "tiff-to-pdf", "markdown-to-pdf", "pdf-to-html", "pdf-to-excel", "pdf-to-powerpoint"}) {
+                "extract-pdf-images", "tiff-to-pdf", "markdown-to-pdf", "pdf-to-html", "pdf-to-excel", "pdf-to-powerpoint",
+                "convert-pdf-to-grayscale", "ocr-pdf", "svg-to-pdf", "verify-pdf-signature", "flatten-pdf", "html-to-pdf", "redact-pdf"}) {
             JsonNode t = body(mvc.perform(get("/api/v1/public/tools/" + clientSlug)).andExpect(status().isOk()).andReturn()).path("data").path("tool");
             assertThat(t.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
             assertThat(t.path("usable").asBoolean()).isTrue();
@@ -383,6 +384,7 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @org.springframework.beans.factory.annotation.Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
+    @org.springframework.beans.factory.annotation.Autowired com.shadowtools.config.AppProperties appProperties;
 
     /** Runs the real V32 migration statements against rows that still hold the old single-file definition. */
     @Test
@@ -402,5 +404,15 @@ class CatalogApiTest extends AbstractApiTest {
         String flatten = jdbc.queryForObject("select definition_json from tool_definitions where slug = 'flatten-pdf'", String.class);
         assertThat(flatten).contains("\"label\":\"PDF files\"").contains("\"max\":50").doesNotContain("\"max\":1}");
         assertThat(jdbc.queryForObject("select definition_json from tool_definitions where slug = 'rotate-pdf'", String.class)).isEqualTo(rotateBefore);   // not a multi-file tool
+    }
+
+    @Test
+    void publicLimitsEndpointMatchesConfiguredBackendLimits() throws Exception {
+        JsonNode limits = body(mvc.perform(get("/api/v1/public/limits")).andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(limits.path("maxFileMb").asInt()).isEqualTo(appProperties.getLimits().getMaxFileMb());
+        assertThat(limits.path("maxBatchMb").asInt()).isEqualTo(appProperties.getLimits().getMaxBatchMb());
+        assertThat(limits.path("maxBatchOutputMb").asInt()).isEqualTo(appProperties.getLimits().getMaxBatchOutputMb());
+        assertThat(limits.path("maxPages").asInt()).isEqualTo(appProperties.getLimits().getMaxPages());
+        assertThat(limits.path("batchEnabled").asBoolean()).isEqualTo(appProperties.getLimits().isBatchEnabled());
     }
 }

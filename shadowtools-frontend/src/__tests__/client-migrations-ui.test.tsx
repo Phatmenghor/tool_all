@@ -86,3 +86,55 @@ describe("other migrated tools through the UI", () => {
     expect(results).toHaveTextContent("document.pdf");
   });
 });
+
+describe("second-wave tools through the UI", () => {
+  it("html-to-pdf: multi-file batch of .html files gives one PDF each and downloads", async () => {
+    render(<BatchPdfTool detail={detail("html-to-pdf")} />);
+    const f1 = fx("html-to-pdf.html", "text/html");
+    const f2 = new File(["<h1>Second</h1><script>alert(1)</script><p>Body</p>"], "second.html", { type: "text/html" });
+    fireEvent.change(screen.getByTestId("batch-pdf-file-input"), { target: { files: [f1, f2] } });
+    await waitFor(() => expect(screen.getByTestId("batch-pdf-submit-btn")).toBeEnabled());
+    fireEvent.click(screen.getByTestId("batch-pdf-submit-btn"));
+    const results = await waitFor(() => screen.getByTestId("batch-pdf-results"), { timeout: 15000 });
+    expect(results).toHaveTextContent("html-to-pdf.pdf");
+    expect(results).toHaveTextContent("second.pdf");
+    fireEvent.click(within(results).getAllByRole("button", { name: /^download$/i })[0]);
+    await waitFor(() => expect(downloads.some((d) => d.name === "html-to-pdf.pdf" && d.size > 500)).toBe(true), { timeout: 8000 });
+  });
+
+  it("verify-pdf-signature: per-file JSON report for a signed and an unsigned PDF", async () => {
+    render(<BatchPdfTool detail={detail("verify-pdf-signature")} />);
+    const signed = new File([fs.readFileSync(path.resolve(__dirname, "../tools/pdf/__tests__/fixtures/signed.pdf"))], "signed.pdf", { type: "application/pdf" });
+    fireEvent.change(screen.getByTestId("batch-pdf-file-input"), { target: { files: [signed, fx("verify-pdf-signature.pdf")] } });
+    await waitFor(() => expect(screen.getByTestId("batch-pdf-submit-btn")).toBeEnabled());
+    fireEvent.click(screen.getByTestId("batch-pdf-submit-btn"));
+    const results = await waitFor(() => screen.getByTestId("batch-pdf-results"), { timeout: 15000 });
+    expect(results).toHaveTextContent("signed_signature_check.json");
+    expect(results).toHaveTextContent("verify-pdf-signature_signature_check.json");
+  });
+
+  it("flatten-pdf: batch of two PDFs", async () => {
+    render(<BatchPdfTool detail={detail("flatten-pdf")} />);
+    fireEvent.change(screen.getByTestId("batch-pdf-file-input"), { target: { files: [fx("flatten-pdf.pdf"), fx("fill-pdf-forms.pdf")] } });
+    await waitFor(() => expect(screen.getByTestId("batch-pdf-submit-btn")).toBeEnabled());
+    fireEvent.click(screen.getByTestId("batch-pdf-submit-btn"));
+    const results = await waitFor(() => screen.getByTestId("batch-pdf-results"), { timeout: 15000 });
+    expect(results).toHaveTextContent("flatten-pdf_flattened.pdf");
+    expect(results).toHaveTextContent("fill-pdf-forms_flattened.pdf");
+  });
+
+  it("redact-pdf: removes the text and downloads the result", async () => {
+    const wasm = fs.readFileSync(path.resolve(__dirname, "../../node_modules/@embedpdf/pdfium/dist/pdfium.wasm"));
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, arrayBuffer: async () => wasm.buffer.slice(wasm.byteOffset, wasm.byteOffset + wasm.byteLength) })));
+    render(<BatchPdfTool detail={detail("redact-pdf")} />);
+    fireEvent.change(screen.getByTestId("batch-pdf-file-input"), { target: { files: [fx("redact-pdf.pdf")] } });
+    const input = screen.getByPlaceholderText(/Alice Johnson/);
+    fireEvent.change(input, { target: { value: "Alice Johnson" } });
+    await waitFor(() => expect(screen.getByTestId("batch-pdf-submit-btn")).toBeEnabled());
+    fireEvent.click(screen.getByTestId("batch-pdf-submit-btn"));
+    const results = await waitFor(() => screen.getByTestId("batch-pdf-results"), { timeout: 20000 });
+    expect(results).toHaveTextContent("redact-pdf_redacted.pdf");
+    expect(results).toHaveTextContent(/text removed and verified/);
+    vi.unstubAllGlobals();
+  }, 30000);
+});

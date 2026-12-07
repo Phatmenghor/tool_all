@@ -1236,6 +1236,182 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     },
   },
 
+  "convert-pdf-to-grayscale": {
+    slug: "convert-pdf-to-grayscale",
+    inputKind: "pdf",
+    accept: ".pdf,application/pdf",
+    dropPrompt: "Drop one or more PDFs to convert to grayscale",
+    dropHint: "Pages are re-rendered in true grayscale on your device. Nothing is uploaded",
+    submitLabel: "Convert to grayscale",
+    maxFiles: 50,
+    options: [
+      { key: "dpi", label: "Quality", type: "select", default: "150", options: [{ value: "72", label: "Draft - 72 dpi" }, { value: "150", label: "Standard - 150 dpi" }, { value: "300", label: "High - 300 dpi" }] },
+    ],
+    runBatch: async ({ items, values, onProgress }) => {
+      const { pdfToGrayscale } = await import("./grayscale-engine");
+      return mapPdfBatch(items, onProgress, async (entry, idx) => {
+        const res = await pdfToGrayscale(entry.file, { dpi: num(values.dpi, 150), password: entry.password });
+        return { id: `gray-${idx}`, kind: "pdf", sourceName: entry.file.name, outputName: res.filename, blob: res.blob, pageCount: res.pageCount, sizeBytes: res.blob.size, summary: "Grayscale" };
+      });
+    },
+  },
+
+  "ocr-pdf": {
+    slug: "ocr-pdf",
+    inputKind: "pdf",
+    accept: ".pdf,application/pdf",
+    dropPrompt: "Drop scanned PDFs to make them searchable",
+    dropHint: "OCR runs in your browser with a bundled engine. Files never leave your device",
+    submitLabel: "Run OCR",
+    maxFiles: 10,
+    options: [
+      { key: "language", label: "Language", type: "select", default: "eng", options: [{ value: "eng", label: "English" }, { value: "khm", label: "Khmer" }, { value: "eng+khm", label: "English + Khmer" }] },
+      { key: "dpi", label: "Scan quality", type: "select", default: "200", options: [{ value: "150", label: "Fast - 150 dpi" }, { value: "200", label: "Balanced - 200 dpi" }, { value: "300", label: "Accurate - 300 dpi" }] },
+      { key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "e.g. 1-3" },
+    ],
+    runBatch: async ({ items, values, onProgress }) => {
+      const { ocrPdf } = await import("./ocr-engine");
+      const results: BatchResultItem[] = [];
+      for (let i = 0; i < items.length; i++) {
+        const entry = items[i];
+        const res = await ocrPdf(entry.file, {
+          language: str(values.language, "eng"), dpi: num(values.dpi, 200), pages: str(values.pages), password: entry.password,
+          onPage: ({ page, total, pct }) => onProgress?.(Math.max(1, Math.min(99, Math.round(((i + (page - 1 + pct / 100) / total) / items.length) * 100)))),
+        });
+        const words = res.pages.reduce((n, pg) => n + pg.words, 0);
+        results.push({ id: `ocr-${i}`, kind: "pdf", sourceName: entry.file.name, outputName: res.filename, blob: res.blob, pageCount: res.pages.length, sizeBytes: res.blob.size, summary: `${words} word(s) recognised${res.warnings.length ? ` - ${res.warnings[0]}` : ""}` });
+      }
+      onProgress?.(100);
+      return results;
+    },
+  },
+
+  "svg-to-pdf": {
+    slug: "svg-to-pdf",
+    inputKind: "images",
+    accept: ".svg,image/svg+xml",
+    dropPrompt: "Drop one or more SVG files",
+    dropHint: "Vector artwork stays sharp: paths and text are not rasterised. Nothing is uploaded",
+    submitLabel: "Convert SVG to PDF",
+    maxFiles: 50,
+    reorderable: true,
+    options: [
+      { key: "pageMode", label: "Page size", type: "select", default: "fit", options: [{ value: "fit", label: "Fit to SVG size" }, { value: "a4", label: "A4" }, { value: "letter", label: "Letter" }] },
+      { key: "margin", label: "Margin (pt)", type: "number", default: 0, min: 0, max: 144 },
+      { key: "combine", label: "Combine all SVGs into one PDF", type: "checkbox", default: true },
+    ],
+    runBatch: async ({ items, values, onProgress }) => {
+      const { svgsToPdf, svgOutputName } = await import("./svg-engine");
+      const common = { pageMode: str(values.pageMode, "fit") as "fit" | "a4" | "letter", marginPt: num(values.margin, 0) };
+      const read = async (e: BatchQueueEntry) => ({ name: e.file.name, text: await e.file.text() });
+      if (bool(values.combine, true)) {
+        onProgress?.(30);
+        const res = await svgsToPdf(await Promise.all(items.map(read)), common);
+        onProgress?.(100);
+        return [{ id: "svg-all", kind: "pdf", sourceName: items.length === 1 ? items[0].file.name : `${items.length} SVG files`, outputName: svgOutputName(items.map((i) => i.file.name)), blob: res.blob, pageCount: res.pageCount, sizeBytes: res.blob.size, summary: "Vector PDF" }];
+      }
+      return mapPdfBatch(items, onProgress, async (entry, idx) => {
+        const res = await svgsToPdf([await read(entry)], common);
+        return { id: `svg-${idx}`, kind: "pdf", sourceName: entry.file.name, outputName: svgOutputName([entry.file.name]), blob: res.blob, pageCount: res.pageCount, sizeBytes: res.blob.size, summary: "Vector PDF" };
+      });
+    },
+  },
+
+  "verify-pdf-signature": {
+    slug: "verify-pdf-signature",
+    inputKind: "pdf",
+    accept: ".pdf,application/pdf",
+    dropPrompt: "Drop signed PDFs to verify",
+    dropHint: "Integrity is checked locally. Trust needs a CA certificate you provide - browsers cannot read your OS trust store",
+    submitLabel: "Verify signatures",
+    maxFiles: 50,
+    options: [
+      { key: "trustPem", label: "Trusted CA certificates (PEM, optional)", type: "textarea", default: "", placeholder: "-----BEGIN CERTIFICATE-----" },
+    ],
+    runBatch: async ({ items, values, onProgress }) => {
+      const { verifyPdfSignatures } = await import("./signature-engine");
+      return mapPdfBatch(items, onProgress, async (entry, idx) => {
+        const res = await verifyPdfSignatures(entry.file, { trustPem: str(values.trustPem) });
+        return { id: `sig-${idx}`, kind: "json", sourceName: entry.file.name, outputName: res.filename, json: res.report as unknown as Record<string, unknown>, text: JSON.stringify(res.report, null, 2), blob: res.blob, sizeBytes: res.blob.size };
+      });
+    },
+  },
+
+  "flatten-pdf": {
+    slug: "flatten-pdf",
+    inputKind: "pdf",
+    accept: ".pdf,application/pdf",
+    dropPrompt: "Drop PDFs with forms or annotations to flatten",
+    dropHint: "Form fields, stamps, notes, highlights and ink become permanent page content. Nothing is uploaded",
+    submitLabel: "Flatten PDFs",
+    maxFiles: 50,
+    options: [],
+    runBatch: async ({ items, onProgress }) => {
+      const { flattenPdf } = await import("./flatten-engine");
+      return mapPdfBatch(items, onProgress, async (entry, idx) => {
+        const res = await flattenPdf(entry.file, { password: entry.password });
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        const pageCount = (await PDFDocument.load(new Uint8Array(await res.blob.arrayBuffer()), { updateMetadata: false })).getPageCount();
+        return { id: `flat-${idx}`, kind: "pdf", sourceName: entry.file.name, outputName: res.filename, blob: res.blob, pageCount, sizeBytes: res.blob.size, summary: `${res.report.fieldsFlattened} field(s), ${res.report.annotationsBaked} annotation(s) flattened` };
+      });
+    },
+  },
+
+  "html-to-pdf": {
+    slug: "html-to-pdf",
+    inputKind: "text",
+    accept: ".html,.htm,text/html",
+    dropPrompt: "Drop .html files or paste HTML below",
+    dropHint: "Scripts, remote images and external resources are stripped. Text stays selectable. Nothing is uploaded",
+    submitLabel: "Convert HTML to PDF",
+    minFiles: 0,
+    maxFiles: 50,
+    allowsPastedText: true,
+    options: [
+      { key: "pageSize", label: "Page size", type: "select", default: "A4", options: [{ value: "A4", label: "A4" }, { value: "Letter", label: "Letter" }] },
+      { key: "margin", label: "Margin (mm)", type: "number", default: 15, min: 0, max: 50 },
+      { key: "fontSize", label: "Font size (pt)", type: "number", default: 11, min: 8, max: 24 },
+    ],
+    runBatch: async ({ items, values, pastedText, onProgress }) => {
+      const { htmlToPdf } = await import("./html-engine");
+      const opts = { pageSize: str(values.pageSize, "A4") as "A4" | "Letter", marginMm: num(values.margin, 15), fontSize: num(values.fontSize, 11) };
+      const toItem = (id: string, source: string, r: Awaited<ReturnType<typeof htmlToPdf>>): BatchResultItem => ({ id, kind: "pdf", sourceName: source, outputName: r.filename, blob: r.blob, pageCount: r.pageCount, sizeBytes: r.blob.size, summary: "Sanitised" });
+      if (items.length === 0) {
+        const body = (pastedText ?? "").trim();
+        if (!body) throw new Error("Upload one or more HTML files or paste HTML to convert.");
+        onProgress?.(60);
+        const r = await htmlToPdf(body, "document.html", opts);
+        onProgress?.(100);
+        return [toItem("html2p-pasted", "document.html", r)];
+      }
+      return mapPdfBatch(items, onProgress, async (entry, idx) => toItem(`html2p-${idx}`, entry.file.name, await htmlToPdf(await entry.file.text(), entry.file.name, opts)));
+    },
+  },
+
+  "redact-pdf": {
+    slug: "redact-pdf",
+    inputKind: "pdf",
+    accept: ".pdf,application/pdf",
+    dropPrompt: "Drop PDFs to redact",
+    dropHint: "Matching text is removed from the file itself, then re-checked. If anything remains, no file is produced",
+    submitLabel: "Redact PDFs",
+    maxFiles: 20,
+    options: [
+      { key: "terms", label: "Text to redact (comma separated)", type: "text", default: "", placeholder: "e.g. Alice Johnson, 123-45-6789" },
+      { key: "pattern", label: "Detect personal data", type: "select", default: "none", options: [{ value: "none", label: "Only my terms" }, { value: "emails", label: "Email addresses" }, { value: "phones", label: "Phone numbers" }, { value: "all_pii", label: "Emails and phone numbers" }] },
+      { key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "e.g. 1-3" },
+    ],
+    runBatch: async ({ items, values, onProgress }) => {
+      const { redactPdf } = await import("./redact-engine");
+      return mapPdfBatch(items, onProgress, async (entry, idx) => {
+        const res = await redactPdf(entry.file, { terms: str(values.terms), pattern: str(values.pattern, "none") as "none" | "emails" | "phones" | "all_pii", pages: str(values.pages), password: entry.password });
+        const { PDFDocument } = await import("@cantoo/pdf-lib");
+        const pageCount = (await PDFDocument.load(new Uint8Array(await res.blob.arrayBuffer()), { updateMetadata: false })).getPageCount();
+        return { id: `red-${idx}`, kind: "pdf", sourceName: entry.file.name, outputName: res.filename, blob: res.blob, pageCount, sizeBytes: res.blob.size, summary: `${res.redactions} redaction(s) - text removed and verified` };
+      });
+    },
+  },
+
   "pdf-to-html": {
     slug: "pdf-to-html",
     inputKind: "pdf",

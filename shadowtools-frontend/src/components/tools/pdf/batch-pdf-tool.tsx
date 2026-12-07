@@ -1092,7 +1092,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                           </p>
                           <p className="text-xs text-muted-foreground">
                             {formatBytes(res.sizeBytes)}
-                            {res.kind === "pdf" ? ` · ${res.pageCount} pages` : ""}
+                            {res.kind === "pdf" ? ` · ${res.pageCount} pages${res.summary ? ` · ${res.summary}` : ""}` : ""}
                             {res.kind === "file" ? ` · ${res.mimeLabel}${res.summary ? ` · ${res.summary}` : ""}` : ""}
                             {res.kind === "images" ? ` · ${res.images.length} ${res.unitLabel ?? "rendered page(s)"}` : ""}
                             {res.kind === "comparison"

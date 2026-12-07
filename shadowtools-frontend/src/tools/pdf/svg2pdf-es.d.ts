@@ -1,0 +1,1 @@
+declare module "svg2pdf.js/dist/svg2pdf.es.min.js";
