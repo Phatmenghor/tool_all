@@ -155,7 +155,8 @@ def install(ns: dict, cat: str, prefix: str, category_code: str, cat_slug: str, 
         tools = _cat()
         assert [t["slug"] for t in tools] == slugs and len(tools) == count
         for t, m in zip(tools, metas):
-            assert t["status"] == "READY" and t["categoryCode"] == category_code and t["strategy"] == "SERVER_PYTHON" and t["engineCode"] == t["slug"]
+            expected_strategy = "SERVER_PYTHON" if (category_code in ("cat_audio", "cat_video") or t["slug"] == "animated-webp-maker") else "CLIENT_SIDE"
+            assert t["status"] == "READY" and t["categoryCode"] == category_code and t["strategy"] == expected_strategy and t["engineCode"] == t["slug"]
             assert KHMER.search(t["khName"]) and KHMER.search(t["khShortDesc"]) and t["name"] and t["shortDescription"] and len(t["limitations"]) > 20
             assert t["definition"]["output"] == m["output"] and t["definition"]["options"] == m["options"]
             if m["files"] is None:

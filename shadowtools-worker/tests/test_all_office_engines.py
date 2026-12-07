@@ -382,8 +382,14 @@ def test_catalog_matches_registry():
     tools = data["tools"] if isinstance(data, dict) else data
     slugs = [t["slug"] for t in tools]
     assert slugs == OFFICE_SLUGS
+    kept_office = {
+        "word-to-rtf", "word-to-odt", "odt-to-word", "rtf-to-word",
+        "excel-to-ods", "ods-to-excel", "powerpoint-to-images",
+        "powerpoint-to-odp", "odp-to-powerpoint", "merge-powerpoint-presentations",
+    }
     for t in tools:
-        assert t["status"] == "READY" and t.get("khName") and t.get("khShortDesc") and t["strategy"] == "SERVER_PYTHON" and t["engineCode"] == t["slug"]
+        expected_strategy = "SERVER_PYTHON" if t["slug"] in kept_office else "CLIENT_SIDE"
+        assert t["status"] == "READY" and t.get("khName") and t.get("khShortDesc") and t["strategy"] == expected_strategy and t["engineCode"] == t["slug"]
 
 
 @pytest.mark.skipif(not CATALOG.exists(), reason="backend catalog not present")

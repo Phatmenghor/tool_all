@@ -1,0 +1,630 @@
+{
+ "category": "social-media-tools",
+ "generatedAt": "2026-12-07T14:27:17.318049+07:00",
+ "cases": [
+  {
+   "slug": "social-bio-caption-formatter",
+   "options": {
+    "text": "Hello   world!!   \n\n\n\nNew post today\n- tip one\n- tip two\n\n\nLink in bio",
+    "platform": "instagram",
+    "kind": "caption",
+    "bullet": "keep",
+    "divider": "none",
+    "keep_breaks": true
+   },
+   "ok": {
+    "answer": "64 of 2200 characters",
+    "characters": 64,
+    "limit": 2200,
+    "fits": "yes",
+    "paragraphs": 3,
+    "spacerLines": 2,
+    "formattedText": "Hello world!!\n⠀\nNew post today\n- tip one\n- tip two\n⠀\nLink in bio"
+   }
+  },
+  {
+   "slug": "social-character-truncation-checker",
+   "options": {
+    "text": "Big news: our new tools are live! Convert, compress and edit your files in seconds, free and private. Try them now at https://example.com/tools and tell us what you think. #launch #tools"
+   },
+   "ok": {
+    "answer": "186 characters (6 of 6 platforms fit)",
+    "characters": 186,
+    "words": 31,
+    "xWeightedLength": 184,
+    "platforms": [
+     {
+      "platform": "Instagram",
+      "limit": 2200,
+      "length": 186,
+      "fits": "yes",
+      "fold at": 125,
+      "shown before See more": "Big news: our new tools are live! Convert, compress and edit your files in seconds, free and private. Try them now at ..."
+     },
+     {
+      "platform": "Tiktok",
+      "limit": 4000,
+      "length": 186,
+      "fits": "yes",
+      "fold at": 100,
+      "shown before See more": "Big news: our new tools are live! Convert, compress and edit your files in seconds, free and ..."
+     },
+     {
+      "platform": "X",
+      "limit": 280,
+      "length": 184,
+      "fits": "yes",
+      "fold at": "no fold",
+      "shown before See more": "(all of it)"
+     },
+     {
+      "platform": "Linkedin",
+      "limit": 3000,
+      "length": 186,
+      "fits": "yes",
+      "fold at": 210,
+      "shown before See more": "(all of it)"
+     },
+     {
+      "platform": "Facebook",
+      "limit": 63206,
+      "length": 186,
+      "fits": "yes",
+      "fold at": 477,
+      "shown before See more": "(all of it)"
+     },
+     {
+      "platform": "Youtube",
+      "limit": 5000,
+      "length": 186,
+      "fits": "yes",
+      "fold at": 100,
+      "shown before See more": "Big news: our new tools are live! Convert, compress and edit your files in seconds, free and ..."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "hashtag-cleaner-grouper",
+   "options": {
+    "text": "#travel #Travel #phnom penh, #street_food #food-lover #follow4follow #2026 #AngkorWat #angkorwat #sunset!!",
+    "per_set": 30,
+    "case": "camel",
+    "banned": "follow4follow\nlikeforlike\nf4f",
+    "drop_numbers": true
+   },
+   "ok": {
+    "answer": "6 clean hashtags in 1 set(s)",
+    "kept": 6,
+    "removed": 2,
+    "sets": 1,
+    "cleanHashtags": "#travel #PhnomPenh #StreetFood #FoodLover #AngkorWat #sunset",
+    "setList": [
+     {
+      "set": 1,
+      "tags": 6,
+      "hashtags": "#travel #PhnomPenh #StreetFood #FoodLover #AngkorWat #sunset"
+     }
+    ],
+    "removedList": [
+     {
+      "removed": "#follow4follow"
+     },
+     {
+      "removed": "#2026"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "social-thread-splitter",
+   "options": {
+    "text": "Here is why small tools matter. They do one job and do it well.\n\nFirst, they are fast. You open the page, drop your file and get the answer in seconds without creating an account. That saves a surprising amount of time over a week.\n\nSecond, they respect your privacy. Files are processed and deleted. Read more at https://example.com/privacy and decide for yourself.",
+    "site": "x",
+    "numbering": "slash"
+   },
+   "ok": {
+    "answer": "2 post(s) for x",
+    "posts": 2,
+    "limit": 280,
+    "longestPost": 271,
+    "thread": [
+     {
+      "post": 1,
+      "length": 271,
+      "text": "Here is why small tools matter. They do one job and do it well.\n\nFirst, they are fast. You open the page, drop your file and get the answer in seconds without creating an account. That saves a surprising amount of time over a week.\n\nSecond, they respect your privacy. 1/2"
+     },
+     {
+      "post": 2,
+      "length": 98,
+      "text": "Files are processed and deleted. Read more at https://example.com/privacy and decide for yourself. 2/2"
+     }
+    ],
+    "allPosts": "Here is why small tools matter. They do one job and do it well.\n\nFirst, they are fast. You open the page, drop your file and get the answer in seconds without creating an account. That saves a surprising amount of time over a week.\n\nSecond, they respect your privacy. 1/2\n\n---\n\nFiles are processed and deleted. Read more at https://example.com/privacy and decide for yourself. 2/2"
+   }
+  },
+  {
+   "slug": "youtube-chapter-timestamp-formatter",
+   "options": {
+    "text": "0:00 Intro\n1:05 - Setting up\n3:30 Main demo\n10:2 Wrap up\n12:45 Outro",
+    "video_length": ""
+   },
+   "ok": {
+    "answer": "Chapters are valid",
+    "chapters": 5,
+    "valid": "yes",
+    "problems": 0,
+    "formattedChapters": "0:00 Intro\n1:05 Setting up\n3:30 Main demo\n10:02 Wrap up\n12:45 Outro"
+   }
+  },
+  {
+   "slug": "social-handle-availability-formatter",
+   "options": {
+    "name": "Shadow Tools",
+    "extras": "official\nhq\napp\nhello",
+    "count": 12
+   },
+   "ok": {
+    "answer": "12 ideas; 3 work on all six",
+    "ideas": 12,
+    "handles": [
+     {
+      "handle": "shadowtools",
+      "instagram": "ok",
+      "x": "ok",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "ok",
+      "linkedin": "ok",
+      "works on": "6 of 6"
+     },
+     {
+      "handle": "shadow_tools",
+      "instagram": "ok",
+      "x": "ok",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "no",
+      "linkedin": "no",
+      "works on": "4 of 6"
+     },
+     {
+      "handle": "shadow.tools",
+      "instagram": "ok",
+      "x": "no",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "ok",
+      "linkedin": "no",
+      "works on": "4 of 6"
+     },
+     {
+      "handle": "shadowtoolsofficial",
+      "instagram": "ok",
+      "x": "no",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "ok",
+      "linkedin": "ok",
+      "works on": "5 of 6"
+     },
+     {
+      "handle": "shadowtools_official",
+      "instagram": "ok",
+      "x": "no",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "no",
+      "linkedin": "no",
+      "works on": "3 of 6"
+     },
+     {
+      "handle": "official_shadowtools",
+      "instagram": "ok",
+      "x": "no",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "no",
+      "linkedin": "no",
+      "works on": "3 of 6"
+     },
+     {
+      "handle": "shadowtoolshq",
+      "instagram": "ok",
+      "x": "ok",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "ok",
+      "linkedin": "ok",
+      "works on": "6 of 6"
+     },
+     {
+      "handle": "shadowtools_hq",
+      "instagram": "ok",
+      "x": "ok",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "no",
+      "linkedin": "no",
+      "works on": "4 of 6"
+     },
+     {
+      "handle": "hq_shadowtools",
+      "instagram": "ok",
+      "x": "ok",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "no",
+      "linkedin": "no",
+      "works on": "4 of 6"
+     },
+     {
+      "handle": "shadowtoolsapp",
+      "instagram": "ok",
+      "x": "ok",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "ok",
+      "linkedin": "ok",
+      "works on": "6 of 6"
+     },
+     {
+      "handle": "shadowtools_app",
+      "instagram": "ok",
+      "x": "ok",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "no",
+      "linkedin": "no",
+      "works on": "4 of 6"
+     },
+     {
+      "handle": "app_shadowtools",
+      "instagram": "ok",
+      "x": "ok",
+      "tiktok": "ok",
+      "youtube": "ok",
+      "facebook": "no",
+      "linkedin": "no",
+      "works on": "4 of 6"
+     }
+    ],
+    "rules": [
+     {
+      "platform": "instagram",
+      "length": "1 to 30",
+      "allowed": "letters, numbers, . and _"
+     },
+     {
+      "platform": "x",
+      "length": "4 to 15",
+      "allowed": "letters, numbers and _"
+     },
+     {
+      "platform": "tiktok",
+      "length": "2 to 24",
+      "allowed": "letters, numbers, . and _"
+     },
+     {
+      "platform": "youtube",
+      "length": "3 to 30",
+      "allowed": "letters, numbers, . _ and -"
+     },
+     {
+      "platform": "facebook",
+      "length": "5 to 50",
+      "allowed": "letters, numbers and ."
+     },
+     {
+      "platform": "linkedin",
+      "length": "3 to 100",
+      "allowed": "letters, numbers and -"
+     }
+    ],
+    "note": "Only the format is checked. Open each app to see if the name is free."
+   }
+  },
+  {
+   "slug": "podcast-episode-show-notes-formatter",
+   "options": {
+    "title": "Episode 12: Building small tools",
+    "summary": "We talk about why small, focused tools win and how to keep them private.",
+    "guests": "Sok Dara | https://example.com/dara\nMaly Chan | https://example.com/maly",
+    "timestamps": "0:00 Welcome\n3:10 Why small tools\n21:45 Privacy\n40:00 Goodbye",
+    "takeaways": "Do one job well\nProcess locally when you can\nDelete files quickly",
+    "links": "Our website | https://example.com\nNewsletter | https://example.com/news",
+    "format": "youtube"
+   },
+   "ok": {
+    "answer": "Show notes (youtube), 431 characters",
+    "format": "youtube",
+    "characters": 431,
+    "guests": 2,
+    "timestamps": 4,
+    "links": 2,
+    "showNotes": "Episode 12: Building small tools\n\nWe talk about why small, focused tools win and how to keep them private.\n\nGUESTS\n• Sok Dara: https://example.com/dara\n• Maly Chan: https://example.com/maly\n\nKEY TAKEAWAYS\n• Do one job well\n• Process locally when you can\n• Delete files quickly\n\nTIMESTAMPS\n0:00 Welcome\n3:10 Why small tools\n21:45 Privacy\n40:00 Goodbye\n\nLINKS\n• Our website: https://example.com\n• Newsletter: https://example.com/news"
+   }
+  },
+  {
+   "slug": "link-in-bio-static-html-generator",
+   "options": {
+    "name": "Shadow Tools",
+    "bio": "Free, private online tools.",
+    "avatar": "",
+    "links": "Website | https://example.com\nInstagram | https://instagram.com/example\nEmail me | mailto:hello@example.com",
+    "theme": "light",
+    "accent": "#2563EB"
+   },
+   "text": "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Shadow Tools</title>\n<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;justify-content:center;background:#F3F4F6;color:#111827;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}\nmain{width:100%;max-width:480px;padding:48px 20px;text-align:center}img{width:96px;height:96px;border-radius:50%;object-fit:cover}h1{margin:12px 0 4px;font-size:1.5rem}p{margin:0 0 24px;opacity:.8}\n.b{display:block;margin:12px 0;padding:14px 18px;border-radius:12px;background:#2563EB;color:#fff;text-decoration:none;font-weight:600}.b:hover{filter:brightness(1.1)}</style></head>\n<body><main><h1>Shadow Tools</h1><p>Free, private online tools.</p>\n<a class=\"b\" href=\"https://example.com\" rel=\"noopener noreferrer\" target=\"_blank\">Website</a>\n<a class=\"b\" href=\"https://instagram.com/example\" rel=\"noopener noreferrer\" target=\"_blank\">Instagram</a>\n<a class=\"b\" href=\"mailto:hello@example.com\" rel=\"noopener noreferrer\" target=\"_blank\">Email me</a>\n</main></body></html>\n",
+   "filename": "link-in-bio.html",
+   "mime": "text/html",
+   "meta": {
+    "buttons": 3,
+    "theme": "light",
+    "fileBytes": 1121,
+    "selfContained": "yes"
+   }
+  },
+  {
+   "slug": "og-social-share-preview-card-maker",
+   "options": {
+    "title": "Free tools that respect your privacy",
+    "subtitle": "Convert, compress and edit in seconds",
+    "brand": "ShadowTools",
+    "color": "#2563EB",
+    "text_color": "#FFFFFF",
+    "style": "gradient",
+    "align": "left"
+   },
+   "binary": {
+    "mime": "image/png",
+    "filename": "share-preview.png"
+   }
+  },
+  {
+   "slug": "social-engagement-rate-calculator",
+   "options": {
+    "followers": 12000,
+    "reach": 8000,
+    "impressions": 10000,
+    "likes": 600,
+    "comments": 45,
+    "shares": 30,
+    "saves": 55,
+    "clicks": 120,
+    "spend": 150.0,
+    "revenue": 600.0
+   },
+   "ok": {
+    "answer": "6.08% engagement by followers (excellent)",
+    "totalEngagements": 730,
+    "engagementRateByFollowers": "6.08%",
+    "engagementRateByReach": "9.13%",
+    "engagementRateByImpressions": "7.30%",
+    "level": "excellent",
+    "measures": [
+     {
+      "measure": "Engagement rate by followers",
+      "value": "6.08%"
+     },
+     {
+      "measure": "Engagement rate by reach",
+      "value": "9.13%"
+     },
+     {
+      "measure": "Engagement rate by impressions",
+      "value": "7.30%"
+     },
+     {
+      "measure": "Click-through rate (clicks / impressions)",
+      "value": "1.20%"
+     },
+     {
+      "measure": "CPM (cost per 1,000 impressions)",
+      "value": "$15.00"
+     },
+     {
+      "measure": "Cost per engagement (CPE)",
+      "value": "$0.21"
+     },
+     {
+      "measure": "Cost per click (CPC)",
+      "value": "$1.25"
+     },
+     {
+      "measure": "ROAS (revenue / spend)",
+      "value": "4.00x"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "social-poll-question-card-maker",
+   "options": {
+    "question": "Which tool do you use most?",
+    "choices": "PDF tools\nImage tools\nQR tools\nVideo tools",
+    "color": "#2563EB",
+    "footer": "Vote in the comments",
+    "theme": "light"
+   },
+   "binary": {
+    "mime": "image/png",
+    "filename": "poll-card.png"
+   }
+  },
+  {
+   "slug": "youtube-title-description-previewer",
+   "options": {
+    "title": "How to compress a PDF without losing quality (2026 guide)",
+    "description": "In this video you will learn how to shrink a PDF in seconds.\nLinks and chapters are below.\n00:00 Intro"
+   },
+   "ok": {
+    "answer": "57 characters in the title; fully visible",
+    "titleLength": 57,
+    "titleSearchPreview": "How to compress a PDF without losing quality (2026 guide)",
+    "titleMobilePreview": "How to compress a PDF without losing quality (2026 guide)",
+    "titleFullyVisibleInSearch": "yes",
+    "lengthScore": 100,
+    "descriptionLength": 102,
+    "descriptionSearchSnippet": "In this video you will learn how to shrink a PDF in seconds. Links and chapters are below. 00:00 Intro",
+    "descriptionBeforeShowMore": "In this video you will learn how to shrink a PDF in seconds. Links and chapters are below. 00:00 In…",
+    "tips": [
+     "Put the main keyword in the first 60 characters.",
+     "Put the most important sentence and link in the first 100 characters of the description."
+    ]
+   }
+  },
+  {
+   "slug": "linkedin-post-hook-formatter",
+   "options": {
+    "post": "I deleted 3 meetings last week. Here is what happened. Our team got two hours back every day and shipped faster. The lesson: protect focus time first.",
+    "split": true,
+    "bold_hook": false
+   },
+   "ok": {
+    "answer": "150 characters; the post is cut after about 112 characters",
+    "formattedPost": "I deleted 3 meetings last week.\nHere is what happened.\nOur team got two hours back every day and shipped faster.\nThe lesson: protect focus time first.",
+    "characters": 150,
+    "lines": 4,
+    "visibleBeforeSeeMore": "I deleted 3 meetings last week.\nHere is what happened.\nOur team got two hours back every day and shipped faster.",
+    "firstLineLength": 31,
+    "hookScore": 100,
+    "tip": "Open with a number, a question or a bold claim in under 140 characters."
+   }
+  },
+  {
+   "slug": "whatsapp-telegram-link-generator",
+   "options": {
+    "phone": "+855 12 345 678",
+    "username": "shadowtools",
+    "message": "Hello! I found you on the website.",
+    "share_url": "https://example.com"
+   },
+   "ok": {
+    "whatsappLink": "https://wa.me/85512345678?text=Hello%21%20I%20found%20you%20on%20the%20website.",
+    "whatsappApiLink": "https://api.whatsapp.com/send?phone=85512345678&text=Hello%21%20I%20found%20you%20on%20the%20website.",
+    "phoneDigits": "85512345678",
+    "telegramLink": "https://t.me/shadowtools?text=Hello%21%20I%20found%20you%20on%20the%20website.",
+    "telegramShareLink": "https://t.me/share/url?url=https%3A%2F%2Fexample.com&text=Hello%21%20I%20found%20you%20on%20the%20website.",
+    "whatsappShareLink": "https://wa.me/?text=Hello%21%20I%20found%20you%20on%20the%20website.%20https%3A%2F%2Fexample.com",
+    "answer": "5 link(s) created"
+   }
+  },
+  {
+   "slug": "social-content-calendar-csv-generator",
+   "options": {
+    "start": "2027-01-04",
+    "weeks": 4,
+    "platforms": "Facebook\nInstagram\nTikTok",
+    "themes": "Tip\nBehind the scenes\nCustomer story\nPromotion",
+    "days": "weekdays",
+    "time": "09:00"
+   },
+   "text": "﻿Date,Weekday,Time,Platform,Theme,Caption draft,Status\n2027-01-04,Monday,09:00,Facebook,Tip,,Planned\n2027-01-05,Tuesday,09:00,Instagram,Behind the scenes,,Planned\n2027-01-06,Wednesday,09:00,TikTok,Customer story,,Planned\n2027-01-07,Thursday,09:00,Facebook,Promotion,,Planned\n2027-01-08,Friday,09:00,Instagram,Tip,,Planned\n2027-01-11,Monday,09:00,TikTok,Behind the scenes,,Planned\n2027-01-12,Tuesday,09:00,Facebook,Customer story,,Planned\n2027-01-13,Wednesday,09:00,Instagram,Promotion,,Planned\n2027-01-14,Thursday,09:00,TikTok,Tip,,Planned\n2027-01-15,Friday,09:00,Facebook,Behind the scenes,,Planned\n2027-01-18,Monday,09:00,Instagram,Customer story,,Planned\n2027-01-19,Tuesday,09:00,TikTok,Promotion,,Planned\n2027-01-20,Wednesday,09:00,Facebook,Tip,,Planned\n2027-01-21,Thursday,09:00,Instagram,Behind the scenes,,Planned\n2027-01-22,Friday,09:00,TikTok,Customer story,,Planned\n2027-01-25,Monday,09:00,Facebook,Promotion,,Planned\n2027-01-26,Tuesday,09:00,Instagram,Tip,,Planned\n2027-01-27,Wednesday,09:00,TikTok,Behind the scenes,,Planned\n2027-01-28,Thursday,09:00,Facebook,Customer story,,Planned\n2027-01-29,Friday,09:00,Instagram,Promotion,,Planned\n",
+   "filename": "content-calendar.csv",
+   "mime": "text/csv",
+   "meta": {
+    "posts": 20,
+    "weeks": 4,
+    "firstDate": "2027-01-04",
+    "lastDate": "2027-01-31",
+    "platforms": 3,
+    "themes": 4
+   }
+  },
+  {
+   "slug": "social-post-image-resizer",
+   "options": {
+    "preset": "ig-square",
+    "fit": "crop",
+    "focus": "center",
+    "background": "#FFFFFF",
+    "format": "png"
+   },
+   "files": [
+    {
+     "name": "photo.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="
+    }
+   ],
+   "binary": {
+    "mime": "image/png",
+    "filename": "photo-ig-square.png"
+   }
+  },
+  {
+   "slug": "social-carousel-image-splitter",
+   "options": {
+    "slides": 2,
+    "ratio": "square",
+    "format": "jpg",
+    "focus": "center"
+   },
+   "files": [
+    {
+     "name": "pano.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="
+    }
+   ],
+   "binary": {
+    "mime": "application/zip",
+    "filename": "pano-carousel.zip"
+   }
+  },
+  {
+   "slug": "instagram-grid-splitter",
+   "options": {
+    "grid": "3x1",
+    "tile": "square",
+    "format": "jpg"
+   },
+   "files": [
+    {
+     "name": "grid.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="
+    }
+   ],
+   "binary": {
+    "mime": "application/zip",
+    "filename": "grid-grid.zip"
+   }
+  },
+  {
+   "slug": "youtube-thumbnail-safe-zone-previewer",
+   "options": {
+    "timestamp": true,
+    "safe": true,
+    "mobile": true,
+    "format": "png"
+   },
+   "files": [
+    {
+     "name": "thumb.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="
+    }
+   ],
+   "binary": {
+    "mime": "image/png",
+    "filename": "thumb-safe-zone.png"
+   }
+  },
+  {
+   "slug": "tiktok-reel-safe-zone-overlay",
+   "options": {
+    "platform": "tiktok",
+    "fit": "crop",
+    "format": "png"
+   },
+   "files": [
+    {
+     "name": "frame.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="
+    }
+   ],
+   "binary": {
+    "mime": "image/png",
+    "filename": "frame-safe-zone.png"
+   }
+  }
+ ]
+}

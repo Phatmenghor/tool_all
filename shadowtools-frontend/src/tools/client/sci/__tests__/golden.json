@@ -1,0 +1,497 @@
+{
+ "category": "engineering-science-tools",
+ "generatedAt": "2026-12-07T13:46:28.544961+07:00",
+ "cases": [
+  {
+   "slug": "ohms-law-electrical-power-calculator",
+   "options": {
+    "voltage": 12.0,
+    "current": 2.0,
+    "resistance": 0.0,
+    "power": 0.0,
+    "phase": "dc",
+    "pf": 1.0
+   },
+   "ok": {
+    "answer": "V = 12 V, I = 2 A, R = 6 Ω, P = 24 W",
+    "voltageV": "12",
+    "currentA": "2",
+    "resistanceOhm": "6",
+    "powerW": "24",
+    "conductanceS": "0.166667"
+   }
+  },
+  {
+   "slug": "resistor-color-code-smd-decoder",
+   "options": {
+    "mode": "bands",
+    "bands": "brown black red gold",
+    "ohms": 4700.0,
+    "count": "4",
+    "tolerance": "5",
+    "smd": "103"
+   },
+   "ok": {
+    "answer": "1 kΩ ±5%",
+    "ohms": "1000",
+    "readable": "1 kΩ",
+    "tolerancePercent": "5",
+    "minOhms": "950",
+    "maxOhms": "1050",
+    "bandCount": 4
+   }
+  },
+  {
+   "slug": "voltage-divider-led-resistor-calculator",
+   "options": {
+    "mode": "led",
+    "vin": 5.0,
+    "vf": 2.0,
+    "ma": 20.0,
+    "r1": 10000.0,
+    "r2": 10000.0,
+    "target": 0.0
+   },
+   "ok": {
+    "answer": "150 Ω; use 150 Ω (E24)",
+    "exactResistorOhm": "150",
+    "nearestE12AtOrAboveOhm": "150",
+    "nearestE24AtOrAboveOhm": "150",
+    "resistorPowerW": "0.06",
+    "suggestedWattage": "1/8 W",
+    "ledCurrentWithE24mA": "20.00",
+    "ledPowerW": "0.04",
+    "supplyPowerW": "0.1"
+   }
+  },
+  {
+   "slug": "rc-rl-lc-filter-frequency-calculator",
+   "options": {
+    "type": "rc",
+    "r": 1000.0,
+    "c": 0.1,
+    "l": 10.0
+   },
+   "ok": {
+    "answer": "Cutoff 1591.55 Hz, τ = 0.1 ms",
+    "cutoffHz": "1591.55",
+    "timeConstantSeconds": "1.00000e-04",
+    "timeConstantMs": "0.1",
+    "angularCutoffRadS": "10000",
+    "riseTime10to90Ms": "0.2197",
+    "attenuationAtCutoffDb": "-3.01"
+   }
+  },
+  {
+   "slug": "wire-gauge-awg-voltage-drop-calculator",
+   "options": {
+    "awg": 12,
+    "area": 0.0,
+    "metal": "cu",
+    "current": 10.0,
+    "length": 20.0,
+    "volts": 12.0,
+    "system": "dc"
+   },
+   "ok": {
+    "answer": "AWG 12 = 3.309 mm², drop 2.08 V (17.37%)",
+    "awg": 12,
+    "diameterMm": "2.0525",
+    "areaMm2": "3.3088",
+    "resistanceOhmPerKm": "5.210",
+    "voltageDropV": "2.084",
+    "voltageDropPercent": "17.37",
+    "powerLossW": "20.84",
+    "dropAdvice": "Above the common 3% limit. Use a thicker wire or a shorter run.",
+    "typicalAmpacityA": 20,
+    "ampacityNote": "Copper at 60 °C in conduit (NEC-style table). Check your local code.",
+    "currentWithinAmpacity": "yes"
+   }
+  },
+  {
+   "slug": "battery-runtime-solar-sizing-calculator",
+   "options": {
+    "wh": 2000.0,
+    "eff": 90.0,
+    "dod": 80.0,
+    "volts": 12,
+    "autonomy": 1.0,
+    "sun": 5.0,
+    "loss": 20.0,
+    "panel": 400,
+    "load_w": 0.0
+   },
+   "ok": {
+    "answer": "Battery 2777.78 Wh (231.481 Ah at 12 V), solar 555.556 W (2 panels)",
+    "dailyEnergyNeededWh": "2222.22",
+    "batteryBankWh": "2777.78",
+    "batteryBankAh": "231.481",
+    "solarArrayWatts": "555.556",
+    "panelsNeeded": 2,
+    "installedSolarWatts": 800,
+    "dailySolarYieldWh": "3200"
+   }
+  },
+  {
+   "slug": "capacitor-series-parallel-reactance-calculator",
+   "options": {
+    "kind": "capacitor",
+    "mode": "series",
+    "values": "10\n10",
+    "freq": 1000.0
+   },
+   "ok": {
+    "answer": "5 µF",
+    "equivalent": "5",
+    "unit": "µF",
+    "count": 2,
+    "capacitiveReactanceOhm": "31.831"
+   }
+  },
+  {
+   "slug": "decibel-rf-link-budget-calculator",
+   "options": {
+    "dbm": 20.0,
+    "km": 1.0,
+    "ghz": 2.4,
+    "gt": 3.0,
+    "gr": 3.0,
+    "loss": 2.0,
+    "sens": -90.0
+   },
+   "ok": {
+    "answer": "FSPL 100.04 dB, received -76.04 dBm, margin 13.96 dB",
+    "transmitMilliwatts": "100",
+    "transmitWatts": "0.1",
+    "transmitDbw": "-10.00",
+    "fsplDb": "100.04",
+    "eirpDbm": "21.00",
+    "receivedPowerDbm": "-76.04",
+    "receivedPowerMilliwatts": "2.48644e-08",
+    "linkMarginDb": "13.96",
+    "linkStatus": "OK",
+    "wavelengthM": "0.124914",
+    "maxRangeAtZeroMarginKm": "4.98642"
+   }
+  },
+  {
+   "slug": "physics-kinematics-projectile-calculator",
+   "options": {
+    "mode": "suvat",
+    "s": "",
+    "u": "",
+    "v": "",
+    "a": "",
+    "t": "",
+    "speed": 20.0,
+    "angle": 45.0,
+    "height": 0.0,
+    "gravity": 9.80665
+   },
+   "error": {
+    "code": "NEED_THREE_VALUES",
+    "message": "Fill in exactly three of s, u, v, a and t. You gave 0."
+   }
+  },
+  {
+   "slug": "ideal-gas-law-calculator",
+   "options": {
+    "pressure": "1",
+    "p_unit": "atm",
+    "volume": "",
+    "v_unit": "L",
+    "moles": "1",
+    "temp": "273.15",
+    "t_unit": "K"
+   },
+   "ok": {
+    "answer": "22.414 L",
+    "solvedFor": "volume",
+    "pressurePa": "101325",
+    "pressureAtm": "1",
+    "volumeL": "22.414",
+    "volumeM3": "0.022414",
+    "moles": "1",
+    "temperatureK": "273.15",
+    "temperatureC": "0",
+    "gasConstantUsed": "8.314462618 J/(mol·K)"
+   }
+  },
+  {
+   "slug": "molar-mass-formula-parser",
+   "options": {
+    "formula": "Ca(OH)2",
+    "grams": 0.0
+   },
+   "ok": {
+    "answer": "74.092 g/mol",
+    "molarMassGramsPerMol": "74.0920",
+    "elements": 3,
+    "totalAtoms": 5,
+    "composition": [
+     {
+      "element": "H",
+      "atoms": 2,
+      "atomic mass": "1.0080",
+      "mass in formula": "2.0160",
+      "percent by mass": "2.72"
+     },
+     {
+      "element": "Ca",
+      "atoms": 1,
+      "atomic mass": "40.0780",
+      "mass in formula": "40.0780",
+      "percent by mass": "54.09"
+     },
+     {
+      "element": "O",
+      "atoms": 2,
+      "atomic mass": "15.9990",
+      "mass in formula": "31.9980",
+      "percent by mass": "43.19"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "chemistry-molarity-dilution-calculator",
+   "options": {
+    "mode": "molarity",
+    "mass": "5.844",
+    "mw": "NaCl",
+    "volume": "0.1",
+    "molarity": "1",
+    "c1": "10",
+    "v1": "",
+    "c2": "1",
+    "v2": "100"
+   },
+   "ok": {
+    "answer": "1 mol/L",
+    "molarityMolPerL": "1",
+    "moles": "0.1",
+    "molarMassUsed": "58.44",
+    "millimolar": "1000",
+    "gramsPerLitre": "58.44"
+   }
+  },
+  {
+   "slug": "ph-poh-buffer-henderson-calculator",
+   "options": {
+    "mode": "ph",
+    "value": "3",
+    "pka": "4.76",
+    "base_conc": "0.1",
+    "acid_conc": "0.1"
+   },
+   "ok": {
+    "answer": "pH 3.000",
+    "pH": "3.000",
+    "pOH": "11.000",
+    "hydrogenIonMolPerL": "0.001",
+    "hydroxideIonMolPerL": "1.00000e-11",
+    "nature": "acidic",
+    "assumption": "25 °C, Kw = 1e-14, strong acids and bases fully dissociate"
+   }
+  },
+  {
+   "slug": "radioactive-half-life-decay-calculator",
+   "options": {
+    "n0": 100.0,
+    "t": 5730.0,
+    "half": 5730.0,
+    "unit": "y",
+    "target": 10.0,
+    "molar": 0.0
+   },
+   "ok": {
+    "answer": "50 left (50%)",
+    "remaining": "50",
+    "remainingPercent": "50",
+    "decayed": "50",
+    "halfLivesElapsed": "1",
+    "decayConstantPerSecond": "3.83325e-12",
+    "decayConstantPerUnit": "0.000120968",
+    "meanLifeInUnit": "8266.64",
+    "timeToReachTarget": "19034.6 y"
+   }
+  },
+  {
+   "slug": "gear-ratio-pulley-rpm-torque-calculator",
+   "options": {
+    "driver": 20.0,
+    "driven": 60.0,
+    "rpm": 1800.0,
+    "torque": 10.0,
+    "eff": 100.0,
+    "center": 0.0
+   },
+   "ok": {
+    "answer": "Ratio 3:1, output 600 RPM, 30 N·m",
+    "gearRatio": "3",
+    "speedRatio": "1:3",
+    "outputRpm": "600",
+    "outputTorqueNm": "30",
+    "inputPowerKw": "1.88496",
+    "outputPowerKw": "1.88496",
+    "type": "speed reduction (more torque)"
+   }
+  },
+  {
+   "slug": "fluid-reynolds-pipe-flow-calculator",
+   "options": {
+    "fluid": "water",
+    "velocity": 1.0,
+    "diameter": 50.0,
+    "density": 1000.0,
+    "viscosity": 0.001,
+    "length": 0.0
+   },
+   "ok": {
+    "answer": "Re = 49,810: turbulent",
+    "reynoldsNumber": "49810.4",
+    "regime": "turbulent",
+    "fluid": "Water 20 °C",
+    "densityKgM3": "998.2",
+    "dynamicViscosityPaS": "0.001002",
+    "kinematicViscosityM2S": "1.00381e-06",
+    "flowRateM3S": "0.0019635",
+    "flowRateLitresPerMin": "117.81",
+    "flowRateM3H": "7.06858",
+    "darcyFrictionFactor": "0.0211523",
+    "frictionFactorMethod": "Blasius (smooth pipe)"
+   }
+  },
+  {
+   "slug": "transformer-turns-ratio-calculator",
+   "options": {
+    "vp": 230.0,
+    "vs": 12.0,
+    "np": 1000,
+    "load_kind": "va",
+    "load": 100.0,
+    "efficiency": 95.0,
+    "frequency": 50.0,
+    "flux": 1.2
+   },
+   "ok": {
+    "answer": "Turns ratio 19.167:1, secondary 52.2 turns, 8.33 A out, 0.458 A in",
+    "turnsRatio": "19.1667",
+    "type": "step-down",
+    "secondaryTurns": "52.1739",
+    "secondaryTurnsRounded": 52,
+    "voltsPerTurn": "0.23",
+    "secondaryCurrentA": "8.33333",
+    "primaryCurrentA": "0.457666",
+    "outputVA": "100",
+    "inputVA": "105.263",
+    "lossesW": "5.26316",
+    "impedanceRatio": "367.361",
+    "coreAreaNeededCm2": "8.63363",
+    "note": "Transformer equation: V = 4.44 x f x N x B x A. Real designs add margin for losses and regulation."
+   }
+  },
+  {
+   "slug": "three-phase-power-factor-correction-calculator",
+   "options": {
+    "kw": 100.0,
+    "pf_now": 0.8,
+    "pf_target": 0.95,
+    "voltage": 400.0,
+    "frequency": 50.0
+   },
+   "ok": {
+    "answer": "Install 42.13 kvar; line current falls from 180.4 A to 151.9 A",
+    "capacitorBankKvar": "42.1316",
+    "capacitorPerPhaseDeltaMicroF": "279.394",
+    "capacitorPerPhaseStarMicroF": "838.181",
+    "apparentPowerBeforeKva": "125",
+    "apparentPowerAfterKva": "105.263",
+    "kvaFreed": "19.7368",
+    "reactivePowerBeforeKvar": "75",
+    "reactivePowerAfterKvar": "32.8684",
+    "lineCurrentBeforeA": "180.422",
+    "lineCurrentAfterA": "151.934",
+    "currentReductionPercent": "15.8",
+    "copperLossReductionPercent": "29.1",
+    "tip": "Check for harmonics before adding capacitors; a detuned reactor may be needed."
+   }
+  },
+  {
+   "slug": "torque-horsepower-rpm-calculator",
+   "options": {
+    "solve": "power",
+    "torque": 200.0,
+    "torque_unit": "nm",
+    "rpm": 3000.0,
+    "power": 62.83,
+    "power_unit": "kw"
+   },
+   "ok": {
+    "answer": "62.8319 kW = 84.2589 hp at 3000 rpm with 200 N·m",
+    "powerKw": "62.8319",
+    "powerHp": "84.2589",
+    "powerPs": "85.4275",
+    "powerWatts": "62831.9",
+    "torqueNm": "200",
+    "torqueLbFt": "147.512",
+    "speedRpm": "3000",
+    "angularSpeedRadS": "314.159",
+    "checkFormula": "hp = lb·ft x rpm / 5252; kW = N·m x rpm / 9549.3",
+    "solved": "power"
+   }
+  },
+  {
+   "slug": "stoichiometry-limiting-reactant-calculator",
+   "options": {
+    "equation": "2H2 + O2 -> 2H2O",
+    "amounts": "H2 = 4\nO2 = 40",
+    "actual": 0.0,
+    "product": "H2O"
+   },
+   "ok": {
+    "answer": "Limiting reactant: H2; H2O 35.744 g",
+    "limitingReactant": "H2",
+    "reactionExtentMol": "0.992063",
+    "reactants": [
+     {
+      "reactant": "H2",
+      "coefficient": 2,
+      "molar mass": "2.016",
+      "grams": "4",
+      "moles": "1.98413",
+      "moles per coefficient": "0.992063"
+     },
+     {
+      "reactant": "O2",
+      "coefficient": 1,
+      "molar mass": "31.998",
+      "grams": "40",
+      "moles": "1.25008",
+      "moles per coefficient": "1.25008"
+     }
+    ],
+    "usedAndLeftOver": [
+     {
+      "reactant": "H2",
+      "used grams": "4",
+      "left over grams": "0"
+     },
+     {
+      "reactant": "O2",
+      "used grams": "31.744",
+      "left over grams": "8.25595"
+     }
+    ],
+    "products": [
+     {
+      "product": "H2O",
+      "molar mass": "18.015",
+      "moles formed": "1.98413",
+      "theoretical yield grams": "35.744"
+     }
+    ]
+   }
+  }
+ ]
+}

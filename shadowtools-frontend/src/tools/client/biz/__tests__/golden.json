@@ -1,0 +1,706 @@
+{
+ "category": "business-ecommerce-tools",
+ "generatedAt": "2026-12-07T14:10:00.777274+07:00",
+ "cases": [
+  {
+   "slug": "quotation-estimate-pdf-generator",
+   "options": {
+    "from_block": "Shadow Studio\n12 Main Street, Phnom Penh\nhello@shadow.example",
+    "to_block": "Acme Co\n34 River Road, Siem Reap",
+    "number": "QT-0001",
+    "date": "2026-03-01",
+    "valid_days": 30,
+    "items": "Brand logo design | 1 | 450\nBusiness cards (500) | 1 | 60\nWebsite landing page | 1 | 900",
+    "currency": "$",
+    "tax": 10.0,
+    "discount_kind": "percent",
+    "discount": 0.0,
+    "shipping": 0.0,
+    "terms": "50% deposit to start. Balance due on delivery. Prices exclude hosting and printing.",
+    "accent": "#2563EB",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "quotation-QT-0001.pdf"
+   }
+  },
+  {
+   "slug": "purchase-order-pdf-generator",
+   "options": {
+    "from_block": "Shadow Studio\n12 Main Street, Phnom Penh",
+    "vendor": "Global Supplies Ltd\n88 Trade Road, Bangkok",
+    "ship_to": "Shadow Studio Warehouse\n7 Depot Lane, Phnom Penh",
+    "number": "PO-0001",
+    "date": "2026-03-01",
+    "delivery": "2026-03-20",
+    "terms": "Net 30",
+    "items": "SKU-100 | Wireless mouse | 10 | 12.50\nSKU-200 | USB-C cable 1m | 25 | 3.20\nSKU-300 | Laptop stand | 5 | 21.00",
+    "currency": "$",
+    "tax": 10.0,
+    "discount_kind": "percent",
+    "discount": 0.0,
+    "shipping": 0.0,
+    "notes": "Please confirm receipt of this order by email.",
+    "accent": "#2563EB",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "purchase-order-PO-0001.pdf"
+   }
+  },
+  {
+   "slug": "packing-slip-pdf-generator",
+   "options": {
+    "from_block": "Shadow Studio Warehouse\n7 Depot Lane, Phnom Penh",
+    "to_block": "Acme Co\n34 River Road, Siem Reap",
+    "number": "PS-0001",
+    "order_no": "SO-1042",
+    "date": "2026-03-05",
+    "carrier": "DHL 1234567890",
+    "items": "SKU-100 | Wireless mouse | 10 | 0.12\nSKU-200 | USB-C cable 1m | 25 | 0.05\nSKU-300 | Laptop stand | 5 | 0.9",
+    "show_weight": true,
+    "notes": "Fragile: keep dry.",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "packing-slip-PS-0001.pdf"
+   }
+  },
+  {
+   "slug": "sku-batch-code-generator",
+   "options": {
+    "kind": "sku",
+    "prefix": "SHD",
+    "category": "T-Shirts",
+    "attributes": "Color: Red, Blue\nSize: S, M",
+    "start": 1,
+    "pad": 4,
+    "count": 5,
+    "date": "2026-03-01",
+    "check": false
+   },
+   "ok": {
+    "answer": "4 codes, first SHD-TSH-RED-S-0001",
+    "count": 4,
+    "first": "SHD-TSH-RED-S-0001",
+    "last": "SHD-TSH-BLU-M-0004",
+    "codes": [
+     {
+      "code": "SHD-TSH-RED-S-0001",
+      "variant": "Color=Red, Size=S"
+     },
+     {
+      "code": "SHD-TSH-RED-M-0002",
+      "variant": "Color=Red, Size=M"
+     },
+     {
+      "code": "SHD-TSH-BLU-S-0003",
+      "variant": "Color=Blue, Size=S"
+     },
+     {
+      "code": "SHD-TSH-BLU-M-0004",
+      "variant": "Color=Blue, Size=M"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "inventory-reorder-eoq-calculator",
+   "options": {
+    "demand": 12000.0,
+    "order_cost": 50.0,
+    "holding": 2.4,
+    "unit_cost": 10.0,
+    "lead_days": 7,
+    "daily_sd": 8.0,
+    "service": 95.0,
+    "days_year": 365
+   },
+   "ok": {
+    "answer": "Order 707 units at a time; reorder at 265",
+    "eoq": "707.11",
+    "eoqRounded": "707",
+    "ordersPerYear": "16.97",
+    "daysBetweenOrders": "21.51",
+    "dailyDemand": "32.88",
+    "serviceZ": "1.645",
+    "safetyStock": "34.81",
+    "reorderPoint": "264.95",
+    "reorderPointRounded": "265",
+    "orderingCostPerYear": "848.53",
+    "holdingCostPerYear": "848.53",
+    "totalYearlyCost": "121697.06"
+   }
+  },
+  {
+   "slug": "abc-inventory-classifier",
+   "options": {
+    "rows": "sku,unit_cost,annual_qty\nP-001,70,10000\nP-002,20,10000\nP-003,6,10000\nP-004,4,10000",
+    "a_pct": 80.0,
+    "b_pct": 95.0
+   },
+   "ok": {
+    "answer": "2 A, 1 B and 1 C items",
+    "skus": 4,
+    "totalYearlyValue": "1000000.00",
+    "summary": [
+     {
+      "class": "A",
+      "SKUs": 2,
+      "SKU share %": "50.00",
+      "value": "900000.00",
+      "value share %": "90.00"
+     },
+     {
+      "class": "B",
+      "SKUs": 1,
+      "SKU share %": "25.00",
+      "value": "60000.00",
+      "value share %": "6.00"
+     },
+     {
+      "class": "C",
+      "SKUs": 1,
+      "SKU share %": "25.00",
+      "value": "40000.00",
+      "value share %": "4.00"
+     }
+    ],
+    "ranking": [
+     {
+      "sku": "P-001",
+      "yearly value": "700000.00",
+      "share %": "70.00",
+      "cumulative %": "70.00",
+      "class": "A"
+     },
+     {
+      "sku": "P-002",
+      "yearly value": "200000.00",
+      "share %": "20.00",
+      "cumulative %": "90.00",
+      "class": "A"
+     },
+     {
+      "sku": "P-003",
+      "yearly value": "60000.00",
+      "share %": "6.00",
+      "cumulative %": "96.00",
+      "class": "B"
+     },
+     {
+      "sku": "P-004",
+      "yearly value": "40000.00",
+      "share %": "4.00",
+      "cumulative %": "100.00",
+      "class": "C"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "marketplace-fee-profit-calculator",
+   "options": {
+    "price": 40.0,
+    "cogs": 15.0,
+    "shipping": 4.0,
+    "platform_pct": 12.0,
+    "fixed_fee": 0.3,
+    "payment_pct": 2.9,
+    "ads": 5.0,
+    "target_margin": 20.0
+   },
+   "ok": {
+    "answer": "Net profit 9.74 per order (24.35% margin)",
+    "totalFees": "6.26",
+    "profitBeforeAds": "14.74",
+    "netProfit": "9.74",
+    "netMargin": "24.35%",
+    "roiOnCost": "40.58%",
+    "breakEvenRoas": "2.71",
+    "currentRoas": "8.00",
+    "priceForTargetMargin": "37.33"
+   }
+  },
+  {
+   "slug": "shipping-dimensional-weight-calculator",
+   "options": {
+    "length": 50.0,
+    "width": 40.0,
+    "height": 30.0,
+    "size_unit": "cm",
+    "weight": 8.5,
+    "weight_unit": "kg",
+    "pieces": 1,
+    "carrier": "dhl",
+    "round_half": false
+   },
+   "ok": {
+    "answer": "Chargeable weight 12.00 kg (volumetric weight is higher)",
+    "carrier": "DHL Express",
+    "divisor": "5000.0 cm3 per kg",
+    "volumeCm3": "60000.00",
+    "volumetricWeightKg": "12.00",
+    "actualWeightKg": "8.50",
+    "chargeableWeightKg": "12.00",
+    "chargeableWeightLb": "26.46",
+    "basis": "volumetric"
+   }
+  },
+  {
+   "slug": "unit-price-comparator",
+   "options": {
+    "items": "Small jar | 3.50 | 250 | g\nMedium jar | 5.80 | 500 | g\nTwin pack | 9.90 | 400 | g | 3",
+    "per": "small"
+   },
+   "ok": {
+    "answer": "Best value: Twin pack (0.83 per 100 g)",
+    "bestOption": "Twin pack",
+    "worstOption": "Small jar",
+    "potentialSavingVsWorst": "41.07%",
+    "ranking": [
+     {
+      "option": "Twin pack",
+      "price": "9.90",
+      "total size": "1200 g",
+      "per 100 g": "0.83",
+      "vs best %": "0.00"
+     },
+     {
+      "option": "Medium jar",
+      "price": "5.80",
+      "total size": "500 g",
+      "per 100 g": "1.16",
+      "vs best %": "40.61"
+     },
+     {
+      "option": "Small jar",
+      "price": "3.50",
+      "total size": "250 g",
+      "per 100 g": "1.40",
+      "vs best %": "69.70"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "tiered-bulk-discount-table-generator",
+   "options": {
+    "base_price": 100.0,
+    "unit_cost": 60.0,
+    "tiers": "1 | 0\n10 | 5\n50 | 10\n200 | 15",
+    "min_margin": 30.0
+   },
+   "ok": {
+    "answer": "4 tiers, 1 below the minimum margin",
+    "tiersBelowMinimumMargin": 1,
+    "lowestUnitPrice": "85.00",
+    "breakEvenPrice": "60.00",
+    "table": [
+     {
+      "quantity": "1 - 9",
+      "discount %": "0",
+      "unit price": "100.00",
+      "profit per unit": "40.00",
+      "margin %": "40.00",
+      "meets minimum": "yes"
+     },
+     {
+      "quantity": "10 - 49",
+      "discount %": "5",
+      "unit price": "95.00",
+      "profit per unit": "35.00",
+      "margin %": "36.84",
+      "meets minimum": "yes"
+     },
+     {
+      "quantity": "50 - 199",
+      "discount %": "10",
+      "unit price": "90.00",
+      "profit per unit": "30.00",
+      "margin %": "33.33",
+      "meets minimum": "yes"
+     },
+     {
+      "quantity": "200 and up",
+      "discount %": "15",
+      "unit price": "85.00",
+      "profit per unit": "25.00",
+      "margin %": "29.41",
+      "meets minimum": "NO"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "customer-ltv-cac-payback-calculator",
+   "options": {
+    "arpu": 50.0,
+    "margin": 80.0,
+    "churn": 5.0,
+    "cac": 200.0
+   },
+   "ok": {
+    "answer": "LTV 800.00, LTV:CAC 4.00, payback 5.00 months",
+    "monthlyGrossProfitPerCustomer": "40.00",
+    "customerLifetimeMonths": "20.00",
+    "ltv": "800.00",
+    "ltvToCac": "4.00",
+    "paybackMonths": "5.00",
+    "paybackWithinLifetime": "yes",
+    "ratioRating": "strong (3 or more)"
+   }
+  },
+  {
+   "slug": "subscription-mrr-arr-churn-calculator",
+   "options": {
+    "start": 10000.0,
+    "new": 1500.0,
+    "expansion": 500.0,
+    "contraction": 200.0,
+    "churned": 300.0,
+    "months": 12
+   },
+   "ok": {
+    "answer": "Ending MRR 11500.00, ARR 138000.00, NRR 100.00%",
+    "endingMrr": "11500.00",
+    "endingArr": "138000.00",
+    "netNewMrr": "1500.00",
+    "netRevenueRetention": "100.00%",
+    "grossRevenueRetention": "95.00%",
+    "monthlyRevenueChurn": "3.00%",
+    "monthlyGrowth": "15.00%",
+    "projection": [
+     {
+      "month": 1,
+      "MRR": "11500.00",
+      "ARR": "138000.00"
+     },
+     {
+      "month": 2,
+      "MRR": "13000.00",
+      "ARR": "156000.00"
+     },
+     {
+      "month": 3,
+      "MRR": "14500.00",
+      "ARR": "174000.00"
+     },
+     {
+      "month": 4,
+      "MRR": "16000.00",
+      "ARR": "192000.00"
+     },
+     {
+      "month": 5,
+      "MRR": "17500.00",
+      "ARR": "210000.00"
+     },
+     {
+      "month": 6,
+      "MRR": "19000.00",
+      "ARR": "228000.00"
+     },
+     {
+      "month": 7,
+      "MRR": "20500.00",
+      "ARR": "246000.00"
+     },
+     {
+      "month": 8,
+      "MRR": "22000.00",
+      "ARR": "264000.00"
+     },
+     {
+      "month": 9,
+      "MRR": "23500.00",
+      "ARR": "282000.00"
+     },
+     {
+      "month": 10,
+      "MRR": "25000.00",
+      "ARR": "300000.00"
+     },
+     {
+      "month": 11,
+      "MRR": "26500.00",
+      "ARR": "318000.00"
+     },
+     {
+      "month": 12,
+      "MRR": "28000.00",
+      "ARR": "336000.00"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "shopping-budget-split-planner",
+   "options": {
+    "items": "Laptop bag | 45 | 1 | Work | Dara\nNotebooks | 3.5 | 4 | Work | Dara\nDesk lamp | 28 | 1 | Home | Maly\nCoffee beans | 12 | 2 | Food | Maly",
+    "currency": "$",
+    "tax": 10.0,
+    "shipping": 8.0,
+    "budget": 200.0
+   },
+   "ok": {
+    "answer": "Total $130.10; $69.90 left in the budget",
+    "subtotal": "111.00",
+    "tax": "11.10",
+    "shipping": "8.00",
+    "total": "130.10",
+    "budget": "200.00",
+    "budgetLeft": "69.90",
+    "status": "within budget",
+    "byCategory": [
+     {
+      "cat": "Work",
+      "total": "69.15",
+      "share %": "53.15"
+     },
+     {
+      "cat": "Home",
+      "total": "32.82",
+      "share %": "25.23"
+     },
+     {
+      "cat": "Food",
+      "total": "28.13",
+      "share %": "21.62"
+     }
+    ],
+    "byPerson": [
+     {
+      "person": "Dara",
+      "total": "69.15",
+      "share %": "53.15"
+     },
+     {
+      "person": "Maly",
+      "total": "60.95",
+      "share %": "46.85"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "warranty-return-policy-generator",
+   "options": {
+    "store": "Shadow Shop",
+    "email": "support@shadow.example",
+    "return_days": 30,
+    "warranty_months": 12,
+    "restock_pct": 0.0,
+    "shipping": "customer",
+    "refund": "original",
+    "refund_days": 7,
+    "exclusions": "Gift cards\nDigital downloads\nItems made to order",
+    "format": "md"
+   },
+   "text": "# Return, Refund & Warranty Policy\n\n**Shadow Shop**\n\n## Returns\n\nYou can return most items within 30 days of delivery for a refund or exchange.\n\nTo qualify, the item must be unused, in its original packaging and have proof of purchase.\n\n## How to return an item\n\nEmail support@shadow.example with your order number and the reason for the return.\n\nWe reply with return instructions and an address.\n\nYou pay the cost of return shipping.\n\n## Refunds\n\nRefunds go back to the original payment method.\n\nOnce we receive and check your return, we process the refund within 7 days.\n\nOriginal shipping charges are not refunded unless the item was faulty or wrong.\n\n## Items we cannot take back\n\n- Gift cards\n- Digital downloads\n- Items made to order\n\n## Warranty\n\nItems are covered against manufacturing defects for 12 months from the delivery date. If a covered item fails, we repair, replace or refund it.\n\nThe warranty does not cover damage from misuse, accidents, wear and tear or repairs by anyone else.\n\n## Contact us\n\nQuestions about a return or warranty claim? Email support@shadow.example.\n",
+   "filename": "return-warranty-policy.md",
+   "mime": "text/markdown",
+   "meta": {
+    "format": "markdown",
+    "returnWindowDays": 30,
+    "warrantyMonths": 12
+   }
+  },
+  {
+   "slug": "proforma-invoice-pdf-generator",
+   "options": {
+    "from_block": "Shadow Studio\n12 Main Street, Phnom Penh\nhello@shadow.example",
+    "to_block": "Acme Co\n34 River Road, Siem Reap",
+    "number": "PF-0001",
+    "date": "2026-03-01",
+    "valid_days": 14,
+    "incoterm": "FOB",
+    "origin": "Cambodia",
+    "items": "Silk scarf | 100 | 12.50\nHandmade basket | 40 | 8",
+    "currency": "$",
+    "tax": 10.0,
+    "discount_kind": "percent",
+    "discount": 0.0,
+    "shipping": 0.0,
+    "accent": "#2563EB",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "proforma-PF-0001.pdf"
+   }
+  },
+  {
+   "slug": "delivery-note-challan-pdf-generator",
+   "options": {
+    "from_block": "Shadow Studio Warehouse\n7 Depot Lane, Phnom Penh",
+    "to_block": "Acme Co\n34 River Road, Siem Reap",
+    "number": "DN-0001",
+    "order_no": "PO-7781",
+    "date": "2026-03-05",
+    "vehicle": "2A-1234",
+    "driver": "Sok Heng",
+    "items": "Cement bags | 120 | bag\nSteel rods 12mm | 40 | piece\nSand | 6 | m3",
+    "notes": "Goods received in good condition unless noted below.",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "delivery-note-DN-0001.pdf"
+   }
+  },
+  {
+   "slug": "safety-stock-service-level-calculator",
+   "options": {
+    "daily_demand": 100.0,
+    "demand_sd": 20.0,
+    "lead_days": 9.0,
+    "lead_sd": 2.0,
+    "service": 97.5
+   },
+   "ok": {
+    "answer": "Keep 410 units of safety stock; reorder at 1310 units",
+    "zScore": "1.960",
+    "combinedStdDev": "208.81",
+    "safetyStock": "409.25",
+    "safetyStockRounded": 410,
+    "demandDuringLeadTime": "900.00",
+    "reorderPoint": "1309.25",
+    "reorderPointRounded": 1310,
+    "daysOfSafetyStock": "4.09",
+    "comparison": [
+     {
+      "serviceLevel": "90%",
+      "z": "1.282",
+      "safetyStock": "267.6"
+     },
+     {
+      "serviceLevel": "95%",
+      "z": "1.645",
+      "safetyStock": "343.5"
+     },
+     {
+      "serviceLevel": "97.5%",
+      "z": "1.960",
+      "safetyStock": "409.3"
+     },
+     {
+      "serviceLevel": "99%",
+      "z": "2.326",
+      "safetyStock": "485.8"
+     },
+     {
+      "serviceLevel": "99.9%",
+      "z": "3.090",
+      "safetyStock": "645.3"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "dropshipping-landed-cost-calculator",
+   "options": {
+    "price": 39.9,
+    "product": 11.0,
+    "shipping": 4.5,
+    "duty": 5.0,
+    "tax": 0.0,
+    "fee_pct": 2.9,
+    "fee_fixed": 0.3,
+    "ads": 9.0,
+    "returns": 6.0
+   },
+   "ok": {
+    "answer": "Profit 10.43 per order (26.15% margin)",
+    "landedCost": "16.28",
+    "duty": "0.78",
+    "importTax": "0.00",
+    "paymentFee": "1.46",
+    "returnLoss": "0.34",
+    "totalCostPerOrder": "27.07",
+    "expectedRevenue": "37.51",
+    "profitPerOrder": "10.43",
+    "marginPercent": "26.15",
+    "roas": "4.43",
+    "breakEvenPrice": "28.42",
+    "verdict": "profitable"
+   }
+  },
+  {
+   "slug": "bundle-pricing-margin-calculator",
+   "options": {
+    "items": "T-shirt | 25 | 9\nCap | 15 | 4\nTote bag | 12 | 3.5",
+    "discount": 15.0,
+    "min_margin": 30.0
+   },
+   "ok": {
+    "answer": "Sell the bundle at 44.20 (saves the customer 7.80); margin 62.67%",
+    "separatePrice": "52.00",
+    "bundlePrice": "44.20",
+    "customerSaves": "7.80",
+    "totalCost": "16.50",
+    "profit": "27.70",
+    "bundleMargin": "62.67%",
+    "separateMargin": "68.27%",
+    "largestDiscountForMinMargin": "54.67%",
+    "meetsMinMargin": "yes",
+    "items": 3
+   }
+  },
+  {
+   "slug": "customer-churn-cohort-retention-calculator",
+   "options": {
+    "cohorts": "Jan,100,82,71,65\nFeb,120,95,84\nMar,90,70",
+    "table": true
+   },
+   "ok": {
+    "answer": "Month 1 retention 79.7%",
+    "cohorts": 3,
+    "monthsTracked": 3,
+    "averageRetention": [
+     {
+      "month": 0,
+      "retention": "100.00%"
+     },
+     {
+      "month": 1,
+      "retention": "79.68%"
+     },
+     {
+      "month": 2,
+      "retention": "70.45%"
+     },
+     {
+      "month": 3,
+      "retention": "65.00%"
+     }
+    ],
+    "month1Churn": "20.32%",
+    "latestMonthChurn": "7.74%",
+    "retentionTable": [
+     {
+      "cohort": "Jan",
+      "month 0": "100.00%",
+      "month 1": "82.00%",
+      "month 2": "71.00%",
+      "month 3": "65.00%"
+     },
+     {
+      "cohort": "Feb",
+      "month 0": "100.00%",
+      "month 1": "79.17%",
+      "month 2": "70.00%"
+     },
+     {
+      "cohort": "Mar",
+      "month 0": "100.00%",
+      "month 1": "77.78%"
+     }
+    ]
+   }
+  }
+ ]
+}

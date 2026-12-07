@@ -1,0 +1,989 @@
+{
+ "category": "developer-tools",
+ "generatedAt": "2026-12-07T13:34:44.010390+07:00",
+ "cases": [
+  {
+   "slug": "json-formatter",
+   "options": {
+    "input": "{\"name\":\"Sok\",\"tags\":[\"a\",\"b\"],\"address\":{\"city\":\"Phnom Penh\",\"zip\":null}}",
+    "indent": "2",
+    "sortKeys": false
+   },
+   "text": "{\n  \"name\": \"Sok\",\n  \"tags\": [\n    \"a\",\n    \"b\"\n  ],\n  \"address\": {\n    \"city\": \"Phnom Penh\",\n    \"zip\": null\n  }\n}\n",
+   "filename": "formatted.json",
+   "mime": "application/json",
+   "meta": {
+    "keys": 5
+   }
+  },
+  {
+   "slug": "json-minifier",
+   "options": {
+    "input": "{\n  \"name\": \"Sok\",\n  \"tags\": [\"a\", \"b\"],\n  \"active\": true\n}",
+    "sortKeys": false
+   },
+   "text": "{\"name\":\"Sok\",\"tags\":[\"a\",\"b\"],\"active\":true}",
+   "filename": "minified.json",
+   "mime": "application/json",
+   "meta": {
+    "originalBytes": 59,
+    "minifiedBytes": 45
+   }
+  },
+  {
+   "slug": "json-schema-validator",
+   "options": {
+    "input": "{\"name\":\"S\",\"age\":-1}",
+    "schema": "{\n  \"type\": \"object\",\n  \"required\": [\"name\", \"age\"],\n  \"properties\": {\n    \"name\": {\"type\": \"string\", \"minLength\": 2},\n    \"age\": {\"type\": \"integer\", \"minimum\": 0}\n  }\n}"
+   },
+   "text": "{\n  \"valid\": false,\n  \"draft\": \"Draft202012\",\n  \"errorCount\": 2,\n  \"errors\": [\n    {\n      \"path\": \"/age\",\n      \"keyword\": \"minimum\",\n      \"message\": \"-1 is less than the minimum of 0\"\n    },\n    {\n      \"path\": \"/name\",\n      \"keyword\": \"minLength\",\n      \"message\": \"'S' is too short\"\n    }\n  ]\n}\n",
+   "filename": "validation-report.json",
+   "mime": "application/json",
+   "meta": {
+    "valid": false,
+    "errors": 2
+   }
+  },
+  {
+   "slug": "json-to-yaml",
+   "options": {
+    "input": "{\"name\":\"web\",\"replicas\":3,\"ports\":[80,443],\"env\":{\"DEBUG\":false}}",
+    "indent": "2",
+    "sortKeys": false
+   },
+   "text": "name: web\nreplicas: 3\nports:\n- 80\n- 443\nenv:\n  DEBUG: false\n",
+   "filename": "converted.yaml",
+   "mime": "application/yaml",
+   "meta": {}
+  },
+  {
+   "slug": "yaml-to-json",
+   "options": {
+    "input": "name: web\nreplicas: 3\nports:\n  - 80\n  - 443\nenv:\n  DEBUG: false\n",
+    "indent": "2",
+    "sortKeys": false
+   },
+   "text": "{\n  \"name\": \"web\",\n  \"replicas\": 3,\n  \"ports\": [\n    80,\n    443\n  ],\n  \"env\": {\n    \"DEBUG\": false\n  }\n}\n",
+   "filename": "converted.json",
+   "mime": "application/json",
+   "meta": {
+    "documents": 1
+   }
+  },
+  {
+   "slug": "json-to-csv",
+   "options": {
+    "input": "[{\"id\":1,\"name\":\"Sok\",\"address\":{\"city\":\"Phnom Penh\"}},{\"id\":2,\"name\":\"Dara\",\"address\":{\"city\":\"Siem Reap\"}}]",
+    "delimiter": "comma",
+    "flatten": true,
+    "escapeFormulas": false
+   },
+   "text": "id,name,address.city\n1,Sok,Phnom Penh\n2,Dara,Siem Reap\n",
+   "filename": "converted.csv",
+   "mime": "text/csv",
+   "meta": {
+    "rows": 2,
+    "columns": 3
+   }
+  },
+  {
+   "slug": "csv-to-json",
+   "options": {
+    "input": "id,name,city\n1,Sok,Phnom Penh\n2,Dara,Siem Reap\n",
+    "delimiter": "auto",
+    "header": true,
+    "inferTypes": false,
+    "indent": "2"
+   },
+   "text": "[\n  {\n    \"id\": \"1\",\n    \"name\": \"Sok\",\n    \"city\": \"Phnom Penh\"\n  },\n  {\n    \"id\": \"2\",\n    \"name\": \"Dara\",\n    \"city\": \"Siem Reap\"\n  }\n]\n",
+   "filename": "converted.json",
+   "mime": "application/json",
+   "meta": {
+    "rows": 2,
+    "columns": 3
+   }
+  },
+  {
+   "slug": "json-to-xml",
+   "options": {
+    "input": "{\"user\":{\"@id\":\"7\",\"name\":\"Sok\",\"tags\":[\"a\",\"b\"]}}",
+    "rootName": "root",
+    "itemName": "item",
+    "indent": "2",
+    "declaration": true
+   },
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root>\n  <user id=\"7\">\n    <name>Sok</name>\n    <tags>a</tags>\n    <tags>b</tags>\n  </user>\n</root>\n",
+   "filename": "converted.xml",
+   "mime": "application/xml",
+   "meta": {}
+  },
+  {
+   "slug": "xml-to-json",
+   "options": {
+    "input": "<order id=\"7\"><item sku=\"a\">Pen</item><item sku=\"b\">Book</item><total>12.5</total></order>",
+    "keepAttributes": true,
+    "parseValues": false,
+    "indent": "2"
+   },
+   "text": "{\n  \"order\": {\n    \"@id\": \"7\",\n    \"item\": [\n      {\n        \"@sku\": \"a\",\n        \"#text\": \"Pen\"\n      },\n      {\n        \"@sku\": \"b\",\n        \"#text\": \"Book\"\n      }\n    ],\n    \"total\": \"12.5\"\n  }\n}\n",
+   "filename": "converted.json",
+   "mime": "application/json",
+   "meta": {}
+  },
+  {
+   "slug": "json-to-toml",
+   "options": {
+    "input": "{\"title\":\"My app\",\"owner\":{\"name\":\"Sok\",\"age\":30},\"ports\":[80,443]}",
+    "skipNulls": true
+   },
+   "text": "title = \"My app\"\nports = [\n    80,\n    443,\n]\n\n[owner]\nname = \"Sok\"\nage = 30\n",
+   "filename": "converted.toml",
+   "mime": "application/toml",
+   "meta": {}
+  },
+  {
+   "slug": "toml-to-json",
+   "options": {
+    "input": "title = \"My app\"\nreleased = 2026-01-31T08:30:00Z\n\n[owner]\nname = \"Sok\"\nports = [80, 443]\n",
+    "indent": "2",
+    "sortKeys": false
+   },
+   "text": "{\n  \"title\": \"My app\",\n  \"released\": \"2026-01-31T08:30:00+00:00\",\n  \"owner\": {\n    \"name\": \"Sok\",\n    \"ports\": [\n      80,\n      443\n    ]\n  }\n}\n",
+   "filename": "converted.json",
+   "mime": "application/json",
+   "meta": {}
+  },
+  {
+   "slug": "json-to-typescript",
+   "options": {
+    "input": "{\"id\":1,\"name\":\"Sok\",\"tags\":[\"a\"],\"owner\":{\"email\":\"s@x.dev\",\"verified\":true},\"items\":[{\"sku\":\"a\",\"qty\":1},{\"sku\":\"b\",\"price\":2.5}]}",
+    "rootName": "Root",
+    "style": "interface",
+    "exportTypes": true,
+    "readonly": false
+   },
+   "text": "export interface Root {\n  id: number;\n  name: string;\n  tags: string[];\n  owner: Owner;\n  items: Item[];\n}\n\nexport interface Owner {\n  email: string;\n  verified: boolean;\n}\n\nexport interface Item {\n  sku: string;\n  qty?: number;\n  price?: number;\n}\n",
+   "filename": "types.ts",
+   "mime": "text/plain",
+   "meta": {
+    "types": 3
+   }
+  },
+  {
+   "slug": "xml-formatter",
+   "options": {
+    "input": "<?xml version=\"1.0\"?><catalog><book id=\"1\"><title>Shadow</title><price>9.5</price></book><!-- more --></catalog>",
+    "mode": "pretty",
+    "indent": "2",
+    "declaration": true
+   },
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<catalog>\n  <book id=\"1\">\n    <title>Shadow</title>\n    <price>9.5</price>\n  </book>\n  <!-- more -->\n</catalog>\n",
+   "filename": "formatted.xml",
+   "mime": "application/xml",
+   "meta": {}
+  },
+  {
+   "slug": "yaml-formatter",
+   "options": {
+    "input": "b:   2\na:\n    - 1\n    -   2\nname:  \"Shadow\"\n",
+    "indent": "2",
+    "sortKeys": false
+   },
+   "text": "b: 2\na:\n- 1\n- 2\nname: Shadow\n",
+   "filename": "formatted.yaml",
+   "mime": "application/yaml",
+   "meta": {
+    "documents": 1
+   }
+  },
+  {
+   "slug": "sql-formatter",
+   "options": {
+    "input": "select id,name from users u join orders o on o.uid=u.id where u.age>18 and o.total>10 order by name",
+    "keywordCase": "upper",
+    "indent": "2",
+    "stripComments": false,
+    "commaFirst": false
+   },
+   "text": "SELECT id,\n       name\nFROM users u\nJOIN orders o ON o.uid = u.id\nWHERE u.age > 18\n  AND o.total > 10\nORDER BY name\n",
+   "filename": "formatted.sql",
+   "mime": "text/plain",
+   "meta": {}
+  },
+  {
+   "slug": "env-to-json",
+   "options": {
+    "input": "# database\nDB_HOST=localhost\nDB_PORT=5432\nexport DEBUG=true\nGREETING=\"hello world\"\nSECRET='abc # not a comment'\n",
+    "parseTypes": false,
+    "sortKeys": false,
+    "indent": "2"
+   },
+   "text": "{\n  \"DB_HOST\": \"localhost\",\n  \"DB_PORT\": \"5432\",\n  \"DEBUG\": \"true\",\n  \"GREETING\": \"hello world\",\n  \"SECRET\": \"abc # not a comment\"\n}\n",
+   "filename": "env.json",
+   "mime": "application/json",
+   "meta": {
+    "variables": 5,
+    "duplicates": 0
+   }
+  },
+  {
+   "slug": "base64-encoder",
+   "options": {
+    "input": "Hello, World! សួស្តី",
+    "urlSafe": false,
+    "padding": true,
+    "lineWrap": "none"
+   },
+   "text": "SGVsbG8sIFdvcmxkISDhnp/hnr3hnp/hn5Lhno/hnrg=\n",
+   "filename": "encoded.txt",
+   "mime": "text/plain",
+   "meta": {
+    "inputBytes": 32,
+    "outputChars": 44
+   }
+  },
+  {
+   "slug": "base64-decoder",
+   "options": {
+    "input": "SGVsbG8sIFdvcmxkISDhnpbhn5LhnpXhnrrhnpHhnrg=",
+    "output": "text",
+    "charset": "utf-8"
+   },
+   "text": "Hello, World! ព្ផឺទី",
+   "filename": "decoded.txt",
+   "mime": "text/plain",
+   "meta": {
+    "bytes": 32
+   }
+  },
+  {
+   "slug": "url-encoder",
+   "options": {
+    "input": "name=សុខ & city=Phnom Penh/Cambodia?",
+    "mode": "component"
+   },
+   "text": "name%3D%E1%9E%9F%E1%9E%BB%E1%9E%81%20%26%20city%3DPhnom%20Penh%2FCambodia%3F\n",
+   "filename": "encoded.txt",
+   "mime": "text/plain",
+   "meta": {}
+  },
+  {
+   "slug": "url-decoder",
+   "options": {
+    "input": "name%3D%E1%9E%9F%E1%9E%BB%E1%9E%81%20%26%20city%3DPhnom%20Penh",
+    "mode": "component"
+   },
+   "text": "name=សុខ & city=Phnom Penh\n",
+   "filename": "decoded.txt",
+   "mime": "text/plain",
+   "meta": {}
+  },
+  {
+   "slug": "html-entity-encoder",
+   "options": {
+    "input": "<a href=\"x\">Café & \"quotes\"</a>",
+    "mode": "special",
+    "format": "named"
+   },
+   "text": "&lt;a href=&quot;x&quot;&gt;Café &amp; &quot;quotes&quot;&lt;/a&gt;",
+   "filename": "encoded.txt",
+   "mime": "text/plain",
+   "meta": {}
+  },
+  {
+   "slug": "html-entity-decoder",
+   "options": {
+    "input": "&lt;b&gt;Caf&eacute; &amp; Bar&lt;/b&gt; &copy; 2026 &#x263A;"
+   },
+   "text": "<b>Café & Bar</b> © 2026 ☺",
+   "filename": "decoded.txt",
+   "mime": "text/plain",
+   "meta": {}
+  },
+  {
+   "slug": "jwt-decoder",
+   "options": {
+    "input": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlNvayIsImlhdCI6MTUxNjIzOTAyMn0.ydMIWPrCo2iz8bUt2u_Bq1fLZR7M63xg4zt4VFRB-HE",
+    "checkTime": true
+   },
+   "text": "{\n  \"notice\": \"Decoded only: this tool reads the header and payload. The signature has NOT been verified.\",\n  \"header\": {\n    \"alg\": \"HS256\",\n    \"typ\": \"JWT\"\n  },\n  \"payload\": {\n    \"sub\": \"1234567890\",\n    \"name\": \"Sok\",\n    \"iat\": 1516239022\n  },\n  \"signature\": {\n    \"present\": true,\n    \"algorithm\": \"HS256\",\n    \"verified\": null,\n    \"note\": \"Not verified: no secret was provided. The header and payload were only decoded - anyone can read or forge them.\"\n  },\n  \"claims\": {\n    \"iat\": {\n      \"value\": 1516239022,\n      \"utc\": \"2018-01-18 01:30:22 UTC\"\n    }\n  },\n  \"warnings\": []\n}\n",
+   "filename": "jwt-decoded.json",
+   "mime": "application/json",
+   "meta": {
+    "verified": null,
+    "algorithm": "HS256"
+   }
+  },
+  {
+   "slug": "jwt-generator",
+   "options": {
+    "payload": "{\"sub\":\"1234567890\",\"name\":\"Sok\",\"role\":\"admin\"}",
+    "secret": "change-this-to-a-long-random-secret-123456",
+    "algorithm": "HS256",
+    "issuedAt": true
+   },
+   "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlNvayIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NjYyNTI4M30.JpLeqf6p0pA2zOsU3pxLL2lUU1Jf09w1JaBOJO6BdV0\n",
+   "filename": "jwt.txt",
+   "mime": "text/plain",
+   "meta": {
+    "algorithm": "HS256"
+   }
+  },
+  {
+   "slug": "unicode-escape-converter",
+   "options": {
+    "input": "Café ☕ សួស្តី 😀",
+    "direction": "escape",
+    "format": "js",
+    "onlyNonAscii": true
+   },
+   "text": "Caf\\u00E9 \\u2615 \\u179F\\u17BD\\u179F\\u17D2\\u178F\\u17B8 \\uD83D\\uDE00\n",
+   "filename": "escaped.txt",
+   "mime": "text/plain",
+   "meta": {}
+  },
+  {
+   "slug": "hex-text-converter",
+   "options": {
+    "input": "Hello, សួស្តី",
+    "direction": "text-to-hex",
+    "separator": "space",
+    "uppercase": false
+   },
+   "text": "48 65 6c 6c 6f 2c 20 e1 9e 9f e1 9e bd e1 9e 9f e1 9f 92 e1 9e 8f e1 9e b8\n",
+   "filename": "hex.txt",
+   "mime": "text/plain",
+   "meta": {
+    "bytes": 25
+   }
+  },
+  {
+   "slug": "binary-text-converter",
+   "options": {
+    "input": "Hi សួស្តី",
+    "direction": "text-to-binary",
+    "separator": "space"
+   },
+   "text": "01001000 01101001 00100000 11100001 10011110 10011111 11100001 10011110 10111101 11100001 10011110 10011111 11100001 10011111 10010010 11100001 10011110 10001111 11100001 10011110 10111000\n",
+   "filename": "binary.txt",
+   "mime": "text/plain",
+   "meta": {
+    "bytes": 21
+   }
+  },
+  {
+   "slug": "json-escape-unescape",
+   "options": {
+    "input": "He said \"hello\"\nNew line and a tab:\tdone",
+    "direction": "escape",
+    "asciiOnly": false,
+    "wrapQuotes": false
+   },
+   "text": "He said \\\"hello\\\"\\nNew line and a tab:\\tdone\n",
+   "filename": "escaped.txt",
+   "mime": "text/plain",
+   "meta": {}
+  },
+  {
+   "slug": "hash-generator",
+   "options": {
+    "input": "Hello, World!",
+    "algorithm": "sha256",
+    "encoding": "hex",
+    "uppercase": false
+   },
+   "text": "dffd6021bb2bd5b0af676290809ec3a53191dd81c7f70a4b28688a362182986f\n",
+   "filename": "hash.txt",
+   "mime": "text/plain",
+   "meta": {
+    "bytes": 13
+   }
+  },
+  {
+   "slug": "hmac-generator",
+   "options": {
+    "input": "what do ya want for nothing?",
+    "secret": "Jefe",
+    "algorithm": "sha256",
+    "encoding": "hex",
+    "uppercase": false
+   },
+   "text": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843\n",
+   "filename": "hmac.txt",
+   "mime": "text/plain",
+   "meta": {
+    "algorithm": "HMAC-SHA256"
+   }
+  },
+  {
+   "slug": "uuid-generator",
+   "options": {
+    "version": "v4",
+    "count": 1,
+    "hyphens": true,
+    "uppercase": false,
+    "namespace": "dns"
+   },
+   "text": "6b1bd167-725b-4c4d-b3cf-a5fd7db5268c\n",
+   "filename": "uuids.txt",
+   "mime": "text/plain",
+   "meta": {
+    "count": 1,
+    "version": "v4"
+   },
+   "volatile": true
+  },
+  {
+   "slug": "ulid-generator",
+   "options": {
+    "count": 1,
+    "lowercase": false
+   },
+   "text": "01M97KCESXQ6RPN6AK5YZW4GXV\n",
+   "filename": "ulids.txt",
+   "mime": "text/plain",
+   "meta": {
+    "count": 1,
+    "timestampMs": 1796625283901,
+    "utc": "2026-12-07 06:34:43.901 UTC"
+   },
+   "volatile": true
+  },
+  {
+   "slug": "password-generator",
+   "options": {
+    "length": 16,
+    "count": 1,
+    "lowercase": true,
+    "uppercase": true,
+    "digits": true,
+    "symbols": true,
+    "excludeAmbiguous": false
+   },
+   "text": "I_Ihu_(rm42?]n$/\n",
+   "filename": "passwords.txt",
+   "mime": "text/plain",
+   "meta": {
+    "length": 16,
+    "entropyBits": 102.8,
+    "alphabetSize": 86
+   },
+   "volatile": true
+  },
+  {
+   "slug": "password-strength-analyzer",
+   "options": {
+    "input": "correct-horse-battery-staple-9!"
+   },
+   "text": "{\n  \"score\": 4,\n  \"rating\": \"Very strong\",\n  \"length\": 31,\n  \"characterTypes\": [\n    \"lowercase\",\n    \"digits\",\n    \"symbols\"\n  ],\n  \"entropyBits\": 189.4,\n  \"estimatedCrackTime\": {\n    \"onlineThrottled (100 guesses/s)\": \"billions of years\",\n    \"offlineFastHash (10 billion guesses/s)\": \"billions of years\"\n  },\n  \"issues\": [\n    \"No obvious weaknesses found.\"\n  ],\n  \"note\": \"Analysed locally; the password is not stored or sent anywhere. This is an estimate, not a guarantee.\"\n}\n",
+   "filename": "password-analysis.json",
+   "mime": "application/json",
+   "meta": {
+    "score": 4
+   }
+  },
+  {
+   "slug": "basic-auth-header-generator",
+   "options": {
+    "username": "Aladdin",
+    "password": "open sesame",
+    "format": "header"
+   },
+   "text": "Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==\n",
+   "filename": "basic-auth.txt",
+   "mime": "text/plain",
+   "meta": {
+    "warning": "Basic Auth is only Base64 - always send it over HTTPS."
+   }
+  },
+  {
+   "slug": "rsa-keypair-generator",
+   "options": {
+    "keySize": "2048",
+    "privateFormat": "pkcs8"
+   },
+   "text": "# Public key (share this)\n-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5qHsZOnaVdmREw8SGd6O\ncIDNkltiF0uCfs7Jnx9TgMfwlJeGxyKHmCKDcB5DHM7X2yxyBXadLnubIjqma1ze\ng4z/qr/FgYZMuKWtKF3MGWbYFY4ysYmZPrRRc7eZpt6nEatDbDrDlHM1zXPiXjQJ\nXCFDdHMA+bSHL9QDVtwd7742UuKAam5yBK5udLoYWGE/HKlzdORRZu7F7u54yZ9s\ntEMOQYkszlHEkS3Jsfk58T0Sv1jwR0u4kuHJsnT+EylmQYjA9jREOMSfSdjY3Hah\nG+P8mLDFS2vnliqyzuDkSyS8nhR/amlOVRvGm+LJaBpAnu7g+KjVOQyB1ASfP9Wr\nCQIDAQAB\n-----END PUBLIC KEY-----\n\n# Private key (keep this secret)\n-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDmoexk6dpV2ZET\nDxIZ3o5wgM2SW2IXS4J+zsmfH1OAx/CUl4bHIoeYIoNwHkMcztfbLHIFdp0ue5si\nOqZrXN6DjP+qv8WBhky4pa0oXcwZZtgVjjKxiZk+tFFzt5mm3qcRq0NsOsOUczXN\nc+JeNAlcIUN0cwD5tIcv1ANW3B3vvjZS4oBqbnIErm50uhhYYT8cqXN05FFm7sXu\n7njJn2y0Qw5BiSzOUcSRLcmx+TnxPRK/WPBHS7iS4cmydP4TKWZBiMD2NEQ4xJ9J\n2NjcdqEb4/yYsMVLa+eWKrLO4ORLJLyeFH9qaU5VG8ab4sloGkCe7uD4qNU5DIHU\nBJ8/1asJAgMBAAECggEACHM6V0aYl1JA/H/HqM1jG3NWSA+ze/Y3GJcfAznnzbof\nPtjmbHlmNAhfsUXw+fQIkjrPDeAwr7lO3Jj/HypOuADJUhcNd33VZcm8NG4E9ZFN\nE+a0q/vGP51/tn7g0SDE4kk+6SimB238Z9155JW0TUnZHNuLcTRQfhiFUgAyoJjR\nUZK+ESKPJuQOUv9csUWvEfsiyRglFtgB9ncybulafSOSYPuEixcsie78mffcH/f9\nWiMa+n5L3lgAEA75IwaMi0xiWDh0bMvowlUxzONMFFoDf7R08DFoc5VJNSgjxW4T\naZV1jZL/8zEc4SsHy+T7ZNzjMNEdEgzta6Jf3B2WOQKBgQD7KFw5zh8stMTHxl/p\n3ICyWZ1upOrB7bpcxfFnhKtelJ1WhhHafXVz+Xt2OgNXvEmakK8B9fV9tbM+WtUr\nQBNDaWmkTR/OvfpIwpm6pftEzmnG4mWiM7H7lKKQ6tgi89egyFiQqphmofzr/IOD\nSebj2QVX4z6CjMKTHJWfQVPvqwKBgQDrFEHTZVu8OS6QenyAYXCG08jbH5Rtw3YV\ne20g/nDQZ+y7IKHC9nCh14CAfE3ECD8cAx3kgmnkvMkMNdL0r2IXN+Oo5jDVo7G8\ngppoUlcYG4edy/ZKIRJBybysJHSiYjwWtgp9+FjzqaAP0GGaEsYjY5WwZDvv0y57\njo7+yl4sGwKBgGtLAaMcIAs8Kjhh0YWZUk1epTeoMjWodg297fPYJFFiUZit66CY\nKf3iXVDTVaw8XoEuP+UpircqUSlZKmmwlMoelSfAXs82L163625mC+KH/34cJ2jU\nhrs/8vbPrIe5/arNC7C5gCOQHfk+RXxnrMA3bOXvyTuCIHkyI+UFxnLDAoGAXWIU\nrBdNk73bY4Vkw9LxUn37AiDPY7MLy4jWVw78Xa2K+uMBn2MqZwAmiePXOJJWD5il\nXUr5KeZcrz8KaCzreHG5PDUFHTkDt/DhyaM7+dWlz+dgFR6CFCRBkNiChKclW5hB\nHr1zCIhPjzimLQBcOV6r7gBDVwe7JVYCM/DL7BUCgYBOstPlK0l0u/siJEOK+S5Q\nF+i/QF3bV0WN9vqSsEtbM8SH+5G8YVVi5afFL2TX1MB1renvHgXVUroOKmDuDiv7\nTJwnf6RFe9f+DXv41UNjLv1p2slUr4cqhSo7kD2ZaXZ1D91XEs1mBXew7UFpq2uh\nVz+bkRJvSN0wWUsoVcaGtA==\n-----END PRIVATE KEY-----\n",
+   "filename": "rsa-keypair.pem",
+   "mime": "application/x-pem-file",
+   "meta": {
+    "bits": 2048,
+    "publicKeyFingerprint": "SHA256:W6i2U0qt1vKyglY1rc0TglZZn/SCc2zG8GMTjIY6GQ4",
+    "privateKeyEncrypted": false
+   },
+   "volatile": true
+  },
+  {
+   "slug": "x509-certificate-decoder",
+   "options": {
+    "input": "-----BEGIN CERTIFICATE-----\nMIIB4TCCAYagAwIBAgIDWhflMAoGCCqGSM49BAMCME4xCzAJBgNVBAYTAktIMR0w\nGwYDVQQKDBRTaGFkb3cgVG9vbHMgRXhhbXBsZTEgMB4GA1UEAwwXZXhhbXBsZS5z\naGFkb3d0b29scy5kZXYwIBcNMjQwMTAxMDAwMDAwWhgPMjEyNDAxMDEwMDAwMDBa\nME4xCzAJBgNVBAYTAktIMR0wGwYDVQQKDBRTaGFkb3cgVG9vbHMgRXhhbXBsZTEg\nMB4GA1UEAwwXZXhhbXBsZS5zaGFkb3d0b29scy5kZXYwWTATBgcqhkjOPQIBBggq\nhkjOPQMBBwNCAATemLIi7zaPJZznZiSKqIkE/2z0besmVQjDd3HXrfKYZ79Qq6tG\nrn4GGfpdR65T++Yv9JZk8JalApSNHwg3upzuo1EwTzA/BgNVHREEODA2ghdleGFt\ncGxlLnNoYWRvd3Rvb2xzLmRldoIbd3d3LmV4YW1wbGUuc2hhZG93dG9vbHMuZGV2\nMAwGA1UdEwEB/wQCMAAwCgYIKoZIzj0EAwIDSQAwRgIhAKRFizILtg1atQ5oqvoG\nPDEiQpNBwuWrSUtw5b9gnU96AiEA9JXSxFz8eqTSJO4zBe1PoV9rcEGRBZ0N+tYb\nmiet+y4=\n-----END CERTIFICATE-----"
+   },
+   "text": "{\n  \"subject\": \"CN=example.shadowtools.dev,O=Shadow Tools Example,C=KH\",\n  \"subjectFields\": {\n    \"C\": \"KH\",\n    \"O\": \"Shadow Tools Example\",\n    \"CN\": \"example.shadowtools.dev\"\n  },\n  \"issuer\": \"CN=example.shadowtools.dev,O=Shadow Tools Example,C=KH\",\n  \"issuerFields\": {\n    \"C\": \"KH\",\n    \"O\": \"Shadow Tools Example\",\n    \"CN\": \"example.shadowtools.dev\"\n  },\n  \"selfSigned\": true,\n  \"version\": \"v3\",\n  \"serialNumber\": \"5a17e5\",\n  \"notBefore\": \"2024-01-01 00:00:00 UTC\",\n  \"notAfter\": \"2124-01-01 00:00:00 UTC\",\n  \"expired\": false,\n  \"notYetValid\": false,\n  \"daysRemaining\": 35452,\n  \"signatureAlgorithm\": \"ecdsa-with-SHA256\",\n  \"publicKey\": {\n    \"type\": \"EC\",\n    \"curve\": \"secp256r1\",\n    \"bits\": 256\n  },\n  \"extensions\": {\n    \"subjectAltName\": {\n      \"dns\": [\n        \"example.shadowtools.dev\",\n        \"www.example.shadowtools.dev\"\n      ],\n      \"ip\": [],\n      \"email\": []\n    },\n    \"basicConstraints\": {\n      \"ca\": false,\n      \"pathLength\": null\n    }\n  },\n  \"fingerprints\": {\n    \"sha256\": \"00:14:01:91:10:7a:e6:25:b2:a2:11:26:f3:4f:18:74:3f:7f:4a:46:cd:f2:8d:2c:36:f3:2b:33:34:04:b4:88\",\n    \"sha1\": \"f1:d3:a7:75:d6:b5:2b:54:c9:56:4d:43:d3:e6:f2:74:0e:cd:7c:69\"\n  }\n}\n",
+   "filename": "certificate.json",
+   "mime": "application/json",
+   "meta": {
+    "certificates": 1
+   }
+  },
+  {
+   "slug": "chmod-calculator",
+   "options": {
+    "input": "755"
+   },
+   "text": "{\n  \"octal\": \"0755\",\n  \"octalShort\": \"755\",\n  \"symbolic\": \"rwxr-xr-x\",\n  \"lsStyle\": \"-rwxr-xr-x\",\n  \"permissions\": {\n    \"owner\": {\n      \"read\": true,\n      \"write\": true,\n      \"execute\": true\n    },\n    \"group\": {\n      \"read\": true,\n      \"write\": false,\n      \"execute\": true\n    },\n    \"others\": {\n      \"read\": true,\n      \"write\": false,\n      \"execute\": true\n    }\n  },\n  \"special\": {\n    \"setuid\": false,\n    \"setgid\": false,\n    \"sticky\": false\n  },\n  \"summary\": [\n    \"Owner can read, write, execute\",\n    \"Group can read, execute\",\n    \"Others can read, execute\"\n  ],\n  \"commands\": {\n    \"numeric\": \"chmod 755 file\",\n    \"symbolic\": \"chmod u=rwx,g=rx,o=rx file\"\n  }\n}\n",
+   "filename": "chmod.json",
+   "mime": "application/json",
+   "meta": {
+    "octal": "0755",
+    "symbolic": "rwxr-xr-x"
+   }
+  },
+  {
+   "slug": "regex-tester",
+   "options": {
+    "pattern": "(?P<user>\\w+)@(\\w+)\\.com",
+    "input": "contact: sok@shadow.com, dara@tools.com; bad@example.org",
+    "ignoreCase": false,
+    "multiline": true,
+    "dotAll": false,
+    "maxMatches": 500
+   },
+   "text": "{\n  \"valid\": true,\n  \"pattern\": \"(?P<user>\\\\w+)@(\\\\w+)\\\\.com\",\n  \"flags\": [\n    \"m\"\n  ],\n  \"matchCount\": 2,\n  \"matches\": [\n    {\n      \"index\": 9,\n      \"end\": 23,\n      \"match\": \"sok@shadow.com\",\n      \"groups\": [\n        \"sok\",\n        \"shadow\"\n      ],\n      \"named\": {\n        \"user\": \"sok\"\n      }\n    },\n    {\n      \"index\": 25,\n      \"end\": 39,\n      \"match\": \"dara@tools.com\",\n      \"groups\": [\n        \"dara\",\n        \"tools\"\n      ],\n      \"named\": {\n        \"user\": \"dara\"\n      }\n    }\n  ]\n}\n",
+   "filename": "regex-result.json",
+   "mime": "application/json",
+   "meta": {
+    "matches": 2
+   }
+  },
+  {
+   "slug": "text-diff-checker",
+   "options": {
+    "original": "apple\nbanana\ncherry\ndate\n",
+    "modified": "apple\nbanana split\ncherry\ndate\nelderberry\n",
+    "ignoreWhitespace": false,
+    "ignoreCase": false,
+    "contextLines": 3
+   },
+   "text": "--- original\n+++ modified\n@@ -1,5 +1,6 @@\n apple\n-banana\n+banana split\n cherry\n date\n+elderberry\n \n",
+   "filename": "diff.diff",
+   "mime": "text/plain",
+   "meta": {
+    "identical": false,
+    "added": 2,
+    "removed": 1
+   }
+  },
+  {
+   "slug": "json-diff-checker",
+   "options": {
+    "original": "{\"name\":\"Sok\",\"age\":30,\"tags\":[\"a\",\"b\"],\"address\":{\"city\":\"PP\"}}",
+    "modified": "{\"name\":\"Sok\",\"age\":31,\"tags\":[\"a\",\"c\"],\"address\":{\"city\":\"SR\"},\"active\":true}",
+    "ignoreArrayOrder": false
+   },
+   "text": "{\n  \"identical\": false,\n  \"summary\": {\n    \"added\": 1,\n    \"removed\": 0,\n    \"changed\": 3\n  },\n  \"changes\": [\n    {\n      \"path\": \"$.age\",\n      \"type\": \"changed\",\n      \"before\": 30,\n      \"after\": 31\n    },\n    {\n      \"path\": \"$.tags[1]\",\n      \"type\": \"changed\",\n      \"before\": \"b\",\n      \"after\": \"c\"\n    },\n    {\n      \"path\": \"$.address.city\",\n      \"type\": \"changed\",\n      \"before\": \"PP\",\n      \"after\": \"SR\"\n    },\n    {\n      \"path\": \"$.active\",\n      \"type\": \"added\",\n      \"after\": true\n    }\n  ]\n}\n",
+   "filename": "json-diff.json",
+   "mime": "application/json",
+   "meta": {
+    "identical": false,
+    "added": 1,
+    "removed": 0,
+    "changed": 3
+   }
+  },
+  {
+   "slug": "case-converter",
+   "options": {
+    "input": "user first name\nparseHTTPResponse\nORDER_TOTAL_PRICE",
+    "case": "camel",
+    "perLine": true
+   },
+   "text": "userFirstName\nparseHttpResponse\norderTotalPrice\n",
+   "filename": "converted.txt",
+   "mime": "text/plain",
+   "meta": {}
+  },
+  {
+   "slug": "slug-generator",
+   "options": {
+    "input": "Hello, World! Ça va très bien?\nMy First Blog Post",
+    "separator": "-",
+    "lowercase": true,
+    "transliterate": true,
+    "keepUnicode": false,
+    "maxLength": 0,
+    "perLine": true
+   },
+   "text": "hello-world-ca-va-tres-bien\nmy-first-blog-post\n",
+   "filename": "slug.txt",
+   "mime": "text/plain",
+   "meta": {}
+  },
+  {
+   "slug": "lorem-ipsum-generator",
+   "options": {
+    "unit": "paragraphs",
+    "count": 3,
+    "startWithLorem": true,
+    "seed": 1
+   },
+   "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed commodo et pretium. Est auctor occaecat ullamco incididunt curabitur sit, cupidatat officia posuere lorem mollit duis. Luctus ut velit sit dolor sit auctor ligula ipsum. Varius laboris qui sit pulvinar nisi deserunt, pretium vestibulum aliquip nulla aliquip. Nisi anim in dolor culpa ante neque incididunt quis, donec in et cillum tincidunt qui tincidunt.\n\nIrure luctus pretium tincidunt non luctus, amet laborum ea proident. Feugiat veniam excepteur vestibulum scelerisque sint tempor, deserunt integer lacus ut ad. Non sint curabitur sit est consectetur voluptate cubilia, luctus orci non neque minim minim. Aliquip ipsum exercitation ligula vestibulum aliquip proident lacus, nulla faucibus pariatur anim duis integer. Posuere lorem cupidatat lacus dolore nunc ante ullamco, qui elit laborum excepteur primis vestibulum.\n\nSunt curabitur pariatur culpa nulla lorem sapien ligula, curae cubilia cillum anim ultrices sit. Velit veniam vestibulum orci quis tempor vestibulum commodo amet. Do eiusmod dolor mollit ipsum aute ea duis labore, curae quis nulla in sed minim ad. Pulvinar minim integer duis neque in, anim esse pretium est. Sit voluptate cupidatat fugiat culpa nostrud consequat.\n",
+   "filename": "lorem-ipsum.txt",
+   "mime": "text/plain",
+   "meta": {
+    "unit": "paragraphs",
+    "count": 3
+   }
+  },
+  {
+   "slug": "line-sorter-deduplicator",
+   "options": {
+    "input": "banana\napple\nCherry\napple\n\nbanana\nfile10\nfile2",
+    "sort": "asc",
+    "dedupe": true,
+    "caseSensitive": true,
+    "trim": false,
+    "removeEmpty": false
+   },
+   "text": "\nCherry\napple\nbanana\nfile10\nfile2\n",
+   "filename": "lines.txt",
+   "mime": "text/plain",
+   "meta": {
+    "linesBefore": 8,
+    "linesAfter": 6,
+    "removed": 2
+   }
+  },
+  {
+   "slug": "word-char-byte-counter",
+   "options": {
+    "input": "Hello world. This is a short example.\n\nSecond paragraph: សួស្តី!"
+   },
+   "text": "{\n  \"characters\": 64,\n  \"charactersNoSpaces\": 54,\n  \"userPerceivedCharacters\": 60,\n  \"words\": 10,\n  \"lines\": 3,\n  \"sentences\": 3,\n  \"paragraphs\": 2,\n  \"bytesUtf8\": 76,\n  \"bytesUtf16\": 128,\n  \"bytesUtf32\": 256,\n  \"readingTimeMinutes\": 0.1,\n  \"speakingTimeMinutes\": 0.1,\n  \"topWords\": [\n    {\n      \"word\": \"hello\",\n      \"count\": 1\n    },\n    {\n      \"word\": \"world\",\n      \"count\": 1\n    },\n    {\n      \"word\": \"this\",\n      \"count\": 1\n    },\n    {\n      \"word\": \"is\",\n      \"count\": 1\n    },\n    {\n      \"word\": \"a\",\n      \"count\": 1\n    },\n    {\n      \"word\": \"short\",\n      \"count\": 1\n    },\n    {\n      \"word\": \"example\",\n      \"count\": 1\n    },\n    {\n      \"word\": \"second\",\n      \"count\": 1\n    },\n    {\n      \"word\": \"paragraph\",\n      \"count\": 1\n    },\n    {\n      \"word\": \"សួស្តី\",\n      \"count\": 1\n    }\n  ],\n  \"note\": \"Words are counted between spaces; languages written without spaces (Khmer, Thai, Chinese) count each space-separated phrase as one word.\"\n}\n",
+   "filename": "counts.json",
+   "mime": "application/json",
+   "meta": {
+    "words": 10,
+    "characters": 64
+   }
+  },
+  {
+   "slug": "curl-to-fetch-converter",
+   "options": {
+    "input": "curl -X POST 'https://api.example.com/v1/users' \\\n  -H 'Content-Type: application/json' \\\n  -H 'Authorization: Bearer TOKEN' \\\n  -d '{\"name\":\"Sok\",\"role\":\"admin\"}'",
+    "style": "async"
+   },
+   "text": "async function run() {\n  const response = await fetch(\"https://api.example.com/v1/users\", {\n    method: \"POST\",\n    headers: {\n      \"Content-Type\": \"application/json\",\n      \"Authorization\": \"Bearer TOKEN\"\n    },\n    body: JSON.stringify({\n      \"name\": \"Sok\",\n      \"role\": \"admin\"\n    })\n  });\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  const data = await response.text();\n  console.log(data);\n}\nrun().catch(console.error);\n",
+   "filename": "fetch.js",
+   "mime": "text/javascript",
+   "meta": {
+    "method": "POST",
+    "url": "https://api.example.com/v1/users"
+   }
+  },
+  {
+   "slug": "cron-expression-parser",
+   "options": {
+    "input": "*/15 9-17 * * 1-5",
+    "withSeconds": false,
+    "count": 5
+   },
+   "text": "{\n  \"valid\": true,\n  \"expression\": \"*/15 9-17 * * 1-5\",\n  \"normalized\": null,\n  \"fields\": {\n    \"minute\": \"*/15\",\n    \"hour\": \"9-17\",\n    \"day of month\": \"*\",\n    \"month\": \"*\",\n    \"day of week\": \"1-5\"\n  },\n  \"description\": \"Every 15 minutes, between 09:00 and 17:59 on weekdays (Monday to Friday)\",\n  \"timezone\": \"UTC\",\n  \"startedFrom\": \"2026-12-07 06:34:43 UTC\",\n  \"nextRuns\": [\n    \"2026-12-07 09:00:00 UTC (Mon)\",\n    \"2026-12-07 09:15:00 UTC (Mon)\",\n    \"2026-12-07 09:30:00 UTC (Mon)\",\n    \"2026-12-07 09:45:00 UTC (Mon)\",\n    \"2026-12-07 10:00:00 UTC (Mon)\"\n  ]\n}\n",
+   "filename": "cron.json",
+   "mime": "application/json",
+   "meta": {
+    "nextRuns": 5
+   }
+  },
+  {
+   "slug": "semver-comparator",
+   "options": {
+    "versionA": "1.2.3",
+    "versionB": "1.10.0",
+    "range": "^1.0.0",
+    "bump": "none"
+   },
+   "text": "{\n  \"versionA\": {\n    \"version\": \"1.2.3\",\n    \"major\": 1,\n    \"minor\": 2,\n    \"patch\": 3,\n    \"prerelease\": [],\n    \"build\": []\n  },\n  \"versionB\": {\n    \"version\": \"1.10.0\",\n    \"major\": 1,\n    \"minor\": 10,\n    \"patch\": 0,\n    \"prerelease\": [],\n    \"build\": []\n  },\n  \"comparison\": {\n    \"result\": -1,\n    \"summary\": \"A is lower than B\",\n    \"differsBy\": \"minor\",\n    \"sorted\": [\n      \"1.2.3\",\n      \"1.10.0\"\n    ]\n  },\n  \"range\": {\n    \"expression\": \"^1.0.0\",\n    \"satisfies\": {\n      \"A\": true,\n      \"B\": true\n    }\n  }\n}\n",
+   "filename": "semver.json",
+   "mime": "application/json",
+   "meta": {
+    "comparison": -1
+   }
+  },
+  {
+   "slug": "ascii-table-generator",
+   "options": {
+    "start": 0,
+    "end": 127,
+    "format": "table"
+   },
+   "text": "Dec  Hex  Oct  Binary    Char  Description\n---  ---  ---  --------  ----  -------------------------\n0    00   000  00000000  NUL   Null\n1    01   001  00000001  SOH   Start of Heading\n2    02   002  00000010  STX   Start of Text\n3    03   003  00000011  ETX   End of Text\n4    04   004  00000100  EOT   End of Transmission\n5    05   005  00000101  ENQ   Enquiry\n6    06   006  00000110  ACK   Acknowledge\n7    07   007  00000111  BEL   Bell\n8    08   010  00001000  BS    Backspace\n9    09   011  00001001  HT    Horizontal Tab\n10   0A   012  00001010  LF    Line Feed\n11   0B   013  00001011  VT    Vertical Tab\n12   0C   014  00001100  FF    Form Feed\n13   0D   015  00001101  CR    Carriage Return\n14   0E   016  00001110  SO    Shift Out\n15   0F   017  00001111  SI    Shift In\n16   10   020  00010000  DLE   Data Link Escape\n17   11   021  00010001  DC1   Device Control 1 (XON)\n18   12   022  00010010  DC2   Device Control 2\n19   13   023  00010011  DC3   Device Control 3 (XOFF)\n20   14   024  00010100  DC4   Device Control 4\n21   15   025  00010101  NAK   Negative Acknowledge\n22   16   026  00010110  SYN   Synchronous Idle\n23   17   027  00010111  ETB   End of Transmission Block\n24   18   030  00011000  CAN   Cancel\n25   19   031  00011001  EM    End of Medium\n26   1A   032  00011010  SUB   Substitute\n27   1B   033  00011011  ESC   Escape\n28   1C   034  00011100  FS    File Separator\n29   1D   035  00011101  GS    Group Separator\n30   1E   036  00011110  RS    Record Separator\n31   1F   037  00011111  US    Unit Separator\n32   20   040  00100000  SP    Space\n33   21   041  00100001  !\n34   22   042  00100010  \"\n35   23   043  00100011  #\n36   24   044  00100100  $\n37   25   045  00100101  %\n38   26   046  00100110  &\n39   27   047  00100111  '\n40   28   050  00101000  (\n41   29   051  00101001  )\n42   2A   052  00101010  *\n43   2B   053  00101011  +\n44   2C   054  00101100  ,\n45   2D   055  00101101  -\n46   2E   056  00101110  .\n47   2F   057  00101111  /\n48   30   060  00110000  0\n49   31   061  00110001  1\n50   32   062  00110010  2\n51   33   063  00110011  3\n52   34   064  00110100  4\n53   35   065  00110101  5\n54   36   066  00110110  6\n55   37   067  00110111  7\n56   38   070  00111000  8\n57   39   071  00111001  9\n58   3A   072  00111010  :\n59   3B   073  00111011  ;\n60   3C   074  00111100  <\n61   3D   075  00111101  =\n62   3E   076  00111110  >\n63   3F   077  00111111  ?\n64   40   100  01000000  @\n65   41   101  01000001  A\n66   42   102  01000010  B\n67   43   103  01000011  C\n68   44   104  01000100  D\n69   45   105  01000101  E\n70   46   106  01000110  F\n71   47   107  01000111  G\n72   48   110  01001000  H\n73   49   111  01001001  I\n74   4A   112  01001010  J\n75   4B   113  01001011  K\n76   4C   114  01001100  L\n77   4D   115  01001101  M\n78   4E   116  01001110  N\n79   4F   117  01001111  O\n80   50   120  01010000  P\n81   51   121  01010001  Q\n82   52   122  01010010  R\n83   53   123  01010011  S\n84   54   124  01010100  T\n85   55   125  01010101  U\n86   56   126  01010110  V\n87   57   127  01010111  W\n88   58   130  01011000  X\n89   59   131  01011001  Y\n90   5A   132  01011010  Z\n91   5B   133  01011011  [\n92   5C   134  01011100  \\\n93   5D   135  01011101  ]\n94   5E   136  01011110  ^\n95   5F   137  01011111  _\n96   60   140  01100000  `\n97   61   141  01100001  a\n98   62   142  01100010  b\n99   63   143  01100011  c\n100  64   144  01100100  d\n101  65   145  01100101  e\n102  66   146  01100110  f\n103  67   147  01100111  g\n104  68   150  01101000  h\n105  69   151  01101001  i\n106  6A   152  01101010  j\n107  6B   153  01101011  k\n108  6C   154  01101100  l\n109  6D   155  01101101  m\n110  6E   156  01101110  n\n111  6F   157  01101111  o\n112  70   160  01110000  p\n113  71   161  01110001  q\n114  72   162  01110010  r\n115  73   163  01110011  s\n116  74   164  01110100  t\n117  75   165  01110101  u\n118  76   166  01110110  v\n119  77   167  01110111  w\n120  78   170  01111000  x\n121  79   171  01111001  y\n122  7A   172  01111010  z\n123  7B   173  01111011  {\n124  7C   174  01111100  |\n125  7D   175  01111101  }\n126  7E   176  01111110  ~\n127  7F   177  01111111  DEL   Delete\n",
+   "filename": "ascii-table.txt",
+   "mime": "text/plain",
+   "meta": {
+    "rows": 128
+   }
+  },
+  {
+   "slug": "markdown-to-html",
+   "options": {
+    "input": "# Hello\n\nSome **bold** text, a [link](https://example.com) and `code`.\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n",
+    "gfm": true,
+    "lineBreaks": false,
+    "fullDocument": false,
+    "title": "Document"
+   },
+   "text": "<h1>Hello</h1>\n<p>Some <strong>bold</strong> text, a <a href=\"https://example.com\">link</a> and <code>code</code>.</p>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody>\n</table>\n",
+   "filename": "document.html",
+   "mime": "text/html",
+   "meta": {
+    "note": "Raw HTML inside the Markdown was escaped, not passed through."
+   }
+  },
+  {
+   "slug": "html-to-markdown",
+   "options": {
+    "input": "<h1>Title</h1><p>Hello <strong>bold</strong> and <a href=\"https://example.com\">a link</a>.</p><ul><li>one</li><li>two</li></ul>"
+   },
+   "text": "# Title\n\nHello **bold** and [a link](https://example.com).\n\n- one\n- two\n",
+   "filename": "converted.md",
+   "mime": "text/markdown",
+   "meta": {
+    "note": "Scripts, styles, iframes and unsafe link schemes (javascript:) were dropped."
+   }
+  },
+  {
+   "slug": "html-minifier",
+   "options": {
+    "input": "<!DOCTYPE html>\n<html>\n  <head>\n    <!-- comment -->\n    <style>\n      body  { margin: 0; }\n    </style>\n  </head>\n  <body>\n    <p>Hello    <b>world</b></p>\n  </body>\n</html>",
+    "keepComments": false,
+    "minifyInline": true
+   },
+   "text": "<!DOCTYPE html><html><head><style>body{margin:0}</style></head><body><p>Hello <b>world</b></p></body></html>\n",
+   "filename": "minified.html",
+   "mime": "text/html",
+   "meta": {
+    "originalBytes": 174,
+    "minifiedBytes": 108,
+    "savedPercent": 37.9
+   }
+  },
+  {
+   "slug": "css-minifier",
+   "options": {
+    "input": "/* header */\nbody {\n  margin: 0;\n  color: #ffffff;\n}\n\n.a , .b { padding : 0px 10px ; }\n",
+    "keepBangComments": false
+   },
+   "text": "body{margin:0;color:#ffffff}.a,.b{padding:0px 10px}\n",
+   "filename": "styles.min.css",
+   "mime": "text/css",
+   "meta": {
+    "originalBytes": 87,
+    "minifiedBytes": 51,
+    "savedPercent": 41.4
+   }
+  },
+  {
+   "slug": "js-minifier",
+   "options": {
+    "input": "// add two numbers\nfunction add ( a , b ) {\n  /* sum */\n  return a + b ;\n}\nconsole.log( add( 1 , 2 ) ) ;\n",
+    "keepBangComments": false
+   },
+   "text": "function add(a,b){return a+b;}\nconsole.log(add(1,2));\n",
+   "filename": "script.min.js",
+   "mime": "text/javascript",
+   "meta": {
+    "originalBytes": 105,
+    "minifiedBytes": 53,
+    "savedPercent": 49.5,
+    "note": "Whitespace and comments were removed; variable names were not shortened."
+   }
+  },
+  {
+   "slug": "color-converter",
+   "options": {
+    "input": "#3366ff"
+   },
+   "text": "{\n  \"hex\": \"#3366ff\",\n  \"hexUpper\": \"#3366FF\",\n  \"rgb\": \"rgb(51, 102, 255)\",\n  \"hsl\": \"hsl(225, 100%, 60%)\",\n  \"hsv\": \"hsv(225, 80%, 100%)\",\n  \"cmyk\": \"cmyk(80%, 60%, 0%, 0%)\",\n  \"decimal\": 3368703,\n  \"cssName\": null,\n  \"nearestCssName\": \"royalblue\"\n}\n",
+   "filename": "color.json",
+   "mime": "application/json",
+   "meta": {
+    "hex": "#3366ff"
+   }
+  },
+  {
+   "slug": "wcag-contrast-checker",
+   "options": {
+    "foreground": "#777777",
+    "background": "#ffffff"
+   },
+   "text": "{\n  \"foreground\": \"#777777\",\n  \"background\": \"#ffffff\",\n  \"contrastRatio\": 4.48,\n  \"ratioText\": \"4.48:1\",\n  \"verdict\": \"Only large text passes (AA large)\",\n  \"results\": {\n    \"AA normal text (4.5:1)\": \"fail\",\n    \"AA large text (3:1)\": \"pass\",\n    \"AAA normal text (7:1)\": \"fail\",\n    \"AAA large text (4.5:1)\": \"fail\",\n    \"UI components and graphics (3:1)\": \"pass\"\n  }\n}\n",
+   "filename": "contrast.json",
+   "mime": "application/json",
+   "meta": {
+    "ratio": 4.48,
+    "verdict": "Only large text passes (AA large)"
+   }
+  },
+  {
+   "slug": "meta-tag-generator",
+   "options": {
+    "title": "Shadow Tools - free online tools",
+    "description": "Free tools for PDFs, images and developers. No sign-up needed.",
+    "url": "https://shadowtools.example/",
+    "robots": "index, follow",
+    "type": "website",
+    "twitterCard": "summary_large_image",
+    "canonical": true
+   },
+   "text": "<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Shadow Tools - free online tools</title>\n<meta name=\"description\" content=\"Free tools for PDFs, images and developers. No sign-up needed.\">\n<meta name=\"robots\" content=\"index, follow\">\n<link rel=\"canonical\" href=\"https://shadowtools.example/\">\n\n<!-- Open Graph -->\n<meta property=\"og:title\" content=\"Shadow Tools - free online tools\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:description\" content=\"Free tools for PDFs, images and developers. No sign-up needed.\">\n<meta property=\"og:url\" content=\"https://shadowtools.example/\">\n\n<!-- Twitter / X -->\n<meta name=\"twitter:card\" content=\"summary\">\n<meta name=\"twitter:title\" content=\"Shadow Tools - free online tools\">\n<meta name=\"twitter:description\" content=\"Free tools for PDFs, images and developers. No sign-up needed.\">\n",
+   "filename": "meta-tags.html",
+   "mime": "text/html",
+   "meta": {
+    "tags": 13
+   }
+  },
+  {
+   "slug": "svg-optimizer",
+   "options": {
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100.000\" height=\"50.5000\" viewBox=\"0 0 100 50.5\">\n  <!-- icon -->\n  <title>Logo</title>\n  <path d=\"M 10.123456,20.000 L 30.5,40.987654 z\" fill=\"#ff0000\"/>\n  <circle cx=\"50.00001\" cy=\"25\" r=\"10.5\"/>\n</svg>",
+    "precision": 3,
+    "removeMetadata": true,
+    "removeEmptyGroups": true,
+    "removeScripts": true
+   },
+   "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"50.5\" viewBox=\"0 0 100 50.5\"><path d=\"M 10.123,20 L 30.5,40.988 z\" fill=\"#ff0000\" /><circle cx=\"50\" cy=\"25\" r=\"10.5\" /></svg>\n",
+   "filename": "optimized.svg",
+   "mime": "image/svg+xml",
+   "meta": {
+    "originalBytes": 251,
+    "optimizedBytes": 185,
+    "savedPercent": 26.3,
+    "elementsRemoved": 1,
+    "attributesRemoved": 0
+   }
+  },
+  {
+   "slug": "qr-code-generator",
+   "options": {
+    "input": "https://shadowtools.example/",
+    "errorCorrection": "M",
+    "format": "png",
+    "scale": 8,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "binary": {
+    "mime": "image/png",
+    "filename": "qr-code.png"
+   }
+  },
+  {
+   "slug": "unix-timestamp-converter",
+   "options": {
+    "input": "1700000000",
+    "unit": "auto",
+    "timezone": "UTC"
+   },
+   "text": "{\n  \"interpretedAs\": \"Unix timestamp in seconds\",\n  \"unixSeconds\": 1700000000,\n  \"unixMilliseconds\": 1700000000000,\n  \"unixMicroseconds\": 1700000000000000,\n  \"iso8601Utc\": \"2023-11-14T22:13:20Z\",\n  \"rfc2822Utc\": \"Tue, 14 Nov 2023 22:13:20 GMT\",\n  \"dayOfWeek\": \"Tuesday\",\n  \"dayOfYear\": 318,\n  \"isoWeek\": 46\n}\n",
+   "filename": "timestamp.json",
+   "mime": "application/json",
+   "meta": {
+    "unixSeconds": 1700000000
+   }
+  },
+  {
+   "slug": "url-parser",
+   "options": {
+    "input": "https://user:pw@sub.example.com:8443/a/b%20c/?q=1&q=2&lang=km#section"
+   },
+   "text": "{\n  \"href\": \"https://user:pw@sub.example.com:8443/a/b%20c/?q=1&q=2&lang=km#section\",\n  \"scheme\": \"https\",\n  \"username\": \"user\",\n  \"password\": \"***\",\n  \"host\": \"sub.example.com:8443\",\n  \"hostname\": \"sub.example.com\",\n  \"port\": 8443,\n  \"effectivePort\": 8443,\n  \"origin\": \"https://sub.example.com:8443\",\n  \"path\": \"/a/b%20c/\",\n  \"pathSegments\": [\n    \"a\",\n    \"b c\"\n  ],\n  \"query\": \"q=1&q=2&lang=km\",\n  \"queryParams\": [\n    {\n      \"key\": \"q\",\n      \"value\": \"1\"\n    },\n    {\n      \"key\": \"q\",\n      \"value\": \"2\"\n    },\n    {\n      \"key\": \"lang\",\n      \"value\": \"km\"\n    }\n  ],\n  \"queryObject\": {\n    \"q\": [\n      \"1\",\n      \"2\"\n    ],\n    \"lang\": \"km\"\n  },\n  \"fragment\": \"section\",\n  \"notes\": [\n    \"This URL contains a password. Never share links that include credentials.\"\n  ]\n}\n",
+   "filename": "url.json",
+   "mime": "application/json",
+   "meta": {
+    "host": "sub.example.com"
+   }
+  },
+  {
+   "slug": "query-string-to-json",
+   "options": {
+    "input": "https://example.com/search?q=shadow+tools&tag=a&tag=b&page=2&user[name]=sok",
+    "direction": "qs-to-json",
+    "duplicates": "array",
+    "parseValues": false,
+    "nested": false,
+    "indent": "2",
+    "arrayStyle": "repeat"
+   },
+   "text": "{\n  \"q\": \"shadow tools\",\n  \"tag\": [\n    \"a\",\n    \"b\"\n  ],\n  \"page\": \"2\",\n  \"user[name]\": \"sok\"\n}\n",
+   "filename": "query.json",
+   "mime": "application/json",
+   "meta": {
+    "parameters": 5
+   }
+  },
+  {
+   "slug": "subnet-cidr-calculator",
+   "options": {
+    "input": "192.168.1.10/24"
+   },
+   "text": "{\n  \"version\": 4,\n  \"inputAddress\": \"192.168.1.10\",\n  \"network\": \"192.168.1.0\",\n  \"cidr\": \"192.168.1.0/24\",\n  \"prefixLength\": 24,\n  \"netmask\": \"255.255.255.0\",\n  \"wildcardMask\": \"0.0.0.255\",\n  \"binaryNetmask\": \"11111111.11111111.11111111.00000000\",\n  \"broadcast\": \"192.168.1.255\",\n  \"firstHost\": \"192.168.1.1\",\n  \"lastHost\": \"192.168.1.254\",\n  \"usableHosts\": 254,\n  \"ipClass\": \"C\",\n  \"totalAddresses\": 256,\n  \"flags\": {\n    \"private\": true,\n    \"loopback\": false,\n    \"linkLocal\": false,\n    \"multicast\": false,\n    \"global\": false\n  }\n}\n",
+   "filename": "subnet.json",
+   "mime": "application/json",
+   "meta": {
+    "cidr": "192.168.1.0/24"
+   }
+  },
+  {
+   "slug": "number-base-converter",
+   "options": {
+    "input": "255",
+    "fromBase": "auto"
+   },
+   "text": "{\n  \"inputBase\": 10,\n  \"decimal\": \"255\",\n  \"binary\": \"11111111\",\n  \"octal\": \"377\",\n  \"hexadecimal\": \"FF\",\n  \"base32\": \"7v\",\n  \"base36\": \"73\",\n  \"binaryGrouped\": \"1111 1111\",\n  \"bitLength\": 8\n}\n",
+   "filename": "number-bases.json",
+   "mime": "application/json",
+   "meta": {
+    "decimal": "255"
+   }
+  },
+  {
+   "slug": "http-status-code-lookup",
+   "options": {
+    "input": "404",
+    "format": "json"
+   },
+   "text": "[\n  {\n    \"code\": 404,\n    \"name\": \"Not Found\",\n    \"description\": \"The server can not find the requested resource.\",\n    \"spec\": \"RFC 9110\",\n    \"class\": \"Client error\"\n  }\n]\n",
+   "filename": "http-status-codes.json",
+   "mime": "application/json",
+   "meta": {
+    "matches": 1
+   }
+  },
+  {
+   "slug": "mime-type-lookup",
+   "options": {
+    "input": ".png",
+    "format": "json"
+   },
+   "text": "[\n  {\n    \"mimeType\": \"image/png\",\n    \"extensions\": [\n      \".png\"\n    ],\n    \"category\": \"image\",\n    \"description\": \"PNG image\"\n  }\n]\n",
+   "filename": "mime-types.json",
+   "mime": "application/json",
+   "meta": {
+    "matches": 1
+   }
+  },
+  {
+   "slug": "user-agent-parser",
+   "options": {
+    "input": "Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.43 Mobile Safari/537.36"
+   },
+   "text": "{\n  \"userAgent\": \"Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.43 Mobile Safari/537.36\",\n  \"isBot\": false,\n  \"browser\": {\n    \"name\": \"Chrome\",\n    \"version\": \"120.0.6099.43\",\n    \"major\": \"120\"\n  },\n  \"engine\": {\n    \"name\": \"Blink\",\n    \"version\": \"537.36\"\n  },\n  \"os\": {\n    \"name\": \"Android\",\n    \"version\": \"13\"\n  },\n  \"device\": {\n    \"type\": \"mobile\",\n    \"model\": \"SM-S918B\"\n  }\n}\n",
+   "filename": "user-agent.json",
+   "mime": "application/json",
+   "meta": {
+    "browser": "Chrome",
+    "device": "mobile"
+   }
+  }
+ ]
+}

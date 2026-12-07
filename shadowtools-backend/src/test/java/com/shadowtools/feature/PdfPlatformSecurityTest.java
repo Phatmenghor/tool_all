@@ -167,13 +167,15 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                 .filter(c -> Integer.valueOf(0).equals(c.getLevel()))
                 .count();
         assertThat(topCategories).isEqualTo(38);   // pdf-tools + image-tools + developer-tools + text-tools + file-archive-tools + document-office-tools + data-csv-tools + qr-barcode-tools + calculator-tools + date-time-tools + unit-conversion-tools + random-generator-tools
-        assertThat(toolRepository.count()).isEqualTo(957);   // 62 PDF + 60 Image + 68 Developer + 30 Text + 28 File + 34 Office + 24 Data + 22 QR & Barcode + 28 Calculator + 30 Date & Time + 28 Unit Conversion + 26 Random & Generator + 22 Color + 22 Font
+        var activeTools = toolRepository.findAllActive();
+        assertThat(activeTools).hasSize(957);   // 62 PDF + 60 Image + 68 Developer + 30 Text + 28 File + 34 Office + 24 Data + 22 QR & Barcode + 28 Calculator + 30 Date & Time + 28 Unit Conversion + 26 Random & Generator + 22 Color + 22 Font
+        var activeIds = activeTools.stream().map(ToolDefinition::getId).collect(java.util.stream.Collectors.toSet());
         long realKh = translationRepository.findAll().stream()
-                .filter(t -> "kh".equals(t.getLocale()) && !Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() != null && !t.getName().isBlank())
+                .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && !Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() != null && !t.getName().isBlank())
                 .count();
         assertThat(realKh).isGreaterThanOrEqualTo(957);
         long placeholderKh = translationRepository.findAll().stream()
-                .filter(t -> "kh".equals(t.getLocale()) && Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() == null)
+                .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() == null)
                 .count();
         assertThat(realKh + placeholderKh).isEqualTo(957);
     }

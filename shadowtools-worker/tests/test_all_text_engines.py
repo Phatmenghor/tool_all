@@ -527,7 +527,7 @@ def test_catalog_lists_exactly_the_registered_text_tools():
     assert len({t["code"] for t in tools}) == 30 and len({t["sortOrder"] for t in tools}) == 30
     for t in tools:
         d = t["definition"]
-        assert d["files"] is None and d["output"] == "text" and t["status"] == "READY" and t["strategy"] == "SERVER_PYTHON" and t["categoryCode"] == "cat_text"
+        assert d["files"] is None and d["output"] == "text" and t["status"] == "READY" and t["strategy"] == "CLIENT_SIDE" and t["categoryCode"] == "cat_text"
         assert t["engineCode"] == t["slug"] and t["name"] and t["khName"] and t["shortDescription"] and t["khShortDesc"] and t["limitations"]
         assert re.search(r"[ក-៿]", t["khName"]) and re.search(r"[ក-៿]", t["khShortDesc"])
         names = [f["name"] for f in d["options"]]

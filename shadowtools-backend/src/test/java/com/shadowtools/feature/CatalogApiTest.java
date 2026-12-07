@@ -276,6 +276,18 @@ class CatalogApiTest extends AbstractApiTest {
             assertThat(t.path("engineCode").asText()).as(calcSlug).isEqualTo(calcSlug);
             assertThat(t.path("usable").asBoolean()).as(calcSlug).isTrue();
         }
+        // final migration batches: image, gif, font, print, file, data, and browser-capable office tools are CLIENT_SIDE
+        for (String clientSlug : new String[]{"jpg-to-png", "word-to-txt", "clean-csv-data", "create-zip-archive",
+                "poster-tiling-page-splitter", "font-pairing-recommender", "gif-maker-from-images"}) {
+            JsonNode t = body(mvc.perform(get("/api/v1/public/tools/" + clientSlug)).andExpect(status().isOk()).andReturn()).path("data").path("tool");
+            assertThat(t.path("strategy").asText()).as(clientSlug).isEqualTo("CLIENT_SIDE");
+            assertThat(t.path("usable").asBoolean()).as(clientSlug).isTrue();
+        }
+        // native/server tools remain SERVER_PYTHON
+        for (String serverSlug : new String[]{"heic-to-jpg", "word-to-odt", "animated-webp-maker", "font-subsetter", "repair-pdf"}) {
+            JsonNode t = body(mvc.perform(get("/api/v1/public/tools/" + serverSlug)).andExpect(status().isOk()).andReturn()).path("data").path("tool");
+            assertThat(t.path("strategy").asText()).as(serverSlug).isEqualTo("SERVER_PYTHON");
+        }
     }
 
     @Test

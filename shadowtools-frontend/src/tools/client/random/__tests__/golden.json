@@ -1,0 +1,3257 @@
+{
+ "category": "random-generator-tools",
+ "generatedAt": "2026-12-07T12:19:33.019183+07:00",
+ "cases": [
+  {
+   "slug": "guid-generator",
+   "options": {
+    "count": 5,
+    "version": "v4",
+    "format": "standard"
+   },
+   "ok": {
+    "answer": "aa72a861-1c57-46c3-a6e9-1fa872051c56",
+    "count": 5,
+    "version": "v4",
+    "format": "standard",
+    "randomness": "Cryptographically secure (secrets.SystemRandom)",
+    "bits": 122,
+    "allValues": "aa72a861-1c57-46c3-a6e9-1fa872051c56\n7c724ba2-3a4f-457b-8ebb-6b2908696358\nff0f64a0-f573-4e30-8e02-a527d7759b1f\n7aa6aafe-3764-4847-8633-6b64b39653e9\n7003e7f9-30d5-4ffa-a857-5d547cd5f961",
+    "guids": [
+     {
+      "no": 1,
+      "guid": "aa72a861-1c57-46c3-a6e9-1fa872051c56"
+     },
+     {
+      "no": 2,
+      "guid": "7c724ba2-3a4f-457b-8ebb-6b2908696358"
+     },
+     {
+      "no": 3,
+      "guid": "ff0f64a0-f573-4e30-8e02-a527d7759b1f"
+     },
+     {
+      "no": 4,
+      "guid": "7aa6aafe-3764-4847-8633-6b64b39653e9"
+     },
+     {
+      "no": 5,
+      "guid": "7003e7f9-30d5-4ffa-a857-5d547cd5f961"
+     }
+    ]
+   },
+   "volatile": true
+  },
+  {
+   "slug": "nanoid-generator",
+   "options": {
+    "count": 5,
+    "size": 21,
+    "alphabet": "url",
+    "custom_alphabet": "ABC123"
+   },
+   "ok": {
+    "answer": "ZCgtaKJYRiVaU0JckRdRl",
+    "count": 5,
+    "size": 21,
+    "alphabetSize": 64,
+    "bits": 126.0,
+    "randomness": "Cryptographically secure (secrets.SystemRandom)",
+    "allValues": "ZCgtaKJYRiVaU0JckRdRl\n9MUfd4beH0qO2xpvCHyxe\nzPFfKOvf0GLb0r4Jz4X1S\nR1xcGlixYPyUXYm7CY5xs\nqjWZKihpbO2yxiaBsLoR8",
+    "ids": [
+     {
+      "no": 1,
+      "id": "ZCgtaKJYRiVaU0JckRdRl"
+     },
+     {
+      "no": 2,
+      "id": "9MUfd4beH0qO2xpvCHyxe"
+     },
+     {
+      "no": 3,
+      "id": "zPFfKOvf0GLb0r4Jz4X1S"
+     },
+     {
+      "no": 4,
+      "id": "R1xcGlixYPyUXYm7CY5xs"
+     },
+     {
+      "no": 5,
+      "id": "qjWZKihpbO2yxiaBsLoR8"
+     }
+    ]
+   },
+   "volatile": true
+  },
+  {
+   "slug": "api-key-secret-generator",
+   "options": {
+    "count": 3,
+    "bytes": 32,
+    "format": "hex",
+    "prefix": "demo_key_"
+   },
+   "ok": {
+    "answer": "demo_key_269de1dd43273082a09c208be1ea9578cd402a84726837105457505909f186b2",
+    "count": 3,
+    "format": "hex",
+    "bits": 256,
+    "length": 72,
+    "randomness": "Cryptographically secure (secrets.SystemRandom)",
+    "advice": "Store keys in a secret manager. Show a key only once and keep only a hash on the server.",
+    "allValues": "demo_key_269de1dd43273082a09c208be1ea9578cd402a84726837105457505909f186b2\ndemo_key_e3e2cbb13cf2270c850584f02079b13178677c7407e64d92241475924d0a88de\ndemo_key_9282240dc36afe8ae5f807a9894e3b6a0e9dcab8e3a5a4b62a8240bc34d52103",
+    "keys": [
+     {
+      "no": 1,
+      "key": "demo_key_269de1dd43273082a09c208be1ea9578cd402a84726837105457505909f186b2"
+     },
+     {
+      "no": 2,
+      "key": "demo_key_e3e2cbb13cf2270c850584f02079b13178677c7407e64d92241475924d0a88de"
+     },
+     {
+      "no": 3,
+      "key": "demo_key_9282240dc36afe8ae5f807a9894e3b6a0e9dcab8e3a5a4b62a8240bc34d52103"
+     }
+    ]
+   },
+   "volatile": true
+  },
+  {
+   "slug": "passphrase-generator",
+   "options": {
+    "count": 5,
+    "words": 7,
+    "separator": "dash",
+    "capitalize": false,
+    "add_number": false
+   },
+   "ok": {
+    "answer": "rival-goat-amaze-phase-bread-river-exile",
+    "count": 5,
+    "words": 7,
+    "wordListSize": 745,
+    "bits": 66.8,
+    "strength": "Strong",
+    "randomness": "Cryptographically secure (secrets.SystemRandom)",
+    "allValues": "rival-goat-amaze-phase-bread-river-exile\nankle-ribbon-enjoy-angle-ruler-panel-relax\ndolphin-dense-strap-friendly-light-realm-usual\ndolphin-shadow-grace-phase-voice-beacon-laugh\ncross-plane-ghost-metal-dirty-catch-month",
+    "passphrases": [
+     {
+      "no": 1,
+      "passphrase": "rival-goat-amaze-phase-bread-river-exile"
+     },
+     {
+      "no": 2,
+      "passphrase": "ankle-ribbon-enjoy-angle-ruler-panel-relax"
+     },
+     {
+      "no": 3,
+      "passphrase": "dolphin-dense-strap-friendly-light-realm-usual"
+     },
+     {
+      "no": 4,
+      "passphrase": "dolphin-shadow-grace-phase-voice-beacon-laugh"
+     },
+     {
+      "no": 5,
+      "passphrase": "cross-plane-ghost-metal-dirty-catch-month"
+     }
+    ]
+   },
+   "volatile": true
+  },
+  {
+   "slug": "pin-code-generator",
+   "options": {
+    "count": 5,
+    "length": 6,
+    "avoid_patterns": true
+   },
+   "ok": {
+    "answer": "506728",
+    "count": 5,
+    "length": 6,
+    "avoidPatterns": true,
+    "bits": 19.9,
+    "randomness": "Cryptographically secure (secrets.SystemRandom)",
+    "advice": "A PIN is weak by nature. Always combine it with an attempt limit.",
+    "allValues": "506728\n152157\n131387\n500944\n070218",
+    "pins": [
+     {
+      "no": 1,
+      "pin": "506728"
+     },
+     {
+      "no": 2,
+      "pin": "152157"
+     },
+     {
+      "no": 3,
+      "pin": "131387"
+     },
+     {
+      "no": 4,
+      "pin": "500944"
+     },
+     {
+      "no": 5,
+      "pin": "070218"
+     }
+    ]
+   },
+   "volatile": true
+  },
+  {
+   "slug": "mac-address-generator",
+   "options": {
+    "count": 5,
+    "format": "colon",
+    "uppercase": true,
+    "administration": "local",
+    "cast": "unicast"
+   },
+   "ok": {
+    "answer": "1E:CD:FE:0B:5D:3B",
+    "count": 5,
+    "administration": "local",
+    "cast": "unicast",
+    "format": "colon",
+    "randomness": "Cryptographically secure (secrets.SystemRandom)",
+    "note": "Locally administered unicast addresses are safe for labs and virtual machines.",
+    "allValues": "1E:CD:FE:0B:5D:3B\n8E:34:46:4B:89:BE\nFA:48:7A:7D:2C:FE\n66:66:F8:24:C8:60\n0A:F9:4C:2A:45:30",
+    "addresses": [
+     {
+      "no": 1,
+      "mac": "1E:CD:FE:0B:5D:3B"
+     },
+     {
+      "no": 2,
+      "mac": "8E:34:46:4B:89:BE"
+     },
+     {
+      "no": 3,
+      "mac": "FA:48:7A:7D:2C:FE"
+     },
+     {
+      "no": 4,
+      "mac": "66:66:F8:24:C8:60"
+     },
+     {
+      "no": 5,
+      "mac": "0A:F9:4C:2A:45:30"
+     }
+    ]
+   },
+   "volatile": true
+  },
+  {
+   "slug": "username-generator",
+   "options": {
+    "count": 10,
+    "style": "adjective_noun",
+    "separator": "underscore",
+    "max_length": 20,
+    "lowercase": true,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "modern_desert",
+    "count": 10,
+    "style": "adjective_noun",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "allValues": "modern_desert\nrich_cedar\nfine_panther\ncopper_stream\nagile_mist\nicy_fox\namber_river\nfluffy_ribbon\nzesty_seal\nsmart_lake",
+    "usernames": [
+     {
+      "no": 1,
+      "username": "modern_desert",
+      "length": 13
+     },
+     {
+      "no": 2,
+      "username": "rich_cedar",
+      "length": 10
+     },
+     {
+      "no": 3,
+      "username": "fine_panther",
+      "length": 12
+     },
+     {
+      "no": 4,
+      "username": "copper_stream",
+      "length": 13
+     },
+     {
+      "no": 5,
+      "username": "agile_mist",
+      "length": 10
+     },
+     {
+      "no": 6,
+      "username": "icy_fox",
+      "length": 7
+     },
+     {
+      "no": 7,
+      "username": "amber_river",
+      "length": 11
+     },
+     {
+      "no": 8,
+      "username": "fluffy_ribbon",
+      "length": 13
+     },
+     {
+      "no": 9,
+      "username": "zesty_seal",
+      "length": 10
+     },
+     {
+      "no": 10,
+      "username": "smart_lake",
+      "length": 10
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-name-generator",
+   "options": {
+    "count": 10,
+    "origin": "international",
+    "gender": "any",
+    "format": "full",
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "Ella Gutierrez",
+    "count": 10,
+    "gender": "any",
+    "origin": "international",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "allValues": "Ella Gutierrez\nRyan Gutierrez\nSage Green\nWalter Clark\nLena Wright\nGreta Peterson\nTheo Morales\nSkyler Kelly\nUna Davis\nNora Flores",
+    "names": [
+     {
+      "no": 1,
+      "name": "Ella Gutierrez",
+      "first": "Ella",
+      "last": "Gutierrez",
+      "gender": "female"
+     },
+     {
+      "no": 2,
+      "name": "Ryan Gutierrez",
+      "first": "Ryan",
+      "last": "Gutierrez",
+      "gender": "male"
+     },
+     {
+      "no": 3,
+      "name": "Sage Green",
+      "first": "Sage",
+      "last": "Green",
+      "gender": "neutral"
+     },
+     {
+      "no": 4,
+      "name": "Walter Clark",
+      "first": "Walter",
+      "last": "Clark",
+      "gender": "male"
+     },
+     {
+      "no": 5,
+      "name": "Lena Wright",
+      "first": "Lena",
+      "last": "Wright",
+      "gender": "female"
+     },
+     {
+      "no": 6,
+      "name": "Greta Peterson",
+      "first": "Greta",
+      "last": "Peterson",
+      "gender": "female"
+     },
+     {
+      "no": 7,
+      "name": "Theo Morales",
+      "first": "Theo",
+      "last": "Morales",
+      "gender": "male"
+     },
+     {
+      "no": 8,
+      "name": "Skyler Kelly",
+      "first": "Skyler",
+      "last": "Kelly",
+      "gender": "neutral"
+     },
+     {
+      "no": 9,
+      "name": "Una Davis",
+      "first": "Una",
+      "last": "Davis",
+      "gender": "female"
+     },
+     {
+      "no": 10,
+      "name": "Nora Flores",
+      "first": "Nora",
+      "last": "Flores",
+      "gender": "female"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "fake-profile-generator",
+   "options": {
+    "count": 5,
+    "origin": "international",
+    "gender": "any",
+    "domain": "example.com",
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "Ella Gutierrez <ella.gutierrez34@example.com>",
+    "count": 5,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "phoneNote": "Phone numbers use the reserved 555-01xx fictional range.",
+    "profilesJson": "[\n  {\n    \"name\": \"Ella Gutierrez\",\n    \"gender\": \"female\",\n    \"username\": \"ella.gutierrez34\",\n    \"email\": \"ella.gutierrez34@example.com\",\n    \"phone\": \"+1 555-0101\",\n    \"birthDate\": \"1984-04-23\",\n    \"age\": 41,\n    \"job\": \"Teacher\",\n    \"address\": \"5084 Garden Street, Fakeham\",\n    \"customerId\": \"TEST-26570373\"\n  },\n  {\n    \"name\": \"Harley Kim\",\n    \"gender\": \"neutral\",\n    \"username\": \"harley.kim92\",\n    \"email\": \"harley.kim92@example.com\",\n    \"phone\": \"+1 555-0169\",\n    \"birthDate\": \"2002-05-24\",\n    \"age\": 23,\n    \"job\": \"Project Manager\",\n    \"address\": \"1825 Lincoln Way, Samplewood\",\n    \"customerId\": \"TEST-69769268\"\n  },\n  {\n    \"name\": \"Kira Turner\",\n    \"gender\": \"female\",\n    \"username\": \"kira.turner17\",\n    \"email\": \"kira.turner17@example.com\",\n    \"phone\": \"+1 555-0143\",\n    \"birthDate\": \"1949-07-23\",\n    \"age\": 76,\n    \"job\": \"Marketing Specialist\",\n    \"address\": \"4900 Hill Boulevard, Placeholder City\",\n    \"customerId\": \"TEST-86954581\"\n  },\n  {\n    \"name\": \"Ryan Scott\",\n    \"gender\": \"male\",\n    \"username\": \"ryan.scott48\",\n    \"email\": \"ryan.scott48@example.com\",\n    \"phone\": \"+1 555-0119\",\n    \"birthDate\": \"1967-10-28\",\n    \"age\": 58,\n    \"job\": \"Marketing Specialist\",\n    \"address\": \"9429 Elm Court, Placeholder City\",\n    \"customerId\": \"TEST-06523914\"\n  },\n  {\n    \"name\": \"Ruby Thomas\",\n    \"gender\": \"female\",\n    \"username\": \"ruby.thomas43\",\n    \"email\": \"ruby.thomas43@example.com\",\n    \"phone\": \"+1 555-0116\",\n    \"birthDate\": \"1998-07-16\",\n    \"age\": 27,\n    \"job\": \"Bank Teller\",\n    \"address\": \"6599 Oak Avenue, Demoville\",\n    \"customerId\": \"TEST-32836003\"\n  }\n]",
+    "profiles": [
+     {
+      "no": 1,
+      "name": "Ella Gutierrez",
+      "gender": "female",
+      "username": "ella.gutierrez34",
+      "email": "ella.gutierrez34@example.com",
+      "phone": "+1 555-0101",
+      "birthDate": "1984-04-23",
+      "age": 41,
+      "job": "Teacher",
+      "address": "5084 Garden Street, Fakeham",
+      "customerId": "TEST-26570373"
+     },
+     {
+      "no": 2,
+      "name": "Harley Kim",
+      "gender": "neutral",
+      "username": "harley.kim92",
+      "email": "harley.kim92@example.com",
+      "phone": "+1 555-0169",
+      "birthDate": "2002-05-24",
+      "age": 23,
+      "job": "Project Manager",
+      "address": "1825 Lincoln Way, Samplewood",
+      "customerId": "TEST-69769268"
+     },
+     {
+      "no": 3,
+      "name": "Kira Turner",
+      "gender": "female",
+      "username": "kira.turner17",
+      "email": "kira.turner17@example.com",
+      "phone": "+1 555-0143",
+      "birthDate": "1949-07-23",
+      "age": 76,
+      "job": "Marketing Specialist",
+      "address": "4900 Hill Boulevard, Placeholder City",
+      "customerId": "TEST-86954581"
+     },
+     {
+      "no": 4,
+      "name": "Ryan Scott",
+      "gender": "male",
+      "username": "ryan.scott48",
+      "email": "ryan.scott48@example.com",
+      "phone": "+1 555-0119",
+      "birthDate": "1967-10-28",
+      "age": 58,
+      "job": "Marketing Specialist",
+      "address": "9429 Elm Court, Placeholder City",
+      "customerId": "TEST-06523914"
+     },
+     {
+      "no": 5,
+      "name": "Ruby Thomas",
+      "gender": "female",
+      "username": "ruby.thomas43",
+      "email": "ruby.thomas43@example.com",
+      "phone": "+1 555-0116",
+      "birthDate": "1998-07-16",
+      "age": 27,
+      "job": "Bank Teller",
+      "address": "6599 Oak Avenue, Demoville",
+      "customerId": "TEST-32836003"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-email-address-generator",
+   "options": {
+    "count": 10,
+    "domain": "example.com",
+    "style": "name",
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "ella.gutierrez25@example.com",
+    "count": 10,
+    "domain": "example.com",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "domainNote": "These domains are reserved for documentation and tests, so no mail can reach a real person.",
+    "allValues": "ella.gutierrez25@example.com\nkeira.gutierrez86@example.com\npiper.white56@example.com\nivan.reyes34@example.com\ntaylor.collins13@example.com\ntheo.morales67@example.com\nkira.turner92@example.com\nrohan.campbell23@example.com\ngrace.gomez83@example.com\nryan.scott39@example.com",
+    "emails": [
+     {
+      "no": 1,
+      "email": "ella.gutierrez25@example.com"
+     },
+     {
+      "no": 2,
+      "email": "keira.gutierrez86@example.com"
+     },
+     {
+      "no": 3,
+      "email": "piper.white56@example.com"
+     },
+     {
+      "no": 4,
+      "email": "ivan.reyes34@example.com"
+     },
+     {
+      "no": 5,
+      "email": "taylor.collins13@example.com"
+     },
+     {
+      "no": 6,
+      "email": "theo.morales67@example.com"
+     },
+     {
+      "no": 7,
+      "email": "kira.turner92@example.com"
+     },
+     {
+      "no": 8,
+      "email": "rohan.campbell23@example.com"
+     },
+     {
+      "no": 9,
+      "email": "grace.gomez83@example.com"
+     },
+     {
+      "no": 10,
+      "email": "ryan.scott39@example.com"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-company-brand-name-generator",
+   "options": {
+    "count": 10,
+    "industry": "any",
+    "style": "mixed",
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "Beacon Global",
+    "count": 10,
+    "industry": "any",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "trademarkNote": "Names are random ideas. Check trademarks and domain names before you use one.",
+    "allValues": "Beacon Global\nCopperpine\nNovamiro\nGranite Group\nCopper Brands\nCompass Ventures\nBlueriver\nStonegolden\nAltonexa\nTavijora",
+    "names": [
+     {
+      "no": 1,
+      "name": "Beacon Global"
+     },
+     {
+      "no": 2,
+      "name": "Copperpine"
+     },
+     {
+      "no": 3,
+      "name": "Novamiro"
+     },
+     {
+      "no": 4,
+      "name": "Granite Group"
+     },
+     {
+      "no": 5,
+      "name": "Copper Brands"
+     },
+     {
+      "no": 6,
+      "name": "Compass Ventures"
+     },
+     {
+      "no": 7,
+      "name": "Blueriver"
+     },
+     {
+      "no": 8,
+      "name": "Stonegolden"
+     },
+     {
+      "no": 9,
+      "name": "Altonexa"
+     },
+     {
+      "no": 10,
+      "name": "Tavijora"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-address-generator",
+   "options": {
+    "count": 10,
+    "country": "generic",
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "6705 Lake Avenue, Unit 13, Placeholder City 77371, Exampleland (fictional)",
+    "count": 10,
+    "country": "generic",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "addressNote": "Streets, cities and postal codes are invented and may not exist. Do not use them to ship or register anything.",
+    "allValues": "6705 Lake Avenue, Unit 13, Placeholder City 77371, Exampleland (fictional)\n150 Orchard Drive, Unit 12, Exampleton 66335, Exampleland (fictional)\n3244 Center Drive, Unit 42, Sampleburg 68382, Exampleland (fictional)\n8919 Birch Avenue, Unit 26, Dummyton 78181, Exampleland (fictional)\n8517 Church Boulevard, Unit 17, Trialport 18131, Exampleland (fictional)\n5819 Mill Road, Unit 20, Testville 61034, Exampleland (fictional)\n5295 Lake Court, Unit 18, Samplewood 49678, Exampleland (fictional)\n2565 River Road, Unit 37, Sampleburg 56137, Exampleland (fictional)\n5339 Pine Boulevard, Unit 21, Sampleburg 91511, Exampleland (fictional)\n4340 River Court, Unit 9, Samplewood 62785, Exampleland (fictional)",
+    "addresses": [
+     {
+      "no": 1,
+      "street": "6705 Lake Avenue",
+      "district": "Unit 13",
+      "city": "Placeholder City",
+      "postalCode": "77371",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "6705 Lake Avenue, Unit 13, Placeholder City 77371, Exampleland (fictional)"
+     },
+     {
+      "no": 2,
+      "street": "150 Orchard Drive",
+      "district": "Unit 12",
+      "city": "Exampleton",
+      "postalCode": "66335",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "150 Orchard Drive, Unit 12, Exampleton 66335, Exampleland (fictional)"
+     },
+     {
+      "no": 3,
+      "street": "3244 Center Drive",
+      "district": "Unit 42",
+      "city": "Sampleburg",
+      "postalCode": "68382",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "3244 Center Drive, Unit 42, Sampleburg 68382, Exampleland (fictional)"
+     },
+     {
+      "no": 4,
+      "street": "8919 Birch Avenue",
+      "district": "Unit 26",
+      "city": "Dummyton",
+      "postalCode": "78181",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "8919 Birch Avenue, Unit 26, Dummyton 78181, Exampleland (fictional)"
+     },
+     {
+      "no": 5,
+      "street": "8517 Church Boulevard",
+      "district": "Unit 17",
+      "city": "Trialport",
+      "postalCode": "18131",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "8517 Church Boulevard, Unit 17, Trialport 18131, Exampleland (fictional)"
+     },
+     {
+      "no": 6,
+      "street": "5819 Mill Road",
+      "district": "Unit 20",
+      "city": "Testville",
+      "postalCode": "61034",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "5819 Mill Road, Unit 20, Testville 61034, Exampleland (fictional)"
+     },
+     {
+      "no": 7,
+      "street": "5295 Lake Court",
+      "district": "Unit 18",
+      "city": "Samplewood",
+      "postalCode": "49678",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "5295 Lake Court, Unit 18, Samplewood 49678, Exampleland (fictional)"
+     },
+     {
+      "no": 8,
+      "street": "2565 River Road",
+      "district": "Unit 37",
+      "city": "Sampleburg",
+      "postalCode": "56137",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "2565 River Road, Unit 37, Sampleburg 56137, Exampleland (fictional)"
+     },
+     {
+      "no": 9,
+      "street": "5339 Pine Boulevard",
+      "district": "Unit 21",
+      "city": "Sampleburg",
+      "postalCode": "91511",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "5339 Pine Boulevard, Unit 21, Sampleburg 91511, Exampleland (fictional)"
+     },
+     {
+      "no": 10,
+      "street": "4340 River Court",
+      "district": "Unit 9",
+      "city": "Samplewood",
+      "postalCode": "62785",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "4340 River Court, Unit 9, Samplewood 62785, Exampleland (fictional)"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "dice-roller",
+   "options": {
+    "notation": "2d6",
+    "rolls": 1,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": 5,
+    "notation": "2d6",
+    "rolls": 1,
+    "possibleMin": 2,
+    "possibleMax": 12,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "rollsTable": [
+     {
+      "roll": 1,
+      "dice": "2d6: 4 1",
+      "modifier": 0,
+      "total": 5
+     }
+    ]
+   }
+  },
+  {
+   "slug": "coin-flip-simulator",
+   "options": {
+    "flips": 1,
+    "heads_label": "Heads",
+    "tails_label": "Tails",
+    "heads_chance": 50,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "Heads",
+    "flips": 1,
+    "headsCount": 1,
+    "tailsCount": 0,
+    "headsPercent": 100.0,
+    "tailsPercent": 0.0,
+    "headsChance": 50.0,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "sequence": "H"
+   }
+  },
+  {
+   "slug": "lottery-number-generator",
+   "options": {
+    "pick": 6,
+    "pool": 49,
+    "tickets": 5,
+    "bonus_pick": 0,
+    "bonus_pool": 10,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "05 - 08 - 13 - 24 - 27 - 33",
+    "tickets": 5,
+    "pick": 6,
+    "pool": 49,
+    "oddsOneIn": "13,983,816",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "note": "Every combination is equally likely. Random numbers do not improve your odds, and nothing here predicts a draw.",
+    "ticketsTable": [
+     {
+      "ticket": 1,
+      "numbers": "05 - 08 - 13 - 24 - 27 - 33"
+     },
+     {
+      "ticket": 2,
+      "numbers": "01 - 12 - 20 - 33 - 43 - 46"
+     },
+     {
+      "ticket": 3,
+      "numbers": "02 - 13 - 28 - 30 - 38 - 40"
+     },
+     {
+      "ticket": 4,
+      "numbers": "06 - 07 - 17 - 29 - 35 - 42"
+     },
+     {
+      "ticket": 5,
+      "numbers": "08 - 21 - 26 - 31 - 34 - 46"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "playing-card-shuffler-drawer",
+   "options": {
+    "draw": 5,
+    "hands": 1,
+    "decks": 1,
+    "jokers": false,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "4♠  6♦  8♥  6♣  5♥",
+    "deckSize": 52,
+    "cardsDrawn": 5,
+    "cardsLeft": 47,
+    "hands": 1,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "handsTable": [
+     {
+      "hand": 1,
+      "cards": "4♠  6♦  8♥  6♣  5♥",
+      "names": "4 of Spades, 6 of Diamonds, 8 of Hearts, 6 of Clubs, 5 of Hearts"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-team-generator",
+   "options": {
+    "names": "Dara\nSophea\nVisal\nChenda\nRithy\nMony\nSokha",
+    "teams": 2,
+    "team_prefix": "Team",
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "2 teams of 3-4",
+    "people": 7,
+    "teams": 2,
+    "smallestTeam": 3,
+    "largestTeam": 4,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "teamsTable": [
+     {
+      "team": "Team 1",
+      "size": 4,
+      "members": "Visal, Sokha, Rithy, Chenda"
+     },
+     {
+      "team": "Team 2",
+      "size": 3,
+      "members": "Sophea, Mony, Dara"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "spin-wheel-decision-maker",
+   "options": {
+    "options": "Pizza\nNoodles\nRice\nSalad",
+    "spins": 1,
+    "eliminate": false,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "Salad",
+    "options": 4,
+    "spins": 1,
+    "removeWinners": false,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "spinsTable": [
+     {
+      "spin": 1,
+      "winner": "Salad"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "bingo-card-generator",
+   "options": {
+    "cards": 4,
+    "free_space": true,
+    "call_sequence": false,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "4 bingo cards (5x5, numbers 1-75)",
+    "cards": 4,
+    "freeSpace": true,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "cardsTable": [
+     {
+      "card": 1,
+      "row": 1,
+      "B": 2,
+      "I": 16,
+      "N": 31,
+      "G": 49,
+      "O": 62
+     },
+     {
+      "card": 1,
+      "row": 2,
+      "B": 4,
+      "I": 21,
+      "N": 33,
+      "G": 52,
+      "O": 65
+     },
+     {
+      "card": 1,
+      "row": 3,
+      "B": 7,
+      "I": 24,
+      "N": "FREE",
+      "G": 53,
+      "O": 68
+     },
+     {
+      "card": 1,
+      "row": 4,
+      "B": 9,
+      "I": 26,
+      "N": 44,
+      "G": 55,
+      "O": 69
+     },
+     {
+      "card": 1,
+      "row": 5,
+      "B": 14,
+      "I": 28,
+      "N": 45,
+      "G": 58,
+      "O": 71
+     },
+     {
+      "card": 2,
+      "row": 1,
+      "B": 2,
+      "I": 21,
+      "N": 31,
+      "G": 48,
+      "O": 62
+     },
+     {
+      "card": 2,
+      "row": 2,
+      "B": 7,
+      "I": 24,
+      "N": 35,
+      "G": 50,
+      "O": 66
+     },
+     {
+      "card": 2,
+      "row": 3,
+      "B": 8,
+      "I": 25,
+      "N": "FREE",
+      "G": 51,
+      "O": 67
+     },
+     {
+      "card": 2,
+      "row": 4,
+      "B": 9,
+      "I": 29,
+      "N": 37,
+      "G": 58,
+      "O": 71
+     },
+     {
+      "card": 2,
+      "row": 5,
+      "B": 15,
+      "I": 30,
+      "N": 42,
+      "G": 59,
+      "O": 74
+     },
+     {
+      "card": 3,
+      "row": 1,
+      "B": 3,
+      "I": 17,
+      "N": 31,
+      "G": 48,
+      "O": 61
+     },
+     {
+      "card": 3,
+      "row": 2,
+      "B": 5,
+      "I": 18,
+      "N": 32,
+      "G": 50,
+      "O": 67
+     },
+     {
+      "card": 3,
+      "row": 3,
+      "B": 9,
+      "I": 21,
+      "N": "FREE",
+      "G": 51,
+      "O": 69
+     },
+     {
+      "card": 3,
+      "row": 4,
+      "B": 11,
+      "I": 25,
+      "N": 37,
+      "G": 55,
+      "O": 72
+     },
+     {
+      "card": 3,
+      "row": 5,
+      "B": 15,
+      "I": 30,
+      "N": 45,
+      "G": 58,
+      "O": 75
+     },
+     {
+      "card": 4,
+      "row": 1,
+      "B": 2,
+      "I": 17,
+      "N": 31,
+      "G": 47,
+      "O": 61
+     },
+     {
+      "card": 4,
+      "row": 2,
+      "B": 3,
+      "I": 22,
+      "N": 34,
+      "G": 48,
+      "O": 64
+     },
+     {
+      "card": 4,
+      "row": 3,
+      "B": 4,
+      "I": 26,
+      "N": "FREE",
+      "G": 52,
+      "O": 67
+     },
+     {
+      "card": 4,
+      "row": 4,
+      "B": 10,
+      "I": 27,
+      "N": 42,
+      "G": 55,
+      "O": 69
+     },
+     {
+      "card": 4,
+      "row": 5,
+      "B": 13,
+      "I": 30,
+      "N": 45,
+      "G": 56,
+      "O": 71
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-color-generator",
+   "options": {
+    "count": 10,
+    "scheme": "any",
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "#145330",
+    "count": 10,
+    "scheme": "any",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "allValues": "#145330\n#216ECA\n#30873C\n#2EFC91\n#CF6BA5\n#D4AE95\n#36C677\n#38FE44\n#F1DEA1\n#1953C3",
+    "colors": [
+     {
+      "no": 1,
+      "hex": "#145330",
+      "rgb": "rgb(20, 83, 48)",
+      "hsl": "hsl(147, 61%, 20%)",
+      "nearestName": "navy",
+      "textColor": "white"
+     },
+     {
+      "no": 2,
+      "hex": "#216ECA",
+      "rgb": "rgb(33, 110, 202)",
+      "hsl": "hsl(213, 72%, 46%)",
+      "nearestName": "blue",
+      "textColor": "white"
+     },
+     {
+      "no": 3,
+      "hex": "#30873C",
+      "rgb": "rgb(48, 135, 60)",
+      "hsl": "hsl(128, 47%, 36%)",
+      "nearestName": "green",
+      "textColor": "white"
+     },
+     {
+      "no": 4,
+      "hex": "#2EFC91",
+      "rgb": "rgb(46, 252, 145)",
+      "hsl": "hsl(149, 97%, 59%)",
+      "nearestName": "cyan",
+      "textColor": "black"
+     },
+     {
+      "no": 5,
+      "hex": "#CF6BA5",
+      "rgb": "rgb(207, 107, 165)",
+      "hsl": "hsl(325, 51%, 62%)",
+      "nearestName": "pink",
+      "textColor": "black"
+     },
+     {
+      "no": 6,
+      "hex": "#D4AE95",
+      "rgb": "rgb(212, 174, 149)",
+      "hsl": "hsl(24, 42%, 71%)",
+      "nearestName": "pink",
+      "textColor": "black"
+     },
+     {
+      "no": 7,
+      "hex": "#36C677",
+      "rgb": "rgb(54, 198, 119)",
+      "hsl": "hsl(147, 57%, 49%)",
+      "nearestName": "green",
+      "textColor": "black"
+     },
+     {
+      "no": 8,
+      "hex": "#38FE44",
+      "rgb": "rgb(56, 254, 68)",
+      "hsl": "hsl(124, 99%, 61%)",
+      "nearestName": "green",
+      "textColor": "black"
+     },
+     {
+      "no": 9,
+      "hex": "#F1DEA1",
+      "rgb": "rgb(241, 222, 161)",
+      "hsl": "hsl(46, 75%, 79%)",
+      "nearestName": "beige",
+      "textColor": "black"
+     },
+     {
+      "no": 10,
+      "hex": "#1953C3",
+      "rgb": "rgb(25, 83, 195)",
+      "hsl": "hsl(220, 77%, 43%)",
+      "nearestName": "blue",
+      "textColor": "white"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-ip-address-generator",
+   "options": {
+    "count": 10,
+    "version": "4",
+    "range": "documentation",
+    "compressed": true,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "198.51.100.31",
+    "count": 10,
+    "version": "IPv4",
+    "range": "documentation",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "note": "Reserved example ranges (RFC 5737 / RFC 3849). They are never routed, so they are safe in docs and tests.",
+    "allValues": "198.51.100.31\n203.0.113.215\n192.0.2.50\n198.51.100.242\n203.0.113.3\n203.0.113.220\n198.51.100.80\n192.0.2.5\n198.51.100.51\n203.0.113.202",
+    "addresses": [
+     {
+      "no": 1,
+      "ip": "198.51.100.31",
+      "scope": "documentation"
+     },
+     {
+      "no": 2,
+      "ip": "203.0.113.215",
+      "scope": "documentation"
+     },
+     {
+      "no": 3,
+      "ip": "192.0.2.50",
+      "scope": "documentation"
+     },
+     {
+      "no": 4,
+      "ip": "198.51.100.242",
+      "scope": "documentation"
+     },
+     {
+      "no": 5,
+      "ip": "203.0.113.3",
+      "scope": "documentation"
+     },
+     {
+      "no": 6,
+      "ip": "203.0.113.220",
+      "scope": "documentation"
+     },
+     {
+      "no": 7,
+      "ip": "198.51.100.80",
+      "scope": "documentation"
+     },
+     {
+      "no": 8,
+      "ip": "192.0.2.5",
+      "scope": "documentation"
+     },
+     {
+      "no": 9,
+      "ip": "198.51.100.51",
+      "scope": "documentation"
+     },
+     {
+      "no": 10,
+      "ip": "203.0.113.202",
+      "scope": "documentation"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-date-time-generator",
+   "options": {
+    "count": 10,
+    "start_date": "2020-01-01",
+    "end_date": "2030-12-31",
+    "format": "iso",
+    "include_time": true,
+    "weekdays_only": false,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "2024-08-03 03:32:53",
+    "count": 10,
+    "from": "2020-01-01",
+    "to": "2030-12-31",
+    "daysInRange": 4018,
+    "timeZone": "No time zone (treat as UTC)",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "allValues": "2024-08-03 03:32:53\n2020-10-24 06:23:51\n2025-10-06 00:42:54\n2023-06-27 09:11:01\n2030-07-15 13:12:39\n2028-11-03 14:37:16\n2027-04-03 02:28:56\n2029-11-22 17:06:07\n2024-06-21 15:33:58\n2029-11-09 16:20:36",
+    "dates": [
+     {
+      "no": 1,
+      "value": "2024-08-03 03:32:53",
+      "weekday": "Saturday"
+     },
+     {
+      "no": 2,
+      "value": "2020-10-24 06:23:51",
+      "weekday": "Saturday"
+     },
+     {
+      "no": 3,
+      "value": "2025-10-06 00:42:54",
+      "weekday": "Monday"
+     },
+     {
+      "no": 4,
+      "value": "2023-06-27 09:11:01",
+      "weekday": "Tuesday"
+     },
+     {
+      "no": 5,
+      "value": "2030-07-15 13:12:39",
+      "weekday": "Monday"
+     },
+     {
+      "no": 6,
+      "value": "2028-11-03 14:37:16",
+      "weekday": "Friday"
+     },
+     {
+      "no": 7,
+      "value": "2027-04-03 02:28:56",
+      "weekday": "Saturday"
+     },
+     {
+      "no": 8,
+      "value": "2029-11-22 17:06:07",
+      "weekday": "Thursday"
+     },
+     {
+      "no": 9,
+      "value": "2024-06-21 15:33:58",
+      "weekday": "Friday"
+     },
+     {
+      "no": 10,
+      "value": "2029-11-09 16:20:36",
+      "weekday": "Friday"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-string-generator",
+   "options": {
+    "length": 16,
+    "count": 5,
+    "lowercase": true,
+    "uppercase": true,
+    "digits": true,
+    "symbols": false,
+    "extra_characters": "äöü",
+    "exclude_ambiguous": false,
+    "ensure_each_set": true
+   },
+   "ok": {
+    "answer": "4UVLPrgLnüfEö3äY",
+    "count": 5,
+    "length": 16,
+    "poolSize": 65,
+    "bits": 96.4,
+    "randomness": "Cryptographically secure (secrets.SystemRandom)",
+    "allValues": "4UVLPrgLnüfEö3äY\nrRA6äUxgyay9W6GO\ni2dc3O1MüEl0gmwF\nrdXqHK3w4üH8bKmö\ncBCäPcm9jgü1a5fC",
+    "strings": [
+     {
+      "no": 1,
+      "string": "4UVLPrgLnüfEö3äY"
+     },
+     {
+      "no": 2,
+      "string": "rRA6äUxgyay9W6GO"
+     },
+     {
+      "no": 3,
+      "string": "i2dc3O1MüEl0gmwF"
+     },
+     {
+      "no": 4,
+      "string": "rdXqHK3w4üH8bKmö"
+     },
+     {
+      "no": 5,
+      "string": "cBCäPcm9jgü1a5fC"
+     }
+    ]
+   },
+   "volatile": true
+  },
+  {
+   "slug": "random-word-generator",
+   "options": {
+    "count": 10,
+    "type": "any",
+    "starts_with": "s",
+    "min_length": 3,
+    "capitalize": false,
+    "unique": true,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "snail",
+    "count": 10,
+    "matchingWords": 59,
+    "type": "any",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "allValues": "snail\nscarlet\nsparrow\nsuper\nsand\nshell\nsmart\nsunny\nsweet\nsaddle",
+    "words": [
+     {
+      "no": 1,
+      "word": "snail",
+      "length": 5
+     },
+     {
+      "no": 2,
+      "word": "scarlet",
+      "length": 7
+     },
+     {
+      "no": 3,
+      "word": "sparrow",
+      "length": 7
+     },
+     {
+      "no": 4,
+      "word": "super",
+      "length": 5
+     },
+     {
+      "no": 5,
+      "word": "sand",
+      "length": 4
+     },
+     {
+      "no": 6,
+      "word": "shell",
+      "length": 5
+     },
+     {
+      "no": 7,
+      "word": "smart",
+      "length": 5
+     },
+     {
+      "no": 8,
+      "word": "sunny",
+      "length": 5
+     },
+     {
+      "no": 9,
+      "word": "sweet",
+      "length": 5
+     },
+     {
+      "no": 10,
+      "word": "saddle",
+      "length": 6
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-hex-bytes-generator",
+   "options": {
+    "bytes": 16,
+    "count": 3,
+    "format": "hex"
+   },
+   "ok": {
+    "answer": "a084851bed6721b98e4d08085cc8ff99",
+    "count": 3,
+    "bytes": 16,
+    "bits": 128,
+    "format": "hex",
+    "randomness": "Cryptographically secure (secrets.SystemRandom)",
+    "allValues": "a084851bed6721b98e4d08085cc8ff99\na06ca491c470fc1adf729d58b3f0f6a5\n36756ab65a6a9457b54697b908e930d5",
+    "values": [
+     {
+      "no": 1,
+      "value": "a084851bed6721b98e4d08085cc8ff99"
+     },
+     {
+      "no": 2,
+      "value": "a06ca491c470fc1adf729d58b3f0f6a5"
+     },
+     {
+      "no": 3,
+      "value": "36756ab65a6a9457b54697b908e930d5"
+     }
+    ]
+   },
+   "volatile": true
+  },
+  {
+   "slug": "weighted-random-selector",
+   "options": {
+    "items": "Common, 70\nRare, 25\nEpic, 5",
+    "draws": 1,
+    "with_replacement": true,
+    "seed": "demo-1"
+   },
+   "ok": {
+    "answer": "Common",
+    "items": 3,
+    "draws": 1,
+    "withReplacement": true,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "picks": "Common",
+    "distribution": [
+     {
+      "item": "Common",
+      "weight": 70.0,
+      "expectedPercent": 70.0,
+      "drawn": 1,
+      "observedPercent": 100.0
+     },
+     {
+      "item": "Rare",
+      "weight": 25.0,
+      "expectedPercent": 25.0,
+      "drawn": 0,
+      "observedPercent": 0.0
+     },
+     {
+      "item": "Epic",
+      "weight": 5.0,
+      "expectedPercent": 5.0,
+      "drawn": 0,
+      "observedPercent": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "slug": "username-generator",
+   "options": {
+    "seed": "s1",
+    "count": 8,
+    "style": "adjective_noun_number",
+    "separator": "dot",
+    "lowercase": false
+   },
+   "ok": {
+    "answer": "Sleek.Violin.23",
+    "count": 8,
+    "style": "adjective_noun_number",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "allValues": "Sleek.Violin.23\nHardy.Raven.704\nPolite.Ribbon.141\nFancy.Zebra.907\nTrue.Frog.98\nModern.Meteor.171\nLunar.Bear.533\nPale.Compass.637",
+    "usernames": [
+     {
+      "no": 1,
+      "username": "Sleek.Violin.23",
+      "length": 15
+     },
+     {
+      "no": 2,
+      "username": "Hardy.Raven.704",
+      "length": 15
+     },
+     {
+      "no": 3,
+      "username": "Polite.Ribbon.141",
+      "length": 17
+     },
+     {
+      "no": 4,
+      "username": "Fancy.Zebra.907",
+      "length": 15
+     },
+     {
+      "no": 5,
+      "username": "True.Frog.98",
+      "length": 12
+     },
+     {
+      "no": 6,
+      "username": "Modern.Meteor.171",
+      "length": 17
+     },
+     {
+      "no": 7,
+      "username": "Lunar.Bear.533",
+      "length": 14
+     },
+     {
+      "no": 8,
+      "username": "Pale.Compass.637",
+      "length": 16
+     }
+    ]
+   }
+  },
+  {
+   "slug": "username-generator",
+   "options": {
+    "seed": "s2",
+    "count": 5,
+    "style": "noun_verb"
+   },
+   "ok": {
+    "answer": "ember_mend",
+    "count": 5,
+    "style": "noun_verb",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "allValues": "ember_mend\nfox_plant\nfalcon_sing\nhorizon_skate\nmoth_glide",
+    "usernames": [
+     {
+      "no": 1,
+      "username": "ember_mend",
+      "length": 10
+     },
+     {
+      "no": 2,
+      "username": "fox_plant",
+      "length": 9
+     },
+     {
+      "no": 3,
+      "username": "falcon_sing",
+      "length": 11
+     },
+     {
+      "no": 4,
+      "username": "horizon_skate",
+      "length": 13
+     },
+     {
+      "no": 5,
+      "username": "moth_glide",
+      "length": 10
+     }
+    ]
+   }
+  },
+  {
+   "slug": "username-generator",
+   "options": {
+    "seed": "s3",
+    "count": 5,
+    "style": "single_word",
+    "max_length": 6
+   },
+   "ok": {
+    "answer": "bear11",
+    "count": 5,
+    "style": "single_word",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "allValues": "bear11\nwren55\ndune32\nowl665\nbee270",
+    "usernames": [
+     {
+      "no": 1,
+      "username": "bear11",
+      "length": 6
+     },
+     {
+      "no": 2,
+      "username": "wren55",
+      "length": 6
+     },
+     {
+      "no": 3,
+      "username": "dune32",
+      "length": 6
+     },
+     {
+      "no": 4,
+      "username": "owl665",
+      "length": 6
+     },
+     {
+      "no": 5,
+      "username": "bee270",
+      "length": 6
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-name-generator",
+   "options": {
+    "seed": "names",
+    "count": 12,
+    "gender": "any",
+    "format": "first_middle_last"
+   },
+   "ok": {
+    "answer": "Riley Riley Torres",
+    "count": 12,
+    "gender": "any",
+    "origin": "international",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "allValues": "Riley Riley Torres\nRohan Finley Morris\nBella Finley Gutierrez\nAlex Jamie Peterson\nHannah Sage Sanders\nSimon Jordan Campbell\nYara Reese James\nJonas Taylor Anderson\nChloe Kai Ramos\nArjun Reese Murphy\nIvan Quinn Thompson\nVictor Skyler Flores",
+    "names": [
+     {
+      "no": 1,
+      "name": "Riley Riley Torres",
+      "first": "Riley",
+      "last": "Torres",
+      "gender": "neutral"
+     },
+     {
+      "no": 2,
+      "name": "Rohan Finley Morris",
+      "first": "Rohan",
+      "last": "Morris",
+      "gender": "male"
+     },
+     {
+      "no": 3,
+      "name": "Bella Finley Gutierrez",
+      "first": "Bella",
+      "last": "Gutierrez",
+      "gender": "female"
+     },
+     {
+      "no": 4,
+      "name": "Alex Jamie Peterson",
+      "first": "Alex",
+      "last": "Peterson",
+      "gender": "neutral"
+     },
+     {
+      "no": 5,
+      "name": "Hannah Sage Sanders",
+      "first": "Hannah",
+      "last": "Sanders",
+      "gender": "female"
+     },
+     {
+      "no": 6,
+      "name": "Simon Jordan Campbell",
+      "first": "Simon",
+      "last": "Campbell",
+      "gender": "male"
+     },
+     {
+      "no": 7,
+      "name": "Yara Reese James",
+      "first": "Yara",
+      "last": "James",
+      "gender": "female"
+     },
+     {
+      "no": 8,
+      "name": "Jonas Taylor Anderson",
+      "first": "Jonas",
+      "last": "Anderson",
+      "gender": "male"
+     },
+     {
+      "no": 9,
+      "name": "Chloe Kai Ramos",
+      "first": "Chloe",
+      "last": "Ramos",
+      "gender": "female"
+     },
+     {
+      "no": 10,
+      "name": "Arjun Reese Murphy",
+      "first": "Arjun",
+      "last": "Murphy",
+      "gender": "male"
+     },
+     {
+      "no": 11,
+      "name": "Ivan Quinn Thompson",
+      "first": "Ivan",
+      "last": "Thompson",
+      "gender": "male"
+     },
+     {
+      "no": 12,
+      "name": "Victor Skyler Flores",
+      "first": "Victor",
+      "last": "Flores",
+      "gender": "male"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-name-generator",
+   "options": {
+    "seed": "kh",
+    "count": 6,
+    "origin": "khmer",
+    "format": "last_first"
+   },
+   "ok": {
+    "answer": "Phan Piseth",
+    "count": 6,
+    "gender": "any",
+    "origin": "khmer",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "allValues": "Phan Piseth\nOuk Reaksmey\nOuk Kiri\nOuk Sovanny\nSar Maly\nSar Rotha",
+    "names": [
+     {
+      "no": 1,
+      "name": "Phan Piseth",
+      "first": "Piseth",
+      "last": "Phan",
+      "gender": "male"
+     },
+     {
+      "no": 2,
+      "name": "Ouk Reaksmey",
+      "first": "Reaksmey",
+      "last": "Ouk",
+      "gender": "neutral"
+     },
+     {
+      "no": 3,
+      "name": "Ouk Kiri",
+      "first": "Kiri",
+      "last": "Ouk",
+      "gender": "female"
+     },
+     {
+      "no": 4,
+      "name": "Ouk Sovanny",
+      "first": "Sovanny",
+      "last": "Ouk",
+      "gender": "neutral"
+     },
+     {
+      "no": 5,
+      "name": "Sar Maly",
+      "first": "Maly",
+      "last": "Sar",
+      "gender": "male"
+     },
+     {
+      "no": 6,
+      "name": "Sar Rotha",
+      "first": "Rotha",
+      "last": "Sar",
+      "gender": "male"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "fake-profile-generator",
+   "options": {
+    "seed": "people",
+    "count": 3,
+    "domain": "example.org"
+   },
+   "ok": {
+    "answer": "Blake Walker <blake.walker73@example.org>",
+    "count": 3,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "phoneNote": "Phone numbers use the reserved 555-01xx fictional range.",
+    "profilesJson": "[\n  {\n    \"name\": \"Blake Walker\",\n    \"gender\": \"male\",\n    \"username\": \"blake.walker73\",\n    \"email\": \"blake.walker73@example.org\",\n    \"phone\": \"+1 555-0122\",\n    \"birthDate\": \"1961-12-08\",\n    \"age\": 64,\n    \"job\": \"Operations Coordinator\",\n    \"address\": \"1350 Highland Road, Specimen Falls\",\n    \"customerId\": \"TEST-38574413\"\n  },\n  {\n    \"name\": \"Jordan Flores\",\n    \"gender\": \"neutral\",\n    \"username\": \"jordan.flores82\",\n    \"email\": \"jordan.flores82@example.org\",\n    \"phone\": \"+1 555-0105\",\n    \"birthDate\": \"1980-11-24\",\n    \"age\": 45,\n    \"job\": \"Network Administrator\",\n    \"address\": \"9811 Mill Court, Demoville\",\n    \"customerId\": \"TEST-23287499\"\n  },\n  {\n    \"name\": \"Max Torres\",\n    \"gender\": \"male\",\n    \"username\": \"max.torres56\",\n    \"email\": \"max.torres56@example.org\",\n    \"phone\": \"+1 555-0158\",\n    \"birthDate\": \"1978-02-01\",\n    \"age\": 47,\n    \"job\": \"Operations Coordinator\",\n    \"address\": \"8424 Center Avenue, Trialport\",\n    \"customerId\": \"TEST-00076329\"\n  }\n]",
+    "profiles": [
+     {
+      "no": 1,
+      "name": "Blake Walker",
+      "gender": "male",
+      "username": "blake.walker73",
+      "email": "blake.walker73@example.org",
+      "phone": "+1 555-0122",
+      "birthDate": "1961-12-08",
+      "age": 64,
+      "job": "Operations Coordinator",
+      "address": "1350 Highland Road, Specimen Falls",
+      "customerId": "TEST-38574413"
+     },
+     {
+      "no": 2,
+      "name": "Jordan Flores",
+      "gender": "neutral",
+      "username": "jordan.flores82",
+      "email": "jordan.flores82@example.org",
+      "phone": "+1 555-0105",
+      "birthDate": "1980-11-24",
+      "age": 45,
+      "job": "Network Administrator",
+      "address": "9811 Mill Court, Demoville",
+      "customerId": "TEST-23287499"
+     },
+     {
+      "no": 3,
+      "name": "Max Torres",
+      "gender": "male",
+      "username": "max.torres56",
+      "email": "max.torres56@example.org",
+      "phone": "+1 555-0158",
+      "birthDate": "1978-02-01",
+      "age": 47,
+      "job": "Operations Coordinator",
+      "address": "8424 Center Avenue, Trialport",
+      "customerId": "TEST-00076329"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-email-address-generator",
+   "options": {
+    "seed": "mail",
+    "count": 6,
+    "style": "plus_tag"
+   },
+   "ok": {
+    "answer": "emma.nelson+ribbon@example.com",
+    "count": 6,
+    "domain": "example.com",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "domainNote": "These domains are reserved for documentation and tests, so no mail can reach a real person.",
+    "allValues": "emma.nelson+ribbon@example.com\nharper.parker+castle@example.com\nrowan.adams+oak@example.com\nriley.wright+pebble@example.com\numar.wood+window@example.com\npaul.long+gecko@example.com",
+    "emails": [
+     {
+      "no": 1,
+      "email": "emma.nelson+ribbon@example.com"
+     },
+     {
+      "no": 2,
+      "email": "harper.parker+castle@example.com"
+     },
+     {
+      "no": 3,
+      "email": "rowan.adams+oak@example.com"
+     },
+     {
+      "no": 4,
+      "email": "riley.wright+pebble@example.com"
+     },
+     {
+      "no": 5,
+      "email": "umar.wood+window@example.com"
+     },
+     {
+      "no": 6,
+      "email": "paul.long+gecko@example.com"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-email-address-generator",
+   "options": {
+    "seed": "mail2",
+    "count": 4,
+    "style": "random_id"
+   },
+   "ok": {
+    "answer": "userbbp5uusv@example.com",
+    "count": 4,
+    "domain": "example.com",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "domainNote": "These domains are reserved for documentation and tests, so no mail can reach a real person.",
+    "allValues": "userbbp5uusv@example.com\nuserw9qswqar@example.com\nusera48g2say@example.com\nuserm5288axg@example.com",
+    "emails": [
+     {
+      "no": 1,
+      "email": "userbbp5uusv@example.com"
+     },
+     {
+      "no": 2,
+      "email": "userw9qswqar@example.com"
+     },
+     {
+      "no": 3,
+      "email": "usera48g2say@example.com"
+     },
+     {
+      "no": 4,
+      "email": "userm5288axg@example.com"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-email-address-generator",
+   "options": {
+    "seed": "mail3",
+    "count": 4,
+    "style": "username"
+   },
+   "ok": {
+    "answer": "rapidheron34@example.com",
+    "count": 4,
+    "domain": "example.com",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "domainNote": "These domains are reserved for documentation and tests, so no mail can reach a real person.",
+    "allValues": "rapidheron34@example.com\nsandysunrise36@example.com\ngranddune68@example.com\nsapphiredune83@example.com",
+    "emails": [
+     {
+      "no": 1,
+      "email": "rapidheron34@example.com"
+     },
+     {
+      "no": 2,
+      "email": "sandysunrise36@example.com"
+     },
+     {
+      "no": 3,
+      "email": "granddune68@example.com"
+     },
+     {
+      "no": 4,
+      "email": "sapphiredune83@example.com"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-company-brand-name-generator",
+   "options": {
+    "seed": "co",
+    "count": 9,
+    "industry": "tech",
+    "style": "mixed"
+   },
+   "ok": {
+    "answer": "Junipermeadow",
+    "count": 9,
+    "industry": "tech",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "trademarkNote": "Names are random ideas. Check trademarks and domain names before you use one.",
+    "allValues": "Junipermeadow\nVerinexa\nHorizon Networks\nBlue Works\nAtlas Digital\nNovaora\nJunipergolden\nStone Logic\nAtlas Networks",
+    "names": [
+     {
+      "no": 1,
+      "name": "Junipermeadow"
+     },
+     {
+      "no": 2,
+      "name": "Verinexa"
+     },
+     {
+      "no": 3,
+      "name": "Horizon Networks"
+     },
+     {
+      "no": 4,
+      "name": "Blue Works"
+     },
+     {
+      "no": 5,
+      "name": "Atlas Digital"
+     },
+     {
+      "no": 6,
+      "name": "Novaora"
+     },
+     {
+      "no": 7,
+      "name": "Junipergolden"
+     },
+     {
+      "no": 8,
+      "name": "Stone Logic"
+     },
+     {
+      "no": 9,
+      "name": "Atlas Networks"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-address-generator",
+   "options": {
+    "seed": "addr",
+    "count": 4,
+    "country": "cambodia"
+   },
+   "ok": {
+    "answer": "No. 91, St. 528, Example Khan 7, Sample City 12888, Cambodia (fictional)",
+    "count": 4,
+    "country": "cambodia",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "addressNote": "Streets, cities and postal codes are invented and may not exist. Do not use them to ship or register anything.",
+    "allValues": "No. 91, St. 528, Example Khan 7, Sample City 12888, Cambodia (fictional)\nNo. 256, St. 24, Example Khan 8, Sample City 12212, Cambodia (fictional)\nNo. 30, St. 184, Example Khan 4, Sample City 12860, Cambodia (fictional)\nNo. 90, St. 25, Example Khan 6, Sample City 12734, Cambodia (fictional)",
+    "addresses": [
+     {
+      "no": 1,
+      "street": "No. 91, St. 528",
+      "district": "Example Khan 7",
+      "city": "Sample City",
+      "postalCode": "12888",
+      "country": "Cambodia (fictional)",
+      "fullAddress": "No. 91, St. 528, Example Khan 7, Sample City 12888, Cambodia (fictional)"
+     },
+     {
+      "no": 2,
+      "street": "No. 256, St. 24",
+      "district": "Example Khan 8",
+      "city": "Sample City",
+      "postalCode": "12212",
+      "country": "Cambodia (fictional)",
+      "fullAddress": "No. 256, St. 24, Example Khan 8, Sample City 12212, Cambodia (fictional)"
+     },
+     {
+      "no": 3,
+      "street": "No. 30, St. 184",
+      "district": "Example Khan 4",
+      "city": "Sample City",
+      "postalCode": "12860",
+      "country": "Cambodia (fictional)",
+      "fullAddress": "No. 30, St. 184, Example Khan 4, Sample City 12860, Cambodia (fictional)"
+     },
+     {
+      "no": 4,
+      "street": "No. 90, St. 25",
+      "district": "Example Khan 6",
+      "city": "Sample City",
+      "postalCode": "12734",
+      "country": "Cambodia (fictional)",
+      "fullAddress": "No. 90, St. 25, Example Khan 6, Sample City 12734, Cambodia (fictional)"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-address-generator",
+   "options": {
+    "seed": "addr2",
+    "count": 3
+   },
+   "ok": {
+    "answer": "5212 Oak Drive, Unit 36, Sampleburg 68128, Exampleland (fictional)",
+    "count": 3,
+    "country": "generic",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "dataType": "Synthetic test data: invented, not a real person, business or address. Safe for demos and testing.",
+    "addressNote": "Streets, cities and postal codes are invented and may not exist. Do not use them to ship or register anything.",
+    "allValues": "5212 Oak Drive, Unit 36, Sampleburg 68128, Exampleland (fictional)\n3633 Prospect Lane, Unit 25, Fakeham 84581, Exampleland (fictional)\n7782 Bridge Court, Unit 35, Mockford 51300, Exampleland (fictional)",
+    "addresses": [
+     {
+      "no": 1,
+      "street": "5212 Oak Drive",
+      "district": "Unit 36",
+      "city": "Sampleburg",
+      "postalCode": "68128",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "5212 Oak Drive, Unit 36, Sampleburg 68128, Exampleland (fictional)"
+     },
+     {
+      "no": 2,
+      "street": "3633 Prospect Lane",
+      "district": "Unit 25",
+      "city": "Fakeham",
+      "postalCode": "84581",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "3633 Prospect Lane, Unit 25, Fakeham 84581, Exampleland (fictional)"
+     },
+     {
+      "no": 3,
+      "street": "7782 Bridge Court",
+      "district": "Unit 35",
+      "city": "Mockford",
+      "postalCode": "51300",
+      "country": "Exampleland (fictional)",
+      "fullAddress": "7782 Bridge Court, Unit 35, Mockford 51300, Exampleland (fictional)"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "dice-roller",
+   "options": {
+    "seed": "dice",
+    "notation": "4d6kl1 + 2d20kh1 - 3 + d8",
+    "rolls": 5
+   },
+   "ok": {
+    "answer": "18, 12, 24, 7, 12",
+    "notation": "4d6kl1+2d20kh1-3+d8",
+    "rolls": 5,
+    "possibleMin": 0,
+    "possibleMax": 31,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "rollsTable": [
+     {
+      "roll": 1,
+      "dice": "4d6kl1: 3 (4) (3) (4) | 2d20kh1: 17 (7) | 1d8: 1",
+      "modifier": -3,
+      "total": 18
+     },
+     {
+      "roll": 2,
+      "dice": "4d6kl1: (4) (2) (2) 1 | 2d20kh1: 9 (7) | 1d8: 5",
+      "modifier": -3,
+      "total": 12
+     },
+     {
+      "roll": 3,
+      "dice": "4d6kl1: (2) (5) 1 (2) | 2d20kh1: (11) 19 | 1d8: 7",
+      "modifier": -3,
+      "total": 24
+     },
+     {
+      "roll": 4,
+      "dice": "4d6kl1: (5) 1 (1) (3) | 2d20kh1: 6 (5) | 1d8: 3",
+      "modifier": -3,
+      "total": 7
+     },
+     {
+      "roll": 5,
+      "dice": "4d6kl1: 1 (5) (2) (6) | 2d20kh1: 7 (4) | 1d8: 7",
+      "modifier": -3,
+      "total": 12
+     }
+    ],
+    "lowest": 7,
+    "highest": 24,
+    "average": 14.6,
+    "sum": 73
+   }
+  },
+  {
+   "slug": "dice-roller",
+   "options": {
+    "seed": "dice2",
+    "notation": "d20"
+   },
+   "ok": {
+    "answer": 20,
+    "notation": "d20",
+    "rolls": 1,
+    "possibleMin": 1,
+    "possibleMax": 20,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "rollsTable": [
+     {
+      "roll": 1,
+      "dice": "1d20: 20",
+      "modifier": 0,
+      "total": 20
+     }
+    ]
+   }
+  },
+  {
+   "slug": "dice-roller",
+   "options": {
+    "notation": "200d6"
+   },
+   "error": {
+    "code": "INVALID_DICE",
+    "message": "You can roll 1 to 100 dice at once."
+   }
+  },
+  {
+   "slug": "dice-roller",
+   "options": {
+    "notation": "2x6"
+   },
+   "error": {
+    "code": "INVALID_DICE",
+    "message": "'2x6' is not valid dice notation. Use forms like d20, 3d6+2, 4d6kl1 or 2d20kh1+5."
+   }
+  },
+  {
+   "slug": "coin-flip-simulator",
+   "options": {
+    "seed": "coin",
+    "flips": 40,
+    "heads_chance": 33.3,
+    "heads_label": "Yes",
+    "tails_label": "No"
+   },
+   "ok": {
+    "answer": "Yes 17 : No 23",
+    "flips": 40,
+    "headsCount": 17,
+    "tailsCount": 23,
+    "headsPercent": 42.5,
+    "tailsPercent": 57.5,
+    "longestStreak": 5,
+    "headsChance": 33.3,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "sequence": "H H H T T T H H T T T H H H T T H H T H T T T T T H T T H T H H T T T H T H T T"
+   }
+  },
+  {
+   "slug": "coin-flip-simulator",
+   "options": {
+    "seed": "coin1",
+    "flips": 1
+   },
+   "ok": {
+    "answer": "Tails",
+    "flips": 1,
+    "headsCount": 0,
+    "tailsCount": 1,
+    "headsPercent": 0.0,
+    "tailsPercent": 100.0,
+    "headsChance": 50.0,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "sequence": "T"
+   }
+  },
+  {
+   "slug": "coin-flip-simulator",
+   "options": {
+    "heads_chance": "abc"
+   },
+   "error": {
+    "code": "INVALID_NUMBER",
+    "message": "Heads chance (%) must be a number, not 'abc'."
+   }
+  },
+  {
+   "slug": "lottery-number-generator",
+   "options": {
+    "seed": "lotto",
+    "pick": 5,
+    "pool": 69,
+    "tickets": 3,
+    "bonus_pick": 1,
+    "bonus_pool": 26
+   },
+   "ok": {
+    "answer": "11 - 22 - 47 - 51 - 66  +  09",
+    "tickets": 3,
+    "pick": 5,
+    "pool": 69,
+    "oddsOneIn": "11,238,513",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "note": "Every combination is equally likely. Random numbers do not improve your odds, and nothing here predicts a draw.",
+    "ticketsTable": [
+     {
+      "ticket": 1,
+      "numbers": "11 - 22 - 47 - 51 - 66",
+      "bonus": "09"
+     },
+     {
+      "ticket": 2,
+      "numbers": "23 - 24 - 27 - 53 - 64",
+      "bonus": "04"
+     },
+     {
+      "ticket": 3,
+      "numbers": "09 - 13 - 17 - 19 - 31",
+      "bonus": "10"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "lottery-number-generator",
+   "options": {
+    "seed": "lotto2",
+    "pick": 6,
+    "pool": 120,
+    "tickets": 2
+   },
+   "ok": {
+    "answer": "15 - 17 - 19 - 102 - 113 - 115",
+    "tickets": 2,
+    "pick": 6,
+    "pool": 120,
+    "oddsOneIn": "3,652,745,460",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "note": "Every combination is equally likely. Random numbers do not improve your odds, and nothing here predicts a draw.",
+    "ticketsTable": [
+     {
+      "ticket": 1,
+      "numbers": "15 - 17 - 19 - 102 - 113 - 115"
+     },
+     {
+      "ticket": 2,
+      "numbers": "32 - 47 - 70 - 75 - 78 - 117"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "lottery-number-generator",
+   "options": {
+    "pick": 8,
+    "pool": 7
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "You cannot pick 8 different numbers from 1 to 7. Lower 'numbers to pick' or raise the highest number."
+   }
+  },
+  {
+   "slug": "playing-card-shuffler-drawer",
+   "options": {
+    "seed": "cards",
+    "decks": 2,
+    "jokers": true,
+    "draw": 7,
+    "hands": 3
+   },
+   "ok": {
+    "answer": "K♦  3♣  8♦  2♣  10♣  J♥  J♥",
+    "deckSize": 108,
+    "cardsDrawn": 21,
+    "cardsLeft": 87,
+    "hands": 3,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "handsTable": [
+     {
+      "hand": 1,
+      "cards": "K♦  3♣  8♦  2♣  10♣  J♥  J♥",
+      "names": "King of Diamonds, 3 of Clubs, 8 of Diamonds, 2 of Clubs, 10 of Clubs, Jack of Hearts, Jack of Hearts"
+     },
+     {
+      "hand": 2,
+      "cards": "2♣  9♥  5♠  7♠  8♣  J♣  Q♦",
+      "names": "2 of Clubs, 9 of Hearts, 5 of Spades, 7 of Spades, 8 of Clubs, Jack of Clubs, Queen of Diamonds"
+     },
+     {
+      "hand": 3,
+      "cards": "5♥  6♠  6♥  A♣  7♥  6♦  Joker",
+      "names": "5 of Hearts, 6 of Spades, 6 of Hearts, Ace of Clubs, 7 of Hearts, 6 of Diamonds, Joker"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-team-generator",
+   "options": {
+    "seed": "teams",
+    "names": "Ann\nBob\nCara\nDan\nEve\nfay\nFay\nGus",
+    "teams": 3,
+    "team_prefix": "Squad"
+   },
+   "ok": {
+    "answer": "3 teams of 2-3",
+    "people": 7,
+    "teams": 3,
+    "smallestTeam": 2,
+    "largestTeam": 3,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "teamsTable": [
+     {
+      "team": "Squad 1",
+      "size": 3,
+      "members": "fay, Dan, Ann"
+     },
+     {
+      "team": "Squad 2",
+      "size": 2,
+      "members": "Bob, Cara"
+     },
+     {
+      "team": "Squad 3",
+      "size": 2,
+      "members": "Eve, Gus"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "spin-wheel-decision-maker",
+   "options": {
+    "seed": "wheel",
+    "options": "Pizza\nSushi\nTacos\nCurry",
+    "spins": 4,
+    "eliminate": true
+   },
+   "ok": {
+    "answer": "Tacos",
+    "options": 4,
+    "spins": 4,
+    "removeWinners": true,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "spinsTable": [
+     {
+      "spin": 1,
+      "winner": "Tacos"
+     },
+     {
+      "spin": 2,
+      "winner": "Pizza"
+     },
+     {
+      "spin": 3,
+      "winner": "Sushi"
+     },
+     {
+      "spin": 4,
+      "winner": "Curry"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "bingo-card-generator",
+   "options": {
+    "seed": "bingo",
+    "cards": 2,
+    "call_sequence": true,
+    "free_space": false
+   },
+   "ok": {
+    "answer": "2 bingo cards (5x5, numbers 1-75)",
+    "cards": 2,
+    "freeSpace": false,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "callSequence": "B1 O71 G50 N32 N34 G53 B8 G49 O66 O74 N33 I27 B14 G47 I30 I22 N39 B13 O65 O68 N45 N37 B11 O75 B5 N43 I25 B12 B9 I23 I17 G59 N41 I19 I24 O62 N35 I18 I20 N38 B10 G46 O69 N42 G60 G52 O63 B2 B6 N31 G58 I29 G51 O64 O73 I26 N36 B15 I28 N40 G54 O61 G56 I21 G57 G48 O72 B4 G55 I16 O70 B3 N44 B7 O67",
+    "cardsTable": [
+     {
+      "card": 1,
+      "row": 1,
+      "B": 3,
+      "I": 17,
+      "N": 32,
+      "G": 51,
+      "O": 63
+     },
+     {
+      "card": 1,
+      "row": 2,
+      "B": 4,
+      "I": 19,
+      "N": 33,
+      "G": 52,
+      "O": 66
+     },
+     {
+      "card": 1,
+      "row": 3,
+      "B": 7,
+      "I": 20,
+      "N": 36,
+      "G": 53,
+      "O": 70
+     },
+     {
+      "card": 1,
+      "row": 4,
+      "B": 11,
+      "I": 22,
+      "N": 40,
+      "G": 57,
+      "O": 73
+     },
+     {
+      "card": 1,
+      "row": 5,
+      "B": 15,
+      "I": 26,
+      "N": 41,
+      "G": 60,
+      "O": 75
+     },
+     {
+      "card": 2,
+      "row": 1,
+      "B": 3,
+      "I": 16,
+      "N": 34,
+      "G": 52,
+      "O": 66
+     },
+     {
+      "card": 2,
+      "row": 2,
+      "B": 9,
+      "I": 18,
+      "N": 36,
+      "G": 53,
+      "O": 67
+     },
+     {
+      "card": 2,
+      "row": 3,
+      "B": 11,
+      "I": 19,
+      "N": 38,
+      "G": 54,
+      "O": 70
+     },
+     {
+      "card": 2,
+      "row": 4,
+      "B": 12,
+      "I": 22,
+      "N": 39,
+      "G": 55,
+      "O": 71
+     },
+     {
+      "card": 2,
+      "row": 5,
+      "B": 15,
+      "I": 27,
+      "N": 44,
+      "G": 56,
+      "O": 73
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-color-generator",
+   "options": {
+    "seed": "colors",
+    "count": 6,
+    "scheme": "pastel"
+   },
+   "ok": {
+    "answer": "#E9BADB",
+    "count": 6,
+    "scheme": "pastel",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "allValues": "#E9BADB\n#B2DCE3\n#E9C1D8\n#E3C9F2\n#EFBCF7\n#F0AEC1",
+    "colors": [
+     {
+      "no": 1,
+      "hex": "#E9BADB",
+      "rgb": "rgb(233, 186, 219)",
+      "hsl": "hsl(318, 51%, 82%)",
+      "nearestName": "beige",
+      "textColor": "black"
+     },
+     {
+      "no": 2,
+      "hex": "#B2DCE3",
+      "rgb": "rgb(178, 220, 227)",
+      "hsl": "hsl(189, 47%, 80%)",
+      "nearestName": "beige",
+      "textColor": "black"
+     },
+     {
+      "no": 3,
+      "hex": "#E9C1D8",
+      "rgb": "rgb(233, 193, 216)",
+      "hsl": "hsl(325, 47%, 84%)",
+      "nearestName": "beige",
+      "textColor": "black"
+     },
+     {
+      "no": 4,
+      "hex": "#E3C9F2",
+      "rgb": "rgb(227, 201, 242)",
+      "hsl": "hsl(278, 62%, 87%)",
+      "nearestName": "beige",
+      "textColor": "black"
+     },
+     {
+      "no": 5,
+      "hex": "#EFBCF7",
+      "rgb": "rgb(239, 188, 247)",
+      "hsl": "hsl(292, 79%, 85%)",
+      "nearestName": "beige",
+      "textColor": "black"
+     },
+     {
+      "no": 6,
+      "hex": "#F0AEC1",
+      "rgb": "rgb(240, 174, 193)",
+      "hsl": "hsl(342, 69%, 81%)",
+      "nearestName": "pink",
+      "textColor": "black"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-color-generator",
+   "options": {
+    "seed": "gray",
+    "count": 3,
+    "scheme": "grayscale"
+   },
+   "ok": {
+    "answer": "#D6D6D6",
+    "count": 3,
+    "scheme": "grayscale",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "allValues": "#D6D6D6\n#565656\n#D9D9D9",
+    "colors": [
+     {
+      "no": 1,
+      "hex": "#D6D6D6",
+      "rgb": "rgb(214, 214, 214)",
+      "hsl": "hsl(140, 0%, 84%)",
+      "nearestName": "beige",
+      "textColor": "black"
+     },
+     {
+      "no": 2,
+      "hex": "#565656",
+      "rgb": "rgb(86, 86, 86)",
+      "hsl": "hsl(118, 0%, 34%)",
+      "nearestName": "brown",
+      "textColor": "white"
+     },
+     {
+      "no": 3,
+      "hex": "#D9D9D9",
+      "rgb": "rgb(217, 217, 217)",
+      "hsl": "hsl(36, 0%, 85%)",
+      "nearestName": "beige",
+      "textColor": "black"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-ip-address-generator",
+   "options": {
+    "seed": "ip4",
+    "count": 6,
+    "version": "4",
+    "range": "public"
+   },
+   "ok": {
+    "answer": "188.136.134.96",
+    "count": 6,
+    "version": "IPv4",
+    "range": "public",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "note": "Random public-range addresses may belong to real servers. Do not scan, connect to or block them.",
+    "allValues": "188.136.134.96\n173.206.111.35\n181.115.252.211\n86.242.31.163\n164.101.237.68\n195.238.30.15",
+    "addresses": [
+     {
+      "no": 1,
+      "ip": "188.136.134.96",
+      "scope": "public"
+     },
+     {
+      "no": 2,
+      "ip": "173.206.111.35",
+      "scope": "public"
+     },
+     {
+      "no": 3,
+      "ip": "181.115.252.211",
+      "scope": "public"
+     },
+     {
+      "no": 4,
+      "ip": "86.242.31.163",
+      "scope": "public"
+     },
+     {
+      "no": 5,
+      "ip": "164.101.237.68",
+      "scope": "public"
+     },
+     {
+      "no": 6,
+      "ip": "195.238.30.15",
+      "scope": "public"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-ip-address-generator",
+   "options": {
+    "seed": "ip4p",
+    "count": 6,
+    "version": "4",
+    "range": "private"
+   },
+   "ok": {
+    "answer": "192.168.209.90",
+    "count": 6,
+    "version": "IPv4",
+    "range": "private",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "note": "Private ranges are not reachable from the internet.",
+    "allValues": "192.168.209.90\n192.168.198.72\n10.200.175.31\n192.168.80.218\n192.168.5.97\n172.26.251.156",
+    "addresses": [
+     {
+      "no": 1,
+      "ip": "192.168.209.90",
+      "scope": "private"
+     },
+     {
+      "no": 2,
+      "ip": "192.168.198.72",
+      "scope": "private"
+     },
+     {
+      "no": 3,
+      "ip": "10.200.175.31",
+      "scope": "private"
+     },
+     {
+      "no": 4,
+      "ip": "192.168.80.218",
+      "scope": "private"
+     },
+     {
+      "no": 5,
+      "ip": "192.168.5.97",
+      "scope": "private"
+     },
+     {
+      "no": 6,
+      "ip": "172.26.251.156",
+      "scope": "private"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-ip-address-generator",
+   "options": {
+    "seed": "ip6",
+    "count": 4,
+    "version": "6",
+    "range": "public",
+    "compressed": false
+   },
+   "ok": {
+    "answer": "23a2:eae6:83e9:bedc:427e:e55d:ea21:b829",
+    "count": 4,
+    "version": "IPv6",
+    "range": "public",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "note": "Random public-range addresses may belong to real servers. Do not scan, connect to or block them.",
+    "allValues": "23a2:eae6:83e9:bedc:427e:e55d:ea21:b829\n254c:bd4c:c0d1:9868:5522:3867:1358:e8ad\n214f:6ba3:07e6:8bc8:041a:ec2b:3470:b64a\n2205:9cb7:ed47:1a8f:97df:4895:0f01:f7a9",
+    "addresses": [
+     {
+      "no": 1,
+      "ip": "23a2:eae6:83e9:bedc:427e:e55d:ea21:b829",
+      "scope": "public"
+     },
+     {
+      "no": 2,
+      "ip": "254c:bd4c:c0d1:9868:5522:3867:1358:e8ad",
+      "scope": "public"
+     },
+     {
+      "no": 3,
+      "ip": "214f:6ba3:07e6:8bc8:041a:ec2b:3470:b64a",
+      "scope": "public"
+     },
+     {
+      "no": 4,
+      "ip": "2205:9cb7:ed47:1a8f:97df:4895:0f01:f7a9",
+      "scope": "public"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-ip-address-generator",
+   "options": {
+    "seed": "ip6d",
+    "count": 4,
+    "version": "6",
+    "range": "documentation"
+   },
+   "ok": {
+    "answer": "2001:db8:bd1f:8139:cba1:48e4:2f8e:2c8b",
+    "count": 4,
+    "version": "IPv6",
+    "range": "documentation",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "note": "Reserved example ranges (RFC 5737 / RFC 3849). They are never routed, so they are safe in docs and tests.",
+    "allValues": "2001:db8:bd1f:8139:cba1:48e4:2f8e:2c8b\n2001:db8:4122:52c7:fd08:f4f1:43f2:93e4\n2001:db8:a280:9215:ccbb:8a55:b506:8b7a\n2001:db8:30c2:b8df:c2f6:a23b:2b22:384a",
+    "addresses": [
+     {
+      "no": 1,
+      "ip": "2001:db8:bd1f:8139:cba1:48e4:2f8e:2c8b",
+      "scope": "documentation"
+     },
+     {
+      "no": 2,
+      "ip": "2001:db8:4122:52c7:fd08:f4f1:43f2:93e4",
+      "scope": "documentation"
+     },
+     {
+      "no": 3,
+      "ip": "2001:db8:a280:9215:ccbb:8a55:b506:8b7a",
+      "scope": "documentation"
+     },
+     {
+      "no": 4,
+      "ip": "2001:db8:30c2:b8df:c2f6:a23b:2b22:384a",
+      "scope": "documentation"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-date-time-generator",
+   "options": {
+    "seed": "dates",
+    "count": 5,
+    "format": "long",
+    "weekdays_only": true
+   },
+   "ok": {
+    "answer": "02 Apr 2021 21:01:58",
+    "count": 5,
+    "from": "2020-01-01",
+    "to": "2030-12-31",
+    "daysInRange": 4018,
+    "timeZone": "No time zone (treat as UTC)",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "allValues": "02 Apr 2021 21:01:58\n15 Aug 2030 15:50:31\n11 Aug 2026 08:25:27\n29 Aug 2029 23:35:31\n30 Jul 2030 00:32:25",
+    "dates": [
+     {
+      "no": 1,
+      "value": "02 Apr 2021 21:01:58",
+      "weekday": "Friday"
+     },
+     {
+      "no": 2,
+      "value": "15 Aug 2030 15:50:31",
+      "weekday": "Thursday"
+     },
+     {
+      "no": 3,
+      "value": "11 Aug 2026 08:25:27",
+      "weekday": "Tuesday"
+     },
+     {
+      "no": 4,
+      "value": "29 Aug 2029 23:35:31",
+      "weekday": "Wednesday"
+     },
+     {
+      "no": 5,
+      "value": "30 Jul 2030 00:32:25",
+      "weekday": "Tuesday"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-date-time-generator",
+   "options": {
+    "seed": "unix",
+    "count": 3,
+    "format": "unix",
+    "include_time": false
+   },
+   "ok": {
+    "answer": "1859155200",
+    "count": 3,
+    "from": "2020-01-01",
+    "to": "2030-12-31",
+    "daysInRange": 4018,
+    "timeZone": "No time zone (treat as UTC)",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "allValues": "1859155200\n1587427200\n1773446400",
+    "dates": [
+     {
+      "no": 1,
+      "value": "1859155200",
+      "weekday": "Thursday"
+     },
+     {
+      "no": 2,
+      "value": "1587427200",
+      "weekday": "Tuesday"
+     },
+     {
+      "no": 3,
+      "value": "1773446400",
+      "weekday": "Saturday"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-date-time-generator",
+   "options": {
+    "start_date": "2026-12-05",
+    "end_date": "2026-12-06",
+    "weekdays_only": true
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "That range has only weekend days. Turn off 'weekdays only' or widen the range."
+   }
+  },
+  {
+   "slug": "random-word-generator",
+   "options": {
+    "seed": "words",
+    "count": 7,
+    "type": "noun",
+    "starts_with": "s",
+    "capitalize": true
+   },
+   "ok": {
+    "answer": "Salmon",
+    "count": 7,
+    "matchingWords": 22,
+    "type": "noun",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "allValues": "Salmon\nStone\nShell\nSand\nSaddle\nSquirrel\nSunrise",
+    "words": [
+     {
+      "no": 1,
+      "word": "Salmon",
+      "length": 6
+     },
+     {
+      "no": 2,
+      "word": "Stone",
+      "length": 5
+     },
+     {
+      "no": 3,
+      "word": "Shell",
+      "length": 5
+     },
+     {
+      "no": 4,
+      "word": "Sand",
+      "length": 4
+     },
+     {
+      "no": 5,
+      "word": "Saddle",
+      "length": 6
+     },
+     {
+      "no": 6,
+      "word": "Squirrel",
+      "length": 8
+     },
+     {
+      "no": 7,
+      "word": "Sunrise",
+      "length": 7
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-word-generator",
+   "options": {
+    "seed": "words2",
+    "count": 5,
+    "unique": false,
+    "min_length": 7
+   },
+   "ok": {
+    "answer": "thunder",
+    "count": 5,
+    "matchingWords": 29,
+    "type": "any",
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "allValues": "thunder\nlantern\nlighthouse\nwandering\npanther",
+    "words": [
+     {
+      "no": 1,
+      "word": "thunder",
+      "length": 7
+     },
+     {
+      "no": 2,
+      "word": "lantern",
+      "length": 7
+     },
+     {
+      "no": 3,
+      "word": "lighthouse",
+      "length": 10
+     },
+     {
+      "no": 4,
+      "word": "wandering",
+      "length": 9
+     },
+     {
+      "no": 5,
+      "word": "panther",
+      "length": 7
+     }
+    ]
+   }
+  },
+  {
+   "slug": "random-word-generator",
+   "options": {
+    "count": 5,
+    "starts_with": "zzz"
+   },
+   "error": {
+    "code": "INVALID_OPTION",
+    "message": "No words match those settings. Try a shorter prefix or a lower minimum length."
+   }
+  },
+  {
+   "slug": "weighted-random-selector",
+   "options": {
+    "seed": "w",
+    "items": "Gold, 1\nSilver: 3\nBronze;6\nNothing",
+    "draws": 25
+   },
+   "ok": {
+    "answer": "Bronze",
+    "items": 4,
+    "draws": 25,
+    "withReplacement": true,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "picks": "Bronze, Gold, Silver, Gold, Bronze, Silver, Bronze, Bronze, Bronze, Bronze, Silver, Silver, Gold, Bronze, Silver, Silver, Bronze, Bronze, Bronze, Nothing, Silver, Bronze, Silver, Gold, Silver",
+    "distribution": [
+     {
+      "item": "Gold",
+      "weight": 1.0,
+      "expectedPercent": 9.09,
+      "drawn": 4,
+      "observedPercent": 16.0
+     },
+     {
+      "item": "Silver",
+      "weight": 3.0,
+      "expectedPercent": 27.27,
+      "drawn": 9,
+      "observedPercent": 36.0
+     },
+     {
+      "item": "Bronze",
+      "weight": 6.0,
+      "expectedPercent": 54.55,
+      "drawn": 11,
+      "observedPercent": 44.0
+     },
+     {
+      "item": "Nothing",
+      "weight": 1.0,
+      "expectedPercent": 9.09,
+      "drawn": 1,
+      "observedPercent": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "slug": "weighted-random-selector",
+   "options": {
+    "seed": "w2",
+    "items": "A,1\nB,2\nC,3",
+    "draws": 3,
+    "with_replacement": false
+   },
+   "ok": {
+    "answer": "C",
+    "items": 3,
+    "draws": 3,
+    "withReplacement": false,
+    "randomness": "Seeded - repeatable (for testing only)",
+    "seedNote": "Seeded mode gives the same result every time. Use it only for reproducible tests, games and demos, never for passwords, keys or anything that must be unpredictable.",
+    "picks": "C, A, B",
+    "distribution": [
+     {
+      "item": "A",
+      "weight": 1.0,
+      "expectedPercent": 16.67,
+      "drawn": 1,
+      "observedPercent": 33.33
+     },
+     {
+      "item": "B",
+      "weight": 2.0,
+      "expectedPercent": 33.33,
+      "drawn": 1,
+      "observedPercent": 33.33
+     },
+     {
+      "item": "C",
+      "weight": 3.0,
+      "expectedPercent": 50.0,
+      "drawn": 1,
+      "observedPercent": 33.33
+     }
+    ]
+   }
+  },
+  {
+   "slug": "weighted-random-selector",
+   "options": {
+    "items": "A, heavy"
+   },
+   "error": {
+    "code": "INVALID_WEIGHT",
+    "message": "The weight 'heavy' on the line 'A, heavy' is not a number. Write each line as name, weight."
+   }
+  },
+  {
+   "slug": "nanoid-generator",
+   "options": {
+    "alphabet": "custom",
+    "custom_alphabet": "a"
+   },
+   "error": {
+    "code": "INVALID_OPTION",
+    "message": "A custom alphabet needs 2 to 256 different visible characters (no spaces)."
+   }
+  },
+  {
+   "slug": "api-key-secret-generator",
+   "options": {
+    "prefix": "sk live"
+   },
+   "error": {
+    "code": "INVALID_OPTION",
+    "message": "The prefix can only use letters, numbers, underscore, dash and dot."
+   }
+  },
+  {
+   "slug": "pin-code-generator",
+   "options": {
+    "length": 2
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "PIN length must be between 3 and 12."
+   }
+  }
+ ]
+}

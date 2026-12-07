@@ -1,0 +1,776 @@
+{
+ "category": "project-productivity-tools",
+ "generatedAt": "2026-12-07T14:06:04.468790+07:00",
+ "cases": [
+  {
+   "slug": "timesheet-billable-hours-generator",
+   "options": {
+    "entries": "2026-03-02 | 09:00-18:00 | 60 | Website | yes\n2026-03-03 | 08:00-19:00 | 60 | Website | yes\n2026-03-04 | 09:00-13:00 | 0 | Admin | no\n2026-03-05 | 09:30-17:30 | 30 | App | yes",
+    "name": "Sok Dara",
+    "daily_limit": 8.0,
+    "weekly_limit": 40.0,
+    "rate": 50.0,
+    "ot_mult": 1.5,
+    "currency": "$",
+    "format": "json"
+   },
+   "ok": {
+    "answer": "29.50 hours, 2.00 overtime",
+    "totalHours": "29.50",
+    "regularHours": "27.50",
+    "overtimeHours": "2.00",
+    "billableHours": "25.50",
+    "billableAmount": "$1,325.00",
+    "daysWorked": 4,
+    "byDay": [
+     {
+      "date": "2026-03-02",
+      "weekday": "Mon",
+      "hours": "8.00",
+      "regular": "8.00",
+      "overtime": "0.00",
+      "billable hours": "8.00"
+     },
+     {
+      "date": "2026-03-03",
+      "weekday": "Tue",
+      "hours": "10.00",
+      "regular": "8.00",
+      "overtime": "2.00",
+      "billable hours": "10.00"
+     },
+     {
+      "date": "2026-03-04",
+      "weekday": "Wed",
+      "hours": "4.00",
+      "regular": "4.00",
+      "overtime": "0.00",
+      "billable hours": "0.00"
+     },
+     {
+      "date": "2026-03-05",
+      "weekday": "Thu",
+      "hours": "7.50",
+      "regular": "7.50",
+      "overtime": "0.00",
+      "billable hours": "7.50"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "project-milestone-deadline-planner",
+   "options": {
+    "start": "2026-03-02",
+    "tasks": "A | Design | 3 |\nB | Build front end | 2 | A\nC | Build back end | 4 | A\nD | Launch | 1 | B, C",
+    "weekends": false,
+    "deadline": ""
+   },
+   "ok": {
+    "answer": "Project ends 2026-03-11 after 8 working days; critical path A > C > D",
+    "projectStart": "2026-03-02",
+    "projectEnd": "2026-03-11",
+    "totalWorkingDays": 8,
+    "criticalPath": "A > C > D",
+    "schedule": [
+     {
+      "id": "A",
+      "task": "Design",
+      "days": 3,
+      "start": "2026-03-02",
+      "finish": "2026-03-04",
+      "slack days": 0,
+      "critical": "yes",
+      "type": "task"
+     },
+     {
+      "id": "B",
+      "task": "Build front end",
+      "days": 2,
+      "start": "2026-03-05",
+      "finish": "2026-03-06",
+      "slack days": 2,
+      "critical": "",
+      "type": "task"
+     },
+     {
+      "id": "C",
+      "task": "Build back end",
+      "days": 4,
+      "start": "2026-03-05",
+      "finish": "2026-03-10",
+      "slack days": 0,
+      "critical": "yes",
+      "type": "task"
+     },
+     {
+      "id": "D",
+      "task": "Launch",
+      "days": 1,
+      "start": "2026-03-11",
+      "finish": "2026-03-11",
+      "slack days": 0,
+      "critical": "yes",
+      "type": "task"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sprint-velocity-capacity-planner",
+   "options": {
+    "members": "Dara | 10 | 0 | 6\nMaly | 10 | 2 | 6\nVuthy | 10 | 0 | 6",
+    "focus": 0.7,
+    "velocities": "21, 18, 24, 20",
+    "window": 3,
+    "hours_per_point": 0.0
+   },
+   "ok": {
+    "answer": "Commit to about 19 points (93% availability)",
+    "teamFocusHours": 117.6,
+    "fullAttendanceHours": 126.0,
+    "availability": "93.3%",
+    "members": [
+     {
+      "member": "Dara",
+      "available days": "10",
+      "focus hours": "42.0"
+     },
+     {
+      "member": "Maly",
+      "available days": "8",
+      "focus hours": "33.6"
+     },
+     {
+      "member": "Vuthy",
+      "available days": "10",
+      "focus hours": "42.0"
+     }
+    ],
+    "sprintsUsed": 3,
+    "averageVelocity": 20.67,
+    "velocityStdDev": 2.49,
+    "suggestedCommitment": 19,
+    "likelyRange": "16 to 22"
+   }
+  },
+  {
+   "slug": "raci-responsibility-matrix-builder",
+   "options": {
+    "matrix": "task,PM,Dev,QA,Client\nWrite spec,A,R,C,I\nBuild feature,A,R,I,\nTest release,I,C,R,\nSign off,R,,C,A",
+    "format": "json"
+   },
+   "ok": {
+    "answer": "1 problem(s) found",
+    "valid": "no",
+    "tasks": 4,
+    "roles": 4,
+    "responsible": 4,
+    "accountable": 3,
+    "consulted": 3,
+    "informed": 3,
+    "problemList": [
+     {
+      "problem": "'Test release' has no Accountable (A)."
+     }
+    ],
+    "markdownTable": "| Task | PM | Dev | QA | Client |\n|---|---|---|---|---|\n| Write spec | A | R | C | I |\n| Build feature | A | R | I |  |\n| Test release | I | C | R |  |\n| Sign off | R |  | C | A |"
+   }
+  },
+  {
+   "slug": "pert-three-point-estimator",
+   "options": {
+    "tasks": "Design | 2 | 4 | 12\nBuild | 5 | 8 | 17\nTest | 2 | 3 | 8",
+    "unit": "days",
+    "deadline": 0.0
+   },
+   "ok": {
+    "answer": "Expected 17.67 days, 95% between 12.20 and 23.13",
+    "expectedTotal": "17.67 days",
+    "totalStdDev": "2.79",
+    "range68": "14.88 to 20.46",
+    "range95": "12.20 to 23.13",
+    "tasks": [
+     {
+      "task": "Design",
+      "optimistic": "2",
+      "most likely": "4",
+      "pessimistic": "12",
+      "expected": "5.00",
+      "std dev": "1.67",
+      "95% range": "2.00 to 8.27"
+     },
+     {
+      "task": "Build",
+      "optimistic": "5",
+      "most likely": "8",
+      "pessimistic": "17",
+      "expected": "9.00",
+      "std dev": "2.00",
+      "95% range": "5.08 to 12.92"
+     },
+     {
+      "task": "Test",
+      "optimistic": "2",
+      "most likely": "3",
+      "pessimistic": "8",
+      "expected": "3.67",
+      "std dev": "1.00",
+      "95% range": "2.00 to 5.63"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "meeting-agenda-minutes-formatter",
+   "options": {
+    "title": "Weekly project sync",
+    "date": "2026-03-06",
+    "time": "10:00, Room 2",
+    "attendees": "Dara\nMaly\nVuthy",
+    "agenda": "Status update\nBudget review\nNext steps",
+    "notes": "Budget is on track. Design review moved to Friday.",
+    "decisions": "Launch date stays 2026-04-01",
+    "actions": "Dara | Send revised plan | 2026-03-09\nMaly | Book the review room | 2026-03-08",
+    "format": "md"
+   },
+   "text": "# Weekly project sync\n\n**Date:** 2026-03-06  \n**When / where:** 10:00, Room 2\n\n## Attendees\n\n- Dara\n- Maly\n- Vuthy\n\n## Agenda\n\n1. Status update\n2. Budget review\n3. Next steps\n\n## Discussion\n\nBudget is on track. Design review moved to Friday.\n\n## Decisions\n\n- Launch date stays 2026-04-01\n\n## Action items\n\n| Owner | Action | Due |\n|---|---|---|\n| Dara | Send revised plan | 2026-03-09 |\n| Maly | Book the review room | 2026-03-08 |\n",
+   "filename": "meeting-minutes.md",
+   "mime": "text/markdown",
+   "meta": {
+    "attendees": 3,
+    "agendaItems": 3,
+    "decisions": 1,
+    "actionItems": 2
+   }
+  },
+  {
+   "slug": "eisenhower-task-prioritizer",
+   "options": {
+    "tasks": "Fix payment bug | 9 | 9\nPlan next quarter | 3 | 9\nReply to routine emails | 7 | 3\nBrowse social media | 4 | 1\nPrepare client demo | 8 | 8",
+    "threshold": 5
+   },
+   "ok": {
+    "answer": "2 to do first, 1 to schedule, 1 to delegate, 1 to drop",
+    "tasks": 5,
+    "dofirstCount": 2,
+    "scheduleCount": 1,
+    "delegateCount": 1,
+    "eliminateCount": 1,
+    "plan": [
+     {
+      "quadrant": "Do first",
+      "rank": 1,
+      "task": "Fix payment bug",
+      "urgency": "9",
+      "importance": "9",
+      "advice": "Do these now."
+     },
+     {
+      "quadrant": "Do first",
+      "rank": 2,
+      "task": "Prepare client demo",
+      "urgency": "8",
+      "importance": "8",
+      "advice": "Do these now."
+     },
+     {
+      "quadrant": "Schedule",
+      "rank": 1,
+      "task": "Plan next quarter",
+      "urgency": "3",
+      "importance": "9",
+      "advice": "Block time in your calendar."
+     },
+     {
+      "quadrant": "Delegate",
+      "rank": 1,
+      "task": "Reply to routine emails",
+      "urgency": "7",
+      "importance": "3",
+      "advice": "Hand off or batch these."
+     },
+     {
+      "quadrant": "Eliminate",
+      "rank": 1,
+      "task": "Browse social media",
+      "urgency": "4",
+      "importance": "1",
+      "advice": "Drop or postpone these."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "habit-tracker-printable-pdf",
+   "options": {
+    "habits": "Drink 2 litres of water\nExercise 30 minutes\nRead 20 pages\nMeditate\nNo sugar",
+    "span": "month",
+    "month": "2026-02",
+    "title": "Habit tracker",
+    "accent": "#2563EB",
+    "extra_rows": 2,
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "habit-tracker.pdf"
+   }
+  },
+  {
+   "slug": "daily-weekly-planner-pdf",
+   "options": {
+    "kind": "daily",
+    "date": "2026-03-02",
+    "start_hour": 7,
+    "end_hour": 21,
+    "step": "60",
+    "goals": "Finish proposal\nWorkout\nCall the bank",
+    "title": "Planner",
+    "accent": "#2563EB",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "daily-planner.pdf"
+   }
+  },
+  {
+   "slug": "okr-goal-progress-calculator",
+   "options": {
+    "rows": "objective,key_result,start,current,target,weight\nGrow revenue,Monthly sales,0,50,100,1\nGrow revenue,Cut refund rate (%),10,5,0,1\nImprove quality,Bugs fixed,0,12,10,2",
+    "good": 70.0,
+    "risk": 40.0,
+    "cap": true
+   },
+   "ok": {
+    "answer": "Overall 75.0% (on track)",
+    "overallProgress": "75.0%",
+    "overallStatus": "on track",
+    "objectives": [
+     {
+      "objective": "Grow revenue",
+      "progress %": "50.0",
+      "key results": 2,
+      "status": "at risk"
+     },
+     {
+      "objective": "Improve quality",
+      "progress %": "100.0",
+      "key results": 1,
+      "status": "on track"
+     }
+    ],
+    "keyResults": [
+     {
+      "objective": "Grow revenue",
+      "key result": "Monthly sales",
+      "progress %": "50.0",
+      "weight": "1",
+      "status": "at risk"
+     },
+     {
+      "objective": "Grow revenue",
+      "key result": "Cut refund rate (%)",
+      "progress %": "50.0",
+      "weight": "1",
+      "status": "at risk"
+     },
+     {
+      "objective": "Improve quality",
+      "key result": "Bugs fixed",
+      "progress %": "100.0",
+      "weight": "2",
+      "status": "on track"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "checklist-markdown-to-printable-pdf",
+   "options": {
+    "title": "Launch checklist",
+    "items": "# Before launch\n- [ ] Final testing\n  - [ ] Payment flow\n  - [ ] Mobile layout\n- [x] Backup the database\n# After launch\n- [ ] Announce on social media\n- [ ] Monitor errors",
+    "show_done": true,
+    "font": 11,
+    "accent": "#2563EB",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "checklist.pdf"
+   }
+  },
+  {
+   "slug": "team-standup-report-formatter",
+   "options": {
+    "team": "Platform team",
+    "date": "2026-03-06",
+    "members": "Dara | Fixed login bug; Reviewed PR 12 | Start payment API | None\nMaly | Wrote test plan | Run QA on release; Update docs | Waiting for staging access\nVuthy | Deployed v1.2 | Monitor errors | none",
+    "style": "slack",
+    "blockers_first": true
+   },
+   "ok": {
+    "answer": "3 members, 1 blocker(s)",
+    "members": 3,
+    "blockers": 1,
+    "digest": "*Platform team standup - Fri 06 Mar 2026*\n\n*Blockers*\n• Maly: Waiting for staging access\n\n*Dara*\nYesterday:\n  • Fixed login bug\n  • Reviewed PR 12\nToday:\n  • Start payment API\n\n*Maly*\nYesterday:\n  • Wrote test plan\nToday:\n  • Run QA on release\n  • Update docs\n\n*Vuthy*\nYesterday:\n  • Deployed v1.2\nToday:\n  • Monitor errors"
+   }
+  },
+  {
+   "slug": "risk-matrix-score-calculator",
+   "options": {
+    "risks": "Key developer leaves | 3 | 4 | PM\nServer outage | 2 | 5 | Ops\nScope creep | 4 | 3 | PM\nLate vendor delivery | 3 | 2 | Buyer\nData breach | 1 | 5 | Security",
+    "format": "json"
+   },
+   "ok": {
+    "answer": "Top risk: Key developer leaves (score 12, High)",
+    "averageScore": 9.0,
+    "lowRisks": 0,
+    "mediumRisks": 2,
+    "highRisks": 3,
+    "criticalRisks": 0,
+    "register": [
+     {
+      "id": "R1",
+      "risk": "Key developer leaves",
+      "likelihood": 3,
+      "impact": 4,
+      "score": 12,
+      "rating": "High",
+      "owner": "PM"
+     },
+     {
+      "id": "R2",
+      "risk": "Scope creep",
+      "likelihood": 4,
+      "impact": 3,
+      "score": 12,
+      "rating": "High",
+      "owner": "PM"
+     },
+     {
+      "id": "R3",
+      "risk": "Server outage",
+      "likelihood": 2,
+      "impact": 5,
+      "score": 10,
+      "rating": "High",
+      "owner": "Ops"
+     },
+     {
+      "id": "R4",
+      "risk": "Late vendor delivery",
+      "likelihood": 3,
+      "impact": 2,
+      "score": 6,
+      "rating": "Medium",
+      "owner": "Buyer"
+     },
+     {
+      "id": "R5",
+      "risk": "Data breach",
+      "likelihood": 1,
+      "impact": 5,
+      "score": 5,
+      "rating": "Medium",
+      "owner": "Security"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "decision-weighted-scoring-matrix",
+   "options": {
+    "criteria": "Price | 3\nQuality | 5\nSpeed | 2",
+    "scores": "option,Price,Quality,Speed\nVendor A,8,6,7\nVendor B,5,9,6\nVendor C,9,5,9",
+    "scale": 10.0
+   },
+   "ok": {
+    "answer": "Vendor B wins with 7.20 of 10",
+    "winner": "Vendor B",
+    "winnerScore": "7.20",
+    "marginOverSecond": "0.20",
+    "closeCall": "yes: under 5% of the scale",
+    "weights": "Price 30%, Quality 50%, Speed 20%",
+    "ranking": [
+     {
+      "rank": 1,
+      "option": "Vendor B",
+      "weighted score (of 10)": "7.20",
+      "percent": "72.0%",
+      "behind winner": "0.00",
+      "Price": "1.50",
+      "Quality": "4.50",
+      "Speed": "1.20"
+     },
+     {
+      "rank": 2,
+      "option": "Vendor C",
+      "weighted score (of 10)": "7.00",
+      "percent": "70.0%",
+      "behind winner": "0.20",
+      "Price": "2.70",
+      "Quality": "2.50",
+      "Speed": "1.80"
+     },
+     {
+      "rank": 3,
+      "option": "Vendor A",
+      "weighted score (of 10)": "6.80",
+      "percent": "68.0%",
+      "behind winner": "0.40",
+      "Price": "2.40",
+      "Quality": "3.00",
+      "Speed": "1.40"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "pomodoro-session-log-calculator",
+   "options": {
+    "count": 8,
+    "work": 25,
+    "short_break": 5,
+    "long_break": 15,
+    "long_every": 4,
+    "start": "09:00",
+    "task": "Write the report"
+   },
+   "ok": {
+    "answer": "8 pomodoros take 4h 5m, finishing at 13:05",
+    "focusMinutes": 200,
+    "breakMinutes": 45,
+    "totalMinutes": 245,
+    "finish": "13:05",
+    "focusRatio": "81.6%",
+    "longBreaks": 1,
+    "task": "Write the report",
+    "schedule": [
+     {
+      "block": "Pomodoro 1",
+      "from": "09:00",
+      "to": "09:25"
+     },
+     {
+      "block": "Short break",
+      "from": "09:25",
+      "to": "09:30"
+     },
+     {
+      "block": "Pomodoro 2",
+      "from": "09:30",
+      "to": "09:55"
+     },
+     {
+      "block": "Short break",
+      "from": "09:55",
+      "to": "10:00"
+     },
+     {
+      "block": "Pomodoro 3",
+      "from": "10:00",
+      "to": "10:25"
+     },
+     {
+      "block": "Short break",
+      "from": "10:25",
+      "to": "10:30"
+     },
+     {
+      "block": "Pomodoro 4",
+      "from": "10:30",
+      "to": "10:55"
+     },
+     {
+      "block": "Long break",
+      "from": "10:55",
+      "to": "11:10"
+     },
+     {
+      "block": "Pomodoro 5",
+      "from": "11:10",
+      "to": "11:35"
+     },
+     {
+      "block": "Short break",
+      "from": "11:35",
+      "to": "11:40"
+     },
+     {
+      "block": "Pomodoro 6",
+      "from": "11:40",
+      "to": "12:05"
+     },
+     {
+      "block": "Short break",
+      "from": "12:05",
+      "to": "12:10"
+     },
+     {
+      "block": "Pomodoro 7",
+      "from": "12:10",
+      "to": "12:35"
+     },
+     {
+      "block": "Short break",
+      "from": "12:35",
+      "to": "12:40"
+     },
+     {
+      "block": "Pomodoro 8",
+      "from": "12:40",
+      "to": "13:05"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "kanban-wip-limit-throughput-calculator",
+   "options": {
+    "solve": "cycle",
+    "wip": 12.0,
+    "throughput": 4.0,
+    "cycle": 3.0,
+    "columns": "To do | 14 | 0\nDoing | 5 | 3\nReview | 2 | 3\nDone | 40 | 0"
+   },
+   "ok": {
+    "answer": "Cycle time 3.00 weeks (21.0 days), WIP 12.00, throughput 4.00 per week",
+    "solved": "cycle",
+    "wip": 12.0,
+    "throughputPerWeek": 4.0,
+    "cycleTimeWeeks": 3.0,
+    "cycleTimeDays": 21.0,
+    "tip": "To finish work faster, lower WIP. Little's Law: cycle time = WIP / throughput.",
+    "columns": [
+     {
+      "column": "To do",
+      "cards": 14,
+      "limit": "none",
+      "status": "no limit"
+     },
+     {
+      "column": "Doing",
+      "cards": 5,
+      "limit": 3,
+      "status": "OVER the limit"
+     },
+     {
+      "column": "Review",
+      "cards": 2,
+      "limit": 3,
+      "status": "ok"
+     },
+     {
+      "column": "Done",
+      "cards": 40,
+      "limit": "none",
+      "status": "no limit"
+     }
+    ],
+    "limitsBroken": 1
+   }
+  },
+  {
+   "slug": "meeting-cost-calculator",
+   "options": {
+    "people": "Manager | 2 | 60\nDeveloper | 5 | 40",
+    "minutes": 60,
+    "per_week": 1.0,
+    "weeks": 48,
+    "trim": 15,
+    "currency": "$"
+   },
+   "ok": {
+    "answer": "One meeting costs $320.00; $15,360.00 a year",
+    "attendees": 7,
+    "costPerHourOfRoom": "320.00",
+    "costPerMinute": "5.33",
+    "costPerMeeting": "320.00",
+    "costPerYear": "15360.00",
+    "meetingsPerYear": 48.0,
+    "personHoursPerYear": 336.0,
+    "savedPerYearByTrimming": "3840.00",
+    "roles": [
+     {
+      "role": "Manager",
+      "people": 2,
+      "cost per hour": "60"
+     },
+     {
+      "role": "Developer",
+      "people": 5,
+      "cost per hour": "40"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "story-point-velocity-forecaster",
+   "options": {
+    "remaining": 100,
+    "velocities": "20, 25, 15, 20",
+    "window": 4,
+    "sprint_weeks": 2,
+    "start": "2027-01-04"
+   },
+   "ok": {
+    "answer": "About 5 sprints; likely done by 2027-03-15",
+    "sprintsUsed": 4,
+    "averageVelocity": 20.0,
+    "best": {
+     "velocity": 25.0,
+     "sprints": 4,
+     "finish": "2027-03-01"
+    },
+    "likely": {
+     "velocity": 20.0,
+     "sprints": 5,
+     "finish": "2027-03-15"
+    },
+    "worst": {
+     "velocity": 15.0,
+     "sprints": 7,
+     "finish": "2027-04-12"
+    },
+    "spreadSprints": 3,
+    "note": "A forecast, not a promise. Re-run it after each sprint."
+   }
+  },
+  {
+   "slug": "retrospective-action-board-formatter",
+   "options": {
+    "notes": "+ Demos were clear\n+ Fast deploys\n- Code reviews are slow\n- Too many meetings\n> Set a 24h review rule | Dara | 2027-01-15\n> Cancel the Friday sync | Maly | 2027-01-08",
+    "sprint": "Sprint 14",
+    "format": "md"
+   },
+   "text": "# Sprint 14 retrospective\n\n## What went well\n- Demos were clear\n- Fast deploys\n\n## What to improve\n- Code reviews are slow\n- Too many meetings\n\n## Action items\n\n| Done | Action | Owner | Due |\n|---|---|---|---|\n| [ ] | Set a 24h review rule | Dara | 2027-01-15 |\n| [ ] | Cancel the Friday sync | Maly | 2027-01-08 |\n",
+   "filename": "retro-board.md",
+   "mime": "text/markdown",
+   "meta": {
+    "wentWell": 2,
+    "toImprove": 2,
+    "actions": 2,
+    "unassigned": 0,
+    "improveWithoutAction": 0
+   }
+  },
+  {
+   "slug": "swot-analysis-matrix-pdf",
+   "options": {
+    "title": "SWOT: New cafe",
+    "strengths": "Prime location\nExperienced barista",
+    "weaknesses": "Small budget\nNo online presence",
+    "opportunities": "Growing tourism\nOffice delivery",
+    "threats": "New competitor nearby\nRising rent",
+    "orientation": "landscape",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "swot-analysis.pdf"
+   }
+  }
+ ]
+}

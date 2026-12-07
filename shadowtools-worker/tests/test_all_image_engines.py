@@ -316,7 +316,8 @@ def test_catalog_has_exactly_the_60_slugs_and_valid_definitions():
     codes = [e["code"] for e in cat]
     assert len(set(codes)) == 60
     for e in cat:
-        assert e["status"] == "READY" and e["categoryCode"] == "cat_image" and e["strategy"] == "SERVER_PYTHON"
+        expected_strategy = "SERVER_PYTHON" if e["slug"] in ("heic-to-jpg", "heic-to-png") else "CLIENT_SIDE"
+        assert e["status"] == "READY" and e["categoryCode"] == "cat_image" and e["strategy"] == expected_strategy
         assert e["name"] and e["khName"] and e["shortDescription"] and e["khShortDesc"], e["slug"]
         d = e["definition"]
         assert d["output"]

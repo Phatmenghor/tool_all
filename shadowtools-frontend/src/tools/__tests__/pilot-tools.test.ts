@@ -10,7 +10,7 @@ describe("PDF client-side tools & manifest parity", () => {
   it("registers all 54 PDF client-side tools including core dedicated UIs and migrated batch tools", () => {
     expect(CLIENT_ENGINE_CODES.filter((c) => !(c in CLIENT_CATEGORY_OF))).toHaveLength(54);
     // + batch 1 of the browser migration: the 28 Calculator Tools
-    expect(CLIENT_ENGINE_CODES).toHaveLength(54 + CLIENT_CATEGORY_SLUGS["calculator-tools"].length);
+    expect(CLIENT_ENGINE_CODES).toHaveLength(54 + Object.values(CLIENT_CATEGORY_SLUGS).reduce((n, list) => n + list.length, 0));
     for (const core of ["extract-pdf-tables", "n-up-pdf", "pdf-booklet-maker", "pdf-metadata-editor", "pdf-reader", "merge-pdf", "split-pdf", "protect-pdf", "unlock-pdf", "fill-pdf-forms"]) {
       expect(CLIENT_ENGINE_CODES).toContain(core);
     }
@@ -22,13 +22,13 @@ describe("PDF client-side tools & manifest parity", () => {
     expect([...manifest].sort()).toEqual([...CLIENT_ENGINE_CODES].sort());
   });
 
-  it("loads every registered PDF client engine dynamically", async () => {
+  it("loads every registered client engine dynamically", async () => {
     for (const code of CLIENT_ENGINE_CODES) {
       const mod = await loadClientTool(code);
       expect(mod?.engineCode).toBe(code);
     }
     expect(await loadClientTool("non-existent-engine")).toBeNull();
-  });
+  }, 60_000);
 
   it("local PDF viewers handle missing and selected files", async () => {
     for (const viewer of [pdfReader]) {

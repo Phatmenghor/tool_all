@@ -1,0 +1,724 @@
+{
+ "category": "api-integration-tools",
+ "generatedAt": "2026-12-07T13:49:03.983568+07:00",
+ "cases": [
+  {
+   "slug": "openapi-swagger-validator-lister",
+   "options": {
+    "spec": "openapi: 3.0.3\ninfo:\n  title: Shop API\n  version: 1.0.0\npaths:\n  /users/{id}:\n    get:\n      operationId: getUser\n      tags: [users]\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema: {type: string}\n      responses:\n        '200': {description: OK}\n  /orders:\n    post:\n      operationId: createOrder\n      responses:\n        '201': {description: Created}\n    get:\n      deprecated: true\n      responses: {}\n"
+   },
+   "ok": {
+    "answer": "3 operation(s) on 2 path(s), 0 error(s), 3 warning(s)",
+    "specVersion": "3.0.3",
+    "title": "Shop API",
+    "paths": 2,
+    "operations": 3,
+    "errors": 0,
+    "issues": [
+     {
+      "severity": "low",
+      "where": "GET /users/{id}",
+      "message": "No summary or description."
+     },
+     {
+      "severity": "low",
+      "where": "POST /orders",
+      "message": "No summary or description."
+     },
+     {
+      "severity": "low",
+      "where": "GET /orders",
+      "message": "No summary or description."
+     }
+    ],
+    "endpoints": [
+     {
+      "method": "GET",
+      "path": "/users/{id}",
+      "operationId": "getUser",
+      "tags": "users",
+      "deprecated": "no"
+     },
+     {
+      "method": "POST",
+      "path": "/orders",
+      "operationId": "createOrder",
+      "tags": "-",
+      "deprecated": "no"
+     },
+     {
+      "method": "GET",
+      "path": "/orders",
+      "operationId": "-",
+      "tags": "-",
+      "deprecated": "yes"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "postman-collection-converter",
+   "options": {
+    "collection": "{\"info\": {\"name\": \"Shop\", \"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"}, \"item\": [{\"name\": \"Users\", \"item\": [{\"name\": \"Create user\", \"request\": {\"method\": \"POST\", \"header\": [{\"key\": \"Content-Type\", \"value\": \"application/json\"}], \"body\": {\"mode\": \"raw\", \"raw\": \"{\\\"name\\\": \\\"Dara\\\"}\"}, \"url\": {\"raw\": \"https://api.example.com/users\"}}}]}, {\"name\": \"List orders\", \"request\": {\"method\": \"GET\", \"header\": [], \"auth\": {\"type\": \"bearer\", \"bearer\": [{\"key\": \"token\", \"value\": \"TOKEN\"}]}, \"url\": \"https://api.example.com/orders?limit=5\"}}]}",
+    "lang": "curl"
+   },
+   "ok": {
+    "answer": "2 item(s) converted to curl",
+    "collection": "Shop",
+    "converted": 2,
+    "warnings": "(none)",
+    "items": [
+     {
+      "folder": "Users",
+      "name": "Create user",
+      "method": "POST",
+      "url": "https://api.example.com/users"
+     },
+     {
+      "folder": "-",
+      "name": "List orders",
+      "method": "GET",
+      "url": "https://api.example.com/orders?limit=5"
+     }
+    ],
+    "code": "# Users / Create user\ncurl -X POST https://api.example.com/users \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"name\": \"Dara\"}'\n\n# List orders\ncurl 'https://api.example.com/orders?limit=5' \\\n  -H 'Authorization: Bearer TOKEN'"
+   }
+  },
+  {
+   "slug": "curl-to-multi-language-converter",
+   "options": {
+    "curl": "curl -X POST https://api.example.com/users \\\n  -H 'Content-Type: application/json' \\\n  -H 'Authorization: Bearer TOKEN' \\\n  -d '{\"name\": \"Dara\", \"active\": true}'",
+    "lang": "python"
+   },
+   "ok": {
+    "answer": "POST https://api.example.com/users as python",
+    "method": "POST",
+    "url": "https://api.example.com/users",
+    "headers": 2,
+    "code": "import requests\n\nresponse = requests.post(\n    \"https://api.example.com/users\",\n    headers={\n        \"Content-Type\": \"application/json\",\n        \"Authorization\": \"Bearer TOKEN\"\n    },\n    json={\n        \"name\": \"Dara\",\n        \"active\": True\n    },\n)\nprint(response.status_code)\nprint(response.text)\n"
+   }
+  },
+  {
+   "slug": "webhook-hmac-signature-verifier",
+   "options": {
+    "provider": "github",
+    "secret": "It's a Secret to Everybody",
+    "payload": "Hello, World!",
+    "signature": "sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17",
+    "timestamp": "",
+    "tolerance": 0
+   },
+   "ok": {
+    "answer": "Signature MATCHES",
+    "provider": "github",
+    "computedSignature": "sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17",
+    "headerName": "X-Hub-Signature-256",
+    "match": "yes"
+   }
+  },
+  {
+   "slug": "graphql-query-formatter-minifier",
+   "options": {
+    "query": "query GetUser($id: ID!, $first: Int = 10) { user(id: $id) { id, name # name\n friends(first: $first, filter: {active: true}) { edges { node { ...F } } } ... on Admin { level } } }\nfragment F on User { id }",
+    "mode": "format",
+    "indent": 2
+   },
+   "ok": {
+    "answer": "2 definition(s): GetUser, F",
+    "operations": [
+     {
+      "type": "query",
+      "name": "GetUser"
+     },
+     {
+      "type": "fragment",
+      "name": "F"
+     }
+    ],
+    "inputChars": 204,
+    "outputChars": 270,
+    "graphql": "query GetUser($id: ID!, $first: Int = 10) {\n  user(id: $id) {\n    id\n    name\n    friends(first: $first, filter: {active: true}) {\n      edges {\n        node {\n          ...F\n        }\n      }\n    }\n    ... on Admin {\n      level\n    }\n  }\n}\n\nfragment F on User {\n  id\n}"
+   }
+  },
+  {
+   "slug": "graphql-sdl-to-typescript-converter",
+   "options": {
+    "sdl": "\"\"\"A user\"\"\"\ntype User implements Node {\n  id: ID!\n  name: String\n  age: Int!\n  tags: [String!]!\n  posts(first: Int): [Post]\n  role: Role!\n  created: DateTime!\n}\ninterface Node { id: ID! }\ntype Post { id: ID! title: String! }\ninput NewUser { name: String! email: String }\nenum Role { ADMIN USER }\nunion Result = User | Post\nscalar DateTime",
+    "nullable": "null",
+    "scalar_type": "string"
+   },
+   "ok": {
+    "answer": "1 scalar, 1 union, 2 type, 1 interface, 1 input, 1 enum",
+    "definitions": 7,
+    "typescript": "export type DateTime = string;\n\nexport type Result = User | Post;\n\nexport interface User extends Node {\n  id: string;\n  name: string | null;\n  age: number;\n  tags: string[];\n  posts: Array<Post | null> | null;\n  role: Role;\n  created: DateTime;\n}\n\nexport interface Node {\n  id: string;\n}\n\nexport interface Post {\n  id: string;\n  title: string;\n}\n\nexport interface NewUser {\n  name: string;\n  email: string | null;\n}\n\nexport enum Role {\n  ADMIN = \"ADMIN\",\n  USER = \"USER\",\n}\n"
+   }
+  },
+  {
+   "slug": "json-to-openapi-schema-generator",
+   "options": {
+    "json": "{\"id\": 42, \"email\": \"a@example.com\", \"createdAt\": \"2026-01-05T10:00:00Z\", \"profile\": {\"age\": 30, \"bio\": null}, \"tags\": [\"a\", \"b\"], \"orders\": [{\"id\": \"d290f1ee-6c54-4b01-90e6-d701748f0851\", \"total\": 9.5}]}",
+    "name": "User",
+    "format": "yaml",
+    "hoist": false,
+    "example": false
+   },
+   "ok": {
+    "answer": "1 schema(s): User",
+    "schemas": 1,
+    "properties": 6,
+    "schema": "components:\n  schemas:\n    User:\n      type: object\n      properties:\n        id:\n          type: integer\n        email:\n          type: string\n          format: email\n        createdAt:\n          type: string\n          format: date-time\n        profile:\n          type: object\n          properties:\n            age:\n              type: integer\n            bio:\n              nullable: true\n          required:\n          - age\n        tags:\n          type: array\n          items:\n            type: string\n        orders:\n          type: array\n          items:\n            type: object\n            properties:\n              id:\n                type: string\n                format: uuid\n              total:\n                type: number\n            required:\n            - id\n            - total\n      required:\n      - id\n      - email\n      - createdAt\n      - profile\n      - tags\n      - orders\n"
+   }
+  },
+  {
+   "slug": "rest-api-pagination-envelope-builder",
+   "options": {
+    "mode": "offset",
+    "base_url": "https://api.example.com/v1/users",
+    "page": 2,
+    "size": 20,
+    "total": 95,
+    "after_id": 40,
+    "status": 422,
+    "title": "Validation failed",
+    "detail": "The request body has 2 invalid fields.",
+    "type_uri": "https://api.example.com/problems/validation",
+    "field_errors": "email: must be a valid email\nage: must be at least 18"
+   },
+   "ok": {
+    "answer": "Page 2 of 5",
+    "contentType": "application/json",
+    "headers": "Link: <https://api.example.com/v1/users?page=1&pageSize=20>; rel=\"first\", <https://api.example.com/v1/users?page=5&pageSize=20>; rel=\"last\", <https://api.example.com/v1/users?page=1&pageSize=20>; rel=\"prev\", <https://api.example.com/v1/users?page=3&pageSize=20>; rel=\"next\"\nX-Total-Count: 95",
+    "body": "{\n  \"data\": [\n    {\n      \"id\": 21\n    },\n    {\n      \"id\": 22\n    },\n    \"...\"\n  ],\n  \"meta\": {\n    \"page\": 2,\n    \"pageSize\": 20,\n    \"total\": 95,\n    \"totalPages\": 5,\n    \"count\": 20\n  },\n  \"links\": {\n    \"self\": \"https://api.example.com/v1/users?page=2&pageSize=20\",\n    \"first\": \"https://api.example.com/v1/users?page=1&pageSize=20\",\n    \"last\": \"https://api.example.com/v1/users?page=5&pageSize=20\",\n    \"prev\": \"https://api.example.com/v1/users?page=1&pageSize=20\",\n    \"next\": \"https://api.example.com/v1/users?page=3&pageSize=20\"\n  }\n}",
+    "sqlHint": "LIMIT 20 OFFSET 20"
+   }
+  },
+  {
+   "slug": "oauth2-pkce-auth-url-builder",
+   "options": {
+    "authorize_url": "https://auth.example.com/oauth2/authorize",
+    "client_id": "my-client-id",
+    "redirect_uri": "https://app.example.com/callback",
+    "scope": "openid profile email",
+    "verifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+    "generate": false,
+    "state": "",
+    "nonce": false
+   },
+   "ok": {
+    "answer": "PKCE pair and authorize URL ready",
+    "codeVerifier": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+    "codeChallenge": "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
+    "codeChallengeMethod": "S256",
+    "state": "NNhZEsy5Py48Qkf56J2riA",
+    "nonce": "(not used)",
+    "authorizeUrl": "https://auth.example.com/oauth2/authorize?response_type=code&client_id=my-client-id&redirect_uri=https%3A%2F%2Fapp.example.com%2Fcallback&scope=openid%20profile%20email&state=NNhZEsy5Py48Qkf56J2riA&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256",
+    "tokenStep": "POST the code, redirect_uri, client_id and this code_verifier to the token endpoint (application/x-www-form-urlencoded).",
+    "note": "Keep the verifier and state in the user's session. Check that the returned state matches before you exchange the code."
+   },
+   "volatile": true
+  },
+  {
+   "slug": "curl-command-builder",
+   "options": {
+    "method": "POST",
+    "url": "https://api.example.com/users",
+    "headers": "Accept: application/json\nX-Request-Id: 123",
+    "auth": "bearer",
+    "credential": "TOKEN",
+    "body_type": "json",
+    "body": "{\"name\": \"Dara\", \"active\": true}",
+    "follow": false,
+    "compressed": false,
+    "silent": false
+   },
+   "ok": {
+    "answer": "POST https://api.example.com/users",
+    "command": "curl -X POST \\\n  -H 'Accept: application/json' \\\n  -H 'X-Request-Id: 123' \\\n  -H 'Authorization: Bearer TOKEN' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"name\": \"Dara\", \"active\": true}' \\\n  https://api.example.com/users",
+    "oneLine": "curl -X POST -H 'Accept: application/json' -H 'X-Request-Id: 123' -H 'Authorization: Bearer TOKEN' -H 'Content-Type: application/json' -d '{\"name\": \"Dara\", \"active\": true}' https://api.example.com/users",
+    "note": "Avoid pasting real secrets into shared logs or chat."
+   }
+  },
+  {
+   "slug": "api-rate-limit-backoff-calculator",
+   "options": {
+    "base_ms": 500,
+    "factor": 2.0,
+    "retries": 6,
+    "cap_ms": 30000,
+    "jitter": "full",
+    "seed": 7,
+    "capacity": 100,
+    "refill": 10.0,
+    "window": 60
+   },
+   "ok": {
+    "answer": "6 retries take up to 31.5 s; bucket allows 700 calls in 60 s",
+    "totalWorstSeconds": 31.5,
+    "totalBestSeconds": 0.0,
+    "schedule": [
+     {
+      "retry": 1,
+      "minMs": 0,
+      "maxMs": 500,
+      "sampleMs": 162,
+      "cumulativeWorstSec": 0.5
+     },
+     {
+      "retry": 2,
+      "minMs": 0,
+      "maxMs": 1000,
+      "sampleMs": 151,
+      "cumulativeWorstSec": 1.5
+     },
+     {
+      "retry": 3,
+      "minMs": 0,
+      "maxMs": 2000,
+      "sampleMs": 1302,
+      "cumulativeWorstSec": 3.5
+     },
+     {
+      "retry": 4,
+      "minMs": 0,
+      "maxMs": 4000,
+      "sampleMs": 290,
+      "cumulativeWorstSec": 7.5
+     },
+     {
+      "retry": 5,
+      "minMs": 0,
+      "maxMs": 8000,
+      "sampleMs": 4287,
+      "cumulativeWorstSec": 15.5
+     },
+     {
+      "retry": 6,
+      "minMs": 0,
+      "maxMs": 16000,
+      "sampleMs": 5851,
+      "cumulativeWorstSec": 31.5
+     }
+    ],
+    "burstCapacity": 100,
+    "sustainedPerSecond": 10.0,
+    "sustainedPerMinute": 600.0,
+    "secondsToRefillFull": 10.0,
+    "callsInWindow": 700.0,
+    "tip": "Honour a Retry-After header when the server sends one, and only retry calls that are safe to repeat."
+   }
+  },
+  {
+   "slug": "http-cache-control-header-builder",
+   "options": {
+    "preset": "cdn-swr",
+    "vis": "public",
+    "max_age": 60,
+    "s_maxage": 0,
+    "swr": 0,
+    "sie": 0,
+    "no_cache": false,
+    "no_store": false,
+    "must": false,
+    "immutable": false,
+    "body": "<html>Hello</html>",
+    "etag": "strong",
+    "vary": "Accept-Encoding"
+   },
+   "ok": {
+    "answer": "Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400",
+    "headers": "Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400\nETag: \"2b200d8c3cd569d3\"\n# Client sends If-None-Match: <etag>; reply 304 Not Modified when it matches.\nVary: Accept-Encoding\nSurrogate-Control: max-age=600, stale-while-revalidate=86400\nCDN-Cache-Control: max-age=600",
+    "warnings": "(none)",
+    "note": "Surrogate-Control and CDN-Cache-Control are understood by some CDNs only. Check your CDN's documentation."
+   }
+  },
+  {
+   "slug": "json-rpc-request-response-validator",
+   "options": {
+    "payload": "[{\"jsonrpc\": \"2.0\", \"method\": \"subtract\", \"params\": [42, 23], \"id\": 1}, {\"jsonrpc\": \"2.0\", \"method\": \"notify\", \"params\": {\"a\": 1}}, {\"jsonrpc\": \"2.0\", \"result\": 19, \"id\": 2}, {\"jsonrpc\": \"1.0\", \"method\": 5, \"id\": 3}, {\"jsonrpc\": \"2.0\", \"error\": {\"code\": \"x\"}, \"id\": null}]"
+   },
+   "ok": {
+    "answer": "4 problem(s) in 5 message(s)",
+    "valid": "no",
+    "batch": "yes",
+    "messages": 5,
+    "summary": [
+     {
+      "item": 0,
+      "kind": "request",
+      "id": "1",
+      "method": "subtract"
+     },
+     {
+      "item": 1,
+      "kind": "notification",
+      "id": "-",
+      "method": "notify"
+     },
+     {
+      "item": 2,
+      "kind": "response",
+      "id": "2",
+      "method": "-"
+     },
+     {
+      "item": 3,
+      "kind": "request",
+      "id": "3",
+      "method": "(not a string)"
+     },
+     {
+      "item": 4,
+      "kind": "response",
+      "id": "null",
+      "method": "-"
+     }
+    ],
+    "problems": [
+     {
+      "item": 3,
+      "problem": "The member \"jsonrpc\" must be exactly the string \"2.0\"."
+     },
+     {
+      "item": 3,
+      "problem": "\"method\" must be a string."
+     },
+     {
+      "item": 4,
+      "problem": "error.code must be an integer."
+     },
+     {
+      "item": 4,
+      "problem": "error.message must be a string."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "grpc-proto-to-json-template",
+   "options": {
+    "proto": "syntax = \"proto3\";\npackage shop;\nenum Status { UNKNOWN = 0; ACTIVE = 1; }\nmessage Address { string street = 1; string city = 2; }\nmessage User {\n  int64 id = 1;\n  string display_name = 2;\n  bool active = 3;\n  repeated string tags = 4;\n  map<string, int32> scores = 5;\n  Address home = 6;\n  Status status = 7;\n  oneof contact { string email = 8; string phone = 9; }\n  google.protobuf.Timestamp created_at = 10;\n}",
+    "message": "User",
+    "camel": true
+   },
+   "ok": {
+    "answer": "Message User: 10 field(s)",
+    "messages": 2,
+    "enums": 1,
+    "fields": [
+     {
+      "message": "User",
+      "field": "id",
+      "number": 1,
+      "type": "int64",
+      "label": "singular"
+     },
+     {
+      "message": "User",
+      "field": "display_name",
+      "number": 2,
+      "type": "string",
+      "label": "singular"
+     },
+     {
+      "message": "User",
+      "field": "active",
+      "number": 3,
+      "type": "bool",
+      "label": "singular"
+     },
+     {
+      "message": "User",
+      "field": "tags",
+      "number": 4,
+      "type": "string",
+      "label": "repeated"
+     },
+     {
+      "message": "User",
+      "field": "scores",
+      "number": 5,
+      "type": "map<string,int32>",
+      "label": "singular"
+     },
+     {
+      "message": "User",
+      "field": "home",
+      "number": 6,
+      "type": "Address",
+      "label": "singular"
+     },
+     {
+      "message": "User",
+      "field": "status",
+      "number": 7,
+      "type": "Status",
+      "label": "singular"
+     },
+     {
+      "message": "User",
+      "field": "email",
+      "number": 8,
+      "type": "string",
+      "label": "oneof"
+     },
+     {
+      "message": "User",
+      "field": "phone",
+      "number": 9,
+      "type": "string",
+      "label": "oneof"
+     },
+     {
+      "message": "User",
+      "field": "created_at",
+      "number": 10,
+      "type": "google.protobuf.Timestamp",
+      "label": "singular"
+     }
+    ],
+    "jsonTemplate": "{\n  \"id\": 0,\n  \"displayName\": \"\",\n  \"active\": false,\n  \"tags\": [\n    \"\"\n  ],\n  \"scores\": {\n    \"key\": 0\n  },\n  \"home\": {\n    \"street\": \"\",\n    \"city\": \"\"\n  },\n  \"status\": \"UNKNOWN\",\n  \"email\": \"\",\n  \"phone\": \"\",\n  \"createdAt\": \"2026-01-01T00:00:00Z\"\n}",
+    "note": "int64 and uint64 are strings in canonical protobuf JSON. bytes are base64."
+   }
+  },
+  {
+   "slug": "api-latency-percentile-sla-calculator",
+   "options": {
+    "samples": "12 15 11 18 250 14 16 13 17 19 22 21 95 14 12 16 18 15 13 480",
+    "method": "nearest",
+    "target_ms": 200.0,
+    "slo": 99.0,
+    "failed": 0
+   },
+   "ok": {
+    "answer": "p50 16.0 ms, p95 250.0 ms, p99 480.0 ms; 90.00% within target (SLO missed)",
+    "samples": 20,
+    "percentiles": [
+     {
+      "percentile": "p50",
+      "ms": 16.0
+     },
+     {
+      "percentile": "p75",
+      "ms": 19.0
+     },
+     {
+      "percentile": "p90",
+      "ms": 95.0
+     },
+     {
+      "percentile": "p95",
+      "ms": 250.0
+     },
+     {
+      "percentile": "p99",
+      "ms": 480.0
+     },
+     {
+      "percentile": "p99.9",
+      "ms": 480.0
+     }
+    ],
+    "meanMs": 54.55,
+    "minMs": 11.0,
+    "maxMs": 480.0,
+    "stdDevMs": 111.071,
+    "slowerThanTarget": 2,
+    "withinTargetPercent": 90.0,
+    "sloPercent": 99.0,
+    "sloMet": "no",
+    "allowedBadCalls": 0.2,
+    "badCalls": 2,
+    "errorBudgetBurnPercent": 1000.0,
+    "budgetRemainingPercent": 0.0,
+    "note": "Burn over 100% means the error budget for this sample is used up. Few samples give unreliable high percentiles."
+   }
+  },
+  {
+   "slug": "multipart-form-urlencoded-builder",
+   "options": {
+    "mode": "encode",
+    "data": "name=Dara Sok\nemail=dara@example.com\nnote=a&b=c\nfile:avatar|me.png|image/png|(binary data here)",
+    "plus": true,
+    "boundary": "----ShadowToolsBoundary7MA4YWxkTrZu0gW"
+   },
+   "ok": {
+    "answer": "3 field(s) encoded",
+    "contentType": "application/x-www-form-urlencoded",
+    "body": "name=Dara+Sok&email=dara%40example.com&note=a%26b%3Dc",
+    "bytes": 53,
+    "skippedFileLines": 1
+   }
+  },
+  {
+   "slug": "sse-event-stream-parser",
+   "options": {
+    "stream": ": keep-alive\n\nid: 1\nevent: message\ndata: {\"user\": \"dara\", \"text\": \"hi\"}\n\nid: 2\nretry: 5000\ndata: line one\ndata: line two\n\nevent: done\ndata: [DONE]\n"
+   },
+   "ok": {
+    "answer": "3 event(s), 1 comment line(s)",
+    "events": 3,
+    "comments": 1,
+    "lastEventId": "2",
+    "retryMs": 5000,
+    "eventTable": [
+     {
+      "n": 1,
+      "event": "message",
+      "id": "1",
+      "retry": "-",
+      "dataLines": 1,
+      "isJson": "yes",
+      "data": "{\"user\": \"dara\", \"text\": \"hi\"}"
+     },
+     {
+      "n": 2,
+      "event": "message",
+      "id": "2",
+      "retry": 5000,
+      "dataLines": 2,
+      "isJson": "no",
+      "data": "line one\nline two"
+     },
+     {
+      "n": 3,
+      "event": "done",
+      "id": "-",
+      "retry": "-",
+      "dataLines": 1,
+      "isJson": "no",
+      "data": "[DONE]"
+     }
+    ],
+    "json": "[\n  {\n    \"event\": \"message\",\n    \"id\": \"1\",\n    \"retry\": null,\n    \"data\": {\n      \"user\": \"dara\",\n      \"text\": \"hi\"\n    }\n  },\n  {\n    \"event\": \"message\",\n    \"id\": \"2\",\n    \"retry\": 5000,\n    \"data\": \"line one\\nline two\"\n  },\n  {\n    \"event\": \"done\",\n    \"id\": null,\n    \"retry\": null,\n    \"data\": \"[DONE]\"\n  }\n]"
+   }
+  },
+  {
+   "slug": "http-raw-request-response-parser",
+   "options": {
+    "raw": "POST /api/users?id=7&x=1 HTTP/1.1\nHost: api.example.com\nContent-Type: application/json\nContent-Length: 16\nAuthorization: Bearer abc\n\n{\"name\": \"Dara\"}\n"
+   },
+   "ok": {
+    "kind": "request",
+    "method": "POST",
+    "target": "/api/users?id=7&x=1",
+    "path": "/api/users",
+    "query": "id=7&x=1",
+    "httpVersion": "HTTP/1.1",
+    "headerCount": 4,
+    "contentLength": "16",
+    "bodyBytes": 16,
+    "contentLengthMatches": "yes",
+    "answer": "Request: POST /api/users?id=7&x=1 HTTP/1.1",
+    "headers": [
+     {
+      "name": "Host",
+      "value": "api.example.com"
+     },
+     {
+      "name": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "name": "Content-Length",
+      "value": "16"
+     },
+     {
+      "name": "Authorization",
+      "value": "Bearer abc"
+     }
+    ],
+    "queryParams": [
+     {
+      "name": "id",
+      "value": "7"
+     },
+     {
+      "name": "x",
+      "value": "1"
+     }
+    ],
+    "body": "{\"name\": \"Dara\"}"
+   }
+  },
+  {
+   "slug": "api-versioning-deprecation-header-builder",
+   "options": {
+    "deprecation": "2026-06-01",
+    "sunset": "2027-01-01",
+    "successor": "https://api.example.com/v2/users",
+    "docs": "https://example.com/docs/api-v1-deprecation",
+    "policy": "https://example.com/docs/api-lifecycle",
+    "dep_format": "date"
+   },
+   "ok": {
+    "answer": "3 header(s)",
+    "headers": "Deprecation: @1780272000\nSunset: Fri, 01 Jan 2027 00:00:00 GMT\nLink: <https://api.example.com/v2/users>; rel=\"successor-version\", <https://example.com/docs/api-v1-deprecation>; rel=\"deprecation\"; type=\"text/html\", <https://example.com/docs/api-lifecycle>; rel=\"sunset\"; type=\"text/html\"",
+    "noticeDays": 214,
+    "note": "Send these on every response of the old version. Sunset uses an HTTP date (GMT). Deprecation as @timestamp follows RFC 9745."
+   }
+  },
+  {
+   "slug": "graphql-variables-extractor",
+   "options": {
+    "query": "query Search($term: String!, $first: Int = 10, $tags: [String!], $filter: PostFilterInput, $after: ID) {\n  search(term: $term, first: $first, tags: $tags, filter: $filter, after: $after) { id }\n}\nmutation Like($id: ID!, $on: Boolean = true) { like(id: $id, on: $on) { id } }"
+   },
+   "ok": {
+    "answer": "7 variable(s) in 2 operation(s)",
+    "operations": 2,
+    "variables": [
+     {
+      "operation": "Search",
+      "variable": "term",
+      "type": "String!",
+      "required": "yes",
+      "default": "-"
+     },
+     {
+      "operation": "Search",
+      "variable": "first",
+      "type": "Int",
+      "required": "no",
+      "default": "10"
+     },
+     {
+      "operation": "Search",
+      "variable": "tags",
+      "type": "[String!]",
+      "required": "no",
+      "default": "-"
+     },
+     {
+      "operation": "Search",
+      "variable": "filter",
+      "type": "PostFilterInput",
+      "required": "no",
+      "default": "-"
+     },
+     {
+      "operation": "Search",
+      "variable": "after",
+      "type": "ID",
+      "required": "no",
+      "default": "-"
+     },
+     {
+      "operation": "Like",
+      "variable": "id",
+      "type": "ID!",
+      "required": "yes",
+      "default": "-"
+     },
+     {
+      "operation": "Like",
+      "variable": "on",
+      "type": "Boolean",
+      "required": "no",
+      "default": "true"
+     }
+    ],
+    "variablesJson": "{\n  \"Search\": {\n    \"term\": \"\",\n    \"first\": 10,\n    \"tags\": [],\n    \"filter\": {},\n    \"after\": \"\"\n  },\n  \"Like\": {\n    \"id\": \"\",\n    \"on\": true\n  }\n}",
+    "note": "Custom types other than inputs become null. Fill them with real values before you send the operation."
+   }
+  }
+ ]
+}

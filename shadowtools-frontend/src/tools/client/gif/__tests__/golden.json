@@ -1,0 +1,404 @@
+{
+ "category": "gif-animation-tools",
+ "generatedAt": "2026-12-07T15:02:29.703980+07:00",
+ "cases": [
+  {
+   "slug": "animated-loading-spinner-generator",
+   "options": {
+    "style": "spinner",
+    "size": 96,
+    "color": "#2563EB",
+    "background": "",
+    "frames": 24,
+    "fps": 20,
+    "format": "gif"
+   },
+   "binary": {
+    "mime": "image/gif",
+    "filename": "spinner-loader.gif"
+   }
+  },
+  {
+   "slug": "animated-text-banner-gif-maker",
+   "options": {
+    "text": "Welcome to ShadowTools",
+    "effect": "scroll",
+    "width": 480,
+    "height": 120,
+    "font_size": 40,
+    "text_color": "#FFFFFF",
+    "bg_color": "#1E3A8A",
+    "frames": 40,
+    "fps": 15
+   },
+   "binary": {
+    "mime": "image/gif",
+    "filename": "text-banner.gif"
+   }
+  },
+  {
+   "slug": "gif-maker-from-images",
+   "options": {
+    "fps": 10,
+    "max_side": 64
+   },
+   "files": [
+    {
+     "name": "a.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAApUlEQVR4nO2VMQrDMAxFZSXYg5fQKXMulivkRLlCbpFcJVsKhVYQNyqdQy1jYuigNxqsB19IMswMJcGi1UEF/9CD+vz0mKbnsqC1kW8cwm0Y6rbNEbzm+T6O6H1MQNT0PeQJjHPovSCoKsCkeHUORDQiEY0oZ5J535noO6u/YSJIO4XmfDLDur63zUQ3AR+H7TrjXI7gWrBodVBBAtoDEY1IpHhEH3WBMQ+QgE+IAAAAAElFTkSuQmCC"
+    },
+    {
+     "name": "b.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAkUlEQVR4nO2WMQqAMAxF22JdJJsH8BIO3sgreSILXsIDuAUXA62D+4+I4pK35rcffpoSX0pxXxI+vd2ZwQ2sB/9HVIHauq/zNtehBpojH0M7dE33xCBtaVxGigQ0LDz100ODGCJFogoZXDJQtWeqYhGpWEQqaJIlCwvj8ywsWYDAg63ilc/O29qiYXOgYhE5jRNnijAFrkfMfgAAAABJRU5ErkJggg=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "a-animation.gif"
+   }
+  },
+  {
+   "slug": "gif-optimizer-compressor",
+   "options": {
+    "colors": 64,
+    "dedupe": true,
+    "scale": 100
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-optimized.gif"
+   }
+  },
+  {
+   "slug": "gif-resizer-cropper",
+   "options": {
+    "mode": "resize",
+    "width": 32,
+    "height": 0
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-resized.gif"
+   }
+  },
+  {
+   "slug": "gif-resizer-cropper",
+   "options": {
+    "mode": "crop",
+    "crop_x": 0,
+    "crop_y": 0,
+    "crop_w": 20,
+    "crop_h": 20
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-cropped.gif"
+   }
+  },
+  {
+   "slug": "gif-frame-extractor",
+   "options": {
+    "frames": "1-2"
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "application/zip",
+    "filename": "anim-frames.zip"
+   }
+  },
+  {
+   "slug": "gif-speed-fps-changer",
+   "options": {
+    "mode": "speed",
+    "speed": 2.0
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-speed.gif"
+   }
+  },
+  {
+   "slug": "gif-reverse-boomerang-maker",
+   "options": {
+    "mode": "boomerang"
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-boomerang.gif"
+   }
+  },
+  {
+   "slug": "gif-rotate-flip-editor",
+   "options": {
+    "rotate": "90",
+    "flip": "horizontal"
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-rotated.gif"
+   }
+  },
+  {
+   "slug": "gif-loop-delay-editor",
+   "options": {
+    "loop": 0,
+    "delay_mode": "uniform",
+    "delay_ms": 120
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-timing.gif"
+   }
+  },
+  {
+   "slug": "gif-to-sprite-sheet",
+   "options": {
+    "columns": 2,
+    "padding": 2,
+    "background": "transparent"
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "application/zip",
+    "filename": "anim-sprites.zip"
+   }
+  },
+  {
+   "slug": "sprite-sheet-to-gif",
+   "options": {
+    "columns": 2,
+    "rows": 2,
+    "fps": 10
+   },
+   "files": [
+    {
+     "name": "sheet.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAIAAAABc2X6AAAAl0lEQVR4nOXOQQEAIBCAMCSNEY1oLFucD5Zga59LicRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjMRIjL8D0x7A7wIIngldzAAAAABJRU5ErkJggg=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "sheet-animation.gif"
+   }
+  },
+  {
+   "slug": "gif-text-watermark-overlay",
+   "options": {
+    "text": "Demo",
+    "position": "bottom-right"
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-text.gif"
+   }
+  },
+  {
+   "slug": "gif-color-palette-reducer",
+   "options": {
+    "colors": "16"
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-16colors.gif"
+   }
+  },
+  {
+   "slug": "animated-loading-spinner-generator",
+   "options": {
+    "style": "dots",
+    "format": "css"
+   },
+   "ok": {
+    "answer": "CSS for a dots loader, 96px, #2563EB",
+    "style": "dots",
+    "size": "96px",
+    "css": ".dots{display:inline-flex;gap:8px}.dots i{width:16px;height:16px;border-radius:50%;background:#2563EB;animation:blink 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}\n@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}",
+    "html": "<div class=\"dots\"><i></i><i></i><i></i></div>"
+   }
+  },
+  {
+   "slug": "gif-metadata-frame-inspector",
+   "options": {
+    "max_rows": 10
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "ok": {
+    "answer": "40x40, 3 frames, 0.30 s",
+    "file": "anim.gif",
+    "format": "GIF",
+    "width": 40,
+    "height": 40,
+    "frames": 3,
+    "totalDurationMs": 300,
+    "averageFps": 10.0,
+    "loop": "forever",
+    "hasTransparency": "no",
+    "fileBytes": 388,
+    "frameList": [
+     {
+      "frame": 1,
+      "durationMs": 100,
+      "mode": "P",
+      "paletteColors": 4,
+      "transparent": "no",
+      "size": "40x40"
+     },
+     {
+      "frame": 2,
+      "durationMs": 100,
+      "mode": "RGB",
+      "paletteColors": 0,
+      "transparent": "no",
+      "size": "40x40"
+     },
+     {
+      "frame": 3,
+      "durationMs": 100,
+      "mode": "RGB",
+      "paletteColors": 0,
+      "transparent": "no",
+      "size": "40x40"
+     }
+    ],
+    "note": "GIF delays are stored in hundredths of a second, so durations are rounded to 10 ms."
+   }
+  },
+  {
+   "slug": "gif-background-remover",
+   "options": {
+    "source": "color",
+    "color": "#FFFFFF",
+    "tolerance": 20
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-transparent.gif"
+   }
+  },
+  {
+   "slug": "gif-crop-circle-rounded",
+   "options": {
+    "shape": "circle"
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-circle.gif"
+   }
+  },
+  {
+   "slug": "gif-border-frame-adder",
+   "options": {
+    "width": 4,
+    "color": "#2563EB",
+    "mode": "outside"
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/gif",
+    "filename": "anim-framed.gif"
+   }
+  },
+  {
+   "slug": "apng-to-gif-converter",
+   "options": {
+    "to": "apng"
+   },
+   "files": [
+    {
+     "name": "anim.gif",
+     "base64": "R0lGODlhKAAoAIEAAP///9woKAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAKAAoAAAIaAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzDgzAsaPHjwEwghzZUSTJkSZPfkypsuTFlitfwnRpcSbNijY5soS5s2VPlT9PBiU5FKVMmxqTKl3KtKnTp1CjSp1KtarVq1izRg0IACH5BAEKAAIALAgACAAUABQAgf///yi0KAAAAAAAAAhMAAEIHEiwIAABCAUYXDgwoUKGCx1CjJiQYICLGDNqDGBxo8eLHT9uDCkyI8mSIAei1HgSZcuSL0XG/DjTY82NDldmzKnzIs+eP3UGBAAh+QQBCgACACwMAAwAFAAUAIH///8oUNwAAAAAAAAITAABCBxIsCAAAQgFGFw4MKFChgsdQoyYkGCAixgzagxgcaPHix0/bgwpMiPJkiAHotR4EmXLki9Fxvw402PNjQ5XZsyp8yLPnj91BgQAOw=="
+    }
+   ],
+   "binary": {
+    "mime": "image/png",
+    "filename": "anim-converted.png"
+   }
+  }
+ ]
+}

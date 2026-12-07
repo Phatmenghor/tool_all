@@ -72,14 +72,17 @@ export class PyRandom implements BitSource {
   private mt = new Uint32Array(N);
   private mti = N + 1;
 
-  constructor(seed: string) {
-    const bytes = new TextEncoder().encode(seed);
-    const all = new Uint8Array(bytes.length + 64);
-    all.set(bytes);
-    all.set(sha512(bytes), bytes.length);
-    // int.from_bytes(big-endian) -> 32-bit words, least significant first (CPython random_seed)
+  /** A string seed (version 2: bytes + SHA-512) or an integer seed (its absolute value), exactly like random.Random(seed). */
+  constructor(seed: string | number | bigint) {
     let n = 0n;
-    for (const b of all) n = (n << 8n) | BigInt(b);
+    if (typeof seed === "string") {
+      const bytes = new TextEncoder().encode(seed);
+      const all = new Uint8Array(bytes.length + 64);
+      all.set(bytes);
+      all.set(sha512(bytes), bytes.length);
+      // int.from_bytes(big-endian) -> 32-bit words, least significant first (CPython random_seed)
+      for (const b of all) n = (n << 8n) | BigInt(b);
+    } else n = BigInt(seed) < 0n ? -BigInt(seed) : BigInt(seed);
     const key: number[] = [];
     while (n > 0n) {
       key.push(Number(n & 0xffffffffn));
@@ -216,3 +219,113 @@ export function sampleRange(src: BitSource, a: bigint, b: bigint, k: number): bi
   }
   return result;
 }
+
+// ---------------------------------------------------------------------------------------------- the rest of random.Random
+/** Python `random.Random` / `secrets.SystemRandom` method set on top of a bit source (same algorithms as CPython 3.13). */
+export class Rng {
+  constructor(readonly src: BitSource, readonly secure: boolean) {}
+
+  /** `random()`: 53-bit float in [0, 1). */
+  random(): number {
+    if (this.secure) return Number(this.src.getrandbits(56) >> 3n) / 9007199254740992;
+    const a = Number(this.src.getrandbits(32)) >>> 5;
+    const b = Number(this.src.getrandbits(32)) >>> 6;
+    return (a * 67108864 + b) * (1 / 9007199254740992);
+  }
+
+  getrandbits(k: number): bigint {
+    return k === 0 ? 0n : this.src.getrandbits(k);
+  }
+
+  randbelow(n: number): number {
+    return Number(randbelow(this.src, BigInt(n)));
+  }
+
+  /** `randrange(start, stop, step)` (or `randrange(stop)`). */
+  randrange(start: number, stop?: number, step = 1): number {
+    if (stop === undefined) {
+      if (start > 0) return this.randbelow(start);
+      throw new RangeError("empty range in randrange");
+    }
+    const width = stop - start;
+    if (step === 1) {
+      if (width > 0) return start + this.randbelow(width);
+      throw new RangeError("empty range in randrange");
+    }
+    const n = step > 0 ? Math.floor((width + step - 1) / step) : Math.floor((width + step + 1) / step);
+    if (n <= 0) throw new RangeError("empty range in randrange");
+    return start + step * this.randbelow(n);
+  }
+
+  randint(a: number, b: number): number {
+    return this.randrange(a, b + 1);
+  }
+
+  choice<T>(seq: readonly T[]): T {
+    if (!seq.length) throw new RangeError("Cannot choose from an empty sequence");
+    return seq[this.randbelow(seq.length)];
+  }
+
+  /** `choices(population, weights, k=k)` (cumulative bisect, like CPython). */
+  choices<T>(population: readonly T[], weights: number[] | null, k: number): T[] {
+    const n = population.length;
+    if (!weights) return Array.from({ length: k }, () => population[Math.floor(this.random() * n)]);
+    const cum: number[] = [];
+    let acc = 0;
+    for (const w of weights) cum.push((acc += w));
+    const total = cum[cum.length - 1];
+    const hi = n - 1;
+    return Array.from({ length: k }, () => {
+      const x = this.random() * total;
+      let lo = 0;
+      let h = hi;
+      while (lo < h) {
+        const mid = (lo + h) >> 1;
+        if (x < cum[mid]) h = mid;
+        else lo = mid + 1;
+      }
+      return population[lo];
+    });
+  }
+
+  /** `shuffle(x)` in place. */
+  shuffle<T>(x: T[]): void {
+    for (let i = x.length - 1; i > 0; i--) {
+      const j = this.randbelow(i + 1);
+      [x[i], x[j]] = [x[j], x[i]];
+    }
+  }
+
+  /** `sample(population, k)`. */
+  sample<T>(population: readonly T[], k: number): T[] {
+    const n = population.length;
+    if (k < 0 || k > n) throw new RangeError("Sample larger than population or is negative");
+    const result: T[] = new Array(k);
+    let setsize = 21;
+    if (k > 5) setsize += 4 ** Math.ceil(Math.log(k * 3) / Math.log(4));
+    if (n <= setsize) {
+      const pool = [...population];
+      for (let i = 0; i < k; i++) {
+        const j = this.randbelow(n - i);
+        result[i] = pool[j];
+        pool[j] = pool[n - i - 1];
+      }
+    } else {
+      const selected = new Set<number>();
+      for (let i = 0; i < k; i++) {
+        let j = this.randbelow(n);
+        while (selected.has(j)) j = this.randbelow(n);
+        selected.add(j);
+        result[i] = population[j];
+      }
+    }
+    return result;
+  }
+
+  uniform(a: number, b: number): number {
+    return a + (b - a) * this.random();
+  }
+}
+
+/** `random.Random(seed)` when a seed is given, otherwise the CSPRNG. */
+export const makeRng = (seed?: string | number | bigint | null) => (seed !== null && seed !== undefined && seed !== "" ? new Rng(new PyRandom(seed), false) : new Rng(new SecureRandom(), true));

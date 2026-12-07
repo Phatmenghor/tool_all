@@ -1,0 +1,13 @@
+[
+  [
+    "eml-attachment-text-extractor",
+    { "show_html": true, "max_chars": 20000 },
+    [
+      {
+        "name": "sample.eml",
+        "mime": "message/rfc822",
+        "text": "From: Alice <alice@example.com>\r\nTo: Bob <bob@example.org>\r\nSubject: Test EML\r\nDate: Sat, 05 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"BOUND123\"\r\n\r\n--BOUND123\r\nContent-Type: text/plain; charset=\"utf-8\"\r\n\r\nHello Bob,\r\nThis is a plain text body.\r\n--BOUND123\r\nContent-Type: text/plain; name=\"notes.txt\"\r\nContent-Disposition: attachment; filename=\"notes.txt\"\r\nContent-Transfer-Encoding: base64\r\n\r\nSGVsbG8gd29ybGQh\r\n--BOUND123--\r\n"
+      }
+    ]
+  ]
+]

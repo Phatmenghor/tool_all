@@ -356,7 +356,8 @@ def test_catalog_matches_registry():
     tools = _catalog()
     assert [t["slug"] for t in tools] == SLUGS and len(tools) == 22
     for t in tools:
-        assert t["status"] == "READY" and t["categoryCode"] == "cat_font" and t["strategy"] == "SERVER_PYTHON" and t["engineCode"] == t["slug"]
+        expected_strategy = "SERVER_PYTHON" if t["slug"] in ("font-subsetter", "font-file-converter") else "CLIENT_SIDE"
+        assert t["status"] == "READY" and t["categoryCode"] == "cat_font" and t["strategy"] == expected_strategy and t["engineCode"] == t["slug"]
         assert t["khName"] and t["khShortDesc"] and re.search("[ក-៿]", t["khName"]) and re.search("[ក-៿]", t["khShortDesc"])
         assert t["name"] and t["shortDescription"] and t["limitations"]
         f = t["definition"]["files"]

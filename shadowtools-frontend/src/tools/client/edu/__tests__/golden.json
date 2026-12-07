@@ -1,0 +1,637 @@
+{
+ "category": "education-career-forms-tools",
+ "generatedAt": "2026-12-07T14:03:28.881781+07:00",
+ "cases": [
+  {
+   "slug": "citation-reference-generator",
+   "options": {
+    "type": "article",
+    "authors": "Smith, John A.\nDoe, Rita",
+    "year": "2020",
+    "month": "",
+    "day": "",
+    "title": "Deep learning basics",
+    "container": "Journal of AI",
+    "publisher": "",
+    "city": "",
+    "edition": "",
+    "volume": "12",
+    "issue": "3",
+    "pages": "45-67",
+    "doi": "10.1000/xyz123",
+    "url": "",
+    "accessed": ""
+   },
+   "ok": {
+    "answer": "2 author(s), article, 2020",
+    "note": "Words between *asterisks* should be set in italics in your document.",
+    "apa": "Smith, J. A., & Doe, R. (2020). Deep learning basics. *Journal of AI*, *12*(3), 45–67. https://doi.org/10.1000/xyz123",
+    "mla": "Smith, John A., and Rita Doe. \"Deep learning basics.\" *Journal of AI*, vol. 12, no. 3, 2020, pp. 45–67. https://doi.org/10.1000/xyz123.",
+    "chicago": "Smith, John A., and Rita Doe. \"Deep learning basics.\" *Journal of AI* 12, no. 3 (2020): 45–67. https://doi.org/10.1000/xyz123.",
+    "ieee": "J. A. Smith and R. Doe, \"Deep learning basics,\" *Journal of AI*, vol. 12, no. 3, pp. 45–67, 2020, doi: 10.1000/xyz123.",
+    "harvard": "Smith, J. A. and Doe, R. (2020) 'Deep learning basics', *Journal of AI*, 12(3), pp. 45–67. doi:10.1000/xyz123.",
+    "bibtex": "@article{smith2020deep,\n  author = {Smith, John A. and Doe, Rita},\n  title = {Deep learning basics},\n  journal = {Journal of AI},\n  year = {2020},\n  volume = {12},\n  number = {3},\n  pages = {45--67},\n  doi = {10.1000/xyz123}\n}"
+   }
+  },
+  {
+   "slug": "bibtex-formatter-converter",
+   "options": {
+    "bib": "@article{smith2020,\n  author = {Smith, John A. and Doe, Rita},\n  title = {Deep learning basics},\n  journal = {Journal of AI},\n  year = 2020, volume = {12}, number = {3}, pages = {45--67},\n  doi = {10.1000/xyz123}\n}\n@book{lee2019, author={Lee, Min}, title={Data Handbook}, publisher={Acme Press}, year={2019}}",
+    "to": "clean",
+    "sort": true
+   },
+   "binary": {
+    "mime": "application/x-bibtex",
+    "filename": "references.bib"
+   }
+  },
+  {
+   "slug": "quiz-exam-randomizer-pdf",
+   "options": {
+    "title": "Geography quiz",
+    "questions": "1. What is the capital of France?\nA) Berlin\nB) Paris*\nC) Madrid\nD) Rome\n\n2. Which planet is largest?\nA) Mars\nB) Earth\nC) Jupiter*\n\n3. How many continents are there?\nA) 5\nB) 6\nC) 7\nAnswer: C",
+    "versions": 3,
+    "shuffle_questions": true,
+    "shuffle_choices": true,
+    "seed": 1,
+    "name_line": true,
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/zip",
+    "filename": "exam-versions.zip"
+   }
+  },
+  {
+   "slug": "anki-flashcard-csv-tsv-builder",
+   "options": {
+    "cards": "Capital of Cambodia | Phnom Penh | geography\nH2O | Water | chemistry\n7 x 8 | 56 | math\nLargest ocean | Pacific Ocean | geography",
+    "target": "anki",
+    "format": "json",
+    "days": 14,
+    "seconds": 8,
+    "html_breaks": true
+   },
+   "ok": {
+    "answer": "4 cards, about 1 new cards per day",
+    "cards": 4,
+    "duplicateFronts": 0,
+    "avgWordsFront": 2.2,
+    "avgWordsBack": 1.5,
+    "longestBackWords": 2,
+    "newCardsPerDay": 1,
+    "firstDayMinutes": 0.4,
+    "estimatedTotalMinutes": 2.1,
+    "tags": 3,
+    "howToImport": "Anki: File > Import, choose the saved .tsv file, set the field separator to Tab and allow HTML.",
+    "importText": "Capital of Cambodia\tPhnom Penh\tgeography\nH2O\tWater\tchemistry\n7 x 8\t56\tmath\nLargest ocean\tPacific Ocean\tgeography"
+   }
+  },
+  {
+   "slug": "study-schedule-exam-planner",
+   "options": {
+    "start": "2026-03-02",
+    "subjects": "Mathematics | 2026-03-12 | 5 | 12\nHistory | 2026-03-10 | 2 | 6\nChemistry | 2026-03-14 | 4 |",
+    "hours": 3.0,
+    "rest": "none",
+    "max_per_subject": 2.0
+   },
+   "ok": {
+    "answer": "4 hours do not fit: add study hours or move something",
+    "daysPlanned": 12,
+    "totalStudyHours": "34",
+    "shortfallHours": "4",
+    "subjects": [
+     {
+      "subject": "History",
+      "exam": "2026-03-10",
+      "hours needed": "6",
+      "hours planned": "4.5",
+      "shortfall": "1.5"
+     },
+     {
+      "subject": "Mathematics",
+      "exam": "2026-03-12",
+      "hours needed": "12",
+      "hours planned": "10.5",
+      "shortfall": "1.5"
+     },
+     {
+      "subject": "Chemistry",
+      "exam": "2026-03-14",
+      "hours needed": "20",
+      "hours planned": "19",
+      "shortfall": "1"
+     }
+    ],
+    "dailyPlan": [
+     {
+      "date": "2026-03-02",
+      "day": "Mon",
+      "plan": "Chemistry 2h; Mathematics 1h",
+      "total hours": "3",
+      "tomorrow": ""
+     },
+     {
+      "date": "2026-03-03",
+      "day": "Tue",
+      "plan": "Chemistry 2h; Mathematics 1h",
+      "total hours": "3",
+      "tomorrow": ""
+     },
+     {
+      "date": "2026-03-04",
+      "day": "Wed",
+      "plan": "Chemistry 2h; Mathematics 1h",
+      "total hours": "3",
+      "tomorrow": ""
+     },
+     {
+      "date": "2026-03-05",
+      "day": "Thu",
+      "plan": "Chemistry 2h; Mathematics 1h",
+      "total hours": "3",
+      "tomorrow": ""
+     },
+     {
+      "date": "2026-03-06",
+      "day": "Fri",
+      "plan": "Chemistry 2h; Mathematics 1h",
+      "total hours": "3",
+      "tomorrow": ""
+     },
+     {
+      "date": "2026-03-07",
+      "day": "Sat",
+      "plan": "History 1.5h; Mathematics 1h; Chemistry 0.5h",
+      "total hours": "3",
+      "tomorrow": ""
+     },
+     {
+      "date": "2026-03-08",
+      "day": "Sun",
+      "plan": "History 1h; Mathematics 1h; Chemistry 1h",
+      "total hours": "3",
+      "tomorrow": ""
+     },
+     {
+      "date": "2026-03-09",
+      "day": "Mon",
+      "plan": "History 2h; Mathematics 0.5h; Chemistry 0.5h",
+      "total hours": "3",
+      "tomorrow": "Exam: History"
+     },
+     {
+      "date": "2026-03-10",
+      "day": "Tue",
+      "plan": "Mathematics 1.5h; Chemistry 1.5h",
+      "total hours": "3",
+      "tomorrow": ""
+     },
+     {
+      "date": "2026-03-11",
+      "day": "Wed",
+      "plan": "Mathematics 1.5h; Chemistry 1.5h",
+      "total hours": "3",
+      "tomorrow": "Exam: Mathematics"
+     },
+     {
+      "date": "2026-03-12",
+      "day": "Thu",
+      "plan": "Chemistry 2h",
+      "total hours": "2",
+      "tomorrow": ""
+     },
+     {
+      "date": "2026-03-13",
+      "day": "Fri",
+      "plan": "Chemistry 2h",
+      "total hours": "2",
+      "tomorrow": "Exam: Chemistry"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "weighted-final-grade-needed-calculator",
+   "options": {
+    "grades": "Homework | 90 | 20\nMidterm | 80 | 30",
+    "final_weight": 50.0,
+    "target": 85.0
+   },
+   "ok": {
+    "answer": "You need 86.0% on the final",
+    "currentPointsEarned": "42.00 of 50",
+    "currentAverage": "84.0%",
+    "neededOnFinal": "86.00%",
+    "reachable": "yes",
+    "gradeIfFinalIsZero": "42.00%",
+    "gradeIfFinalIs100": "92.00%",
+    "otherTargets": [
+     {
+      "grade": "A",
+      "course %": 90,
+      "needed on final": "96.0%"
+     },
+     {
+      "grade": "B",
+      "course %": 80,
+      "needed on final": "76.0%"
+     },
+     {
+      "grade": "C",
+      "course %": 70,
+      "needed on final": "56.0%"
+     },
+     {
+      "grade": "D",
+      "course %": 60,
+      "needed on final": "36.0%"
+     }
+    ],
+    "graded": [
+     {
+      "item": "Homework",
+      "score %": "90",
+      "weight %": "20",
+      "points earned": "18.00"
+     },
+     {
+      "item": "Midterm",
+      "score %": "80",
+      "weight %": "30",
+      "points earned": "24.00"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "reading-time-comprehension-planner",
+   "options": {
+    "unit": "pages",
+    "amount": 320,
+    "words_per_page": 250,
+    "wpm": 238,
+    "purpose": "normal",
+    "daily_minutes": 30,
+    "start": "2026-03-02",
+    "deadline": ""
+   },
+   "ok": {
+    "answer": "5.6 hours in total, about 12 days at 30 min a day",
+    "totalWords": 80000,
+    "effectiveSpeedWpm": 238,
+    "totalMinutes": 336.1,
+    "totalHours": "5h 36min",
+    "daysNeeded": 12,
+    "finishDate": "2026-03-13",
+    "pagesPerDay": 26.7,
+    "sessionTip": "Short daily sessions are easy to keep up."
+   }
+  },
+  {
+   "slug": "ats-resume-cv-pdf-builder",
+   "options": {
+    "name": "Sok Dara",
+    "headline": "Software Engineer",
+    "email": "dara@example.com",
+    "phone": "+855 12 345 678",
+    "location": "Phnom Penh, Cambodia",
+    "links": "linkedin.com/in/dara",
+    "summary": "Backend engineer with 6 years of experience building payment systems.",
+    "experience": "Senior Engineer | Acme Bank | Phnom Penh | 2021 - Present\n- Led a team of 5 building a payment API\n- Cut settlement time by 40%\n\nEngineer | Beta Tech | Phnom Penh | 2018 - 2021\n- Built reporting tools used by 200 staff",
+    "education": "BSc Computer Science | Royal University | Phnom Penh | 2014 - 2018",
+    "skills": "Java, Python, SQL, Docker, REST APIs",
+    "certs": "AWS Certified Developer",
+    "format": "pdf",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "resume.pdf"
+   }
+  },
+  {
+   "slug": "cover-letter-generator",
+   "options": {
+    "name": "Sok Dara",
+    "contact": "dara@example.com | +855 12 345 678",
+    "role": "Backend Engineer",
+    "company": "Acme Bank",
+    "manager": "Ms. Chan",
+    "date": "2026-03-06",
+    "highlights": "6 years building payment APIs\nLed a team of 5 engineers\nCut settlement time by 40%",
+    "why": "your commitment to safe digital payments",
+    "tone": "confident",
+    "format": "txt",
+    "paper": "A4"
+   },
+   "text": "Sok Dara\ndara@example.com | +855 12 345 678\n\n06 March 2026\n\nDear Ms. Chan,\n\nI am the Backend Engineer that Acme Bank is looking for, and I am eager to show how I can contribute from day one. I am especially drawn to Acme Bank because of your commitment to safe digital payments.\n\nHere is what I would bring to the role:\n- 6 years building payment APIs.\n- Led a team of 5 engineers.\n- Cut settlement time by 40%.\n\nI would welcome a conversation about how I can help your team reach its goals. Thank you for your time.\n\nBest regards,\nSok Dara\n",
+   "filename": "cover-letter.txt",
+   "mime": "text/plain",
+   "meta": {
+    "words": 105,
+    "tone": "confident"
+   }
+  },
+  {
+   "slug": "work-experience-tenure-calculator",
+   "options": {
+    "jobs": "2018-03-01 | 2021-06-30 | Beta Tech\n2021-01-01 | 2022-12-31 | Freelance\n2023-02-01 | present | Acme Bank",
+    "as_of": "2026-03-01",
+    "gap_days": 30
+   },
+   "ok": {
+    "answer": "7 years, 11 months, 1 days of experience",
+    "totalYears": 7,
+    "totalMonths": 11,
+    "totalDays": 1,
+    "totalCalendarDays": 2892,
+    "decimalYears": 7.92,
+    "overlapDaysNotCounted": 181,
+    "jobs": [
+     {
+      "job": "Beta Tech",
+      "from": "2018-03-01",
+      "to": "2021-06-30",
+      "length": "3y 4m 0d",
+      "days": 1218
+     },
+     {
+      "job": "Freelance",
+      "from": "2021-01-01",
+      "to": "2022-12-31",
+      "length": "2y 0m 0d",
+      "days": 730
+     },
+     {
+      "job": "Acme Bank",
+      "from": "2023-02-01",
+      "to": "2026-03-01",
+      "length": "3y 1m 1d",
+      "days": 1125
+     }
+    ],
+    "countedPeriods": [
+     {
+      "from": "2018-03-01",
+      "to": "2022-12-31",
+      "length": "4y 10m 0d"
+     },
+     {
+      "from": "2023-02-01",
+      "to": "2026-03-01",
+      "length": "3y 1m 1d"
+     }
+    ],
+    "gaps": [
+     {
+      "from": "2023-01-01",
+      "to": "2023-01-31",
+      "days": 31
+     }
+    ]
+   }
+  },
+  {
+   "slug": "job-application-tracker-csv-builder",
+   "options": {
+    "rows": "company,role,applied,stage,follow_up\nAcme Bank,Backend Engineer,2026-02-01,interview,2026-03-08\nBeta Tech,Developer,2026-02-05,applied,2026-02-19\nCato Ltd,Analyst,2026-02-10,rejected,\nDelta Co,Engineer,2026-02-12,offer,2026-03-10\nEcho,QA,2026-02-20,screen,2026-03-01",
+    "as_of": "2026-03-06"
+   },
+   "ok": {
+    "answer": "5 applications, 80% response rate, 2 reached interview or better",
+    "applications": 5,
+    "responseRate": "80.0%",
+    "interviewRate": "40.0%",
+    "offerRate": "20.0%",
+    "stillActive": 3,
+    "avgDaysActiveSinceApplied": 25.3,
+    "byStage": [
+     {
+      "stage": "applied",
+      "count": 1,
+      "share %": "20.0"
+     },
+     {
+      "stage": "screen",
+      "count": 1,
+      "share %": "20.0"
+     },
+     {
+      "stage": "interview",
+      "count": 1,
+      "share %": "20.0"
+     },
+     {
+      "stage": "offer",
+      "count": 1,
+      "share %": "20.0"
+     },
+     {
+      "stage": "rejected",
+      "count": 1,
+      "share %": "20.0"
+     }
+    ],
+    "followUpsDue": [
+     {
+      "company": "Beta Tech",
+      "role": "Developer",
+      "stage": "applied",
+      "follow up": "2026-02-19",
+      "days overdue": 15
+     },
+     {
+      "company": "Echo",
+      "role": "QA",
+      "stage": "screen",
+      "follow up": "2026-03-01",
+      "days overdue": 5
+     }
+    ]
+   }
+  },
+  {
+   "slug": "star-interview-answer-builder",
+   "options": {
+    "question": "Tell me about a time you solved a hard problem.",
+    "situation": "Our payment system slowed down during the month-end rush.",
+    "task": "I had to find the cause and restore speed within two days.",
+    "action": "I profiled the database queries, found a missing index and rewrote two slow reports. I also set up an alert for slow queries.",
+    "result": "Response time dropped by 60% and month-end processing finished 3 hours earlier. No complaints came in the following quarter.",
+    "wpm": 130
+   },
+   "ok": {
+    "answer": "63 words, about 0:29 to say",
+    "totalWords": 63,
+    "speakingTimeSeconds": 29,
+    "balance": "Situation 14%, Task 19%, Action 37%, Result 30%",
+    "lengthCheck": "outside the usual 1 to 2 minute range",
+    "story": "Question: Tell me about a time you solved a hard problem.\n\nOur payment system slowed down during the month-end rush. I had to find the cause and restore speed within two days. I profiled the database queries, found a missing index and rewrote two slow reports. I also set up an alert for slow queries. Response time dropped by 60% and month-end processing finished 3 hours earlier. No complaints came in the following quarter.",
+    "tips": [
+     {
+      "tip": "Spend more time on your Action: interviewers want to hear what you did, ideally 40 to 60% of the story."
+     },
+     {
+      "tip": "The story is under 45 seconds. Add detail to the Action and Result."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "printable-survey-questionnaire-pdf",
+   "options": {
+    "title": "Customer feedback survey",
+    "intro": "Thank you for your time. Your answers are anonymous.",
+    "questions": "# About your visit\n[mcq] How did you hear about us? | Friend; Social media; Search; Other\n[yesno] Was it your first visit?\n# Your experience\n[likert] The staff were helpful\n[likert] The prices were fair\n[open] What could we improve?",
+    "scale": "5",
+    "lines": 4,
+    "accent": "#2563EB",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "survey.pdf"
+   }
+  },
+  {
+   "slug": "html-feedback-form-generator",
+   "options": {
+    "title": "Send us your feedback",
+    "action": "",
+    "method": "post",
+    "fields": "text | Your name | yes\nemail | Email | yes\nselect | Topic | yes | Praise; Question; Problem\nrating | How was your experience? | no\nradio | May we contact you? | no | Yes; No\ntextarea | Your message | yes",
+    "submit": "Send feedback",
+    "theme": "light",
+    "accent": "#2563EB"
+   },
+   "text": "<style>\n.fb-form { max-width: 36rem; margin: 0 auto; padding: 1.5rem; background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: .75rem; font: 1rem/1.5 system-ui, sans-serif; }\n.fb-form h2 { margin: 0 0 1rem; font-size: 1.4rem; }\n.fb-form .field { display: block; margin: 0 0 1rem; padding: 0; border: 0; }\n.fb-form label, .fb-form legend { display: block; margin-bottom: .35rem; font-weight: 600; }\n.fb-form .opt { display: inline-flex; align-items: center; gap: .35rem; margin: 0 1rem .35rem 0; font-weight: 400; }\n.fb-form input:not([type=radio]):not([type=checkbox]), .fb-form select, .fb-form textarea { width: 100%; box-sizing: border-box; padding: .6rem .7rem; font: inherit; color: #111827; background: #ffffff; border: 1px solid #d1d5db; border-radius: .5rem; }\n.fb-form :focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }\n.fb-form .req { color: #dc2626; }\n.fb-form button { padding: .7rem 1.4rem; font: inherit; font-weight: 600; color: #fff; background: #2563EB; border: 0; border-radius: .5rem; cursor: pointer; }\n.fb-form button:hover { filter: brightness(.92); }\n@media (max-width: 480px) { .fb-form { padding: 1rem; border-radius: 0; } }\n</style>\n<form class=\"fb-form\" aria-labelledby=\"fb-title\" method=\"post\">\n  <h2 id=\"fb-title\">Send us your feedback</h2>\n  <div class=\"field\">\n    <label for=\"your-name\">Your name <span class=\"req\" aria-hidden=\"true\">*</span></label>\n    <input id=\"your-name\" name=\"your-name\" type=\"text\" autocomplete=\"name\" required aria-required=\"true\">\n  </div>\n  <div class=\"field\">\n    <label for=\"email\">Email <span class=\"req\" aria-hidden=\"true\">*</span></label>\n    <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required aria-required=\"true\">\n  </div>\n  <div class=\"field\">\n    <label for=\"topic\">Topic <span class=\"req\" aria-hidden=\"true\">*</span></label>\n    <select id=\"topic\" name=\"topic\" required aria-required=\"true\"><option value=\"\">Choose...</option><option>Praise</option><option>Question</option><option>Problem</option></select>\n  </div>\n  <fieldset class=\"field\">\n    <legend>How was your experience? (1 = poor, 5 = excellent)</legend>\n    <label class=\"opt\"><input type=\"radio\" name=\"how-was-your-experience\" value=\"1\"> 1</label><label class=\"opt\"><input type=\"radio\" name=\"how-was-your-experience\" value=\"2\"> 2</label><label class=\"opt\"><input type=\"radio\" name=\"how-was-your-experience\" value=\"3\"> 3</label><label class=\"opt\"><input type=\"radio\" name=\"how-was-your-experience\" value=\"4\"> 4</label><label class=\"opt\"><input type=\"radio\" name=\"how-was-your-experience\" value=\"5\"> 5</label>\n  </fieldset>\n  <fieldset class=\"field\">\n    <legend>May we contact you?</legend>\n    <label class=\"opt\"><input type=\"radio\" name=\"may-we-contact-you\" value=\"Yes\"> Yes</label><label class=\"opt\"><input type=\"radio\" name=\"may-we-contact-you\" value=\"No\"> No</label>\n  </fieldset>\n  <div class=\"field\">\n    <label for=\"your-message\">Your message <span class=\"req\" aria-hidden=\"true\">*</span></label>\n    <textarea id=\"your-message\" name=\"your-message\" rows=\"5\" required aria-required=\"true\"></textarea>\n  </div>\n  <button type=\"submit\">Send feedback</button>\n</form>\n",
+   "filename": "feedback-form.html",
+   "mime": "text/html",
+   "meta": {
+    "fields": 6,
+    "styled": true,
+    "scripts": 0
+   }
+  },
+  {
+   "slug": "certificate-of-completion-pdf-maker",
+   "options": {
+    "recipient": "Sok Dara",
+    "course": "Introduction to Data Analysis",
+    "date": "2026-03-06",
+    "issuer": "Shadow Academy",
+    "signer": "Maly Chan",
+    "signer_title": "Program Director",
+    "detail": "Completed 24 hours of instruction",
+    "cert_id": "CERT-2026-0001",
+    "style": "classic",
+    "accent": "#2563EB",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "certificate.pdf"
+   }
+  },
+  {
+   "slug": "rubric-grading-sheet-generator",
+   "options": {
+    "title": "Essay rubric",
+    "levels": "Excellent (4), Good (3), Fair (2), Poor (1)",
+    "criteria": "Thesis | 3 | Clear, original thesis; Clear thesis; Thesis unclear; No thesis\nEvidence | 3 | Strong, relevant evidence; Adequate evidence; Little evidence; None\nWriting quality | 2 | Polished; Few errors; Many errors; Hard to read",
+    "format": "md",
+    "paper": "A4"
+   },
+   "text": "# Essay rubric\n\n| Criterion | Weight | Excellent (4) | Good (3) | Fair (2) | Poor (1) | Score |\n|---|---|---|---|---|---|---|\n| Thesis | 3 | Clear, original thesis = 12 pts | Clear thesis = 9 pts | Thesis unclear = 6 pts | No thesis = 3 pts | / 12 |\n| Evidence | 3 | Strong, relevant evidence = 12 pts | Adequate evidence = 9 pts | Little evidence = 6 pts | None = 3 pts | / 12 |\n| Writing quality | 2 | Polished = 8 pts | Few errors = 6 pts | Many errors = 4 pts | Hard to read = 2 pts | / 8 |\n\n**Total: ______ / 32**\n",
+   "filename": "rubric.md",
+   "mime": "text/markdown",
+   "meta": {
+    "criteria": 3,
+    "levels": 4,
+    "maxPoints": 32.0,
+    "totalWeight": 8.0
+   }
+  },
+  {
+   "slug": "lesson-plan-template-pdf-generator",
+   "options": {
+    "teacher": "Ms Sophea",
+    "subject": "Science: Water cycle",
+    "grade": "Grade 5",
+    "date": "2027-02-01",
+    "duration": 55,
+    "objectives": "Name the stages of the water cycle\nExplain evaporation and condensation",
+    "materials": "Whiteboard\nWater cycle diagram\nWorksheets",
+    "activities": "Warm-up question | 5\nTeach the cycle | 20\nGroup diagram task | 20\nWrap-up quiz | 10",
+    "assessment": "Exit ticket: draw and label the cycle.",
+    "homework": "Find an example of condensation at home.",
+    "accent": "#2563EB",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "lesson-plan.pdf"
+   }
+  },
+  {
+   "slug": "attendance-sheet-printable-pdf",
+   "options": {
+    "class_name": "Grade 5A",
+    "students": "Sok Dara\nMaly Chan\nVuthy Ros\nLina Kim\nPich Sovann",
+    "month": "2027-02",
+    "columns": 20,
+    "weekdays_only": true,
+    "blank_rows": 3,
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "attendance-sheet.pdf"
+   }
+  },
+  {
+   "slug": "word-bank-matching-worksheet-pdf",
+   "options": {
+    "title": "Vocabulary: Weather",
+    "pairs": "Rain | Water falling from clouds\nSnow | Frozen water that falls in flakes\nWind | Moving air\nFog | Thick cloud near the ground\nStorm | Violent weather with strong wind\nDrought | A long time without rain",
+    "seed": 7,
+    "answer_key": true,
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "matching-worksheet.pdf"
+   }
+  },
+  {
+   "slug": "salary-negotiation-counter-offer-calculator",
+   "options": {
+    "offer": 12000.0,
+    "market_low": 11000.0,
+    "market_high": 16000.0,
+    "target": 14500.0,
+    "anchor_pct": 5.0,
+    "currency": "$",
+    "months": "12"
+   },
+   "ok": {
+    "answer": "Counter at $15,300; accept $14,500 or more; walk away below $12,000",
+    "offerVsMarket": "within the range, lower half",
+    "offerPositionInRange": "20%",
+    "anchor": 15300,
+    "target": 14500.0,
+    "walkAway": 12000.0,
+    "increaseAskedOverOffer": "27.5%",
+    "increaseTargetOverOffer": "20.8%",
+    "monthlyOffer": "1,000",
+    "monthlyAnchor": "1,275",
+    "monthlyTarget": "1,208",
+    "gapToTargetPerYear": 2500,
+    "scriptOpening": "Thank you for the offer. I am excited about the role. Based on the market and what I bring, I was hoping for $15,300. Is there flexibility?",
+    "scriptIfNoMoney": "If the salary is fixed, can we discuss a signing bonus, extra leave, remote days or a salary review in 6 months?"
+   }
+  }
+ ]
+}

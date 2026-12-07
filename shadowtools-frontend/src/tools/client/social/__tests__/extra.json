@@ -1,0 +1,7 @@
+[
+  ["social-post-image-resizer", {"preset": "ig-square", "fit": "crop", "focus": "center", "background": "#FFFFFF", "format": "png"}, [{"name": "photo.png", "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="}]],
+  ["social-carousel-image-splitter", {"slides": 2, "ratio": "square", "format": "jpg", "focus": "center"}, [{"name": "pano.png", "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="}]],
+  ["instagram-grid-splitter", {"grid": "3x1", "tile": "square", "format": "jpg"}, [{"name": "grid.png", "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="}]],
+  ["youtube-thumbnail-safe-zone-previewer", {"timestamp": true, "safe": true, "mobile": true, "format": "png"}, [{"name": "thumb.png", "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="}]],
+  ["tiktok-reel-safe-zone-overlay", {"platform": "tiktok", "fit": "crop", "format": "png"}, [{"name": "frame.png", "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAI0lEQVR4nGPUqLjDQApgIkk1w6gG4gATkergYFQDMYDkUAIAvGABnHuJWCsAAAAASUVORK5CYII="}]]
+]

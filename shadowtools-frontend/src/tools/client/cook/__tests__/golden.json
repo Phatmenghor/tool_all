@@ -1,0 +1,633 @@
+{
+ "category": "cooking-recipe-tools",
+ "generatedAt": "2026-12-07T13:40:31.918032+07:00",
+ "cases": [
+  {
+   "slug": "recipe-serving-scaler",
+   "options": {
+    "ingredients": "1 1/2 cups flour\n2 eggs\n1/4 tsp salt\n1/3 cup sugar\n1 tbsp butter\nvanilla to taste",
+    "from_servings": 4.0,
+    "to_servings": 6.0
+   },
+   "ok": {
+    "answer": "Scaled by 1.5x (4 to 6 servings)",
+    "factor": "1.5000",
+    "linesScaled": 5,
+    "linesLeftAsIs": 1,
+    "scaledList": "2 1/4 cups flour\n3 eggs\n3/8 tsp salt\n1/2 cup sugar\n1 1/2 tbsp butter\nvanilla to taste",
+    "ingredients": [
+     {
+      "original": "1 1/2 cups flour",
+      "scaled": "2 1/4 cups flour",
+      "note": ""
+     },
+     {
+      "original": "2 eggs",
+      "scaled": "3 eggs",
+      "note": ""
+     },
+     {
+      "original": "1/4 tsp salt",
+      "scaled": "3/8 tsp salt",
+      "note": ""
+     },
+     {
+      "original": "1/3 cup sugar",
+      "scaled": "1/2 cup sugar",
+      "note": ""
+     },
+     {
+      "original": "1 tbsp butter",
+      "scaled": "1 1/2 tbsp butter",
+      "note": ""
+     },
+     {
+      "original": "vanilla to taste",
+      "scaled": "vanilla to taste",
+      "note": "no amount, left as is"
+     }
+    ],
+    "tip": "Seasoning, baking powder and cooking time do not always scale in a straight line. Taste and test when scaling a lot."
+   }
+  },
+  {
+   "slug": "bakers-percentage-dough-calculator",
+   "options": {
+    "basis": "flour",
+    "amount": 1000.0,
+    "hydration": 70.0,
+    "salt": 2.0,
+    "yeast": 1.0,
+    "sugar": 0.0,
+    "fat": 0.0,
+    "levain": 0.0,
+    "levain_hydration": 100.0
+   },
+   "ok": {
+    "answer": "Flour 1000 g, water 700 g, total dough 1730 g",
+    "flourGrams": "1000.0",
+    "waterGrams": "700.0",
+    "totalDoughGrams": "1730.0",
+    "totalHydrationPercent": "70.0",
+    "ingredients": [
+     {
+      "ingredient": "Flour",
+      "percent": "100",
+      "grams": "1000.0"
+     },
+     {
+      "ingredient": "Water",
+      "percent": "70",
+      "grams": "700.0"
+     },
+     {
+      "ingredient": "Salt",
+      "percent": "2",
+      "grams": "20.00"
+     },
+     {
+      "ingredient": "Yeast",
+      "percent": "1",
+      "grams": "10.00"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "baking-pan-size-converter",
+   "options": {
+    "unit": "in",
+    "from_shape": "round",
+    "from_a": 9.0,
+    "from_b": 9.0,
+    "from_depth": 2.0,
+    "to_shape": "rect",
+    "to_a": 13.0,
+    "to_b": 9.0,
+    "to_depth": 2.0,
+    "minutes": 35,
+    "temp": 180
+   },
+   "ok": {
+    "answer": "Your pan holds 1.84x the volume: scale the recipe by 1.84",
+    "volumeRatio": "1.839",
+    "recipeVolumeCubicInches": "127",
+    "yourVolumeCubicInches": "234",
+    "recipeVolumeCups": "8.8",
+    "yourVolumeCups": "16.2",
+    "scaleRecipeBy": "1.84",
+    "ifSameBatterAmount": "Batter will be 0.54x as deep, so check about 22 minutes (-13) at the same temperature.",
+    "areaRatio": "1.839",
+    "tip": "Fill pans one half to two thirds full. For dark or glass pans lower the temperature by 15 °C (25 °F)."
+   }
+  },
+  {
+   "slug": "sourdough-hydration-levain-calculator",
+   "options": {
+    "flour": 500.0,
+    "water": 350.0,
+    "starter": 100.0,
+    "starter_h": 100.0,
+    "salt": 10.0,
+    "target": 0.0
+   },
+   "ok": {
+    "answer": "True hydration 72.7%, inoculation 18.2%",
+    "totalFlourGrams": "550.0",
+    "totalWaterGrams": "400.0",
+    "trueHydrationPercent": "72.7",
+    "inoculationPercent": "18.2",
+    "starterFlourGrams": "50.0",
+    "starterWaterGrams": "50.0",
+    "saltPercent": "1.82",
+    "totalDoughGrams": "960.0",
+    "fermentationHint": "Higher inoculation ferments faster. About 10 to 20% is common for an overnight rise."
+   }
+  },
+  {
+   "slug": "coffee-brew-ratio-calculator",
+   "options": {
+    "method": "pour-over",
+    "start": "coffee",
+    "amount": 20.0,
+    "ratio": 15.0
+   },
+   "ok": {
+    "answer": "20.0 g coffee with 320 ml water (1:16)",
+    "coffeeGrams": "20.0",
+    "waterMl": "320",
+    "ratio": "1:16",
+    "coffeeTablespoons": "3.8",
+    "waterCups": "1.4",
+    "strengthPercentOfCoffee": "5.9",
+    "tip": "Medium grind, 92-96 °C water, 2:30-3:30 minutes"
+   }
+  },
+  {
+   "slug": "pizza-dough-ball-calculator",
+   "options": {
+    "balls": 4,
+    "weight": 250.0,
+    "hydration": 65.0,
+    "salt": 2.8,
+    "yeast": 0.2,
+    "oil": 0.0,
+    "sugar": 0.0,
+    "extra": 0.0
+   },
+   "ok": {
+    "answer": "Flour 595 g, water 387 g for 4 balls",
+    "totalDoughGrams": "1000.0",
+    "flourGrams": "595.2",
+    "waterGrams": "386.9",
+    "activeDryYeastGrams": "1.59",
+    "freshYeastGrams": "3.57",
+    "ingredients": [
+     {
+      "ingredient": "Flour",
+      "grams": "595.2"
+     },
+     {
+      "ingredient": "Water",
+      "grams": "386.9"
+     },
+     {
+      "ingredient": "Salt",
+      "grams": "16.7"
+     },
+     {
+      "ingredient": "Instant yeast",
+      "grams": "1.19"
+     }
+    ],
+    "tip": "For a 24 hour cold ferment use about 0.1 to 0.2% instant yeast; for same-day dough use 0.5 to 1%."
+   }
+  },
+  {
+   "slug": "meat-roast-cooking-time-calculator",
+   "options": {
+    "meat": "beef",
+    "weight": 2.0,
+    "unit": "kg",
+    "oven": 180,
+    "doneness": "medium"
+   },
+   "ok": {
+    "answer": "About 2 h 15 min at 180 °C, target 63 °C",
+    "cookingMinutes": 135,
+    "cookingTime": "2 h 15 min",
+    "targetInternalTempC": 63,
+    "targetInternalTempF": 145,
+    "pullOutAtC": 58,
+    "restMinutes": 20,
+    "weightKg": "2.00",
+    "doneness": "medium",
+    "tip": "Start checking 30 minutes early with a probe in the thickest part, not touching bone. Temperature rises 3 to 5 °C while resting."
+   }
+  },
+  {
+   "slug": "brine-cure-salt-ratio-calculator",
+   "options": {
+    "mode": "wet",
+    "water": 1000.0,
+    "salinity": 5.0,
+    "meat": 2000.0,
+    "dry_salt": 1.5,
+    "sugar": 0.0,
+    "salt_type": "fine"
+   },
+   "ok": {
+    "answer": "50.0 g salt in 1000 ml water",
+    "saltGrams": "50.0",
+    "sugarGrams": "0.0",
+    "finalSaltPercentOfSolution": "4.76",
+    "tip": "Chill the brine fully before adding meat. Poultry: 4 to 12 hours. Pork chops: 1 to 4 hours. Thin fish: 15 to 30 minutes.",
+    "saltTeaspoons": "8.3",
+    "saltTablespoons": "2.78"
+   }
+  },
+  {
+   "slug": "ingredient-substitution-finder",
+   "options": {
+    "ingredient": "Buttermilk (1 cup)",
+    "amount": 2.0
+   },
+   "ok": {
+    "answer": "2 cups milk + 2 tbsp lemon juice or white vinegar (rest 5 minutes)",
+    "ingredient": "Buttermilk (1 cup)",
+    "scale": "2 x",
+    "note": "Works in baking; the acid makes it thick and tangy.",
+    "substitutes": [
+     {
+      "option": 1,
+      "substitute": "2 cups milk + 2 tbsp lemon juice or white vinegar (rest 5 minutes)"
+     },
+     {
+      "option": 2,
+      "substitute": "1 1/2 cups plain yogurt + 1/2 cup milk"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "recipe-cost-per-serving-calculator",
+   "options": {
+    "lines": "Flour, 2.50, 1000 g, 500 g\nEggs, 3.00, 12 pcs, 3 pcs\nMilk, 1.20, 1 l, 250 ml",
+    "servings": 4,
+    "food_cost": 30.0,
+    "extra": 0.0
+   },
+   "ok": {
+    "answer": "2.30 total, 0.58 per serving",
+    "totalCost": "2.30",
+    "costPerServing": "0.58",
+    "menuPriceAtTargetFoodCost": "1.92",
+    "grossProfitPerServing": "1.34",
+    "ingredients": [
+     {
+      "ingredient": "Flour",
+      "pack price": "2.50",
+      "used": "500 g",
+      "cost": "1.25"
+     },
+     {
+      "ingredient": "Eggs",
+      "pack price": "3.00",
+      "used": "3 pcs",
+      "cost": "0.75"
+     },
+     {
+      "ingredient": "Milk",
+      "pack price": "1.20",
+      "used": "250 ml",
+      "cost": "0.30"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "food-nutrition-macro-per-serving-calculator",
+   "options": {
+    "lines": "Chicken breast, 200\nWhite rice cooked, 300\nOlive oil, 10\nMy sauce, 50, 80, 1, 12, 3",
+    "servings": 2
+   },
+   "ok": {
+    "answer": "424 kcal per serving: 35 g protein, 45 g carbs, 10 g fat",
+    "kcalPerServing": "424",
+    "proteinPerServingG": "35.3",
+    "carbsPerServingG": "45.0",
+    "fatPerServingG": "9.8",
+    "totalKcal": "848",
+    "percentKcalFromProtein": "34",
+    "percentKcalFromCarbs": "44",
+    "percentKcalFromFat": "22",
+    "nutritionFacts": [
+     {
+      "nutrient": "Calories",
+      "per serving": "424",
+      "whole recipe": "848"
+     },
+     {
+      "nutrient": "Protein (g)",
+      "per serving": "35.3",
+      "whole recipe": "70.6"
+     },
+     {
+      "nutrient": "Carbohydrate (g)",
+      "per serving": "45.0",
+      "whole recipe": "90.0"
+     },
+     {
+      "nutrient": "Fat (g)",
+      "per serving": "9.8",
+      "whole recipe": "19.6"
+     }
+    ],
+    "ingredients": [
+     {
+      "ingredient": "Chicken breast",
+      "grams": "200",
+      "kcal": "330",
+      "protein g": "62.0",
+      "carbs g": "0.0",
+      "fat g": "7.2"
+     },
+     {
+      "ingredient": "White rice cooked",
+      "grams": "300",
+      "kcal": "390",
+      "protein g": "8.1",
+      "carbs g": "84.0",
+      "fat g": "0.9"
+     },
+     {
+      "ingredient": "Olive oil",
+      "grams": "10",
+      "kcal": "88",
+      "protein g": "0.0",
+      "carbs g": "0.0",
+      "fat g": "10.0"
+     },
+     {
+      "ingredient": "My sauce",
+      "grams": "50",
+      "kcal": "40",
+      "protein g": "0.5",
+      "carbs g": "6.0",
+      "fat g": "1.5"
+     }
+    ],
+    "note": "Built-in values are typical averages (USDA style) and vary by brand and cooking method."
+   }
+  },
+  {
+   "slug": "oven-convection-air-fryer-converter",
+   "options": {
+    "direction": "conv-fan",
+    "temp": 180.0,
+    "unit": "C",
+    "minutes": 40
+   },
+   "ok": {
+    "answer": "160 °C for about 34 minutes",
+    "newTemperature": 160,
+    "newTemperatureOtherUnit": "320 °F",
+    "newMinutes": 34,
+    "checkDoneAtMinutes": 29,
+    "tip": "Air fryers cook in a small space: do not crowd the basket and shake or turn halfway. Always check doneness early, because ovens differ."
+   }
+  },
+  {
+   "slug": "yeast-fresh-active-instant-converter",
+   "options": {
+    "from": "fresh",
+    "grams": 30.0
+   },
+   "ok": {
+    "answer": "30.0 g fresh = 12.0 g active dry = 10.0 g instant",
+    "freshGrams": 30.0,
+    "activeDryGrams": 12.0,
+    "instantGrams": 10.0,
+    "activeDryTeaspoons": 3.9,
+    "instantTeaspoons": 3.3,
+    "rule": "Fresh : active dry : instant is about 3 : 1.2 : 1. Active dry is best proofed in warm water first.",
+    "note": "Rising may take a little longer with less yeast. Adjust by feel."
+   }
+  },
+  {
+   "slug": "butter-oil-cup-stick-gram-converter",
+   "options": {
+    "fat": "butter",
+    "unit": "cup",
+    "amount": 1.0
+   },
+   "ok": {
+    "answer": "1 cup of butter = 227 g",
+    "grams": 226.8,
+    "cups": 1.0,
+    "sticks": 2.0,
+    "tablespoons": 16.0,
+    "teaspoons": 48.0,
+    "ounces": 8.0,
+    "milliliters": 236.0,
+    "note": "1 US stick of butter = 8 tbsp = 1/2 cup = 113 g. Oil weighs about 0.92 g per ml."
+   }
+  },
+  {
+   "slug": "sugar-sweetener-conversion-calculator",
+   "options": {
+    "amount": 1.0,
+    "unit": "cup"
+   },
+   "ok": {
+    "answer": "1 cup of sugar = 0.75 cup of honey",
+    "sugarCups": 1.0,
+    "sugarGrams": 200,
+    "replacements": [
+     {
+      "sweetener": "White sugar",
+      "cups": 1.0,
+      "tablespoons": 16.0,
+      "teaspoons": 48.0,
+      "tip": "Baseline: 1 cup is about 200 g."
+     },
+     {
+      "sweetener": "Brown sugar (packed)",
+      "cups": 1.0,
+      "tablespoons": 16.0,
+      "teaspoons": 48.0,
+      "tip": "Same amount, packed."
+     },
+     {
+      "sweetener": "Powdered sugar",
+      "cups": 1.75,
+      "tablespoons": 28.0,
+      "teaspoons": 84.0,
+      "tip": "Not good for most baking."
+     },
+     {
+      "sweetener": "Honey",
+      "cups": 0.75,
+      "tablespoons": 12.0,
+      "teaspoons": 36.0,
+      "tip": "Cut other liquid by 1/4 cup and lower the oven 15 C (25 F)."
+     },
+     {
+      "sweetener": "Maple syrup",
+      "cups": 0.75,
+      "tablespoons": 12.0,
+      "teaspoons": 36.0,
+      "tip": "Cut other liquid by 3 tbsp."
+     },
+     {
+      "sweetener": "Agave syrup",
+      "cups": 0.67,
+      "tablespoons": 10.7,
+      "teaspoons": 32.2,
+      "tip": "Cut other liquid by 1/4 cup."
+     },
+     {
+      "sweetener": "Coconut sugar",
+      "cups": 1.0,
+      "tablespoons": 16.0,
+      "teaspoons": 48.0,
+      "tip": "Same amount, slightly less sweet."
+     },
+     {
+      "sweetener": "Stevia (pure powder)",
+      "cups": 0.021,
+      "tablespoons": 0.3,
+      "teaspoons": 1.0,
+      "tip": "About 1 tsp per cup of sugar. Needs a bulking ingredient."
+     }
+    ],
+    "note": "Sweetness differs between products. Taste and adjust."
+   }
+  },
+  {
+   "slug": "pasta-rice-dry-to-cooked-calculator",
+   "options": {
+    "food": "pasta",
+    "mode": "cooked",
+    "value": 200.0
+   },
+   "ok": {
+    "answer": "200 g dry dry pasta gives about 450 g cooked",
+    "dryGrams": 200.0,
+    "cookedGrams": 450.0,
+    "yieldRatio": 2.25,
+    "servings": 2.4,
+    "gramsDryPerServing": 85,
+    "waterMl": 2000.0,
+    "note": "Cooked weight varies with cooking time and brand. Use the water amount as a starting point."
+   }
+  },
+  {
+   "slug": "cocktail-batch-party-scaler",
+   "options": {
+    "recipe": "2 oz gin\n3/4 oz lemon juice\n3/4 oz simple syrup",
+    "guests": 20,
+    "style": "shaken"
+   },
+   "ok": {
+    "answer": "Batch of 20: 2.59 L including 518 ml water",
+    "drinks": 20,
+    "liquidMlPerDrink": 103.5,
+    "dilutionWaterMl": 518.0,
+    "totalBatchMl": 2588.0,
+    "bottles750ml": 3.5,
+    "servingMl": 129.0,
+    "ingredients": [
+     {
+      "ingredient": "gin",
+      "one drink": "2 oz",
+      "batch": "40 oz",
+      "batchMl": 1183.0
+     },
+     {
+      "ingredient": "lemon juice",
+      "one drink": "3/4 oz",
+      "batch": "15 oz",
+      "batchMl": 444.0
+     },
+     {
+      "ingredient": "simple syrup",
+      "one drink": "3/4 oz",
+      "batch": "15 oz",
+      "batchMl": 444.0
+     }
+    ],
+    "note": "Add fresh citrus juice the same day. Chill the batch and pour over ice. Drink responsibly."
+   }
+  },
+  {
+   "slug": "pressure-cooker-slow-cooker-converter",
+   "options": {
+    "from": "oven",
+    "time": 60.0
+   },
+   "ok": {
+    "answer": "Oven 60 min = slow cooker 7 h LOW or 3.5 h HIGH = pressure cooker about 20 min",
+    "ovenOrStovetopMinutes": 60.0,
+    "slowCookerLowHours": 7,
+    "slowCookerHighHours": 3.5,
+    "pressureCookerMinutes": 20,
+    "pressureCookerExtra": "Add 10 to 15 minutes to heat up and a natural release.",
+    "note": "Guide only. Cooking time depends on the cut and size. Check meat with a thermometer and keep at least the liquid your cooker requires."
+   }
+  },
+  {
+   "slug": "freezing-thawing-time-calculator",
+   "options": {
+    "food": "whole-chicken",
+    "kg": 1.5,
+    "method": "fridge"
+   },
+   "ok": {
+    "answer": "About 19.8 hours in the fridge",
+    "food": "Whole chicken or turkey",
+    "thawHours": 19.8,
+    "fridgeHours": 19.8,
+    "coldWaterHours": 2.0,
+    "bestFreezerMonths": 12,
+    "tips": [
+     "Never thaw on the counter.",
+     "Cold water: use a sealed bag and change the water every 30 minutes.",
+     "Cook food thawed in water right away. Do not refreeze raw food thawed that way."
+    ],
+    "note": "Keep the fridge at 5 C (41 F) or below. Frozen food stays safe indefinitely but quality drops after the months shown."
+   }
+  },
+  {
+   "slug": "meal-prep-grocery-list-aggregator",
+   "options": {
+    "items": "2 cups rice\n500 g chicken\n1 cup rice\n1 kg chicken\n3 eggs\n6 eggs",
+    "batches": 1.0
+   },
+   "ok": {
+    "answer": "3 items on your shopping list",
+    "items": [
+     {
+      "item": "chicken",
+      "total": "1.5 kg"
+     },
+     {
+      "item": "eggs",
+      "total": "9"
+     },
+     {
+      "item": "rice",
+      "total": "3 cups"
+     }
+    ],
+    "lines": [
+     "1.5 kg chicken",
+     "9 eggs",
+     "3 cups rice"
+    ],
+    "inputLines": 6,
+    "note": "Items match by name and unit. Write units the same way (for example always g, or always cups) for the best merge."
+   }
+  }
+ ]
+}

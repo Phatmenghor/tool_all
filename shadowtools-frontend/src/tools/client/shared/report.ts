@@ -19,7 +19,7 @@ export type ReportData = Record<string, unknown>;
 
 /** A plain-text / code result (the worker's `text_result`): shown in the output box and downloadable. */
 export class TextOut {
-  constructor(readonly text: string, readonly filename: string, readonly mime = "text/plain") {}
+  constructor(readonly text: string, readonly filename: string, readonly mime = "text/plain", readonly meta: ReportData = {}) {}
 }
 
 /** A binary result (image, PDF, ZIP, font, …): previewed when possible and downloadable. */
@@ -37,7 +37,12 @@ function hasNonFinite(v: unknown): boolean {
 
 /** Turn any engine result into what ClientToolWorkspace shows. */
 export function toOutput(slug: string, r: EngineResult): ClientToolOutput {
-  if (r instanceof TextOut) return { text: r.text, file: { name: r.filename, content: r.text, mime: r.mime } };
+  if (r instanceof TextOut) {
+    const stats = Object.entries(r.meta)
+      .filter(([, v]) => typeof v === "string" || typeof v === "number" || typeof v === "boolean")
+      .map(([k, v]) => ({ label: k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()), value: typeof v === "boolean" ? (v ? "yes" : "no") : (v as string | number) }));
+    return { text: r.text, file: { name: r.filename, content: r.text, mime: r.mime }, stats, meta: r.meta };
+  }
   if (r instanceof FileOut) {
     const out: ClientToolOutput = { file: { name: r.filename, content: r.blob, mime: r.blob.type || "application/octet-stream" } };
     if (r.summary) out.json = r.summary;

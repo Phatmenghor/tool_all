@@ -1,0 +1,591 @@
+{
+ "category": "security-privacy-tools",
+ "generatedAt": "2026-12-07T14:24:28.042220+07:00",
+ "cases": [
+  {
+   "slug": "aes-gcm-text-encryptor",
+   "options": {
+    "mode": "encrypt",
+    "text": "Meet me at the usual place at 6 pm.",
+    "password": "correct horse battery staple",
+    "iterations": 600000
+   },
+   "ok": {
+    "answer": "Text encrypted with AES-256-GCM",
+    "algorithm": "AES-256-GCM",
+    "keyDerivation": "PBKDF2-HMAC-SHA256, 600,000 iterations",
+    "inputCharacters": 35,
+    "outputCharacters": 120,
+    "encryptedText": "U1RBRTEACSfAWT9MYXKNtLWTTugrT9mwq/KdRDxRfqIjBUcM1e/A2KRBz4f29bVN1fK/Iy9QOh+5by147g5OUrGqBwppwUm1VBFxHBL+7CRlxkFl1bkkIA=="
+   },
+   "volatile": true
+  },
+  {
+   "slug": "pbkdf2-scrypt-password-hasher",
+   "options": {
+    "mode": "hash",
+    "algorithm": "pbkdf2",
+    "password": "correct horse battery staple",
+    "iterations": 600000,
+    "cost": "16384",
+    "hash": ""
+   },
+   "ok": {
+    "answer": "Hash created. Store this whole line.",
+    "algorithm": "PBKDF2-HMAC-SHA256",
+    "saltBytes": 16,
+    "hashBytes": 32,
+    "hash": "$pbkdf2-sha256$i=600000$CDjnjZwQBfOspukJU02JrA$Ng0NPFO75Tdf+2FUIc9Ije+M0ekWQVbcw13N5oSrUsI"
+   },
+   "volatile": true
+  },
+  {
+   "slug": "ssh-keypair-generator",
+   "options": {
+    "type": "ed25519",
+    "bits": "3072",
+    "comment": "me@laptop",
+    "passphrase": ""
+   },
+   "ok": {
+    "answer": "ssh-ed25519 key pair created",
+    "type": "ssh-ed25519",
+    "bits": 256,
+    "fingerprintSha256": "SHA256:e29aFf8w2OH+PQNy3hy7eFL/ydsKK2lKUe6meVHIrsE",
+    "privateKeyProtected": "no",
+    "publicKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFMd4FJYN/55nqp71eFqe81clvVF+3OhOsMS5z8exRpz me@laptop",
+    "privateKey": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtz\nc2gtZWQyNTUxOQAAACBTHeBSWDf+eZ6qe9XhanvNXJb1RftzoTrDEuc/HsUacwAA\nAIi8ID9qvCA/agAAAAtzc2gtZWQyNTUxOQAAACBTHeBSWDf+eZ6qe9XhanvNXJb1\nRftzoTrDEuc/HsUacwAAAEC9qA7M5aZBlqHPAwKXKtqTh+1Tio/+zRyOTGFySown\nC1Md4FJYN/55nqp71eFqe81clvVF+3OhOsMS5z8exRpzAAAAAAECAwQF\n-----END OPENSSH PRIVATE KEY-----\n"
+   },
+   "volatile": true
+  },
+  {
+   "slug": "ssh-public-key-inspector",
+   "options": {
+    "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMj5OLM8M2q26P4PzxlBBeiz74dWzDiW3ujPMbcA1A4d demo@shadowtools"
+   },
+   "ok": {
+    "answer": "ssh-ed25519 key, 256 bits",
+    "type": "ssh-ed25519",
+    "algorithm": "Ed25519",
+    "bits": 256,
+    "comment": "demo@shadowtools",
+    "fingerprintSha256": "SHA256:zP47swMu7nGylhYr6sh2RAXYlZd4y9cOrQIoFl1V7OI",
+    "fingerprintMd5": "MD5:42:e8:41:a2:e2:89:f6:40:73:3a:b0:d1:96:9e:74:2f"
+   }
+  },
+  {
+   "slug": "csr-generator-decoder",
+   "options": {
+    "mode": "generate",
+    "cn": "www.example.com",
+    "org": "Example Co",
+    "country": "KH",
+    "san": "example.com, api.example.com",
+    "key": "rsa2048",
+    "csr": ""
+   },
+   "ok": {
+    "answer": "CSR created for www.example.com",
+    "subject": "CN=www.example.com,O=Example Co,C=KH",
+    "keyType": "RSA 2048",
+    "domainNames": "www.example.com, example.com, api.example.com",
+    "signatureValid": "yes",
+    "csr": "-----BEGIN CERTIFICATE REQUEST-----\nMIICzDCCAbQCAQAwPDELMAkGA1UEBhMCS0gxEzARBgNVBAoMCkV4YW1wbGUgQ28x\nGDAWBgNVBAMMD3d3dy5leGFtcGxlLmNvbTCCASIwDQYJKoZIhvcNAQEBBQADggEP\nADCCAQoCggEBAL+oLCYz29O0uVEs7nhB72sWa6NfxcxDHTa/4JuaYVAIOseucXSS\nu4JDXrpjT5aQTUXB6qpAA8P1BsscczT26fL2xTxMaThX1/shjgoYZcgA4RnKLm8u\n0tIM2bvJ6cVzJsHzzZOqiFQLVMGh9F++dANXpybBy5N3hnZt9cYwKdphzfyDlxkS\niZ+wj/T4ChuuaM9dIeB8CE6xZ69h7W77REfQufrpqP9v0Oe55nwaGumCQjocNYkH\n/CB2H6zjyjoAS2kBF3dgmhYySb/Vt8EhrKOpZkj/Aww6ZB8M1Q44UdTmflAVlfYm\n+QLSlCFF+tYh9jkV+dA1YnKatqnhxECF13MCAwEAAaBLMEkGCSqGSIb3DQEJDjE8\nMDowOAYDVR0RBDEwL4IPd3d3LmV4YW1wbGUuY29tggtleGFtcGxlLmNvbYIPYXBp\nLmV4YW1wbGUuY29tMA0GCSqGSIb3DQEBCwUAA4IBAQAn2gOMfpJzp9CfqRk/pKpr\njCeGmikrPvbf4chihN1Q8OPiR2m96HsCfKTi2TBapz2go98ZC3LUl2SeIw1jBuYZ\nZrkgvNMtuJaJ74wAU+eHF23IJ8/KJLzfiScKWhL09jSNUycazu5yHq6zbQDMX1qc\nQmE+JdkfgDJX1O9o8YPa0eIi06grAwP49am9JrERxndNzu21IAn7ADdrlwo1FVTA\nyqwHtycFpT2+C9LvJiLDmEhLSHQsSj8XyE+rPItc+p98RXuTEqo4r82ZtPNdjpXp\nefC6kbxixCoYp/crwoi2VLOHj9oB0XsWIjHvciPZTMw/J+tFVJ3dYCL6PYmdIZvw\n-----END CERTIFICATE REQUEST-----\n",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC/qCwmM9vTtLlR\nLO54Qe9rFmujX8XMQx02v+CbmmFQCDrHrnF0kruCQ166Y0+WkE1FweqqQAPD9QbL\nHHM09uny9sU8TGk4V9f7IY4KGGXIAOEZyi5vLtLSDNm7yenFcybB882TqohUC1TB\nofRfvnQDV6cmwcuTd4Z2bfXGMCnaYc38g5cZEomfsI/0+AobrmjPXSHgfAhOsWev\nYe1u+0RH0Ln66aj/b9DnueZ8GhrpgkI6HDWJB/wgdh+s48o6AEtpARd3YJoWMkm/\n1bfBIayjqWZI/wMMOmQfDNUOOFHU5n5QFZX2JvkC0pQhRfrWIfY5FfnQNWJymrap\n4cRAhddzAgMBAAECggEABne0PhDhq4cghgOeGuSH0H4XPm9JLNBQn5B+4zcwhiIa\nasoudPZlBtzpPU+bdOlP/SfgDM++qveHgXotQgH8XEnWv/5OfLFO6yXtgXkSTGbD\njvp3oGg/yMMeKbTUrCKCzC5OuNAD7C7dhk1F36dC0CknHusFMXOMz/CTjbgCGBtR\nvd9skWnMGWJx9NWowYZNrZ9RfQrveGCgSBeCq3GyfyhOSb5lpUtu0+rJ+lvi8L+t\nPyAHBvm7UUn0V0dcaWJ3s+8vpeC03ZHRI8RS2KvSsTE3kI+CfGGbLyhYj0u233cC\npBSYX3Vu7GJxZfUP/mr8LJlab+7zVKEk2Pf25UWFuQKBgQDv63mNwUsahIyxAEsp\nTPenv4LKXcKowRndrGCXeVfO3iaYVifrP1kwYBIG8VpBH9g/DuiIjvSqiYFEMEZE\nWYMhlnXEvpFmuq+rqvY9KvrE5rNf4PTRLfiQDuN8pNsi9deVmowdW8Ttn0TpW2oZ\n/i5mcXyTAXdaSgaDjwKis3sluQKBgQDMgJtNxwdcN5QvsB1ZSS9d/ZR6FEhkDAwM\nRHODLAFtDZ7/wkICWrc/YJHwglSzpaKlkrz6luRQp+9/Irg8GlEPw0xy44i7JDop\nuTdL6tUiv+8M0HuzqBWQ5pIin04a5MEUI0qmBQfKjmiE/E327bHMLXmjhirLSKf6\n+6Ebptk8iwKBgDCSZ6V/QIk51JHxEUZnQqw/ZWc63DH2BhqOz29bLZ+/8ehdaO+D\nf7b/fCbTrgYJQGpjxkf/SSFNfVIkw9UKmjWulGEkg6NcoDwM/JUdom9ClYYPsQC4\nYd4oZX3SklrdkqvDAiLfdVr2J6lmzHA+uX4b87B/V358Bh2UUmBGHeRhAoGAFRtA\n7CoajF4AIVvf65MuHFlLtb3aKtlDdRCri2JDU2oQev0lqvCJ8TSaW2RYMaJqwwP+\nFS71qY1rnoeK1EkzDJlvjnwFZKs8hYnkNyWpkciVd5Ec81Hpx+bENmaSvRvXAakS\nz0e9oh5Ik1EnCtFFhHk9EK+MQybgj3rhCeWSjjkCgYAb/fQQlrOf9dhS1uXUf1Oh\nyHcyRIQXy0pOEobKyVvIIcqCVxfd60U65/P5f19aqZYeHO6esvZaPTN4aBQeXAKn\ncr4ElTYWOE21sZDUdNDfTFO+knMHzI+6oHaLLiETVhi9t+MdkGGfJYIZlG7x/pPS\n3bWamUYEQR3yOzAZyJZCGA==\n-----END PRIVATE KEY-----\n"
+   },
+   "volatile": true
+  },
+  {
+   "slug": "totp-2fa-authenticator-helper",
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "issuer": "ShadowTools",
+    "account": "me@example.com",
+    "digits": "6",
+    "algorithm": "SHA1",
+    "period": 30,
+    "at_time": ""
+   },
+   "ok": {
+    "answer": "Current code 946947",
+    "secret": "JBSWY3DPEHPK3PXP",
+    "newSecret": "no",
+    "currentCode": "946947",
+    "nextCode": "688847",
+    "secondsRemaining": 2,
+    "algorithm": "SHA1",
+    "digits": 6,
+    "periodSeconds": 30,
+    "otpauthUri": "otpauth://totp/ShadowTools:me@example.com?secret=JBSWY3DPEHPK3PXP&issuer=ShadowTools&algorithm=SHA1&digits=6&period=30"
+   }
+  },
+  {
+   "slug": "csp-header-builder",
+   "options": {
+    "preset": "strict",
+    "default_src": "'self'",
+    "script_src": "'self'",
+    "style_src": "'self'",
+    "img_src": "'self' data:",
+    "connect_src": "'self'",
+    "font_src": "'self'",
+    "frame_src": "'none'",
+    "object_src": "'none'",
+    "base_uri": "'self'",
+    "form_action": "'self'",
+    "frame_ancestors": "'none'",
+    "upgrade": true,
+    "report_uri": ""
+   },
+   "ok": {
+    "answer": "12 directives, 0 warning(s)",
+    "directives": 12,
+    "warnings": 0,
+    "header": "Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+    "metaTag": "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests\">"
+   }
+  },
+  {
+   "slug": "cors-policy-header-generator",
+   "options": {
+    "origins": "https://app.example.com\nhttps://admin.example.com",
+    "methods": "GET, POST, PUT, DELETE",
+    "headers": "Content-Type, Authorization",
+    "credentials": true,
+    "max_age": 600,
+    "framework": "all",
+    "test_origin": "https://app.example.com",
+    "test_method": "PUT",
+    "test_headers": "Authorization"
+   },
+   "ok": {
+    "answer": "Preflight allowed for PUT from https://app.example.com",
+    "preflightResult": "allowed",
+    "reasons": "all checks passed",
+    "responseHeaders": "Access-Control-Allow-Origin: https://app.example.com\nAccess-Control-Allow-Methods: GET, POST, PUT, DELETE\nAccess-Control-Allow-Headers: Content-Type, Authorization\nAccess-Control-Max-Age: 600\nAccess-Control-Allow-Credentials: true\nVary: Origin",
+    "expressCode": "const cors = require('cors');\napp.use(cors({\n  origin: [\"https://app.example.com\", \"https://admin.example.com\"],\n  methods: [\"GET\", \"POST\", \"PUT\", \"DELETE\"],\n  allowedHeaders: [\"Content-Type\", \"Authorization\"],\n  credentials: true,\n  maxAge: 600\n}));",
+    "springCode": "@Bean\nCorsConfigurationSource corsConfigurationSource() {\n  CorsConfiguration c = new CorsConfiguration();\n  c.setAllowedOrigins(List.of(\"https://app.example.com\", \"https://admin.example.com\"));\n  c.setAllowedMethods(List.of(\"GET\", \"POST\", \"PUT\", \"DELETE\"));\n  c.setAllowedHeaders(List.of(\"Content-Type\", \"Authorization\"));\n  c.setAllowCredentials(true);\n  c.setMaxAge(600L);\n  UrlBasedCorsConfigurationSource s = new UrlBasedCorsConfigurationSource();\n  s.registerCorsConfiguration(\"/**\", c);\n  return s;\n}",
+    "nginxCode": "add_header Access-Control-Allow-Origin \"$http_origin\" always;\nadd_header Access-Control-Allow-Methods \"GET, POST, PUT, DELETE\" always;\nadd_header Access-Control-Allow-Headers \"Content-Type, Authorization\" always;\nadd_header Access-Control-Max-Age 600 always;\nadd_header Access-Control-Allow-Credentials \"true\" always;\nadd_header Vary \"Origin\" always;",
+    "note": "The server must answer with only the one origin that matches the request (not the whole list), and send Vary: Origin."
+   }
+  },
+  {
+   "slug": "pii-secret-redactor",
+   "options": {
+    "text": "Contact jane.doe@example.com or +1 415-555-0132.\nCard: 4111 1111 1111 1111, SSN 123-45-6789.\nKey AKIAIOSFODNN7EXAMPLE and token ghp_abcdefghijklmnopqrstuvwxyz0123456789.",
+    "style": "label",
+    "emails": true,
+    "phones": true,
+    "cards": true,
+    "ssn": true,
+    "tokens": true
+   },
+   "ok": {
+    "answer": "6 item(s) hidden",
+    "itemsHidden": 6,
+    "types": 6,
+    "found": [
+     {
+      "type": "aws-key",
+      "found": 1
+     },
+     {
+      "type": "credit-card",
+      "found": 1
+     },
+     {
+      "type": "email",
+      "found": 1
+     },
+     {
+      "type": "github-token",
+      "found": 1
+     },
+     {
+      "type": "phone",
+      "found": 1
+     },
+     {
+      "type": "ssn",
+      "found": 1
+     }
+    ],
+    "cleanedText": "Contact [EMAIL] or [PHONE].\nCard: [CARD], SSN [SSN].\nKey [AWS_KEY] and token [GITHUB_TOKEN]."
+   }
+  },
+  {
+   "slug": "api-key-leak-scanner",
+   "options": {
+    "text": "DB_HOST=localhost\nAWS_KEY=AKIAIOSFODNN7EXAMPLE\napi_key = \"Zk3x9QpLm2Vb7TnR4sYw8Jd1\"\nDEBUG=true",
+    "min_entropy": 3.5,
+    "min_length": 16
+   },
+   "ok": {
+    "answer": "2 possible secret(s) found",
+    "findings": 2,
+    "linesScanned": 4,
+    "results": [
+     {
+      "line": 2,
+      "type": "AWS access key",
+      "preview": "AKIA************LE",
+      "entropy": 3.68
+     },
+     {
+      "line": 3,
+      "type": "High-entropy value for 'api_key'",
+      "preview": "Zk3x************d1",
+      "entropy": 4.58
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sri-subresource-integrity-generator",
+   "options": {
+    "snippet": "console.log('hello');",
+    "algorithm": "sha384",
+    "kind": "script",
+    "url": "https://cdn.example.com/app.js"
+   },
+   "ok": {
+    "answer": "sha384-v393mDht/MNBowq0Z9UpetDvKE6u6EdCihklP1GZs66vL1YCFm1Z4Q4wJtb94rY9",
+    "bytes": 21,
+    "sha256": "sha256-uYeF7eHzVgKpiBg5fikv2NTctmJnxCfX1UhhlrizvNE=",
+    "sha384": "sha384-v393mDht/MNBowq0Z9UpetDvKE6u6EdCihklP1GZs66vL1YCFm1Z4Q4wJtb94rY9",
+    "sha512": "sha512-/9wXJrT4fVC90Fxko/AY9VO6E6C1+atlV9CThcRFlmWODDqwRABAr/4EwtzU0W7yJy6PGyvNc9kZV66XEmkrKA==",
+    "integrity": "sha384-v393mDht/MNBowq0Z9UpetDvKE6u6EdCihklP1GZs66vL1YCFm1Z4Q4wJtb94rY9",
+    "tag": "<script src=\"https://cdn.example.com/app.js\" integrity=\"sha384-v393mDht/MNBowq0Z9UpetDvKE6u6EdCihklP1GZs66vL1YCFm1Z4Q4wJtb94rY9\" crossorigin=\"anonymous\"></script>"
+   }
+  },
+  {
+   "slug": "password-entropy-crack-time-calculator",
+   "options": {
+    "length": 12,
+    "lower": true,
+    "upper": true,
+    "digits": true,
+    "symbols": false,
+    "extra": "",
+    "password": ""
+   },
+   "ok": {
+    "answer": "71.5 bits of entropy (strong)",
+    "entropyBits": 71.45,
+    "characterPool": 62,
+    "length": 12,
+    "strength": "strong",
+    "possibleCombinations": "3.226e+21",
+    "crackTimes": [
+     {
+      "attack": "Online, throttled (100 per hour)",
+      "guesses per second": "0.03",
+      "average time to guess": "1.84e+15 years"
+     },
+     {
+      "attack": "Online, no limit (1,000 per second)",
+      "guesses per second": "1,000",
+      "average time to guess": "5.11e+10 years"
+     },
+     {
+      "attack": "Offline, slow hash (bcrypt, 10,000 per second)",
+      "guesses per second": "10,000",
+      "average time to guess": "5.11e+09 years"
+     },
+     {
+      "attack": "Offline, fast hash (GPU, 10 billion per second)",
+      "guesses per second": "10,000,000,000",
+      "average time to guess": "5,112 years"
+     },
+     {
+      "attack": "Offline, big cluster (1 trillion per second)",
+      "guesses per second": "1,000,000,000,000",
+      "average time to guess": "51.1 years"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "hkdf-key-derivation-tool",
+   "options": {
+    "ikm": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+    "salt": "000102030405060708090a0b0c",
+    "info": "f0f1f2f3f4f5f6f7f8f9",
+    "format": "hex",
+    "hash": "SHA256",
+    "length": 42
+   },
+   "ok": {
+    "answer": "42 bytes derived with HKDF-SHA256",
+    "hash": "SHA256",
+    "lengthBytes": 42,
+    "saltBytes": 13,
+    "infoBytes": 10,
+    "prkHex": "077709362c2e32df0ddc3f0dc47bba6390b6c73bb50f9c3122ec844ad7c2b3e5",
+    "okmHex": "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865",
+    "okmBase64": "PLJfJfqs1XqQQ09k0DYvKi0tCpDPGlpMXbAtVuzExb80AHII1biHGFhl"
+   }
+  },
+  {
+   "slug": "fernet-token-encryptor-decryptor",
+   "options": {
+    "mode": "encrypt",
+    "key": "",
+    "data": "hello ShadowTools",
+    "ttl": 0,
+    "at_time": ""
+   },
+   "error": {
+    "code": "INVALID_KEY",
+    "message": "The key must be a 44-character URL-safe Base64 Fernet key. Use 'Make a new key' to create one."
+   }
+  },
+  {
+   "slug": "ed25519-x25519-keypair-generator",
+   "options": {
+    "type": "ed25519",
+    "seed": ""
+   },
+   "ok": {
+    "answer": "ed25519 key pair created",
+    "type": "ed25519",
+    "fromSeed": "no",
+    "publicKeyHex": "63592c7f9fab5a16ab135d48a7abb10d1422e6dbe4f3afae5b92cc6d139a43a7",
+    "publicKeyBase64": "Y1ksf5+rWharE11Ip6uxDRQi5tvk86+uW5LMbROaQ6c=",
+    "privateKeyHex": "10e0bdd64f2341b4c7f645418833ec504e90c23eadc9da584ed31f7316a1d2e1",
+    "privateKeyBase64": "EOC91k8jQbTH9kVBiDPsUE6Qwj6tydpYTtMfcxah0uE=",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAY1ksf5+rWharE11Ip6uxDRQi5tvk86+uW5LMbROaQ6c=\n-----END PUBLIC KEY-----\n",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIBDgvdZPI0G0x/ZFQYgz7FBOkMI+rcnaWE7TH3MWodLh\n-----END PRIVATE KEY-----\n",
+    "usage": "Sign and verify messages"
+   },
+   "volatile": true
+  },
+  {
+   "slug": "jwt-signature-verifier",
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+    "key": "your-256-bit-secret",
+    "expected_alg": "",
+    "at_time": ""
+   },
+   "ok": {
+    "answer": "Signature is valid (HS256), no exp claim",
+    "signatureValid": "yes",
+    "algorithm": "HS256",
+    "expiry": "no exp claim",
+    "issuer": "",
+    "subject": "1234567890",
+    "headerJson": "{\n  \"alg\": \"HS256\",\n  \"typ\": \"JWT\"\n}",
+    "payloadJson": "{\n  \"sub\": \"1234567890\",\n  \"name\": \"John Doe\",\n  \"iat\": 1516239022\n}"
+   }
+  },
+  {
+   "slug": "random-recovery-codes-generator",
+   "options": {
+    "count": 10,
+    "groups": 2,
+    "group_length": 5,
+    "alphabet": "base32",
+    "separator": "-"
+   },
+   "ok": {
+    "answer": "10 recovery codes",
+    "codes": 10,
+    "bitsPerCode": 50.0,
+    "codeLength": 11,
+    "codeList": "JCD8G-G52BN\nZ4JVC-RTQSP\nW45RD-0P8A5\nCC9XN-RBQ40\n9RYVG-3TPME\n4WQBJ-2Q759\n4E356-ZRKGY\nFNPE2-3GHYX\n0G1KY-KP9SB\nGTEBM-RH98P",
+    "sha256List": "5cec1834345ec63d31100ce7e796c63f51cd75e6f430462beb8e15ffa1cfdd95  JCD8G-G52BN\n47964c7152d7651a47cab2ca9fe09c7847e156e0cce8e7300d3c03432be2efd2  Z4JVC-RTQSP\nea4cfd11bfaf691033610b18c2ee0655b1738ece60295b5e01f2d5fd6b0923cd  W45RD-0P8A5\n5704bd86ebb2a936a5e960ece23b6fa45a6b92818062cb8ea0046e5e1d9df21c  CC9XN-RBQ40\n572a6a32593b7508117f44eb1defb51071e1315347cac8b20eaa2a482d533e67  9RYVG-3TPME\ndfb1f9fccec4dd98c9930abf78ce17a8f509c20ca940228d4dfbb088e5192975  4WQBJ-2Q759\n01f895724c71a5aab0f424ac19a6592888ae8954661482ff5a132c6942994617  4E356-ZRKGY\n02ad512f0691b0abb10721395f17f9fe35f6603a776be6650daef7b0aad1d2e2  FNPE2-3GHYX\nbb9906eecf1faa82384ac5dc22cdd4a1efba750001308ca466a5fd3d19e22e65  0G1KY-KP9SB\naebc976545cf406a05d5ddcbdb2de205747b8d93e44fd55477f198f308796f7b  GTEBM-RH98P",
+    "hashRule": "SHA-256 of the code in capitals with the separators removed"
+   },
+   "volatile": true
+  },
+  {
+   "slug": "zero-width-steganography-detector",
+   "options": {
+    "text": "Hel​lo wor‌ld, pаypal.com",
+    "mode": "report",
+    "keep_khmer": true,
+    "fix_homoglyphs": false
+   },
+   "ok": {
+    "answer": "2 hidden character(s), 1 suspicious word(s)",
+    "hiddenCharacters": 2,
+    "keptKhmerBreaks": 0,
+    "suspiciousWords": 1,
+    "hiddenMessage": "(none found)",
+    "positions": "3, 10",
+    "found": [
+     {
+      "character": "U+200B",
+      "name": "ZERO WIDTH SPACE",
+      "count": 1
+     },
+     {
+      "character": "U+200C",
+      "name": "ZERO WIDTH NON-JOINER",
+      "count": 1
+     }
+    ],
+    "lookAlikeWords": [
+     {
+      "word": "pаypal.com",
+      "position": 13,
+      "lookAlikes": "а(U+0430)"
+     }
+    ],
+    "markedText": "Hel⟦U+200B⟧lo wor⟦U+200C⟧ld, pаypal.com",
+    "cleanedText": "Hello world, pаypal.com"
+   }
+  },
+  {
+   "slug": "pbkdf2-scrypt-password-hasher",
+   "options": {
+    "mode": "verify",
+    "password": "correct horse battery staple",
+    "hash": "$pbkdf2-sha256$i=1000$ABEiM0RVZneImaq7zN3u_w$1234"
+   },
+   "error": {
+    "code": "INVALID_HASH",
+    "message": "The hash must look like $pbkdf2-sha256$i=...$salt$hash or $scrypt$n=...,r=...,p=...$salt$hash."
+   }
+  },
+  {
+   "slug": "pbkdf2-scrypt-password-hasher",
+   "options": {
+    "mode": "verify",
+    "password": "secret",
+    "hash": "$scrypt$n=4096,r=8,p=1$bXlzYWx0$V4F+G3x2z9k="
+   },
+   "ok": {
+    "answer": "The password does not match",
+    "matches": "no",
+    "algorithm": "scrypt"
+   }
+  },
+  {
+   "slug": "totp-2fa-authenticator-helper",
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "algorithm": "SHA1",
+    "digits": "6",
+    "period": 30,
+    "at_time": "1700000000",
+    "issuer": "ShadowTools",
+    "account": "user@example.com"
+   },
+   "ok": {
+    "answer": "Current code 324550",
+    "secret": "JBSWY3DPEHPK3PXP",
+    "newSecret": "no",
+    "currentCode": "324550",
+    "nextCode": "367665",
+    "secondsRemaining": 10,
+    "algorithm": "SHA1",
+    "digits": 6,
+    "periodSeconds": 30,
+    "otpauthUri": "otpauth://totp/ShadowTools:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=ShadowTools&algorithm=SHA1&digits=6&period=30"
+   }
+  },
+  {
+   "slug": "fernet-token-encryptor-decryptor",
+   "options": {
+    "mode": "inspect",
+    "data": "gAAAAABlT3K_AAAAAAAAAAAAAAAAAAAAAG9fM2x0eHRkYXRhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "at_time": "1700000000"
+   },
+   "error": {
+    "code": "INVALID_TOKEN",
+    "message": "That is not a Fernet token (wrong version byte or too short)."
+   }
+  },
+  {
+   "slug": "ed25519-x25519-keypair-generator",
+   "options": {
+    "type": "ed25519",
+    "seed": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"
+   },
+   "ok": {
+    "answer": "ed25519 key pair derived from the seed",
+    "type": "ed25519",
+    "fromSeed": "yes",
+    "publicKeyHex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+    "publicKeyBase64": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+    "privateKeyHex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+    "privateKeyBase64": "nWGxne/9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A=",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\n-----END PUBLIC KEY-----\n",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIJ1hsZ3v/VpguoRK9JLsLMREScVpezJpGXA7rAMcrn9g\n-----END PRIVATE KEY-----\n",
+    "usage": "Sign and verify messages"
+   }
+  },
+  {
+   "slug": "ed25519-x25519-keypair-generator",
+   "options": {
+    "type": "x25519",
+    "seed": "77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a"
+   },
+   "ok": {
+    "answer": "x25519 key pair derived from the seed",
+    "type": "x25519",
+    "fromSeed": "yes",
+    "publicKeyHex": "8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a",
+    "publicKeyBase64": "hSDwCYkwp1R0i33ctD73Wg2/Og0mOBr066SpjqqbTmo=",
+    "privateKeyHex": "77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a",
+    "privateKeyBase64": "dwdtCnMYpX08FsFyUbJmRd9ML4frwJkqsXf7pR25LCo=",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VuAyEAhSDwCYkwp1R0i33ctD73Wg2/Og0mOBr066SpjqqbTmo=\n-----END PUBLIC KEY-----\n",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VuBCIEIHcHbQpzGKV9PBbBclGyZkXfTC+H68CZKrF3+6UduSwq\n-----END PRIVATE KEY-----\n",
+    "usage": "Derive a shared secret with another X25519 public key"
+   }
+  },
+  {
+   "slug": "jwt-signature-verifier",
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+    "key": "your-256-bit-secret",
+    "at_time": "1700000000"
+   },
+   "ok": {
+    "answer": "Signature is valid (HS256), no exp claim",
+    "signatureValid": "yes",
+    "algorithm": "HS256",
+    "expiry": "no exp claim",
+    "issuer": "",
+    "subject": "1234567890",
+    "headerJson": "{\n  \"alg\": \"HS256\",\n  \"typ\": \"JWT\"\n}",
+    "payloadJson": "{\n  \"sub\": \"1234567890\",\n  \"name\": \"John Doe\",\n  \"iat\": 1516239022\n}"
+   }
+  },
+  {
+   "slug": "encrypted-file-vault",
+   "options": {
+    "mode": "decrypt",
+    "password": "test"
+   },
+   "files": [
+    {
+     "name": "bad.vault",
+     "text": "not a vault file"
+    }
+   ],
+   "error": {
+    "code": "NOT_A_VAULT",
+    "message": "This file was not made by the vault tool (the header is missing or the file is cut short)."
+   }
+  },
+  {
+   "slug": "pem-der-certificate-converter",
+   "options": {
+    "action": "inspect"
+   },
+   "files": [
+    {
+     "name": "bad.pem",
+     "text": "not a cert"
+    }
+   ],
+   "error": {
+    "code": "INVALID_CERT",
+    "message": "The file is not a PEM or DER certificate or private key."
+   }
+  }
+ ]
+}

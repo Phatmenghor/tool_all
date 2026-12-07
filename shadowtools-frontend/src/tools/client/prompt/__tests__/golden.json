@@ -1,0 +1,440 @@
+{
+ "category": "ai-prompt-utilities",
+ "generatedAt": "2026-12-07T14:09:58.179543+07:00",
+ "cases": [
+  {
+   "slug": "llm-token-context-window-estimator",
+   "options": {
+    "text": "You are a helpful assistant. Summarize the following report in five bullet points.\n\ndef add(a, b):\n    return a + b\n",
+    "kind": "auto",
+    "reserve": 1000
+   },
+   "ok": {
+    "answer": "About 30 tokens; smallest window that fits: 8k",
+    "estimatedTokens": 30,
+    "lowEstimate": 25,
+    "highEstimate": 38,
+    "characters": 116,
+    "words": 20,
+    "lines": 5,
+    "smallestFittingWindow": "8k",
+    "windows": [
+     {
+      "window": "8k",
+      "size": 8192,
+      "usedPct": 0.37,
+      "withReplyPct": 12.57,
+      "fits": "yes"
+     },
+     {
+      "window": "32k",
+      "size": 32768,
+      "usedPct": 0.09,
+      "withReplyPct": 3.14,
+      "fits": "yes"
+     },
+     {
+      "window": "128k",
+      "size": 128000,
+      "usedPct": 0.02,
+      "withReplyPct": 0.8,
+      "fits": "yes"
+     },
+     {
+      "window": "200k",
+      "size": 200000,
+      "usedPct": 0.01,
+      "withReplyPct": 0.52,
+      "fits": "yes"
+     },
+     {
+      "window": "1M",
+      "size": 1000000,
+      "usedPct": 0.0,
+      "withReplyPct": 0.1,
+      "fits": "yes"
+     }
+    ],
+    "note": "This is a statistical estimate. For exact counts use the model's own tokenizer."
+   }
+  },
+  {
+   "slug": "prompt-template-variable-expander",
+   "options": {
+    "template": "Write a {{tone}} product description for {{product}} in {{words}} words.",
+    "format": "csv",
+    "data": "product,tone,words\nLED desk lamp,friendly,40\nSteel water bottle,professional,60",
+    "missing": "error",
+    "output": "report"
+   },
+   "ok": {
+    "answer": "2 prompt(s) from 3 variable(s)",
+    "variables": "tone, product, words",
+    "count": 2,
+    "totalEstimatedTokens": 36,
+    "prompts": [
+     {
+      "row": 1,
+      "prompt": "Write a friendly product description for LED desk lamp in 40 words."
+     },
+     {
+      "row": 2,
+      "prompt": "Write a professional product description for Steel water bottle in 60 words."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "finetuning-jsonl-validator-counter",
+   "options": {
+    "jsonl": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are concise.\"},{\"role\":\"user\",\"content\":\"Hi\"},{\"role\":\"assistant\",\"content\":\"Hello!\"}]}\n{\"messages\":[{\"role\":\"user\",\"content\":\"Capital of France?\"},{\"role\":\"assistant\",\"content\":\"Paris.\"}]}\n{\"system\":\"Be brief.\",\"messages\":[{\"role\":\"user\",\"content\":\"2+2?\"},{\"role\":\"assistant\",\"content\":\"4\"}]}",
+    "min_examples": 0
+   },
+   "ok": {
+    "answer": "3 of 3 examples are valid; about 54 tokens",
+    "examples": 3,
+    "valid": 3,
+    "invalid": 0,
+    "estimatedTotalTokens": 54,
+    "avgTokensPerExample": 18,
+    "roleCounts": "system=1, user=3, assistant=3",
+    "issueCount": 0,
+    "issues": []
+   }
+  },
+  {
+   "slug": "chat-transcript-json-markdown-converter",
+   "options": {
+    "direction": "json_to_md",
+    "style": "chat",
+    "data": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are helpful.\"},{\"role\":\"user\",\"content\":\"Hello\"},{\"role\":\"assistant\",\"content\":\"Hi! How can I help?\"}]}"
+   },
+   "ok": {
+    "answer": "3 message(s) converted to Markdown",
+    "markdown": "### System\n\nYou are helpful.\n\n### User\n\nHello\n\n### Assistant\n\nHi! How can I help?\n",
+    "estimatedTokens": 28
+   }
+  },
+  {
+   "slug": "llm-api-cost-throughput-calculator",
+   "options": {
+    "in_tokens": 2000,
+    "out_tokens": 500,
+    "calls": 5000,
+    "in_price": 3.0,
+    "out_price": 15.0,
+    "cached_pct": 0,
+    "cache_price": 0.3,
+    "speed": 60.0,
+    "batch_disc": 0,
+    "currency": "$"
+   },
+   "ok": {
+    "answer": "$67.50 per day, $2,025.00 per month",
+    "costPerCall": 0.0135,
+    "costPerDay": 67.5,
+    "costPerMonth30": 2025.0,
+    "costPerYear": 24637.5,
+    "cacheSavingPerMonth": 0.0,
+    "inputTokensPerDay": 10000000,
+    "outputTokensPerDay": 2500000,
+    "secondsPerCall": 8.3,
+    "callsPerSecondAverage": 0.058,
+    "parallelCallsNeededAtAverage": 1,
+    "outputShareOfCostPct": 55.6,
+    "note": "Prices change often. Enter the current price from your provider's pricing page."
+   }
+  },
+  {
+   "slug": "structured-output-json-schema-builder",
+   "options": {
+    "sample": "{\"name\":\"Dara\",\"age\":31,\"email\":\"dara@example.com\",\"active\":true,\"tags\":[\"a\",\"b\"],\"address\":{\"city\":\"Phnom Penh\",\"zip\":null},\"signup\":\"2026-12-05T10:00:00Z\"}",
+    "strict": true,
+    "formats": true,
+    "title": "person",
+    "wrap": "plain"
+   },
+   "ok": {
+    "answer": "Schema with 7 top-level field(s)",
+    "schema": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"title\": \"person\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\"\n    },\n    \"age\": {\n      \"type\": \"integer\"\n    },\n    \"email\": {\n      \"type\": \"string\",\n      \"format\": \"email\"\n    },\n    \"active\": {\n      \"type\": \"boolean\"\n    },\n    \"tags\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      }\n    },\n    \"address\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"city\": {\n          \"type\": \"string\"\n        },\n        \"zip\": {\n          \"type\": \"null\"\n        }\n      },\n      \"required\": [\n        \"city\",\n        \"zip\"\n      ],\n      \"additionalProperties\": false\n    },\n    \"signup\": {\n      \"type\": \"string\",\n      \"format\": \"date-time\"\n    }\n  },\n  \"required\": [\n    \"name\",\n    \"age\",\n    \"email\",\n    \"active\",\n    \"tags\",\n    \"address\",\n    \"signup\"\n  ],\n  \"additionalProperties\": false\n}",
+    "topLevelFields": 7,
+    "note": "A sample cannot show optional fields or all values. Add enums and descriptions by hand. Null values become nullable only in strict mode."
+   }
+  },
+  {
+   "slug": "xml-tag-prompt-wrapper",
+   "options": {
+    "instructions": "Answer in two sentences. Use a friendly tone.",
+    "context": "Shadow Tools is a free set of online file and developer tools.",
+    "examples": "Q: What is it?\nA: A tool site.\n---\nQ: Is it free?\nA: Yes.",
+    "query": "What can I do with it?",
+    "order": "ice_q",
+    "tags": "instructions, context, examples, query",
+    "numbered": true
+   },
+   "ok": {
+    "answer": "4 tagged block(s), about 114 tokens",
+    "prompt": "<instructions>\nAnswer in two sentences. Use a friendly tone.\n</instructions>\n\n<context>\nShadow Tools is a free set of online file and developer tools.\n</context>\n\n<examples>\n<example index=\"1\">\nQ: What is it?\nA: A tool site.\n</example>\n<example index=\"2\">\nQ: Is it free?\nA: Yes.\n</example>\n</examples>\n\n<query>\nWhat can I do with it?\n</query>",
+    "estimatedTokens": 114,
+    "exampleCount": 2,
+    "warnings": "(none)"
+   }
+  },
+  {
+   "slug": "rag-text-chunker-preview",
+   "options": {
+    "text": "Retrieval-augmented generation finds relevant passages first. Then a model answers using them.\n\nChunk size matters. Too small and context is lost. Too large and search gets noisy.\n\nOverlap keeps sentences from being cut off at the edges. It costs a little extra storage.",
+    "strategy": "sentence",
+    "unit": "tokens",
+    "size": 40,
+    "overlap": 10,
+    "preview": 80
+   },
+   "ok": {
+    "answer": "3 chunk(s), average 26 tokens",
+    "chunkCount": 3,
+    "largestChunkTokens": 37,
+    "smallestChunkTokens": 9,
+    "totalTokensWithOverlap": 77,
+    "originalTokens": 68,
+    "chunks": [
+     {
+      "chunk": 1,
+      "tokens": 37,
+      "chars": 145,
+      "preview": "Retrieval-augmented generation finds relevant passages first. Then a model answe..."
+     },
+     {
+      "chunk": 2,
+      "tokens": 31,
+      "chars": 120,
+      "preview": "Too small and context is lost. Too large and search gets noisy. Overlap keeps se..."
+     },
+     {
+      "chunk": 3,
+      "tokens": 9,
+      "chars": 32,
+      "preview": "It costs a little extra storage."
+     }
+    ],
+    "fullText": "Retrieval-augmented generation finds relevant passages first. Then a model answers using them. Chunk size matters. Too small and context is lost.\n\n=====\n\nToo small and context is lost. Too large and search gets noisy. Overlap keeps sentences from being cut off at the edges.\n\n=====\n\nIt costs a little extra storage."
+   }
+  },
+  {
+   "slug": "prompt-ab-diff-comparator",
+   "options": {
+    "a": "You are a helpful assistant.\nAnswer in one paragraph.\nUse simple words.",
+    "b": "You are a helpful assistant.\nAnswer in two short paragraphs.\nUse simple words.\nCite your sources.",
+    "mode": "line",
+    "ignore_ws": true
+   },
+   "ok": {
+    "answer": "2 added, 1 removed, 42.9% different, +7 tokens",
+    "unit": "lines",
+    "added": 2,
+    "removed": 1,
+    "similarityPct": 57.1,
+    "tokensA": 18,
+    "tokensB": 25,
+    "tokenDelta": 7,
+    "tokenDeltaPct": 38.9,
+    "changes": [
+     {
+      "change": "removed",
+      "positionA": 2,
+      "text": "Answer in one paragraph."
+     },
+     {
+      "change": "added",
+      "positionB": 2,
+      "text": "Answer in two short paragraphs."
+     },
+     {
+      "change": "added",
+      "positionB": 4,
+      "text": "Cite your sources."
+     }
+    ],
+    "unifiedDiff": "--- A\n+++ B\n@@ -1,3 +1,4 @@\n You are a helpful assistant.\n-Answer in one paragraph.\n+Answer in two short paragraphs.\n Use simple words.\n+Cite your sources."
+   }
+  },
+  {
+   "slug": "prompt-pii-secret-scrubber",
+   "options": {
+    "text": "Contact dara@example.com or +855 12 345 678.\nServer 192.168.1.10 uses api_key=sk-abcdefghijklmnop1234 and password: hunter2hunter2\nCard 4111 1111 1111 1111\nDB: postgres://admin:s3cret@db.local/app",
+    "email": true,
+    "phone": true,
+    "api_key": true,
+    "ip": true,
+    "card": true,
+    "url_cred": true,
+    "style": "numbered"
+   },
+   "ok": {
+    "answer": "7 item(s) redacted",
+    "redactedCount": 7,
+    "byType": "API_KEY=1, TOKEN=1, URL_CREDENTIALS=1, EMAIL=1, CARD=1, IP=1, PHONE=1",
+    "cleanText": "Contact [EMAIL_1] or [PHONE_1].\nServer [IP_1] uses api_key=[API_KEY_1] and password: [TOKEN_1]\nCard [CARD_1]\nDB: postgres://admin:[URL_CREDENTIALS_1]@db.local/app",
+    "note": "Pattern-based. Names, addresses and unusual secrets are NOT detected, so read the result before you paste it anywhere."
+   }
+  },
+  {
+   "slug": "tool-function-calling-schema-validator",
+   "options": {
+    "tools": "[{\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"description\":\"Get the weather for a city\",\"strict\":true,\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\",\"description\":\"City name\"},\"unit\":{\"type\":\"string\",\"enum\":[\"c\",\"f\"]}},\"required\":[\"city\",\"unit\"],\"additionalProperties\":false}}}]",
+    "provider": "auto"
+   },
+   "ok": {
+    "answer": "Valid - 1 tool(s), 0 warning(s)",
+    "valid": "yes",
+    "toolCount": 1,
+    "errors": 0,
+    "tools": [
+     {
+      "tool": "get_weather",
+      "style": "OpenAI"
+     }
+    ],
+    "issues": [
+     {
+      "level": "info",
+      "where": "tools[0].get_weather.unit",
+      "message": "Add a description so the model knows how to fill this in"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "few-shot-example-formatter",
+   "options": {
+    "pairs": "Great phone, love it => positive\nBroke after a week => negative\nIt is okay I guess => neutral",
+    "format": "xml",
+    "in_label": "Input",
+    "out_label": "Output",
+    "system": "Classify the sentiment.",
+    "number": true
+   },
+   "ok": {
+    "answer": "3 example(s), about 99 tokens",
+    "exampleCount": 3,
+    "estimatedTokens": 99,
+    "formatted": "<examples>\n<example index=\"1\">\n<input>Great phone, love it</input>\n<output>positive</output>\n</example>\n<example index=\"2\">\n<input>Broke after a week</input>\n<output>negative</output>\n</example>\n<example index=\"3\">\n<input>It is okay I guess</input>\n<output>neutral</output>\n</example>\n</examples>"
+   }
+  },
+  {
+   "slug": "embedding-vector-storage-calculator",
+   "options": {
+    "count": 5000000,
+    "dims": 1536,
+    "dtype": "float32",
+    "m": 16,
+    "meta_bytes": 200,
+    "replicas": 1,
+    "keep_original": false
+   },
+   "ok": {
+    "answer": "RAM about 31.464 GB, disk about 32.464 GB",
+    "vectorsGB": 30.72,
+    "hnswGraphGB": 0.744,
+    "metadataGB": 1.0,
+    "originalVectorsGB": 0.0,
+    "ramGB": 31.464,
+    "ramGiB": 29.303,
+    "diskGB": 32.464,
+    "diskGiB": 30.234,
+    "bytesPerVector": 6144.0,
+    "compressionVsFloat32": "1.0x",
+    "note": "HNSW graph size is an estimate (about 2 x M links of 4 bytes each, plus 10% overhead). Real engines add their own overhead, so keep 20 to 30 percent spare."
+   }
+  },
+  {
+   "slug": "csv-to-prompt-jsonl-builder",
+   "options": {
+    "csv": "question,answer,topic\nWhat is 2+2?,4,math\nCapital of Cambodia?,Phnom Penh,geography\nColor of the sky?,Blue,science",
+    "user_col": "question",
+    "assistant_col": "answer",
+    "system_col": "",
+    "system_text": "You are a concise tutor.",
+    "skip": "skip",
+    "output": "report"
+   },
+   "ok": {
+    "answer": "3 example(s) built, 0 skipped",
+    "examples": 3,
+    "skipped": 0,
+    "estimatedTokens": 159,
+    "firstLines": "{\"messages\": [{\"role\": \"system\", \"content\": \"You are a concise tutor.\"}, {\"role\": \"user\", \"content\": \"What is 2+2?\"}, {\"role\": \"assistant\", \"content\": \"4\"}]}\n{\"messages\": [{\"role\": \"system\", \"content\": \"You are a concise tutor.\"}, {\"role\": \"user\", \"content\": \"Capital of Cambodia?\"}, {\"role\": \"assistant\", \"content\": \"Phnom Penh\"}]}\n{\"messages\": [{\"role\": \"system\", \"content\": \"You are a concise tutor.\"}, {\"role\": \"user\", \"content\": \"Color of the sky?\"}, {\"role\": \"assistant\", \"content\": \"Blue\"}]}"
+   }
+  },
+  {
+   "slug": "prompt-whitespace-token-compressor",
+   "options": {
+    "text": "You are   a helpful assistant.   \n\n\n\nRules:\n\t- Be   brief.\n\t- Be   brief.\n<!-- internal note -->\n\n\n\n```python\nx  =  1   \n```\n",
+    "trailing": true,
+    "blank": true,
+    "spaces": true,
+    "tabs": true,
+    "dups": true,
+    "comments": true
+   },
+   "ok": {
+    "answer": "32 to 20 tokens (37.5% saved)",
+    "tokensBefore": 32,
+    "tokensAfter": 20,
+    "tokensSaved": 12,
+    "charsBefore": 125,
+    "charsAfter": 77,
+    "compressed": "You are a helpful assistant.\n\nRules:\n  - Be brief.\n\n```python\nx  =  1   \n```\n",
+    "note": "Code blocks inside ``` fences are left exactly as they were. Indentation inside lists is kept."
+   }
+  },
+  {
+   "slug": "llm-context-price-comparison-matrix",
+   "options": {
+    "models": "Example Small | 128000 | 0.15 | 0.60\nExample Medium | 200000 | 3 | 15\nExample Large | 1000000 | 5 | 25",
+    "in_tokens": 3000,
+    "out_tokens": 600,
+    "calls": 100000,
+    "currency": "$"
+   },
+   "ok": {
+    "answer": "Cheapest that fits: Example Small at $81.00 per month",
+    "cheapest": "Example Small",
+    "mostExpensive": "Example Large",
+    "matrix": [
+     {
+      "model": "Example Small",
+      "context": 128000,
+      "inputPer1M": 0.15,
+      "outputPer1M": 0.6,
+      "costPerCall": 0.00081,
+      "costPerMonth": 81.0,
+      "fits": "yes",
+      "maxInputWithReply": 127400
+     },
+     {
+      "model": "Example Medium",
+      "context": 200000,
+      "inputPer1M": 3.0,
+      "outputPer1M": 15.0,
+      "costPerCall": 0.018,
+      "costPerMonth": 1800.0,
+      "fits": "yes",
+      "maxInputWithReply": 199400
+     },
+     {
+      "model": "Example Large",
+      "context": 1000000,
+      "inputPer1M": 5.0,
+      "outputPer1M": 25.0,
+      "costPerCall": 0.03,
+      "costPerMonth": 3000.0,
+      "fits": "yes",
+      "maxInputWithReply": 999400
+     }
+    ],
+    "note": "Prices are what you typed in. Check each provider's current price list before you decide."
+   }
+  }
+ ]
+}

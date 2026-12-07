@@ -324,7 +324,7 @@ def test_catalog_matches_registry():
     tools = _catalog()
     assert [t["slug"] for t in tools] == SLUGS and len(tools) == 22
     for t in tools:
-        assert t["status"] == "READY" and t["categoryCode"] == "cat_color" and t["strategy"] == "SERVER_PYTHON" and t["engineCode"] == t["slug"]
+        assert t["status"] == "READY" and t["categoryCode"] == "cat_color" and t["strategy"] == "CLIENT_SIDE" and t["engineCode"] == t["slug"]
         assert t["khName"] and t["khShortDesc"] and re.search("[ក-៿]", t["khName"]) and re.search("[ក-៿]", t["khShortDesc"])
         assert t["definition"]["files"] is None and t["slug"] in NO_FILE_TOOLS
         assert t["definition"]["output"] == ("json|png" if t["slug"] in PNG_TOOLS else "json")

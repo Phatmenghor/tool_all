@@ -3,11 +3,11 @@
 import { saveBlobAs } from "@/lib/download";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Check, Copy, Download, Play, RotateCcw, Sparkles } from "lucide-react";
+import { AlertTriangle, Check, Copy, Download, FileIcon, Play, RotateCcw, Sparkles } from "lucide-react";
 import { TextArea } from "@/components/admin/entity-fields";
 import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
-import { FileDropzone } from "@/components/tools/file-dropzone";
+import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { OptionsForm, OptionValues, defaultsFor, validateOptions } from "@/components/tools/options-form";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/result-panel";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -49,6 +49,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const [text, setText] = useState("");
   const [localFiles, setLocalFiles] = useState<File[]>([]);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [outputFileUrl, setOutputFileUrl] = useState<string | null>(null);
   const [values, setValues] = useState<OptionValues>(() => mergeDefaults(fields, presetOptions));
   const [output, setOutput] = useState<ClientToolOutput | null>(null);
   const [runError, setRunError] = useState<string | null>(null);
@@ -59,8 +60,24 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const [downloadProgress, setDownloadProgress] = useState(0);
   const [copied, setCopied] = useState(false);
 
+  const fileSpec = definition.files;
+  const acceptList = useMemo(
+    () => (engine?.fileAccept ? engine.fileAccept.split(",").map((a) => a.trim()).filter(Boolean) : (fileSpec?.accept ?? [])),
+    [engine?.fileAccept, fileSpec?.accept]
+  );
+  const showFiles = acceptList.length > 0;
+  const maxFiles = fileSpec?.max ?? 1;
+  const minFiles = fileSpec?.min ?? (engine?.fileAccept ? 1 : 0);
+
   // Required fields (marked *) must be filled before anything runs; mirrors the server-side workspace.
-  const reason = useMemo(() => validateOptions(fields, values), [fields, values]);
+  const optReason = useMemo(() => validateOptions(fields, values), [fields, values]);
+  const missingFilesReason =
+    showFiles && minFiles > 0 && localFiles.length < minFiles
+      ? fileSpec?.label
+        ? `Select ${minFiles > 1 ? `at least ${minFiles} files` : "a file"} (${fileSpec.label}).`
+        : t("workspace.selectLocalFile", { accept: acceptList.join(", ") })
+      : null;
+  const reason = optReason ?? missingFilesReason;
   const report = output?.json ?? null;
   const reportStyle = useMemo(() => reportStyleFor(tool.slug), [tool.slug]);
 
@@ -135,6 +152,20 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   }, [previewUrl]);
 
   useEffect(() => {
+    if (!output?.file) {
+      setOutputFileUrl(null);
+      return;
+    }
+    const blob =
+      output.file.content instanceof Blob
+        ? output.file.content
+        : new Blob([output.file.content], { type: output.file.mime });
+    const url = URL.createObjectURL(blob);
+    setOutputFileUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [output?.file]);
+
+  useEffect(() => {
     if (!engine?.liveRun) return;
     if ((!engine.hideTextInput && !text.trim()) || validateOptions(fields, values)) {
       setOutput(null);
@@ -205,17 +236,19 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
     );
   }
 
-  const outputActions = output?.text ? (
+  const outputActions = (output?.text || output?.file) ? (
     <div className="flex items-center gap-2">
-      <AppButton
-        type="button"
-        size="sm"
-        variant="ghost"
-        leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-        onClick={handleCopy}
-      >
-        {copied ? t("workspace.copied") : t("workspace.copy")}
-      </AppButton>
+      {output?.text && (
+        <AppButton
+          type="button"
+          size="sm"
+          variant="ghost"
+          leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          onClick={handleCopy}
+        >
+          {copied ? t("workspace.copied") : t("workspace.copy")}
+        </AppButton>
+      )}
       <AppButton
         type="button"
         size="sm"
@@ -263,18 +296,23 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
 
       {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={running} />}
 
-      {engine?.fileAccept && (
+      {showFiles && (
         <div className="space-y-3">
           <FileDropzone
-            label={t("workspace.selectLocalFile", { accept: engine.fileAccept })}
-            accept={engine.fileAccept.split(",").map((a) => a.trim()).filter(Boolean)}
-            max={1}
+            label={fileSpec?.label || t("workspace.selectLocalFile", { accept: acceptList.join(", ") })}
+            accept={acceptList}
+            max={maxFiles}
             files={localFiles}
             onChange={handleFiles}
             disabled={running}
             maxFileMb={MAX_LOCAL_FILE_MB}
           />
-          {previewUrl && <iframe src={previewUrl} title={tool.name} className="h-[520px] w-full rounded-2xl border bg-background" />}
+          {previewUrl && localFiles[0]?.type.startsWith("image/") && (
+            <img src={previewUrl} alt={localFiles[0].name} className="max-h-[420px] rounded-2xl border bg-background object-contain" />
+          )}
+          {previewUrl && localFiles[0]?.type === "application/pdf" && (
+            <iframe src={previewUrl} title={tool.name} className="h-[520px] w-full rounded-2xl border bg-background" />
+          )}
         </div>
       )}
 
@@ -287,6 +325,28 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           <section aria-live="polite" aria-label="Result" className="rounded-2xl border border-border/60 bg-muted/30 p-3.5 sm:p-5">
             <KeyValueReport data={report} friendly={reportStyle.friendly} swatches={reportStyle.swatches} />
           </section>
+        </div>
+      ) : output?.file && !output?.text ? (
+        <div ref={outRef} className="scroll-mt-20 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-medium">{engine?.outputLabel ?? t("workspace.output")}</h3>
+            {outputActions}
+          </div>
+          <div className="rounded-2xl border border-border/60 bg-muted/30 p-4 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-medium">
+              <FileIcon className="h-4 w-4 text-primary" aria-hidden="true" />
+              <span>{output.file.name}</span>
+              {output.file.content instanceof Blob && (
+                <span className="text-xs text-muted-foreground">({formatBytes(output.file.content.size)})</span>
+              )}
+            </div>
+            {outputFileUrl && output.file.mime.startsWith("image/") && (
+              <img src={outputFileUrl} alt={output.file.name} className="max-h-[480px] rounded-xl border bg-background object-contain" />
+            )}
+            {outputFileUrl && output.file.mime === "application/pdf" && (
+              <iframe src={outputFileUrl} title={output.file.name} className="h-[520px] w-full rounded-xl border bg-background" />
+            )}
+          </div>
         </div>
       ) : (
         <div className={engine?.hideTextInput ? "space-y-4" : "grid gap-5 lg:grid-cols-2"}>

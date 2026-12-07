@@ -1,0 +1,628 @@
+{
+ "category": "location-geography-tools",
+ "generatedAt": "2026-12-07T14:30:12.250714+07:00",
+ "cases": [
+  {
+   "slug": "coordinate-format-converter",
+   "options": {
+    "coordinate": "11.5564, 104.9282",
+    "order": "lat-lon",
+    "decimals": 6,
+    "plus_length": 10
+   },
+   "ok": {
+    "answer": "11.556400, 104.928200",
+    "decimalDegrees": "11.556400, 104.928200",
+    "latitude": "11.556400",
+    "longitude": "104.928200",
+    "dms": "11°33'23.04\"N 104°55'41.52\"E",
+    "ddm": "11°33.3840'N 104°55.6920'E",
+    "utm": "48P 492171mE 1277503mN",
+    "utmEasting": "492171.37",
+    "utmNorthing": "1277502.97",
+    "utmZone": "48P",
+    "plusCode": "7P36HW4H+H7",
+    "plusCodeCell": "about 0.7 m by 0.7 m",
+    "googleMapsLink": "https://www.google.com/maps?q=11.556400,104.928200"
+   }
+  },
+  {
+   "slug": "geodesic-distance-bearing-calculator",
+   "options": {
+    "a": "40.6413, -73.7781",
+    "b": "51.4700, -0.4543"
+   },
+   "ok": {
+    "answer": "5,554.909 km, heading 51.4° (NE)",
+    "distanceKm": "5554.909",
+    "distanceMiles": "3451.660",
+    "distanceNauticalMiles": "2999.411",
+    "haversineKm": "5540.019",
+    "vincentyKm": "5554.909",
+    "initialBearing": "51.38° NE",
+    "finalBearing": "107.98°",
+    "reverseInitialBearing": "287.98°",
+    "differenceHaversineVsVincentyM": "14889.8"
+   }
+  },
+  {
+   "slug": "gps-polygon-area-perimeter-calculator",
+   "options": {
+    "points": "11.5000, 104.9000\n11.5000, 104.9100\n11.5100, 104.9100\n11.5100, 104.9000",
+    "order": "lat-lon"
+   },
+   "ok": {
+    "answer": "1,211,590.7 m² (121.159 ha), perimeter 4,394.3 m",
+    "corners": 4,
+    "areaSquareMetres": "1211590.67",
+    "areaHectares": "121.1591",
+    "areaSquareKilometres": "1.211591",
+    "areaAcres": "299.3906",
+    "areaSquareFeet": "13041453.4",
+    "perimeterMetres": "4394.32",
+    "perimeterKilometres": "4.3943",
+    "method": "area on a sphere of radius 6,371 km (within about 0.5% of the ellipsoid); edges measured on the WGS 84 ellipsoid"
+   }
+  },
+  {
+   "slug": "geographic-midpoint-bounding-box",
+   "options": {
+    "points": "11.5564, 104.9282\n13.3633, 103.8564\n10.6104, 103.5296\n12.5657, 104.9910",
+    "order": "lat-lon"
+   },
+   "ok": {
+    "answer": "Centre 12.024693, 104.325847",
+    "points": 4,
+    "geographicMidpoint": "12.024693, 104.325847",
+    "simpleAverage": "12.023950, 104.326300",
+    "boxCentre": "11.986850, 104.260300",
+    "south": "10.610400",
+    "north": "13.363300",
+    "west": "103.529600",
+    "east": "104.991000",
+    "crossesAntimeridian": "no",
+    "boxWidthDegrees": "1.4614",
+    "boxHeightDegrees": "2.7529",
+    "diagonalKm": "343.61",
+    "bbox": "103.529600,10.610400,104.991000,13.363300",
+    "farthestFromMidpointKm": "179.63"
+   }
+  },
+  {
+   "slug": "destination-point-bearing-calculator",
+   "options": {
+    "start": "11.5564, 104.9282",
+    "bearing": 45.0,
+    "distance": 100.0,
+    "unit": "km",
+    "model": "ellipsoid"
+   },
+   "ok": {
+    "answer": "12.194875, 105.577959",
+    "destination": "12.194875, 105.577959",
+    "latitude": "12.194875",
+    "longitude": "105.577959",
+    "dms": "12°11'41.55\"N 105°34'40.65\"E",
+    "finalBearing": "45.13°",
+    "distanceMetres": "100000.0",
+    "model": "ellipsoid",
+    "mapLink": "https://www.google.com/maps?q=12.194875,105.577959"
+   }
+  },
+  {
+   "slug": "gpx-kml-geojson-converter",
+   "options": {
+    "content": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"Royal Palace\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[104.9310,11.5640]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Riverside walk\"},\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[104.9310,11.5640],[104.9340,11.5600],[104.9380,11.5560]]}}]}",
+    "to": "kml"
+   },
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<kml xmlns=\"http://www.opengis.net/kml/2.2\"><Document>\n<Placemark><name>Royal Palace</name><Point><coordinates>104.931,11.564</coordinates></Point></Placemark>\n<Placemark><name>Riverside walk</name><LineString><coordinates>104.931,11.564 104.934,11.56 104.938,11.556</coordinates></LineString></Placemark>\n</Document></kml>\n",
+   "filename": "converted.kml",
+   "mime": "application/vnd.google-earth.kml+xml",
+   "meta": {
+    "from": "geojson",
+    "to": "kml",
+    "features": 2,
+    "points": 4
+   }
+  },
+  {
+   "slug": "gpx-track-stats-analyzer",
+   "options": {
+    "content": "<gpx version=\"1.1\"><trk><trkseg><trkpt lat=\"0\" lon=\"0\"><ele>10</ele><time>2026-03-01T06:00:00Z</time></trkpt><trkpt lat=\"0\" lon=\"0.01\"><ele>25</ele><time>2026-03-01T06:05:00Z</time></trkpt><trkpt lat=\"0\" lon=\"0.02\"><ele>20</ele><time>2026-03-01T06:10:00Z</time></trkpt></trkseg></trk></gpx>",
+    "min_ele": 0.0,
+    "moving_kmh": 1.0
+   },
+   "ok": {
+    "answer": "2.22 km in 0h 10m 00s, average 13.34 km/h",
+    "tracks": 1,
+    "points": 3,
+    "distanceKm": "2.224",
+    "distanceMiles": "1.382",
+    "elevationGainM": "15.0",
+    "elevationLossM": "5.0",
+    "minElevationM": "10.0",
+    "maxElevationM": "25.0",
+    "startTime": "2026-03-01T06:00:00+00:00",
+    "endTime": "2026-03-01T06:10:00+00:00",
+    "durationSeconds": 600,
+    "duration": "0h 10m 00s",
+    "movingTime": "0h 10m 00s",
+    "averageSpeedKmh": "13.34",
+    "movingAverageKmh": "13.34",
+    "maxSpeedKmh": "13.34",
+    "averagePaceMinPerKm": "4.50"
+   }
+  },
+  {
+   "slug": "geojson-validator-simplifier",
+   "options": {
+    "content": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{},\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[104.90,11.50],[104.91,11.5000001],[104.92,11.50],[104.93,11.52],[104.94,11.50]]}}]}",
+    "mode": "validate",
+    "tolerance": 5.0
+   },
+   "ok": {
+    "answer": "Valid GeoJSON",
+    "valid": "yes",
+    "geometryCounts": "Feature: 1, LineString: 1",
+    "vertices": 5,
+    "problems": 0
+   }
+  },
+  {
+   "slug": "magnetic-sun-azimuth-solar-noon-helper",
+   "options": {
+    "place": "11.5564, 104.9282",
+    "date": "2026-03-21",
+    "time": "15:30",
+    "utc_offset": 7.0,
+    "declination": 0.0
+   },
+   "ok": {
+    "answer": "Sun 38.5° above the horizon at azimuth 261.0° (W)",
+    "solarNoonLocal": "12:07:30",
+    "sunDeclinationDeg": "0.294",
+    "equationOfTimeMin": "-7.22",
+    "sunElevationDeg": "38.52",
+    "sunAzimuthTrueDeg": "261.03",
+    "compassDirection": "W",
+    "shadowLengthRatio": "1.256",
+    "shadowDirectionDeg": "81.0",
+    "sunriseLocal": "06:03:52",
+    "sunsetLocal": "18:11:09",
+    "dayLengthHours": "12.12",
+    "noonElevationDeg": "78.69",
+    "noonAzimuthDeg": "180.0"
+   }
+  },
+  {
+   "slug": "great-circle-flight-path-points",
+   "options": {
+    "origin": "11.5564, 104.9282",
+    "destination": "51.4700, -0.4543",
+    "segments": 10,
+    "format": "json"
+   },
+   "ok": {
+    "answer": "10,041 km, starting heading 323.1° (NW)",
+    "distanceKm": "10040.51",
+    "distanceNauticalMiles": "5421.4",
+    "initialBearing": "323.09°",
+    "highestLatitudeOnRoute": "53.814",
+    "waypoints": [
+     {
+      "point": 0,
+      "latitude": "11.55640",
+      "longitude": "104.92820",
+      "km from origin": "0.0",
+      "bearing to destination": "323.1°"
+     },
+     {
+      "point": 1,
+      "latitude": "18.71068",
+      "longitude": "99.21645",
+      "km from origin": "1004.1",
+      "bearing to destination": "321.6°"
+     },
+     {
+      "point": 2,
+      "latitude": "25.67689",
+      "longitude": "93.00548",
+      "km from origin": "2008.1",
+      "bearing to destination": "319.2°"
+     },
+     {
+      "point": 3,
+      "latitude": "32.34814",
+      "longitude": "86.03860",
+      "km from origin": "3012.2",
+      "bearing to destination": "315.9°"
+     },
+     {
+      "point": 4,
+      "latitude": "38.57712",
+      "longitude": "78.00037",
+      "km from origin": "4016.2",
+      "bearing to destination": "311.2°"
+     },
+     {
+      "point": 5,
+      "latitude": "44.15622",
+      "longitude": "68.52295",
+      "km from origin": "5020.3",
+      "bearing to destination": "304.9°"
+     },
+     {
+      "point": 6,
+      "latitude": "48.79878",
+      "longitude": "57.25360",
+      "km from origin": "6024.3",
+      "bearing to destination": "296.7°"
+     },
+     {
+      "point": 7,
+      "latitude": "52.14217",
+      "longitude": "44.04747",
+      "km from origin": "7028.4",
+      "bearing to destination": "286.5°"
+     },
+     {
+      "point": 8,
+      "latitude": "53.81377",
+      "longitude": "29.28094",
+      "km from origin": "8032.4",
+      "bearing to destination": "274.7°"
+     },
+     {
+      "point": 9,
+      "latitude": "53.57783",
+      "longitude": "14.00574",
+      "km from origin": "9036.5",
+      "bearing to destination": "262.3°"
+     },
+     {
+      "point": 10,
+      "latitude": "51.47000",
+      "longitude": "-0.45430",
+      "km from origin": "10040.5",
+      "bearing to destination": "arrived"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "antipode-point-calculator",
+   "options": {
+    "coordinate": "11.5564, 104.9282",
+    "decimals": 6
+   },
+   "ok": {
+    "answer": "-11.556400, -75.071800",
+    "antipode": "-11.556400, -75.071800",
+    "dms": "11°33'23.04\"S 75°04'18.48\"W",
+    "plusCode": "57W6CWVH+C7",
+    "distanceBetweenKm": "20015.1 (half of Earth's circumference, the farthest two points can be)",
+    "mapLink": "https://www.google.com/maps?q=-11.556400,-75.071800",
+    "note": "Most antipodes of land fall in the ocean."
+   }
+  },
+  {
+   "slug": "batch-coordinate-parser-cleaner",
+   "options": {
+    "lines": "11.5564, 104.9282\n11°33'23.0\"N 104°55'41.5\"E\n13 21.800 N, 103 51.384 E\n48P 492170 1278900\n7P2M9R8F+W7\n91.5, 20\nnot a coordinate",
+    "order": "lat-lon",
+    "format": "json",
+    "decimals": 6,
+    "skip_bad": true
+   },
+   "ok": {
+    "answer": "5 parsed, 2 skipped",
+    "parsed": 5,
+    "skipped": 2,
+    "coordinates": [
+     {
+      "line": 1,
+      "original": "11.5564, 104.9282",
+      "latitude": "11.556400",
+      "longitude": "104.928200"
+     },
+     {
+      "line": 2,
+      "original": "11°33'23.0\"N 104°55'41.5\"E",
+      "latitude": "11.556389",
+      "longitude": "104.928194"
+     },
+     {
+      "line": 3,
+      "original": "13 21.800 N, 103 51.384 E",
+      "latitude": "13.363333",
+      "longitude": "103.856400"
+     },
+     {
+      "line": 4,
+      "original": "48P 492170 1278900",
+      "latitude": "11.569034",
+      "longitude": "104.928184"
+     },
+     {
+      "line": 5,
+      "original": "7P2M9R8F+W7",
+      "latitude": "10.367253",
+      "longitude": "113.823128"
+     }
+    ],
+    "badLines": [
+     {
+      "line": 6,
+      "text": "91.5, 20",
+      "problem": "Latitude must be -90 to 90 and longitude -180 to 180 (got 91.5, 20)."
+     },
+     {
+      "line": 7,
+      "text": "not a coordinate",
+      "problem": "'not a coordinate' needs one latitude and one longitude, like 11.5564 N, 104.9282 E."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "geohash-encoder-decoder",
+   "options": {
+    "mode": "encode",
+    "place": "57.64911, 10.40744",
+    "precision": 9,
+    "geohash": "u4pruydqq"
+   },
+   "ok": {
+    "answer": "u4pruydqq = 57.649105, 10.407422",
+    "geohash": "u4pruydqq",
+    "centerLat": 57.6491046,
+    "centerLon": 10.40742159,
+    "latRange": "57.649083 to 57.649126",
+    "lonRange": "10.407400 to 10.407443",
+    "cellSize": "about 2.6 m wide x 4.8 m high",
+    "neighbors": {
+     "north": "u4pruydqw",
+     "northEast": "u4pruydqx",
+     "east": "u4pruydqr",
+     "southEast": "u4pruydqp",
+     "south": "u4pruydqn",
+     "southWest": "u4pruydqj",
+     "west": "u4pruydqm",
+     "northWest": "u4pruydqt"
+    },
+    "parent": "u4pruydq"
+   }
+  },
+  {
+   "slug": "country-capital-timezone-lookup",
+   "options": {
+    "query": "Cambodia",
+    "compare_to": "Japan",
+    "limit": 10
+   },
+   "ok": {
+    "answer": "Cambodia: capital Phnom Penh, UTC+07:00",
+    "matches": 1,
+    "results": [
+     {
+      "code": "KH",
+      "country": "Cambodia",
+      "capital": "Phnom Penh",
+      "utcOffset": "+07:00",
+      "callingCode": "855",
+      "currency": "KHR"
+     }
+    ],
+    "note": "Large countries have several zones and many places change clocks in summer. Offsets show the capital's standard time.",
+    "timeDifference": "Japan is 2h 00m ahead of Cambodia (standard time)",
+    "differenceHours": 2.0
+   }
+  },
+  {
+   "slug": "sunrise-sunset-golden-hour-calculator",
+   "options": {
+    "place": "11.5564, 104.9282",
+    "date": "2026-12-21",
+    "utc_offset": 7.0
+   },
+   "ok": {
+    "sunrise": "06:15",
+    "sunset": "17:42",
+    "civilDawn": "05:52",
+    "civilDusk": "18:05",
+    "morningGoldenHour": "06:01 to 06:45",
+    "eveningGoldenHour": "17:12 to 17:56",
+    "morningBlueHour": "05:43 to 06:01",
+    "eveningBlueHour": "17:56 to 18:14",
+    "maxSunElevationDeg": 55.0,
+    "dayLengthHours": 11.45,
+    "answer": "Sunrise 06:15, sunset 17:42, day length 11.45 h",
+    "note": "Times are calculated, accurate to about a minute, and ignore terrain and weather."
+   }
+  },
+  {
+   "slug": "map-scale-ground-distance-calculator",
+   "options": {
+    "mode": "ground",
+    "scale": 50000,
+    "map_length": 4.0,
+    "map_unit": "cm",
+    "ground": 2.0,
+    "ground_unit": "km"
+   },
+   "ok": {
+    "answer": "1 : 50,000; ground distance 2.000 km; map length 4.00 cm",
+    "scale": "1 : 50,000",
+    "groundMeters": 2000.0,
+    "groundKm": 2.0,
+    "groundMiles": 1.2427,
+    "groundFeet": 6561.7,
+    "mapMm": 40.0,
+    "mapCm": 4.0,
+    "mapInches": 1.575,
+    "oneCmOnMapIsMeters": 500.0,
+    "oneKmOnGroundIsCmOnMap": 2.0,
+    "areaScale": "1 : 2,500,000,000"
+   }
+  },
+  {
+   "slug": "elevation-slope-grade-calculator",
+   "options": {
+    "mode": "rise_run",
+    "rise": 5.0,
+    "run": 100.0,
+    "grade": 5.0,
+    "angle": 3.0,
+    "unit": "m"
+   },
+   "ok": {
+    "answer": "5.00% grade (2.86 degrees, 1:20.0)",
+    "gradePercent": 5.0,
+    "angleDegrees": 2.862,
+    "ratio": "1:20.0",
+    "rise": 5.0,
+    "run": 100.0,
+    "slopeLength": 100.1249,
+    "direction": "uphill",
+    "steepness": "moderate",
+    "accessibleRamp": "yes (8.33% or less)",
+    "walkingComfort": "easy",
+    "heavyTruckRoad": "ok",
+    "unit": "m"
+   }
+  },
+  {
+   "slug": "geojson-bounding-box-centroid-extractor",
+   "options": {
+    "content": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"A\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[104.9282,11.5564]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Zone\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[104.8,11.4],[105.0,11.4],[105.0,11.6],[104.8,11.6],[104.8,11.4]]]}}]}"
+   },
+   "ok": {
+    "answer": "bbox 104.800000, 11.400000, 105.000000, 11.600000",
+    "bbox": [
+     104.8,
+     11.4,
+     105.0,
+     11.6
+    ],
+    "bboxText": "104.800000,11.400000,105.000000,11.600000",
+    "boxCenter": {
+     "lat": 11.5,
+     "lon": 104.9
+    },
+    "centroid": {
+     "lat": 11.5,
+     "lon": 104.9
+    },
+    "centroidMethod": "area-weighted polygon centroid",
+    "vertexMean": {
+     "lat": 11.49273333,
+     "lon": 104.88803333
+    },
+    "features": 2,
+    "geometryCounts": "Point: 1, Polygon: 1",
+    "vertices": 6,
+    "boxWidthKm": 21.793,
+    "boxHeightKm": 22.239,
+    "crossesAntimeridian": "no"
+   }
+  },
+  {
+   "slug": "nautical-knots-distance-eta-calculator",
+   "options": {
+    "distance": 120.0,
+    "distance_unit": "nm",
+    "speed": 15.0,
+    "speed_unit": "kn",
+    "current": 0.0,
+    "departure": "2027-01-10 08:00",
+    "burn": 0.0
+   },
+   "ok": {
+    "answer": "8 h 00 min; arrive 2027-01-10 16:00",
+    "travelHours": 8.0,
+    "duration": "8 h 00 min",
+    "eta": "2027-01-10 16:00",
+    "distanceNm": 120.0,
+    "distanceKm": 222.24,
+    "distanceMiles": 138.093,
+    "speedOverGroundKnots": 15.0,
+    "speedOverGroundKmh": 27.78,
+    "speedOverGroundMph": 17.26,
+    "daysCrossed": 0
+   }
+  },
+  {
+   "slug": "dms-batch-coordinate-validator",
+   "options": {
+    "lines": "11.5564, 104.9282\n11°33'23\"N 104°55'41\"E\n104.9282, 11.5564\n0, 0\n11°75'00\"N 104°00'00\"E\n11.5564, 104.9282\nhello",
+    "order": "lat-lon"
+   },
+   "ok": {
+    "answer": "2 valid, 2 suspicious, 3 invalid",
+    "total": 7,
+    "valid": 2,
+    "invalid": 3,
+    "suspicious": 2,
+    "allGood": "no",
+    "lines": [
+     {
+      "line": 1,
+      "text": "11.5564, 104.9282",
+      "status": "valid",
+      "latitude": 11.5564,
+      "longitude": 104.9282,
+      "note": ""
+     },
+     {
+      "line": 2,
+      "text": "11°33'23\"N 104°55'41\"E",
+      "status": "valid",
+      "latitude": 11.556389,
+      "longitude": 104.928056,
+      "note": ""
+     },
+     {
+      "line": 3,
+      "text": "104.9282, 11.5564",
+      "status": "invalid",
+      "latitude": "",
+      "longitude": "",
+      "note": "Latitude must be -90 to 90 and longitude -180 to 180 (got 104.928, 11.5564). It looks like longitude and latitude are swapped."
+     },
+     {
+      "line": 4,
+      "text": "0, 0",
+      "status": "suspicious",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "note": "(0, 0) is 'Null Island' in the sea; often a missing value."
+     },
+     {
+      "line": 5,
+      "text": "11°75'00\"N 104°00'00\"E",
+      "status": "invalid",
+      "latitude": "",
+      "longitude": "",
+      "note": "minutes and seconds must be below 60 ('11°75'00\"')."
+     },
+     {
+      "line": 6,
+      "text": "11.5564, 104.9282",
+      "status": "suspicious",
+      "latitude": 11.5564,
+      "longitude": 104.9282,
+      "note": "Same place as line 1."
+     },
+     {
+      "line": 7,
+      "text": "hello",
+      "status": "invalid",
+      "latitude": "",
+      "longitude": "",
+      "note": "'hello' needs one latitude and one longitude, like 11.5564 N, 104.9282 E."
+     }
+    ]
+   }
+  }
+ ]
+}

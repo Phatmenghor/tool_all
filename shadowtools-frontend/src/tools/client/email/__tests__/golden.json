@@ -1,0 +1,529 @@
+{
+ "category": "email-communication-tools",
+ "generatedAt": "2026-12-07T14:13:51.990152+07:00",
+ "cases": [
+  {
+   "slug": "eml-raw-email-header-inspector",
+   "options": {
+    "headers": "Received: from mail-a.example.net (mail-a.example.net [203.0.113.7])\n\tby mx.example.org with ESMTPS id abc123\n\tfor <bob@example.org>; Sat, 05 Dec 2026 10:00:05 +0000\nReceived: from [10.0.0.5] (host.example.net [198.51.100.9])\n\tby mail-a.example.net with ESMTPSA id xyz789; Sat, 05 Dec 2026 10:00:01 +0000\nAuthentication-Results: mx.example.org;\n\tspf=pass smtp.mailfrom=example.net;\n\tdkim=pass header.d=example.net;\n\tdmarc=pass header.from=example.net\nFrom: Alice <alice@example.net>\nTo: bob@example.org\nSubject: Quarterly report\nDate: Sat, 05 Dec 2026 10:00:00 +0000\nMessage-ID: <1234@example.net>\nReturn-Path: <alice@example.net>\nDKIM-Signature: v=1; a=rsa-sha256; d=example.net; s=mail; h=from:to:subject; bh=abc=; b=def=\n"
+   },
+   "ok": {
+    "answer": "2 hop(s); SPF pass, DKIM pass, DMARC pass",
+    "from": "Alice <alice@example.net>",
+    "to": "bob@example.org",
+    "subject": "Quarterly report",
+    "date": "Sat, 05 Dec 2026 10:00:00 +0000",
+    "messageId": "<1234@example.net>",
+    "returnPath": "<alice@example.net>",
+    "replyTo": "-",
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "dkimSigningDomain": "example.net",
+    "dkimSelector": "mail",
+    "totalTransitSeconds": 4,
+    "hops": [
+     {
+      "hop": 1,
+      "from": "[10.0.0.5]",
+      "by": "mail-a.example.net",
+      "protocol": "ESMTPSA",
+      "time": "2026-12-05 10:00:01 +0000",
+      "delaySeconds": "-"
+     },
+     {
+      "hop": 2,
+      "from": "mail-a.example.net",
+      "by": "mx.example.org",
+      "protocol": "ESMTPS",
+      "time": "2026-12-05 10:00:05 +0000",
+      "delaySeconds": 4
+     }
+    ],
+    "notes": "(no problems found in the headers)"
+   }
+  },
+  {
+   "slug": "spf-dns-record-builder-checker",
+   "options": {
+    "mode": "build",
+    "ip4": "203.0.113.0/24\n198.51.100.7",
+    "ip6": "2001:db8::/32",
+    "include": "_spf.google.com\nspf.protection.outlook.com",
+    "use_a": false,
+    "use_mx": true,
+    "all": "~all",
+    "redirect": "",
+    "record": "v=spf1 ip4:203.0.113.0/24 include:_spf.google.com include:spf.protection.outlook.com mx ~all"
+   },
+   "ok": {
+    "answer": "3 of 10 DNS lookups used",
+    "record": "v=spf1 ip4:203.0.113.0/24 ip4:198.51.100.7 ip6:2001:db8::/32 include:_spf.google.com include:spf.protection.outlook.com mx ~all",
+    "length": 127,
+    "dnsLookups": 3,
+    "overLimit": "no",
+    "txtValue": "v=spf1 ip4:203.0.113.0/24 ip4:198.51.100.7 ip6:2001:db8::/32 include:_spf.google.com include:spf.protection.outlook.com mx ~all",
+    "hostName": "@ (your domain)",
+    "recordType": "TXT",
+    "terms": [
+     {
+      "term": "ip4:203.0.113.0/24",
+      "type": "ip4",
+      "lookups": 0
+     },
+     {
+      "term": "ip4:198.51.100.7",
+      "type": "ip4",
+      "lookups": 0
+     },
+     {
+      "term": "ip6:2001:db8::/32",
+      "type": "ip6",
+      "lookups": 0
+     },
+     {
+      "term": "include:_spf.google.com",
+      "type": "include",
+      "lookups": 1
+     },
+     {
+      "term": "include:spf.protection.outlook.com",
+      "type": "include",
+      "lookups": 1
+     },
+     {
+      "term": "mx",
+      "type": "mx",
+      "lookups": 1
+     },
+     {
+      "term": "~all",
+      "type": "all",
+      "lookups": 0
+     }
+    ],
+    "notes": "(no problems found)"
+   }
+  },
+  {
+   "slug": "dmarc-dns-record-builder-parser",
+   "options": {
+    "mode": "build",
+    "domain": "example.com",
+    "policy": "quarantine",
+    "sp": "",
+    "pct": 100,
+    "rua": "dmarc@example.com",
+    "ruf": "",
+    "adkim": "r",
+    "aspf": "r",
+    "fo": "",
+    "record": "v=DMARC1; p=reject; sp=quarantine; pct=50; rua=mailto:dmarc@example.com; adkim=s; aspf=r"
+   },
+   "ok": {
+    "answer": "Record built: policy quarantine",
+    "record": "v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com",
+    "recordType": "TXT",
+    "hostName": "_dmarc.example.com",
+    "valid": "yes",
+    "tags": [
+     {
+      "tag": "v",
+      "value": "DMARC1"
+     },
+     {
+      "tag": "p",
+      "value": "quarantine"
+     },
+     {
+      "tag": "rua",
+      "value": "mailto:dmarc@example.com"
+     }
+    ],
+    "notes": "(no problems found)"
+   }
+  },
+  {
+   "slug": "dkim-dns-record-formatter",
+   "options": {
+    "selector": "mail2026",
+    "domain": "example.com",
+    "key_type": "rsa",
+    "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl1gfi9fROj5C9Qc9i+OK+WzGIkXfNEZfSZmxmeYRfVWiu5Y8HAnAzY0ClGdqGH0FbtAgO8IQFwAWnx4B3naYXvlqhjh/7jd2Kohvmnp3+sZY0F2YFTsGurcTpffR4JW8V/qNBTnWZKX5uaGZdHmJth9E1y3ygthJazEyyDBwJGfmcCgLq1bFc/VGzqWFyJr87lg3MIJt6yUel4hV/+PnZMp9WsMejDq2ZFMxXMK9WkfrDivUzLoeeMgmsK6r9uKX/b52bQL8vL9Zp01PKChY7CVrpU7NWQQf9u2qMiWgMhBbSj14C2a8dnrLBSSnm4QZucRBQnEJH58DONpLLbK4zwIDAQAB\n-----END PUBLIC KEY-----",
+    "testing": false,
+    "strict": false
+   },
+   "ok": {
+    "answer": "RSA 2048 bits; 2 TXT string(s)",
+    "hostName": "mail2026._domainkey.example.com",
+    "recordType": "TXT",
+    "keyInfo": "RSA 2048 bits",
+    "recordLength": 410,
+    "txtValue": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl1gfi9fROj5C9Qc9i+OK+WzGIkXfNEZfSZmxmeYRfVWiu5Y8HAnAzY0ClGdqGH0FbtAgO8IQFwAWnx4B3naYXvlqhjh/7jd2Kohvmnp3+sZY0F2YFTsGurcTpffR4JW8V/qNBTnWZKX5uaGZdHmJth9E1y3ygthJazEyyDBwJGfmcCgLq1bFc/VGzqWFyJr87lg3MIJt6yUel4hV/+PnZMp9WsMejDq2ZFMxXMK9WkfrDivUzLoeeMgmsK6r9uKX/b52bQL8vL9Zp01PKChY7CVrpU7NWQQf9u2qMiWgMhBbSj14C2a8dnrLBSSnm4QZucRBQnEJH58DONpLLbK4zwIDAQAB",
+    "needsChunks": "yes",
+    "quotedChunks": "\"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl1gfi9fROj5C9Qc9i+OK+WzGIkXfNEZfSZmxmeYRfVWiu5Y8HAnAzY0ClGdqGH0FbtAgO8IQFwAWnx4B3naYXvlqhjh/7jd2Kohvmnp3+sZY0F2YFTsGurcTpffR4JW8V/qNBTnWZKX5uaGZdHmJth9E1y3ygthJazEyyDBwJGfmcCgLq1bFc/VGzqWFyJr87\" \"lg3MIJt6yUel4hV/+PnZMp9WsMejDq2ZFMxXMK9WkfrDivUzLoeeMgmsK6r9uKX/b52bQL8vL9Zp01PKChY7CVrpU7NWQQf9u2qMiWgMhBbSj14C2a8dnrLBSSnm4QZucRBQnEJH58DONpLLbK4zwIDAQAB\"",
+    "bindZoneLine": "mail2026._domainkey IN TXT ( \"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl1gfi9fROj5C9Qc9i+OK+WzGIkXfNEZfSZmxmeYRfVWiu5Y8HAnAzY0ClGdqGH0FbtAgO8IQFwAWnx4B3naYXvlqhjh/7jd2Kohvmnp3+sZY0F2YFTsGurcTpffR4JW8V/qNBTnWZKX5uaGZdHmJth9E1y3ygthJazEyyDBwJGfmcCgLq1bFc/VGzqWFyJr87\" \"lg3MIJt6yUel4hV/+PnZMp9WsMejDq2ZFMxXMK9WkfrDivUzLoeeMgmsK6r9uKX/b52bQL8vL9Zp01PKChY7CVrpU7NWQQf9u2qMiWgMhBbSj14C2a8dnrLBSSnm4QZucRBQnEJH58DONpLLbK4zwIDAQAB\" )",
+    "notes": "(no problems found)"
+   }
+  },
+  {
+   "slug": "mailto-link-builder",
+   "options": {
+    "to": "support@example.com",
+    "cc": "boss@example.com",
+    "bcc": "",
+    "subject": "Order #1234 question",
+    "body": "Hello,\n\nI have a question about my order & delivery.\n\nThanks!",
+    "label": "Email support"
+   },
+   "ok": {
+    "answer": "mailto link with 2 recipient(s), 192 characters",
+    "url": "mailto:support@example.com?cc=boss%40example.com&subject=Order%20%231234%20question&body=Hello%2C%0D%0A%0D%0AI%20have%20a%20question%20about%20my%20order%20%26%20delivery.%0D%0A%0D%0AThanks%21",
+    "html": "<a href=\"mailto:support@example.com?cc=boss%40example.com&amp;subject=Order%20%231234%20question&amp;body=Hello%2C%0D%0A%0D%0AI%20have%20a%20question%20about%20my%20order%20%26%20delivery.%0D%0A%0D%0AThanks%21\">Email support</a>",
+    "length": 192,
+    "notes": "(none)"
+   }
+  },
+  {
+   "slug": "html-email-signature-generator",
+   "options": {
+    "name": "Dara Sok",
+    "title": "Operations Manager",
+    "company": "Shadow Tools Co.",
+    "phone": "+855 12 345 678",
+    "email": "dara@example.com",
+    "website": "https://example.com",
+    "address": "Phnom Penh, Cambodia",
+    "logo": "",
+    "color": "#1A73E8",
+    "links": "LinkedIn | https://linkedin.com/in/example\nTelegram | https://t.me/example"
+   },
+   "ok": {
+    "answer": "HTML and plain-text signature",
+    "html": "<table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" role=\"presentation\" style=\"max-width:600px;\"><tbody><tr><td valign=\"top\" style=\"border-left:3px solid #1A73E8;padding:0 0 0 14px;\"><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" role=\"presentation\"><tbody><tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#333333;font-size:16px;font-weight:bold;color:#111111;padding:0 0 2px 0;\">Dara Sok</td></tr><tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#333333;color:#1A73E8;padding:0 0 6px 0;\">Operations Manager | Shadow Tools Co.</td></tr><tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#333333;\">T: <a href=\"tel:+85512345678\" style=\"color:#333333;text-decoration:none;\">+855 12 345 678</a></td></tr><tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#333333;\">E: <a href=\"mailto:dara@example.com\" style=\"color:#1A73E8;text-decoration:none;\">dara@example.com</a></td></tr><tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#333333;\">W: <a href=\"https://example.com\" style=\"color:#1A73E8;text-decoration:none;\">example.com</a></td></tr><tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#333333;\">Phnom Penh, Cambodia</td></tr><tr><td style=\"font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#333333;padding-top:6px;\"><a href=\"https://linkedin.com/in/example\" style=\"color:#1A73E8;text-decoration:none;\">LinkedIn</a> &middot; <a href=\"https://t.me/example\" style=\"color:#1A73E8;text-decoration:none;\">Telegram</a></td></tr></tbody></table></td></tr></tbody></table>",
+    "plainText": "-- \nDara Sok\nOperations Manager | Shadow Tools Co.\nT: +855 12 345 678\nE: dara@example.com\nW: https://example.com\nPhnom Penh, Cambodia\nLinkedIn: https://linkedin.com/in/example\nTelegram: https://t.me/example",
+    "htmlLength": 1742,
+    "note": "Many clients block images until the reader allows them, so the text must still work without the logo. Host the logo on https."
+   }
+  },
+  {
+   "slug": "transactional-email-inline-html-starter",
+   "options": {
+    "kind": "reset",
+    "brand": "Shadow Tools",
+    "preheader": "Use this link within 30 minutes",
+    "heading": "Reset your password",
+    "body": "Hi Dara,\n\nWe received a request to reset your password. Click the button below to choose a new one.\n\nIf you did not ask for this, you can ignore this email.",
+    "button_text": "Reset password",
+    "button_url": "https://example.com/reset?token=abc",
+    "color": "#1A73E8",
+    "footer": "Shadow Tools Co., Phnom Penh, Cambodia"
+   },
+   "ok": {
+    "answer": "HTML (2255 characters) and plain text",
+    "html": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"x-apple-disable-message-reformatting\"><title>Reset your password</title></head>\n<body style=\"margin:0;padding:0;background:#f4f4f5;\"><div style=\"display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#ffffff;\">Use this link within 30 minutes</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#f4f4f5\"><tr><td align=\"center\" style=\"padding:24px 12px;\">\n<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:100%;max-width:600px;background:#ffffff;border-radius:8px;\"><tr><td style=\"padding:32px;\">\n<p style=\"margin:0 0 24px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#333333;font-size:14px;font-weight:bold;color:#1A73E8;\">Shadow Tools</p>\n<h1 style=\"margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:30px;color:#111111;\">Reset your password</h1>\n<p style=\"margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#333333;\">Hi Dara,</p><p style=\"margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#333333;\">We received a request to reset your password. Click the button below to choose a new one.</p><p style=\"margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#333333;\">If you did not ask for this, you can ignore this email.</p>\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:8px 0 24px 0;\"><tr><td bgcolor=\"#1A73E8\" style=\"border-radius:6px;\"><a href=\"https://example.com/reset?token=abc\" style=\"display:inline-block;padding:12px 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#333333;font-weight:bold;color:#ffffff;text-decoration:none;\">Reset password</a></td></tr></table>\n<p style=\"margin:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;color:#333333;font-size:12px;line-height:18px;color:#888888;\">Shadow Tools Co., Phnom Penh, Cambodia</p>\n</td></tr></table>\n</td></tr></table>\n</body></html>",
+    "plainText": "Shadow Tools\n\nReset your password\n\nHi Dara,\n\nWe received a request to reset your password. Click the button below to choose a new one.\n\nIf you did not ask for this, you can ignore this email.\n\nReset password: https://example.com/reset?token=abc\n\nShadow Tools Co., Phnom Penh, Cambodia",
+    "note": "Always send the plain-text part as well (multipart/alternative). Test in Gmail, Outlook and a phone before sending."
+   }
+  },
+  {
+   "slug": "email-subject-preheader-spam-checker",
+   "options": {
+    "subject": "FREE gift!!! Act now - limited time offer",
+    "preheader": "Click here to claim your prize today"
+   },
+   "ok": {
+    "answer": "Score 37/100 - Likely to be flagged",
+    "score": 37,
+    "grade": "Likely to be flagged",
+    "subjectLength": 41,
+    "preheaderLength": 36,
+    "mobilePreview": "FREE gift!!! Act now - limited time...",
+    "desktopPreview": "FREE gift!!! Act now - limited time offer",
+    "spamWordsFound": "act now, click here, free, limited time, prize",
+    "issues": "Spammy words: act now, click here, free, limited time, prize.\nAll-caps word(s): FREE.\n3 exclamation marks. Use at most one.\nA run of symbols looks like spam.\nThe preheader is 36 characters. 40 to 130 usually fills the preview well."
+   }
+  },
+  {
+   "slug": "batch-email-syntax-role-validator",
+   "options": {
+    "emails": "alice@example.com\nbob@gmial.com\ninfo@example.com\nnot-an-email\nalice@example.com\nzed@mailinator.com",
+    "show_all": true
+   },
+   "ok": {
+    "answer": "1 valid of 6",
+    "total": 6,
+    "valid": 1,
+    "invalid": 1,
+    "duplicate": 1,
+    "role": 1,
+    "suspect": 2,
+    "results": [
+     {
+      "address": "alice@example.com",
+      "status": "valid",
+      "reason": "-"
+     },
+     {
+      "address": "bob@gmial.com",
+      "status": "suspect",
+      "reason": "Possible typo. Did you mean @gmail.com?"
+     },
+     {
+      "address": "info@example.com",
+      "status": "role",
+      "reason": "Role address (shared inbox, not a person)"
+     },
+     {
+      "address": "not-an-email",
+      "status": "invalid",
+      "reason": "Not a valid address format"
+     },
+     {
+      "address": "alice@example.com",
+      "status": "duplicate",
+      "reason": "Appears more than once"
+     },
+     {
+      "address": "zed@mailinator.com",
+      "status": "suspect",
+      "reason": "Disposable email domain"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "ics-calendar-invite-generator-parser",
+   "options": {
+    "mode": "build",
+    "title": "Team meeting",
+    "start": "2026-12-10 09:00",
+    "duration": 60,
+    "all_day": false,
+    "tz": "Asia/Phnom_Penh",
+    "location": "Room 3, Phnom Penh",
+    "description": "Agenda: roadmap; hiring, budget.",
+    "organizer": "boss@example.com",
+    "attendees": "alice@example.com\nbob@example.com",
+    "repeat": "none",
+    "repeat_count": 0,
+    "reminder": 15,
+    "uid_seed": "demo",
+    "stamp": "2026-12-05 00:00",
+    "ics": "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:a@b\nDTSTART:20261210T020000Z\nDTEND:20261210T030000Z\nSUMMARY:Team meeting\nLOCATION:Room 3\\, Phnom Penh\nEND:VEVENT\nEND:VCALENDAR"
+   },
+   "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ShadowTools//ICS Builder//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:b8fb4e2ccfda26ccd395@shadowtools.local\r\nDTSTAMP:20261205T000000Z\r\nDTSTART;TZID=Asia/Phnom_Penh:20261210T090000\r\nDTEND;TZID=Asia/Phnom_Penh:20261210T100000\r\nSUMMARY:Team meeting\r\nLOCATION:Room 3\\, Phnom Penh\r\nDESCRIPTION:Agenda: roadmap\\; hiring\\, budget.\r\nORGANIZER:mailto:boss@example.com\r\nATTENDEE;CN=alice@example.com;RSVP=TRUE:mailto:alice@example.com\r\nATTENDEE;CN=bob@example.com;RSVP=TRUE:mailto:bob@example.com\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Team meeting\r\nTRIGGER:-PT15M\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+   "filename": "event.ics",
+   "mime": "text/calendar",
+   "meta": {
+    "answer": "Event 'Team meeting' created (23 lines)",
+    "uid": "b8fb4e2ccfda26ccd395@shadowtools.local",
+    "preview": "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//ShadowTools//ICS Builder//EN\nCALSCALE:GREGORIAN\nMETHOD:PUBLISH\nBEGIN:VEVENT\nUID:b8fb4e2ccfda26ccd395@shadowtools.local\nDTSTAMP:20261205T000000Z\nDTSTART;TZID=Asia/Phnom_Penh:20261210T090000\nDTEND;TZID=Asia/Phnom_Penh:20261210T100000\nSUMMARY:Team meeting\nLOCATION:Room 3\\, Phnom Penh\nDESCRIPTION:Agenda: roadmap\\; hiring\\, budget.\nORGANIZER:mailto:boss@example.com\nATTENDEE;CN=alice@example.com;RSVP=TRUE:mailto:alice@example.com\nATTENDEE;CN=bob@example.com;RSVP=TRUE:mailto:bob@example.com\nBEGIN:VALARM\nACTION:DISPLAY\nDESCRIPTION:Team meeting\nTRIGGER:-PT15M\nEND:VALARM\nEND:VEVENT\nEND:VCALENDAR"
+   }
+  },
+  {
+   "slug": "vcard-vcf-contact-generator-parser",
+   "options": {
+    "mode": "build",
+    "version": "3.0",
+    "first": "Dara",
+    "last": "Sok",
+    "org": "Shadow Tools Co.",
+    "title": "Manager",
+    "phones": "CELL | +855 12 345 678\nWORK | +855 23 456 789",
+    "emails": "dara@example.com",
+    "url": "https://example.com",
+    "street": "12 Street 51",
+    "city": "Phnom Penh",
+    "country": "Cambodia",
+    "note": "",
+    "vcf": "BEGIN:VCARD\nVERSION:3.0\nFN:Dara Sok\nN:Sok;Dara;;;\nTEL;TYPE=CELL:+855 12 345 678\nEMAIL:dara@example.com\nEND:VCARD"
+   },
+   "text": "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Sok;Dara;;;\r\nFN:Dara Sok\r\nORG:Shadow Tools Co.\r\nTITLE:Manager\r\nTEL;TYPE=CELL:+855 12 345 678\r\nTEL;TYPE=WORK:+855 23 456 789\r\nEMAIL;TYPE=INTERNET:dara@example.com\r\nURL:https://example.com\r\nADR;TYPE=WORK:;;12 Street 51;Phnom Penh;;;Cambodia\r\nEND:VCARD\r\n",
+   "filename": "contact.vcf",
+   "mime": "text/vcard",
+   "meta": {
+    "answer": "Contact 'Dara Sok' (vCard 3.0)",
+    "preview": "BEGIN:VCARD\nVERSION:3.0\nN:Sok;Dara;;;\nFN:Dara Sok\nORG:Shadow Tools Co.\nTITLE:Manager\nTEL;TYPE=CELL:+855 12 345 678\nTEL;TYPE=WORK:+855 23 456 789\nEMAIL;TYPE=INTERNET:dara@example.com\nURL:https://example.com\nADR;TYPE=WORK:;;12 Street 51;Phnom Penh;;;Cambodia\nEND:VCARD"
+   }
+  },
+  {
+   "slug": "slack-discord-embed-block-builder",
+   "options": {
+    "platform": "discord",
+    "title": "Deploy finished",
+    "message": "Version 2.4.1 is live on production.\nAll health checks passed.",
+    "color": "#2ECC71",
+    "fields": "Environment | production\nDuration | 3m 12s\nCommit | a1b2c3d",
+    "url": "https://example.com/deploys/241",
+    "footer": "CI bot",
+    "button_text": "View deploy"
+   },
+   "ok": {
+    "answer": "Discord payload, 625 characters",
+    "json": "{\n  \"embeds\": [\n    {\n      \"title\": \"Deploy finished\",\n      \"description\": \"Version 2.4.1 is live on production.\\nAll health checks passed.\",\n      \"color\": 3066993,\n      \"fields\": [\n        {\n          \"name\": \"Environment\",\n          \"value\": \"production\",\n          \"inline\": true\n        },\n        {\n          \"name\": \"Duration\",\n          \"value\": \"3m 12s\",\n          \"inline\": true\n        },\n        {\n          \"name\": \"Commit\",\n          \"value\": \"a1b2c3d\",\n          \"inline\": true\n        }\n      ],\n      \"url\": \"https://example.com/deploys/241\",\n      \"footer\": {\n        \"text\": \"CI bot\"\n      }\n    }\n  ]\n}",
+    "limitProblems": "(within limits)",
+    "note": "Send it with a POST from your own code or tool to your webhook URL. This tool never sends anything."
+   }
+  },
+  {
+   "slug": "email-campaign-deliverability-calculator",
+   "options": {
+    "sent": 10000,
+    "delivered": 9700,
+    "opens": 2300,
+    "clicks": 410,
+    "bounces": 300,
+    "complaints": 12,
+    "unsubs": 25
+   },
+   "ok": {
+    "answer": "Watch: delivery 97.0%, bounce 3.0%, complaint 0.124%",
+    "health": "Watch",
+    "deliveryRatePct": 97.0,
+    "bounceRatePct": 3.0,
+    "openRatePct": 23.711,
+    "clickRatePct": 4.227,
+    "clickToOpenPct": 17.826,
+    "complaintRatePct": 0.124,
+    "unsubscribeRatePct": 0.258,
+    "notes": "Bounce rate 3.0% is high. Remove invalid addresses.\nComplaint rate 0.124% is above the 0.1% target. Review who you are mailing and how easy unsubscribe is."
+   }
+  },
+  {
+   "slug": "newsletter-reading-time-link-auditor",
+   "options": {
+    "html": "<html><body><h1>December news</h1><p>Hello! Read our guide and see the offer.</p><a href=\"http://example.com/guide\">Click here</a> <a href=\"https://example.com/\">https://other.com/</a> <a href=\"\">empty</a><img src=\"https://example.com/a.png\"><p><a href=\"https://example.com/unsubscribe\">Unsubscribe</a></p></body></html>",
+    "wpm": 220
+   },
+   "ok": {
+    "answer": "17 words, about 1 min read, 4 link(s), 3 with issues",
+    "words": 17,
+    "readingMinutes": 0.1,
+    "linkCount": 4,
+    "imageCount": 1,
+    "imagesWithoutAlt": 1,
+    "htmlKilobytes": 0.3,
+    "problems": "1 of 1 image(s) have no alt text.\nVery little text. A low text-to-image ratio can trigger spam filters.",
+    "links": [
+     {
+      "text": "Click here",
+      "url": "http://example.com/guide",
+      "issues": "not https; vague link text"
+     },
+     {
+      "text": "https://other.com/",
+      "url": "https://example.com/",
+      "issues": "link text shows a different site than the link goes to"
+     },
+     {
+      "text": "empty",
+      "url": "-",
+      "issues": "empty link"
+     },
+     {
+      "text": "Unsubscribe",
+      "url": "https://example.com/unsubscribe",
+      "issues": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "plain-text-to-html-email-converter",
+   "options": {
+    "text": "Hello team,\n\nHere are the updates:\n- Server migrated\n- **Backup** verified\n- Docs at https://example.com/docs\n\nThanks,\nDara",
+    "color": "#1A73E8",
+    "wrap": false
+   },
+   "ok": {
+    "answer": "4 block(s) converted",
+    "html": "<p style=\"margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#333333;\">Hello team,</p>\n<p style=\"margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#333333;\">Here are the updates:</p>\n<ul style=\"margin:0 0 16px 20px;padding:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#333333;\"><li style=\"margin:0 0 4px 0;\">Server migrated</li><li style=\"margin:0 0 4px 0;\"><strong>Backup</strong> verified</li><li style=\"margin:0 0 4px 0;\">Docs at <a href=\"https://example.com/docs\" style=\"color:#1A73E8;\">https://example.com/docs</a></li></ul>\n<p style=\"margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#333333;\">Thanks,<br>Dara</p>",
+    "length": 787
+   }
+  },
+  {
+   "slug": "email-list-domain-grouper-cleaner",
+   "options": {
+    "emails": "Alice@Example.com\nbob@gmial.com\nalice@example.com\ncarol@example.org\nbad@@x\n dan@example.com ",
+    "fix_typos": true,
+    "drop_role": false,
+    "drop_disposable": true,
+    "output": "report"
+   },
+   "ok": {
+    "answer": "4 kept of 6; 2 removed",
+    "kept": 4,
+    "typosFixed": 1,
+    "removedInvalid": 1,
+    "removedDuplicate": 1,
+    "removedDisposable": 0,
+    "removedRole": 0,
+    "domains": [
+     {
+      "domain": "example.com",
+      "count": 2
+     },
+     {
+      "domain": "example.org",
+      "count": 1
+     },
+     {
+      "domain": "gmail.com",
+      "count": 1
+     }
+    ],
+    "cleanList": "alice@example.com\ndan@example.com\ncarol@example.org\nbob@gmail.com"
+   }
+  },
+  {
+   "slug": "professional-email-template-generator",
+   "options": {
+    "template": "follow_up",
+    "to": "Sokha",
+    "me": "Dara",
+    "topic": "the Q4 proposal",
+    "date": "Friday 12 December",
+    "detail": "I have attached the latest figures.",
+    "tone": "neutral"
+   },
+   "ok": {
+    "answer": "Template ready, 29 words",
+    "subject": "Following up: the Q4 proposal",
+    "body": "Hi Sokha,\n\nI wanted to follow up on the Q4 proposal. I have attached the latest figures.\n\nCould you let me know by Friday 12 December?\n\nThank you,\nDara",
+    "words": 29
+   }
+  },
+  {
+   "slug": "eml-attachment-text-extractor",
+   "options": {
+    "show_html": true,
+    "max_chars": 20000
+   },
+   "files": [
+    {
+     "name": "sample.eml",
+     "mime": "message/rfc822",
+     "text": "From: Alice <alice@example.com>\r\nTo: Bob <bob@example.org>\r\nSubject: Test EML\r\nDate: Sat, 05 Dec 2026 10:00:00 +0000\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"BOUND123\"\r\n\r\n--BOUND123\r\nContent-Type: text/plain; charset=\"utf-8\"\r\n\r\nHello Bob,\r\nThis is a plain text body.\r\n--BOUND123\r\nContent-Type: text/plain; name=\"notes.txt\"\r\nContent-Disposition: attachment; filename=\"notes.txt\"\r\nContent-Transfer-Encoding: base64\r\n\r\nSGVsbG8gd29ybGQh\r\n--BOUND123--\r\n"
+    }
+   ],
+   "ok": {
+    "answer": "1 attachment(s), 38 characters of text",
+    "from": "Alice <alice@example.com>",
+    "to": "Bob <bob@example.org>",
+    "subject": "Test EML",
+    "date": "Sat, 05 Dec 2026 10:00:00 +0000",
+    "attachments": [
+     {
+      "name": "notes.txt",
+      "type": "text/plain",
+      "bytes": 12,
+      "sha256": "c0535e4be2b79ffd"
+     }
+    ],
+    "riskyAttachments": "-",
+    "text": "Hello Bob,\r\nThis is a plain text body."
+   }
+  }
+ ]
+}

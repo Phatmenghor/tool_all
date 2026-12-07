@@ -1,0 +1,1025 @@
+{
+ "category": "font-typography-tools",
+ "generatedAt": "2026-12-07T14:58:11.714296+07:00",
+ "cases": [
+  {
+   "slug": "font-pairing-recommender",
+   "options": {
+    "mood": "any",
+    "use_case": "any",
+    "language": "any",
+    "count": 5,
+    "heading_weight": "700",
+    "body_weight": "400"
+   },
+   "ok": {
+    "answer": "Abril Fatface + Poppins",
+    "headingFont": "Abril Fatface",
+    "bodyFont": "Poppins",
+    "matches": 5,
+    "mood": "any",
+    "useCase": "any",
+    "pairings": [
+     {
+      "rank": 1,
+      "heading": "Abril Fatface",
+      "body": "Poppins",
+      "match": "Best match",
+      "khmer": "No",
+      "why": "A heavy fashion headline with a friendly geometric body."
+     },
+     {
+      "rank": 2,
+      "heading": "Archivo",
+      "body": "Archivo",
+      "match": "Best match",
+      "khmer": "No",
+      "why": "A grotesque family with width variants, good for dense layouts."
+     },
+     {
+      "rank": 3,
+      "heading": "Baloo 2",
+      "body": "Nunito",
+      "match": "Best match",
+      "khmer": "No",
+      "why": "A chunky, cheerful heading with a rounded body for children."
+     },
+     {
+      "rank": 4,
+      "heading": "Bebas Neue",
+      "body": "Lato",
+      "match": "Best match",
+      "khmer": "No",
+      "why": "All-caps impact headings with a warm, rounded body."
+     },
+     {
+      "rank": 5,
+      "heading": "Cormorant Garamond",
+      "body": "Montserrat",
+      "match": "Best match",
+      "khmer": "No",
+      "why": "A delicate display serif for luxury with a clear sans body."
+     }
+    ],
+    "css": "h1, h2, h3 {\n  font-family: \"Abril Fatface\", Georgia, serif;\n  font-weight: 700;\n  line-height: 1.2;\n}\nbody {\n  font-family: \"Poppins\", system-ui, sans-serif;\n  font-weight: 400;\n  line-height: 1.6;\n}",
+    "htmlHead": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Abril+Fatface:wght@700&family=Poppins:wght@400&display=swap\" rel=\"stylesheet\">",
+    "rules": "Pair fonts that contrast (serif with sans, display with plain) but share proportions. Use at most two families and vary size and weight for the rest.",
+    "note": "Pairings are a curated list of Google Fonts families. Nothing was loaded from the network: the link is only text to paste into your page."
+   }
+  },
+  {
+   "slug": "typography-scale-generator",
+   "options": {
+    "base": 16,
+    "ratio": "major-third",
+    "custom_ratio": 1.25,
+    "steps_up": 6,
+    "steps_down": 2,
+    "root": 16,
+    "decimals": 2,
+    "prefix": "text"
+   },
+   "ok": {
+    "answer": "16px x 1.25 scale: 10.24px to 61.04px",
+    "base": "16px",
+    "ratio": 1.25,
+    "ratioName": "Major third (1.25)",
+    "steps": 9,
+    "rootFontSize": "16px",
+    "formula": "size = base x ratio ^ step (rem = size / root font size)",
+    "scale": [
+     {
+      "step": -2,
+      "name": "xs",
+      "px": 10.24,
+      "rem": 0.64,
+      "lineHeight": 1.62
+     },
+     {
+      "step": -1,
+      "name": "sm",
+      "px": 12.8,
+      "rem": 0.8,
+      "lineHeight": 1.59
+     },
+     {
+      "step": 0,
+      "name": "base",
+      "px": 16.0,
+      "rem": 1.0,
+      "lineHeight": 1.55
+     },
+     {
+      "step": 1,
+      "name": "lg",
+      "px": 20.0,
+      "rem": 1.25,
+      "lineHeight": 1.5
+     },
+     {
+      "step": 2,
+      "name": "xl",
+      "px": 25.0,
+      "rem": 1.5625,
+      "lineHeight": 1.44
+     },
+     {
+      "step": 3,
+      "name": "2xl",
+      "px": 31.25,
+      "rem": 1.9531,
+      "lineHeight": 1.21
+     },
+     {
+      "step": 4,
+      "name": "3xl",
+      "px": 39.06,
+      "rem": 2.4414,
+      "lineHeight": 1.18
+     },
+     {
+      "step": 5,
+      "name": "4xl",
+      "px": 48.83,
+      "rem": 3.0518,
+      "lineHeight": 1.15
+     },
+     {
+      "step": 6,
+      "name": "5xl",
+      "px": 61.04,
+      "rem": 3.8147,
+      "lineHeight": 1.12
+     }
+    ],
+    "cssVariables": ":root {\n  --text-xs: 0.64rem; /* 10.24px */\n  --text-sm: 0.8rem; /* 12.8px */\n  --text-base: 1rem; /* 16px */\n  --text-lg: 1.25rem; /* 20px */\n  --text-xl: 1.5625rem; /* 25px */\n  --text-2xl: 1.9531rem; /* 31.25px */\n  --text-3xl: 2.4414rem; /* 39.06px */\n  --text-4xl: 3.0518rem; /* 48.83px */\n  --text-5xl: 3.8147rem; /* 61.04px */\n}",
+    "tailwindConfig": "fontSize: {\n  'xs': ['0.64rem', { lineHeight: '1.62' }],\n  'sm': ['0.8rem', { lineHeight: '1.59' }],\n  'base': ['1rem', { lineHeight: '1.55' }],\n  'lg': ['1.25rem', { lineHeight: '1.5' }],\n  'xl': ['1.5625rem', { lineHeight: '1.44' }],\n  '2xl': ['1.9531rem', { lineHeight: '1.21' }],\n  '3xl': ['2.4414rem', { lineHeight: '1.18' }],\n  '4xl': ['3.0518rem', { lineHeight: '1.15' }],\n  '5xl': ['3.8147rem', { lineHeight: '1.12' }],\n}",
+    "scssVariables": "$text-xs: 0.64rem;\n$text-sm: 0.8rem;\n$text-base: 1rem;\n$text-lg: 1.25rem;\n$text-xl: 1.5625rem;\n$text-2xl: 1.9531rem;\n$text-3xl: 2.4414rem;\n$text-4xl: 3.0518rem;\n$text-5xl: 3.8147rem;"
+   }
+  },
+  {
+   "slug": "fluid-typography-clamp-calculator",
+   "options": {
+    "sizes": "body 16 20\nh1 32 56",
+    "min_viewport": 320,
+    "max_viewport": 1280,
+    "root": 16,
+    "property": "font-size"
+   },
+   "ok": {
+    "answer": "clamp(1rem, 0.9167rem + 0.4167vw, 1.25rem)",
+    "property": "font-size",
+    "viewportRange": "320px to 1280px",
+    "rootFontSize": "16px",
+    "formula": "slope = (max - min) / (max viewport - min viewport); preferred = (min - slope x min viewport) + slope x 100vw; clamp(min, preferred, max)",
+    "note": "The size grows smoothly between the two viewports and stays at the minimum below and at the maximum above. Using rem keeps it respecting the user's browser font size.",
+    "sizes": [
+     {
+      "name": "body",
+      "minPx": 16.0,
+      "maxPx": 20.0,
+      "clamp": "clamp(1rem, 0.9167rem + 0.4167vw, 1.25rem)",
+      "slopeVw": 0.4167,
+      "interceptRem": 0.9167,
+      "at320": 16.0,
+      "atMiddle": 18.0,
+      "at1920": 20.0
+     },
+     {
+      "name": "h1",
+      "minPx": 32.0,
+      "maxPx": 56.0,
+      "clamp": "clamp(2rem, 1.5rem + 2.5vw, 3.5rem)",
+      "slopeVw": 2.5,
+      "interceptRem": 1.5,
+      "at320": 32.0,
+      "atMiddle": 44.0,
+      "at1920": 56.0
+     }
+    ],
+    "css": ".fluid {\n  font-size: clamp(1rem, 0.9167rem + 0.4167vw, 1.25rem);\n  font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);\n}"
+   }
+  },
+  {
+   "slug": "line-height-measure-calculator",
+   "options": {
+    "font_size": 16,
+    "content": "body",
+    "family": "sans",
+    "measure": 66,
+    "line_height": 0,
+    "column_width": 0
+   },
+   "ok": {
+    "answer": "line-height: 1.55; max-width: 66ch",
+    "recommendedLineHeight": 1.55,
+    "lineHeightPx": 24.8,
+    "recommendedMeasureCh": 66,
+    "approxColumnWidthPx": 528,
+    "charactersPerLine": 66.0,
+    "readabilityScore": 100,
+    "grade": "Excellent",
+    "formula": "line height = 1.75 - 0.0125 x size (body), longer lines get a little more; average character width = 0.5em (sans), 0.48em (serif), 0.6em (mono)",
+    "scoreParts": [
+     {
+      "part": "Font size",
+      "score": 100.0,
+      "weight": "35%"
+     },
+     {
+      "part": "Line length",
+      "score": 100.0,
+      "weight": "40%"
+     },
+     {
+      "part": "Line height",
+      "score": 100.0,
+      "weight": "25%"
+     }
+    ],
+    "checks": [
+     {
+      "check": "All checks",
+      "result": "No problems found",
+      "tip": "Size, line length and line height are in the comfortable range."
+     }
+    ],
+    "css": "font-size: 1rem; /* 16px */\nline-height: 1.55;\nmax-width: 66ch; /* about 528px */"
+   }
+  },
+  {
+   "slug": "variable-font-css-previewer",
+   "options": {
+    "axes": "wght 650\nwdth 87.5\nslnt -8"
+   },
+   "ok": {
+    "answer": "font-variation-settings: \"wght\" 650, \"wdth\" 87.5, \"slnt\" -8;",
+    "axes": 3,
+    "axisTable": [
+     {
+      "axis": "wght",
+      "meaning": "Weight",
+      "value": 650.0,
+      "registered": "Yes"
+     },
+     {
+      "axis": "wdth",
+      "meaning": "Width",
+      "value": 87.5,
+      "registered": "Yes"
+     },
+     {
+      "axis": "slnt",
+      "meaning": "Slant",
+      "value": -8.0,
+      "registered": "Yes"
+     }
+    ],
+    "fontVariationSettings": "font-variation-settings: \"wght\" 650, \"wdth\" 87.5, \"slnt\" -8;",
+    "highLevelCss": "font-weight: 650;\nfont-stretch: 87.5%;\nfont-style: oblique 8deg;",
+    "fontFaceRanges": "@font-face {\n  font-family: \"My Variable Font\";\n  src: url(\"/fonts/MyFont-VF.woff\") format(\"woff\");\n  font-weight: 100 900; /* the range your font file supports */\n  font-stretch: 75% 125%; /* the range your font file supports */\n}",
+    "note": "Prefer the high-level properties (font-weight, font-stretch, font-style) when they exist: they cascade and inherit. Use font-variation-settings for custom axes only, because it replaces every axis it does not mention."
+   }
+  },
+  {
+   "slug": "css-font-face-rule-generator",
+   "options": {
+    "family": "My Font",
+    "files": "400 /fonts/Inter-Regular.woff2\n400 /fonts/Inter-Regular.woff\n700 /fonts/Inter-Bold.woff2",
+    "display": "swap",
+    "default_weight": "400",
+    "default_style": "normal",
+    "unicode_range": "",
+    "local_names": "",
+    "preload": true
+   },
+   "ok": {
+    "answer": "2 @font-face rules for My Font",
+    "family": "My Font",
+    "fontDisplay": "swap",
+    "rules": 2,
+    "faces": [
+     {
+      "weight": "400",
+      "style": "normal",
+      "files": 2,
+      "formats": "woff2, woff",
+      "preload": "Yes"
+     },
+     {
+      "weight": "700",
+      "style": "normal",
+      "files": 1,
+      "formats": "woff2",
+      "preload": "Yes"
+     }
+    ],
+    "fontFaceCss": "@font-face {\n  font-family: \"My Font\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"/fonts/Inter-Regular.woff2\") format(\"woff2\"),\n       url(\"/fonts/Inter-Regular.woff\") format(\"woff\");\n}\n\n@font-face {\n  font-family: \"My Font\";\n  font-style: normal;\n  font-weight: 700;\n  font-display: swap;\n  src: url(\"/fonts/Inter-Bold.woff2\") format(\"woff2\");\n}",
+    "preloadTags": "<link rel=\"preload\" href=\"/fonts/Inter-Regular.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n<link rel=\"preload\" href=\"/fonts/Inter-Bold.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>",
+    "usageCss": "body {\n  font-family: \"My Font\", system-ui, sans-serif;\n}",
+    "note": "font-display: swap shows text at once in a fallback font. Preload only the one or two fonts used above the fold, and keep crossorigin on the tag even for your own site, otherwise the font is downloaded twice."
+   }
+  },
+  {
+   "slug": "system-font-stack-generator",
+   "options": {
+    "category": "system-ui",
+    "custom_first": "",
+    "add_khmer": false,
+    "emoji": false
+   },
+   "ok": {
+    "answer": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif",
+    "category": "Modern system UI",
+    "fonts": 8,
+    "genericFamily": "sans-serif",
+    "platformNote": "San Francisco on Apple devices, Segoe UI on Windows, Roboto on Android and Chrome OS",
+    "css": "font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif;",
+    "cssVariable": ":root {\n  --font-systemui: system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif;\n}\nbody { font-family: var(--font-systemui); }",
+    "tailwindConfig": "fontFamily: {\n  systemui: [system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif],\n}",
+    "stackTable": [
+     {
+      "order": 1,
+      "family": "system-ui",
+      "type": "Named font"
+     },
+     {
+      "order": 2,
+      "family": "-apple-system",
+      "type": "Named font"
+     },
+     {
+      "order": 3,
+      "family": "Segoe UI",
+      "type": "Named font"
+     },
+     {
+      "order": 4,
+      "family": "Roboto",
+      "type": "Named font"
+     },
+     {
+      "order": 5,
+      "family": "Helvetica Neue",
+      "type": "Named font"
+     },
+     {
+      "order": 6,
+      "family": "Arial",
+      "type": "Named font"
+     },
+     {
+      "order": 7,
+      "family": "Noto Sans",
+      "type": "Named font"
+     },
+     {
+      "order": 8,
+      "family": "sans-serif",
+      "type": "Generic fallback"
+     }
+    ],
+    "advice": "The browser uses the first font in the list that is installed, so the order matters. System stacks need no download, load instantly and look native on every device."
+   }
+  },
+  {
+   "slug": "google-fonts-import-snippet-generator",
+   "options": {
+    "fonts": "Inter: 400,700\nPlayfair Display: 400,400i\nOpen Sans: 300..800",
+    "display": "swap",
+    "subsets": "latin"
+   },
+   "ok": {
+    "answer": "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Open+Sans:wght@300..800&display=swap",
+    "families": 3,
+    "display": "swap",
+    "subsets": "latin",
+    "stylesheetUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Open+Sans:wght@300..800&display=swap",
+    "linkTags": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Open+Sans:wght@300..800&display=swap\" rel=\"stylesheet\">",
+    "cssImport": "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Open+Sans:wght@300..800&display=swap');",
+    "cssUsage": "font-family: \"Inter\", system-ui, sans-serif;\nfont-family: \"Playfair Display\", system-ui, sans-serif;\nfont-family: \"Open Sans\", system-ui, sans-serif;",
+    "nextFont": "import { Inter, Playfair_Display, Open_Sans } from 'next/font/google';\n\nconst inter = Inter({ subsets: ['latin'], weight: ['400', '700'], display: 'swap', variable: '--font-inter' });\nconst playfairDisplay = Playfair_Display({ subsets: ['latin'], weight: ['400'], style: ['normal', 'italic'], display: 'swap', variable: '--font-playfair-display' });\nconst openSans = Open_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-open-sans' });",
+    "familyTable": [
+     {
+      "family": "Inter",
+      "weights": "400, 700",
+      "italic": "No",
+      "nextFontImport": "Inter"
+     },
+     {
+      "family": "Playfair Display",
+      "weights": "400, 400i",
+      "italic": "Yes",
+      "nextFontImport": "Playfair_Display"
+     },
+     {
+      "family": "Open Sans",
+      "weights": "300..800 (variable)",
+      "italic": "No",
+      "nextFontImport": "Open_Sans"
+     }
+    ],
+    "note": "These are text snippets only: nothing was fetched from Google. Link tags are the fastest option. @import blocks rendering, so avoid it when you can. next/font downloads the fonts at build time and serves them from your own site, which is better for privacy and speed."
+   }
+  },
+  {
+   "slug": "css-text-shadow-stroke-generator",
+   "options": {
+    "preset": "soft",
+    "layers": "2 2 4 #00000080\n0 0 12 #1E90FF",
+    "text_color": "#1E90FF",
+    "background": "#FFFFFF",
+    "stroke_width": 0,
+    "stroke_color": "#000000",
+    "font_size": 72,
+    "text": "Typography",
+    "format": "css"
+   },
+   "ok": {
+    "answer": "text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.4)",
+    "preset": "soft",
+    "layers": 1,
+    "css": ".headline {\n  color: #1E90FF;\n  text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.4);\n}",
+    "textColor": "#1E90FF",
+    "layerTable": [
+     {
+      "layer": 1,
+      "x": "0px",
+      "y": "2px",
+      "blur": "6px",
+      "color": "#000000"
+     }
+    ],
+    "note": "The first shadow is drawn on top. Many layers with large blurs are slow to paint, so keep them for headlines. The preview picture uses a built-in font and your own font will look different."
+   }
+  },
+  {
+   "slug": "css-gradient-text-effects-generator",
+   "options": {
+    "colors": "#FF512F\n#DD2476",
+    "angle": 90,
+    "typography": "tight-headline",
+    "animate": false,
+    "text": "Gradient text"
+   },
+   "ok": {
+    "answer": "linear-gradient(90deg, #FF512F, #DD2476)",
+    "colors": 2,
+    "firstColor": "#FF512F",
+    "lastColor": "#DD2476",
+    "typographyPreset": "Tight headline",
+    "css": ".gradient-text {\n  color: #FF512F; /* fallback for old browsers */\n  background-image: linear-gradient(90deg, #FF512F, #DD2476);\n  -webkit-background-clip: text;\n  background-clip: text;\n  -webkit-text-fill-color: transparent;\n  color: transparent;\n  letter-spacing: -0.03em;\n  line-height: 1.1;\n  font-kerning: normal;\n  text-wrap: balance;\n}",
+    "html": "<h1 class=\"gradient-text\">Gradient text</h1>",
+    "swatches": [
+     {
+      "no": 1,
+      "color": "#FF512F"
+     },
+     {
+      "no": 2,
+      "color": "#DD2476"
+     }
+    ],
+    "note": "Gradient text must keep enough contrast with the page behind it. Test the lightest stop against your background. The animation switches off for visitors who ask for reduced motion."
+   }
+  },
+  {
+   "slug": "opentype-feature-settings-builder",
+   "options": {
+    "features": "liga, smcp, tnum, onum, ss01 off"
+   },
+   "ok": {
+    "answer": "font-feature-settings: \"liga\" 1, \"smcp\" 1, \"tnum\" 1, \"onum\" 1, \"ss01\" 0;",
+    "features": 5,
+    "fontFeatureSettings": "font-feature-settings: \"liga\" 1, \"smcp\" 1, \"tnum\" 1, \"onum\" 1, \"ss01\" 0;",
+    "highLevelCss": "font-variant-ligatures: common-ligatures;\nfont-variant-caps: small-caps;\nfont-variant-numeric: tabular-nums oldstyle-nums;",
+    "featureTable": [
+     {
+      "tag": "liga",
+      "value": 1,
+      "name": "Standard ligatures",
+      "highLevelProperty": "font-variant-ligatures"
+     },
+     {
+      "tag": "smcp",
+      "value": 1,
+      "name": "Small capitals",
+      "highLevelProperty": "font-variant-caps"
+     },
+     {
+      "tag": "tnum",
+      "value": 1,
+      "name": "Tabular figures (same width)",
+      "highLevelProperty": "font-variant-numeric"
+     },
+     {
+      "tag": "onum",
+      "value": 1,
+      "name": "Old-style figures",
+      "highLevelProperty": "font-variant-numeric"
+     },
+     {
+      "tag": "ss01",
+      "value": 0,
+      "name": "Stylistic set 1",
+      "highLevelProperty": "font-feature-settings only"
+     }
+    ],
+    "note": "The font must contain a feature for it to have an effect: ss01 to ss20, swashes and small capitals are only in some fonts. Prefer the font-variant-* properties when one exists, because they are easier to override than font-feature-settings."
+   }
+  },
+  {
+   "slug": "font-unicode-range-generator",
+   "options": {
+    "text": "Hello ខ្មែរ",
+    "presets": "khmer"
+   },
+   "ok": {
+    "answer": "unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC, U+0020, U+0048, U+0065, U+006C, U+006F, U+1781, U+1798, U+179A, U+17C2, U+17D2;",
+    "uniqueCharacters": 10,
+    "rangesFromText": 10,
+    "presetsUsed": "khmer",
+    "css": "unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC, U+0020, U+0048, U+0065, U+006C, U+006F, U+1781, U+1798, U+179A, U+17C2, U+17D2;",
+    "fontFaceExample": "@font-face {\n  font-family: \"My Font\";\n  src: url(\"/fonts/my-font.woff\") format(\"woff\");\n  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC, U+0020, U+0048, U+0065, U+006C, U+006F, U+1781, U+1798, U+179A, U+17C2, U+17D2;\n}",
+    "rangeTable": [
+     {
+      "range": "U+0020",
+      "characters": 1,
+      "sample": " "
+     },
+     {
+      "range": "U+0048",
+      "characters": 1,
+      "sample": "H"
+     },
+     {
+      "range": "U+0065",
+      "characters": 1,
+      "sample": "e"
+     },
+     {
+      "range": "U+006C",
+      "characters": 1,
+      "sample": "l"
+     },
+     {
+      "range": "U+006F",
+      "characters": 1,
+      "sample": "o"
+     },
+     {
+      "range": "U+1781",
+      "characters": 1,
+      "sample": "ខ"
+     },
+     {
+      "range": "U+1798",
+      "characters": 1,
+      "sample": "ម"
+     },
+     {
+      "range": "U+179A",
+      "characters": 1,
+      "sample": "រ"
+     },
+     {
+      "range": "U+17C2",
+      "characters": 1,
+      "sample": "ែ"
+     },
+     {
+      "range": "U+17D2",
+      "characters": 1,
+      "sample": "្"
+     }
+    ],
+    "note": "The browser downloads a font file only when the page uses a character inside its unicode-range. Split a big font into several files (for example Latin and Khmer), give each its own range, and visitors download only what they need."
+   }
+  },
+  {
+   "slug": "font-size-contrast-readability-checker",
+   "options": {
+    "font_size": 16,
+    "weight": 400,
+    "text_color": "#595959",
+    "background": "#FFFFFF"
+   },
+   "ok": {
+    "answer": "7.00:1 - AAA",
+    "contrastRatio": 7.0,
+    "textClass": "Normal text",
+    "textColor": "#595959",
+    "background": "#FFFFFF",
+    "fontSize": "16px (12pt)",
+    "fontWeight": 400,
+    "advice": "Passes AAA.",
+    "rule": "WCAG 2.x: large text is 24px (18pt) or bigger, or 18.66px (14pt) or bigger in bold (700+). Large text needs 3:1 (AA) and 4.5:1 (AAA); normal text needs 4.5:1 and 7:1.",
+    "checks": [
+     {
+      "level": "AA",
+      "required": "4.5:1",
+      "yourRatio": "7.00:1",
+      "result": "Pass"
+     },
+     {
+      "level": "AAA",
+      "required": "7:1",
+      "yourRatio": "7.00:1",
+      "result": "Pass"
+     },
+     {
+      "level": "AA non-text (icons, borders)",
+      "required": "3:1",
+      "yourRatio": "7.00:1",
+      "result": "Pass"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "kerning-tracking-letter-spacing-calculator",
+   "options": {
+    "from": "tracking",
+    "font_size": 16,
+    "value": 50
+   },
+   "ok": {
+    "answer": "letter-spacing: 0.05em",
+    "cssEm": "letter-spacing: 0.05em;",
+    "cssPx": "letter-spacing: 0.8px; /* at 16px */",
+    "trackingUnits": 50.0,
+    "figmaPercent": "5%",
+    "em": 0.05,
+    "pixelsAtThisSize": 0.8,
+    "formula": "1 em = the font size. Tracking units (Adobe, Sketch) are 1/1000 em, so 50 = 0.05em. Figma uses a percent of the font size.",
+    "advice": "Use em, not px, so spacing scales with the text. Tighten large headings (about -10 to -30) and loosen small capitals (about +50 to +100).",
+    "bySize": [
+     {
+      "fontSizePx": 12,
+      "letterSpacingPx": 0.6,
+      "letterSpacingEm": 0.05
+     },
+     {
+      "fontSizePx": 14,
+      "letterSpacingPx": 0.7,
+      "letterSpacingEm": 0.05
+     },
+     {
+      "fontSizePx": 16,
+      "letterSpacingPx": 0.8,
+      "letterSpacingEm": 0.05
+     },
+     {
+      "fontSizePx": 18,
+      "letterSpacingPx": 0.9,
+      "letterSpacingEm": 0.05
+     },
+     {
+      "fontSizePx": 24,
+      "letterSpacingPx": 1.2,
+      "letterSpacingEm": 0.05
+     },
+     {
+      "fontSizePx": 32,
+      "letterSpacingPx": 1.6,
+      "letterSpacingEm": 0.05
+     },
+     {
+      "fontSizePx": 48,
+      "letterSpacingPx": 2.4,
+      "letterSpacingEm": 0.05
+     },
+     {
+      "fontSizePx": 64,
+      "letterSpacingPx": 3.2,
+      "letterSpacingEm": 0.05
+     },
+     {
+      "fontSizePx": 96,
+      "letterSpacingPx": 4.8,
+      "letterSpacingEm": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "slug": "font-specimen-waterfall-generator",
+   "options": {
+    "text": "AHx 0",
+    "sizes": "16, 24",
+    "width": 600
+   },
+   "files": [
+    {
+     "name": "test.ttf",
+     "base64": "AAEAAAAKAIAAAwAgT1MvMkEXQhQAAAEoAAAAYGNtYXAAlAFdAAABmAAAAFRnbHlmmea6FQAAAfwAAACCaGVhZGE6Q5wAAACsAAAANmhoZWEFFgIoAAAA5AAAACRobXR4ArwAlgAAAYgAAAAObG9jYQB1AFsAAAHsAAAADm1heHAACAAGAAABCAAAACBuYW1lstVz5QAAAoAAAABjcG9zdABJAH8AAALkAAAALgABAAAAAQAAtSUpWF8PPPUAAQPoAAAAAAAAAAAAAAAAAAAAAAAyAAAB9AK8AAAAAwACAAAAAAAAAAEAAAMg/zgAAAJYADIAlgHCAAEAAAAAAAAAAAAAAAAAAAABAAEAAAAGAAQAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJYAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAACWAAyAAAAMgAyADIAMgAAAAAAAgAAAAMAAAAUAAMAAQAAABQABABAAAAADAAIAAIABAAgADAAQQBIAHj//wAAACAAMABBAEgAeP///+H/1f/B/7v/jAABAAAAAAAAAAAAAAAAAAAADQANABoAJwA0AEEAAAABAGQAAAH0ArwAAwAAMxEhEWQBkAK8/UQAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAQBkAAAB9AK8AAMAADMRIRFkAZACvP1EAAABADIAAAHCAfQAAwAAMxEhETIBkAH0/gwAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH1Rlc3RGb250UmVndWxhcgBUAGUAcwB0AEYAbwBuAHQAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAwAkACsAWwATAAA="
+    }
+   ],
+   "binary": {
+    "mime": "image/png",
+    "filename": "test-specimen.png"
+   }
+  },
+  {
+   "slug": "font-glyph-sheet-generator",
+   "options": {
+    "range": "U+0020-007E",
+    "columns": 4,
+    "cell_size": 48
+   },
+   "files": [
+    {
+     "name": "test.ttf",
+     "base64": "AAEAAAAKAIAAAwAgT1MvMkEXQhQAAAEoAAAAYGNtYXAAlAFdAAABmAAAAFRnbHlmmea6FQAAAfwAAACCaGVhZGE6Q5wAAACsAAAANmhoZWEFFgIoAAAA5AAAACRobXR4ArwAlgAAAYgAAAAObG9jYQB1AFsAAAHsAAAADm1heHAACAAGAAABCAAAACBuYW1lstVz5QAAAoAAAABjcG9zdABJAH8AAALkAAAALgABAAAAAQAAtSUpWF8PPPUAAQPoAAAAAAAAAAAAAAAAAAAAAAAyAAAB9AK8AAAAAwACAAAAAAAAAAEAAAMg/zgAAAJYADIAlgHCAAEAAAAAAAAAAAAAAAAAAAABAAEAAAAGAAQAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJYAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAACWAAyAAAAMgAyADIAMgAAAAAAAgAAAAMAAAAUAAMAAQAAABQABABAAAAADAAIAAIABAAgADAAQQBIAHj//wAAACAAMABBAEgAeP///+H/1f/B/7v/jAABAAAAAAAAAAAAAAAAAAAADQANABoAJwA0AEEAAAABAGQAAAH0ArwAAwAAMxEhEWQBkAK8/UQAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAQBkAAAB9AK8AAMAADMRIRFkAZACvP1EAAABADIAAAHCAfQAAwAAMxEhETIBkAH0/gwAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH1Rlc3RGb250UmVndWxhcgBUAGUAcwB0AEYAbwBuAHQAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAwAkACsAWwATAAA="
+    }
+   ],
+   "binary": {
+    "mime": "image/png",
+    "filename": "test-glyphs.png"
+   }
+  },
+  {
+   "slug": "font-metadata-license-inspector",
+   "options": {},
+   "files": [
+    {
+     "name": "test.ttf",
+     "base64": "AAEAAAAKAIAAAwAgT1MvMkEXQhQAAAEoAAAAYGNtYXAAlAFdAAABmAAAAFRnbHlmmea6FQAAAfwAAACCaGVhZGE6Q5wAAACsAAAANmhoZWEFFgIoAAAA5AAAACRobXR4ArwAlgAAAYgAAAAObG9jYQB1AFsAAAHsAAAADm1heHAACAAGAAABCAAAACBuYW1lstVz5QAAAoAAAABjcG9zdABJAH8AAALkAAAALgABAAAAAQAAtSUpWF8PPPUAAQPoAAAAAAAAAAAAAAAAAAAAAAAyAAAB9AK8AAAAAwACAAAAAAAAAAEAAAMg/zgAAAJYADIAlgHCAAEAAAAAAAAAAAAAAAAAAAABAAEAAAAGAAQAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJYAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAACWAAyAAAAMgAyADIAMgAAAAAAAgAAAAMAAAAUAAMAAQAAABQABABAAAAADAAIAAIABAAgADAAQQBIAHj//wAAACAAMABBAEgAeP///+H/1f/B/7v/jAABAAAAAAAAAAAAAAAAAAAADQANABoAJwA0AEEAAAABAGQAAAH0ArwAAwAAMxEhEWQBkAK8/UQAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAQBkAAAB9AK8AAMAADMRIRFkAZACvP1EAAABADIAAAHCAfQAAwAAMxEhETIBkAH0/gwAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH1Rlc3RGb250UmVndWxhcgBUAGUAcwB0AEYAbwBuAHQAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAwAkACsAWwATAAA="
+    }
+   ],
+   "ok": {
+    "answer": "TestFont Regular - TrueType (.ttf), 6 glyphs",
+    "file": "test.ttf",
+    "format": "TrueType (.ttf)",
+    "fileSize": "788 B",
+    "outlines": "TrueType (glyf outlines)",
+    "glyphs": 6,
+    "variableFont": "No",
+    "family": "TestFont",
+    "style": "Regular",
+    "license": "No license text is stored in this font.",
+    "licenseUrl": "No license URL is stored in this font.",
+    "embeddingPermission": "Preview and print: it may be embedded for viewing and printing only",
+    "embeddingFlags": "fsType = 4",
+    "weightClass": "400 (Regular)",
+    "widthClass": "5 (Normal)",
+    "italic": "No",
+    "bold": "No",
+    "monospaced": "No",
+    "italicAngle": 0.0,
+    "unitsPerEm": 1000,
+    "created": "Thu Jan  1 00:00:00 1970",
+    "modified": "Thu Jan  1 00:00:00 1970",
+    "vendorId": "????",
+    "scripts": "none listed",
+    "layoutFeatures": "none",
+    "licenseNote": "The license text and embedding flags come from the font itself. They are a guide, not legal advice: read the real license before you use a font on a website, in an app or in print.",
+    "tablesTable": [
+     {
+      "table": "OS/2",
+      "bytes": 96
+     },
+     {
+      "table": "cmap",
+      "bytes": 84
+     },
+     {
+      "table": "glyf",
+      "bytes": 130
+     },
+     {
+      "table": "head",
+      "bytes": 54
+     },
+     {
+      "table": "hhea",
+      "bytes": 36
+     },
+     {
+      "table": "hmtx",
+      "bytes": 14
+     },
+     {
+      "table": "loca",
+      "bytes": 14
+     },
+     {
+      "table": "maxp",
+      "bytes": 32
+     },
+     {
+      "table": "name",
+      "bytes": 99
+     },
+     {
+      "table": "post",
+      "bytes": 46
+     }
+    ]
+   }
+  },
+  {
+   "slug": "font-metrics-baseline-analyzer",
+   "options": {},
+   "files": [
+    {
+     "name": "test.ttf",
+     "base64": "AAEAAAAKAIAAAwAgT1MvMkEXQhQAAAEoAAAAYGNtYXAAlAFdAAABmAAAAFRnbHlmmea6FQAAAfwAAACCaGVhZGE6Q5wAAACsAAAANmhoZWEFFgIoAAAA5AAAACRobXR4ArwAlgAAAYgAAAAObG9jYQB1AFsAAAHsAAAADm1heHAACAAGAAABCAAAACBuYW1lstVz5QAAAoAAAABjcG9zdABJAH8AAALkAAAALgABAAAAAQAAtSUpWF8PPPUAAQPoAAAAAAAAAAAAAAAAAAAAAAAyAAAB9AK8AAAAAwACAAAAAAAAAAEAAAMg/zgAAAJYADIAlgHCAAEAAAAAAAAAAAAAAAAAAAABAAEAAAAGAAQAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJYAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAACWAAyAAAAMgAyADIAMgAAAAAAAgAAAAMAAAAUAAMAAQAAABQABABAAAAADAAIAAIABAAgADAAQQBIAHj//wAAACAAMABBAEgAeP///+H/1f/B/7v/jAABAAAAAAAAAAAAAAAAAAAADQANABoAJwA0AEEAAAABAGQAAAH0ArwAAwAAMxEhEWQBkAK8/UQAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAQBkAAAB9AK8AAMAADMRIRFkAZACvP1EAAABADIAAAHCAfQAAwAAMxEhETIBkAH0/gwAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH1Rlc3RGb250UmVndWxhcgBUAGUAcwB0AEYAbwBuAHQAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAwAkACsAWwATAAA="
+    }
+   ],
+   "ok": {
+    "answer": "1000 units per em, ascender 800, descender -200, line height normal 1.000",
+    "family": "TestFont",
+    "format": "TrueType (.ttf)",
+    "unitsPerEm": 1000,
+    "ascender": 800,
+    "descender": -200,
+    "lineGap": 0,
+    "lineHeightNormal": 1.0,
+    "capHeight": 700,
+    "xHeight": 500,
+    "capHeightEm": 0.7,
+    "xHeightEm": 0.5,
+    "useTypoMetrics": "No",
+    "underlinePosition": 0,
+    "underlineThickness": 0,
+    "italicAngle": 0.0,
+    "formula": "CSS line-height: normal = (ascender - descender + lineGap) / unitsPerEm, from the hhea table. Em ratios divide a value by unitsPerEm.",
+    "metricsTable": [
+     {
+      "metric": "unitsPerEm",
+      "units": 1000,
+      "inEm": 1.0,
+      "meaning": "Size of the design grid"
+     },
+     {
+      "metric": "hhea ascender",
+      "units": 800,
+      "inEm": 0.8,
+      "meaning": "Used by macOS, iOS and Linux browsers"
+     },
+     {
+      "metric": "hhea descender",
+      "units": -200,
+      "inEm": -0.2,
+      "meaning": ""
+     },
+     {
+      "metric": "hhea lineGap",
+      "units": 0,
+      "inEm": 0.0,
+      "meaning": "Extra space between lines"
+     },
+     {
+      "metric": "typo ascender",
+      "units": 0,
+      "inEm": 0.0,
+      "meaning": "Used by Windows when USE_TYPO_METRICS is on"
+     },
+     {
+      "metric": "typo descender",
+      "units": 0,
+      "inEm": 0.0,
+      "meaning": ""
+     },
+     {
+      "metric": "typo lineGap",
+      "units": 0,
+      "inEm": 0.0,
+      "meaning": ""
+     },
+     {
+      "metric": "win ascent",
+      "units": 0,
+      "inEm": 0.0,
+      "meaning": "Used by Windows browsers (clips glyphs beyond it)"
+     },
+     {
+      "metric": "win descent",
+      "units": 0,
+      "inEm": 0.0,
+      "meaning": ""
+     },
+     {
+      "metric": "capHeight",
+      "units": 700,
+      "inEm": 0.7,
+      "meaning": "Height of capitals (measured from the glyph H)"
+     },
+     {
+      "metric": "xHeight",
+      "units": 500,
+      "inEm": 0.5,
+      "meaning": "Height of lowercase x (measured from the glyph x)"
+     },
+     {
+      "metric": "bounding box",
+      "units": "50, 0 to 500, 700",
+      "inEm": "",
+      "meaning": "Smallest box that holds every glyph"
+     }
+    ],
+    "warningsTable": [
+     {
+      "warning": "hhea and typo metrics differ",
+      "detail": "Windows and macOS may space lines differently. Check the font on both."
+     },
+     {
+      "warning": "Windows metrics are smaller than hhea",
+      "detail": "Tall letters or marks (for example Khmer vowels) can be clipped on Windows."
+     }
+    ],
+    "fallbackOverrideCss": "@font-face {\n  font-family: \"TestFont Fallback\";\n  src: local(\"Arial\");\n  ascent-override: 80%;\n  descent-override: 20%;\n  line-gap-override: 0%;\n}",
+    "note": "The override descriptors above make a fallback font take the same space as this font, which reduces layout shift while the web font loads."
+   }
+  },
+  {
+   "slug": "font-glyph-unicode-coverage-checker",
+   "options": {
+    "text": "AHxZ"
+   },
+   "files": [
+    {
+     "name": "test.ttf",
+     "base64": "AAEAAAAKAIAAAwAgT1MvMkEXQhQAAAEoAAAAYGNtYXAAlAFdAAABmAAAAFRnbHlmmea6FQAAAfwAAACCaGVhZGE6Q5wAAACsAAAANmhoZWEFFgIoAAAA5AAAACRobXR4ArwAlgAAAYgAAAAObG9jYQB1AFsAAAHsAAAADm1heHAACAAGAAABCAAAACBuYW1lstVz5QAAAoAAAABjcG9zdABJAH8AAALkAAAALgABAAAAAQAAtSUpWF8PPPUAAQPoAAAAAAAAAAAAAAAAAAAAAAAyAAAB9AK8AAAAAwACAAAAAAAAAAEAAAMg/zgAAAJYADIAlgHCAAEAAAAAAAAAAAAAAAAAAAABAAEAAAAGAAQAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJYAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAACWAAyAAAAMgAyADIAMgAAAAAAAgAAAAMAAAAUAAMAAQAAABQABABAAAAADAAIAAIABAAgADAAQQBIAHj//wAAACAAMABBAEgAeP///+H/1f/B/7v/jAABAAAAAAAAAAAAAAAAAAAADQANABoAJwA0AEEAAAABAGQAAAH0ArwAAwAAMxEhEWQBkAK8/UQAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAQBkAAAB9AK8AAMAADMRIRFkAZACvP1EAAABADIAAAHCAfQAAwAAMxEhETIBkAH0/gwAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH1Rlc3RGb250UmVndWxhcgBUAGUAcwB0AEYAbwBuAHQAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAwAkACsAWwATAAA="
+    }
+   ],
+   "ok": {
+    "answer": "3 of 4 characters supported",
+    "family": "TestFont",
+    "glyphs": 6,
+    "mappedCharacters": 5,
+    "scriptTags": "none",
+    "scriptChecks": [
+     {
+      "script": "Latin (A-Z, a-z, digits)",
+      "result": "Incomplete"
+     },
+     {
+      "script": "Khmer",
+      "result": "None"
+     },
+     {
+      "script": "Cyrillic",
+      "result": "None"
+     },
+     {
+      "script": "Greek",
+      "result": "None"
+     },
+     {
+      "script": "Thai",
+      "result": "None"
+     },
+     {
+      "script": "CJK ideographs",
+      "result": "No"
+     }
+    ],
+    "checkedCharacters": 4,
+    "supportedCharacters": 3,
+    "missingCount": 1,
+    "textCoverage": "75.0%",
+    "missingCharacters": "Z",
+    "missingTable": [
+     {
+      "character": "Z",
+      "code": "U+005A",
+      "name": "LATIN CAPITAL LETTER Z"
+     }
+    ],
+    "blockTable": [
+     {
+      "block": "Basic Latin",
+      "range": "U+0000-007F",
+      "supported": 5,
+      "characters": 95,
+      "coverage": "5.3%"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "font-base64-data-uri-encoder",
+   "options": {
+    "family": "TestFont"
+   },
+   "files": [
+    {
+     "name": "test.ttf",
+     "base64": "AAEAAAAKAIAAAwAgT1MvMkEXQhQAAAEoAAAAYGNtYXAAlAFdAAABmAAAAFRnbHlmmea6FQAAAfwAAACCaGVhZGE6Q5wAAACsAAAANmhoZWEFFgIoAAAA5AAAACRobXR4ArwAlgAAAYgAAAAObG9jYQB1AFsAAAHsAAAADm1heHAACAAGAAABCAAAACBuYW1lstVz5QAAAoAAAABjcG9zdABJAH8AAALkAAAALgABAAAAAQAAtSUpWF8PPPUAAQPoAAAAAAAAAAAAAAAAAAAAAAAyAAAB9AK8AAAAAwACAAAAAAAAAAEAAAMg/zgAAAJYADIAlgHCAAEAAAAAAAAAAAAAAAAAAAABAAEAAAAGAAQAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJYAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAACWAAyAAAAMgAyADIAMgAAAAAAAgAAAAMAAAAUAAMAAQAAABQABABAAAAADAAIAAIABAAgADAAQQBIAHj//wAAACAAMABBAEgAeP///+H/1f/B/7v/jAABAAAAAAAAAAAAAAAAAAAADQANABoAJwA0AEEAAAABAGQAAAH0ArwAAwAAMxEhEWQBkAK8/UQAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAQBkAAAB9AK8AAMAADMRIRFkAZACvP1EAAABADIAAAHCAfQAAwAAMxEhETIBkAH0/gwAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH1Rlc3RGb250UmVndWxhcgBUAGUAcwB0AEYAbwBuAHQAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAwAkACsAWwATAAA="
+    }
+   ],
+   "text": "@font-face {\n  font-family: \"TestFont\";\n  font-style: normal;\n  font-weight: 400;\n  font-display: swap;\n  src: url(\"data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMkEXQhQAAAEoAAAAYGNtYXAAlAFdAAABmAAAAFRnbHlmmea6FQAAAfwAAACCaGVhZGE6Q5wAAACsAAAANmhoZWEFFgIoAAAA5AAAACRobXR4ArwAlgAAAYgAAAAObG9jYQB1AFsAAAHsAAAADm1heHAACAAGAAABCAAAACBuYW1lstVz5QAAAoAAAABjcG9zdABJAH8AAALkAAAALgABAAAAAQAAtSUpWF8PPPUAAQPoAAAAAAAAAAAAAAAAAAAAAAAyAAAB9AK8AAAAAwACAAAAAAAAAAEAAAMg/zgAAAJYADIAlgHCAAEAAAAAAAAAAAAAAAAAAAABAAEAAAAGAAQAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwJYAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAACWAAyAAAAMgAyADIAMgAAAAAAAgAAAAMAAAAUAAMAAQAAABQABABAAAAADAAIAAIABAAgADAAQQBIAHj//wAAACAAMABBAEgAeP///+H/1f/B/7v/jAABAAAAAAAAAAAAAAAAAAAADQANABoAJwA0AEEAAAABAGQAAAH0ArwAAwAAMxEhEWQBkAK8/UQAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAQBkAAAB9AK8AAMAADMRIRFkAZACvP1EAAABADIAAAHCAfQAAwAAMxEhETIBkAH0/gwAAAEAZAAAAfQCvAADAAAzESERZAGQArz9RAAAAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH1Rlc3RGb250UmVndWxhcgBUAGUAcwB0AEYAbwBuAHQAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAwAkACsAWwATAAA=\") format(\"truetype\");\n}\n",
+   "filename": "test-base64.css",
+   "mime": "text/css",
+   "meta": {
+    "fontBytes": 788,
+    "cssBytes": 1214,
+    "sizeIncrease": "54.1%",
+    "family": "TestFont",
+    "note": "Base64 makes the font about 33% bigger and it cannot be cached on its own. Use it for small fonts (icons, one heading) or single-file emails and demos; use a normal file for the rest."
+   }
+  }
+ ]
+}

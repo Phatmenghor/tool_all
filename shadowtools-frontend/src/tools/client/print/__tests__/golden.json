@@ -1,0 +1,490 @@
+{
+ "category": "printing-scanning-tools",
+ "generatedAt": "2026-12-07T14:54:23.189148+07:00",
+ "cases": [
+  {
+   "slug": "address-shipping-label-sheet-pdf",
+   "options": {
+    "addresses": "Sok Dara\n12 Main Street\nPhnom Penh 12000\n\nMaly Chan\n34 River Road\nSiem Reap 17000\n\nAcme Co | Accounts | 88 Trade Road | Bangkok",
+    "layout": "a4-21",
+    "skip": 0,
+    "copies": 1,
+    "font": 11.0,
+    "align": "left",
+    "border": false
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "address-labels.pdf"
+   }
+  },
+  {
+   "slug": "flashcard-printable-grid-pdf",
+   "options": {
+    "cards": "Capital of France | Paris\nH2O is | Water\n7 x 8 | 56\nLargest planet | Jupiter\nAuthor of 1984 | George Orwell\nSquare root of 144 | 12\nChemical symbol for gold | Au\nBinary for 5 | 101\nYear WW2 ended | 1945\nSmallest prime | 2",
+    "grid": "2x4",
+    "paper": "A4",
+    "flip": "long",
+    "numbers": true,
+    "accent": "#2563EB",
+    "two_sided": true
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "flashcards.pdf"
+   }
+  },
+  {
+   "slug": "name-badge-tent-card-pdf",
+   "options": {
+    "people": "Sok Dara | Product Manager | Shadow Studio\nMaly Chan | Designer | Acme Co\nJohn Smith | Engineer\nLina Kim | Finance Lead | Beta Ltd\nVuthy Ros",
+    "kind": "badge",
+    "event": "Annual Meetup 2026",
+    "accent": "#2563EB",
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "badges.pdf"
+   }
+  },
+  {
+   "slug": "printable-graph-lined-dot-grid-pdf",
+   "options": {
+    "kind": "dots",
+    "spacing": 5.0,
+    "margin": 10.0,
+    "paper": "A4",
+    "orient": "portrait",
+    "pages": 1,
+    "color": "#9CA3AF",
+    "weight": 0.4,
+    "title": ""
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "dots-paper.pdf"
+   }
+  },
+  {
+   "slug": "duplex-page-order-calculator",
+   "options": {
+    "pages": 8,
+    "mode": "booklet",
+    "stack": "face-down",
+    "binding": "ltr",
+    "sheets_per_booklet": 0
+   },
+   "ok": {
+    "answer": "2 sheets of paper (4 printed sides), 0 blank page(s) added",
+    "pages": 8,
+    "paddedTo": 8,
+    "blankPages": 0,
+    "sheetsOfPaper": 2,
+    "booklets": 1,
+    "pdfPageSequence": "8, 1, 2, 7, 6, 3, 4, 5",
+    "howToPrint": "Print the pages in this order as 2-up, double-sided with flip on the short edge, then fold the stack in half.",
+    "sheets": [
+     {
+      "group": 1,
+      "sheet": 1,
+      "front left": "8",
+      "front right": "1",
+      "back left": "2",
+      "back right": "7"
+     },
+     {
+      "group": 1,
+      "sheet": 2,
+      "front left": "6",
+      "front right": "3",
+      "back left": "4",
+      "back right": "5"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "business-card-sheet-pdf-maker",
+   "options": {
+    "people": "Sok Dara | Product Manager | +855 12 345 678 | dara@shadow.example | Shadow Studio\nMaly Chan | Designer | +855 97 111 222 | maly@acme.example | Acme Co",
+    "copies": 5,
+    "accent": "#2563EB",
+    "cut_lines": true,
+    "paper": "A4"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "business-cards.pdf"
+   }
+  },
+  {
+   "slug": "poster-banner-margin-calculator",
+   "options": {
+    "width": 100.0,
+    "height": 70.0,
+    "unit": "cm",
+    "paper": "a4",
+    "overlap": 10.0,
+    "margin": 0.0
+   },
+   "ok": {
+    "answer": "15 sheets (5 across x 3 down, portrait)",
+    "posterMm": "1000 x 700",
+    "bestOrientation": "portrait",
+    "sheets": 15,
+    "across": 5,
+    "down": 3,
+    "options": [
+     {
+      "orientation": "portrait",
+      "across": 5,
+      "down": 3,
+      "sheets": 15,
+      "coveredWidthMm": 1010.0,
+      "coveredHeightMm": 871.0
+     },
+     {
+      "orientation": "landscape",
+      "across": 4,
+      "down": 4,
+      "sheets": 16,
+      "coveredWidthMm": 1158.0,
+      "coveredHeightMm": 810.0
+     }
+    ],
+    "wasteMm": "10.0 wide, 171.0 high"
+   }
+  },
+  {
+   "slug": "paper-weight-gsm-caliper-converter",
+   "options": {
+    "value": 80.0,
+    "unit": "gsm",
+    "stock": "uncoated"
+   },
+   "ok": {
+    "answer": "80.0 gsm = 21.3 lb bond; about 100 microns thick",
+    "gsm": 80.0,
+    "lbBond": 21.3,
+    "lbText": 54.0,
+    "lbCover": 29.6,
+    "lbIndex": 44.1,
+    "caliperMicrons": 100,
+    "caliperMm": 0.1,
+    "caliperPoints": 3.9,
+    "sheetsPer10mm": 100,
+    "typicalUse": "standard office paper",
+    "note": "Thickness is an estimate. Paper makers publish exact values."
+   }
+  },
+  {
+   "slug": "envelope-address-layout-pdf",
+   "options": {
+    "size": "dl",
+    "recipient": "Mr Sok Dara\n12 Street 51\nPhnom Penh 12000\nCambodia",
+    "sender": "Shadow Studio\n7 Depot Lane\nPhnom Penh",
+    "font_size": 12,
+    "stamp_box": true
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "envelope-dl.pdf"
+   }
+  },
+  {
+   "slug": "receipt-thermal-58mm-80mm-preview",
+   "options": {
+    "width": "80",
+    "store": "Shadow Cafe",
+    "items": "Latte | 2 | 3.50\nCroissant | 1 | 2.25\nBottled water | 3 | 0.80",
+    "tax": 10.0,
+    "currency": "$",
+    "footer": "Thank you! See you again."
+   },
+   "binary": {
+    "mime": "image/png",
+    "filename": "receipt-80mm.png"
+   }
+  },
+  {
+   "slug": "book-spine-width-calculator",
+   "options": {
+    "pages": 300,
+    "paper": "80",
+    "caliper": 0.0,
+    "binding": "paperback",
+    "trim_w": 148.0,
+    "trim_h": 210.0,
+    "bleed": 3.0
+   },
+   "ok": {
+    "answer": "Spine width 15.00 mm for 300 pages",
+    "pagesUsed": 300,
+    "sheets": 150,
+    "sheetThicknessMm": 0.1,
+    "bookBlockMm": 15.0,
+    "spineMm": 15.0,
+    "spineInches": 0.591,
+    "fullCoverWidthMm": 317.0,
+    "fullCoverHeightMm": 216.0,
+    "spineTextFits": "yes",
+    "note": "Printers publish their own spine formula. Confirm with them before final artwork."
+   }
+  },
+  {
+   "slug": "id-passport-photo-sheet-maker",
+   "options": {
+    "size": "35x45",
+    "sheet": "4x6in",
+    "dpi": "300",
+    "format": "png"
+   },
+   "files": [
+    {
+     "name": "portrait.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    }
+   ],
+   "binary": {
+    "mime": "image/png",
+    "filename": "photo-sheet.png"
+   }
+  },
+  {
+   "slug": "scan-cleanup-whiteboard-enhancer",
+   "options": {
+    "mode": "color",
+    "contrast": 1.3,
+    "block": 15,
+    "format": "png"
+   },
+   "files": [
+    {
+     "name": "scan.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    }
+   ],
+   "binary": {
+    "mime": "image/png",
+    "filename": "scan-clean.png"
+   }
+  },
+  {
+   "slug": "scan-auto-deskew-straightener",
+   "options": {
+    "limit": 10.0,
+    "expand": true,
+    "format": "png"
+   },
+   "files": [
+    {
+     "name": "skew.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    }
+   ],
+   "binary": {
+    "mime": "image/png",
+    "filename": "skew-straight.png"
+   }
+  },
+  {
+   "slug": "poster-tiling-page-splitter",
+   "options": {
+    "cols": 2,
+    "rows": 2,
+    "paper": "A4",
+    "orient": "auto",
+    "overlap": 10.0,
+    "margin": 5.0,
+    "fit": "fill",
+    "guides": true
+   },
+   "files": [
+    {
+     "name": "poster.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    }
+   ],
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "poster-tiles.pdf"
+   }
+  },
+  {
+   "slug": "print-bleed-crop-marks-pdf",
+   "options": {
+    "bleed": 3.0,
+    "dpi": 150,
+    "fill": "mirror",
+    "marks": true
+   },
+   "files": [
+    {
+     "name": "art.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    }
+   ],
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "print-ready-bleed.pdf"
+   }
+  },
+  {
+   "slug": "print-bleed-crop-marks-pdf",
+   "options": {
+    "bleed": 3.0,
+    "marks": true
+   },
+   "files": [
+    {
+     "name": "doc.pdf",
+     "base64": "JVBERi0xLjcKJcK1wrYKJSBXcml0dGVuIGJ5IE11UERGIDEuMjguNgoKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFIvSW5mbzw8L1Byb2R1Y2VyKE11UERGIDEuMjguNik+Pj4+CmVuZG9iagoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDEvS2lkc1s0IDAgUl0+PgplbmRvYmoKCjMgMCBvYmoKPDwvRm9udDw8L2hlbHYgNSAwIFI+Pj4+CmVuZG9iagoKNCAwIG9iago8PC9UeXBlL1BhZ2UvTWVkaWFCb3hbMCAwIDIwMCAyODBdL1JvdGF0ZSAwL1Jlc291cmNlcyAzIDAgUi9QYXJlbnQgMiAwIFIvQ29udGVudHNbNiAwIFJdPj4KZW5kb2JqCgo1IDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L0hlbHZldGljYS9FbmNvZGluZy9XaW5BbnNpRW5jb2Rpbmc+PgplbmRvYmoKCjYgMCBvYmoKPDwvTGVuZ3RoIDgwPj4Kc3RyZWFtCgpxCkJUCjEgMCAwIDEgMzAgMjMwIFRtCi9oZWx2IDExIFRmIFs8NDg2NTZjNmM2ZjIwNTA3MjY5NmU3NDIwNTQ2NTczNzQ+XVRKCkVUClEKCmVuZHN0cmVhbQplbmRvYmoKCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA0MiAwMDAwMCBuIAowMDAwMDAwMTIwIDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIxMyAwMDAwMCBuIAowMDAwMDAwMzIwIDAwMDAwIG4gCjAwMDAwMDA0MDkgMDAwMDAgbiAKCnRyYWlsZXIKPDwvU2l6ZSA3L1Jvb3QgMSAwIFIvSURbPDREQzNCOEMzQjIxQkMzODdDM0E5NUJDMjhBQzNCNDNCPjw2NUEwQkY1QzU1N0VBNEM4OUREMEE4NzgwNzk3RDYwRD5dPj4Kc3RhcnR4cmVmCjUzOAolJUVPRgo="
+    }
+   ],
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "print-ready-bleed.pdf"
+   }
+  },
+  {
+   "slug": "print-dpi-resolution-checker",
+   "options": {
+    "width": 10.0,
+    "height": 0.0,
+    "unit": "cm"
+   },
+   "files": [
+    {
+     "name": "pic.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    }
+   ],
+   "ok": {
+    "answer": "Effective resolution 20 ppi: low: expect visible pixels (under 150)",
+    "picturePixels": "80x100",
+    "printSize": "10.00 x 12.50 cm",
+    "effectivePpi": 20,
+    "verdict": "low: expect visible pixels (under 150)",
+    "table": [
+     {
+      "dpi": 150,
+      "pixels needed": "591x739",
+      "enough pixels": "no",
+      "max print size (cm)": "1.4 x 1.7"
+     },
+     {
+      "dpi": 300,
+      "pixels needed": "1182x1477",
+      "enough pixels": "no",
+      "max print size (cm)": "0.7 x 0.8"
+     },
+     {
+      "dpi": 600,
+      "pixels needed": "2363x2953",
+      "enough pixels": "no",
+      "max print size (cm)": "0.3 x 0.4"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "print-dpi-resolution-checker",
+   "options": {
+    "width": 10.0,
+    "height": 0.0,
+    "unit": "cm"
+   },
+   "files": [
+    {
+     "name": "doc.pdf",
+     "base64": "JVBERi0xLjcKJcK1wrYKJSBXcml0dGVuIGJ5IE11UERGIDEuMjguNgoKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFIvSW5mbzw8L1Byb2R1Y2VyKE11UERGIDEuMjguNik+Pj4+CmVuZG9iagoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDEvS2lkc1s0IDAgUl0+PgplbmRvYmoKCjMgMCBvYmoKPDwvRm9udDw8L2hlbHYgNSAwIFI+Pj4+CmVuZG9iagoKNCAwIG9iago8PC9UeXBlL1BhZ2UvTWVkaWFCb3hbMCAwIDIwMCAyODBdL1JvdGF0ZSAwL1Jlc291cmNlcyAzIDAgUi9QYXJlbnQgMiAwIFIvQ29udGVudHNbNiAwIFJdPj4KZW5kb2JqCgo1IDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L0hlbHZldGljYS9FbmNvZGluZy9XaW5BbnNpRW5jb2Rpbmc+PgplbmRvYmoKCjYgMCBvYmoKPDwvTGVuZ3RoIDgwPj4Kc3RyZWFtCgpxCkJUCjEgMCAwIDEgMzAgMjMwIFRtCi9oZWx2IDExIFRmIFs8NDg2NTZjNmM2ZjIwNTA3MjY5NmU3NDIwNTQ2NTczNzQ+XVRKCkVUClEKCmVuZHN0cmVhbQplbmRvYmoKCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA0MiAwMDAwMCBuIAowMDAwMDAwMTIwIDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIxMyAwMDAwMCBuIAowMDAwMDAwMzIwIDAwMDAwIG4gCjAwMDAwMDA0MDkgMDAwMDAgbiAKCnRyYWlsZXIKPDwvU2l6ZSA3L1Jvb3QgMSAwIFIvSURbPDREQzNCOEMzQjIxQkMzODdDM0E5NUJDMjhBQzNCNDNCPjw2NUEwQkY1QzU1N0VBNEM4OUREMEE4NzgwNzk3RDYwRD5dPj4Kc3RhcnR4cmVmCjUzOAolJUVPRgo="
+    }
+   ],
+   "ok": {
+    "answer": "No pictures found: the text and shapes in this PDF are vector and print sharp at any size",
+    "pages": 1,
+    "pageSizeMm": "71 x 99",
+    "pictures": 0
+   }
+  },
+  {
+   "slug": "ink-toner-coverage-estimator",
+   "options": {
+    "yield_pages": 1500,
+    "which": "black",
+    "copies": 1
+   },
+   "files": [
+    {
+     "name": "page.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    }
+   ],
+   "ok": {
+    "answer": "Average coverage C 9.6% M 7.0% Y 1.6% K 21.2%",
+    "pages": 1,
+    "averageCyan": 9.59,
+    "averageMagenta": 6.97,
+    "averageYellow": 1.57,
+    "averageBlack": 21.19,
+    "estimatedCartridgePages": 353,
+    "basis": "1500 pages at 5% black coverage",
+    "note": "Estimates use a simple RGB to CMYK model. Real printers use colour profiles and also spend ink on cleaning, so treat this as a guide.",
+    "perPage": [
+     {
+      "page": 1,
+      "cyan %": 9.59,
+      "magenta %": 6.97,
+      "yellow %": 1.57,
+      "black %": 21.19,
+      "total ink %": 39.32,
+      "non-white area %": 100.0
+     }
+    ]
+   }
+  },
+  {
+   "slug": "photo-contact-sheet-pdf-maker",
+   "options": {
+    "columns": 2,
+    "rows": 2,
+    "labels": true,
+    "paper": "A4"
+   },
+   "files": [
+    {
+     "name": "a.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    },
+    {
+     "name": "b.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    }
+   ],
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "contact-sheet.pdf"
+   }
+  },
+  {
+   "slug": "mirror-flip-iron-on-print-pdf",
+   "options": {
+    "width_mm": 100.0,
+    "mirror": "horizontal",
+    "note": true,
+    "paper": "A4"
+   },
+   "files": [
+    {
+     "name": "shirt.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+    }
+   ],
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "shirt-mirrored.pdf"
+   }
+  }
+ ]
+}

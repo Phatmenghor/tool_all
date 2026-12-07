@@ -1,0 +1,357 @@
+{
+ "category": "legal-compliance-tools",
+ "generatedAt": "2026-12-07T13:57:55.424804+07:00",
+ "cases": [
+  {
+   "slug": "privacy-policy-generator",
+   "options": {
+    "name": "Shadow Tools",
+    "company": "Shadow Tools Co., Ltd.",
+    "email": "privacy@example.com",
+    "url": "https://example.com",
+    "kind": "website",
+    "law": "both",
+    "accounts": true,
+    "cookies": true,
+    "analytics": true,
+    "ads": false,
+    "payments": false,
+    "newsletter": true,
+    "children": false,
+    "share": true,
+    "transfers": true,
+    "retention_days": 90,
+    "date": "2026-12-05",
+    "fmt": "md"
+   },
+   "ok": {
+    "answer": "Privacy Policy draft, 13 sections, 546 words",
+    "document": "# Privacy Policy for Shadow Tools\n\n## Who we are\n\nShadow Tools Co., Ltd. (\"we\", \"us\") runs Shadow Tools at https://example.com. This policy explains what personal data we collect through our website, why, and what choices you have. Contact us at privacy@example.com.\n\n## Information we collect\n\n- Information you give us, such as your name and email address when you contact us.\n- Account details such as username, email and password (stored in hashed form).\n- Technical data such as IP address, browser, device, pages visited and time spent.\n\n## How we use your information\n\n- To run and improve Shadow Tools.\n- To answer your questions and give support.\n- To send updates and newsletters. You can unsubscribe at any time.\n- To keep our service secure and meet legal duties.\n\n## Legal bases (GDPR)\n\n- Contract: to give you the service you asked for.\n- Legitimate interests: to secure and improve our service.\n- Legal obligation: where the law requires us to keep records.\n- Consent: for non-essential cookies and marketing emails. You can withdraw consent at any time.\n\n## Cookies and analytics\n\nWe use cookies and an analytics service to make the site work and to understand how it is used. You can control cookies in your browser settings and through our cookie banner.\n\n## Who we share data with\n\nWe share data only with service providers that help us run Shadow Tools (for example hosting, email delivery, analytics) under contracts that protect your data. We do not sell your personal data, and we do not share it for cross-context behavioural advertising unless you opt in.\n\n## International transfers\n\nYour data may be processed in countries other than your own. Where required, we use safeguards such as Standard Contractual Clauses.\n\n## How long we keep data\n\nWe keep personal data only as long as needed for the purposes above. After you close your account we delete or anonymize it within 90 days, unless the law requires us to keep it longer.\n\n## Your rights\n\n- Access, correct or delete your personal data.\n- Restrict or object to processing.\n- Receive your data in a portable format.\n- Withdraw consent at any time.\n- Complain to your local data protection authority.\n- Know what personal information we collect, use and disclose (CCPA/CPRA).\n- Delete or correct your personal information.\n- Opt out of the sale or sharing of personal information.\n- Not be treated unfairly for using these rights.\n\nTo use a right, email privacy@example.com. We will reply within 30 days (45 days under CCPA).\n\n## Security\n\nWe use reasonable technical and organizational measures such as encryption in transit and access controls. No system is completely secure.\n\n## Children\n\nShadow Tools is not directed to children under 13 and we do not knowingly collect their data. If you think a child gave us data, contact us and we will delete it.\n\n## Changes to this policy\n\nWe may update this policy. The effective date is shown below, and we will tell you about important changes.\n\nEffective date: 2026-12-05\n\n## Contact us\n\nShadow Tools Co., Ltd.\nEmail: privacy@example.com\n\n<!-- This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it. -->\n",
+    "sections": 13,
+    "words": 546,
+    "disclaimer": "This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  },
+  {
+   "slug": "terms-of-service-generator",
+   "options": {
+    "name": "Shadow Tools",
+    "company": "Shadow Tools Co., Ltd.",
+    "email": "legal@example.com",
+    "jurisdiction": "Cambodia",
+    "billing": "free",
+    "refund_days": 14,
+    "min_age": 16,
+    "rules": "Do not break the law or help others to.\nDo not try to hack, overload or reverse engineer the service.\nDo not upload malware or content you have no right to share.",
+    "notice_days": 14,
+    "user_content": true,
+    "date": "2026-12-05",
+    "fmt": "md"
+   },
+   "ok": {
+    "answer": "Terms of Service draft, 12 sections, 394 words",
+    "document": "# Terms of Service for Shadow Tools\n\n## Acceptance\n\nBy using Shadow Tools you agree to these terms. If you do not agree, do not use the service. Shadow Tools Co., Ltd. (\"we\") provides Shadow Tools.\n\n## Who can use the service\n\nYou must be at least 16 years old and able to form a binding contract.\n\n## Accounts\n\nYou are responsible for your account and for keeping your password safe. Tell us at once if you think someone else used it.\n\n## Fees and refunds\n\nShadow Tools is free to use. We may introduce paid features later and will tell you first.\n\n## Acceptable use\n\nYou agree to follow these rules:\n\n- Do not break the law or help others to.\n- Do not try to hack, overload or reverse engineer the service.\n- Do not upload malware or content you have no right to share.\n\n## Our content and your content\n\nWe own Shadow Tools and its software, design and brand. You may use the service as allowed here. You keep ownership of content you upload, and you give us a limited licence to host and show it only to run the service. You promise you have the right to share it.\n\n## Ending the service\n\nYou can stop using Shadow Tools at any time. We may suspend or end accounts that break these terms, normally with 14 days' notice unless the breach is serious.\n\n## No warranty\n\nShadow Tools is provided \"as is\" and \"as available\". We do not promise it will be error-free or always available.\n\n## Limit of liability\n\nTo the extent the law allows, we are not liable for indirect or consequential losses, and our total liability is limited to the amount you paid us in the 12 months before the claim (or the minimum the law requires).\n\n## Governing law\n\nThese terms are governed by the laws of Cambodia. Disputes go to the courts of Cambodia, unless your local consumer law says otherwise.\n\n## Changes\n\nWe may update these terms. If a change is important we will tell you. Using Shadow Tools after a change means you accept it.\n\nEffective date: 2026-12-05\n\n## Contact\n\nShadow Tools Co., Ltd.\nEmail: legal@example.com\n\n<!-- This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it. -->\n",
+    "sections": 12,
+    "words": 394,
+    "disclaimer": "This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  },
+  {
+   "slug": "cookie-policy-consent-config-generator",
+   "options": {
+    "site": "Shadow Tools",
+    "email": "privacy@example.com",
+    "cookies": "session_id | necessary | Keeps you signed in | Session | Our site\nlang | functional | Remembers your language | 1 year | Our site\n_ga | analytics | Counts visits | 2 years | Google Analytics\n_fbp | marketing | Ad measurement | 3 months | Meta",
+    "mode": "opt_in",
+    "consent_months": 12,
+    "date": "2026-12-05",
+    "fmt": "md"
+   },
+   "ok": {
+    "answer": "4 cookie(s) in 4 categories",
+    "cookiePolicy": "# Cookie Policy for Shadow Tools\n\n## What are cookies\n\nCookies are small text files that Shadow Tools stores on your device. They help the site work, remember your choices and measure how it is used.\n\n## Cookies we use\n\n### Strictly necessary\n\n| Name | Purpose | Duration | Provider |\n| --- | --- | --- | --- |\n| session_id | Keeps you signed in | Session | Our site |\n\n### Functional\n\n| Name | Purpose | Duration | Provider |\n| --- | --- | --- | --- |\n| lang | Remembers your language | 1 year | Our site |\n\n### Analytics\n\n| Name | Purpose | Duration | Provider |\n| --- | --- | --- | --- |\n| _ga | Counts visits | 2 years | Google Analytics |\n\n### Marketing\n\n| Name | Purpose | Duration | Provider |\n| --- | --- | --- | --- |\n| _fbp | Ad measurement | 3 months | Meta |\n\n## Your choices\n\nNon-essential cookies are only set after you accept them in our cookie banner. You can also block or delete cookies in your browser settings, but some parts of the site may stop working. We ask for your choice again after 12 months.\n\n## Contact\n\nQuestions about cookies: privacy@example.com\n\nEffective date: 2026-12-05\n\n<!-- This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it. -->\n",
+    "consentConfig": "{\n  \"version\": 1,\n  \"mode\": \"opt_in\",\n  \"consentDurationMonths\": 12,\n  \"banner\": {\n    \"title\": \"We use cookies\",\n    \"text\": \"Shadow Tools uses cookies to run the site, measure usage and show relevant ads.\",\n    \"acceptAll\": \"Accept all\",\n    \"rejectAll\": \"Reject non-essential\",\n    \"customize\": \"Choose\",\n    \"policyLink\": \"/cookie-policy\"\n  },\n  \"categories\": {\n    \"necessary\": {\n      \"label\": \"Strictly necessary\",\n      \"required\": true,\n      \"defaultEnabled\": true,\n      \"cookies\": [\n        \"session_id\"\n      ]\n    },\n    \"functional\": {\n      \"label\": \"Functional\",\n      \"required\": false,\n      \"defaultEnabled\": false,\n      \"cookies\": [\n        \"lang\"\n      ]\n    },\n    \"analytics\": {\n      \"label\": \"Analytics\",\n      \"required\": false,\n      \"defaultEnabled\": false,\n      \"cookies\": [\n        \"_ga\"\n      ]\n    },\n    \"marketing\": {\n      \"label\": \"Marketing\",\n      \"required\": false,\n      \"defaultEnabled\": false,\n      \"cookies\": [\n        \"_fbp\"\n      ]\n    }\n  }\n}",
+    "cookieCount": 4,
+    "categories": "necessary, functional, analytics, marketing",
+    "disclaimer": "This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  },
+  {
+   "slug": "nda-agreement-pdf-generator",
+   "options": {
+    "kind": "mutual",
+    "disclosing": "Alpha Co., Ltd., Phnom Penh",
+    "receiving": "Beta Studio, Siem Reap",
+    "purpose": "Evaluating a possible software development partnership.",
+    "term_years": 2,
+    "survive_years": 3,
+    "jurisdiction": "the Kingdom of Cambodia",
+    "date": "2026-12-05",
+    "output": "pdf"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "nda-agreement.pdf"
+   }
+  },
+  {
+   "slug": "freelance-service-contract-pdf",
+   "options": {
+    "client": "Alpha Co., Ltd., Phnom Penh",
+    "contractor": "Dara Sok, Phnom Penh",
+    "scope": "Design and build a 5-page marketing website with a contact form and basic SEO setup.",
+    "milestones": "Kick-off and design | 500 | 2026-12-15\nBuild and review | 1000 | 2027-01-15\nLaunch | 500 | 2027-01-31",
+    "currency": "USD",
+    "ip": "client",
+    "pay_days": 14,
+    "late_pct": 1.5,
+    "revisions": 2,
+    "notice_days": 14,
+    "jurisdiction": "the Kingdom of Cambodia",
+    "date": "2026-12-05",
+    "output": "pdf"
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "service-agreement.pdf"
+   }
+  },
+  {
+   "slug": "dmca-takedown-notice-generator",
+   "options": {
+    "owner": "Dara Sok",
+    "address": "12 Street 51, Phnom Penh, Cambodia",
+    "email": "dara@example.com",
+    "phone": "+855 12 345 678",
+    "recipient": "Copyright Agent, Example Hosting Inc.",
+    "work": "My original photograph \"Sunrise over Angkor\", first published in 2024.",
+    "original_url": "https://example.com/photos/sunrise",
+    "urls": "https://copycat.example.net/gallery/sunrise.jpg\nhttps://copycat.example.net/blog/post-12",
+    "signature": "Dara Sok",
+    "date": "2026-12-05"
+   },
+   "ok": {
+    "answer": "DMCA notice for 2 URL(s)",
+    "notice": "To: Copyright Agent, Example Hosting Inc.\nDate: 2026-12-05\nSubject: DMCA Notice of Claimed Infringement\n\nDear Sir or Madam,\n\nI am writing under the Digital Millennium Copyright Act, 17 U.S.C. 512(c)(3), to notify you of material on your service that infringes copyright.\n\n1. Copyrighted work\nMy original photograph \"Sunrise over Angkor\", first published in 2024.\nOriginal location: https://example.com/photos/sunrise\n\n2. Infringing material (please remove or disable access to):\n- https://copycat.example.net/gallery/sunrise.jpg\n- https://copycat.example.net/blog/post-12\n\n3. Contact information of the complaining party\nDara Sok\n12 Street 51, Phnom Penh, Cambodia\nEmail: dara@example.com\nPhone: +855 12 345 678\n\n4. Good-faith statement\nI have a good faith belief that use of the material in the manner complained of is not authorized by the copyright owner, its agent, or the law.\n\n5. Accuracy and authority statement\nThe information in this notice is accurate, and under penalty of perjury, I am the owner of an exclusive right that is allegedly infringed, or I am authorized to act on behalf of the owner.\n\nPlease act expeditiously to remove or disable access to the material.\n\nSincerely,\n/Dara Sok/\nDara Sok",
+    "urlCount": 2,
+    "checklist": "All 6 elements included: work identified, material and location, contact details, good-faith statement, accuracy and authority under penalty of perjury, signature.",
+    "warning": "A false DMCA claim can lead to liability (17 U.S.C. 512(f)). Send only if you are sure. Some hosts have their own online form.",
+    "disclaimer": "This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  },
+  {
+   "slug": "sla-uptime-downtime-calculator",
+   "options": {
+    "sla": 99.9,
+    "actual": 99.5,
+    "month_days": 30,
+    "tiers": "99.9 | 0\n99.0 | 10\n95.0 | 25\n0 | 100",
+    "monthly_fee": 1000.0
+   },
+   "ok": {
+    "answer": "99.9% allows 43m 12s downtime per month (8h 45m 36s per year)",
+    "promisedUptime": 99.9,
+    "downtimePerDay": "1m 26s",
+    "downtimePerWeek": "10m 5s",
+    "downtimePerMonth": "43m 12s",
+    "downtimePerQuarter": "2h 11m 24s",
+    "downtimePerYear": "8h 45m 36s",
+    "secondsPerMonth": 2592.0,
+    "commonLevels": [
+     {
+      "uptime": "99%",
+      "perDay": "14m 24s",
+      "perWeek": "1h 40m 48s",
+      "perMonth": "7h 12m",
+      "perYear": "3d 15h 36m"
+     },
+     {
+      "uptime": "99.5%",
+      "perDay": "7m 12s",
+      "perWeek": "50m 24s",
+      "perMonth": "3h 36m",
+      "perYear": "1d 19h 48m"
+     },
+     {
+      "uptime": "99.9%",
+      "perDay": "1m 26s",
+      "perWeek": "10m 5s",
+      "perMonth": "43m 12s",
+      "perYear": "8h 45m 36s"
+     },
+     {
+      "uptime": "99.95%",
+      "perDay": "43s",
+      "perWeek": "5m 2s",
+      "perMonth": "21m 36s",
+      "perYear": "4h 22m 48s"
+     },
+     {
+      "uptime": "99.99%",
+      "perDay": "9s",
+      "perWeek": "1m",
+      "perMonth": "4m 19s",
+      "perYear": "52m 34s"
+     },
+     {
+      "uptime": "99.999%",
+      "perDay": "1s",
+      "perWeek": "6s",
+      "perMonth": "26s",
+      "perYear": "5m 15s"
+     }
+    ],
+    "actualDowntime": "3h 36m",
+    "slaMet": "no",
+    "overBudgetBy": "2h 52m 48s",
+    "creditPercent": 10.0,
+    "creditValue": 100.0
+   }
+  },
+  {
+   "slug": "open-source-license-file-generator",
+   "options": {
+    "license": "MIT",
+    "year": "2026",
+    "holder": "Dara Sok",
+    "output": "report"
+   },
+   "ok": {
+    "answer": "MIT License for Dara Sok (2026), 1065 characters",
+    "spdx": "MIT",
+    "license": "MIT License\n\nCopyright (c) 2026 Dara Sok\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "sourceFileHeader": "// Copyright (c) 2026 Dara Sok\n// SPDX-License-Identifier: MIT",
+    "readmeLine": "Licensed under the MIT License (SPDX: MIT). See the LICENSE file.",
+    "disclaimer": "Choose a licence with care. It is hard to change once others use your code. This is not legal advice."
+   }
+  },
+  {
+   "slug": "gdpr-dsr-response-template-generator",
+   "options": {
+    "kind": "access",
+    "outcome": "fulfil",
+    "controller": "Shadow Tools Co., Ltd.",
+    "subject": "Alex Smith",
+    "received": "2026-12-01",
+    "email": "privacy@example.com",
+    "sender": "Data Protection Team",
+    "details": "We have attached a copy of the data we hold about you and a list of the purposes and recipients.",
+    "complex": false
+   },
+   "ok": {
+    "answer": "Right of access (Article 15): respond by 2026-12-31",
+    "letter": "Subject: Your Right of access (Article 15) request\n\nDear Alex Smith,\n\nThank you for your request of 2026-12-01 to Shadow Tools Co., Ltd.. We have handled your request for a copy of your personal data and information about how we use it.\n\nWe have attached a copy of the data we hold about you and a list of the purposes and recipients.\n\nWe will respond fully within 30 days of receiving your request, that is by 2026-12-31.\n\nIf you have questions, contact us at privacy@example.com.\n\nKind regards,\nData Protection Team\nShadow Tools Co., Ltd.",
+    "requestRight": "Right of access (Article 15)",
+    "receivedOn": "2026-12-01",
+    "respondBy30Days": "2026-12-31",
+    "oneCalendarMonth": "2027-01-01",
+    "maxExtendedDeadline": "2027-03-01",
+    "daysLeftFromReceived": 30,
+    "note": "GDPR Art. 12(3) says 'without undue delay and in any event within one month'. This tool uses 30 days as the safe date and shows the calendar-month date too. Keep a record of the request and your answer.",
+    "disclaimer": "This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  },
+  {
+   "slug": "subprocessor-list-page-generator",
+   "options": {
+    "company": "Shadow Tools Co., Ltd.",
+    "vendors": "Amazon Web Services | Cloud hosting | EU (Frankfurt) | All service data\nStripe | Payment processing | US | Billing details\nPostmark | Transactional email | US | Email addresses",
+    "date": "2026-12-05",
+    "email": "privacy@example.com",
+    "notice_days": 30,
+    "sort": true,
+    "fmt": "md"
+   },
+   "ok": {
+    "answer": "3 subprocessor(s) in 2 region(s)",
+    "document": "# Shadow Tools Co., Ltd. Subprocessors\n\n## About this list\n\nShadow Tools Co., Ltd. uses the third-party subprocessors below to deliver its services. Each is bound by a data processing agreement with data protection duties at least as strong as ours.\n\nLast updated: 2026-12-05\n\n## Current subprocessors\n\n| Subprocessor | Purpose | Region | Data processed |\n| --- | --- | --- | --- |\n| Amazon Web Services | Cloud hosting | EU (Frankfurt) | All service data |\n| Postmark | Transactional email | US | Email addresses |\n| Stripe | Payment processing | US | Billing details |\n\n## Changes\n\nWe will tell customers at least 30 days before we add or replace a subprocessor. To object or ask a question, email privacy@example.com.\n\n<!-- This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it. -->\n",
+    "vendorCount": 3,
+    "regions": "EU (Frankfurt), US",
+    "disclaimer": "This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  },
+  {
+   "slug": "wcag-accessibility-statement-generator",
+   "options": {
+    "org": "Shadow Tools Co., Ltd.",
+    "site": "https://example.com",
+    "version": "2.2",
+    "level": "AA",
+    "status": "partial",
+    "issues": "Some older PDF documents are not fully accessible.\nA few images are missing text alternatives.\nLive captions are not available on webinars.",
+    "method": "self",
+    "email": "accessibility@example.com",
+    "reply_days": 5,
+    "date": "2026-12-05",
+    "fmt": "md"
+   },
+   "ok": {
+    "answer": "Web Content Accessibility Guidelines (WCAG) 2.2 level AA, partial conformance, 3 known issue(s)",
+    "document": "# Accessibility Statement for Shadow Tools Co., Ltd.\n\n## Our commitment\n\nShadow Tools Co., Ltd. wants everyone, including people with disabilities, to be able to use https://example.com. We aim to meet Web Content Accessibility Guidelines (WCAG) 2.2 level AA.\n\n## Conformance status\n\nhttps://example.com partially conforms to Web Content Accessibility Guidelines (WCAG) 2.2 level AA. Partially conforms means that some parts of the content do not yet fully meet the standard.\n\n## Known limitations\n\n- Some older PDF documents are not fully accessible.\n- A few images are missing text alternatives.\n- Live captions are not available on webinars.\n\n## How we checked\n\nWe assessed this site ourselves. This statement was prepared on 2026-12-05.\n\n## Feedback\n\nIf you have trouble using this site, or want content in another format, email accessibility@example.com. We reply within 5 working days.\n\n## Formal complaints\n\nIf you are not happy with our reply, you can contact the national body that enforces accessibility rules in your country.\n\n<!-- This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it. -->\n",
+    "standard": "Web Content Accessibility Guidelines (WCAG) 2.2 level AA",
+    "disclaimer": "Do not claim a level you have not tested. Many laws (such as the EU Web Accessibility Directive and the European Accessibility Act) have set contents for the statement. This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  },
+  {
+   "slug": "affiliate-disclosure-disclaimer-generator",
+   "options": {
+    "affiliate": true,
+    "amazon": false,
+    "sponsored": false,
+    "medical": false,
+    "financial": false,
+    "earnings": false,
+    "ai": false,
+    "brand": "Shadow Tools",
+    "length": "both",
+    "fmt": "md"
+   },
+   "ok": {
+    "answer": "1 disclosure(s)",
+    "document": "# Disclosure & Disclaimer Snippets\n\n## Affiliate links\n\nShort:\n\nThis post contains affiliate links. If you click a link and buy something, I may earn a commission at no extra cost to you.\n\nLong:\n\nDisclosure: Some links on Shadow Tools are affiliate links. That means we may earn a commission if you buy through them, at no extra cost to you. We only recommend products we believe are useful, and our opinions are our own.\n\n## Where to put it\n\n- Place the disclosure clearly and close to the link or claim, before the reader clicks. A footer link alone is not enough.\n- Use plain words such as 'ad', 'sponsored' or 'affiliate link'. Do not hide it in a hashtag pile or a hard-to-read colour.\n- Repeat it in each post, video or email where the link appears.\n- Rules differ by country. The US FTC, the UK ASA/CMA and the EU all expect clear disclosure.\n\n<!-- This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it. -->\n",
+    "types": "Affiliate links",
+    "disclaimer": "This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  },
+  {
+   "slug": "data-retention-schedule-builder",
+   "options": {
+    "org": "Shadow Tools Co., Ltd.",
+    "rows": "Customer account data | contract | 2 years after closing | Run the service | Secure deletion\nInvoices | legal obligation | 10 years | Tax and accounting | Shredding / deletion\nNewsletter list | consent | until unsubscribe | Marketing emails | Removed from list\nServer logs | legitimate interests | 90 days | Security | Auto-delete\nJob applications | consent | 6 months | Hiring | Secure deletion",
+    "review": "12 months",
+    "date": "2026-12-05",
+    "output": "md"
+   },
+   "ok": {
+    "answer": "5 data type(s), 0 warning(s)",
+    "document": "# Shadow Tools Co., Ltd. Data Retention Schedule\n\n## Schedule\n\n| Data type | Legal basis | Retention | Purpose | Disposal |\n| --- | --- | --- | --- | --- |\n| Customer account data | Contract (Art. 6(1)(b)) | 2 years after closing | Run the service | Secure deletion |\n| Invoices | Legal obligation (Art. 6(1)(c)) | 10 years | Tax and accounting | Shredding / deletion |\n| Newsletter list | Consent (Art. 6(1)(a)) | until unsubscribe | Marketing emails | Removed from list |\n| Server logs | Legitimate interests (Art. 6(1)(f)) | 90 days | Security | Auto-delete |\n| Job applications | Consent (Art. 6(1)(a)) | 6 months | Hiring | Secure deletion |\n\n## Review\n\nLast updated 2026-12-05. Review every 12 months and whenever processing changes. Where a legal hold or dispute applies, data may be kept longer.\n\n<!-- This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it. -->\n",
+    "rowCount": 5,
+    "warnings": "(none)",
+    "disclaimer": "This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  },
+  {
+   "slug": "website-imprint-legal-notice-generator",
+   "options": {
+    "country": "DE",
+    "lang": "en",
+    "company": "Example GmbH",
+    "rep": "Dara Sok",
+    "address": "Musterstrasse 1\n10115 Berlin\nGermany",
+    "register": "Amtsgericht Berlin-Charlottenburg, HRB 123456",
+    "vat": "DE123456789",
+    "email": "info@example.com",
+    "phone": "+49 30 1234567",
+    "responsible": "Dara Sok, same address",
+    "authority": "",
+    "fmt": "md"
+   },
+   "ok": {
+    "answer": "Legal Notice for Example GmbH, 6 section(s)",
+    "document": "# Legal Notice\n\n## Information according to section 5 of the Digital Services Act (DDG)\n\nExample GmbH\nMusterstrasse 1\n10115 Berlin\nGermany\n\n## Represented by\n\nDara Sok\n\n## Contact\n\nEmail: info@example.com\nPhone: +49 30 1234567\n\n## Commercial register\n\nAmtsgericht Berlin-Charlottenburg, HRB 123456\n\n## VAT ID\n\nDE123456789\n\n## Responsible for content\n\nDara Sok, same address\n\n<!-- This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it. -->\n",
+    "sections": 6,
+    "disclaimer": "Imprint rules differ by country, company type and profession (for example regulated trades and journalism). This is a template draft for general information. It is not legal advice. Have a qualified lawyer review it before you publish or sign it."
+   }
+  }
+ ]
+}

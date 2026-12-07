@@ -1,0 +1,387 @@
+{
+ "category": "qr-barcode-tools",
+ "generatedAt": "2026-12-07T14:33:10.401825+07:00",
+ "cases": [
+  {
+   "slug": "wifi-qr-generator",
+   "options": {
+    "security": "WPA",
+    "hidden": false,
+    "errorCorrection": "M",
+    "format": "png",
+    "scale": 8,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please fill in the network name."
+   }
+  },
+  {
+   "slug": "vcard-qr-generator",
+   "options": {
+    "note": "",
+    "errorCorrection": "M",
+    "format": "png",
+    "scale": 8,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please fill in at least a name or an organization."
+   }
+  },
+  {
+   "slug": "email-qr-generator",
+   "options": {
+    "body": "",
+    "errorCorrection": "M",
+    "format": "png",
+    "scale": 8,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please fill in the recipient email address."
+   }
+  },
+  {
+   "slug": "sms-qr-generator",
+   "options": {
+    "message": "",
+    "errorCorrection": "M",
+    "format": "png",
+    "scale": 8,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please fill in phone number."
+   }
+  },
+  {
+   "slug": "phone-qr-generator",
+   "options": {
+    "errorCorrection": "M",
+    "format": "png",
+    "scale": 8,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please fill in phone number."
+   }
+  },
+  {
+   "slug": "geo-location-qr-generator",
+   "options": {
+    "style": "geo",
+    "errorCorrection": "M",
+    "format": "png",
+    "scale": 8,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "INVALID_COORDINATES",
+    "message": "Please enter the latitude."
+   }
+  },
+  {
+   "slug": "calendar-event-qr-generator",
+   "options": {
+    "allDay": false,
+    "timezone": "floating",
+    "description": "",
+    "errorCorrection": "M",
+    "format": "png",
+    "scale": 8,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please fill in the event title."
+   }
+  },
+  {
+   "slug": "whatsapp-qr-generator",
+   "options": {
+    "message": "",
+    "errorCorrection": "M",
+    "format": "png",
+    "scale": 8,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please fill in WhatsApp number."
+   }
+  },
+  {
+   "slug": "styled-qr-code-generator",
+   "options": {
+    "text": "https://example.com",
+    "shape": "rounded",
+    "eyes": "rounded",
+    "dark": "#111827",
+    "dark2": "#111827",
+    "light": "#ffffff",
+    "logoSize": 20,
+    "scale": 12,
+    "border": 4,
+    "errorCorrection": "M"
+   },
+   "binary": {
+    "mime": "image/png",
+    "filename": "styled-qr.png"
+   }
+  },
+  {
+   "slug": "bulk-qr-code-generator",
+   "options": {
+    "values": "https://example.com/one\nhttps://example.com/two\nTable 5",
+    "prefix": "qr",
+    "format": "png",
+    "errorCorrection": "M",
+    "scale": 6,
+    "border": 4,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "binary": {
+    "mime": "application/zip",
+    "filename": "qr-codes.zip"
+   }
+  },
+  {
+   "slug": "barcode-generator",
+   "options": {
+    "type": "code128",
+    "format": "png",
+    "barWidth": 3,
+    "height": 100,
+    "quietZone": 10,
+    "showText": true,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please enter the value to encode."
+   }
+  },
+  {
+   "slug": "ean13-barcode-generator",
+   "options": {
+    "format": "png",
+    "barWidth": 3,
+    "height": 100,
+    "quietZone": 10,
+    "showText": true,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please enter the value to encode."
+   }
+  },
+  {
+   "slug": "upca-barcode-generator",
+   "options": {
+    "format": "png",
+    "barWidth": 3,
+    "height": 100,
+    "quietZone": 10,
+    "showText": true,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please enter the value to encode."
+   }
+  },
+  {
+   "slug": "code128-barcode-generator",
+   "options": {
+    "format": "png",
+    "barWidth": 3,
+    "height": 100,
+    "quietZone": 10,
+    "showText": true,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please enter the value to encode."
+   }
+  },
+  {
+   "slug": "isbn-barcode-generator",
+   "options": {
+    "format": "png",
+    "barWidth": 3,
+    "height": 100,
+    "quietZone": 10,
+    "showText": true,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please enter the value to encode."
+   }
+  },
+  {
+   "slug": "bulk-barcode-generator",
+   "options": {
+    "type": "code128",
+    "values": "ORDER-001\nORDER-002\nORDER-003",
+    "prefix": "barcode",
+    "format": "png",
+    "barWidth": 3,
+    "height": 100,
+    "quietZone": 10,
+    "showText": true,
+    "dark": "#000000",
+    "light": "#ffffff"
+   },
+   "binary": {
+    "mime": "application/zip",
+    "filename": "barcodes.zip"
+   }
+  },
+  {
+   "slug": "barcode-check-digit-validator",
+   "options": {
+    "codes": "5901234123457\n5901234123458\n036000291452\n0306406152",
+    "mode": "validate",
+    "type": "auto"
+   },
+   "text": "{\n  \"summary\": {\n    \"checked\": 4,\n    \"valid\": 3,\n    \"invalid\": 1,\n    \"mode\": \"validate\"\n  },\n  \"results\": [\n    {\n      \"input\": \"5901234123457\",\n      \"type\": \"ean13\",\n      \"valid\": true,\n      \"checkDigit\": \"7\",\n      \"fullCode\": \"5901234123457\"\n    },\n    {\n      \"input\": \"5901234123458\",\n      \"type\": \"ean13\",\n      \"valid\": false,\n      \"error\": \"INVALID_CHECKSUM\",\n      \"message\": \"The check digit is wrong: 5901234123458 ends in 8 but should end in 7. Remove the last digit to have it added for you.\",\n      \"correctCode\": \"5901234123457\"\n    },\n    {\n      \"input\": \"036000291452\",\n      \"type\": \"upca\",\n      \"valid\": true,\n      \"checkDigit\": \"2\",\n      \"fullCode\": \"036000291452\"\n    },\n    {\n      \"input\": \"0306406152\",\n      \"type\": \"isbn10\",\n      \"valid\": true,\n      \"checkDigit\": \"2\",\n      \"fullCode\": \"0306406152\"\n    }\n  ]\n}",
+   "filename": "check-digits.json",
+   "mime": "application/json",
+   "meta": {
+    "checked": 4,
+    "valid": 3,
+    "issues": 1
+   }
+  },
+  {
+   "slug": "qr-label-sheet-generator",
+   "options": {
+    "values": "https://example.com/one\nhttps://example.com/two\nTable 5",
+    "errorCorrection": "M",
+    "pageSize": "A4",
+    "columns": 3,
+    "rows": 8,
+    "margin": 10,
+    "gap": 2,
+    "copies": 1,
+    "skipLabels": 0,
+    "showText": true,
+    "outline": false
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "qr-labels.pdf"
+   }
+  },
+  {
+   "slug": "barcode-label-sheet-generator",
+   "options": {
+    "type": "code128",
+    "values": "ITEM-0001\nITEM-0002\nITEM-0003",
+    "pageSize": "A4",
+    "columns": 3,
+    "rows": 8,
+    "margin": 10,
+    "gap": 2,
+    "copies": 1,
+    "skipLabels": 0,
+    "showText": true,
+    "outline": false
+   },
+   "binary": {
+    "mime": "application/pdf",
+    "filename": "barcode-labels.pdf"
+   }
+  },
+  {
+   "slug": "qr-code-scanner",
+   "options": {
+    "tryHarder": true
+   },
+   "files": [
+    {
+     "name": "qr.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQAAAACh4MLwAAABCElEQVR42u2YwQ0DMQgEUVwAJbl1SnIBSGQB+3nPO+3DVhI54TNiYeEi8XBcbuRGXolInol3rBkrvwxEfvJ0vookG0hANcLyE3j1CwvbEiC5IovIGxI42dgizEtWQjZoKhp0bLGRICtbvXWfjtUvrj7tU4Im1XYXlrxNdKiojVQWeMaTtw2GS+KJKxEbpPRMHe7Zqs7Up9G9mTZSHapE9QYRq+SkxxaVh3g52+6ClcpS+dt2NrUqPMp6KzxRKn+TU2bWygbZXDhgMfjmaZpbT1Wq3bL33lrhCszo9t6eC2T1dnZy6/WyLI6LDfcyYROmWX+es9LiGizY9t6C3Js5mb/dfxZu5P3IH3IKHjXHuYCdAAAAAElFTkSuQmCC"
+    }
+   ],
+   "text": "{\n  \"totalCodes\": 1,\n  \"images\": 1,\n  \"files\": [\n    {\n      \"file\": \"qr.png\",\n      \"width\": 198,\n      \"height\": 198,\n      \"count\": 1,\n      \"codes\": [\n        {\n          \"type\": \"QRCode\",\n          \"text\": \"https://shadowtools.example\",\n          \"characters\": 27,\n          \"contentType\": \"url\",\n          \"url\": \"https://shadowtools.example\",\n          \"position\": {\n            \"x\": 24,\n            \"y\": 24,\n            \"width\": 150,\n            \"height\": 150\n          }\n        }\n      ]\n    }\n  ]\n}",
+   "filename": "qr-scan.json",
+   "mime": "application/json",
+   "meta": {
+    "codes": 1,
+    "images": 1
+   }
+  },
+  {
+   "slug": "barcode-scanner",
+   "options": {
+    "tryHarder": true,
+    "includeQr": false
+   },
+   "files": [
+    {
+     "name": "bar.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAe8AAABWCAIAAABpWYmTAAABV0lEQVR42u3aMQ6EIBBAUTHe/8rYWUhCxkFCNO+Vq+sQdH+2sNRaNwA+brcFAGoOgJoDoOYAqDnArxzzLl1KuX1yvT9zHWrfqOkcyo1oRZYRGdE5OTdiycJyXx88J3JTltzTyJOZW1hko3LXebSHg7NyIwY3qmPw2cj9CuaN8N8cADUHUHMA1BwANQdAzQHUHAA1B0DNAVBzADUHQM0BUHMA1BxAzQFQcwDUHAA1B1BzANQcADUHQM0B1BwANQdAzQFQcwA1twUAag6AmgOg5gCoOYCaA6DmAKg5AGoOoOYAqDkAag6AmgOoOQBqDoCaA6DmAGoOgJoDoOYAqDmAmgOg5gCoOQBqDqDmAKg5AGoOgJoDoOYAag6AmgOg5gCoOYCaA6DmAKg5AGoOoOYAqDkAag6AmgOoOQBqDoCaA6DmAGoOgJoDoOYAqDmAmgOg5gCoOQAvOAGIanurQ4iFxwAAAABJRU5ErkJggg=="
+    }
+   ],
+   "text": "{\n  \"totalCodes\": 1,\n  \"images\": 1,\n  \"files\": [\n    {\n      \"file\": \"bar.png\",\n      \"width\": 495,\n      \"height\": 86,\n      \"count\": 1,\n      \"codes\": [\n        {\n          \"type\": \"Code128\",\n          \"text\": \"SHADOW-123\",\n          \"characters\": 10,\n          \"contentType\": \"barcode\",\n          \"position\": {\n            \"x\": 30,\n            \"y\": 6,\n            \"width\": 434,\n            \"height\": 79\n          }\n        }\n      ]\n    }\n  ]\n}",
+   "filename": "barcode-scan.json",
+   "mime": "application/json",
+   "meta": {
+    "codes": 1,
+    "images": 1
+   }
+  },
+  {
+   "slug": "qr-from-pdf-scanner",
+   "options": {
+    "maxPages": 5,
+    "dpi": 150,
+    "includeBarcodes": false,
+    "tryHarder": true,
+    "onlyPagesWithCodes": true
+   },
+   "files": [
+    {
+     "name": "bad.pdf",
+     "text": "not a pdf"
+    }
+   ],
+   "error": {
+    "code": "CONTENT_MISMATCH",
+    "message": "The file content does not match its extension."
+   }
+  }
+ ]
+}

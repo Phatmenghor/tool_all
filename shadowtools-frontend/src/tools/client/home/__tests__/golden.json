@@ -1,0 +1,931 @@
+{
+ "category": "household-daily-life-tools",
+ "generatedAt": "2026-12-07T13:59:10.278450+07:00",
+ "cases": [
+  {
+   "slug": "household-50-30-20-budget-planner",
+   "options": {
+    "income": 1500.0,
+    "expenses": "Rent | 450 | need\nFood | 250 | need\nTransport | 80 | need\nStreaming | 20 | want\nDining out | 120 | want\nEmergency fund | 150 | saving"
+   },
+   "ok": {
+    "answer": "Needs 52.0%, wants 9.3%, savings 10.0%",
+    "income": 1500.0,
+    "totalPlanned": 1070.0,
+    "unallocated": 430.0,
+    "overBudget": "no",
+    "categories": [
+     {
+      "category": "Needs",
+      "targetPct": 50,
+      "target": 750.0,
+      "actual": 780.0,
+      "actualPct": 52.0,
+      "variance": -30.0,
+      "status": "over"
+     },
+     {
+      "category": "Wants",
+      "targetPct": 30,
+      "target": 450.0,
+      "actual": 140.0,
+      "actualPct": 9.3,
+      "variance": 310.0,
+      "status": "ok"
+     },
+     {
+      "category": "Savings",
+      "targetPct": 20,
+      "target": 300.0,
+      "actual": 150.0,
+      "actualPct": 10.0,
+      "variance": 150.0,
+      "status": "short"
+     }
+    ],
+    "expenses": [
+     {
+      "name": "Rent",
+      "amount": 450.0,
+      "type": "need"
+     },
+     {
+      "name": "Food",
+      "amount": 250.0,
+      "type": "need"
+     },
+     {
+      "name": "Transport",
+      "amount": 80.0,
+      "type": "need"
+     },
+     {
+      "name": "Streaming",
+      "amount": 20.0,
+      "type": "want"
+     },
+     {
+      "name": "Dining out",
+      "amount": 120.0,
+      "type": "want"
+     },
+     {
+      "name": "Emergency fund",
+      "amount": 150.0,
+      "type": "saving"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "group-expense-debt-settler",
+   "options": {
+    "expenses": "Alice | 90 | Alice, Bob, Carol | Dinner\nBob | 60 | | Taxi\nCarol | 30 | Alice, Carol | Snacks",
+    "people": "Alice\nBob\nCarol"
+   },
+   "ok": {
+    "answer": "2 transfer(s) settle 3 people",
+    "balances": [
+     {
+      "person": "Alice",
+      "balance": 25.0,
+      "status": "is owed"
+     },
+     {
+      "person": "Bob",
+      "balance": 10.0,
+      "status": "is owed"
+     },
+     {
+      "person": "Carol",
+      "balance": -35.0,
+      "status": "owes"
+     }
+    ],
+    "transfers": [
+     {
+      "from": "Carol",
+      "to": "Alice",
+      "amount": 25.0
+     },
+     {
+      "from": "Carol",
+      "to": "Bob",
+      "amount": 10.0
+     }
+    ],
+    "note": "Amounts are split to the cent and the extra cents go to the first people listed."
+   }
+  },
+  {
+   "slug": "multi-appliance-electricity-bill-estimator",
+   "options": {
+    "appliances": "Air conditioner | 1000 | 8 | 1\nFridge | 150 | 24 | 1\nLED lights | 10 | 6 | 8\nTV | 100 | 4 | 1\nWashing machine | 500 | 0.5 | 1",
+    "tiers": "50 | 0.09\n100 | 0.12\nrest | 0.15",
+    "days": 30,
+    "currency": "$"
+   },
+   "ok": {
+    "answer": "381.9 kWh = $52.78 per month",
+    "kWhMonth": 381.9,
+    "billMonth": 52.78,
+    "billYear": 633.42,
+    "averageRatePerKwh": 0.1382,
+    "tiers": [
+     {
+      "tier": "0-50 kWh",
+      "kWh": 50.0,
+      "rate": 0.09,
+      "cost": 4.5
+     },
+     {
+      "tier": "50-100 kWh",
+      "kWh": 50.0,
+      "rate": 0.12,
+      "cost": 6.0
+     },
+     {
+      "tier": "100-rest kWh",
+      "kWh": 281.9,
+      "rate": 0.15,
+      "cost": 42.28
+     }
+    ],
+    "appliances": [
+     {
+      "appliance": "Air conditioner",
+      "kWhMonth": 240.0,
+      "costMonth": 33.17,
+      "share": "62.8%"
+     },
+     {
+      "appliance": "Fridge",
+      "kWhMonth": 108.0,
+      "costMonth": 14.93,
+      "share": "28.3%"
+     },
+     {
+      "appliance": "LED lights",
+      "kWhMonth": 14.4,
+      "costMonth": 1.99,
+      "share": "3.8%"
+     },
+     {
+      "appliance": "TV",
+      "kWhMonth": 12.0,
+      "costMonth": 1.66,
+      "share": "3.1%"
+     },
+     {
+      "appliance": "Washing machine",
+      "kWhMonth": 7.5,
+      "costMonth": 1.04,
+      "share": "2.0%"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "water-usage-drip-leak-cost-calculator",
+   "options": {
+    "people": 4,
+    "shower_min": 6.0,
+    "flow": 9.5,
+    "laundry": 5,
+    "laundry_l": 60.0,
+    "dish": 4,
+    "dish_l": 15.0,
+    "other_l": 70.0,
+    "drip_per_min": 30,
+    "price": 0.5,
+    "unit": "liters",
+    "days": 30
+   },
+   "ok": {
+    "answer": "16848 liters per month costs 8.42",
+    "unit": "liters",
+    "monthlyVolume": 16847.7,
+    "monthlyCost": 8.42,
+    "yearlyCost": 101.09,
+    "dripLitersPerMonth": 64.8,
+    "dripCostPerYear": 0.39,
+    "breakdown": [
+     {
+      "use": "Showers",
+      "volume": 6840.0,
+      "cost": 3.42
+     },
+     {
+      "use": "Laundry",
+      "volume": 1285.7,
+      "cost": 0.64
+     },
+     {
+      "use": "Dishwasher",
+      "volume": 257.1,
+      "cost": 0.13
+     },
+     {
+      "use": "Other household use",
+      "volume": 8400.0,
+      "cost": 4.2
+     },
+     {
+      "use": "Dripping faucet",
+      "volume": 64.8,
+      "cost": 0.03
+     }
+    ],
+    "note": "A drop is about 0.05 mL. Fix a dripping tap: it wastes water all day and night."
+   }
+  },
+  {
+   "slug": "ac-btu-room-cooling-calculator",
+   "options": {
+    "unit": "metric",
+    "length": 5.0,
+    "width": 4.0,
+    "height": 2.8,
+    "sun": "normal",
+    "people": 2,
+    "kitchen": false,
+    "windows": 1,
+    "electronics_w": 300
+   },
+   "ok": {
+    "answer": "About 15,000 BTU/h (4.4 kW, 1.25 tons)",
+    "roomAreaM2": 20.0,
+    "roomAreaFt2": 215.3,
+    "baseBtu": 13440.0,
+    "sunFactor": 1.0,
+    "extras": "large windows +400, electronics +1,024",
+    "recommendedBtuPerHour": 15000,
+    "coolingKw": 4.4,
+    "tons": 1.25,
+    "commonSizeToBuy": 15000,
+    "note": "A rule-of-thumb sizing (about 600 BTU per square meter). Very large, very small or oddly shaped rooms need a professional load calculation."
+   }
+  },
+  {
+   "slug": "home-solar-backup-sizing-calculator",
+   "options": {
+    "loads": "Fridge | 150 | 12\nLED lights | 60 | 5\nFans | 100 | 8\nWi-Fi and phones | 40 | 24\nTV | 100 | 3",
+    "days": 1.0,
+    "volt": "24",
+    "dod": 80,
+    "eff": 85,
+    "sun": 4.5,
+    "surge": 25
+   },
+   "ok": {
+    "answer": "Inverter 600 W, battery 255 Ah at 24 V, solar 1.45 kWp",
+    "dailyWh": 4160.0,
+    "energyForBackupWh": 4160.0,
+    "totalPeakWatts": 450.0,
+    "inverterWatts": 600,
+    "batteryWh": 6118.0,
+    "batteryAh": 255.0,
+    "batteryVoltage": 24,
+    "solarKwp": 1.45,
+    "panels400w": 4,
+    "loads": [
+     {
+      "load": "Fridge",
+      "watts": 150.0,
+      "hours": 12.0,
+      "wh": 1800.0
+     },
+     {
+      "load": "LED lights",
+      "watts": 60.0,
+      "hours": 5.0,
+      "wh": 300.0
+     },
+     {
+      "load": "Fans",
+      "watts": 100.0,
+      "hours": 8.0,
+      "wh": 800.0
+     },
+     {
+      "load": "Wi-Fi and phones",
+      "watts": 40.0,
+      "hours": 24.0,
+      "wh": 960.0
+     },
+     {
+      "load": "TV",
+      "watts": 100.0,
+      "hours": 3.0,
+      "wh": 300.0
+     }
+    ],
+    "note": "Planning estimate only. Motors (pumps, fridges, AC) draw a big surge on start. Have an installer check the wiring, fuses and battery chemistry."
+   }
+  },
+  {
+   "slug": "moving-box-truck-volume-estimator",
+   "options": {
+    "items": "sofa | 1\ndouble bed | 2\nwardrobe | 2\nfridge | 1\ndining table | 1\ndining chair | 4\ntv | 2\nwashing machine | 1\ncustom shelf | 3 | 0.4",
+    "rooms": 3,
+    "boxes_per_room": 12,
+    "margin": 15
+   },
+   "ok": {
+    "answer": "17.8 m³ (630 ft³): 7.5 t truck",
+    "itemsVolumeM3": 13.0,
+    "boxCount": 36,
+    "boxesVolumeM3": 2.52,
+    "totalWithMarginM3": 17.85,
+    "totalWithMarginFt3": 630.3,
+    "suggestedTruck": "7.5 t truck",
+    "items": [
+     {
+      "item": "sofa",
+      "qty": 1.0,
+      "m3Each": 1.8,
+      "m3": 1.8
+     },
+     {
+      "item": "double bed",
+      "qty": 2.0,
+      "m3Each": 1.6,
+      "m3": 3.2
+     },
+     {
+      "item": "wardrobe",
+      "qty": 2.0,
+      "m3Each": 1.4,
+      "m3": 2.8
+     },
+     {
+      "item": "fridge",
+      "qty": 1.0,
+      "m3Each": 1.0,
+      "m3": 1.0
+     },
+     {
+      "item": "dining table",
+      "qty": 1.0,
+      "m3Each": 1.0,
+      "m3": 1.0
+     },
+     {
+      "item": "dining chair",
+      "qty": 4.0,
+      "m3Each": 0.2,
+      "m3": 0.8
+     },
+     {
+      "item": "tv",
+      "qty": 2.0,
+      "m3Each": 0.3,
+      "m3": 0.6
+     },
+     {
+      "item": "washing machine",
+      "qty": 1.0,
+      "m3Each": 0.6,
+      "m3": 0.6
+     },
+     {
+      "item": "custom shelf",
+      "qty": 3.0,
+      "m3Each": 0.4,
+      "m3": 1.2
+     }
+    ]
+   }
+  },
+  {
+   "slug": "laundry-care-symbol-stain-guide",
+   "options": {
+    "mode": "stain",
+    "stain": "red wine",
+    "fabric": "cotton",
+    "symbol": "wash 40"
+   },
+   "ok": {
+    "answer": "Red Wine on cotton",
+    "stain": "red wine",
+    "fabric": "cotton",
+    "steps": "Blot, do not rub. Cover with salt or baking soda for 10 minutes, rinse with cold water, then treat with dish soap and hydrogen peroxide on white cotton.",
+    "fabricNote": "Cotton is tough. Use warm water and normal detergent.",
+    "tip": "Act fast, work from the back of the fabric, test on a hidden spot first, and check the label before you use heat."
+   }
+  },
+  {
+   "slug": "pet-age-calorie-feeding-calculator",
+   "options": {
+    "species": "dog",
+    "weight": 12.0,
+    "age": 5.0,
+    "size": "medium",
+    "neutered": true,
+    "activity": "normal",
+    "goal": "maintain",
+    "kcal_per_100g": 370
+   },
+   "ok": {
+    "answer": "About 722 kcal and 195 g of food a day; human age about 39",
+    "humanAgeYears": 39.0,
+    "lifeStage": "adult",
+    "rerKcal": 451,
+    "factor": 1.6,
+    "derKcal": 722,
+    "dailyGrams": 195,
+    "gramsPerMeal2": 98,
+    "notes": "A starting point only. Adjust by body condition every 2 to 4 weeks.\nTreats should be under 10% of daily calories."
+   }
+  },
+  {
+   "slug": "garden-soil-mulch-plant-spacing-calculator",
+   "options": {
+    "unit": "metric",
+    "length": 3.0,
+    "width": 1.2,
+    "depth": 30.0,
+    "mulch_depth": 5.0,
+    "spacing": 30.0,
+    "bag_l": 40,
+    "waste": 10,
+    "layout": "square"
+   },
+   "ok": {
+    "answer": "1188 L soil (30 bags), 198 L mulch, 40 plants",
+    "bedAreaM2": 3.6,
+    "soilLiters": 1188.0,
+    "soilCubicFeet": 42.0,
+    "soilCubicYards": 1.55,
+    "soilBags": 30,
+    "mulchLiters": 198.0,
+    "mulchCubicFeet": 7.0,
+    "mulchBags": 5,
+    "plantsAcross": 10,
+    "plantRows": 4,
+    "totalPlants": 40
+   }
+  },
+  {
+   "slug": "car-ev-vs-gas-cost-depreciation-calculator",
+   "options": {
+    "km": 15000,
+    "years": 5,
+    "gas_price": 1.1,
+    "l100": 7.5,
+    "kwh_price": 0.15,
+    "kwh100": 17.0,
+    "gas_buy": 25000,
+    "ev_buy": 35000,
+    "gas_maint": 600,
+    "ev_maint": 300,
+    "gas_dep": 12.0,
+    "ev_dep": 15.0
+   },
+   "ok": {
+    "answer": "Gas car is cheaper by 1888.61 over 5 years",
+    "cheaper": "Gas car",
+    "difference": 1888.61,
+    "yearlyRunningSavingWithEv": 1155.0,
+    "breakEvenYearsOnPurchaseGap": 8.7,
+    "gasCar": {
+     "purchase": 25000.0,
+     "energyPerYear": 1237.5,
+     "maintenancePerYear": 600.0,
+     "energyAndMaintenance": 9187.5,
+     "resaleValue": 13193.3,
+     "depreciation": 11806.7,
+     "totalCostOfOwnership": 20994.2,
+     "perKm": 0.28
+    },
+    "ev": {
+     "purchase": 35000.0,
+     "energyPerYear": 382.5,
+     "maintenancePerYear": 300.0,
+     "energyAndMaintenance": 3412.5,
+     "resaleValue": 15529.69,
+     "depreciation": 19470.31,
+     "totalCostOfOwnership": 22882.81,
+     "perKm": 0.305
+    },
+    "note": "Depreciation is shown as a yearly percent of the previous value. Insurance, tax and charger installation are not included."
+   }
+  },
+  {
+   "slug": "travel-packing-checklist-budget-pdf",
+   "options": {
+    "destination": "Siem Reap",
+    "days": 5,
+    "climate": "hot",
+    "activities": "city, hiking",
+    "budget": 600.0,
+    "currency": "USD",
+    "extras": "Camera\nBook",
+    "output": "report"
+   },
+   "ok": {
+    "answer": "29 items to pack; budget 120.0 USD per day",
+    "perDayBudget": 120.0,
+    "checklist": [
+     {
+      "section": "Essentials",
+      "items": "[ ] Passport / ID\n[ ] Phone and charger\n[ ] Wallet, cards and some cash\n[ ] Medication and small first-aid kit\n[ ] Toothbrush and toiletries\n[ ] Travel insurance details\n[ ] Power adapter\n[ ] Reusable water bottle"
+     },
+     {
+      "section": "Clothes for hot weather",
+      "items": "[ ] Light breathable clothes\n[ ] Sunscreen\n[ ] Sunglasses and hat\n[ ] Sandals\n[ ] Swimwear\n[ ] Insect repellent\n[ ] 5 tops\n[ ] 5 underwear and socks\n[ ] 2 bottoms"
+     },
+     {
+      "section": "City",
+      "items": "[ ] Comfortable shoes\n[ ] Small crossbody bag\n[ ] Portable battery pack\n[ ] Offline maps downloaded"
+     },
+     {
+      "section": "Hiking",
+      "items": "[ ] Hiking boots\n[ ] Daypack\n[ ] Rain shell\n[ ] Headlamp\n[ ] Blister plasters\n[ ] Trail snacks"
+     },
+     {
+      "section": "My items",
+      "items": "[ ] Camera\n[ ] Book"
+     }
+    ],
+    "budgetSplit": [
+     {
+      "category": "Stay",
+      "percent": 40,
+      "perDay": 48.0,
+      "total": 240.0
+     },
+     {
+      "category": "Food",
+      "percent": 25,
+      "perDay": 30.0,
+      "total": 150.0
+     },
+     {
+      "category": "Transport",
+      "percent": 15,
+      "perDay": 18.0,
+      "total": 90.0
+     },
+     {
+      "category": "Activities",
+      "percent": 12,
+      "perDay": 14.4,
+      "total": 72.0
+     },
+     {
+      "category": "Buffer",
+      "percent": 8,
+      "perDay": 9.6,
+      "total": 48.0
+     }
+    ]
+   }
+  },
+  {
+   "slug": "subscription-tracker-annual-cost-auditor",
+   "options": {
+    "subs": "Netflix | 15.49 | monthly\nSpotify | 10.99 | monthly\nCloud storage | 99.99 | yearly\nGym | 30 | monthly\nNews | 5 | weekly",
+    "currency": "$",
+    "cancel_top": 2
+   },
+   "ok": {
+    "answer": "$86.48 per month, $1037.75 per year",
+    "count": 5,
+    "perMonth": 86.48,
+    "perYear": 1037.75,
+    "perFiveYears": 5188.75,
+    "biggestSpender": "Gym",
+    "yearlySavingIfTopCancelled": 620.0,
+    "cancelledNames": "Gym, News",
+    "subscriptions": [
+     {
+      "name": "Gym",
+      "price": 30.0,
+      "period": "monthly",
+      "perMonth": 30.0,
+      "perYear": 360.0,
+      "share": "34.7%"
+     },
+     {
+      "name": "News",
+      "price": 5.0,
+      "period": "weekly",
+      "perMonth": 21.67,
+      "perYear": 260.0,
+      "share": "25.1%"
+     },
+     {
+      "name": "Netflix",
+      "price": 15.49,
+      "period": "monthly",
+      "perMonth": 15.49,
+      "perYear": 185.88,
+      "share": "17.9%"
+     },
+     {
+      "name": "Spotify",
+      "price": 10.99,
+      "period": "monthly",
+      "perMonth": 10.99,
+      "perYear": 131.88,
+      "share": "12.7%"
+     },
+     {
+      "name": "Cloud storage",
+      "price": 99.99,
+      "period": "yearly",
+      "perMonth": 8.33,
+      "perYear": 99.99,
+      "share": "9.6%"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "roommate-chore-rotation-schedule-pdf",
+   "options": {
+    "people": "Dara\nSokha\nVanna\nMony",
+    "chores": "Kitchen\nBathroom\nTrash and recycling\nFloors",
+    "weeks": 8,
+    "start": "Week 1",
+    "output": "report"
+   },
+   "ok": {
+    "answer": "8 weeks; chore turns differ by at most 0",
+    "turnsPerPerson": [
+     {
+      "person": "Dara",
+      "turns": 8
+     },
+     {
+      "person": "Sokha",
+      "turns": 8
+     },
+     {
+      "person": "Vanna",
+      "turns": 8
+     },
+     {
+      "person": "Mony",
+      "turns": 8
+     }
+    ],
+    "schedule": [
+     {
+      "week": "Week 1",
+      "Kitchen": "Dara",
+      "Bathroom": "Sokha",
+      "Trash and recycling": "Vanna",
+      "Floors": "Mony"
+     },
+     {
+      "week": "Week 2",
+      "Kitchen": "Sokha",
+      "Bathroom": "Vanna",
+      "Trash and recycling": "Mony",
+      "Floors": "Dara"
+     },
+     {
+      "week": "Week 3",
+      "Kitchen": "Vanna",
+      "Bathroom": "Mony",
+      "Trash and recycling": "Dara",
+      "Floors": "Sokha"
+     },
+     {
+      "week": "Week 4",
+      "Kitchen": "Mony",
+      "Bathroom": "Dara",
+      "Trash and recycling": "Sokha",
+      "Floors": "Vanna"
+     },
+     {
+      "week": "Week 5",
+      "Kitchen": "Dara",
+      "Bathroom": "Sokha",
+      "Trash and recycling": "Vanna",
+      "Floors": "Mony"
+     },
+     {
+      "week": "Week 6",
+      "Kitchen": "Sokha",
+      "Bathroom": "Vanna",
+      "Trash and recycling": "Mony",
+      "Floors": "Dara"
+     },
+     {
+      "week": "Week 7",
+      "Kitchen": "Vanna",
+      "Bathroom": "Mony",
+      "Trash and recycling": "Dara",
+      "Floors": "Sokha"
+     },
+     {
+      "week": "Week 8",
+      "Kitchen": "Mony",
+      "Bathroom": "Dara",
+      "Trash and recycling": "Sokha",
+      "Floors": "Vanna"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "itemized-receipt-tax-tip-splitter",
+   "options": {
+    "people": "Ann\nBen\nCy",
+    "items": "Pizza | 24 | Ann, Ben, Cy\nSalad | 11.5 | Ann\nBurger | 15 | Ben\nDrinks | 9 | Ben, Cy\nDessert | 8 |",
+    "tax_pct": 8.0,
+    "tip_pct": 15.0,
+    "currency": "$"
+   },
+   "ok": {
+    "answer": "Grand total $83.02 for 3 people",
+    "subtotal": 67.5,
+    "tax": 5.4,
+    "tip": 10.12,
+    "grandTotal": 83.02,
+    "perPerson": [
+     {
+      "person": "Ann",
+      "items": 22.17,
+      "tax": 1.78,
+      "tip": 3.33,
+      "total": 27.28
+     },
+     {
+      "person": "Ben",
+      "items": 30.17,
+      "tax": 2.41,
+      "tip": 4.52,
+      "total": 37.1
+     },
+     {
+      "person": "Cy",
+      "items": 15.16,
+      "tax": 1.21,
+      "tip": 2.27,
+      "total": 18.64
+     }
+    ]
+   }
+  },
+  {
+   "slug": "emergency-fund-runway-calculator",
+   "options": {
+    "expenses": "Rent | 450\nFood | 250\nUtilities | 80\nTransport | 70\nInsurance | 50",
+    "target_months": 6,
+    "savings": 1200.0,
+    "goal_months": 12,
+    "monthly_save": 150.0
+   },
+   "ok": {
+    "answer": "Runway 1.3 months; gap 4200.0; save 350.0 per month",
+    "monthlyEssentials": 900.0,
+    "targetAmount": 5400.0,
+    "currentRunwayMonths": 1.3,
+    "percentOfGoal": 22.2,
+    "gap": 4200.0,
+    "monthlySavingNeeded": 350.0,
+    "goalReached": "no",
+    "monthsAtYourSavingRate": 28,
+    "onTrackForGoal": "no"
+   }
+  },
+  {
+   "slug": "tire-size-speedometer-error-calculator",
+   "options": {
+    "oem": "205/55R16",
+    "new": "225/45R17",
+    "speed": 100.0
+   },
+   "ok": {
+    "answer": "Diameter +0.38%: when the speedometer reads 100 the true speed is 100.4",
+    "diameterChangePct": 0.38,
+    "speedometerError": "reads LOW (you go faster than shown)",
+    "trueSpeedWhenShown": 100.4,
+    "originalTire": {
+     "code": "205/55R16",
+     "widthMm": 205,
+     "sidewallMm": 112.8,
+     "rimInch": 16,
+     "diameterMm": 631.9,
+     "diameterInch": 24.88,
+     "circumferenceMm": 1985.0,
+     "revsPerKm": 503.7
+    },
+    "newTire": {
+     "code": "225/45R17",
+     "widthMm": 225,
+     "sidewallMm": 101.2,
+     "rimInch": 17,
+     "diameterMm": 634.3,
+     "diameterInch": 24.97,
+     "circumferenceMm": 1993.0,
+     "revsPerKm": 501.8
+    },
+    "circumferenceChangeMm": 8.0,
+    "notes": "(within the usual 3% guide)"
+   }
+  },
+  {
+   "slug": "gift-event-budget-planner",
+   "options": {
+    "items": "Mom birthday | 80 | 65\nDad birthday | 80 | 95\nOffice party | 40 | 0\nAnniversary | 150 | 120",
+    "total_budget": 0.0,
+    "currency": "$"
+   },
+   "ok": {
+    "answer": "$70.0 left of $350.0; 1 over budget",
+    "totalBudget": 350.0,
+    "sumOfCaps": 350.0,
+    "totalSpent": 280.0,
+    "totalRemaining": 70.0,
+    "overallStatus": "within budget",
+    "overBudgetItems": "Dad birthday",
+    "items": [
+     {
+      "item": "Mom birthday",
+      "budget": 80.0,
+      "spent": 65.0,
+      "remaining": 15.0,
+      "status": "ok"
+     },
+     {
+      "item": "Dad birthday",
+      "budget": 80.0,
+      "spent": 95.0,
+      "remaining": -15.0,
+      "status": "over budget"
+     },
+     {
+      "item": "Office party",
+      "budget": 40.0,
+      "spent": 0.0,
+      "remaining": 40.0,
+      "status": "not started"
+     },
+     {
+      "item": "Anniversary",
+      "budget": 150.0,
+      "spent": 120.0,
+      "remaining": 30.0,
+      "status": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "home-maintenance-seasonal-checklist-pdf",
+   "options": {
+    "season": "all",
+    "home_type": "house",
+    "garden": true,
+    "pool": false,
+    "fireplace": false,
+    "garage": true,
+    "address": "My home",
+    "output": "report"
+   },
+   "ok": {
+    "answer": "44 jobs in 4 season(s)",
+    "checklist": [
+     {
+      "season": "Spring",
+      "jobs": "[ ] Check the roof, gutters and downspouts for winter damage\n[ ] Service the air conditioner before the hot season\n[ ] Inspect windows, doors and seals\n[ ] Test smoke and carbon monoxide alarms; change batteries\n[ ] Clean outdoor furniture, deck and patio\n[ ] Look for pests, leaks and damp in the basement or loft\n[ ] Fertilize the lawn and prune shrubs\n[ ] Prune trees away from the house and wires\n[ ] Mulch beds and weed\n[ ] Test the garage door auto-reverse\n[ ] Sort and clear stored items"
+     },
+     {
+      "season": "Summer",
+      "jobs": "[ ] Clean AC filters monthly\n[ ] Check outdoor lights and fences\n[ ] Clean the barbecue and outdoor kitchen\n[ ] Inspect and repair caulking around windows\n[ ] Water the garden early in the morning\n[ ] Check the sprinklers and irrigation timers\n[ ] Clean the dryer vent\n[ ] Prune trees away from the house and wires\n[ ] Mulch beds and weed\n[ ] Test the garage door auto-reverse\n[ ] Sort and clear stored items"
+     },
+     {
+      "season": "Fall",
+      "jobs": "[ ] Clean gutters after the leaves fall\n[ ] Service the heating system\n[ ] Seal gaps and add weather-stripping\n[ ] Drain and store garden hoses\n[ ] Test the sump pump\n[ ] Rake leaves and aerate the lawn\n[ ] Stock emergency supplies and a flashlight\n[ ] Prune trees away from the house and wires\n[ ] Mulch beds and weed\n[ ] Test the garage door auto-reverse\n[ ] Sort and clear stored items"
+     },
+     {
+      "season": "Winter",
+      "jobs": "[ ] Insulate exposed pipes\n[ ] Check for ice dams and clear snow from vents\n[ ] Replace furnace filters\n[ ] Test smoke and carbon monoxide alarms\n[ ] Reverse ceiling fans for warmth\n[ ] Check for drafts around windows\n[ ] Keep a spare key and a torch ready\n[ ] Prune trees away from the house and wires\n[ ] Mulch beds and weed\n[ ] Test the garage door auto-reverse\n[ ] Sort and clear stored items"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "shoe-ring-clothing-gift-size-finder",
+   "options": {
+    "mode": "ring",
+    "ring_from": "us",
+    "value": 7.0
+   },
+   "ok": {
+    "answer": "US 7 / UK N / EU 54",
+    "usSize": 7.0,
+    "ukSize": "N",
+    "euSize": 54,
+    "circumferenceMm": 54.4,
+    "diameterMm": 17.32,
+    "note": "UK letters and half sizes are approximate. Measure at the end of the day, when fingers are largest, and allow for a wide band."
+   }
+  }
+ ]
+}

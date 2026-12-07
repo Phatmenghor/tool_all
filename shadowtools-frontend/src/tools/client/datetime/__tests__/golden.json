@@ -1,0 +1,4081 @@
+{
+ "category": "date-time-tools",
+ "generatedAt": "2026-12-07T12:13:25.325815+07:00",
+ "cases": [
+  {
+   "slug": "timezone-converter",
+   "options": {
+    "dateTime": "2026-12-04 09:00",
+    "fromZone": "Asia/Phnom_Penh",
+    "toZones": "America/New_York\nEurope/London\nAsia/Tokyo",
+    "ambiguous": "earlier"
+   },
+   "ok": {
+    "answer": "2026-12-04 09:00 in Asia/Phnom_Penh is 2026-12-03 21:00 in America/New_York",
+    "from": "Asia/Phnom_Penh",
+    "fromTime": "2026-12-04 09:00",
+    "fromOffset": "UTC+07:00",
+    "utc": "2026-12-04 02:00",
+    "happensTwice": false,
+    "conversions": [
+     {
+      "zone": "America/New_York",
+      "localTime": "2026-12-03 21:00",
+      "offset": "UTC-05:00",
+      "abbreviation": "EST",
+      "dayShift": "previous day"
+     },
+     {
+      "zone": "Europe/London",
+      "localTime": "2026-12-04 02:00",
+      "offset": "UTC+00:00",
+      "abbreviation": "GMT",
+      "dayShift": "same day"
+     },
+     {
+      "zone": "Asia/Tokyo",
+      "localTime": "2026-12-04 11:00",
+      "offset": "UTC+09:00",
+      "abbreviation": "JST",
+      "dayShift": "same day"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "world-clock-meeting-planner",
+   "options": {
+    "zones": "Asia/Phnom_Penh\nAsia/Singapore\nAsia/Tokyo",
+    "date": "2026-12-04",
+    "workStart": "09:00",
+    "workEnd": "17:00",
+    "durationMinutes": 60
+   },
+   "ok": {
+    "answer": "11 meeting start time(s) work for everyone",
+    "date": "2026-12-04",
+    "firstZone": "Asia/Phnom_Penh",
+    "zones": 3,
+    "meetingMinutes": 60,
+    "workDay": "09:00-17:00",
+    "goodStartTimes": 11,
+    "slots": [
+     {
+      "startInFirstZone": "09:00",
+      "atEachZone": "Asia/Phnom_Penh 09:00; Asia/Singapore 10:00; Asia/Tokyo 11:00"
+     },
+     {
+      "startInFirstZone": "09:30",
+      "atEachZone": "Asia/Phnom_Penh 09:30; Asia/Singapore 10:30; Asia/Tokyo 11:30"
+     },
+     {
+      "startInFirstZone": "10:00",
+      "atEachZone": "Asia/Phnom_Penh 10:00; Asia/Singapore 11:00; Asia/Tokyo 12:00"
+     },
+     {
+      "startInFirstZone": "10:30",
+      "atEachZone": "Asia/Phnom_Penh 10:30; Asia/Singapore 11:30; Asia/Tokyo 12:30"
+     },
+     {
+      "startInFirstZone": "11:00",
+      "atEachZone": "Asia/Phnom_Penh 11:00; Asia/Singapore 12:00; Asia/Tokyo 13:00"
+     },
+     {
+      "startInFirstZone": "11:30",
+      "atEachZone": "Asia/Phnom_Penh 11:30; Asia/Singapore 12:30; Asia/Tokyo 13:30"
+     },
+     {
+      "startInFirstZone": "12:00",
+      "atEachZone": "Asia/Phnom_Penh 12:00; Asia/Singapore 13:00; Asia/Tokyo 14:00"
+     },
+     {
+      "startInFirstZone": "12:30",
+      "atEachZone": "Asia/Phnom_Penh 12:30; Asia/Singapore 13:30; Asia/Tokyo 14:30"
+     },
+     {
+      "startInFirstZone": "13:00",
+      "atEachZone": "Asia/Phnom_Penh 13:00; Asia/Singapore 14:00; Asia/Tokyo 15:00"
+     },
+     {
+      "startInFirstZone": "13:30",
+      "atEachZone": "Asia/Phnom_Penh 13:30; Asia/Singapore 14:30; Asia/Tokyo 15:30"
+     },
+     {
+      "startInFirstZone": "14:00",
+      "atEachZone": "Asia/Phnom_Penh 14:00; Asia/Singapore 15:00; Asia/Tokyo 16:00"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "utc-iso8601-converter",
+   "options": {
+    "value": "2026-12-04T09:30:00+07:00",
+    "zone": "UTC"
+   },
+   "ok": {
+    "answer": "2026-12-04T02:30:00Z",
+    "readAs": "ISO 8601 with its own offset",
+    "utcIso": "2026-12-04T02:30:00Z",
+    "unixSeconds": 1796351400,
+    "unixMilliseconds": 1796351400000,
+    "zone": "UTC",
+    "localIso": "2026-12-04T02:30:00+00:00",
+    "localOffset": "UTC+00:00",
+    "weekday": "Friday",
+    "readable": "Friday 4 December 2026, 02:30:00 UTC"
+   }
+  },
+  {
+   "slug": "dst-transition-checker",
+   "options": {
+    "zone": "America/New_York",
+    "year": 2026,
+    "checkDate": "2026-07-01"
+   },
+   "ok": {
+    "answer": "America/New_York changes its clocks 2 time(s) in 2026",
+    "zone": "America/New_York",
+    "year": 2026,
+    "usesDaylightSaving": true,
+    "transitionCount": 2,
+    "checkedDate": "2026-07-01 12:00",
+    "checkedOffset": "UTC-04:00",
+    "daylightSavingActive": true,
+    "checkedAbbreviation": "EDT",
+    "transitions": [
+     {
+      "date": "2026-03-08",
+      "clockGoes": "02:00 to 03:00",
+      "change": "clocks forward 60 min",
+      "offsetBefore": "UTC-05:00",
+      "offsetAfter": "UTC-04:00",
+      "utcMoment": "2026-03-08 07:00"
+     },
+     {
+      "date": "2026-11-01",
+      "clockGoes": "02:00 to 01:00",
+      "change": "clocks back 60 min",
+      "offsetBefore": "UTC-04:00",
+      "offsetAfter": "UTC-05:00",
+      "utcMoment": "2026-11-01 06:00"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "military-time-converter",
+   "options": {
+    "time": "6:30 PM"
+   },
+   "ok": {
+    "answer": "18:30 (6:30 PM)",
+    "time24": "18:30",
+    "time12": "6:30 PM",
+    "militaryFormat": "1830 hours",
+    "saidAloud": "eighteen thirty",
+    "partOfDay": "evening"
+   }
+  },
+  {
+   "slug": "add-subtract-time-calculator",
+   "options": {
+    "start": "2026-12-04 09:00",
+    "operation": "add",
+    "years": 0,
+    "months": 0,
+    "weeks": 0,
+    "days": 30,
+    "hours": 0,
+    "minutes": 0,
+    "seconds": 0,
+    "zone": "UTC"
+   },
+   "ok": {
+    "answer": "2027-01-03 09:00",
+    "start": "2026-12-04 09:00",
+    "operation": "add",
+    "amount": "30 days",
+    "zone": "UTC",
+    "weekday": "Sunday",
+    "dayOfYear": 3,
+    "isoWeek": "2026-W53",
+    "offset": "UTC+00:00"
+   }
+  },
+  {
+   "slug": "working-days-calculator",
+   "options": {
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "addWorkingDays": 0,
+    "weekend": "sat-sun",
+    "includeEnd": true,
+    "holidays": "2026-12-25 Christmas"
+   },
+   "ok": {
+    "answer": "22 working days",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "workingDays": 22,
+    "calendarDays": 31,
+    "weekendDays": 8,
+    "holidaysOnWorkdays": 1,
+    "holidaysEntered": 1,
+    "weeks": 4.4
+   }
+  },
+  {
+   "slug": "countdown-target-calculator",
+   "options": {
+    "target": "2027-01-01 00:00",
+    "zone": "Asia/Phnom_Penh",
+    "now": "2026-12-04 20:00"
+   },
+   "ok": {
+    "answer": "27 days, 4 hours, 0 minutes to go",
+    "target": "2027-01-01 00:00",
+    "zone": "Asia/Phnom_Penh",
+    "now": "2026-12-04 20:00",
+    "alreadyPassed": false,
+    "days": 27,
+    "hours": 4,
+    "minutes": 0,
+    "seconds": 0,
+    "totalHours": 652,
+    "totalMinutes": 39120,
+    "totalSeconds": 2347200,
+    "weeks": 3.88,
+    "targetWeekday": "Friday"
+   }
+  },
+  {
+   "slug": "recurring-dates-generator",
+   "options": {
+    "startDate": "2026-01-31",
+    "frequency": "monthly",
+    "count": 12,
+    "endDate": "2027-12-31",
+    "weekendRule": "keep"
+   },
+   "ok": {
+    "answer": "12 dates, from 2026-01-31 to 2026-12-31",
+    "frequency": "monthly",
+    "total": 12,
+    "firstDate": "2026-01-31",
+    "lastDate": "2026-12-31",
+    "dates": [
+     {
+      "no": 1,
+      "date": "2026-01-31",
+      "weekday": "Saturday",
+      "week": "2026-W05"
+     },
+     {
+      "no": 2,
+      "date": "2026-02-28",
+      "weekday": "Saturday",
+      "week": "2026-W09"
+     },
+     {
+      "no": 3,
+      "date": "2026-03-31",
+      "weekday": "Tuesday",
+      "week": "2026-W14"
+     },
+     {
+      "no": 4,
+      "date": "2026-04-30",
+      "weekday": "Thursday",
+      "week": "2026-W18"
+     },
+     {
+      "no": 5,
+      "date": "2026-05-31",
+      "weekday": "Sunday",
+      "week": "2026-W22"
+     },
+     {
+      "no": 6,
+      "date": "2026-06-30",
+      "weekday": "Tuesday",
+      "week": "2026-W27"
+     },
+     {
+      "no": 7,
+      "date": "2026-07-31",
+      "weekday": "Friday",
+      "week": "2026-W31"
+     },
+     {
+      "no": 8,
+      "date": "2026-08-31",
+      "weekday": "Monday",
+      "week": "2026-W36"
+     },
+     {
+      "no": 9,
+      "date": "2026-09-30",
+      "weekday": "Wednesday",
+      "week": "2026-W40"
+     },
+     {
+      "no": 10,
+      "date": "2026-10-31",
+      "weekday": "Saturday",
+      "week": "2026-W44"
+     },
+     {
+      "no": 11,
+      "date": "2026-11-30",
+      "weekday": "Monday",
+      "week": "2026-W49"
+     },
+     {
+      "no": 12,
+      "date": "2026-12-31",
+      "weekday": "Thursday",
+      "week": "2026-W53"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "pay-period-schedule-generator",
+   "options": {
+    "firstPayDate": "2026-12-04",
+    "frequency": "biweekly",
+    "periods": 26,
+    "weekendRule": "previous",
+    "payLagDays": 0
+   },
+   "ok": {
+    "answer": "26 pay dates, 2026-12-04 to 2027-11-19",
+    "frequency": "biweekly",
+    "payDatesPerYear": 26,
+    "total": 26,
+    "firstPayDate": "2026-12-04",
+    "lastPayDate": "2027-11-19",
+    "schedule": [
+     {
+      "period": 1,
+      "periodStart": "2026-11-21",
+      "periodEnd": "2026-12-04",
+      "payDate": "2026-12-04",
+      "weekday": "Friday"
+     },
+     {
+      "period": 2,
+      "periodStart": "2026-12-05",
+      "periodEnd": "2026-12-18",
+      "payDate": "2026-12-18",
+      "weekday": "Friday"
+     },
+     {
+      "period": 3,
+      "periodStart": "2026-12-19",
+      "periodEnd": "2027-01-01",
+      "payDate": "2027-01-01",
+      "weekday": "Friday"
+     },
+     {
+      "period": 4,
+      "periodStart": "2027-01-02",
+      "periodEnd": "2027-01-15",
+      "payDate": "2027-01-15",
+      "weekday": "Friday"
+     },
+     {
+      "period": 5,
+      "periodStart": "2027-01-16",
+      "periodEnd": "2027-01-29",
+      "payDate": "2027-01-29",
+      "weekday": "Friday"
+     },
+     {
+      "period": 6,
+      "periodStart": "2027-01-30",
+      "periodEnd": "2027-02-12",
+      "payDate": "2027-02-12",
+      "weekday": "Friday"
+     },
+     {
+      "period": 7,
+      "periodStart": "2027-02-13",
+      "periodEnd": "2027-02-26",
+      "payDate": "2027-02-26",
+      "weekday": "Friday"
+     },
+     {
+      "period": 8,
+      "periodStart": "2027-02-27",
+      "periodEnd": "2027-03-12",
+      "payDate": "2027-03-12",
+      "weekday": "Friday"
+     },
+     {
+      "period": 9,
+      "periodStart": "2027-03-13",
+      "periodEnd": "2027-03-26",
+      "payDate": "2027-03-26",
+      "weekday": "Friday"
+     },
+     {
+      "period": 10,
+      "periodStart": "2027-03-27",
+      "periodEnd": "2027-04-09",
+      "payDate": "2027-04-09",
+      "weekday": "Friday"
+     },
+     {
+      "period": 11,
+      "periodStart": "2027-04-10",
+      "periodEnd": "2027-04-23",
+      "payDate": "2027-04-23",
+      "weekday": "Friday"
+     },
+     {
+      "period": 12,
+      "periodStart": "2027-04-24",
+      "periodEnd": "2027-05-07",
+      "payDate": "2027-05-07",
+      "weekday": "Friday"
+     },
+     {
+      "period": 13,
+      "periodStart": "2027-05-08",
+      "periodEnd": "2027-05-21",
+      "payDate": "2027-05-21",
+      "weekday": "Friday"
+     },
+     {
+      "period": 14,
+      "periodStart": "2027-05-22",
+      "periodEnd": "2027-06-04",
+      "payDate": "2027-06-04",
+      "weekday": "Friday"
+     },
+     {
+      "period": 15,
+      "periodStart": "2027-06-05",
+      "periodEnd": "2027-06-18",
+      "payDate": "2027-06-18",
+      "weekday": "Friday"
+     },
+     {
+      "period": 16,
+      "periodStart": "2027-06-19",
+      "periodEnd": "2027-07-02",
+      "payDate": "2027-07-02",
+      "weekday": "Friday"
+     },
+     {
+      "period": 17,
+      "periodStart": "2027-07-03",
+      "periodEnd": "2027-07-16",
+      "payDate": "2027-07-16",
+      "weekday": "Friday"
+     },
+     {
+      "period": 18,
+      "periodStart": "2027-07-17",
+      "periodEnd": "2027-07-30",
+      "payDate": "2027-07-30",
+      "weekday": "Friday"
+     },
+     {
+      "period": 19,
+      "periodStart": "2027-07-31",
+      "periodEnd": "2027-08-13",
+      "payDate": "2027-08-13",
+      "weekday": "Friday"
+     },
+     {
+      "period": 20,
+      "periodStart": "2027-08-14",
+      "periodEnd": "2027-08-27",
+      "payDate": "2027-08-27",
+      "weekday": "Friday"
+     },
+     {
+      "period": 21,
+      "periodStart": "2027-08-28",
+      "periodEnd": "2027-09-10",
+      "payDate": "2027-09-10",
+      "weekday": "Friday"
+     },
+     {
+      "period": 22,
+      "periodStart": "2027-09-11",
+      "periodEnd": "2027-09-24",
+      "payDate": "2027-09-24",
+      "weekday": "Friday"
+     },
+     {
+      "period": 23,
+      "periodStart": "2027-09-25",
+      "periodEnd": "2027-10-08",
+      "payDate": "2027-10-08",
+      "weekday": "Friday"
+     },
+     {
+      "period": 24,
+      "periodStart": "2027-10-09",
+      "periodEnd": "2027-10-22",
+      "payDate": "2027-10-22",
+      "weekday": "Friday"
+     },
+     {
+      "period": 25,
+      "periodStart": "2027-10-23",
+      "periodEnd": "2027-11-05",
+      "payDate": "2027-11-05",
+      "weekday": "Friday"
+     },
+     {
+      "period": 26,
+      "periodStart": "2027-11-06",
+      "periodEnd": "2027-11-19",
+      "payDate": "2027-11-19",
+      "weekday": "Friday"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "week-number-calculator",
+   "options": {
+    "date": "2026-12-04"
+   },
+   "ok": {
+    "answer": "Week 49 of 2026 (ISO)",
+    "date": "2026-12-04",
+    "weekday": "Friday",
+    "isoWeek": 49,
+    "isoYear": 2026,
+    "isoLabel": "2026-W49-5",
+    "usWeek": 49,
+    "weeksInIsoYear": 53,
+    "dayOfYear": 338,
+    "daysLeftInYear": 27,
+    "weekStarts": "2026-11-30",
+    "weekEnds": "2026-12-06",
+    "quarter": 4
+   }
+  },
+  {
+   "slug": "quarter-fiscal-year-calculator",
+   "options": {
+    "date": "2026-12-04",
+    "fiscalStartMonth": "7",
+    "naming": "end"
+   },
+   "ok": {
+    "answer": "FY2027 Q2",
+    "date": "2026-12-04",
+    "fiscalYear": 2027,
+    "fiscalQuarter": 2,
+    "fiscalYearStarts": "2026-07-01",
+    "fiscalYearEnds": "2027-06-30",
+    "calendarQuarter": 4,
+    "calendarYear": 2026,
+    "quarterStarts": "2026-10-01",
+    "quarterEnds": "2026-12-31",
+    "daysIntoQuarter": 65,
+    "daysLeftInQuarter": 27,
+    "quarters": [
+     {
+      "fiscalQuarter": "Q1",
+      "starts": "2026-07-01",
+      "ends": "2026-09-30",
+      "months": "Jul-Sep"
+     },
+     {
+      "fiscalQuarter": "Q2",
+      "starts": "2026-10-01",
+      "ends": "2026-12-31",
+      "months": "Oct-Dec"
+     },
+     {
+      "fiscalQuarter": "Q3",
+      "starts": "2027-01-01",
+      "ends": "2027-03-31",
+      "months": "Jan-Mar"
+     },
+     {
+      "fiscalQuarter": "Q4",
+      "starts": "2027-04-01",
+      "ends": "2027-06-30",
+      "months": "Apr-Jun"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "leap-year-checker",
+   "options": {
+    "year": 2028
+   },
+   "ok": {
+    "answer": "2028 is a leap year",
+    "year": 2028,
+    "isLeapYear": true,
+    "reason": "divisible by 4 but not by 100",
+    "daysInYear": 366,
+    "februaryDays": 29,
+    "previousLeapYear": 2024,
+    "nextLeapYear": 2032
+   }
+  },
+  {
+   "slug": "monthly-calendar-generator",
+   "options": {
+    "year": 2026,
+    "month": "12",
+    "weekStart": "monday"
+   },
+   "ok": {
+    "answer": "December 2026",
+    "year": 2026,
+    "month": "December",
+    "daysInMonth": 31,
+    "firstDayIs": "Tuesday",
+    "lastDayIs": "Thursday",
+    "weekdays": 23,
+    "weekendDays": 8,
+    "weeksShown": 5,
+    "calendar": [
+     {
+      "week": "2026-W49",
+      "Mon": "",
+      "Tue": 1,
+      "Wed": 2,
+      "Thu": 3,
+      "Fri": 4,
+      "Sat": 5,
+      "Sun": 6
+     },
+     {
+      "week": "2026-W50",
+      "Mon": 7,
+      "Tue": 8,
+      "Wed": 9,
+      "Thu": 10,
+      "Fri": 11,
+      "Sat": 12,
+      "Sun": 13
+     },
+     {
+      "week": "2026-W51",
+      "Mon": 14,
+      "Tue": 15,
+      "Wed": 16,
+      "Thu": 17,
+      "Fri": 18,
+      "Sat": 19,
+      "Sun": 20
+     },
+     {
+      "week": "2026-W52",
+      "Mon": 21,
+      "Tue": 22,
+      "Wed": 23,
+      "Thu": 24,
+      "Fri": 25,
+      "Sat": 26,
+      "Sun": 27
+     },
+     {
+      "week": "2026-W53",
+      "Mon": 28,
+      "Tue": 29,
+      "Wed": 30,
+      "Thu": 31,
+      "Fri": "",
+      "Sat": "",
+      "Sun": ""
+     }
+    ]
+   }
+  },
+  {
+   "slug": "yearly-calendar-generator",
+   "options": {
+    "year": 2026
+   },
+   "ok": {
+    "answer": "2026: 365 days, 261 weekdays",
+    "year": 2026,
+    "isLeapYear": false,
+    "daysInYear": 365,
+    "firstDayOfYear": "Thursday",
+    "lastDayOfYear": "Thursday",
+    "weekdays": 261,
+    "weekendDays": 104,
+    "isoWeeksInYear": 53,
+    "months": [
+     {
+      "month": "January",
+      "days": 31,
+      "firstDay": "Thursday",
+      "lastDay": "Saturday",
+      "weekdays": 22,
+      "weekendDays": 9,
+      "isoWeeks": "2026-W01 to 2026-W05",
+      "quarter": "Q1"
+     },
+     {
+      "month": "February",
+      "days": 28,
+      "firstDay": "Sunday",
+      "lastDay": "Saturday",
+      "weekdays": 20,
+      "weekendDays": 8,
+      "isoWeeks": "2026-W05 to 2026-W09",
+      "quarter": "Q1"
+     },
+     {
+      "month": "March",
+      "days": 31,
+      "firstDay": "Sunday",
+      "lastDay": "Tuesday",
+      "weekdays": 22,
+      "weekendDays": 9,
+      "isoWeeks": "2026-W09 to 2026-W14",
+      "quarter": "Q1"
+     },
+     {
+      "month": "April",
+      "days": 30,
+      "firstDay": "Wednesday",
+      "lastDay": "Thursday",
+      "weekdays": 22,
+      "weekendDays": 8,
+      "isoWeeks": "2026-W14 to 2026-W18",
+      "quarter": "Q2"
+     },
+     {
+      "month": "May",
+      "days": 31,
+      "firstDay": "Friday",
+      "lastDay": "Sunday",
+      "weekdays": 21,
+      "weekendDays": 10,
+      "isoWeeks": "2026-W18 to 2026-W22",
+      "quarter": "Q2"
+     },
+     {
+      "month": "June",
+      "days": 30,
+      "firstDay": "Monday",
+      "lastDay": "Tuesday",
+      "weekdays": 22,
+      "weekendDays": 8,
+      "isoWeeks": "2026-W23 to 2026-W27",
+      "quarter": "Q2"
+     },
+     {
+      "month": "July",
+      "days": 31,
+      "firstDay": "Wednesday",
+      "lastDay": "Friday",
+      "weekdays": 23,
+      "weekendDays": 8,
+      "isoWeeks": "2026-W27 to 2026-W31",
+      "quarter": "Q3"
+     },
+     {
+      "month": "August",
+      "days": 31,
+      "firstDay": "Saturday",
+      "lastDay": "Monday",
+      "weekdays": 21,
+      "weekendDays": 10,
+      "isoWeeks": "2026-W31 to 2026-W36",
+      "quarter": "Q3"
+     },
+     {
+      "month": "September",
+      "days": 30,
+      "firstDay": "Tuesday",
+      "lastDay": "Wednesday",
+      "weekdays": 22,
+      "weekendDays": 8,
+      "isoWeeks": "2026-W36 to 2026-W40",
+      "quarter": "Q3"
+     },
+     {
+      "month": "October",
+      "days": 31,
+      "firstDay": "Thursday",
+      "lastDay": "Saturday",
+      "weekdays": 22,
+      "weekendDays": 9,
+      "isoWeeks": "2026-W40 to 2026-W44",
+      "quarter": "Q4"
+     },
+     {
+      "month": "November",
+      "days": 30,
+      "firstDay": "Sunday",
+      "lastDay": "Monday",
+      "weekdays": 21,
+      "weekendDays": 9,
+      "isoWeeks": "2026-W44 to 2026-W49",
+      "quarter": "Q4"
+     },
+     {
+      "month": "December",
+      "days": 31,
+      "firstDay": "Tuesday",
+      "lastDay": "Thursday",
+      "weekdays": 23,
+      "weekendDays": 8,
+      "isoWeeks": "2026-W49 to 2026-W53",
+      "quarter": "Q4"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "day-of-week-finder",
+   "options": {
+    "date": "2026-12-04",
+    "month": "11",
+    "weekday": "thursday",
+    "nth": "4"
+   },
+   "ok": {
+    "answer": "Friday, 4 December 2026",
+    "date": "2026-12-04",
+    "weekday": "Friday",
+    "isWeekend": false,
+    "dayOfYear": 338,
+    "isoWeek": "2026-W49",
+    "quarter": 4,
+    "isLeapYear": false,
+    "daysFromToday": -3,
+    "relativeToToday": "3 days ago"
+   }
+  },
+  {
+   "slug": "moon-phase-calculator",
+   "options": {
+    "date": "2026-12-04"
+   },
+   "ok": {
+    "answer": "Waning Crescent, about 25% lit",
+    "date": "2026-12-04 12:00 UTC",
+    "phase": "Waning Crescent",
+    "illuminationPercent": 25.2,
+    "moonAgeDays": 24.6,
+    "waxing": false,
+    "nextFullMoon": "2026-12-24",
+    "nextNewMoon": "2026-12-09",
+    "daysToFullMoon": 19.7,
+    "daysToNewMoon": 4.9,
+    "accuracy": "Average-orbit estimate, usually within a day of the real phase."
+   }
+  },
+  {
+   "slug": "sunrise-sunset-calculator",
+   "options": {
+    "date": "2026-12-04",
+    "latitude": 11.5564,
+    "longitude": 104.9282,
+    "zone": "Asia/Phnom_Penh"
+   },
+   "ok": {
+    "date": "2026-12-04",
+    "zone": "Asia/Phnom_Penh",
+    "latitude": 11.5564,
+    "longitude": 104.9282,
+    "solarNoon": "11:50",
+    "answer": "Sunrise 06:06, sunset 17:34 (Asia/Phnom_Penh)",
+    "sunrise": "06:06",
+    "sunset": "17:34",
+    "dayLength": "11h 28m",
+    "dayLengthMinutes": 688,
+    "sunState": "The sun rises and sets"
+   }
+  },
+  {
+   "slug": "roman-numeral-date-converter",
+   "options": {
+    "value": "2026-12-04"
+   },
+   "ok": {
+    "answer": "IV.XII.MMXXVI",
+    "date": "2026-12-04",
+    "romanDate": "IV.XII.MMXXVI",
+    "romanDateDashed": "IV-XII-MMXXVI",
+    "romanDay": "IV",
+    "romanMonth": "XII",
+    "romanYear": "MMXXVI",
+    "weekday": "Friday"
+   }
+  },
+  {
+   "slug": "time-unit-converter",
+   "options": {
+    "value": 90,
+    "from": "minute",
+    "to": "hour"
+   },
+   "ok": {
+    "answer": "90 minutes = 1.5 hours",
+    "from": "minute",
+    "to": "hour",
+    "converted": "1.5",
+    "note": "A month is 30.44 days and a year is 365.2425 days (the Gregorian average).",
+    "allUnits": [
+     {
+      "unit": "milliseconds",
+      "value": "5400000"
+     },
+     {
+      "unit": "seconds",
+      "value": "5400"
+     },
+     {
+      "unit": "minutes",
+      "value": "90"
+     },
+     {
+      "unit": "hours",
+      "value": "1.5"
+     },
+     {
+      "unit": "days",
+      "value": "0.0625"
+     },
+     {
+      "unit": "weeks",
+      "value": "0.00892857"
+     },
+     {
+      "unit": "fortnights",
+      "value": "0.00446429"
+     },
+     {
+      "unit": "months",
+      "value": "0.00205343"
+     },
+     {
+      "unit": "years",
+      "value": "0.00017112"
+     },
+     {
+      "unit": "decades",
+      "value": "0.00001711"
+     },
+     {
+      "unit": "centurys",
+      "value": "0.00000171"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "time-zone-difference-calculator",
+   "options": {
+    "fromZone": "Asia/Phnom_Penh",
+    "toZone": "America/New_York",
+    "dateTime": "2026-12-04 09:00"
+   },
+   "ok": {
+    "answer": "America/New_York is 12 hours behind Asia/Phnom_Penh",
+    "fromZone": "Asia/Phnom_Penh",
+    "toZone": "America/New_York",
+    "date": "2026-12-04 09:00",
+    "fromOffset": "UTC+07:00",
+    "toOffset": "UTC-05:00",
+    "differenceMinutes": -720,
+    "differenceHours": -12.0,
+    "differenceText": "12 hours",
+    "toIsAhead": false,
+    "sameTimeInSecondZone": "2026-12-03 21:00",
+    "sameTimeDayShift": -1,
+    "fromAbbreviation": "+07",
+    "toAbbreviation": "EST",
+    "fromDaylightSaving": false,
+    "toDaylightSaving": false
+   }
+  },
+  {
+   "slug": "business-hours-checker",
+   "options": {
+    "dateTime": "2026-12-04 23:30",
+    "fromZone": "Asia/Phnom_Penh",
+    "businessZone": "America/New_York",
+    "openTime": "09:00",
+    "closeTime": "17:00",
+    "openDays": "mon-fri"
+   },
+   "ok": {
+    "answer": "Open now: it is 11:30 Friday in America/New_York",
+    "isOpen": true,
+    "timestamp": "2026-12-04 23:30",
+    "timestampZone": "Asia/Phnom_Penh",
+    "businessZone": "America/New_York",
+    "timeInBusinessZone": "2026-12-04 11:30",
+    "weekday": "Friday",
+    "businessHours": "09:00-17:00",
+    "openOnThisWeekday": true,
+    "closesAt": "2026-12-04 17:00",
+    "closesAtInYourZone": "2026-12-05 05:00",
+    "minutesUntilClose": 330
+   }
+  },
+  {
+   "slug": "epoch-batch-converter",
+   "options": {
+    "values": "1700000000\n1700000000000\n2026-12-04T09:30:00+07:00",
+    "unit": "auto",
+    "zone": "UTC"
+   },
+   "ok": {
+    "answer": "3 of 3 lines converted",
+    "zone": "UTC",
+    "converted": 3,
+    "failed": 0,
+    "unitUsed": "auto",
+    "rows": [
+     {
+      "no": 1,
+      "input": "1700000000",
+      "kind": "Unix s",
+      "utc": "2023-11-14T22:13:20Z",
+      "local": "2023-11-14T22:13:20+00:00",
+      "human": "Tuesday 14 November 2023 22:13:20 UTC",
+      "seconds": 1700000000,
+      "milliseconds": 1700000000000,
+      "microseconds": 1700000000000000,
+      "status": "ok"
+     },
+     {
+      "no": 2,
+      "input": "1700000000000",
+      "kind": "Unix ms",
+      "utc": "2023-11-14T22:13:20Z",
+      "local": "2023-11-14T22:13:20+00:00",
+      "human": "Tuesday 14 November 2023 22:13:20 UTC",
+      "seconds": 1700000000,
+      "milliseconds": 1700000000000,
+      "microseconds": 1700000000000000,
+      "status": "ok"
+     },
+     {
+      "no": 3,
+      "input": "2026-12-04T09:30:00+07:00",
+      "kind": "ISO 8601",
+      "utc": "2026-12-04T02:30:00Z",
+      "local": "2026-12-04T02:30:00+00:00",
+      "human": "Friday 4 December 2026 02:30:00 UTC",
+      "seconds": 1796351400,
+      "milliseconds": 1796351400000,
+      "microseconds": 1796351400000000,
+      "status": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "date-format-converter",
+   "options": {
+    "dates": "12/25/2026\n25.12.2026 14:30\nDecember 4, 2026",
+    "order": "mdy"
+   },
+   "ok": {
+    "answer": "3 of 3 dates converted",
+    "converted": 3,
+    "failed": 0,
+    "numericOrderUsed": "month first (MM/DD/YYYY)",
+    "dates": [
+     {
+      "no": 1,
+      "input": "12/25/2026",
+      "iso8601": "2026-12-25",
+      "usMDY": "12/25/2026",
+      "euDMY": "25/12/2026",
+      "rfc2822": "Fri, 25 Dec 2026 00:00:00 +0000",
+      "sql": "2026-12-25",
+      "long": "Friday, 25 December 2026",
+      "status": "ok"
+     },
+     {
+      "no": 2,
+      "input": "25.12.2026 14:30",
+      "iso8601": "2026-12-25T14:30:00",
+      "usMDY": "12/25/2026 14:30:00",
+      "euDMY": "25/12/2026 14:30:00",
+      "rfc2822": "Fri, 25 Dec 2026 14:30:00 +0000",
+      "sql": "2026-12-25 14:30:00",
+      "long": "Friday, 25 December 2026 14:30",
+      "status": "ok"
+     },
+     {
+      "no": 3,
+      "input": "December 4, 2026",
+      "iso8601": "2026-12-04",
+      "usMDY": "12/04/2026",
+      "euDMY": "04/12/2026",
+      "rfc2822": "Fri, 04 Dec 2026 00:00:00 +0000",
+      "sql": "2026-12-04",
+      "long": "Friday, 4 December 2026",
+      "status": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "period-progress-calculator",
+   "options": {
+    "date": "2026-12-04 15:00",
+    "weekStart": "monday"
+   },
+   "ok": {
+    "answer": "92.5% of 2026 has passed, 27 days left",
+    "date": "2026-12-04 15:00",
+    "weekday": "Friday",
+    "weekPercent": 66.07,
+    "monthPercent": 11.69,
+    "quarterPercent": 70.24,
+    "yearPercent": 92.5,
+    "daysLeftInYear": 27,
+    "periods": [
+     {
+      "period": "Week",
+      "starts": "2026-11-30",
+      "ends": "2026-12-06",
+      "dayNumber": 5,
+      "totalDays": 7,
+      "percentElapsed": 66.07,
+      "percentRemaining": 33.93,
+      "daysRemaining": 2
+     },
+     {
+      "period": "Month",
+      "starts": "2026-12-01",
+      "ends": "2026-12-31",
+      "dayNumber": 4,
+      "totalDays": 31,
+      "percentElapsed": 11.69,
+      "percentRemaining": 88.31,
+      "daysRemaining": 27
+     },
+     {
+      "period": "Quarter",
+      "starts": "2026-10-01",
+      "ends": "2026-12-31",
+      "dayNumber": 65,
+      "totalDays": 92,
+      "percentElapsed": 70.24,
+      "percentRemaining": 29.76,
+      "daysRemaining": 27
+     },
+     {
+      "period": "Year",
+      "starts": "2026-01-01",
+      "ends": "2026-12-31",
+      "dayNumber": 338,
+      "totalDays": 365,
+      "percentElapsed": 92.5,
+      "percentRemaining": 7.5,
+      "daysRemaining": 27
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sleep-cycle-bedtime-calculator",
+   "options": {
+    "mode": "bedtime",
+    "time": "07:00",
+    "fallAsleepMinutes": 15,
+    "cycleMinutes": 90
+   },
+   "ok": {
+    "answer": "For a 07:00 wake-up, go to bed at 21:45 (6 cycles) or 23:15 (5 cycles)",
+    "mode": "bedtimes for a wake-up time",
+    "inputTime": "07:00",
+    "minutesToFallAsleep": 15,
+    "cycleMinutes": 90,
+    "options": [
+     {
+      "cycles": 7,
+      "sleepHours": 10.5,
+      "time": "20:15",
+      "day": "the day before",
+      "quality": "ok"
+     },
+     {
+      "cycles": 6,
+      "sleepHours": 9.0,
+      "time": "21:45",
+      "day": "the day before",
+      "quality": "best (7 to 9 hours)"
+     },
+     {
+      "cycles": 5,
+      "sleepHours": 7.5,
+      "time": "23:15",
+      "day": "the day before",
+      "quality": "best (7 to 9 hours)"
+     },
+     {
+      "cycles": 4,
+      "sleepHours": 6.0,
+      "time": "00:45",
+      "day": "same day",
+      "quality": "ok"
+     },
+     {
+      "cycles": 3,
+      "sleepHours": 4.5,
+      "time": "02:15",
+      "day": "same day",
+      "quality": "short"
+     }
+    ],
+    "note": "A general guide for adults, not medical advice. Sleep needs differ from person to person."
+   }
+  },
+  {
+   "slug": "work-schedule-block-builder",
+   "options": {
+    "startTime": "09:00",
+    "sessionMinutes": 50,
+    "breakMinutes": 10,
+    "blocks": 4,
+    "longBreakEvery": 0,
+    "longBreakMinutes": 30
+   },
+   "ok": {
+    "answer": "4 work blocks from 09:00 to 12:50 (200 minutes of work)",
+    "startTime": "09:00",
+    "endTime": "12:50",
+    "workBlocks": 4,
+    "workMinutes": 200,
+    "breakMinutes": 30,
+    "totalMinutes": 230,
+    "totalHours": 3.83,
+    "schedule": [
+     {
+      "no": 1,
+      "type": "Work 1",
+      "start": "09:00",
+      "end": "09:50",
+      "minutes": 50
+     },
+     {
+      "no": 2,
+      "type": "Break",
+      "start": "09:50",
+      "end": "10:00",
+      "minutes": 10
+     },
+     {
+      "no": 3,
+      "type": "Work 2",
+      "start": "10:00",
+      "end": "10:50",
+      "minutes": 50
+     },
+     {
+      "no": 4,
+      "type": "Break",
+      "start": "10:50",
+      "end": "11:00",
+      "minutes": 10
+     },
+     {
+      "no": 5,
+      "type": "Work 3",
+      "start": "11:00",
+      "end": "11:50",
+      "minutes": 50
+     },
+     {
+      "no": 6,
+      "type": "Break",
+      "start": "11:50",
+      "end": "12:00",
+      "minutes": 10
+     },
+     {
+      "no": 7,
+      "type": "Work 4",
+      "start": "12:00",
+      "end": "12:50",
+      "minutes": 50
+     }
+    ]
+   }
+  },
+  {
+   "slug": "chronological-date-sorter",
+   "options": {
+    "dates": "2026-12-04\n12/25/2025\nDecember 4, 2026\n1 Jan 2020",
+    "direction": "asc",
+    "order": "mdy",
+    "removeDuplicates": true
+   },
+   "ok": {
+    "answer": "3 dates sorted oldest first",
+    "sortedCount": 3,
+    "duplicatesRemoved": 1,
+    "invalidLines": 0,
+    "earliest": "2020-01-01",
+    "latest": "2026-12-04",
+    "spanDays": 2529,
+    "sorted": [
+     {
+      "position": 1,
+      "date": "2020-01-01",
+      "weekday": "Wednesday",
+      "original": "1 Jan 2020"
+     },
+     {
+      "position": 2,
+      "date": "2025-12-25",
+      "weekday": "Thursday",
+      "original": "12/25/2025"
+     },
+     {
+      "position": 3,
+      "date": "2026-12-04",
+      "weekday": "Friday",
+      "original": "2026-12-04"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "zodiac-birthstone-finder",
+   "options": {
+    "birthDate": "1995-08-14"
+   },
+   "ok": {
+    "answer": "Leo (Lion), Year of the Pig, Peridot, Gladiolus",
+    "birthDate": "1995-08-14",
+    "weekday": "Monday",
+    "westernSign": "Leo",
+    "westernSymbol": "Lion",
+    "westernElement": "Fire",
+    "chineseAnimal": "Pig",
+    "chineseElement": "Wood",
+    "chineseYear": 1995,
+    "lunarNewYear": "1995-01-31",
+    "birthstone": "Peridot",
+    "birthFlower": "Gladiolus",
+    "birthMonth": "August",
+    "note": "Western signs use the usual tropical dates. The lunar new year is worked out from the moon's cycle and can be a day off in rare years. Birthstones and flowers follow the modern list for the month."
+   }
+  },
+  {
+   "slug": "solstice-equinox-finder",
+   "options": {
+    "year": 2026,
+    "zone": "UTC"
+   },
+   "ok": {
+    "answer": "2026: equinoxes on 2026-03-20 and 2026-09-23, solstices on 2026-06-21 and 2026-12-21",
+    "year": 2026,
+    "zone": "UTC",
+    "marchEquinoxUtc": "2026-03-20 14:45",
+    "juneSolsticeUtc": "2026-06-21 08:25",
+    "septemberEquinoxUtc": "2026-09-23 00:05",
+    "decemberSolsticeUtc": "2026-12-21 20:50",
+    "springLengthDays": 92.74,
+    "summerLengthDays": 93.65,
+    "events": [
+     {
+      "event": "March equinox",
+      "utc": "2026-03-20 14:45",
+      "local": "2026-03-20 14:45",
+      "weekday": "Friday",
+      "northernHemisphere": "Spring starts",
+      "southernHemisphere": "Autumn starts"
+     },
+     {
+      "event": "June solstice",
+      "utc": "2026-06-21 08:25",
+      "local": "2026-06-21 08:25",
+      "weekday": "Sunday",
+      "northernHemisphere": "Summer starts",
+      "southernHemisphere": "Winter starts"
+     },
+     {
+      "event": "September equinox",
+      "utc": "2026-09-23 00:05",
+      "local": "2026-09-23 00:05",
+      "weekday": "Wednesday",
+      "northernHemisphere": "Autumn starts",
+      "southernHemisphere": "Spring starts"
+     },
+     {
+      "event": "December solstice",
+      "utc": "2026-12-21 20:50",
+      "local": "2026-12-21 20:50",
+      "weekday": "Monday",
+      "northernHemisphere": "Winter starts",
+      "southernHemisphere": "Summer starts"
+     }
+    ],
+    "accuracy": "Within about a minute for years 1000 to 3000 and less exact outside them. Dates use the Gregorian calendar extended to all years."
+   }
+  },
+  {
+   "slug": "timezone-converter",
+   "options": {
+    "fromZone": "America/New_York",
+    "toZones": "Europe/London, Asia/Tokyo, UTC+05:30",
+    "dateTime": "2026-11-01 01:30"
+   },
+   "ok": {
+    "answer": "2026-11-01 01:30 in America/New_York is 2026-11-01 05:30 in Europe/London",
+    "from": "America/New_York",
+    "fromTime": "2026-11-01 01:30",
+    "fromOffset": "UTC-04:00",
+    "utc": "2026-11-01 05:30",
+    "happensTwice": true,
+    "conversions": [
+     {
+      "zone": "Europe/London",
+      "localTime": "2026-11-01 05:30",
+      "offset": "UTC+00:00",
+      "abbreviation": "GMT",
+      "dayShift": "same day"
+     },
+     {
+      "zone": "Asia/Tokyo",
+      "localTime": "2026-11-01 14:30",
+      "offset": "UTC+09:00",
+      "abbreviation": "JST",
+      "dayShift": "same day"
+     },
+     {
+      "zone": "UTC+05:30",
+      "localTime": "2026-11-01 11:00",
+      "offset": "UTC+05:30",
+      "abbreviation": "UTC+05:30",
+      "dayShift": "same day"
+     }
+    ],
+    "note": "This clock time happens twice because the clocks go back; the earlier one was used (set 'Repeated hour' to later to use the second)."
+   }
+  },
+  {
+   "slug": "timezone-converter",
+   "options": {
+    "fromZone": "America/New_York",
+    "toZones": "UTC",
+    "dateTime": "2026-11-01 01:30",
+    "ambiguous": "later"
+   },
+   "ok": {
+    "answer": "2026-11-01 01:30 in America/New_York is 2026-11-01 06:30 in UTC",
+    "from": "America/New_York",
+    "fromTime": "2026-11-01 01:30",
+    "fromOffset": "UTC-05:00",
+    "utc": "2026-11-01 06:30",
+    "happensTwice": true,
+    "conversions": [
+     {
+      "zone": "UTC",
+      "localTime": "2026-11-01 06:30",
+      "offset": "UTC+00:00",
+      "abbreviation": "UTC",
+      "dayShift": "same day"
+     }
+    ],
+    "note": "This clock time happens twice because the clocks go back; the earlier one was used (set 'Repeated hour' to later to use the second)."
+   }
+  },
+  {
+   "slug": "timezone-converter",
+   "options": {
+    "fromZone": "Europe/London",
+    "toZones": "UTC",
+    "dateTime": "2026-03-29 01:30"
+   },
+   "error": {
+    "code": "INVALID_TIME",
+    "message": "01:30 on 2026-03-29 does not exist in this time zone because the clocks jump forward at that moment."
+   }
+  },
+  {
+   "slug": "timezone-converter",
+   "options": {
+    "fromZone": "phnom penh",
+    "toZones": "london;Pacific/Auckland",
+    "dateTime": "2026-06-30 23:59"
+   },
+   "ok": {
+    "answer": "2026-06-30 23:59 in Asia/Phnom_Penh is 2026-06-30 17:59 in Europe/London",
+    "from": "Asia/Phnom_Penh",
+    "fromTime": "2026-06-30 23:59",
+    "fromOffset": "UTC+07:00",
+    "utc": "2026-06-30 16:59",
+    "happensTwice": false,
+    "conversions": [
+     {
+      "zone": "Europe/London",
+      "localTime": "2026-06-30 17:59",
+      "offset": "UTC+01:00",
+      "abbreviation": "BST",
+      "dayShift": "same day"
+     },
+     {
+      "zone": "Pacific/Auckland",
+      "localTime": "2026-07-01 04:59",
+      "offset": "UTC+12:00",
+      "abbreviation": "NZST",
+      "dayShift": "next day"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "timezone-converter",
+   "options": {
+    "fromZone": "Mars/Olympus",
+    "toZones": "UTC",
+    "dateTime": "2026-06-30 10:00"
+   },
+   "error": {
+    "code": "INVALID_TIMEZONE",
+    "message": "'Mars/Olympus' is not a known time zone. Use a name such as Asia/Phnom_Penh, America/New_York or Europe/London."
+   }
+  },
+  {
+   "slug": "world-clock-meeting-planner",
+   "options": {
+    "zones": "Asia/Phnom_Penh, Europe/Berlin, America/New_York",
+    "date": "2026-12-08",
+    "durationMinutes": 30
+   },
+   "ok": {
+    "answer": "No time works for everyone on that day",
+    "date": "2026-12-08",
+    "firstZone": "Asia/Phnom_Penh",
+    "zones": 3,
+    "meetingMinutes": 30,
+    "workDay": "09:00-17:00",
+    "goodStartTimes": 0,
+    "tip": "Try a shorter meeting, wider work hours, or a different date."
+   }
+  },
+  {
+   "slug": "world-clock-meeting-planner",
+   "options": {
+    "zones": "Asia/Tokyo, Europe/London",
+    "date": "2026-07-01",
+    "workStart": "08:00",
+    "workEnd": "18:00",
+    "durationMinutes": 60
+   },
+   "ok": {
+    "answer": "3 meeting start time(s) work for everyone",
+    "date": "2026-07-01",
+    "firstZone": "Asia/Tokyo",
+    "zones": 2,
+    "meetingMinutes": 60,
+    "workDay": "08:00-18:00",
+    "goodStartTimes": 3,
+    "slots": [
+     {
+      "startInFirstZone": "16:00",
+      "atEachZone": "Asia/Tokyo 16:00; Europe/London 08:00"
+     },
+     {
+      "startInFirstZone": "16:30",
+      "atEachZone": "Asia/Tokyo 16:30; Europe/London 08:30"
+     },
+     {
+      "startInFirstZone": "17:00",
+      "atEachZone": "Asia/Tokyo 17:00; Europe/London 09:00"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "utc-iso8601-converter",
+   "options": {
+    "value": "1767225600",
+    "zone": "Asia/Phnom_Penh"
+   },
+   "ok": {
+    "answer": "2026-01-01T00:00:00Z",
+    "readAs": "Unix timestamp in seconds",
+    "utcIso": "2026-01-01T00:00:00Z",
+    "unixSeconds": 1767225600,
+    "unixMilliseconds": 1767225600000,
+    "zone": "Asia/Phnom_Penh",
+    "localIso": "2026-01-01T07:00:00+07:00",
+    "localOffset": "UTC+07:00",
+    "weekday": "Thursday",
+    "readable": "Thursday 1 January 2026, 00:00:00 UTC"
+   }
+  },
+  {
+   "slug": "utc-iso8601-converter",
+   "options": {
+    "value": "1767225600123",
+    "zone": "UTC"
+   },
+   "ok": {
+    "answer": "2026-01-01T00:00:00Z",
+    "readAs": "Unix timestamp in milliseconds",
+    "utcIso": "2026-01-01T00:00:00Z",
+    "unixSeconds": 1767225600,
+    "unixMilliseconds": 1767225600123,
+    "zone": "UTC",
+    "localIso": "2026-01-01T00:00:00+00:00",
+    "localOffset": "UTC+00:00",
+    "weekday": "Thursday",
+    "readable": "Thursday 1 January 2026, 00:00:00 UTC"
+   }
+  },
+  {
+   "slug": "utc-iso8601-converter",
+   "options": {
+    "value": "2026-12-04T09:30:15.5+07:00",
+    "zone": "America/New_York"
+   },
+   "ok": {
+    "answer": "2026-12-04T02:30:15Z",
+    "readAs": "ISO 8601 with its own offset",
+    "utcIso": "2026-12-04T02:30:15Z",
+    "unixSeconds": 1796351415,
+    "unixMilliseconds": 1796351415500,
+    "zone": "America/New_York",
+    "localIso": "2026-12-03T21:30:15-05:00",
+    "localOffset": "UTC-05:00",
+    "weekday": "Friday",
+    "readable": "Friday 4 December 2026, 02:30:15 UTC"
+   }
+  },
+  {
+   "slug": "utc-iso8601-converter",
+   "options": {
+    "value": "2026-12-04 09:30",
+    "zone": "Europe/Paris"
+   },
+   "ok": {
+    "answer": "2026-12-04T08:30:00Z",
+    "readAs": "ISO 8601 without an offset, read as Europe/Paris time",
+    "utcIso": "2026-12-04T08:30:00Z",
+    "unixSeconds": 1796373000,
+    "unixMilliseconds": 1796373000000,
+    "zone": "Europe/Paris",
+    "localIso": "2026-12-04T09:30:00+01:00",
+    "localOffset": "UTC+01:00",
+    "weekday": "Friday",
+    "readable": "Friday 4 December 2026, 08:30:00 UTC"
+   }
+  },
+  {
+   "slug": "utc-iso8601-converter",
+   "options": {
+    "value": "-86400.25",
+    "zone": "UTC"
+   },
+   "ok": {
+    "answer": "1969-12-30T23:59:59Z",
+    "readAs": "Unix timestamp in seconds",
+    "utcIso": "1969-12-30T23:59:59Z",
+    "unixSeconds": -86400,
+    "unixMilliseconds": -86400250,
+    "zone": "UTC",
+    "localIso": "1969-12-30T23:59:59+00:00",
+    "localOffset": "UTC+00:00",
+    "weekday": "Tuesday",
+    "readable": "Tuesday 30 December 1969, 23:59:59 UTC"
+   }
+  },
+  {
+   "slug": "utc-iso8601-converter",
+   "options": {
+    "value": "yesterday",
+    "zone": "UTC"
+   },
+   "error": {
+    "code": "INVALID_DATE",
+    "message": "Please enter an ISO 8601 value such as 2026-12-04T09:30:00Z or 2026-12-04 09:30+07:00, or a Unix timestamp."
+   }
+  },
+  {
+   "slug": "dst-transition-checker",
+   "options": {
+    "zone": "America/New_York",
+    "year": 2026,
+    "checkDate": "2026-07-04 12:00"
+   },
+   "ok": {
+    "answer": "America/New_York changes its clocks 2 time(s) in 2026",
+    "zone": "America/New_York",
+    "year": 2026,
+    "usesDaylightSaving": true,
+    "transitionCount": 2,
+    "checkedDate": "2026-07-04 12:00",
+    "checkedOffset": "UTC-04:00",
+    "daylightSavingActive": true,
+    "checkedAbbreviation": "EDT",
+    "transitions": [
+     {
+      "date": "2026-03-08",
+      "clockGoes": "02:00 to 03:00",
+      "change": "clocks forward 60 min",
+      "offsetBefore": "UTC-05:00",
+      "offsetAfter": "UTC-04:00",
+      "utcMoment": "2026-03-08 07:00"
+     },
+     {
+      "date": "2026-11-01",
+      "clockGoes": "02:00 to 01:00",
+      "change": "clocks back 60 min",
+      "offsetBefore": "UTC-04:00",
+      "offsetAfter": "UTC-05:00",
+      "utcMoment": "2026-11-01 06:00"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "dst-transition-checker",
+   "options": {
+    "zone": "Australia/Sydney",
+    "year": 2025
+   },
+   "ok": {
+    "answer": "Australia/Sydney changes its clocks 2 time(s) in 2025",
+    "zone": "Australia/Sydney",
+    "year": 2025,
+    "usesDaylightSaving": true,
+    "transitionCount": 2,
+    "transitions": [
+     {
+      "date": "2025-04-06",
+      "clockGoes": "03:00 to 02:00",
+      "change": "clocks back 60 min",
+      "offsetBefore": "UTC+11:00",
+      "offsetAfter": "UTC+10:00",
+      "utcMoment": "2025-04-05 16:00"
+     },
+     {
+      "date": "2025-10-05",
+      "clockGoes": "02:00 to 03:00",
+      "change": "clocks forward 60 min",
+      "offsetBefore": "UTC+10:00",
+      "offsetAfter": "UTC+11:00",
+      "utcMoment": "2025-10-04 16:00"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "dst-transition-checker",
+   "options": {
+    "zone": "Asia/Phnom_Penh",
+    "year": 2026,
+    "checkDate": "2026-01-01"
+   },
+   "ok": {
+    "answer": "Asia/Phnom_Penh does not change its clocks in 2026",
+    "zone": "Asia/Phnom_Penh",
+    "year": 2026,
+    "usesDaylightSaving": false,
+    "transitionCount": 0,
+    "checkedDate": "2026-01-01 12:00",
+    "checkedOffset": "UTC+07:00",
+    "daylightSavingActive": false,
+    "checkedAbbreviation": "+07"
+   }
+  },
+  {
+   "slug": "dst-transition-checker",
+   "options": {
+    "zone": "Europe/London",
+    "year": 1850
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "Daylight-saving rules are reliable for years 1900 to 2100."
+   }
+  },
+  {
+   "slug": "military-time-converter",
+   "options": {
+    "time": "6:05 PM"
+   },
+   "ok": {
+    "answer": "18:05 (6:05 PM)",
+    "time24": "18:05",
+    "time12": "6:05 PM",
+    "militaryFormat": "1805 hours",
+    "saidAloud": "eighteen oh five",
+    "partOfDay": "evening"
+   }
+  },
+  {
+   "slug": "military-time-converter",
+   "options": {
+    "time": "0007"
+   },
+   "ok": {
+    "answer": "00:07 (12:07 AM)",
+    "time24": "00:07",
+    "time12": "12:07 AM",
+    "militaryFormat": "0007 hours",
+    "saidAloud": "zero zero oh seven",
+    "partOfDay": "night"
+   }
+  },
+  {
+   "slug": "military-time-converter",
+   "options": {
+    "time": "24:00"
+   },
+   "ok": {
+    "answer": "00:00 (12:00 AM)",
+    "time24": "00:00",
+    "time12": "12:00 AM",
+    "militaryFormat": "0000 hours",
+    "saidAloud": "midnight",
+    "partOfDay": "night"
+   }
+  },
+  {
+   "slug": "military-time-converter",
+   "options": {
+    "time": "12 am"
+   },
+   "ok": {
+    "answer": "00:00 (12:00 AM)",
+    "time24": "00:00",
+    "time12": "12:00 AM",
+    "militaryFormat": "0000 hours",
+    "saidAloud": "midnight",
+    "partOfDay": "night"
+   }
+  },
+  {
+   "slug": "military-time-converter",
+   "options": {
+    "time": "13:61"
+   },
+   "error": {
+    "code": "INVALID_TIME",
+    "message": "'13:61' is not a real time of day."
+   }
+  },
+  {
+   "slug": "add-subtract-time-calculator",
+   "options": {
+    "start": "2024-01-31 10:15:30",
+    "years": 1,
+    "months": 1,
+    "days": 3,
+    "hours": 25,
+    "zone": "Europe/London"
+   },
+   "ok": {
+    "answer": "2025-03-04 11:15:30",
+    "start": "2024-01-31 10:15",
+    "operation": "add",
+    "amount": "1 years, 1 months, 3 days, 25 hours",
+    "zone": "Europe/London",
+    "weekday": "Tuesday",
+    "dayOfYear": 63,
+    "isoWeek": "2025-W10",
+    "offset": "UTC+00:00"
+   }
+  },
+  {
+   "slug": "add-subtract-time-calculator",
+   "options": {
+    "start": "2026-03-08 01:30",
+    "hours": 1,
+    "zone": "America/New_York"
+   },
+   "ok": {
+    "answer": "2026-03-08 03:30",
+    "start": "2026-03-08 01:30",
+    "operation": "add",
+    "amount": "1 hours",
+    "zone": "America/New_York",
+    "weekday": "Sunday",
+    "dayOfYear": 67,
+    "isoWeek": "2026-W10",
+    "offset": "UTC-04:00"
+   }
+  },
+  {
+   "slug": "add-subtract-time-calculator",
+   "options": {
+    "start": "2026-03-01",
+    "operation": "subtract",
+    "weeks": 2
+   },
+   "ok": {
+    "answer": "2026-02-15 00:00",
+    "start": "2026-03-01 00:00",
+    "operation": "subtract",
+    "amount": "2 weeks",
+    "zone": "UTC",
+    "weekday": "Sunday",
+    "dayOfYear": 46,
+    "isoWeek": "2026-W07",
+    "offset": "UTC+00:00"
+   }
+  },
+  {
+   "slug": "add-subtract-time-calculator",
+   "options": {
+    "start": "2026-03-01"
+   },
+   "error": {
+    "code": "MISSING_OPTION",
+    "message": "Please enter an amount to add or subtract (years, months, weeks, days, hours, minutes or seconds)."
+   }
+  },
+  {
+   "slug": "working-days-calculator",
+   "options": {
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "holidays": "2026-12-25\n2026-12-26 Boxing day\n2026-12-25",
+    "weekend": "fri-sat"
+   },
+   "ok": {
+    "answer": "23 working days",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "workingDays": 23,
+    "calendarDays": 31,
+    "weekendDays": 8,
+    "holidaysOnWorkdays": 0,
+    "holidaysEntered": 2,
+    "weeks": 4.6
+   }
+  },
+  {
+   "slug": "working-days-calculator",
+   "options": {
+    "startDate": "2026-12-24",
+    "addWorkingDays": -10,
+    "holidays": "2026-12-15"
+   },
+   "ok": {
+    "answer": "2026-12-09 (Wednesday)",
+    "startDate": "2026-12-24",
+    "workingDaysAdded": -10,
+    "resultDate": "2026-12-09",
+    "resultWeekday": "Wednesday",
+    "calendarDaysBetween": 15,
+    "holidaysUsed": 1
+   }
+  },
+  {
+   "slug": "working-days-calculator",
+   "options": {
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-01"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "The end date must be on or after the start date."
+   }
+  },
+  {
+   "slug": "working-days-calculator",
+   "options": {
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "includeEnd": false,
+    "weekend": "none"
+   },
+   "ok": {
+    "answer": "30 working days",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "workingDays": 30,
+    "calendarDays": 30,
+    "weekendDays": 0,
+    "holidaysOnWorkdays": 0,
+    "holidaysEntered": 0,
+    "weeks": 4.3
+   }
+  },
+  {
+   "slug": "countdown-target-calculator",
+   "options": {
+    "target": "2027-01-01 00:00",
+    "now": "2026-12-07 15:45",
+    "zone": "Asia/Phnom_Penh"
+   },
+   "ok": {
+    "answer": "24 days, 8 hours, 15 minutes to go",
+    "target": "2027-01-01 00:00",
+    "zone": "Asia/Phnom_Penh",
+    "now": "2026-12-07 15:45",
+    "alreadyPassed": false,
+    "days": 24,
+    "hours": 8,
+    "minutes": 15,
+    "seconds": 0,
+    "totalHours": 584,
+    "totalMinutes": 35055,
+    "totalSeconds": 2103300,
+    "weeks": 3.48,
+    "targetWeekday": "Friday"
+   }
+  },
+  {
+   "slug": "countdown-target-calculator",
+   "options": {
+    "target": "2026-01-01",
+    "now": "2026-12-07 15:45:20",
+    "zone": "UTC"
+   },
+   "ok": {
+    "answer": "340 days, 15 hours, 45 minutes since the target",
+    "target": "2026-01-01 00:00",
+    "zone": "UTC",
+    "now": "2026-12-07 15:45",
+    "alreadyPassed": true,
+    "days": 340,
+    "hours": 15,
+    "minutes": 45,
+    "seconds": 20,
+    "totalHours": 8175,
+    "totalMinutes": 490545,
+    "totalSeconds": 29432720,
+    "weeks": 48.67,
+    "targetWeekday": "Thursday"
+   }
+  },
+  {
+   "slug": "recurring-dates-generator",
+   "options": {
+    "startDate": "2026-01-31",
+    "frequency": "monthly",
+    "count": 14,
+    "weekendRule": "next"
+   },
+   "ok": {
+    "answer": "14 dates, from 2026-02-02 to 2027-03-01",
+    "frequency": "monthly",
+    "total": 14,
+    "firstDate": "2026-02-02",
+    "lastDate": "2027-03-01",
+    "dates": [
+     {
+      "no": 1,
+      "date": "2026-02-02",
+      "weekday": "Monday",
+      "week": "2026-W06",
+      "movedFrom": "2026-01-31"
+     },
+     {
+      "no": 2,
+      "date": "2026-03-02",
+      "weekday": "Monday",
+      "week": "2026-W10",
+      "movedFrom": "2026-02-28"
+     },
+     {
+      "no": 3,
+      "date": "2026-03-31",
+      "weekday": "Tuesday",
+      "week": "2026-W14"
+     },
+     {
+      "no": 4,
+      "date": "2026-04-30",
+      "weekday": "Thursday",
+      "week": "2026-W18"
+     },
+     {
+      "no": 5,
+      "date": "2026-06-01",
+      "weekday": "Monday",
+      "week": "2026-W23",
+      "movedFrom": "2026-05-31"
+     },
+     {
+      "no": 6,
+      "date": "2026-06-30",
+      "weekday": "Tuesday",
+      "week": "2026-W27"
+     },
+     {
+      "no": 7,
+      "date": "2026-07-31",
+      "weekday": "Friday",
+      "week": "2026-W31"
+     },
+     {
+      "no": 8,
+      "date": "2026-08-31",
+      "weekday": "Monday",
+      "week": "2026-W36"
+     },
+     {
+      "no": 9,
+      "date": "2026-09-30",
+      "weekday": "Wednesday",
+      "week": "2026-W40"
+     },
+     {
+      "no": 10,
+      "date": "2026-11-02",
+      "weekday": "Monday",
+      "week": "2026-W45",
+      "movedFrom": "2026-10-31"
+     },
+     {
+      "no": 11,
+      "date": "2026-11-30",
+      "weekday": "Monday",
+      "week": "2026-W49"
+     },
+     {
+      "no": 12,
+      "date": "2026-12-31",
+      "weekday": "Thursday",
+      "week": "2026-W53"
+     },
+     {
+      "no": 13,
+      "date": "2027-02-01",
+      "weekday": "Monday",
+      "week": "2027-W05",
+      "movedFrom": "2027-01-31"
+     },
+     {
+      "no": 14,
+      "date": "2027-03-01",
+      "weekday": "Monday",
+      "week": "2027-W09",
+      "movedFrom": "2027-02-28"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "recurring-dates-generator",
+   "options": {
+    "startDate": "2026-01-03",
+    "frequency": "biweekly",
+    "count": 10,
+    "weekendRule": "previous",
+    "endDate": "2026-03-01"
+   },
+   "ok": {
+    "answer": "5 dates, from 2026-01-02 to 2026-02-27",
+    "frequency": "biweekly",
+    "total": 5,
+    "firstDate": "2026-01-02",
+    "lastDate": "2026-02-27",
+    "dates": [
+     {
+      "no": 1,
+      "date": "2026-01-02",
+      "weekday": "Friday",
+      "week": "2026-W01",
+      "movedFrom": "2026-01-03"
+     },
+     {
+      "no": 2,
+      "date": "2026-01-16",
+      "weekday": "Friday",
+      "week": "2026-W03",
+      "movedFrom": "2026-01-17"
+     },
+     {
+      "no": 3,
+      "date": "2026-01-30",
+      "weekday": "Friday",
+      "week": "2026-W05",
+      "movedFrom": "2026-01-31"
+     },
+     {
+      "no": 4,
+      "date": "2026-02-13",
+      "weekday": "Friday",
+      "week": "2026-W07",
+      "movedFrom": "2026-02-14"
+     },
+     {
+      "no": 5,
+      "date": "2026-02-27",
+      "weekday": "Friday",
+      "week": "2026-W09",
+      "movedFrom": "2026-02-28"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "recurring-dates-generator",
+   "options": {
+    "startDate": "2026-01-03",
+    "frequency": "daily",
+    "count": 3,
+    "endDate": "2025-01-01"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "The end date must be on or after the start date."
+   }
+  },
+  {
+   "slug": "pay-period-schedule-generator",
+   "options": {
+    "firstPayDate": "2026-01-15",
+    "frequency": "semi-monthly",
+    "periods": 6,
+    "payLagDays": 5
+   },
+   "ok": {
+    "answer": "6 pay dates, 2026-01-15 to 2026-03-31",
+    "frequency": "semi-monthly",
+    "payDatesPerYear": 24,
+    "total": 6,
+    "firstPayDate": "2026-01-15",
+    "lastPayDate": "2026-03-31",
+    "schedule": [
+     {
+      "period": 1,
+      "periodStart": "2025-12-27",
+      "periodEnd": "2026-01-10",
+      "payDate": "2026-01-15",
+      "weekday": "Thursday"
+     },
+     {
+      "period": 2,
+      "periodStart": "2026-01-11",
+      "periodEnd": "2026-01-26",
+      "payDate": "2026-01-30",
+      "weekday": "Friday",
+      "movedFrom": "2026-01-31"
+     },
+     {
+      "period": 3,
+      "periodStart": "2026-01-27",
+      "periodEnd": "2026-02-10",
+      "payDate": "2026-02-13",
+      "weekday": "Friday",
+      "movedFrom": "2026-02-15"
+     },
+     {
+      "period": 4,
+      "periodStart": "2026-02-11",
+      "periodEnd": "2026-02-23",
+      "payDate": "2026-02-27",
+      "weekday": "Friday",
+      "movedFrom": "2026-02-28"
+     },
+     {
+      "period": 5,
+      "periodStart": "2026-02-24",
+      "periodEnd": "2026-03-10",
+      "payDate": "2026-03-13",
+      "weekday": "Friday",
+      "movedFrom": "2026-03-15"
+     },
+     {
+      "period": 6,
+      "periodStart": "2026-03-11",
+      "periodEnd": "2026-03-26",
+      "payDate": "2026-03-31",
+      "weekday": "Tuesday"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "pay-period-schedule-generator",
+   "options": {
+    "firstPayDate": "2026-01-31",
+    "frequency": "monthly",
+    "periods": 4,
+    "weekendRule": "next"
+   },
+   "ok": {
+    "answer": "4 pay dates, 2026-02-02 to 2026-04-30",
+    "frequency": "monthly",
+    "payDatesPerYear": 12,
+    "total": 4,
+    "firstPayDate": "2026-02-02",
+    "lastPayDate": "2026-04-30",
+    "schedule": [
+     {
+      "period": 1,
+      "periodStart": "2026-01-01",
+      "periodEnd": "2026-01-31",
+      "payDate": "2026-02-02",
+      "weekday": "Monday",
+      "movedFrom": "2026-01-31"
+     },
+     {
+      "period": 2,
+      "periodStart": "2026-02-01",
+      "periodEnd": "2026-02-28",
+      "payDate": "2026-03-02",
+      "weekday": "Monday",
+      "movedFrom": "2026-02-28"
+     },
+     {
+      "period": 3,
+      "periodStart": "2026-03-01",
+      "periodEnd": "2026-03-31",
+      "payDate": "2026-03-31",
+      "weekday": "Tuesday"
+     },
+     {
+      "period": 4,
+      "periodStart": "2026-04-01",
+      "periodEnd": "2026-04-30",
+      "payDate": "2026-04-30",
+      "weekday": "Thursday"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "pay-period-schedule-generator",
+   "options": {
+    "firstPayDate": "2026-01-02",
+    "frequency": "weekly",
+    "periods": 3,
+    "weekendRule": "keep"
+   },
+   "ok": {
+    "answer": "3 pay dates, 2026-01-02 to 2026-01-16",
+    "frequency": "weekly",
+    "payDatesPerYear": 52,
+    "total": 3,
+    "firstPayDate": "2026-01-02",
+    "lastPayDate": "2026-01-16",
+    "schedule": [
+     {
+      "period": 1,
+      "periodStart": "2025-12-27",
+      "periodEnd": "2026-01-02",
+      "payDate": "2026-01-02",
+      "weekday": "Friday"
+     },
+     {
+      "period": 2,
+      "periodStart": "2026-01-03",
+      "periodEnd": "2026-01-09",
+      "payDate": "2026-01-09",
+      "weekday": "Friday"
+     },
+     {
+      "period": 3,
+      "periodStart": "2026-01-10",
+      "periodEnd": "2026-01-16",
+      "payDate": "2026-01-16",
+      "weekday": "Friday"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "week-number-calculator",
+   "options": {
+    "date": "2027-01-01"
+   },
+   "ok": {
+    "answer": "Week 53 of 2026 (ISO)",
+    "date": "2027-01-01",
+    "weekday": "Friday",
+    "isoWeek": 53,
+    "isoYear": 2026,
+    "isoLabel": "2026-W53-5",
+    "usWeek": 1,
+    "weeksInIsoYear": 53,
+    "dayOfYear": 1,
+    "daysLeftInYear": 364,
+    "weekStarts": "2026-12-28",
+    "weekEnds": "2027-01-03",
+    "quarter": 1
+   }
+  },
+  {
+   "slug": "week-number-calculator",
+   "options": {
+    "date": "2026-12-31"
+   },
+   "ok": {
+    "answer": "Week 53 of 2026 (ISO)",
+    "date": "2026-12-31",
+    "weekday": "Thursday",
+    "isoWeek": 53,
+    "isoYear": 2026,
+    "isoLabel": "2026-W53-4",
+    "usWeek": 53,
+    "weeksInIsoYear": 53,
+    "dayOfYear": 365,
+    "daysLeftInYear": 0,
+    "weekStarts": "2026-12-28",
+    "weekEnds": "2027-01-03",
+    "quarter": 4
+   }
+  },
+  {
+   "slug": "week-number-calculator",
+   "options": {
+    "year": 2026,
+    "weekNumber": 53
+   },
+   "ok": {
+    "answer": "Week 53 of 2026 runs 2026-12-28 to 2027-01-03",
+    "isoYear": 2026,
+    "isoWeek": 53,
+    "weekStarts": "2026-12-28",
+    "weekEnds": "2027-01-03",
+    "startsOn": "Monday"
+   }
+  },
+  {
+   "slug": "week-number-calculator",
+   "options": {
+    "year": 2020,
+    "weekNumber": 53
+   },
+   "ok": {
+    "answer": "Week 53 of 2020 runs 2020-12-28 to 2021-01-03",
+    "isoYear": 2020,
+    "isoWeek": 53,
+    "weekStarts": "2020-12-28",
+    "weekEnds": "2021-01-03",
+    "startsOn": "Monday"
+   }
+  },
+  {
+   "slug": "quarter-fiscal-year-calculator",
+   "options": {
+    "date": "2026-12-07",
+    "fiscalStartMonth": 7,
+    "naming": "end"
+   },
+   "ok": {
+    "answer": "FY2027 Q2",
+    "date": "2026-12-07",
+    "fiscalYear": 2027,
+    "fiscalQuarter": 2,
+    "fiscalYearStarts": "2026-07-01",
+    "fiscalYearEnds": "2027-06-30",
+    "calendarQuarter": 4,
+    "calendarYear": 2026,
+    "quarterStarts": "2026-10-01",
+    "quarterEnds": "2026-12-31",
+    "daysIntoQuarter": 68,
+    "daysLeftInQuarter": 24,
+    "quarters": [
+     {
+      "fiscalQuarter": "Q1",
+      "starts": "2026-07-01",
+      "ends": "2026-09-30",
+      "months": "Jul-Sep"
+     },
+     {
+      "fiscalQuarter": "Q2",
+      "starts": "2026-10-01",
+      "ends": "2026-12-31",
+      "months": "Oct-Dec"
+     },
+     {
+      "fiscalQuarter": "Q3",
+      "starts": "2027-01-01",
+      "ends": "2027-03-31",
+      "months": "Jan-Mar"
+     },
+     {
+      "fiscalQuarter": "Q4",
+      "starts": "2027-04-01",
+      "ends": "2027-06-30",
+      "months": "Apr-Jun"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "quarter-fiscal-year-calculator",
+   "options": {
+    "date": "2026-02-07",
+    "fiscalStartMonth": 4,
+    "naming": "start"
+   },
+   "ok": {
+    "answer": "FY2025 Q4",
+    "date": "2026-02-07",
+    "fiscalYear": 2025,
+    "fiscalQuarter": 4,
+    "fiscalYearStarts": "2025-04-01",
+    "fiscalYearEnds": "2026-03-31",
+    "calendarQuarter": 1,
+    "calendarYear": 2026,
+    "quarterStarts": "2026-01-01",
+    "quarterEnds": "2026-03-31",
+    "daysIntoQuarter": 38,
+    "daysLeftInQuarter": 52,
+    "quarters": [
+     {
+      "fiscalQuarter": "Q1",
+      "starts": "2025-04-01",
+      "ends": "2025-06-30",
+      "months": "Apr-Jun"
+     },
+     {
+      "fiscalQuarter": "Q2",
+      "starts": "2025-07-01",
+      "ends": "2025-09-30",
+      "months": "Jul-Sep"
+     },
+     {
+      "fiscalQuarter": "Q3",
+      "starts": "2025-10-01",
+      "ends": "2025-12-31",
+      "months": "Oct-Dec"
+     },
+     {
+      "fiscalQuarter": "Q4",
+      "starts": "2026-01-01",
+      "ends": "2026-03-31",
+      "months": "Jan-Mar"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "leap-year-checker",
+   "options": {
+    "year": 1900,
+    "toYear": 1920
+   },
+   "ok": {
+    "answer": "1900 is not a leap year",
+    "year": 1900,
+    "isLeapYear": false,
+    "reason": "divisible by 100 but not by 400, so it is NOT a leap year",
+    "daysInYear": 365,
+    "februaryDays": 28,
+    "previousLeapYear": 1896,
+    "nextLeapYear": 1904,
+    "leapYearsInRange": 5,
+    "leapYears": [
+     {
+      "year": 1904,
+      "feb29Weekday": "Monday"
+     },
+     {
+      "year": 1908,
+      "feb29Weekday": "Saturday"
+     },
+     {
+      "year": 1912,
+      "feb29Weekday": "Thursday"
+     },
+     {
+      "year": 1916,
+      "feb29Weekday": "Tuesday"
+     },
+     {
+      "year": 1920,
+      "feb29Weekday": "Sunday"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "leap-year-checker",
+   "options": {
+    "year": 2000,
+    "toYear": 1999
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "The last year must be the same as or after the first year."
+   }
+  },
+  {
+   "slug": "leap-year-checker",
+   "options": {
+    "year": 9999
+   },
+   "ok": {
+    "answer": "9999 is not a leap year",
+    "year": 9999,
+    "isLeapYear": false,
+    "reason": "not divisible by 4",
+    "daysInYear": 365,
+    "februaryDays": 28,
+    "previousLeapYear": 9996,
+    "nextLeapYear": null
+   }
+  },
+  {
+   "slug": "monthly-calendar-generator",
+   "options": {
+    "year": 2026,
+    "month": 2,
+    "weekStart": "sunday"
+   },
+   "ok": {
+    "answer": "February 2026",
+    "year": 2026,
+    "month": "February",
+    "daysInMonth": 28,
+    "firstDayIs": "Sunday",
+    "lastDayIs": "Saturday",
+    "weekdays": 20,
+    "weekendDays": 8,
+    "weeksShown": 4,
+    "calendar": [
+     {
+      "week": "2026-W05",
+      "Sun": 1,
+      "Mon": 2,
+      "Tue": 3,
+      "Wed": 4,
+      "Thu": 5,
+      "Fri": 6,
+      "Sat": 7
+     },
+     {
+      "week": "2026-W06",
+      "Sun": 8,
+      "Mon": 9,
+      "Tue": 10,
+      "Wed": 11,
+      "Thu": 12,
+      "Fri": 13,
+      "Sat": 14
+     },
+     {
+      "week": "2026-W07",
+      "Sun": 15,
+      "Mon": 16,
+      "Tue": 17,
+      "Wed": 18,
+      "Thu": 19,
+      "Fri": 20,
+      "Sat": 21
+     },
+     {
+      "week": "2026-W08",
+      "Sun": 22,
+      "Mon": 23,
+      "Tue": 24,
+      "Wed": 25,
+      "Thu": 26,
+      "Fri": 27,
+      "Sat": 28
+     }
+    ]
+   }
+  },
+  {
+   "slug": "monthly-calendar-generator",
+   "options": {
+    "year": 2027,
+    "month": 1,
+    "weekStart": "monday"
+   },
+   "ok": {
+    "answer": "January 2027",
+    "year": 2027,
+    "month": "January",
+    "daysInMonth": 31,
+    "firstDayIs": "Friday",
+    "lastDayIs": "Sunday",
+    "weekdays": 21,
+    "weekendDays": 10,
+    "weeksShown": 5,
+    "calendar": [
+     {
+      "week": "2026-W53",
+      "Mon": "",
+      "Tue": "",
+      "Wed": "",
+      "Thu": "",
+      "Fri": 1,
+      "Sat": 2,
+      "Sun": 3
+     },
+     {
+      "week": "2027-W01",
+      "Mon": 4,
+      "Tue": 5,
+      "Wed": 6,
+      "Thu": 7,
+      "Fri": 8,
+      "Sat": 9,
+      "Sun": 10
+     },
+     {
+      "week": "2027-W02",
+      "Mon": 11,
+      "Tue": 12,
+      "Wed": 13,
+      "Thu": 14,
+      "Fri": 15,
+      "Sat": 16,
+      "Sun": 17
+     },
+     {
+      "week": "2027-W03",
+      "Mon": 18,
+      "Tue": 19,
+      "Wed": 20,
+      "Thu": 21,
+      "Fri": 22,
+      "Sat": 23,
+      "Sun": 24
+     },
+     {
+      "week": "2027-W04",
+      "Mon": 25,
+      "Tue": 26,
+      "Wed": 27,
+      "Thu": 28,
+      "Fri": 29,
+      "Sat": 30,
+      "Sun": 31
+     }
+    ]
+   }
+  },
+  {
+   "slug": "yearly-calendar-generator",
+   "options": {
+    "year": 2028
+   },
+   "ok": {
+    "answer": "2028: 366 days, 260 weekdays",
+    "year": 2028,
+    "isLeapYear": true,
+    "daysInYear": 366,
+    "firstDayOfYear": "Saturday",
+    "lastDayOfYear": "Sunday",
+    "weekdays": 260,
+    "weekendDays": 106,
+    "isoWeeksInYear": 52,
+    "months": [
+     {
+      "month": "January",
+      "days": 31,
+      "firstDay": "Saturday",
+      "lastDay": "Monday",
+      "weekdays": 21,
+      "weekendDays": 10,
+      "isoWeeks": "2027-W52 to 2028-W05",
+      "quarter": "Q1"
+     },
+     {
+      "month": "February",
+      "days": 29,
+      "firstDay": "Tuesday",
+      "lastDay": "Tuesday",
+      "weekdays": 21,
+      "weekendDays": 8,
+      "isoWeeks": "2028-W05 to 2028-W09",
+      "quarter": "Q1"
+     },
+     {
+      "month": "March",
+      "days": 31,
+      "firstDay": "Wednesday",
+      "lastDay": "Friday",
+      "weekdays": 23,
+      "weekendDays": 8,
+      "isoWeeks": "2028-W09 to 2028-W13",
+      "quarter": "Q1"
+     },
+     {
+      "month": "April",
+      "days": 30,
+      "firstDay": "Saturday",
+      "lastDay": "Sunday",
+      "weekdays": 20,
+      "weekendDays": 10,
+      "isoWeeks": "2028-W13 to 2028-W17",
+      "quarter": "Q2"
+     },
+     {
+      "month": "May",
+      "days": 31,
+      "firstDay": "Monday",
+      "lastDay": "Wednesday",
+      "weekdays": 23,
+      "weekendDays": 8,
+      "isoWeeks": "2028-W18 to 2028-W22",
+      "quarter": "Q2"
+     },
+     {
+      "month": "June",
+      "days": 30,
+      "firstDay": "Thursday",
+      "lastDay": "Friday",
+      "weekdays": 22,
+      "weekendDays": 8,
+      "isoWeeks": "2028-W22 to 2028-W26",
+      "quarter": "Q2"
+     },
+     {
+      "month": "July",
+      "days": 31,
+      "firstDay": "Saturday",
+      "lastDay": "Monday",
+      "weekdays": 21,
+      "weekendDays": 10,
+      "isoWeeks": "2028-W26 to 2028-W31",
+      "quarter": "Q3"
+     },
+     {
+      "month": "August",
+      "days": 31,
+      "firstDay": "Tuesday",
+      "lastDay": "Thursday",
+      "weekdays": 23,
+      "weekendDays": 8,
+      "isoWeeks": "2028-W31 to 2028-W35",
+      "quarter": "Q3"
+     },
+     {
+      "month": "September",
+      "days": 30,
+      "firstDay": "Friday",
+      "lastDay": "Saturday",
+      "weekdays": 21,
+      "weekendDays": 9,
+      "isoWeeks": "2028-W35 to 2028-W39",
+      "quarter": "Q3"
+     },
+     {
+      "month": "October",
+      "days": 31,
+      "firstDay": "Sunday",
+      "lastDay": "Tuesday",
+      "weekdays": 22,
+      "weekendDays": 9,
+      "isoWeeks": "2028-W39 to 2028-W44",
+      "quarter": "Q4"
+     },
+     {
+      "month": "November",
+      "days": 30,
+      "firstDay": "Wednesday",
+      "lastDay": "Thursday",
+      "weekdays": 22,
+      "weekendDays": 8,
+      "isoWeeks": "2028-W44 to 2028-W48",
+      "quarter": "Q4"
+     },
+     {
+      "month": "December",
+      "days": 31,
+      "firstDay": "Friday",
+      "lastDay": "Sunday",
+      "weekdays": 21,
+      "weekendDays": 10,
+      "isoWeeks": "2028-W48 to 2028-W52",
+      "quarter": "Q4"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "day-of-week-finder",
+   "options": {
+    "year": 2026,
+    "month": 11,
+    "weekday": "thursday",
+    "nth": "4"
+   },
+   "ok": {
+    "answer": "Thursday, 26 November 2026",
+    "date": "2026-11-26",
+    "weekday": "Thursday",
+    "isWeekend": false,
+    "dayOfYear": 330,
+    "isoWeek": "2026-W48",
+    "quarter": 4,
+    "isLeapYear": false,
+    "daysFromToday": -11,
+    "relativeToToday": "11 days ago"
+   }
+  },
+  {
+   "slug": "day-of-week-finder",
+   "options": {
+    "year": 2026,
+    "month": 2,
+    "weekday": "monday",
+    "nth": "5"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "February 2026 has only 4 Mondays."
+   }
+  },
+  {
+   "slug": "day-of-week-finder",
+   "options": {
+    "year": 2026,
+    "month": 5,
+    "weekday": "monday",
+    "nth": "last"
+   },
+   "ok": {
+    "answer": "Monday, 25 May 2026",
+    "date": "2026-05-25",
+    "weekday": "Monday",
+    "isWeekend": false,
+    "dayOfYear": 145,
+    "isoWeek": "2026-W22",
+    "quarter": 2,
+    "isLeapYear": false,
+    "daysFromToday": -196,
+    "relativeToToday": "196 days ago"
+   }
+  },
+  {
+   "slug": "moon-phase-calculator",
+   "options": {
+    "date": "2026-12-24"
+   },
+   "ok": {
+    "answer": "Full Moon, about 100% lit",
+    "date": "2026-12-24 12:00 UTC",
+    "phase": "Full Moon",
+    "illuminationPercent": 99.9,
+    "moonAgeDays": 15.1,
+    "waxing": false,
+    "nextFullMoon": "2027-01-22",
+    "nextNewMoon": "2027-01-07",
+    "daysToFullMoon": 29.2,
+    "daysToNewMoon": 14.5,
+    "accuracy": "Average-orbit estimate, usually within a day of the real phase."
+   }
+  },
+  {
+   "slug": "moon-phase-calculator",
+   "options": {
+    "date": "1969-07-20 20:17"
+   },
+   "ok": {
+    "answer": "Waxing Crescent, about 37% lit",
+    "date": "1969-07-20 20:17 UTC",
+    "phase": "Waxing Crescent",
+    "illuminationPercent": 36.7,
+    "moonAgeDays": 6.1,
+    "waxing": true,
+    "nextFullMoon": "1969-07-29",
+    "nextNewMoon": "1969-08-13",
+    "daysToFullMoon": 8.6,
+    "daysToNewMoon": 23.4,
+    "accuracy": "Average-orbit estimate, usually within a day of the real phase."
+   }
+  },
+  {
+   "slug": "sunrise-sunset-calculator",
+   "options": {
+    "date": "2026-06-21",
+    "latitude": 69.65,
+    "longitude": 18.96,
+    "zone": "Europe/Oslo"
+   },
+   "ok": {
+    "date": "2026-06-21",
+    "zone": "Europe/Oslo",
+    "latitude": 69.65,
+    "longitude": 18.96,
+    "solarNoon": "12:45",
+    "answer": "The sun stays up all day (midnight sun)",
+    "sunrise": "none",
+    "sunset": "none",
+    "dayLength": "24h 0m",
+    "dayLengthMinutes": 1440,
+    "sunState": "Midnight sun"
+   }
+  },
+  {
+   "slug": "sunrise-sunset-calculator",
+   "options": {
+    "date": "2026-12-21",
+    "latitude": 78.22,
+    "longitude": 15.65,
+    "zone": "UTC"
+   },
+   "ok": {
+    "date": "2026-12-21",
+    "zone": "UTC",
+    "latitude": 78.22,
+    "longitude": 15.65,
+    "solarNoon": "10:55",
+    "answer": "The sun does not rise today (polar night)",
+    "sunrise": "none",
+    "sunset": "none",
+    "dayLength": "0h 0m",
+    "dayLengthMinutes": 0,
+    "sunState": "Polar night"
+   }
+  },
+  {
+   "slug": "sunrise-sunset-calculator",
+   "options": {
+    "date": "2026-03-20",
+    "latitude": -33.87,
+    "longitude": 151.21,
+    "zone": "Australia/Sydney"
+   },
+   "ok": {
+    "date": "2026-03-20",
+    "zone": "Australia/Sydney",
+    "latitude": -33.87,
+    "longitude": 151.21,
+    "solarNoon": "13:02",
+    "answer": "Sunrise 06:58, sunset 19:06 (Australia/Sydney)",
+    "sunrise": "06:58",
+    "sunset": "19:06",
+    "dayLength": "12h 8m",
+    "dayLengthMinutes": 728,
+    "sunState": "The sun rises and sets"
+   }
+  },
+  {
+   "slug": "sunrise-sunset-calculator",
+   "options": {
+    "date": "2026-03-20",
+    "latitude": 95,
+    "longitude": 0
+   },
+   "error": {
+    "code": "INVALID_COORDINATES",
+    "message": "Latitude must be between -90 and 90, and longitude between -180 and 180 (east is positive)."
+   }
+  },
+  {
+   "slug": "roman-numeral-date-converter",
+   "options": {
+    "value": "MCMXCIV"
+   },
+   "ok": {
+    "answer": "1994",
+    "roman": "MCMXCIV",
+    "number": 1994
+   }
+  },
+  {
+   "slug": "roman-numeral-date-converter",
+   "options": {
+    "value": "XXV.XII.MMXXVI"
+   },
+   "ok": {
+    "answer": "2026-12-25",
+    "romanDate": "XXV.XII.MMXXVI",
+    "date": "2026-12-25",
+    "weekday": "Friday"
+   }
+  },
+  {
+   "slug": "roman-numeral-date-converter",
+   "options": {
+    "value": "3999"
+   },
+   "ok": {
+    "answer": "MMMCMXCIX",
+    "number": 3999,
+    "roman": "MMMCMXCIX",
+    "lowercase": "mmmcmxcix"
+   }
+  },
+  {
+   "slug": "roman-numeral-date-converter",
+   "options": {
+    "value": "IIII"
+   },
+   "error": {
+    "code": "INVALID_ROMAN",
+    "message": "'IIII' is not a valid Roman numeral (use I V X L C D M, for example MMXXVI)."
+   }
+  },
+  {
+   "slug": "roman-numeral-date-converter",
+   "options": {
+    "value": "4000"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "Roman numerals cover 1 to 3999."
+   }
+  },
+  {
+   "slug": "time-unit-converter",
+   "options": {
+    "value": "1",
+    "from": "century",
+    "to": "millisecond"
+   },
+   "ok": {
+    "answer": "1 century = 3155695200000 milliseconds",
+    "from": "century",
+    "to": "millisecond",
+    "converted": "3155695200000",
+    "note": "A month is 30.44 days and a year is 365.2425 days (the Gregorian average).",
+    "allUnits": [
+     {
+      "unit": "milliseconds",
+      "value": "3155695200000"
+     },
+     {
+      "unit": "seconds",
+      "value": "3155695200"
+     },
+     {
+      "unit": "minutes",
+      "value": "52594920"
+     },
+     {
+      "unit": "hours",
+      "value": "876582"
+     },
+     {
+      "unit": "days",
+      "value": "36524.25"
+     },
+     {
+      "unit": "weeks",
+      "value": "5217.75"
+     },
+     {
+      "unit": "fortnights",
+      "value": "2608.875"
+     },
+     {
+      "unit": "months",
+      "value": "1200"
+     },
+     {
+      "unit": "years",
+      "value": "100"
+     },
+     {
+      "unit": "decades",
+      "value": "10"
+     },
+     {
+      "unit": "centurys",
+      "value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "time-unit-converter",
+   "options": {
+    "value": "90",
+    "from": "minute",
+    "to": "hour"
+   },
+   "ok": {
+    "answer": "90 minutes = 1.5 hours",
+    "from": "minute",
+    "to": "hour",
+    "converted": "1.5",
+    "note": "A month is 30.44 days and a year is 365.2425 days (the Gregorian average).",
+    "allUnits": [
+     {
+      "unit": "milliseconds",
+      "value": "5400000"
+     },
+     {
+      "unit": "seconds",
+      "value": "5400"
+     },
+     {
+      "unit": "minutes",
+      "value": "90"
+     },
+     {
+      "unit": "hours",
+      "value": "1.5"
+     },
+     {
+      "unit": "days",
+      "value": "0.0625"
+     },
+     {
+      "unit": "weeks",
+      "value": "0.00892857"
+     },
+     {
+      "unit": "fortnights",
+      "value": "0.00446429"
+     },
+     {
+      "unit": "months",
+      "value": "0.00205343"
+     },
+     {
+      "unit": "years",
+      "value": "0.00017112"
+     },
+     {
+      "unit": "decades",
+      "value": "0.00001711"
+     },
+     {
+      "unit": "centurys",
+      "value": "0.00000171"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "time-zone-difference-calculator",
+   "options": {
+    "fromZone": "Asia/Kolkata",
+    "toZone": "America/Los_Angeles",
+    "dateTime": "2026-07-01 09:00"
+   },
+   "ok": {
+    "answer": "America/Los_Angeles is 12 hours and 30 minutes behind Asia/Kolkata",
+    "fromZone": "Asia/Kolkata",
+    "toZone": "America/Los_Angeles",
+    "date": "2026-07-01 09:00",
+    "fromOffset": "UTC+05:30",
+    "toOffset": "UTC-07:00",
+    "differenceMinutes": -750,
+    "differenceHours": -12.5,
+    "differenceText": "12 hours and 30 minutes",
+    "toIsAhead": false,
+    "sameTimeInSecondZone": "2026-06-30 20:30",
+    "sameTimeDayShift": -1,
+    "fromAbbreviation": "IST",
+    "toAbbreviation": "PDT",
+    "fromDaylightSaving": false,
+    "toDaylightSaving": true
+   }
+  },
+  {
+   "slug": "time-zone-difference-calculator",
+   "options": {
+    "fromZone": "UTC",
+    "toZone": "Asia/Kathmandu",
+    "dateTime": "2026-01-01 00:00"
+   },
+   "ok": {
+    "answer": "Asia/Kathmandu is 5 hours and 45 minutes ahead of UTC",
+    "fromZone": "UTC",
+    "toZone": "Asia/Kathmandu",
+    "date": "2026-01-01 00:00",
+    "fromOffset": "UTC+00:00",
+    "toOffset": "UTC+05:45",
+    "differenceMinutes": 345,
+    "differenceHours": 5.75,
+    "differenceText": "5 hours and 45 minutes",
+    "toIsAhead": true,
+    "sameTimeInSecondZone": "2026-01-01 05:45",
+    "sameTimeDayShift": 0,
+    "fromAbbreviation": "UTC",
+    "toAbbreviation": "+0545",
+    "fromDaylightSaving": false,
+    "toDaylightSaving": false
+   }
+  },
+  {
+   "slug": "business-hours-checker",
+   "options": {
+    "fromZone": "Asia/Phnom_Penh",
+    "businessZone": "America/New_York",
+    "dateTime": "2026-12-07 21:30",
+    "openDays": "mon-fri"
+   },
+   "ok": {
+    "answer": "Open now: it is 09:30 Monday in America/New_York",
+    "isOpen": true,
+    "timestamp": "2026-12-07 21:30",
+    "timestampZone": "Asia/Phnom_Penh",
+    "businessZone": "America/New_York",
+    "timeInBusinessZone": "2026-12-07 09:30",
+    "weekday": "Monday",
+    "businessHours": "09:00-17:00",
+    "openOnThisWeekday": true,
+    "closesAt": "2026-12-07 17:00",
+    "closesAtInYourZone": "2026-12-08 05:00",
+    "minutesUntilClose": 450
+   }
+  },
+  {
+   "slug": "business-hours-checker",
+   "options": {
+    "fromZone": "UTC",
+    "businessZone": "Asia/Dubai",
+    "dateTime": "2026-12-11 05:00",
+    "openDays": "sun-thu",
+    "openTime": "08:00",
+    "closeTime": "16:30"
+   },
+   "ok": {
+    "answer": "Closed: it is 09:00 Friday in Asia/Dubai",
+    "isOpen": false,
+    "timestamp": "2026-12-11 05:00",
+    "timestampZone": "UTC",
+    "businessZone": "Asia/Dubai",
+    "timeInBusinessZone": "2026-12-11 09:00",
+    "weekday": "Friday",
+    "businessHours": "08:00-16:30",
+    "openOnThisWeekday": false,
+    "nextOpens": "2026-12-13 08:00",
+    "nextOpensInYourZone": "2026-12-13 04:00",
+    "nextOpensWeekday": "Sunday",
+    "minutesUntilOpen": 2820
+   }
+  },
+  {
+   "slug": "epoch-batch-converter",
+   "options": {
+    "values": "1767225600\n1767225600123\n1767225600123456\n2026-12-04T09:30:00Z\n2026-12-04 09:30+05:30\n2026-12-04 09:30\nbanana\n99999999999999999999",
+    "zone": "Asia/Phnom_Penh"
+   },
+   "ok": {
+    "answer": "6 of 8 lines converted",
+    "zone": "Asia/Phnom_Penh",
+    "converted": 6,
+    "failed": 2,
+    "unitUsed": "auto",
+    "rows": [
+     {
+      "no": 1,
+      "input": "1767225600",
+      "kind": "Unix s",
+      "utc": "2026-01-01T00:00:00Z",
+      "local": "2026-01-01T07:00:00+07:00",
+      "human": "Thursday 1 January 2026 00:00:00 UTC",
+      "seconds": 1767225600,
+      "milliseconds": 1767225600000,
+      "microseconds": 1767225600000000,
+      "status": "ok"
+     },
+     {
+      "no": 2,
+      "input": "1767225600123",
+      "kind": "Unix ms",
+      "utc": "2026-01-01T00:00:00.123000Z",
+      "local": "2026-01-01T07:00:00+07:00",
+      "human": "Thursday 1 January 2026 00:00:00 UTC",
+      "seconds": 1767225600,
+      "milliseconds": 1767225600123,
+      "microseconds": 1767225600123000,
+      "status": "ok"
+     },
+     {
+      "no": 3,
+      "input": "1767225600123456",
+      "kind": "Unix us",
+      "utc": "2026-01-01T00:00:00.123456Z",
+      "local": "2026-01-01T07:00:00+07:00",
+      "human": "Thursday 1 January 2026 00:00:00 UTC",
+      "seconds": 1767225600,
+      "milliseconds": 1767225600123,
+      "microseconds": 1767225600123456,
+      "status": "ok"
+     },
+     {
+      "no": 4,
+      "input": "2026-12-04T09:30:00Z",
+      "kind": "ISO 8601",
+      "utc": "2026-12-04T09:30:00Z",
+      "local": "2026-12-04T16:30:00+07:00",
+      "human": "Friday 4 December 2026 09:30:00 UTC",
+      "seconds": 1796376600,
+      "milliseconds": 1796376600000,
+      "microseconds": 1796376600000000,
+      "status": "ok"
+     },
+     {
+      "no": 5,
+      "input": "2026-12-04 09:30+05:30",
+      "kind": "ISO 8601",
+      "utc": "2026-12-04T04:00:00Z",
+      "local": "2026-12-04T11:00:00+07:00",
+      "human": "Friday 4 December 2026 04:00:00 UTC",
+      "seconds": 1796356800,
+      "milliseconds": 1796356800000,
+      "microseconds": 1796356800000000,
+      "status": "ok"
+     },
+     {
+      "no": 6,
+      "input": "2026-12-04 09:30",
+      "kind": "ISO 8601",
+      "utc": "2026-12-04T02:30:00Z",
+      "local": "2026-12-04T09:30:00+07:00",
+      "human": "Friday 4 December 2026 02:30:00 UTC",
+      "seconds": 1796351400,
+      "milliseconds": 1796351400000,
+      "microseconds": 1796351400000000,
+      "status": "ok"
+     },
+     {
+      "no": 7,
+      "input": "banana",
+      "kind": "",
+      "utc": "",
+      "local": "",
+      "human": "",
+      "seconds": "",
+      "milliseconds": "",
+      "microseconds": "",
+      "status": "error: not a Unix timestamp or ISO 8601 date"
+     },
+     {
+      "no": 8,
+      "input": "99999999999999999999",
+      "kind": "",
+      "utc": "",
+      "local": "",
+      "human": "",
+      "seconds": "",
+      "milliseconds": "",
+      "microseconds": "",
+      "status": "error: outside years 1 to 9999"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "epoch-batch-converter",
+   "options": {
+    "values": "1.5\n-1",
+    "unit": "ms"
+   },
+   "ok": {
+    "answer": "2 of 2 lines converted",
+    "zone": "UTC",
+    "converted": 2,
+    "failed": 0,
+    "unitUsed": "ms",
+    "rows": [
+     {
+      "no": 1,
+      "input": "1.5",
+      "kind": "Unix ms",
+      "utc": "1970-01-01T00:00:00.001500Z",
+      "local": "1970-01-01T00:00:00+00:00",
+      "human": "Thursday 1 January 1970 00:00:00 UTC",
+      "seconds": 0,
+      "milliseconds": 1,
+      "microseconds": 1500,
+      "status": "ok"
+     },
+     {
+      "no": 2,
+      "input": "-1",
+      "kind": "Unix ms",
+      "utc": "1969-12-31T23:59:59.999000Z",
+      "local": "1969-12-31T23:59:59+00:00",
+      "human": "Wednesday 31 December 1969 23:59:59 UTC",
+      "seconds": -1,
+      "milliseconds": -1,
+      "microseconds": -1000,
+      "status": "ok"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "epoch-batch-converter",
+   "options": {
+    "values": "nope\nnada"
+   },
+   "error": {
+    "code": "INVALID_DATE",
+    "message": "None of the lines is a Unix timestamp or an ISO 8601 date-time."
+   }
+  },
+  {
+   "slug": "date-format-converter",
+   "options": {
+    "dates": "12/31/2026\n31.12.2026 14:05\nThu, 04 Dec 2026 09:30:00 +0700\nDecember 4th, 2026\n2026/12/04\n13/13/2026",
+    "order": "mdy",
+    "outputPattern": "%A %d %B %Y %I:%M %p (day %j)"
+   },
+   "ok": {
+    "answer": "5 of 6 dates converted",
+    "converted": 5,
+    "failed": 1,
+    "numericOrderUsed": "month first (MM/DD/YYYY)",
+    "dates": [
+     {
+      "no": 1,
+      "input": "12/31/2026",
+      "iso8601": "2026-12-31",
+      "usMDY": "12/31/2026",
+      "euDMY": "31/12/2026",
+      "rfc2822": "Thu, 31 Dec 2026 00:00:00 +0000",
+      "sql": "2026-12-31",
+      "long": "Thursday, 31 December 2026",
+      "custom": "Thursday 31 December 2026 12:00 AM (day 365)",
+      "status": "ok"
+     },
+     {
+      "no": 2,
+      "input": "31.12.2026 14:05",
+      "iso8601": "2026-12-31T14:05:00",
+      "usMDY": "12/31/2026 14:05:00",
+      "euDMY": "31/12/2026 14:05:00",
+      "rfc2822": "Thu, 31 Dec 2026 14:05:00 +0000",
+      "sql": "2026-12-31 14:05:00",
+      "long": "Thursday, 31 December 2026 14:05",
+      "custom": "Thursday 31 December 2026 02:05 PM (day 365)",
+      "status": "ok"
+     },
+     {
+      "no": 3,
+      "input": "Thu, 04 Dec 2026 09:30:00 +0700",
+      "iso8601": "2026-12-04T09:30:00+07:00",
+      "usMDY": "12/04/2026 09:30:00",
+      "euDMY": "04/12/2026 09:30:00",
+      "rfc2822": "Fri, 04 Dec 2026 09:30:00 +0700",
+      "sql": "2026-12-04 09:30:00",
+      "long": "Friday, 4 December 2026 09:30",
+      "custom": "Friday 04 December 2026 09:30 AM (day 338)",
+      "status": "ok"
+     },
+     {
+      "no": 4,
+      "input": "December 4th, 2026",
+      "iso8601": "2026-12-04",
+      "usMDY": "12/04/2026",
+      "euDMY": "04/12/2026",
+      "rfc2822": "Fri, 04 Dec 2026 00:00:00 +0000",
+      "sql": "2026-12-04",
+      "long": "Friday, 4 December 2026",
+      "custom": "Friday 04 December 2026 12:00 AM (day 338)",
+      "status": "ok"
+     },
+     {
+      "no": 5,
+      "input": "2026/12/04",
+      "iso8601": "2026-12-04",
+      "usMDY": "12/04/2026",
+      "euDMY": "04/12/2026",
+      "rfc2822": "Fri, 04 Dec 2026 00:00:00 +0000",
+      "sql": "2026-12-04",
+      "long": "Friday, 4 December 2026",
+      "custom": "Friday 04 December 2026 12:00 AM (day 338)",
+      "status": "ok"
+     },
+     {
+      "no": 6,
+      "input": "13/13/2026",
+      "status": "error: The date '2026-13-13' is not a real calendar date."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "date-format-converter",
+   "options": {
+    "dates": "04 Dec 26 14:05",
+    "inputPattern": "%d %b %y %H:%M"
+   },
+   "ok": {
+    "answer": "2026-12-04T14:05:00",
+    "converted": 1,
+    "failed": 0,
+    "numericOrderUsed": "month first (MM/DD/YYYY)",
+    "iso8601": "2026-12-04T14:05:00",
+    "usMDY": "12/04/2026 14:05:00",
+    "euDMY": "04/12/2026 14:05:00",
+    "rfc2822": "Fri, 04 Dec 2026 14:05:00 +0000",
+    "sql": "2026-12-04 14:05:00",
+    "long": "Friday, 4 December 2026 14:05"
+   }
+  },
+  {
+   "slug": "date-format-converter",
+   "options": {
+    "dates": "2026-12-04T09:30Z"
+   },
+   "ok": {
+    "answer": "2026-12-04T09:30:00Z",
+    "converted": 1,
+    "failed": 0,
+    "numericOrderUsed": "month first (MM/DD/YYYY)",
+    "iso8601": "2026-12-04T09:30:00Z",
+    "usMDY": "12/04/2026 09:30:00",
+    "euDMY": "04/12/2026 09:30:00",
+    "rfc2822": "Fri, 04 Dec 2026 09:30:00 +0000",
+    "sql": "2026-12-04 09:30:00",
+    "long": "Friday, 4 December 2026 09:30"
+   }
+  },
+  {
+   "slug": "date-format-converter",
+   "options": {
+    "dates": "Monday",
+    "inputPattern": "%d %Q"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "The input pattern uses a code that is not allowed. Use %Y %y %m %d %H %M %S %B %b %A %a %I %p %j."
+   }
+  },
+  {
+   "slug": "chronological-date-sorter",
+   "options": {
+    "dates": "2026-12-04\n12/01/2026\n4 Dec 2026\n2026-01-01 10:00+02:00\nnot a date\n2026-01-01 08:00",
+    "direction": "desc"
+   },
+   "ok": {
+    "answer": "3 dates sorted newest first",
+    "sortedCount": 3,
+    "duplicatesRemoved": 2,
+    "invalidLines": 1,
+    "earliest": "2026-01-01 08:00",
+    "latest": "2026-12-04 00:00",
+    "spanDays": 336,
+    "sorted": [
+     {
+      "position": 1,
+      "date": "2026-12-04 00:00",
+      "weekday": "Friday",
+      "original": "2026-12-04"
+     },
+     {
+      "position": 2,
+      "date": "2026-12-01 00:00",
+      "weekday": "Tuesday",
+      "original": "12/01/2026"
+     },
+     {
+      "position": 3,
+      "date": "2026-01-01 08:00",
+      "weekday": "Thursday",
+      "original": "2026-01-01 10:00+02:00"
+     }
+    ],
+    "problems": [
+     {
+      "line": 5,
+      "input": "not a date",
+      "problem": "'not a date' is not a date this tool understands."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "chronological-date-sorter",
+   "options": {
+    "dates": "03/04/2026\n2026-04-03",
+    "order": "dmy",
+    "removeDuplicates": false
+   },
+   "ok": {
+    "answer": "2 dates sorted oldest first",
+    "sortedCount": 2,
+    "duplicatesRemoved": 0,
+    "invalidLines": 0,
+    "earliest": "2026-04-03",
+    "latest": "2026-04-03",
+    "spanDays": 0,
+    "sorted": [
+     {
+      "position": 1,
+      "date": "2026-04-03",
+      "weekday": "Friday",
+      "original": "03/04/2026"
+     },
+     {
+      "position": 2,
+      "date": "2026-04-03",
+      "weekday": "Friday",
+      "original": "2026-04-03"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "period-progress-calculator",
+   "options": {
+    "date": "2026-12-07 18:00",
+    "weekStart": "sunday"
+   },
+   "ok": {
+    "answer": "93.36% of 2026 has passed, 24 days left",
+    "date": "2026-12-07 18:00",
+    "weekday": "Monday",
+    "weekPercent": 25.0,
+    "monthPercent": 21.77,
+    "quarterPercent": 73.64,
+    "yearPercent": 93.36,
+    "daysLeftInYear": 24,
+    "periods": [
+     {
+      "period": "Week",
+      "starts": "2026-12-06",
+      "ends": "2026-12-12",
+      "dayNumber": 2,
+      "totalDays": 7,
+      "percentElapsed": 25.0,
+      "percentRemaining": 75.0,
+      "daysRemaining": 5
+     },
+     {
+      "period": "Month",
+      "starts": "2026-12-01",
+      "ends": "2026-12-31",
+      "dayNumber": 7,
+      "totalDays": 31,
+      "percentElapsed": 21.77,
+      "percentRemaining": 78.23,
+      "daysRemaining": 24
+     },
+     {
+      "period": "Quarter",
+      "starts": "2026-10-01",
+      "ends": "2026-12-31",
+      "dayNumber": 68,
+      "totalDays": 92,
+      "percentElapsed": 73.64,
+      "percentRemaining": 26.36,
+      "daysRemaining": 24
+     },
+     {
+      "period": "Year",
+      "starts": "2026-01-01",
+      "ends": "2026-12-31",
+      "dayNumber": 341,
+      "totalDays": 365,
+      "percentElapsed": 93.36,
+      "percentRemaining": 6.64,
+      "daysRemaining": 24
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sleep-cycle-bedtime-calculator",
+   "options": {
+    "mode": "wakeup",
+    "time": "23:30",
+    "fallAsleepMinutes": 20,
+    "cycleMinutes": 100
+   },
+   "ok": {
+    "answer": "If you go to bed at 23:30, wake up at 09:50 (6 cycles) or 08:10 (5 cycles)",
+    "mode": "wake-up times for a bedtime",
+    "inputTime": "23:30",
+    "minutesToFallAsleep": 20,
+    "cycleMinutes": 100,
+    "options": [
+     {
+      "cycles": 7,
+      "sleepHours": 11.67,
+      "time": "11:30",
+      "day": "the next day",
+      "quality": "ok"
+     },
+     {
+      "cycles": 6,
+      "sleepHours": 10.0,
+      "time": "09:50",
+      "day": "the next day",
+      "quality": "ok"
+     },
+     {
+      "cycles": 5,
+      "sleepHours": 8.33,
+      "time": "08:10",
+      "day": "the next day",
+      "quality": "best (7 to 9 hours)"
+     },
+     {
+      "cycles": 4,
+      "sleepHours": 6.67,
+      "time": "06:30",
+      "day": "the next day",
+      "quality": "ok"
+     },
+     {
+      "cycles": 3,
+      "sleepHours": 5.0,
+      "time": "04:50",
+      "day": "the next day",
+      "quality": "short"
+     }
+    ],
+    "note": "A general guide for adults, not medical advice. Sleep needs differ from person to person."
+   }
+  },
+  {
+   "slug": "work-schedule-block-builder",
+   "options": {
+    "startTime": "21:00",
+    "sessionMinutes": 90,
+    "breakMinutes": 15,
+    "blocks": 5,
+    "longBreakEvery": 2,
+    "longBreakMinutes": 45
+   },
+   "ok": {
+    "answer": "5 work blocks from 21:00 to 06:30 (+1d) (450 minutes of work)",
+    "startTime": "21:00",
+    "endTime": "06:30 (+1d)",
+    "workBlocks": 5,
+    "workMinutes": 450,
+    "breakMinutes": 120,
+    "totalMinutes": 570,
+    "totalHours": 9.5,
+    "schedule": [
+     {
+      "no": 1,
+      "type": "Work 1",
+      "start": "21:00",
+      "end": "22:30",
+      "minutes": 90
+     },
+     {
+      "no": 2,
+      "type": "Break",
+      "start": "22:30",
+      "end": "22:45",
+      "minutes": 15
+     },
+     {
+      "no": 3,
+      "type": "Work 2",
+      "start": "22:45",
+      "end": "00:15 (+1d)",
+      "minutes": 90
+     },
+     {
+      "no": 4,
+      "type": "Long break",
+      "start": "00:15 (+1d)",
+      "end": "01:00 (+1d)",
+      "minutes": 45
+     },
+     {
+      "no": 5,
+      "type": "Work 3",
+      "start": "01:00 (+1d)",
+      "end": "02:30 (+1d)",
+      "minutes": 90
+     },
+     {
+      "no": 6,
+      "type": "Break",
+      "start": "02:30 (+1d)",
+      "end": "02:45 (+1d)",
+      "minutes": 15
+     },
+     {
+      "no": 7,
+      "type": "Work 4",
+      "start": "02:45 (+1d)",
+      "end": "04:15 (+1d)",
+      "minutes": 90
+     },
+     {
+      "no": 8,
+      "type": "Long break",
+      "start": "04:15 (+1d)",
+      "end": "05:00 (+1d)",
+      "minutes": 45
+     },
+     {
+      "no": 9,
+      "type": "Work 5",
+      "start": "05:00 (+1d)",
+      "end": "06:30 (+1d)",
+      "minutes": 90
+     }
+    ]
+   }
+  },
+  {
+   "slug": "zodiac-birthstone-finder",
+   "options": {
+    "birthDate": "1990-01-26"
+   },
+   "ok": {
+    "answer": "Aquarius (Water Bearer), Year of the Snake, Garnet, Carnation",
+    "birthDate": "1990-01-26",
+    "weekday": "Friday",
+    "westernSign": "Aquarius",
+    "westernSymbol": "Water Bearer",
+    "westernElement": "Air",
+    "chineseAnimal": "Snake",
+    "chineseElement": "Earth",
+    "chineseYear": 1989,
+    "lunarNewYear": "1990-01-27",
+    "birthstone": "Garnet",
+    "birthFlower": "Carnation",
+    "birthMonth": "January",
+    "note": "This birthday is within a day of the lunar new year, so the Chinese animal may differ by one year. Check a lunar calendar."
+   }
+  },
+  {
+   "slug": "zodiac-birthstone-finder",
+   "options": {
+    "birthDate": "2023-01-22"
+   },
+   "ok": {
+    "answer": "Aquarius (Water Bearer), Year of the Rabbit, Garnet, Carnation",
+    "birthDate": "2023-01-22",
+    "weekday": "Sunday",
+    "westernSign": "Aquarius",
+    "westernSymbol": "Water Bearer",
+    "westernElement": "Air",
+    "chineseAnimal": "Rabbit",
+    "chineseElement": "Water",
+    "chineseYear": 2023,
+    "lunarNewYear": "2023-01-22",
+    "birthstone": "Garnet",
+    "birthFlower": "Carnation",
+    "birthMonth": "January",
+    "note": "This birthday is within a day of the lunar new year, so the Chinese animal may differ by one year. Check a lunar calendar."
+   }
+  },
+  {
+   "slug": "zodiac-birthstone-finder",
+   "options": {
+    "birthDate": "2000-12-31"
+   },
+   "ok": {
+    "answer": "Capricorn (Sea-Goat), Year of the Dragon, Turquoise (or Tanzanite), Narcissus",
+    "birthDate": "2000-12-31",
+    "weekday": "Sunday",
+    "westernSign": "Capricorn",
+    "westernSymbol": "Sea-Goat",
+    "westernElement": "Earth",
+    "chineseAnimal": "Dragon",
+    "chineseElement": "Metal",
+    "chineseYear": 2000,
+    "lunarNewYear": "2000-02-05",
+    "birthstone": "Turquoise (or Tanzanite)",
+    "birthFlower": "Narcissus",
+    "birthMonth": "December",
+    "note": "Western signs use the usual tropical dates. The lunar new year is worked out from the moon's cycle and can be a day off in rare years. Birthstones and flowers follow the modern list for the month."
+   }
+  },
+  {
+   "slug": "solstice-equinox-finder",
+   "options": {
+    "year": 2026,
+    "zone": "Asia/Phnom_Penh"
+   },
+   "ok": {
+    "answer": "2026: equinoxes on 2026-03-20 and 2026-09-23, solstices on 2026-06-21 and 2026-12-21",
+    "year": 2026,
+    "zone": "Asia/Phnom_Penh",
+    "marchEquinoxUtc": "2026-03-20 14:45",
+    "juneSolsticeUtc": "2026-06-21 08:25",
+    "septemberEquinoxUtc": "2026-09-23 00:05",
+    "decemberSolsticeUtc": "2026-12-21 20:50",
+    "springLengthDays": 92.74,
+    "summerLengthDays": 93.65,
+    "events": [
+     {
+      "event": "March equinox",
+      "utc": "2026-03-20 14:45",
+      "local": "2026-03-20 21:45",
+      "weekday": "Friday",
+      "northernHemisphere": "Spring starts",
+      "southernHemisphere": "Autumn starts"
+     },
+     {
+      "event": "June solstice",
+      "utc": "2026-06-21 08:25",
+      "local": "2026-06-21 15:25",
+      "weekday": "Sunday",
+      "northernHemisphere": "Summer starts",
+      "southernHemisphere": "Winter starts"
+     },
+     {
+      "event": "September equinox",
+      "utc": "2026-09-23 00:05",
+      "local": "2026-09-23 07:05",
+      "weekday": "Wednesday",
+      "northernHemisphere": "Autumn starts",
+      "southernHemisphere": "Spring starts"
+     },
+     {
+      "event": "December solstice",
+      "utc": "2026-12-21 20:50",
+      "local": "2026-12-22 03:50",
+      "weekday": "Tuesday",
+      "northernHemisphere": "Winter starts",
+      "southernHemisphere": "Summer starts"
+     }
+    ],
+    "accuracy": "Within about a minute for years 1000 to 3000 and less exact outside them. Dates use the Gregorian calendar extended to all years."
+   }
+  },
+  {
+   "slug": "solstice-equinox-finder",
+   "options": {
+    "year": 800,
+    "zone": "UTC"
+   },
+   "ok": {
+    "answer": "800: equinoxes on 0800-03-20 and 0800-09-23, solstices on 0800-06-22 and 0800-12-21",
+    "year": 800,
+    "zone": "UTC",
+    "marchEquinoxUtc": "0800-03-20 11:57",
+    "juneSolsticeUtc": "0800-06-22 01:28",
+    "septemberEquinoxUtc": "0800-09-23 02:01",
+    "decemberSolsticeUtc": "0800-12-21 03:44",
+    "springLengthDays": 93.56,
+    "summerLengthDays": 93.02,
+    "events": [
+     {
+      "event": "March equinox",
+      "utc": "0800-03-20 11:57",
+      "local": "0800-03-20 11:57",
+      "weekday": "Monday",
+      "northernHemisphere": "Spring starts",
+      "southernHemisphere": "Autumn starts"
+     },
+     {
+      "event": "June solstice",
+      "utc": "0800-06-22 01:28",
+      "local": "0800-06-22 01:28",
+      "weekday": "Thursday",
+      "northernHemisphere": "Summer starts",
+      "southernHemisphere": "Winter starts"
+     },
+     {
+      "event": "September equinox",
+      "utc": "0800-09-23 02:01",
+      "local": "0800-09-23 02:01",
+      "weekday": "Saturday",
+      "northernHemisphere": "Autumn starts",
+      "southernHemisphere": "Spring starts"
+     },
+     {
+      "event": "December solstice",
+      "utc": "0800-12-21 03:44",
+      "local": "0800-12-21 03:44",
+      "weekday": "Thursday",
+      "northernHemisphere": "Winter starts",
+      "southernHemisphere": "Summer starts"
+     }
+    ],
+    "accuracy": "Within about a minute for years 1000 to 3000 and less exact outside them. Dates use the Gregorian calendar extended to all years."
+   }
+  }
+ ]
+}

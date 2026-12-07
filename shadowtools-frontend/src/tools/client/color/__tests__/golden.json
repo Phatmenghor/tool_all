@@ -1,0 +1,913 @@
+{
+ "category": "color-tools",
+ "generatedAt": "2026-12-07T13:37:54.801550+07:00",
+ "cases": [
+  {
+   "slug": "color-harmony-generator",
+   "options": {
+    "color": "#1E90FF",
+    "scheme": "triadic",
+    "angle": 30
+   },
+   "ok": {
+    "answer": "#1E90FF #FF1E90 #90FF1E",
+    "scheme": "triadic",
+    "base": "#1E90FF",
+    "baseHue": 209.6,
+    "colors": 3,
+    "palette": [
+     {
+      "role": "Base",
+      "hex": "#1E90FF",
+      "rgb": "rgb(30, 144, 255)",
+      "hsl": "hsl(210, 100%, 56%)",
+      "nearestName": "dodgerblue"
+     },
+     {
+      "role": "Triad 2",
+      "hex": "#FF1E90",
+      "rgb": "rgb(255, 30, 144)",
+      "hsl": "hsl(330, 100%, 56%)",
+      "nearestName": "deeppink"
+     },
+     {
+      "role": "Triad 3",
+      "hex": "#90FF1E",
+      "rgb": "rgb(144, 255, 30)",
+      "hsl": "hsl(90, 100%, 56%)",
+      "nearestName": "lawngreen"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "tints-and-shades-generator",
+   "options": {
+    "color": "#1E90FF",
+    "steps": 5,
+    "mode": "both"
+   },
+   "ok": {
+    "answer": "#05182B #0A3055 #0F4880 #1460AA #1978D5 #1E90FF #44A3FF #69B5FF #8FC8FF #B4DAFF #DAEDFF",
+    "base": "#1E90FF",
+    "steps": 5,
+    "mode": "both",
+    "note": "A tint mixes the colour with white and a shade mixes it with black.",
+    "scale": [
+     {
+      "step": "Shade 5",
+      "mixPercent": 83.3,
+      "hex": "#05182B",
+      "rgb": "rgb(5, 24, 43)"
+     },
+     {
+      "step": "Shade 4",
+      "mixPercent": 66.7,
+      "hex": "#0A3055",
+      "rgb": "rgb(10, 48, 85)"
+     },
+     {
+      "step": "Shade 3",
+      "mixPercent": 50.0,
+      "hex": "#0F4880",
+      "rgb": "rgb(15, 72, 128)"
+     },
+     {
+      "step": "Shade 2",
+      "mixPercent": 33.3,
+      "hex": "#1460AA",
+      "rgb": "rgb(20, 96, 170)"
+     },
+     {
+      "step": "Shade 1",
+      "mixPercent": 16.7,
+      "hex": "#1978D5",
+      "rgb": "rgb(25, 120, 213)"
+     },
+     {
+      "step": "Base",
+      "mixPercent": 0.0,
+      "hex": "#1E90FF",
+      "rgb": "rgb(30, 144, 255)"
+     },
+     {
+      "step": "Tint 1",
+      "mixPercent": 16.7,
+      "hex": "#44A3FF",
+      "rgb": "rgb(68, 163, 255)"
+     },
+     {
+      "step": "Tint 2",
+      "mixPercent": 33.3,
+      "hex": "#69B5FF",
+      "rgb": "rgb(105, 181, 255)"
+     },
+     {
+      "step": "Tint 3",
+      "mixPercent": 50.0,
+      "hex": "#8FC8FF",
+      "rgb": "rgb(143, 200, 255)"
+     },
+     {
+      "step": "Tint 4",
+      "mixPercent": 66.7,
+      "hex": "#B4DAFF",
+      "rgb": "rgb(180, 218, 255)"
+     },
+     {
+      "step": "Tint 5",
+      "mixPercent": 83.3,
+      "hex": "#DAEDFF",
+      "rgb": "rgb(218, 237, 255)"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "color-blindness-simulator",
+   "options": {
+    "color": "#1E90FF",
+    "severity": 60
+   },
+   "ok": {
+    "answer": "#1E90FF as seen with protanopia: #5599FF, deuteranopia: #2386FD, tritanopia: #00ABBB",
+    "original": "#1E90FF",
+    "severityForWeakTypes": "60%",
+    "method": "Machado et al. (2009) matrices in linear RGB. A simulation is a guide, not a medical test.",
+    "simulations": [
+     {
+      "type": "Normal vision",
+      "hex": "#1E90FF",
+      "rgb": "rgb(30, 144, 255)",
+      "changePercent": 0.0
+     },
+     {
+      "type": "Protanopia (no red cones)",
+      "hex": "#5599FF",
+      "rgb": "rgb(85, 153, 255)",
+      "changePercent": 7.6
+     },
+     {
+      "type": "Deuteranopia (no green cones)",
+      "hex": "#2386FD",
+      "rgb": "rgb(35, 134, 253)",
+      "changePercent": 7.0
+     },
+     {
+      "type": "Tritanopia (no blue cones)",
+      "hex": "#00ABBB",
+      "rgb": "rgb(0, 171, 187)",
+      "changePercent": 60.4
+     },
+     {
+      "type": "Protanomaly (weak red)",
+      "hex": "#4596FF",
+      "rgb": "rgb(69, 150, 255)",
+      "changePercent": 4.7
+     },
+     {
+      "type": "Deuteranomaly (weak green)",
+      "hex": "#218AFE",
+      "rgb": "rgb(33, 138, 254)",
+      "changePercent": 4.1
+     },
+     {
+      "type": "Tritanomaly (weak blue)",
+      "hex": "#00A1DA",
+      "rgb": "rgb(0, 161, 218)",
+      "changePercent": 35.1
+     },
+     {
+      "type": "Achromatopsia (no colour)",
+      "hex": "#8F8F8F",
+      "rgb": "rgb(143, 143, 143)",
+      "changePercent": 64.2
+     }
+    ]
+   }
+  },
+  {
+   "slug": "accessible-text-color-finder",
+   "options": {
+    "background": "#1E90FF",
+    "level": "aa",
+    "text_color": "#7FB8FF"
+   },
+   "ok": {
+    "answer": "#002859",
+    "background": "#1E90FF",
+    "level": "AA normal text",
+    "requiredRatio": 4.5,
+    "bestRatio": 6.49,
+    "bestPasses": "Yes",
+    "yourTextColor": "#7FB8FF",
+    "yourRatio": 1.57,
+    "yourPasses": "No",
+    "suggestedTextColor": "#002859",
+    "suggestedRatio": 4.5,
+    "suggestionNote": "Same hue and saturation, only the lightness changed.",
+    "candidates": [
+     {
+      "candidate": "White",
+      "hex": "#FFFFFF",
+      "ratio": 3.24,
+      "passes": "No"
+     },
+     {
+      "candidate": "Black",
+      "hex": "#000000",
+      "ratio": 6.49,
+      "passes": "Yes"
+     },
+     {
+      "candidate": "Your colour",
+      "hex": "#7FB8FF",
+      "ratio": 1.57,
+      "passes": "No"
+     },
+     {
+      "candidate": "Adjusted",
+      "hex": "#002859",
+      "ratio": 4.5,
+      "passes": "Yes"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "css-named-color-lookup",
+   "options": {
+    "query": "tomato",
+    "matches": 5,
+    "list_all": false
+   },
+   "ok": {
+    "answer": "#FF6347",
+    "query": "tomato",
+    "kind": "CSS name",
+    "hex": "#FF6347",
+    "rgb": "rgb(255, 99, 71)",
+    "hsl": "hsl(9, 100%, 64%)",
+    "sameColorNames": "tomato",
+    "matches": [
+     {
+      "name": "tomato",
+      "hex": "#FF6347",
+      "rgb": "rgb(255, 99, 71)",
+      "distance": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "slug": "brand-palette-export-generator",
+   "options": {
+    "colors": "Brand blue, #1E90FF\nAccent, #FF6347\nDark, #1B1F3B",
+    "format": "css",
+    "prefix": "brand"
+   },
+   "ok": {
+    "answer": "3 colours exported as css",
+    "format": "css",
+    "prefix": "brand",
+    "exportCode": ":root {\n  --brand-brand-blue: #1E90FF;\n  --brand-accent: #FF6347;\n  --brand-dark: #1B1F3B;\n}",
+    "palette": [
+     {
+      "name": "brand-blue",
+      "hex": "#1E90FF",
+      "rgb": "rgb(30, 144, 255)",
+      "hsl": "hsl(210, 100%, 56%)",
+      "textOnIt": "Black"
+     },
+     {
+      "name": "accent",
+      "hex": "#FF6347",
+      "rgb": "rgb(255, 99, 71)",
+      "hsl": "hsl(9, 100%, 64%)",
+      "textOnIt": "Black"
+     },
+     {
+      "name": "dark",
+      "hex": "#1B1F3B",
+      "rgb": "rgb(27, 31, 59)",
+      "hsl": "hsl(232, 37%, 17%)",
+      "textOnIt": "White"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "color-contrast-matrix-checker",
+   "options": {
+    "colors": "#FFFFFF\n#1E90FF\n#111827\n#FFD700"
+   },
+   "ok": {
+    "answer": "6 of 12 pairs pass AA",
+    "colors": 4,
+    "pairs": 12,
+    "aaPairs": 6,
+    "aaaPairs": 4,
+    "bestPair": "#FFFFFF on #111827 (17.74:1)",
+    "matrix": [
+     {
+      "text": "#FFFFFF",
+      "background": "#1E90FF",
+      "ratio": 3.24,
+      "aaNormal": "Fail",
+      "aaLarge": "Pass",
+      "aaaNormal": "Fail",
+      "aaaLarge": "Fail"
+     },
+     {
+      "text": "#FFFFFF",
+      "background": "#111827",
+      "ratio": 17.74,
+      "aaNormal": "Pass",
+      "aaLarge": "Pass",
+      "aaaNormal": "Pass",
+      "aaaLarge": "Pass"
+     },
+     {
+      "text": "#FFFFFF",
+      "background": "#FFD700",
+      "ratio": 1.4,
+      "aaNormal": "Fail",
+      "aaLarge": "Fail",
+      "aaaNormal": "Fail",
+      "aaaLarge": "Fail"
+     },
+     {
+      "text": "#1E90FF",
+      "background": "#FFFFFF",
+      "ratio": 3.24,
+      "aaNormal": "Fail",
+      "aaLarge": "Pass",
+      "aaaNormal": "Fail",
+      "aaaLarge": "Fail"
+     },
+     {
+      "text": "#1E90FF",
+      "background": "#111827",
+      "ratio": 5.48,
+      "aaNormal": "Pass",
+      "aaLarge": "Pass",
+      "aaaNormal": "Fail",
+      "aaaLarge": "Pass"
+     },
+     {
+      "text": "#1E90FF",
+      "background": "#FFD700",
+      "ratio": 2.31,
+      "aaNormal": "Fail",
+      "aaLarge": "Fail",
+      "aaaNormal": "Fail",
+      "aaaLarge": "Fail"
+     },
+     {
+      "text": "#111827",
+      "background": "#FFFFFF",
+      "ratio": 17.74,
+      "aaNormal": "Pass",
+      "aaLarge": "Pass",
+      "aaaNormal": "Pass",
+      "aaaLarge": "Pass"
+     },
+     {
+      "text": "#111827",
+      "background": "#1E90FF",
+      "ratio": 5.48,
+      "aaNormal": "Pass",
+      "aaLarge": "Pass",
+      "aaaNormal": "Fail",
+      "aaaLarge": "Pass"
+     },
+     {
+      "text": "#111827",
+      "background": "#FFD700",
+      "ratio": 12.65,
+      "aaNormal": "Pass",
+      "aaLarge": "Pass",
+      "aaaNormal": "Pass",
+      "aaaLarge": "Pass"
+     },
+     {
+      "text": "#FFD700",
+      "background": "#FFFFFF",
+      "ratio": 1.4,
+      "aaNormal": "Fail",
+      "aaLarge": "Fail",
+      "aaaNormal": "Fail",
+      "aaaLarge": "Fail"
+     },
+     {
+      "text": "#FFD700",
+      "background": "#1E90FF",
+      "ratio": 2.31,
+      "aaNormal": "Fail",
+      "aaLarge": "Fail",
+      "aaaNormal": "Fail",
+      "aaaLarge": "Fail"
+     },
+     {
+      "text": "#FFD700",
+      "background": "#111827",
+      "ratio": 12.65,
+      "aaNormal": "Pass",
+      "aaLarge": "Pass",
+      "aaaNormal": "Pass",
+      "aaaLarge": "Pass"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "color-mixer-blender",
+   "options": {
+    "color_a": "#FF0000",
+    "color_b": "#0000FF",
+    "mode": "mix",
+    "space": "srgb",
+    "amount": 50,
+    "steps": 5
+   },
+   "ok": {
+    "answer": "#800080",
+    "firstColor": "#FF0000",
+    "secondColor": "#0000FF",
+    "mode": "mix",
+    "rgb": "rgb(128, 0, 128)",
+    "hsl": "hsl(300, 100%, 25%)",
+    "explanation": "Mixed in srgb: 50.0% first colour and 50% second colour.",
+    "steps": [
+     {
+      "step": 1,
+      "secondColorPercent": 0.0,
+      "hex": "#FF0000"
+     },
+     {
+      "step": 2,
+      "secondColorPercent": 25.0,
+      "hex": "#BF0040"
+     },
+     {
+      "step": 3,
+      "secondColorPercent": 50.0,
+      "hex": "#800080"
+     },
+     {
+      "step": 4,
+      "secondColorPercent": 75.0,
+      "hex": "#4000BF"
+     },
+     {
+      "step": 5,
+      "secondColorPercent": 100.0,
+      "hex": "#0000FF"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "color-inverter-complement",
+   "options": {
+    "color": "#1E90FF"
+   },
+   "ok": {
+    "answer": "#E16F00",
+    "original": "#1E90FF",
+    "inverted": "#E16F00",
+    "complement": "#FF8D1E",
+    "complementHue": 29.6,
+    "results": [
+     {
+      "kind": "Original",
+      "hex": "#1E90FF"
+     },
+     {
+      "kind": "Inverted (255 - each channel)",
+      "hex": "#E16F00"
+     },
+     {
+      "kind": "Complement (opposite hue)",
+      "hex": "#FF8D1E"
+     },
+     {
+      "kind": "Inverted lightness (same hue)",
+      "hex": "#0072E1"
+     },
+     {
+      "kind": "Grayscale",
+      "hex": "#808080"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "color-brightness-saturation-adjuster",
+   "options": {
+    "color": "#1E90FF",
+    "brightness": 0,
+    "saturation": 0,
+    "hue_shift": 0
+   },
+   "ok": {
+    "answer": "#1E90FF",
+    "original": "#1E90FF",
+    "adjusted": "#1E90FF",
+    "brightnessChange": "0%",
+    "saturationChange": "0%",
+    "hueShift": "0 degrees",
+    "note": "Brightness and saturation move the colour that percent of the way towards full (or none) in HSL.",
+    "comparison": [
+     {
+      "version": "Before",
+      "hex": "#1E90FF",
+      "hsl": "hsl(210, 100%, 56%)"
+     },
+     {
+      "version": "After",
+      "hex": "#1E90FF",
+      "hsl": "hsl(210, 100%, 56%)"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "color-temperature-kelvin-converter",
+   "options": {
+    "mode": "kelvin_to_color",
+    "kelvin": 6500,
+    "color": "#FFE4CE"
+   },
+   "ok": {
+    "answer": "#FFFEFA",
+    "kelvin": 6500,
+    "rgb": "rgb(255, 254, 250)",
+    "feeling": "Daylight",
+    "method": "Black-body approximation (Tanner Helland), accurate for 1,000 to 40,000 K.",
+    "reference": [
+     {
+      "kelvin": 1900,
+      "source": "Candle flame",
+      "hex": "#FF8400"
+     },
+     {
+      "kelvin": 2700,
+      "source": "Warm white bulb",
+      "hex": "#FFA757"
+     },
+     {
+      "kelvin": 4000,
+      "source": "Cool white bulb",
+      "hex": "#FFCEA6"
+     },
+     {
+      "kelvin": 5000,
+      "source": "Horizon daylight",
+      "hex": "#FFE4CE"
+     },
+     {
+      "kelvin": 6500,
+      "source": "Noon daylight",
+      "hex": "#FFFEFA"
+     },
+     {
+      "kelvin": 9000,
+      "source": "Overcast sky",
+      "hex": "#D2DFFF"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "alpha-rgba-to-hex-flattener",
+   "options": {
+    "color": "rgba(255, 0, 0, 0.5)",
+    "background": "#FFFFFF"
+   },
+   "ok": {
+    "answer": "#FF8080",
+    "foreground": "#FF0000",
+    "alphaPercent": 50.0,
+    "background": "#FFFFFF",
+    "hex8": "#FF000080",
+    "rgba": "rgba(255, 0, 0, 0.5)",
+    "flattened": "#FF8080",
+    "rgb": "rgb(255, 128, 128)",
+    "note": "The flattened colour looks the same as the transparent one when it is placed over that background."
+   }
+  },
+  {
+   "slug": "css-gradient-generator",
+   "options": {
+    "stops": "#FF512F\n#DD2476 50%\n#1E90FF",
+    "type": "linear",
+    "angle": 90,
+    "shape": "ellipse",
+    "repeating": false,
+    "format": "css",
+    "width": 800,
+    "height": 400
+   },
+   "ok": {
+    "answer": "background: linear-gradient(90deg, #FF512F 0%, #DD2476 50%, #1E90FF 100%);",
+    "type": "linear",
+    "stops": 3,
+    "cssCode": "background: linear-gradient(90deg, #FF512F 0%, #DD2476 50%, #1E90FF 100%);",
+    "fallback": "background-color: #FF512F;",
+    "colorStops": [
+     {
+      "stop": 1,
+      "position": "0%",
+      "hex": "#FF512F"
+     },
+     {
+      "stop": 2,
+      "position": "50%",
+      "hex": "#DD2476"
+     },
+     {
+      "stop": 3,
+      "position": "100%",
+      "hex": "#1E90FF"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "gradient-midpoint-steps-generator",
+   "options": {
+    "colors": "#FF0000\n#FFFF00\n#0000FF",
+    "steps": 7,
+    "space": "oklab"
+   },
+   "ok": {
+    "answer": "#FF0000 #FF7D00 #FFC100 #FFFF00 #9CC9AA #3A8ADE #0000FF",
+    "space": "oklab",
+    "colors": 3,
+    "steps": 7,
+    "note": "OKLab gives the most even-looking steps; sRGB can look muddy in the middle; HSL and OKLCH go around the colour wheel.",
+    "stepsTable": [
+     {
+      "step": 1,
+      "position": "0.0%",
+      "hex": "#FF0000"
+     },
+     {
+      "step": 2,
+      "position": "16.7%",
+      "hex": "#FF7D00"
+     },
+     {
+      "step": 3,
+      "position": "33.3%",
+      "hex": "#FFC100"
+     },
+     {
+      "step": 4,
+      "position": "50.0%",
+      "hex": "#FFFF00"
+     },
+     {
+      "step": 5,
+      "position": "66.7%",
+      "hex": "#9CC9AA"
+     },
+     {
+      "step": 6,
+      "position": "83.3%",
+      "hex": "#3A8ADE"
+     },
+     {
+      "step": 7,
+      "position": "100.0%",
+      "hex": "#0000FF"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "css-mesh-gradient-generator",
+   "options": {
+    "colors": "#FF9A9E\n#FAD0C4\n#A18CD1\n#FBC2EB",
+    "layout": "scatter",
+    "layout_seed": "shadow",
+    "spread": 55,
+    "format": "css",
+    "width": 800,
+    "height": 500
+   },
+   "ok": {
+    "answer": "background-color: #FF9A9E;",
+    "layout": "scatter",
+    "colors": 4,
+    "cssCode": "background-color: #FF9A9E;\nbackground-image:\n  radial-gradient(at 16% 37%, #FF9A9E 0px, transparent 55%),\n  radial-gradient(at 88% 22%, #FAD0C4 0px, transparent 55%),\n  radial-gradient(at 14% 75%, #A18CD1 0px, transparent 55%),\n  radial-gradient(at 74% 73%, #FBC2EB 0px, transparent 55%);",
+    "note": "A mesh gradient is several soft radial gradients layered on top of each other. The same layout seed always gives the same layout.",
+    "points": [
+     {
+      "point": 1,
+      "x": "16%",
+      "y": "37%",
+      "hex": "#FF9A9E"
+     },
+     {
+      "point": 2,
+      "x": "88%",
+      "y": "22%",
+      "hex": "#FAD0C4"
+     },
+     {
+      "point": 3,
+      "x": "14%",
+      "y": "75%",
+      "hex": "#A18CD1"
+     },
+     {
+      "point": 4,
+      "x": "74%",
+      "y": "73%",
+      "hex": "#FBC2EB"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "color-swatch-card-generator",
+   "options": {
+    "colors": "Brand blue, #1E90FF\nAccent, #FF6347\nDark, #1B1F3B\nLight, #F5F7FA",
+    "format": "png",
+    "columns": 4,
+    "tile_size": 160,
+    "show_labels": true
+   },
+   "binary": {
+    "mime": "image/png",
+    "filename": "swatch-card.png"
+   }
+  },
+  {
+   "slug": "color-picker-inspector",
+   "options": {
+    "color": "#1E90FF"
+   },
+   "ok": {
+    "answer": "#1E90FF",
+    "hex": "#1E90FF",
+    "hex8": "#1E90FFFF",
+    "rgb": "rgb(30, 144, 255)",
+    "alphaPercent": 100.0,
+    "hsl": "hsl(209.6, 100.0%, 55.9%)",
+    "hsv": "hsv(209.6, 88.2%, 100.0%)",
+    "cmyk": "cmyk(88.2%, 43.5%, 0.0%, 0.0%)",
+    "lab": "lab(58.36 0.89 -64.78)",
+    "oklch": "oklch(0.6520 0.1901 253.21)",
+    "cssName": "dodgerblue",
+    "relativeLuminance": 0.2744,
+    "contrastWithWhite": 3.24,
+    "contrastWithBlack": 6.49,
+    "bestTextColor": "Black",
+    "isLight": "Yes"
+   }
+  },
+  {
+   "slug": "oklch-oklab-color-converter",
+   "options": {
+    "color": "oklch(0.7 0.15 150)",
+    "digits": 4
+   },
+   "ok": {
+    "answer": "oklch(0.7000 0.1500 150.00)",
+    "color": "#4CB86A",
+    "oklch": "oklch(0.7000 0.1500 150.00)",
+    "oklab": "oklab(0.7000 -0.1299 0.0750)",
+    "lightness": 70.0,
+    "chroma": 0.15,
+    "hue": 150.0,
+    "rgb": "rgb(76, 184, 106)",
+    "note": "OKLCH and OKLab are perceptual spaces: equal changes in lightness look equal. In the table the columns are L, a and b for OKLab, and L, chroma and hue for OKLCH.",
+    "formats": [
+     {
+      "format": "OKLCH",
+      "css": "oklch(0.7000 0.1500 150.00)"
+     },
+     {
+      "format": "OKLab",
+      "css": "oklab(0.7000 -0.1299 0.0750)"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "lab-lch-color-converter",
+   "options": {
+    "color": "lab(54.29 80.8 69.89)",
+    "white_point": "d50",
+    "digits": 2
+   },
+   "ok": {
+    "answer": "lab(54.29 80.80 69.88)",
+    "color": "#FF0000",
+    "whitePoint": "D50 (used by CSS lab())",
+    "lab": "lab(54.29 80.80 69.88)",
+    "lch": "lch(54.29 106.83 40.86)",
+    "L": 54.29,
+    "a": 80.8,
+    "b": 69.88,
+    "chroma": 106.83,
+    "hue": 40.86,
+    "rgb": "rgb(255, 0, 0)",
+    "gamutNote": "The input was outside the sRGB range, so it was moved to the nearest sRGB colour. The values below are for that colour."
+   }
+  },
+  {
+   "slug": "hsv-hsb-color-converter",
+   "options": {
+    "color": "hsv(210, 88%, 100%)"
+   },
+   "ok": {
+    "answer": "hsv(210, 88%, 100%)",
+    "color": "#1F8FFF",
+    "hsv": "hsv(210, 88%, 100%)",
+    "hsb": "hsb(210, 88%, 100%)",
+    "hsl": "hsl(210, 100%, 56%)",
+    "hwb": "hwb(210 12% 0%)",
+    "hue": 210.0,
+    "saturationHsv": 88.0,
+    "valueBrightness": 100.0,
+    "rgb": "rgb(31, 143, 255)",
+    "note": "HSV and HSB are the same thing: Photoshop and Figma call the third value Brightness, others call it Value."
+   }
+  },
+  {
+   "slug": "cmyk-ink-coverage-calculator",
+   "options": {
+    "color": "#1E90FF",
+    "max_coverage": 300
+   },
+   "ok": {
+    "answer": "cmyk(88%, 44%, 0%, 0%)",
+    "color": "#1E90FF",
+    "totalInkCoverage": 131.8,
+    "inkLimit": 300,
+    "withinLimit": "Yes",
+    "richBlack": "No",
+    "note": "This is the simple RGB-to-CMYK formula, so it is a quick guide. Real print colour depends on the paper, the ink and the printer profile. Ask your printer for their total ink limit (often 240% to 320%).",
+    "inks": [
+     {
+      "ink": "Cyan",
+      "percent": 88.2
+     },
+     {
+      "ink": "Magenta",
+      "percent": 43.5
+     },
+     {
+      "ink": "Yellow",
+      "percent": 0.0
+     },
+     {
+      "ink": "Black",
+      "percent": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "slug": "color-difference-delta-e-calculator",
+   "options": {
+    "color_a": "#FF0000",
+    "color_b": "#FF3B30",
+    "formula": "ciede2000"
+   },
+   "ok": {
+    "answer": "5.37 (CIEDE2000)",
+    "firstColor": "#FF0000",
+    "secondColor": "#FF3B30",
+    "deltaE": 5.369,
+    "formula": "CIEDE2000",
+    "meaning": "Noticeable at a glance",
+    "whitePoint": "D65",
+    "labFirst": "lab(53.24 80.09 67.20)",
+    "labSecond": "lab(56.69 71.53 52.47)",
+    "note": "Below 1 most people cannot see a difference. Around 2 you notice it when the colours sit side by side. CIEDE2000 matches human vision best.",
+    "allFormulas": [
+     {
+      "formula": "CIE76 (Delta E*ab)",
+      "deltaE": 17.384,
+      "meaning": "Clearly different"
+     },
+     {
+      "formula": "CIE94 (graphic arts)",
+      "deltaE": 5.059,
+      "meaning": "Noticeable at a glance"
+     },
+     {
+      "formula": "CIEDE2000",
+      "deltaE": 5.369,
+      "meaning": "Noticeable at a glance"
+     }
+    ]
+   }
+  }
+ ]
+}

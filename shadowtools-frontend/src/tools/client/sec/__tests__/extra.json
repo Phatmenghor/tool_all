@@ -1,0 +1,11 @@
+[
+  ["pbkdf2-scrypt-password-hasher", {"mode": "verify", "password": "correct horse battery staple", "hash": "$pbkdf2-sha256$i=1000$ABEiM0RVZneImaq7zN3u_w$1234"}],
+  ["pbkdf2-scrypt-password-hasher", {"mode": "verify", "password": "secret", "hash": "$scrypt$n=4096,r=8,p=1$bXlzYWx0$V4F+G3x2z9k="}],
+  ["totp-2fa-authenticator-helper", {"secret": "JBSWY3DPEHPK3PXP", "algorithm": "SHA1", "digits": "6", "period": 30, "at_time": "1700000000", "issuer": "ShadowTools", "account": "user@example.com"}],
+  ["fernet-token-encryptor-decryptor", {"mode": "inspect", "data": "gAAAAABlT3K_AAAAAAAAAAAAAAAAAAAAAG9fM2x0eHRkYXRhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=", "at_time": "1700000000"}],
+  ["ed25519-x25519-keypair-generator", {"type": "ed25519", "seed": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"}],
+  ["ed25519-x25519-keypair-generator", {"type": "x25519", "seed": "77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a"}],
+  ["jwt-signature-verifier", {"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c", "key": "your-256-bit-secret", "at_time": "1700000000"}],
+  ["encrypted-file-vault", {"mode": "decrypt", "password": "test"}, [{"name": "bad.vault", "text": "not a vault file"}]],
+  ["pem-der-certificate-converter", {"action": "inspect"}, [{"name": "bad.pem", "text": "not a cert"}]]
+]

@@ -1,0 +1,4867 @@
+{
+ "category": "unit-conversion-tools",
+ "generatedAt": "2026-12-07T12:00:03.885981+07:00",
+ "cases": [
+  {
+   "slug": "length-distance-converter",
+   "options": {
+    "value": "42.195",
+    "from_unit": "km",
+    "to_unit": "mi",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "26.2187574565 mi",
+    "summary": "42.195 km = 26.2187574565 mi",
+    "quantity": "Length",
+    "value": "42.195",
+    "from": "Kilometre (km)",
+    "to": "Mile (mi)",
+    "converted": "26.2187574565",
+    "factor": "1 km = 0.621371192237334 mi",
+    "formula": "42.195 km × 0.621371192237334 = 26.2187574565 mi",
+    "baseUnit": "metre (m)",
+    "inBaseUnit": "42195 metre (m)",
+    "allUnits": [
+     {
+      "unit": "Nanometre",
+      "symbol": "nm",
+      "value": "42195000000000"
+     },
+     {
+      "unit": "Micrometre",
+      "symbol": "µm",
+      "value": "42195000000"
+     },
+     {
+      "unit": "Millimetre",
+      "symbol": "mm",
+      "value": "42195000"
+     },
+     {
+      "unit": "Centimetre",
+      "symbol": "cm",
+      "value": "4219500"
+     },
+     {
+      "unit": "Metre",
+      "symbol": "m",
+      "value": "42195"
+     },
+     {
+      "unit": "Kilometre",
+      "symbol": "km",
+      "value": "42.195"
+     },
+     {
+      "unit": "Inch",
+      "symbol": "in",
+      "value": "1661220.47244"
+     },
+     {
+      "unit": "Foot",
+      "symbol": "ft",
+      "value": "138435.03937"
+     },
+     {
+      "unit": "Yard",
+      "symbol": "yd",
+      "value": "46145.0131234"
+     },
+     {
+      "unit": "Mile",
+      "symbol": "mi",
+      "value": "26.2187574565"
+     },
+     {
+      "unit": "Nautical mile",
+      "symbol": "nmi",
+      "value": "22.7834773218"
+     },
+     {
+      "unit": "Thou (mil)",
+      "symbol": "mil",
+      "value": "1661220472.44"
+     },
+     {
+      "unit": "Fathom",
+      "symbol": "ftm",
+      "value": "23072.5065617"
+     },
+     {
+      "unit": "Furlong",
+      "symbol": "fur",
+      "value": "209.750059652"
+     },
+     {
+      "unit": "Ångström",
+      "symbol": "Å",
+      "value": "421950000000000"
+     },
+     {
+      "unit": "Astronomical unit",
+      "symbol": "au",
+      "value": "0.000000282056153624"
+     },
+     {
+      "unit": "Light year",
+      "symbol": "ly",
+      "value": "4.46001501917e-12"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "weight-mass-converter",
+   "options": {
+    "value": "70",
+    "from_unit": "kg",
+    "to_unit": "lb",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "154.323583529 lb",
+    "summary": "70 kg = 154.323583529 lb",
+    "quantity": "Mass",
+    "value": "70",
+    "from": "Kilogram (kg)",
+    "to": "Pound (lb)",
+    "converted": "154.323583529",
+    "factor": "1 kg = 2.20462262184878 lb",
+    "formula": "70 kg × 2.20462262184878 = 154.323583529 lb",
+    "baseUnit": "kilogram (kg)",
+    "inBaseUnit": "70 kilogram (kg)",
+    "note": "Mass is shown in avoirdupois units (1 lb = 0.45359237 kg); troy ounces and carats are for metals and gems.",
+    "allUnits": [
+     {
+      "unit": "Microgram",
+      "symbol": "µg",
+      "value": "70000000000"
+     },
+     {
+      "unit": "Milligram",
+      "symbol": "mg",
+      "value": "70000000"
+     },
+     {
+      "unit": "Gram",
+      "symbol": "g",
+      "value": "70000"
+     },
+     {
+      "unit": "Kilogram",
+      "symbol": "kg",
+      "value": "70"
+     },
+     {
+      "unit": "Metric tonne",
+      "symbol": "t",
+      "value": "0.07"
+     },
+     {
+      "unit": "Ounce",
+      "symbol": "oz",
+      "value": "2469.17733647"
+     },
+     {
+      "unit": "Pound",
+      "symbol": "lb",
+      "value": "154.323583529"
+     },
+     {
+      "unit": "Stone",
+      "symbol": "st",
+      "value": "11.0231131092"
+     },
+     {
+      "unit": "Short ton",
+      "symbol": "ton (US)",
+      "value": "0.0771617917647"
+     },
+     {
+      "unit": "Long ton",
+      "symbol": "ton (UK)",
+      "value": "0.0688944569328"
+     },
+     {
+      "unit": "Carat",
+      "symbol": "ct",
+      "value": "350000"
+     },
+     {
+      "unit": "Grain",
+      "symbol": "gr",
+      "value": "1080265.08471"
+     },
+     {
+      "unit": "Troy ounce",
+      "symbol": "oz t",
+      "value": "2250.5522598"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "temperature-converter",
+   "options": {
+    "value": "100",
+    "from_unit": "C",
+    "to_unit": "F",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "212 °F",
+    "summary": "100 °C = 212 °F",
+    "quantity": "Temperature",
+    "value": "100",
+    "from": "Celsius (°C)",
+    "to": "Fahrenheit (°F)",
+    "converted": "212",
+    "factor": "Temperature scales have different zero points, so one factor is not enough.",
+    "formula": "°F = °C × 9/5 + 32",
+    "baseUnit": "kelvin (K)",
+    "inBaseUnit": "373.15 K",
+    "allUnits": [
+     {
+      "unit": "Celsius",
+      "symbol": "°C",
+      "value": "100"
+     },
+     {
+      "unit": "Fahrenheit",
+      "symbol": "°F",
+      "value": "212"
+     },
+     {
+      "unit": "Kelvin",
+      "symbol": "K",
+      "value": "373.15"
+     },
+     {
+      "unit": "Rankine",
+      "symbol": "°R",
+      "value": "671.67"
+     },
+     {
+      "unit": "Réaumur",
+      "symbol": "°Ré",
+      "value": "80"
+     }
+    ],
+    "landmarks": [
+     {
+      "point": "Absolute zero",
+      "celsius": "-273.15",
+      "fahrenheit": "-459.67",
+      "kelvin": "0"
+     },
+     {
+      "point": "Water freezes",
+      "celsius": "0",
+      "fahrenheit": "32",
+      "kelvin": "273.15"
+     },
+     {
+      "point": "Room temperature",
+      "celsius": "20",
+      "fahrenheit": "68",
+      "kelvin": "293.15"
+     },
+     {
+      "point": "Human body",
+      "celsius": "37",
+      "fahrenheit": "98.6",
+      "kelvin": "310.15"
+     },
+     {
+      "point": "Water boils (sea level)",
+      "celsius": "100",
+      "fahrenheit": "212",
+      "kelvin": "373.15"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "area-converter",
+   "options": {
+    "value": "100",
+    "from_unit": "m2",
+    "to_unit": "ft2",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "1076.39104167 ft²",
+    "summary": "100 m² = 1076.39104167 ft²",
+    "quantity": "Area",
+    "value": "100",
+    "from": "Square metre (m²)",
+    "to": "Square foot (ft²)",
+    "converted": "1076.39104167",
+    "factor": "1 m² = 10.7639104167097 ft²",
+    "formula": "100 m² × 10.7639104167097 = 1076.39104167 ft²",
+    "baseUnit": "square metre (m²)",
+    "inBaseUnit": "100 square metre (m²)",
+    "allUnits": [
+     {
+      "unit": "Square millimetre",
+      "symbol": "mm²",
+      "value": "100000000"
+     },
+     {
+      "unit": "Square centimetre",
+      "symbol": "cm²",
+      "value": "1000000"
+     },
+     {
+      "unit": "Square metre",
+      "symbol": "m²",
+      "value": "100"
+     },
+     {
+      "unit": "Hectare",
+      "symbol": "ha",
+      "value": "0.01"
+     },
+     {
+      "unit": "Square kilometre",
+      "symbol": "km²",
+      "value": "0.0001"
+     },
+     {
+      "unit": "Square inch",
+      "symbol": "in²",
+      "value": "155000.310001"
+     },
+     {
+      "unit": "Square foot",
+      "symbol": "ft²",
+      "value": "1076.39104167"
+     },
+     {
+      "unit": "Square yard",
+      "symbol": "yd²",
+      "value": "119.59900463"
+     },
+     {
+      "unit": "Acre",
+      "symbol": "ac",
+      "value": "0.0247105381467"
+     },
+     {
+      "unit": "Square mile",
+      "symbol": "mi²",
+      "value": "0.0000386102158542"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "volume-capacity-converter",
+   "options": {
+    "value": "10",
+    "from_unit": "l",
+    "to_unit": "us_gal",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "2.64172052358 gal (US)",
+    "summary": "10 L = 2.64172052358 gal (US)",
+    "quantity": "Volume",
+    "value": "10",
+    "from": "Litre (L)",
+    "to": "US gallon (gal (US))",
+    "converted": "2.64172052358",
+    "factor": "1 L = 0.264172052358148 gal (US)",
+    "formula": "10 L × 0.264172052358148 = 2.64172052358 gal (US)",
+    "baseUnit": "litre (L)",
+    "inBaseUnit": "10 litre (L)",
+    "note": "US and imperial (UK) pints, quarts and gallons are different sizes, so each is labelled.",
+    "allUnits": [
+     {
+      "unit": "Millilitre",
+      "symbol": "mL",
+      "value": "10000"
+     },
+     {
+      "unit": "Litre",
+      "symbol": "L",
+      "value": "10"
+     },
+     {
+      "unit": "Cubic metre",
+      "symbol": "m³",
+      "value": "0.01"
+     },
+     {
+      "unit": "Cubic centimetre",
+      "symbol": "cm³",
+      "value": "10000"
+     },
+     {
+      "unit": "US teaspoon",
+      "symbol": "tsp (US)",
+      "value": "2028.84136211"
+     },
+     {
+      "unit": "US tablespoon",
+      "symbol": "tbsp (US)",
+      "value": "676.280454037"
+     },
+     {
+      "unit": "US fluid ounce",
+      "symbol": "fl oz (US)",
+      "value": "338.140227018"
+     },
+     {
+      "unit": "US cup",
+      "symbol": "cup (US)",
+      "value": "42.2675283773"
+     },
+     {
+      "unit": "US pint",
+      "symbol": "pt (US)",
+      "value": "21.1337641887"
+     },
+     {
+      "unit": "US quart",
+      "symbol": "qt (US)",
+      "value": "10.5668820943"
+     },
+     {
+      "unit": "US gallon",
+      "symbol": "gal (US)",
+      "value": "2.64172052358"
+     },
+     {
+      "unit": "Imperial fluid ounce",
+      "symbol": "fl oz (UK)",
+      "value": "351.950797279"
+     },
+     {
+      "unit": "Imperial pint",
+      "symbol": "pt (UK)",
+      "value": "17.5975398639"
+     },
+     {
+      "unit": "Imperial quart",
+      "symbol": "qt (UK)",
+      "value": "8.79876993196"
+     },
+     {
+      "unit": "Imperial gallon",
+      "symbol": "gal (UK)",
+      "value": "2.19969248299"
+     },
+     {
+      "unit": "Cubic foot",
+      "symbol": "ft³",
+      "value": "0.353146667215"
+     },
+     {
+      "unit": "Cubic inch",
+      "symbol": "in³",
+      "value": "610.237440947"
+     },
+     {
+      "unit": "Oil barrel (42 US gal)",
+      "symbol": "bbl",
+      "value": "0.0628981077043"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "speed-velocity-converter",
+   "options": {
+    "value": "100",
+    "from_unit": "kmh",
+    "to_unit": "mph",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "62.1371192237 mph",
+    "summary": "100 km/h = 62.1371192237 mph",
+    "quantity": "Speed",
+    "value": "100",
+    "from": "Kilometre per hour (km/h)",
+    "to": "Mile per hour (mph)",
+    "converted": "62.1371192237",
+    "factor": "1 km/h = 0.621371192237334 mph",
+    "formula": "100 km/h × 0.621371192237334 = 62.1371192237 mph",
+    "baseUnit": "metre per second (m/s)",
+    "inBaseUnit": "27.7777777778 metre per second (m/s)",
+    "note": "Mach is shown at sea level and 15 °C (340.29 m/s); the real speed of sound changes with temperature and altitude.",
+    "allUnits": [
+     {
+      "unit": "Metre per second",
+      "symbol": "m/s",
+      "value": "27.7777777778"
+     },
+     {
+      "unit": "Kilometre per hour",
+      "symbol": "km/h",
+      "value": "100"
+     },
+     {
+      "unit": "Mile per hour",
+      "symbol": "mph",
+      "value": "62.1371192237"
+     },
+     {
+      "unit": "Knot",
+      "symbol": "kn",
+      "value": "53.9956803456"
+     },
+     {
+      "unit": "Foot per second",
+      "symbol": "ft/s",
+      "value": "91.1344415281"
+     },
+     {
+      "unit": "Centimetre per second",
+      "symbol": "cm/s",
+      "value": "2777.77777778"
+     },
+     {
+      "unit": "Mach (sea level, 15 °C)",
+      "symbol": "Mach",
+      "value": "0.0816297210549"
+     },
+     {
+      "unit": "Speed of light",
+      "symbol": "c",
+      "value": "9.26566931106e-8"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "angle-converter",
+   "options": {
+    "value": "180",
+    "from_unit": "deg",
+    "to_unit": "rad",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "3.14159265359 rad",
+    "summary": "180 ° = 3.14159265359 rad",
+    "quantity": "Angle",
+    "value": "180",
+    "from": "Degree (°)",
+    "to": "Radian (rad)",
+    "converted": "3.14159265359",
+    "factor": "1 ° = 0.0174532925199433 rad",
+    "formula": "180 ° × 0.0174532925199433 = 3.14159265359 rad",
+    "baseUnit": "degree (°)",
+    "inBaseUnit": "180 degree (°)",
+    "allUnits": [
+     {
+      "unit": "Degree",
+      "symbol": "°",
+      "value": "180"
+     },
+     {
+      "unit": "Radian",
+      "symbol": "rad",
+      "value": "3.14159265359"
+     },
+     {
+      "unit": "Gradian (gon)",
+      "symbol": "gon",
+      "value": "200"
+     },
+     {
+      "unit": "Arcminute",
+      "symbol": "′",
+      "value": "10800"
+     },
+     {
+      "unit": "Arcsecond",
+      "symbol": "″",
+      "value": "648000"
+     },
+     {
+      "unit": "Full turn (revolution)",
+      "symbol": "turn",
+      "value": "0.5"
+     },
+     {
+      "unit": "Milliradian",
+      "symbol": "mrad",
+      "value": "3141.59265359"
+     },
+     {
+      "unit": "NATO mil (1/6400 turn)",
+      "symbol": "mil",
+      "value": "3200"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "pressure-converter",
+   "options": {
+    "value": "2.5",
+    "from_unit": "bar",
+    "to_unit": "psi",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "36.2594344326 psi",
+    "summary": "2.5 bar = 36.2594344326 psi",
+    "quantity": "Pressure",
+    "value": "2.5",
+    "from": "Bar (bar)",
+    "to": "Pound per square inch (psi)",
+    "converted": "36.2594344326",
+    "factor": "1 bar = 14.5037737730209 psi",
+    "formula": "2.5 bar × 14.5037737730209 = 36.2594344326 psi",
+    "baseUnit": "pascal (Pa)",
+    "inBaseUnit": "250000 pascal (Pa)",
+    "note": "Values are absolute pressure. A gauge reading is the difference from the air around it (about 101.325 kPa at sea level).",
+    "allUnits": [
+     {
+      "unit": "Pascal",
+      "symbol": "Pa",
+      "value": "250000"
+     },
+     {
+      "unit": "Hectopascal",
+      "symbol": "hPa",
+      "value": "2500"
+     },
+     {
+      "unit": "Kilopascal",
+      "symbol": "kPa",
+      "value": "250"
+     },
+     {
+      "unit": "Megapascal",
+      "symbol": "MPa",
+      "value": "0.25"
+     },
+     {
+      "unit": "Gigapascal",
+      "symbol": "GPa",
+      "value": "0.00025"
+     },
+     {
+      "unit": "Bar",
+      "symbol": "bar",
+      "value": "2.5"
+     },
+     {
+      "unit": "Millibar",
+      "symbol": "mbar",
+      "value": "2500"
+     },
+     {
+      "unit": "Standard atmosphere",
+      "symbol": "atm",
+      "value": "2.46730816679"
+     },
+     {
+      "unit": "Technical atmosphere",
+      "symbol": "at",
+      "value": "2.54929053244"
+     },
+     {
+      "unit": "Torr",
+      "symbol": "Torr",
+      "value": "1875.15420676"
+     },
+     {
+      "unit": "Millimetre of mercury",
+      "symbol": "mmHg",
+      "value": "1875.15393961"
+     },
+     {
+      "unit": "Inch of mercury",
+      "symbol": "inHg",
+      "value": "73.8249582525"
+     },
+     {
+      "unit": "Pound per square inch",
+      "symbol": "psi",
+      "value": "36.2594344326"
+     },
+     {
+      "unit": "Kilopound per square inch",
+      "symbol": "ksi",
+      "value": "0.0362594344326"
+     },
+     {
+      "unit": "Millimetre of water",
+      "symbol": "mmH₂O",
+      "value": "25492.9053244"
+     },
+     {
+      "unit": "Inch of water (4 °C)",
+      "symbol": "inH₂O",
+      "value": "1003.65768994"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "energy-work-converter",
+   "options": {
+    "value": "1",
+    "from_unit": "kwh",
+    "to_unit": "mj",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "3.6 MJ",
+    "summary": "1 kWh = 3.6 MJ",
+    "quantity": "Energy",
+    "value": "1",
+    "from": "Kilowatt-hour (kWh)",
+    "to": "Megajoule (MJ)",
+    "converted": "3.6",
+    "factor": "1 kWh = 3.6 MJ",
+    "formula": "1 kWh × 3.6 = 3.6 MJ",
+    "baseUnit": "joule (J)",
+    "inBaseUnit": "3600000 joule (J)",
+    "note": "Calories use the thermochemical definition (1 cal = 4.184 J); a food Calorie is a kilocalorie. BTU is the International Table BTU.",
+    "allUnits": [
+     {
+      "unit": "Joule",
+      "symbol": "J",
+      "value": "3600000"
+     },
+     {
+      "unit": "Kilojoule",
+      "symbol": "kJ",
+      "value": "3600"
+     },
+     {
+      "unit": "Megajoule",
+      "symbol": "MJ",
+      "value": "3.6"
+     },
+     {
+      "unit": "Gigajoule",
+      "symbol": "GJ",
+      "value": "0.0036"
+     },
+     {
+      "unit": "Calorie (thermochemical)",
+      "symbol": "cal",
+      "value": "860420.650096"
+     },
+     {
+      "unit": "Kilocalorie (food Calorie)",
+      "symbol": "kcal",
+      "value": "860.420650096"
+     },
+     {
+      "unit": "Watt-hour",
+      "symbol": "Wh",
+      "value": "1000"
+     },
+     {
+      "unit": "Kilowatt-hour",
+      "symbol": "kWh",
+      "value": "1"
+     },
+     {
+      "unit": "British thermal unit (IT)",
+      "symbol": "BTU",
+      "value": "3412.14163313"
+     },
+     {
+      "unit": "Therm (US)",
+      "symbol": "thm",
+      "value": "0.0341214163313"
+     },
+     {
+      "unit": "Foot-pound force",
+      "symbol": "ft·lbf",
+      "value": "2655223.7374"
+     },
+     {
+      "unit": "Electronvolt",
+      "symbol": "eV",
+      "value": "2.24694326681e+25"
+     },
+     {
+      "unit": "Erg",
+      "symbol": "erg",
+      "value": "36000000000000"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "power-converter",
+   "options": {
+    "value": "100",
+    "from_unit": "kw",
+    "to_unit": "hp",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "134.10220896 hp",
+    "summary": "100 kW = 134.10220896 hp",
+    "quantity": "Power",
+    "value": "100",
+    "from": "Kilowatt (kW)",
+    "to": "Horsepower (mechanical) (hp)",
+    "converted": "134.10220896",
+    "factor": "1 kW = 1.34102208959503 hp",
+    "formula": "100 kW × 1.34102208959503 = 134.10220896 hp",
+    "baseUnit": "watt (W)",
+    "inBaseUnit": "100000 watt (W)",
+    "note": "Mechanical horsepower is 745.7 W; metric horsepower (PS) is 735.49875 W.",
+    "allUnits": [
+     {
+      "unit": "Milliwatt",
+      "symbol": "mW",
+      "value": "100000000"
+     },
+     {
+      "unit": "Watt",
+      "symbol": "W",
+      "value": "100000"
+     },
+     {
+      "unit": "Kilowatt",
+      "symbol": "kW",
+      "value": "100"
+     },
+     {
+      "unit": "Megawatt",
+      "symbol": "MW",
+      "value": "0.1"
+     },
+     {
+      "unit": "Gigawatt",
+      "symbol": "GW",
+      "value": "0.0001"
+     },
+     {
+      "unit": "Horsepower (mechanical)",
+      "symbol": "hp",
+      "value": "134.10220896"
+     },
+     {
+      "unit": "Horsepower (metric)",
+      "symbol": "PS",
+      "value": "135.96216173"
+     },
+     {
+      "unit": "BTU per hour",
+      "symbol": "BTU/h",
+      "value": "341214.163313"
+     },
+     {
+      "unit": "Calorie per second",
+      "symbol": "cal/s",
+      "value": "23900.5736138"
+     },
+     {
+      "unit": "Kilocalorie per hour",
+      "symbol": "kcal/h",
+      "value": "86042.0650096"
+     },
+     {
+      "unit": "Foot-pound per second",
+      "symbol": "ft·lbf/s",
+      "value": "73756.2149277"
+     },
+     {
+      "unit": "Ton of refrigeration",
+      "symbol": "TR",
+      "value": "28.4345136094"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "force-converter",
+   "options": {
+    "value": "100",
+    "from_unit": "n",
+    "to_unit": "lbf",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "22.48089431 lbf",
+    "summary": "100 N = 22.48089431 lbf",
+    "quantity": "Force",
+    "value": "100",
+    "from": "Newton (N)",
+    "to": "Pound-force (lbf)",
+    "converted": "22.48089431",
+    "factor": "1 N = 0.22480894309971 lbf",
+    "formula": "100 N × 0.22480894309971 = 22.48089431 lbf",
+    "baseUnit": "newton (N)",
+    "inBaseUnit": "100 newton (N)",
+    "note": "Kilogram-force and pound-force use standard gravity (9.80665 m/s²).",
+    "allUnits": [
+     {
+      "unit": "Newton",
+      "symbol": "N",
+      "value": "100"
+     },
+     {
+      "unit": "Kilonewton",
+      "symbol": "kN",
+      "value": "0.1"
+     },
+     {
+      "unit": "Meganewton",
+      "symbol": "MN",
+      "value": "0.0001"
+     },
+     {
+      "unit": "Dyne",
+      "symbol": "dyn",
+      "value": "10000000"
+     },
+     {
+      "unit": "Kilogram-force",
+      "symbol": "kgf",
+      "value": "10.1971621298"
+     },
+     {
+      "unit": "Tonne-force",
+      "symbol": "tf",
+      "value": "0.0101971621298"
+     },
+     {
+      "unit": "Pound-force",
+      "symbol": "lbf",
+      "value": "22.48089431"
+     },
+     {
+      "unit": "Ounce-force",
+      "symbol": "ozf",
+      "value": "359.69430896"
+     },
+     {
+      "unit": "Poundal",
+      "symbol": "pdl",
+      "value": "723.301385121"
+     },
+     {
+      "unit": "Kip (1000 lbf)",
+      "symbol": "kip",
+      "value": "0.02248089431"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "torque-converter",
+   "options": {
+    "value": "100",
+    "from_unit": "nm",
+    "to_unit": "lbfft",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "73.7562149277 lbf·ft",
+    "summary": "100 N·m = 73.7562149277 lbf·ft",
+    "quantity": "Torque",
+    "value": "100",
+    "from": "Newton-metre (N·m)",
+    "to": "Pound-force foot (lbf·ft)",
+    "converted": "73.7562149277",
+    "factor": "1 N·m = 0.737562149277265 lbf·ft",
+    "formula": "100 N·m × 0.737562149277265 = 73.7562149277 lbf·ft",
+    "baseUnit": "newton-metre (N·m)",
+    "inBaseUnit": "100 newton-metre (N·m)",
+    "allUnits": [
+     {
+      "unit": "Newton-metre",
+      "symbol": "N·m",
+      "value": "100"
+     },
+     {
+      "unit": "Kilonewton-metre",
+      "symbol": "kN·m",
+      "value": "0.1"
+     },
+     {
+      "unit": "Newton-centimetre",
+      "symbol": "N·cm",
+      "value": "10000"
+     },
+     {
+      "unit": "Newton-millimetre",
+      "symbol": "N·mm",
+      "value": "100000"
+     },
+     {
+      "unit": "Kilogram-force metre",
+      "symbol": "kgf·m",
+      "value": "10.1971621298"
+     },
+     {
+      "unit": "Kilogram-force centimetre",
+      "symbol": "kgf·cm",
+      "value": "1019.71621298"
+     },
+     {
+      "unit": "Pound-force foot",
+      "symbol": "lbf·ft",
+      "value": "73.7562149277"
+     },
+     {
+      "unit": "Pound-force inch",
+      "symbol": "lbf·in",
+      "value": "885.074579133"
+     },
+     {
+      "unit": "Ounce-force inch",
+      "symbol": "ozf·in",
+      "value": "14161.1932661"
+     },
+     {
+      "unit": "Dyne-centimetre",
+      "symbol": "dyn·cm",
+      "value": "1000000000"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "density-converter",
+   "options": {
+    "value": "1",
+    "from_unit": "gcm3",
+    "to_unit": "lbft3",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "62.4279605761 lb/ft³",
+    "summary": "1 g/cm³ = 62.4279605761 lb/ft³",
+    "quantity": "Density",
+    "value": "1",
+    "from": "Gram per cubic centimetre (g/cm³)",
+    "to": "Pound per cubic foot (lb/ft³)",
+    "converted": "62.4279605761",
+    "factor": "1 g/cm³ = 62.4279605761446 lb/ft³",
+    "formula": "1 g/cm³ × 62.4279605761446 = 62.4279605761 lb/ft³",
+    "baseUnit": "kilogram per cubic metre (kg/m³)",
+    "inBaseUnit": "1000 kilogram per cubic metre (kg/m³)",
+    "note": "Water at about 4 °C is 1 g/cm³ = 1000 kg/m³ = 62.43 lb/ft³.",
+    "allUnits": [
+     {
+      "unit": "Kilogram per cubic metre",
+      "symbol": "kg/m³",
+      "value": "1000"
+     },
+     {
+      "unit": "Gram per litre",
+      "symbol": "g/L",
+      "value": "1000"
+     },
+     {
+      "unit": "Gram per millilitre",
+      "symbol": "g/mL",
+      "value": "1"
+     },
+     {
+      "unit": "Gram per cubic centimetre",
+      "symbol": "g/cm³",
+      "value": "1"
+     },
+     {
+      "unit": "Kilogram per litre",
+      "symbol": "kg/L",
+      "value": "1"
+     },
+     {
+      "unit": "Tonne per cubic metre",
+      "symbol": "t/m³",
+      "value": "1"
+     },
+     {
+      "unit": "Pound per cubic foot",
+      "symbol": "lb/ft³",
+      "value": "62.4279605761"
+     },
+     {
+      "unit": "Pound per cubic inch",
+      "symbol": "lb/in³",
+      "value": "0.0361272920001"
+     },
+     {
+      "unit": "Pound per US gallon",
+      "symbol": "lb/gal (US)",
+      "value": "8.34540445202"
+     },
+     {
+      "unit": "Pound per UK gallon",
+      "symbol": "lb/gal (UK)",
+      "value": "10.022412855"
+     },
+     {
+      "unit": "Ounce per cubic inch",
+      "symbol": "oz/in³",
+      "value": "0.578036672001"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "flow-rate-converter",
+   "options": {
+    "value": "100",
+    "from_unit": "lmin",
+    "to_unit": "usgpm",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "26.4172052358 gal/min (US)",
+    "summary": "100 L/min = 26.4172052358 gal/min (US)",
+    "quantity": "Flow rate",
+    "value": "100",
+    "from": "Litre per minute (L/min)",
+    "to": "US gallon per minute (gal/min (US))",
+    "converted": "26.4172052358",
+    "factor": "1 L/min = 0.264172052358148 gal/min (US)",
+    "formula": "100 L/min × 0.264172052358148 = 26.4172052358 gal/min (US)",
+    "baseUnit": "cubic metre per second (m³/s)",
+    "inBaseUnit": "0.00166666666667 cubic metre per second (m³/s)",
+    "allUnits": [
+     {
+      "unit": "Cubic metre per second",
+      "symbol": "m³/s",
+      "value": "0.00166666666667"
+     },
+     {
+      "unit": "Cubic metre per minute",
+      "symbol": "m³/min",
+      "value": "0.1"
+     },
+     {
+      "unit": "Cubic metre per hour",
+      "symbol": "m³/h",
+      "value": "6"
+     },
+     {
+      "unit": "Litre per second",
+      "symbol": "L/s",
+      "value": "1.66666666667"
+     },
+     {
+      "unit": "Litre per minute",
+      "symbol": "L/min",
+      "value": "100"
+     },
+     {
+      "unit": "Litre per hour",
+      "symbol": "L/h",
+      "value": "6000"
+     },
+     {
+      "unit": "Millilitre per second",
+      "symbol": "mL/s",
+      "value": "1666.66666667"
+     },
+     {
+      "unit": "Millilitre per minute",
+      "symbol": "mL/min",
+      "value": "100000"
+     },
+     {
+      "unit": "US gallon per minute",
+      "symbol": "gal/min (US)",
+      "value": "26.4172052358"
+     },
+     {
+      "unit": "US gallon per hour",
+      "symbol": "gal/h (US)",
+      "value": "1585.03231415"
+     },
+     {
+      "unit": "UK gallon per minute",
+      "symbol": "gal/min (UK)",
+      "value": "21.9969248299"
+     },
+     {
+      "unit": "Cubic foot per second",
+      "symbol": "ft³/s",
+      "value": "0.0588577778691"
+     },
+     {
+      "unit": "Cubic foot per minute",
+      "symbol": "CFM",
+      "value": "3.53146667215"
+     },
+     {
+      "unit": "Oil barrel per day",
+      "symbol": "bbl/day",
+      "value": "905.732750942"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "frequency-converter",
+   "options": {
+    "value": "2.4",
+    "from_unit": "mhz",
+    "to_unit": "hz",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "2400000 Hz",
+    "summary": "2.4 MHz = 2400000 Hz",
+    "quantity": "Frequency",
+    "value": "2.4",
+    "from": "Megahertz (MHz)",
+    "to": "Hertz (Hz)",
+    "converted": "2400000",
+    "factor": "1 MHz = 1000000 Hz",
+    "formula": "2.4 MHz × 1000000 = 2400000 Hz",
+    "baseUnit": "hertz (Hz)",
+    "inBaseUnit": "2400000 hertz (Hz)",
+    "note": "Wavelength is for a wave travelling at the speed of light (radio, light); sound waves are much slower.",
+    "periodSeconds": "0.000000416666666667",
+    "wavelengthMetres": "124.913524167",
+    "allUnits": [
+     {
+      "unit": "Millihertz",
+      "symbol": "mHz",
+      "value": "2400000000"
+     },
+     {
+      "unit": "Hertz",
+      "symbol": "Hz",
+      "value": "2400000"
+     },
+     {
+      "unit": "Kilohertz",
+      "symbol": "kHz",
+      "value": "2400"
+     },
+     {
+      "unit": "Megahertz",
+      "symbol": "MHz",
+      "value": "2.4"
+     },
+     {
+      "unit": "Gigahertz",
+      "symbol": "GHz",
+      "value": "0.0024"
+     },
+     {
+      "unit": "Terahertz",
+      "symbol": "THz",
+      "value": "0.0000024"
+     },
+     {
+      "unit": "Revolutions per minute",
+      "symbol": "rpm",
+      "value": "144000000"
+     },
+     {
+      "unit": "Radians per second",
+      "symbol": "rad/s",
+      "value": "15079644.7372"
+     },
+     {
+      "unit": "Degrees per second",
+      "symbol": "°/s",
+      "value": "864000000"
+     },
+     {
+      "unit": "Beats per minute",
+      "symbol": "bpm",
+      "value": "144000000"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "fuel-economy-converter",
+   "options": {
+    "value": "30",
+    "from_unit": "mpg_us",
+    "to_unit": "l100km",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "7.84048611111 L/100 km",
+    "summary": "30 mpg (US) = 7.84048611111 L/100 km",
+    "quantity": "Fuel economy",
+    "value": "30",
+    "from": "Miles per US gallon (mpg (US))",
+    "to": "Litres per 100 kilometres (L/100 km)",
+    "converted": "7.84048611111",
+    "factor": "Reciprocal units: mpg (US) and L/100 km are converted through kilometre per litre (km/L)",
+    "formula": "L/100 km = 100 ÷ (mpg (US) converted to kilometre per litre (km/L))",
+    "baseUnit": "kilometre per litre (km/L)",
+    "inBaseUnit": "12.7543112229 kilometre per litre (km/L)",
+    "note": "US and UK (imperial) gallons are different sizes, so mpg (US) and mpg (UK) differ by about 20%.",
+    "costNote": "Lower is better for L/100 km and gal/100 mi; higher is better for km/L and mpg.",
+    "allUnits": [
+     {
+      "unit": "Kilometres per litre",
+      "symbol": "km/L",
+      "value": "12.7543112229"
+     },
+     {
+      "unit": "Litres per 100 kilometres",
+      "symbol": "L/100 km",
+      "value": "7.84048611111"
+     },
+     {
+      "unit": "Miles per US gallon",
+      "symbol": "mpg (US)",
+      "value": "30"
+     },
+     {
+      "unit": "Miles per UK gallon",
+      "symbol": "mpg (UK)",
+      "value": "36.0284977651"
+     },
+     {
+      "unit": "Miles per litre",
+      "symbol": "mi/L",
+      "value": "7.92516157074"
+     },
+     {
+      "unit": "US gallons per 100 miles",
+      "symbol": "gal/100 mi (US)",
+      "value": "3.33333333333"
+     },
+     {
+      "unit": "Kilometres per US gallon",
+      "symbol": "km/gal (US)",
+      "value": "48.28032"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "data-storage-converter",
+   "options": {
+    "value": "1",
+    "from_unit": "GiB",
+    "to_unit": "GB",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "1.073741824 GB",
+    "summary": "1 GiB = 1.073741824 GB",
+    "quantity": "Data size",
+    "value": "1",
+    "from": "Gibibyte (2³⁰ B) (GiB)",
+    "to": "Gigabyte (10⁹ B) (GB)",
+    "converted": "1.073741824",
+    "factor": "1 GiB = 1.073741824 GB",
+    "formula": "1 GiB × 1.073741824 = 1.073741824 GB",
+    "baseUnit": "byte (B)",
+    "inBaseUnit": "1073741824 byte (B)",
+    "note": "Decimal (SI) units: 1 GB = 1,000,000,000 bytes. Binary (IEC) units: 1 GiB = 1,073,741,824 bytes (1,024³). Drives are sold in GB, operating systems often show GiB.",
+    "fromStandard": "IEC binary (powers of 1,024)",
+    "toStandard": "SI decimal (powers of 1,000)",
+    "bits": "8589934592",
+    "allUnits": [
+     {
+      "unit": "Bit",
+      "symbol": "bit",
+      "value": "8589934592"
+     },
+     {
+      "unit": "Nibble (4 bits)",
+      "symbol": "nibble",
+      "value": "2147483648"
+     },
+     {
+      "unit": "Byte",
+      "symbol": "B",
+      "value": "1073741824"
+     },
+     {
+      "unit": "Kilobyte (1,000 B)",
+      "symbol": "kB",
+      "value": "1073741.824"
+     },
+     {
+      "unit": "Megabyte (10⁶ B)",
+      "symbol": "MB",
+      "value": "1073.741824"
+     },
+     {
+      "unit": "Gigabyte (10⁹ B)",
+      "symbol": "GB",
+      "value": "1.073741824"
+     },
+     {
+      "unit": "Terabyte (10¹² B)",
+      "symbol": "TB",
+      "value": "0.001073741824"
+     },
+     {
+      "unit": "Petabyte (10¹⁵ B)",
+      "symbol": "PB",
+      "value": "0.000001073741824"
+     },
+     {
+      "unit": "Exabyte (10¹⁸ B)",
+      "symbol": "EB",
+      "value": "1.073741824e-9"
+     },
+     {
+      "unit": "Kibibyte (1,024 B)",
+      "symbol": "KiB",
+      "value": "1048576"
+     },
+     {
+      "unit": "Mebibyte (2²⁰ B)",
+      "symbol": "MiB",
+      "value": "1024"
+     },
+     {
+      "unit": "Gibibyte (2³⁰ B)",
+      "symbol": "GiB",
+      "value": "1"
+     },
+     {
+      "unit": "Tebibyte (2⁴⁰ B)",
+      "symbol": "TiB",
+      "value": "0.0009765625"
+     },
+     {
+      "unit": "Pebibyte (2⁵⁰ B)",
+      "symbol": "PiB",
+      "value": "0.000000953674316406"
+     },
+     {
+      "unit": "Exbibyte (2⁶⁰ B)",
+      "symbol": "EiB",
+      "value": "9.31322574615e-10"
+     },
+     {
+      "unit": "Kilobit",
+      "symbol": "kbit",
+      "value": "8589934.592"
+     },
+     {
+      "unit": "Megabit",
+      "symbol": "Mbit",
+      "value": "8589.934592"
+     },
+     {
+      "unit": "Gigabit",
+      "symbol": "Gbit",
+      "value": "8.589934592"
+     },
+     {
+      "unit": "Terabit",
+      "symbol": "Tbit",
+      "value": "0.008589934592"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "data-transfer-rate-converter",
+   "options": {
+    "value": "100",
+    "from_unit": "Mbps",
+    "to_unit": "MBps",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "12.5 MB/s",
+    "summary": "100 Mbit/s = 12.5 MB/s",
+    "quantity": "Transfer rate",
+    "value": "100",
+    "from": "Megabit per second (Mbit/s)",
+    "to": "Megabyte per second (MB/s)",
+    "converted": "12.5",
+    "factor": "1 Mbit/s = 0.125 MB/s",
+    "formula": "100 Mbit/s × 0.125 = 12.5 MB/s",
+    "baseUnit": "bit per second (bit/s)",
+    "inBaseUnit": "100000000 bit per second (bit/s)",
+    "note": "Internet speeds are in bits per second (Mbit/s); download tools show bytes per second (MB/s). 8 bits = 1 byte, so 100 Mbit/s = 12.5 MB/s.",
+    "bytesPerSecond": "12500000",
+    "megabytesPerMinute": "750",
+    "allUnits": [
+     {
+      "unit": "Bit per second",
+      "symbol": "bit/s",
+      "value": "100000000"
+     },
+     {
+      "unit": "Kilobit per second",
+      "symbol": "kbit/s",
+      "value": "100000"
+     },
+     {
+      "unit": "Megabit per second",
+      "symbol": "Mbit/s",
+      "value": "100"
+     },
+     {
+      "unit": "Gigabit per second",
+      "symbol": "Gbit/s",
+      "value": "0.1"
+     },
+     {
+      "unit": "Terabit per second",
+      "symbol": "Tbit/s",
+      "value": "0.0001"
+     },
+     {
+      "unit": "Byte per second",
+      "symbol": "B/s",
+      "value": "12500000"
+     },
+     {
+      "unit": "Kilobyte per second",
+      "symbol": "kB/s",
+      "value": "12500"
+     },
+     {
+      "unit": "Megabyte per second",
+      "symbol": "MB/s",
+      "value": "12.5"
+     },
+     {
+      "unit": "Gigabyte per second",
+      "symbol": "GB/s",
+      "value": "0.0125"
+     },
+     {
+      "unit": "Kibibyte per second",
+      "symbol": "KiB/s",
+      "value": "12207.03125"
+     },
+     {
+      "unit": "Mebibyte per second",
+      "symbol": "MiB/s",
+      "value": "11.9209289551"
+     },
+     {
+      "unit": "Gibibyte per second",
+      "symbol": "GiB/s",
+      "value": "0.0116415321827"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "css-typography-unit-converter",
+   "options": {
+    "value": "24",
+    "from_unit": "px",
+    "to_unit": "rem",
+    "base_font_px": 16,
+    "parent_font_px": 16,
+    "viewport_width_px": 1920,
+    "viewport_height_px": 1080,
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "1.5 rem",
+    "summary": "24 px = 1.5 rem",
+    "quantity": "CSS length",
+    "value": "24",
+    "from": "Pixel (px)",
+    "to": "rem (root font size) (rem)",
+    "converted": "1.5",
+    "factor": "1 px = 0.0625 rem",
+    "formula": "24 px × 0.0625 = 1.5 rem",
+    "baseUnit": "pixel (px)",
+    "inBaseUnit": "24 px",
+    "context": "rem = 16 px, em and % = 16 px, viewport = 1920 × 1080 px",
+    "note": "Absolute CSS units follow the web standard (1 in = 96 px = 72 pt), so cm, mm and in are not guaranteed to match a physical ruler on screen.",
+    "allUnits": [
+     {
+      "unit": "Pixel",
+      "symbol": "px",
+      "value": "24"
+     },
+     {
+      "unit": "Point (1/72 in)",
+      "symbol": "pt",
+      "value": "18"
+     },
+     {
+      "unit": "Pica (12 pt)",
+      "symbol": "pc",
+      "value": "1.5"
+     },
+     {
+      "unit": "Inch (96 px)",
+      "symbol": "in",
+      "value": "0.25"
+     },
+     {
+      "unit": "Centimetre",
+      "symbol": "cm",
+      "value": "0.635"
+     },
+     {
+      "unit": "Millimetre",
+      "symbol": "mm",
+      "value": "6.35"
+     },
+     {
+      "unit": "Quarter-millimetre",
+      "symbol": "Q",
+      "value": "25.4"
+     },
+     {
+      "unit": "em (parent font size)",
+      "symbol": "em",
+      "value": "1.5"
+     },
+     {
+      "unit": "rem (root font size)",
+      "symbol": "rem",
+      "value": "1.5"
+     },
+     {
+      "unit": "Percent of font size",
+      "symbol": "%",
+      "value": "150"
+     },
+     {
+      "unit": "1% of viewport width",
+      "symbol": "vw",
+      "value": "1.25"
+     },
+     {
+      "unit": "1% of viewport height",
+      "symbol": "vh",
+      "value": "2.22222222222"
+     },
+     {
+      "unit": "1% of the smaller viewport side",
+      "symbol": "vmin",
+      "value": "2.22222222222"
+     },
+     {
+      "unit": "1% of the larger viewport side",
+      "symbol": "vmax",
+      "value": "1.25"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "resolution-dpi-ppi-converter",
+   "options": {
+    "mode": "convert",
+    "value": "2400",
+    "from_unit": "px",
+    "to_unit": "in",
+    "dpi": 300,
+    "width_px": 1920,
+    "height_px": 1080,
+    "diagonal_in": 24,
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "8 in",
+    "summary": "2400 px at 300 DPI = 8 in",
+    "quantity": "Print length",
+    "mode": "Convert at a DPI",
+    "value": "2400",
+    "from": "Pixels (px)",
+    "to": "Inches (in)",
+    "converted": "8",
+    "dpi": "300",
+    "factor": "1 px = 0.00333333333333333 in at 300 DPI",
+    "formula": "2400 px × 0.00333333333333333 = 8 in",
+    "baseUnit": "inch (in)",
+    "inBaseUnit": "8 in",
+    "note": "Pixels = inches × DPI. Print at 300 DPI for sharp photos; 72 or 96 PPI is typical for screens.",
+    "allUnits": [
+     {
+      "unit": "Pixels",
+      "symbol": "px",
+      "value": "2400"
+     },
+     {
+      "unit": "Inches",
+      "symbol": "in",
+      "value": "8"
+     },
+     {
+      "unit": "Centimetres",
+      "symbol": "cm",
+      "value": "20.32"
+     },
+     {
+      "unit": "Millimetres",
+      "symbol": "mm",
+      "value": "203.2"
+     },
+     {
+      "unit": "Points (1/72 in)",
+      "symbol": "pt",
+      "value": "576"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "electrical-unit-converter",
+   "options": {
+    "value": "250",
+    "from_unit": "mA",
+    "to_unit": "A",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "0.25 A",
+    "summary": "250 mA = 0.25 A",
+    "quantity": "Current",
+    "value": "250",
+    "from": "Milliampere (mA)",
+    "to": "Ampere (A)",
+    "converted": "0.25",
+    "factor": "1 mA = 0.001 A",
+    "formula": "250 mA × 0.001 = 0.25 A",
+    "baseUnit": "ampere (A)",
+    "inBaseUnit": "0.25 ampere (A)",
+    "allUnits": [
+     {
+      "unit": "Microampere",
+      "symbol": "µA",
+      "value": "250000"
+     },
+     {
+      "unit": "Milliampere",
+      "symbol": "mA",
+      "value": "250"
+     },
+     {
+      "unit": "Ampere",
+      "symbol": "A",
+      "value": "0.25"
+     },
+     {
+      "unit": "Kiloampere",
+      "symbol": "kA",
+      "value": "0.00025"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "luminance-illuminance-converter",
+   "options": {
+    "value": "50",
+    "from_unit": "fc",
+    "to_unit": "lx",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "538.195520835 lx",
+    "summary": "50 fc = 538.195520835 lx",
+    "quantity": "Illuminance",
+    "value": "50",
+    "from": "Foot-candle (fc)",
+    "to": "Lux (lx)",
+    "converted": "538.195520835",
+    "factor": "1 fc = 10.7639104167097 lx",
+    "formula": "50 fc × 10.7639104167097 = 538.195520835 lx",
+    "baseUnit": "lux (lx)",
+    "inBaseUnit": "538.195520835 lux (lx)",
+    "note": "Illuminance is light falling on a surface: 1 foot-candle = 10.7639 lux.",
+    "allUnits": [
+     {
+      "unit": "Millilux",
+      "symbol": "mlx",
+      "value": "538195.520835"
+     },
+     {
+      "unit": "Lux",
+      "symbol": "lx",
+      "value": "538.195520835"
+     },
+     {
+      "unit": "Kilolux",
+      "symbol": "klx",
+      "value": "0.538195520835"
+     },
+     {
+      "unit": "Foot-candle",
+      "symbol": "fc",
+      "value": "50"
+     },
+     {
+      "unit": "Phot",
+      "symbol": "ph",
+      "value": "0.0538195520835"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "spl_to_pa",
+    "value": "94",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "1.00237446725 Pa",
+    "summary": "94 → 1.00237446725 Pa",
+    "mode": "Sound level (dB SPL) to pressure (Pa)",
+    "value": "94",
+    "converted": "1.00237446725",
+    "unit": "Pa",
+    "formula": "p = 20 µPa × 10^(dB ÷ 20)",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure).",
+    "typicalSound": "about 90 dB: a motorbike or lawn mower",
+    "referenceLevels": [
+     {
+      "decibels": "0",
+      "typicalSound": "the quietest sound a young person can hear"
+     },
+     {
+      "decibels": "20",
+      "typicalSound": "a whisper far away"
+     },
+     {
+      "decibels": "30",
+      "typicalSound": "a quiet library"
+     },
+     {
+      "decibels": "40",
+      "typicalSound": "a quiet room at night"
+     },
+     {
+      "decibels": "50",
+      "typicalSound": "light rain"
+     },
+     {
+      "decibels": "60",
+      "typicalSound": "normal conversation"
+     },
+     {
+      "decibels": "70",
+      "typicalSound": "a busy restaurant or vacuum cleaner"
+     },
+     {
+      "decibels": "80",
+      "typicalSound": "heavy city traffic"
+     },
+     {
+      "decibels": "90",
+      "typicalSound": "a motorbike or lawn mower"
+     },
+     {
+      "decibels": "100",
+      "typicalSound": "a nightclub or chainsaw"
+     },
+     {
+      "decibels": "110",
+      "typicalSound": "a rock concert"
+     },
+     {
+      "decibels": "120",
+      "typicalSound": "a siren nearby (pain threshold)"
+     },
+     {
+      "decibels": "140",
+      "typicalSound": "a jet engine at close range"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "radiation-dose-converter",
+   "options": {
+    "value": "5",
+    "from_unit": "mSv",
+    "to_unit": "mrem",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "500 mrem",
+    "summary": "5 mSv = 500 mrem",
+    "quantity": "Equivalent dose",
+    "value": "5",
+    "from": "Millisievert (mSv)",
+    "to": "Millirem (mrem)",
+    "converted": "500",
+    "factor": "1 mSv = 100 mrem",
+    "formula": "5 mSv × 100 = 500 mrem",
+    "baseUnit": "sievert (Sv)",
+    "inBaseUnit": "0.005 sievert (Sv)",
+    "note": "1 Sv = 100 rem. For X-rays and gamma rays 1 Gy of absorbed dose is 1 Sv of equivalent dose, but not for other radiation.",
+    "allUnits": [
+     {
+      "unit": "Nanosievert",
+      "symbol": "nSv",
+      "value": "5000000"
+     },
+     {
+      "unit": "Microsievert",
+      "symbol": "µSv",
+      "value": "5000"
+     },
+     {
+      "unit": "Millisievert",
+      "symbol": "mSv",
+      "value": "5"
+     },
+     {
+      "unit": "Sievert",
+      "symbol": "Sv",
+      "value": "0.005"
+     },
+     {
+      "unit": "Rem",
+      "symbol": "rem",
+      "value": "0.5"
+     },
+     {
+      "unit": "Millirem",
+      "symbol": "mrem",
+      "value": "500"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "cooking-measurement-converter",
+   "options": {
+    "value": "2",
+    "from_unit": "us_cup",
+    "to_unit": "ml",
+    "ingredient": "none",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "473.176473 mL",
+    "summary": "2 cup = 473.176473 mL",
+    "quantity": "Volume",
+    "value": "2",
+    "from": "Cup (US) (cup)",
+    "to": "Millilitre (mL)",
+    "converted": "473.176473",
+    "factor": "1 cup = 236.5882365 mL",
+    "formula": "2 cup × 236.5882365 = 473.176473 mL",
+    "baseUnit": "litre (L)",
+    "inBaseUnit": "0.473176473 litre (L)",
+    "note": "US cups, spoons and ounces are used (1 US cup = 236.5882365 mL); a metric cup is 250 mL.",
+    "allUnits": [
+     {
+      "unit": "Teaspoon (US)",
+      "symbol": "tsp",
+      "value": "96"
+     },
+     {
+      "unit": "Tablespoon (US)",
+      "symbol": "tbsp",
+      "value": "32"
+     },
+     {
+      "unit": "Fluid ounce (US)",
+      "symbol": "fl oz",
+      "value": "16"
+     },
+     {
+      "unit": "Cup (US)",
+      "symbol": "cup",
+      "value": "2"
+     },
+     {
+      "unit": "Pint (US)",
+      "symbol": "pt",
+      "value": "1"
+     },
+     {
+      "unit": "Quart (US)",
+      "symbol": "qt",
+      "value": "0.5"
+     },
+     {
+      "unit": "Gallon (US)",
+      "symbol": "gal",
+      "value": "0.125"
+     },
+     {
+      "unit": "Metric cup (250 mL)",
+      "symbol": "cup (metric)",
+      "value": "1.892705892"
+     },
+     {
+      "unit": "Millilitre",
+      "symbol": "mL",
+      "value": "473.176473"
+     },
+     {
+      "unit": "Centilitre",
+      "symbol": "cL",
+      "value": "47.3176473"
+     },
+     {
+      "unit": "Decilitre",
+      "symbol": "dL",
+      "value": "4.73176473"
+     },
+     {
+      "unit": "Litre",
+      "symbol": "L",
+      "value": "0.473176473"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "clothing-shoe-size-converter",
+   "options": {
+    "category": "mens-shoes",
+    "value": "9",
+    "from_system": "US",
+    "to_system": "EU",
+    "all_units": true
+   },
+   "ok": {
+    "answer": "EU 42",
+    "summary": "Men's shoes: US 9 = EU 42",
+    "category": "Men's shoes",
+    "from": "US 9",
+    "to": "EU",
+    "converted": "42",
+    "formula": "foot length (cm) → US = 3 × inches − 22.3 (men; women +1.5), UK = US − 1 (men) or US − 2 (women), EU = (cm + 1.5) × 1.5",
+    "footLengthCm": "26.5",
+    "note": "Sizes are approximate: brands, countries and fits differ. Check the maker's own size chart, and measure your foot or body when buying online.",
+    "allSizes": [
+     {
+      "system": "US",
+      "size": "9"
+     },
+     {
+      "system": "UK",
+      "size": "8"
+     },
+     {
+      "system": "EU",
+      "size": "42"
+     },
+     {
+      "system": "Foot length (cm)",
+      "size": "26.5"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "paper-size-converter",
+   "options": {
+    "size": "a4",
+    "compare_to": "letter",
+    "unit": "mm",
+    "orientation": "portrait",
+    "dpi": 300,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "210 × 297 mm",
+    "summary": "A4 (portrait) = 210 × 297 mm",
+    "paper": "A4",
+    "orientation": "portrait",
+    "width": "210",
+    "height": "297",
+    "unit": "mm",
+    "widthMm": "210",
+    "heightMm": "297",
+    "widthInches": "8.26771653543",
+    "heightInches": "11.6929133858",
+    "widthPoints": "595.275590551",
+    "heightPoints": "841.88976378",
+    "pixelsAtDpi": "2480 × 3508 px at 300 DPI",
+    "formula": "ISO 216 sizes (A, B, C) are exact millimetre sizes; US sizes are inches × 25.4 mm.",
+    "compareTo": "US Letter",
+    "areaDifference": "A4 is 3.394% larger than US Letter",
+    "fitScalePercent": "94.074",
+    "fitNote": "To print A4 on US Letter without cropping, scale it to 94.07%.",
+    "allSizes": [
+     {
+      "paper": "A0",
+      "width": "841",
+      "height": "1189",
+      "unit": "mm"
+     },
+     {
+      "paper": "A1",
+      "width": "594",
+      "height": "841",
+      "unit": "mm"
+     },
+     {
+      "paper": "A2",
+      "width": "420",
+      "height": "594",
+      "unit": "mm"
+     },
+     {
+      "paper": "A3",
+      "width": "297",
+      "height": "420",
+      "unit": "mm"
+     },
+     {
+      "paper": "A4",
+      "width": "210",
+      "height": "297",
+      "unit": "mm"
+     },
+     {
+      "paper": "A5",
+      "width": "148",
+      "height": "210",
+      "unit": "mm"
+     },
+     {
+      "paper": "A6",
+      "width": "105",
+      "height": "148",
+      "unit": "mm"
+     },
+     {
+      "paper": "A7",
+      "width": "74",
+      "height": "105",
+      "unit": "mm"
+     },
+     {
+      "paper": "A8",
+      "width": "52",
+      "height": "74",
+      "unit": "mm"
+     },
+     {
+      "paper": "A9",
+      "width": "37",
+      "height": "52",
+      "unit": "mm"
+     },
+     {
+      "paper": "A10",
+      "width": "26",
+      "height": "37",
+      "unit": "mm"
+     },
+     {
+      "paper": "B0",
+      "width": "1000",
+      "height": "1414",
+      "unit": "mm"
+     },
+     {
+      "paper": "B1",
+      "width": "707",
+      "height": "1000",
+      "unit": "mm"
+     },
+     {
+      "paper": "B2",
+      "width": "500",
+      "height": "707",
+      "unit": "mm"
+     },
+     {
+      "paper": "B3",
+      "width": "353",
+      "height": "500",
+      "unit": "mm"
+     },
+     {
+      "paper": "B4",
+      "width": "250",
+      "height": "353",
+      "unit": "mm"
+     },
+     {
+      "paper": "B5",
+      "width": "176",
+      "height": "250",
+      "unit": "mm"
+     },
+     {
+      "paper": "B6",
+      "width": "125",
+      "height": "176",
+      "unit": "mm"
+     },
+     {
+      "paper": "C4 envelope",
+      "width": "229",
+      "height": "324",
+      "unit": "mm"
+     },
+     {
+      "paper": "C5 envelope",
+      "width": "162",
+      "height": "229",
+      "unit": "mm"
+     },
+     {
+      "paper": "C6 envelope",
+      "width": "114",
+      "height": "162",
+      "unit": "mm"
+     },
+     {
+      "paper": "DL envelope",
+      "width": "110",
+      "height": "220",
+      "unit": "mm"
+     },
+     {
+      "paper": "US Letter",
+      "width": "215.9",
+      "height": "279.4",
+      "unit": "mm"
+     },
+     {
+      "paper": "US Legal",
+      "width": "215.9",
+      "height": "355.6",
+      "unit": "mm"
+     },
+     {
+      "paper": "Tabloid / Ledger",
+      "width": "279.4",
+      "height": "431.8",
+      "unit": "mm"
+     },
+     {
+      "paper": "Executive",
+      "width": "184.15",
+      "height": "266.7",
+      "unit": "mm"
+     },
+     {
+      "paper": "Statement / Half Letter",
+      "width": "139.7",
+      "height": "215.9",
+      "unit": "mm"
+     },
+     {
+      "paper": "Junior Legal",
+      "width": "127",
+      "height": "203.2",
+      "unit": "mm"
+     },
+     {
+      "paper": "Folio",
+      "width": "210",
+      "height": "330",
+      "unit": "mm"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "metric-si-prefix-converter",
+   "options": {
+    "value": "2.5",
+    "from_unit": "kilo",
+    "to_unit": "base",
+    "digits": 12,
+    "all_units": true
+   },
+   "ok": {
+    "answer": "2500",
+    "summary": "2.5 k = 2500 (no prefix)",
+    "quantity": "SI prefix",
+    "value": "2.5",
+    "from": "kilo (10³) (k)",
+    "to": "no prefix (10⁰)",
+    "converted": "2500",
+    "factor": "1 kilo = 1e+3 no",
+    "formula": "2.5 × 1e+3 = 2500",
+    "baseUnit": "no prefix (×1)",
+    "inBaseUnit": "2500",
+    "scientific": "2.5e+3",
+    "suggestedPrefix": "2.5 k",
+    "allUnits": [
+     {
+      "unit": "yotta (10²⁴)",
+      "symbol": "Y",
+      "value": "2.5e-21"
+     },
+     {
+      "unit": "zetta (10²¹)",
+      "symbol": "Z",
+      "value": "2.5e-18"
+     },
+     {
+      "unit": "exa (10¹⁸)",
+      "symbol": "E",
+      "value": "2.5e-15"
+     },
+     {
+      "unit": "peta (10¹⁵)",
+      "symbol": "P",
+      "value": "2.5e-12"
+     },
+     {
+      "unit": "tera (10¹²)",
+      "symbol": "T",
+      "value": "2.5e-9"
+     },
+     {
+      "unit": "giga (10⁹)",
+      "symbol": "G",
+      "value": "0.0000025"
+     },
+     {
+      "unit": "mega (10⁶)",
+      "symbol": "M",
+      "value": "0.0025"
+     },
+     {
+      "unit": "kilo (10³)",
+      "symbol": "k",
+      "value": "2.5"
+     },
+     {
+      "unit": "hecto (10²)",
+      "symbol": "h",
+      "value": "25"
+     },
+     {
+      "unit": "deca (10¹)",
+      "symbol": "da",
+      "value": "250"
+     },
+     {
+      "unit": "no prefix (10⁰)",
+      "symbol": "-",
+      "value": "2500"
+     },
+     {
+      "unit": "deci (10⁻¹)",
+      "symbol": "d",
+      "value": "25000"
+     },
+     {
+      "unit": "centi (10⁻²)",
+      "symbol": "c",
+      "value": "250000"
+     },
+     {
+      "unit": "milli (10⁻³)",
+      "symbol": "m",
+      "value": "2500000"
+     },
+     {
+      "unit": "micro (10⁻⁶)",
+      "symbol": "µ",
+      "value": "2500000000"
+     },
+     {
+      "unit": "nano (10⁻⁹)",
+      "symbol": "n",
+      "value": "2500000000000"
+     },
+     {
+      "unit": "pico (10⁻¹²)",
+      "symbol": "p",
+      "value": "2500000000000000"
+     },
+     {
+      "unit": "femto (10⁻¹⁵)",
+      "symbol": "f",
+      "value": "2500000000000000000"
+     },
+     {
+      "unit": "atto (10⁻¹⁸)",
+      "symbol": "a",
+      "value": "2.5e+21"
+     },
+     {
+      "unit": "zepto (10⁻²¹)",
+      "symbol": "z",
+      "value": "2.5e+24"
+     },
+     {
+      "unit": "yocto (10⁻²⁴)",
+      "symbol": "y",
+      "value": "2.5e+27"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "length-distance-converter",
+   "options": {
+    "value": "1",
+    "from_unit": "ly",
+    "to_unit": "nm",
+    "digits": 30
+   },
+   "ok": {
+    "answer": "9.4607304725808e+24 nm",
+    "summary": "1 ly = 9.4607304725808e+24 nm",
+    "quantity": "Length",
+    "value": "1",
+    "from": "Light year (ly)",
+    "to": "Nanometre (nm)",
+    "converted": "9.4607304725808e+24",
+    "factor": "1 ly = 9.4607304725808e+24 nm",
+    "formula": "1 ly × 9.4607304725808e+24 = 9.4607304725808e+24 nm",
+    "baseUnit": "metre (m)",
+    "inBaseUnit": "9460730472580800 metre (m)",
+    "allUnits": [
+     {
+      "unit": "Nanometre",
+      "symbol": "nm",
+      "value": "9.4607304725808e+24"
+     },
+     {
+      "unit": "Micrometre",
+      "symbol": "µm",
+      "value": "9.4607304725808e+21"
+     },
+     {
+      "unit": "Millimetre",
+      "symbol": "mm",
+      "value": "9460730472580800000"
+     },
+     {
+      "unit": "Centimetre",
+      "symbol": "cm",
+      "value": "946073047258080000"
+     },
+     {
+      "unit": "Metre",
+      "symbol": "m",
+      "value": "9460730472580800"
+     },
+     {
+      "unit": "Kilometre",
+      "symbol": "km",
+      "value": "9460730472580.8"
+     },
+     {
+      "unit": "Inch",
+      "symbol": "in",
+      "value": "372469703644913385.826771653543"
+     },
+     {
+      "unit": "Foot",
+      "symbol": "ft",
+      "value": "31039141970409448.8188976377953"
+     },
+     {
+      "unit": "Yard",
+      "symbol": "yd",
+      "value": "10346380656803149.6062992125984"
+     },
+     {
+      "unit": "Mile",
+      "symbol": "mi",
+      "value": "5878625373183.60773085182534001"
+     },
+     {
+      "unit": "Nautical mile",
+      "symbol": "nmi",
+      "value": "5108385784330.88552915766738661"
+     },
+     {
+      "unit": "Thou (mil)",
+      "symbol": "mil",
+      "value": "372469703644913385826.771653543"
+     },
+     {
+      "unit": "Fathom",
+      "symbol": "ftm",
+      "value": "5173190328401574.80314960629921"
+     },
+     {
+      "unit": "Furlong",
+      "symbol": "fur",
+      "value": "47029002985468.8618468146027201"
+     },
+     {
+      "unit": "Ångström",
+      "symbol": "Å",
+      "value": "9.4607304725808e+25"
+     },
+     {
+      "unit": "Astronomical unit",
+      "symbol": "au",
+      "value": "63241.0770842662802686535831823"
+     },
+     {
+      "unit": "Light year",
+      "symbol": "ly",
+      "value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "length-distance-converter",
+   "options": {
+    "value": 1e-09,
+    "from_unit": "mm",
+    "to_unit": "km"
+   },
+   "ok": {
+    "answer": "1e-15 km",
+    "summary": "1e-9 mm = 1e-15 km",
+    "quantity": "Length",
+    "value": "1e-9",
+    "from": "Millimetre (mm)",
+    "to": "Kilometre (km)",
+    "converted": "1e-15",
+    "factor": "1 mm = 0.000001 km",
+    "formula": "1e-9 mm × 0.000001 = 1e-15 km",
+    "baseUnit": "metre (m)",
+    "inBaseUnit": "1e-12 metre (m)",
+    "allUnits": [
+     {
+      "unit": "Nanometre",
+      "symbol": "nm",
+      "value": "0.001"
+     },
+     {
+      "unit": "Micrometre",
+      "symbol": "µm",
+      "value": "0.000001"
+     },
+     {
+      "unit": "Millimetre",
+      "symbol": "mm",
+      "value": "1e-9"
+     },
+     {
+      "unit": "Centimetre",
+      "symbol": "cm",
+      "value": "1e-10"
+     },
+     {
+      "unit": "Metre",
+      "symbol": "m",
+      "value": "1e-12"
+     },
+     {
+      "unit": "Kilometre",
+      "symbol": "km",
+      "value": "1e-15"
+     },
+     {
+      "unit": "Inch",
+      "symbol": "in",
+      "value": "3.93700787402e-11"
+     },
+     {
+      "unit": "Foot",
+      "symbol": "ft",
+      "value": "3.28083989501e-12"
+     },
+     {
+      "unit": "Yard",
+      "symbol": "yd",
+      "value": "1.09361329834e-12"
+     },
+     {
+      "unit": "Mile",
+      "symbol": "mi",
+      "value": "6.21371192237e-16"
+     },
+     {
+      "unit": "Nautical mile",
+      "symbol": "nmi",
+      "value": "5.39956803456e-16"
+     },
+     {
+      "unit": "Thou (mil)",
+      "symbol": "mil",
+      "value": "3.93700787402e-8"
+     },
+     {
+      "unit": "Fathom",
+      "symbol": "ftm",
+      "value": "5.46806649169e-13"
+     },
+     {
+      "unit": "Furlong",
+      "symbol": "fur",
+      "value": "4.9709695379e-15"
+     },
+     {
+      "unit": "Ångström",
+      "symbol": "Å",
+      "value": "0.01"
+     },
+     {
+      "unit": "Astronomical unit",
+      "symbol": "au",
+      "value": "6.68458712227e-24"
+     },
+     {
+      "unit": "Light year",
+      "symbol": "ly",
+      "value": "1.05700083402e-28"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "length-distance-converter",
+   "options": {
+    "value": "abc",
+    "from_unit": "km",
+    "to_unit": "mi"
+   },
+   "error": {
+    "code": "INVALID_NUMBER",
+    "message": "The value must be a plain number such as 12.5 or 1e6 (no words, NaN or Infinity)."
+   }
+  },
+  {
+   "slug": "length-distance-converter",
+   "options": {
+    "value": "5",
+    "from_unit": "KM",
+    "to_unit": "parsec"
+   },
+   "error": {
+    "code": "INVALID_UNIT",
+    "message": "Unknown to unit 'parsec'. Pick one from the list."
+   }
+  },
+  {
+   "slug": "weight-mass-converter",
+   "options": {
+    "value": "1",
+    "from_unit": "ozt",
+    "to_unit": "g",
+    "all_units": false
+   },
+   "ok": {
+    "answer": "31.1034768 g",
+    "summary": "1 oz t = 31.1034768 g",
+    "quantity": "Mass",
+    "value": "1",
+    "from": "Troy ounce (oz t)",
+    "to": "Gram (g)",
+    "converted": "31.1034768",
+    "factor": "1 oz t = 31.1034768 g",
+    "formula": "1 oz t × 31.1034768 = 31.1034768 g",
+    "baseUnit": "kilogram (kg)",
+    "inBaseUnit": "0.0311034768 kilogram (kg)",
+    "note": "Mass is shown in avoirdupois units (1 lb = 0.45359237 kg); troy ounces and carats are for metals and gems."
+   }
+  },
+  {
+   "slug": "temperature-converter",
+   "options": {
+    "value": "-500",
+    "from_unit": "C",
+    "to_unit": "F"
+   },
+   "error": {
+    "code": "BELOW_ABSOLUTE_ZERO",
+    "message": "-500 °C is below absolute zero (0 K = −273.15 °C = −459.67 °F), which cannot exist."
+   }
+  },
+  {
+   "slug": "temperature-converter",
+   "options": {
+    "value": "451",
+    "from_unit": "F",
+    "to_unit": "Re"
+   },
+   "ok": {
+    "answer": "186.222222222 °Ré",
+    "summary": "451 °F = 186.222222222 °Ré",
+    "quantity": "Temperature",
+    "value": "451",
+    "from": "Fahrenheit (°F)",
+    "to": "Réaumur (°Ré)",
+    "converted": "186.222222222",
+    "factor": "Temperature scales have different zero points, so one factor is not enough.",
+    "formula": "K = (°F + 459.67) × 5/9, then °Ré = (K − 273.15) × 4/5",
+    "baseUnit": "kelvin (K)",
+    "inBaseUnit": "505.927777778 K",
+    "allUnits": [
+     {
+      "unit": "Celsius",
+      "symbol": "°C",
+      "value": "232.777777778"
+     },
+     {
+      "unit": "Fahrenheit",
+      "symbol": "°F",
+      "value": "451"
+     },
+     {
+      "unit": "Kelvin",
+      "symbol": "K",
+      "value": "505.927777778"
+     },
+     {
+      "unit": "Rankine",
+      "symbol": "°R",
+      "value": "910.67"
+     },
+     {
+      "unit": "Réaumur",
+      "symbol": "°Ré",
+      "value": "186.222222222"
+     }
+    ],
+    "landmarks": [
+     {
+      "point": "Absolute zero",
+      "celsius": "-273.15",
+      "fahrenheit": "-459.67",
+      "kelvin": "0"
+     },
+     {
+      "point": "Water freezes",
+      "celsius": "0",
+      "fahrenheit": "32",
+      "kelvin": "273.15"
+     },
+     {
+      "point": "Room temperature",
+      "celsius": "20",
+      "fahrenheit": "68",
+      "kelvin": "293.15"
+     },
+     {
+      "point": "Human body",
+      "celsius": "37",
+      "fahrenheit": "98.6",
+      "kelvin": "310.15"
+     },
+     {
+      "point": "Water boils (sea level)",
+      "celsius": "100",
+      "fahrenheit": "212",
+      "kelvin": "373.15"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "temperature-converter",
+   "options": {
+    "value": "0",
+    "from_unit": "K",
+    "to_unit": "R",
+    "digits": 5
+   },
+   "ok": {
+    "answer": "0 °R",
+    "summary": "0 K = 0 °R",
+    "quantity": "Temperature",
+    "value": "0",
+    "from": "Kelvin (K)",
+    "to": "Rankine (°R)",
+    "converted": "0",
+    "factor": "Temperature scales have different zero points, so one factor is not enough.",
+    "formula": "K = K, then °R = K × 9/5",
+    "baseUnit": "kelvin (K)",
+    "inBaseUnit": "0 K",
+    "allUnits": [
+     {
+      "unit": "Celsius",
+      "symbol": "°C",
+      "value": "-273.15"
+     },
+     {
+      "unit": "Fahrenheit",
+      "symbol": "°F",
+      "value": "-459.67"
+     },
+     {
+      "unit": "Kelvin",
+      "symbol": "K",
+      "value": "0"
+     },
+     {
+      "unit": "Rankine",
+      "symbol": "°R",
+      "value": "0"
+     },
+     {
+      "unit": "Réaumur",
+      "symbol": "°Ré",
+      "value": "-218.52"
+     }
+    ],
+    "landmarks": [
+     {
+      "point": "Absolute zero",
+      "celsius": "-273.15",
+      "fahrenheit": "-459.67",
+      "kelvin": "0"
+     },
+     {
+      "point": "Water freezes",
+      "celsius": "0",
+      "fahrenheit": "32",
+      "kelvin": "273.15"
+     },
+     {
+      "point": "Room temperature",
+      "celsius": "20",
+      "fahrenheit": "68",
+      "kelvin": "293.15"
+     },
+     {
+      "point": "Human body",
+      "celsius": "37",
+      "fahrenheit": "98.6",
+      "kelvin": "310.15"
+     },
+     {
+      "point": "Water boils (sea level)",
+      "celsius": "100",
+      "fahrenheit": "212",
+      "kelvin": "373.15"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "area-converter",
+   "options": {
+    "value": "-1",
+    "from_unit": "m2",
+    "to_unit": "ft2"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "The value cannot be negative for this kind of measurement."
+   }
+  },
+  {
+   "slug": "speed-velocity-converter",
+   "options": {
+    "value": "1",
+    "from_unit": "mach",
+    "to_unit": "kmh"
+   },
+   "ok": {
+    "answer": "1225.044 km/h",
+    "summary": "1 Mach = 1225.044 km/h",
+    "quantity": "Speed",
+    "value": "1",
+    "from": "Mach (sea level, 15 °C) (Mach)",
+    "to": "Kilometre per hour (km/h)",
+    "converted": "1225.044",
+    "factor": "1 Mach = 1225.044 km/h",
+    "formula": "1 Mach × 1225.044 = 1225.044 km/h",
+    "baseUnit": "metre per second (m/s)",
+    "inBaseUnit": "340.29 metre per second (m/s)",
+    "note": "Mach is shown at sea level and 15 °C (340.29 m/s); the real speed of sound changes with temperature and altitude.",
+    "allUnits": [
+     {
+      "unit": "Metre per second",
+      "symbol": "m/s",
+      "value": "340.29"
+     },
+     {
+      "unit": "Kilometre per hour",
+      "symbol": "km/h",
+      "value": "1225.044"
+     },
+     {
+      "unit": "Mile per hour",
+      "symbol": "mph",
+      "value": "761.207050823"
+     },
+     {
+      "unit": "Knot",
+      "symbol": "kn",
+      "value": "661.470842333"
+     },
+     {
+      "unit": "Foot per second",
+      "symbol": "ft/s",
+      "value": "1116.43700787"
+     },
+     {
+      "unit": "Centimetre per second",
+      "symbol": "cm/s",
+      "value": "34029"
+     },
+     {
+      "unit": "Mach (sea level, 15 °C)",
+      "symbol": "Mach",
+      "value": "1"
+     },
+     {
+      "unit": "Speed of light",
+      "symbol": "c",
+      "value": "0.00000113508525955"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "angle-converter",
+   "options": {
+    "value": "1",
+    "from_unit": "rad",
+    "to_unit": "deg",
+    "digits": 20
+   },
+   "ok": {
+    "answer": "57.295779513082320877 °",
+    "summary": "1 rad = 57.295779513082320877 °",
+    "quantity": "Angle",
+    "value": "1",
+    "from": "Radian (rad)",
+    "to": "Degree (°)",
+    "converted": "57.295779513082320877",
+    "factor": "1 rad = 57.2957795130823 °",
+    "formula": "1 rad × 57.2957795130823 = 57.295779513082320877 °",
+    "baseUnit": "degree (°)",
+    "inBaseUnit": "57.295779513082320877 degree (°)",
+    "allUnits": [
+     {
+      "unit": "Degree",
+      "symbol": "°",
+      "value": "57.295779513082320877"
+     },
+     {
+      "unit": "Radian",
+      "symbol": "rad",
+      "value": "1"
+     },
+     {
+      "unit": "Gradian (gon)",
+      "symbol": "gon",
+      "value": "63.661977236758134308"
+     },
+     {
+      "unit": "Arcminute",
+      "symbol": "′",
+      "value": "3437.7467707849392526"
+     },
+     {
+      "unit": "Arcsecond",
+      "symbol": "″",
+      "value": "206264.80624709635516"
+     },
+     {
+      "unit": "Full turn (revolution)",
+      "symbol": "turn",
+      "value": "0.15915494309189533577"
+     },
+     {
+      "unit": "Milliradian",
+      "symbol": "mrad",
+      "value": "1000"
+     },
+     {
+      "unit": "NATO mil (1/6400 turn)",
+      "symbol": "mil",
+      "value": "1018.5916357881301489"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "fuel-economy-converter",
+   "options": {
+    "value": "5.6",
+    "from_unit": "l100km",
+    "to_unit": "mpg_uk"
+   },
+   "ok": {
+    "answer": "50.443024345 mpg (UK)",
+    "summary": "5.6 L/100 km = 50.443024345 mpg (UK)",
+    "quantity": "Fuel economy",
+    "value": "5.6",
+    "from": "Litres per 100 kilometres (L/100 km)",
+    "to": "Miles per UK gallon (mpg (UK))",
+    "converted": "50.443024345",
+    "factor": "Reciprocal units: L/100 km and mpg (UK) are converted through kilometre per litre (km/L)",
+    "formula": "mpg (UK) = 100 ÷ L/100 km",
+    "baseUnit": "kilometre per litre (km/L)",
+    "inBaseUnit": "17.8571428571 kilometre per litre (km/L)",
+    "note": "US and UK (imperial) gallons are different sizes, so mpg (US) and mpg (UK) differ by about 20%.",
+    "costNote": "Lower is better for L/100 km and gal/100 mi; higher is better for km/L and mpg.",
+    "allUnits": [
+     {
+      "unit": "Kilometres per litre",
+      "symbol": "km/L",
+      "value": "17.8571428571"
+     },
+     {
+      "unit": "Litres per 100 kilometres",
+      "symbol": "L/100 km",
+      "value": "5.6"
+     },
+     {
+      "unit": "Miles per US gallon",
+      "symbol": "mpg (US)",
+      "value": "42.0026041667"
+     },
+     {
+      "unit": "Miles per UK gallon",
+      "symbol": "mpg (UK)",
+      "value": "50.443024345"
+     },
+     {
+      "unit": "Miles per litre",
+      "symbol": "mi/L",
+      "value": "11.0959141471"
+     },
+     {
+      "unit": "US gallons per 100 miles",
+      "symbol": "gal/100 mi (US)",
+      "value": "2.38080476161"
+     },
+     {
+      "unit": "Kilometres per US gallon",
+      "symbol": "km/gal (US)",
+      "value": "67.596639"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "fuel-economy-converter",
+   "options": {
+    "value": "0",
+    "from_unit": "mpg_us",
+    "to_unit": "l100km"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "The value must be greater than zero (a fuel economy of zero or less cannot be converted)."
+   }
+  },
+  {
+   "slug": "data-storage-converter",
+   "options": {
+    "value": "1",
+    "from_unit": "TiB",
+    "to_unit": "bit"
+   },
+   "ok": {
+    "answer": "8796093022210 bit",
+    "summary": "1 TiB = 8796093022210 bit",
+    "quantity": "Data size",
+    "value": "1",
+    "from": "Tebibyte (2⁴⁰ B) (TiB)",
+    "to": "Bit (bit)",
+    "converted": "8796093022210",
+    "factor": "1 TiB = 8796093022208 bit",
+    "formula": "1 TiB × 8796093022208 = 8796093022210 bit",
+    "baseUnit": "byte (B)",
+    "inBaseUnit": "1099511627780 byte (B)",
+    "note": "Decimal (SI) units: 1 GB = 1,000,000,000 bytes. Binary (IEC) units: 1 GiB = 1,073,741,824 bytes (1,024³). Drives are sold in GB, operating systems often show GiB.",
+    "fromStandard": "IEC binary (powers of 1,024)",
+    "toStandard": "Basic unit",
+    "bits": "8796093022210",
+    "allUnits": [
+     {
+      "unit": "Bit",
+      "symbol": "bit",
+      "value": "8796093022210"
+     },
+     {
+      "unit": "Nibble (4 bits)",
+      "symbol": "nibble",
+      "value": "2199023255550"
+     },
+     {
+      "unit": "Byte",
+      "symbol": "B",
+      "value": "1099511627780"
+     },
+     {
+      "unit": "Kilobyte (1,000 B)",
+      "symbol": "kB",
+      "value": "1099511627.78"
+     },
+     {
+      "unit": "Megabyte (10⁶ B)",
+      "symbol": "MB",
+      "value": "1099511.62778"
+     },
+     {
+      "unit": "Gigabyte (10⁹ B)",
+      "symbol": "GB",
+      "value": "1099.51162778"
+     },
+     {
+      "unit": "Terabyte (10¹² B)",
+      "symbol": "TB",
+      "value": "1.09951162778"
+     },
+     {
+      "unit": "Petabyte (10¹⁵ B)",
+      "symbol": "PB",
+      "value": "0.00109951162778"
+     },
+     {
+      "unit": "Exabyte (10¹⁸ B)",
+      "symbol": "EB",
+      "value": "0.00000109951162778"
+     },
+     {
+      "unit": "Kibibyte (1,024 B)",
+      "symbol": "KiB",
+      "value": "1073741824"
+     },
+     {
+      "unit": "Mebibyte (2²⁰ B)",
+      "symbol": "MiB",
+      "value": "1048576"
+     },
+     {
+      "unit": "Gibibyte (2³⁰ B)",
+      "symbol": "GiB",
+      "value": "1024"
+     },
+     {
+      "unit": "Tebibyte (2⁴⁰ B)",
+      "symbol": "TiB",
+      "value": "1"
+     },
+     {
+      "unit": "Pebibyte (2⁵⁰ B)",
+      "symbol": "PiB",
+      "value": "0.0009765625"
+     },
+     {
+      "unit": "Exbibyte (2⁶⁰ B)",
+      "symbol": "EiB",
+      "value": "0.000000953674316406"
+     },
+     {
+      "unit": "Kilobit",
+      "symbol": "kbit",
+      "value": "8796093022.21"
+     },
+     {
+      "unit": "Megabit",
+      "symbol": "Mbit",
+      "value": "8796093.02221"
+     },
+     {
+      "unit": "Gigabit",
+      "symbol": "Gbit",
+      "value": "8796.09302221"
+     },
+     {
+      "unit": "Terabit",
+      "symbol": "Tbit",
+      "value": "8.79609302221"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "css-typography-unit-converter",
+   "options": {
+    "value": "50",
+    "from_unit": "vw",
+    "to_unit": "rem",
+    "base_font_px": 20,
+    "viewport_width_px": 1440
+   },
+   "ok": {
+    "answer": "36 rem",
+    "summary": "50 vw = 36 rem",
+    "quantity": "CSS length",
+    "value": "50",
+    "from": "1% of viewport width (vw)",
+    "to": "rem (root font size) (rem)",
+    "converted": "36",
+    "factor": "1 vw = 0.72 rem",
+    "formula": "50 vw × 0.72 = 36 rem",
+    "baseUnit": "pixel (px)",
+    "inBaseUnit": "720 px",
+    "context": "rem = 20 px, em and % = 16 px, viewport = 1440 × 1080 px",
+    "note": "Absolute CSS units follow the web standard (1 in = 96 px = 72 pt), so cm, mm and in are not guaranteed to match a physical ruler on screen.",
+    "allUnits": [
+     {
+      "unit": "Pixel",
+      "symbol": "px",
+      "value": "720"
+     },
+     {
+      "unit": "Point (1/72 in)",
+      "symbol": "pt",
+      "value": "540"
+     },
+     {
+      "unit": "Pica (12 pt)",
+      "symbol": "pc",
+      "value": "45"
+     },
+     {
+      "unit": "Inch (96 px)",
+      "symbol": "in",
+      "value": "7.5"
+     },
+     {
+      "unit": "Centimetre",
+      "symbol": "cm",
+      "value": "19.05"
+     },
+     {
+      "unit": "Millimetre",
+      "symbol": "mm",
+      "value": "190.5"
+     },
+     {
+      "unit": "Quarter-millimetre",
+      "symbol": "Q",
+      "value": "762"
+     },
+     {
+      "unit": "em (parent font size)",
+      "symbol": "em",
+      "value": "45"
+     },
+     {
+      "unit": "rem (root font size)",
+      "symbol": "rem",
+      "value": "36"
+     },
+     {
+      "unit": "Percent of font size",
+      "symbol": "%",
+      "value": "4500"
+     },
+     {
+      "unit": "1% of viewport width",
+      "symbol": "vw",
+      "value": "50"
+     },
+     {
+      "unit": "1% of viewport height",
+      "symbol": "vh",
+      "value": "66.6666666667"
+     },
+     {
+      "unit": "1% of the smaller viewport side",
+      "symbol": "vmin",
+      "value": "66.6666666667"
+     },
+     {
+      "unit": "1% of the larger viewport side",
+      "symbol": "vmax",
+      "value": "50"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "resolution-dpi-ppi-converter",
+   "options": {
+    "mode": "screen_ppi",
+    "width_px": 2560,
+    "height_px": 1440,
+    "diagonal_in": 27
+   },
+   "ok": {
+    "answer": "108.785539263 PPI",
+    "summary": "2560 × 1440 px on a 27 in screen = 108.785539263 PPI",
+    "mode": "Screen pixel density (PPI)",
+    "ppi": "108.785539263",
+    "megapixels": "3.6864",
+    "aspectRatio": "16:9",
+    "physicalWidthInches": "23.5325395024",
+    "physicalHeightInches": "13.2370534701",
+    "physicalWidthCm": "59.772650336",
+    "physicalHeightCm": "33.622115814",
+    "pixelPitchMm": "0.233486915375",
+    "formula": "PPI = √(width² + height²) ÷ diagonal"
+   }
+  },
+  {
+   "slug": "resolution-dpi-ppi-converter",
+   "options": {
+    "mode": "convert",
+    "value": "21",
+    "from_unit": "cm",
+    "to_unit": "px",
+    "dpi": 150
+   },
+   "ok": {
+    "answer": "1240.15748031 px",
+    "summary": "21 cm at 150 DPI = 1240.15748031 px",
+    "quantity": "Print length",
+    "mode": "Convert at a DPI",
+    "value": "21",
+    "from": "Centimetres (cm)",
+    "to": "Pixels (px)",
+    "converted": "1240.15748031",
+    "dpi": "150",
+    "factor": "1 cm = 59.0551181102362 px at 150 DPI",
+    "formula": "21 cm × 59.0551181102362 = 1240.15748031 px",
+    "baseUnit": "inch (in)",
+    "inBaseUnit": "8.26771653543 in",
+    "note": "Pixels = inches × DPI. Print at 300 DPI for sharp photos; 72 or 96 PPI is typical for screens.",
+    "allUnits": [
+     {
+      "unit": "Pixels",
+      "symbol": "px",
+      "value": "1240.15748031"
+     },
+     {
+      "unit": "Inches",
+      "symbol": "in",
+      "value": "8.26771653543"
+     },
+     {
+      "unit": "Centimetres",
+      "symbol": "cm",
+      "value": "21"
+     },
+     {
+      "unit": "Millimetres",
+      "symbol": "mm",
+      "value": "210"
+     },
+     {
+      "unit": "Points (1/72 in)",
+      "symbol": "pt",
+      "value": "595.275590551"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "resolution-dpi-ppi-converter",
+   "options": {
+    "mode": "warp"
+   },
+   "error": {
+    "code": "INVALID_UNIT",
+    "message": "Unknown mode. Choose 'convert' (pixels, inches, cm at a DPI) or 'screen_ppi' (pixel density of a screen)."
+   }
+  },
+  {
+   "slug": "electrical-unit-converter",
+   "options": {
+    "value": "3000",
+    "from_unit": "mAh",
+    "to_unit": "V"
+   },
+   "error": {
+    "code": "INVALID_UNIT",
+    "message": "Cannot convert charge (mAh) to voltage (V): they measure different things. Pick two units of the same electrical quantity (for example volts and millivolts, or mAh and Ah)."
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "pa_to_spl",
+    "value": "1"
+   },
+   "ok": {
+    "answer": "93.9794000867 dB SPL",
+    "summary": "1 → 93.9794000867 dB SPL",
+    "mode": "Pressure (Pa) to sound level (dB SPL)",
+    "value": "1",
+    "converted": "93.9794000867",
+    "unit": "dB SPL",
+    "formula": "dB = 20 × log10(p ÷ 20 µPa)",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure).",
+    "typicalSound": "about 90 dB: a motorbike or lawn mower",
+    "referenceLevels": [
+     {
+      "decibels": "0",
+      "typicalSound": "the quietest sound a young person can hear"
+     },
+     {
+      "decibels": "20",
+      "typicalSound": "a whisper far away"
+     },
+     {
+      "decibels": "30",
+      "typicalSound": "a quiet library"
+     },
+     {
+      "decibels": "40",
+      "typicalSound": "a quiet room at night"
+     },
+     {
+      "decibels": "50",
+      "typicalSound": "light rain"
+     },
+     {
+      "decibels": "60",
+      "typicalSound": "normal conversation"
+     },
+     {
+      "decibels": "70",
+      "typicalSound": "a busy restaurant or vacuum cleaner"
+     },
+     {
+      "decibels": "80",
+      "typicalSound": "heavy city traffic"
+     },
+     {
+      "decibels": "90",
+      "typicalSound": "a motorbike or lawn mower"
+     },
+     {
+      "decibels": "100",
+      "typicalSound": "a nightclub or chainsaw"
+     },
+     {
+      "decibels": "110",
+      "typicalSound": "a rock concert"
+     },
+     {
+      "decibels": "120",
+      "typicalSound": "a siren nearby (pain threshold)"
+     },
+     {
+      "decibels": "140",
+      "typicalSound": "a jet engine at close range"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "spl_to_intensity",
+    "value": "85"
+   },
+   "ok": {
+    "answer": "0.000316227766017 W/m²",
+    "summary": "85 → 0.000316227766017 W/m²",
+    "mode": "Sound level (dB) to intensity (W/m²)",
+    "value": "85",
+    "converted": "0.000316227766017",
+    "unit": "W/m²",
+    "formula": "I = 10⁻¹² W/m² × 10^(dB ÷ 10)",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure).",
+    "typicalSound": "about 80 dB: heavy city traffic",
+    "referenceLevels": [
+     {
+      "decibels": "0",
+      "typicalSound": "the quietest sound a young person can hear"
+     },
+     {
+      "decibels": "20",
+      "typicalSound": "a whisper far away"
+     },
+     {
+      "decibels": "30",
+      "typicalSound": "a quiet library"
+     },
+     {
+      "decibels": "40",
+      "typicalSound": "a quiet room at night"
+     },
+     {
+      "decibels": "50",
+      "typicalSound": "light rain"
+     },
+     {
+      "decibels": "60",
+      "typicalSound": "normal conversation"
+     },
+     {
+      "decibels": "70",
+      "typicalSound": "a busy restaurant or vacuum cleaner"
+     },
+     {
+      "decibels": "80",
+      "typicalSound": "heavy city traffic"
+     },
+     {
+      "decibels": "90",
+      "typicalSound": "a motorbike or lawn mower"
+     },
+     {
+      "decibels": "100",
+      "typicalSound": "a nightclub or chainsaw"
+     },
+     {
+      "decibels": "110",
+      "typicalSound": "a rock concert"
+     },
+     {
+      "decibels": "120",
+      "typicalSound": "a siren nearby (pain threshold)"
+     },
+     {
+      "decibels": "140",
+      "typicalSound": "a jet engine at close range"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "intensity_to_spl",
+    "value": "0.01"
+   },
+   "ok": {
+    "answer": "100 dB",
+    "summary": "0.01 → 100 dB",
+    "mode": "Intensity (W/m²) to sound level (dB)",
+    "value": "0.01",
+    "converted": "100",
+    "unit": "dB",
+    "formula": "dB = 10 × log10(I ÷ 10⁻¹² W/m²)",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure).",
+    "typicalSound": "about 100 dB: a nightclub or chainsaw",
+    "referenceLevels": [
+     {
+      "decibels": "0",
+      "typicalSound": "the quietest sound a young person can hear"
+     },
+     {
+      "decibels": "20",
+      "typicalSound": "a whisper far away"
+     },
+     {
+      "decibels": "30",
+      "typicalSound": "a quiet library"
+     },
+     {
+      "decibels": "40",
+      "typicalSound": "a quiet room at night"
+     },
+     {
+      "decibels": "50",
+      "typicalSound": "light rain"
+     },
+     {
+      "decibels": "60",
+      "typicalSound": "normal conversation"
+     },
+     {
+      "decibels": "70",
+      "typicalSound": "a busy restaurant or vacuum cleaner"
+     },
+     {
+      "decibels": "80",
+      "typicalSound": "heavy city traffic"
+     },
+     {
+      "decibels": "90",
+      "typicalSound": "a motorbike or lawn mower"
+     },
+     {
+      "decibels": "100",
+      "typicalSound": "a nightclub or chainsaw"
+     },
+     {
+      "decibels": "110",
+      "typicalSound": "a rock concert"
+     },
+     {
+      "decibels": "120",
+      "typicalSound": "a siren nearby (pain threshold)"
+     },
+     {
+      "decibels": "140",
+      "typicalSound": "a jet engine at close range"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "db_to_power",
+    "value": "3"
+   },
+   "ok": {
+    "answer": "1.99526231497 × power ratio",
+    "summary": "3 → 1.99526231497 × power ratio",
+    "mode": "Decibels to power ratio",
+    "value": "3",
+    "converted": "1.99526231497",
+    "unit": "× power ratio",
+    "formula": "ratio = 10^(dB ÷ 10)",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure)."
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "power_to_db",
+    "value": "2"
+   },
+   "ok": {
+    "answer": "3.01029995664 dB",
+    "summary": "2 → 3.01029995664 dB",
+    "mode": "Power ratio to decibels",
+    "value": "2",
+    "converted": "3.01029995664",
+    "unit": "dB",
+    "formula": "dB = 10 × log10(ratio)",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure)."
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "db_to_voltage",
+    "value": "-6"
+   },
+   "ok": {
+    "answer": "0.501187233627 × voltage ratio",
+    "summary": "-6 → 0.501187233627 × voltage ratio",
+    "mode": "Decibels to voltage (amplitude) ratio",
+    "value": "-6",
+    "converted": "0.501187233627",
+    "unit": "× voltage ratio",
+    "formula": "ratio = 10^(dB ÷ 20)",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure)."
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "voltage_to_db",
+    "value": "0.5"
+   },
+   "ok": {
+    "answer": "-6.02059991328 dB",
+    "summary": "0.5 → -6.02059991328 dB",
+    "mode": "Voltage (amplitude) ratio to decibels",
+    "value": "0.5",
+    "converted": "-6.02059991328",
+    "unit": "dB",
+    "formula": "dB = 20 × log10(ratio)",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure)."
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "dbm_to_mw",
+    "value": "20"
+   },
+   "ok": {
+    "answer": "100 mW",
+    "summary": "20 → 100 mW",
+    "mode": "dBm to milliwatts (mW)",
+    "value": "20",
+    "converted": "100",
+    "unit": "mW",
+    "formula": "P(mW) = 10^(dBm ÷ 10)",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure)."
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "mw_to_dbm",
+    "value": "0"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "The power must be greater than zero to take a logarithm."
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "dbm_to_dbw",
+    "value": "30"
+   },
+   "ok": {
+    "answer": "0 dBW",
+    "summary": "30 → 0 dBW",
+    "mode": "dBm to dBW",
+    "value": "30",
+    "converted": "0",
+    "unit": "dBW",
+    "formula": "dBW = dBm − 30",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure)."
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "dbw_to_dbm",
+    "value": "1"
+   },
+   "ok": {
+    "answer": "31 dBm",
+    "summary": "1 → 31 dBm",
+    "mode": "dBW to dBm",
+    "value": "1",
+    "converted": "31",
+    "unit": "dBm",
+    "formula": "dBm = dBW + 30",
+    "factor": "Decibels are logarithmic: +10 dB = 10× the power, +20 dB = 10× the amplitude (voltage or pressure)."
+   }
+  },
+  {
+   "slug": "sound-decibel-converter",
+   "options": {
+    "mode": "spl_to_pa",
+    "value": "500"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "Decibel values must be between -400 and 400."
+   }
+  },
+  {
+   "slug": "radiation-dose-converter",
+   "options": {
+    "value": "1",
+    "from_unit": "Gy",
+    "to_unit": "Sv"
+   },
+   "error": {
+    "code": "INVALID_UNIT",
+    "message": "Cannot convert absorbed dose (Gy) to equivalent dose (Sv): they measure different things. Gray (absorbed dose), sievert (equivalent dose), becquerel (activity) and roentgen (exposure) measure different things. Converting between them needs the radiation type and tissue weighting, so only same-kind units are converted."
+   }
+  },
+  {
+   "slug": "cooking-measurement-converter",
+   "options": {
+    "value": "2",
+    "from_unit": "us_cup",
+    "to_unit": "g",
+    "ingredient": "flour"
+   },
+   "ok": {
+    "answer": "250 g",
+    "summary": "2 cup of all-purpose flour = 250 g",
+    "quantity": "Volume to weight",
+    "value": "2",
+    "from": "Cup (US) (cup)",
+    "to": "Gram (g)",
+    "converted": "250",
+    "ingredient": "All-purpose flour",
+    "factor": "1 US cup of all-purpose flour ≈ 125 g",
+    "formula": "2 cup of all-purpose flour at 125 g per cup = 250 g",
+    "baseUnit": "kilogram (kg)",
+    "inBaseUnit": "0.25 kilogram (kg)",
+    "note": "Ingredient weights are typical averages (scooped and levelled); packing, humidity and brand change them by 5-15%.",
+    "allUnits": [
+     {
+      "unit": "Milligram",
+      "symbol": "mg",
+      "value": "250000"
+     },
+     {
+      "unit": "Gram",
+      "symbol": "g",
+      "value": "250"
+     },
+     {
+      "unit": "Kilogram",
+      "symbol": "kg",
+      "value": "0.25"
+     },
+     {
+      "unit": "Ounce",
+      "symbol": "oz",
+      "value": "8.8184904874"
+     },
+     {
+      "unit": "Pound",
+      "symbol": "lb",
+      "value": "0.551155655462"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "cooking-measurement-converter",
+   "options": {
+    "value": "500",
+    "from_unit": "g",
+    "to_unit": "us_cup",
+    "ingredient": "sugar"
+   },
+   "ok": {
+    "answer": "2.5 cup",
+    "summary": "500 g of granulated sugar = 2.5 cup",
+    "quantity": "Weight to volume",
+    "value": "500",
+    "from": "Gram (g)",
+    "to": "Cup (US) (cup)",
+    "converted": "2.5",
+    "ingredient": "Granulated sugar",
+    "factor": "1 US cup of granulated sugar ≈ 200 g",
+    "formula": "500 g of granulated sugar at 200 g per cup = 2.5 cup",
+    "baseUnit": "litre (L)",
+    "inBaseUnit": "0.59147059125 litre (L)",
+    "note": "Ingredient weights are typical averages (scooped and levelled); packing, humidity and brand change them by 5-15%.",
+    "allUnits": [
+     {
+      "unit": "Teaspoon (US)",
+      "symbol": "tsp",
+      "value": "120"
+     },
+     {
+      "unit": "Tablespoon (US)",
+      "symbol": "tbsp",
+      "value": "40"
+     },
+     {
+      "unit": "Fluid ounce (US)",
+      "symbol": "fl oz",
+      "value": "20"
+     },
+     {
+      "unit": "Cup (US)",
+      "symbol": "cup",
+      "value": "2.5"
+     },
+     {
+      "unit": "Pint (US)",
+      "symbol": "pt",
+      "value": "1.25"
+     },
+     {
+      "unit": "Quart (US)",
+      "symbol": "qt",
+      "value": "0.625"
+     },
+     {
+      "unit": "Gallon (US)",
+      "symbol": "gal",
+      "value": "0.15625"
+     },
+     {
+      "unit": "Metric cup (250 mL)",
+      "symbol": "cup (metric)",
+      "value": "2.365882365"
+     },
+     {
+      "unit": "Millilitre",
+      "symbol": "mL",
+      "value": "591.47059125"
+     },
+     {
+      "unit": "Centilitre",
+      "symbol": "cL",
+      "value": "59.147059125"
+     },
+     {
+      "unit": "Decilitre",
+      "symbol": "dL",
+      "value": "5.9147059125"
+     },
+     {
+      "unit": "Litre",
+      "symbol": "L",
+      "value": "0.59147059125"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "cooking-measurement-converter",
+   "options": {
+    "value": "2",
+    "from_unit": "us_cup",
+    "to_unit": "g",
+    "ingredient": "none"
+   },
+   "error": {
+    "code": "INVALID_UNIT",
+    "message": "To convert between volume and weight, choose an ingredient (for example flour or sugar): a cup of flour and a cup of water weigh different amounts."
+   }
+  },
+  {
+   "slug": "cooking-measurement-converter",
+   "options": {
+    "value": "180",
+    "from_unit": "oven_c",
+    "to_unit": "gas_mark"
+   },
+   "ok": {
+    "answer": "Gas mark 4",
+    "summary": "180 °C = Gas mark 4",
+    "quantity": "Oven temperature",
+    "value": "180",
+    "from": "Degrees Celsius (°C)",
+    "to": "Gas mark (Gas mark)",
+    "converted": "4",
+    "factor": "°F = °C × 9/5 + 32; gas marks are fixed steps (for example gas mark 4 = 180 °C = 350 °F).",
+    "formula": "180 °C → 180 °C → Gas mark 4",
+    "baseUnit": "degree Celsius (°C)",
+    "inBaseUnit": "180 °C",
+    "approximate": "No",
+    "allUnits": [
+     {
+      "unit": "Celsius",
+      "symbol": "°C",
+      "value": "180"
+     },
+     {
+      "unit": "Fahrenheit",
+      "symbol": "°F",
+      "value": "356"
+     },
+     {
+      "unit": "Gas mark (nearest)",
+      "symbol": "gas",
+      "value": "4"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "cooking-measurement-converter",
+   "options": {
+    "value": "4",
+    "from_unit": "gas_mark",
+    "to_unit": "oven_f"
+   },
+   "ok": {
+    "answer": "356 °F",
+    "summary": "4 Gas mark = 356 °F",
+    "quantity": "Oven temperature",
+    "value": "4",
+    "from": "Gas mark (Gas mark)",
+    "to": "Degrees Fahrenheit (°F)",
+    "converted": "356",
+    "factor": "°F = °C × 9/5 + 32; gas marks are fixed steps (for example gas mark 4 = 180 °C = 350 °F).",
+    "formula": "4 Gas mark → 180 °C → 356 °F",
+    "baseUnit": "degree Celsius (°C)",
+    "inBaseUnit": "180 °C",
+    "allUnits": [
+     {
+      "unit": "Celsius",
+      "symbol": "°C",
+      "value": "180"
+     },
+     {
+      "unit": "Fahrenheit",
+      "symbol": "°F",
+      "value": "356"
+     },
+     {
+      "unit": "Gas mark (nearest)",
+      "symbol": "gas",
+      "value": "4"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "cooking-measurement-converter",
+   "options": {
+    "value": "3.5",
+    "from_unit": "gas_mark",
+    "to_unit": "oven_c"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "Gas mark must be 1/4 (0.25), 1/2 (0.5) or a whole number from 1 to 9."
+   }
+  },
+  {
+   "slug": "cooking-measurement-converter",
+   "options": {
+    "value": "350",
+    "from_unit": "oven_f",
+    "to_unit": "ml"
+   },
+   "error": {
+    "code": "INVALID_UNIT",
+    "message": "Oven temperatures (°C, °F, gas mark) can only be converted to other oven temperatures."
+   }
+  },
+  {
+   "slug": "clothing-shoe-size-converter",
+   "options": {
+    "category": "womens-shoes",
+    "value": "7.5",
+    "from_system": "US",
+    "to_system": "UK"
+   },
+   "ok": {
+    "answer": "UK 5.5",
+    "summary": "Women's shoes: US 7.5 = UK 5.5",
+    "category": "Women's shoes",
+    "from": "US 7.5",
+    "to": "UK",
+    "converted": "5.5",
+    "formula": "foot length (cm) → US = 3 × inches − 22.3 (men; women +1.5), UK = US − 1 (men) or US − 2 (women), EU = (cm + 1.5) × 1.5",
+    "footLengthCm": "24",
+    "note": "Sizes are approximate: brands, countries and fits differ. Check the maker's own size chart, and measure your foot or body when buying online.",
+    "allSizes": [
+     {
+      "system": "US",
+      "size": "7.5"
+     },
+     {
+      "system": "UK",
+      "size": "5.5"
+     },
+     {
+      "system": "EU",
+      "size": "38"
+     },
+     {
+      "system": "Foot length (cm)",
+      "size": "24"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "clothing-shoe-size-converter",
+   "options": {
+    "category": "mens-shoes",
+    "value": "42",
+    "from_system": "EU",
+    "to_system": "CM"
+   },
+   "ok": {
+    "answer": "26.5 cm",
+    "summary": "Men's shoes: EU 42 = CM 26.5",
+    "category": "Men's shoes",
+    "from": "EU 42",
+    "to": "CM",
+    "converted": "26.5",
+    "formula": "foot length (cm) → US = 3 × inches − 22.3 (men; women +1.5), UK = US − 1 (men) or US − 2 (women), EU = (cm + 1.5) × 1.5",
+    "footLengthCm": "26.5",
+    "note": "Sizes are approximate: brands, countries and fits differ. Check the maker's own size chart, and measure your foot or body when buying online.",
+    "allSizes": [
+     {
+      "system": "US",
+      "size": "9"
+     },
+     {
+      "system": "UK",
+      "size": "8"
+     },
+     {
+      "system": "EU",
+      "size": "42"
+     },
+     {
+      "system": "Foot length (cm)",
+      "size": "26.5"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "clothing-shoe-size-converter",
+   "options": {
+    "category": "womens-clothing",
+    "value": "M",
+    "from_system": "LETTER",
+    "to_system": "EU"
+   },
+   "ok": {
+    "answer": "EU 42",
+    "summary": "Women's clothing (dresses, tops): LETTER M = EU 42",
+    "category": "Women's clothing (dresses, tops)",
+    "from": "LETTER M",
+    "to": "EU",
+    "converted": "42",
+    "formula": "UK = US + 4 and EU = US + 32 (women's clothing); UK = US and EU = US + 10 (men's tops); letters use the usual size bands",
+    "note": "Sizes are approximate: brands, countries and fits differ. Check the maker's own size chart, and measure your foot or body when buying online.",
+    "allSizes": [
+     {
+      "system": "US",
+      "size": "10"
+     },
+     {
+      "system": "UK",
+      "size": "14"
+     },
+     {
+      "system": "EU",
+      "size": "42"
+     },
+     {
+      "system": "Letter",
+      "size": "M"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "clothing-shoe-size-converter",
+   "options": {
+    "category": "mens-tops",
+    "value": "50",
+    "from_system": "EU",
+    "to_system": "LETTER"
+   },
+   "ok": {
+    "answer": "Letter M",
+    "summary": "Men's tops and jackets: EU 50 = LETTER M",
+    "category": "Men's tops and jackets",
+    "from": "EU 50",
+    "to": "LETTER",
+    "converted": "M",
+    "formula": "UK = US + 4 and EU = US + 32 (women's clothing); UK = US and EU = US + 10 (men's tops); letters use the usual size bands",
+    "note": "Sizes are approximate: brands, countries and fits differ. Check the maker's own size chart, and measure your foot or body when buying online.",
+    "allSizes": [
+     {
+      "system": "US",
+      "size": "40"
+     },
+     {
+      "system": "UK",
+      "size": "40"
+     },
+     {
+      "system": "EU",
+      "size": "50"
+     },
+     {
+      "system": "Letter",
+      "size": "M"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "clothing-shoe-size-converter",
+   "options": {
+    "category": "mens-shoes",
+    "value": "9",
+    "from_system": "LETTER",
+    "to_system": "EU"
+   },
+   "error": {
+    "code": "INVALID_UNIT",
+    "message": "The from sizing system 'LETTER' is not used for men's shoes. Choose one of: US, UK, EU, CM."
+   }
+  },
+  {
+   "slug": "clothing-shoe-size-converter",
+   "options": {
+    "category": "mens-shoes",
+    "value": "90",
+    "from_system": "US",
+    "to_system": "EU"
+   },
+   "error": {
+    "code": "INVALID_RANGE",
+    "message": "That size is outside the range of real shoe sizes (foot lengths of 8 to 40 cm)."
+   }
+  },
+  {
+   "slug": "paper-size-converter",
+   "options": {
+    "size": "letter",
+    "compare_to": "a4",
+    "unit": "px",
+    "orientation": "landscape",
+    "dpi": 96
+   },
+   "ok": {
+    "answer": "1056 × 816 px",
+    "summary": "US Letter (landscape) = 1056 × 816 px",
+    "paper": "US Letter",
+    "orientation": "landscape",
+    "width": "1056",
+    "height": "816",
+    "unit": "px",
+    "widthMm": "279.4",
+    "heightMm": "215.9",
+    "widthInches": "11",
+    "heightInches": "8.5",
+    "widthPoints": "792",
+    "heightPoints": "612",
+    "pixelsAtDpi": "1056 × 816 px at 96 DPI",
+    "formula": "ISO 216 sizes (A, B, C) are exact millimetre sizes; US sizes are inches × 25.4 mm.",
+    "compareTo": "A4",
+    "areaDifference": "US Letter is 3.283% smaller than A4",
+    "fitScalePercent": "97.267",
+    "fitNote": "To print US Letter on A4 without cropping, scale it to 97.27%.",
+    "allSizes": [
+     {
+      "paper": "A0",
+      "width": "4493.85826772",
+      "height": "3178.58267717",
+      "unit": "px"
+     },
+     {
+      "paper": "A1",
+      "width": "3178.58267717",
+      "height": "2245.03937008",
+      "unit": "px"
+     },
+     {
+      "paper": "A2",
+      "width": "2245.03937008",
+      "height": "1587.4015748",
+      "unit": "px"
+     },
+     {
+      "paper": "A3",
+      "width": "1587.4015748",
+      "height": "1122.51968504",
+      "unit": "px"
+     },
+     {
+      "paper": "A4",
+      "width": "1122.51968504",
+      "height": "793.700787402",
+      "unit": "px"
+     },
+     {
+      "paper": "A5",
+      "width": "793.700787402",
+      "height": "559.37007874",
+      "unit": "px"
+     },
+     {
+      "paper": "A6",
+      "width": "559.37007874",
+      "height": "396.850393701",
+      "unit": "px"
+     },
+     {
+      "paper": "A7",
+      "width": "396.850393701",
+      "height": "279.68503937",
+      "unit": "px"
+     },
+     {
+      "paper": "A8",
+      "width": "279.68503937",
+      "height": "196.535433071",
+      "unit": "px"
+     },
+     {
+      "paper": "A9",
+      "width": "196.535433071",
+      "height": "139.842519685",
+      "unit": "px"
+     },
+     {
+      "paper": "A10",
+      "width": "139.842519685",
+      "height": "98.2677165354",
+      "unit": "px"
+     },
+     {
+      "paper": "B0",
+      "width": "5344.2519685",
+      "height": "3779.52755906",
+      "unit": "px"
+     },
+     {
+      "paper": "B1",
+      "width": "3779.52755906",
+      "height": "2672.12598425",
+      "unit": "px"
+     },
+     {
+      "paper": "B2",
+      "width": "2672.12598425",
+      "height": "1889.76377953",
+      "unit": "px"
+     },
+     {
+      "paper": "B3",
+      "width": "1889.76377953",
+      "height": "1334.17322835",
+      "unit": "px"
+     },
+     {
+      "paper": "B4",
+      "width": "1334.17322835",
+      "height": "944.881889764",
+      "unit": "px"
+     },
+     {
+      "paper": "B5",
+      "width": "944.881889764",
+      "height": "665.196850394",
+      "unit": "px"
+     },
+     {
+      "paper": "B6",
+      "width": "665.196850394",
+      "height": "472.440944882",
+      "unit": "px"
+     },
+     {
+      "paper": "C4 envelope",
+      "width": "1224.56692913",
+      "height": "865.511811024",
+      "unit": "px"
+     },
+     {
+      "paper": "C5 envelope",
+      "width": "865.511811024",
+      "height": "612.283464567",
+      "unit": "px"
+     },
+     {
+      "paper": "C6 envelope",
+      "width": "612.283464567",
+      "height": "430.866141732",
+      "unit": "px"
+     },
+     {
+      "paper": "DL envelope",
+      "width": "831.496062992",
+      "height": "415.748031496",
+      "unit": "px"
+     },
+     {
+      "paper": "US Letter",
+      "width": "1056",
+      "height": "816",
+      "unit": "px"
+     },
+     {
+      "paper": "US Legal",
+      "width": "1344",
+      "height": "816",
+      "unit": "px"
+     },
+     {
+      "paper": "Tabloid / Ledger",
+      "width": "1632",
+      "height": "1056",
+      "unit": "px"
+     },
+     {
+      "paper": "Executive",
+      "width": "1008",
+      "height": "696",
+      "unit": "px"
+     },
+     {
+      "paper": "Statement / Half Letter",
+      "width": "816",
+      "height": "528",
+      "unit": "px"
+     },
+     {
+      "paper": "Junior Legal",
+      "width": "768",
+      "height": "480",
+      "unit": "px"
+     },
+     {
+      "paper": "Folio",
+      "width": "1247.24409449",
+      "height": "793.700787402",
+      "unit": "px"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "paper-size-converter",
+   "options": {
+    "size": "B5",
+    "compare_to": "none",
+    "unit": "in"
+   },
+   "ok": {
+    "answer": "6.92913385827 × 9.84251968504 in",
+    "summary": "B5 (portrait) = 6.92913385827 × 9.84251968504 in",
+    "paper": "B5",
+    "orientation": "portrait",
+    "width": "6.92913385827",
+    "height": "9.84251968504",
+    "unit": "in",
+    "widthMm": "176",
+    "heightMm": "250",
+    "widthInches": "6.92913385827",
+    "heightInches": "9.84251968504",
+    "widthPoints": "498.897637795",
+    "heightPoints": "708.661417323",
+    "pixelsAtDpi": "2079 × 2953 px at 300 DPI",
+    "formula": "ISO 216 sizes (A, B, C) are exact millimetre sizes; US sizes are inches × 25.4 mm.",
+    "allSizes": [
+     {
+      "paper": "A0",
+      "width": "33.1102362205",
+      "height": "46.811023622",
+      "unit": "in"
+     },
+     {
+      "paper": "A1",
+      "width": "23.3858267717",
+      "height": "33.1102362205",
+      "unit": "in"
+     },
+     {
+      "paper": "A2",
+      "width": "16.5354330709",
+      "height": "23.3858267717",
+      "unit": "in"
+     },
+     {
+      "paper": "A3",
+      "width": "11.6929133858",
+      "height": "16.5354330709",
+      "unit": "in"
+     },
+     {
+      "paper": "A4",
+      "width": "8.26771653543",
+      "height": "11.6929133858",
+      "unit": "in"
+     },
+     {
+      "paper": "A5",
+      "width": "5.82677165354",
+      "height": "8.26771653543",
+      "unit": "in"
+     },
+     {
+      "paper": "A6",
+      "width": "4.13385826772",
+      "height": "5.82677165354",
+      "unit": "in"
+     },
+     {
+      "paper": "A7",
+      "width": "2.91338582677",
+      "height": "4.13385826772",
+      "unit": "in"
+     },
+     {
+      "paper": "A8",
+      "width": "2.04724409449",
+      "height": "2.91338582677",
+      "unit": "in"
+     },
+     {
+      "paper": "A9",
+      "width": "1.45669291339",
+      "height": "2.04724409449",
+      "unit": "in"
+     },
+     {
+      "paper": "A10",
+      "width": "1.02362204724",
+      "height": "1.45669291339",
+      "unit": "in"
+     },
+     {
+      "paper": "B0",
+      "width": "39.3700787402",
+      "height": "55.6692913386",
+      "unit": "in"
+     },
+     {
+      "paper": "B1",
+      "width": "27.8346456693",
+      "height": "39.3700787402",
+      "unit": "in"
+     },
+     {
+      "paper": "B2",
+      "width": "19.6850393701",
+      "height": "27.8346456693",
+      "unit": "in"
+     },
+     {
+      "paper": "B3",
+      "width": "13.8976377953",
+      "height": "19.6850393701",
+      "unit": "in"
+     },
+     {
+      "paper": "B4",
+      "width": "9.84251968504",
+      "height": "13.8976377953",
+      "unit": "in"
+     },
+     {
+      "paper": "B5",
+      "width": "6.92913385827",
+      "height": "9.84251968504",
+      "unit": "in"
+     },
+     {
+      "paper": "B6",
+      "width": "4.92125984252",
+      "height": "6.92913385827",
+      "unit": "in"
+     },
+     {
+      "paper": "C4 envelope",
+      "width": "9.0157480315",
+      "height": "12.7559055118",
+      "unit": "in"
+     },
+     {
+      "paper": "C5 envelope",
+      "width": "6.37795275591",
+      "height": "9.0157480315",
+      "unit": "in"
+     },
+     {
+      "paper": "C6 envelope",
+      "width": "4.48818897638",
+      "height": "6.37795275591",
+      "unit": "in"
+     },
+     {
+      "paper": "DL envelope",
+      "width": "4.33070866142",
+      "height": "8.66141732283",
+      "unit": "in"
+     },
+     {
+      "paper": "US Letter",
+      "width": "8.5",
+      "height": "11",
+      "unit": "in"
+     },
+     {
+      "paper": "US Legal",
+      "width": "8.5",
+      "height": "14",
+      "unit": "in"
+     },
+     {
+      "paper": "Tabloid / Ledger",
+      "width": "11",
+      "height": "17",
+      "unit": "in"
+     },
+     {
+      "paper": "Executive",
+      "width": "7.25",
+      "height": "10.5",
+      "unit": "in"
+     },
+     {
+      "paper": "Statement / Half Letter",
+      "width": "5.5",
+      "height": "8.5",
+      "unit": "in"
+     },
+     {
+      "paper": "Junior Legal",
+      "width": "5",
+      "height": "8",
+      "unit": "in"
+     },
+     {
+      "paper": "Folio",
+      "width": "8.26771653543",
+      "height": "12.9921259843",
+      "unit": "in"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "paper-size-converter",
+   "options": {
+    "size": "a4",
+    "compare_to": "letter",
+    "unit": "furlong"
+   },
+   "error": {
+    "code": "INVALID_UNIT",
+    "message": "Unknown unit. Choose mm, cm, in, pt or px."
+   }
+  },
+  {
+   "slug": "metric-si-prefix-converter",
+   "options": {
+    "value": "0.00042",
+    "from_unit": "base",
+    "to_unit": "micro"
+   },
+   "ok": {
+    "answer": "420 µ",
+    "summary": "0.00042 (no prefix) = 420 µ",
+    "quantity": "SI prefix",
+    "value": "0.00042",
+    "from": "no prefix (10⁰)",
+    "to": "micro (10⁻⁶) (µ)",
+    "converted": "420",
+    "factor": "1 no = 1e+6 micro",
+    "formula": "0.00042 × 1e+6 = 420",
+    "baseUnit": "no prefix (×1)",
+    "inBaseUnit": "0.00042",
+    "scientific": "4.2e-4",
+    "suggestedPrefix": "420 µ",
+    "allUnits": [
+     {
+      "unit": "yotta (10²⁴)",
+      "symbol": "Y",
+      "value": "4.2e-28"
+     },
+     {
+      "unit": "zetta (10²¹)",
+      "symbol": "Z",
+      "value": "4.2e-25"
+     },
+     {
+      "unit": "exa (10¹⁸)",
+      "symbol": "E",
+      "value": "4.2e-22"
+     },
+     {
+      "unit": "peta (10¹⁵)",
+      "symbol": "P",
+      "value": "4.2e-19"
+     },
+     {
+      "unit": "tera (10¹²)",
+      "symbol": "T",
+      "value": "4.2e-16"
+     },
+     {
+      "unit": "giga (10⁹)",
+      "symbol": "G",
+      "value": "4.2e-13"
+     },
+     {
+      "unit": "mega (10⁶)",
+      "symbol": "M",
+      "value": "4.2e-10"
+     },
+     {
+      "unit": "kilo (10³)",
+      "symbol": "k",
+      "value": "0.00000042"
+     },
+     {
+      "unit": "hecto (10²)",
+      "symbol": "h",
+      "value": "0.0000042"
+     },
+     {
+      "unit": "deca (10¹)",
+      "symbol": "da",
+      "value": "0.000042"
+     },
+     {
+      "unit": "no prefix (10⁰)",
+      "symbol": "-",
+      "value": "0.00042"
+     },
+     {
+      "unit": "deci (10⁻¹)",
+      "symbol": "d",
+      "value": "0.0042"
+     },
+     {
+      "unit": "centi (10⁻²)",
+      "symbol": "c",
+      "value": "0.042"
+     },
+     {
+      "unit": "milli (10⁻³)",
+      "symbol": "m",
+      "value": "0.42"
+     },
+     {
+      "unit": "micro (10⁻⁶)",
+      "symbol": "µ",
+      "value": "420"
+     },
+     {
+      "unit": "nano (10⁻⁹)",
+      "symbol": "n",
+      "value": "420000"
+     },
+     {
+      "unit": "pico (10⁻¹²)",
+      "symbol": "p",
+      "value": "420000000"
+     },
+     {
+      "unit": "femto (10⁻¹⁵)",
+      "symbol": "f",
+      "value": "420000000000"
+     },
+     {
+      "unit": "atto (10⁻¹⁸)",
+      "symbol": "a",
+      "value": "420000000000000"
+     },
+     {
+      "unit": "zepto (10⁻²¹)",
+      "symbol": "z",
+      "value": "420000000000000000"
+     },
+     {
+      "unit": "yocto (10⁻²⁴)",
+      "symbol": "y",
+      "value": "420000000000000000000"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "metric-si-prefix-converter",
+   "options": {
+    "value": "123456789",
+    "from_unit": "milli",
+    "to_unit": "kilo",
+    "digits": 4
+   },
+   "ok": {
+    "answer": "123.5 k",
+    "summary": "123500000 m = 123.5 k",
+    "quantity": "SI prefix",
+    "value": "123500000",
+    "from": "milli (10⁻³) (m)",
+    "to": "kilo (10³) (k)",
+    "converted": "123.5",
+    "factor": "1 milli = 1e-6 kilo",
+    "formula": "123500000 × 1e-6 = 123.5",
+    "baseUnit": "no prefix (×1)",
+    "inBaseUnit": "123500",
+    "scientific": "1.235e+5",
+    "suggestedPrefix": "123.5 k",
+    "allUnits": [
+     {
+      "unit": "yotta (10²⁴)",
+      "symbol": "Y",
+      "value": "1.235e-19"
+     },
+     {
+      "unit": "zetta (10²¹)",
+      "symbol": "Z",
+      "value": "1.235e-16"
+     },
+     {
+      "unit": "exa (10¹⁸)",
+      "symbol": "E",
+      "value": "1.235e-13"
+     },
+     {
+      "unit": "peta (10¹⁵)",
+      "symbol": "P",
+      "value": "1.235e-10"
+     },
+     {
+      "unit": "tera (10¹²)",
+      "symbol": "T",
+      "value": "0.0000001235"
+     },
+     {
+      "unit": "giga (10⁹)",
+      "symbol": "G",
+      "value": "0.0001235"
+     },
+     {
+      "unit": "mega (10⁶)",
+      "symbol": "M",
+      "value": "0.1235"
+     },
+     {
+      "unit": "kilo (10³)",
+      "symbol": "k",
+      "value": "123.5"
+     },
+     {
+      "unit": "hecto (10²)",
+      "symbol": "h",
+      "value": "1235"
+     },
+     {
+      "unit": "deca (10¹)",
+      "symbol": "da",
+      "value": "12350"
+     },
+     {
+      "unit": "no prefix (10⁰)",
+      "symbol": "-",
+      "value": "123500"
+     },
+     {
+      "unit": "deci (10⁻¹)",
+      "symbol": "d",
+      "value": "1235000"
+     },
+     {
+      "unit": "centi (10⁻²)",
+      "symbol": "c",
+      "value": "12350000"
+     },
+     {
+      "unit": "milli (10⁻³)",
+      "symbol": "m",
+      "value": "123500000"
+     },
+     {
+      "unit": "micro (10⁻⁶)",
+      "symbol": "µ",
+      "value": "123500000000"
+     },
+     {
+      "unit": "nano (10⁻⁹)",
+      "symbol": "n",
+      "value": "123500000000000"
+     },
+     {
+      "unit": "pico (10⁻¹²)",
+      "symbol": "p",
+      "value": "123500000000000000"
+     },
+     {
+      "unit": "femto (10⁻¹⁵)",
+      "symbol": "f",
+      "value": "123500000000000000000"
+     },
+     {
+      "unit": "atto (10⁻¹⁸)",
+      "symbol": "a",
+      "value": "1.235e+23"
+     },
+     {
+      "unit": "zepto (10⁻²¹)",
+      "symbol": "z",
+      "value": "1.235e+26"
+     },
+     {
+      "unit": "yocto (10⁻²⁴)",
+      "symbol": "y",
+      "value": "1.235e+29"
+     }
+    ]
+   }
+  }
+ ]
+}

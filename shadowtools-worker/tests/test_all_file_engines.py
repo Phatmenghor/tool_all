@@ -1066,7 +1066,7 @@ def test_catalog_lists_exactly_the_registered_file_tools():
     assert [t["slug"] for t in tools] == FILE_SLUGS and len(tools) == 28
     assert len({t["code"] for t in tools}) == 28
     for t in tools:
-        assert t["categoryCode"] == "cat_file" and t["strategy"] == "SERVER_PYTHON" and t["status"] == "READY" and t["engineCode"] == t["slug"] and t["slug"] in REGISTRY
+        assert t["categoryCode"] == "cat_file" and t["strategy"] == "CLIENT_SIDE" and t["status"] == "READY" and t["engineCode"] == t["slug"] and t["slug"] in REGISTRY
         assert t["khName"] and t["khShortDesc"] and t["shortDescription"] and t["limitations"]
         files = t["definition"]["files"]
         assert (files is None) == (t["slug"] in NO_FILE_TOOLS)

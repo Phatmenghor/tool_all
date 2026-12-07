@@ -1,0 +1,169 @@
+[
+  [
+    "id-passport-photo-sheet-maker",
+    {
+      "size": "35x45",
+      "sheet": "4x6in",
+      "dpi": "300",
+      "format": "png"
+    },
+    [
+      {
+        "name": "portrait.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      }
+    ]
+  ],
+  [
+    "scan-cleanup-whiteboard-enhancer",
+    {
+      "mode": "color",
+      "contrast": 1.3,
+      "block": 15,
+      "format": "png"
+    },
+    [
+      {
+        "name": "scan.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      }
+    ]
+  ],
+  [
+    "scan-auto-deskew-straightener",
+    {
+      "limit": 10.0,
+      "expand": true,
+      "format": "png"
+    },
+    [
+      {
+        "name": "skew.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      }
+    ]
+  ],
+  [
+    "poster-tiling-page-splitter",
+    {
+      "cols": 2,
+      "rows": 2,
+      "paper": "A4",
+      "orient": "auto",
+      "overlap": 10.0,
+      "margin": 5.0,
+      "fit": "fill",
+      "guides": true
+    },
+    [
+      {
+        "name": "poster.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      }
+    ]
+  ],
+  [
+    "print-bleed-crop-marks-pdf",
+    {
+      "bleed": 3.0,
+      "dpi": 150,
+      "fill": "mirror",
+      "marks": true
+    },
+    [
+      {
+        "name": "art.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      }
+    ]
+  ],
+  [
+    "print-bleed-crop-marks-pdf",
+    {
+      "bleed": 3.0,
+      "marks": true
+    },
+    [
+      {
+        "name": "doc.pdf",
+        "base64": "JVBERi0xLjcKJcK1wrYKJSBXcml0dGVuIGJ5IE11UERGIDEuMjguNgoKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFIvSW5mbzw8L1Byb2R1Y2VyKE11UERGIDEuMjguNik+Pj4+CmVuZG9iagoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDEvS2lkc1s0IDAgUl0+PgplbmRvYmoKCjMgMCBvYmoKPDwvRm9udDw8L2hlbHYgNSAwIFI+Pj4+CmVuZG9iagoKNCAwIG9iago8PC9UeXBlL1BhZ2UvTWVkaWFCb3hbMCAwIDIwMCAyODBdL1JvdGF0ZSAwL1Jlc291cmNlcyAzIDAgUi9QYXJlbnQgMiAwIFIvQ29udGVudHNbNiAwIFJdPj4KZW5kb2JqCgo1IDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L0hlbHZldGljYS9FbmNvZGluZy9XaW5BbnNpRW5jb2Rpbmc+PgplbmRvYmoKCjYgMCBvYmoKPDwvTGVuZ3RoIDgwPj4Kc3RyZWFtCgpxCkJUCjEgMCAwIDEgMzAgMjMwIFRtCi9oZWx2IDExIFRmIFs8NDg2NTZjNmM2ZjIwNTA3MjY5NmU3NDIwNTQ2NTczNzQ+XVRKCkVUClEKCmVuZHN0cmVhbQplbmRvYmoKCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA0MiAwMDAwMCBuIAowMDAwMDAwMTIwIDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIxMyAwMDAwMCBuIAowMDAwMDAwMzIwIDAwMDAwIG4gCjAwMDAwMDA0MDkgMDAwMDAgbiAKCnRyYWlsZXIKPDwvU2l6ZSA3L1Jvb3QgMSAwIFIvSURbPDREQzNCOEMzQjIxQkMzODdDM0E5NUJDMjhBQzNCNDNCPjw2NUEwQkY1QzU1N0VBNEM4OUREMEE4NzgwNzk3RDYwRD5dPj4Kc3RhcnR4cmVmCjUzOAolJUVPRgo="
+      }
+    ]
+  ],
+  [
+    "print-dpi-resolution-checker",
+    {
+      "width": 10.0,
+      "height": 0.0,
+      "unit": "cm"
+    },
+    [
+      {
+        "name": "pic.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      }
+    ]
+  ],
+  [
+    "print-dpi-resolution-checker",
+    {
+      "width": 10.0,
+      "height": 0.0,
+      "unit": "cm"
+    },
+    [
+      {
+        "name": "doc.pdf",
+        "base64": "JVBERi0xLjcKJcK1wrYKJSBXcml0dGVuIGJ5IE11UERGIDEuMjguNgoKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFIvSW5mbzw8L1Byb2R1Y2VyKE11UERGIDEuMjguNik+Pj4+CmVuZG9iagoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDEvS2lkc1s0IDAgUl0+PgplbmRvYmoKCjMgMCBvYmoKPDwvRm9udDw8L2hlbHYgNSAwIFI+Pj4+CmVuZG9iagoKNCAwIG9iago8PC9UeXBlL1BhZ2UvTWVkaWFCb3hbMCAwIDIwMCAyODBdL1JvdGF0ZSAwL1Jlc291cmNlcyAzIDAgUi9QYXJlbnQgMiAwIFIvQ29udGVudHNbNiAwIFJdPj4KZW5kb2JqCgo1IDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L0hlbHZldGljYS9FbmNvZGluZy9XaW5BbnNpRW5jb2Rpbmc+PgplbmRvYmoKCjYgMCBvYmoKPDwvTGVuZ3RoIDgwPj4Kc3RyZWFtCgpxCkJUCjEgMCAwIDEgMzAgMjMwIFRtCi9oZWx2IDExIFRmIFs8NDg2NTZjNmM2ZjIwNTA3MjY5NmU3NDIwNTQ2NTczNzQ+XVRKCkVUClEKCmVuZHN0cmVhbQplbmRvYmoKCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA0MiAwMDAwMCBuIAowMDAwMDAwMTIwIDAwMDAwIG4gCjAwMDAwMDAxNzIgMDAwMDAgbiAKMDAwMDAwMDIxMyAwMDAwMCBuIAowMDAwMDAwMzIwIDAwMDAwIG4gCjAwMDAwMDA0MDkgMDAwMDAgbiAKCnRyYWlsZXIKPDwvU2l6ZSA3L1Jvb3QgMSAwIFIvSURbPDREQzNCOEMzQjIxQkMzODdDM0E5NUJDMjhBQzNCNDNCPjw2NUEwQkY1QzU1N0VBNEM4OUREMEE4NzgwNzk3RDYwRD5dPj4Kc3RhcnR4cmVmCjUzOAolJUVPRgo="
+      }
+    ]
+  ],
+  [
+    "ink-toner-coverage-estimator",
+    {
+      "yield_pages": 1500,
+      "which": "black",
+      "copies": 1
+    },
+    [
+      {
+        "name": "page.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      }
+    ]
+  ],
+  [
+    "photo-contact-sheet-pdf-maker",
+    {
+      "columns": 2,
+      "rows": 2,
+      "labels": true,
+      "paper": "A4"
+    },
+    [
+      {
+        "name": "a.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      },
+      {
+        "name": "b.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      }
+    ]
+  ],
+  [
+    "mirror-flip-iron-on-print-pdf",
+    {
+      "width_mm": 100.0,
+      "mirror": "horizontal",
+      "note": true,
+      "paper": "A4"
+    },
+    [
+      {
+        "name": "shirt.png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAFAAAABkCAIAAACemCBBAAAA30lEQVR4nO3ZsRGCABAF0WWHUkhMrMQerM0erMTEhA5MKMEKINSB5aWbXPxvWJYPJRIjMRIjMRIjMRIjMRIzbufr7cEOvZ73tSQxEiMxEiMxEiMxEiMxEiMxEiMxEiMxw/l5ODiJkRiJkRiJkRiJGbfzNF3YoXl+ryWJkRiJkRiJkRiJkRiJkRiJkRiJkRiJGc4h/uAkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmIkRmL89wG/9gUqIw8r6gtzMQAAAABJRU5ErkJggg=="
+      }
+    ]
+  ]
+]

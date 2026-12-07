@@ -1,0 +1,80 @@
+/* Port of shadowtools-worker/app/options.py (`Opts.str / num / int / bool`) and dev_common.text_in / R, shared by the
+ * developer- and text-style tools that return text. */
+import { ClientToolError, TextOut, optBool, type Options, type ReportData } from "./report";
+import { pyDumps } from "./py";
+
+export const MAX_INPUT_CHARS = 1_000_000;
+export const MAX_SMALL_CHARS = 20_000;
+
+const PYFLOAT = /^[+-]?(?:(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d[\d_]*)?|inf(?:inity)?|nan)$/i;
+
+export class Opts {
+  constructor(readonly raw: Options) {}
+
+  str(name: string, def: string | null = null, required = false, choices: readonly string[] | null = null, maxLen = 200_000): string | null {
+    const v = this.raw[name];
+    if (v === undefined || v === null || v === "") {
+      if (required) throw new ClientToolError("MISSING_OPTION", `'${name}' is required.`);
+      return def;
+    }
+    const s = typeof v === "boolean" ? (v ? "True" : "False") : String(v);
+    if (s.length > maxLen) throw new ClientToolError("INVALID_OPTION", `'${name}' is too long.`);
+    if (choices && !choices.includes(s)) throw new ClientToolError("INVALID_OPTION", `'${name}' must be one of: ${choices.join(", ")}.`);
+    return s;
+  }
+
+  num(name: string, def: number | null = null, lo: number | null = null, hi: number | null = null, required = false): number | null {
+    const v = this.raw[name];
+    if (v === undefined || v === null || v === "") {
+      if (required) throw new ClientToolError("MISSING_OPTION", `'${name}' is required.`);
+      return def;
+    }
+    let n: number;
+    if (typeof v === "number") n = v;
+    else if (typeof v === "boolean") n = v ? 1 : 0;
+    else {
+      const s = String(v).trim();
+      if (!PYFLOAT.test(s)) throw new ClientToolError("INVALID_OPTION", `'${name}' must be a number.`);
+      n = /nan/i.test(s) ? NaN : /inf/i.test(s) ? (s.startsWith("-") ? -Infinity : Infinity) : Number(s.replace(/_/g, ""));
+    }
+    if ((lo !== null && n < lo) || (hi !== null && n > hi)) throw new ClientToolError("INVALID_OPTION", `'${name}' must be between ${lo} and ${hi}.`);
+    return n;
+  }
+
+  int(name: string, def: number | null = null, lo: number | null = null, hi: number | null = null, required = false): number | null {
+    const n = this.num(name, def, lo, hi, required);
+    return n === null ? null : Math.trunc(n);
+  }
+
+  bool(name: string, def = false): boolean {
+    return optBool(this.raw, name, def);
+  }
+
+  choice<T extends string>(name: string, choices: readonly T[], def: T): T {
+    return (this.str(name, def, false, choices) || def) as T;
+  }
+}
+
+/** `dev_common.text_in`. */
+export function textIn(o: Opts, name = "input", required = true, maxLen = MAX_INPUT_CHARS, label: string | null = null): string {
+  const v = o.str(name, null, false, null, maxLen);
+  if (v === null || (required && !v.trim())) {
+    if (required) throw new ClientToolError("MISSING_OPTION", `Paste ${label ?? "some text"} first.`);
+    return "";
+  }
+  if (v.includes("\x00")) throw new ClientToolError("INVALID_OPTION", "The text contains a null character, which is not valid here.");
+  return v;
+}
+
+const MIMES: Record<string, string> = {
+  json: "application/json", txt: "text/plain", xml: "application/xml", yaml: "application/yaml", toml: "application/toml", csv: "text/csv", html: "text/html",
+  md: "text/markdown", css: "text/css", js: "text/javascript", ts: "text/plain", sql: "text/plain", svg: "image/svg+xml", png: "image/png", diff: "text/plain",
+  pem: "application/x-pem-file", env: "text/plain", sh: "text/plain",
+};
+export const mimeFor = (filename: string) => MIMES[filename.includes(".") ? filename.split(".").pop()!.toLowerCase() : "txt"] ?? "text/plain";
+
+/** dev_common `R(text, filename, meta)`. */
+export const R = (text: string, filename = "result.txt", meta: ReportData = {}, mime?: string) => new TextOut(text, filename, mime ?? mimeFor(filename), meta);
+
+/** dev_common.dump_json (Python json.dumps with ensure_ascii=False). */
+export const dumpJson = (value: unknown, indent: number | string | null = 2, sortKeys = false) => pyDumps(value, indent, sortKeys, indent === null);

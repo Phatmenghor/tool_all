@@ -441,7 +441,7 @@ def test_catalog_matches_registry():
     tools = _catalog()
     assert [t["slug"] for t in tools] == UNIT_SLUGS and len(tools) == 28
     for t in tools:
-        assert t["status"] == "READY" and t["categoryCode"] == "cat_unit" and t["strategy"] == "SERVER_PYTHON" and t["engineCode"] == t["slug"]
+        assert t["status"] == "READY" and t["categoryCode"] == "cat_unit" and t["strategy"] == "CLIENT_SIDE" and t["engineCode"] == t["slug"]
         assert t["khName"] and t["khShortDesc"] and re.search("[ក-៿]", t["khName"]) and re.search("[ក-៿]", t["khShortDesc"])
         assert t["definition"]["files"] is None and t["slug"] in NO_FILE_TOOLS and t["definition"]["output"]
         assert t["name"] and t["shortDescription"] and t["limitations"]

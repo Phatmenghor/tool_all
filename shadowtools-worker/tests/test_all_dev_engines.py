@@ -1236,7 +1236,7 @@ def test_catalog_lists_exactly_the_registered_dev_tools_and_defaults_run():
     assert [t["slug"] for t in tools] and {t["slug"] for t in tools} == set(DEV_SLUGS) and len(tools) == 68
     for t in tools:
         d = t["definition"]
-        assert d["files"] is None and t["status"] == "READY" and t["strategy"] == "SERVER_PYTHON" and t["categoryCode"] == "cat_dev"
+        assert d["files"] is None and t["status"] == "READY" and t["strategy"] == "CLIENT_SIDE" and t["categoryCode"] == "cat_dev"
         assert t["name"] and t["khName"] and t["shortDescription"] and t["khShortDesc"]
         assert re.search(r"[\u1780-\u17ff]", t["khName"]) and re.search(r"[\u1780-\u17ff]", t["khShortDesc"])
         names = [f["name"] for f in d["options"]]

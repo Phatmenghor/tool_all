@@ -132,7 +132,7 @@ class JobApiTest extends AbstractApiTest {
         mvc.perform(job("no-such-tool", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
         mvc.perform(job("summarize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
         mvc.perform(job("optimize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound()); // archived
-        mvc.perform(job("ocr-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())          // implemented SERVER_PYTHON tool, but stub worker does not report it
+        mvc.perform(job("repair-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())          // implemented SERVER_PYTHON tool, but stub worker does not report it
                 .andExpect(jsonPath("$.data.errorCode").value("TOOL_UNAVAILABLE"));
         assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process"))).isEmpty();             // never reached the worker
     }

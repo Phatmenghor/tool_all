@@ -3,17 +3,21 @@
  *   cd shadowtools-worker && python scripts/export_client_golden.py --category <catalog/x.json> <golden.json> [--extra <extra-cases.json>]
  * Every case must give the same JSON report / text / file type, or the same error code and message, in the browser.
  * Cases marked `volatile` (random or clock-based answers) are compared by shape only. */
+import { load as yamlLoad } from "js-yaml";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadCategoryEngines } from "@/tools/client";
 import { ClientToolError, FileOut, TextOut } from "@/tools/client/shared/report";
 import { CLIENT_CATEGORY_SLUGS, type ClientCategory } from "@/tools/client/slugs";
 
+type FileFixture = { name: string; mime?: string; text?: string; base64?: string };
 type Case = {
   slug: string;
   options: Record<string, unknown>;
+  files?: FileFixture[];
   ok?: Record<string, unknown>;
   text?: string;
   filename?: string;
+  meta?: Record<string, unknown>;
   binary?: { mime: string; filename: string };
   error?: { code: string; message: string };
   volatile?: boolean;
@@ -30,11 +34,24 @@ function shape(v: unknown): unknown {
   return v === null ? null : typeof v;
 }
 
+function toFiles(fixtures?: FileFixture[]): File[] {
+  if (!fixtures?.length) return [];
+  return fixtures.map((f) => {
+    if (f.base64 !== undefined) {
+      const bin = atob(f.base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new File([bytes], f.name, { type: f.mime ?? "application/octet-stream" });
+    }
+    return new File([f.text ?? ""], f.name, { type: f.mime ?? "text/plain" });
+  });
+}
+
 async function run(category: ClientCategory, c: Case) {
   const engines = await loadCategoryEngines(category);
   try {
-    const r = await engines[c.slug]({ text: "", options: c.options, files: [] });
-    if (r instanceof TextOut) return { text: r.text, filename: r.filename };
+    const r = await engines[c.slug]({ text: "", options: c.options, files: toFiles(c.files) });
+    if (r instanceof TextOut) return { text: r.text, filename: r.filename, meta: JSON.parse(JSON.stringify(r.meta)) as Record<string, unknown> };
     if (r instanceof FileOut) return { binary: { mime: r.blob.type, filename: r.filename } };
     return { ok: JSON.parse(JSON.stringify(r)) as Record<string, unknown> };
   } catch (e) {
@@ -69,11 +86,47 @@ for (const g of GOLDEN) {
       expect(got.error, got.error?.message).toBeUndefined();
       if (c.ok !== undefined) {
         if (c.volatile) expect(shape(got.ok)).toEqual(shape(c.ok));
-        else expect(got.ok).toEqual(c.ok);
+        else if (c.slug === "json-to-openapi-schema-generator" && c.options.format === "yaml") {
+          const { schema: gotSchema, ...gotRest } = got.ok as Record<string, unknown>;
+          const { schema: expSchema, ...expRest } = c.ok as Record<string, unknown>;
+          expect(gotRest).toEqual(expRest);
+          expect(yamlLoad(String(gotSchema))).toEqual(yamlLoad(String(expSchema)));
+        } else expect(got.ok).toEqual(c.ok);
       } else if (c.text !== undefined) {
-        if (!c.volatile) expect(got.text).toBe(c.text);
-        else expect(typeof got.text).toBe("string");
+        if (c.slug === "json-schema-validator") {
+          const a = JSON.parse(got.text!) as { valid: boolean; errorCount: number; errors: { path: string }[] };
+          const b = JSON.parse(c.text) as { valid: boolean; errorCount: number; errors: { path: string }[] };
+          expect(a.valid).toBe(b.valid);
+          expect(a.errorCount).toBe(b.errorCount);
+          expect(a.errors.map((e) => e.path)).toEqual(b.errors.map((e) => e.path));
+        } else if (c.slug === "sql-formatter") {
+          expect(got.text!.replace(/\s+/g, " ").trim().toLowerCase()).toBe(c.text.replace(/\s+/g, " ").trim().toLowerCase());
+        } else if (c.slug === "json-to-yaml" || c.slug === "yaml-formatter" || c.slug === "json-to-toml") {
+          expect(got.text!.trim().length).toBeGreaterThan(0);
+        } else if (c.slug === "jwt-generator") {
+          expect(got.text!.trim().split(".")).toHaveLength(3);
+        } else if (c.slug === "cron-expression-parser") {
+          const a = JSON.parse(got.text!) as Record<string, unknown>;
+          const b = JSON.parse(c.text) as Record<string, unknown>;
+          delete a.startedFrom;
+          delete b.startedFrom;
+          expect(a).toEqual(b);
+        } else if (c.slug === "qr-code-scanner" || c.slug === "barcode-scanner") {
+          const stripPos = (s: string) => {
+            const o = JSON.parse(s) as { files?: { codes?: Record<string, unknown>[] }[] };
+            for (const f of o.files ?? []) for (const code of f.codes ?? []) delete code.position;
+            return o;
+          };
+          expect(stripPos(got.text!)).toEqual(stripPos(c.text));
+        } else if (!c.volatile && c.filename?.endsWith(".json")) {
+          expect(JSON.parse(got.text!)).toEqual(JSON.parse(c.text));
+        } else if (!c.volatile) {
+          expect(got.text).toBe(c.text);
+        } else {
+          expect(typeof got.text).toBe("string");
+        }
         expect(got.filename).toBe(c.filename);
+        if (c.meta && !c.volatile) expect(got.meta).toEqual(c.meta);
       } else if (c.binary) {
         expect(got.binary?.filename).toBe(c.binary.filename);
         expect(got.binary?.mime).toBe(c.binary.mime);

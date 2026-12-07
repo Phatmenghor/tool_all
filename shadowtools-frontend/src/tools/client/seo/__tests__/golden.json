@@ -1,0 +1,651 @@
+{
+ "category": "seo-website-tools",
+ "generatedAt": "2026-12-07T13:51:26.788942+07:00",
+ "cases": [
+  {
+   "slug": "xml-sitemap-generator",
+   "options": {
+    "urls": "https://example.com/\nhttps://example.com/about | 2026-01-15 | monthly | 0.8\nhttps://example.com/blog/hello",
+    "changefreq": "weekly",
+    "priority": 0.5,
+    "lastmod": "",
+    "dedupe": true
+   },
+   "ok": {
+    "answer": "sitemap.xml with 3 addresses (514 bytes)",
+    "addresses": 3,
+    "duplicatesRemoved": 0,
+    "skippedLines": 0,
+    "bytes": 514,
+    "limitOf50000Ok": "yes",
+    "sitemapXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://example.com/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://example.com/about</loc>\n    <lastmod>2026-01-15</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://example.com/blog/hello</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>\n</urlset>\n"
+   }
+  },
+  {
+   "slug": "xml-sitemap-validator",
+   "options": {
+    "sitemap": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/</loc><lastmod>2026-01-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n  <url><loc>https://example.com/about</loc></url>\n</urlset>"
+   },
+   "ok": {
+    "answer": "Valid sitemap",
+    "valid": "yes",
+    "type": "urlset",
+    "urls": 2,
+    "uniqueUrls": 2,
+    "errors": 0,
+    "warnings": 0
+   }
+  },
+  {
+   "slug": "robots-txt-generator",
+   "options": {
+    "preset": "wordpress",
+    "user_agent": "*",
+    "disallow": "/private/\n/tmp/",
+    "allow": "/private/public/",
+    "sitemaps": "https://example.com/sitemap.xml",
+    "crawl_delay": 0
+   },
+   "ok": {
+    "answer": "robots.txt with 6 Disallow and 2 Allow rules",
+    "disallowRules": 6,
+    "allowRules": 2,
+    "sitemaps": 1,
+    "aiBotsBlocked": 0,
+    "robotsTxt": "User-agent: *\nAllow: /wp-admin/admin-ajax.php\nAllow: /private/public/\nDisallow: /wp-admin/\nDisallow: /wp-login.php\nDisallow: /?s=\nDisallow: /search/\nDisallow: /private/\nDisallow: /tmp/\n\nSitemap: https://example.com/sitemap.xml\n"
+   }
+  },
+  {
+   "slug": "robots-txt-path-tester",
+   "options": {
+    "robots": "User-agent: *\nDisallow: /private/\nAllow: /private/public/\nDisallow: /*.pdf$\n\nUser-agent: Googlebot-Image\nDisallow: /photos/",
+    "paths": "/\n/private/secret.html\n/private/public/page.html\n/files/report.pdf\n/photos/cat.jpg",
+    "user_agent": "Googlebot"
+   },
+   "ok": {
+    "answer": "1 of 5 paths are blocked for Googlebot",
+    "crawler": "Googlebot",
+    "groupsFound": 2,
+    "allowed": 4,
+    "blocked": 1,
+    "paths": [
+     {
+      "path": "/",
+      "result": "allowed",
+      "deciding rule": "(no matching rule: allowed)"
+     },
+     {
+      "path": "/private/secret.html",
+      "result": "allowed",
+      "deciding rule": "(no matching rule: allowed)"
+     },
+     {
+      "path": "/private/public/page.html",
+      "result": "allowed",
+      "deciding rule": "(no matching rule: allowed)"
+     },
+     {
+      "path": "/files/report.pdf",
+      "result": "allowed",
+      "deciding rule": "(no matching rule: allowed)"
+     },
+     {
+      "path": "/photos/cat.jpg",
+      "result": "blocked",
+      "deciding rule": "Disallow: /photos/"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "open-graph-twitter-card-generator",
+   "options": {
+    "title": "ShadowTools - free online tools",
+    "description": "Free, private tools for files, images, text and developers.",
+    "url": "https://example.com/",
+    "image": "https://example.com/card.png",
+    "site_name": "ShadowTools",
+    "type": "website",
+    "card": "summary_large_image",
+    "twitter_site": "",
+    "locale": "en_US"
+   },
+   "ok": {
+    "answer": "11 meta tags",
+    "tagCount": 11,
+    "titleLength": 31,
+    "descriptionLength": 59,
+    "previewTitle": "ShadowTools - free online tools",
+    "previewDescription": "Free, private tools for files, images, text and developers.",
+    "previewDomain": "EXAMPLE.COM",
+    "metaTags": "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:title\" content=\"ShadowTools - free online tools\">\n<meta property=\"og:description\" content=\"Free, private tools for files, images, text and developers.\">\n<meta property=\"og:url\" content=\"https://example.com/\">\n<meta property=\"og:image\" content=\"https://example.com/card.png\">\n<meta property=\"og:site_name\" content=\"ShadowTools\">\n<meta property=\"og:locale\" content=\"en_US\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:title\" content=\"ShadowTools - free online tools\">\n<meta name=\"twitter:description\" content=\"Free, private tools for files, images, text and developers.\">\n<meta name=\"twitter:image\" content=\"https://example.com/card.png\">"
+   }
+  },
+  {
+   "slug": "json-ld-schema-generator",
+   "options": {
+    "type": "Article",
+    "name": "Ten tips for faster websites",
+    "description": "A short guide to making pages load faster.",
+    "url": "https://example.com/blog/faster",
+    "image": "https://example.com/cover.jpg",
+    "author": "Sok Dara",
+    "date": "2026-01-15",
+    "price": "19.99",
+    "currency": "USD",
+    "address": "12 Main Street, Phnom Penh",
+    "phone": "+855 12 345 678",
+    "faq": "What is a sitemap? | A file listing the pages of a site.\nIs it free? | Yes."
+   },
+   "ok": {
+    "answer": "Article structured data",
+    "type": "Article",
+    "properties": 7,
+    "jsonLd": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"Ten tips for faster websites\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Sok Dara\"\n  },\n  \"datePublished\": \"2026-01-15\",\n  \"description\": \"A short guide to making pages load faster.\",\n  \"url\": \"https://example.com/blog/faster\",\n  \"image\": \"https://example.com/cover.jpg\"\n}\n</script>"
+   }
+  },
+  {
+   "slug": "serp-snippet-pixel-previewer",
+   "options": {
+    "title": "Free Online Tools for Files, Images and Text | ShadowTools",
+    "description": "Convert, compress and edit files, images and text online. Private, fast and free, with no sign-up needed.",
+    "url": "https://example.com/tools",
+    "device": "desktop"
+   },
+   "ok": {
+    "answer": "Title 533px of 600px, description 641px of 920px",
+    "titlePixels": 533,
+    "titleLimitPixels": 600,
+    "titleCharacters": 58,
+    "titleStatus": "fits",
+    "descriptionPixels": 641,
+    "descriptionLimitPixels": 920,
+    "descriptionCharacters": 105,
+    "descriptionStatus": "fits",
+    "previewUrl": "https://example.com/tools",
+    "previewTitle": "Free Online Tools for Files, Images and Text | ShadowTools",
+    "previewDescription": "Convert, compress and edit files, images and text online. Private, fast and free, with no sign-up needed."
+   }
+  },
+  {
+   "slug": "keyword-density-ngram-analyzer",
+   "options": {
+    "text": "SEO tools help you improve your website. Good SEO tools are free and private. Use SEO tools to check your pages and improve your website every week.",
+    "n": "1",
+    "stopwords": true,
+    "min_count": 2,
+    "top": 20,
+    "lowercase": true
+   },
+   "ok": {
+    "answer": "27 words, 13 distinct phrases, top phrase 'seo'",
+    "totalWords": 27,
+    "distinctPhrases": 13,
+    "phraseLength": 1,
+    "shown": 4,
+    "phrases": [
+     {
+      "phrase": "seo",
+      "count": 3,
+      "density %": 11.11
+     },
+     {
+      "phrase": "tools",
+      "count": 3,
+      "density %": 11.11
+     },
+     {
+      "phrase": "improve",
+      "count": 2,
+      "density %": 7.41
+     },
+     {
+      "phrase": "website",
+      "count": 2,
+      "density %": 7.41
+     }
+    ]
+   }
+  },
+  {
+   "slug": "canonical-hreflang-tag-generator",
+   "options": {
+    "canonical": "https://example.com/en/page",
+    "alternates": "en | https://example.com/en/page\nkm | https://example.com/km/page\nfr-CA | https://example.com/fr-ca/page",
+    "x_default": "https://example.com/en/page",
+    "self_reference": false
+   },
+   "ok": {
+    "answer": "1 canonical and 4 hreflang tags",
+    "canonical": "https://example.com/en/page",
+    "languages": 3,
+    "tags": "<link rel=\"canonical\" href=\"https://example.com/en/page\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://example.com/en/page\">\n<link rel=\"alternate\" hreflang=\"km\" href=\"https://example.com/km/page\">\n<link rel=\"alternate\" hreflang=\"fr-CA\" href=\"https://example.com/fr-ca/page\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://example.com/en/page\">"
+   }
+  },
+  {
+   "slug": "html-heading-structure-auditor",
+   "options": {
+    "html": "<h1>Guide to SEO</h1>\n<h2>Basics</h2>\n<h4>Keywords</h4>\n<h2>Advanced</h2>\n<h2></h2>"
+   },
+   "ok": {
+    "answer": "5 headings, 1 H1, 2 issue(s)",
+    "headings": 5,
+    "h1": 1,
+    "h2": 3,
+    "h3": 0,
+    "h4": 1,
+    "h5": 0,
+    "h6": 0,
+    "issues": [
+     {
+      "level": "warning",
+      "message": "Heading 3 jumps from H2 to H4. Do not skip levels."
+     },
+     {
+      "level": "error",
+      "message": "Heading 5 (H2) is empty."
+     }
+    ],
+    "outline": [
+     {
+      "#": 1,
+      "level": "H1",
+      "outline": "Guide to SEO",
+      "length": 12
+     },
+     {
+      "#": 2,
+      "level": "H2",
+      "outline": "  Basics",
+      "length": 6
+     },
+     {
+      "#": 3,
+      "level": "H4",
+      "outline": "      Keywords",
+      "length": 8
+     },
+     {
+      "#": 4,
+      "level": "H2",
+      "outline": "  Advanced",
+      "length": 8
+     },
+     {
+      "#": 5,
+      "level": "H2",
+      "outline": "  (empty)",
+      "length": 0
+     }
+    ]
+   }
+  },
+  {
+   "slug": "html-link-extractor-auditor",
+   "options": {
+    "html": "<a href=\"/about\">About us</a>\n<a href=\"https://example.com/pricing\">Pricing</a>\n<a href=\"https://other.org/x\" rel=\"nofollow\" target=\"_blank\">Partner</a>\n<a href=\"mailto:hi@example.com\">Email</a>\n<a href=\"/contact\"></a>\n<a href=\"#top\">Top</a>",
+    "site": "https://example.com"
+   },
+   "ok": {
+    "answer": "6 links, 3 internal, 1 external, 2 need attention",
+    "totalLinks": 6,
+    "internal": 3,
+    "external": 1,
+    "anchors": 1,
+    "email": 1,
+    "phone": 0,
+    "needAttention": 2,
+    "links": [
+     {
+      "type": "internal",
+      "link": "/about",
+      "text": "About us",
+      "notes": ""
+     },
+     {
+      "type": "internal",
+      "link": "https://example.com/pricing",
+      "text": "Pricing",
+      "notes": ""
+     },
+     {
+      "type": "external",
+      "link": "https://other.org/x",
+      "text": "Partner",
+      "notes": "nofollow, target=_blank without noopener"
+     },
+     {
+      "type": "email",
+      "link": "mailto:hi@example.com",
+      "text": "Email",
+      "notes": ""
+     },
+     {
+      "type": "internal",
+      "link": "/contact",
+      "text": "",
+      "notes": "empty anchor text"
+     },
+     {
+      "type": "anchor",
+      "link": "#top",
+      "text": "Top",
+      "notes": ""
+     }
+    ]
+   }
+  },
+  {
+   "slug": "html-image-alt-auditor",
+   "options": {
+    "html": "<img src=\"/logo.png\" alt=\"ShadowTools logo\" width=\"120\" height=\"40\">\n<img src=\"/hero.jpg\">\n<img src=\"/spacer.gif\" alt=\"\">\n<img src=\"/photo.jpg\" alt=\"photo\" loading=\"lazy\">"
+   },
+   "ok": {
+    "answer": "4 images: 1 without alt, 1 empty alt",
+    "images": 4,
+    "missingAlt": 1,
+    "emptyAlt": 1,
+    "notLazy": 3,
+    "noDimensions": 3,
+    "details": [
+     {
+      "#": 1,
+      "image": "/logo.png",
+      "alt": "ShadowTools logo",
+      "lazy": "no",
+      "size set": "yes",
+      "notes": ""
+     },
+     {
+      "#": 2,
+      "image": "/hero.jpg",
+      "alt": "missing",
+      "lazy": "no",
+      "size set": "no",
+      "notes": "add alt text, no width and height (layout shift)"
+     },
+     {
+      "#": 3,
+      "image": "/spacer.gif",
+      "alt": "empty (decorative)",
+      "lazy": "no",
+      "size set": "no",
+      "notes": "no width and height (layout shift)"
+     },
+     {
+      "#": 4,
+      "image": "/photo.jpg",
+      "alt": "photo",
+      "lazy": "yes",
+      "size set": "no",
+      "notes": "no width and height (layout shift)"
+     }
+    ]
+   }
+  },
+  {
+   "slug": "redirect-rules-generator",
+   "options": {
+    "pairs": "/old-page -> /new-page\n/blog/2020/post -> https://example.com/articles/post\n/shop -> /store",
+    "code": "301",
+    "target": "all"
+   },
+   "ok": {
+    "answer": "3 redirect rules",
+    "rules": 3,
+    "type": 301,
+    "problemsFound": 0,
+    "htaccess": "Redirect 301 /old-page /new-page\nRedirect 301 /blog/2020/post https://example.com/articles/post\nRedirect 301 /shop /store",
+    "nginxConf": "location = /old-page { return 301 /new-page; }\nlocation = /blog/2020/post { return 301 https://example.com/articles/post; }\nlocation = /shop { return 301 /store; }",
+    "vercelJson": "{\n  \"redirects\": [\n    {\n      \"source\": \"/old-page\",\n      \"destination\": \"/new-page\",\n      \"permanent\": true\n    },\n    {\n      \"source\": \"/blog/2020/post\",\n      \"destination\": \"https://example.com/articles/post\",\n      \"permanent\": true\n    },\n    {\n      \"source\": \"/shop\",\n      \"destination\": \"/store\",\n      \"permanent\": true\n    }\n  ]\n}",
+    "netlifyRedirects": "/old-page /new-page 301\n/blog/2020/post https://example.com/articles/post 301\n/shop /store 301"
+   }
+  },
+  {
+   "slug": "utm-campaign-url-builder",
+   "options": {
+    "mode": "build",
+    "urls": "https://example.com/pricing\nhttps://example.com/blog?ref=home",
+    "source": "newsletter",
+    "medium": "email",
+    "campaign": "spring-sale",
+    "term": "",
+    "content": "",
+    "campaign_id": "",
+    "lowercase": true
+   },
+   "ok": {
+    "answer": "2 tagged address(es)",
+    "addresses": 2,
+    "parameters": 3,
+    "taggedUrls": "https://example.com/pricing?utm_source=newsletter&utm_medium=email&utm_campaign=spring-sale\nhttps://example.com/blog?ref=home&utm_source=newsletter&utm_medium=email&utm_campaign=spring-sale"
+   }
+  },
+  {
+   "slug": "security-txt-generator",
+   "options": {
+    "contact": "mailto:security@example.com\nhttps://example.com/report",
+    "days": 365,
+    "expires": "",
+    "encryption": "",
+    "policy": "",
+    "acknowledgments": "",
+    "languages": "en, km",
+    "canonical": "https://example.com/.well-known/security.txt",
+    "hiring": ""
+   },
+   "ok": {
+    "answer": "security.txt with 2 contact(s), expires 2027-12-07",
+    "contacts": 2,
+    "expires": "2027-12-07",
+    "daysValid": 365,
+    "checks": [
+     {
+      "check": "Expiry",
+      "note": "Expires in 365 days."
+     },
+     {
+      "check": "Location",
+      "note": "Serve it at /.well-known/security.txt over HTTPS."
+     }
+    ],
+    "securityTxt": "Contact: mailto:security@example.com\nContact: https://example.com/report\nExpires: 2027-12-07T06:51:26Z\nCanonical: https://example.com/.well-known/security.txt\nPreferred-Languages: en, km\n"
+   }
+  },
+  {
+   "slug": "ads-txt-app-ads-generator",
+   "options": {
+    "lines": "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\nappnexus.com, 1234, RESELLER\nCONTACT=ads@example.com\nsubdomain=news.example.com",
+    "sort": "keep",
+    "dedupe": true,
+    "comments": true
+   },
+   "ok": {
+    "answer": "2 valid lines, 0 error(s)",
+    "validLines": 2,
+    "errors": 0,
+    "warnings": 0,
+    "direct": 1,
+    "reseller": 1,
+    "cleanedFile": "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\nappnexus.com, 1234, RESELLER\nCONTACT=ads@example.com\nSUBDOMAIN=news.example.com\n"
+   }
+  },
+  {
+   "slug": "http-security-headers-checker",
+   "options": {
+    "headers": "HTTP/1.1 200 OK\nStrict-Transport-Security: max-age=31536000; includeSubDomains\nContent-Security-Policy: default-src 'self'; frame-ancestors 'none'\nX-Content-Type-Options: nosniff\nReferrer-Policy: strict-origin-when-cross-origin\nPermissions-Policy: camera=(), microphone=()\nCross-Origin-Opener-Policy: same-origin\nServer: nginx"
+   },
+   "ok": {
+    "answer": "Grade A: 100/100",
+    "score": 100,
+    "grade": "A",
+    "headersFound": 7,
+    "missing": "none",
+    "checks": [
+     {
+      "header": "Strict-Transport-Security",
+      "status": "pass",
+      "points": 20,
+      "max": 20,
+      "value": "max-age=31536000; includeSubDomains",
+      "advice": "Good."
+     },
+     {
+      "header": "Content-Security-Policy",
+      "status": "pass",
+      "points": 25,
+      "max": 25,
+      "value": "default-src 'self'; frame-ancestors 'none'",
+      "advice": "Good."
+     },
+     {
+      "header": "X-Frame-Options",
+      "status": "pass",
+      "points": 10,
+      "max": 10,
+      "value": "frame-ancestors in CSP",
+      "advice": "Clickjacking is covered."
+     },
+     {
+      "header": "X-Content-Type-Options",
+      "status": "pass",
+      "points": 10,
+      "max": 10,
+      "value": "nosniff",
+      "advice": "Good."
+     },
+     {
+      "header": "Referrer-Policy",
+      "status": "pass",
+      "points": 10,
+      "max": 10,
+      "value": "strict-origin-when-cross-origin",
+      "advice": "Good."
+     },
+     {
+      "header": "Permissions-Policy",
+      "status": "pass",
+      "points": 10,
+      "max": 10,
+      "value": "camera=(), microphone=()",
+      "advice": "Good."
+     },
+     {
+      "header": "Cross-Origin-Opener-Policy",
+      "status": "pass",
+      "points": 5,
+      "max": 5,
+      "value": "same-origin",
+      "advice": "Good."
+     },
+     {
+      "header": "No version disclosure",
+      "status": "pass",
+      "points": 10,
+      "max": 10,
+      "value": "",
+      "advice": "Good."
+     }
+    ]
+   }
+  },
+  {
+   "slug": "cookie-set-cookie-parser",
+   "options": {
+    "cookies": "Set-Cookie: sessionid=abc123; Path=/; Secure; HttpOnly; SameSite=Lax\nSet-Cookie: theme=dark; Max-Age=31536000; Path=/\nSet-Cookie: __Host-token=xyz; Secure; Path=/; SameSite=Strict; HttpOnly"
+   },
+   "ok": {
+    "answer": "3 cookie(s), 3 issue(s)",
+    "cookies": 3,
+    "issues": 3,
+    "cookiesWithoutSecure": 1,
+    "cookiesWithoutHttpOnly": 1,
+    "mostIssues": "theme",
+    "details": [
+     {
+      "name": "sessionid",
+      "type": "session",
+      "lifetimeDays": "",
+      "secure": "yes",
+      "httpOnly": "yes",
+      "sameSite": "lax",
+      "domain": "",
+      "path": "/",
+      "issues": 0,
+      "problems": ""
+     },
+     {
+      "name": "theme",
+      "type": "persistent",
+      "lifetimeDays": 365.0,
+      "secure": "no",
+      "httpOnly": "no",
+      "sameSite": "(not set)",
+      "domain": "",
+      "path": "/",
+      "issues": 3,
+      "problems": "missing Secure: the cookie can be sent over plain HTTP; missing HttpOnly: scripts can read it; no SameSite: browsers default to Lax"
+     },
+     {
+      "name": "__Host-token",
+      "type": "session",
+      "lifetimeDays": "",
+      "secure": "yes",
+      "httpOnly": "yes",
+      "sameSite": "strict",
+      "domain": "",
+      "path": "/",
+      "issues": 0,
+      "problems": ""
+     }
+    ]
+   }
+  },
+  {
+   "slug": "manifest-webmanifest-generator",
+   "options": {
+    "name": "ShadowTools",
+    "short_name": "Shadow",
+    "description": "Free online file tools",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "theme_color": "#2563eb",
+    "background_color": "#ffffff",
+    "lang": "en",
+    "icon_path": "/icons/icon-{size}.png",
+    "sizes": "192,512",
+    "maskable": true
+   },
+   "ok": {
+    "answer": "Manifest with 3 icon(s)",
+    "icons": 3,
+    "installable": "yes",
+    "manifestJson": "{\n  \"name\": \"ShadowTools\",\n  \"short_name\": \"Shadow\",\n  \"description\": \"Free online file tools\",\n  \"start_url\": \"/\",\n  \"scope\": \"/\",\n  \"display\": \"standalone\",\n  \"orientation\": \"any\",\n  \"theme_color\": \"#2563eb\",\n  \"background_color\": \"#ffffff\",\n  \"lang\": \"en\",\n  \"icons\": [\n    {\n      \"src\": \"/icons/icon-192.png\",\n      \"sizes\": \"192x192\",\n      \"type\": \"image/png\",\n      \"purpose\": \"any\"\n    },\n    {\n      \"src\": \"/icons/icon-512.png\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/png\",\n      \"purpose\": \"any\"\n    },\n    {\n      \"src\": \"/icons/icon-512.png\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/png\",\n      \"purpose\": \"maskable\"\n    }\n  ]\n}",
+    "headTags": "<link rel=\"manifest\" href=\"/manifest.webmanifest\">\n<meta name=\"theme-color\" content=\"#2563eb\">",
+    "notes": "Serve the file with the content type application/manifest+json."
+   }
+  },
+  {
+   "slug": "rss-atom-feed-generator",
+   "options": {
+    "format": "rss",
+    "title": "My Blog",
+    "link": "https://example.com/",
+    "description": "Latest posts",
+    "language": "en",
+    "author": "Jane Doe",
+    "feed_url": "https://example.com/feed.xml",
+    "items": "Hello world | https://example.com/hello | 2026-01-05 | Our first post\nSecond post | https://example.com/second | 2026-02-10 | More news & updates"
+   },
+   "ok": {
+    "answer": "RSS feed with 2 post(s)",
+    "posts": 2,
+    "format": "rss",
+    "newest": "2026-02-10",
+    "feedXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\">\n  <channel>\n    <title>My Blog</title>\n    <link>https://example.com/</link>\n    <description>Latest posts</description>\n    <language>en</language>\n    <lastBuildDate>Tue, 10 Feb 2026 00:00:00 +0000</lastBuildDate>\n    <atom:link href=\"https://example.com/feed.xml\" rel=\"self\" type=\"application/rss+xml\"/>\n    <item>\n      <title>Second post</title>\n      <link>https://example.com/second</link>\n      <guid isPermaLink=\"true\">https://example.com/second</guid>\n      <pubDate>Tue, 10 Feb 2026 00:00:00 +0000</pubDate>\n      <description>More news &amp; updates</description>\n      <dc:creator xmlns:dc=\"http://purl.org/dc/elements/1.1/\">Jane Doe</dc:creator>\n    </item>\n    <item>\n      <title>Hello world</title>\n      <link>https://example.com/hello</link>\n      <guid isPermaLink=\"true\">https://example.com/hello</guid>\n      <pubDate>Mon, 05 Jan 2026 00:00:00 +0000</pubDate>\n      <description>Our first post</description>\n      <dc:creator xmlns:dc=\"http://purl.org/dc/elements/1.1/\">Jane Doe</dc:creator>\n    </item>\n  </channel>\n</rss>\n"
+   }
+  }
+ ]
+}

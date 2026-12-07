@@ -365,7 +365,7 @@ def test_catalog_matches_registry():
     tools = json.loads(CATALOG.read_text(encoding="utf-8"))
     assert [t["slug"] for t in tools] == DATA_SLUGS
     for t in tools:
-        assert t["status"] == "READY" and t["categoryCode"] == "cat_data" and t["strategy"] == "SERVER_PYTHON" and t["engineCode"] == t["slug"]
+        assert t["status"] == "READY" and t["categoryCode"] == "cat_data" and t["strategy"] == "CLIENT_SIDE" and t["engineCode"] == t["slug"]
         assert t["khName"] and t["khShortDesc"] and re.search("[ក-៿]", t["khName"])
         assert (t["definition"]["files"] is None) == (t["slug"] == "generate-mock-csv-data")
 

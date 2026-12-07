@@ -13,6 +13,7 @@ Answer forms:  {"ok": <json report>} | {"text": "...", "filename": ..., "mime": 
                {"error": {"code", "message"}}"""
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import json
 import sys
@@ -25,21 +26,32 @@ from app.tools import REGISTRY  # noqa: E402
 from app.validation import Limits  # noqa: E402
 
 LIM = Limits(max_file_bytes=50 * 1024 * 1024, max_pages=500, max_output_bytes=200 * 1024 * 1024)
-TEXT_MIMES = ("text/", "application/json", "application/xml", "application/sql", "application/x-ndjson", "application/geo+json",
-              "application/gpx+xml", "application/vnd.google-earth.kml+xml", "image/svg+xml", "text/calendar", "text/vcard")
+TEXT_MIMES = ("text/", "application/json", "application/xml", "application/sql", "application/yaml", "application/toml", "application/x-pem-file",
+              "application/x-ndjson", "application/geo+json", "application/gpx+xml", "application/vnd.google-earth.kml+xml",
+              "image/svg+xml", "text/calendar", "text/vcard")
 
 
-def answer(slug: str, opts: dict) -> dict:
+def _decode_files(files_spec: list | None) -> list[tuple[str, bytes]]:
+    out = []
+    for f in files_spec or []:
+        if "base64" in f:
+            out.append((f["name"], base64.b64decode(f["base64"])))
+        else:
+            out.append((f["name"], f.get("text", "").encode("utf-8")))
+    return out
+
+
+def answer(slug: str, opts: dict, files_spec: list | None = None) -> dict:
     try:
-        res = REGISTRY[slug].fn([], None, opts, LIM)
+        res = REGISTRY[slug].fn(_decode_files(files_spec), None, opts, LIM)
     except ToolError as e:
         return {"error": {"code": e.code, "message": e.message}}
     mime = (res.mime or "").split(";")[0]
-    if mime == "application/json":
+    if mime == "application/json" and res.filename == f"{slug}.json":
         return {"ok": json.loads(res.data)}
     if mime.startswith(TEXT_MIMES) or any(mime.startswith(m) for m in TEXT_MIMES):
         try:
-            return {"text": res.data.decode("utf-8"), "filename": res.filename, "mime": mime}
+            return {"text": res.data.decode("utf-8"), "filename": res.filename, "mime": mime, "meta": json.loads(json.dumps(res.meta or {}, default=str))}
         except UnicodeDecodeError:
             pass
     return {"binary": {"mime": mime, "filename": res.filename}}
@@ -50,7 +62,7 @@ def catalog_cases(catalog: Path) -> list:
     cases = []
     for t in tools:
         d = t.get("definition") or {}
-        if d.get("files"):
+        if (d.get("files") or {}).get("min", 0) > 0:
             continue
         opts = {}
         for o in d.get("options") or []:
@@ -77,10 +89,12 @@ def main(argv: list[str]) -> None:
     if extra and extra.exists():
         cases += json.loads(extra.read_text(encoding="utf-8"))
     out = []
-    for slug, opts in cases:
-        a = answer(slug, opts)
-        b = answer(slug, opts)
-        row = {"slug": slug, "options": opts, **a}
+    for item in cases:
+        slug, opts = item[0], item[1]
+        files_spec = item[2] if len(item) > 2 else None
+        a = answer(slug, opts, files_spec)
+        b = answer(slug, opts, files_spec)
+        row = {"slug": slug, "options": opts, **({"files": files_spec} if files_spec else {}), **a}
         if a != b:
             row["volatile"] = True
         out.append(row)
