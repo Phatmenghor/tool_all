@@ -1,5 +1,5 @@
 /* All 20 Location & Geography Tools (100% browser-side, port of geo_tools.py). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/location-geography-tools.json";
+import catalog from "../specs/location-geography-tools.json";
 import { parseIsoDate } from "../shared/dates";
 import { commaNum, formatG, pyFixed, pyRound } from "../shared/py";
 import { FileOut, TextOut } from "../shared/report";

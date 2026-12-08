@@ -1,7 +1,7 @@
 /* All 20 Accounting & Invoicing Tools (100% browser-side, port of acct_tools.py). */
 import DecimalBase from "decimal.js";
 import ExcelJS from "exceljs";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/accounting-invoicing-tools.json";
+import catalog from "../specs/accounting-invoicing-tools.json";
 import { addDays, daysInMonth, iso, parseIsoDate, toOrdinal, type Ymd } from "../shared/dates";
 import { SequenceMatcher } from "../shared/difflib";
 import { asciiStem, D, Dec, docTotals, money, parseItems, q2, q2Str, qtyFmt, tRows } from "../shared/doc-common";

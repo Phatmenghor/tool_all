@@ -1,5 +1,5 @@
 /* 24 Document & Office Tools (port of office_*.py; 10 LibreOffice/ODF/RTF/PPTX tools remain SERVER_PYTHON). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/document-office-tools.json";
+import catalog from "../specs/document-office-tools.json";
 import { xkitEngine } from "../shared/xkit";
 import { CONVERT_HANDLERS } from "./convert";
 import { EXCEL_HANDLERS } from "./excel";

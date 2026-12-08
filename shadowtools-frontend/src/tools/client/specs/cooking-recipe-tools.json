@@ -1,0 +1,1290 @@
+[
+ {
+  "slug": "recipe-serving-scaler",
+  "definition": {
+   "options": [
+    {
+     "name": "ingredients",
+     "label": "Ingredients, one per line",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "1 1/2 cups flour",
+     "example": "1 1/2 cups flour\n2 eggs\n1/4 tsp salt\n1/3 cup sugar\n1 tbsp butter\nvanilla to taste"
+    },
+    {
+     "name": "from_servings",
+     "label": "Recipe makes (servings)",
+     "type": "number",
+     "min": 0.25,
+     "max": 10000,
+     "default": 4
+    },
+    {
+     "name": "to_servings",
+     "label": "You want (servings)",
+     "type": "number",
+     "min": 0.25,
+     "max": 10000,
+     "default": 6
+    }
+   ]
+  }
+ },
+ {
+  "slug": "bakers-percentage-dough-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "basis",
+     "label": "I know the",
+     "type": "select",
+     "default": "flour",
+     "options": [
+      {
+       "value": "flour",
+       "label": "Flour weight"
+      },
+      {
+       "value": "total",
+       "label": "Total dough weight"
+      }
+     ]
+    },
+    {
+     "name": "amount",
+     "label": "Weight in grams",
+     "type": "number",
+     "min": 1,
+     "max": 1000000,
+     "default": 1000
+    },
+    {
+     "name": "hydration",
+     "label": "Water (hydration %)",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 70
+    },
+    {
+     "name": "salt",
+     "label": "Salt %",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 2
+    },
+    {
+     "name": "yeast",
+     "label": "Yeast %",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 1
+    },
+    {
+     "name": "sugar",
+     "label": "Sugar %",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "fat",
+     "label": "Oil / butter %",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "levain",
+     "label": "Levain (sourdough starter) % of flour",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 0
+    },
+    {
+     "name": "levain_hydration",
+     "label": "Levain hydration %",
+     "type": "number",
+     "min": 20,
+     "max": 300,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "baking-pan-size-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "unit",
+     "label": "Pan size unit",
+     "type": "select",
+     "default": "in",
+     "options": [
+      {
+       "value": "in",
+       "label": "Inches"
+      },
+      {
+       "value": "cm",
+       "label": "Centimetres"
+      }
+     ]
+    },
+    {
+     "name": "from_shape",
+     "label": "Recipe pan",
+     "type": "select",
+     "default": "round",
+     "options": [
+      {
+       "value": "round",
+       "label": "Round (diameter)"
+      },
+      {
+       "value": "square",
+       "label": "Square (side)"
+      },
+      {
+       "value": "rect",
+       "label": "Rectangle (length × width)"
+      },
+      {
+       "value": "bundt",
+       "label": "Bundt / tube (capacity in cups)"
+      }
+     ]
+    },
+    {
+     "name": "from_a",
+     "label": "Recipe pan: diameter, side, length or cups",
+     "type": "number",
+     "min": 0.5,
+     "max": 100,
+     "default": 9
+    },
+    {
+     "name": "from_b",
+     "label": "Recipe pan: width (rectangle only)",
+     "type": "number",
+     "min": 0.5,
+     "max": 100,
+     "default": 9
+    },
+    {
+     "name": "from_depth",
+     "label": "Recipe pan depth",
+     "type": "number",
+     "min": 0.5,
+     "max": 30,
+     "default": 2
+    },
+    {
+     "name": "to_shape",
+     "label": "Your pan",
+     "type": "select",
+     "default": "rect",
+     "options": [
+      {
+       "value": "round",
+       "label": "Round (diameter)"
+      },
+      {
+       "value": "square",
+       "label": "Square (side)"
+      },
+      {
+       "value": "rect",
+       "label": "Rectangle (length × width)"
+      },
+      {
+       "value": "bundt",
+       "label": "Bundt / tube (capacity in cups)"
+      }
+     ]
+    },
+    {
+     "name": "to_a",
+     "label": "Your pan: diameter, side, length or cups",
+     "type": "number",
+     "min": 0.5,
+     "max": 100,
+     "default": 13
+    },
+    {
+     "name": "to_b",
+     "label": "Your pan: width (rectangle only)",
+     "type": "number",
+     "min": 0.5,
+     "max": 100,
+     "default": 9
+    },
+    {
+     "name": "to_depth",
+     "label": "Your pan depth",
+     "type": "number",
+     "min": 0.5,
+     "max": 30,
+     "default": 2
+    },
+    {
+     "name": "minutes",
+     "label": "Recipe bake time (minutes)",
+     "type": "number",
+     "min": 1,
+     "max": 600,
+     "default": 35
+    },
+    {
+     "name": "temp",
+     "label": "Recipe oven temperature",
+     "type": "number",
+     "min": 50,
+     "max": 350,
+     "default": 180
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sourdough-hydration-levain-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "flour",
+     "label": "Flour added (g)",
+     "type": "number",
+     "min": 1,
+     "max": 1000000,
+     "default": 500
+    },
+    {
+     "name": "water",
+     "label": "Water added (g)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 350
+    },
+    {
+     "name": "starter",
+     "label": "Starter (g)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 100
+    },
+    {
+     "name": "starter_h",
+     "label": "Starter hydration (%)",
+     "type": "number",
+     "min": 20,
+     "max": 300,
+     "default": 100
+    },
+    {
+     "name": "salt",
+     "label": "Salt (g)",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 10
+    },
+    {
+     "name": "target",
+     "label": "Target total hydration % (0 = skip)",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "coffee-brew-ratio-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "method",
+     "label": "Brew method",
+     "type": "select",
+     "default": "pour-over",
+     "options": [
+      {
+       "value": "pour-over",
+       "label": "Pour-over (1:16)"
+      },
+      {
+       "value": "espresso",
+       "label": "Espresso (1:2)"
+      },
+      {
+       "value": "french-press",
+       "label": "French press (1:15)"
+      },
+      {
+       "value": "aeropress",
+       "label": "AeroPress (1:13)"
+      },
+      {
+       "value": "cold-brew",
+       "label": "Cold brew (1:8)"
+      },
+      {
+       "value": "moka",
+       "label": "Moka pot (1:10)"
+      },
+      {
+       "value": "custom",
+       "label": "Custom ratio"
+      }
+     ]
+    },
+    {
+     "name": "start",
+     "label": "I know the",
+     "type": "select",
+     "default": "coffee",
+     "options": [
+      {
+       "value": "coffee",
+       "label": "Coffee weight (g)"
+      },
+      {
+       "value": "water",
+       "label": "Water amount (ml)"
+      }
+     ]
+    },
+    {
+     "name": "amount",
+     "label": "Amount",
+     "type": "number",
+     "min": 1,
+     "max": 10000,
+     "default": 20
+    },
+    {
+     "name": "ratio",
+     "label": "Custom ratio (parts water per 1 part coffee)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 15
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pizza-dough-ball-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "balls",
+     "label": "Number of dough balls",
+     "type": "number",
+     "min": 1,
+     "max": 200,
+     "default": 4
+    },
+    {
+     "name": "weight",
+     "label": "Weight per ball (g)",
+     "type": "number",
+     "min": 50,
+     "max": 2000,
+     "default": 250
+    },
+    {
+     "name": "hydration",
+     "label": "Hydration (%)",
+     "type": "number",
+     "min": 40,
+     "max": 100,
+     "default": 65
+    },
+    {
+     "name": "salt",
+     "label": "Salt (%)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 2.8
+    },
+    {
+     "name": "yeast",
+     "label": "Instant yeast (%)",
+     "type": "number",
+     "min": 0,
+     "max": 5,
+     "default": 0.2
+    },
+    {
+     "name": "oil",
+     "label": "Olive oil (%)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 0
+    },
+    {
+     "name": "sugar",
+     "label": "Sugar (%)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 0
+    },
+    {
+     "name": "extra",
+     "label": "Extra dough to allow for loss (%)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "meat-roast-cooking-time-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "meat",
+     "label": "Meat",
+     "type": "select",
+     "default": "beef",
+     "options": [
+      {
+       "value": "beef",
+       "label": "Beef roast"
+      },
+      {
+       "value": "lamb",
+       "label": "Lamb"
+      },
+      {
+       "value": "pork",
+       "label": "Pork"
+      },
+      {
+       "value": "chicken",
+       "label": "Whole chicken"
+      },
+      {
+       "value": "turkey",
+       "label": "Whole turkey"
+      },
+      {
+       "value": "ham",
+       "label": "Ham (cooked, reheating)"
+      }
+     ]
+    },
+    {
+     "name": "weight",
+     "label": "Weight",
+     "type": "number",
+     "min": 0.2,
+     "max": 30,
+     "default": 2
+    },
+    {
+     "name": "unit",
+     "label": "Weight unit",
+     "type": "select",
+     "default": "kg",
+     "options": [
+      {
+       "value": "kg",
+       "label": "kg"
+      },
+      {
+       "value": "lb",
+       "label": "lb"
+      }
+     ]
+    },
+    {
+     "name": "oven",
+     "label": "Oven temperature (°C)",
+     "type": "number",
+     "min": 120,
+     "max": 260,
+     "default": 180
+    },
+    {
+     "name": "doneness",
+     "label": "Doneness (beef, lamb, pork)",
+     "type": "select",
+     "default": "medium",
+     "options": [
+      {
+       "value": "rare",
+       "label": "rare"
+      },
+      {
+       "value": "medium-rare",
+       "label": "medium rare"
+      },
+      {
+       "value": "medium",
+       "label": "medium"
+      },
+      {
+       "value": "medium-well",
+       "label": "medium well"
+      },
+      {
+       "value": "well-done",
+       "label": "well done"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "brine-cure-salt-ratio-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Brine type",
+     "type": "select",
+     "default": "wet",
+     "options": [
+      {
+       "value": "wet",
+       "label": "Wet brine (in water)"
+      },
+      {
+       "value": "dry",
+       "label": "Dry brine / dry cure (on the meat)"
+      }
+     ]
+    },
+    {
+     "name": "water",
+     "label": "Wet: water (ml)",
+     "type": "number",
+     "min": 10,
+     "max": 1000000,
+     "default": 1000
+    },
+    {
+     "name": "salinity",
+     "label": "Wet: salt % of the water weight",
+     "type": "number",
+     "min": 0.1,
+     "max": 26,
+     "default": 5
+    },
+    {
+     "name": "meat",
+     "label": "Dry: meat weight (g)",
+     "type": "number",
+     "min": 10,
+     "max": 1000000,
+     "default": 2000
+    },
+    {
+     "name": "dry_salt",
+     "label": "Dry: salt % of the meat weight",
+     "type": "number",
+     "min": 0.1,
+     "max": 6,
+     "default": 1.5
+    },
+    {
+     "name": "sugar",
+     "label": "Sugar % (of water for wet, of meat for dry)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 0
+    },
+    {
+     "name": "salt_type",
+     "label": "Salt type (for spoon measures)",
+     "type": "select",
+     "default": "fine",
+     "options": [
+      {
+       "value": "fine",
+       "label": "Fine table salt"
+      },
+      {
+       "value": "morton",
+       "label": "Morton kosher"
+      },
+      {
+       "value": "diamond",
+       "label": "Diamond Crystal kosher"
+      },
+      {
+       "value": "flaky",
+       "label": "Maldon flaky"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ingredient-substitution-finder",
+  "definition": {
+   "options": [
+    {
+     "name": "ingredient",
+     "label": "Ingredient you are missing",
+     "type": "select",
+     "default": "Buttermilk (1 cup)",
+     "options": [
+      {
+       "value": "Buttermilk (1 cup)",
+       "label": "Buttermilk (1 cup)"
+      },
+      {
+       "value": "Egg (1 large)",
+       "label": "Egg (1 large)"
+      },
+      {
+       "value": "Butter (1 cup)",
+       "label": "Butter (1 cup)"
+      },
+      {
+       "value": "Baking powder (1 tsp)",
+       "label": "Baking powder (1 tsp)"
+      },
+      {
+       "value": "Cake flour (1 cup)",
+       "label": "Cake flour (1 cup)"
+      },
+      {
+       "value": "Self-rising flour (1 cup)",
+       "label": "Self-rising flour (1 cup)"
+      },
+      {
+       "value": "Cornstarch (1 tbsp)",
+       "label": "Cornstarch (1 tbsp)"
+      },
+      {
+       "value": "Brown sugar (1 cup)",
+       "label": "Brown sugar (1 cup)"
+      },
+      {
+       "value": "Powdered sugar (1 cup)",
+       "label": "Powdered sugar (1 cup)"
+      },
+      {
+       "value": "Honey (1 cup)",
+       "label": "Honey (1 cup)"
+      },
+      {
+       "value": "Heavy cream (1 cup)",
+       "label": "Heavy cream (1 cup)"
+      },
+      {
+       "value": "Sour cream (1 cup)",
+       "label": "Sour cream (1 cup)"
+      },
+      {
+       "value": "Milk (1 cup)",
+       "label": "Milk (1 cup)"
+      },
+      {
+       "value": "Vanilla extract (1 tsp)",
+       "label": "Vanilla extract (1 tsp)"
+      },
+      {
+       "value": "Lemon juice (1 tsp)",
+       "label": "Lemon juice (1 tsp)"
+      },
+      {
+       "value": "White wine (1 cup)",
+       "label": "White wine (1 cup)"
+      },
+      {
+       "value": "Soy sauce (1 tbsp)",
+       "label": "Soy sauce (1 tbsp)"
+      },
+      {
+       "value": "Tomato paste (1 tbsp)",
+       "label": "Tomato paste (1 tbsp)"
+      },
+      {
+       "value": "Fresh herbs (1 tbsp)",
+       "label": "Fresh herbs (1 tbsp)"
+      },
+      {
+       "value": "Garlic (1 clove)",
+       "label": "Garlic (1 clove)"
+      },
+      {
+       "value": "Onion (1 medium)",
+       "label": "Onion (1 medium)"
+      },
+      {
+       "value": "Cream of tartar (1 tsp)",
+       "label": "Cream of tartar (1 tsp)"
+      },
+      {
+       "value": "Active dry yeast (1 tsp)",
+       "label": "Active dry yeast (1 tsp)"
+      },
+      {
+       "value": "Allspice (1 tsp)",
+       "label": "Allspice (1 tsp)"
+      },
+      {
+       "value": "Pumpkin pie spice (1 tsp)",
+       "label": "Pumpkin pie spice (1 tsp)"
+      },
+      {
+       "value": "Worcestershire sauce (1 tbsp)",
+       "label": "Worcestershire sauce (1 tbsp)"
+      },
+      {
+       "value": "Maple syrup (1 cup)",
+       "label": "Maple syrup (1 cup)"
+      },
+      {
+       "value": "Evaporated milk (1 cup)",
+       "label": "Evaporated milk (1 cup)"
+      },
+      {
+       "value": "Breadcrumbs (1 cup)",
+       "label": "Breadcrumbs (1 cup)"
+      },
+      {
+       "value": "Mayonnaise (1 cup)",
+       "label": "Mayonnaise (1 cup)"
+      },
+      {
+       "value": "Vegetable oil (1 cup)",
+       "label": "Vegetable oil (1 cup)"
+      }
+     ]
+    },
+    {
+     "name": "amount",
+     "label": "How many of that amount you need",
+     "type": "number",
+     "min": 0.125,
+     "max": 100,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "recipe-cost-per-serving-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "lines",
+     "label": "One per line: name, pack price, pack size, amount used",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Flour, 2.50, 1000 g, 500 g",
+     "example": "Flour, 2.50, 1000 g, 500 g\nEggs, 3.00, 12 pcs, 3 pcs\nMilk, 1.20, 1 l, 250 ml"
+    },
+    {
+     "name": "servings",
+     "label": "Servings",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 4
+    },
+    {
+     "name": "food_cost",
+     "label": "Target food cost (% of menu price)",
+     "type": "number",
+     "min": 5,
+     "max": 90,
+     "default": 30
+    },
+    {
+     "name": "extra",
+     "label": "Extra costs for the whole recipe (gas, packaging)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "food-nutrition-macro-per-serving-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "lines",
+     "label": "One per line: name, grams  (or: name, grams, kcal, protein, carbs, fat per 100 g)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Chicken breast, 200",
+     "example": "Chicken breast, 200\nWhite rice cooked, 300\nOlive oil, 10\nMy sauce, 50, 80, 1, 12, 3"
+    },
+    {
+     "name": "servings",
+     "label": "Servings",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "oven-convection-air-fryer-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "direction",
+     "label": "Convert",
+     "type": "select",
+     "default": "conv-fan",
+     "options": [
+      {
+       "value": "conv-fan",
+       "label": "Conventional to fan oven"
+      },
+      {
+       "value": "conv-air",
+       "label": "Conventional to air fryer"
+      },
+      {
+       "value": "fan-conv",
+       "label": "Fan oven to conventional"
+      },
+      {
+       "value": "air-conv",
+       "label": "Air fryer to conventional"
+      }
+     ]
+    },
+    {
+     "name": "temp",
+     "label": "Temperature",
+     "type": "number",
+     "min": 50,
+     "max": 600,
+     "default": 180
+    },
+    {
+     "name": "unit",
+     "label": "Temperature unit",
+     "type": "select",
+     "default": "C",
+     "options": [
+      {
+       "value": "C",
+       "label": "Celsius"
+      },
+      {
+       "value": "F",
+       "label": "Fahrenheit"
+      }
+     ]
+    },
+    {
+     "name": "minutes",
+     "label": "Time (minutes)",
+     "type": "number",
+     "min": 1,
+     "max": 600,
+     "default": 40
+    }
+   ]
+  }
+ },
+ {
+  "slug": "yeast-fresh-active-instant-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "from",
+     "label": "You have",
+     "type": "select",
+     "default": "fresh",
+     "options": [
+      {
+       "value": "fresh",
+       "label": "Fresh (cake) yeast"
+      },
+      {
+       "value": "active",
+       "label": "Active dry yeast"
+      },
+      {
+       "value": "instant",
+       "label": "Instant yeast"
+      }
+     ]
+    },
+    {
+     "name": "grams",
+     "label": "Amount (g)",
+     "type": "number",
+     "min": 0.1,
+     "max": 5000,
+     "default": 30
+    }
+   ]
+  }
+ },
+ {
+  "slug": "butter-oil-cup-stick-gram-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "fat",
+     "label": "Ingredient",
+     "type": "select",
+     "default": "butter",
+     "options": [
+      {
+       "value": "butter",
+       "label": "Butter"
+      },
+      {
+       "value": "oil",
+       "label": "Cooking oil"
+      }
+     ]
+    },
+    {
+     "name": "unit",
+     "label": "Unit you have",
+     "type": "select",
+     "default": "cup",
+     "options": [
+      {
+       "value": "cup",
+       "label": "Cups"
+      },
+      {
+       "value": "stick",
+       "label": "Sticks (US)"
+      },
+      {
+       "value": "tbsp",
+       "label": "Tablespoons"
+      },
+      {
+       "value": "tsp",
+       "label": "Teaspoons"
+      },
+      {
+       "value": "oz",
+       "label": "Ounces"
+      },
+      {
+       "value": "g",
+       "label": "Grams"
+      }
+     ]
+    },
+    {
+     "name": "amount",
+     "label": "Amount",
+     "type": "number",
+     "min": 0.01,
+     "max": 10000,
+     "default": 1
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sugar-sweetener-conversion-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "amount",
+     "label": "Sugar the recipe calls for",
+     "type": "number",
+     "min": 0.0625,
+     "max": 50,
+     "default": 1
+    },
+    {
+     "name": "unit",
+     "label": "Unit",
+     "type": "select",
+     "default": "cup",
+     "options": [
+      {
+       "value": "cup",
+       "label": "Cups"
+      },
+      {
+       "value": "g",
+       "label": "Grams"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pasta-rice-dry-to-cooked-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "food",
+     "label": "Food",
+     "type": "select",
+     "default": "pasta",
+     "options": [
+      {
+       "value": "pasta",
+       "label": "Dry pasta"
+      },
+      {
+       "value": "rice-white",
+       "label": "White rice"
+      },
+      {
+       "value": "rice-brown",
+       "label": "Brown rice"
+      },
+      {
+       "value": "couscous",
+       "label": "Couscous"
+      },
+      {
+       "value": "quinoa",
+       "label": "Quinoa"
+      },
+      {
+       "value": "lentils",
+       "label": "Lentils"
+      },
+      {
+       "value": "oats",
+       "label": "Rolled oats"
+      }
+     ]
+    },
+    {
+     "name": "mode",
+     "label": "Work out",
+     "type": "select",
+     "default": "cooked",
+     "options": [
+      {
+       "value": "cooked",
+       "label": "Cooked weight from dry weight"
+      },
+      {
+       "value": "dry",
+       "label": "Dry weight for a number of servings"
+      }
+     ]
+    },
+    {
+     "name": "value",
+     "label": "Dry grams, or number of servings",
+     "type": "number",
+     "min": 1,
+     "max": 100000,
+     "default": 200
+    }
+   ]
+  }
+ },
+ {
+  "slug": "cocktail-batch-party-scaler",
+  "definition": {
+   "options": [
+    {
+     "name": "recipe",
+     "label": "Recipe for one drink (amount unit name per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "2 oz gin",
+     "example": "2 oz gin\n3/4 oz lemon juice\n3/4 oz simple syrup"
+    },
+    {
+     "name": "guests",
+     "label": "Number of drinks to make",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 20
+    },
+    {
+     "name": "style",
+     "label": "Dilution to add",
+     "type": "select",
+     "default": "shaken",
+     "options": [
+      {
+       "value": "shaken",
+       "label": "Shaken (about 25%)"
+      },
+      {
+       "value": "stirred",
+       "label": "Stirred (about 20%)"
+      },
+      {
+       "value": "none",
+       "label": "None (serve over ice)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pressure-cooker-slow-cooker-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "from",
+     "label": "Your time is for",
+     "type": "select",
+     "default": "oven",
+     "options": [
+      {
+       "value": "oven",
+       "label": "Oven or stovetop (minutes)"
+      },
+      {
+       "value": "low",
+       "label": "Slow cooker on LOW (hours)"
+      },
+      {
+       "value": "high",
+       "label": "Slow cooker on HIGH (hours)"
+      },
+      {
+       "value": "pressure",
+       "label": "Pressure cooker (minutes)"
+      }
+     ]
+    },
+    {
+     "name": "time",
+     "label": "Time",
+     "type": "number",
+     "min": 1,
+     "max": 1440,
+     "default": 60
+    }
+   ]
+  }
+ },
+ {
+  "slug": "freezing-thawing-time-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "food",
+     "label": "Food",
+     "type": "select",
+     "default": "whole-chicken",
+     "options": [
+      {
+       "value": "ground-meat",
+       "label": "Ground meat"
+      },
+      {
+       "value": "chicken-pieces",
+       "label": "Chicken pieces"
+      },
+      {
+       "value": "whole-chicken",
+       "label": "Whole chicken or turkey"
+      },
+      {
+       "value": "steak",
+       "label": "Steak or chops"
+      },
+      {
+       "value": "roast",
+       "label": "Roast"
+      },
+      {
+       "value": "fish",
+       "label": "Fish fillets"
+      },
+      {
+       "value": "bread",
+       "label": "Bread"
+      },
+      {
+       "value": "soup",
+       "label": "Soup or stew"
+      },
+      {
+       "value": "berries",
+       "label": "Berries"
+      }
+     ]
+    },
+    {
+     "name": "kg",
+     "label": "Weight (kg)",
+     "type": "number",
+     "min": 0.05,
+     "max": 30,
+     "default": 1.5
+    },
+    {
+     "name": "method",
+     "label": "Thaw method",
+     "type": "select",
+     "default": "fridge",
+     "options": [
+      {
+       "value": "fridge",
+       "label": "In the fridge"
+      },
+      {
+       "value": "water",
+       "label": "In cold water"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "meal-prep-grocery-list-aggregator",
+  "definition": {
+   "options": [
+    {
+     "name": "items",
+     "label": "Ingredients (amount unit item per line, from all meals)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "2 cups rice",
+     "example": "2 cups rice\n500 g chicken\n1 cup rice\n1 kg chicken\n3 eggs\n6 eggs"
+    },
+    {
+     "name": "batches",
+     "label": "Multiply everything by",
+     "type": "number",
+     "min": 0.25,
+     "max": 20,
+     "default": 1
+    }
+   ]
+  }
+ }
+]

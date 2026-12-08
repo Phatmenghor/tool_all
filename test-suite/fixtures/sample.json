@@ -1,0 +1,29 @@
+{
+  "company": "Acme Trading Co.",
+  "invoiceNumber": "INV-2026-101",
+  "currency": "USD",
+  "items": [
+    {
+      "name": "Cloud Hosting",
+      "qty": 2,
+      "price": 150.0
+    },
+    {
+      "name": "Support Plan",
+      "qty": 1,
+      "price": 200.0
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "Bob",
+      "role": "user"
+    }
+  ]
+}

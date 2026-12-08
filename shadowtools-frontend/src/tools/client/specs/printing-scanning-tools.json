@@ -1,0 +1,1443 @@
+[
+ {
+  "slug": "id-passport-photo-sheet-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "size",
+     "label": "Photo size",
+     "type": "select",
+     "default": "35x45",
+     "options": [
+      {
+       "value": "2x2in",
+       "label": "2 x 2 in (US passport)"
+      },
+      {
+       "value": "35x45",
+       "label": "35 x 45 mm (UK, EU, India, Cambodia visa)"
+      },
+      {
+       "value": "4x6cm",
+       "label": "4 x 6 cm"
+      },
+      {
+       "value": "33x48",
+       "label": "33 x 48 mm (Cambodia ID)"
+      },
+      {
+       "value": "5x5cm",
+       "label": "5 x 5 cm"
+      }
+     ]
+    },
+    {
+     "name": "sheet",
+     "label": "Print sheet",
+     "type": "select",
+     "default": "4x6in",
+     "options": [
+      {
+       "value": "4x6in",
+       "label": "4 x 6 in"
+      },
+      {
+       "value": "5x7in",
+       "label": "5 x 7 in"
+      },
+      {
+       "value": "a4",
+       "label": "A4"
+      },
+      {
+       "value": "letter",
+       "label": "US Letter"
+      }
+     ]
+    },
+    {
+     "name": "dpi",
+     "label": "Print resolution",
+     "type": "select",
+     "default": "300",
+     "options": [
+      {
+       "value": "300",
+       "label": "300 dpi"
+      },
+      {
+       "value": "600",
+       "label": "600 dpi"
+      }
+     ]
+    },
+    {
+     "name": "face_y",
+     "label": "Face height in the crop (0 = top, 100 = bottom)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 38
+    },
+    {
+     "name": "zoom",
+     "label": "Zoom in (%)",
+     "type": "number",
+     "min": 100,
+     "max": 300,
+     "default": 100
+    },
+    {
+     "name": "gap",
+     "label": "Gap between photos (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 2
+    },
+    {
+     "name": "guides",
+     "label": "Draw thin cut guides",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG picture"
+      },
+      {
+       "value": "pdf",
+       "label": "PDF"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "address-shipping-label-sheet-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "addresses",
+     "label": "Addresses (blank line between labels, or one per line with | for line breaks)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Sok Dara",
+     "example": "Sok Dara\n12 Main Street\nPhnom Penh 12000\n\nMaly Chan\n34 River Road\nSiem Reap 17000\n\nAcme Co | Accounts | 88 Trade Road | Bangkok"
+    },
+    {
+     "name": "layout",
+     "label": "Label sheet",
+     "type": "select",
+     "default": "a4-21",
+     "options": [
+      {
+       "value": "a4-21",
+       "label": "21 per sheet, 63.5 x 38.1 mm (Avery L7160)"
+      },
+      {
+       "value": "a4-14",
+       "label": "14 per sheet, 99.1 x 38.1 mm (Avery L7163)"
+      },
+      {
+       "value": "a4-10",
+       "label": "10 per sheet, 99.1 x 57 mm (Avery L7173)"
+      },
+      {
+       "value": "a4-8",
+       "label": "8 per sheet, 99.1 x 67.7 mm (Avery L7165)"
+      },
+      {
+       "value": "letter-30",
+       "label": "30 per sheet, 2-5/8 x 1 in (Avery 5160)"
+      },
+      {
+       "value": "letter-20",
+       "label": "20 per sheet, 4 x 1-1/3 in (Avery 5161)"
+      }
+     ]
+    },
+    {
+     "name": "skip",
+     "label": "Labels already used on the first sheet",
+     "type": "number",
+     "min": 0,
+     "max": 40,
+     "default": 0
+    },
+    {
+     "name": "copies",
+     "label": "Copies of each label",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 1
+    },
+    {
+     "name": "font",
+     "label": "Largest text size (pt)",
+     "type": "number",
+     "min": 6,
+     "max": 24,
+     "default": 11
+    },
+    {
+     "name": "align",
+     "label": "Text position",
+     "type": "select",
+     "default": "left",
+     "options": [
+      {
+       "value": "left",
+       "label": "Left"
+      },
+      {
+       "value": "center",
+       "label": "Centred"
+      }
+     ]
+    },
+    {
+     "name": "border",
+     "label": "Draw label outlines (for a test print)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "scan-cleanup-whiteboard-enhancer",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Style",
+     "type": "select",
+     "default": "color",
+     "options": [
+      {
+       "value": "color",
+       "label": "Colour (whiteboard or colour page)"
+      },
+      {
+       "value": "gray",
+       "label": "Grey"
+      },
+      {
+       "value": "bw",
+       "label": "Black and white text"
+      }
+     ]
+    },
+    {
+     "name": "contrast",
+     "label": "Contrast boost",
+     "type": "number",
+     "min": 0.5,
+     "max": 3,
+     "default": 1.3
+    },
+    {
+     "name": "block",
+     "label": "Lighting detail size (px, larger = smoother)",
+     "type": "number",
+     "min": 11,
+     "max": 101,
+     "default": 31
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG (smaller)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "scan-auto-deskew-straightener",
+  "definition": {
+   "options": [
+    {
+     "name": "limit",
+     "label": "Largest tilt to look for (degrees)",
+     "type": "number",
+     "min": 1,
+     "max": 45,
+     "default": 15
+    },
+    {
+     "name": "expand",
+     "label": "Keep the whole page (expand the canvas)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG (smaller)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "poster-tiling-page-splitter",
+  "definition": {
+   "options": [
+    {
+     "name": "cols",
+     "label": "Pages across",
+     "type": "number",
+     "min": 1,
+     "max": 10,
+     "default": 3
+    },
+    {
+     "name": "rows",
+     "label": "Pages down",
+     "type": "number",
+     "min": 1,
+     "max": 10,
+     "default": 2
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    },
+    {
+     "name": "orient",
+     "label": "Page direction",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Best fit"
+      },
+      {
+       "value": "portrait",
+       "label": "Portrait"
+      },
+      {
+       "value": "landscape",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "name": "overlap",
+     "label": "Overlap between pages (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 40,
+     "default": 10
+    },
+    {
+     "name": "margin",
+     "label": "Page margin (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 5
+    },
+    {
+     "name": "fit",
+     "label": "Picture fit",
+     "type": "select",
+     "default": "fill",
+     "options": [
+      {
+       "value": "fill",
+       "label": "Fill the poster (crop edges)"
+      },
+      {
+       "value": "fit",
+       "label": "Fit inside (white bars)"
+      }
+     ]
+    },
+    {
+     "name": "guides",
+     "label": "Draw cut marks and page labels",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "print-bleed-crop-marks-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "bleed",
+     "label": "Bleed (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 3
+    },
+    {
+     "name": "dpi",
+     "label": "Picture resolution for sizing (dpi)",
+     "type": "number",
+     "min": 72,
+     "max": 1200,
+     "default": 300
+    },
+    {
+     "name": "fill",
+     "label": "Bleed area for a picture",
+     "type": "select",
+     "default": "mirror",
+     "options": [
+      {
+       "value": "mirror",
+       "label": "Mirror the edge"
+      },
+      {
+       "value": "edge",
+       "label": "Stretch the edge colour"
+      },
+      {
+       "value": "white",
+       "label": "Leave white"
+      }
+     ]
+    },
+    {
+     "name": "mark_len",
+     "label": "Crop mark length (mm)",
+     "type": "number",
+     "min": 1,
+     "max": 15,
+     "default": 4
+    },
+    {
+     "name": "mark_gap",
+     "label": "Gap between bleed and mark (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 1
+    },
+    {
+     "name": "marks",
+     "label": "Draw crop marks",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "print-dpi-resolution-checker",
+  "definition": {
+   "options": [
+    {
+     "name": "width",
+     "label": "Print width",
+     "type": "number",
+     "min": 0.1,
+     "max": 5000,
+     "default": 20
+    },
+    {
+     "name": "height",
+     "label": "Print height (0 = keep the picture's shape)",
+     "type": "number",
+     "min": 0,
+     "max": 5000,
+     "default": 0
+    },
+    {
+     "name": "unit",
+     "label": "Unit",
+     "type": "select",
+     "default": "cm",
+     "options": [
+      {
+       "value": "cm",
+       "label": "Centimetres"
+      },
+      {
+       "value": "in",
+       "label": "Inches"
+      },
+      {
+       "value": "mm",
+       "label": "Millimetres"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "flashcard-printable-grid-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "cards",
+     "label": "Cards (front | back), one per line",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Capital of France | Paris",
+     "example": "Capital of France | Paris\nH2O is | Water\n7 x 8 | 56\nLargest planet | Jupiter\nAuthor of 1984 | George Orwell\nSquare root of 144 | 12\nChemical symbol for gold | Au\nBinary for 5 | 101\nYear WW2 ended | 1945\nSmallest prime | 2"
+    },
+    {
+     "name": "grid",
+     "label": "Cards per page",
+     "type": "select",
+     "default": "2x4",
+     "options": [
+      {
+       "value": "2x4",
+       "label": "2 x 4 (8)"
+      },
+      {
+       "value": "3x3",
+       "label": "3 x 3 (9)"
+      },
+      {
+       "value": "2x5",
+       "label": "2 x 5 (10)"
+      },
+      {
+       "value": "3x4",
+       "label": "3 x 4 (12)"
+      },
+      {
+       "value": "4x5",
+       "label": "4 x 5 (20)"
+      }
+     ]
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    },
+    {
+     "name": "flip",
+     "label": "Printer flips on",
+     "type": "select",
+     "default": "long",
+     "options": [
+      {
+       "value": "long",
+       "label": "Long edge (most printers)"
+      },
+      {
+       "value": "short",
+       "label": "Short edge"
+      }
+     ]
+    },
+    {
+     "name": "numbers",
+     "label": "Number the cards",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "two_sided",
+     "label": "Make a back page (turn off for fronts only)",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "name-badge-tent-card-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "people",
+     "label": "People (name | title | company), one per line",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Sok Dara | Product Manager | Shadow Studio",
+     "example": "Sok Dara | Product Manager | Shadow Studio\nMaly Chan | Designer | Acme Co\nJohn Smith | Engineer\nLina Kim | Finance Lead | Beta Ltd\nVuthy Ros"
+    },
+    {
+     "name": "kind",
+     "label": "Type",
+     "type": "select",
+     "default": "badge",
+     "options": [
+      {
+       "value": "badge",
+       "label": "Name badge (90 x 60 mm, 8 per page)"
+      },
+      {
+       "value": "tent",
+       "label": "Table tent card (folded, 4 per page)"
+      }
+     ]
+    },
+    {
+     "name": "event",
+     "label": "Event name (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Annual Meetup 2026",
+     "example": "Annual Meetup 2026"
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "printable-graph-lined-dot-grid-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "kind",
+     "label": "Paper type",
+     "type": "select",
+     "default": "dots",
+     "options": [
+      {
+       "value": "lined",
+       "label": "Lined"
+      },
+      {
+       "value": "graph",
+       "label": "Graph (squares)"
+      },
+      {
+       "value": "dots",
+       "label": "Dot grid"
+      },
+      {
+       "value": "isometric",
+       "label": "Isometric dots"
+      },
+      {
+       "value": "cornell",
+       "label": "Cornell notes"
+      }
+     ]
+    },
+    {
+     "name": "spacing",
+     "label": "Spacing (mm)",
+     "type": "number",
+     "min": 2,
+     "max": 30,
+     "default": 5
+    },
+    {
+     "name": "margin",
+     "label": "Margin (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 40,
+     "default": 10
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    },
+    {
+     "name": "orient",
+     "label": "Direction",
+     "type": "select",
+     "default": "portrait",
+     "options": [
+      {
+       "value": "portrait",
+       "label": "Portrait"
+      },
+      {
+       "value": "landscape",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "name": "pages",
+     "label": "Number of pages",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 1
+    },
+    {
+     "name": "color",
+     "label": "Line colour",
+     "type": "text",
+     "required": false,
+     "default": "#9CA3AF",
+     "placeholder": "#9CA3AF",
+     "example": "#9CA3AF"
+    },
+    {
+     "name": "weight",
+     "label": "Line weight (pt)",
+     "type": "number",
+     "min": 0.1,
+     "max": 2,
+     "default": 0.4
+    },
+    {
+     "name": "title",
+     "label": "Header text (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Notes",
+     "example": "Notes"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "duplex-page-order-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "pages",
+     "label": "Pages in the document",
+     "type": "number",
+     "min": 1,
+     "max": 2000,
+     "default": 8
+    },
+    {
+     "name": "mode",
+     "label": "What are you printing?",
+     "type": "select",
+     "default": "booklet",
+     "options": [
+      {
+       "value": "booklet",
+       "label": "Folded booklet (2 pages per side)"
+      },
+      {
+       "value": "duplex",
+       "label": "Two-sided sheets (manual duplex)"
+      }
+     ]
+    },
+    {
+     "name": "stack",
+     "label": "Printer puts the paper out",
+     "type": "select",
+     "default": "face-down",
+     "options": [
+      {
+       "value": "face-down",
+       "label": "Face down (page 1 on the bottom)"
+      },
+      {
+       "value": "face-up",
+       "label": "Face up (page 1 on top)"
+      }
+     ]
+    },
+    {
+     "name": "binding",
+     "label": "Reading direction",
+     "type": "select",
+     "default": "ltr",
+     "options": [
+      {
+       "value": "ltr",
+       "label": "Left to right"
+      },
+      {
+       "value": "rtl",
+       "label": "Right to left"
+      }
+     ]
+    },
+    {
+     "name": "sheets_per_booklet",
+     "label": "Sheets per booklet group (0 = one booklet)",
+     "type": "number",
+     "min": 0,
+     "max": 40,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ink-toner-coverage-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "yield_pages",
+     "label": "Cartridge rated yield (pages at 5% coverage)",
+     "type": "number",
+     "min": 50,
+     "max": 100000,
+     "default": 1500
+    },
+    {
+     "name": "which",
+     "label": "Cartridge for",
+     "type": "select",
+     "default": "black",
+     "options": [
+      {
+       "value": "black",
+       "label": "Black"
+      },
+      {
+       "value": "cyan",
+       "label": "Cyan"
+      },
+      {
+       "value": "magenta",
+       "label": "Magenta"
+      },
+      {
+       "value": "yellow",
+       "label": "Yellow"
+      }
+     ]
+    },
+    {
+     "name": "copies",
+     "label": "Copies of each page",
+     "type": "number",
+     "min": 1,
+     "max": 10000,
+     "default": 1
+    }
+   ]
+  }
+ },
+ {
+  "slug": "business-card-sheet-pdf-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "people",
+     "label": "Cards (name | title | phone | email | company), one per line",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Sok Dara | Product Manager | +855 12 345 678 | dara@shadow.example | Shadow Stud",
+     "example": "Sok Dara | Product Manager | +855 12 345 678 | dara@shadow.example | Shadow Studio\nMaly Chan | Designer | +855 97 111 222 | maly@acme.example | Acme Co"
+    },
+    {
+     "name": "copies",
+     "label": "Copies of each card",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "cut_lines",
+     "label": "Draw light cut lines",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "photo-contact-sheet-pdf-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "columns",
+     "label": "Pictures across",
+     "type": "number",
+     "min": 2,
+     "max": 8,
+     "default": 4
+    },
+    {
+     "name": "rows",
+     "label": "Pictures down",
+     "type": "number",
+     "min": 2,
+     "max": 10,
+     "default": 5
+    },
+    {
+     "name": "labels",
+     "label": "Print the file names",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Wedding shoot",
+     "example": "Wedding shoot"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "poster-banner-margin-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "width",
+     "label": "Poster width",
+     "type": "number",
+     "min": 1,
+     "max": 100000,
+     "default": 100
+    },
+    {
+     "name": "height",
+     "label": "Poster height",
+     "type": "number",
+     "min": 1,
+     "max": 100000,
+     "default": 70
+    },
+    {
+     "name": "unit",
+     "label": "Unit",
+     "type": "select",
+     "default": "cm",
+     "options": [
+      {
+       "value": "cm",
+       "label": "Centimetres"
+      },
+      {
+       "value": "in",
+       "label": "Inches"
+      },
+      {
+       "value": "mm",
+       "label": "Millimetres"
+      }
+     ]
+    },
+    {
+     "name": "paper",
+     "label": "Paper",
+     "type": "select",
+     "default": "a4",
+     "options": [
+      {
+       "value": "a4",
+       "label": "A4"
+      },
+      {
+       "value": "letter",
+       "label": "US Letter"
+      },
+      {
+       "value": "a3",
+       "label": "A3"
+      },
+      {
+       "value": "legal",
+       "label": "US Legal"
+      }
+     ]
+    },
+    {
+     "name": "overlap",
+     "label": "Overlap between sheets (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 10
+    },
+    {
+     "name": "margin",
+     "label": "Printer margin on each side (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "paper-weight-gsm-caliper-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "value",
+     "label": "Paper weight",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 80
+    },
+    {
+     "name": "unit",
+     "label": "Weight is in",
+     "type": "select",
+     "default": "gsm",
+     "options": [
+      {
+       "value": "gsm",
+       "label": "gsm (g/m2)"
+      },
+      {
+       "value": "bond",
+       "label": "lb Bond"
+      },
+      {
+       "value": "text",
+       "label": "lb Text"
+      },
+      {
+       "value": "cover",
+       "label": "lb Cover"
+      },
+      {
+       "value": "index",
+       "label": "lb Index"
+      }
+     ]
+    },
+    {
+     "name": "stock",
+     "label": "Paper type (for thickness)",
+     "type": "select",
+     "default": "uncoated",
+     "options": [
+      {
+       "value": "uncoated",
+       "label": "Uncoated"
+      },
+      {
+       "value": "coated",
+       "label": "Coated / gloss"
+      },
+      {
+       "value": "card",
+       "label": "Card board"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "envelope-address-layout-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "size",
+     "label": "Envelope",
+     "type": "select",
+     "default": "dl",
+     "options": [
+      {
+       "value": "dl",
+       "label": "DL (220 x 110 mm)"
+      },
+      {
+       "value": "c5",
+       "label": "C5 (229 x 162 mm)"
+      },
+      {
+       "value": "c6",
+       "label": "C6 (162 x 114 mm)"
+      },
+      {
+       "value": "no10",
+       "label": "US #10 (241.3 x 104.8 mm)"
+      }
+     ]
+    },
+    {
+     "name": "recipient",
+     "label": "To",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Mr Sok Dara",
+     "example": "Mr Sok Dara\n12 Street 51\nPhnom Penh 12000\nCambodia"
+    },
+    {
+     "name": "sender",
+     "label": "From (optional)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Shadow Studio",
+     "example": "Shadow Studio\n7 Depot Lane\nPhnom Penh"
+    },
+    {
+     "name": "font_size",
+     "label": "Address text size (pt)",
+     "type": "number",
+     "min": 7,
+     "max": 24,
+     "default": 12
+    },
+    {
+     "name": "stamp_box",
+     "label": "Draw a dashed stamp area guide",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "receipt-thermal-58mm-80mm-preview",
+  "definition": {
+   "options": [
+    {
+     "name": "width",
+     "label": "Paper roll",
+     "type": "select",
+     "default": "80",
+     "options": [
+      {
+       "value": "58",
+       "label": "58 mm (384 dots)"
+      },
+      {
+       "value": "80",
+       "label": "80 mm (576 dots)"
+      }
+     ]
+    },
+    {
+     "name": "store",
+     "label": "Store name",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Cafe",
+     "placeholder": "Store",
+     "example": "Shadow Cafe"
+    },
+    {
+     "name": "items",
+     "label": "Items (name | qty | unit price)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Latte | 2 | 3.50",
+     "example": "Latte | 2 | 3.50\nCroissant | 1 | 2.25\nBottled water | 3 | 0.80"
+    },
+    {
+     "name": "tax",
+     "label": "Tax (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "footer",
+     "label": "Footer message",
+     "type": "text",
+     "required": false,
+     "default": "Thank you! See you again.",
+     "example": "Thank you! See you again."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "book-spine-width-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "pages",
+     "label": "Number of pages",
+     "type": "number",
+     "min": 4,
+     "max": 3000,
+     "default": 300
+    },
+    {
+     "name": "paper",
+     "label": "Paper",
+     "type": "select",
+     "default": "80",
+     "options": [
+      {
+       "value": "70",
+       "label": "70 gsm uncoated"
+      },
+      {
+       "value": "80",
+       "label": "80 gsm uncoated"
+      },
+      {
+       "value": "90",
+       "label": "90 gsm uncoated"
+      },
+      {
+       "value": "100",
+       "label": "100 gsm uncoated"
+      },
+      {
+       "value": "120gloss",
+       "label": "120 gsm gloss"
+      },
+      {
+       "value": "news",
+       "label": "Newsprint"
+      }
+     ]
+    },
+    {
+     "name": "caliper",
+     "label": "Custom thickness of one sheet in mm (0 = use the paper above)",
+     "type": "number",
+     "min": 0,
+     "max": 1,
+     "default": 0
+    },
+    {
+     "name": "binding",
+     "label": "Binding",
+     "type": "select",
+     "default": "paperback",
+     "options": [
+      {
+       "value": "paperback",
+       "label": "Paperback"
+      },
+      {
+       "value": "hardback",
+       "label": "Hardback"
+      }
+     ]
+    },
+    {
+     "name": "trim_w",
+     "label": "Page width (mm)",
+     "type": "number",
+     "min": 50,
+     "max": 500,
+     "default": 148
+    },
+    {
+     "name": "trim_h",
+     "label": "Page height (mm)",
+     "type": "number",
+     "min": 50,
+     "max": 700,
+     "default": 210
+    },
+    {
+     "name": "bleed",
+     "label": "Bleed (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 3
+    }
+   ]
+  }
+ },
+ {
+  "slug": "mirror-flip-iron-on-print-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "width_mm",
+     "label": "Printed width (mm)",
+     "type": "number",
+     "min": 10,
+     "max": 400,
+     "default": 120
+    },
+    {
+     "name": "mirror",
+     "label": "Mirror",
+     "type": "select",
+     "default": "horizontal",
+     "options": [
+      {
+       "value": "horizontal",
+       "label": "Left to right (normal for iron-on)"
+      },
+      {
+       "value": "vertical",
+       "label": "Top to bottom"
+      },
+      {
+       "value": "none",
+       "label": "None (test print)"
+      }
+     ]
+    },
+    {
+     "name": "note",
+     "label": "Add a small 'mirrored' note at the page edge",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

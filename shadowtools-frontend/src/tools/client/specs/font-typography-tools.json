@@ -1,0 +1,1397 @@
+[
+ {
+  "slug": "font-pairing-recommender",
+  "definition": {
+   "options": [
+    {
+     "name": "mood",
+     "label": "Mood",
+     "type": "select",
+     "default": "any",
+     "options": [
+      {
+       "value": "any",
+       "label": "Any"
+      },
+      {
+       "value": "modern",
+       "label": "Modern"
+      },
+      {
+       "value": "classic",
+       "label": "Classic"
+      },
+      {
+       "value": "elegant",
+       "label": "Elegant"
+      },
+      {
+       "value": "friendly",
+       "label": "Friendly"
+      },
+      {
+       "value": "playful",
+       "label": "Playful"
+      },
+      {
+       "value": "bold",
+       "label": "Bold"
+      },
+      {
+       "value": "technical",
+       "label": "Technical"
+      }
+     ]
+    },
+    {
+     "name": "use_case",
+     "label": "Use",
+     "type": "select",
+     "default": "any",
+     "options": [
+      {
+       "value": "any",
+       "label": "Any"
+      },
+      {
+       "value": "blog",
+       "label": "Blog"
+      },
+      {
+       "value": "saas",
+       "label": "Saas"
+      },
+      {
+       "value": "app",
+       "label": "App"
+      },
+      {
+       "value": "portfolio",
+       "label": "Portfolio"
+      },
+      {
+       "value": "ecommerce",
+       "label": "Ecommerce"
+      },
+      {
+       "value": "news",
+       "label": "News"
+      },
+      {
+       "value": "business",
+       "label": "Business"
+      },
+      {
+       "value": "docs",
+       "label": "Docs"
+      },
+      {
+       "value": "education",
+       "label": "Education"
+      },
+      {
+       "value": "kids",
+       "label": "Kids"
+      },
+      {
+       "value": "event",
+       "label": "Event"
+      },
+      {
+       "value": "sport",
+       "label": "Sport"
+      }
+     ]
+    },
+    {
+     "name": "language",
+     "label": "Language",
+     "type": "select",
+     "default": "any",
+     "options": [
+      {
+       "value": "any",
+       "label": "Any"
+      },
+      {
+       "value": "latin",
+       "label": "English / Latin only"
+      },
+      {
+       "value": "khmer",
+       "label": "Khmer pairings only"
+      }
+     ]
+    },
+    {
+     "name": "count",
+     "label": "How many pairings",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "default": 5
+    },
+    {
+     "name": "heading_weight",
+     "label": "Heading weight",
+     "type": "select",
+     "default": "700",
+     "options": [
+      {
+       "value": "400",
+       "label": "400"
+      },
+      {
+       "value": "500",
+       "label": "500"
+      },
+      {
+       "value": "600",
+       "label": "600"
+      },
+      {
+       "value": "700",
+       "label": "700"
+      },
+      {
+       "value": "800",
+       "label": "800"
+      }
+     ]
+    },
+    {
+     "name": "body_weight",
+     "label": "Body weight",
+     "type": "select",
+     "default": "400",
+     "options": [
+      {
+       "value": "300",
+       "label": "300"
+      },
+      {
+       "value": "400",
+       "label": "400"
+      },
+      {
+       "value": "500",
+       "label": "500"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "font-specimen-waterfall-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Sample text",
+     "type": "text",
+     "required": false,
+     "default": "The quick brown fox jumps over the lazy dog",
+     "placeholder": "Type your own sample",
+     "example": "The quick brown fox jumps over the lazy dog",
+     "help": "Up to 120 characters."
+    },
+    {
+     "name": "sizes",
+     "label": "Sizes (px)",
+     "type": "text",
+     "required": false,
+     "default": "12, 14, 16, 18, 24, 32, 48, 64",
+     "placeholder": "12, 16, 24, 48",
+     "example": "12, 14, 16, 18, 24, 32, 48, 64",
+     "help": "Up to 14 sizes between 6 and 200."
+    },
+    {
+     "name": "text_color",
+     "label": "Text color",
+     "type": "text",
+     "required": false,
+     "default": "#111111",
+     "placeholder": "#111111",
+     "example": "#111111",
+     "help": "HEX (#RRGGBB), rgb(), hsl() or a CSS name such as black."
+    },
+    {
+     "name": "background",
+     "label": "Background color",
+     "type": "text",
+     "required": false,
+     "default": "#FFFFFF",
+     "placeholder": "#FFFFFF",
+     "example": "#FFFFFF",
+     "help": "HEX (#RRGGBB), rgb(), hsl() or a CSS name such as black."
+    },
+    {
+     "name": "show_labels",
+     "label": "Show the size above each line",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "width",
+     "label": "Picture width (px)",
+     "type": "number",
+     "min": 400,
+     "max": 2400,
+     "default": 1200
+    }
+   ]
+  }
+ },
+ {
+  "slug": "font-glyph-sheet-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "range",
+     "label": "Unicode range (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "U+1780-17FF",
+     "example": "U+0041-007A",
+     "help": "Leave empty to show everything. Example: U+1780-17FF for Khmer."
+    },
+    {
+     "name": "max_glyphs",
+     "label": "Glyphs per sheet",
+     "type": "number",
+     "min": 12,
+     "max": 600,
+     "default": 240
+    },
+    {
+     "name": "start_at",
+     "label": "Start at glyph number",
+     "type": "number",
+     "min": 1,
+     "max": 100000,
+     "default": 1,
+     "help": "Use this to see the next sheet."
+    },
+    {
+     "name": "columns",
+     "label": "Columns",
+     "type": "number",
+     "min": 4,
+     "max": 24,
+     "default": 12
+    },
+    {
+     "name": "cell_size",
+     "label": "Cell size (px)",
+     "type": "number",
+     "min": 40,
+     "max": 140,
+     "default": 72
+    },
+    {
+     "name": "show_codes",
+     "label": "Show the Unicode code under each glyph",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "text_color",
+     "label": "Text color",
+     "type": "text",
+     "required": false,
+     "default": "#111111",
+     "placeholder": "#111111",
+     "example": "#111111",
+     "help": "HEX (#RRGGBB), rgb(), hsl() or a CSS name such as black."
+    },
+    {
+     "name": "background",
+     "label": "Background color",
+     "type": "text",
+     "required": false,
+     "default": "#FFFFFF",
+     "placeholder": "#FFFFFF",
+     "example": "#FFFFFF",
+     "help": "HEX (#RRGGBB), rgb(), hsl() or a CSS name such as black."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "typography-scale-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "base",
+     "label": "Base size (px)",
+     "type": "number",
+     "min": 8,
+     "max": 48,
+     "default": 16
+    },
+    {
+     "name": "ratio",
+     "label": "Scale",
+     "type": "select",
+     "default": "major-third",
+     "options": [
+      {
+       "value": "minor-second",
+       "label": "Minor second (1.067)"
+      },
+      {
+       "value": "major-second",
+       "label": "Major second (1.125)"
+      },
+      {
+       "value": "minor-third",
+       "label": "Minor third (1.2)"
+      },
+      {
+       "value": "major-third",
+       "label": "Major third (1.25)"
+      },
+      {
+       "value": "perfect-fourth",
+       "label": "Perfect fourth (1.333)"
+      },
+      {
+       "value": "augmented-fourth",
+       "label": "Augmented fourth (1.414)"
+      },
+      {
+       "value": "perfect-fifth",
+       "label": "Perfect fifth (1.5)"
+      },
+      {
+       "value": "golden-ratio",
+       "label": "Golden ratio (1.618)"
+      },
+      {
+       "value": "octave",
+       "label": "Octave (2)"
+      },
+      {
+       "value": "custom",
+       "label": "Custom ratio"
+      }
+     ]
+    },
+    {
+     "name": "custom_ratio",
+     "label": "Custom ratio",
+     "type": "number",
+     "min": 1.01,
+     "max": 3,
+     "default": 1.25,
+     "help": "Only used when the scale is Custom."
+    },
+    {
+     "name": "steps_up",
+     "label": "Steps up",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 6
+    },
+    {
+     "name": "steps_down",
+     "label": "Steps down",
+     "type": "number",
+     "min": 0,
+     "max": 5,
+     "default": 2
+    },
+    {
+     "name": "root",
+     "label": "Root font size (px)",
+     "type": "number",
+     "min": 8,
+     "max": 32,
+     "default": 16,
+     "help": "Used to turn px into rem."
+    },
+    {
+     "name": "decimals",
+     "label": "Decimal places",
+     "type": "number",
+     "min": 0,
+     "max": 4,
+     "default": 2
+    },
+    {
+     "name": "prefix",
+     "label": "Variable prefix",
+     "type": "text",
+     "required": false,
+     "default": "text",
+     "placeholder": "text",
+     "example": "text",
+     "help": "Letters, numbers and dashes."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "fluid-typography-clamp-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "sizes",
+     "label": "Sizes (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "name, smallest px, largest px",
+     "example": "body 16 20\nh1 32 56",
+     "help": "Write a name, then the smallest and largest size in px. Up to 12 lines."
+    },
+    {
+     "name": "min_viewport",
+     "label": "Smallest screen width (px)",
+     "type": "number",
+     "min": 200,
+     "max": 4000,
+     "default": 320
+    },
+    {
+     "name": "max_viewport",
+     "label": "Largest screen width (px)",
+     "type": "number",
+     "min": 300,
+     "max": 8000,
+     "default": 1280
+    },
+    {
+     "name": "root",
+     "label": "Root font size (px)",
+     "type": "number",
+     "min": 8,
+     "max": 32,
+     "default": 16
+    },
+    {
+     "name": "property",
+     "label": "CSS property",
+     "type": "select",
+     "default": "font-size",
+     "options": [
+      {
+       "value": "font-size",
+       "label": "font-size"
+      },
+      {
+       "value": "line-height",
+       "label": "line-height"
+      },
+      {
+       "value": "margin",
+       "label": "margin"
+      },
+      {
+       "value": "padding",
+       "label": "padding"
+      },
+      {
+       "value": "gap",
+       "label": "gap"
+      },
+      {
+       "value": "width",
+       "label": "width"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "line-height-measure-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "font_size",
+     "label": "Font size (px)",
+     "type": "number",
+     "min": 8,
+     "max": 120,
+     "default": 16
+    },
+    {
+     "name": "content",
+     "label": "Text type",
+     "type": "select",
+     "default": "body",
+     "options": [
+      {
+       "value": "body",
+       "label": "Body text"
+      },
+      {
+       "value": "heading",
+       "label": "Heading"
+      },
+      {
+       "value": "caption",
+       "label": "Caption"
+      }
+     ]
+    },
+    {
+     "name": "family",
+     "label": "Font style",
+     "type": "select",
+     "default": "sans",
+     "options": [
+      {
+       "value": "sans",
+       "label": "Sans-serif"
+      },
+      {
+       "value": "serif",
+       "label": "Serif"
+      },
+      {
+       "value": "mono",
+       "label": "Monospace"
+      }
+     ]
+    },
+    {
+     "name": "measure",
+     "label": "Line length (characters)",
+     "type": "number",
+     "min": 20,
+     "max": 120,
+     "default": 66
+    },
+    {
+     "name": "line_height",
+     "label": "Your line height (0 = suggest one)",
+     "type": "number",
+     "min": 0,
+     "max": 4,
+     "default": 0
+    },
+    {
+     "name": "column_width",
+     "label": "Your column width (px, 0 = not set)",
+     "type": "number",
+     "min": 0,
+     "max": 4000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "variable-font-css-previewer",
+  "definition": {
+   "options": [
+    {
+     "name": "axes",
+     "label": "Axes (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "axis tag, then a number",
+     "example": "wght 650\nwdth 87.5\nslnt -8",
+     "help": "For example wght 650. Custom axes use 4 UPPERCASE letters, like GRAD."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "css-font-face-rule-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "family",
+     "label": "Font family name",
+     "type": "text",
+     "required": false,
+     "default": "My Font",
+     "placeholder": "My Font",
+     "example": "Inter",
+     "help": "Letters, numbers, spaces and dashes."
+    },
+    {
+     "name": "files",
+     "label": "Font files (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "weight style url",
+     "example": "400 /fonts/Inter-Regular.woff2\n400 /fonts/Inter-Regular.woff\n700 /fonts/Inter-Bold.woff2",
+     "help": "Write an optional weight (400, 700 or 100-900), an optional italic, then the URL ending in .woff2, .woff, .ttf or .otf."
+    },
+    {
+     "name": "display",
+     "label": "font-display",
+     "type": "select",
+     "default": "swap",
+     "options": [
+      {
+       "value": "swap",
+       "label": "swap (show text at once)"
+      },
+      {
+       "value": "block",
+       "label": "block"
+      },
+      {
+       "value": "fallback",
+       "label": "fallback"
+      },
+      {
+       "value": "optional",
+       "label": "optional"
+      },
+      {
+       "value": "auto",
+       "label": "auto"
+      }
+     ]
+    },
+    {
+     "name": "default_weight",
+     "label": "Weight when a line has none",
+     "type": "select",
+     "default": "400",
+     "options": [
+      {
+       "value": "100",
+       "label": "100"
+      },
+      {
+       "value": "200",
+       "label": "200"
+      },
+      {
+       "value": "300",
+       "label": "300"
+      },
+      {
+       "value": "400",
+       "label": "400"
+      },
+      {
+       "value": "500",
+       "label": "500"
+      },
+      {
+       "value": "600",
+       "label": "600"
+      },
+      {
+       "value": "700",
+       "label": "700"
+      },
+      {
+       "value": "800",
+       "label": "800"
+      },
+      {
+       "value": "900",
+       "label": "900"
+      }
+     ]
+    },
+    {
+     "name": "default_style",
+     "label": "Style when a line has none",
+     "type": "select",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "Normal"
+      },
+      {
+       "value": "italic",
+       "label": "Italic"
+      }
+     ]
+    },
+    {
+     "name": "unicode_range",
+     "label": "unicode-range (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "U+0020-007E, U+00A0",
+     "example": "U+0020-007E",
+     "help": "For example U+0020-007E, U+00A0."
+    },
+    {
+     "name": "local_names",
+     "label": "local() names (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Inter, Inter Regular",
+     "example": "Inter",
+     "help": "Comma separated. Uses an installed copy first."
+    },
+    {
+     "name": "preload",
+     "label": "Write preload tags",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "system-font-stack-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "category",
+     "label": "Type of stack",
+     "type": "select",
+     "default": "system-ui",
+     "options": [
+      {
+       "value": "system-ui",
+       "label": "Modern system UI"
+      },
+      {
+       "value": "sans-serif",
+       "label": "Classic sans-serif"
+      },
+      {
+       "value": "serif",
+       "label": "Transitional serif"
+      },
+      {
+       "value": "monospace",
+       "label": "Monospace (code)"
+      },
+      {
+       "value": "rounded",
+       "label": "Rounded sans"
+      },
+      {
+       "value": "humanist",
+       "label": "Humanist sans"
+      },
+      {
+       "value": "geometric",
+       "label": "Geometric sans"
+      },
+      {
+       "value": "khmer",
+       "label": "Khmer (Cambodia)"
+      },
+      {
+       "value": "cjk",
+       "label": "Chinese, Japanese, Korean"
+      }
+     ]
+    },
+    {
+     "name": "custom_first",
+     "label": "Your own font first (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Inter",
+     "example": "Inter",
+     "help": "Added at the front of the stack."
+    },
+    {
+     "name": "add_khmer",
+     "label": "Add Khmer fallback fonts",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "emoji",
+     "label": "Add emoji fonts",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "google-fonts-import-snippet-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "fonts",
+     "label": "Fonts (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Family: weights",
+     "example": "Inter: 400,700\nPlayfair Display: 400,400i\nOpen Sans: 300..800",
+     "help": "Weights like 400,700. Add i for italic (400i). Use 300..800 for a variable range."
+    },
+    {
+     "name": "display",
+     "label": "font-display",
+     "type": "select",
+     "default": "swap",
+     "options": [
+      {
+       "value": "swap",
+       "label": "swap (show text at once)"
+      },
+      {
+       "value": "block",
+       "label": "block"
+      },
+      {
+       "value": "fallback",
+       "label": "fallback"
+      },
+      {
+       "value": "optional",
+       "label": "optional"
+      },
+      {
+       "value": "auto",
+       "label": "auto"
+      }
+     ]
+    },
+    {
+     "name": "subsets",
+     "label": "Subsets",
+     "type": "text",
+     "required": false,
+     "default": "latin",
+     "placeholder": "latin, khmer",
+     "example": "latin",
+     "help": "Comma separated, for example latin, khmer."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "css-text-shadow-stroke-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "preset",
+     "label": "Preset",
+     "type": "select",
+     "default": "soft",
+     "options": [
+      {
+       "value": "soft",
+       "label": "Soft"
+      },
+      {
+       "value": "hard",
+       "label": "Hard"
+      },
+      {
+       "value": "long",
+       "label": "Long shadow"
+      },
+      {
+       "value": "neon",
+       "label": "Neon"
+      },
+      {
+       "value": "glow",
+       "label": "Glow"
+      },
+      {
+       "value": "emboss",
+       "label": "Emboss"
+      },
+      {
+       "value": "retro",
+       "label": "Retro"
+      },
+      {
+       "value": "outline",
+       "label": "Outline"
+      },
+      {
+       "value": "custom",
+       "label": "Custom layers"
+      }
+     ]
+    },
+    {
+     "name": "layers",
+     "label": "Custom layers (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "x y blur color",
+     "example": "2 2 4 #00000080\n0 0 12 #1E90FF",
+     "help": "Used only when the preset is Custom. Up to 10 layers."
+    },
+    {
+     "name": "text_color",
+     "label": "Text color",
+     "type": "text",
+     "required": false,
+     "default": "#1E90FF",
+     "placeholder": "#1E90FF",
+     "example": "#1E90FF",
+     "help": "HEX (#RRGGBB), rgb(), hsl() or a CSS name such as black."
+    },
+    {
+     "name": "background",
+     "label": "Preview background",
+     "type": "text",
+     "required": false,
+     "default": "#FFFFFF",
+     "placeholder": "#FFFFFF",
+     "example": "#FFFFFF",
+     "help": "HEX (#RRGGBB), rgb(), hsl() or a CSS name such as black."
+    },
+    {
+     "name": "stroke_width",
+     "label": "Stroke width (px)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 0
+    },
+    {
+     "name": "stroke_color",
+     "label": "Stroke color",
+     "type": "text",
+     "required": false,
+     "default": "#000000",
+     "placeholder": "#000000",
+     "example": "#000000",
+     "help": "HEX (#RRGGBB), rgb(), hsl() or a CSS name such as black."
+    },
+    {
+     "name": "font_size",
+     "label": "Preview font size (px)",
+     "type": "number",
+     "min": 16,
+     "max": 200,
+     "default": 72
+    },
+    {
+     "name": "text",
+     "label": "Preview text",
+     "type": "text",
+     "required": false,
+     "default": "Typography",
+     "placeholder": "Typography",
+     "example": "Typography",
+     "help": "Up to 40 characters."
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "css",
+     "options": [
+      {
+       "value": "css",
+       "label": "CSS code"
+      },
+      {
+       "value": "png",
+       "label": "PNG preview"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "css-gradient-text-effects-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "colors",
+     "label": "Gradient colors (2 to 6, one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "One color per line",
+     "example": "#FF512F\n#DD2476",
+     "help": "HEX, rgb(), hsl() or a CSS name."
+    },
+    {
+     "name": "angle",
+     "label": "Angle (degrees)",
+     "type": "number",
+     "min": 0,
+     "max": 360,
+     "default": 90
+    },
+    {
+     "name": "typography",
+     "label": "Typography preset",
+     "type": "select",
+     "default": "tight-headline",
+     "options": [
+      {
+       "value": "none",
+       "label": "None"
+      },
+      {
+       "value": "tight-headline",
+       "label": "Tight headline"
+      },
+      {
+       "value": "loose-caps",
+       "label": "Spaced capitals"
+      },
+      {
+       "value": "display",
+       "label": "Display"
+      },
+      {
+       "value": "body",
+       "label": "Comfortable body"
+      }
+     ]
+    },
+    {
+     "name": "animate",
+     "label": "Animate the gradient",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "text",
+     "label": "Sample text for the HTML",
+     "type": "text",
+     "required": false,
+     "default": "Gradient text",
+     "placeholder": "Gradient text",
+     "example": "Gradient text",
+     "help": "Up to 60 characters."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "opentype-feature-settings-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "features",
+     "label": "Features",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Tags like liga, smcp, tnum=1, ss01 off",
+     "example": "liga, smcp, tnum, onum, ss01 off",
+     "help": "Separate with commas or new lines. Add =0 or off to turn a feature off, or a number such as ss01=2."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "font-unicode-range-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Text to cover (optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Paste the characters you use",
+     "example": "Hello ខ្មែរ",
+     "help": "Every different character becomes part of the range."
+    },
+    {
+     "name": "presets",
+     "label": "Presets (optional)",
+     "type": "text",
+     "required": false,
+     "default": "khmer",
+     "placeholder": "latin, latin-ext, khmer, cyrillic, greek, vietnamese, thai, digits, basic-ascii",
+     "example": "latin, khmer",
+     "help": "Comma separated: latin, latin-ext, khmer, cyrillic, greek, vietnamese, thai, digits, basic-ascii."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "font-metadata-license-inspector",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "font-metrics-baseline-analyzer",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "font-glyph-unicode-coverage-checker",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Text to check (optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Paste text, for example Khmer",
+     "example": "Hello សួស្តី",
+     "help": "Every different character is checked."
+    },
+    {
+     "name": "show_blocks",
+     "label": "Show the Unicode block table",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "font-file-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "target",
+     "label": "Convert to",
+     "type": "select",
+     "default": "woff",
+     "options": [
+      {
+       "value": "woff",
+       "label": "WOFF (web)"
+      },
+      {
+       "value": "ttf",
+       "label": "TTF (TrueType)"
+      },
+      {
+       "value": "otf",
+       "label": "OTF (OpenType CFF)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "font-subsetter",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Characters to keep (optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Paste the text you use",
+     "example": "Hello World 0123456789",
+     "help": "Every different character is kept."
+    },
+    {
+     "name": "unicodes",
+     "label": "Unicode ranges (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "U+0020-007E, U+1780-17FF",
+     "example": "U+0020-007E",
+     "help": "For example U+0020-007E, U+00A0."
+    },
+    {
+     "name": "presets",
+     "label": "Presets (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "latin, latin-ext, khmer, cyrillic, greek, vietnamese, thai, digits, basic-ascii",
+     "example": "latin",
+     "help": "Comma separated: latin, latin-ext, khmer, cyrillic, greek, vietnamese, thai, digits, basic-ascii."
+    },
+    {
+     "name": "keep_layout",
+     "label": "Keep all OpenType features (ligatures, marks)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "keep_hinting",
+     "label": "Keep hinting instructions",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "output",
+     "label": "Output format",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the upload"
+      },
+      {
+       "value": "woff",
+       "label": "WOFF"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "font-base64-data-uri-encoder",
+  "definition": {
+   "options": [
+    {
+     "name": "family",
+     "label": "Font family name (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Leave empty to use the name inside the font",
+     "example": "My Font",
+     "help": "Letters, numbers, spaces and dashes."
+    },
+    {
+     "name": "weight",
+     "label": "Font weight",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 400
+    },
+    {
+     "name": "style",
+     "label": "Font style",
+     "type": "select",
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": "Normal"
+      },
+      {
+       "value": "italic",
+       "label": "Italic"
+      }
+     ]
+    },
+    {
+     "name": "display",
+     "label": "font-display",
+     "type": "select",
+     "default": "swap",
+     "options": [
+      {
+       "value": "swap",
+       "label": "swap (show text at once)"
+      },
+      {
+       "value": "block",
+       "label": "block"
+      },
+      {
+       "value": "fallback",
+       "label": "fallback"
+      },
+      {
+       "value": "optional",
+       "label": "optional"
+      },
+      {
+       "value": "auto",
+       "label": "auto"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "font-size-contrast-readability-checker",
+  "definition": {
+   "options": [
+    {
+     "name": "font_size",
+     "label": "Font size (px)",
+     "type": "number",
+     "min": 4,
+     "max": 300,
+     "default": 16
+    },
+    {
+     "name": "weight",
+     "label": "Font weight",
+     "type": "number",
+     "min": 100,
+     "max": 900,
+     "default": 400
+    },
+    {
+     "name": "text_color",
+     "label": "Text color",
+     "type": "text",
+     "required": false,
+     "default": "#595959",
+     "placeholder": "#595959",
+     "example": "#595959",
+     "help": "HEX (#RRGGBB), rgb(), hsl() or a CSS name such as black."
+    },
+    {
+     "name": "background",
+     "label": "Background color",
+     "type": "text",
+     "required": false,
+     "default": "#FFFFFF",
+     "placeholder": "#FFFFFF",
+     "example": "#FFFFFF",
+     "help": "HEX (#RRGGBB), rgb(), hsl() or a CSS name such as black."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "kerning-tracking-letter-spacing-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "from",
+     "label": "Convert from",
+     "type": "select",
+     "default": "tracking",
+     "options": [
+      {
+       "value": "tracking",
+       "label": "Tracking units (1/1000 em)"
+      },
+      {
+       "value": "em",
+       "label": "CSS em"
+      },
+      {
+       "value": "px",
+       "label": "Pixels"
+      },
+      {
+       "value": "percent",
+       "label": "Figma percent"
+      }
+     ]
+    },
+    {
+     "name": "font_size",
+     "label": "Font size (px)",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 16
+    },
+    {
+     "name": "value",
+     "label": "Value",
+     "type": "number",
+     "min": -1000,
+     "max": 1000,
+     "default": 50
+    }
+   ]
+  }
+ }
+]

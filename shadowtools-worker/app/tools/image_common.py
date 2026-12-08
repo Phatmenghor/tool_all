@@ -41,6 +41,32 @@ def cairo_available() -> bool:
         return False
 
 
+def svg_to_png_bytes(svg: bytes, *, width: int | None = None, scale: float | None = None) -> bytes:
+    """Rasterise a (caller-vetted, entity-free) SVG to PNG.
+
+    CairoSVG is used when libcairo is installed (external resources disabled); otherwise PyMuPDF's
+    built-in SVG renderer, so SVG output never depends on a host binary. Raises ValueError when the
+    SVG cannot be drawn by either renderer.
+    """
+    if cairo_available():
+        import cairosvg
+        try:
+            if width:
+                return cairosvg.svg2png(bytestring=svg, output_width=width, unsafe=False)
+            return cairosvg.svg2png(bytestring=svg, scale=scale or 1, unsafe=False)
+        except Exception as e:
+            raise ValueError("svg render failed") from e
+    import pymupdf
+    try:
+        with pymupdf.open(stream=svg, filetype="svg") as doc:
+            page = doc[0]
+            zoom = (width / page.rect.width) if width and page.rect.width else (scale or 1)
+            zoom = max(min(zoom, 64.0), 0.01)
+            return page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=True).tobytes("png")
+    except Exception as e:
+        raise ValueError("svg render failed") from e
+
+
 # ---- accepted input extensions (shared by the engines and mirrored in catalog/image-tools.json) ----
 JPEG = [".jpg", ".jpeg"]
 PNG = [".png"]

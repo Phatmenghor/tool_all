@@ -1,0 +1,4 @@
+ShadowTools TXT to PDF Sample
+
+Line 1: Multi-line plain text converted into wrapped PDF pages.
+Line 2: Supports multiple text files.

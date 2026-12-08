@@ -2,7 +2,7 @@
 import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { dump as yamlDump, load as yamlLoad } from "js-yaml";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/api-integration-tools.json";
+import catalog from "../specs/api-integration-tools.json";
 import { b64encode, hexOf } from "../dev/encoding";
 import { WEEKDAYS, addDays, daysInMonth, iso, parseIsoDate, toOrdinal, weekday } from "../shared/dates";
 import { pyRound } from "../shared/py";

@@ -1,0 +1,4 @@
+id,name,category,amount,qty,email
+1,Widget A,Hardware,25.50,4,alice@example.com
+2,Widget B,Software,120.00,2,bob@example.com
+3,Service C,Consulting,500.00,1,carol@example.com

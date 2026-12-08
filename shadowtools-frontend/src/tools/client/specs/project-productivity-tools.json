@@ -1,0 +1,1124 @@
+[
+ {
+  "slug": "timesheet-billable-hours-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "entries",
+     "label": "Entries (date | start-end | break minutes | project | billable yes/no)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "2026-03-02 | 09:00-18:00 | 60 | Website | yes",
+     "example": "2026-03-02 | 09:00-18:00 | 60 | Website | yes\n2026-03-03 | 08:00-19:00 | 60 | Website | yes\n2026-03-04 | 09:00-13:00 | 0 | Admin | no\n2026-03-05 | 09:30-17:30 | 30 | App | yes"
+    },
+    {
+     "name": "name",
+     "label": "Name on the timesheet",
+     "type": "text",
+     "required": false,
+     "default": "Sok Dara",
+     "placeholder": "Name",
+     "example": "Sok Dara"
+    },
+    {
+     "name": "daily_limit",
+     "label": "Regular hours per day",
+     "type": "number",
+     "min": 1,
+     "max": 24,
+     "default": 8
+    },
+    {
+     "name": "weekly_limit",
+     "label": "Regular hours per week",
+     "type": "number",
+     "min": 1,
+     "max": 168,
+     "default": 40
+    },
+    {
+     "name": "rate",
+     "label": "Hourly rate (optional)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 50
+    },
+    {
+     "name": "ot_mult",
+     "label": "Overtime pay multiplier",
+     "type": "number",
+     "min": 1,
+     "max": 5,
+     "default": 1.5
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Report on screen"
+      },
+      {
+       "value": "csv",
+       "label": "CSV file"
+      },
+      {
+       "value": "pdf",
+       "label": "PDF timesheet"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "project-milestone-deadline-planner",
+  "definition": {
+   "options": [
+    {
+     "name": "start",
+     "label": "Project start (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-02",
+     "placeholder": "2026-03-02",
+     "example": "2026-03-02"
+    },
+    {
+     "name": "tasks",
+     "label": "Tasks (id | name | working days | depends on ids, comma separated)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "A | Design | 3 |",
+     "example": "A | Design | 3 |\nB | Build front end | 2 | A\nC | Build back end | 4 | A\nD | Launch | 1 | B, C"
+    },
+    {
+     "name": "weekends",
+     "label": "Count weekends as working days",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "deadline",
+     "label": "Deadline (optional, YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "2026-03-20",
+     "example": "2026-03-20"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sprint-velocity-capacity-planner",
+  "definition": {
+   "options": [
+    {
+     "name": "members",
+     "label": "Team (name | days in sprint | days off | hours per day, optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Dara | 10 | 0 | 6",
+     "example": "Dara | 10 | 0 | 6\nMaly | 10 | 2 | 6\nVuthy | 10 | 0 | 6"
+    },
+    {
+     "name": "focus",
+     "label": "Focus factor (share of time on sprint work)",
+     "type": "number",
+     "min": 0.1,
+     "max": 1,
+     "default": 0.7
+    },
+    {
+     "name": "velocities",
+     "label": "Past velocities (points, comma or line separated)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "21, 18, 24, 20",
+     "example": "21, 18, 24, 20"
+    },
+    {
+     "name": "window",
+     "label": "Average the last N sprints",
+     "type": "number",
+     "min": 1,
+     "max": 20,
+     "default": 3
+    },
+    {
+     "name": "hours_per_point",
+     "label": "Hours per point (optional, 0 = skip)",
+     "type": "number",
+     "min": 0,
+     "max": 1000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "raci-responsibility-matrix-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "matrix",
+     "label": "Matrix (CSV: task, then one column per person or role; cells R, A, C, I)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "task,PM,Dev,QA,Client",
+     "example": "task,PM,Dev,QA,Client\nWrite spec,A,R,C,I\nBuild feature,A,R,I,\nTest release,I,C,R,\nSign off,R,,C,A"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Report with table"
+      },
+      {
+       "value": "md",
+       "label": "Markdown file"
+      },
+      {
+       "value": "html",
+       "label": "HTML file"
+      },
+      {
+       "value": "csv",
+       "label": "CSV file"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pert-three-point-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "tasks",
+     "label": "Tasks (name | optimistic | most likely | pessimistic)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Design | 2 | 4 | 12",
+     "example": "Design | 2 | 4 | 12\nBuild | 5 | 8 | 17\nTest | 2 | 3 | 8"
+    },
+    {
+     "name": "unit",
+     "label": "Unit",
+     "type": "text",
+     "required": false,
+     "default": "days",
+     "placeholder": "days",
+     "example": "days"
+    },
+    {
+     "name": "deadline",
+     "label": "Deadline in the same unit (optional, 0 = none)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "meeting-agenda-minutes-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Meeting title",
+     "type": "text",
+     "required": false,
+     "default": "Weekly project sync",
+     "placeholder": "Title",
+     "example": "Weekly project sync"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-06",
+     "placeholder": "2026-03-06",
+     "example": "2026-03-06"
+    },
+    {
+     "name": "time",
+     "label": "Time or place (optional)",
+     "type": "text",
+     "required": false,
+     "default": "10:00, Room 2",
+     "example": "10:00, Room 2"
+    },
+    {
+     "name": "attendees",
+     "label": "Attendees (one per line or comma separated)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Dara",
+     "example": "Dara\nMaly\nVuthy"
+    },
+    {
+     "name": "agenda",
+     "label": "Agenda items (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Status update",
+     "example": "Status update\nBudget review\nNext steps"
+    },
+    {
+     "name": "notes",
+     "label": "Discussion notes",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Budget is on track. Design review moved to Friday.",
+     "example": "Budget is on track. Design review moved to Friday."
+    },
+    {
+     "name": "decisions",
+     "label": "Decisions (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Launch date stays 2026-04-01",
+     "example": "Launch date stays 2026-04-01"
+    },
+    {
+     "name": "actions",
+     "label": "Action items (owner | task | due date)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Dara | Send revised plan | 2026-03-09",
+     "example": "Dara | Send revised plan | 2026-03-09\nMaly | Book the review room | 2026-03-08"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "pdf",
+       "label": "PDF"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "eisenhower-task-prioritizer",
+  "definition": {
+   "options": [
+    {
+     "name": "tasks",
+     "label": "Tasks (name | urgency 1-10 | importance 1-10)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Fix payment bug | 9 | 9",
+     "example": "Fix payment bug | 9 | 9\nPlan next quarter | 3 | 9\nReply to routine emails | 7 | 3\nBrowse social media | 4 | 1\nPrepare client demo | 8 | 8"
+    },
+    {
+     "name": "threshold",
+     "label": "A score at or above this counts as high",
+     "type": "number",
+     "min": 1,
+     "max": 10,
+     "default": 5
+    }
+   ]
+  }
+ },
+ {
+  "slug": "habit-tracker-printable-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "habits",
+     "label": "Habits (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Drink 2 litres of water",
+     "example": "Drink 2 litres of water\nExercise 30 minutes\nRead 20 pages\nMeditate\nNo sugar"
+    },
+    {
+     "name": "span",
+     "label": "Period",
+     "type": "select",
+     "default": "month",
+     "options": [
+      {
+       "value": "month",
+       "label": "A whole month"
+      },
+      {
+       "value": "week",
+       "label": "One week"
+      }
+     ]
+    },
+    {
+     "name": "month",
+     "label": "Month (YYYY-MM) or week start (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-02",
+     "placeholder": "2026-02",
+     "example": "2026-02"
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "Habit tracker",
+     "placeholder": "Habit tracker",
+     "example": "Habit tracker"
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "extra_rows",
+     "label": "Empty extra rows",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 2
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "daily-weekly-planner-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "kind",
+     "label": "Planner",
+     "type": "select",
+     "default": "daily",
+     "options": [
+      {
+       "value": "daily",
+       "label": "Daily"
+      },
+      {
+       "value": "weekly",
+       "label": "Weekly (Monday to Sunday)"
+      }
+     ]
+    },
+    {
+     "name": "date",
+     "label": "Date or week start (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-02",
+     "placeholder": "2026-03-02",
+     "example": "2026-03-02"
+    },
+    {
+     "name": "start_hour",
+     "label": "First hour",
+     "type": "number",
+     "min": 0,
+     "max": 23,
+     "default": 7
+    },
+    {
+     "name": "end_hour",
+     "label": "Last hour",
+     "type": "number",
+     "min": 1,
+     "max": 24,
+     "default": 21
+    },
+    {
+     "name": "step",
+     "label": "Block length",
+     "type": "select",
+     "default": "60",
+     "options": [
+      {
+       "value": "30",
+       "label": "30 minutes"
+      },
+      {
+       "value": "60",
+       "label": "1 hour"
+      }
+     ]
+    },
+    {
+     "name": "goals",
+     "label": "Top 3 goals (one per line, optional)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Finish proposal",
+     "example": "Finish proposal\nWorkout\nCall the bank"
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "Planner",
+     "placeholder": "Planner",
+     "example": "Planner"
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "okr-goal-progress-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "rows",
+     "label": "Key results (CSV: objective, key_result, start, current, target, weight)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "objective,key_result,start,current,target,weight",
+     "example": "objective,key_result,start,current,target,weight\nGrow revenue,Monthly sales,0,50,100,1\nGrow revenue,Cut refund rate (%),10,5,0,1\nImprove quality,Bugs fixed,0,12,10,2"
+    },
+    {
+     "name": "good",
+     "label": "On track at or above (%)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 70
+    },
+    {
+     "name": "risk",
+     "label": "At risk at or above (%)",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "default": 40
+    },
+    {
+     "name": "cap",
+     "label": "Cap each key result at 100%",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "checklist-markdown-to-printable-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "Launch checklist",
+     "placeholder": "Title",
+     "example": "Launch checklist"
+    },
+    {
+     "name": "items",
+     "label": "Checklist (use - [ ] for items, # for headings, indent by 2 spaces)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "# Before launch",
+     "example": "# Before launch\n- [ ] Final testing\n  - [ ] Payment flow\n  - [ ] Mobile layout\n- [x] Backup the database\n# After launch\n- [ ] Announce on social media\n- [ ] Monitor errors"
+    },
+    {
+     "name": "show_done",
+     "label": "Show items marked [x] as ticked",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "font",
+     "label": "Text size (pt)",
+     "type": "number",
+     "min": 8,
+     "max": 18,
+     "default": 11
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "team-standup-report-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "team",
+     "label": "Team name",
+     "type": "text",
+     "required": false,
+     "default": "Platform team",
+     "placeholder": "Team",
+     "example": "Platform team"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-06",
+     "placeholder": "2026-03-06",
+     "example": "2026-03-06"
+    },
+    {
+     "name": "members",
+     "label": "Members (name | yesterday | today | blockers) separate items with ;",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Dara | Fixed login bug; Reviewed PR 12 | Start payment API | None",
+     "example": "Dara | Fixed login bug; Reviewed PR 12 | Start payment API | None\nMaly | Wrote test plan | Run QA on release; Update docs | Waiting for staging access\nVuthy | Deployed v1.2 | Monitor errors | none"
+    },
+    {
+     "name": "style",
+     "label": "Format",
+     "type": "select",
+     "default": "slack",
+     "options": [
+      {
+       "value": "slack",
+       "label": "Slack"
+      },
+      {
+       "value": "markdown",
+       "label": "Markdown"
+      },
+      {
+       "value": "plain",
+       "label": "Plain text"
+      }
+     ]
+    },
+    {
+     "name": "blockers_first",
+     "label": "Show blockers at the top",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "risk-matrix-score-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "risks",
+     "label": "Risks (name | likelihood 1-5 | impact 1-5 | owner, optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Key developer leaves | 3 | 4 | PM",
+     "example": "Key developer leaves | 3 | 4 | PM\nServer outage | 2 | 5 | Ops\nScope creep | 4 | 3 | PM\nLate vendor delivery | 3 | 2 | Buyer\nData breach | 1 | 5 | Security"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Register on screen"
+      },
+      {
+       "value": "svg",
+       "label": "Matrix as SVG"
+      },
+      {
+       "value": "png",
+       "label": "Matrix as PNG"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "decision-weighted-scoring-matrix",
+  "definition": {
+   "options": [
+    {
+     "name": "criteria",
+     "label": "Criteria (name | weight)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Price | 3",
+     "example": "Price | 3\nQuality | 5\nSpeed | 2"
+    },
+    {
+     "name": "scores",
+     "label": "Scores (CSV: option, then one score per criterion in the same order)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "option,Price,Quality,Speed",
+     "example": "option,Price,Quality,Speed\nVendor A,8,6,7\nVendor B,5,9,6\nVendor C,9,5,9"
+    },
+    {
+     "name": "scale",
+     "label": "Highest possible score",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 10
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pomodoro-session-log-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "count",
+     "label": "Pomodoros to do",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 8
+    },
+    {
+     "name": "work",
+     "label": "Focus minutes",
+     "type": "number",
+     "min": 5,
+     "max": 120,
+     "default": 25
+    },
+    {
+     "name": "short_break",
+     "label": "Short break (min)",
+     "type": "number",
+     "min": 1,
+     "max": 60,
+     "default": 5
+    },
+    {
+     "name": "long_break",
+     "label": "Long break (min)",
+     "type": "number",
+     "min": 1,
+     "max": 120,
+     "default": 15
+    },
+    {
+     "name": "long_every",
+     "label": "Long break after every N pomodoros",
+     "type": "number",
+     "min": 2,
+     "max": 12,
+     "default": 4
+    },
+    {
+     "name": "start",
+     "label": "Start time (HH:MM)",
+     "type": "text",
+     "required": false,
+     "default": "09:00",
+     "placeholder": "09:00",
+     "example": "09:00"
+    },
+    {
+     "name": "task",
+     "label": "Task name (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Write the report",
+     "example": "Write the report"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "kanban-wip-limit-throughput-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "solve",
+     "label": "Find",
+     "type": "select",
+     "default": "cycle",
+     "options": [
+      {
+       "value": "cycle",
+       "label": "Average cycle time"
+      },
+      {
+       "value": "wip",
+       "label": "WIP needed"
+      },
+      {
+       "value": "throughput",
+       "label": "Throughput"
+      }
+     ]
+    },
+    {
+     "name": "wip",
+     "label": "Work in progress (cards)",
+     "type": "number",
+     "min": 0.01,
+     "max": 100000,
+     "default": 12
+    },
+    {
+     "name": "throughput",
+     "label": "Throughput (cards finished per week)",
+     "type": "number",
+     "min": 0.01,
+     "max": 100000,
+     "default": 4
+    },
+    {
+     "name": "cycle",
+     "label": "Average cycle time (weeks)",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000,
+     "default": 3
+    },
+    {
+     "name": "columns",
+     "label": "Board columns (name | cards now | WIP limit)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "To do | 14 | 0",
+     "example": "To do | 14 | 0\nDoing | 5 | 3\nReview | 2 | 3\nDone | 40 | 0"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "meeting-cost-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "people",
+     "label": "Attendees (role | how many | cost per hour)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Manager | 2 | 60",
+     "example": "Manager | 2 | 60\nDeveloper | 5 | 40"
+    },
+    {
+     "name": "minutes",
+     "label": "Meeting length (minutes)",
+     "type": "number",
+     "min": 1,
+     "max": 1440,
+     "default": 60
+    },
+    {
+     "name": "per_week",
+     "label": "Times per week",
+     "type": "number",
+     "min": 0.1,
+     "max": 50,
+     "default": 1
+    },
+    {
+     "name": "weeks",
+     "label": "Weeks per year",
+     "type": "number",
+     "min": 1,
+     "max": 52,
+     "default": 48
+    },
+    {
+     "name": "trim",
+     "label": "Minutes you could cut",
+     "type": "number",
+     "min": 0,
+     "max": 1440,
+     "default": 15
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "story-point-velocity-forecaster",
+  "definition": {
+   "options": [
+    {
+     "name": "remaining",
+     "label": "Story points left in the backlog",
+     "type": "number",
+     "min": 1,
+     "max": 1000000,
+     "default": 100
+    },
+    {
+     "name": "velocities",
+     "label": "Past velocities (points, comma or line separated)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "20, 25, 15, 20",
+     "example": "20, 25, 15, 20"
+    },
+    {
+     "name": "window",
+     "label": "Use the last N sprints",
+     "type": "number",
+     "min": 1,
+     "max": 20,
+     "default": 4
+    },
+    {
+     "name": "sprint_weeks",
+     "label": "Sprint length (weeks)",
+     "type": "number",
+     "min": 1,
+     "max": 6,
+     "default": 2
+    },
+    {
+     "name": "start",
+     "label": "Next sprint starts (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2027-01-04",
+     "placeholder": "2027-01-04",
+     "example": "2027-01-04"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "retrospective-action-board-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "notes",
+     "label": "Notes (+ went well, - to improve, > action | owner | due date)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "+ Demos were clear",
+     "example": "+ Demos were clear\n+ Fast deploys\n- Code reviews are slow\n- Too many meetings\n> Set a 24h review rule | Dara | 2027-01-15\n> Cancel the Friday sync | Maly | 2027-01-08"
+    },
+    {
+     "name": "sprint",
+     "label": "Sprint name",
+     "type": "text",
+     "required": false,
+     "default": "Sprint 14",
+     "placeholder": "Sprint",
+     "example": "Sprint 14"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown file"
+      },
+      {
+       "value": "html",
+       "label": "HTML file"
+      },
+      {
+       "value": "csv",
+       "label": "CSV file (actions)"
+      },
+      {
+       "value": "json",
+       "label": "Report on screen"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "swot-analysis-matrix-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "SWOT: New cafe",
+     "placeholder": "Title",
+     "example": "SWOT: New cafe"
+    },
+    {
+     "name": "strengths",
+     "label": "Strengths (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Prime location",
+     "example": "Prime location\nExperienced barista"
+    },
+    {
+     "name": "weaknesses",
+     "label": "Weaknesses (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Small budget",
+     "example": "Small budget\nNo online presence"
+    },
+    {
+     "name": "opportunities",
+     "label": "Opportunities (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Growing tourism",
+     "example": "Growing tourism\nOffice delivery"
+    },
+    {
+     "name": "threats",
+     "label": "Threats (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "New competitor nearby",
+     "example": "New competitor nearby\nRising rent"
+    },
+    {
+     "name": "orientation",
+     "label": "Page",
+     "type": "select",
+     "default": "landscape",
+     "options": [
+      {
+       "value": "landscape",
+       "label": "Landscape"
+      },
+      {
+       "value": "portrait",
+       "label": "Portrait"
+      }
+     ]
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

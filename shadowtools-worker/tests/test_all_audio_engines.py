@@ -153,12 +153,12 @@ def test_engine_unavailable_is_clean(monkeypatch):
 
 
 def test_subprocess_policy():
-    src = (Path(__file__).resolve().parents[1] / "app" / "tools" / "av_common.py").read_text()
+    src = (Path(__file__).resolve().parents[1] / "app" / "tools" / "av_common.py").read_text(encoding="utf-8")
     assert "shell=False" in src and "timeout=timeout" in src and "shell=True" not in src and "TemporaryDirectory" in src
     for mod in ("audio_tools", "video_tools"):
         p = Path(__file__).resolve().parents[1] / "app" / "tools" / f"{mod}.py"
         if p.exists():
-            s = p.read_text()
+            s = p.read_text(encoding="utf-8")
             assert "subprocess" not in s and "os.system" not in s and "shell" not in s.replace("shell=False", ""), mod
 
 

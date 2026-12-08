@@ -1,6 +1,6 @@
 /* All 20 System Administration Tools (100% browser-side, port of sysadmin_tools.py). */
 import { loadAll as yamlLoadAll } from "js-yaml";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/system-admin-tools.json";
+import catalog from "../specs/system-admin-tools.json";
 import { addDays, parseIsoDate, weekday, type Ymd } from "../shared/dates";
 import { pyRound } from "../shared/py";
 import { linesOf, xErr, xkitEngine } from "../shared/xkit";

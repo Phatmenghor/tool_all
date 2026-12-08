@@ -1,0 +1,812 @@
+[
+ {
+  "slug": "word-to-txt",
+  "definition": {
+   "options": [
+    {
+     "name": "includeTables",
+     "label": "Include tables",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "blankLines",
+     "label": "Keep a blank line between paragraphs",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "word-to-html",
+  "definition": {
+   "options": [
+    {
+     "name": "fullPage",
+     "label": "Make a complete web page (not just the body)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "images",
+     "label": "Pictures",
+     "type": "select",
+     "default": "embed",
+     "options": [
+      {
+       "value": "embed",
+       "label": "Keep pictures inside the page"
+      },
+      {
+       "value": "omit",
+       "label": "Leave pictures out"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "word-to-markdown",
+  "definition": {
+   "options": [
+    {
+     "name": "images",
+     "label": "Pictures",
+     "type": "select",
+     "default": "placeholder",
+     "options": [
+      {
+       "value": "placeholder",
+       "label": "Show a [image] note"
+      },
+      {
+       "value": "omit",
+       "label": "Leave pictures out"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "word-to-rtf",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "word-to-odt",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "txt-to-word",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Paragraphs",
+     "type": "select",
+     "default": "paragraph",
+     "options": [
+      {
+       "value": "paragraph",
+       "label": "A blank line starts a new paragraph"
+      },
+      {
+       "value": "line",
+       "label": "Every line is its own paragraph"
+      }
+     ]
+    },
+    {
+     "name": "font",
+     "label": "Font",
+     "type": "select",
+     "default": "Calibri",
+     "options": [
+      {
+       "value": "Calibri",
+       "label": "Calibri"
+      },
+      {
+       "value": "Arial",
+       "label": "Arial"
+      },
+      {
+       "value": "Times New Roman",
+       "label": "Times New Roman"
+      },
+      {
+       "value": "Cambria",
+       "label": "Cambria"
+      },
+      {
+       "value": "Georgia",
+       "label": "Georgia"
+      },
+      {
+       "value": "Verdana",
+       "label": "Verdana"
+      }
+     ]
+    },
+    {
+     "name": "fontSize",
+     "label": "Font size (pt)",
+     "type": "number",
+     "min": 8,
+     "max": 24,
+     "default": 11
+    }
+   ]
+  }
+ },
+ {
+  "slug": "markdown-to-word",
+  "definition": {
+   "options": [
+    {
+     "name": "font",
+     "label": "Font",
+     "type": "select",
+     "default": "Calibri",
+     "options": [
+      {
+       "value": "Calibri",
+       "label": "Calibri"
+      },
+      {
+       "value": "Arial",
+       "label": "Arial"
+      },
+      {
+       "value": "Times New Roman",
+       "label": "Times New Roman"
+      },
+      {
+       "value": "Cambria",
+       "label": "Cambria"
+      },
+      {
+       "value": "Georgia",
+       "label": "Georgia"
+      },
+      {
+       "value": "Verdana",
+       "label": "Verdana"
+      }
+     ]
+    },
+    {
+     "name": "fontSize",
+     "label": "Font size (pt)",
+     "type": "number",
+     "min": 8,
+     "max": 24,
+     "default": 11
+    }
+   ]
+  }
+ },
+ {
+  "slug": "html-to-word",
+  "definition": {
+   "options": [
+    {
+     "name": "font",
+     "label": "Font",
+     "type": "select",
+     "default": "Calibri",
+     "options": [
+      {
+       "value": "Calibri",
+       "label": "Calibri"
+      },
+      {
+       "value": "Arial",
+       "label": "Arial"
+      },
+      {
+       "value": "Times New Roman",
+       "label": "Times New Roman"
+      },
+      {
+       "value": "Cambria",
+       "label": "Cambria"
+      },
+      {
+       "value": "Georgia",
+       "label": "Georgia"
+      },
+      {
+       "value": "Verdana",
+       "label": "Verdana"
+      }
+     ]
+    },
+    {
+     "name": "fontSize",
+     "label": "Font size (pt)",
+     "type": "number",
+     "min": 8,
+     "max": 24,
+     "default": 11
+    }
+   ]
+  }
+ },
+ {
+  "slug": "odt-to-word",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "rtf-to-word",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "merge-word-documents",
+  "definition": {
+   "options": [
+    {
+     "name": "pageBreak",
+     "label": "Start each document on a new page",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "font",
+     "label": "Font",
+     "type": "select",
+     "default": "Calibri",
+     "options": [
+      {
+       "value": "Calibri",
+       "label": "Calibri"
+      },
+      {
+       "value": "Arial",
+       "label": "Arial"
+      },
+      {
+       "value": "Times New Roman",
+       "label": "Times New Roman"
+      },
+      {
+       "value": "Cambria",
+       "label": "Cambria"
+      },
+      {
+       "value": "Georgia",
+       "label": "Georgia"
+      },
+      {
+       "value": "Verdana",
+       "label": "Verdana"
+      }
+     ]
+    },
+    {
+     "name": "fontSize",
+     "label": "Font size (pt)",
+     "type": "number",
+     "min": 8,
+     "max": 24,
+     "default": 11
+    }
+   ]
+  }
+ },
+ {
+  "slug": "extract-images-from-word",
+  "definition": {
+   "options": [
+    {
+     "name": "format",
+     "label": "Picture format",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Keep the original format"
+      },
+      {
+       "value": "png",
+       "label": "Convert all to PNG"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "rtf-to-txt",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "odt-to-txt",
+  "definition": {
+   "options": [
+    {
+     "name": "blankLines",
+     "label": "Keep a blank line between paragraphs",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "word-inspector",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "merge-excel-workbooks",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "How to merge",
+     "type": "select",
+     "default": "sheets",
+     "options": [
+      {
+       "value": "sheets",
+       "label": "Keep every sheet (one sheet per original)"
+      },
+      {
+       "value": "stack",
+       "label": "Stack the first sheets into one table"
+      }
+     ]
+    },
+    {
+     "name": "header",
+     "label": "The first row is a header (stack mode keeps it once)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "addSource",
+     "label": "Add a column with the source file name (stack mode)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "split-excel-sheets",
+  "definition": {
+   "options": [
+    {
+     "name": "format",
+     "label": "Save each sheet as",
+     "type": "select",
+     "default": "xlsx",
+     "options": [
+      {
+       "value": "xlsx",
+       "label": "Excel workbook (.xlsx)"
+      },
+      {
+       "value": "csv",
+       "label": "CSV file (.csv)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "excel-to-html",
+  "definition": {
+   "options": [
+    {
+     "name": "sheet",
+     "label": "Sheet (name or number, optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "First sheet",
+     "help": "Leave empty for the first sheet."
+    },
+    {
+     "name": "allSheets",
+     "label": "Include every sheet",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "fullPage",
+     "label": "Make a complete web page",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "excel-to-markdown",
+  "definition": {
+   "options": [
+    {
+     "name": "sheet",
+     "label": "Sheet (name or number, optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "First sheet",
+     "help": "Leave empty for the first sheet."
+    },
+    {
+     "name": "allSheets",
+     "label": "Include every sheet",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "excel-to-ods",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "ods-to-excel",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "clean-excel-whitespace",
+  "definition": {
+   "options": [
+    {
+     "name": "trim",
+     "label": "Trim spaces at the start and end",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "collapse",
+     "label": "Turn runs of spaces into one space",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "removeInvisible",
+     "label": "Remove invisible and control characters",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "removeLineBreaks",
+     "label": "Turn line breaks inside cells into spaces",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "allSheets",
+     "label": "Clean every sheet",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "sheet",
+     "label": "Sheet (name or number, optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "First sheet",
+     "help": "Leave empty for the first sheet."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "remove-duplicate-excel-rows",
+  "definition": {
+   "options": [
+    {
+     "name": "sheet",
+     "label": "Sheet (name or number, optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "First sheet",
+     "help": "Leave empty for the first sheet."
+    },
+    {
+     "name": "columns",
+     "label": "Compare only these columns (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "A, C or Name, Email",
+     "help": "Use column letters, numbers or header names, separated by commas. Leave empty to compare whole rows."
+    },
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "keep",
+     "label": "Keep",
+     "type": "select",
+     "default": "first",
+     "options": [
+      {
+       "value": "first",
+       "label": "The first of each group"
+      },
+      {
+       "value": "last",
+       "label": "The last of each group"
+      }
+     ]
+    },
+    {
+     "name": "caseSensitive",
+     "label": "Treat A and a as different",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "trimSpaces",
+     "label": "Ignore spaces at the start and end",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "excel-formula-to-values",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "excel-sheet-inspector",
+  "definition": {
+   "options": [
+    {
+     "name": "previewRows",
+     "label": "Rows to preview per sheet",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 5
+    }
+   ]
+  }
+ },
+ {
+  "slug": "powerpoint-to-txt",
+  "definition": {
+   "options": [
+    {
+     "name": "slideHeadings",
+     "label": "Mark each slide (--- Slide 1: Title ---)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "includeTables",
+     "label": "Include tables",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "includeNotes",
+     "label": "Include speaker notes",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "powerpoint-to-images",
+  "definition": {
+   "options": [
+    {
+     "name": "format",
+     "label": "Picture format",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG (sharp)"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG (smaller)"
+      }
+     ]
+    },
+    {
+     "name": "dpi",
+     "label": "Resolution (DPI)",
+     "type": "number",
+     "min": 50,
+     "max": 200,
+     "default": 110
+    },
+    {
+     "name": "firstSlide",
+     "label": "First slide",
+     "type": "number",
+     "min": 1,
+     "max": 500,
+     "default": 1
+    },
+    {
+     "name": "lastSlide",
+     "label": "Last slide (0 = the end)",
+     "type": "number",
+     "min": 0,
+     "max": 500,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "images-to-powerpoint",
+  "definition": {
+   "options": [
+    {
+     "name": "slideSize",
+     "label": "Slide shape",
+     "type": "select",
+     "default": "16:9",
+     "options": [
+      {
+       "value": "16:9",
+       "label": "Widescreen 16:9"
+      },
+      {
+       "value": "4:3",
+       "label": "Standard 4:3"
+      }
+     ]
+    },
+    {
+     "name": "fit",
+     "label": "Fit",
+     "type": "select",
+     "default": "contain",
+     "options": [
+      {
+       "value": "contain",
+       "label": "Show the whole picture"
+      },
+      {
+       "value": "cover",
+       "label": "Fill the slide (crop the edges)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "extract-images-from-powerpoint",
+  "definition": {
+   "options": [
+    {
+     "name": "format",
+     "label": "Picture format",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Keep the original format"
+      },
+      {
+       "value": "png",
+       "label": "Convert all to PNG"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "merge-powerpoint-presentations",
+  "definition": {
+   "options": [
+    {
+     "name": "slideSize",
+     "label": "Slide size",
+     "type": "select",
+     "default": "first",
+     "options": [
+      {
+       "value": "first",
+       "label": "Use the size of the first presentation"
+      },
+      {
+       "value": "16:9",
+       "label": "Widescreen 16:9"
+      },
+      {
+       "value": "4:3",
+       "label": "Standard 4:3"
+      }
+     ]
+    },
+    {
+     "name": "includeNotes",
+     "label": "Keep speaker notes",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "powerpoint-to-odp",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "odp-to-powerpoint",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "powerpoint-inspector",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "remove-office-metadata",
+  "definition": {
+   "options": [
+    {
+     "name": "keepTitle",
+     "label": "Keep the document title",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "anonymizeReviewers",
+     "label": "Replace reviewer names in comments with 'Author'",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ }
+]

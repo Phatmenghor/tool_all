@@ -1,0 +1,1016 @@
+[
+ {
+  "slug": "gif-maker-from-images",
+  "definition": {
+   "options": [
+    {
+     "name": "fps",
+     "label": "Frames per second",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 10
+    },
+    {
+     "name": "loop",
+     "label": "Loop count (0 = forever)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "max_side",
+     "label": "Longest side (px)",
+     "type": "number",
+     "min": 32,
+     "max": 2048,
+     "default": 480
+    },
+    {
+     "name": "fit",
+     "label": "Fit pictures",
+     "type": "select",
+     "default": "contain",
+     "options": [
+      {
+       "value": "contain",
+       "label": "Fit inside (no cropping)"
+      },
+      {
+       "value": "cover",
+       "label": "Fill and crop"
+      },
+      {
+       "value": "stretch",
+       "label": "Stretch"
+      }
+     ]
+    },
+    {
+     "name": "crossfade",
+     "label": "Crossfade frames between pictures",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 0
+    },
+    {
+     "name": "background",
+     "label": "Background (empty = transparent)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "#FFFFFF",
+     "example": "#FFFFFF"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "animated-webp-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "fps",
+     "label": "Frames per second",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 10
+    },
+    {
+     "name": "loop",
+     "label": "Loop count (0 = forever)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "max_side",
+     "label": "Longest side (px)",
+     "type": "number",
+     "min": 32,
+     "max": 2048,
+     "default": 480
+    },
+    {
+     "name": "fit",
+     "label": "Fit pictures",
+     "type": "select",
+     "default": "contain",
+     "options": [
+      {
+       "value": "contain",
+       "label": "Fit inside (no cropping)"
+      },
+      {
+       "value": "cover",
+       "label": "Fill and crop"
+      },
+      {
+       "value": "stretch",
+       "label": "Stretch"
+      }
+     ]
+    },
+    {
+     "name": "quality",
+     "label": "Quality (lossy)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 80
+    },
+    {
+     "name": "lossless",
+     "label": "Lossless",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-optimizer-compressor",
+  "definition": {
+   "options": [
+    {
+     "name": "colors",
+     "label": "Colours (16-256)",
+     "type": "number",
+     "min": 16,
+     "max": 256,
+     "default": 128
+    },
+    {
+     "name": "dedupe",
+     "label": "Merge identical neighbouring frames",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "scale",
+     "label": "Scale (%)",
+     "type": "number",
+     "min": 10,
+     "max": 100,
+     "default": 100
+    },
+    {
+     "name": "dither",
+     "label": "Dither (smoother gradients)",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-resizer-cropper",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Action",
+     "type": "select",
+     "default": "resize",
+     "options": [
+      {
+       "value": "resize",
+       "label": "Resize"
+      },
+      {
+       "value": "crop",
+       "label": "Crop"
+      }
+     ]
+    },
+    {
+     "name": "width",
+     "label": "New width (px, 0 = automatic)",
+     "type": "number",
+     "min": 0,
+     "max": 2048,
+     "default": 320
+    },
+    {
+     "name": "height",
+     "label": "New height (px, 0 = automatic)",
+     "type": "number",
+     "min": 0,
+     "max": 2048,
+     "default": 0
+    },
+    {
+     "name": "crop_x",
+     "label": "Crop: left (px)",
+     "type": "number",
+     "min": 0,
+     "max": 4096,
+     "default": 0
+    },
+    {
+     "name": "crop_y",
+     "label": "Crop: top (px)",
+     "type": "number",
+     "min": 0,
+     "max": 4096,
+     "default": 0
+    },
+    {
+     "name": "crop_w",
+     "label": "Crop: width (px)",
+     "type": "number",
+     "min": 1,
+     "max": 4096,
+     "default": 100
+    },
+    {
+     "name": "crop_h",
+     "label": "Crop: height (px)",
+     "type": "number",
+     "min": 1,
+     "max": 4096,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-frame-extractor",
+  "definition": {
+   "options": [
+    {
+     "name": "frames",
+     "label": "Frames (all, or like 1,3,5-8)",
+     "type": "text",
+     "required": false,
+     "default": "all",
+     "placeholder": "all",
+     "example": "all",
+     "help": "Frame numbers start at 1."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-speed-fps-changer",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Change by",
+     "type": "select",
+     "default": "speed",
+     "options": [
+      {
+       "value": "speed",
+       "label": "Speed multiplier"
+      },
+      {
+       "value": "fps",
+       "label": "Target FPS"
+      }
+     ]
+    },
+    {
+     "name": "speed",
+     "label": "Speed (0.25 to 4)",
+     "type": "number",
+     "min": 0.25,
+     "max": 4,
+     "default": 2
+    },
+    {
+     "name": "fps",
+     "label": "Target frames per second",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 15
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-reverse-boomerang-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Effect",
+     "type": "select",
+     "default": "boomerang",
+     "options": [
+      {
+       "value": "boomerang",
+       "label": "Boomerang (forward then back)"
+      },
+      {
+       "value": "reverse",
+       "label": "Reverse only"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-rotate-flip-editor",
+  "definition": {
+   "options": [
+    {
+     "name": "rotate",
+     "label": "Rotate (clockwise)",
+     "type": "select",
+     "default": "90",
+     "options": [
+      {
+       "value": "0",
+       "label": "None"
+      },
+      {
+       "value": "90",
+       "label": "90 degrees"
+      },
+      {
+       "value": "180",
+       "label": "180 degrees"
+      },
+      {
+       "value": "270",
+       "label": "270 degrees"
+      }
+     ]
+    },
+    {
+     "name": "flip",
+     "label": "Flip",
+     "type": "select",
+     "default": "none",
+     "options": [
+      {
+       "value": "none",
+       "label": "None"
+      },
+      {
+       "value": "horizontal",
+       "label": "Horizontal (mirror)"
+      },
+      {
+       "value": "vertical",
+       "label": "Vertical"
+      },
+      {
+       "value": "both",
+       "label": "Both"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-loop-delay-editor",
+  "definition": {
+   "options": [
+    {
+     "name": "loop",
+     "label": "Loop count (0 = forever)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "delay_mode",
+     "label": "Frame delay",
+     "type": "select",
+     "default": "uniform",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Keep each frame's delay"
+      },
+      {
+       "value": "uniform",
+       "label": "Same delay for all frames"
+      }
+     ]
+    },
+    {
+     "name": "delay_ms",
+     "label": "Delay (ms)",
+     "type": "number",
+     "min": 20,
+     "max": 10000,
+     "default": 100
+    },
+    {
+     "name": "last_frame_hold",
+     "label": "Extra hold on the last frame (ms)",
+     "type": "number",
+     "min": 0,
+     "max": 10000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-to-sprite-sheet",
+  "definition": {
+   "options": [
+    {
+     "name": "columns",
+     "label": "Columns (0 = automatic)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 0
+    },
+    {
+     "name": "padding",
+     "label": "Padding (px)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 0
+    },
+    {
+     "name": "background",
+     "label": "Background",
+     "type": "select",
+     "default": "transparent",
+     "options": [
+      {
+       "value": "transparent",
+       "label": "Transparent"
+      },
+      {
+       "value": "white",
+       "label": "White"
+      },
+      {
+       "value": "black",
+       "label": "Black"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sprite-sheet-to-gif",
+  "definition": {
+   "options": [
+    {
+     "name": "columns",
+     "label": "Columns",
+     "type": "number",
+     "min": 1,
+     "max": 30,
+     "default": 4
+    },
+    {
+     "name": "rows",
+     "label": "Rows",
+     "type": "number",
+     "min": 1,
+     "max": 30,
+     "default": 4
+    },
+    {
+     "name": "frame_count",
+     "label": "Frames to use (0 = all cells)",
+     "type": "number",
+     "min": 0,
+     "max": 300,
+     "default": 0
+    },
+    {
+     "name": "fps",
+     "label": "Frames per second",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 10
+    },
+    {
+     "name": "loop",
+     "label": "Loop count (0 = forever)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-text-watermark-overlay",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Text",
+     "type": "text",
+     "required": false,
+     "default": "ShadowTools",
+     "placeholder": "Your caption",
+     "example": "ShadowTools"
+    },
+    {
+     "name": "position",
+     "label": "Position",
+     "type": "select",
+     "default": "bottom-right",
+     "options": [
+      {
+       "value": "bottom-right",
+       "label": "Bottom right"
+      },
+      {
+       "value": "bottom-center",
+       "label": "Bottom centre"
+      },
+      {
+       "value": "bottom-left",
+       "label": "Bottom left"
+      },
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "top-right",
+       "label": "Top right"
+      },
+      {
+       "value": "top-center",
+       "label": "Top centre"
+      },
+      {
+       "value": "top-left",
+       "label": "Top left"
+      }
+     ]
+    },
+    {
+     "name": "font_size",
+     "label": "Font size (px)",
+     "type": "number",
+     "min": 8,
+     "max": 200,
+     "default": 24
+    },
+    {
+     "name": "color",
+     "label": "Text colour",
+     "type": "text",
+     "required": false,
+     "default": "#FFFFFF",
+     "placeholder": "#FFFFFF",
+     "example": "#FFFFFF"
+    },
+    {
+     "name": "opacity",
+     "label": "Opacity (%)",
+     "type": "number",
+     "min": 10,
+     "max": 100,
+     "default": 85
+    },
+    {
+     "name": "outline",
+     "label": "Dark outline for readability",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "margin",
+     "label": "Margin (px)",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 10
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-color-palette-reducer",
+  "definition": {
+   "options": [
+    {
+     "name": "colors",
+     "label": "Colours",
+     "type": "select",
+     "default": "32",
+     "options": [
+      {
+       "value": "8",
+       "label": "8 colours"
+      },
+      {
+       "value": "16",
+       "label": "16 colours"
+      },
+      {
+       "value": "32",
+       "label": "32 colours"
+      },
+      {
+       "value": "64",
+       "label": "64 colours"
+      },
+      {
+       "value": "128",
+       "label": "128 colours"
+      },
+      {
+       "value": "256",
+       "label": "256 colours"
+      }
+     ]
+    },
+    {
+     "name": "dither",
+     "label": "Floyd-Steinberg dithering",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "animated-loading-spinner-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "style",
+     "label": "Style",
+     "type": "select",
+     "default": "spinner",
+     "options": [
+      {
+       "value": "spinner",
+       "label": "Spinner arc"
+      },
+      {
+       "value": "dots",
+       "label": "Dots"
+      },
+      {
+       "value": "pulse",
+       "label": "Pulse"
+      },
+      {
+       "value": "ring",
+       "label": "Ring"
+      },
+      {
+       "value": "bars",
+       "label": "Bars"
+      }
+     ]
+    },
+    {
+     "name": "size",
+     "label": "Size (px)",
+     "type": "number",
+     "min": 32,
+     "max": 256,
+     "default": 96
+    },
+    {
+     "name": "color",
+     "label": "Colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "background",
+     "label": "Background (empty = transparent)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "#FFFFFF",
+     "example": ""
+    },
+    {
+     "name": "frames",
+     "label": "Frames",
+     "type": "number",
+     "min": 8,
+     "max": 36,
+     "default": 24
+    },
+    {
+     "name": "fps",
+     "label": "Frames per second",
+     "type": "number",
+     "min": 5,
+     "max": 30,
+     "default": 20
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "gif",
+     "options": [
+      {
+       "value": "gif",
+       "label": "GIF picture"
+      },
+      {
+       "value": "css",
+       "label": "CSS code"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "animated-text-banner-gif-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Banner text",
+     "type": "text",
+     "required": false,
+     "default": "Welcome to ShadowTools",
+     "placeholder": "Your message",
+     "example": "Welcome to ShadowTools"
+    },
+    {
+     "name": "effect",
+     "label": "Effect",
+     "type": "select",
+     "default": "scroll",
+     "options": [
+      {
+       "value": "scroll",
+       "label": "Scrolling"
+      },
+      {
+       "value": "typing",
+       "label": "Typing"
+      },
+      {
+       "value": "fade",
+       "label": "Fade in and out"
+      }
+     ]
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 100,
+     "max": 1200,
+     "default": 480
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 30,
+     "max": 400,
+     "default": 120
+    },
+    {
+     "name": "font_size",
+     "label": "Font size (px)",
+     "type": "number",
+     "min": 8,
+     "max": 120,
+     "default": 40
+    },
+    {
+     "name": "text_color",
+     "label": "Text colour",
+     "type": "text",
+     "required": false,
+     "default": "#FFFFFF",
+     "placeholder": "#FFFFFF",
+     "example": "#FFFFFF"
+    },
+    {
+     "name": "bg_color",
+     "label": "Background colour",
+     "type": "text",
+     "required": false,
+     "default": "#1E3A8A",
+     "placeholder": "#1E3A8A",
+     "example": "#1E3A8A"
+    },
+    {
+     "name": "frames",
+     "label": "Frames",
+     "type": "number",
+     "min": 8,
+     "max": 120,
+     "default": 40
+    },
+    {
+     "name": "fps",
+     "label": "Frames per second",
+     "type": "number",
+     "min": 2,
+     "max": 30,
+     "default": 15
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-metadata-frame-inspector",
+  "definition": {
+   "options": [
+    {
+     "name": "max_rows",
+     "label": "Frames to list",
+     "type": "number",
+     "min": 1,
+     "max": 300,
+     "default": 60
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-background-remover",
+  "definition": {
+   "options": [
+    {
+     "name": "source",
+     "label": "Background colour",
+     "type": "select",
+     "default": "color",
+     "options": [
+      {
+       "value": "color",
+       "label": "The colour typed below"
+      },
+      {
+       "value": "corner",
+       "label": "Detect from the top-left pixel"
+      }
+     ]
+    },
+    {
+     "name": "color",
+     "label": "Colour to remove",
+     "type": "text",
+     "required": false,
+     "default": "#FFFFFF",
+     "placeholder": "#00FF00",
+     "example": "#FFFFFF"
+    },
+    {
+     "name": "tolerance",
+     "label": "Tolerance (0 = exact, 255 = everything)",
+     "type": "number",
+     "min": 0,
+     "max": 255,
+     "default": 40
+    },
+    {
+     "name": "contiguous",
+     "label": "Only remove areas connected to the edges",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-crop-circle-rounded",
+  "definition": {
+   "options": [
+    {
+     "name": "shape",
+     "label": "Shape",
+     "type": "select",
+     "default": "circle",
+     "options": [
+      {
+       "value": "circle",
+       "label": "Circle (centre square)"
+      },
+      {
+       "value": "rounded",
+       "label": "Rounded corners"
+      }
+     ]
+    },
+    {
+     "name": "radius",
+     "label": "Corner roundness (% of the shorter side)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 20
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-border-frame-adder",
+  "definition": {
+   "options": [
+    {
+     "name": "width",
+     "label": "Border width (px)",
+     "type": "number",
+     "min": 1,
+     "max": 200,
+     "default": 12
+    },
+    {
+     "name": "color",
+     "label": "Border colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "mode",
+     "label": "Placement",
+     "type": "select",
+     "default": "outside",
+     "options": [
+      {
+       "value": "outside",
+       "label": "Outside (makes the picture bigger)"
+      },
+      {
+       "value": "inside",
+       "label": "Inside (covers the edge)"
+      }
+     ]
+    },
+    {
+     "name": "radius",
+     "label": "Rounded corners (px, 0 = square)",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "apng-to-gif-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "to",
+     "label": "Convert to",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Automatic (the other format)"
+      },
+      {
+       "value": "gif",
+       "label": "GIF"
+      },
+      {
+       "value": "apng",
+       "label": "Animated PNG"
+      }
+     ]
+    },
+    {
+     "name": "colors",
+     "label": "Colours (for GIF output)",
+     "type": "number",
+     "min": 2,
+     "max": 256,
+     "default": 256
+    },
+    {
+     "name": "dither",
+     "label": "Smooth colours with dithering (GIF)",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,1193 @@
+[
+ {
+  "slug": "xml-sitemap-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "urls",
+     "label": "Page addresses (one per line, optional: url | lastmod | changefreq | priority)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "https://example.com/",
+     "example": "https://example.com/\nhttps://example.com/about | 2026-01-15 | monthly | 0.8\nhttps://example.com/blog/hello"
+    },
+    {
+     "name": "changefreq",
+     "label": "Default change frequency",
+     "type": "select",
+     "default": "weekly",
+     "options": [
+      {
+       "value": "none",
+       "label": "Do not write"
+      },
+      {
+       "value": "always",
+       "label": "Always"
+      },
+      {
+       "value": "hourly",
+       "label": "Hourly"
+      },
+      {
+       "value": "daily",
+       "label": "Daily"
+      },
+      {
+       "value": "weekly",
+       "label": "Weekly"
+      },
+      {
+       "value": "monthly",
+       "label": "Monthly"
+      },
+      {
+       "value": "yearly",
+       "label": "Yearly"
+      },
+      {
+       "value": "never",
+       "label": "Never"
+      }
+     ]
+    },
+    {
+     "name": "priority",
+     "label": "Default priority",
+     "type": "number",
+     "min": 0,
+     "max": 1,
+     "default": 0.5,
+     "help": "0.0 to 1.0. Use 0 to leave it out."
+    },
+    {
+     "name": "lastmod",
+     "label": "Default last modified (YYYY-MM-DD, empty = none)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "2026-01-15",
+     "example": ""
+    },
+    {
+     "name": "dedupe",
+     "label": "Remove repeated addresses",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "xml-sitemap-validator",
+  "definition": {
+   "options": [
+    {
+     "name": "sitemap",
+     "label": "Sitemap XML",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+     "example": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/</loc><lastmod>2026-01-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n  <url><loc>https://example.com/about</loc></url>\n</urlset>"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "robots-txt-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "preset",
+     "label": "Preset",
+     "type": "select",
+     "default": "wordpress",
+     "options": [
+      {
+       "value": "allow-all",
+       "label": "Allow everything"
+      },
+      {
+       "value": "wordpress",
+       "label": "WordPress"
+      },
+      {
+       "value": "nextjs",
+       "label": "Next.js"
+      },
+      {
+       "value": "disallow-ai",
+       "label": "Allow search, block AI crawlers"
+      },
+      {
+       "value": "block-all",
+       "label": "Block everything"
+      }
+     ]
+    },
+    {
+     "name": "user_agent",
+     "label": "User-agent for the main rules",
+     "type": "text",
+     "required": false,
+     "default": "*",
+     "placeholder": "*",
+     "example": "*"
+    },
+    {
+     "name": "disallow",
+     "label": "Extra Disallow paths (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "/private/",
+     "example": "/private/\n/tmp/"
+    },
+    {
+     "name": "allow",
+     "label": "Extra Allow paths (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "/private/public/",
+     "example": "/private/public/"
+    },
+    {
+     "name": "sitemaps",
+     "label": "Sitemap addresses (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "https://example.com/sitemap.xml",
+     "example": "https://example.com/sitemap.xml"
+    },
+    {
+     "name": "crawl_delay",
+     "label": "Crawl-delay in seconds (0 = none)",
+     "type": "number",
+     "min": 0,
+     "max": 120,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "robots-txt-path-tester",
+  "definition": {
+   "options": [
+    {
+     "name": "robots",
+     "label": "robots.txt content",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "User-agent: *",
+     "example": "User-agent: *\nDisallow: /private/\nAllow: /private/public/\nDisallow: /*.pdf$\n\nUser-agent: Googlebot-Image\nDisallow: /photos/"
+    },
+    {
+     "name": "paths",
+     "label": "Paths to test (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "/",
+     "example": "/\n/private/secret.html\n/private/public/page.html\n/files/report.pdf\n/photos/cat.jpg"
+    },
+    {
+     "name": "user_agent",
+     "label": "Crawler name",
+     "type": "text",
+     "required": false,
+     "default": "Googlebot",
+     "placeholder": "Googlebot",
+     "example": "Googlebot"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "open-graph-twitter-card-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "ShadowTools - free online tools",
+     "placeholder": "Page title",
+     "example": "ShadowTools - free online tools"
+    },
+    {
+     "name": "description",
+     "label": "Description",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Free, private tools for files, images, text and developers.",
+     "example": "Free, private tools for files, images, text and developers."
+    },
+    {
+     "name": "url",
+     "label": "Page address",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/",
+     "placeholder": "https://example.com/",
+     "example": "https://example.com/"
+    },
+    {
+     "name": "image",
+     "label": "Image address",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/card.png",
+     "placeholder": "https://example.com/card.png",
+     "example": "https://example.com/card.png"
+    },
+    {
+     "name": "site_name",
+     "label": "Site name",
+     "type": "text",
+     "required": false,
+     "default": "ShadowTools",
+     "example": "ShadowTools"
+    },
+    {
+     "name": "type",
+     "label": "Content type",
+     "type": "select",
+     "default": "website",
+     "options": [
+      {
+       "value": "website",
+       "label": "Website"
+      },
+      {
+       "value": "article",
+       "label": "Article"
+      },
+      {
+       "value": "product",
+       "label": "Product"
+      },
+      {
+       "value": "profile",
+       "label": "Profile"
+      }
+     ]
+    },
+    {
+     "name": "card",
+     "label": "Twitter card",
+     "type": "select",
+     "default": "summary_large_image",
+     "options": [
+      {
+       "value": "summary",
+       "label": "Summary"
+      },
+      {
+       "value": "summary_large_image",
+       "label": "Large image"
+      }
+     ]
+    },
+    {
+     "name": "twitter_site",
+     "label": "Twitter handle (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "@shadowtools",
+     "example": ""
+    },
+    {
+     "name": "locale",
+     "label": "Locale",
+     "type": "text",
+     "required": false,
+     "default": "en_US",
+     "placeholder": "en_US",
+     "example": "en_US"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "json-ld-schema-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "type",
+     "label": "Schema type",
+     "type": "select",
+     "default": "Article",
+     "options": [
+      {
+       "value": "Article",
+       "label": "Article"
+      },
+      {
+       "value": "Product",
+       "label": "Product"
+      },
+      {
+       "value": "FAQPage",
+       "label": "FAQ page"
+      },
+      {
+       "value": "LocalBusiness",
+       "label": "Local business"
+      },
+      {
+       "value": "Organization",
+       "label": "Organization"
+      }
+     ]
+    },
+    {
+     "name": "name",
+     "label": "Name or headline",
+     "type": "text",
+     "required": false,
+     "default": "Ten tips for faster websites",
+     "placeholder": "Name",
+     "example": "Ten tips for faster websites"
+    },
+    {
+     "name": "description",
+     "label": "Description",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "A short guide to making pages load faster.",
+     "example": "A short guide to making pages load faster."
+    },
+    {
+     "name": "url",
+     "label": "Page address",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/blog/faster",
+     "placeholder": "https://example.com/",
+     "example": "https://example.com/blog/faster"
+    },
+    {
+     "name": "image",
+     "label": "Image address",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/cover.jpg",
+     "example": "https://example.com/cover.jpg"
+    },
+    {
+     "name": "author",
+     "label": "Author or brand",
+     "type": "text",
+     "required": false,
+     "default": "Sok Dara",
+     "example": "Sok Dara"
+    },
+    {
+     "name": "date",
+     "label": "Date published (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-01-15",
+     "placeholder": "2026-01-15",
+     "example": "2026-01-15"
+    },
+    {
+     "name": "price",
+     "label": "Price (products)",
+     "type": "text",
+     "required": false,
+     "default": "19.99",
+     "placeholder": "19.99",
+     "example": "19.99"
+    },
+    {
+     "name": "currency",
+     "label": "Currency code",
+     "type": "text",
+     "required": false,
+     "default": "USD",
+     "placeholder": "USD",
+     "example": "USD"
+    },
+    {
+     "name": "address",
+     "label": "Address (business)",
+     "type": "text",
+     "required": false,
+     "default": "12 Main Street, Phnom Penh",
+     "example": "12 Main Street, Phnom Penh"
+    },
+    {
+     "name": "phone",
+     "label": "Phone (business)",
+     "type": "text",
+     "required": false,
+     "default": "+855 12 345 678",
+     "example": "+855 12 345 678"
+    },
+    {
+     "name": "faq",
+     "label": "Questions (one per line: question | answer)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "What is a sitemap? | A file listing the pages of a site.",
+     "example": "What is a sitemap? | A file listing the pages of a site.\nIs it free? | Yes."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "serp-snippet-pixel-previewer",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Title tag",
+     "type": "text",
+     "required": false,
+     "default": "Free Online Tools for Files, Images and Text | ShadowTools",
+     "placeholder": "Title",
+     "example": "Free Online Tools for Files, Images and Text | ShadowTools"
+    },
+    {
+     "name": "description",
+     "label": "Meta description",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Convert, compress and edit files, images and text online. Private, fast and free",
+     "example": "Convert, compress and edit files, images and text online. Private, fast and free, with no sign-up needed."
+    },
+    {
+     "name": "url",
+     "label": "Page address",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/tools",
+     "placeholder": "https://example.com/",
+     "example": "https://example.com/tools"
+    },
+    {
+     "name": "device",
+     "label": "Device",
+     "type": "select",
+     "default": "desktop",
+     "options": [
+      {
+       "value": "desktop",
+       "label": "Desktop"
+      },
+      {
+       "value": "mobile",
+       "label": "Mobile"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "keyword-density-ngram-analyzer",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Text to analyse",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "SEO tools help you improve your website. Good SEO tools are free and private. Us",
+     "example": "SEO tools help you improve your website. Good SEO tools are free and private. Use SEO tools to check your pages and improve your website every week."
+    },
+    {
+     "name": "n",
+     "label": "Phrase length",
+     "type": "select",
+     "default": "1",
+     "options": [
+      {
+       "value": "1",
+       "label": "One word"
+      },
+      {
+       "value": "2",
+       "label": "Two words"
+      },
+      {
+       "value": "3",
+       "label": "Three words"
+      }
+     ]
+    },
+    {
+     "name": "stopwords",
+     "label": "Ignore common words (the, and, of ...)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "min_count",
+     "label": "Show phrases used at least",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 2
+    },
+    {
+     "name": "top",
+     "label": "How many rows",
+     "type": "number",
+     "min": 1,
+     "max": 200,
+     "default": 20
+    },
+    {
+     "name": "lowercase",
+     "label": "Ignore capital letters",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "canonical-hreflang-tag-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "canonical",
+     "label": "Canonical address",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/en/page",
+     "placeholder": "https://example.com/page",
+     "example": "https://example.com/en/page"
+    },
+    {
+     "name": "alternates",
+     "label": "Language versions (one per line: language | address)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "en | https://example.com/en/page",
+     "example": "en | https://example.com/en/page\nkm | https://example.com/km/page\nfr-CA | https://example.com/fr-ca/page"
+    },
+    {
+     "name": "x_default",
+     "label": "x-default address (optional)",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/en/page",
+     "example": "https://example.com/en/page"
+    },
+    {
+     "name": "self_reference",
+     "label": "Remind me if the canonical address is not in the language list",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "html-heading-structure-auditor",
+  "definition": {
+   "options": [
+    {
+     "name": "html",
+     "label": "HTML",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "<h1>Guide to SEO</h1>",
+     "example": "<h1>Guide to SEO</h1>\n<h2>Basics</h2>\n<h4>Keywords</h4>\n<h2>Advanced</h2>\n<h2></h2>"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "html-link-extractor-auditor",
+  "definition": {
+   "options": [
+    {
+     "name": "html",
+     "label": "HTML",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "<a href=\"/about\">About us</a>",
+     "example": "<a href=\"/about\">About us</a>\n<a href=\"https://example.com/pricing\">Pricing</a>\n<a href=\"https://other.org/x\" rel=\"nofollow\" target=\"_blank\">Partner</a>\n<a href=\"mailto:hi@example.com\">Email</a>\n<a href=\"/contact\"></a>\n<a href=\"#top\">Top</a>"
+    },
+    {
+     "name": "site",
+     "label": "Your site address (to tell internal from external)",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com",
+     "placeholder": "https://example.com",
+     "example": "https://example.com"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "html-image-alt-auditor",
+  "definition": {
+   "options": [
+    {
+     "name": "html",
+     "label": "HTML",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "<img src=\"/logo.png\" alt=\"ShadowTools logo\" width=\"120\" height=\"40\">",
+     "example": "<img src=\"/logo.png\" alt=\"ShadowTools logo\" width=\"120\" height=\"40\">\n<img src=\"/hero.jpg\">\n<img src=\"/spacer.gif\" alt=\"\">\n<img src=\"/photo.jpg\" alt=\"photo\" loading=\"lazy\">"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "redirect-rules-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "pairs",
+     "label": "Old and new addresses (one per line: /old -> /new)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "/old-page -> /new-page",
+     "example": "/old-page -> /new-page\n/blog/2020/post -> https://example.com/articles/post\n/shop -> /store"
+    },
+    {
+     "name": "code",
+     "label": "Redirect type",
+     "type": "select",
+     "default": "301",
+     "options": [
+      {
+       "value": "301",
+       "label": "301 Permanent"
+      },
+      {
+       "value": "302",
+       "label": "302 Temporary"
+      },
+      {
+       "value": "307",
+       "label": "307 Temporary (keeps method)"
+      },
+      {
+       "value": "308",
+       "label": "308 Permanent (keeps method)"
+      }
+     ]
+    },
+    {
+     "name": "target",
+     "label": "Server",
+     "type": "select",
+     "default": "all",
+     "options": [
+      {
+       "value": "all",
+       "label": "All four"
+      },
+      {
+       "value": "apache",
+       "label": "Apache .htaccess"
+      },
+      {
+       "value": "nginx",
+       "label": "Nginx"
+      },
+      {
+       "value": "vercel",
+       "label": "Vercel"
+      },
+      {
+       "value": "netlify",
+       "label": "Netlify"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "utm-campaign-url-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "What to do",
+     "type": "select",
+     "default": "build",
+     "options": [
+      {
+       "value": "build",
+       "label": "Add UTM parameters"
+      },
+      {
+       "value": "parse",
+       "label": "Read UTM parameters"
+      }
+     ]
+    },
+    {
+     "name": "urls",
+     "label": "Addresses (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "https://example.com/pricing",
+     "example": "https://example.com/pricing\nhttps://example.com/blog?ref=home"
+    },
+    {
+     "name": "source",
+     "label": "Source",
+     "type": "text",
+     "required": false,
+     "default": "newsletter",
+     "placeholder": "newsletter",
+     "example": "newsletter"
+    },
+    {
+     "name": "medium",
+     "label": "Medium",
+     "type": "text",
+     "required": false,
+     "default": "email",
+     "placeholder": "email",
+     "example": "email"
+    },
+    {
+     "name": "campaign",
+     "label": "Campaign",
+     "type": "text",
+     "required": false,
+     "default": "spring-sale",
+     "placeholder": "spring-sale",
+     "example": "spring-sale"
+    },
+    {
+     "name": "term",
+     "label": "Term (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "running shoes",
+     "example": ""
+    },
+    {
+     "name": "content",
+     "label": "Content (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "blue-button",
+     "example": ""
+    },
+    {
+     "name": "campaign_id",
+     "label": "Campaign ID (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "spring_2026",
+     "example": ""
+    },
+    {
+     "name": "lowercase",
+     "label": "Make values lowercase",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "security-txt-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "contact",
+     "label": "Contact (one per line: mailto:, https:// or tel:)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "mailto:security@example.com",
+     "example": "mailto:security@example.com\nhttps://example.com/report"
+    },
+    {
+     "name": "days",
+     "label": "Valid for how many days",
+     "type": "number",
+     "min": 1,
+     "max": 365,
+     "default": 365,
+     "help": "RFC 9116 asks for less than one year."
+    },
+    {
+     "name": "expires",
+     "label": "Or an exact expiry date (YYYY-MM-DD, overrides days)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "2030-06-30",
+     "example": ""
+    },
+    {
+     "name": "encryption",
+     "label": "Encryption key address",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "https://example.com/pgp-key.txt",
+     "example": ""
+    },
+    {
+     "name": "policy",
+     "label": "Policy address",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "https://example.com/policy",
+     "example": ""
+    },
+    {
+     "name": "acknowledgments",
+     "label": "Acknowledgments address",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "https://example.com/thanks",
+     "example": ""
+    },
+    {
+     "name": "languages",
+     "label": "Preferred languages",
+     "type": "text",
+     "required": false,
+     "default": "en, km",
+     "placeholder": "en",
+     "example": "en, km"
+    },
+    {
+     "name": "canonical",
+     "label": "Canonical address of this file",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/.well-known/security.txt",
+     "example": "https://example.com/.well-known/security.txt"
+    },
+    {
+     "name": "hiring",
+     "label": "Hiring address",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "https://example.com/jobs",
+     "example": ""
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ads-txt-app-ads-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "lines",
+     "label": "Lines (domain, account ID, DIRECT or RESELLER, certification ID)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0",
+     "example": "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\nappnexus.com, 1234, RESELLER\nCONTACT=ads@example.com\nsubdomain=news.example.com"
+    },
+    {
+     "name": "sort",
+     "label": "Order",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Keep my order"
+      },
+      {
+       "value": "domain",
+       "label": "Sort by domain"
+      }
+     ]
+    },
+    {
+     "name": "dedupe",
+     "label": "Remove duplicate lines",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "comments",
+     "label": "Keep comments",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "http-security-headers-checker",
+  "definition": {
+   "options": [
+    {
+     "name": "headers",
+     "label": "Response headers (as copied from the browser or curl -I)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "HTTP/1.1 200 OK",
+     "example": "HTTP/1.1 200 OK\nStrict-Transport-Security: max-age=31536000; includeSubDomains\nContent-Security-Policy: default-src 'self'; frame-ancestors 'none'\nX-Content-Type-Options: nosniff\nReferrer-Policy: strict-origin-when-cross-origin\nPermissions-Policy: camera=(), microphone=()\nCross-Origin-Opener-Policy: same-origin\nServer: nginx"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "cookie-set-cookie-parser",
+  "definition": {
+   "options": [
+    {
+     "name": "cookies",
+     "label": "Set-Cookie lines (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Set-Cookie: sessionid=abc123; Path=/; Secure; HttpOnly; SameSite=Lax",
+     "example": "Set-Cookie: sessionid=abc123; Path=/; Secure; HttpOnly; SameSite=Lax\nSet-Cookie: theme=dark; Max-Age=31536000; Path=/\nSet-Cookie: __Host-token=xyz; Secure; Path=/; SameSite=Strict; HttpOnly"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "manifest-webmanifest-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "App name",
+     "type": "text",
+     "required": false,
+     "default": "ShadowTools",
+     "placeholder": "My App",
+     "example": "ShadowTools"
+    },
+    {
+     "name": "short_name",
+     "label": "Short name (up to 12 letters)",
+     "type": "text",
+     "required": false,
+     "default": "Shadow",
+     "placeholder": "My App",
+     "example": "Shadow"
+    },
+    {
+     "name": "description",
+     "label": "Description",
+     "type": "text",
+     "required": false,
+     "default": "Free online file tools",
+     "placeholder": "What the app does",
+     "example": "Free online file tools"
+    },
+    {
+     "name": "start_url",
+     "label": "Start address",
+     "type": "text",
+     "required": false,
+     "default": "/",
+     "placeholder": "/",
+     "example": "/"
+    },
+    {
+     "name": "scope",
+     "label": "Scope",
+     "type": "text",
+     "required": false,
+     "default": "/",
+     "placeholder": "/",
+     "example": "/"
+    },
+    {
+     "name": "display",
+     "label": "Display mode",
+     "type": "select",
+     "default": "standalone",
+     "options": [
+      {
+       "value": "standalone",
+       "label": "Standalone (looks like an app)"
+      },
+      {
+       "value": "fullscreen",
+       "label": "Fullscreen"
+      },
+      {
+       "value": "minimal-ui",
+       "label": "Minimal UI"
+      },
+      {
+       "value": "browser",
+       "label": "Browser tab"
+      }
+     ]
+    },
+    {
+     "name": "orientation",
+     "label": "Orientation",
+     "type": "select",
+     "default": "any",
+     "options": [
+      {
+       "value": "any",
+       "label": "Any"
+      },
+      {
+       "value": "portrait",
+       "label": "Portrait"
+      },
+      {
+       "value": "landscape",
+       "label": "Landscape"
+      }
+     ]
+    },
+    {
+     "name": "theme_color",
+     "label": "Theme colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563eb",
+     "placeholder": "#2563eb",
+     "example": "#2563eb"
+    },
+    {
+     "name": "background_color",
+     "label": "Background colour",
+     "type": "text",
+     "required": false,
+     "default": "#ffffff",
+     "placeholder": "#ffffff",
+     "example": "#ffffff"
+    },
+    {
+     "name": "lang",
+     "label": "Language code",
+     "type": "text",
+     "required": false,
+     "default": "en",
+     "placeholder": "en",
+     "example": "en"
+    },
+    {
+     "name": "icon_path",
+     "label": "Icon path pattern (use {size})",
+     "type": "text",
+     "required": false,
+     "default": "/icons/icon-{size}.png",
+     "placeholder": "/icons/icon-{size}.png",
+     "example": "/icons/icon-{size}.png"
+    },
+    {
+     "name": "sizes",
+     "label": "Icon sizes (comma separated)",
+     "type": "text",
+     "required": false,
+     "default": "192,512",
+     "placeholder": "192,512",
+     "example": "192,512"
+    },
+    {
+     "name": "maskable",
+     "label": "Also add a maskable version of the largest icon",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "rss-atom-feed-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "format",
+     "label": "Feed type",
+     "type": "select",
+     "default": "rss",
+     "options": [
+      {
+       "value": "rss",
+       "label": "RSS 2.0"
+      },
+      {
+       "value": "atom",
+       "label": "Atom 1.0"
+      }
+     ]
+    },
+    {
+     "name": "title",
+     "label": "Feed title",
+     "type": "text",
+     "required": false,
+     "default": "My Blog",
+     "placeholder": "My Blog",
+     "example": "My Blog"
+    },
+    {
+     "name": "link",
+     "label": "Website address",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/",
+     "placeholder": "https://example.com/",
+     "example": "https://example.com/"
+    },
+    {
+     "name": "description",
+     "label": "Feed description",
+     "type": "text",
+     "required": false,
+     "default": "Latest posts",
+     "placeholder": "Latest posts",
+     "example": "Latest posts"
+    },
+    {
+     "name": "language",
+     "label": "Language",
+     "type": "text",
+     "required": false,
+     "default": "en",
+     "placeholder": "en",
+     "example": "en"
+    },
+    {
+     "name": "author",
+     "label": "Author name",
+     "type": "text",
+     "required": false,
+     "default": "Jane Doe",
+     "placeholder": "Jane Doe",
+     "example": "Jane Doe"
+    },
+    {
+     "name": "feed_url",
+     "label": "Feed address (for Atom self link)",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/feed.xml",
+     "placeholder": "https://example.com/feed.xml",
+     "example": "https://example.com/feed.xml"
+    },
+    {
+     "name": "items",
+     "label": "Posts (one per line: Title | Address | YYYY-MM-DD | Summary)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Hello world | https://example.com/hello | 2026-01-05 | Our first post",
+     "example": "Hello world | https://example.com/hello | 2026-01-05 | Our first post\nSecond post | https://example.com/second | 2026-02-10 | More news & updates"
+    }
+   ]
+  }
+ }
+]

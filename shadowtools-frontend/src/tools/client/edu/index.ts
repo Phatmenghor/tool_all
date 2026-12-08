@@ -1,7 +1,7 @@
 /* All 20 Education, Career & Forms Tools (100% browser-side, port of edu_tools.py). */
 import { PDFDocument, rgb, StandardFonts } from "@cantoo/pdf-lib";
 import JSZip from "jszip";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/education-career-forms-tools.json";
+import catalog from "../specs/education-career-forms-tools.json";
 import { addDays, daysInMonth, iso, parseIsoDate, toOrdinal, weekday, type Ymd } from "../shared/dates";
 import { buildPdfDoc, parseHexColor, safeText, wrapLines } from "../shared/pdf-doc";
 import { commaNum, formatG, pyFixed, pyRound } from "../shared/py";

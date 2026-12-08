@@ -1,5 +1,5 @@
 /* 20 Font & Typography Tools (port of font_preview/font_css/font_math/font_files; font-subsetter & font-file-converter remain SERVER_PYTHON). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/font-typography-tools.json";
+import catalog from "../specs/font-typography-tools.json";
 import { xkitEngine } from "../shared/xkit";
 import { FONT_CSS_HANDLERS } from "./css";
 import { FONT_FILE_HANDLERS } from "./files";

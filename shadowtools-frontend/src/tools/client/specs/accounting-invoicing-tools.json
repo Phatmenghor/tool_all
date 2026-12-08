@@ -1,0 +1,1457 @@
+[
+ {
+  "slug": "pdf-invoice-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "from_block",
+     "label": "Your business (name, address, contact)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow Studio",
+     "example": "Shadow Studio\n12 Main Street, Phnom Penh\nhello@shadow.example"
+    },
+    {
+     "name": "to_block",
+     "label": "Bill to",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Acme Co",
+     "example": "Acme Co\n34 River Road, Siem Reap"
+    },
+    {
+     "name": "number",
+     "label": "Invoice number",
+     "type": "text",
+     "required": false,
+     "default": "INV-0001",
+     "placeholder": "INV-0001",
+     "example": "INV-0001"
+    },
+    {
+     "name": "date",
+     "label": "Invoice date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-01",
+     "placeholder": "2026-03-01",
+     "example": "2026-03-01"
+    },
+    {
+     "name": "terms",
+     "label": "Payment due in (days)",
+     "type": "number",
+     "min": 0,
+     "max": 365,
+     "default": 30
+    },
+    {
+     "name": "items",
+     "label": "Items (description | quantity | unit price)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Website design | 1 | 1200",
+     "example": "Website design | 1 | 1200\nHosting (12 months) | 12 | 15\nDomain name | 1 | 20"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "tax",
+     "label": "Tax rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "discount_kind",
+     "label": "Discount type",
+     "type": "select",
+     "default": "percent",
+     "options": [
+      {
+       "value": "percent",
+       "label": "Percent"
+      },
+      {
+       "value": "amount",
+       "label": "Fixed amount"
+      }
+     ]
+    },
+    {
+     "name": "discount",
+     "label": "Discount",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "shipping",
+     "label": "Shipping or fees",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "notes",
+     "label": "Notes or payment details",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Bank: Example Bank, account 123-456-789",
+     "example": "Bank: Example Bank, account 123-456-789\nThank you for your business."
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pdf-receipt-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "from_block",
+     "label": "Received by (your business)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow Studio",
+     "example": "Shadow Studio\n12 Main Street, Phnom Penh"
+    },
+    {
+     "name": "payer",
+     "label": "Received from",
+     "type": "text",
+     "required": false,
+     "default": "Acme Co",
+     "placeholder": "Payer",
+     "example": "Acme Co"
+    },
+    {
+     "name": "number",
+     "label": "Receipt number",
+     "type": "text",
+     "required": false,
+     "default": "RC-0001",
+     "placeholder": "RC-0001",
+     "example": "RC-0001"
+    },
+    {
+     "name": "date",
+     "label": "Payment date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-05",
+     "placeholder": "2026-03-05",
+     "example": "2026-03-05"
+    },
+    {
+     "name": "method",
+     "label": "Payment method",
+     "type": "select",
+     "default": "bank",
+     "options": [
+      {
+       "value": "cash",
+       "label": "Cash"
+      },
+      {
+       "value": "bank",
+       "label": "Bank transfer"
+      },
+      {
+       "value": "card",
+       "label": "Card"
+      },
+      {
+       "value": "mobile",
+       "label": "Mobile wallet"
+      },
+      {
+       "value": "cheque",
+       "label": "Cheque"
+      }
+     ]
+    },
+    {
+     "name": "reference",
+     "label": "Payment reference (optional)",
+     "type": "text",
+     "required": false,
+     "default": "TRX 884211",
+     "example": "TRX 884211"
+    },
+    {
+     "name": "items",
+     "label": "Items paid for (description | quantity | unit price)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Website design | 1 | 1200",
+     "example": "Website design | 1 | 1200\nHosting (12 months) | 12 | 15\nDomain name | 1 | 20"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "tax",
+     "label": "Tax rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "discount_kind",
+     "label": "Discount type",
+     "type": "select",
+     "default": "percent",
+     "options": [
+      {
+       "value": "percent",
+       "label": "Percent"
+      },
+      {
+       "value": "amount",
+       "label": "Fixed amount"
+      }
+     ]
+    },
+    {
+     "name": "discount",
+     "label": "Discount",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "shipping",
+     "label": "Shipping or fees",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "credit-note-pdf-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "from_block",
+     "label": "Your business",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow Studio",
+     "example": "Shadow Studio\n12 Main Street, Phnom Penh"
+    },
+    {
+     "name": "to_block",
+     "label": "Credit to",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Acme Co",
+     "example": "Acme Co\n34 River Road, Siem Reap"
+    },
+    {
+     "name": "number",
+     "label": "Credit note number",
+     "type": "text",
+     "required": false,
+     "default": "CN-0001",
+     "placeholder": "CN-0001",
+     "example": "CN-0001"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-20",
+     "placeholder": "2026-03-20",
+     "example": "2026-03-20"
+    },
+    {
+     "name": "invoice_no",
+     "label": "Original invoice number",
+     "type": "text",
+     "required": false,
+     "default": "INV-0001",
+     "placeholder": "INV-0001",
+     "example": "INV-0001"
+    },
+    {
+     "name": "invoice_date",
+     "label": "Original invoice date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-01",
+     "placeholder": "2026-03-01",
+     "example": "2026-03-01"
+    },
+    {
+     "name": "reason",
+     "label": "Reason",
+     "type": "text",
+     "required": false,
+     "default": "Domain name cancelled",
+     "placeholder": "Reason",
+     "example": "Domain name cancelled"
+    },
+    {
+     "name": "items",
+     "label": "Credited items (description | quantity | unit price)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Domain name | 1 | 20",
+     "example": "Domain name | 1 | 20"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "tax",
+     "label": "Tax rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "discount_kind",
+     "label": "Discount type",
+     "type": "select",
+     "default": "percent",
+     "options": [
+      {
+       "value": "percent",
+       "label": "Percent"
+      },
+      {
+       "value": "amount",
+       "label": "Fixed amount"
+      }
+     ]
+    },
+    {
+     "name": "discount",
+     "label": "Discount",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "shipping",
+     "label": "Shipping or fees",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "settle",
+     "label": "How it is settled",
+     "type": "select",
+     "default": "refund",
+     "options": [
+      {
+       "value": "refund",
+       "label": "Refund to the customer"
+      },
+      {
+       "value": "balance",
+       "label": "Credit kept on account"
+      }
+     ]
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "expense-ledger-csv-summarizer",
+  "definition": {
+   "options": [
+    {
+     "name": "rows",
+     "label": "Expenses (date, category, amount, description)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "date,category,amount,description",
+     "example": "date,category,amount,description\n2026-01-05,Rent,800,Office rent\n2026-01-12,Software,49.99,Design tool\n2026-02-03,Rent,800,Office rent\n2026-02-10,Travel,120.5,Taxi\n2026-02-15,Software,49.99,Design tool"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Report on screen"
+      },
+      {
+       "value": "xlsx",
+       "label": "Excel workbook"
+      }
+     ]
+    },
+    {
+     "name": "top",
+     "label": "Biggest items to list",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 5
+    }
+   ]
+  }
+ },
+ {
+  "slug": "asset-depreciation-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "cost",
+     "label": "Cost of the asset",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 10000
+    },
+    {
+     "name": "salvage",
+     "label": "Salvage value at the end",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 1000
+    },
+    {
+     "name": "life",
+     "label": "Useful life (years)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "method",
+     "label": "Method",
+     "type": "select",
+     "default": "sl",
+     "options": [
+      {
+       "value": "sl",
+       "label": "Straight-line"
+      },
+      {
+       "value": "ddb",
+       "label": "Double declining balance"
+      },
+      {
+       "value": "syd",
+       "label": "Sum-of-years'-digits"
+      }
+     ]
+    },
+    {
+     "name": "start_year",
+     "label": "First year",
+     "type": "number",
+     "min": 1900,
+     "max": 2200,
+     "default": 2026
+    }
+   ]
+  }
+ },
+ {
+  "slug": "accounts-receivable-aging-analyzer",
+  "definition": {
+   "options": [
+    {
+     "name": "rows",
+     "label": "Unpaid invoices (invoice, customer, amount, due_date)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "invoice,customer,amount,due_date",
+     "example": "invoice,customer,amount,due_date\nINV-1,Acme,1000,2026-03-15\nINV-2,Acme,500,2026-02-01\nINV-3,Beta,2500,2025-12-01\nINV-4,Beta,300,2026-04-30\nINV-5,Cato,750,2026-01-10"
+    },
+    {
+     "name": "as_of",
+     "label": "Age as of (YYYY-MM-DD, empty = today)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-31",
+     "placeholder": "2026-03-31",
+     "example": "2026-03-31"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "break-even-unit-economics-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "fixed",
+     "label": "Fixed costs per period",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 12000
+    },
+    {
+     "name": "price",
+     "label": "Selling price per unit",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 50
+    },
+    {
+     "name": "variable",
+     "label": "Variable cost per unit",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 30
+    },
+    {
+     "name": "target",
+     "label": "Target profit (optional)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 5000
+    },
+    {
+     "name": "expected",
+     "label": "Expected units to sell (optional)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 800
+    }
+   ]
+  }
+ },
+ {
+  "slug": "net-to-gross-tax-reverse-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "What do you know?",
+     "type": "select",
+     "default": "from-total",
+     "options": [
+      {
+       "value": "from-total",
+       "label": "The tax-inclusive total"
+      },
+      {
+       "value": "from-net",
+       "label": "The net amount I want to receive"
+      }
+     ]
+    },
+    {
+     "name": "amount",
+     "label": "Amount",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 1100
+    },
+    {
+     "name": "tax",
+     "label": "Tax rate (%) such as VAT",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "withholding",
+     "label": "Withholding tax on the base (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "payroll-deduction-net-pay-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "gross",
+     "label": "Gross monthly pay",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 1500
+    },
+    {
+     "name": "hours",
+     "label": "Normal hours per month",
+     "type": "number",
+     "min": 1,
+     "max": 744,
+     "default": 173.33
+    },
+    {
+     "name": "overtime_hours",
+     "label": "Overtime hours",
+     "type": "number",
+     "min": 0,
+     "max": 500,
+     "default": 10
+    },
+    {
+     "name": "overtime_rate",
+     "label": "Overtime pay multiplier",
+     "type": "number",
+     "min": 1,
+     "max": 5,
+     "default": 1.5
+    },
+    {
+     "name": "brackets",
+     "label": "Monthly tax brackets (starts at | rate %)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "0 | 0",
+     "example": "0 | 0\n1300 | 5\n2000 | 10\n8500 | 15\n12500 | 20"
+    },
+    {
+     "name": "employee_pct",
+     "label": "Employee pension / social security (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 2
+    },
+    {
+     "name": "employer_pct",
+     "label": "Employer contribution (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 2.6
+    },
+    {
+     "name": "other",
+     "label": "Other fixed deductions",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "commission-tiered-payout-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "sales",
+     "label": "Sales amount",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 85000
+    },
+    {
+     "name": "mode",
+     "label": "Method",
+     "type": "select",
+     "default": "marginal",
+     "options": [
+      {
+       "value": "flat",
+       "label": "Flat rate"
+      },
+      {
+       "value": "marginal",
+       "label": "Tiered, each slice at its rate"
+      },
+      {
+       "value": "retro",
+       "label": "Tiered, whole amount at the tier reached"
+      }
+     ]
+    },
+    {
+     "name": "flat_rate",
+     "label": "Flat rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "tiers",
+     "label": "Tiers (starts at | rate %)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "0 | 3",
+     "example": "0 | 3\n50000 | 5\n100000 | 7"
+    },
+    {
+     "name": "cap",
+     "label": "Maximum payout (0 = none)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "cash-flow-runway-burn-rate-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "cash",
+     "label": "Cash in the bank now",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 120000
+    },
+    {
+     "name": "revenue",
+     "label": "Monthly revenue",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 20000
+    },
+    {
+     "name": "expenses",
+     "label": "Monthly spending",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 35000
+    },
+    {
+     "name": "revenue_growth",
+     "label": "Revenue growth per month (%)",
+     "type": "number",
+     "min": -100,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "expense_growth",
+     "label": "Spending growth per month (%)",
+     "type": "number",
+     "min": -100,
+     "max": 100,
+     "default": 1
+    },
+    {
+     "name": "start",
+     "label": "Start month (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-01-01",
+     "placeholder": "2026-01-01",
+     "example": "2026-01-01"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "bank-reconciliation-matcher",
+  "definition": {
+   "options": [
+    {
+     "name": "statement",
+     "label": "Bank statement (date, description, amount)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "date,description,amount",
+     "example": "date,description,amount\n2026-03-01,Deposit ACME,1000.00\n2026-03-03,Office rent,-800.00\n2026-03-05,Bank fee,-12.50\n2026-03-09,Coffee supplies,-45.10"
+    },
+    {
+     "name": "book",
+     "label": "Your books (date, description, amount)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "date,description,amount",
+     "example": "date,description,amount\n2026-03-01,Deposit ACME,1000.00\n2026-03-02,Office rent,-800.00\n2026-03-08,Coffee supplies,-54.10\n2026-03-10,Printer,-200.00"
+    },
+    {
+     "name": "days",
+     "label": "Dates may differ by (days)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    }
+   ]
+  }
+ },
+ {
+  "slug": "double-entry-journal-validator",
+  "definition": {
+   "options": [
+    {
+     "name": "rows",
+     "label": "Entries (entry, account, debit, credit)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "entry,account,debit,credit",
+     "example": "entry,account,debit,credit\n1,Cash,1000,\n1,Sales,,1000\n2,Rent expense,800,\n2,Cash,,800\n3,Supplies,50,\n3,Cash,,40"
+    },
+    {
+     "name": "round",
+     "label": "Ignore differences under one cent",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "petty-cash-voucher-pdf-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "company",
+     "label": "Company",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Studio",
+     "placeholder": "Company",
+     "example": "Shadow Studio"
+    },
+    {
+     "name": "number",
+     "label": "Voucher number",
+     "type": "text",
+     "required": false,
+     "default": "PC-0001",
+     "placeholder": "PC-0001",
+     "example": "PC-0001"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-12",
+     "placeholder": "2026-03-12",
+     "example": "2026-03-12"
+    },
+    {
+     "name": "payee",
+     "label": "Paid to",
+     "type": "text",
+     "required": false,
+     "default": "Sok Dara",
+     "placeholder": "Name",
+     "example": "Sok Dara"
+    },
+    {
+     "name": "amount",
+     "label": "Amount",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 45.5
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "account",
+     "label": "Expense account or cost centre",
+     "type": "text",
+     "required": false,
+     "default": "Office supplies",
+     "example": "Office supplies"
+    },
+    {
+     "name": "purpose",
+     "label": "Purpose",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Printer paper and pens for the office",
+     "example": "Printer paper and pens for the office"
+    },
+    {
+     "name": "approved",
+     "label": "Approved by",
+     "type": "text",
+     "required": false,
+     "default": "Maly Chan",
+     "example": "Maly Chan"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "balance-sheet-summary-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "company",
+     "label": "Company",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Studio",
+     "placeholder": "Company",
+     "example": "Shadow Studio"
+    },
+    {
+     "name": "period",
+     "label": "Period or date",
+     "type": "text",
+     "required": false,
+     "default": "31 December 2026",
+     "placeholder": "31 December 2026",
+     "example": "31 December 2026"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "assets",
+     "label": "Assets (name | amount | current or fixed)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Cash | 12000 | current",
+     "example": "Cash | 12000 | current\nReceivables | 8000 | current\nEquipment | 30000 | fixed"
+    },
+    {
+     "name": "liabilities",
+     "label": "Liabilities (name | amount | current or long)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Payables | 6000 | current",
+     "example": "Payables | 6000 | current\nBank loan | 20000 | long"
+    },
+    {
+     "name": "equity",
+     "label": "Equity (name | amount)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Owner capital | 20000",
+     "example": "Owner capital | 20000\nRetained earnings | 4000"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Report on screen"
+      },
+      {
+       "value": "pdf",
+       "label": "PDF file"
+      }
+     ]
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "profit-loss-income-statement-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "company",
+     "label": "Company",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Studio",
+     "placeholder": "Company",
+     "example": "Shadow Studio"
+    },
+    {
+     "name": "period",
+     "label": "Period or date",
+     "type": "text",
+     "required": false,
+     "default": "31 December 2026",
+     "placeholder": "31 December 2026",
+     "example": "31 December 2026"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "revenue",
+     "label": "Revenue (name | amount)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Product sales | 50000",
+     "example": "Product sales | 50000\nServices | 15000"
+    },
+    {
+     "name": "cogs",
+     "label": "Cost of sales (name | amount)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Materials | 18000",
+     "example": "Materials | 18000\nDirect labour | 9000"
+    },
+    {
+     "name": "expenses",
+     "label": "Operating expenses (name | amount)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Rent | 6000",
+     "example": "Rent | 6000\nSalaries | 14000\nMarketing | 3000"
+    },
+    {
+     "name": "tax_rate",
+     "label": "Income tax rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Report on screen"
+      },
+      {
+       "value": "pdf",
+       "label": "PDF file"
+      }
+     ]
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "loan-amortization-schedule-csv",
+  "definition": {
+   "options": [
+    {
+     "name": "principal",
+     "label": "Loan amount",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000,
+     "default": 20000
+    },
+    {
+     "name": "rate",
+     "label": "Yearly interest rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 8
+    },
+    {
+     "name": "years",
+     "label": "Term (years)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 3
+    },
+    {
+     "name": "frequency",
+     "label": "Payments per year",
+     "type": "select",
+     "default": "12",
+     "options": [
+      {
+       "value": "12",
+       "label": "Monthly"
+      },
+      {
+       "value": "26",
+       "label": "Every 2 weeks"
+      },
+      {
+       "value": "4",
+       "label": "Quarterly"
+      },
+      {
+       "value": "1",
+       "label": "Yearly"
+      }
+     ]
+    },
+    {
+     "name": "extra",
+     "label": "Extra payment each time",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "start",
+     "label": "First payment date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2027-01-15",
+     "placeholder": "2027-01-15",
+     "example": "2027-01-15"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "csv",
+     "options": [
+      {
+       "value": "csv",
+       "label": "CSV file"
+      },
+      {
+       "value": "json",
+       "label": "Summary on screen"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "vat-gst-return-summary-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "sales",
+     "label": "Sales (description | amount | rate % (optional))",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Invoice 1 | 1000 | 10",
+     "example": "Invoice 1 | 1000 | 10\nInvoice 2 | 2500 | 10\nExport | 800 | 0"
+    },
+    {
+     "name": "purchases",
+     "label": "Purchases (description | amount | rate % (optional))",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Supplies | 600 | 10",
+     "example": "Supplies | 600 | 10\nRent | 1100 | 10"
+    },
+    {
+     "name": "default_rate",
+     "label": "Rate when a line has none (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "amounts",
+     "label": "Amounts are",
+     "type": "select",
+     "default": "net",
+     "options": [
+      {
+       "value": "net",
+       "label": "Without tax (net)"
+      },
+      {
+       "value": "gross",
+       "label": "With tax included (gross)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "currency-exchange-gain-loss-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "amount",
+     "label": "Amount in the foreign currency",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 10000
+    },
+    {
+     "name": "kind",
+     "label": "This is money you",
+     "type": "select",
+     "default": "receive",
+     "options": [
+      {
+       "value": "receive",
+       "label": "Will receive (receivable)"
+      },
+      {
+       "value": "pay",
+       "label": "Will pay (payable)"
+      }
+     ]
+    },
+    {
+     "name": "booked_rate",
+     "label": "Rate when booked (home per 1 foreign)",
+     "type": "number",
+     "min": 1e-7,
+     "max": 1000000,
+     "default": 4.1
+    },
+    {
+     "name": "settle_rate",
+     "label": "Rate when settled or at period end",
+     "type": "number",
+     "min": 1e-7,
+     "max": 1000000,
+     "default": 4.2
+    },
+    {
+     "name": "home",
+     "label": "Home currency",
+     "type": "text",
+     "required": false,
+     "default": "USD",
+     "placeholder": "USD",
+     "example": "USD"
+    },
+    {
+     "name": "foreign",
+     "label": "Foreign currency",
+     "type": "text",
+     "required": false,
+     "default": "EUR",
+     "placeholder": "EUR",
+     "example": "EUR"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "retained-earnings-statement-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "opening",
+     "label": "Opening retained earnings",
+     "type": "number",
+     "min": -1000000000,
+     "max": 1000000000,
+     "default": 40000
+    },
+    {
+     "name": "net_income",
+     "label": "Net income (loss is negative)",
+     "type": "number",
+     "min": -1000000000,
+     "max": 1000000000,
+     "default": 25000
+    },
+    {
+     "name": "dividends",
+     "label": "Dividends paid",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 8000
+    },
+    {
+     "name": "adjustments",
+     "label": "Prior-period adjustments (+ or -)",
+     "type": "number",
+     "min": -1000000000,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "period",
+     "label": "Period",
+     "type": "text",
+     "required": false,
+     "default": "Year ended 31 December 2026",
+     "placeholder": "Year ended",
+     "example": "Year ended 31 December 2026"
+    }
+   ]
+  }
+ }
+]

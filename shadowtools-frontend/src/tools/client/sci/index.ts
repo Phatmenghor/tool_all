@@ -1,5 +1,5 @@
 /* All 20 Engineering & Science Tools (100% browser-side, port of sci_tools.py). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/engineering-science-tools.json";
+import catalog from "../specs/engineering-science-tools.json";
 import { pyRound } from "../shared/py";
 import { linesOf, xErr, xkitEngine } from "../shared/xkit";
 

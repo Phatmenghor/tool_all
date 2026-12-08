@@ -1,0 +1,2044 @@
+[
+ {
+  "slug": "wifi-qr-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "ssid",
+     "label": "Network name (SSID)",
+     "type": "text",
+     "required": true,
+     "placeholder": "MyHomeWiFi"
+    },
+    {
+     "name": "security",
+     "label": "Security",
+     "type": "select",
+     "default": "WPA",
+     "options": [
+      {
+       "value": "WPA",
+       "label": "WPA / WPA2 / WPA3 (most networks)"
+      },
+      {
+       "value": "WEP",
+       "label": "WEP (old)"
+      },
+      {
+       "value": "nopass",
+       "label": "No password (open network)"
+      }
+     ]
+    },
+    {
+     "name": "password",
+     "label": "Password",
+     "type": "text",
+     "required": false,
+     "placeholder": "At least 8 characters for WPA"
+    },
+    {
+     "name": "hidden",
+     "label": "The network is hidden",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 8
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 4
+    },
+    {
+     "name": "dark",
+     "label": "Square colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "vcard-qr-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "firstName",
+     "label": "First name",
+     "type": "text",
+     "required": false,
+     "placeholder": "Dara"
+    },
+    {
+     "name": "lastName",
+     "label": "Last name",
+     "type": "text",
+     "required": false,
+     "placeholder": "Sok"
+    },
+    {
+     "name": "organization",
+     "label": "Company",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "jobTitle",
+     "label": "Job title",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "phone",
+     "label": "Work phone",
+     "type": "text",
+     "required": false,
+     "placeholder": "+85523123456"
+    },
+    {
+     "name": "mobile",
+     "label": "Mobile phone",
+     "type": "text",
+     "required": false,
+     "placeholder": "+85512345678"
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "type": "text",
+     "required": false,
+     "placeholder": "name@example.com"
+    },
+    {
+     "name": "website",
+     "label": "Website",
+     "type": "text",
+     "required": false,
+     "placeholder": "https://example.com"
+    },
+    {
+     "name": "street",
+     "label": "Street",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "city",
+     "label": "City",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "region",
+     "label": "Province or state",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "postalCode",
+     "label": "Postal code",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "country",
+     "label": "Country",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "note",
+     "label": "Note",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Anything else",
+     "example": "",
+     "rows": 3
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 8
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 4
+    },
+    {
+     "name": "dark",
+     "label": "Square colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "email-qr-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "to",
+     "label": "Send to",
+     "type": "text",
+     "required": true,
+     "placeholder": "hello@example.com"
+    },
+    {
+     "name": "cc",
+     "label": "Copy to (optional)",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "subject",
+     "label": "Subject",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "body",
+     "label": "Message",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Hello,",
+     "example": "",
+     "rows": 4
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 8
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 4
+    },
+    {
+     "name": "dark",
+     "label": "Square colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sms-qr-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "number",
+     "label": "Phone number",
+     "type": "text",
+     "required": true,
+     "placeholder": "+85512345678"
+    },
+    {
+     "name": "message",
+     "label": "Message",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Hello!",
+     "example": "",
+     "rows": 3
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 8
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 4
+    },
+    {
+     "name": "dark",
+     "label": "Square colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "phone-qr-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "number",
+     "label": "Phone number",
+     "type": "text",
+     "required": true,
+     "placeholder": "+85512345678"
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 8
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 4
+    },
+    {
+     "name": "dark",
+     "label": "Square colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "geo-location-qr-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "latitude",
+     "label": "Latitude",
+     "type": "text",
+     "required": true,
+     "placeholder": "11.5564",
+     "help": "A number from -90 to 90."
+    },
+    {
+     "name": "longitude",
+     "label": "Longitude",
+     "type": "text",
+     "required": true,
+     "placeholder": "104.9282",
+     "help": "A number from -180 to 180."
+    },
+    {
+     "name": "label",
+     "label": "Place name (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "Independence Monument"
+    },
+    {
+     "name": "style",
+     "label": "Link type",
+     "type": "select",
+     "default": "geo",
+     "options": [
+      {
+       "value": "geo",
+       "label": "Map app link (geo:)"
+      },
+      {
+       "value": "maps",
+       "label": "Google Maps web link"
+      }
+     ]
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 8
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 4
+    },
+    {
+     "name": "dark",
+     "label": "Square colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "calendar-event-qr-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Event title",
+     "type": "text",
+     "required": true,
+     "placeholder": "Team meeting"
+    },
+    {
+     "name": "startDate",
+     "label": "Start date",
+     "type": "text",
+     "required": true,
+     "placeholder": "2026-12-31",
+     "help": "Write it as YYYY-MM-DD."
+    },
+    {
+     "name": "startTime",
+     "label": "Start time",
+     "type": "text",
+     "required": false,
+     "placeholder": "09:00",
+     "help": "Write it as HH:MM, 24 hours."
+    },
+    {
+     "name": "endDate",
+     "label": "End date (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "2026-12-31"
+    },
+    {
+     "name": "endTime",
+     "label": "End time (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "10:00"
+    },
+    {
+     "name": "allDay",
+     "label": "All-day event",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "timezone",
+     "label": "Time",
+     "type": "select",
+     "default": "floating",
+     "options": [
+      {
+       "value": "floating",
+       "label": "Local time of whoever scans it"
+      },
+      {
+       "value": "utc",
+       "label": "UTC (the same moment everywhere)"
+      }
+     ]
+    },
+    {
+     "name": "location",
+     "label": "Place",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "description",
+     "label": "Notes",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "",
+     "example": "",
+     "rows": 3
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 8
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 4
+    },
+    {
+     "name": "dark",
+     "label": "Square colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "whatsapp-qr-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "number",
+     "label": "WhatsApp number with country code",
+     "type": "text",
+     "required": true,
+     "placeholder": "85512345678",
+     "help": "No leading 0 and no spaces, for example 85512345678 for Cambodia."
+    },
+    {
+     "name": "message",
+     "label": "First message (optional)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Hello!",
+     "example": "",
+     "rows": 3
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 8
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 4
+    },
+    {
+     "name": "dark",
+     "label": "Square colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "styled-qr-code-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Text or link",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "https://example.com",
+     "example": "https://example.com",
+     "rows": 3
+    },
+    {
+     "name": "shape",
+     "label": "Square shape",
+     "type": "select",
+     "default": "rounded",
+     "options": [
+      {
+       "value": "rounded",
+       "label": "Rounded"
+      },
+      {
+       "value": "dots",
+       "label": "Dots"
+      },
+      {
+       "value": "square",
+       "label": "Square"
+      }
+     ]
+    },
+    {
+     "name": "eyes",
+     "label": "Corner squares",
+     "type": "select",
+     "default": "rounded",
+     "options": [
+      {
+       "value": "rounded",
+       "label": "Rounded"
+      },
+      {
+       "value": "square",
+       "label": "Square"
+      }
+     ]
+    },
+    {
+     "name": "dark",
+     "label": "Code colour",
+     "type": "color",
+     "default": "#111827"
+    },
+    {
+     "name": "dark2",
+     "label": "Second colour for a gradient",
+     "type": "color",
+     "default": "#111827",
+     "help": "Choose a different colour from the first to make a gradient."
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "logoSize",
+     "label": "Logo size (% of the code)",
+     "type": "number",
+     "min": 10,
+     "max": 24,
+     "default": 20
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 4,
+     "max": 30,
+     "default": 12
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 2,
+     "max": 12,
+     "default": 4
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "bulk-qr-code-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "values",
+     "label": "Text or links (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "https://example.com/one\nhttps://example.com/two",
+     "example": "https://example.com/one\nhttps://example.com/two\nTable 5",
+     "rows": 8,
+     "help": "Up to 200 lines."
+    },
+    {
+     "name": "prefix",
+     "label": "File name start",
+     "type": "text",
+     "required": false,
+     "default": "qr",
+     "placeholder": "qr"
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG images"
+      },
+      {
+       "value": "svg",
+       "label": "SVG images"
+      }
+     ]
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Size of each square (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 20,
+     "default": 6
+    },
+    {
+     "name": "border",
+     "label": "Quiet border (squares)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 4
+    },
+    {
+     "name": "dark",
+     "label": "Square colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "barcode-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "type",
+     "label": "Barcode type",
+     "type": "select",
+     "default": "code128",
+     "options": [
+      {
+       "value": "code128",
+       "label": "Code 128 (letters, digits, symbols)"
+      },
+      {
+       "value": "ean13",
+       "label": "EAN-13 (shop products)"
+      },
+      {
+       "value": "ean8",
+       "label": "EAN-8 (small products)"
+      },
+      {
+       "value": "upca",
+       "label": "UPC-A (North America)"
+      },
+      {
+       "value": "isbn13",
+       "label": "ISBN-13 (books)"
+      },
+      {
+       "value": "isbn10",
+       "label": "ISBN-10 (older books)"
+      },
+      {
+       "value": "code39",
+       "label": "Code 39 (capitals and digits)"
+      },
+      {
+       "value": "itf",
+       "label": "ITF / Interleaved 2 of 5 (digits)"
+      }
+     ]
+    },
+    {
+     "name": "value",
+     "label": "Value",
+     "type": "text",
+     "required": true,
+     "placeholder": "Hello-123",
+     "help": "Numeric types take digits only. EAN, UPC and ISBN: leave off the last digit and it is added for you."
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "barWidth",
+     "label": "Width of the thinnest bar (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "default": 3
+    },
+    {
+     "name": "height",
+     "label": "Height of the bars (pixels)",
+     "type": "number",
+     "min": 20,
+     "max": 600,
+     "default": 100
+    },
+    {
+     "name": "quietZone",
+     "label": "Empty space on each side (bar widths)",
+     "type": "number",
+     "min": 4,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "name": "showText",
+     "label": "Show the number under the bars",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "dark",
+     "label": "Bar colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ean13-barcode-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "value",
+     "label": "12 or 13 digits",
+     "type": "text",
+     "required": true,
+     "placeholder": "590123412345"
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "barWidth",
+     "label": "Width of the thinnest bar (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "default": 3
+    },
+    {
+     "name": "height",
+     "label": "Height of the bars (pixels)",
+     "type": "number",
+     "min": 20,
+     "max": 600,
+     "default": 100
+    },
+    {
+     "name": "quietZone",
+     "label": "Empty space on each side (bar widths)",
+     "type": "number",
+     "min": 4,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "name": "showText",
+     "label": "Show the number under the bars",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "dark",
+     "label": "Bar colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "upca-barcode-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "value",
+     "label": "11 or 12 digits",
+     "type": "text",
+     "required": true,
+     "placeholder": "03600029145"
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "barWidth",
+     "label": "Width of the thinnest bar (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "default": 3
+    },
+    {
+     "name": "height",
+     "label": "Height of the bars (pixels)",
+     "type": "number",
+     "min": 20,
+     "max": 600,
+     "default": 100
+    },
+    {
+     "name": "quietZone",
+     "label": "Empty space on each side (bar widths)",
+     "type": "number",
+     "min": 4,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "name": "showText",
+     "label": "Show the number under the bars",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "dark",
+     "label": "Bar colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "code128-barcode-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "value",
+     "label": "Text",
+     "type": "text",
+     "required": true,
+     "placeholder": "ORDER-2026-0042",
+     "help": "Standard keyboard characters only, up to 80."
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "barWidth",
+     "label": "Width of the thinnest bar (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "default": 3
+    },
+    {
+     "name": "height",
+     "label": "Height of the bars (pixels)",
+     "type": "number",
+     "min": 20,
+     "max": 600,
+     "default": 100
+    },
+    {
+     "name": "quietZone",
+     "label": "Empty space on each side (bar widths)",
+     "type": "number",
+     "min": 4,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "name": "showText",
+     "label": "Show the number under the bars",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "dark",
+     "label": "Bar colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "isbn-barcode-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "value",
+     "label": "ISBN",
+     "type": "text",
+     "required": true,
+     "placeholder": "978-0-306-40615-7"
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "barWidth",
+     "label": "Width of the thinnest bar (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "default": 3
+    },
+    {
+     "name": "height",
+     "label": "Height of the bars (pixels)",
+     "type": "number",
+     "min": 20,
+     "max": 600,
+     "default": 100
+    },
+    {
+     "name": "quietZone",
+     "label": "Empty space on each side (bar widths)",
+     "type": "number",
+     "min": 4,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "name": "showText",
+     "label": "Show the number under the bars",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "dark",
+     "label": "Bar colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "bulk-barcode-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "type",
+     "label": "Barcode type",
+     "type": "select",
+     "default": "code128",
+     "options": [
+      {
+       "value": "code128",
+       "label": "Code 128 (letters, digits, symbols)"
+      },
+      {
+       "value": "ean13",
+       "label": "EAN-13 (shop products)"
+      },
+      {
+       "value": "ean8",
+       "label": "EAN-8 (small products)"
+      },
+      {
+       "value": "upca",
+       "label": "UPC-A (North America)"
+      },
+      {
+       "value": "isbn13",
+       "label": "ISBN-13 (books)"
+      },
+      {
+       "value": "isbn10",
+       "label": "ISBN-10 (older books)"
+      },
+      {
+       "value": "code39",
+       "label": "Code 39 (capitals and digits)"
+      },
+      {
+       "value": "itf",
+       "label": "ITF / Interleaved 2 of 5 (digits)"
+      }
+     ]
+    },
+    {
+     "name": "values",
+     "label": "Values (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "ORDER-001\nORDER-002",
+     "example": "ORDER-001\nORDER-002\nORDER-003",
+     "rows": 8,
+     "help": "Up to 200 lines."
+    },
+    {
+     "name": "prefix",
+     "label": "File name start",
+     "type": "text",
+     "required": false,
+     "default": "barcode",
+     "placeholder": "barcode"
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG image"
+      },
+      {
+       "value": "svg",
+       "label": "SVG image (sharp at any size)"
+      }
+     ]
+    },
+    {
+     "name": "barWidth",
+     "label": "Width of the thinnest bar (pixels)",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "default": 3
+    },
+    {
+     "name": "height",
+     "label": "Height of the bars (pixels)",
+     "type": "number",
+     "min": 20,
+     "max": 600,
+     "default": 100
+    },
+    {
+     "name": "quietZone",
+     "label": "Empty space on each side (bar widths)",
+     "type": "number",
+     "min": 4,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "name": "showText",
+     "label": "Show the number under the bars",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "dark",
+     "label": "Bar colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "light",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "qr-code-scanner",
+  "definition": {
+   "options": [
+    {
+     "name": "tryHarder",
+     "label": "Try harder (rotated, small or low-contrast codes)",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "barcode-scanner",
+  "definition": {
+   "options": [
+    {
+     "name": "includeQr",
+     "label": "Also read QR codes in the picture",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "tryHarder",
+     "label": "Try harder (rotated, small or low-contrast codes)",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "qr-from-pdf-scanner",
+  "definition": {
+   "options": [
+    {
+     "name": "maxPages",
+     "label": "Most pages to scan",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 20
+    },
+    {
+     "name": "dpi",
+     "label": "Scan quality (DPI)",
+     "type": "number",
+     "min": 72,
+     "max": 300,
+     "default": 150,
+     "help": "Higher finds smaller codes but takes longer."
+    },
+    {
+     "name": "includeBarcodes",
+     "label": "Also read 1D barcodes",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "onlyPagesWithCodes",
+     "label": "List only pages that have a code",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "tryHarder",
+     "label": "Try harder",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "barcode-check-digit-validator",
+  "definition": {
+   "options": [
+    {
+     "name": "codes",
+     "label": "Codes (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "5901234123457\n0306406152",
+     "example": "5901234123457\n5901234123458\n036000291452\n0306406152",
+     "rows": 8,
+     "help": "Up to 1,000 lines. Spaces and hyphens are ignored."
+    },
+    {
+     "name": "mode",
+     "label": "What to do",
+     "type": "select",
+     "default": "validate",
+     "options": [
+      {
+       "value": "validate",
+       "label": "Check the last digit"
+      },
+      {
+       "value": "calculate",
+       "label": "Work out the last digit (enter codes without it)"
+      }
+     ]
+    },
+    {
+     "name": "type",
+     "label": "Code type",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect from the length"
+      },
+      {
+       "value": "ean13",
+       "label": "EAN-13"
+      },
+      {
+       "value": "ean8",
+       "label": "EAN-8"
+      },
+      {
+       "value": "upca",
+       "label": "UPC-A"
+      },
+      {
+       "value": "isbn13",
+       "label": "ISBN-13"
+      },
+      {
+       "value": "isbn10",
+       "label": "ISBN-10"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "qr-label-sheet-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "values",
+     "label": "Text or links (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "https://example.com/one\nhttps://example.com/two",
+     "example": "https://example.com/one\nhttps://example.com/two\nTable 5",
+     "rows": 8,
+     "help": "Up to 200 lines."
+    },
+    {
+     "name": "errorCorrection",
+     "label": "Error correction (more survives damage, but the code is denser)",
+     "type": "select",
+     "default": "M",
+     "options": [
+      {
+       "value": "L",
+       "label": "Low (7%)"
+      },
+      {
+       "value": "M",
+       "label": "Medium (15%)"
+      },
+      {
+       "value": "Q",
+       "label": "Quartile (25%)"
+      },
+      {
+       "value": "H",
+       "label": "High (30%)"
+      }
+     ]
+    },
+    {
+     "name": "pageSize",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "Letter",
+       "label": "US Letter"
+      }
+     ]
+    },
+    {
+     "name": "columns",
+     "label": "Labels across",
+     "type": "number",
+     "min": 1,
+     "max": 8,
+     "default": 3
+    },
+    {
+     "name": "rows",
+     "label": "Labels down",
+     "type": "number",
+     "min": 1,
+     "max": 14,
+     "default": 8
+    },
+    {
+     "name": "margin",
+     "label": "Page margin (mm)",
+     "type": "number",
+     "min": 5,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "name": "gap",
+     "label": "Space between labels (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 2
+    },
+    {
+     "name": "copies",
+     "label": "Copies of each label",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 1
+    },
+    {
+     "name": "skipLabels",
+     "label": "Skip this many labels on the first page",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 0,
+     "help": "Use it to print on a sheet whose first labels are already used."
+    },
+    {
+     "name": "showText",
+     "label": "Print the text under each code",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "outline",
+     "label": "Draw a thin outline around each label",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "barcode-label-sheet-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "type",
+     "label": "Barcode type",
+     "type": "select",
+     "default": "code128",
+     "options": [
+      {
+       "value": "code128",
+       "label": "Code 128 (letters, digits, symbols)"
+      },
+      {
+       "value": "ean13",
+       "label": "EAN-13 (shop products)"
+      },
+      {
+       "value": "ean8",
+       "label": "EAN-8 (small products)"
+      },
+      {
+       "value": "upca",
+       "label": "UPC-A (North America)"
+      },
+      {
+       "value": "isbn13",
+       "label": "ISBN-13 (books)"
+      },
+      {
+       "value": "isbn10",
+       "label": "ISBN-10 (older books)"
+      },
+      {
+       "value": "code39",
+       "label": "Code 39 (capitals and digits)"
+      },
+      {
+       "value": "itf",
+       "label": "ITF / Interleaved 2 of 5 (digits)"
+      }
+     ]
+    },
+    {
+     "name": "values",
+     "label": "Values (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "ITEM-0001\nITEM-0002",
+     "example": "ITEM-0001\nITEM-0002\nITEM-0003",
+     "rows": 8,
+     "help": "Up to 200 lines."
+    },
+    {
+     "name": "pageSize",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "Letter",
+       "label": "US Letter"
+      }
+     ]
+    },
+    {
+     "name": "columns",
+     "label": "Labels across",
+     "type": "number",
+     "min": 1,
+     "max": 8,
+     "default": 3
+    },
+    {
+     "name": "rows",
+     "label": "Labels down",
+     "type": "number",
+     "min": 1,
+     "max": 14,
+     "default": 8
+    },
+    {
+     "name": "margin",
+     "label": "Page margin (mm)",
+     "type": "number",
+     "min": 5,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "name": "gap",
+     "label": "Space between labels (mm)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 2
+    },
+    {
+     "name": "copies",
+     "label": "Copies of each label",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 1
+    },
+    {
+     "name": "skipLabels",
+     "label": "Skip this many labels on the first page",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 0,
+     "help": "Use it to print on a sheet whose first labels are already used."
+    },
+    {
+     "name": "showText",
+     "label": "Print the text under each code",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "outline",
+     "label": "Draw a thin outline around each label",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ }
+]

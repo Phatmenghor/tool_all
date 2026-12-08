@@ -1,6 +1,6 @@
 /* All 20 Real Estate Tools (100% browser-side, port of est_tools.py). */
 import Decimal from "decimal.js";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/real-estate-tools.json";
+import catalog from "../specs/real-estate-tools.json";
 import { addDays, daysInMonth, diffDays, iso, parseIsoDate, WEEKDAYS, weekday, type Ymd } from "../shared/dates";
 import { pyRound } from "../shared/py";
 import { linesOf, xErr, xkitEngine } from "../shared/xkit";

@@ -1,5 +1,7 @@
 /* Shared decode/encode & pixel operations for image-tools (port of image_common.py). */
 import { applyPalette, GIFEncoder, quantize } from "gifenc";
+import { readExif } from "../shared/exif";
+import { PyFloat } from "../shared/py";
 import { decompressFrames, parseGIF } from "gifuct-js";
 import * as jpeg from "jpeg-js";
 import { strToU8, zipSync } from "fflate";
@@ -410,12 +412,19 @@ function readJpgDpi(b: Uint8Array): [number, number] | null {
       const units = b[off + 11];
       const xDen = u16be(b, off + 12);
       const yDen = u16be(b, off + 14);
-      if (units === 1 && xDen > 0 && yDen > 0) return [xDen, yDen];
-      if (units === 2 && xDen > 0 && yDen > 0) return [Math.round(xDen * 2.54), Math.round(yDen * 2.54)];
+      if (units === 1) return [xDen, yDen];
+      if (units === 2) return [Math.round(xDen * 2.54), Math.round(yDen * 2.54)];
     }
     off += 2 + segLen;
   }
-  return null;
+  // Pillow's _read_dpi_from_exif: no JFIF dpi but an EXIF block -> XResolution (x2.54 when ResolutionUnit is cm), else 72
+  const exif = readExif(b);
+  if (!exif) return null;
+  const unit = exif.ifd0.get(0x0128);
+  const xr = exif.ifd0.get(0x011a);
+  if (unit === undefined || !(xr instanceof PyFloat) || Number.isNaN(xr.v)) return [72, 72];
+  const dpi = Math.round(unit === 3 ? xr.v * 2.54 : xr.v);
+  return [dpi, dpi];
 }
 
 export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames = false): Promise<DecodedImageInfo> {

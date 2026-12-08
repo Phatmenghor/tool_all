@@ -1,5 +1,5 @@
 /* All 28 File & Archive Tools (100% browser-side, port of file_archive / file_tabular / file_inspect / file_utils). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/file-archive-tools.json";
+import catalog from "../specs/file-archive-tools.json";
 import { FileOut, TextOut } from "../shared/report";
 import { asciiName, asciiStem, needInputs } from "../shared/tabular";
 import { xErr, xkitEngine } from "../shared/xkit";

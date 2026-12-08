@@ -1,0 +1,1207 @@
+[
+ {
+  "slug": "social-post-image-resizer",
+  "definition": {
+   "options": [
+    {
+     "name": "preset",
+     "label": "Where will you post it?",
+     "type": "select",
+     "default": "ig-square",
+     "options": [
+      {
+       "value": "ig-square",
+       "label": "Instagram square (1080 x 1080)"
+      },
+      {
+       "value": "ig-portrait",
+       "label": "Instagram portrait 4:5 (1080 x 1350)"
+      },
+      {
+       "value": "ig-landscape",
+       "label": "Instagram landscape (1080 x 566)"
+      },
+      {
+       "value": "story-reel",
+       "label": "Story / Reel / TikTok 9:16 (1080 x 1920)"
+      },
+      {
+       "value": "youtube-thumb",
+       "label": "YouTube thumbnail (1280 x 720)"
+      },
+      {
+       "value": "x-post",
+       "label": "X post image 16:9 (1600 x 900)"
+      },
+      {
+       "value": "linkedin-post",
+       "label": "LinkedIn post (1200 x 627)"
+      },
+      {
+       "value": "fb-post",
+       "label": "Facebook link post (1200 x 630)"
+      },
+      {
+       "value": "fb-cover",
+       "label": "Facebook cover (820 x 312)"
+      }
+     ]
+    },
+    {
+     "name": "fit",
+     "label": "How to fit",
+     "type": "select",
+     "default": "crop",
+     "options": [
+      {
+       "value": "crop",
+       "label": "Crop to fill"
+      },
+      {
+       "value": "pad",
+       "label": "Keep everything and add borders"
+      }
+     ]
+    },
+    {
+     "name": "focus",
+     "label": "Keep this part when cropping",
+     "type": "select",
+     "default": "center",
+     "options": [
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "top",
+       "label": "Top"
+      },
+      {
+       "value": "bottom",
+       "label": "Bottom"
+      },
+      {
+       "value": "left",
+       "label": "Left"
+      },
+      {
+       "value": "right",
+       "label": "Right"
+      }
+     ]
+    },
+    {
+     "name": "background",
+     "label": "Border colour",
+     "type": "text",
+     "required": false,
+     "default": "#FFFFFF",
+     "placeholder": "#FFFFFF",
+     "example": "#FFFFFF"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG (smaller)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "social-carousel-image-splitter",
+  "definition": {
+   "options": [
+    {
+     "name": "slides",
+     "label": "Number of slides",
+     "type": "number",
+     "min": 2,
+     "max": 10,
+     "default": 3
+    },
+    {
+     "name": "ratio",
+     "label": "Slide shape",
+     "type": "select",
+     "default": "square",
+     "options": [
+      {
+       "value": "square",
+       "label": "Square 1080 x 1080"
+      },
+      {
+       "value": "portrait",
+       "label": "Portrait 1080 x 1350"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Pictures",
+     "type": "select",
+     "default": "jpg",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG (smaller)"
+      }
+     ]
+    },
+    {
+     "name": "focus",
+     "label": "Keep this part when cropping",
+     "type": "select",
+     "default": "center",
+     "options": [
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "top",
+       "label": "Top"
+      },
+      {
+       "value": "bottom",
+       "label": "Bottom"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "instagram-grid-splitter",
+  "definition": {
+   "options": [
+    {
+     "name": "grid",
+     "label": "Grid",
+     "type": "select",
+     "default": "3x3",
+     "options": [
+      {
+       "value": "3x1",
+       "label": "3 x 1"
+      },
+      {
+       "value": "3x2",
+       "label": "3 x 2"
+      },
+      {
+       "value": "3x3",
+       "label": "3 x 3"
+      },
+      {
+       "value": "3x4",
+       "label": "3 x 4"
+      }
+     ]
+    },
+    {
+     "name": "tile",
+     "label": "Tile shape",
+     "type": "select",
+     "default": "portrait",
+     "options": [
+      {
+       "value": "portrait",
+       "label": "Portrait 4:5 (current Instagram grid)"
+      },
+      {
+       "value": "square",
+       "label": "Square"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Pictures",
+     "type": "select",
+     "default": "jpg",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG (smaller)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "youtube-thumbnail-safe-zone-previewer",
+  "definition": {
+   "options": [
+    {
+     "name": "timestamp",
+     "label": "Show the timestamp area",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "safe",
+     "label": "Show the safe zone",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "mobile",
+     "label": "Show the narrow mobile crop (4:3 centre)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG (smaller)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "social-bio-caption-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Your text",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Hello   world!!   ",
+     "example": "Hello   world!!   \n\n\n\nNew post today\n- tip one\n- tip two\n\n\nLink in bio"
+    },
+    {
+     "name": "platform",
+     "label": "Platform",
+     "type": "select",
+     "default": "instagram",
+     "options": [
+      {
+       "value": "instagram",
+       "label": "Instagram"
+      },
+      {
+       "value": "tiktok",
+       "label": "Tiktok"
+      },
+      {
+       "value": "x",
+       "label": "X"
+      },
+      {
+       "value": "linkedin",
+       "label": "Linkedin"
+      },
+      {
+       "value": "facebook",
+       "label": "Facebook"
+      },
+      {
+       "value": "youtube",
+       "label": "Youtube"
+      }
+     ]
+    },
+    {
+     "name": "kind",
+     "label": "It is a",
+     "type": "select",
+     "default": "caption",
+     "options": [
+      {
+       "value": "caption",
+       "label": "Caption or post"
+      },
+      {
+       "value": "bio",
+       "label": "Profile bio"
+      }
+     ]
+    },
+    {
+     "name": "bullet",
+     "label": "Bullet style",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Keep mine"
+      },
+      {
+       "value": "dot",
+       "label": "Dot •"
+      },
+      {
+       "value": "dash",
+       "label": "Dash –"
+      },
+      {
+       "value": "arrow",
+       "label": "Arrow ➜"
+      },
+      {
+       "value": "check",
+       "label": "Check ✓"
+      },
+      {
+       "value": "none",
+       "label": "No bullets"
+      }
+     ]
+    },
+    {
+     "name": "divider",
+     "label": "Divider between paragraphs",
+     "type": "select",
+     "default": "none",
+     "options": [
+      {
+       "value": "none",
+       "label": "None"
+      },
+      {
+       "value": "line",
+       "label": "—————"
+      },
+      {
+       "value": "dots",
+       "label": "• • •"
+      },
+      {
+       "value": "stars",
+       "label": "✦ ✦ ✦"
+      }
+     ]
+    },
+    {
+     "name": "keep_breaks",
+     "label": "Keep blank lines (invisible spacer)",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "social-character-truncation-checker",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Your post",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Big news: our new tools are live! Convert, compress and edit your files in secon",
+     "example": "Big news: our new tools are live! Convert, compress and edit your files in seconds, free and private. Try them now at https://example.com/tools and tell us what you think. #launch #tools"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "hashtag-cleaner-grouper",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Hashtags (any separators)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "#travel #Travel #phnom penh, #street_food #food-lover #follow4follow #2026 #Angk",
+     "example": "#travel #Travel #phnom penh, #street_food #food-lover #follow4follow #2026 #AngkorWat #angkorwat #sunset!!"
+    },
+    {
+     "name": "per_set",
+     "label": "Tags per set",
+     "type": "number",
+     "min": 1,
+     "max": 60,
+     "default": 30
+    },
+    {
+     "name": "case",
+     "label": "Letter style",
+     "type": "select",
+     "default": "camel",
+     "options": [
+      {
+       "value": "camel",
+       "label": "CamelCase (#StreetFood)"
+      },
+      {
+       "value": "lower",
+       "label": "all lowercase"
+      },
+      {
+       "value": "keep",
+       "label": "Keep as typed"
+      }
+     ]
+    },
+    {
+     "name": "banned",
+     "label": "Tags to remove (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "follow4follow",
+     "example": "follow4follow\nlikeforlike\nf4f"
+    },
+    {
+     "name": "drop_numbers",
+     "label": "Remove tags that are only numbers",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "social-thread-splitter",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Long text",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Here is why small tools matter. They do one job and do it well.",
+     "example": "Here is why small tools matter. They do one job and do it well.\n\nFirst, they are fast. You open the page, drop your file and get the answer in seconds without creating an account. That saves a surprising amount of time over a week.\n\nSecond, they respect your privacy. Files are processed and deleted. Read more at https://example.com/privacy and decide for yourself."
+    },
+    {
+     "name": "site",
+     "label": "Where",
+     "type": "select",
+     "default": "x",
+     "options": [
+      {
+       "value": "x",
+       "label": "X (280)"
+      },
+      {
+       "value": "threads",
+       "label": "Threads (500)"
+      },
+      {
+       "value": "bluesky",
+       "label": "Bluesky (300)"
+      },
+      {
+       "value": "mastodon",
+       "label": "Mastodon (500)"
+      }
+     ]
+    },
+    {
+     "name": "numbering",
+     "label": "Numbering",
+     "type": "select",
+     "default": "slash",
+     "options": [
+      {
+       "value": "slash",
+       "label": "1/5 at the end"
+      },
+      {
+       "value": "paren",
+       "label": "(1/5) at the start"
+      },
+      {
+       "value": "none",
+       "label": "None"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "youtube-chapter-timestamp-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Chapters (time then title, one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "0:00 Intro",
+     "example": "0:00 Intro\n1:05 - Setting up\n3:30 Main demo\n10:2 Wrap up\n12:45 Outro"
+    },
+    {
+     "name": "video_length",
+     "label": "Video length (optional, mm:ss or h:mm:ss)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "15:00",
+     "example": ""
+    }
+   ]
+  }
+ },
+ {
+  "slug": "social-handle-availability-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "Name or brand",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools",
+     "placeholder": "Your name",
+     "example": "Shadow Tools"
+    },
+    {
+     "name": "extras",
+     "label": "Words to add (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "official",
+     "example": "official\nhq\napp\nhello"
+    },
+    {
+     "name": "count",
+     "label": "How many ideas",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 12
+    }
+   ]
+  }
+ },
+ {
+  "slug": "podcast-episode-show-notes-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Episode title",
+     "type": "text",
+     "required": false,
+     "default": "Episode 12: Building small tools",
+     "placeholder": "Title",
+     "example": "Episode 12: Building small tools"
+    },
+    {
+     "name": "summary",
+     "label": "Summary",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "We talk about why small, focused tools win and how to keep them private.",
+     "example": "We talk about why small, focused tools win and how to keep them private."
+    },
+    {
+     "name": "guests",
+     "label": "Guests (name | link, one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Sok Dara | https://example.com/dara",
+     "example": "Sok Dara | https://example.com/dara\nMaly Chan | https://example.com/maly"
+    },
+    {
+     "name": "timestamps",
+     "label": "Timestamps (time title)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "0:00 Welcome",
+     "example": "0:00 Welcome\n3:10 Why small tools\n21:45 Privacy\n40:00 Goodbye"
+    },
+    {
+     "name": "takeaways",
+     "label": "Key takeaways (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Do one job well",
+     "example": "Do one job well\nProcess locally when you can\nDelete files quickly"
+    },
+    {
+     "name": "links",
+     "label": "Links (title | link)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Our website | https://example.com",
+     "example": "Our website | https://example.com\nNewsletter | https://example.com/news"
+    },
+    {
+     "name": "format",
+     "label": "Format",
+     "type": "select",
+     "default": "youtube",
+     "options": [
+      {
+       "value": "youtube",
+       "label": "YouTube description"
+      },
+      {
+       "value": "spotify",
+       "label": "Spotify (plain text)"
+      },
+      {
+       "value": "rss",
+       "label": "RSS / HTML"
+      },
+      {
+       "value": "markdown",
+       "label": "Markdown"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "link-in-bio-static-html-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "Name",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools",
+     "placeholder": "Your name",
+     "example": "Shadow Tools"
+    },
+    {
+     "name": "bio",
+     "label": "Short bio",
+     "type": "text",
+     "required": false,
+     "default": "Free, private online tools.",
+     "example": "Free, private online tools."
+    },
+    {
+     "name": "avatar",
+     "label": "Picture address (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "https://example.com/me.jpg",
+     "example": ""
+    },
+    {
+     "name": "links",
+     "label": "Buttons (label | link, one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Website | https://example.com",
+     "example": "Website | https://example.com\nInstagram | https://instagram.com/example\nEmail me | mailto:hello@example.com"
+    },
+    {
+     "name": "theme",
+     "label": "Look",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      },
+      {
+       "value": "gradient",
+       "label": "Gradient"
+      }
+     ]
+    },
+    {
+     "name": "accent",
+     "label": "Button colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "og-social-share-preview-card-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "Free tools that respect your privacy",
+     "placeholder": "Title",
+     "example": "Free tools that respect your privacy"
+    },
+    {
+     "name": "subtitle",
+     "label": "Subtitle",
+     "type": "text",
+     "required": false,
+     "default": "Convert, compress and edit in seconds",
+     "example": "Convert, compress and edit in seconds"
+    },
+    {
+     "name": "brand",
+     "label": "Brand name",
+     "type": "text",
+     "required": false,
+     "default": "ShadowTools",
+     "example": "ShadowTools"
+    },
+    {
+     "name": "color",
+     "label": "Brand colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "text_color",
+     "label": "Text colour",
+     "type": "text",
+     "required": false,
+     "default": "#FFFFFF",
+     "placeholder": "#FFFFFF",
+     "example": "#FFFFFF"
+    },
+    {
+     "name": "style",
+     "label": "Background",
+     "type": "select",
+     "default": "gradient",
+     "options": [
+      {
+       "value": "solid",
+       "label": "Solid"
+      },
+      {
+       "value": "gradient",
+       "label": "Gradient"
+      },
+      {
+       "value": "stripe",
+       "label": "Side stripe"
+      }
+     ]
+    },
+    {
+     "name": "align",
+     "label": "Text alignment",
+     "type": "select",
+     "default": "left",
+     "options": [
+      {
+       "value": "left",
+       "label": "Left"
+      },
+      {
+       "value": "center",
+       "label": "Centre"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "social-engagement-rate-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "followers",
+     "label": "Followers",
+     "type": "number",
+     "min": 0,
+     "max": 2000000000,
+     "default": 12000
+    },
+    {
+     "name": "reach",
+     "label": "Reach (people who saw it)",
+     "type": "number",
+     "min": 0,
+     "max": 2000000000,
+     "default": 8000
+    },
+    {
+     "name": "impressions",
+     "label": "Impressions (total views)",
+     "type": "number",
+     "min": 0,
+     "max": 2000000000,
+     "default": 10000
+    },
+    {
+     "name": "likes",
+     "label": "Likes or reactions",
+     "type": "number",
+     "min": 0,
+     "max": 2000000000,
+     "default": 600
+    },
+    {
+     "name": "comments",
+     "label": "Comments",
+     "type": "number",
+     "min": 0,
+     "max": 2000000000,
+     "default": 45
+    },
+    {
+     "name": "shares",
+     "label": "Shares or reposts",
+     "type": "number",
+     "min": 0,
+     "max": 2000000000,
+     "default": 30
+    },
+    {
+     "name": "saves",
+     "label": "Saves",
+     "type": "number",
+     "min": 0,
+     "max": 2000000000,
+     "default": 55
+    },
+    {
+     "name": "clicks",
+     "label": "Link clicks",
+     "type": "number",
+     "min": 0,
+     "max": 2000000000,
+     "default": 120
+    },
+    {
+     "name": "spend",
+     "label": "Ad spend ($)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 150
+    },
+    {
+     "name": "revenue",
+     "label": "Revenue from the post ($)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 600
+    }
+   ]
+  }
+ },
+ {
+  "slug": "social-poll-question-card-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "question",
+     "label": "Question",
+     "type": "text",
+     "required": false,
+     "default": "Which tool do you use most?",
+     "placeholder": "Your question",
+     "example": "Which tool do you use most?"
+    },
+    {
+     "name": "choices",
+     "label": "Choices (one per line, 2 to 4)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "PDF tools",
+     "example": "PDF tools\nImage tools\nQR tools\nVideo tools"
+    },
+    {
+     "name": "color",
+     "label": "Brand colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "footer",
+     "label": "Footer text",
+     "type": "text",
+     "required": false,
+     "default": "Vote in the comments",
+     "example": "Vote in the comments"
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "youtube-title-description-previewer",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Video title",
+     "type": "text",
+     "required": false,
+     "default": "How to compress a PDF without losing quality (2026 guide)",
+     "placeholder": "Video title",
+     "example": "How to compress a PDF without losing quality (2026 guide)"
+    },
+    {
+     "name": "description",
+     "label": "Description",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "In this video you will learn how to shrink a PDF in seconds.",
+     "example": "In this video you will learn how to shrink a PDF in seconds.\nLinks and chapters are below.\n00:00 Intro"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tiktok-reel-safe-zone-overlay",
+  "definition": {
+   "options": [
+    {
+     "name": "platform",
+     "label": "Platform",
+     "type": "select",
+     "default": "tiktok",
+     "options": [
+      {
+       "value": "tiktok",
+       "label": "TikTok"
+      },
+      {
+       "value": "reels",
+       "label": "Instagram Reels"
+      },
+      {
+       "value": "shorts",
+       "label": "YouTube Shorts"
+      }
+     ]
+    },
+    {
+     "name": "fit",
+     "label": "Fit picture",
+     "type": "select",
+     "default": "crop",
+     "options": [
+      {
+       "value": "crop",
+       "label": "Fill (crop edges)"
+      },
+      {
+       "value": "pad",
+       "label": "Show whole picture"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG (smaller)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "linkedin-post-hook-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "post",
+     "label": "Your post",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "I deleted 3 meetings last week. Here is what happened. Our team got two hours ba",
+     "example": "I deleted 3 meetings last week. Here is what happened. Our team got two hours back every day and shipped faster. The lesson: protect focus time first."
+    },
+    {
+     "name": "split",
+     "label": "Put each sentence on its own line",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bold_hook",
+     "label": "Make the first line bold (Unicode)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "whatsapp-telegram-link-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "phone",
+     "label": "Phone number with country code",
+     "type": "text",
+     "required": false,
+     "default": "+855 12 345 678",
+     "placeholder": "+855 12 345 678",
+     "example": "+855 12 345 678"
+    },
+    {
+     "name": "username",
+     "label": "Telegram username (optional)",
+     "type": "text",
+     "required": false,
+     "default": "shadowtools",
+     "placeholder": "username",
+     "example": "shadowtools"
+    },
+    {
+     "name": "message",
+     "label": "Ready-made message",
+     "type": "text",
+     "required": false,
+     "default": "Hello! I found you on the website.",
+     "placeholder": "Hello",
+     "example": "Hello! I found you on the website."
+    },
+    {
+     "name": "share_url",
+     "label": "Page to share (optional)",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com",
+     "placeholder": "https://",
+     "example": "https://example.com"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "social-content-calendar-csv-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "start",
+     "label": "Start date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2027-01-04",
+     "placeholder": "2027-01-04",
+     "example": "2027-01-04"
+    },
+    {
+     "name": "weeks",
+     "label": "Weeks",
+     "type": "number",
+     "min": 1,
+     "max": 26,
+     "default": 4
+    },
+    {
+     "name": "platforms",
+     "label": "Platforms (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Facebook",
+     "example": "Facebook\nInstagram\nTikTok"
+    },
+    {
+     "name": "themes",
+     "label": "Content themes (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Tip",
+     "example": "Tip\nBehind the scenes\nCustomer story\nPromotion"
+    },
+    {
+     "name": "days",
+     "label": "Days to post",
+     "type": "select",
+     "default": "weekdays",
+     "options": [
+      {
+       "value": "weekdays",
+       "label": "Monday to Friday"
+      },
+      {
+       "value": "mwf",
+       "label": "Mon, Wed, Fri"
+      },
+      {
+       "value": "daily",
+       "label": "Every day"
+      }
+     ]
+    },
+    {
+     "name": "time",
+     "label": "Posting time (HH:MM)",
+     "type": "text",
+     "required": false,
+     "default": "09:00",
+     "placeholder": "09:00",
+     "example": "09:00"
+    }
+   ]
+  }
+ }
+]

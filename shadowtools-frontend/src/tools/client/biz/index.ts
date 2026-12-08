@@ -1,6 +1,6 @@
 /* All 20 Business & E-Commerce Tools (100% browser-side, port of biz_tools.py). */
 import DecimalBase from "decimal.js";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/business-ecommerce-tools.json";
+import catalog from "../specs/business-ecommerce-tools.json";
 import { addDays, fromOrdinal, iso, parseIsoDate, weekday, type Ymd } from "../shared/dates";
 import { asciiStem, D, Dec, docTotals, money, parseItems, q2, q2Str, qtyFmt, tRows } from "../shared/doc-common";
 import { buildPdfDoc } from "../shared/pdf-doc";

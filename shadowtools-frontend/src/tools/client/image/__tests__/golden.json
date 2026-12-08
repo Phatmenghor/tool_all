@@ -729,7 +729,7 @@
   {
    "slug": "gamma-correction",
    "options": {
-    "gamma": 1.0
+    "gamma": 1
    },
    "files": [
     {
@@ -1030,6 +1030,54 @@
      "#2563eb",
      "#ef4444"
     ]
+   }
+  },
+  {
+   "slug": "image-metadata-viewer",
+   "options": {},
+   "files": [
+    {
+     "name": "exif.jpg",
+     "base64": "/9j/4AAQSkZJRgABAQAAAQABAAD/4QFyRXhpZgAATU0AKgAAAAgACQEPAAIAAAAKAAAAegEQAAIAAAAIAAAAhAESAAMAAAABAAYAAAEaAAUAAAABAAAAjAEbAAUAAAABAAAAlAEoAAMAAAABAAIAAAEyAAIAAAAUAAAAnIdpAAQAAAABAAAAsIglAAQAAAABAAABBAAAAABTaGFkb3dDYW0ATW9kZWwgWAAAAABIAAAAAQAAAEgAAAABMjAyNjoxMjowOCAxMDoxMToxMgAABIKaAAUAAAABAAAA5oKdAAUAAAABAAAA7ognAAMAAAABAZAAAJKGAAEAAAANAAAA9gAAAAAAAAABAAAA+gAAAA4AAAAFQVNDSUkAAABoZWxsbwAABAABAAIAAAACTgAAAAACAAUAAAADAAABOgADAAIAAAACRQAAAAAEAAUAAAADAAABUgAAAAAAAAALAAAAAQAAACEAAAABAAACaQAAADIAAABoAAAAAQAAADcAAAABAAAAAAAAAAH/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxj+xLz/oYNR/7923/AMZq3p9jNZ+Z52oXN9uxj7QsQ2demxF6++elXKK/LK+ZV8RTdKcYJPtTpxf3ximvk/LY/rSnhadOSnFyv5yk19zbQUUUV5R2H//Z"
+    }
+   ],
+   "text": "{\n  \"file\": \"exif.jpg\",\n  \"format\": \"JPEG\",\n  \"width\": 24,\n  \"height\": 16,\n  \"mode\": \"RGB\",\n  \"bytes\": 1083,\n  \"hasTransparency\": false,\n  \"frames\": 1,\n  \"dpi\": [\n    72,\n    72\n  ],\n  \"hasColourProfile\": false,\n  \"hasLocation\": true,\n  \"exif\": {\n    \"GPSInfo\": 260,\n    \"ResolutionUnit\": 2,\n    \"ExifOffset\": 176,\n    \"Make\": \"ShadowCam\",\n    \"Model\": \"Model X\",\n    \"Orientation\": 6,\n    \"DateTime\": \"2026:12:08 10:11:12\",\n    \"XResolution\": 72.0,\n    \"YResolution\": 72.0,\n    \"ExposureTime\": 0.004,\n    \"FNumber\": 2.8,\n    \"UserComment\": \"ASCII\\u0000\\u0000\\u0000hello\",\n    \"ISOSpeedRatings\": 400\n  },\n  \"gps\": {\n    \"GPSLatitudeRef\": \"N\",\n    \"GPSLatitude\": [\n      11.0,\n      33.0,\n      12.34\n    ],\n    \"GPSLongitudeRef\": \"E\",\n    \"GPSLongitude\": [\n      104.0,\n      55.0,\n      0.0\n    ]\n  }\n}",
+   "filename": "image-metadata.json",
+   "mime": "application/json",
+   "meta": {
+    "images": 1,
+    "hasLocation": true
+   }
+  },
+  {
+   "slug": "image-metadata-viewer",
+   "options": {},
+   "files": [
+    {
+     "name": "exif.png",
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAABamVYSWZNTQAqAAAACAAJAQ8AAgAAAAoAAAB6ARAAAgAAAAgAAACEARIAAwAAAAEABgAAARoABQAAAAEAAACMARsABQAAAAEAAACUASgAAwAAAAEAAgAAATIAAgAAABQAAACch2kABAAAAAEAAACwiCUABAAAAAEAAAEEAAAAAFNoYWRvd0NhbQBNb2RlbCBYAAAAAEgAAAABAAAASAAAAAEyMDI2OjEyOjA4IDEwOjExOjEyAAAEgpoABQAAAAEAAADmgp0ABQAAAAEAAADuiCcAAwAAAAEBkAAAkoYAAQAAAA0AAAD2AAAAAAAAAAEAAAD6AAAADgAAAAVBU0NJSQAAAGhlbGxvAAAEAAEAAgAAAAJOAAAAAAIABQAAAAMAAAE6AAMAAgAAAAJFAAAAAAQABQAAAAMAAAFSAAAAAAAAAAsAAAABAAAAIQAAAAEAAAJpAAAAMgAAAGgAAAABAAAANwAAAAEAAAAAAAAAARPH9KAAAAAxSURBVHicYzxhI8dADcBEFVMYGBgYGRj+E1R0wkaesEGDzmtMowYRBKNhRBgM4zACAPgIBIRi8UhRAAAAAElFTkSuQmCC"
+    }
+   ],
+   "text": "{\n  \"file\": \"exif.png\",\n  \"format\": \"PNG\",\n  \"width\": 24,\n  \"height\": 16,\n  \"mode\": \"RGB\",\n  \"bytes\": 480,\n  \"hasTransparency\": false,\n  \"frames\": 1,\n  \"dpi\": null,\n  \"hasColourProfile\": false,\n  \"hasLocation\": true,\n  \"exif\": {\n    \"GPSInfo\": 260,\n    \"ResolutionUnit\": 2,\n    \"ExifOffset\": 176,\n    \"Make\": \"ShadowCam\",\n    \"Model\": \"Model X\",\n    \"Orientation\": 6,\n    \"DateTime\": \"2026:12:08 10:11:12\",\n    \"XResolution\": 72.0,\n    \"YResolution\": 72.0,\n    \"ExposureTime\": 0.004,\n    \"FNumber\": 2.8,\n    \"UserComment\": \"ASCII\\u0000\\u0000\\u0000hello\",\n    \"ISOSpeedRatings\": 400\n  },\n  \"gps\": {\n    \"GPSLatitudeRef\": \"N\",\n    \"GPSLatitude\": [\n      11.0,\n      33.0,\n      12.34\n    ],\n    \"GPSLongitudeRef\": \"E\",\n    \"GPSLongitude\": [\n      104.0,\n      55.0,\n      0.0\n    ]\n  }\n}",
+   "filename": "image-metadata.json",
+   "mime": "application/json",
+   "meta": {
+    "images": 1,
+    "hasLocation": true
+   }
+  },
+  {
+   "slug": "auto-orient-image",
+   "options": {},
+   "files": [
+    {
+     "name": "exif.jpg",
+     "base64": "/9j/4AAQSkZJRgABAQAAAQABAAD/4QFyRXhpZgAATU0AKgAAAAgACQEPAAIAAAAKAAAAegEQAAIAAAAIAAAAhAESAAMAAAABAAYAAAEaAAUAAAABAAAAjAEbAAUAAAABAAAAlAEoAAMAAAABAAIAAAEyAAIAAAAUAAAAnIdpAAQAAAABAAAAsIglAAQAAAABAAABBAAAAABTaGFkb3dDYW0ATW9kZWwgWAAAAABIAAAAAQAAAEgAAAABMjAyNjoxMjowOCAxMDoxMToxMgAABIKaAAUAAAABAAAA5oKdAAUAAAABAAAA7ognAAMAAAABAZAAAJKGAAEAAAANAAAA9gAAAAAAAAABAAAA+gAAAA4AAAAFQVNDSUkAAABoZWxsbwAABAABAAIAAAACTgAAAAACAAUAAAADAAABOgADAAIAAAACRQAAAAAEAAUAAAADAAABUgAAAAAAAAALAAAAAQAAACEAAAABAAACaQAAADIAAABoAAAAAQAAADcAAAABAAAAAAAAAAH/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAQABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxj+xLz/oYNR/7923/AMZq3p9jNZ+Z52oXN9uxj7QsQ2demxF6++elXKK/LK+ZV8RTdKcYJPtTpxf3ximvk/LY/rSnhadOSnFyv5yk19zbQUUUV5R2H//Z"
+    }
+   ],
+   "binary": {
+    "mime": "image/jpeg",
+    "filename": "exif-upright.jpg"
    }
   }
  ]

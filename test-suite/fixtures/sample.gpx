@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="ShadowToolsTest" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><name>Sample Track</name><trkseg>
+    <trkpt lat="11.5564" lon="104.9282"><ele>12</ele><time>2026-12-08T08:00:00Z</time></trkpt>
+    <trkpt lat="11.5600" lon="104.9300"><ele>15</ele><time>2026-12-08T08:05:00Z</time></trkpt>
+    <trkpt lat="11.5650" lon="104.9350"><ele>18</ele><time>2026-12-08T08:10:00Z</time></trkpt>
+  </trkseg></trk>
+</gpx>

@@ -1,7 +1,7 @@
 /* All 24 Data & CSV Tools (100% browser-side, port of data_clean / data_transform / data_analyze / data_convert). */
 import { sha256 } from "@noble/hashes/sha2.js";
 import JSZip from "jszip";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/data-csv-tools.json";
+import catalog from "../specs/data-csv-tools.json";
 import { addDays, iso } from "../shared/dates";
 import { commaNum, pyRound } from "../shared/py";
 import { PyRandom, Rng } from "../shared/py-random";

@@ -143,6 +143,12 @@ def pdf_to_json(files, extra, options, limits: Limits) -> Result:
     return Result(json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8"), f"{stem(files[0][0])}.json", "application/json", {"pages": len(pages)})
 
 
+def ghostscript_path() -> str | None:
+    """`gs` on Linux/macOS; the Windows installer ships `gswin64c` / `gswin32c` instead."""
+    import shutil
+    return shutil.which("gs") or shutil.which("gswin64c") or shutil.which("gswin32c")
+
+
 def pdf_to_pdfa(files, extra, options, limits: Limits) -> Result:
     doc = pdf_in(files, limits)
     doc.close()
@@ -151,8 +157,11 @@ def pdf_to_pdfa(files, extra, options, limits: Limits) -> Result:
         dst = os.path.join(tmp, "out_pdfa.pdf")
         with open(src, "wb") as fh:
             fh.write(files[0][1])
+        exe = ghostscript_path()
+        if not exe:
+            raise ToolError("CONVERTER_UNAVAILABLE", "Ghostscript is not installed on this server.", 503)
         cmd = [
-            "gs", "-dPDFA=2", "-dBATCH", "-dNOPAUSE", "-dNOOUTERSAVE",
+            exe, "-dPDFA=2", "-dBATCH", "-dNOPAUSE", "-dNOOUTERSAVE",
             "-sColorConversionStrategy=RGB", "-sDEVICE=pdfwrite",
             "-dPDFACompatibilityPolicy=1", f"-sOutputFile={dst}", src,
         ]
@@ -196,9 +205,24 @@ def tiff_to_pdf(files, extra, options, limits): return _images_to_pdf(files, opt
 
 
 def svg_to_pdf(files, extra, options, limits: Limits) -> Result:
-    import cairosvg
+    from .dev_common import parse_xml
     need_files(files, 1, 1, [".svg"], limits)
-    out = cairosvg.svg2pdf(bytestring=files[0][1])
+    try:
+        text = files[0][1].decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise ToolError("INVALID_FILE", "This SVG is not valid UTF-8 text.", 422) from None
+    root = parse_xml(text)  # refuses DOCTYPE / ENTITY / external references before any renderer sees the file
+    if not str(root.tag).lower().endswith("svg"):
+        raise ToolError("INVALID_FILE", "This file is not an SVG image.", 422)
+    try:
+        import cairosvg
+        out = cairosvg.svg2pdf(bytestring=files[0][1])
+    except (ImportError, OSError):  # no libcairo on this host: PyMuPDF has its own SVG renderer
+        try:
+            with pymupdf.open(stream=files[0][1], filetype="svg") as svg:
+                out = svg.convert_to_pdf()
+        except Exception:
+            raise ToolError("PROCESSING_FAILED", "This SVG could not be rendered.", 422) from None
     open_pdf(out, limits).close()
     return pdf_result(out, f"{stem(files[0][0])}.pdf", limits)
 

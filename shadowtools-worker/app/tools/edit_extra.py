@@ -58,6 +58,51 @@ def add_images_to_pdf(files, extra, options, limits: Limits) -> Result:
     return pdf_result(out, f"{stem(files[0][0])}_image_added.pdf", limits, {"pages": len(pages)})
 
 
+import re
+
+_BT_ET_RE = re.compile(rb"BT\b.*?\bET", re.DOTALL)
+_HEX_STR_RE = re.compile(rb"<([0-9A-Fa-f\s]+)>")
+_LIT_STR_RE = re.compile(rb"\((?:\\.|[^\\)])*\)")
+
+
+def _decode_pdf_text_tokens(block: bytes) -> str:
+    parts: list[str] = []
+    for m in _LIT_STR_RE.finditer(block):
+        raw = m.group(0)[1:-1]
+        raw = raw.replace(rb"\(", b"(").replace(rb"\)", b")").replace(rb"\\", b"\\")
+        parts.append(raw.decode("latin-1", errors="ignore"))
+    for m in _HEX_STR_RE.finditer(block):
+        hx = re.sub(rb"\s+", b"", m.group(1))
+        if len(hx) % 2 == 1:
+            hx += b"0"
+        try:
+            raw = bytes.fromhex(hx.decode("ascii"))
+            if b"\x00" in raw:
+                parts.append(raw.replace(b"\x00", b"").decode("latin-1", errors="ignore"))
+            parts.append(raw.decode("latin-1", errors="ignore"))
+        except ValueError:
+            pass
+    return " ".join(parts)
+
+
+def _detect_watermark_texts(page: pymupdf.Page) -> set[str]:
+    found: set[str] = set()
+    for block in page.get_text("dict").get("blocks", []):
+        for line in block.get("lines", []):
+            dx, dy = line.get("dir", (1.0, 0.0))
+            is_diagonal = abs(dx) > 0.05 and abs(dy) > 0.05
+            for span in line.get("spans", []):
+                txt = (span.get("text") or "").strip()
+                if len(txt) < 2:
+                    continue
+                color = span.get("color", 0)
+                r, g, b = (color >> 16) & 0xFF, (color >> 8) & 0xFF, color & 0xFF
+                is_light_large = span.get("size", 0) >= 24 and min(r, g, b) >= 0x99
+                if is_diagonal or is_light_large:
+                    found.add(txt.lower())
+    return found
+
+
 def remove_watermark(files, extra, options, limits: Limits) -> Result:
     o = Opts(options)
     wm_text = o.str("watermark_text", max_len=200)
@@ -69,11 +114,36 @@ def remove_watermark(files, extra, options, limits: Limits) -> Result:
             if annot.type[0] in (pymupdf.PDF_ANNOT_STAMP, pymupdf.PDF_ANNOT_WATERMARK):
                 page.delete_annot(annot)
                 removed += 1
-        if wm_text:
+
+        targets = {wm_text.strip().lower()} if wm_text and wm_text.strip() else _detect_watermark_texts(page)
+        if not targets:
+            continue
+
+        for xref in page.get_contents():
+            stream = doc.xref_stream(xref)
+            if not stream:
+                continue
+            page_hits = 0
+
+            def _strip_block(m: re.Match[bytes]) -> bytes:
+                nonlocal page_hits
+                decoded = _decode_pdf_text_tokens(m.group(0)).lower()
+                if any(t in decoded for t in targets):
+                    page_hits += 1
+                    return b""
+                return m.group(0)
+
+            updated = _BT_ET_RE.sub(_strip_block, stream)
+            if page_hits:
+                doc.update_stream(xref, updated)
+                removed += page_hits
+
+        if wm_text and wm_text.strip() and page.search_for(wm_text):
             for r in page.search_for(wm_text):
                 page.add_redact_annot(r, fill=(1, 1, 1))
                 removed += 1
             page.apply_redactions()
+
     out = save_pdf(doc, garbage=4)
     doc.close()
     return pdf_result(out, f"{stem(files[0][0])}_no_watermark.pdf", limits, {"removed": removed})

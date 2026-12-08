@@ -1,0 +1,1613 @@
+[
+ {
+  "slug": "rental-yield-cap-rate-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "price",
+     "label": "Property price",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 200000
+    },
+    {
+     "name": "rent",
+     "label": "Monthly rent",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 1500
+    },
+    {
+     "name": "vacancy",
+     "label": "Vacancy (% of the year empty)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "expenses",
+     "label": "Operating expenses per year (tax, insurance, repairs, management)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 6000
+    },
+    {
+     "name": "buy_costs",
+     "label": "Buying costs paid on top of the price",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "property-cash-flow-roi-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "price",
+     "label": "Purchase price",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 250000
+    },
+    {
+     "name": "down",
+     "label": "Down payment",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 50000
+    },
+    {
+     "name": "rate",
+     "label": "Loan interest rate (% per year)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 6.5
+    },
+    {
+     "name": "years",
+     "label": "Loan term (years)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 30
+    },
+    {
+     "name": "rent",
+     "label": "Monthly rent",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 2200
+    },
+    {
+     "name": "tax",
+     "label": "Property tax per year",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 3000
+    },
+    {
+     "name": "insurance",
+     "label": "Insurance per year",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 1200
+    },
+    {
+     "name": "hoa",
+     "label": "HOA / management fee per month",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 100
+    },
+    {
+     "name": "maintenance",
+     "label": "Maintenance (% of rent)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 8
+    },
+    {
+     "name": "vacancy",
+     "label": "Vacancy (% of rent)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "closing",
+     "label": "Closing costs paid in cash",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 5000
+    }
+   ]
+  }
+ },
+ {
+  "slug": "rent-vs-buy-comparison-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "price",
+     "label": "Home price",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 300000
+    },
+    {
+     "name": "down_pct",
+     "label": "Down payment (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "rate",
+     "label": "Mortgage rate (% per year)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 6.5
+    },
+    {
+     "name": "loan_years",
+     "label": "Mortgage term (years)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 30
+    },
+    {
+     "name": "appreciation",
+     "label": "Home price growth (% per year)",
+     "type": "number",
+     "min": -20,
+     "max": 30,
+     "default": 3
+    },
+    {
+     "name": "tax_pct",
+     "label": "Property tax + insurance (% of value per year)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 1.5
+    },
+    {
+     "name": "maint_pct",
+     "label": "Maintenance (% of value per year)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 1
+    },
+    {
+     "name": "sell_pct",
+     "label": "Selling costs (% of sale price)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 6
+    },
+    {
+     "name": "rent",
+     "label": "Monthly rent for a similar home",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 1800
+    },
+    {
+     "name": "rent_growth",
+     "label": "Rent growth (% per year)",
+     "type": "number",
+     "min": -20,
+     "max": 30,
+     "default": 3
+    },
+    {
+     "name": "invest_return",
+     "label": "Investment return (% per year)",
+     "type": "number",
+     "min": -20,
+     "max": 30,
+     "default": 6
+    },
+    {
+     "name": "years",
+     "label": "Years to compare",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 10
+    }
+   ]
+  }
+ },
+ {
+  "slug": "mortgage-refinance-break-even-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "balance",
+     "label": "Current loan balance",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 250000
+    },
+    {
+     "name": "old_rate",
+     "label": "Current rate (% per year)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 7
+    },
+    {
+     "name": "old_years",
+     "label": "Years left on current loan",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 25
+    },
+    {
+     "name": "new_rate",
+     "label": "New rate (% per year)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 5.5
+    },
+    {
+     "name": "new_years",
+     "label": "New loan term (years)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 25
+    },
+    {
+     "name": "costs",
+     "label": "Closing costs of the new loan",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 4000
+    },
+    {
+     "name": "roll",
+     "label": "Closing costs are",
+     "type": "select",
+     "default": "cash",
+     "options": [
+      {
+       "value": "cash",
+       "label": "Paid in cash"
+      },
+      {
+       "value": "rolled",
+       "label": "Added to the new loan"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "extra-mortgage-payment-payoff-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "loan",
+     "label": "Loan amount (or current balance)",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 200000
+    },
+    {
+     "name": "rate",
+     "label": "Interest rate (% per year)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 6
+    },
+    {
+     "name": "years",
+     "label": "Years left",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 30
+    },
+    {
+     "name": "extra_monthly",
+     "label": "Extra per month",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 200
+    },
+    {
+     "name": "extra_yearly",
+     "label": "Extra once a year (month 12 of each year)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 0
+    },
+    {
+     "name": "lump",
+     "label": "One-off lump sum",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 0
+    },
+    {
+     "name": "lump_month",
+     "label": "Lump sum paid in month number",
+     "type": "number",
+     "min": 1,
+     "max": 600,
+     "default": 1
+    }
+   ]
+  }
+ },
+ {
+  "slug": "home-affordability-dti-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "income",
+     "label": "Gross income per year",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 90000
+    },
+    {
+     "name": "debts",
+     "label": "Other monthly debt payments",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 500
+    },
+    {
+     "name": "down",
+     "label": "Down payment available",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 40000
+    },
+    {
+     "name": "rate",
+     "label": "Mortgage rate (% per year)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 6.5
+    },
+    {
+     "name": "years",
+     "label": "Loan term (years)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 30
+    },
+    {
+     "name": "front",
+     "label": "Front-end DTI limit (% of income for housing)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 28
+    },
+    {
+     "name": "back",
+     "label": "Back-end DTI limit (% of income for all debt)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 36
+    },
+    {
+     "name": "tax_pct",
+     "label": "Property tax (% of price per year)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 1.2
+    },
+    {
+     "name": "ins_pct",
+     "label": "Insurance (% of price per year)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 0.35
+    },
+    {
+     "name": "hoa",
+     "label": "HOA per month",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "land-floor-price-per-area-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "price",
+     "label": "Total price",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 50000
+    },
+    {
+     "name": "area",
+     "label": "Area",
+     "type": "number",
+     "min": 0.0001,
+     "max": 1000000000000,
+     "default": 500
+    },
+    {
+     "name": "unit",
+     "label": "Area unit",
+     "type": "select",
+     "default": "sqm",
+     "options": [
+      {
+       "value": "sqm",
+       "label": "Square metres"
+      },
+      {
+       "value": "sqft",
+       "label": "Square feet"
+      },
+      {
+       "value": "acre",
+       "label": "Acres"
+      },
+      {
+       "value": "hectare",
+       "label": "Hectares"
+      },
+      {
+       "value": "sqyd",
+       "label": "Square yards"
+      },
+      {
+       "value": "sqkm",
+       "label": "Square kilometres"
+      }
+     ]
+    },
+    {
+     "name": "want_area",
+     "label": "Area you want to cost (0 = skip)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 0
+    },
+    {
+     "name": "want_unit",
+     "label": "Unit of the area you want",
+     "type": "select",
+     "default": "sqm",
+     "options": [
+      {
+       "value": "sqm",
+       "label": "Square metres"
+      },
+      {
+       "value": "sqft",
+       "label": "Square feet"
+      },
+      {
+       "value": "acre",
+       "label": "Acres"
+      },
+      {
+       "value": "hectare",
+       "label": "Hectares"
+      },
+      {
+       "value": "sqyd",
+       "label": "Square yards"
+      },
+      {
+       "value": "sqkm",
+       "label": "Square kilometres"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "house-flip-arv-mao-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "arv",
+     "label": "After-repair value (ARV)",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 300000
+    },
+    {
+     "name": "rehab",
+     "label": "Rehab cost",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 40000
+    },
+    {
+     "name": "rule",
+     "label": "Rule percentage (usually 70)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 70
+    },
+    {
+     "name": "purchase",
+     "label": "Price you plan to pay",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 160000
+    },
+    {
+     "name": "buy_close",
+     "label": "Buying closing costs (% of purchase)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 2
+    },
+    {
+     "name": "hold_months",
+     "label": "Months you will hold it",
+     "type": "number",
+     "min": 0,
+     "max": 60,
+     "default": 6
+    },
+    {
+     "name": "hold_monthly",
+     "label": "Holding cost per month (loan, tax, utilities)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 1500
+    },
+    {
+     "name": "sell_pct",
+     "label": "Selling costs (% of ARV)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 8
+    },
+    {
+     "name": "target_profit",
+     "label": "Target profit",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 30000
+    }
+   ]
+  }
+ },
+ {
+  "slug": "commercial-nnn-lease-escalator-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "area",
+     "label": "Leased area (square feet or metres)",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000,
+     "default": 10000
+    },
+    {
+     "name": "base",
+     "label": "Base rent per area unit per year",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 20
+    },
+    {
+     "name": "escalation",
+     "label": "Annual rent increase (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 3
+    },
+    {
+     "name": "nnn",
+     "label": "NNN charges per area unit per year",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 6
+    },
+    {
+     "name": "nnn_growth",
+     "label": "Annual NNN increase (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 2
+    },
+    {
+     "name": "years",
+     "label": "Lease term (years)",
+     "type": "number",
+     "min": 1,
+     "max": 30,
+     "default": 5
+    },
+    {
+     "name": "free_months",
+     "label": "Free rent months at the start",
+     "type": "number",
+     "min": 0,
+     "max": 36,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "security-deposit-prorated-rent-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "rent",
+     "label": "Monthly rent",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 1500
+    },
+    {
+     "name": "move_in",
+     "label": "Move-in date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-11",
+     "placeholder": "2026-03-11",
+     "example": "2026-03-11"
+    },
+    {
+     "name": "move_out",
+     "label": "Move-out date (optional, last day you stay)",
+     "type": "text",
+     "required": false,
+     "default": "2026-08-10",
+     "placeholder": "2026-08-10",
+     "example": "2026-08-10"
+    },
+    {
+     "name": "method",
+     "label": "Days in a month",
+     "type": "select",
+     "default": "actual",
+     "options": [
+      {
+       "value": "actual",
+       "label": "Actual days in that month"
+      },
+      {
+       "value": "30",
+       "label": "Always 30 days"
+      }
+     ]
+    },
+    {
+     "name": "deposit_months",
+     "label": "Deposit (months of rent)",
+     "type": "number",
+     "min": 0,
+     "max": 12,
+     "default": 1
+    },
+    {
+     "name": "deductions",
+     "label": "Deductions from the deposit (damage, unpaid bills)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "closing-cost-transfer-tax-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "price",
+     "label": "Sale price",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 300000
+    },
+    {
+     "name": "loan_pct",
+     "label": "Loan (% of price)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 80
+    },
+    {
+     "name": "orig",
+     "label": "Loan origination fee (% of loan)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 1
+    },
+    {
+     "name": "title",
+     "label": "Title insurance (% of price)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 0.5
+    },
+    {
+     "name": "escrow",
+     "label": "Escrow / legal fee (% of price)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 0.3
+    },
+    {
+     "name": "transfer_buyer",
+     "label": "Transfer tax paid by buyer (% of price)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 0.5
+    },
+    {
+     "name": "transfer_seller",
+     "label": "Transfer tax paid by seller (% of price)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 0
+    },
+    {
+     "name": "flat_buyer",
+     "label": "Buyer flat fees (appraisal, inspection, recording)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 1200
+    },
+    {
+     "name": "commission",
+     "label": "Agent commission paid by seller (% of price)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 5
+    },
+    {
+     "name": "flat_seller",
+     "label": "Seller flat fees",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 800
+    },
+    {
+     "name": "payoff",
+     "label": "Seller's mortgage payoff",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "room-square-footage-paint-flooring-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "length",
+     "label": "Room length",
+     "type": "number",
+     "min": 0.1,
+     "max": 1000,
+     "default": 5
+    },
+    {
+     "name": "width",
+     "label": "Room width",
+     "type": "number",
+     "min": 0.1,
+     "max": 1000,
+     "default": 4
+    },
+    {
+     "name": "height",
+     "label": "Ceiling height",
+     "type": "number",
+     "min": 0.1,
+     "max": 100,
+     "default": 2.5
+    },
+    {
+     "name": "unit",
+     "label": "Unit of the room size",
+     "type": "select",
+     "default": "m",
+     "options": [
+      {
+       "value": "m",
+       "label": "Metres"
+      },
+      {
+       "value": "ft",
+       "label": "Feet"
+      }
+     ]
+    },
+    {
+     "name": "doors",
+     "label": "Number of doors",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 1
+    },
+    {
+     "name": "door_area",
+     "label": "Area of one door (m²)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 1.8
+    },
+    {
+     "name": "windows",
+     "label": "Number of windows",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 2
+    },
+    {
+     "name": "window_area",
+     "label": "Area of one window (m²)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 1.5
+    },
+    {
+     "name": "coats",
+     "label": "Coats of paint",
+     "type": "number",
+     "min": 1,
+     "max": 5,
+     "default": 2
+    },
+    {
+     "name": "paint_cover",
+     "label": "Paint coverage (m² per litre)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 10
+    },
+    {
+     "name": "ceiling",
+     "label": "Paint the ceiling too?",
+     "type": "select",
+     "default": "no",
+     "options": [
+      {
+       "value": "no",
+       "label": "No"
+      },
+      {
+       "value": "yes",
+       "label": "Yes"
+      }
+     ]
+    },
+    {
+     "name": "box_cover",
+     "label": "Flooring coverage per box (m²)",
+     "type": "number",
+     "min": 0.1,
+     "max": 100,
+     "default": 2.2
+    },
+    {
+     "name": "waste",
+     "label": "Waste allowance (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 10
+    }
+   ]
+  }
+ },
+ {
+  "slug": "brrrr-strategy-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "purchase",
+     "label": "Purchase price",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 120000
+    },
+    {
+     "name": "rehab",
+     "label": "Rehab cost",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 30000
+    },
+    {
+     "name": "closing",
+     "label": "Buying costs",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 4000
+    },
+    {
+     "name": "holding",
+     "label": "Holding costs until refinance",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 6000
+    },
+    {
+     "name": "arv",
+     "label": "After-repair value (ARV)",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 220000
+    },
+    {
+     "name": "ltv",
+     "label": "Refinance loan-to-value (%)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 75
+    },
+    {
+     "name": "rate",
+     "label": "Refinance rate (% per year)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 7
+    },
+    {
+     "name": "years",
+     "label": "Refinance term (years)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 30
+    },
+    {
+     "name": "rent",
+     "label": "Monthly rent",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 2100
+    },
+    {
+     "name": "vacancy",
+     "label": "Vacancy (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "expenses",
+     "label": "Other expenses per month (tax, insurance, repairs)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 550
+    }
+   ]
+  }
+ },
+ {
+  "slug": "airbnb-short-term-rental-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "rate",
+     "label": "Nightly rate",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 70
+    },
+    {
+     "name": "occupancy",
+     "label": "Occupancy (% of nights booked)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 65
+    },
+    {
+     "name": "stay",
+     "label": "Average stay (nights)",
+     "type": "number",
+     "min": 1,
+     "max": 365,
+     "default": 3
+    },
+    {
+     "name": "cleaning_fee",
+     "label": "Cleaning fee charged per stay",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 25
+    },
+    {
+     "name": "cleaning_cost",
+     "label": "Cleaning cost you pay per stay",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 20
+    },
+    {
+     "name": "platform",
+     "label": "Platform fee (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 3
+    },
+    {
+     "name": "mgmt",
+     "label": "Management fee (% of income)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 0
+    },
+    {
+     "name": "fixed",
+     "label": "Fixed costs per month (rent or mortgage, internet, insurance)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 700
+    },
+    {
+     "name": "utilities",
+     "label": "Utilities and supplies per month",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 120
+    },
+    {
+     "name": "long_rent",
+     "label": "Long-term rent you could get instead",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 650
+    }
+   ]
+  }
+ },
+ {
+  "slug": "property-management-fee-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "rent",
+     "label": "Monthly rent",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 1500
+    },
+    {
+     "name": "monthly_pct",
+     "label": "Monthly management fee (% of rent collected)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 8
+    },
+    {
+     "name": "leasing_pct",
+     "label": "Leasing fee (% of first month's rent, when a tenant is found)",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 50
+    },
+    {
+     "name": "renewal",
+     "label": "Lease renewal fee",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 150
+    },
+    {
+     "name": "lease_months",
+     "label": "Lease length (months)",
+     "type": "number",
+     "min": 1,
+     "max": 60,
+     "default": 12
+    },
+    {
+     "name": "vacancy",
+     "label": "Vacancy (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "repairs",
+     "label": "Repairs per year",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 900
+    },
+    {
+     "name": "markup",
+     "label": "Manager mark-up on repairs (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "tenant_changes",
+     "label": "New tenants per year (0 to 1)",
+     "type": "number",
+     "min": 0,
+     "max": 3,
+     "default": 0.4
+    }
+   ]
+  }
+ },
+ {
+  "slug": "hoa-condo-special-assessment-splitter",
+  "definition": {
+   "options": [
+    {
+     "name": "total",
+     "label": "Total assessment",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 120000
+    },
+    {
+     "name": "method",
+     "label": "Split",
+     "type": "select",
+     "default": "share",
+     "options": [
+      {
+       "value": "share",
+       "label": "By ownership share"
+      },
+      {
+       "value": "equal",
+       "label": "Equally"
+      }
+     ]
+    },
+    {
+     "name": "units",
+     "label": "Units (name | share or square metres)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Unit 101 | 60",
+     "example": "Unit 101 | 60\nUnit 102 | 60\nUnit 201 | 90\nPenthouse | 150"
+    },
+    {
+     "name": "months",
+     "label": "Spread over (months, 1 = pay once)",
+     "type": "number",
+     "min": 1,
+     "max": 120,
+     "default": 12
+    },
+    {
+     "name": "rate",
+     "label": "Interest (% per year, 0 if none)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "reserve_pct",
+     "label": "Part paid from the reserve fund (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "home-equity-heloc-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "value",
+     "label": "Home value",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 300000
+    },
+    {
+     "name": "balance",
+     "label": "Mortgage balance",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 180000
+    },
+    {
+     "name": "max_cltv",
+     "label": "Lender's maximum combined loan-to-value (%)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 85
+    },
+    {
+     "name": "draw",
+     "label": "Amount you want to borrow",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 40000
+    },
+    {
+     "name": "rate",
+     "label": "HELOC rate (% per year)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 8.5
+    },
+    {
+     "name": "draw_years",
+     "label": "Draw period (years, interest only)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 10
+    },
+    {
+     "name": "repay_years",
+     "label": "Repayment period (years)",
+     "type": "number",
+     "min": 1,
+     "max": 30,
+     "default": 20
+    }
+   ]
+  }
+ },
+ {
+  "slug": "earnest-money-escrow-timeline-helper",
+  "definition": {
+   "options": [
+    {
+     "name": "contract",
+     "label": "Contract signed (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2027-03-01",
+     "placeholder": "2027-03-01",
+     "example": "2027-03-01"
+    },
+    {
+     "name": "earnest_pct",
+     "label": "Earnest money (% of price)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 1
+    },
+    {
+     "name": "price",
+     "label": "Purchase price",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 250000
+    },
+    {
+     "name": "earnest_days",
+     "label": "Earnest money due after (days)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    },
+    {
+     "name": "inspection_days",
+     "label": "Inspection period (days)",
+     "type": "number",
+     "min": 0,
+     "max": 60,
+     "default": 10
+    },
+    {
+     "name": "appraisal_days",
+     "label": "Appraisal due after (days)",
+     "type": "number",
+     "min": 0,
+     "max": 90,
+     "default": 21
+    },
+    {
+     "name": "financing_days",
+     "label": "Financing contingency ends after (days)",
+     "type": "number",
+     "min": 0,
+     "max": 120,
+     "default": 30
+    },
+    {
+     "name": "closing_days",
+     "label": "Closing after (days)",
+     "type": "number",
+     "min": 1,
+     "max": 365,
+     "default": 45
+    }
+   ]
+  }
+ },
+ {
+  "slug": "concrete-tile-drywall-material-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "material",
+     "label": "Material",
+     "type": "select",
+     "default": "concrete",
+     "options": [
+      {
+       "value": "concrete",
+       "label": "Concrete slab"
+      },
+      {
+       "value": "tile",
+       "label": "Floor or wall tiles"
+      },
+      {
+       "value": "drywall",
+       "label": "Drywall sheets"
+      }
+     ]
+    },
+    {
+     "name": "length",
+     "label": "Length",
+     "type": "number",
+     "min": 0.01,
+     "max": 100000,
+     "default": 4
+    },
+    {
+     "name": "width",
+     "label": "Width (or wall height)",
+     "type": "number",
+     "min": 0.01,
+     "max": 100000,
+     "default": 3
+    },
+    {
+     "name": "depth",
+     "label": "Thickness for concrete (in the same unit as length)",
+     "type": "number",
+     "min": 0.001,
+     "max": 100,
+     "default": 0.1
+    },
+    {
+     "name": "unit",
+     "label": "Unit",
+     "type": "select",
+     "default": "m",
+     "options": [
+      {
+       "value": "m",
+       "label": "Metres"
+      },
+      {
+       "value": "ft",
+       "label": "Feet"
+      }
+     ]
+    },
+    {
+     "name": "tile_w",
+     "label": "Tile width (cm)",
+     "type": "number",
+     "min": 1,
+     "max": 300,
+     "default": 30
+    },
+    {
+     "name": "tile_h",
+     "label": "Tile height (cm)",
+     "type": "number",
+     "min": 1,
+     "max": 300,
+     "default": 30
+    },
+    {
+     "name": "waste",
+     "label": "Waste allowance (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 10
+    },
+    {
+     "name": "coats",
+     "label": "Drywall sides (1 or 2)",
+     "type": "number",
+     "min": 1,
+     "max": 2,
+     "default": 1
+    }
+   ]
+  }
+ },
+ {
+  "slug": "lease-renewal-rent-increase-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "current",
+     "label": "Current monthly rent",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 1000
+    },
+    {
+     "name": "increase_pct",
+     "label": "Proposed increase (%)",
+     "type": "number",
+     "min": -50,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "market",
+     "label": "Market rent for this unit",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000000,
+     "default": 1100
+    },
+    {
+     "name": "vacancy_months",
+     "label": "Months empty if the tenant leaves",
+     "type": "number",
+     "min": 0,
+     "max": 12,
+     "default": 1.5
+    },
+    {
+     "name": "turnover",
+     "label": "Turnover cost (cleaning, repairs, advertising, fees)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 800
+    },
+    {
+     "name": "leave_prob",
+     "label": "Chance the tenant leaves at this price (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 20
+    },
+    {
+     "name": "months",
+     "label": "New lease length (months)",
+     "type": "number",
+     "min": 1,
+     "max": 60,
+     "default": 12
+    }
+   ]
+  }
+ }
+]

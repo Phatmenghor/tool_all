@@ -1,0 +1,967 @@
+[
+ {
+  "slug": "llm-token-context-window-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Text to measure",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "You are a helpful assistant. Summarize the following report in five bullet point",
+     "example": "You are a helpful assistant. Summarize the following report in five bullet points.\n\ndef add(a, b):\n    return a + b\n"
+    },
+    {
+     "name": "kind",
+     "label": "Text type",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "prose",
+       "label": "Prose or chat"
+      },
+      {
+       "value": "code",
+       "label": "Source code"
+      }
+     ]
+    },
+    {
+     "name": "reserve",
+     "label": "Tokens to keep free for the reply",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 1000
+    }
+   ]
+  }
+ },
+ {
+  "slug": "prompt-template-variable-expander",
+  "definition": {
+   "options": [
+    {
+     "name": "template",
+     "label": "Template (put each variable in double curly braces)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Write a {{tone}} product description for {{product}} in {{words}} words.",
+     "example": "Write a {{tone}} product description for {{product}} in {{words}} words."
+    },
+    {
+     "name": "format",
+     "label": "Data format",
+     "type": "select",
+     "default": "csv",
+     "options": [
+      {
+       "value": "csv",
+       "label": "CSV (first row = column names)"
+      },
+      {
+       "value": "json",
+       "label": "JSON list of objects"
+      }
+     ]
+    },
+    {
+     "name": "data",
+     "label": "Data rows",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "product,tone,words",
+     "example": "product,tone,words\nLED desk lamp,friendly,40\nSteel water bottle,professional,60"
+    },
+    {
+     "name": "missing",
+     "label": "If a variable has no value",
+     "type": "select",
+     "default": "error",
+     "options": [
+      {
+       "value": "error",
+       "label": "Stop with an error"
+      },
+      {
+       "value": "keep",
+       "label": "Leave {{name}} as is"
+      },
+      {
+       "value": "blank",
+       "label": "Replace with nothing"
+      }
+     ]
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "report",
+     "options": [
+      {
+       "value": "report",
+       "label": "List of prompts"
+      },
+      {
+       "value": "jsonl",
+       "label": "Download JSONL"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "finetuning-jsonl-validator-counter",
+  "definition": {
+   "options": [
+    {
+     "name": "jsonl",
+     "label": "JSONL text (or upload a file)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are concise.\"},{\"role\":\"user\",\"cont",
+     "example": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are concise.\"},{\"role\":\"user\",\"content\":\"Hi\"},{\"role\":\"assistant\",\"content\":\"Hello!\"}]}\n{\"messages\":[{\"role\":\"user\",\"content\":\"Capital of France?\"},{\"role\":\"assistant\",\"content\":\"Paris.\"}]}\n{\"system\":\"Be brief.\",\"messages\":[{\"role\":\"user\",\"content\":\"2+2?\"},{\"role\":\"assistant\",\"content\":\"4\"}]}"
+    },
+    {
+     "name": "min_examples",
+     "label": "Minimum examples you expect",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "chat-transcript-json-markdown-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "direction",
+     "label": "Convert",
+     "type": "select",
+     "default": "json_to_md",
+     "options": [
+      {
+       "value": "json_to_md",
+       "label": "JSON to Markdown"
+      },
+      {
+       "value": "md_to_json",
+       "label": "Markdown to JSON"
+      }
+     ]
+    },
+    {
+     "name": "style",
+     "label": "JSON style",
+     "type": "select",
+     "default": "chat",
+     "options": [
+      {
+       "value": "chat",
+       "label": "Messages list with a system message (OpenAI style)"
+      },
+      {
+       "value": "claude",
+       "label": "system field plus messages (Anthropic style)"
+      }
+     ]
+    },
+    {
+     "name": "data",
+     "label": "Input",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are helpful.\"},{\"role\":\"user\",\"cont",
+     "example": "{\"messages\":[{\"role\":\"system\",\"content\":\"You are helpful.\"},{\"role\":\"user\",\"content\":\"Hello\"},{\"role\":\"assistant\",\"content\":\"Hi! How can I help?\"}]}"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "llm-api-cost-throughput-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "in_tokens",
+     "label": "Input tokens per call",
+     "type": "number",
+     "min": 0,
+     "max": 10000000,
+     "default": 2000
+    },
+    {
+     "name": "out_tokens",
+     "label": "Output tokens per call",
+     "type": "number",
+     "min": 0,
+     "max": 10000000,
+     "default": 500
+    },
+    {
+     "name": "calls",
+     "label": "Calls per day",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 5000
+    },
+    {
+     "name": "in_price",
+     "label": "Input price per 1M tokens",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 3
+    },
+    {
+     "name": "out_price",
+     "label": "Output price per 1M tokens",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 15
+    },
+    {
+     "name": "cached_pct",
+     "label": "Share of input served from cache (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "cache_price",
+     "label": "Cached input price per 1M tokens",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 0.3
+    },
+    {
+     "name": "speed",
+     "label": "Output speed (tokens per second)",
+     "type": "number",
+     "min": 1,
+     "max": 100000,
+     "default": 60
+    },
+    {
+     "name": "batch_disc",
+     "label": "Batch discount (%)",
+     "type": "number",
+     "min": 0,
+     "max": 90,
+     "default": 0
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "structured-output-json-schema-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "sample",
+     "label": "Sample JSON",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "{\"name\":\"Dara\",\"age\":31,\"email\":\"dara@example.com\",\"active\":true,\"tags\":[\"a\",\"b\"",
+     "example": "{\"name\":\"Dara\",\"age\":31,\"email\":\"dara@example.com\",\"active\":true,\"tags\":[\"a\",\"b\"],\"address\":{\"city\":\"Phnom Penh\",\"zip\":null},\"signup\":\"2026-12-05T10:00:00Z\"}"
+    },
+    {
+     "name": "strict",
+     "label": "Strict (additionalProperties: false, all fields required)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "formats",
+     "label": "Detect formats (date-time, email, uri, uuid)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Schema name",
+     "type": "text",
+     "required": false,
+     "default": "person",
+     "placeholder": "person",
+     "example": "person"
+    },
+    {
+     "name": "wrap",
+     "label": "Wrap as",
+     "type": "select",
+     "default": "plain",
+     "options": [
+      {
+       "value": "plain",
+       "label": "Plain JSON Schema"
+      },
+      {
+       "value": "response_format",
+       "label": "Structured-output response_format"
+      },
+      {
+       "value": "tool",
+       "label": "Tool definition input_schema"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "xml-tag-prompt-wrapper",
+  "definition": {
+   "options": [
+    {
+     "name": "instructions",
+     "label": "Instructions",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Answer in two sentences. Use a friendly tone.",
+     "example": "Answer in two sentences. Use a friendly tone."
+    },
+    {
+     "name": "context",
+     "label": "Context or documents",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Shadow Tools is a free set of online file and developer tools.",
+     "example": "Shadow Tools is a free set of online file and developer tools."
+    },
+    {
+     "name": "examples",
+     "label": "Examples (separate examples with a line containing only ---)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Q: What is it?",
+     "example": "Q: What is it?\nA: A tool site.\n---\nQ: Is it free?\nA: Yes."
+    },
+    {
+     "name": "query",
+     "label": "User query",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "What can I do with it?",
+     "example": "What can I do with it?"
+    },
+    {
+     "name": "order",
+     "label": "Order",
+     "type": "select",
+     "default": "ice_q",
+     "options": [
+      {
+       "value": "ice_q",
+       "label": "Instructions, context, examples, query"
+      },
+      {
+       "value": "ctx_first",
+       "label": "Context first, then instructions, examples, query"
+      },
+      {
+       "value": "q_last",
+       "label": "Everything, with the query last (long-context style)"
+      }
+     ]
+    },
+    {
+     "name": "tags",
+     "label": "Tag names (instructions, context, examples, query)",
+     "type": "text",
+     "required": false,
+     "default": "instructions, context, examples, query",
+     "placeholder": "instructions, context, examples, query",
+     "example": "instructions, context, examples, query"
+    },
+    {
+     "name": "numbered",
+     "label": "Number the examples (<example index=1>)",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "rag-text-chunker-preview",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Text to split",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Retrieval-augmented generation finds relevant passages first. Then a model answe",
+     "example": "Retrieval-augmented generation finds relevant passages first. Then a model answers using them.\n\nChunk size matters. Too small and context is lost. Too large and search gets noisy.\n\nOverlap keeps sentences from being cut off at the edges. It costs a little extra storage."
+    },
+    {
+     "name": "strategy",
+     "label": "Split by",
+     "type": "select",
+     "default": "sentence",
+     "options": [
+      {
+       "value": "fixed",
+       "label": "Fixed size"
+      },
+      {
+       "value": "sentence",
+       "label": "Sentences"
+      },
+      {
+       "value": "paragraph",
+       "label": "Paragraphs"
+      }
+     ]
+    },
+    {
+     "name": "unit",
+     "label": "Size unit",
+     "type": "select",
+     "default": "tokens",
+     "options": [
+      {
+       "value": "tokens",
+       "label": "Estimated tokens"
+      },
+      {
+       "value": "chars",
+       "label": "Characters"
+      }
+     ]
+    },
+    {
+     "name": "size",
+     "label": "Chunk size",
+     "type": "number",
+     "min": 5,
+     "max": 20000,
+     "default": 40
+    },
+    {
+     "name": "overlap",
+     "label": "Overlap",
+     "type": "number",
+     "min": 0,
+     "max": 10000,
+     "default": 10
+    },
+    {
+     "name": "preview",
+     "label": "Characters to preview per chunk",
+     "type": "number",
+     "min": 20,
+     "max": 2000,
+     "default": 80
+    }
+   ]
+  }
+ },
+ {
+  "slug": "prompt-ab-diff-comparator",
+  "definition": {
+   "options": [
+    {
+     "name": "a",
+     "label": "Version A (original)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "You are a helpful assistant.",
+     "example": "You are a helpful assistant.\nAnswer in one paragraph.\nUse simple words."
+    },
+    {
+     "name": "b",
+     "label": "Version B (new)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "You are a helpful assistant.",
+     "example": "You are a helpful assistant.\nAnswer in two short paragraphs.\nUse simple words.\nCite your sources."
+    },
+    {
+     "name": "mode",
+     "label": "Compare by",
+     "type": "select",
+     "default": "line",
+     "options": [
+      {
+       "value": "line",
+       "label": "Lines"
+      },
+      {
+       "value": "word",
+       "label": "Words"
+      }
+     ]
+    },
+    {
+     "name": "ignore_ws",
+     "label": "Ignore extra spaces",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "prompt-pii-secret-scrubber",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Text to clean",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Contact dara@example.com or +855 12 345 678.",
+     "example": "Contact dara@example.com or +855 12 345 678.\nServer 192.168.1.10 uses api_key=sk-abcdefghijklmnop1234 and password: hunter2hunter2\nCard 4111 1111 1111 1111\nDB: postgres://admin:s3cret@db.local/app"
+    },
+    {
+     "name": "email",
+     "label": "Emails",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "phone",
+     "label": "Phone numbers",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "api_key",
+     "label": "API keys and tokens",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "ip",
+     "label": "IP addresses",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "card",
+     "label": "Card numbers (checked with Luhn)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "url_cred",
+     "label": "Passwords inside URLs",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "style",
+     "label": "Replace with",
+     "type": "select",
+     "default": "numbered",
+     "options": [
+      {
+       "value": "numbered",
+       "label": "[EMAIL_1], [EMAIL_2] (same value = same number)"
+      },
+      {
+       "value": "plain",
+       "label": "[EMAIL]"
+      },
+      {
+       "value": "mask",
+       "label": "*** (stars)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tool-function-calling-schema-validator",
+  "definition": {
+   "options": [
+    {
+     "name": "tools",
+     "label": "Tool definition(s) as JSON",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "[{\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"description\":\"Get the weat",
+     "example": "[{\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"description\":\"Get the weather for a city\",\"strict\":true,\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\",\"description\":\"City name\"},\"unit\":{\"type\":\"string\",\"enum\":[\"c\",\"f\"]}},\"required\":[\"city\",\"unit\"],\"additionalProperties\":false}}}]"
+    },
+    {
+     "name": "provider",
+     "label": "Style",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "gpt",
+       "label": "OpenAI"
+      },
+      {
+       "value": "claude",
+       "label": "Anthropic"
+      },
+      {
+       "value": "gemini",
+       "label": "Gemini"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "few-shot-example-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "pairs",
+     "label": "Pairs (input => output, one per line; or use Input:/Output: blocks separated by ---)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Great phone, love it => positive",
+     "example": "Great phone, love it => positive\nBroke after a week => negative\nIt is okay I guess => neutral"
+    },
+    {
+     "name": "format",
+     "label": "Format",
+     "type": "select",
+     "default": "xml",
+     "options": [
+      {
+       "value": "xml",
+       "label": "XML <example> blocks"
+      },
+      {
+       "value": "markdown",
+       "label": "Markdown"
+      },
+      {
+       "value": "plain",
+       "label": "Plain labels"
+      },
+      {
+       "value": "jsonl",
+       "label": "Chat JSONL"
+      }
+     ]
+    },
+    {
+     "name": "in_label",
+     "label": "Input label",
+     "type": "text",
+     "required": false,
+     "default": "Input",
+     "placeholder": "Input",
+     "example": "Input"
+    },
+    {
+     "name": "out_label",
+     "label": "Output label",
+     "type": "text",
+     "required": false,
+     "default": "Output",
+     "placeholder": "Output",
+     "example": "Output"
+    },
+    {
+     "name": "system",
+     "label": "System prompt (JSONL only, optional)",
+     "type": "text",
+     "required": false,
+     "default": "Classify the sentiment.",
+     "example": "Classify the sentiment."
+    },
+    {
+     "name": "number",
+     "label": "Number the examples",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "embedding-vector-storage-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "count",
+     "label": "Number of vectors",
+     "type": "number",
+     "min": 1,
+     "max": 100000000000,
+     "default": 5000000
+    },
+    {
+     "name": "dims",
+     "label": "Dimensions",
+     "type": "number",
+     "min": 1,
+     "max": 65536,
+     "default": 1536
+    },
+    {
+     "name": "dtype",
+     "label": "Number type",
+     "type": "select",
+     "default": "float32",
+     "options": [
+      {
+       "value": "float32",
+       "label": "float32 (4 bytes)"
+      },
+      {
+       "value": "float16",
+       "label": "float16 (2 bytes)"
+      },
+      {
+       "value": "int8",
+       "label": "int8 (1 byte)"
+      },
+      {
+       "value": "binary",
+       "label": "binary (1 bit)"
+      }
+     ]
+    },
+    {
+     "name": "m",
+     "label": "HNSW M (links per node)",
+     "type": "number",
+     "min": 2,
+     "max": 128,
+     "default": 16
+    },
+    {
+     "name": "meta_bytes",
+     "label": "Metadata per vector (bytes)",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 200
+    },
+    {
+     "name": "replicas",
+     "label": "Copies (replicas)",
+     "type": "number",
+     "min": 1,
+     "max": 20,
+     "default": 1
+    },
+    {
+     "name": "keep_original",
+     "label": "Also keep full float32 vectors on disk (for re-ranking)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "csv-to-prompt-jsonl-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "csv",
+     "label": "CSV (first row = column names)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "question,answer,topic",
+     "example": "question,answer,topic\nWhat is 2+2?,4,math\nCapital of Cambodia?,Phnom Penh,geography\nColor of the sky?,Blue,science"
+    },
+    {
+     "name": "user_col",
+     "label": "Column for the user message",
+     "type": "text",
+     "required": false,
+     "default": "question",
+     "placeholder": "question",
+     "example": "question"
+    },
+    {
+     "name": "assistant_col",
+     "label": "Column for the assistant reply",
+     "type": "text",
+     "required": false,
+     "default": "answer",
+     "placeholder": "answer",
+     "example": "answer"
+    },
+    {
+     "name": "system_col",
+     "label": "Column for the system message (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "topic",
+     "example": ""
+    },
+    {
+     "name": "system_text",
+     "label": "Same system message for every row (optional)",
+     "type": "text",
+     "required": false,
+     "default": "You are a concise tutor.",
+     "example": "You are a concise tutor."
+    },
+    {
+     "name": "skip",
+     "label": "Rows with empty values",
+     "type": "select",
+     "default": "skip",
+     "options": [
+      {
+       "value": "skip",
+       "label": "Skip them"
+      },
+      {
+       "value": "error",
+       "label": "Stop with an error"
+      }
+     ]
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "report",
+     "options": [
+      {
+       "value": "report",
+       "label": "Preview and counts"
+      },
+      {
+       "value": "jsonl",
+       "label": "Download JSONL"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "prompt-whitespace-token-compressor",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Prompt",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "You are   a helpful assistant.   ",
+     "example": "You are   a helpful assistant.   \n\n\n\nRules:\n\t- Be   brief.\n\t- Be   brief.\n<!-- internal note -->\n\n\n\n```python\nx  =  1   \n```\n"
+    },
+    {
+     "name": "trailing",
+     "label": "Remove trailing spaces",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "blank",
+     "label": "Collapse blank lines to one",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "spaces",
+     "label": "Collapse repeated spaces inside sentences",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "tabs",
+     "label": "Turn tabs into 2 spaces",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "dups",
+     "label": "Remove duplicate back-to-back lines",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "comments",
+     "label": "Remove HTML comments",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "llm-context-price-comparison-matrix",
+  "definition": {
+   "options": [
+    {
+     "name": "models",
+     "label": "Models (name | context tokens | input price per 1M | output price per 1M)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Example Small | 128000 | 0.15 | 0.60",
+     "example": "Example Small | 128000 | 0.15 | 0.60\nExample Medium | 200000 | 3 | 15\nExample Large | 1000000 | 5 | 25"
+    },
+    {
+     "name": "in_tokens",
+     "label": "Input tokens per call",
+     "type": "number",
+     "min": 1,
+     "max": 10000000,
+     "default": 3000
+    },
+    {
+     "name": "out_tokens",
+     "label": "Output tokens per call",
+     "type": "number",
+     "min": 0,
+     "max": 10000000,
+     "default": 600
+    },
+    {
+     "name": "calls",
+     "label": "Calls per month",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000,
+     "default": 100000
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    }
+   ]
+  }
+ }
+]

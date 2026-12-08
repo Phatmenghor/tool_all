@@ -1,5 +1,5 @@
 /* All 20 Household & Daily Life Tools (100% browser-side, port of home_tools.py). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/household-daily-life-tools.json";
+import catalog from "../specs/household-daily-life-tools.json";
 import { buildPdfDoc } from "../shared/pdf-doc";
 import { pyRound } from "../shared/py";
 import { FileOut } from "../shared/report";

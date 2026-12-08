@@ -165,9 +165,9 @@ def test_engine_unavailable_is_clean(monkeypatch):
 
 def test_subprocess_policy():
     base = Path(__file__).resolve().parents[1] / "app" / "tools"
-    src = (base / "av_common.py").read_text()
+    src = (base / "av_common.py").read_text(encoding="utf-8")
     assert "shell=False" in src and "shell=True" not in src and "timeout=timeout" in src and "TemporaryDirectory" in src
-    s = (base / "video_tools.py").read_text()
+    s = (base / "video_tools.py").read_text(encoding="utf-8")
     assert "subprocess" not in s and "os.system" not in s and "shell=True" not in s and "drawtext" not in s.replace("drawtext (and", "")
     assert av.VIDEO_TIMEOUT == 180 and av.MAX_W == 4096 and av.MAX_FPS == 120
 

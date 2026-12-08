@@ -1,0 +1,1313 @@
+[
+ {
+  "slug": "eml-raw-email-header-inspector",
+  "definition": {
+   "options": [
+    {
+     "name": "headers",
+     "label": "Raw headers (or leave empty and upload an .eml)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Received: from mail-a.example.net (mail-a.example.net [203.0.113.7])",
+     "example": "Received: from mail-a.example.net (mail-a.example.net [203.0.113.7])\n\tby mx.example.org with ESMTPS id abc123\n\tfor <bob@example.org>; Sat, 05 Dec 2026 10:00:05 +0000\nReceived: from [10.0.0.5] (host.example.net [198.51.100.9])\n\tby mail-a.example.net with ESMTPSA id xyz789; Sat, 05 Dec 2026 10:00:01 +0000\nAuthentication-Results: mx.example.org;\n\tspf=pass smtp.mailfrom=example.net;\n\tdkim=pass header.d=example.net;\n\tdmarc=pass header.from=example.net\nFrom: Alice <alice@example.net>\nTo: bob@example.org\nSubject: Quarterly report\nDate: Sat, 05 Dec 2026 10:00:00 +0000\nMessage-ID: <1234@example.net>\nReturn-Path: <alice@example.net>\nDKIM-Signature: v=1; a=rsa-sha256; d=example.net; s=mail; h=from:to:subject; bh=abc=; b=def=\n"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "spf-dns-record-builder-checker",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Do",
+     "type": "select",
+     "default": "build",
+     "options": [
+      {
+       "value": "build",
+       "label": "Build a record"
+      },
+      {
+       "value": "check",
+       "label": "Check an existing record"
+      }
+     ]
+    },
+    {
+     "name": "ip4",
+     "label": "IPv4 addresses or ranges (build, one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "203.0.113.0/24",
+     "example": "203.0.113.0/24\n198.51.100.7"
+    },
+    {
+     "name": "ip6",
+     "label": "IPv6 addresses or ranges (build)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "2001:db8::/32",
+     "example": "2001:db8::/32"
+    },
+    {
+     "name": "include",
+     "label": "Include domains (build)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "_spf.google.com",
+     "example": "_spf.google.com\nspf.protection.outlook.com"
+    },
+    {
+     "name": "use_a",
+     "label": "Allow the domain's A record (a)",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "use_mx",
+     "label": "Allow the domain's MX servers (mx)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "all",
+     "label": "Ending policy",
+     "type": "select",
+     "default": "~all",
+     "options": [
+      {
+       "value": "-all",
+       "label": "-all (reject others)"
+      },
+      {
+       "value": "~all",
+       "label": "~all (soft fail others)"
+      },
+      {
+       "value": "?all",
+       "label": "?all (neutral)"
+      }
+     ]
+    },
+    {
+     "name": "redirect",
+     "label": "redirect= domain (replaces the ending policy)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "_spf.example.com",
+     "example": ""
+    },
+    {
+     "name": "record",
+     "label": "Record to check",
+     "type": "text",
+     "required": false,
+     "default": "v=spf1 ip4:203.0.113.0/24 include:_spf.google.com include:spf.protection.outlook.com mx ~all",
+     "placeholder": "v=spf1 include:_spf.google.com ~all",
+     "example": "v=spf1 ip4:203.0.113.0/24 include:_spf.google.com include:spf.protection.outlook.com mx ~all"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "dmarc-dns-record-builder-parser",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Do",
+     "type": "select",
+     "default": "build",
+     "options": [
+      {
+       "value": "build",
+       "label": "Build a record"
+      },
+      {
+       "value": "parse",
+       "label": "Parse an existing record"
+      }
+     ]
+    },
+    {
+     "name": "domain",
+     "label": "Your domain",
+     "type": "text",
+     "required": false,
+     "default": "example.com",
+     "placeholder": "example.com",
+     "example": "example.com"
+    },
+    {
+     "name": "policy",
+     "label": "Policy (p)",
+     "type": "select",
+     "default": "quarantine",
+     "options": [
+      {
+       "value": "none",
+       "label": "none (monitor)"
+      },
+      {
+       "value": "quarantine",
+       "label": "quarantine"
+      },
+      {
+       "value": "reject",
+       "label": "reject"
+      }
+     ]
+    },
+    {
+     "name": "sp",
+     "label": "Subdomain policy (sp)",
+     "type": "select",
+     "default": "",
+     "options": [
+      {
+       "value": "",
+       "label": "Same as p"
+      },
+      {
+       "value": "none",
+       "label": "none"
+      },
+      {
+       "value": "quarantine",
+       "label": "quarantine"
+      },
+      {
+       "value": "reject",
+       "label": "reject"
+      }
+     ]
+    },
+    {
+     "name": "pct",
+     "label": "Percent of mail the policy applies to (pct)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 100
+    },
+    {
+     "name": "rua",
+     "label": "Aggregate report addresses (rua, comma separated)",
+     "type": "text",
+     "required": false,
+     "default": "dmarc@example.com",
+     "placeholder": "dmarc@example.com",
+     "example": "dmarc@example.com"
+    },
+    {
+     "name": "ruf",
+     "label": "Forensic report addresses (ruf, optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "forensic@example.com",
+     "example": "forensic@example.com"
+    },
+    {
+     "name": "adkim",
+     "label": "DKIM alignment (adkim)",
+     "type": "select",
+     "default": "r",
+     "options": [
+      {
+       "value": "r",
+       "label": "relaxed"
+      },
+      {
+       "value": "s",
+       "label": "strict"
+      }
+     ]
+    },
+    {
+     "name": "aspf",
+     "label": "SPF alignment (aspf)",
+     "type": "select",
+     "default": "r",
+     "options": [
+      {
+       "value": "r",
+       "label": "relaxed"
+      },
+      {
+       "value": "s",
+       "label": "strict"
+      }
+     ]
+    },
+    {
+     "name": "fo",
+     "label": "Failure options (fo, optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "1",
+     "example": "1"
+    },
+    {
+     "name": "record",
+     "label": "Record to parse",
+     "type": "text",
+     "required": false,
+     "default": "v=DMARC1; p=reject; sp=quarantine; pct=50; rua=mailto:dmarc@example.com; adkim=s; aspf=r",
+     "placeholder": "v=DMARC1; p=none; rua=mailto:...",
+     "example": "v=DMARC1; p=reject; sp=quarantine; pct=50; rua=mailto:dmarc@example.com; adkim=s; aspf=r"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "dkim-dns-record-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "selector",
+     "label": "Selector",
+     "type": "text",
+     "required": false,
+     "default": "mail2026",
+     "placeholder": "mail2026",
+     "example": "mail2026"
+    },
+    {
+     "name": "domain",
+     "label": "Domain",
+     "type": "text",
+     "required": false,
+     "default": "example.com",
+     "placeholder": "example.com",
+     "example": "example.com"
+    },
+    {
+     "name": "key_type",
+     "label": "Key type",
+     "type": "select",
+     "default": "rsa",
+     "options": [
+      {
+       "value": "rsa",
+       "label": "RSA"
+      },
+      {
+       "value": "ed25519",
+       "label": "Ed25519"
+      }
+     ]
+    },
+    {
+     "name": "public_key",
+     "label": "Public key (PEM or base64)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "-----BEGIN PUBLIC KEY-----",
+     "example": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl1gfi9fROj5C9Qc9i+OK+WzGIkXfNEZfSZmxmeYRfVWiu5Y8HAnAzY0ClGdqGH0FbtAgO8IQFwAWnx4B3naYXvlqhjh/7jd2Kohvmnp3+sZY0F2YFTsGurcTpffR4JW8V/qNBTnWZKX5uaGZdHmJth9E1y3ygthJazEyyDBwJGfmcCgLq1bFc/VGzqWFyJr87lg3MIJt6yUel4hV/+PnZMp9WsMejDq2ZFMxXMK9WkfrDivUzLoeeMgmsK6r9uKX/b52bQL8vL9Zp01PKChY7CVrpU7NWQQf9u2qMiWgMhBbSj14C2a8dnrLBSSnm4QZucRBQnEJH58DONpLLbK4zwIDAQAB\n-----END PUBLIC KEY-----"
+    },
+    {
+     "name": "testing",
+     "label": "Testing mode (t=y)",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "strict",
+     "label": "Do not allow subdomains (t=s)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "mailto-link-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "to",
+     "label": "To (comma separated)",
+     "type": "text",
+     "required": false,
+     "default": "support@example.com",
+     "placeholder": "name@example.com",
+     "example": "support@example.com"
+    },
+    {
+     "name": "cc",
+     "label": "CC",
+     "type": "text",
+     "required": false,
+     "default": "boss@example.com",
+     "example": "boss@example.com"
+    },
+    {
+     "name": "bcc",
+     "label": "BCC",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "example": "archive@example.com"
+    },
+    {
+     "name": "subject",
+     "label": "Subject",
+     "type": "text",
+     "required": false,
+     "default": "Order #1234 question",
+     "placeholder": "Hello",
+     "example": "Order #1234 question"
+    },
+    {
+     "name": "body",
+     "label": "Body",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Hello,",
+     "example": "Hello,\n\nI have a question about my order & delivery.\n\nThanks!"
+    },
+    {
+     "name": "label",
+     "label": "Link text",
+     "type": "text",
+     "required": false,
+     "default": "Email support",
+     "placeholder": "Email us",
+     "example": "Email support"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "html-email-signature-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "Full name",
+     "type": "text",
+     "required": false,
+     "default": "Dara Sok",
+     "placeholder": "Dara Sok",
+     "example": "Dara Sok"
+    },
+    {
+     "name": "title",
+     "label": "Job title",
+     "type": "text",
+     "required": false,
+     "default": "Operations Manager",
+     "placeholder": "Operations Manager",
+     "example": "Operations Manager"
+    },
+    {
+     "name": "company",
+     "label": "Company",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools Co.",
+     "placeholder": "Company",
+     "example": "Shadow Tools Co."
+    },
+    {
+     "name": "phone",
+     "label": "Phone",
+     "type": "text",
+     "required": false,
+     "default": "+855 12 345 678",
+     "placeholder": "+855 12 345 678",
+     "example": "+855 12 345 678"
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "type": "text",
+     "required": false,
+     "default": "dara@example.com",
+     "placeholder": "name@example.com",
+     "example": "dara@example.com"
+    },
+    {
+     "name": "website",
+     "label": "Website",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com",
+     "placeholder": "https://example.com",
+     "example": "https://example.com"
+    },
+    {
+     "name": "address",
+     "label": "Address",
+     "type": "text",
+     "required": false,
+     "default": "Phnom Penh, Cambodia",
+     "example": "Phnom Penh, Cambodia"
+    },
+    {
+     "name": "logo",
+     "label": "Logo image URL (https)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "https://example.com/logo.png",
+     "example": "https://example.com/logo.png"
+    },
+    {
+     "name": "color",
+     "label": "Brand color",
+     "type": "text",
+     "required": false,
+     "default": "#1A73E8",
+     "placeholder": "#1A73E8",
+     "example": "#1A73E8"
+    },
+    {
+     "name": "links",
+     "label": "Social links (label | url, one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "LinkedIn | https://linkedin.com/in/example",
+     "example": "LinkedIn | https://linkedin.com/in/example\nTelegram | https://t.me/example"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "transactional-email-inline-html-starter",
+  "definition": {
+   "options": [
+    {
+     "name": "kind",
+     "label": "Template",
+     "type": "select",
+     "default": "reset",
+     "options": [
+      {
+       "value": "reset",
+       "label": "Password reset"
+      },
+      {
+       "value": "welcome",
+       "label": "Welcome"
+      },
+      {
+       "value": "receipt",
+       "label": "Receipt"
+      }
+     ]
+    },
+    {
+     "name": "brand",
+     "label": "Brand name",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools",
+     "placeholder": "Brand",
+     "example": "Shadow Tools"
+    },
+    {
+     "name": "preheader",
+     "label": "Preheader (inbox preview text)",
+     "type": "text",
+     "required": false,
+     "default": "Use this link within 30 minutes",
+     "example": "Use this link within 30 minutes"
+    },
+    {
+     "name": "heading",
+     "label": "Heading",
+     "type": "text",
+     "required": false,
+     "default": "Reset your password",
+     "example": "Reset your password"
+    },
+    {
+     "name": "body",
+     "label": "Message (blank line = new paragraph)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Hi Dara,",
+     "example": "Hi Dara,\n\nWe received a request to reset your password. Click the button below to choose a new one.\n\nIf you did not ask for this, you can ignore this email."
+    },
+    {
+     "name": "button_text",
+     "label": "Button text",
+     "type": "text",
+     "required": false,
+     "default": "Reset password",
+     "example": "Reset password"
+    },
+    {
+     "name": "button_url",
+     "label": "Button link",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/reset?token=abc",
+     "placeholder": "https://",
+     "example": "https://example.com/reset?token=abc"
+    },
+    {
+     "name": "color",
+     "label": "Button color",
+     "type": "text",
+     "required": false,
+     "default": "#1A73E8",
+     "placeholder": "#1A73E8",
+     "example": "#1A73E8"
+    },
+    {
+     "name": "footer",
+     "label": "Footer text",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools Co., Phnom Penh, Cambodia",
+     "example": "Shadow Tools Co., Phnom Penh, Cambodia"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "email-subject-preheader-spam-checker",
+  "definition": {
+   "options": [
+    {
+     "name": "subject",
+     "label": "Subject line",
+     "type": "text",
+     "required": false,
+     "default": "FREE gift!!! Act now - limited time offer",
+     "placeholder": "Your subject",
+     "example": "FREE gift!!! Act now - limited time offer"
+    },
+    {
+     "name": "preheader",
+     "label": "Preheader (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Click here to claim your prize today",
+     "example": "Click here to claim your prize today"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "batch-email-syntax-role-validator",
+  "definition": {
+   "options": [
+    {
+     "name": "emails",
+     "label": "Addresses (one per line, or separated by commas)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "alice@example.com",
+     "example": "alice@example.com\nbob@gmial.com\ninfo@example.com\nnot-an-email\nalice@example.com\nzed@mailinator.com"
+    },
+    {
+     "name": "show_all",
+     "label": "List every address, not only problems",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ics-calendar-invite-generator-parser",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Do",
+     "type": "select",
+     "default": "build",
+     "options": [
+      {
+       "value": "build",
+       "label": "Create an event"
+      },
+      {
+       "value": "parse",
+       "label": "Read an .ics"
+      }
+     ]
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "Team meeting",
+     "placeholder": "Meeting",
+     "example": "Team meeting"
+    },
+    {
+     "name": "start",
+     "label": "Start (YYYY-MM-DD HH:MM)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-10 09:00",
+     "placeholder": "2026-12-10 09:00",
+     "example": "2026-12-10 09:00"
+    },
+    {
+     "name": "duration",
+     "label": "Duration (minutes)",
+     "type": "number",
+     "min": 5,
+     "max": 1440,
+     "default": 60
+    },
+    {
+     "name": "all_day",
+     "label": "All-day event",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "tz",
+     "label": "Time zone",
+     "type": "select",
+     "default": "Asia/Phnom_Penh",
+     "options": [
+      {
+       "value": "Asia/Phnom_Penh",
+       "label": "Asia/Phnom_Penh (UTC+7)"
+      },
+      {
+       "value": "UTC",
+       "label": "UTC"
+      },
+      {
+       "value": "America/New_York",
+       "label": "America/New_York"
+      },
+      {
+       "value": "Europe/London",
+       "label": "Europe/London"
+      },
+      {
+       "value": "Asia/Bangkok",
+       "label": "Asia/Bangkok"
+      },
+      {
+       "value": "Asia/Singapore",
+       "label": "Asia/Singapore"
+      }
+     ]
+    },
+    {
+     "name": "location",
+     "label": "Location",
+     "type": "text",
+     "required": false,
+     "default": "Room 3, Phnom Penh",
+     "example": "Room 3, Phnom Penh"
+    },
+    {
+     "name": "description",
+     "label": "Description",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Agenda: roadmap; hiring, budget.",
+     "example": "Agenda: roadmap; hiring, budget."
+    },
+    {
+     "name": "organizer",
+     "label": "Organizer email",
+     "type": "text",
+     "required": false,
+     "default": "boss@example.com",
+     "example": "boss@example.com"
+    },
+    {
+     "name": "attendees",
+     "label": "Attendee emails (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "alice@example.com",
+     "example": "alice@example.com\nbob@example.com"
+    },
+    {
+     "name": "repeat",
+     "label": "Repeat",
+     "type": "select",
+     "default": "none",
+     "options": [
+      {
+       "value": "none",
+       "label": "Does not repeat"
+      },
+      {
+       "value": "DAILY",
+       "label": "Daily"
+      },
+      {
+       "value": "WEEKLY",
+       "label": "Weekly"
+      },
+      {
+       "value": "MONTHLY",
+       "label": "Monthly"
+      },
+      {
+       "value": "YEARLY",
+       "label": "Yearly"
+      }
+     ]
+    },
+    {
+     "name": "repeat_count",
+     "label": "Number of repeats (0 = forever)",
+     "type": "number",
+     "min": 0,
+     "max": 999,
+     "default": 0
+    },
+    {
+     "name": "reminder",
+     "label": "Reminder minutes before (0 = none)",
+     "type": "number",
+     "min": 0,
+     "max": 10080,
+     "default": 15
+    },
+    {
+     "name": "uid_seed",
+     "label": "Fixed ID seed (keeps the file the same each run)",
+     "type": "text",
+     "required": false,
+     "default": "demo",
+     "example": "demo"
+    },
+    {
+     "name": "stamp",
+     "label": "Created stamp (YYYY-MM-DD HH:MM, UTC)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05 00:00",
+     "placeholder": "2026-12-05 00:00",
+     "example": "2026-12-05 00:00"
+    },
+    {
+     "name": "ics",
+     "label": "ICS text to read",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "BEGIN:VCALENDAR",
+     "example": "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:a@b\nDTSTART:20261210T020000Z\nDTEND:20261210T030000Z\nSUMMARY:Team meeting\nLOCATION:Room 3\\, Phnom Penh\nEND:VEVENT\nEND:VCALENDAR"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "vcard-vcf-contact-generator-parser",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Do",
+     "type": "select",
+     "default": "build",
+     "options": [
+      {
+       "value": "build",
+       "label": "Create a contact"
+      },
+      {
+       "value": "parse",
+       "label": "Read a .vcf"
+      }
+     ]
+    },
+    {
+     "name": "version",
+     "label": "vCard version",
+     "type": "select",
+     "default": "3.0",
+     "options": [
+      {
+       "value": "3.0",
+       "label": "3.0 (widest support)"
+      },
+      {
+       "value": "4.0",
+       "label": "4.0"
+      }
+     ]
+    },
+    {
+     "name": "first",
+     "label": "First name",
+     "type": "text",
+     "required": false,
+     "default": "Dara",
+     "example": "Dara"
+    },
+    {
+     "name": "last",
+     "label": "Last name",
+     "type": "text",
+     "required": false,
+     "default": "Sok",
+     "example": "Sok"
+    },
+    {
+     "name": "org",
+     "label": "Organization",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools Co.",
+     "example": "Shadow Tools Co."
+    },
+    {
+     "name": "title",
+     "label": "Job title",
+     "type": "text",
+     "required": false,
+     "default": "Manager",
+     "example": "Manager"
+    },
+    {
+     "name": "phones",
+     "label": "Phones (type | number, one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "CELL | +855 12 345 678",
+     "example": "CELL | +855 12 345 678\nWORK | +855 23 456 789"
+    },
+    {
+     "name": "emails",
+     "label": "Emails (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "dara@example.com",
+     "example": "dara@example.com"
+    },
+    {
+     "name": "url",
+     "label": "Website",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com",
+     "placeholder": "https://",
+     "example": "https://example.com"
+    },
+    {
+     "name": "street",
+     "label": "Street",
+     "type": "text",
+     "required": false,
+     "default": "12 Street 51",
+     "example": "12 Street 51"
+    },
+    {
+     "name": "city",
+     "label": "City",
+     "type": "text",
+     "required": false,
+     "default": "Phnom Penh",
+     "example": "Phnom Penh"
+    },
+    {
+     "name": "country",
+     "label": "Country",
+     "type": "text",
+     "required": false,
+     "default": "Cambodia",
+     "example": "Cambodia"
+    },
+    {
+     "name": "note",
+     "label": "Note",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "example": "Met at conference"
+    },
+    {
+     "name": "vcf",
+     "label": "vCard text to read",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "BEGIN:VCARD",
+     "example": "BEGIN:VCARD\nVERSION:3.0\nFN:Dara Sok\nN:Sok;Dara;;;\nTEL;TYPE=CELL:+855 12 345 678\nEMAIL:dara@example.com\nEND:VCARD"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "slack-discord-embed-block-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "platform",
+     "label": "Platform",
+     "type": "select",
+     "default": "discord",
+     "options": [
+      {
+       "value": "discord",
+       "label": "Discord embed"
+      },
+      {
+       "value": "slack",
+       "label": "Slack Block Kit"
+      }
+     ]
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "Deploy finished",
+     "example": "Deploy finished"
+    },
+    {
+     "name": "message",
+     "label": "Message",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Version 2.4.1 is live on production.",
+     "example": "Version 2.4.1 is live on production.\nAll health checks passed."
+    },
+    {
+     "name": "color",
+     "label": "Color",
+     "type": "text",
+     "required": false,
+     "default": "#2ECC71",
+     "placeholder": "#2ECC71",
+     "example": "#2ECC71"
+    },
+    {
+     "name": "fields",
+     "label": "Fields (name | value, one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Environment | production",
+     "example": "Environment | production\nDuration | 3m 12s\nCommit | a1b2c3d"
+    },
+    {
+     "name": "url",
+     "label": "Title link (optional)",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/deploys/241",
+     "placeholder": "https://",
+     "example": "https://example.com/deploys/241"
+    },
+    {
+     "name": "footer",
+     "label": "Footer",
+     "type": "text",
+     "required": false,
+     "default": "CI bot",
+     "example": "CI bot"
+    },
+    {
+     "name": "button_text",
+     "label": "Slack button text (optional)",
+     "type": "text",
+     "required": false,
+     "default": "View deploy",
+     "example": "View deploy"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "email-campaign-deliverability-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "sent",
+     "label": "Emails sent",
+     "type": "number",
+     "min": 1,
+     "max": 100000000,
+     "default": 10000
+    },
+    {
+     "name": "delivered",
+     "label": "Delivered (0 = sent minus bounced)",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "default": 9700
+    },
+    {
+     "name": "opens",
+     "label": "Unique opens",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "default": 2300
+    },
+    {
+     "name": "clicks",
+     "label": "Unique clicks",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "default": 410
+    },
+    {
+     "name": "bounces",
+     "label": "Bounces (hard + soft)",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "default": 300
+    },
+    {
+     "name": "complaints",
+     "label": "Spam complaints",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "default": 12
+    },
+    {
+     "name": "unsubs",
+     "label": "Unsubscribes",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "default": 25
+    }
+   ]
+  }
+ },
+ {
+  "slug": "newsletter-reading-time-link-auditor",
+  "definition": {
+   "options": [
+    {
+     "name": "html",
+     "label": "Newsletter HTML or text",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "<html><body><h1>December news</h1><p>Hello! Read our guide and see the offer.</p",
+     "example": "<html><body><h1>December news</h1><p>Hello! Read our guide and see the offer.</p><a href=\"http://example.com/guide\">Click here</a> <a href=\"https://example.com/\">https://other.com/</a> <a href=\"\">empty</a><img src=\"https://example.com/a.png\"><p><a href=\"https://example.com/unsubscribe\">Unsubscribe</a></p></body></html>"
+    },
+    {
+     "name": "wpm",
+     "label": "Reading speed (words per minute)",
+     "type": "number",
+     "min": 100,
+     "max": 400,
+     "default": 220
+    }
+   ]
+  }
+ },
+ {
+  "slug": "plain-text-to-html-email-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Plain text",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Hello team,",
+     "example": "Hello team,\n\nHere are the updates:\n- Server migrated\n- **Backup** verified\n- Docs at https://example.com/docs\n\nThanks,\nDara"
+    },
+    {
+     "name": "color",
+     "label": "Link color",
+     "type": "text",
+     "required": false,
+     "default": "#1A73E8",
+     "placeholder": "#1A73E8",
+     "example": "#1A73E8"
+    },
+    {
+     "name": "wrap",
+     "label": "Wrap in a full HTML page",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "eml-attachment-text-extractor",
+  "definition": {
+   "options": [
+    {
+     "name": "show_html",
+     "label": "Also return the HTML body",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "max_chars",
+     "label": "Longest body to return (characters)",
+     "type": "number",
+     "min": 500,
+     "max": 200000,
+     "default": 20000
+    }
+   ]
+  }
+ },
+ {
+  "slug": "email-list-domain-grouper-cleaner",
+  "definition": {
+   "options": [
+    {
+     "name": "emails",
+     "label": "Addresses (one per line or comma separated)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Alice@Example.com",
+     "example": "Alice@Example.com\nbob@gmial.com\nalice@example.com\ncarol@example.org\nbad@@x\n dan@example.com "
+    },
+    {
+     "name": "fix_typos",
+     "label": "Fix common domain typos (gmial.com -> gmail.com)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "drop_role",
+     "label": "Remove role addresses (info@, admin@)",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "drop_disposable",
+     "label": "Remove disposable domains",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "report",
+     "options": [
+      {
+       "value": "report",
+       "label": "Report"
+      },
+      {
+       "value": "csv",
+       "label": "Download CSV"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "professional-email-template-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "template",
+     "label": "Template",
+     "type": "select",
+     "default": "follow_up",
+     "options": [
+      {
+       "value": "follow_up",
+       "label": "Follow-up"
+      },
+      {
+       "value": "meeting",
+       "label": "Meeting request"
+      },
+      {
+       "value": "apology",
+       "label": "Apology"
+      },
+      {
+       "value": "thanks",
+       "label": "Thank you"
+      },
+      {
+       "value": "decline",
+       "label": "Polite decline"
+      },
+      {
+       "value": "invoice",
+       "label": "Payment reminder"
+      },
+      {
+       "value": "intro",
+       "label": "Introduction"
+      }
+     ]
+    },
+    {
+     "name": "to",
+     "label": "Recipient name",
+     "type": "text",
+     "required": false,
+     "default": "Sokha",
+     "example": "Sokha"
+    },
+    {
+     "name": "me",
+     "label": "Your name",
+     "type": "text",
+     "required": false,
+     "default": "Dara",
+     "example": "Dara"
+    },
+    {
+     "name": "topic",
+     "label": "Topic",
+     "type": "text",
+     "required": false,
+     "default": "the Q4 proposal",
+     "example": "the Q4 proposal"
+    },
+    {
+     "name": "date",
+     "label": "Date or deadline",
+     "type": "text",
+     "required": false,
+     "default": "Friday 12 December",
+     "example": "Friday 12 December"
+    },
+    {
+     "name": "detail",
+     "label": "Extra detail (optional)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "I have attached the latest figures.",
+     "example": "I have attached the latest figures."
+    },
+    {
+     "name": "tone",
+     "label": "Tone",
+     "type": "select",
+     "default": "neutral",
+     "options": [
+      {
+       "value": "formal",
+       "label": "Formal"
+      },
+      {
+       "value": "neutral",
+       "label": "Neutral"
+      },
+      {
+       "value": "friendly",
+       "label": "Friendly"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,1198 @@
+[
+ {
+  "slug": "dockerfile-linter-best-practices",
+  "definition": {
+   "options": [
+    {
+     "name": "dockerfile",
+     "label": "Dockerfile",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "FROM node:latest",
+     "example": "FROM node:latest\nWORKDIR /app\nCOPY . .\nRUN npm install\nRUN apt-get update && apt-get install -y curl\nENV API_KEY=abc123\nCMD [\"node\", \"server.js\"]"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "docker-compose-validator-mapper",
+  "definition": {
+   "options": [
+    {
+     "name": "compose",
+     "label": "docker-compose.yml",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "services:",
+     "example": "services:\n  web:\n    image: nginx:1.27\n    ports:\n      - \"8080:80\"\n    depends_on: [api]\n    networks: [front]\n  api:\n    build: ./api\n    ports:\n      - \"8080:3000\"\n    depends_on:\n      db:\n        condition: service_healthy\n    volumes:\n      - data:/var/lib/data\n  db:\n    image: postgres:16\n    volumes:\n      - pgdata:/var/lib/postgresql/data\nvolumes:\n  data:\nnetworks:\n  front:\n"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "nginx-server-block-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Type",
+     "type": "select",
+     "default": "proxy",
+     "options": [
+      {
+       "value": "proxy",
+       "label": "Reverse proxy"
+      },
+      {
+       "value": "spa",
+       "label": "Static single-page app"
+      },
+      {
+       "value": "redirect",
+       "label": "HTTP to HTTPS redirect only"
+      }
+     ]
+    },
+    {
+     "name": "server_name",
+     "label": "Server name(s)",
+     "type": "text",
+     "required": false,
+     "default": "example.com www.example.com",
+     "placeholder": "example.com",
+     "example": "example.com www.example.com"
+    },
+    {
+     "name": "upstream",
+     "label": "Proxy target (proxy type)",
+     "type": "text",
+     "required": false,
+     "default": "http://127.0.0.1:3000",
+     "placeholder": "http://127.0.0.1:3000",
+     "example": "http://127.0.0.1:3000"
+    },
+    {
+     "name": "root",
+     "label": "Web root (static type)",
+     "type": "text",
+     "required": false,
+     "default": "/var/www/example/dist",
+     "placeholder": "/var/www/site",
+     "example": "/var/www/example/dist"
+    },
+    {
+     "name": "ssl",
+     "label": "Use HTTPS",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "cert",
+     "label": "Certificate file",
+     "type": "text",
+     "required": false,
+     "default": "/etc/letsencrypt/live/example.com/fullchain.pem",
+     "example": "/etc/letsencrypt/live/example.com/fullchain.pem"
+    },
+    {
+     "name": "key",
+     "label": "Private key file",
+     "type": "text",
+     "required": false,
+     "default": "/etc/letsencrypt/live/example.com/privkey.pem",
+     "example": "/etc/letsencrypt/live/example.com/privkey.pem"
+    },
+    {
+     "name": "hsts",
+     "label": "Add HSTS header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "gzip",
+     "label": "Turn on gzip",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "ws",
+     "label": "Allow WebSocket upgrade (proxy)",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "max_body",
+     "label": "Largest upload (MB)",
+     "type": "number",
+     "min": 1,
+     "max": 10240,
+     "default": 20
+    }
+   ]
+  }
+ },
+ {
+  "slug": "apache-htaccess-rule-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "https",
+     "label": "Redirect HTTP to HTTPS",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "www",
+     "label": "www handling",
+     "type": "select",
+     "default": "none",
+     "options": [
+      {
+       "value": "none",
+       "label": "Leave as is"
+      },
+      {
+       "value": "add",
+       "label": "Always use www"
+      },
+      {
+       "value": "remove",
+       "label": "Remove www"
+      }
+     ]
+    },
+    {
+     "name": "spa",
+     "label": "Single-page app fallback to index.html",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "gzip",
+     "label": "Compress text files",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "cache_days",
+     "label": "Cache static files for (days, 0 = off)",
+     "type": "number",
+     "min": 0,
+     "max": 365,
+     "default": 30
+    },
+    {
+     "name": "security",
+     "label": "Add security headers",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "allow",
+     "label": "Only allow these IPs (one per line, optional)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "203.0.113.5",
+     "example": "203.0.113.5\n198.51.100.0/24"
+    },
+    {
+     "name": "deny",
+     "label": "Block these IPs (one per line, optional)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "192.0.2.10",
+     "example": "192.0.2.10"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "systemd-service-timer-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "Service name",
+     "type": "text",
+     "required": false,
+     "default": "myapp",
+     "placeholder": "myapp",
+     "example": "myapp"
+    },
+    {
+     "name": "description",
+     "label": "Description",
+     "type": "text",
+     "required": false,
+     "default": "My application",
+     "placeholder": "My application",
+     "example": "My application"
+    },
+    {
+     "name": "exec_start",
+     "label": "Command to run (full path)",
+     "type": "text",
+     "required": false,
+     "default": "/usr/bin/node /opt/myapp/server.js",
+     "placeholder": "/opt/myapp/run.sh",
+     "example": "/usr/bin/node /opt/myapp/server.js"
+    },
+    {
+     "name": "user",
+     "label": "Run as user",
+     "type": "text",
+     "required": false,
+     "default": "myapp",
+     "placeholder": "myapp",
+     "example": "myapp"
+    },
+    {
+     "name": "workdir",
+     "label": "WorkingDirectory",
+     "type": "text",
+     "required": false,
+     "default": "/opt/myapp",
+     "placeholder": "/opt/myapp",
+     "example": "/opt/myapp"
+    },
+    {
+     "name": "env_file",
+     "label": "EnvironmentFile (optional)",
+     "type": "text",
+     "required": false,
+     "default": "/etc/myapp/myapp.env",
+     "example": "/etc/myapp/myapp.env"
+    },
+    {
+     "name": "restart",
+     "label": "Restart",
+     "type": "select",
+     "default": "on-failure",
+     "options": [
+      {
+       "value": "no",
+       "label": "Never"
+      },
+      {
+       "value": "on-failure",
+       "label": "On failure"
+      },
+      {
+       "value": "always",
+       "label": "Always"
+      }
+     ]
+    },
+    {
+     "name": "type",
+     "label": "Service type",
+     "type": "select",
+     "default": "simple",
+     "options": [
+      {
+       "value": "simple",
+       "label": "Long running (simple)"
+      },
+      {
+       "value": "oneshot",
+       "label": "Runs once (oneshot)"
+      }
+     ]
+    },
+    {
+     "name": "harden",
+     "label": "Add hardening options",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "on_calendar",
+     "label": "Timer schedule, OnCalendar (empty = no timer)",
+     "type": "text",
+     "required": false,
+     "default": "*-*-* 03:00:00",
+     "placeholder": "daily",
+     "example": "*-*-* 03:00:00"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "cron-next-runs-systemd-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Input is",
+     "type": "select",
+     "default": "cron",
+     "options": [
+      {
+       "value": "cron",
+       "label": "A cron expression"
+      },
+      {
+       "value": "calendar",
+       "label": "A systemd OnCalendar value"
+      }
+     ]
+    },
+    {
+     "name": "expr",
+     "label": "Expression",
+     "type": "text",
+     "required": false,
+     "default": "30 2 * * 1-5",
+     "placeholder": "*/15 * * * *",
+     "example": "30 2 * * 1-5"
+    },
+    {
+     "name": "start",
+     "label": "Count from (YYYY-MM-DD HH:MM)",
+     "type": "text",
+     "required": false,
+     "default": "2026-01-01 00:00",
+     "placeholder": "2026-01-01 00:00",
+     "example": "2026-01-01 00:00"
+    },
+    {
+     "name": "count",
+     "label": "How many runs",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 10
+    }
+   ]
+  }
+ },
+ {
+  "slug": "kubernetes-yaml-manifest-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "App name",
+     "type": "text",
+     "required": false,
+     "default": "web",
+     "placeholder": "web",
+     "example": "web"
+    },
+    {
+     "name": "image",
+     "label": "Image",
+     "type": "text",
+     "required": false,
+     "default": "nginx:1.27",
+     "placeholder": "nginx:1.27",
+     "example": "nginx:1.27"
+    },
+    {
+     "name": "replicas",
+     "label": "Replicas",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 2
+    },
+    {
+     "name": "port",
+     "label": "Container port",
+     "type": "number",
+     "min": 1,
+     "max": 65535,
+     "default": 8080
+    },
+    {
+     "name": "namespace",
+     "label": "Namespace",
+     "type": "text",
+     "required": false,
+     "default": "default",
+     "placeholder": "default",
+     "example": "default"
+    },
+    {
+     "name": "cpu_req",
+     "label": "CPU request",
+     "type": "text",
+     "required": false,
+     "default": "100m",
+     "placeholder": "100m",
+     "example": "100m"
+    },
+    {
+     "name": "cpu_lim",
+     "label": "CPU limit",
+     "type": "text",
+     "required": false,
+     "default": "500m",
+     "placeholder": "500m",
+     "example": "500m"
+    },
+    {
+     "name": "mem_req",
+     "label": "Memory request",
+     "type": "text",
+     "required": false,
+     "default": "128Mi",
+     "placeholder": "128Mi",
+     "example": "128Mi"
+    },
+    {
+     "name": "mem_lim",
+     "label": "Memory limit",
+     "type": "text",
+     "required": false,
+     "default": "256Mi",
+     "placeholder": "256Mi",
+     "example": "256Mi"
+    },
+    {
+     "name": "probe_path",
+     "label": "Health check path",
+     "type": "text",
+     "required": false,
+     "default": "/healthz",
+     "placeholder": "/healthz",
+     "example": "/healthz"
+    },
+    {
+     "name": "host",
+     "label": "Ingress host (empty = no Ingress)",
+     "type": "text",
+     "required": false,
+     "default": "app.example.com",
+     "example": "app.example.com"
+    },
+    {
+     "name": "tls",
+     "label": "TLS on the Ingress",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "env-diff-example-sanitizer",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "What to do",
+     "type": "select",
+     "default": "diff",
+     "options": [
+      {
+       "value": "diff",
+       "label": "Compare two files"
+      },
+      {
+       "value": "sanitize",
+       "label": "Make .env.example from the first file"
+      }
+     ]
+    },
+    {
+     "name": "a",
+     "label": ".env (first / old / real)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "APP_ENV=production",
+     "example": "APP_ENV=production\nDB_HOST=db.internal\nDB_PASSWORD=s3cret\nAPI_TOKEN=abc123\nPORT=8080\n"
+    },
+    {
+     "name": "b",
+     "label": ".env (second / new, compare only)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "APP_ENV=staging",
+     "example": "APP_ENV=staging\nDB_HOST=db.internal\nPORT=8080\nNEW_FLAG=true\n"
+    },
+    {
+     "name": "keep_plain",
+     "label": "Keep non-secret values in the example",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "nginx-apache-access-log-analyzer",
+  "definition": {
+   "options": [
+    {
+     "name": "log",
+     "label": "Access log lines",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "203.0.113.5 - - [10/Oct/2026:13:55:36 +0000] \"GET /index.html HTTP/1.1\" 200 2326",
+     "example": "203.0.113.5 - - [10/Oct/2026:13:55:36 +0000] \"GET /index.html HTTP/1.1\" 200 2326 \"-\" \"Mozilla/5.0\"\n203.0.113.5 - - [10/Oct/2026:13:55:40 +0000] \"GET /api/users?id=4 HTTP/1.1\" 500 120 \"-\" \"curl/8.0\"\n198.51.100.7 - - [10/Oct/2026:13:56:01 +0000] \"POST /login HTTP/1.1\" 302 0 \"-\" \"Mozilla/5.0\"\n198.51.100.7 - - [10/Oct/2026:13:56:05 +0000] \"GET /missing HTTP/1.1\" 404 153 \"-\" \"Mozilla/5.0\""
+    },
+    {
+     "name": "top",
+     "label": "How many top items",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "strip_query",
+     "label": "Ignore ?query part of paths",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "linux-cli-command-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "task",
+     "label": "Task",
+     "type": "select",
+     "default": "tar-create",
+     "options": [
+      {
+       "value": "tar-create",
+       "label": "tar: create archive"
+      },
+      {
+       "value": "tar-extract",
+       "label": "tar: extract archive"
+      },
+      {
+       "value": "tar-list",
+       "label": "tar: list archive"
+      },
+      {
+       "value": "rsync",
+       "label": "rsync: copy a folder"
+      },
+      {
+       "value": "find",
+       "label": "find: search files"
+      },
+      {
+       "value": "ufw-allow",
+       "label": "ufw: allow a port"
+      },
+      {
+       "value": "ufw-deny",
+       "label": "ufw: deny a port"
+      },
+      {
+       "value": "ufw-limit",
+       "label": "ufw: rate-limit a port"
+      },
+      {
+       "value": "journal-unit",
+       "label": "journalctl: logs of a unit"
+      },
+      {
+       "value": "journal-errors",
+       "label": "journalctl: errors only"
+      }
+     ]
+    },
+    {
+     "name": "path",
+     "label": "Path / archive / source / unit",
+     "type": "text",
+     "required": false,
+     "default": "/var/www",
+     "placeholder": "/var/www",
+     "example": "/var/www"
+    },
+    {
+     "name": "dest",
+     "label": "Archive / destination folder",
+     "type": "text",
+     "required": false,
+     "default": "backup.tar.gz",
+     "placeholder": "backup.tar.gz",
+     "example": "backup.tar.gz"
+    },
+    {
+     "name": "pattern",
+     "label": "Name pattern (find)",
+     "type": "text",
+     "required": false,
+     "default": "*.log",
+     "placeholder": "*.log",
+     "example": "*.log"
+    },
+    {
+     "name": "older_days",
+     "label": "Older than days (find, 0 = any)",
+     "type": "number",
+     "min": 0,
+     "max": 36500,
+     "default": 0
+    },
+    {
+     "name": "size",
+     "label": "Size filter (find, like +100M, empty = any)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "+100M",
+     "example": "+100M"
+    },
+    {
+     "name": "port",
+     "label": "Port (ufw)",
+     "type": "number",
+     "min": 1,
+     "max": 65535,
+     "default": 443
+    },
+    {
+     "name": "proto",
+     "label": "Protocol (ufw)",
+     "type": "select",
+     "default": "tcp",
+     "options": [
+      {
+       "value": "tcp",
+       "label": "TCP"
+      },
+      {
+       "value": "udp",
+       "label": "UDP"
+      }
+     ]
+    },
+    {
+     "name": "from_ip",
+     "label": "From IP (ufw, empty = anywhere)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "203.0.113.5",
+     "example": "203.0.113.5"
+    },
+    {
+     "name": "since",
+     "label": "Since (journalctl)",
+     "type": "text",
+     "required": false,
+     "default": "1 hour ago",
+     "placeholder": "1 hour ago",
+     "example": "1 hour ago"
+    },
+    {
+     "name": "lines",
+     "label": "Lines (journalctl)",
+     "type": "number",
+     "min": 1,
+     "max": 100000,
+     "default": 200
+    },
+    {
+     "name": "dry_run",
+     "label": "Dry run (rsync)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delete_extra",
+     "label": "Delete extra files at destination (rsync)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tls-ssl-cipher-config-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "server",
+     "label": "Server",
+     "type": "select",
+     "default": "nginx",
+     "options": [
+      {
+       "value": "nginx",
+       "label": "Nginx"
+      },
+      {
+       "value": "apache",
+       "label": "Apache"
+      },
+      {
+       "value": "caddy",
+       "label": "Caddy"
+      },
+      {
+       "value": "haproxy",
+       "label": "HAProxy"
+      }
+     ]
+    },
+    {
+     "name": "profile",
+     "label": "Profile",
+     "type": "select",
+     "default": "intermediate",
+     "options": [
+      {
+       "value": "intermediate",
+       "label": "Intermediate (TLS 1.2 + 1.3, wide support)"
+      },
+      {
+       "value": "modern",
+       "label": "Modern (TLS 1.3 only)"
+      }
+     ]
+    },
+    {
+     "name": "hsts",
+     "label": "HSTS header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "ocsp",
+     "label": "OCSP stapling",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "hosts-file-formatter-deduplicator",
+  "definition": {
+   "options": [
+    {
+     "name": "hosts",
+     "label": "hosts file",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "127.0.0.1 localhost",
+     "example": "127.0.0.1 localhost\n127.0.0.1   localhost   dev.local\n192.168.1.10 nas.local   # storage\n192.168.1.10 nas.local\n::1 localhost ip6-localhost\n10.0.0.5 app.local\n10.0.0.6 app.local"
+    },
+    {
+     "name": "sort",
+     "label": "Sort by IP address",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "keep_comments",
+     "label": "Keep end-of-line comments",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ssh-config-file-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "hosts",
+     "label": "Hosts: alias | hostname | user | port | identity file | jump host | forward (local:remotehost:remoteport)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "web | 203.0.113.10 | deploy | 22 | ~/.ssh/id_ed25519 | |",
+     "example": "web | 203.0.113.10 | deploy | 22 | ~/.ssh/id_ed25519 | |\ndb | 10.0.0.5 | admin | 2222 | ~/.ssh/id_ed25519 | web | 5433:localhost:5432"
+    },
+    {
+     "name": "defaults",
+     "label": "Add keep-alive defaults (Host *)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "identities_only",
+     "label": "IdentitiesOnly yes",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gitignore-template-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "stacks",
+     "label": "Stacks (comma separated)",
+     "type": "text",
+     "required": false,
+     "default": "node, nextjs, macos, vscode, env",
+     "placeholder": "python, java, docker",
+     "example": "node, nextjs, macos, vscode, env"
+    },
+    {
+     "name": "extra",
+     "label": "Extra rules (comma separated, optional)",
+     "type": "text",
+     "required": false,
+     "default": "*.local, tmp/",
+     "placeholder": "tmp/",
+     "example": "*.local, tmp/"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "github-actions-ci-workflow-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "kind",
+     "label": "Project type",
+     "type": "select",
+     "default": "node",
+     "options": [
+      {
+       "value": "node",
+       "label": "Node.js"
+      },
+      {
+       "value": "python",
+       "label": "Python"
+      },
+      {
+       "value": "maven",
+       "label": "Java / Maven"
+      },
+      {
+       "value": "docker",
+       "label": "Docker build"
+      }
+     ]
+    },
+    {
+     "name": "branch",
+     "label": "Main branch",
+     "type": "text",
+     "required": false,
+     "default": "main",
+     "placeholder": "main",
+     "example": "main"
+    },
+    {
+     "name": "versions",
+     "label": "Versions to test (comma separated)",
+     "type": "text",
+     "required": false,
+     "default": "20, 22",
+     "placeholder": "20, 22",
+     "example": "20, 22"
+    },
+    {
+     "name": "test_cmd",
+     "label": "Test command (optional)",
+     "type": "text",
+     "required": false,
+     "default": "npm test",
+     "example": "npm test"
+    },
+    {
+     "name": "pr",
+     "label": "Also run on pull-request events",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "log-level-stacktrace-filter",
+  "definition": {
+   "options": [
+    {
+     "name": "log",
+     "label": "Log text",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "2026-10-10 10:00:01 INFO  Started app",
+     "example": "2026-10-10 10:00:01 INFO  Started app\n2026-10-10 10:00:05 ERROR Failed order 1001\njava.lang.NullPointerException: user was null\n\tat com.shop.Order.save(Order.java:42)\n\tat com.shop.Api.handle(Api.java:10)\n2026-10-10 10:00:09 WARN  Slow query 1200 ms\n2026-10-10 10:01:05 ERROR Failed order 1002\njava.lang.NullPointerException: user was null\n\tat com.shop.Order.save(Order.java:42)"
+    },
+    {
+     "name": "error",
+     "label": "Show ERROR (also FATAL, SEVERE, CRITICAL)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "warn",
+     "label": "Show WARN",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "info",
+     "label": "Show INFO",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "debug",
+     "label": "Show DEBUG and TRACE",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "max_lines",
+     "label": "Most lines to show",
+     "type": "number",
+     "min": 1,
+     "max": 5000,
+     "default": 200
+    }
+   ]
+  }
+ },
+ {
+  "slug": "raid-disk-capacity-iops-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "level",
+     "label": "RAID level",
+     "type": "select",
+     "default": "5",
+     "options": [
+      {
+       "value": "0",
+       "label": "RAID 0"
+      },
+      {
+       "value": "1",
+       "label": "RAID 1"
+      },
+      {
+       "value": "5",
+       "label": "RAID 5"
+      },
+      {
+       "value": "6",
+       "label": "RAID 6"
+      },
+      {
+       "value": "10",
+       "label": "RAID 10"
+      }
+     ]
+    },
+    {
+     "name": "disks",
+     "label": "Number of disks",
+     "type": "number",
+     "min": 2,
+     "max": 128,
+     "default": 4
+    },
+    {
+     "name": "size_tb",
+     "label": "Size of each disk (TB)",
+     "type": "number",
+     "min": 0.1,
+     "max": 1000,
+     "default": 4
+    },
+    {
+     "name": "disk_iops",
+     "label": "IOPS of one disk",
+     "type": "number",
+     "min": 1,
+     "max": 10000000,
+     "default": 150
+    },
+    {
+     "name": "read_pct",
+     "label": "Reads in your workload (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 70
+    }
+   ]
+  }
+ },
+ {
+  "slug": "server-bandwidth-transfer-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "hits",
+     "label": "Hits per day",
+     "type": "number",
+     "min": 0,
+     "max": 100000000000,
+     "default": 500000
+    },
+    {
+     "name": "payload_kb",
+     "label": "Average response size (KB)",
+     "type": "number",
+     "min": 0.01,
+     "max": 10000000,
+     "default": 250
+    },
+    {
+     "name": "cache_pct",
+     "label": "Served from a CDN / cache that does not count (%)",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "default": 0
+    },
+    {
+     "name": "peak_factor",
+     "label": "Peak to average ratio",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 4
+    },
+    {
+     "name": "days",
+     "label": "Days in month",
+     "type": "number",
+     "min": 28,
+     "max": 31,
+     "default": 30
+    },
+    {
+     "name": "file_gb",
+     "label": "File to transfer (GB)",
+     "type": "number",
+     "min": 0.001,
+     "max": 1000000,
+     "default": 10
+    },
+    {
+     "name": "link_mbps",
+     "label": "Link speed (Mbps)",
+     "type": "number",
+     "min": 1,
+     "max": 1000000,
+     "default": 1000
+    },
+    {
+     "name": "efficiency",
+     "label": "Real link efficiency (%)",
+     "type": "number",
+     "min": 10,
+     "max": 100,
+     "default": 90
+    }
+   ]
+  }
+ },
+ {
+  "slug": "jvm-heap-memory-swap-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "host_gb",
+     "label": "Server RAM (GB)",
+     "type": "number",
+     "min": 0.5,
+     "max": 4096,
+     "default": 16
+    },
+    {
+     "name": "app_share",
+     "label": "Share of RAM for this Java app (%)",
+     "type": "number",
+     "min": 10,
+     "max": 100,
+     "default": 75
+    },
+    {
+     "name": "threads",
+     "label": "Approximate number of threads",
+     "type": "number",
+     "min": 1,
+     "max": 100000,
+     "default": 200
+    },
+    {
+     "name": "metaspace_mb",
+     "label": "Metaspace (MB)",
+     "type": "number",
+     "min": 32,
+     "max": 8192,
+     "default": 256
+    },
+    {
+     "name": "os_reserve_mb",
+     "label": "Memory kept for the OS (MB)",
+     "type": "number",
+     "min": 128,
+     "max": 65536,
+     "default": 1024
+    },
+    {
+     "name": "hibernate",
+     "label": "Use swap for hibernation",
+     "type": "select",
+     "default": "no",
+     "options": [
+      {
+       "value": "no",
+       "label": "No (server)"
+      },
+      {
+       "value": "yes",
+       "label": "Yes (laptop)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "well-known-port-protocol-lookup",
+  "definition": {
+   "options": [
+    {
+     "name": "query",
+     "label": "Port number, range or service name",
+     "type": "text",
+     "required": false,
+     "default": "5432",
+     "placeholder": "443, 8000-8100 or redis",
+     "example": "5432"
+    },
+    {
+     "name": "proto",
+     "label": "Protocol",
+     "type": "select",
+     "default": "any",
+     "options": [
+      {
+       "value": "any",
+       "label": "Any"
+      },
+      {
+       "value": "tcp",
+       "label": "TCP"
+      },
+      {
+       "value": "udp",
+       "label": "UDP"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

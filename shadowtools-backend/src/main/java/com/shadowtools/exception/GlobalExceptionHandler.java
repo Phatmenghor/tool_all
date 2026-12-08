@@ -300,6 +300,30 @@ public class GlobalExceptionHandler {
                         Map.of("errorCode", "MISSING_PARAMETER", "field", ex.getParameterName())));
     }
 
+    // A request sent with the wrong body type (e.g. a plain form to the multipart job endpoint) is a client error, not a 500.
+    @ExceptionHandler(org.springframework.web.HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ApiResponse<Object>> handleMediaTypeNotSupported(
+            org.springframework.web.HttpMediaTypeNotSupportedException ex) {
+        List<String> supported = ex.getSupportedMediaTypes().stream().map(Object::toString).collect(Collectors.toList());
+        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE)
+                .body(ApiResponse.failure(
+                        "This request must be sent as " + (supported.isEmpty() ? "a supported content type" : String.join(" or ", supported)) + ".",
+                        Map.of("errorCode", "UNSUPPORTED_MEDIA_TYPE", "supportedMediaTypes", supported)));
+    }
+
+    // A multipart request that is malformed or misses a required part.
+    @ExceptionHandler({org.springframework.web.multipart.support.MissingServletRequestPartException.class,
+            org.springframework.web.multipart.MultipartException.class})
+    public ResponseEntity<ApiResponse<Object>> handleBadMultipart(Exception ex) {
+        if (ex instanceof MaxUploadSizeExceededException tooLarge) {
+            return handleUploadTooLarge(tooLarge);
+        }
+        log.warn("Bad multipart request: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ApiResponse.failure("The upload could not be read. Please choose the files again.",
+                        Map.of("errorCode", "INVALID_MULTIPART")));
+    }
+
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiResponse<Object>> handleTypeMismatch(
             MethodArgumentTypeMismatchException ex) {

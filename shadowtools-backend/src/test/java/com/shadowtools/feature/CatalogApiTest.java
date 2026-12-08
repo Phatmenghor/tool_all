@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -288,6 +289,53 @@ class CatalogApiTest extends AbstractApiTest {
             JsonNode t = body(mvc.perform(get("/api/v1/public/tools/" + serverSlug)).andExpect(status().isOk()).andReturn()).path("data").path("tool");
             assertThat(t.path("strategy").asText()).as(serverSlug).isEqualTo("SERVER_PYTHON");
         }
+    }
+
+    /** category slug -> {CLIENT_SIDE, SERVER_PYTHON} after the browser migration (V33-V36). */
+    private static final Map<String, int[]> STRATEGY_BY_CATEGORY = Map.ofEntries(
+            Map.entry("pdf-tools", new int[]{54, 8}), Map.entry("image-tools", new int[]{58, 2}),
+            Map.entry("developer-tools", new int[]{68, 0}), Map.entry("text-tools", new int[]{30, 0}),
+            Map.entry("file-archive-tools", new int[]{28, 0}), Map.entry("document-office-tools", new int[]{24, 10}),
+            Map.entry("data-csv-tools", new int[]{24, 0}), Map.entry("qr-barcode-tools", new int[]{22, 0}),
+            Map.entry("calculator-tools", new int[]{28, 0}), Map.entry("date-time-tools", new int[]{30, 0}),
+            Map.entry("unit-conversion-tools", new int[]{28, 0}), Map.entry("random-generator-tools", new int[]{26, 0}),
+            Map.entry("color-tools", new int[]{22, 0}), Map.entry("font-typography-tools", new int[]{20, 2}),
+            Map.entry("gif-animation-tools", new int[]{19, 1}), Map.entry("seo-website-tools", new int[]{20, 0}),
+            Map.entry("security-privacy-tools", new int[]{20, 0}), Map.entry("data-visualization-tools", new int[]{20, 0}),
+            Map.entry("social-media-tools", new int[]{20, 0}), Map.entry("accounting-invoicing-tools", new int[]{20, 0}),
+            Map.entry("business-ecommerce-tools", new int[]{20, 0}), Map.entry("printing-scanning-tools", new int[]{20, 0}),
+            Map.entry("project-productivity-tools", new int[]{20, 0}), Map.entry("education-career-forms-tools", new int[]{20, 0}),
+            Map.entry("location-geography-tools", new int[]{20, 0}), Map.entry("real-estate-tools", new int[]{20, 0}),
+            Map.entry("engineering-science-tools", new int[]{20, 0}), Map.entry("health-fitness-tools", new int[]{20, 0}),
+            Map.entry("cooking-recipe-tools", new int[]{20, 0}), Map.entry("audio-tools", new int[]{0, 20}),
+            Map.entry("video-tools", new int[]{0, 25}), Map.entry("database-tools", new int[]{20, 0}),
+            Map.entry("system-admin-tools", new int[]{20, 0}), Map.entry("api-integration-tools", new int[]{20, 0}),
+            Map.entry("email-communication-tools", new int[]{18, 0}), Map.entry("household-daily-life-tools", new int[]{20, 0}),
+            Map.entry("ai-prompt-utilities", new int[]{16, 0}), Map.entry("legal-compliance-tools", new int[]{14, 0}));
+
+    @Test
+    void everyCategoryHasTheExpectedClientAndServerSplit() throws Exception {
+        Map<String, int[]> actual = new HashMap<>();
+        int seen = 0;
+        for (int page = 1; page <= 20; page++) {
+            JsonNode list = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"pageSize\":100,\"pageNo\":" + page + "}")).andReturn()).path("data");
+            JsonNode content = list.path("content");
+            if (content.isEmpty()) break;
+            for (JsonNode n : content) {
+                int[] c = actual.computeIfAbsent(n.path("categorySlug").asText(), k -> new int[2]);
+                String strategy = n.path("strategy").asText();
+                if ("CLIENT_SIDE".equals(strategy)) c[0]++;
+                else if ("SERVER_PYTHON".equals(strategy)) c[1]++;
+                else throw new AssertionError(n.path("slug").asText() + " has unexpected strategy " + strategy);
+                seen++;
+            }
+        }
+        assertThat(seen).isEqualTo(957);
+        assertThat(actual.keySet()).containsExactlyInAnyOrderElementsOf(STRATEGY_BY_CATEGORY.keySet());
+        STRATEGY_BY_CATEGORY.forEach((cat, want) -> assertThat(actual.get(cat)).as(cat).containsExactly(want));
+        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(889);
+        assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(68);
     }
 
     @Test

@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Phnom Penh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.9282,
+          11.5564
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Siem Reap"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8565,
+          13.3633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            104.9282,
+            11.5564
+          ],
+          [
+            103.8565,
+            13.3633
+          ]
+        ]
+      }
+    }
+  ]
+}

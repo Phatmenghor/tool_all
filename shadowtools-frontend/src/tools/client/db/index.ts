@@ -1,7 +1,7 @@
 /* All 20 Database Tools (100% browser-side, port of db_tools.py + sql.js for SQLite). */
 import ExcelJS from "exceljs";
 import initSqlJs, { type Database, type SqlJsStatic } from "sql.js";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/database-tools.json";
+import catalog from "../specs/database-tools.json";
 import { addDays, iso } from "../shared/dates";
 import { formatG, pyFixed, pyRound, splitLines } from "../shared/py";
 import { PyRandom, Rng } from "../shared/py-random";

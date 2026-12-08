@@ -1,0 +1,1966 @@
+[
+ {
+  "slug": "jpg-to-png",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "png-to-jpg",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 90
+    },
+    {
+     "name": "background",
+     "label": "Background colour for transparent areas",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "webp-to-png",
+  "definition": {
+   "options": [
+    {
+     "name": "frames",
+     "label": "Animated or multi-page files",
+     "type": "select",
+     "default": "first",
+     "options": [
+      {
+       "value": "first",
+       "label": "First frame only"
+      },
+      {
+       "value": "all",
+       "label": "Every frame (ZIP)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "png-to-webp",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 85
+    },
+    {
+     "name": "lossless",
+     "label": "Lossless (larger file, exact pixels)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "webp-to-jpg",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 90
+    },
+    {
+     "name": "background",
+     "label": "Background colour for transparent areas",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "frames",
+     "label": "Animated or multi-page files",
+     "type": "select",
+     "default": "first",
+     "options": [
+      {
+       "value": "first",
+       "label": "First frame only"
+      },
+      {
+       "value": "all",
+       "label": "Every frame (ZIP)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "jpg-to-webp",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 85
+    },
+    {
+     "name": "lossless",
+     "label": "Lossless (larger file, exact pixels)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "bmp-to-png",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "bmp-to-jpg",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 90
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tiff-to-png",
+  "definition": {
+   "options": [
+    {
+     "name": "frames",
+     "label": "Animated or multi-page files",
+     "type": "select",
+     "default": "first",
+     "options": [
+      {
+       "value": "first",
+       "label": "First frame only"
+      },
+      {
+       "value": "all",
+       "label": "Every frame (ZIP)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tiff-to-jpg",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 90
+    },
+    {
+     "name": "background",
+     "label": "Background colour for transparent areas",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "frames",
+     "label": "Animated or multi-page files",
+     "type": "select",
+     "default": "first",
+     "options": [
+      {
+       "value": "first",
+       "label": "First frame only"
+      },
+      {
+       "value": "all",
+       "label": "Every frame (ZIP)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-to-png",
+  "definition": {
+   "options": [
+    {
+     "name": "frames",
+     "label": "Animated or multi-page files",
+     "type": "select",
+     "default": "first",
+     "options": [
+      {
+       "value": "first",
+       "label": "First frame only"
+      },
+      {
+       "value": "all",
+       "label": "Every frame (ZIP)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gif-to-jpg",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 90
+    },
+    {
+     "name": "background",
+     "label": "Background colour for transparent areas",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "frames",
+     "label": "Animated or multi-page files",
+     "type": "select",
+     "default": "first",
+     "options": [
+      {
+       "value": "first",
+       "label": "First frame only"
+      },
+      {
+       "value": "all",
+       "label": "Every frame (ZIP)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "heic-to-jpg",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 92
+    }
+   ]
+  }
+ },
+ {
+  "slug": "heic-to-png",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "svg-to-png",
+  "definition": {
+   "options": [
+    {
+     "name": "width",
+     "label": "Output width (px)",
+     "type": "number",
+     "min": 16,
+     "max": 4096,
+     "default": 1024
+    }
+   ]
+  }
+ },
+ {
+  "slug": "svg-to-jpg",
+  "definition": {
+   "options": [
+    {
+     "name": "width",
+     "label": "Output width (px)",
+     "type": "number",
+     "min": 16,
+     "max": 4096,
+     "default": 1024
+    },
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 92
+    },
+    {
+     "name": "background",
+     "label": "Background colour for transparent areas",
+     "type": "color",
+     "default": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ico-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "sizes",
+     "label": "Icon sizes",
+     "type": "select",
+     "default": "web",
+     "options": [
+      {
+       "value": "web",
+       "label": "Web (16, 32, 48)"
+      },
+      {
+       "value": "classic",
+       "label": "All classic sizes (16 to 256)"
+      },
+      {
+       "value": "small",
+       "label": "Small (16, 32)"
+      },
+      {
+       "value": "large",
+       "label": "Large (256)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ico-to-png",
+  "definition": {
+   "options": [
+    {
+     "name": "size",
+     "label": "Size to save",
+     "type": "select",
+     "default": "largest",
+     "options": [
+      {
+       "value": "largest",
+       "label": "Largest"
+      },
+      {
+       "value": "16",
+       "label": "16 px"
+      },
+      {
+       "value": "32",
+       "label": "32 px"
+      },
+      {
+       "value": "48",
+       "label": "48 px"
+      },
+      {
+       "value": "64",
+       "label": "64 px"
+      },
+      {
+       "value": "128",
+       "label": "128 px"
+      },
+      {
+       "value": "256",
+       "label": "256 px"
+      }
+     ]
+    },
+    {
+     "name": "all_sizes",
+     "label": "Save every size in the icon (ZIP)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "image-to-base64",
+  "definition": {
+   "options": [
+    {
+     "name": "style",
+     "label": "Output style",
+     "type": "select",
+     "default": "data_uri",
+     "options": [
+      {
+       "value": "data_uri",
+       "label": "Data URI"
+      },
+      {
+       "value": "raw",
+       "label": "Plain Base64"
+      },
+      {
+       "value": "css",
+       "label": "CSS background"
+      },
+      {
+       "value": "html",
+       "label": "HTML img tag"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "base64-to-image",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Base64 text or data URI",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "name": "format",
+     "label": "Save as",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Same as original"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "webp",
+       "label": "WebP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "compress-image",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 75
+    },
+    {
+     "name": "max_width",
+     "label": "Shrink to a maximum width (px, optional)",
+     "type": "number",
+     "min": 16,
+     "max": 20000
+    },
+    {
+     "name": "format",
+     "label": "Save as",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Same as original"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "webp",
+       "label": "WebP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "compress-jpg",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 75
+    },
+    {
+     "name": "target_kb",
+     "label": "Target size per image (KB, optional)",
+     "type": "number",
+     "min": 5,
+     "max": 50000
+    },
+    {
+     "name": "max_width",
+     "label": "Shrink to a maximum width (px, optional)",
+     "type": "number",
+     "min": 16,
+     "max": 20000
+    },
+    {
+     "name": "progressive",
+     "label": "Progressive JPG (loads gradually)",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "compress-png",
+  "definition": {
+   "options": [
+    {
+     "name": "colors",
+     "label": "Colours",
+     "type": "select",
+     "default": "256",
+     "options": [
+      {
+       "value": "lossless",
+       "label": "Lossless (smallest saving)"
+      },
+      {
+       "value": "256",
+       "label": "256 colours"
+      },
+      {
+       "value": "128",
+       "label": "128 colours"
+      },
+      {
+       "value": "64",
+       "label": "64 colours"
+      },
+      {
+       "value": "32",
+       "label": "32 colours"
+      }
+     ]
+    },
+    {
+     "name": "max_width",
+     "label": "Shrink to a maximum width (px, optional)",
+     "type": "number",
+     "min": 16,
+     "max": 20000
+    }
+   ]
+  }
+ },
+ {
+  "slug": "compress-webp",
+  "definition": {
+   "options": [
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 75
+    },
+    {
+     "name": "lossless",
+     "label": "Lossless",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "max_width",
+     "label": "Shrink to a maximum width (px, optional)",
+     "type": "number",
+     "min": 16,
+     "max": 20000
+    }
+   ]
+  }
+ },
+ {
+  "slug": "optimize-image-for-web",
+  "definition": {
+   "options": [
+    {
+     "name": "format",
+     "label": "Format",
+     "type": "select",
+     "default": "webp",
+     "options": [
+      {
+       "value": "webp",
+       "label": "WebP (smallest)"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "keep",
+       "label": "Same as original"
+      }
+     ]
+    },
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 80
+    },
+    {
+     "name": "max_width",
+     "label": "Maximum width (px)",
+     "type": "number",
+     "min": 16,
+     "max": 20000,
+     "default": 1920
+    }
+   ]
+  }
+ },
+ {
+  "slug": "resize-image",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Resize by",
+     "type": "select",
+     "default": "pixels",
+     "options": [
+      {
+       "value": "pixels",
+       "label": "Pixels"
+      },
+      {
+       "value": "percent",
+       "label": "Percent"
+      }
+     ]
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 1,
+     "max": 20000,
+     "default": 1024
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 1,
+     "max": 20000
+    },
+    {
+     "name": "keep_aspect",
+     "label": "Keep the original proportions",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "percent",
+     "label": "Percent (when resizing by percent)",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 50
+    },
+    {
+     "name": "no_upscale",
+     "label": "Never make an image bigger",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "bulk-resize-images",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Resize by",
+     "type": "select",
+     "default": "pixels",
+     "options": [
+      {
+       "value": "pixels",
+       "label": "Pixels"
+      },
+      {
+       "value": "percent",
+       "label": "Percent"
+      }
+     ]
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 1,
+     "max": 20000,
+     "default": 1024
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 1,
+     "max": 20000
+    },
+    {
+     "name": "keep_aspect",
+     "label": "Keep the original proportions",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "percent",
+     "label": "Percent (when resizing by percent)",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 50
+    },
+    {
+     "name": "no_upscale",
+     "label": "Never make an image bigger",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "crop-image",
+  "definition": {
+   "options": [
+    {
+     "name": "unit",
+     "label": "Measure in",
+     "type": "select",
+     "default": "percent",
+     "options": [
+      {
+       "value": "percent",
+       "label": "Percent"
+      },
+      {
+       "value": "pixels",
+       "label": "Pixels"
+      }
+     ]
+    },
+    {
+     "name": "x",
+     "label": "Left edge",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 10
+    },
+    {
+     "name": "y",
+     "label": "Top edge",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 10
+    },
+    {
+     "name": "width",
+     "label": "Crop width",
+     "type": "number",
+     "min": 0.01,
+     "max": 100000,
+     "default": 80
+    },
+    {
+     "name": "height",
+     "label": "Crop height",
+     "type": "number",
+     "min": 0.01,
+     "max": 100000,
+     "default": 80
+    }
+   ]
+  }
+ },
+ {
+  "slug": "aspect-ratio-cropper",
+  "definition": {
+   "options": [
+    {
+     "name": "ratio",
+     "label": "Aspect ratio",
+     "type": "select",
+     "default": "1:1",
+     "options": [
+      {
+       "value": "1:1",
+       "label": "1:1"
+      },
+      {
+       "value": "4:3",
+       "label": "4:3"
+      },
+      {
+       "value": "3:4",
+       "label": "3:4"
+      },
+      {
+       "value": "16:9",
+       "label": "16:9"
+      },
+      {
+       "value": "9:16",
+       "label": "9:16"
+      },
+      {
+       "value": "4:5",
+       "label": "4:5"
+      },
+      {
+       "value": "5:4",
+       "label": "5:4"
+      },
+      {
+       "value": "3:2",
+       "label": "3:2"
+      },
+      {
+       "value": "2:3",
+       "label": "2:3"
+      }
+     ]
+    },
+    {
+     "name": "anchor",
+     "label": "Keep this part",
+     "type": "select",
+     "default": "center",
+     "options": [
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "top",
+       "label": "Top"
+      },
+      {
+       "value": "bottom",
+       "label": "Bottom"
+      },
+      {
+       "value": "left",
+       "label": "Left"
+      },
+      {
+       "value": "right",
+       "label": "Right"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "rotate-image",
+  "definition": {
+   "options": [
+    {
+     "name": "angle",
+     "label": "Angle (degrees, clockwise)",
+     "type": "number",
+     "min": -360,
+     "max": 360,
+     "default": 90
+    },
+    {
+     "name": "background",
+     "label": "Fill colour for empty corners",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "transparent",
+     "label": "Use transparent corners",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "flip-image",
+  "definition": {
+   "options": [
+    {
+     "name": "direction",
+     "label": "Direction",
+     "type": "select",
+     "default": "horizontal",
+     "options": [
+      {
+       "value": "horizontal",
+       "label": "Left to right"
+      },
+      {
+       "value": "vertical",
+       "label": "Top to bottom"
+      },
+      {
+       "value": "both",
+       "label": "Both"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "auto-orient-image",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "straighten-image",
+  "definition": {
+   "options": [
+    {
+     "name": "angle",
+     "label": "Tilt to fix (degrees, -45 to 45)",
+     "type": "number",
+     "min": -45,
+     "max": 45,
+     "default": 2
+    },
+    {
+     "name": "crop",
+     "label": "Trim the empty corners",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "background",
+     "label": "Fill colour for empty corners",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "transparent",
+     "label": "Use transparent corners",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "add-image-border",
+  "definition": {
+   "options": [
+    {
+     "name": "width",
+     "label": "Border width (px)",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 20
+    },
+    {
+     "name": "color",
+     "label": "Border colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "style",
+     "label": "Border position",
+     "type": "select",
+     "default": "outside",
+     "options": [
+      {
+       "value": "outside",
+       "label": "Outside (makes image bigger)"
+      },
+      {
+       "value": "inside",
+       "label": "Inside (keeps size)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pad-image-to-square",
+  "definition": {
+   "options": [
+    {
+     "name": "size",
+     "label": "Square size (px, 0 = automatic)",
+     "type": "number",
+     "min": 0,
+     "max": 20000,
+     "default": 0
+    },
+    {
+     "name": "background",
+     "label": "Padding colour",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "transparent",
+     "label": "Transparent padding",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "trim-image-whitespace",
+  "definition": {
+   "options": [
+    {
+     "name": "tolerance",
+     "label": "Tolerance (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "padding",
+     "label": "Keep a margin (px)",
+     "type": "number",
+     "min": 0,
+     "max": 1000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "grayscale-image",
+  "definition": {
+   "options": [
+    {
+     "name": "strength",
+     "label": "Strength (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "black-and-white-image",
+  "definition": {
+   "options": [
+    {
+     "name": "threshold",
+     "label": "Threshold (0-255)",
+     "type": "number",
+     "min": 0,
+     "max": 255,
+     "default": 128
+    },
+    {
+     "name": "dither",
+     "label": "Style",
+     "type": "select",
+     "default": "none",
+     "options": [
+      {
+       "value": "none",
+       "label": "Clean cut"
+      },
+      {
+       "value": "dither",
+       "label": "Dotted (dither)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "invert-image-colors",
+  "definition": {
+   "options": [
+    {
+     "name": "strength",
+     "label": "Strength (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sepia-filter",
+  "definition": {
+   "options": [
+    {
+     "name": "strength",
+     "label": "Strength (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "blur-image",
+  "definition": {
+   "options": [
+    {
+     "name": "radius",
+     "label": "Blur amount",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "kind",
+     "label": "Blur type",
+     "type": "select",
+     "default": "gaussian",
+     "options": [
+      {
+       "value": "gaussian",
+       "label": "Smooth (Gaussian)"
+      },
+      {
+       "value": "box",
+       "label": "Box"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sharpen-image",
+  "definition": {
+   "options": [
+    {
+     "name": "amount",
+     "label": "Amount (%)",
+     "type": "number",
+     "min": 0,
+     "max": 500,
+     "default": 150
+    },
+    {
+     "name": "radius",
+     "label": "Radius",
+     "type": "number",
+     "min": 0.1,
+     "max": 50,
+     "default": 2
+    },
+    {
+     "name": "threshold",
+     "label": "Threshold",
+     "type": "number",
+     "min": 0,
+     "max": 255,
+     "default": 3
+    }
+   ]
+  }
+ },
+ {
+  "slug": "adjust-brightness-contrast",
+  "definition": {
+   "options": [
+    {
+     "name": "brightness",
+     "label": "Brightness (-100 to 100)",
+     "type": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "contrast",
+     "label": "Contrast (-100 to 100)",
+     "type": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "adjust-saturation-hue",
+  "definition": {
+   "options": [
+    {
+     "name": "saturation",
+     "label": "Saturation (-100 to 100)",
+     "type": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "hue",
+     "label": "Hue shift (-180 to 180)",
+     "type": "number",
+     "min": -180,
+     "max": 180,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gamma-correction",
+  "definition": {
+   "options": [
+    {
+     "name": "gamma",
+     "label": "Gamma (0.1 to 5)",
+     "type": "number",
+     "min": 0.1,
+     "max": 5,
+     "default": 1
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pixelate-image",
+  "definition": {
+   "options": [
+    {
+     "name": "block",
+     "label": "Block size (px)",
+     "type": "number",
+     "min": 2,
+     "max": 500,
+     "default": 12
+    }
+   ]
+  }
+ },
+ {
+  "slug": "vignette-filter",
+  "definition": {
+   "options": [
+    {
+     "name": "strength",
+     "label": "Strength (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 60
+    },
+    {
+     "name": "size",
+     "label": "Clear centre size (%)",
+     "type": "number",
+     "min": 10,
+     "max": 100,
+     "default": 50
+    }
+   ]
+  }
+ },
+ {
+  "slug": "duotone-filter",
+  "definition": {
+   "options": [
+    {
+     "name": "dark",
+     "label": "Shadow colour",
+     "type": "color",
+     "default": "#1b1464"
+    },
+    {
+     "name": "light",
+     "label": "Highlight colour",
+     "type": "color",
+     "default": "#fbc531"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "watermark-image",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Watermark text",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "layout",
+     "label": "Layout",
+     "type": "select",
+     "default": "single",
+     "options": [
+      {
+       "value": "single",
+       "label": "One watermark"
+      },
+      {
+       "value": "tile",
+       "label": "Repeat across the image"
+      }
+     ]
+    },
+    {
+     "name": "position",
+     "label": "Position",
+     "type": "select",
+     "default": "bottom-right",
+     "options": [
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "top-left",
+       "label": "Top left"
+      },
+      {
+       "value": "top-center",
+       "label": "Top centre"
+      },
+      {
+       "value": "top-right",
+       "label": "Top right"
+      },
+      {
+       "value": "bottom-left",
+       "label": "Bottom left"
+      },
+      {
+       "value": "bottom-center",
+       "label": "Bottom centre"
+      },
+      {
+       "value": "bottom-right",
+       "label": "Bottom right"
+      }
+     ]
+    },
+    {
+     "name": "size",
+     "label": "Text size (% of image)",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 8
+    },
+    {
+     "name": "opacity",
+     "label": "Opacity (%)",
+     "type": "number",
+     "min": 5,
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "color",
+     "label": "Colour",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "angle",
+     "label": "Angle (degrees)",
+     "type": "number",
+     "min": -180,
+     "max": 180,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "add-text-to-image",
+  "definition": {
+   "options": [
+    {
+     "name": "text",
+     "label": "Text",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "name": "position",
+     "label": "Position",
+     "type": "select",
+     "default": "bottom-center",
+     "options": [
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "top-left",
+       "label": "Top left"
+      },
+      {
+       "value": "top-center",
+       "label": "Top centre"
+      },
+      {
+       "value": "top-right",
+       "label": "Top right"
+      },
+      {
+       "value": "bottom-left",
+       "label": "Bottom left"
+      },
+      {
+       "value": "bottom-center",
+       "label": "Bottom centre"
+      },
+      {
+       "value": "bottom-right",
+       "label": "Bottom right"
+      }
+     ]
+    },
+    {
+     "name": "size",
+     "label": "Text size (% of image height)",
+     "type": "number",
+     "min": 1,
+     "max": 60,
+     "default": 6
+    },
+    {
+     "name": "color",
+     "label": "Text colour",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "align",
+     "label": "Alignment",
+     "type": "select",
+     "default": "center",
+     "options": [
+      {
+       "value": "left",
+       "label": "Left"
+      },
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "right",
+       "label": "Right"
+      }
+     ]
+    },
+    {
+     "name": "outline",
+     "label": "Add an outline so it is easy to read",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "outline_color",
+     "label": "Outline colour",
+     "type": "color",
+     "default": "#000000"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "blur-image-region",
+  "definition": {
+   "options": [
+    {
+     "name": "x",
+     "label": "Left edge (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 25
+    },
+    {
+     "name": "y",
+     "label": "Top edge (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 25
+    },
+    {
+     "name": "width",
+     "label": "Area width (%)",
+     "type": "number",
+     "min": 0.1,
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "height",
+     "label": "Area height (%)",
+     "type": "number",
+     "min": 0.1,
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "style",
+     "label": "Hide with",
+     "type": "select",
+     "default": "blur",
+     "options": [
+      {
+       "value": "blur",
+       "label": "Blur"
+      },
+      {
+       "value": "pixelate",
+       "label": "Pixel blocks"
+      },
+      {
+       "value": "black",
+       "label": "Solid black"
+      }
+     ]
+    },
+    {
+     "name": "strength",
+     "label": "Strength",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 30
+    }
+   ]
+  }
+ },
+ {
+  "slug": "strip-image-metadata",
+  "definition": {
+   "options": [
+    {
+     "name": "format",
+     "label": "Save as",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Same as original"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "webp",
+       "label": "WebP"
+      }
+     ]
+    },
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 95
+    }
+   ]
+  }
+ },
+ {
+  "slug": "image-metadata-viewer",
+  "definition": {
+   "options": []
+  }
+ },
+ {
+  "slug": "merge-images",
+  "definition": {
+   "options": [
+    {
+     "name": "direction",
+     "label": "Direction",
+     "type": "select",
+     "default": "vertical",
+     "options": [
+      {
+       "value": "vertical",
+       "label": "Top to bottom"
+      },
+      {
+       "value": "horizontal",
+       "label": "Left to right"
+      }
+     ]
+    },
+    {
+     "name": "gap",
+     "label": "Space between images (px)",
+     "type": "number",
+     "min": 0,
+     "max": 500,
+     "default": 0
+    },
+    {
+     "name": "fit",
+     "label": "Sizes",
+     "type": "select",
+     "default": "fit",
+     "options": [
+      {
+       "value": "fit",
+       "label": "Match sizes"
+      },
+      {
+       "value": "original",
+       "label": "Keep original sizes"
+      }
+     ]
+    },
+    {
+     "name": "background",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "transparent",
+     "label": "Transparent background",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "format",
+     "label": "Save as",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG"
+      },
+      {
+       "value": "webp",
+       "label": "WebP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "image-collage-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "columns",
+     "label": "Columns (0 = automatic)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 0
+    },
+    {
+     "name": "cell_size",
+     "label": "Cell size (px)",
+     "type": "number",
+     "min": 50,
+     "max": 2000,
+     "default": 400
+    },
+    {
+     "name": "gap",
+     "label": "Space between photos (px)",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 10
+    },
+    {
+     "name": "mode",
+     "label": "Photo fit",
+     "type": "select",
+     "default": "fill",
+     "options": [
+      {
+       "value": "fill",
+       "label": "Fill the cell (crops)"
+      },
+      {
+       "value": "fit",
+       "label": "Fit inside the cell"
+      }
+     ]
+    },
+    {
+     "name": "background",
+     "label": "Background colour",
+     "type": "color",
+     "default": "#ffffff"
+    },
+    {
+     "name": "transparent",
+     "label": "Transparent background",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "format",
+     "label": "Save as",
+     "type": "select",
+     "default": "png",
+     "options": [
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG"
+      },
+      {
+       "value": "webp",
+       "label": "WebP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "split-image-grid",
+  "definition": {
+   "options": [
+    {
+     "name": "columns",
+     "label": "Columns",
+     "type": "number",
+     "min": 1,
+     "max": 20,
+     "default": 3
+    },
+    {
+     "name": "rows",
+     "label": "Rows",
+     "type": "number",
+     "min": 1,
+     "max": 20,
+     "default": 3
+    },
+    {
+     "name": "format",
+     "label": "Save as",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Same as original"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "webp",
+       "label": "WebP"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "round-image-corners",
+  "definition": {
+   "options": [
+    {
+     "name": "shape",
+     "label": "Shape",
+     "type": "select",
+     "default": "rounded",
+     "options": [
+      {
+       "value": "rounded",
+       "label": "Rounded corners"
+      },
+      {
+       "value": "circle",
+       "label": "Circle"
+      }
+     ]
+    },
+    {
+     "name": "radius",
+     "label": "Corner radius (% of the shorter side)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 20
+    }
+   ]
+  }
+ },
+ {
+  "slug": "change-image-dpi",
+  "definition": {
+   "options": [
+    {
+     "name": "dpi",
+     "label": "DPI",
+     "type": "number",
+     "min": 36,
+     "max": 1200,
+     "default": 300
+    }
+   ]
+  }
+ },
+ {
+  "slug": "favicon-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "rounded",
+     "label": "Round the corners",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "color-palette-extractor",
+  "definition": {
+   "options": [
+    {
+     "name": "colors",
+     "label": "Number of colours",
+     "type": "number",
+     "min": 2,
+     "max": 16,
+     "default": 6
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "HEX codes (JSON)"
+      },
+      {
+       "value": "png",
+       "label": "Colour swatch image"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

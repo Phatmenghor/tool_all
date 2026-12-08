@@ -133,10 +133,10 @@ def out_picture(p, svg: str, name: str, limits, meta=None):
     if p["format"] == "png":
         if p["width"] * p["scale"] > MAX_PX or p["height"] * p["scale"] > MAX_PX:
             raise err("PICTURE_TOO_LARGE", f"The PNG would be larger than {MAX_PX} pixels on a side. Lower the size or the sharpness.")
-        import cairosvg
+        from .image_common import svg_to_png_bytes
         try:
-            data = cairosvg.svg2png(bytestring=svg.encode("utf-8"), scale=p["scale"])
-        except Exception:
+            data = svg_to_png_bytes(svg.encode("utf-8"), scale=p["scale"])
+        except ValueError:
             raise err("RENDER_FAILED", "The chart could not be drawn as a PNG. Try SVG.") from None
         return xkit.binary(p, data, f"{name}.png", "image/png", limits, meta)
     return xkit.binary(p, svg.encode("utf-8"), f"{name}.svg", "image/svg+xml", limits, meta)

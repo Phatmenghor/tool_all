@@ -1,0 +1,1590 @@
+[
+ {
+  "slug": "citation-reference-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "type",
+     "label": "Source type",
+     "type": "select",
+     "default": "article",
+     "options": [
+      {
+       "value": "article",
+       "label": "Journal article"
+      },
+      {
+       "value": "book",
+       "label": "Book"
+      },
+      {
+       "value": "website",
+       "label": "Web page"
+      }
+     ]
+    },
+    {
+     "name": "authors",
+     "label": "Authors (one per line: Last, First)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Smith, John A.",
+     "example": "Smith, John A.\nDoe, Rita"
+    },
+    {
+     "name": "year",
+     "label": "Year",
+     "type": "text",
+     "required": false,
+     "default": "2020",
+     "placeholder": "2020",
+     "example": "2020"
+    },
+    {
+     "name": "month",
+     "label": "Month (web pages)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "March",
+     "example": "March"
+    },
+    {
+     "name": "day",
+     "label": "Day (web pages)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "5",
+     "example": "5"
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "Deep learning basics",
+     "placeholder": "Title",
+     "example": "Deep learning basics"
+    },
+    {
+     "name": "container",
+     "label": "Journal or website name",
+     "type": "text",
+     "required": false,
+     "default": "Journal of AI",
+     "placeholder": "Journal of AI",
+     "example": "Journal of AI"
+    },
+    {
+     "name": "publisher",
+     "label": "Publisher (books)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Oxford University Press",
+     "example": "Oxford University Press"
+    },
+    {
+     "name": "city",
+     "label": "City (books, Chicago, IEEE)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "London",
+     "example": "London"
+    },
+    {
+     "name": "edition",
+     "label": "Edition (e.g. 2nd)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "2nd",
+     "example": "2nd"
+    },
+    {
+     "name": "volume",
+     "label": "Volume",
+     "type": "text",
+     "required": false,
+     "default": "12",
+     "placeholder": "12",
+     "example": "12"
+    },
+    {
+     "name": "issue",
+     "label": "Issue",
+     "type": "text",
+     "required": false,
+     "default": "3",
+     "placeholder": "3",
+     "example": "3"
+    },
+    {
+     "name": "pages",
+     "label": "Pages (e.g. 45-67)",
+     "type": "text",
+     "required": false,
+     "default": "45-67",
+     "placeholder": "45-67",
+     "example": "45-67"
+    },
+    {
+     "name": "doi",
+     "label": "DOI",
+     "type": "text",
+     "required": false,
+     "default": "10.1000/xyz123",
+     "placeholder": "10.1000/xyz123",
+     "example": "10.1000/xyz123"
+    },
+    {
+     "name": "url",
+     "label": "URL",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "https://example.org/page",
+     "example": "https://example.org/page"
+    },
+    {
+     "name": "accessed",
+     "label": "Date accessed",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "5 March 2026",
+     "example": "5 March 2026"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "bibtex-formatter-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "bib",
+     "label": "BibTeX entries",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "@article{smith2020,",
+     "example": "@article{smith2020,\n  author = {Smith, John A. and Doe, Rita},\n  title = {Deep learning basics},\n  journal = {Journal of AI},\n  year = 2020, volume = {12}, number = {3}, pages = {45--67},\n  doi = {10.1000/xyz123}\n}\n@book{lee2019, author={Lee, Min}, title={Data Handbook}, publisher={Acme Press}, year={2019}}"
+    },
+    {
+     "name": "to",
+     "label": "Convert to",
+     "type": "select",
+     "default": "clean",
+     "options": [
+      {
+       "value": "clean",
+       "label": "Clean BibTeX"
+      },
+      {
+       "value": "apa",
+       "label": "APA 7"
+      },
+      {
+       "value": "mla",
+       "label": "MLA 9"
+      },
+      {
+       "value": "chicago",
+       "label": "Chicago"
+      },
+      {
+       "value": "ieee",
+       "label": "IEEE"
+      },
+      {
+       "value": "harvard",
+       "label": "Harvard"
+      },
+      {
+       "value": "json",
+       "label": "JSON"
+      }
+     ]
+    },
+    {
+     "name": "sort",
+     "label": "Sort by key",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "quiz-exam-randomizer-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Exam title",
+     "type": "text",
+     "required": false,
+     "default": "Geography quiz",
+     "placeholder": "Title",
+     "example": "Geography quiz"
+    },
+    {
+     "name": "questions",
+     "label": "Questions (1. text, then A) B) C) choices; put * after the right choice, or add 'Answer: B')",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "1. What is the capital of France?",
+     "example": "1. What is the capital of France?\nA) Berlin\nB) Paris*\nC) Madrid\nD) Rome\n\n2. Which planet is largest?\nA) Mars\nB) Earth\nC) Jupiter*\n\n3. How many continents are there?\nA) 5\nB) 6\nC) 7\nAnswer: C"
+    },
+    {
+     "name": "versions",
+     "label": "Number of versions",
+     "type": "number",
+     "min": 1,
+     "max": 6,
+     "default": 3
+    },
+    {
+     "name": "shuffle_questions",
+     "label": "Shuffle question order",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "shuffle_choices",
+     "label": "Shuffle choices",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "seed",
+     "label": "Shuffle seed (same seed = same exams)",
+     "type": "number",
+     "min": 0,
+     "max": 999999,
+     "default": 1
+    },
+    {
+     "name": "name_line",
+     "label": "Add a name and date line",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "anki-flashcard-csv-tsv-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "cards",
+     "label": "Cards (question | answer | tags, optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Capital of Cambodia | Phnom Penh | geography",
+     "example": "Capital of Cambodia | Phnom Penh | geography\nH2O | Water | chemistry\n7 x 8 | 56 | math\nLargest ocean | Pacific Ocean | geography"
+    },
+    {
+     "name": "target",
+     "label": "Import into",
+     "type": "select",
+     "default": "anki",
+     "options": [
+      {
+       "value": "anki",
+       "label": "Anki (front, back, tags)"
+      },
+      {
+       "value": "quizlet",
+       "label": "Quizlet (term, definition)"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Report with the file text"
+      },
+      {
+       "value": "tsv",
+       "label": "TSV file"
+      },
+      {
+       "value": "csv",
+       "label": "CSV file"
+      }
+     ]
+    },
+    {
+     "name": "days",
+     "label": "Study over how many days",
+     "type": "number",
+     "min": 1,
+     "max": 365,
+     "default": 14
+    },
+    {
+     "name": "seconds",
+     "label": "Seconds per card review",
+     "type": "number",
+     "min": 2,
+     "max": 120,
+     "default": 8
+    },
+    {
+     "name": "html_breaks",
+     "label": "Convert line breaks to <br> (Anki)",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "study-schedule-exam-planner",
+  "definition": {
+   "options": [
+    {
+     "name": "start",
+     "label": "Start date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-02",
+     "placeholder": "2026-03-02",
+     "example": "2026-03-02"
+    },
+    {
+     "name": "subjects",
+     "label": "Subjects (name | exam date | difficulty 1-5 | hours needed, optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Mathematics | 2026-03-12 | 5 | 12",
+     "example": "Mathematics | 2026-03-12 | 5 | 12\nHistory | 2026-03-10 | 2 | 6\nChemistry | 2026-03-14 | 4 |"
+    },
+    {
+     "name": "hours",
+     "label": "Study hours per day",
+     "type": "number",
+     "min": 0.5,
+     "max": 16,
+     "default": 3
+    },
+    {
+     "name": "rest",
+     "label": "Rest day",
+     "type": "select",
+     "default": "none",
+     "options": [
+      {
+       "value": "none",
+       "label": "No rest day"
+      },
+      {
+       "value": "sun",
+       "label": "Sunday"
+      },
+      {
+       "value": "sat",
+       "label": "Saturday"
+      },
+      {
+       "value": "both",
+       "label": "Saturday and Sunday"
+      }
+     ]
+    },
+    {
+     "name": "max_per_subject",
+     "label": "Most hours on one subject per day",
+     "type": "number",
+     "min": 0.5,
+     "max": 16,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "weighted-final-grade-needed-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "grades",
+     "label": "Graded work (name | score % | weight %)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Homework | 90 | 20",
+     "example": "Homework | 90 | 20\nMidterm | 80 | 30"
+    },
+    {
+     "name": "final_weight",
+     "label": "Final exam weight (%)",
+     "type": "number",
+     "min": 0.1,
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "target",
+     "label": "Target course grade (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 85
+    }
+   ]
+  }
+ },
+ {
+  "slug": "reading-time-comprehension-planner",
+  "definition": {
+   "options": [
+    {
+     "name": "unit",
+     "label": "I know the",
+     "type": "select",
+     "default": "pages",
+     "options": [
+      {
+       "value": "pages",
+       "label": "Number of pages"
+      },
+      {
+       "value": "words",
+       "label": "Number of words"
+      }
+     ]
+    },
+    {
+     "name": "amount",
+     "label": "Pages or words",
+     "type": "number",
+     "min": 1,
+     "max": 100000000,
+     "default": 320
+    },
+    {
+     "name": "words_per_page",
+     "label": "Words per page",
+     "type": "number",
+     "min": 50,
+     "max": 1000,
+     "default": 250
+    },
+    {
+     "name": "wpm",
+     "label": "Reading speed (words per minute)",
+     "type": "number",
+     "min": 50,
+     "max": 1500,
+     "default": 238
+    },
+    {
+     "name": "purpose",
+     "label": "Reading purpose",
+     "type": "select",
+     "default": "normal",
+     "options": [
+      {
+       "value": "skim",
+       "label": "Skimming (1.5x faster)"
+      },
+      {
+       "value": "normal",
+       "label": "Normal reading"
+      },
+      {
+       "value": "study",
+       "label": "Careful study (about half speed)"
+      }
+     ]
+    },
+    {
+     "name": "daily_minutes",
+     "label": "Minutes you can read per day",
+     "type": "number",
+     "min": 1,
+     "max": 1440,
+     "default": 30
+    },
+    {
+     "name": "start",
+     "label": "Start date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-02",
+     "placeholder": "2026-03-02",
+     "example": "2026-03-02"
+    },
+    {
+     "name": "deadline",
+     "label": "Finish by (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "2026-03-31",
+     "example": "2026-03-31"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ats-resume-cv-pdf-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "Full name",
+     "type": "text",
+     "required": false,
+     "default": "Sok Dara",
+     "placeholder": "Full name",
+     "example": "Sok Dara"
+    },
+    {
+     "name": "headline",
+     "label": "Professional headline",
+     "type": "text",
+     "required": false,
+     "default": "Software Engineer",
+     "placeholder": "Software Engineer",
+     "example": "Software Engineer"
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "type": "text",
+     "required": false,
+     "default": "dara@example.com",
+     "placeholder": "dara@example.com",
+     "example": "dara@example.com"
+    },
+    {
+     "name": "phone",
+     "label": "Phone",
+     "type": "text",
+     "required": false,
+     "default": "+855 12 345 678",
+     "placeholder": "+855 12 345 678",
+     "example": "+855 12 345 678"
+    },
+    {
+     "name": "location",
+     "label": "Location",
+     "type": "text",
+     "required": false,
+     "default": "Phnom Penh, Cambodia",
+     "placeholder": "City, Country",
+     "example": "Phnom Penh, Cambodia"
+    },
+    {
+     "name": "links",
+     "label": "Links (LinkedIn, portfolio)",
+     "type": "text",
+     "required": false,
+     "default": "linkedin.com/in/dara",
+     "placeholder": "linkedin.com/in/you",
+     "example": "linkedin.com/in/dara"
+    },
+    {
+     "name": "summary",
+     "label": "Professional summary",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Backend engineer with 6 years of experience building payment systems.",
+     "example": "Backend engineer with 6 years of experience building payment systems."
+    },
+    {
+     "name": "experience",
+     "label": "Experience (Title | Company | Location | Dates, then - bullets; blank line between jobs)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Senior Engineer | Acme Bank | Phnom Penh | 2021 - Present",
+     "example": "Senior Engineer | Acme Bank | Phnom Penh | 2021 - Present\n- Led a team of 5 building a payment API\n- Cut settlement time by 40%\n\nEngineer | Beta Tech | Phnom Penh | 2018 - 2021\n- Built reporting tools used by 200 staff"
+    },
+    {
+     "name": "education",
+     "label": "Education (Degree | School | Location | Dates)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "BSc Computer Science | Royal University | Phnom Penh | 2014 - 2018",
+     "example": "BSc Computer Science | Royal University | Phnom Penh | 2014 - 2018"
+    },
+    {
+     "name": "skills",
+     "label": "Skills (comma separated)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Java, Python, SQL, Docker, REST APIs",
+     "example": "Java, Python, SQL, Docker, REST APIs"
+    },
+    {
+     "name": "certs",
+     "label": "Certifications (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "AWS Certified Developer",
+     "example": "AWS Certified Developer"
+    },
+    {
+     "name": "format",
+     "label": "File type",
+     "type": "select",
+     "default": "pdf",
+     "options": [
+      {
+       "value": "pdf",
+       "label": "PDF"
+      },
+      {
+       "value": "docx",
+       "label": "Word (DOCX)"
+      }
+     ]
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "cover-letter-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "Your name",
+     "type": "text",
+     "required": false,
+     "default": "Sok Dara",
+     "placeholder": "Your name",
+     "example": "Sok Dara"
+    },
+    {
+     "name": "contact",
+     "label": "Your email and phone",
+     "type": "text",
+     "required": false,
+     "default": "dara@example.com | +855 12 345 678",
+     "example": "dara@example.com | +855 12 345 678"
+    },
+    {
+     "name": "role",
+     "label": "Role you apply for",
+     "type": "text",
+     "required": false,
+     "default": "Backend Engineer",
+     "placeholder": "Role",
+     "example": "Backend Engineer"
+    },
+    {
+     "name": "company",
+     "label": "Company",
+     "type": "text",
+     "required": false,
+     "default": "Acme Bank",
+     "placeholder": "Company",
+     "example": "Acme Bank"
+    },
+    {
+     "name": "manager",
+     "label": "Hiring manager (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Ms. Chan",
+     "example": "Ms. Chan"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-06",
+     "placeholder": "2026-03-06",
+     "example": "2026-03-06"
+    },
+    {
+     "name": "highlights",
+     "label": "Your highlights (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "6 years building payment APIs",
+     "example": "6 years building payment APIs\nLed a team of 5 engineers\nCut settlement time by 40%"
+    },
+    {
+     "name": "why",
+     "label": "Why this company (one sentence)",
+     "type": "text",
+     "required": false,
+     "default": "your commitment to safe digital payments",
+     "example": "your commitment to safe digital payments"
+    },
+    {
+     "name": "tone",
+     "label": "Tone",
+     "type": "select",
+     "default": "confident",
+     "options": [
+      {
+       "value": "formal",
+       "label": "Formal"
+      },
+      {
+       "value": "friendly",
+       "label": "Friendly"
+      },
+      {
+       "value": "confident",
+       "label": "Confident"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "txt",
+     "options": [
+      {
+       "value": "txt",
+       "label": "Text file"
+      },
+      {
+       "value": "pdf",
+       "label": "PDF"
+      }
+     ]
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "work-experience-tenure-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "jobs",
+     "label": "Jobs (start | end or 'present' | label, optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "2018-03-01 | 2021-06-30 | Beta Tech",
+     "example": "2018-03-01 | 2021-06-30 | Beta Tech\n2021-01-01 | 2022-12-31 | Freelance\n2023-02-01 | present | Acme Bank"
+    },
+    {
+     "name": "as_of",
+     "label": "Count 'present' up to (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-01",
+     "placeholder": "2026-03-01",
+     "example": "2026-03-01"
+    },
+    {
+     "name": "gap_days",
+     "label": "Report gaps longer than (days)",
+     "type": "number",
+     "min": 0,
+     "max": 3650,
+     "default": 30
+    }
+   ]
+  }
+ },
+ {
+  "slug": "job-application-tracker-csv-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "rows",
+     "label": "Applications (CSV: company, role, applied, stage, follow_up)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "company,role,applied,stage,follow_up",
+     "example": "company,role,applied,stage,follow_up\nAcme Bank,Backend Engineer,2026-02-01,interview,2026-03-08\nBeta Tech,Developer,2026-02-05,applied,2026-02-19\nCato Ltd,Analyst,2026-02-10,rejected,\nDelta Co,Engineer,2026-02-12,offer,2026-03-10\nEcho,QA,2026-02-20,screen,2026-03-01"
+    },
+    {
+     "name": "as_of",
+     "label": "Today's date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-06",
+     "placeholder": "2026-03-06",
+     "example": "2026-03-06"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "star-interview-answer-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "question",
+     "label": "Interview question (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Tell me about a time you solved a hard problem.",
+     "example": "Tell me about a time you solved a hard problem."
+    },
+    {
+     "name": "situation",
+     "label": "Situation",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Our payment system slowed down during the month-end rush.",
+     "example": "Our payment system slowed down during the month-end rush."
+    },
+    {
+     "name": "task",
+     "label": "Task",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "I had to find the cause and restore speed within two days.",
+     "example": "I had to find the cause and restore speed within two days."
+    },
+    {
+     "name": "action",
+     "label": "Action",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "I profiled the database queries, found a missing index and rewrote two slow repo",
+     "example": "I profiled the database queries, found a missing index and rewrote two slow reports. I also set up an alert for slow queries."
+    },
+    {
+     "name": "result",
+     "label": "Result",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Response time dropped by 60% and month-end processing finished 3 hours earlier. ",
+     "example": "Response time dropped by 60% and month-end processing finished 3 hours earlier. No complaints came in the following quarter."
+    },
+    {
+     "name": "wpm",
+     "label": "Speaking speed (words per minute)",
+     "type": "number",
+     "min": 80,
+     "max": 200,
+     "default": 130
+    }
+   ]
+  }
+ },
+ {
+  "slug": "printable-survey-questionnaire-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Survey title",
+     "type": "text",
+     "required": false,
+     "default": "Customer feedback survey",
+     "placeholder": "Title",
+     "example": "Customer feedback survey"
+    },
+    {
+     "name": "intro",
+     "label": "Introduction (optional)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Thank you for your time. Your answers are anonymous.",
+     "example": "Thank you for your time. Your answers are anonymous."
+    },
+    {
+     "name": "questions",
+     "label": "Questions (# Section; [mcq] Question | A; B; C; [likert] Question; [yesno] Question; [open] Question)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "# About your visit",
+     "example": "# About your visit\n[mcq] How did you hear about us? | Friend; Social media; Search; Other\n[yesno] Was it your first visit?\n# Your experience\n[likert] The staff were helpful\n[likert] The prices were fair\n[open] What could we improve?"
+    },
+    {
+     "name": "scale",
+     "label": "Likert scale",
+     "type": "select",
+     "default": "5",
+     "options": [
+      {
+       "value": "5",
+       "label": "5 points (Strongly disagree to Strongly agree)"
+      },
+      {
+       "value": "7",
+       "label": "7 points"
+      },
+      {
+       "value": "4",
+       "label": "4 points (no neutral)"
+      }
+     ]
+    },
+    {
+     "name": "lines",
+     "label": "Lines for each open answer",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "default": 4
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "html-feedback-form-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Form heading",
+     "type": "text",
+     "required": false,
+     "default": "Send us your feedback",
+     "placeholder": "Heading",
+     "example": "Send us your feedback"
+    },
+    {
+     "name": "action",
+     "label": "Form action URL (https, or empty)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "https://example.com/feedback",
+     "example": "https://example.com/feedback"
+    },
+    {
+     "name": "method",
+     "label": "Method",
+     "type": "select",
+     "default": "post",
+     "options": [
+      {
+       "value": "post",
+       "label": "POST"
+      },
+      {
+       "value": "get",
+       "label": "GET"
+      }
+     ]
+    },
+    {
+     "name": "fields",
+     "label": "Fields (type | label | required yes/no | options for select, radio, checkbox)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "text | Your name | yes",
+     "example": "text | Your name | yes\nemail | Email | yes\nselect | Topic | yes | Praise; Question; Problem\nrating | How was your experience? | no\nradio | May we contact you? | no | Yes; No\ntextarea | Your message | yes"
+    },
+    {
+     "name": "submit",
+     "label": "Button text",
+     "type": "text",
+     "required": false,
+     "default": "Send feedback",
+     "placeholder": "Send",
+     "example": "Send feedback"
+    },
+    {
+     "name": "theme",
+     "label": "Look",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      },
+      {
+       "value": "plain",
+       "label": "No styling (HTML only)"
+      }
+     ]
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "certificate-of-completion-pdf-maker",
+  "definition": {
+   "options": [
+    {
+     "name": "recipient",
+     "label": "Recipient",
+     "type": "text",
+     "required": false,
+     "default": "Sok Dara",
+     "placeholder": "Recipient",
+     "example": "Sok Dara"
+    },
+    {
+     "name": "course",
+     "label": "Course or achievement",
+     "type": "text",
+     "required": false,
+     "default": "Introduction to Data Analysis",
+     "placeholder": "Course",
+     "example": "Introduction to Data Analysis"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-06",
+     "placeholder": "2026-03-06",
+     "example": "2026-03-06"
+    },
+    {
+     "name": "issuer",
+     "label": "Issued by",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Academy",
+     "placeholder": "Organisation",
+     "example": "Shadow Academy"
+    },
+    {
+     "name": "signer",
+     "label": "Signer name",
+     "type": "text",
+     "required": false,
+     "default": "Maly Chan",
+     "example": "Maly Chan"
+    },
+    {
+     "name": "signer_title",
+     "label": "Signer title",
+     "type": "text",
+     "required": false,
+     "default": "Program Director",
+     "example": "Program Director"
+    },
+    {
+     "name": "detail",
+     "label": "Extra line (hours, grade...)",
+     "type": "text",
+     "required": false,
+     "default": "Completed 24 hours of instruction",
+     "example": "Completed 24 hours of instruction"
+    },
+    {
+     "name": "cert_id",
+     "label": "Certificate ID (optional)",
+     "type": "text",
+     "required": false,
+     "default": "CERT-2026-0001",
+     "example": "CERT-2026-0001"
+    },
+    {
+     "name": "style",
+     "label": "Border",
+     "type": "select",
+     "default": "classic",
+     "options": [
+      {
+       "value": "classic",
+       "label": "Classic double border"
+      },
+      {
+       "value": "modern",
+       "label": "Modern colour bar"
+      },
+      {
+       "value": "simple",
+       "label": "Simple"
+      }
+     ]
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "rubric-grading-sheet-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Rubric title",
+     "type": "text",
+     "required": false,
+     "default": "Essay rubric",
+     "placeholder": "Title",
+     "example": "Essay rubric"
+    },
+    {
+     "name": "levels",
+     "label": "Performance levels (Name (points), highest first)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Excellent (4), Good (3), Fair (2), Poor (1)",
+     "example": "Excellent (4), Good (3), Fair (2), Poor (1)"
+    },
+    {
+     "name": "criteria",
+     "label": "Criteria (name | weight | description for each level, separated by ;)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Thesis | 3 | Clear, original thesis; Clear thesis; Thesis unclear; No thesis",
+     "example": "Thesis | 3 | Clear, original thesis; Clear thesis; Thesis unclear; No thesis\nEvidence | 3 | Strong, relevant evidence; Adequate evidence; Little evidence; None\nWriting quality | 2 | Polished; Few errors; Many errors; Hard to read"
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML table"
+      },
+      {
+       "value": "pdf",
+       "label": "PDF (landscape)"
+      }
+     ]
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "lesson-plan-template-pdf-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "teacher",
+     "label": "Teacher",
+     "type": "text",
+     "required": false,
+     "default": "Ms Sophea",
+     "placeholder": "Teacher",
+     "example": "Ms Sophea"
+    },
+    {
+     "name": "subject",
+     "label": "Subject and topic",
+     "type": "text",
+     "required": false,
+     "default": "Science: Water cycle",
+     "placeholder": "Subject",
+     "example": "Science: Water cycle"
+    },
+    {
+     "name": "grade",
+     "label": "Class or grade",
+     "type": "text",
+     "required": false,
+     "default": "Grade 5",
+     "example": "Grade 5"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2027-02-01",
+     "example": "2027-02-01"
+    },
+    {
+     "name": "duration",
+     "label": "Lesson length (minutes)",
+     "type": "number",
+     "min": 5,
+     "max": 480,
+     "default": 55
+    },
+    {
+     "name": "objectives",
+     "label": "Objectives (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Name the stages of the water cycle",
+     "example": "Name the stages of the water cycle\nExplain evaporation and condensation"
+    },
+    {
+     "name": "materials",
+     "label": "Materials (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Whiteboard",
+     "example": "Whiteboard\nWater cycle diagram\nWorksheets"
+    },
+    {
+     "name": "activities",
+     "label": "Activities (name | minutes)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Warm-up question | 5",
+     "example": "Warm-up question | 5\nTeach the cycle | 20\nGroup diagram task | 20\nWrap-up quiz | 10"
+    },
+    {
+     "name": "assessment",
+     "label": "Assessment",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Exit ticket: draw and label the cycle.",
+     "example": "Exit ticket: draw and label the cycle."
+    },
+    {
+     "name": "homework",
+     "label": "Homework",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Find an example of condensation at home.",
+     "example": "Find an example of condensation at home."
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "attendance-sheet-printable-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "class_name",
+     "label": "Class",
+     "type": "text",
+     "required": false,
+     "default": "Grade 5A",
+     "placeholder": "Class",
+     "example": "Grade 5A"
+    },
+    {
+     "name": "students",
+     "label": "Students (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Sok Dara",
+     "example": "Sok Dara\nMaly Chan\nVuthy Ros\nLina Kim\nPich Sovann"
+    },
+    {
+     "name": "month",
+     "label": "Month (YYYY-MM, blank for numbered columns)",
+     "type": "text",
+     "required": false,
+     "default": "2027-02",
+     "placeholder": "2027-02",
+     "example": "2027-02"
+    },
+    {
+     "name": "columns",
+     "label": "Columns when no month is given",
+     "type": "number",
+     "min": 5,
+     "max": 31,
+     "default": 20
+    },
+    {
+     "name": "weekdays_only",
+     "label": "Skip Saturdays and Sundays",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "blank_rows",
+     "label": "Extra blank rows at the bottom",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 3
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "word-bank-matching-worksheet-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "title",
+     "label": "Worksheet title",
+     "type": "text",
+     "required": false,
+     "default": "Vocabulary: Weather",
+     "placeholder": "Title",
+     "example": "Vocabulary: Weather"
+    },
+    {
+     "name": "pairs",
+     "label": "Pairs (word | meaning), 3 to 30 lines",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Rain | Water falling from clouds",
+     "example": "Rain | Water falling from clouds\nSnow | Frozen water that falls in flakes\nWind | Moving air\nFog | Thick cloud near the ground\nStorm | Violent weather with strong wind\nDrought | A long time without rain"
+    },
+    {
+     "name": "seed",
+     "label": "Shuffle number (same number = same order)",
+     "type": "number",
+     "min": 0,
+     "max": 99999,
+     "default": 7
+    },
+    {
+     "name": "answer_key",
+     "label": "Add an answer key page",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "salary-negotiation-counter-offer-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "offer",
+     "label": "Their offer (yearly)",
+     "type": "number",
+     "min": 1,
+     "max": 100000000,
+     "default": 12000
+    },
+    {
+     "name": "market_low",
+     "label": "Market range: low",
+     "type": "number",
+     "min": 1,
+     "max": 100000000,
+     "default": 11000
+    },
+    {
+     "name": "market_high",
+     "label": "Market range: high",
+     "type": "number",
+     "min": 1,
+     "max": 100000000,
+     "default": 16000
+    },
+    {
+     "name": "target",
+     "label": "Your target (yearly)",
+     "type": "number",
+     "min": 1,
+     "max": 100000000,
+     "default": 14500
+    },
+    {
+     "name": "anchor_pct",
+     "label": "Ask above your target by (%)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 5
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "months",
+     "label": "Pay months per year",
+     "type": "text",
+     "required": false,
+     "default": "12",
+     "placeholder": "12",
+     "example": "12"
+    }
+   ]
+  }
+ }
+]

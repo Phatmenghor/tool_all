@@ -1,6 +1,6 @@
 /* All 20 Cooking & Recipe Tools (100% browser-side, port of cook_tools.py). */
 import Decimal from "decimal.js";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/cooking-recipe-tools.json";
+import catalog from "../specs/cooking-recipe-tools.json";
 import { Fraction } from "../shared/fraction";
 import { linesOf, xErr, xkitEngine } from "../shared/xkit";
 

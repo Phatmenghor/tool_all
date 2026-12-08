@@ -1,0 +1,2481 @@
+[
+ {
+  "slug": "bar-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Data (first column = labels, other columns = numbers)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Month,Sales,Costs",
+     "example": "Month,Sales,Costs\nJan,120,80\nFeb,150,95\nMar,170,100\nApr,160,110\nMay,210,120"
+    },
+    {
+     "name": "orientation",
+     "label": "Direction",
+     "type": "select",
+     "default": "vertical",
+     "options": [
+      {
+       "value": "vertical",
+       "label": "Vertical"
+      },
+      {
+       "value": "horizontal",
+       "label": "Horizontal"
+      }
+     ]
+    },
+    {
+     "name": "mode",
+     "label": "Several series",
+     "type": "select",
+     "default": "grouped",
+     "options": [
+      {
+       "value": "grouped",
+       "label": "Side by side"
+      },
+      {
+       "value": "stacked",
+       "label": "Stacked"
+      }
+     ]
+    },
+    {
+     "name": "values",
+     "label": "Show the numbers on the bars",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 800
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 500
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "line-area-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Data (first column = labels, other columns = numbers)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Month,Sales,Costs",
+     "example": "Month,Sales,Costs\nJan,120,80\nFeb,150,95\nMar,170,100\nApr,160,110\nMay,210,120"
+    },
+    {
+     "name": "kind",
+     "label": "Style",
+     "type": "select",
+     "default": "line",
+     "options": [
+      {
+       "value": "line",
+       "label": "Lines"
+      },
+      {
+       "value": "area",
+       "label": "Shaded areas"
+      }
+     ]
+    },
+    {
+     "name": "markers",
+     "label": "Show markers",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "smooth",
+     "label": "Smooth the lines",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 800
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 500
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pie-donut-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Data (label, value)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Rent,1200",
+     "example": "Rent,1200\nFood,450\nTransport,150\nFun,200\nSavings,300"
+    },
+    {
+     "name": "kind",
+     "label": "Style",
+     "type": "select",
+     "default": "donut",
+     "options": [
+      {
+       "value": "pie",
+       "label": "Pie"
+      },
+      {
+       "value": "donut",
+       "label": "Donut"
+      }
+     ]
+    },
+    {
+     "name": "percent",
+     "label": "Show percentages",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 640
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 460
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "scatter-bubble-plot-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Data (x, y and optionally size)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "x,y,size",
+     "example": "x,y,size\n1,2.1,10\n2,3.9,20\n3,6.2,15\n4,7.8,30\n5,10.1,25\n6,12.2,12"
+    },
+    {
+     "name": "trend",
+     "label": "Draw a linear trend line",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "labels",
+     "label": "Show the axis names",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 720
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 480
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "histogram-distribution-chart",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Numbers (separated by commas, spaces or new lines)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "2 3 3 4 4 4 5 5 5 5 6 6 6 7 7 8 9 12",
+     "example": "2 3 3 4 4 4 5 5 5 5 6 6 6 7 7 8 9 12"
+    },
+    {
+     "name": "bins",
+     "label": "Number of bins (0 = automatic)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "markers",
+     "label": "Mark the mean and median",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 720
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 460
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "box-whisker-plot-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Data (each column is a group, with a header row)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Team A,Team B,Team C",
+     "example": "Team A,Team B,Team C\n12,20,15\n14,22,18\n15,25,19\n18,27,21\n19,30,22\n21,31,40\n25,33,24"
+    },
+    {
+     "name": "outliers",
+     "label": "Show outliers",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 720
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 480
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "radar-spider-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Data (first column = axis names, other columns = profiles)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Axis,Alice,Bob",
+     "example": "Axis,Alice,Bob\nSpeed,8,6\nPower,6,9\nSkill,9,7\nStamina,7,5\nTeamwork,5,8"
+    },
+    {
+     "name": "max_value",
+     "label": "Highest value (0 = automatic)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 0
+    },
+    {
+     "name": "fill",
+     "label": "Fill the shapes",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 560
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 520
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "heatmap-matrix-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Matrix (header row, first column = row names)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Day,Morning,Noon,Evening",
+     "example": "Day,Morning,Noon,Evening\nMon,12,30,45\nTue,15,28,50\nWed,20,35,40\nThu,8,25,60\nFri,30,40,70"
+    },
+    {
+     "name": "colors",
+     "label": "Colour scale",
+     "type": "select",
+     "default": "blue",
+     "options": [
+      {
+       "value": "blue",
+       "label": "Blue"
+      },
+      {
+       "value": "red",
+       "label": "Red"
+      },
+      {
+       "value": "green",
+       "label": "Green"
+      },
+      {
+       "value": "viridis",
+       "label": "Viridis"
+      },
+      {
+       "value": "diverging",
+       "label": "Diverging"
+      }
+     ]
+    },
+    {
+     "name": "cells",
+     "label": "Write the number in each cell",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 720
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 480
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "funnel-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Stages (name, count), from the top of the funnel",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Visitors,10000",
+     "example": "Visitors,10000\nSign-ups,2400\nTrials,900\nPaying,310"
+    },
+    {
+     "name": "dropoff",
+     "label": "Show drop-off between stages",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 640
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 460
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gauge-kpi-meter-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "value",
+     "label": "Value",
+     "type": "number",
+     "min": -1000000000,
+     "max": 1000000000,
+     "default": 72
+    },
+    {
+     "name": "minimum",
+     "label": "Lowest value",
+     "type": "number",
+     "min": -1000000000,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "maximum",
+     "label": "Highest value",
+     "type": "number",
+     "min": -1000000000,
+     "max": 1000000000,
+     "default": 100
+    },
+    {
+     "name": "target",
+     "label": "Target (empty = none)",
+     "type": "text",
+     "required": false,
+     "default": "85",
+     "placeholder": "85",
+     "example": "85"
+    },
+    {
+     "name": "warn",
+     "label": "Amber zone starts at (% of range)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 50
+    },
+    {
+     "name": "good",
+     "label": "Green zone starts at (% of range)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 80
+    },
+    {
+     "name": "label",
+     "label": "Label",
+     "type": "text",
+     "required": false,
+     "default": "Customer satisfaction",
+     "placeholder": "Label",
+     "example": "Customer satisfaction"
+    },
+    {
+     "name": "unit",
+     "label": "Unit",
+     "type": "text",
+     "required": false,
+     "default": "%",
+     "placeholder": "%",
+     "example": "%"
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 560
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 340
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gantt-timeline-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Tasks (task, start, end, status)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Research,2026-01-05,2026-01-16,done",
+     "example": "Research,2026-01-05,2026-01-16,done\nDesign,2026-01-12,2026-02-02,in-progress\nBuild,2026-02-01,2026-03-13,planned\nLaunch,2026-03-16,2026-03-20,blocked"
+    },
+    {
+     "name": "grid",
+     "label": "Show week lines",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 860
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 420
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sparkline-svg-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Numbers (one row per sparkline, optional 'name: ' at the start)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Sales: 5 8 6 9 12 10 14",
+     "example": "Sales: 5 8 6 9 12 10 14\nVisits: 30 28 35 33 40 38 45"
+    },
+    {
+     "name": "kind",
+     "label": "Style",
+     "type": "select",
+     "default": "line",
+     "options": [
+      {
+       "value": "line",
+       "label": "Line"
+      },
+      {
+       "value": "bar",
+       "label": "Bars"
+      },
+      {
+       "value": "winloss",
+       "label": "Win / loss"
+      }
+     ]
+    },
+    {
+     "name": "color",
+     "label": "Colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "dot",
+     "label": "Mark the last value",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "names",
+     "label": "Show names and last values",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 60,
+     "max": 1200,
+     "default": 240
+    },
+    {
+     "name": "height",
+     "label": "Height of each row (px)",
+     "type": "number",
+     "min": 16,
+     "max": 200,
+     "default": 36
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Weekly sales",
+     "example": ""
+    }
+   ]
+  }
+ },
+ {
+  "slug": "kpi-summary-card-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "label",
+     "label": "Metric name",
+     "type": "text",
+     "required": false,
+     "default": "Monthly revenue",
+     "placeholder": "Metric",
+     "example": "Monthly revenue"
+    },
+    {
+     "name": "value",
+     "label": "Value",
+     "type": "text",
+     "required": false,
+     "default": "$48,200",
+     "placeholder": "$48,200",
+     "example": "$48,200"
+    },
+    {
+     "name": "change",
+     "label": "Change (number, for example 12.5 or -3)",
+     "type": "text",
+     "required": false,
+     "default": "12.5",
+     "placeholder": "12.5",
+     "example": "12.5"
+    },
+    {
+     "name": "change_label",
+     "label": "Change note",
+     "type": "text",
+     "required": false,
+     "default": "vs last month",
+     "placeholder": "vs last month",
+     "example": "vs last month"
+    },
+    {
+     "name": "lower_is_better",
+     "label": "A lower number is better",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "trend",
+     "label": "Mini trend numbers (optional)",
+     "type": "text",
+     "required": false,
+     "default": "30 34 33 39 42 48",
+     "example": "30 34 33 39 42 48"
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 360
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 200
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "csv-quick-chart-recommender",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Data (CSV or JSON with a header row)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Month,Sales,Costs",
+     "example": "Month,Sales,Costs\nJan,120,80\nFeb,150,95\nMar,170,100\nApr,160,110\nMay,210,120"
+    },
+    {
+     "name": "result",
+     "label": "Give me",
+     "type": "select",
+     "default": "chart",
+     "options": [
+      {
+       "value": "chart",
+       "label": "The chart"
+      },
+      {
+       "value": "report",
+       "label": "The report only"
+      }
+     ]
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 760
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 480
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "waterfall-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Steps (label, change). The first row is the starting value.",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Start,1000",
+     "example": "Start,1000\nSales,450\nRefunds,-120\nCosts,-300\nTax,-80"
+    },
+    {
+     "name": "total",
+     "label": "Add a closing total bar",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "values",
+     "label": "Show the numbers",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 800
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 500
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "treemap-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Items (name, size)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Rent,1200",
+     "example": "Rent,1200\nFood,450\nTransport,180\nFun,220\nSavings,300\nOther,90"
+    },
+    {
+     "name": "percent",
+     "label": "Show the percentage",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 800
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 500
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "stacked-area-100-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Data (first column = labels, other columns = numbers)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Year,Mobile,Desktop,Tablet",
+     "example": "Year,Mobile,Desktop,Tablet\n2020,40,50,10\n2021,48,43,9\n2022,55,37,8\n2023,61,32,7"
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 800
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 500
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "candlestick-ohlc-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Rows: date, open, high, low, close",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Date,Open,High,Low,Close",
+     "example": "Date,Open,High,Low,Close\nMon,100,108,98,105\nTue,105,110,101,103\nWed,103,106,95,97\nThu,97,104,96,103\nFri,103,112,102,110"
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 800
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 500
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "dot-plot-lollipop-chart-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Data (label, value)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Cambodia,17.4",
+     "example": "Cambodia,17.4\nThailand,71.8\nVietnam,100.3\nLaos,7.6\nMalaysia,34.3"
+    },
+    {
+     "name": "style",
+     "label": "Style",
+     "type": "select",
+     "default": "lollipop",
+     "options": [
+      {
+       "value": "lollipop",
+       "label": "Lollipop (line + dot)"
+      },
+      {
+       "value": "dot",
+       "label": "Dot only"
+      }
+     ]
+    },
+    {
+     "name": "sort",
+     "label": "Order",
+     "type": "select",
+     "default": "desc",
+     "options": [
+      {
+       "value": "none",
+       "label": "As typed"
+      },
+      {
+       "value": "desc",
+       "label": "Largest first"
+      },
+      {
+       "value": "asc",
+       "label": "Smallest first"
+      }
+     ]
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 640
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 460
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "word-cloud-frequency-svg-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "Text",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow tools make everyday work simple. Simple tools, fast tools, free tools. Wo",
+     "example": "Shadow tools make everyday work simple. Simple tools, fast tools, free tools. Work smarter with tools that just work."
+    },
+    {
+     "name": "max_words",
+     "label": "Most words to show",
+     "type": "number",
+     "min": 5,
+     "max": 100,
+     "default": 40
+    },
+    {
+     "name": "min_length",
+     "label": "Shortest word",
+     "type": "number",
+     "min": 1,
+     "max": 10,
+     "default": 3
+    },
+    {
+     "name": "stopwords",
+     "label": "Skip common English words (the, and, of...)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "title",
+     "label": "Title",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Chart title",
+     "example": ""
+    },
+    {
+     "name": "width",
+     "label": "Width (px)",
+     "type": "number",
+     "min": 240,
+     "max": 2000,
+     "default": 800
+    },
+    {
+     "name": "height",
+     "label": "Height (px)",
+     "type": "number",
+     "min": 120,
+     "max": 1500,
+     "default": 500
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "default": "light",
+     "options": [
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "dark",
+       "label": "Dark"
+      }
+     ]
+    },
+    {
+     "name": "palette",
+     "label": "Colours",
+     "type": "select",
+     "default": "default",
+     "options": [
+      {
+       "value": "default",
+       "label": "Default"
+      },
+      {
+       "value": "colorblind",
+       "label": "Colour-blind safe"
+      },
+      {
+       "value": "pastel",
+       "label": "Pastel"
+      },
+      {
+       "value": "blues",
+       "label": "Blues"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Picture type",
+     "type": "select",
+     "default": "svg",
+     "options": [
+      {
+       "value": "svg",
+       "label": "SVG (sharp, scalable)"
+      },
+      {
+       "value": "png",
+       "label": "PNG (picture)"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "PNG sharpness (1 to 3)",
+     "type": "number",
+     "min": 1,
+     "max": 3,
+     "default": 2
+    }
+   ]
+  }
+ }
+]

@@ -27,6 +27,11 @@ _EMAIL = re.compile(r"[^\s@<>\"',;:\\]+@[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-
 
 
 # ----------------------------------------------------------------------------------------------------------------------- options
+def _bare(label: str) -> str:
+    """'the recipient email address' -> 'recipient email address', so 'a valid ...' reads correctly."""
+    return label[4:] if label.lower().startswith("the ") else label
+
+
 def clean_line(s: str | None, *, label: str = "value", max_len: int = 500, required: bool = False) -> str:
     """One line of text: control characters removed, line breaks turned into spaces."""
     s = unicodedata.normalize("NFC", (s or ""))
@@ -134,14 +139,14 @@ def phone_number(s: str, *, label: str = "phone number", min_digits: int = 5, ma
     plus = s.startswith("+")
     digits = re.sub(r"\D", "", s)
     if not re.fullmatch(r"[+\d\s().-]+", s) or not (min_digits <= len(digits) <= max_digits):
-        raise ToolError("INVALID_OPTION", f"Please enter a valid {label} with {min_digits}-{max_digits} digits, for example +85512345678.")
+        raise ToolError("INVALID_OPTION", f"Please enter a valid {_bare(label)} with {min_digits}-{max_digits} digits, for example +85512345678.")
     return ("+" if plus else "") + digits
 
 
 def email_addr(s: str, *, label: str = "email address", required: bool = True) -> str:
     s = clean_line(s, label=label, max_len=254, required=required)
     if s and not _EMAIL.fullmatch(s):
-        raise ToolError("INVALID_OPTION", f"Please enter a valid {label}, for example name@example.com.")
+        raise ToolError("INVALID_OPTION", f"Please enter a valid {_bare(label)}, for example name@example.com.")
     return s
 
 

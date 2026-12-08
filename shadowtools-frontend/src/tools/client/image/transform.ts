@@ -3,6 +3,7 @@ import { cropImage, makeRgbaImage, resizeBilinear, compositeOver, type RgbaImage
 import { needInputs } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import { RASTER_EXT, checkDim, decodeImageEx, encodeImageEx, finishFiles, flipRgba, hexRgba, rotateArbitrary, stemName, type ImgHandler } from "./common";
+import { exifOrientation } from "../shared/exif";
 
 function computeResizeTarget(src: RgbaImage, p: Record<string, unknown>): [number, number] {
   const mode = String(p.mode ?? "dimensions");
@@ -126,13 +127,7 @@ export const TRANSFORM_HANDLERS: Record<string, ImgHandler> = {
   "auto-orient-image": async (_p, files) => {
     const up = await needInputs(files, 1, 1, RASTER_EXT, "image");
     const dec = await decodeImageEx(up[0].bytes, up[0].name);
-    let orient = 1;
-    try {
-      const ExifReader = await import("exifreader");
-      const tags = ExifReader.load(up[0].bytes.slice().buffer) as Record<string, { value?: unknown }>;
-      const v = Number(tags.Orientation?.value ?? 1);
-      if (v >= 1 && v <= 8) orient = v;
-    } catch { /* no EXIF orientation */ }
+    const orient = exifOrientation(up[0].bytes);
     let im = dec.frames[0];
     if (orient === 2) im = flipRgba(im, true);
     else if (orient === 3) im = rotateArbitrary(im, 180, [0, 0, 0, 0], true);

@@ -86,7 +86,7 @@ from . import (
 @dataclass(frozen=True)
 class Tool:
     fn: Callable
-    needs: str | None = None  # "libreoffice" | "heif" | "cairo" | "ffmpeg" | "ai"
+    needs: str | None = None  # "libreoffice" | "heif" | "cairo" | "ffmpeg" | "ai" | "ghostscript" | "tesseract"
 
 
 REGISTRY: dict[str, Tool] = {
@@ -102,7 +102,7 @@ REGISTRY: dict[str, Tool] = {
     "pdf-to-csv": Tool(convert_extra.pdf_to_csv),
     "pdf-to-markdown": Tool(convert_extra.pdf_to_markdown),
     "pdf-to-json": Tool(convert_extra.pdf_to_json),
-    "pdf-to-pdfa": Tool(multi_file(convert_extra.pdf_to_pdfa, accept=[".pdf"])),
+    "pdf-to-pdfa": Tool(multi_file(convert_extra.pdf_to_pdfa, accept=[".pdf"]), needs="ghostscript"),
 
     # Convert to PDF
     "jpg-to-pdf": Tool(convert.jpg_to_pdf),
@@ -151,7 +151,7 @@ REGISTRY: dict[str, Tool] = {
     "remove-pdf-metadata": Tool(info.remove_metadata),
 
     # OCR & Scanning
-    "ocr-pdf": Tool(multi_file(ocr.ocr_pdf, accept=[".pdf"])),
+    "ocr-pdf": Tool(multi_file(ocr.ocr_pdf, accept=[".pdf"]), needs="tesseract"),
 
     # PDF Forms
     "fill-pdf-forms": Tool(fs.fill_pdf_forms),
@@ -191,8 +191,8 @@ REGISTRY: dict[str, Tool] = {
     "gif-to-jpg": Tool(icv.gif_to_jpg),
     "heic-to-jpg": Tool(icv.heic_to_jpg, "heif"),
     "heic-to-png": Tool(icv.heic_to_png, "heif"),
-    "svg-to-png": Tool(icv.svg_to_png, "cairo"),
-    "svg-to-jpg": Tool(icv.svg_to_jpg, "cairo"),
+    "svg-to-png": Tool(icv.svg_to_png),
+    "svg-to-jpg": Tool(icv.svg_to_jpg),
     "ico-converter": Tool(icv.ico_converter),
     "ico-to-png": Tool(icv.ico_to_png),
     "image-to-base64": Tool(icv.image_to_base64),
@@ -699,6 +699,8 @@ NO_FILE_TOOLS = {"html-to-pdf", "text-to-pdf", "base64-to-image", "base64-file-d
 
 def availability() -> dict[str, bool]:
     soffice = office.soffice_path() is not None
+    gs = convert_extra.ghostscript_path() is not None
+    tess = ocr.tesseract_available()
     out: dict[str, bool] = {}
     for slug, t in REGISTRY.items():
         if t.needs == "libreoffice":
@@ -709,6 +711,10 @@ def availability() -> dict[str, bool]:
             out[slug] = image_common.cairo_available()
         elif t.needs == "ffmpeg":
             out[slug] = av_common.available()
+        elif t.needs == "ghostscript":
+            out[slug] = gs
+        elif t.needs == "tesseract":
+            out[slug] = tess
         else:
             out[slug] = True
     return out

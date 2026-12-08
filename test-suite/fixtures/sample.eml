@@ -1,0 +1,12 @@
+From: sender@example.com
+To: receiver@example.com
+Subject: Q4 Project Update
+Date: Mon, 07 Dec 2026 09:00:00 +0700
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Authentication-Results: spf=pass dkim=pass dmarc=pass
+
+Hello team,
+Please find the Q4 summary attached.
+Regards,
+Alice

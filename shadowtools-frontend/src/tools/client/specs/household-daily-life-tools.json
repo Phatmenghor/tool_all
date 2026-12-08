@@ -1,0 +1,1436 @@
+[
+ {
+  "slug": "household-50-30-20-budget-planner",
+  "definition": {
+   "options": [
+    {
+     "name": "income",
+     "label": "Monthly net income",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 1500
+    },
+    {
+     "name": "expenses",
+     "label": "Expenses (name | amount | need, want or saving)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Rent | 450 | need",
+     "example": "Rent | 450 | need\nFood | 250 | need\nTransport | 80 | need\nStreaming | 20 | want\nDining out | 120 | want\nEmergency fund | 150 | saving"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "group-expense-debt-settler",
+  "definition": {
+   "options": [
+    {
+     "name": "expenses",
+     "label": "Expenses (payer | amount | shared by, or blank for everyone | note)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Alice | 90 | Alice, Bob, Carol | Dinner",
+     "example": "Alice | 90 | Alice, Bob, Carol | Dinner\nBob | 60 | | Taxi\nCarol | 30 | Alice, Carol | Snacks"
+    },
+    {
+     "name": "people",
+     "label": "Everyone in the group (comma or one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Alice",
+     "example": "Alice\nBob\nCarol"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "multi-appliance-electricity-bill-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "appliances",
+     "label": "Appliances (name | watts | hours per day | quantity)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Air conditioner | 1000 | 8 | 1",
+     "example": "Air conditioner | 1000 | 8 | 1\nFridge | 150 | 24 | 1\nLED lights | 10 | 6 | 8\nTV | 100 | 4 | 1\nWashing machine | 500 | 0.5 | 1"
+    },
+    {
+     "name": "tiers",
+     "label": "Price tiers (up to kWh | price per kWh). Use 'rest' for the last tier.",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "50 | 0.09",
+     "example": "50 | 0.09\n100 | 0.12\nrest | 0.15"
+    },
+    {
+     "name": "days",
+     "label": "Days in the month",
+     "type": "number",
+     "min": 1,
+     "max": 31,
+     "default": 30
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "water-usage-drip-leak-cost-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "people",
+     "label": "People in the home",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 4
+    },
+    {
+     "name": "shower_min",
+     "label": "Shower minutes per person per day",
+     "type": "number",
+     "min": 0,
+     "max": 120,
+     "default": 6
+    },
+    {
+     "name": "flow",
+     "label": "Shower flow (liters per minute)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 9.5
+    },
+    {
+     "name": "laundry",
+     "label": "Laundry loads per week",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "laundry_l",
+     "label": "Liters per laundry load",
+     "type": "number",
+     "min": 5,
+     "max": 300,
+     "default": 60
+    },
+    {
+     "name": "dish",
+     "label": "Dishwasher loads per week",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 4
+    },
+    {
+     "name": "dish_l",
+     "label": "Liters per dishwasher load",
+     "type": "number",
+     "min": 3,
+     "max": 60,
+     "default": 15
+    },
+    {
+     "name": "other_l",
+     "label": "Other use per person per day (cooking, toilet, drinking, liters)",
+     "type": "number",
+     "min": 0,
+     "max": 1000,
+     "default": 70
+    },
+    {
+     "name": "drip_per_min",
+     "label": "Dripping faucet (drops per minute, 0 = none)",
+     "type": "number",
+     "min": 0,
+     "max": 1000,
+     "default": 30
+    },
+    {
+     "name": "price",
+     "label": "Water price per cubic meter (1,000 liters)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 0.5
+    },
+    {
+     "name": "unit",
+     "label": "Show volumes in",
+     "type": "select",
+     "default": "liters",
+     "options": [
+      {
+       "value": "liters",
+       "label": "Liters"
+      },
+      {
+       "value": "gallons",
+       "label": "US gallons"
+      }
+     ]
+    },
+    {
+     "name": "days",
+     "label": "Days in the month",
+     "type": "number",
+     "min": 1,
+     "max": 31,
+     "default": 30
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ac-btu-room-cooling-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "unit",
+     "label": "Units",
+     "type": "select",
+     "default": "metric",
+     "options": [
+      {
+       "value": "metric",
+       "label": "Meters"
+      },
+      {
+       "value": "imperial",
+       "label": "Feet"
+      }
+     ]
+    },
+    {
+     "name": "length",
+     "label": "Room length",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "width",
+     "label": "Room width",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 4
+    },
+    {
+     "name": "height",
+     "label": "Ceiling height",
+     "type": "number",
+     "min": 1.5,
+     "max": 10,
+     "default": 2.8
+    },
+    {
+     "name": "sun",
+     "label": "Sun exposure",
+     "type": "select",
+     "default": "normal",
+     "options": [
+      {
+       "value": "shaded",
+       "label": "Mostly shaded"
+      },
+      {
+       "value": "normal",
+       "label": "Normal"
+      },
+      {
+       "value": "sunny",
+       "label": "Very sunny (west or south)"
+      }
+     ]
+    },
+    {
+     "name": "people",
+     "label": "People who usually use the room",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 2
+    },
+    {
+     "name": "kitchen",
+     "label": "Kitchen (add heat from cooking)",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "windows",
+     "label": "Large windows (over 1 m by 1 m)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 1
+    },
+    {
+     "name": "electronics_w",
+     "label": "Computers and TVs (watts running)",
+     "type": "number",
+     "min": 0,
+     "max": 10000,
+     "default": 300
+    }
+   ]
+  }
+ },
+ {
+  "slug": "home-solar-backup-sizing-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "loads",
+     "label": "Critical loads (name | watts | hours of use during the backup)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Fridge | 150 | 12",
+     "example": "Fridge | 150 | 12\nLED lights | 60 | 5\nFans | 100 | 8\nWi-Fi and phones | 40 | 24\nTV | 100 | 3"
+    },
+    {
+     "name": "days",
+     "label": "Days of backup (autonomy)",
+     "type": "number",
+     "min": 0.25,
+     "max": 14,
+     "default": 1
+    },
+    {
+     "name": "volt",
+     "label": "Battery bank voltage",
+     "type": "select",
+     "default": "24",
+     "options": [
+      {
+       "value": "12",
+       "label": "12 V"
+      },
+      {
+       "value": "24",
+       "label": "24 V"
+      },
+      {
+       "value": "48",
+       "label": "48 V"
+      }
+     ]
+    },
+    {
+     "name": "dod",
+     "label": "Usable battery depth of discharge (%)",
+     "type": "number",
+     "min": 20,
+     "max": 100,
+     "default": 80
+    },
+    {
+     "name": "eff",
+     "label": "System efficiency (%)",
+     "type": "number",
+     "min": 50,
+     "max": 100,
+     "default": 85
+    },
+    {
+     "name": "sun",
+     "label": "Peak sun hours per day",
+     "type": "number",
+     "min": 1,
+     "max": 9,
+     "default": 4.5
+    },
+    {
+     "name": "surge",
+     "label": "Inverter safety margin (%)",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 25
+    }
+   ]
+  }
+ },
+ {
+  "slug": "moving-box-truck-volume-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "items",
+     "label": "Items (name | quantity | optional m³ each). Known names: sofa, double bed, wardrobe, fridge, desk, box...",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "sofa | 1",
+     "example": "sofa | 1\ndouble bed | 2\nwardrobe | 2\nfridge | 1\ndining table | 1\ndining chair | 4\ntv | 2\nwashing machine | 1\ncustom shelf | 3 | 0.4"
+    },
+    {
+     "name": "rooms",
+     "label": "Rooms to pack (adds boxes)",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 3
+    },
+    {
+     "name": "boxes_per_room",
+     "label": "Boxes per room",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 12
+    },
+    {
+     "name": "margin",
+     "label": "Packing margin (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 15
+    }
+   ]
+  }
+ },
+ {
+  "slug": "laundry-care-symbol-stain-guide",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Look up",
+     "type": "select",
+     "default": "stain",
+     "options": [
+      {
+       "value": "stain",
+       "label": "A stain"
+      },
+      {
+       "value": "symbol",
+       "label": "A care symbol"
+      },
+      {
+       "value": "all_symbols",
+       "label": "All symbols"
+      }
+     ]
+    },
+    {
+     "name": "stain",
+     "label": "Stain",
+     "type": "select",
+     "default": "red wine",
+     "options": [
+      {
+       "value": "coffee",
+       "label": "Coffee"
+      },
+      {
+       "value": "red wine",
+       "label": "Red Wine"
+      },
+      {
+       "value": "grease",
+       "label": "Grease"
+      },
+      {
+       "value": "blood",
+       "label": "Blood"
+      },
+      {
+       "value": "ink",
+       "label": "Ink"
+      },
+      {
+       "value": "grass",
+       "label": "Grass"
+      },
+      {
+       "value": "sweat",
+       "label": "Sweat"
+      },
+      {
+       "value": "mud",
+       "label": "Mud"
+      },
+      {
+       "value": "tomato",
+       "label": "Tomato"
+      },
+      {
+       "value": "chocolate",
+       "label": "Chocolate"
+      },
+      {
+       "value": "wax",
+       "label": "Wax"
+      },
+      {
+       "value": "chewing gum",
+       "label": "Chewing Gum"
+      },
+      {
+       "value": "rust",
+       "label": "Rust"
+      },
+      {
+       "value": "turmeric",
+       "label": "Turmeric"
+      }
+     ]
+    },
+    {
+     "name": "fabric",
+     "label": "Fabric",
+     "type": "select",
+     "default": "cotton",
+     "options": [
+      {
+       "value": "cotton",
+       "label": "Cotton"
+      },
+      {
+       "value": "silk",
+       "label": "Silk"
+      },
+      {
+       "value": "wool",
+       "label": "Wool"
+      },
+      {
+       "value": "polyester",
+       "label": "Polyester"
+      },
+      {
+       "value": "linen",
+       "label": "Linen"
+      },
+      {
+       "value": "denim",
+       "label": "Denim"
+      },
+      {
+       "value": "any",
+       "label": "Any"
+      }
+     ]
+    },
+    {
+     "name": "symbol",
+     "label": "Symbol",
+     "type": "select",
+     "default": "wash 40",
+     "options": [
+      {
+       "value": "wash 30",
+       "label": "Wash 30"
+      },
+      {
+       "value": "wash 40",
+       "label": "Wash 40"
+      },
+      {
+       "value": "wash 60",
+       "label": "Wash 60"
+      },
+      {
+       "value": "wash 95",
+       "label": "Wash 95"
+      },
+      {
+       "value": "hand wash",
+       "label": "Hand Wash"
+      },
+      {
+       "value": "do not wash",
+       "label": "Do Not Wash"
+      },
+      {
+       "value": "do not bleach",
+       "label": "Do Not Bleach"
+      },
+      {
+       "value": "bleach ok",
+       "label": "Bleach Ok"
+      },
+      {
+       "value": "non-chlorine bleach",
+       "label": "Non-Chlorine Bleach"
+      },
+      {
+       "value": "tumble dry low",
+       "label": "Tumble Dry Low"
+      },
+      {
+       "value": "tumble dry normal",
+       "label": "Tumble Dry Normal"
+      },
+      {
+       "value": "do not tumble dry",
+       "label": "Do Not Tumble Dry"
+      },
+      {
+       "value": "line dry",
+       "label": "Line Dry"
+      },
+      {
+       "value": "dry flat",
+       "label": "Dry Flat"
+      },
+      {
+       "value": "iron low",
+       "label": "Iron Low"
+      },
+      {
+       "value": "iron medium",
+       "label": "Iron Medium"
+      },
+      {
+       "value": "iron high",
+       "label": "Iron High"
+      },
+      {
+       "value": "do not iron",
+       "label": "Do Not Iron"
+      },
+      {
+       "value": "dry clean",
+       "label": "Dry Clean"
+      },
+      {
+       "value": "do not dry clean",
+       "label": "Do Not Dry Clean"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pet-age-calorie-feeding-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "species",
+     "label": "Pet",
+     "type": "select",
+     "default": "dog",
+     "options": [
+      {
+       "value": "dog",
+       "label": "Dog"
+      },
+      {
+       "value": "cat",
+       "label": "Cat"
+      }
+     ]
+    },
+    {
+     "name": "weight",
+     "label": "Weight (kg)",
+     "type": "number",
+     "min": 0.2,
+     "max": 120,
+     "default": 12
+    },
+    {
+     "name": "age",
+     "label": "Age in years",
+     "type": "number",
+     "min": 0,
+     "max": 30,
+     "default": 5
+    },
+    {
+     "name": "size",
+     "label": "Dog size",
+     "type": "select",
+     "default": "medium",
+     "options": [
+      {
+       "value": "small",
+       "label": "Small (under 10 kg)"
+      },
+      {
+       "value": "medium",
+       "label": "Medium (10-25 kg)"
+      },
+      {
+       "value": "large",
+       "label": "Large (over 25 kg)"
+      }
+     ]
+    },
+    {
+     "name": "neutered",
+     "label": "Spayed or neutered",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "activity",
+     "label": "Activity",
+     "type": "select",
+     "default": "normal",
+     "options": [
+      {
+       "value": "low",
+       "label": "Low"
+      },
+      {
+       "value": "normal",
+       "label": "Normal"
+      },
+      {
+       "value": "high",
+       "label": "High / working"
+      }
+     ]
+    },
+    {
+     "name": "goal",
+     "label": "Goal",
+     "type": "select",
+     "default": "maintain",
+     "options": [
+      {
+       "value": "lose",
+       "label": "Lose weight"
+      },
+      {
+       "value": "maintain",
+       "label": "Maintain"
+      },
+      {
+       "value": "gain",
+       "label": "Gain weight"
+      }
+     ]
+    },
+    {
+     "name": "kcal_per_100g",
+     "label": "Food energy (kcal per 100 g, see the bag)",
+     "type": "number",
+     "min": 50,
+     "max": 700,
+     "default": 370
+    }
+   ]
+  }
+ },
+ {
+  "slug": "garden-soil-mulch-plant-spacing-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "unit",
+     "label": "Units",
+     "type": "select",
+     "default": "metric",
+     "options": [
+      {
+       "value": "metric",
+       "label": "Meters and centimeters"
+      },
+      {
+       "value": "imperial",
+       "label": "Feet and inches"
+      }
+     ]
+    },
+    {
+     "name": "length",
+     "label": "Bed length (m or ft)",
+     "type": "number",
+     "min": 0.1,
+     "max": 500,
+     "default": 3
+    },
+    {
+     "name": "width",
+     "label": "Bed width (m or ft)",
+     "type": "number",
+     "min": 0.1,
+     "max": 500,
+     "default": 1.2
+    },
+    {
+     "name": "depth",
+     "label": "Soil depth (cm or in)",
+     "type": "number",
+     "min": 1,
+     "max": 200,
+     "default": 30
+    },
+    {
+     "name": "mulch_depth",
+     "label": "Mulch depth (cm or in)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 5
+    },
+    {
+     "name": "spacing",
+     "label": "Plant spacing (cm or in)",
+     "type": "number",
+     "min": 2,
+     "max": 300,
+     "default": 30
+    },
+    {
+     "name": "bag_l",
+     "label": "Bag size (liters)",
+     "type": "number",
+     "min": 5,
+     "max": 2000,
+     "default": 40
+    },
+    {
+     "name": "waste",
+     "label": "Extra for settling (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 10
+    },
+    {
+     "name": "layout",
+     "label": "Planting layout",
+     "type": "select",
+     "default": "square",
+     "options": [
+      {
+       "value": "square",
+       "label": "Square grid"
+      },
+      {
+       "value": "staggered",
+       "label": "Staggered (denser)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "car-ev-vs-gas-cost-depreciation-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "km",
+     "label": "Distance per year (km)",
+     "type": "number",
+     "min": 1000,
+     "max": 200000,
+     "default": 15000
+    },
+    {
+     "name": "years",
+     "label": "Years to compare",
+     "type": "number",
+     "min": 1,
+     "max": 20,
+     "default": 5
+    },
+    {
+     "name": "gas_price",
+     "label": "Fuel price per liter",
+     "type": "number",
+     "min": 0,
+     "max": 1000,
+     "default": 1.1
+    },
+    {
+     "name": "l100",
+     "label": "Gas car use (liters per 100 km)",
+     "type": "number",
+     "min": 1,
+     "max": 40,
+     "default": 7.5
+    },
+    {
+     "name": "kwh_price",
+     "label": "Electricity price per kWh",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0.15
+    },
+    {
+     "name": "kwh100",
+     "label": "EV use (kWh per 100 km)",
+     "type": "number",
+     "min": 5,
+     "max": 60,
+     "default": 17
+    },
+    {
+     "name": "gas_buy",
+     "label": "Gas car purchase price",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "default": 25000
+    },
+    {
+     "name": "ev_buy",
+     "label": "EV purchase price",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "default": 35000
+    },
+    {
+     "name": "gas_maint",
+     "label": "Gas car maintenance per year",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 600
+    },
+    {
+     "name": "ev_maint",
+     "label": "EV maintenance per year",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 300
+    },
+    {
+     "name": "gas_dep",
+     "label": "Gas car depreciation per year (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 12
+    },
+    {
+     "name": "ev_dep",
+     "label": "EV depreciation per year (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 15
+    }
+   ]
+  }
+ },
+ {
+  "slug": "travel-packing-checklist-budget-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "destination",
+     "label": "Destination",
+     "type": "text",
+     "required": false,
+     "default": "Siem Reap",
+     "placeholder": "City or country",
+     "example": "Siem Reap"
+    },
+    {
+     "name": "days",
+     "label": "Trip days",
+     "type": "number",
+     "min": 1,
+     "max": 90,
+     "default": 5
+    },
+    {
+     "name": "climate",
+     "label": "Climate",
+     "type": "select",
+     "default": "hot",
+     "options": [
+      {
+       "value": "hot",
+       "label": "Hot"
+      },
+      {
+       "value": "mild",
+       "label": "Mild"
+      },
+      {
+       "value": "cold",
+       "label": "Cold"
+      }
+     ]
+    },
+    {
+     "name": "activities",
+     "label": "Activities (comma separated: beach, hiking, business, city)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "city, hiking",
+     "example": "city, hiking"
+    },
+    {
+     "name": "budget",
+     "label": "Total trip budget",
+     "type": "number",
+     "min": 0,
+     "max": 100000000,
+     "default": 600
+    },
+    {
+     "name": "currency",
+     "label": "Currency",
+     "type": "text",
+     "required": false,
+     "default": "USD",
+     "placeholder": "USD",
+     "example": "USD"
+    },
+    {
+     "name": "extras",
+     "label": "Your own items (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Camera",
+     "example": "Camera\nBook"
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "report",
+     "options": [
+      {
+       "value": "report",
+       "label": "Report"
+      },
+      {
+       "value": "pdf",
+       "label": "Printable PDF"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "subscription-tracker-annual-cost-auditor",
+  "definition": {
+   "options": [
+    {
+     "name": "subs",
+     "label": "Subscriptions (name | price | monthly, yearly, weekly or quarterly)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Netflix | 15.49 | monthly",
+     "example": "Netflix | 15.49 | monthly\nSpotify | 10.99 | monthly\nCloud storage | 99.99 | yearly\nGym | 30 | monthly\nNews | 5 | weekly"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "cancel_top",
+     "label": "If you cancel the top N spenders",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "roommate-chore-rotation-schedule-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "people",
+     "label": "Roommates (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Dara",
+     "example": "Dara\nSokha\nVanna\nMony"
+    },
+    {
+     "name": "chores",
+     "label": "Chores (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Kitchen",
+     "example": "Kitchen\nBathroom\nTrash and recycling\nFloors"
+    },
+    {
+     "name": "weeks",
+     "label": "Weeks",
+     "type": "number",
+     "min": 1,
+     "max": 52,
+     "default": 8
+    },
+    {
+     "name": "start",
+     "label": "First week label (any text)",
+     "type": "text",
+     "required": false,
+     "default": "Week 1",
+     "placeholder": "Week 1",
+     "example": "Week 1"
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "report",
+     "options": [
+      {
+       "value": "report",
+       "label": "Report"
+      },
+      {
+       "value": "pdf",
+       "label": "Printable PDF"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "itemized-receipt-tax-tip-splitter",
+  "definition": {
+   "options": [
+    {
+     "name": "people",
+     "label": "People (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Ann",
+     "example": "Ann\nBen\nCy"
+    },
+    {
+     "name": "items",
+     "label": "Items (item | price | who shares it, or blank for everyone)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Pizza | 24 | Ann, Ben, Cy",
+     "example": "Pizza | 24 | Ann, Ben, Cy\nSalad | 11.5 | Ann\nBurger | 15 | Ben\nDrinks | 9 | Ben, Cy\nDessert | 8 |"
+    },
+    {
+     "name": "tax_pct",
+     "label": "Tax (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 8
+    },
+    {
+     "name": "tip_pct",
+     "label": "Tip (% of the pre-tax subtotal)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 15
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "emergency-fund-runway-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "expenses",
+     "label": "Essential monthly expenses (name | amount)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Rent | 450",
+     "example": "Rent | 450\nFood | 250\nUtilities | 80\nTransport | 70\nInsurance | 50"
+    },
+    {
+     "name": "target_months",
+     "label": "Target months of cover (3 to 12)",
+     "type": "number",
+     "min": 3,
+     "max": 12,
+     "default": 6
+    },
+    {
+     "name": "savings",
+     "label": "Current emergency savings",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 1200
+    },
+    {
+     "name": "goal_months",
+     "label": "Months you want to reach the goal in",
+     "type": "number",
+     "min": 1,
+     "max": 240,
+     "default": 12
+    },
+    {
+     "name": "monthly_save",
+     "label": "What you can save each month (0 = skip)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 150
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tire-size-speedometer-error-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "oem",
+     "label": "Original tire",
+     "type": "text",
+     "required": false,
+     "default": "205/55R16",
+     "placeholder": "205/55R16",
+     "example": "205/55R16"
+    },
+    {
+     "name": "new",
+     "label": "New tire",
+     "type": "text",
+     "required": false,
+     "default": "225/45R17",
+     "placeholder": "225/45R17",
+     "example": "225/45R17"
+    },
+    {
+     "name": "speed",
+     "label": "Speedometer shows (km/h or mph)",
+     "type": "number",
+     "min": 1,
+     "max": 400,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gift-event-budget-planner",
+  "definition": {
+   "options": [
+    {
+     "name": "items",
+     "label": "Gifts or events (occasion or recipient | budget cap | spent so far)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Mom birthday | 80 | 65",
+     "example": "Mom birthday | 80 | 65\nDad birthday | 80 | 95\nOffice party | 40 | 0\nAnniversary | 150 | 120"
+    },
+    {
+     "name": "total_budget",
+     "label": "Overall budget for all of them (0 = use the sum of caps)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "home-maintenance-seasonal-checklist-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "season",
+     "label": "Season",
+     "type": "select",
+     "default": "all",
+     "options": [
+      {
+       "value": "all",
+       "label": "All four seasons"
+      },
+      {
+       "value": "Spring",
+       "label": "Spring"
+      },
+      {
+       "value": "Summer",
+       "label": "Summer"
+      },
+      {
+       "value": "Fall",
+       "label": "Fall"
+      },
+      {
+       "value": "Winter",
+       "label": "Winter"
+      }
+     ]
+    },
+    {
+     "name": "home_type",
+     "label": "Home type",
+     "type": "select",
+     "default": "house",
+     "options": [
+      {
+       "value": "house",
+       "label": "House"
+      },
+      {
+       "value": "apartment",
+       "label": "Apartment or condo"
+      }
+     ]
+    },
+    {
+     "name": "garden",
+     "label": "Garden or trees",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "pool",
+     "label": "Pool",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "fireplace",
+     "label": "Fireplace",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "garage",
+     "label": "Garage",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "address",
+     "label": "Home name or address (printed on the PDF)",
+     "type": "text",
+     "required": false,
+     "default": "My home",
+     "placeholder": "My home",
+     "example": "My home"
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "report",
+     "options": [
+      {
+       "value": "report",
+       "label": "Report"
+      },
+      {
+       "value": "pdf",
+       "label": "Printable PDF"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "shoe-ring-clothing-gift-size-finder",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Find a size for",
+     "type": "select",
+     "default": "ring",
+     "options": [
+      {
+       "value": "ring",
+       "label": "Ring"
+      },
+      {
+       "value": "hat",
+       "label": "Hat"
+      },
+      {
+       "value": "shoe",
+       "label": "Shoe"
+      },
+      {
+       "value": "kids",
+       "label": "Kids' clothing"
+      }
+     ]
+    },
+    {
+     "name": "ring_from",
+     "label": "Ring: my number is",
+     "type": "select",
+     "default": "us",
+     "options": [
+      {
+       "value": "us",
+       "label": "US size"
+      },
+      {
+       "value": "circumference",
+       "label": "Finger circumference (mm)"
+      },
+      {
+       "value": "diameter",
+       "label": "Inside diameter (mm)"
+      }
+     ]
+    },
+    {
+     "name": "value",
+     "label": "The number (ring size or mm; head cm; foot cm; child height cm)",
+     "type": "number",
+     "min": 1,
+     "max": 250,
+     "default": 7
+    }
+   ]
+  }
+ }
+]

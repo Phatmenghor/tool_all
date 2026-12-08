@@ -2,7 +2,7 @@
 import { sha1 } from "@noble/hashes/legacy.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/email-communication-tools.json";
+import catalog from "../specs/email-communication-tools.json";
 import { addDays, daysInMonth, iso, type Ymd } from "../shared/dates";
 import { pyRound, pyTitle, splitLines } from "../shared/py";
 import { TextOut } from "../shared/report";

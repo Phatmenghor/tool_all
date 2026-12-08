@@ -1,0 +1,1553 @@
+[
+ {
+  "slug": "quotation-estimate-pdf-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "from_block",
+     "label": "Your business",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow Studio",
+     "example": "Shadow Studio\n12 Main Street, Phnom Penh\nhello@shadow.example"
+    },
+    {
+     "name": "to_block",
+     "label": "Prepared for",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Acme Co",
+     "example": "Acme Co\n34 River Road, Siem Reap"
+    },
+    {
+     "name": "number",
+     "label": "Quote number",
+     "type": "text",
+     "required": false,
+     "default": "QT-0001",
+     "placeholder": "QT-0001",
+     "example": "QT-0001"
+    },
+    {
+     "name": "date",
+     "label": "Quote date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-01",
+     "placeholder": "2026-03-01",
+     "example": "2026-03-01"
+    },
+    {
+     "name": "valid_days",
+     "label": "Valid for (days)",
+     "type": "number",
+     "min": 1,
+     "max": 365,
+     "default": 30
+    },
+    {
+     "name": "items",
+     "label": "Items (description | quantity | unit price)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Brand logo design | 1 | 450",
+     "example": "Brand logo design | 1 | 450\nBusiness cards (500) | 1 | 60\nWebsite landing page | 1 | 900"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "tax",
+     "label": "Tax rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "discount_kind",
+     "label": "Discount type",
+     "type": "select",
+     "default": "percent",
+     "options": [
+      {
+       "value": "percent",
+       "label": "Percent"
+      },
+      {
+       "value": "amount",
+       "label": "Fixed amount"
+      }
+     ]
+    },
+    {
+     "name": "discount",
+     "label": "Discount",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "shipping",
+     "label": "Shipping or fees",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "terms",
+     "label": "Terms and conditions",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "50% deposit to start. Balance due on delivery. Prices exclude hosting and printi",
+     "example": "50% deposit to start. Balance due on delivery. Prices exclude hosting and printing."
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "purchase-order-pdf-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "from_block",
+     "label": "Buyer (your business)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow Studio",
+     "example": "Shadow Studio\n12 Main Street, Phnom Penh"
+    },
+    {
+     "name": "vendor",
+     "label": "Vendor",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Global Supplies Ltd",
+     "example": "Global Supplies Ltd\n88 Trade Road, Bangkok"
+    },
+    {
+     "name": "ship_to",
+     "label": "Ship to",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow Studio Warehouse",
+     "example": "Shadow Studio Warehouse\n7 Depot Lane, Phnom Penh"
+    },
+    {
+     "name": "number",
+     "label": "PO number",
+     "type": "text",
+     "required": false,
+     "default": "PO-0001",
+     "placeholder": "PO-0001",
+     "example": "PO-0001"
+    },
+    {
+     "name": "date",
+     "label": "Order date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-01",
+     "placeholder": "2026-03-01",
+     "example": "2026-03-01"
+    },
+    {
+     "name": "delivery",
+     "label": "Delivery date (YYYY-MM-DD, optional)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-20",
+     "example": "2026-03-20"
+    },
+    {
+     "name": "terms",
+     "label": "Payment terms",
+     "type": "text",
+     "required": false,
+     "default": "Net 30",
+     "placeholder": "Net 30",
+     "example": "Net 30"
+    },
+    {
+     "name": "items",
+     "label": "Items (SKU | description | quantity | unit price)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "SKU-100 | Wireless mouse | 10 | 12.50",
+     "example": "SKU-100 | Wireless mouse | 10 | 12.50\nSKU-200 | USB-C cable 1m | 25 | 3.20\nSKU-300 | Laptop stand | 5 | 21.00"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "tax",
+     "label": "Tax rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "discount_kind",
+     "label": "Discount type",
+     "type": "select",
+     "default": "percent",
+     "options": [
+      {
+       "value": "percent",
+       "label": "Percent"
+      },
+      {
+       "value": "amount",
+       "label": "Fixed amount"
+      }
+     ]
+    },
+    {
+     "name": "discount",
+     "label": "Discount",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "shipping",
+     "label": "Shipping or fees",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "notes",
+     "label": "Notes",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Please confirm receipt of this order by email.",
+     "example": "Please confirm receipt of this order by email."
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "packing-slip-pdf-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "from_block",
+     "label": "Ship from",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow Studio Warehouse",
+     "example": "Shadow Studio Warehouse\n7 Depot Lane, Phnom Penh"
+    },
+    {
+     "name": "to_block",
+     "label": "Ship to",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Acme Co",
+     "example": "Acme Co\n34 River Road, Siem Reap"
+    },
+    {
+     "name": "number",
+     "label": "Packing slip number",
+     "type": "text",
+     "required": false,
+     "default": "PS-0001",
+     "placeholder": "PS-0001",
+     "example": "PS-0001"
+    },
+    {
+     "name": "order_no",
+     "label": "Order number",
+     "type": "text",
+     "required": false,
+     "default": "SO-1042",
+     "example": "SO-1042"
+    },
+    {
+     "name": "date",
+     "label": "Ship date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-05",
+     "placeholder": "2026-03-05",
+     "example": "2026-03-05"
+    },
+    {
+     "name": "carrier",
+     "label": "Carrier / tracking",
+     "type": "text",
+     "required": false,
+     "default": "DHL 1234567890",
+     "example": "DHL 1234567890"
+    },
+    {
+     "name": "items",
+     "label": "Items (SKU | description | quantity | weight kg each, optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "SKU-100 | Wireless mouse | 10 | 0.12",
+     "example": "SKU-100 | Wireless mouse | 10 | 0.12\nSKU-200 | USB-C cable 1m | 25 | 0.05\nSKU-300 | Laptop stand | 5 | 0.9"
+    },
+    {
+     "name": "show_weight",
+     "label": "Show weight columns",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "notes",
+     "label": "Handling notes",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Fragile: keep dry.",
+     "example": "Fragile: keep dry."
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sku-batch-code-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "kind",
+     "label": "Code type",
+     "type": "select",
+     "default": "sku",
+     "options": [
+      {
+       "value": "sku",
+       "label": "SKU (product variants)"
+      },
+      {
+       "value": "lot",
+       "label": "Lot code (date + number)"
+      },
+      {
+       "value": "batch",
+       "label": "Batch code (year + week + number)"
+      }
+     ]
+    },
+    {
+     "name": "prefix",
+     "label": "Prefix",
+     "type": "text",
+     "required": false,
+     "default": "SHD",
+     "placeholder": "SHD",
+     "example": "SHD"
+    },
+    {
+     "name": "category",
+     "label": "Category",
+     "type": "text",
+     "required": false,
+     "default": "T-Shirts",
+     "placeholder": "T-Shirts",
+     "example": "T-Shirts"
+    },
+    {
+     "name": "attributes",
+     "label": "Attributes, one per line (Name: option, option)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Color: Red, Blue",
+     "example": "Color: Red, Blue\nSize: S, M"
+    },
+    {
+     "name": "start",
+     "label": "First running number",
+     "type": "number",
+     "min": 0,
+     "max": 99999999,
+     "default": 1
+    },
+    {
+     "name": "pad",
+     "label": "Digits in the running number",
+     "type": "number",
+     "min": 1,
+     "max": 8,
+     "default": 4
+    },
+    {
+     "name": "count",
+     "label": "Codes to make (lot and batch)",
+     "type": "number",
+     "min": 1,
+     "max": 500,
+     "default": 5
+    },
+    {
+     "name": "date",
+     "label": "Date for lot and batch (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-01",
+     "placeholder": "2026-03-01",
+     "example": "2026-03-01"
+    },
+    {
+     "name": "check",
+     "label": "Add a check character",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "inventory-reorder-eoq-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "demand",
+     "label": "Yearly demand (units)",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000,
+     "default": 12000
+    },
+    {
+     "name": "order_cost",
+     "label": "Cost to place one order",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 50
+    },
+    {
+     "name": "holding",
+     "label": "Holding cost per unit per year",
+     "type": "number",
+     "min": 0.0001,
+     "max": 1000000000,
+     "default": 2.4
+    },
+    {
+     "name": "unit_cost",
+     "label": "Unit cost (for total cost, optional)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 10
+    },
+    {
+     "name": "lead_days",
+     "label": "Lead time (days)",
+     "type": "number",
+     "min": 0,
+     "max": 365,
+     "default": 7
+    },
+    {
+     "name": "daily_sd",
+     "label": "Daily demand variation (std. dev. in units)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 8
+    },
+    {
+     "name": "service",
+     "label": "Service level (%)",
+     "type": "number",
+     "min": 50,
+     "max": 99.99,
+     "default": 95
+    },
+    {
+     "name": "days_year",
+     "label": "Selling days per year",
+     "type": "number",
+     "min": 1,
+     "max": 366,
+     "default": 365
+    }
+   ]
+  }
+ },
+ {
+  "slug": "abc-inventory-classifier",
+  "definition": {
+   "options": [
+    {
+     "name": "rows",
+     "label": "SKUs (sku, unit_cost, annual_qty)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "sku,unit_cost,annual_qty",
+     "example": "sku,unit_cost,annual_qty\nP-001,70,10000\nP-002,20,10000\nP-003,6,10000\nP-004,4,10000"
+    },
+    {
+     "name": "a_pct",
+     "label": "Class A covers the first (% of value)",
+     "type": "number",
+     "min": 1,
+     "max": 99,
+     "default": 80
+    },
+    {
+     "name": "b_pct",
+     "label": "Classes A+B cover (% of value)",
+     "type": "number",
+     "min": 2,
+     "max": 99.9,
+     "default": 95
+    }
+   ]
+  }
+ },
+ {
+  "slug": "marketplace-fee-profit-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "price",
+     "label": "Selling price",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 40
+    },
+    {
+     "name": "cogs",
+     "label": "Product cost (COGS)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 15
+    },
+    {
+     "name": "shipping",
+     "label": "Shipping you pay per order",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 4
+    },
+    {
+     "name": "platform_pct",
+     "label": "Platform fee (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 12
+    },
+    {
+     "name": "fixed_fee",
+     "label": "Fixed fee per order",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0.3
+    },
+    {
+     "name": "payment_pct",
+     "label": "Payment processing (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 2.9
+    },
+    {
+     "name": "ads",
+     "label": "Ad spend per order",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 5
+    },
+    {
+     "name": "target_margin",
+     "label": "Target net margin (%)",
+     "type": "number",
+     "min": 0,
+     "max": 90,
+     "default": 20
+    }
+   ]
+  }
+ },
+ {
+  "slug": "shipping-dimensional-weight-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "length",
+     "label": "Length",
+     "type": "number",
+     "min": 0.1,
+     "max": 100000,
+     "default": 50
+    },
+    {
+     "name": "width",
+     "label": "Width",
+     "type": "number",
+     "min": 0.1,
+     "max": 100000,
+     "default": 40
+    },
+    {
+     "name": "height",
+     "label": "Height",
+     "type": "number",
+     "min": 0.1,
+     "max": 100000,
+     "default": 30
+    },
+    {
+     "name": "size_unit",
+     "label": "Size unit",
+     "type": "select",
+     "default": "cm",
+     "options": [
+      {
+       "value": "cm",
+       "label": "Centimetres"
+      },
+      {
+       "value": "in",
+       "label": "Inches"
+      }
+     ]
+    },
+    {
+     "name": "weight",
+     "label": "Actual weight of one piece",
+     "type": "number",
+     "min": 0.001,
+     "max": 1000000,
+     "default": 8.5
+    },
+    {
+     "name": "weight_unit",
+     "label": "Weight unit",
+     "type": "select",
+     "default": "kg",
+     "options": [
+      {
+       "value": "kg",
+       "label": "Kilograms"
+      },
+      {
+       "value": "lb",
+       "label": "Pounds"
+      }
+     ]
+    },
+    {
+     "name": "pieces",
+     "label": "Number of identical pieces",
+     "type": "number",
+     "min": 1,
+     "max": 10000,
+     "default": 1
+    },
+    {
+     "name": "carrier",
+     "label": "Carrier or mode",
+     "type": "select",
+     "default": "dhl",
+     "options": [
+      {
+       "value": "dhl",
+       "label": "DHL Express"
+      },
+      {
+       "value": "fedex",
+       "label": "FedEx International"
+      },
+      {
+       "value": "ups",
+       "label": "UPS"
+      },
+      {
+       "value": "air",
+       "label": "Air freight (IATA)"
+      },
+      {
+       "value": "usps",
+       "label": "US domestic (166 in3 per lb)"
+      },
+      {
+       "value": "lcl",
+       "label": "Sea freight LCL (1 m3 = 1,000 kg)"
+      }
+     ]
+    },
+    {
+     "name": "round_half",
+     "label": "Round up to the next 0.5 kg",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unit-price-comparator",
+  "definition": {
+   "options": [
+    {
+     "name": "items",
+     "label": "Options (name | price | size | unit [| packs])",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Small jar | 3.50 | 250 | g",
+     "example": "Small jar | 3.50 | 250 | g\nMedium jar | 5.80 | 500 | g\nTwin pack | 9.90 | 400 | g | 3"
+    },
+    {
+     "name": "per",
+     "label": "Show cost per",
+     "type": "select",
+     "default": "small",
+     "options": [
+      {
+       "value": "small",
+       "label": "100 g / 100 ml / piece"
+      },
+      {
+       "value": "large",
+       "label": "kg / litre / piece"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tiered-bulk-discount-table-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "base_price",
+     "label": "Base unit price",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 100
+    },
+    {
+     "name": "unit_cost",
+     "label": "Your unit cost",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 60
+    },
+    {
+     "name": "tiers",
+     "label": "Tiers (from quantity | discount %)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "1 | 0",
+     "example": "1 | 0\n10 | 5\n50 | 10\n200 | 15"
+    },
+    {
+     "name": "min_margin",
+     "label": "Minimum margin you accept (%)",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "default": 30
+    }
+   ]
+  }
+ },
+ {
+  "slug": "customer-ltv-cac-payback-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "arpu",
+     "label": "Revenue per customer per month",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 50
+    },
+    {
+     "name": "margin",
+     "label": "Gross margin (%)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 80
+    },
+    {
+     "name": "churn",
+     "label": "Monthly churn (%)",
+     "type": "number",
+     "min": 0.01,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "cac",
+     "label": "Cost to acquire a customer",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 200
+    }
+   ]
+  }
+ },
+ {
+  "slug": "subscription-mrr-arr-churn-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "start",
+     "label": "MRR at the start of the month",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000000,
+     "default": 10000
+    },
+    {
+     "name": "new",
+     "label": "New MRR per month",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 1500
+    },
+    {
+     "name": "expansion",
+     "label": "Expansion MRR (upgrades)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 500
+    },
+    {
+     "name": "contraction",
+     "label": "Contraction MRR (downgrades)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 200
+    },
+    {
+     "name": "churned",
+     "label": "Churned MRR",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 300
+    },
+    {
+     "name": "months",
+     "label": "Months to project",
+     "type": "number",
+     "min": 1,
+     "max": 60,
+     "default": 12
+    }
+   ]
+  }
+ },
+ {
+  "slug": "shopping-budget-split-planner",
+  "definition": {
+   "options": [
+    {
+     "name": "items",
+     "label": "Items (name | price | quantity | category | person, optional)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Laptop bag | 45 | 1 | Work | Dara",
+     "example": "Laptop bag | 45 | 1 | Work | Dara\nNotebooks | 3.5 | 4 | Work | Dara\nDesk lamp | 28 | 1 | Home | Maly\nCoffee beans | 12 | 2 | Food | Maly"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "tax",
+     "label": "Tax rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "shipping",
+     "label": "Shipping or fees (shared by value)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 8
+    },
+    {
+     "name": "budget",
+     "label": "Budget",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000000,
+     "default": 200
+    }
+   ]
+  }
+ },
+ {
+  "slug": "warranty-return-policy-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "store",
+     "label": "Store name",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Shop",
+     "placeholder": "Shadow Shop",
+     "example": "Shadow Shop"
+    },
+    {
+     "name": "email",
+     "label": "Support email",
+     "type": "text",
+     "required": false,
+     "default": "support@shadow.example",
+     "placeholder": "support@shadow.example",
+     "example": "support@shadow.example"
+    },
+    {
+     "name": "return_days",
+     "label": "Return window (days)",
+     "type": "number",
+     "min": 0,
+     "max": 365,
+     "default": 30
+    },
+    {
+     "name": "warranty_months",
+     "label": "Warranty (months, 0 = none)",
+     "type": "number",
+     "min": 0,
+     "max": 120,
+     "default": 12
+    },
+    {
+     "name": "restock_pct",
+     "label": "Restocking fee (%)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 0
+    },
+    {
+     "name": "shipping",
+     "label": "Who pays return shipping",
+     "type": "select",
+     "default": "customer",
+     "options": [
+      {
+       "value": "customer",
+       "label": "The customer"
+      },
+      {
+       "value": "store",
+       "label": "The store"
+      },
+      {
+       "value": "defect",
+       "label": "The store only if the item is faulty"
+      }
+     ]
+    },
+    {
+     "name": "refund",
+     "label": "Refund method",
+     "type": "select",
+     "default": "original",
+     "options": [
+      {
+       "value": "original",
+       "label": "To the original payment method"
+      },
+      {
+       "value": "credit",
+       "label": "As store credit"
+      },
+      {
+       "value": "both",
+       "label": "Customer chooses"
+      }
+     ]
+    },
+    {
+     "name": "refund_days",
+     "label": "Refund processed within (days)",
+     "type": "number",
+     "min": 1,
+     "max": 90,
+     "default": 7
+    },
+    {
+     "name": "exclusions",
+     "label": "Items that cannot be returned (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Gift cards",
+     "example": "Gift cards\nDigital downloads\nItems made to order"
+    },
+    {
+     "name": "format",
+     "label": "Format",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "proforma-invoice-pdf-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "from_block",
+     "label": "Seller",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow Studio",
+     "example": "Shadow Studio\n12 Main Street, Phnom Penh\nhello@shadow.example"
+    },
+    {
+     "name": "to_block",
+     "label": "Buyer",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Acme Co",
+     "example": "Acme Co\n34 River Road, Siem Reap"
+    },
+    {
+     "name": "number",
+     "label": "Proforma number",
+     "type": "text",
+     "required": false,
+     "default": "PF-0001",
+     "placeholder": "PF-0001",
+     "example": "PF-0001"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-01",
+     "placeholder": "2026-03-01",
+     "example": "2026-03-01"
+    },
+    {
+     "name": "valid_days",
+     "label": "Valid for (days)",
+     "type": "number",
+     "min": 1,
+     "max": 365,
+     "default": 14
+    },
+    {
+     "name": "incoterm",
+     "label": "Delivery terms (Incoterm)",
+     "type": "select",
+     "default": "FOB",
+     "options": [
+      {
+       "value": "",
+       "label": "None"
+      },
+      {
+       "value": "EXW",
+       "label": "EXW"
+      },
+      {
+       "value": "FOB",
+       "label": "FOB"
+      },
+      {
+       "value": "CIF",
+       "label": "CIF"
+      },
+      {
+       "value": "DAP",
+       "label": "DAP"
+      },
+      {
+       "value": "DDP",
+       "label": "DDP"
+      }
+     ]
+    },
+    {
+     "name": "origin",
+     "label": "Country of origin (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Cambodia",
+     "example": "Cambodia"
+    },
+    {
+     "name": "items",
+     "label": "Items (description | quantity | unit price)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Silk scarf | 100 | 12.50",
+     "example": "Silk scarf | 100 | 12.50\nHandmade basket | 40 | 8"
+    },
+    {
+     "name": "currency",
+     "label": "Currency symbol or code",
+     "type": "text",
+     "required": false,
+     "default": "$",
+     "placeholder": "$",
+     "example": "$"
+    },
+    {
+     "name": "tax",
+     "label": "Tax rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 10
+    },
+    {
+     "name": "discount_kind",
+     "label": "Discount type",
+     "type": "select",
+     "default": "percent",
+     "options": [
+      {
+       "value": "percent",
+       "label": "Percent"
+      },
+      {
+       "value": "amount",
+       "label": "Fixed amount"
+      }
+     ]
+    },
+    {
+     "name": "discount",
+     "label": "Discount",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "shipping",
+     "label": "Shipping or fees",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 0
+    },
+    {
+     "name": "accent",
+     "label": "Accent colour",
+     "type": "text",
+     "required": false,
+     "default": "#2563EB",
+     "placeholder": "#2563EB",
+     "example": "#2563EB"
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "delivery-note-challan-pdf-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "from_block",
+     "label": "Delivered by",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Shadow Studio Warehouse",
+     "example": "Shadow Studio Warehouse\n7 Depot Lane, Phnom Penh"
+    },
+    {
+     "name": "to_block",
+     "label": "Delivered to",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Acme Co",
+     "example": "Acme Co\n34 River Road, Siem Reap"
+    },
+    {
+     "name": "number",
+     "label": "Delivery note number",
+     "type": "text",
+     "required": false,
+     "default": "DN-0001",
+     "placeholder": "DN-0001",
+     "example": "DN-0001"
+    },
+    {
+     "name": "order_no",
+     "label": "Order or PO reference",
+     "type": "text",
+     "required": false,
+     "default": "PO-7781",
+     "example": "PO-7781"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-05",
+     "placeholder": "2026-03-05",
+     "example": "2026-03-05"
+    },
+    {
+     "name": "vehicle",
+     "label": "Vehicle number",
+     "type": "text",
+     "required": false,
+     "default": "2A-1234",
+     "example": "2A-1234"
+    },
+    {
+     "name": "driver",
+     "label": "Driver name",
+     "type": "text",
+     "required": false,
+     "default": "Sok Heng",
+     "example": "Sok Heng"
+    },
+    {
+     "name": "items",
+     "label": "Items (description | quantity | unit)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Cement bags | 120 | bag",
+     "example": "Cement bags | 120 | bag\nSteel rods 12mm | 40 | piece\nSand | 6 | m3"
+    },
+    {
+     "name": "notes",
+     "label": "Remarks",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Goods received in good condition unless noted below.",
+     "example": "Goods received in good condition unless noted below."
+    },
+    {
+     "name": "paper",
+     "label": "Paper size",
+     "type": "select",
+     "default": "A4",
+     "options": [
+      {
+       "value": "A4",
+       "label": "A4"
+      },
+      {
+       "value": "LETTER",
+       "label": "US Letter"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "safety-stock-service-level-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "daily_demand",
+     "label": "Average daily demand (units)",
+     "type": "number",
+     "min": 0.0001,
+     "max": 1000000000,
+     "default": 100
+    },
+    {
+     "name": "demand_sd",
+     "label": "Daily demand std. deviation",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 20
+    },
+    {
+     "name": "lead_days",
+     "label": "Average lead time (days)",
+     "type": "number",
+     "min": 0.0001,
+     "max": 3650,
+     "default": 9
+    },
+    {
+     "name": "lead_sd",
+     "label": "Lead time std. deviation (days)",
+     "type": "number",
+     "min": 0,
+     "max": 3650,
+     "default": 2
+    },
+    {
+     "name": "service",
+     "label": "Target service level (%)",
+     "type": "number",
+     "min": 50,
+     "max": 99.99,
+     "default": 97.5
+    }
+   ]
+  }
+ },
+ {
+  "slug": "dropshipping-landed-cost-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "price",
+     "label": "Selling price",
+     "type": "number",
+     "min": 0.01,
+     "max": 1000000000,
+     "default": 39.9
+    },
+    {
+     "name": "product",
+     "label": "Product cost from supplier",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 11
+    },
+    {
+     "name": "shipping",
+     "label": "Shipping cost per order",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 4.5
+    },
+    {
+     "name": "duty",
+     "label": "Import duty (% of product + shipping)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 5
+    },
+    {
+     "name": "tax",
+     "label": "Import VAT / GST (% on goods + shipping + duty)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "fee_pct",
+     "label": "Payment fee (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 2.9
+    },
+    {
+     "name": "fee_fixed",
+     "label": "Payment fee fixed amount",
+     "type": "number",
+     "min": 0,
+     "max": 1000,
+     "default": 0.3
+    },
+    {
+     "name": "ads",
+     "label": "Advertising cost per order",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 9
+    },
+    {
+     "name": "returns",
+     "label": "Return rate (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 6
+    }
+   ]
+  }
+ },
+ {
+  "slug": "bundle-pricing-margin-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "items",
+     "label": "Products (name | price | cost)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "T-shirt | 25 | 9",
+     "example": "T-shirt | 25 | 9\nCap | 15 | 4\nTote bag | 12 | 3.5"
+    },
+    {
+     "name": "discount",
+     "label": "Bundle discount (%)",
+     "type": "number",
+     "min": 0,
+     "max": 90,
+     "default": 15
+    },
+    {
+     "name": "min_margin",
+     "label": "Smallest margin you accept (%)",
+     "type": "number",
+     "min": 0,
+     "max": 99,
+     "default": 30
+    }
+   ]
+  }
+ },
+ {
+  "slug": "customer-churn-cohort-retention-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "cohorts",
+     "label": "Cohorts (name, customers in month 0, month 1, month 2...)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Jan,100,82,71,65",
+     "example": "Jan,100,82,71,65\nFeb,120,95,84\nMar,90,70"
+    },
+    {
+     "name": "table",
+     "label": "Include the full table",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,3042 @@
+[
+ {
+  "slug": "clean-csv-data",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "trim",
+     "label": "Trim spaces at the start and end",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "collapse",
+     "label": "Turn runs of spaces into one space",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "removeInvisible",
+     "label": "Remove invisible and control characters",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "removeEmptyRows",
+     "label": "Remove empty rows",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "removeEmptyColumns",
+     "label": "Remove empty columns",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "nullTokens",
+     "label": "Treat these as empty",
+     "type": "text",
+     "required": false,
+     "placeholder": "N/A, null, -",
+     "help": "Separate with commas. The match ignores capital letters."
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "deduplicate-csv-rows",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "columns",
+     "label": "Compare only these columns (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "email or A, C",
+     "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas. Leave empty to compare whole rows."
+    },
+    {
+     "name": "keep",
+     "label": "Keep",
+     "type": "select",
+     "default": "first",
+     "options": [
+      {
+       "value": "first",
+       "label": "The first of each group"
+      },
+      {
+       "value": "last",
+       "label": "The last of each group"
+      }
+     ]
+    },
+    {
+     "name": "caseSensitive",
+     "label": "Treat A and a as different",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "trimSpaces",
+     "label": "Ignore spaces at the start and end",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "fill-missing-csv-values",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "columns",
+     "label": "Columns to fill (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "amount or C",
+     "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas. Leave empty to fill every column."
+    },
+    {
+     "name": "method",
+     "label": "Fill with",
+     "type": "select",
+     "default": "value",
+     "options": [
+      {
+       "value": "value",
+       "label": "A value I type"
+      },
+      {
+       "value": "previous",
+       "label": "The value above"
+      },
+      {
+       "value": "next",
+       "label": "The value below"
+      },
+      {
+       "value": "mean",
+       "label": "The average (numbers)"
+      },
+      {
+       "value": "median",
+       "label": "The median (numbers)"
+      },
+      {
+       "value": "mode",
+       "label": "The most common value"
+      },
+      {
+       "value": "zero",
+       "label": "Zero"
+      }
+     ]
+    },
+    {
+     "name": "fillValue",
+     "label": "Value to use",
+     "type": "text",
+     "required": false,
+     "placeholder": "Unknown",
+     "help": "Only used when you choose 'A value I type'."
+    },
+    {
+     "name": "missingTokens",
+     "label": "Also treat these as missing",
+     "type": "text",
+     "required": false,
+     "placeholder": "N/A, null, -",
+     "help": "Separate with commas."
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "filter-csv-rows",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "action",
+     "label": "Rows that match",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Keep them"
+      },
+      {
+       "value": "remove",
+       "label": "Remove them"
+      }
+     ]
+    },
+    {
+     "name": "column",
+     "label": "Column",
+     "type": "text",
+     "required": true,
+     "placeholder": "Name, or A, or 2"
+    },
+    {
+     "name": "operator",
+     "label": "Condition",
+     "type": "select",
+     "default": "equals",
+     "options": [
+      {
+       "value": "equals",
+       "label": "equals"
+      },
+      {
+       "value": "notEquals",
+       "label": "does not equal"
+      },
+      {
+       "value": "contains",
+       "label": "contains"
+      },
+      {
+       "value": "notContains",
+       "label": "does not contain"
+      },
+      {
+       "value": "startsWith",
+       "label": "starts with"
+      },
+      {
+       "value": "endsWith",
+       "label": "ends with"
+      },
+      {
+       "value": "regex",
+       "label": "matches the pattern (regular expression)"
+      },
+      {
+       "value": "empty",
+       "label": "is empty"
+      },
+      {
+       "value": "notEmpty",
+       "label": "is not empty"
+      },
+      {
+       "value": "gt",
+       "label": "is greater than"
+      },
+      {
+       "value": "gte",
+       "label": "is at least"
+      },
+      {
+       "value": "lt",
+       "label": "is less than"
+      },
+      {
+       "value": "lte",
+       "label": "is at most"
+      },
+      {
+       "value": "between",
+       "label": "is between"
+      }
+     ]
+    },
+    {
+     "name": "value",
+     "label": "Value",
+     "type": "text",
+     "required": false,
+     "placeholder": "Phnom Penh"
+    },
+    {
+     "name": "valueTo",
+     "label": "and up to (only for 'is between')",
+     "type": "text",
+     "required": false,
+     "placeholder": "100"
+    },
+    {
+     "name": "column2",
+     "label": "Second condition: column (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "Name, or A, or 2"
+    },
+    {
+     "name": "operator2",
+     "label": "Second condition",
+     "type": "select",
+     "default": "equals",
+     "options": [
+      {
+       "value": "equals",
+       "label": "equals"
+      },
+      {
+       "value": "notEquals",
+       "label": "does not equal"
+      },
+      {
+       "value": "contains",
+       "label": "contains"
+      },
+      {
+       "value": "notContains",
+       "label": "does not contain"
+      },
+      {
+       "value": "startsWith",
+       "label": "starts with"
+      },
+      {
+       "value": "endsWith",
+       "label": "ends with"
+      },
+      {
+       "value": "regex",
+       "label": "matches the pattern (regular expression)"
+      },
+      {
+       "value": "empty",
+       "label": "is empty"
+      },
+      {
+       "value": "notEmpty",
+       "label": "is not empty"
+      },
+      {
+       "value": "gt",
+       "label": "is greater than"
+      },
+      {
+       "value": "gte",
+       "label": "is at least"
+      },
+      {
+       "value": "lt",
+       "label": "is less than"
+      },
+      {
+       "value": "lte",
+       "label": "is at most"
+      },
+      {
+       "value": "between",
+       "label": "is between"
+      }
+     ]
+    },
+    {
+     "name": "value2",
+     "label": "Second value",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "valueTo2",
+     "label": "Second 'and up to'",
+     "type": "text",
+     "required": false
+    },
+    {
+     "name": "match",
+     "label": "When there are two conditions",
+     "type": "select",
+     "default": "all",
+     "options": [
+      {
+       "value": "all",
+       "label": "Both must match"
+      },
+      {
+       "value": "any",
+       "label": "Either can match"
+      }
+     ]
+    },
+    {
+     "name": "caseSensitive",
+     "label": "Treat A and a as different",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sort-csv-rows",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "column",
+     "label": "Sort by",
+     "type": "text",
+     "required": true,
+     "placeholder": "Name, or A, or 2"
+    },
+    {
+     "name": "order",
+     "label": "Order",
+     "type": "select",
+     "default": "asc",
+     "options": [
+      {
+       "value": "asc",
+       "label": "A to Z, smallest first"
+      },
+      {
+       "value": "desc",
+       "label": "Z to A, largest first"
+      }
+     ]
+    },
+    {
+     "name": "type",
+     "label": "Treat values as",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "text",
+       "label": "Text"
+      },
+      {
+       "value": "number",
+       "label": "Numbers"
+      },
+      {
+       "value": "date",
+       "label": "Dates"
+      }
+     ]
+    },
+    {
+     "name": "column2",
+     "label": "Then sort by (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "Name, or A, or 2"
+    },
+    {
+     "name": "order2",
+     "label": "Order of the second column",
+     "type": "select",
+     "default": "asc",
+     "options": [
+      {
+       "value": "asc",
+       "label": "A to Z, smallest first"
+      },
+      {
+       "value": "desc",
+       "label": "Z to A, largest first"
+      }
+     ]
+    },
+    {
+     "name": "type2",
+     "label": "Second column values",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "text",
+       "label": "Text"
+      },
+      {
+       "value": "number",
+       "label": "Numbers"
+      },
+      {
+       "value": "date",
+       "label": "Dates"
+      }
+     ]
+    },
+    {
+     "name": "caseSensitive",
+     "label": "Treat A and a as different",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "select-reorder-csv-columns",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "columns",
+     "label": "Columns",
+     "type": "text",
+     "required": true,
+     "placeholder": "name, email, city",
+     "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+    },
+    {
+     "name": "mode",
+     "label": "What to do",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Keep these columns, in this order"
+      },
+      {
+       "value": "remove",
+       "label": "Remove these columns"
+      }
+     ]
+    },
+    {
+     "name": "appendRest",
+     "label": "Put the other columns after them (keep mode)",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "rename",
+     "label": "Rename (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "old=New name, amount=Total",
+     "help": "Write old=new, separated by commas."
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "split-csv-file",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "mode",
+     "label": "Split by",
+     "type": "select",
+     "default": "rows",
+     "options": [
+      {
+       "value": "rows",
+       "label": "Number of rows per file"
+      },
+      {
+       "value": "parts",
+       "label": "Number of equal parts"
+      },
+      {
+       "value": "column",
+       "label": "Each value in a column"
+      }
+     ]
+    },
+    {
+     "name": "rowsPerFile",
+     "label": "Rows per file",
+     "type": "number",
+     "min": 1,
+     "max": 1000000,
+     "default": 1000
+    },
+    {
+     "name": "parts",
+     "label": "Number of parts",
+     "type": "number",
+     "min": 2,
+     "max": 200,
+     "default": 4
+    },
+    {
+     "name": "column",
+     "label": "Column (for 'each value')",
+     "type": "text",
+     "required": false,
+     "placeholder": "Name, or A, or 2"
+    },
+    {
+     "name": "repeatHeader",
+     "label": "Repeat the header in every file",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "transpose-csv",
+  "definition": {
+   "options": [
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pivot-csv-table",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "rows",
+     "label": "Row column(s)",
+     "type": "text",
+     "required": true,
+     "placeholder": "region",
+     "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+    },
+    {
+     "name": "pivotColumn",
+     "label": "Column to spread across the top",
+     "type": "text",
+     "required": true,
+     "placeholder": "quarter"
+    },
+    {
+     "name": "valueColumn",
+     "label": "Value column",
+     "type": "text",
+     "required": false,
+     "placeholder": "amount",
+     "help": "Not needed when you only count rows."
+    },
+    {
+     "name": "aggregate",
+     "label": "Combine values with",
+     "type": "select",
+     "default": "sum",
+     "options": [
+      {
+       "value": "sum",
+       "label": "Sum"
+      },
+      {
+       "value": "count",
+       "label": "Count"
+      },
+      {
+       "value": "avg",
+       "label": "Average"
+      },
+      {
+       "value": "min",
+       "label": "Smallest"
+      },
+      {
+       "value": "max",
+       "label": "Largest"
+      },
+      {
+       "value": "median",
+       "label": "Median"
+      },
+      {
+       "value": "distinct",
+       "label": "Count of different values"
+      },
+      {
+       "value": "first",
+       "label": "First value"
+      },
+      {
+       "value": "last",
+       "label": "Last value"
+      }
+     ]
+    },
+    {
+     "name": "sortColumns",
+     "label": "Sort the new columns A to Z",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "fillValue",
+     "label": "Show this where there is no data",
+     "type": "text",
+     "required": false,
+     "placeholder": "0"
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "unpivot-csv-table",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "idColumns",
+     "label": "Columns to keep as they are",
+     "type": "text",
+     "required": false,
+     "placeholder": "id, name",
+     "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+    },
+    {
+     "name": "valueColumns",
+     "label": "Columns to unpivot (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "jan, feb, mar",
+     "help": "Leave empty to use every other column."
+    },
+    {
+     "name": "variableName",
+     "label": "Name for the column names column",
+     "type": "text",
+     "required": false,
+     "default": "variable",
+     "placeholder": "variable"
+    },
+    {
+     "name": "valueName",
+     "label": "Name for the values column",
+     "type": "text",
+     "required": false,
+     "default": "value",
+     "placeholder": "value"
+    },
+    {
+     "name": "skipEmpty",
+     "label": "Skip empty values",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "join-csv-files",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "leftKey",
+     "label": "Key column in file 1",
+     "type": "text",
+     "required": true,
+     "placeholder": "id",
+     "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+    },
+    {
+     "name": "rightKey",
+     "label": "Key column in file 2 (if different)",
+     "type": "text",
+     "required": false,
+     "placeholder": "customer_id"
+    },
+    {
+     "name": "joinType",
+     "label": "Keep",
+     "type": "select",
+     "default": "inner",
+     "options": [
+      {
+       "value": "inner",
+       "label": "Only rows found in both files (inner)"
+      },
+      {
+       "value": "left",
+       "label": "Every row of file 1 (left)"
+      },
+      {
+       "value": "right",
+       "label": "Every row of file 2 (right)"
+      },
+      {
+       "value": "full",
+       "label": "Every row of both (full)"
+      }
+     ]
+    },
+    {
+     "name": "caseSensitive",
+     "label": "Treat A and a as different",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "trimSpaces",
+     "label": "Ignore spaces at the start and end",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "suffix",
+     "label": "Add this to repeated column names from file 2",
+     "type": "text",
+     "required": false,
+     "default": "_2",
+     "placeholder": "_2"
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "group-aggregate-csv",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "groupBy",
+     "label": "Group by (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "city",
+     "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas. Leave empty to summarize the whole file."
+    },
+    {
+     "name": "aggregations",
+     "label": "What to calculate",
+     "type": "text",
+     "required": false,
+     "default": "count",
+     "placeholder": "count, amount:sum, amount:avg",
+     "help": "Write column:function, separated by commas. Functions: count, sum, avg, min, max, median, distinct, first, last."
+    },
+    {
+     "name": "sortGroups",
+     "label": "Sort the groups A to Z",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "csv-profiler-summary",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "topValues",
+     "label": "Most common values to show per column",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 5
+    }
+   ]
+  }
+ },
+ {
+  "slug": "validate-csv-structure",
+  "definition": {
+   "options": [
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "expectedColumns",
+     "label": "Expected number of columns (optional)",
+     "type": "number",
+     "min": 0,
+     "max": 5000,
+     "default": 0,
+     "help": "0 means do not check."
+    },
+    {
+     "name": "requiredColumns",
+     "label": "Columns that must exist (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "id, email"
+    },
+    {
+     "name": "columnTypes",
+     "label": "Type rules (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "age:integer, joined:date",
+     "help": "Types: integer, number, date, boolean, email, text."
+    },
+    {
+     "name": "checkDuplicates",
+     "label": "Report repeated rows",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "maxIssues",
+     "label": "Most problems to list",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "compare-csv-files",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "key",
+     "label": "Key column (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "id",
+     "help": "With a key you also see changed cells. Without one, whole rows are compared."
+    },
+    {
+     "name": "ignoreCase",
+     "label": "Ignore capital letters",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "trimSpaces",
+     "label": "Ignore spaces at the start and end",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "maxExamples",
+     "label": "Most examples to list",
+     "type": "number",
+     "min": 10,
+     "max": 1000,
+     "default": 200
+    }
+   ]
+  }
+ },
+ {
+  "slug": "anonymize-csv-columns",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "columns",
+     "label": "Columns to anonymize",
+     "type": "text",
+     "required": true,
+     "placeholder": "name, email, phone",
+     "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas."
+    },
+    {
+     "name": "method",
+     "label": "Method",
+     "type": "select",
+     "default": "hash",
+     "options": [
+      {
+       "value": "hash",
+       "label": "Hash (same value gives the same code)"
+      },
+      {
+       "value": "mask",
+       "label": "Mask with * (keep a few characters)"
+      },
+      {
+       "value": "maskEmail",
+       "label": "Mask emails (keep the domain)"
+      },
+      {
+       "value": "pseudonym",
+       "label": "Replace with an ID (ID-0001, ID-0002 ...)"
+      },
+      {
+       "value": "redact",
+       "label": "Replace with [REDACTED]"
+      },
+      {
+       "value": "remove",
+       "label": "Remove the column"
+      }
+     ]
+    },
+    {
+     "name": "salt",
+     "label": "Secret salt (hash only)",
+     "type": "text",
+     "required": false,
+     "placeholder": "a long secret phrase",
+     "help": "A secret makes hashes much harder to guess."
+    },
+    {
+     "name": "hashLength",
+     "label": "Hash length",
+     "type": "number",
+     "min": 6,
+     "max": 64,
+     "default": 12
+    },
+    {
+     "name": "keepStart",
+     "label": "Characters to keep at the start (mask)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 1
+    },
+    {
+     "name": "keepEnd",
+     "label": "Characters to keep at the end (mask)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 0
+    },
+    {
+     "name": "maskChar",
+     "label": "Mask character",
+     "type": "text",
+     "required": false,
+     "default": "*",
+     "placeholder": "*"
+    },
+    {
+     "name": "prefix",
+     "label": "ID prefix (replace with an ID)",
+     "type": "text",
+     "required": false,
+     "default": "ID-",
+     "placeholder": "ID-"
+    },
+    {
+     "name": "redactText",
+     "label": "Replacement text (redact)",
+     "type": "text",
+     "required": false,
+     "default": "[REDACTED]",
+     "placeholder": "[REDACTED]"
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "same",
+     "options": [
+      {
+       "value": "same",
+       "label": "Same as the file"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "csv-to-sql-inserts",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "tableName",
+     "label": "Table name",
+     "type": "text",
+     "required": false,
+     "placeholder": "customers or public.customers"
+    },
+    {
+     "name": "dialect",
+     "label": "Database",
+     "type": "select",
+     "default": "standard",
+     "options": [
+      {
+       "value": "standard",
+       "label": "Standard SQL"
+      },
+      {
+       "value": "postgres",
+       "label": "PostgreSQL"
+      },
+      {
+       "value": "mysql",
+       "label": "MySQL / MariaDB"
+      },
+      {
+       "value": "sqlite",
+       "label": "SQLite"
+      },
+      {
+       "value": "sqlserver",
+       "label": "SQL Server"
+      }
+     ]
+    },
+    {
+     "name": "createTable",
+     "label": "Include CREATE TABLE",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "nullEmpty",
+     "label": "Write empty cells as NULL",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "batchSize",
+     "label": "Rows in each INSERT",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "csv-to-markdown-table",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "align",
+     "label": "Alignment",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Numbers right, text left"
+      },
+      {
+       "value": "left",
+       "label": "Left"
+      },
+      {
+       "value": "center",
+       "label": "Center"
+      },
+      {
+       "value": "right",
+       "label": "Right"
+      }
+     ]
+    },
+    {
+     "name": "pretty",
+     "label": "Line up the columns in the source",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "csv-to-html-table",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "fullPage",
+     "label": "Make a complete web page (not just the table)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "caption",
+     "label": "Table caption (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "Sales in 2024"
+    },
+    {
+     "name": "zebra",
+     "label": "Shade every other row",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "csv-to-ndjson",
+  "definition": {
+   "options": [
+    {
+     "name": "header",
+     "label": "The first row is a header",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "delimiter",
+     "label": "Delimiter in the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "encoding",
+     "label": "Text encoding of the file",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Detect automatically"
+      },
+      {
+       "value": "utf-8",
+       "label": "UTF-8"
+      },
+      {
+       "value": "windows-1252",
+       "label": "Windows-1252"
+      },
+      {
+       "value": "iso-8859-1",
+       "label": "ISO-8859-1 (Latin-1)"
+      },
+      {
+       "value": "utf-16",
+       "label": "UTF-16"
+      }
+     ]
+    },
+    {
+     "name": "types",
+     "label": "Values",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Numbers and true/false become JSON types"
+      },
+      {
+       "value": "text",
+       "label": "Keep everything as text"
+      }
+     ]
+    },
+    {
+     "name": "emptyAsNull",
+     "label": "Write empty cells as null",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ndjson-to-csv",
+  "definition": {
+   "options": [
+    {
+     "name": "flatten",
+     "label": "Turn nested objects into separate columns",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter in the result",
+     "type": "select",
+     "default": "comma",
+     "options": [
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "label": "Make formula-like text safe (adds ' before = + - @)",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "json-to-ndjson",
+  "definition": {
+   "options": [
+    {
+     "name": "arrayKey",
+     "label": "Key that holds the list (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "items",
+     "help": "Only needed when the file is an object with more than one list."
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ndjson-to-json",
+  "definition": {
+   "options": [
+    {
+     "name": "pretty",
+     "label": "Indent the JSON so it is easy to read",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "generate-mock-csv-data",
+  "definition": {
+   "options": [
+    {
+     "name": "rows",
+     "label": "Number of rows",
+     "type": "number",
+     "min": 1,
+     "max": 100000,
+     "default": 100
+    },
+    {
+     "name": "columns",
+     "label": "Columns",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "id:sequence, firstName, email, age:int(18-65)",
+     "example": "id:sequence, firstName, lastName, email, phone, city, country, age:int(18-65), joined:date, active:bool, balance:decimal(0-5000)",
+     "rows": 5,
+     "help": "Write name:type, separated by commas. Types: sequence, uuid, int(a-b), decimal(a-b), bool, date(2020-01-01..2024-12-31), datetime, firstName, lastName, fullName, email, phone, city, country, company, word, sentence, choice(a|b|c)."
+    },
+    {
+     "name": "nameStyle",
+     "label": "Names and places",
+     "type": "select",
+     "default": "english",
+     "options": [
+      {
+       "value": "english",
+       "label": "English"
+      },
+      {
+       "value": "khmer",
+       "label": "Khmer-style (Latin letters, Cambodian cities and phone numbers)"
+      }
+     ]
+    },
+    {
+     "name": "seed",
+     "label": "Seed",
+     "type": "number",
+     "min": 0,
+     "max": 2147483647,
+     "default": 1,
+     "help": "The same seed always gives the same data."
+    },
+    {
+     "name": "outDelimiter",
+     "label": "Delimiter",
+     "type": "select",
+     "default": "comma",
+     "options": [
+      {
+       "value": "comma",
+       "label": "Comma ( , )"
+      },
+      {
+       "value": "semicolon",
+       "label": "Semicolon ( ; )"
+      },
+      {
+       "value": "tab",
+       "label": "Tab"
+      },
+      {
+       "value": "pipe",
+       "label": "Pipe ( | )"
+      }
+     ]
+    },
+    {
+     "name": "bom",
+     "label": "Add a BOM so Excel shows Khmer and accents correctly",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ }
+]

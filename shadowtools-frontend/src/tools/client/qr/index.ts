@@ -12,7 +12,7 @@ import JsBarcode from "jsbarcode";
 import jsQR from "jsqr";
 import JSZip from "jszip";
 import qrcode from "qrcode-generator";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/qr-barcode-tools.json";
+import catalog from "../specs/qr-barcode-tools.json";
 import { addDays, iso, parseIsoDate } from "../shared/dates";
 import {
   decodeImage,

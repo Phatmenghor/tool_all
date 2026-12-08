@@ -1,7 +1,7 @@
 /* All 20 Project & Productivity Tools (100% browser-side, port of proj_tools.py). */
 import { PDFDocument, rgb, StandardFonts } from "@cantoo/pdf-lib";
 import DecimalBase from "decimal.js";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/project-productivity-tools.json";
+import catalog from "../specs/project-productivity-tools.json";
 import { addDays, daysInMonth, fromOrdinal, iso, parseIsoDate, toOrdinal, weekday, type Ymd } from "../shared/dates";
 import { buildPdfDoc, parseHexColor, safeText, wrapLines } from "../shared/pdf-doc";
 import { commaNum, formatG, pyFixed, pyRound } from "../shared/py";

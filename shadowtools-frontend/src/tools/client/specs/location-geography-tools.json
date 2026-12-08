@@ -1,0 +1,924 @@
+[
+ {
+  "slug": "coordinate-format-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "coordinate",
+     "label": "Coordinate (any format)",
+     "type": "text",
+     "required": false,
+     "default": "11.5564, 104.9282",
+     "placeholder": "11°33'23.0\"N 104°55'41.5\"E",
+     "example": "11.5564, 104.9282"
+    },
+    {
+     "name": "order",
+     "label": "If it has no N/S/E/W, the order is",
+     "type": "select",
+     "default": "lat-lon",
+     "options": [
+      {
+       "value": "lat-lon",
+       "label": "Latitude, longitude"
+      },
+      {
+       "value": "lon-lat",
+       "label": "Longitude, latitude"
+      }
+     ]
+    },
+    {
+     "name": "decimals",
+     "label": "Decimal places",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 6
+    },
+    {
+     "name": "plus_length",
+     "label": "Plus Code length",
+     "type": "number",
+     "min": 2,
+     "max": 15,
+     "default": 10
+    }
+   ]
+  }
+ },
+ {
+  "slug": "geodesic-distance-bearing-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "a",
+     "label": "Point A",
+     "type": "text",
+     "required": false,
+     "default": "40.6413, -73.7781",
+     "placeholder": "40.6413, -73.7781",
+     "example": "40.6413, -73.7781"
+    },
+    {
+     "name": "b",
+     "label": "Point B",
+     "type": "text",
+     "required": false,
+     "default": "51.4700, -0.4543",
+     "placeholder": "51.4700, -0.4543",
+     "example": "51.4700, -0.4543"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gps-polygon-area-perimeter-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "points",
+     "label": "Corner points (lat, lon), one per line, in order around the edge",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "11.5000, 104.9000",
+     "example": "11.5000, 104.9000\n11.5000, 104.9100\n11.5100, 104.9100\n11.5100, 104.9000"
+    },
+    {
+     "name": "order",
+     "label": "If there is no N/S/E/W, the order is",
+     "type": "select",
+     "default": "lat-lon",
+     "options": [
+      {
+       "value": "lat-lon",
+       "label": "Latitude, longitude"
+      },
+      {
+       "value": "lon-lat",
+       "label": "Longitude, latitude"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "geographic-midpoint-bounding-box",
+  "definition": {
+   "options": [
+    {
+     "name": "points",
+     "label": "Coordinates (lat, lon), one per line",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "11.5564, 104.9282",
+     "example": "11.5564, 104.9282\n13.3633, 103.8564\n10.6104, 103.5296\n12.5657, 104.9910"
+    },
+    {
+     "name": "order",
+     "label": "If there is no N/S/E/W, the order is",
+     "type": "select",
+     "default": "lat-lon",
+     "options": [
+      {
+       "value": "lat-lon",
+       "label": "Latitude, longitude"
+      },
+      {
+       "value": "lon-lat",
+       "label": "Longitude, latitude"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "destination-point-bearing-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "start",
+     "label": "Start point",
+     "type": "text",
+     "required": false,
+     "default": "11.5564, 104.9282",
+     "placeholder": "11.5564, 104.9282",
+     "example": "11.5564, 104.9282"
+    },
+    {
+     "name": "bearing",
+     "label": "Bearing (degrees clockwise from north)",
+     "type": "number",
+     "min": 0,
+     "max": 360,
+     "default": 45
+    },
+    {
+     "name": "distance",
+     "label": "Distance",
+     "type": "number",
+     "min": 0,
+     "max": 20015,
+     "default": 100
+    },
+    {
+     "name": "unit",
+     "label": "Distance unit",
+     "type": "select",
+     "default": "km",
+     "options": [
+      {
+       "value": "km",
+       "label": "Kilometres"
+      },
+      {
+       "value": "mi",
+       "label": "Miles"
+      },
+      {
+       "value": "nmi",
+       "label": "Nautical miles"
+      },
+      {
+       "value": "m",
+       "label": "Metres"
+      },
+      {
+       "value": "ft",
+       "label": "Feet"
+      }
+     ]
+    },
+    {
+     "name": "model",
+     "label": "Earth model",
+     "type": "select",
+     "default": "ellipsoid",
+     "options": [
+      {
+       "value": "ellipsoid",
+       "label": "WGS 84 ellipsoid (Vincenty)"
+      },
+      {
+       "value": "sphere",
+       "label": "Sphere (6,371 km)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gpx-kml-geojson-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "content",
+     "label": "Or paste the GPX, KML or GeoJSON text",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"",
+     "example": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"Royal Palace\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[104.9310,11.5640]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Riverside walk\"},\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[104.9310,11.5640],[104.9340,11.5600],[104.9380,11.5560]]}}]}"
+    },
+    {
+     "name": "to",
+     "label": "Convert to",
+     "type": "select",
+     "default": "kml",
+     "options": [
+      {
+       "value": "geojson",
+       "label": "GeoJSON"
+      },
+      {
+       "value": "kml",
+       "label": "KML"
+      },
+      {
+       "value": "gpx",
+       "label": "GPX"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gpx-track-stats-analyzer",
+  "definition": {
+   "options": [
+    {
+     "name": "content",
+     "label": "Or paste the GPX or KML text",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "<gpx version=\"1.1\"><trk><trkseg><trkpt lat=\"0\" lon=\"0\"><ele>10</ele><time>2026-0",
+     "example": "<gpx version=\"1.1\"><trk><trkseg><trkpt lat=\"0\" lon=\"0\"><ele>10</ele><time>2026-03-01T06:00:00Z</time></trkpt><trkpt lat=\"0\" lon=\"0.01\"><ele>25</ele><time>2026-03-01T06:05:00Z</time></trkpt><trkpt lat=\"0\" lon=\"0.02\"><ele>20</ele><time>2026-03-01T06:10:00Z</time></trkpt></trkseg></trk></gpx>"
+    },
+    {
+     "name": "min_ele",
+     "label": "Ignore elevation changes smaller than (m)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 0
+    },
+    {
+     "name": "moving_kmh",
+     "label": "Count as moving above (km/h)",
+     "type": "number",
+     "min": 0,
+     "max": 50,
+     "default": 1
+    }
+   ]
+  }
+ },
+ {
+  "slug": "geojson-validator-simplifier",
+  "definition": {
+   "options": [
+    {
+     "name": "content",
+     "label": "Or paste the GeoJSON",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{},\"geome",
+     "example": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{},\"geometry\":{\"type\":\"LineString\",\"coordinates\":[[104.90,11.50],[104.91,11.5000001],[104.92,11.50],[104.93,11.52],[104.94,11.50]]}}]}"
+    },
+    {
+     "name": "mode",
+     "label": "What to do",
+     "type": "select",
+     "default": "validate",
+     "options": [
+      {
+       "value": "validate",
+       "label": "Validate only"
+      },
+      {
+       "value": "simplify",
+       "label": "Validate and simplify"
+      }
+     ]
+    },
+    {
+     "name": "tolerance",
+     "label": "Simplify tolerance (metres)",
+     "type": "number",
+     "min": 0.01,
+     "max": 100000,
+     "default": 5
+    }
+   ]
+  }
+ },
+ {
+  "slug": "magnetic-sun-azimuth-solar-noon-helper",
+  "definition": {
+   "options": [
+    {
+     "name": "place",
+     "label": "Place (lat, lon)",
+     "type": "text",
+     "required": false,
+     "default": "11.5564, 104.9282",
+     "placeholder": "11.5564, 104.9282",
+     "example": "11.5564, 104.9282"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-21",
+     "placeholder": "2026-03-21",
+     "example": "2026-03-21"
+    },
+    {
+     "name": "time",
+     "label": "Local time (HH:MM)",
+     "type": "text",
+     "required": false,
+     "default": "15:30",
+     "placeholder": "15:30",
+     "example": "15:30"
+    },
+    {
+     "name": "utc_offset",
+     "label": "Time zone offset from UTC (hours)",
+     "type": "number",
+     "min": -12,
+     "max": 14,
+     "default": 7
+    },
+    {
+     "name": "declination",
+     "label": "Magnetic declination (degrees, east is +, optional)",
+     "type": "number",
+     "min": -60,
+     "max": 60,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "great-circle-flight-path-points",
+  "definition": {
+   "options": [
+    {
+     "name": "origin",
+     "label": "Origin",
+     "type": "text",
+     "required": false,
+     "default": "11.5564, 104.9282",
+     "placeholder": "11.5564, 104.9282",
+     "example": "11.5564, 104.9282"
+    },
+    {
+     "name": "destination",
+     "label": "Destination",
+     "type": "text",
+     "required": false,
+     "default": "51.4700, -0.4543",
+     "placeholder": "51.4700, -0.4543",
+     "example": "51.4700, -0.4543"
+    },
+    {
+     "name": "segments",
+     "label": "Number of segments",
+     "type": "number",
+     "min": 1,
+     "max": 500,
+     "default": 10
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Report on screen"
+      },
+      {
+       "value": "csv",
+       "label": "CSV file"
+      },
+      {
+       "value": "geojson",
+       "label": "GeoJSON line"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "antipode-point-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "coordinate",
+     "label": "Coordinate",
+     "type": "text",
+     "required": false,
+     "default": "11.5564, 104.9282",
+     "placeholder": "11.5564, 104.9282",
+     "example": "11.5564, 104.9282"
+    },
+    {
+     "name": "decimals",
+     "label": "Decimal places",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 6
+    }
+   ]
+  }
+ },
+ {
+  "slug": "batch-coordinate-parser-cleaner",
+  "definition": {
+   "options": [
+    {
+     "name": "lines",
+     "label": "Coordinates, one per line",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "11.5564, 104.9282",
+     "example": "11.5564, 104.9282\n11°33'23.0\"N 104°55'41.5\"E\n13 21.800 N, 103 51.384 E\n48P 492170 1278900\n7P2M9R8F+W7\n91.5, 20\nnot a coordinate"
+    },
+    {
+     "name": "order",
+     "label": "If there is no N/S/E/W, the order is",
+     "type": "select",
+     "default": "lat-lon",
+     "options": [
+      {
+       "value": "lat-lon",
+       "label": "Latitude, longitude"
+      },
+      {
+       "value": "lon-lat",
+       "label": "Longitude, latitude"
+      }
+     ]
+    },
+    {
+     "name": "format",
+     "label": "Result",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Report on screen"
+      },
+      {
+       "value": "csv",
+       "label": "CSV file"
+      }
+     ]
+    },
+    {
+     "name": "decimals",
+     "label": "Decimal places",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 6
+    },
+    {
+     "name": "skip_bad",
+     "label": "Skip bad lines instead of stopping",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "geohash-encoder-decoder",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "What to do",
+     "type": "select",
+     "default": "encode",
+     "options": [
+      {
+       "value": "encode",
+       "label": "Coordinates to geohash"
+      },
+      {
+       "value": "decode",
+       "label": "Geohash to coordinates"
+      }
+     ]
+    },
+    {
+     "name": "place",
+     "label": "Place (lat, lon) for encoding",
+     "type": "text",
+     "required": false,
+     "default": "57.64911, 10.40744",
+     "placeholder": "57.64911, 10.40744",
+     "example": "57.64911, 10.40744"
+    },
+    {
+     "name": "precision",
+     "label": "Geohash length (1 to 12)",
+     "type": "number",
+     "min": 1,
+     "max": 12,
+     "default": 9
+    },
+    {
+     "name": "geohash",
+     "label": "Geohash for decoding",
+     "type": "text",
+     "required": false,
+     "default": "u4pruydqq",
+     "placeholder": "u4pruydqq",
+     "example": "u4pruydqq"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "country-capital-timezone-lookup",
+  "definition": {
+   "options": [
+    {
+     "name": "query",
+     "label": "Country, capital, code or +calling code",
+     "type": "text",
+     "required": false,
+     "default": "Cambodia",
+     "placeholder": "Japan, Paris, TH, +61",
+     "example": "Cambodia"
+    },
+    {
+     "name": "compare_to",
+     "label": "Compare time with (country, optional)",
+     "type": "text",
+     "required": false,
+     "default": "Japan",
+     "example": "Japan"
+    },
+    {
+     "name": "limit",
+     "label": "Most results",
+     "type": "number",
+     "min": 1,
+     "max": 50,
+     "default": 10
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sunrise-sunset-golden-hour-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "place",
+     "label": "Place (lat, lon)",
+     "type": "text",
+     "required": false,
+     "default": "11.5564, 104.9282",
+     "placeholder": "11.5564, 104.9282",
+     "example": "11.5564, 104.9282"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-21",
+     "placeholder": "2026-12-21",
+     "example": "2026-12-21"
+    },
+    {
+     "name": "utc_offset",
+     "label": "Time zone offset from UTC (hours)",
+     "type": "number",
+     "min": -12,
+     "max": 14,
+     "default": 7
+    }
+   ]
+  }
+ },
+ {
+  "slug": "map-scale-ground-distance-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Find",
+     "type": "select",
+     "default": "ground",
+     "options": [
+      {
+       "value": "ground",
+       "label": "Ground distance from map length"
+      },
+      {
+       "value": "map",
+       "label": "Map length from ground distance"
+      },
+      {
+       "value": "scale",
+       "label": "The scale from both lengths"
+      }
+     ]
+    },
+    {
+     "name": "scale",
+     "label": "Scale 1 : N (N =)",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000,
+     "default": 50000
+    },
+    {
+     "name": "map_length",
+     "label": "Length on the map",
+     "type": "number",
+     "min": 0.0001,
+     "max": 1000000000,
+     "default": 4
+    },
+    {
+     "name": "map_unit",
+     "label": "Map unit",
+     "type": "select",
+     "default": "cm",
+     "options": [
+      {
+       "value": "mm",
+       "label": "mm"
+      },
+      {
+       "value": "cm",
+       "label": "cm"
+      },
+      {
+       "value": "in",
+       "label": "inches"
+      }
+     ]
+    },
+    {
+     "name": "ground",
+     "label": "Ground distance",
+     "type": "number",
+     "min": 0.0001,
+     "max": 1000000000,
+     "default": 2
+    },
+    {
+     "name": "ground_unit",
+     "label": "Ground unit",
+     "type": "select",
+     "default": "km",
+     "options": [
+      {
+       "value": "m",
+       "label": "metres"
+      },
+      {
+       "value": "km",
+       "label": "kilometres"
+      },
+      {
+       "value": "mi",
+       "label": "miles"
+      },
+      {
+       "value": "ft",
+       "label": "feet"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "elevation-slope-grade-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Start from",
+     "type": "select",
+     "default": "rise_run",
+     "options": [
+      {
+       "value": "rise_run",
+       "label": "Rise and run"
+      },
+      {
+       "value": "grade",
+       "label": "Grade % and run"
+      },
+      {
+       "value": "angle",
+       "label": "Angle and run"
+      }
+     ]
+    },
+    {
+     "name": "rise",
+     "label": "Rise (height gained)",
+     "type": "number",
+     "min": -1000000,
+     "max": 1000000,
+     "default": 5
+    },
+    {
+     "name": "run",
+     "label": "Run (horizontal distance)",
+     "type": "number",
+     "min": 0.0001,
+     "max": 1000000000,
+     "default": 100
+    },
+    {
+     "name": "grade",
+     "label": "Grade (%)",
+     "type": "number",
+     "min": -1000,
+     "max": 1000,
+     "default": 5
+    },
+    {
+     "name": "angle",
+     "label": "Angle (degrees)",
+     "type": "number",
+     "min": -89,
+     "max": 89,
+     "default": 3
+    },
+    {
+     "name": "unit",
+     "label": "Unit for rise and run",
+     "type": "select",
+     "default": "m",
+     "options": [
+      {
+       "value": "m",
+       "label": "Metres"
+      },
+      {
+       "value": "ft",
+       "label": "Feet"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "geojson-bounding-box-centroid-extractor",
+  "definition": {
+   "options": [
+    {
+     "name": "content",
+     "label": "Paste the GeoJSON",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"",
+     "example": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"properties\":{\"name\":\"A\"},\"geometry\":{\"type\":\"Point\",\"coordinates\":[104.9282,11.5564]}},{\"type\":\"Feature\",\"properties\":{\"name\":\"Zone\"},\"geometry\":{\"type\":\"Polygon\",\"coordinates\":[[[104.8,11.4],[105.0,11.4],[105.0,11.6],[104.8,11.6],[104.8,11.4]]]}}]}"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "nautical-knots-distance-eta-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "distance",
+     "label": "Distance",
+     "type": "number",
+     "min": 0.001,
+     "max": 1000000,
+     "default": 120
+    },
+    {
+     "name": "distance_unit",
+     "label": "Distance unit",
+     "type": "select",
+     "default": "nm",
+     "options": [
+      {
+       "value": "nm",
+       "label": "Nautical miles"
+      },
+      {
+       "value": "km",
+       "label": "Kilometres"
+      },
+      {
+       "value": "mi",
+       "label": "Miles"
+      }
+     ]
+    },
+    {
+     "name": "speed",
+     "label": "Speed through the water or air",
+     "type": "number",
+     "min": 0.01,
+     "max": 5000,
+     "default": 15
+    },
+    {
+     "name": "speed_unit",
+     "label": "Speed unit",
+     "type": "select",
+     "default": "kn",
+     "options": [
+      {
+       "value": "kn",
+       "label": "Knots"
+      },
+      {
+       "value": "kmh",
+       "label": "km/h"
+      },
+      {
+       "value": "mph",
+       "label": "mph"
+      }
+     ]
+    },
+    {
+     "name": "current",
+     "label": "Current or wind along your route (+ helps, - hurts, in the speed unit)",
+     "type": "number",
+     "min": -1000,
+     "max": 1000,
+     "default": 0
+    },
+    {
+     "name": "departure",
+     "label": "Departure (YYYY-MM-DD HH:MM)",
+     "type": "text",
+     "required": false,
+     "default": "2027-01-10 08:00",
+     "placeholder": "2027-01-10 08:00",
+     "example": "2027-01-10 08:00"
+    },
+    {
+     "name": "burn",
+     "label": "Fuel burn per hour (optional)",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "dms-batch-coordinate-validator",
+  "definition": {
+   "options": [
+    {
+     "name": "lines",
+     "label": "Coordinates, one per line",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "11.5564, 104.9282",
+     "example": "11.5564, 104.9282\n11°33'23\"N 104°55'41\"E\n104.9282, 11.5564\n0, 0\n11°75'00\"N 104°00'00\"E\n11.5564, 104.9282\nhello"
+    },
+    {
+     "name": "order",
+     "label": "Order when there is no N/S/E/W",
+     "type": "select",
+     "default": "lat-lon",
+     "options": [
+      {
+       "value": "lat-lon",
+       "label": "Latitude, longitude"
+      },
+      {
+       "value": "lon-lat",
+       "label": "Longitude, latitude"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

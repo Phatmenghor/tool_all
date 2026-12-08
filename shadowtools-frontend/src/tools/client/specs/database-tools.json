@@ -1,0 +1,948 @@
+[
+ {
+  "slug": "sqlite-readonly-query-runner",
+  "definition": {
+   "options": [
+    {
+     "name": "query",
+     "label": "Query (SELECT, WITH or EXPLAIN only)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "SELECT name, type FROM sqlite_master ORDER BY name",
+     "example": "SELECT name, type FROM sqlite_master ORDER BY name"
+    },
+    {
+     "name": "limit",
+     "label": "Most rows to return",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 100
+    },
+    {
+     "name": "format",
+     "label": "Result format",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "Table on screen (JSON)"
+      },
+      {
+       "value": "csv",
+       "label": "CSV file"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-create-table-ddl-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "dialect",
+     "label": "Database",
+     "type": "select",
+     "default": "postgres",
+     "options": [
+      {
+       "value": "postgres",
+       "label": "PostgreSQL"
+      },
+      {
+       "value": "mysql",
+       "label": "MySQL"
+      },
+      {
+       "value": "sqlite",
+       "label": "SQLite"
+      }
+     ]
+    },
+    {
+     "name": "table",
+     "label": "Table name",
+     "type": "text",
+     "required": false,
+     "default": "users",
+     "placeholder": "users",
+     "example": "users"
+    },
+    {
+     "name": "columns",
+     "label": "Columns (name | type | flags: pk, auto, notnull, unique, default=value)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "id | bigint | pk, auto",
+     "example": "id | bigint | pk, auto\nemail | varchar(255) | notnull, unique\nname | text\nactive | bool | notnull, default=true\ncreated_at | timestamp | notnull, default=now"
+    },
+    {
+     "name": "quote",
+     "label": "Quote the names",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sqlite-table-exporter",
+  "definition": {
+   "options": [
+    {
+     "name": "table",
+     "label": "Table name (empty = list tables)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "customers",
+     "example": "sqlite_master"
+    },
+    {
+     "name": "limit",
+     "label": "Most rows to export",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 1000
+    },
+    {
+     "name": "format",
+     "label": "Export as",
+     "type": "select",
+     "default": "csv",
+     "options": [
+      {
+       "value": "csv",
+       "label": "CSV"
+      },
+      {
+       "value": "json",
+       "label": "JSON"
+      },
+      {
+       "value": "xlsx",
+       "label": "Excel (.xlsx)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "json-csv-to-sql-ddl-inserts",
+  "definition": {
+   "options": [
+    {
+     "name": "data",
+     "label": "JSON array or CSV with a header line",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "id,name,price,created",
+     "example": "id,name,price,created\n1,Pen,1.50,2026-01-05\n2,Book,12.00,2026-02-10"
+    },
+    {
+     "name": "table",
+     "label": "Table name",
+     "type": "text",
+     "required": false,
+     "default": "products",
+     "placeholder": "products",
+     "example": "products"
+    },
+    {
+     "name": "dialect",
+     "label": "Database",
+     "type": "select",
+     "default": "postgres",
+     "options": [
+      {
+       "value": "postgres",
+       "label": "PostgreSQL"
+      },
+      {
+       "value": "mysql",
+       "label": "MySQL"
+      },
+      {
+       "value": "sqlite",
+       "label": "SQLite"
+      }
+     ]
+    },
+    {
+     "name": "batch",
+     "label": "Rows per INSERT",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-minifier-compressor",
+  "definition": {
+   "options": [
+    {
+     "name": "sql",
+     "label": "SQL",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "-- list active users",
+     "example": "-- list active users\nSELECT  id,  name   -- columns\nFROM   users\nWHERE  note = 'two   spaces  stay'\n  AND  active = 1;"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-ddl-to-mermaid-erd",
+  "definition": {
+   "options": [
+    {
+     "name": "ddl",
+     "label": "CREATE TABLE statements",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "CREATE TABLE users (id INT PRIMARY KEY, email VARCHAR(255) UNIQUE);",
+     "example": "CREATE TABLE users (id INT PRIMARY KEY, email VARCHAR(255) UNIQUE);\nCREATE TABLE orders (id INT PRIMARY KEY, user_id INT REFERENCES users(id), total DECIMAL(10,2));\nCREATE TABLE items (id INT, order_id INT, PRIMARY KEY (id), FOREIGN KEY (order_id) REFERENCES orders(id));"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "db-connection-string-builder-parser",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "What to do",
+     "type": "select",
+     "default": "build",
+     "options": [
+      {
+       "value": "build",
+       "label": "Build a URI from parts"
+      },
+      {
+       "value": "parse",
+       "label": "Parse a URI"
+      }
+     ]
+    },
+    {
+     "name": "db",
+     "label": "Database (build)",
+     "type": "select",
+     "default": "postgres",
+     "options": [
+      {
+       "value": "postgres",
+       "label": "PostgreSQL"
+      },
+      {
+       "value": "mysql",
+       "label": "MySQL"
+      },
+      {
+       "value": "mongodb",
+       "label": "MongoDB"
+      },
+      {
+       "value": "redis",
+       "label": "Redis"
+      }
+     ]
+    },
+    {
+     "name": "host",
+     "label": "Host",
+     "type": "text",
+     "required": false,
+     "default": "db.example.com",
+     "placeholder": "db.example.com",
+     "example": "db.example.com"
+    },
+    {
+     "name": "port",
+     "label": "Port (0 = default)",
+     "type": "number",
+     "min": 0,
+     "max": 65535,
+     "default": 0
+    },
+    {
+     "name": "user",
+     "label": "User",
+     "type": "text",
+     "required": false,
+     "default": "app",
+     "placeholder": "app",
+     "example": "app"
+    },
+    {
+     "name": "password",
+     "label": "Password",
+     "type": "text",
+     "required": false,
+     "default": "p@ss:w/rd",
+     "placeholder": "secret",
+     "example": "p@ss:w/rd"
+    },
+    {
+     "name": "database",
+     "label": "Database name",
+     "type": "text",
+     "required": false,
+     "default": "shop",
+     "placeholder": "shop",
+     "example": "shop"
+    },
+    {
+     "name": "params",
+     "label": "Extra options (key=value&key=value)",
+     "type": "text",
+     "required": false,
+     "default": "sslmode=require",
+     "placeholder": "sslmode=require",
+     "example": "sslmode=require"
+    },
+    {
+     "name": "uri",
+     "label": "URI to parse (parse mode)",
+     "type": "text",
+     "required": false,
+     "default": "postgresql://app:secret@db.example.com:5432/shop?sslmode=require",
+     "placeholder": "postgresql://user:pass@host:5432/db",
+     "example": "postgresql://app:secret@db.example.com:5432/shop?sslmode=require"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-explain-plan-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "plan",
+     "label": "EXPLAIN output",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Nested Loop  (cost=0.29..120.50 rows=10 width=64)",
+     "example": "Nested Loop  (cost=0.29..120.50 rows=10 width=64)\n  ->  Seq Scan on orders  (cost=0.00..95.00 rows=1000 width=32)\n        Filter: (total > 100)\n  ->  Index Scan using users_pkey on users  (cost=0.29..0.35 rows=1 width=32)\n        Index Cond: (id = orders.user_id)"
+    },
+    {
+     "name": "cost_limit",
+     "label": "Flag steps with a cost above",
+     "type": "number",
+     "min": 1,
+     "max": 100000000,
+     "default": 100
+    }
+   ]
+  }
+ },
+ {
+  "slug": "redis-memory-ttl-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "type",
+     "label": "Data type",
+     "type": "select",
+     "default": "string",
+     "options": [
+      {
+       "value": "string",
+       "label": "String"
+      },
+      {
+       "value": "hash",
+       "label": "Hash"
+      },
+      {
+       "value": "set",
+       "label": "Set"
+      },
+      {
+       "value": "zset",
+       "label": "Sorted set"
+      },
+      {
+       "value": "list",
+       "label": "List"
+      }
+     ]
+    },
+    {
+     "name": "keys",
+     "label": "Number of keys",
+     "type": "number",
+     "min": 1,
+     "max": 1000000000,
+     "default": 1000000
+    },
+    {
+     "name": "key_bytes",
+     "label": "Average key length (bytes)",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 24
+    },
+    {
+     "name": "value_bytes",
+     "label": "Average value or field+value size (bytes)",
+     "type": "number",
+     "min": 1,
+     "max": 10000000,
+     "default": 100
+    },
+    {
+     "name": "elements",
+     "label": "Elements per key (hash, set, zset, list)",
+     "type": "number",
+     "min": 1,
+     "max": 1000000,
+     "default": 10
+    },
+    {
+     "name": "ttl",
+     "label": "TTL in seconds (0 = no expiry)",
+     "type": "number",
+     "min": 0,
+     "max": 315360000,
+     "default": 3600
+    }
+   ]
+  }
+ },
+ {
+  "slug": "mongodb-query-aggregation-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "mode",
+     "label": "Build",
+     "type": "select",
+     "default": "aggregate",
+     "options": [
+      {
+       "value": "find",
+       "label": "find() query"
+      },
+      {
+       "value": "aggregate",
+       "label": "Aggregation pipeline"
+      }
+     ]
+    },
+    {
+     "name": "collection",
+     "label": "Collection",
+     "type": "text",
+     "required": false,
+     "default": "orders",
+     "placeholder": "orders",
+     "example": "orders"
+    },
+    {
+     "name": "filter",
+     "label": "Filter / $match (JSON)",
+     "type": "text",
+     "required": false,
+     "default": "{\"status\": \"paid\", \"total\": {\"$gte\": 10}}",
+     "placeholder": "{\"status\": \"paid\"}",
+     "example": "{\"status\": \"paid\", \"total\": {\"$gte\": 10}}"
+    },
+    {
+     "name": "group_by",
+     "label": "Group by field (aggregation)",
+     "type": "text",
+     "required": false,
+     "default": "customerId",
+     "placeholder": "customerId",
+     "example": "customerId"
+    },
+    {
+     "name": "sum_field",
+     "label": "Sum this field (aggregation)",
+     "type": "text",
+     "required": false,
+     "default": "total",
+     "placeholder": "total",
+     "example": "total"
+    },
+    {
+     "name": "sort",
+     "label": "Sort (field:1 or field:-1)",
+     "type": "text",
+     "required": false,
+     "default": "total:-1",
+     "placeholder": "total:-1",
+     "example": "total:-1"
+    },
+    {
+     "name": "projection",
+     "label": "Projection for find (comma separated fields)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "name,email",
+     "example": "name,email"
+    },
+    {
+     "name": "limit",
+     "label": "Limit (0 = none)",
+     "type": "number",
+     "min": 0,
+     "max": 100000,
+     "default": 10
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sqlite-schema-diff-comparator",
+  "definition": {
+   "options": [
+    {
+     "name": "show_same",
+     "label": "Also list tables that are identical",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-mock-seed-data-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "table",
+     "label": "Table name",
+     "type": "text",
+     "required": false,
+     "default": "customers",
+     "placeholder": "customers",
+     "example": "customers"
+    },
+    {
+     "name": "columns",
+     "label": "Columns (name:type). Types: id, int, name, email, uuid, date, price, bool, word, text",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "id:id",
+     "example": "id:id\nname:name\nemail:email\nbalance:price\njoined:date\nactive:bool"
+    },
+    {
+     "name": "rows",
+     "label": "Number of rows",
+     "type": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 10
+    },
+    {
+     "name": "seed",
+     "label": "Seed number",
+     "type": "number",
+     "min": 0,
+     "max": 1000000,
+     "default": 42
+    },
+    {
+     "name": "dialect",
+     "label": "Database",
+     "type": "select",
+     "default": "postgres",
+     "options": [
+      {
+       "value": "postgres",
+       "label": "PostgreSQL"
+      },
+      {
+       "value": "mysql",
+       "label": "MySQL"
+      },
+      {
+       "value": "sqlite",
+       "label": "SQLite"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-dialect-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "from",
+     "label": "Convert from",
+     "type": "select",
+     "default": "mysql",
+     "options": [
+      {
+       "value": "postgres",
+       "label": "PostgreSQL"
+      },
+      {
+       "value": "mysql",
+       "label": "MySQL"
+      },
+      {
+       "value": "sqlite",
+       "label": "SQLite"
+      }
+     ]
+    },
+    {
+     "name": "to",
+     "label": "Convert to",
+     "type": "select",
+     "default": "postgres",
+     "options": [
+      {
+       "value": "postgres",
+       "label": "PostgreSQL"
+      },
+      {
+       "value": "mysql",
+       "label": "MySQL"
+      },
+      {
+       "value": "sqlite",
+       "label": "SQLite"
+      }
+     ]
+    },
+    {
+     "name": "sql",
+     "label": "SQL",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "CREATE TABLE `users` (",
+     "example": "CREATE TABLE `users` (\n  `id` INT AUTO_INCREMENT PRIMARY KEY,\n  `active` TINYINT(1) NOT NULL,\n  `created` DATETIME\n) ENGINE=InnoDB;\nSELECT `id` FROM `users` LIMIT 20, 10;"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-index-advisor-checker",
+  "definition": {
+   "options": [
+    {
+     "name": "queries",
+     "label": "SELECT queries (end each with a semicolon)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "SELECT * FROM orders WHERE user_id = 5 AND status = 'paid' AND created_at > '202",
+     "example": "SELECT * FROM orders WHERE user_id = 5 AND status = 'paid' AND created_at > '2026-01-01' ORDER BY created_at DESC;\nSELECT o.id FROM orders o JOIN users u ON u.id = o.user_id WHERE u.email = 'a@b.com';"
+    },
+    {
+     "name": "ddl",
+     "label": "Existing CREATE INDEX statements (optional)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "CREATE INDEX idx_orders_user ON orders (user_id);",
+     "example": "CREATE INDEX idx_orders_user ON orders (user_id);"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-in-clause-list-formatter",
+  "definition": {
+   "options": [
+    {
+     "name": "items",
+     "label": "Items (one per line, or comma separated)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "101",
+     "example": "101\n102\n103\n103\nO'Brien"
+    },
+    {
+     "name": "style",
+     "label": "Output style",
+     "type": "select",
+     "default": "in",
+     "options": [
+      {
+       "value": "in",
+       "label": "WHERE col IN (...)"
+      },
+      {
+       "value": "values",
+       "label": "VALUES (...), (...)"
+      },
+      {
+       "value": "list",
+       "label": "Plain list (...)"
+      }
+     ]
+    },
+    {
+     "name": "quote",
+     "label": "Quoting",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "Numbers bare, text quoted"
+      },
+      {
+       "value": "always",
+       "label": "Quote everything"
+      },
+      {
+       "value": "never",
+       "label": "Quote nothing"
+      }
+     ]
+    },
+    {
+     "name": "column",
+     "label": "Column name (IN style)",
+     "type": "text",
+     "required": false,
+     "default": "id",
+     "placeholder": "id",
+     "example": "id"
+    },
+    {
+     "name": "chunk",
+     "label": "Items per list (0 = one list)",
+     "type": "number",
+     "min": 0,
+     "max": 10000,
+     "default": 0
+    },
+    {
+     "name": "dedupe",
+     "label": "Remove duplicates",
+     "type": "boolean",
+     "default": true
+    }
+   ]
+  }
+ },
+ {
+  "slug": "db-backup-restore-command-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "db",
+     "label": "Database",
+     "type": "select",
+     "default": "postgres",
+     "options": [
+      {
+       "value": "postgres",
+       "label": "PostgreSQL"
+      },
+      {
+       "value": "mysql",
+       "label": "MySQL / MariaDB"
+      },
+      {
+       "value": "mongodb",
+       "label": "MongoDB"
+      }
+     ]
+    },
+    {
+     "name": "host",
+     "label": "Host",
+     "type": "text",
+     "required": false,
+     "default": "localhost",
+     "placeholder": "localhost",
+     "example": "localhost"
+    },
+    {
+     "name": "port",
+     "label": "Port (0 = default)",
+     "type": "number",
+     "min": 0,
+     "max": 65535,
+     "default": 0
+    },
+    {
+     "name": "user",
+     "label": "User",
+     "type": "text",
+     "required": false,
+     "default": "app",
+     "placeholder": "app",
+     "example": "app"
+    },
+    {
+     "name": "database",
+     "label": "Database name",
+     "type": "text",
+     "required": false,
+     "default": "shop",
+     "placeholder": "shop",
+     "example": "shop"
+    },
+    {
+     "name": "format",
+     "label": "Backup format",
+     "type": "select",
+     "default": "custom",
+     "options": [
+      {
+       "value": "custom",
+       "label": "Compressed (custom / gzip)"
+      },
+      {
+       "value": "plain",
+       "label": "Plain SQL / folder"
+      }
+     ]
+    },
+    {
+     "name": "schema_only",
+     "label": "Structure only (no data)",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "file",
+     "label": "Backup file name (no spaces)",
+     "type": "text",
+     "required": false,
+     "default": "shop-backup",
+     "placeholder": "shop-backup",
+     "example": "shop-backup"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "database-storage-size-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "columns",
+     "label": "Columns (name type)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "id bigint",
+     "example": "id bigint\nemail varchar(255)\nname varchar(100)\nbalance numeric\ncreated_at timestamp"
+    },
+    {
+     "name": "indexes",
+     "label": "Indexes (one per line: column names)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "id",
+     "example": "id\nemail"
+    },
+    {
+     "name": "rows_million",
+     "label": "Rows (millions)",
+     "type": "number",
+     "min": 0.001,
+     "max": 100000,
+     "default": 10
+    },
+    {
+     "name": "overhead",
+     "label": "Row overhead (bytes)",
+     "type": "number",
+     "min": 0,
+     "max": 200,
+     "default": 28
+    },
+    {
+     "name": "fill",
+     "label": "Page fill (%)",
+     "type": "number",
+     "min": 30,
+     "max": 100,
+     "default": 80
+    }
+   ]
+  }
+ },
+ {
+  "slug": "jsonb-path-query-tester",
+  "definition": {
+   "options": [
+    {
+     "name": "json",
+     "label": "JSON",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "{\"store\": {\"items\": [{\"name\": \"Pen\", \"price\": 1.5, \"tags\": [\"a\"]}, {\"name\": \"Boo",
+     "example": "{\"store\": {\"items\": [{\"name\": \"Pen\", \"price\": 1.5, \"tags\": [\"a\"]}, {\"name\": \"Book\", \"price\": 12, \"tags\": []}, {\"name\": \"Bag\", \"price\": 30}]}}"
+    },
+    {
+     "name": "path",
+     "label": "Path",
+     "type": "text",
+     "required": false,
+     "default": "$.store.items[?(@.price > 5)].name",
+     "placeholder": "$.items[*].name",
+     "example": "$.store.items[?(@.price > 5)].name"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-insert-to-json-csv-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "sql",
+     "label": "INSERT statements",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "INSERT INTO users (id, name, note) VALUES (1, 'Dara', 'it''s ok'), (2, 'Sok', NU",
+     "example": "INSERT INTO users (id, name, note) VALUES (1, 'Dara', 'it''s ok'), (2, 'Sok', NULL);\nINSERT INTO users (id, name, note) VALUES (3, 'Maria', 'x');"
+    },
+    {
+     "name": "format",
+     "label": "Output",
+     "type": "select",
+     "default": "json",
+     "options": [
+      {
+       "value": "json",
+       "label": "JSON"
+      },
+      {
+       "value": "csv",
+       "label": "CSV"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sql-static-safety-lint-checker",
+  "definition": {
+   "options": [
+    {
+     "name": "sql",
+     "label": "SQL to check",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "DELETE FROM orders;",
+     "example": "DELETE FROM orders;\nUPDATE users SET active = 0;\nSELECT * FROM users WHERE name LIKE '%son';\nSELECT id FROM users WHERE id = ' + userId;"
+    }
+   ]
+  }
+ }
+]

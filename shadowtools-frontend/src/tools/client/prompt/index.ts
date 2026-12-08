@@ -1,5 +1,5 @@
 /* All 16 AI & Prompt Engineering Tools (100% browser-side, port of prompt_tools.py). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/ai-prompt-utilities.json";
+import catalog from "../specs/ai-prompt-utilities.json";
 import { SequenceMatcher } from "../shared/difflib";
 import { commaNum, pyFixed, pyRound, pyTitle, splitLines } from "../shared/py";
 import { csvRead } from "../shared/pytext";

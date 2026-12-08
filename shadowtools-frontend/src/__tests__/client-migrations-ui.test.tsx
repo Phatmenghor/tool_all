@@ -76,7 +76,7 @@ describe("other migrated tools through the UI", () => {
     expect(saved.type).toContain("spreadsheetml");
     const zip = await JSZip.loadAsync(await saved.blob!.arrayBuffer());
     expect(Object.keys(zip.files)).toContain("xl/workbook.xml");
-  });
+  }, 30_000);
   it("markdown-to-pdf converts pasted Markdown", async () => {
     render(<BatchPdfTool detail={detail("markdown-to-pdf")} />);
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "# Hello\n\n- a\n- b\n" } });

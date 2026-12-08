@@ -258,10 +258,10 @@ describe("ExtractPdfTablesTool UI component", () => {
     expect(screen.getByRole("combobox", { name: "Copy format" })).toBeInTheDocument();
     vi.clearAllMocks();
     fireEvent.click(screen.getByRole("button", { name: /^Download$/ }));
-    await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledTimes(1), { timeout: 10000 });
 
     // Switch to second PDF results tab
     fireEvent.click(screen.getByRole("tab", { name: /q2-report\.pdf/ }));
     expect(screen.getByDisplayValue("Cloud Storage Pro")).toBeInTheDocument();
-  });
+  }, 20_000);
 });

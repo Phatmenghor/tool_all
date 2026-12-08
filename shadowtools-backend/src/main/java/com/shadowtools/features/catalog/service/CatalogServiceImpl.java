@@ -28,6 +28,8 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -91,7 +93,9 @@ public class CatalogServiceImpl implements CatalogService {
     public PaginationResponse<ToolSummary> searchTools(ToolFilterRequest f, boolean admin, String locale) {
         String sort = SORTABLE.contains(f.getSortBy()) ? f.getSortBy() : "sortOrder";
         String dir = "createdAt".equals(f.getSortBy()) ? f.getSortDirection() : ("ASC");
-        Page<ToolDefinition> page = toolRepository.findAll(spec(f, admin), PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), sort, dir));
+        Pageable base = PaginationUtils.createPageable(f.getPageNo(), f.getPageSize(), sort, dir);
+        Pageable pageable = PageRequest.of(base.getPageNumber(), base.getPageSize(), base.getSort().and(Sort.by(Sort.Direction.ASC, "id")));
+        Page<ToolDefinition> page = toolRepository.findAll(spec(f, admin), pageable);
         Map<String, Boolean> avail = workerClient.availableTools();
         Map<UUID, ToolTranslation> tt = admin ? Map.of() : toolTranslations(locale);
         Map<UUID, CategoryTranslation> ct = admin ? Map.of() : catTranslations(locale);

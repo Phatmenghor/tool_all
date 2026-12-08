@@ -1,5 +1,5 @@
 /* All 20 Data Visualization & Chart Tools (100% browser-side, port of chart_tools.py + chart_common.py). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/data-visualization-tools.json";
+import catalog from "../specs/data-visualization-tools.json";
 import { addDays, parseIsoDate, toOrdinal, weekday } from "../shared/dates";
 import { pyRound } from "../shared/py";
 import { csvRead } from "../shared/pytext";

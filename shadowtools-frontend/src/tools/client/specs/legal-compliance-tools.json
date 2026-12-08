@@ -1,0 +1,1450 @@
+[
+ {
+  "slug": "privacy-policy-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "Website or app name",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools",
+     "placeholder": "My App",
+     "example": "Shadow Tools"
+    },
+    {
+     "name": "company",
+     "label": "Company or owner",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools Co., Ltd.",
+     "example": "Shadow Tools Co., Ltd."
+    },
+    {
+     "name": "email",
+     "label": "Privacy contact email",
+     "type": "text",
+     "required": false,
+     "default": "privacy@example.com",
+     "placeholder": "privacy@example.com",
+     "example": "privacy@example.com"
+    },
+    {
+     "name": "url",
+     "label": "Website address",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com",
+     "placeholder": "https://example.com",
+     "example": "https://example.com"
+    },
+    {
+     "name": "kind",
+     "label": "It is a",
+     "type": "select",
+     "default": "website",
+     "options": [
+      {
+       "value": "website",
+       "label": "Website"
+      },
+      {
+       "value": "app",
+       "label": "Mobile app"
+      },
+      {
+       "value": "both",
+       "label": "Website and app"
+      }
+     ]
+    },
+    {
+     "name": "law",
+     "label": "Laws to cover",
+     "type": "select",
+     "default": "both",
+     "options": [
+      {
+       "value": "gdpr",
+       "label": "GDPR (EU/UK)"
+      },
+      {
+       "value": "ccpa",
+       "label": "CCPA/CPRA (California)"
+      },
+      {
+       "value": "both",
+       "label": "GDPR and CCPA"
+      },
+      {
+       "value": "general",
+       "label": "General"
+      }
+     ]
+    },
+    {
+     "name": "accounts",
+     "label": "Users create accounts",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "cookies",
+     "label": "Uses cookies",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "analytics",
+     "label": "Uses analytics",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "ads",
+     "label": "Shows ads",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "payments",
+     "label": "Takes payments",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "newsletter",
+     "label": "Sends emails or a newsletter",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "children",
+     "label": "Open to children under 13",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "share",
+     "label": "Shares data with service providers",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "transfers",
+     "label": "Data may be processed outside your country",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "retention_days",
+     "label": "Keep account data after closing (days)",
+     "type": "number",
+     "min": 0,
+     "max": 3650,
+     "default": 90
+    },
+    {
+     "name": "date",
+     "label": "Effective date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05",
+     "placeholder": "2026-12-05",
+     "example": "2026-12-05"
+    },
+    {
+     "name": "fmt",
+     "label": "Output format",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "terms-of-service-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "name",
+     "label": "Service name",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools",
+     "placeholder": "My Service",
+     "example": "Shadow Tools"
+    },
+    {
+     "name": "company",
+     "label": "Company or owner",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools Co., Ltd.",
+     "example": "Shadow Tools Co., Ltd."
+    },
+    {
+     "name": "email",
+     "label": "Contact email",
+     "type": "text",
+     "required": false,
+     "default": "legal@example.com",
+     "placeholder": "legal@example.com",
+     "example": "legal@example.com"
+    },
+    {
+     "name": "jurisdiction",
+     "label": "Governing law (country or state)",
+     "type": "text",
+     "required": false,
+     "default": "Cambodia",
+     "placeholder": "Cambodia",
+     "example": "Cambodia"
+    },
+    {
+     "name": "billing",
+     "label": "Billing",
+     "type": "select",
+     "default": "free",
+     "options": [
+      {
+       "value": "free",
+       "label": "Free"
+      },
+      {
+       "value": "subscription",
+       "label": "Paid subscription"
+      },
+      {
+       "value": "one_time",
+       "label": "One-time purchase"
+      }
+     ]
+    },
+    {
+     "name": "refund_days",
+     "label": "Refund window (days, 0 = no refunds)",
+     "type": "number",
+     "min": 0,
+     "max": 365,
+     "default": 14
+    },
+    {
+     "name": "min_age",
+     "label": "Minimum age",
+     "type": "number",
+     "min": 13,
+     "max": 21,
+     "default": 16
+    },
+    {
+     "name": "rules",
+     "label": "Acceptable use rules (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Do not break the law or help others to.",
+     "example": "Do not break the law or help others to.\nDo not try to hack, overload or reverse engineer the service.\nDo not upload malware or content you have no right to share."
+    },
+    {
+     "name": "notice_days",
+     "label": "Notice before closing an account (days)",
+     "type": "number",
+     "min": 0,
+     "max": 365,
+     "default": 14
+    },
+    {
+     "name": "user_content",
+     "label": "Users can upload content",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "date",
+     "label": "Effective date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05",
+     "placeholder": "2026-12-05",
+     "example": "2026-12-05"
+    },
+    {
+     "name": "fmt",
+     "label": "Output format",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "cookie-policy-consent-config-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "site",
+     "label": "Website name",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools",
+     "placeholder": "Example",
+     "example": "Shadow Tools"
+    },
+    {
+     "name": "email",
+     "label": "Contact email",
+     "type": "text",
+     "required": false,
+     "default": "privacy@example.com",
+     "placeholder": "privacy@example.com",
+     "example": "privacy@example.com"
+    },
+    {
+     "name": "cookies",
+     "label": "Cookies (name | category | purpose | duration | provider). Categories: necessary, functional, analytics, marketing",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "session_id | necessary | Keeps you signed in | Session | Our site",
+     "example": "session_id | necessary | Keeps you signed in | Session | Our site\nlang | functional | Remembers your language | 1 year | Our site\n_ga | analytics | Counts visits | 2 years | Google Analytics\n_fbp | marketing | Ad measurement | 3 months | Meta"
+    },
+    {
+     "name": "mode",
+     "label": "Consent mode",
+     "type": "select",
+     "default": "opt_in",
+     "options": [
+      {
+       "value": "opt_in",
+       "label": "Opt-in (EU/UK style: nothing runs until accepted)"
+      },
+      {
+       "value": "opt_out",
+       "label": "Opt-out (US style: runs until refused)"
+      }
+     ]
+    },
+    {
+     "name": "consent_months",
+     "label": "Ask again after (months)",
+     "type": "number",
+     "min": 1,
+     "max": 24,
+     "default": 12
+    },
+    {
+     "name": "date",
+     "label": "Effective date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05",
+     "placeholder": "2026-12-05",
+     "example": "2026-12-05"
+    },
+    {
+     "name": "fmt",
+     "label": "Output format",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "nda-agreement-pdf-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "kind",
+     "label": "Type",
+     "type": "select",
+     "default": "mutual",
+     "options": [
+      {
+       "value": "mutual",
+       "label": "Mutual (both share secrets)"
+      },
+      {
+       "value": "one_way",
+       "label": "One-way (one side shares)"
+      }
+     ]
+    },
+    {
+     "name": "disclosing",
+     "label": "Disclosing party (name and address)",
+     "type": "text",
+     "required": false,
+     "default": "Alpha Co., Ltd., Phnom Penh",
+     "placeholder": "Name, address",
+     "example": "Alpha Co., Ltd., Phnom Penh"
+    },
+    {
+     "name": "receiving",
+     "label": "Receiving party (name and address)",
+     "type": "text",
+     "required": false,
+     "default": "Beta Studio, Siem Reap",
+     "placeholder": "Name, address",
+     "example": "Beta Studio, Siem Reap"
+    },
+    {
+     "name": "purpose",
+     "label": "Purpose of sharing",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Evaluating a possible software development partnership.",
+     "example": "Evaluating a possible software development partnership."
+    },
+    {
+     "name": "term_years",
+     "label": "Agreement lasts (years)",
+     "type": "number",
+     "min": 1,
+     "max": 20,
+     "default": 2
+    },
+    {
+     "name": "survive_years",
+     "label": "Secrets stay protected after the end (years)",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 3
+    },
+    {
+     "name": "jurisdiction",
+     "label": "Governing law",
+     "type": "text",
+     "required": false,
+     "default": "the Kingdom of Cambodia",
+     "example": "the Kingdom of Cambodia"
+    },
+    {
+     "name": "date",
+     "label": "Effective date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05",
+     "placeholder": "2026-12-05",
+     "example": "2026-12-05"
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "pdf",
+     "options": [
+      {
+       "value": "pdf",
+       "label": "Printable PDF"
+      },
+      {
+       "value": "text",
+       "label": "Read the text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "freelance-service-contract-pdf",
+  "definition": {
+   "options": [
+    {
+     "name": "client",
+     "label": "Client (name and address)",
+     "type": "text",
+     "required": false,
+     "default": "Alpha Co., Ltd., Phnom Penh",
+     "example": "Alpha Co., Ltd., Phnom Penh"
+    },
+    {
+     "name": "contractor",
+     "label": "Contractor (name and address)",
+     "type": "text",
+     "required": false,
+     "default": "Dara Sok, Phnom Penh",
+     "example": "Dara Sok, Phnom Penh"
+    },
+    {
+     "name": "scope",
+     "label": "Scope of work",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Design and build a 5-page marketing website with a contact form and basic SEO se",
+     "example": "Design and build a 5-page marketing website with a contact form and basic SEO setup."
+    },
+    {
+     "name": "milestones",
+     "label": "Milestones (name | amount | due date YYYY-MM-DD)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Kick-off and design | 500 | 2026-12-15",
+     "example": "Kick-off and design | 500 | 2026-12-15\nBuild and review | 1000 | 2027-01-15\nLaunch | 500 | 2027-01-31"
+    },
+    {
+     "name": "currency",
+     "label": "Currency",
+     "type": "text",
+     "required": false,
+     "default": "USD",
+     "placeholder": "USD",
+     "example": "USD"
+    },
+    {
+     "name": "ip",
+     "label": "Who owns the finished work",
+     "type": "select",
+     "default": "client",
+     "options": [
+      {
+       "value": "client",
+       "label": "Client, after full payment"
+      },
+      {
+       "value": "contractor",
+       "label": "Contractor, client gets a licence"
+      },
+      {
+       "value": "shared",
+       "label": "Contractor keeps tools, client owns deliverables"
+      }
+     ]
+    },
+    {
+     "name": "pay_days",
+     "label": "Pay each invoice within (days)",
+     "type": "number",
+     "min": 0,
+     "max": 120,
+     "default": 14
+    },
+    {
+     "name": "late_pct",
+     "label": "Late fee per month (%)",
+     "type": "number",
+     "min": 0,
+     "max": 10,
+     "default": 1.5
+    },
+    {
+     "name": "revisions",
+     "label": "Rounds of revisions included",
+     "type": "number",
+     "min": 0,
+     "max": 20,
+     "default": 2
+    },
+    {
+     "name": "notice_days",
+     "label": "Notice to end the contract (days)",
+     "type": "number",
+     "min": 0,
+     "max": 180,
+     "default": 14
+    },
+    {
+     "name": "jurisdiction",
+     "label": "Governing law",
+     "type": "text",
+     "required": false,
+     "default": "the Kingdom of Cambodia",
+     "example": "the Kingdom of Cambodia"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05",
+     "placeholder": "2026-12-05",
+     "example": "2026-12-05"
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "pdf",
+     "options": [
+      {
+       "value": "pdf",
+       "label": "Printable PDF"
+      },
+      {
+       "value": "text",
+       "label": "Read the text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "dmca-takedown-notice-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "owner",
+     "label": "Copyright owner (or agent)",
+     "type": "text",
+     "required": false,
+     "default": "Dara Sok",
+     "example": "Dara Sok"
+    },
+    {
+     "name": "address",
+     "label": "Mailing address",
+     "type": "text",
+     "required": false,
+     "default": "12 Street 51, Phnom Penh, Cambodia",
+     "example": "12 Street 51, Phnom Penh, Cambodia"
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "type": "text",
+     "required": false,
+     "default": "dara@example.com",
+     "example": "dara@example.com"
+    },
+    {
+     "name": "phone",
+     "label": "Phone (optional)",
+     "type": "text",
+     "required": false,
+     "default": "+855 12 345 678",
+     "example": "+855 12 345 678"
+    },
+    {
+     "name": "recipient",
+     "label": "Send to (host or designated agent)",
+     "type": "text",
+     "required": false,
+     "default": "Copyright Agent, Example Hosting Inc.",
+     "example": "Copyright Agent, Example Hosting Inc."
+    },
+    {
+     "name": "work",
+     "label": "The copyrighted work",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "My original photograph \"Sunrise over Angkor\", first published in 2024.",
+     "example": "My original photograph \"Sunrise over Angkor\", first published in 2024."
+    },
+    {
+     "name": "original_url",
+     "label": "Where the original is (URL, optional)",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com/photos/sunrise",
+     "placeholder": "https://",
+     "example": "https://example.com/photos/sunrise"
+    },
+    {
+     "name": "urls",
+     "label": "Infringing URLs (one per line)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "https://copycat.example.net/gallery/sunrise.jpg",
+     "example": "https://copycat.example.net/gallery/sunrise.jpg\nhttps://copycat.example.net/blog/post-12"
+    },
+    {
+     "name": "signature",
+     "label": "Electronic signature (full name)",
+     "type": "text",
+     "required": false,
+     "default": "Dara Sok",
+     "example": "Dara Sok"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05",
+     "placeholder": "2026-12-05",
+     "example": "2026-12-05"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sla-uptime-downtime-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "sla",
+     "label": "Promised uptime (%)",
+     "type": "number",
+     "min": 90,
+     "max": 99.99999,
+     "default": 99.9
+    },
+    {
+     "name": "actual",
+     "label": "Actual uptime this month (%) (0 = skip)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 99.5
+    },
+    {
+     "name": "month_days",
+     "label": "Days in the month",
+     "type": "number",
+     "min": 28,
+     "max": 31,
+     "default": 30
+    },
+    {
+     "name": "tiers",
+     "label": "Credit tiers (uptime at least | credit %). Highest first.",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "99.9 | 0",
+     "example": "99.9 | 0\n99.0 | 10\n95.0 | 25\n0 | 100"
+    },
+    {
+     "name": "monthly_fee",
+     "label": "Monthly fee (to value the credit)",
+     "type": "number",
+     "min": 0,
+     "max": 1000000000,
+     "default": 1000
+    }
+   ]
+  }
+ },
+ {
+  "slug": "open-source-license-file-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "license",
+     "label": "License",
+     "type": "select",
+     "default": "MIT",
+     "options": [
+      {
+       "value": "MIT",
+       "label": "MIT License"
+      },
+      {
+       "value": "Apache-2.0",
+       "label": "Apache License 2.0"
+      },
+      {
+       "value": "GPL-3.0",
+       "label": "GNU GPL v3"
+      },
+      {
+       "value": "BSD-3-Clause",
+       "label": "BSD 3-Clause"
+      },
+      {
+       "value": "ISC",
+       "label": "ISC License"
+      },
+      {
+       "value": "Unlicense",
+       "label": "The Unlicense"
+      }
+     ]
+    },
+    {
+     "name": "year",
+     "label": "Copyright year",
+     "type": "text",
+     "required": false,
+     "default": "2026",
+     "placeholder": "2026",
+     "example": "2026"
+    },
+    {
+     "name": "holder",
+     "label": "Copyright holder",
+     "type": "text",
+     "required": false,
+     "default": "Dara Sok",
+     "placeholder": "Your name or company",
+     "example": "Dara Sok"
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "report",
+     "options": [
+      {
+       "value": "report",
+       "label": "Show the text"
+      },
+      {
+       "value": "file",
+       "label": "Download LICENSE"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "gdpr-dsr-response-template-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "kind",
+     "label": "Request type",
+     "type": "select",
+     "default": "access",
+     "options": [
+      {
+       "value": "access",
+       "label": "Right of access (Article 15)"
+      },
+      {
+       "value": "erasure",
+       "label": "Right to erasure (Article 17)"
+      },
+      {
+       "value": "portability",
+       "label": "Right to data portability (Article 20)"
+      },
+      {
+       "value": "rectification",
+       "label": "Right to rectification (Article 16)"
+      },
+      {
+       "value": "restriction",
+       "label": "Right to restriction (Article 18)"
+      },
+      {
+       "value": "objection",
+       "label": "Right to object (Article 21)"
+      }
+     ]
+    },
+    {
+     "name": "outcome",
+     "label": "Your answer",
+     "type": "select",
+     "default": "fulfil",
+     "options": [
+      {
+       "value": "fulfil",
+       "label": "We will do it / have done it"
+      },
+      {
+       "value": "need_id",
+       "label": "We need to verify identity first"
+      },
+      {
+       "value": "refuse",
+       "label": "We cannot do it (explain why)"
+      }
+     ]
+    },
+    {
+     "name": "controller",
+     "label": "Your organization",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools Co., Ltd.",
+     "example": "Shadow Tools Co., Ltd."
+    },
+    {
+     "name": "subject",
+     "label": "Requester name",
+     "type": "text",
+     "required": false,
+     "default": "Alex Smith",
+     "example": "Alex Smith"
+    },
+    {
+     "name": "received",
+     "label": "Date you received the request (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-01",
+     "placeholder": "2026-12-01",
+     "example": "2026-12-01"
+    },
+    {
+     "name": "email",
+     "label": "Privacy contact email",
+     "type": "text",
+     "required": false,
+     "default": "privacy@example.com",
+     "placeholder": "privacy@example.com",
+     "example": "privacy@example.com"
+    },
+    {
+     "name": "sender",
+     "label": "Signed by",
+     "type": "text",
+     "required": false,
+     "default": "Data Protection Team",
+     "example": "Data Protection Team"
+    },
+    {
+     "name": "details",
+     "label": "Details (what you will do, or the reason for refusal)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "We have attached a copy of the data we hold about you and a list of the purposes",
+     "example": "We have attached a copy of the data we hold about you and a list of the purposes and recipients."
+    },
+    {
+     "name": "complex",
+     "label": "Request is complex or numerous (extend by up to 2 months)",
+     "type": "boolean",
+     "default": false
+    }
+   ]
+  }
+ },
+ {
+  "slug": "subprocessor-list-page-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "company",
+     "label": "Your company",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools Co., Ltd.",
+     "example": "Shadow Tools Co., Ltd."
+    },
+    {
+     "name": "vendors",
+     "label": "Vendors (name | purpose | region | data, one per line; or CSV with a header)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Amazon Web Services | Cloud hosting | EU (Frankfurt) | All service data",
+     "example": "Amazon Web Services | Cloud hosting | EU (Frankfurt) | All service data\nStripe | Payment processing | US | Billing details\nPostmark | Transactional email | US | Email addresses"
+    },
+    {
+     "name": "date",
+     "label": "Last updated (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05",
+     "placeholder": "2026-12-05",
+     "example": "2026-12-05"
+    },
+    {
+     "name": "email",
+     "label": "Email for questions or objections",
+     "type": "text",
+     "required": false,
+     "default": "privacy@example.com",
+     "placeholder": "privacy@example.com",
+     "example": "privacy@example.com"
+    },
+    {
+     "name": "notice_days",
+     "label": "Days of notice before adding a new vendor",
+     "type": "number",
+     "min": 0,
+     "max": 180,
+     "default": 30
+    },
+    {
+     "name": "sort",
+     "label": "Sort by vendor name",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "fmt",
+     "label": "Output format",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "wcag-accessibility-statement-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "org",
+     "label": "Organization",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools Co., Ltd.",
+     "example": "Shadow Tools Co., Ltd."
+    },
+    {
+     "name": "site",
+     "label": "Website",
+     "type": "text",
+     "required": false,
+     "default": "https://example.com",
+     "placeholder": "https://example.com",
+     "example": "https://example.com"
+    },
+    {
+     "name": "version",
+     "label": "WCAG version",
+     "type": "select",
+     "default": "2.2",
+     "options": [
+      {
+       "value": "2.1",
+       "label": "WCAG 2.1"
+      },
+      {
+       "value": "2.2",
+       "label": "WCAG 2.2"
+      }
+     ]
+    },
+    {
+     "name": "level",
+     "label": "Target level",
+     "type": "select",
+     "default": "AA",
+     "options": [
+      {
+       "value": "A",
+       "label": "A"
+      },
+      {
+       "value": "AA",
+       "label": "AA"
+      },
+      {
+       "value": "AAA",
+       "label": "AAA"
+      }
+     ]
+    },
+    {
+     "name": "status",
+     "label": "Conformance",
+     "type": "select",
+     "default": "partial",
+     "options": [
+      {
+       "value": "full",
+       "label": "Fully conforms"
+      },
+      {
+       "value": "partial",
+       "label": "Partially conforms"
+      },
+      {
+       "value": "none",
+       "label": "Does not yet conform"
+      }
+     ]
+    },
+    {
+     "name": "issues",
+     "label": "Known issues (one per line)",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "Some older PDF documents are not fully accessible.",
+     "example": "Some older PDF documents are not fully accessible.\nA few images are missing text alternatives.\nLive captions are not available on webinars."
+    },
+    {
+     "name": "method",
+     "label": "How you checked",
+     "type": "select",
+     "default": "self",
+     "options": [
+      {
+       "value": "self",
+       "label": "Self-evaluation"
+      },
+      {
+       "value": "audit",
+       "label": "Independent audit"
+      },
+      {
+       "value": "both",
+       "label": "Both"
+      }
+     ]
+    },
+    {
+     "name": "email",
+     "label": "Accessibility contact email",
+     "type": "text",
+     "required": false,
+     "default": "accessibility@example.com",
+     "placeholder": "accessibility@example.com",
+     "example": "accessibility@example.com"
+    },
+    {
+     "name": "reply_days",
+     "label": "We reply within (working days)",
+     "type": "number",
+     "min": 1,
+     "max": 30,
+     "default": 5
+    },
+    {
+     "name": "date",
+     "label": "Statement date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05",
+     "placeholder": "2026-12-05",
+     "example": "2026-12-05"
+    },
+    {
+     "name": "fmt",
+     "label": "Output format",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "affiliate-disclosure-disclaimer-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "affiliate",
+     "label": "Affiliate links",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "amazon",
+     "label": "Amazon Associates",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "sponsored",
+     "label": "Sponsored content",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "medical",
+     "label": "Medical disclaimer",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "financial",
+     "label": "Financial disclaimer",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "earnings",
+     "label": "Earnings disclaimer",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "ai",
+     "label": "AI-generated content",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "brand",
+     "label": "Your site or name (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools",
+     "example": "Shadow Tools"
+    },
+    {
+     "name": "length",
+     "label": "Length",
+     "type": "select",
+     "default": "both",
+     "options": [
+      {
+       "value": "short",
+       "label": "Short only"
+      },
+      {
+       "value": "long",
+       "label": "Long only"
+      },
+      {
+       "value": "both",
+       "label": "Both"
+      }
+     ]
+    },
+    {
+     "name": "fmt",
+     "label": "Output format",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "data-retention-schedule-builder",
+  "definition": {
+   "options": [
+    {
+     "name": "org",
+     "label": "Organization",
+     "type": "text",
+     "required": false,
+     "default": "Shadow Tools Co., Ltd.",
+     "example": "Shadow Tools Co., Ltd."
+    },
+    {
+     "name": "rows",
+     "label": "Rows (data type | legal basis | retention | purpose | disposal)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Customer account data | contract | 2 years after closing | Run the service | Sec",
+     "example": "Customer account data | contract | 2 years after closing | Run the service | Secure deletion\nInvoices | legal obligation | 10 years | Tax and accounting | Shredding / deletion\nNewsletter list | consent | until unsubscribe | Marketing emails | Removed from list\nServer logs | legitimate interests | 90 days | Security | Auto-delete\nJob applications | consent | 6 months | Hiring | Secure deletion"
+    },
+    {
+     "name": "review",
+     "label": "Review the schedule every",
+     "type": "text",
+     "required": false,
+     "default": "12 months",
+     "placeholder": "12 months",
+     "example": "12 months"
+    },
+    {
+     "name": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-12-05",
+     "placeholder": "2026-12-05",
+     "example": "2026-12-05"
+    },
+    {
+     "name": "output",
+     "label": "Result",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML"
+      },
+      {
+       "value": "csv",
+       "label": "Download CSV"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "website-imprint-legal-notice-generator",
+  "definition": {
+   "options": [
+    {
+     "name": "country",
+     "label": "Country",
+     "type": "select",
+     "default": "DE",
+     "options": [
+      {
+       "value": "DE",
+       "label": "Germany"
+      },
+      {
+       "value": "AT",
+       "label": "Austria"
+      },
+      {
+       "value": "CH",
+       "label": "Switzerland"
+      },
+      {
+       "value": "other",
+       "label": "Other"
+      }
+     ]
+    },
+    {
+     "name": "lang",
+     "label": "Language",
+     "type": "select",
+     "default": "en",
+     "options": [
+      {
+       "value": "en",
+       "label": "English"
+      },
+      {
+       "value": "de",
+       "label": "Deutsch"
+      }
+     ]
+    },
+    {
+     "name": "company",
+     "label": "Company name and legal form",
+     "type": "text",
+     "required": false,
+     "default": "Example GmbH",
+     "example": "Example GmbH"
+    },
+    {
+     "name": "rep",
+     "label": "Represented by (managing director)",
+     "type": "text",
+     "required": false,
+     "default": "Dara Sok",
+     "example": "Dara Sok"
+    },
+    {
+     "name": "address",
+     "label": "Address (street, postcode and city)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Musterstrasse 1",
+     "example": "Musterstrasse 1\n10115 Berlin\nGermany"
+    },
+    {
+     "name": "register",
+     "label": "Register court and number (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Amtsgericht Berlin-Charlottenburg, HRB 123456",
+     "example": "Amtsgericht Berlin-Charlottenburg, HRB 123456"
+    },
+    {
+     "name": "vat",
+     "label": "VAT ID (optional)",
+     "type": "text",
+     "required": false,
+     "default": "DE123456789",
+     "placeholder": "DE123456789",
+     "example": "DE123456789"
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "type": "text",
+     "required": false,
+     "default": "info@example.com",
+     "placeholder": "info@example.com",
+     "example": "info@example.com"
+    },
+    {
+     "name": "phone",
+     "label": "Phone (optional)",
+     "type": "text",
+     "required": false,
+     "default": "+49 30 1234567",
+     "example": "+49 30 1234567"
+    },
+    {
+     "name": "responsible",
+     "label": "Person responsible for content (optional)",
+     "type": "text",
+     "required": false,
+     "default": "Dara Sok, same address",
+     "example": "Dara Sok, same address"
+    },
+    {
+     "name": "authority",
+     "label": "Supervisory authority (optional)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "Name of the authority, if any",
+     "example": ""
+    },
+    {
+     "name": "fmt",
+     "label": "Output format",
+     "type": "select",
+     "default": "md",
+     "options": [
+      {
+       "value": "md",
+       "label": "Markdown"
+      },
+      {
+       "value": "html",
+       "label": "HTML"
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

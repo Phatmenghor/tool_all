@@ -1,6 +1,6 @@
 /* All 20 Social Media Tools (100% browser-side, port of social_tools.py). */
 import JSZip from "jszip";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/social-media-tools.json";
+import catalog from "../specs/social-media-tools.json";
 import { addDays, iso, parseIsoDate, weekday } from "../shared/dates";
 import { Dec } from "../shared/doc-common";
 import {

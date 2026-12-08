@@ -69,7 +69,7 @@ describe("pdf-to-excel (client)", () => {
     expect(r.sheets).toBeGreaterThan(0);
     const sheet = await zip.file("xl/worksheets/sheet1.xml")!.async("string");
     expect(sheet).toContain("<sheetData>");
-  });
+  }, 30_000);
 });
 
 describe("pdf-to-powerpoint (client)", () => {

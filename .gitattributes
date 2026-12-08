@@ -1,0 +1,5 @@
+# Binary fixtures must never get line-ending conversion (core.autocrlf would corrupt signed PDFs' byte ranges).
+*.pdf binary
+*.p12 binary
+*.pfx binary
+*.der binary

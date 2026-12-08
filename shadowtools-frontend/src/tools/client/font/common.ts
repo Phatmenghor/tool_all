@@ -1,5 +1,5 @@
 /* Shared helpers & SFNT/WOFF parser for font-typography-tools (port of font_common.py). */
-import opentype from "opentype.js";
+import * as opentype from "opentype.js";
 import pako from "pako";
 import { humanSize } from "../archive/common";
 import { asciiName } from "../shared/tabular";

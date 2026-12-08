@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120">
+  <!-- sample comment -->
+  <metadata>editor data</metadata>
+  <rect x="10" y="10" width="80" height="60" fill="#dc2828"/>
+  <circle cx="140.123456" cy="60.987654" r="40" fill="#285adc"/>
+  <text x="12" y="105" font-family="Arial" font-size="14">ShadowTools</text>
+</svg>

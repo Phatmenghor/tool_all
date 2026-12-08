@@ -78,12 +78,9 @@ def heic_to_png(files, extra, options, limits):
     return _convert(files, options, limits, HEIC, "PNG")
 
 
-# ------------------------------------------------------------------ SVG (CairoSVG, external resources disabled)
+# ------------------------------------------------------------------ SVG (CairoSVG when installed, else PyMuPDF; DOCTYPE/entities refused)
 def _svg_to_raster(files, options, limits: Limits, target: str) -> Result:
-    try:
-        import cairosvg
-    except Exception:
-        raise ToolError("CONVERTER_UNAVAILABLE", "SVG rendering is not available on this server.", 503) from None
+    from .image_common import svg_to_png_bytes
     o = Opts(options)
     need_files(files, 1, MAX_FILES, SVG, limits)
     width = o.int("width", 1024, 16, 4096) or 1024
@@ -95,8 +92,8 @@ def _svg_to_raster(files, options, limits: Limits, target: str) -> Result:
         if len(data) > 5 * 1024 * 1024 or b"<!ENTITY" in upper or b"<!DOCTYPE" in upper:
             raise ToolError("SVG_NOT_ALLOWED", "This SVG is too large or uses features that are not allowed (DOCTYPE / entities).", 422)
         try:
-            png = cairosvg.svg2png(bytestring=data, output_width=width, unsafe=False)
-        except Exception:
+            png = svg_to_png_bytes(data, width=width)
+        except ValueError:
             raise ToolError("IMAGE_INVALID", "This SVG could not be rendered. It may be damaged or use unsupported features.", 422) from None
         img, _ = _decode(png, upright=False)
         check_canvas(img.width, img.height)

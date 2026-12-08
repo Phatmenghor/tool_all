@@ -3,6 +3,8 @@ import { cropImage, compositeOver, tryCanvas2d, type RgbaImage } from "../shared
 import { FileOut, TextOut } from "../shared/report";
 import { asciiName, needInputs } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
+import { exifReport } from "../shared/exif";
+import { pyDumps } from "../shared/py";
 import { RASTER_EXT, decodeImageEx, encodeImageEx, finishFiles, gaussianBlurRgba, hexRgba, stemName, type ImgHandler } from "./common";
 
 function paintLabel(img: RgbaImage, text: string, x: number, y: number, pxSize: number, color: [number, number, number, number], opacity = 1, outline = false, outlineColor: [number, number, number, number] = [0, 0, 0, 255]): RgbaImage {
@@ -131,17 +133,7 @@ export const PRIVACY_HANDLERS: Record<string, ImgHandler> = {
     const up = await needInputs(files, 1, 1, RASTER_EXT, "image");
     const dec = await decodeImageEx(up[0].bytes, up[0].name);
     const im = dec.frames[0];
-    const exif: Record<string, string> = {};
-    try {
-      const ExifReader = await import("exifreader");
-      const expanded = ExifReader.load(up[0].bytes.slice().buffer, { expanded: true }) as { exif?: Record<string, { description?: unknown }> };
-      for (const [k, v] of Object.entries(expanded.exif ?? {})) {
-        if (k === "MakerNote" || k === "UserComment") continue;
-        if (v && typeof v === "object" && "description" in v && v.description !== undefined) {
-          exif[k] = String(v.description).slice(0, 120);
-        }
-      }
-    } catch { /* no EXIF */ }
+    const { exif, gps } = exifReport(up[0].bytes);
     const payload = {
       file: asciiName(up[0].name),
       format: dec.format,
@@ -153,10 +145,10 @@ export const PRIVACY_HANDLERS: Record<string, ImgHandler> = {
       frames: dec.frames.length,
       dpi: dec.dpi,
       hasColourProfile: false,
-      hasLocation: false,
+      hasLocation: gps.size > 0,
       exif,
-      gps: {},
+      gps,
     };
-    return new TextOut(JSON.stringify(payload, null, 2), "image-metadata.json", "application/json", { images: 1, hasLocation: false });
+    return new TextOut(pyDumps(payload, 2), "image-metadata.json", "application/json", { images: 1, hasLocation: gps.size > 0 });
   },
 };

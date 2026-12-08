@@ -1,7 +1,7 @@
 /* 19 GIF & Animation Tools (port of gif_tools.py; animated-webp-maker remains SERVER_PYTHON). */
 import { decompressFrames, parseGIF } from "gifuct-js";
 import JSZip from "jszip";
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/gif-animation-tools.json";
+import catalog from "../specs/gif-animation-tools.json";
 import { cropImage, makeRgbaImage, resizeBilinear, type RgbaImage } from "../shared/img-canvas";
 import { FileOut } from "../shared/report";
 import { asciiName, asciiStem, needInputs } from "../shared/tabular";

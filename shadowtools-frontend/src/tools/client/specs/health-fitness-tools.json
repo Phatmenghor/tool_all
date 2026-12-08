@@ -1,0 +1,1205 @@
+[
+ {
+  "slug": "macro-nutrient-split-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "calories",
+     "label": "Daily calories",
+     "type": "number",
+     "min": 500,
+     "max": 10000,
+     "default": 2000
+    },
+    {
+     "name": "goal",
+     "label": "Goal",
+     "type": "select",
+     "default": "maintain",
+     "options": [
+      {
+       "value": "cut",
+       "label": "Cut (lose fat)"
+      },
+      {
+       "value": "maintain",
+       "label": "Maintain"
+      },
+      {
+       "value": "bulk",
+       "label": "Bulk (gain)"
+      },
+      {
+       "value": "keto",
+       "label": "Low-carb"
+      }
+     ]
+    },
+    {
+     "name": "meals",
+     "label": "Meals per day",
+     "type": "number",
+     "min": 1,
+     "max": 10,
+     "default": 3
+    },
+    {
+     "name": "weight",
+     "label": "Body weight in kg (optional, 0 = skip)",
+     "type": "number",
+     "min": 0,
+     "max": 500,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "running-pace-split-race-predictor",
+  "definition": {
+   "options": [
+    {
+     "name": "distance",
+     "label": "Distance",
+     "type": "number",
+     "min": 0.1,
+     "max": 500,
+     "default": 5
+    },
+    {
+     "name": "unit",
+     "label": "Distance unit",
+     "type": "select",
+     "default": "km",
+     "options": [
+      {
+       "value": "km",
+       "label": "Kilometres"
+      },
+      {
+       "value": "mi",
+       "label": "Miles"
+      }
+     ]
+    },
+    {
+     "name": "time",
+     "label": "Time (mm:ss or h:mm:ss, leave empty to use pace)",
+     "type": "text",
+     "required": false,
+     "default": "25:00",
+     "placeholder": "25:00",
+     "example": "25:00"
+    },
+    {
+     "name": "pace",
+     "label": "Pace per unit (mm:ss, used when time is empty)",
+     "type": "text",
+     "required": false,
+     "default": "",
+     "placeholder": "5:00",
+     "example": ""
+    }
+   ]
+  }
+ },
+ {
+  "slug": "heart-rate-training-zones-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "age",
+     "label": "Age (years)",
+     "type": "number",
+     "min": 10,
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "resting",
+     "label": "Resting heart rate (bpm)",
+     "type": "number",
+     "min": 30,
+     "max": 120,
+     "default": 60
+    },
+    {
+     "name": "formula",
+     "label": "Max heart rate formula",
+     "type": "select",
+     "default": "tanaka",
+     "options": [
+      {
+       "value": "tanaka",
+       "label": "Tanaka (208 - 0.7 × age)"
+      },
+      {
+       "value": "classic",
+       "label": "Classic (220 - age)"
+      },
+      {
+       "value": "custom",
+       "label": "I know my max"
+      }
+     ]
+    },
+    {
+     "name": "max_hr",
+     "label": "Your measured max heart rate (for 'I know my max')",
+     "type": "number",
+     "min": 100,
+     "max": 230,
+     "default": 190
+    }
+   ]
+  }
+ },
+ {
+  "slug": "one-rep-max-strength-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "weight",
+     "label": "Weight lifted",
+     "type": "number",
+     "min": 1,
+     "max": 2000,
+     "default": 100
+    },
+    {
+     "name": "reps",
+     "label": "Repetitions done (1 to 20)",
+     "type": "number",
+     "min": 1,
+     "max": 20,
+     "default": 5
+    },
+    {
+     "name": "unit",
+     "label": "Unit",
+     "type": "select",
+     "default": "kg",
+     "options": [
+      {
+       "value": "kg",
+       "label": "kg"
+      },
+      {
+       "value": "lb",
+       "label": "lb"
+      }
+     ]
+    },
+    {
+     "name": "round",
+     "label": "Round loads to the nearest",
+     "type": "number",
+     "min": 0.25,
+     "max": 25,
+     "default": 2.5
+    }
+   ]
+  }
+ },
+ {
+  "slug": "daily-water-hydration-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "weight",
+     "label": "Body weight (kg)",
+     "type": "number",
+     "min": 20,
+     "max": 300,
+     "default": 70
+    },
+    {
+     "name": "minutes",
+     "label": "Exercise minutes per day",
+     "type": "number",
+     "min": 0,
+     "max": 600,
+     "default": 45
+    },
+    {
+     "name": "climate",
+     "label": "Climate",
+     "type": "select",
+     "default": "temperate",
+     "options": [
+      {
+       "value": "cool",
+       "label": "Cool"
+      },
+      {
+       "value": "temperate",
+       "label": "Temperate"
+      },
+      {
+       "value": "hot",
+       "label": "Hot (like Cambodia)"
+      },
+      {
+       "value": "hot-humid",
+       "label": "Hot and humid"
+      }
+     ]
+    },
+    {
+     "name": "bottle",
+     "label": "Bottle size (ml)",
+     "type": "number",
+     "min": 100,
+     "max": 5000,
+     "default": 500
+    },
+    {
+     "name": "wake",
+     "label": "Wake time (HH:MM)",
+     "type": "text",
+     "required": false,
+     "default": "07:00",
+     "placeholder": "07:00",
+     "example": "07:00"
+    },
+    {
+     "name": "sleep",
+     "label": "Bedtime (HH:MM)",
+     "type": "text",
+     "required": false,
+     "default": "22:00",
+     "placeholder": "22:00",
+     "example": "22:00"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "ideal-body-weight-lean-mass-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "height",
+     "label": "Height (cm)",
+     "type": "number",
+     "min": 120,
+     "max": 230,
+     "default": 175
+    },
+    {
+     "name": "sex",
+     "label": "Sex (the formulas differ)",
+     "type": "select",
+     "default": "male",
+     "options": [
+      {
+       "value": "male",
+       "label": "Male"
+      },
+      {
+       "value": "female",
+       "label": "Female"
+      }
+     ]
+    },
+    {
+     "name": "weight",
+     "label": "Current weight (kg, for lean mass)",
+     "type": "number",
+     "min": 20,
+     "max": 400,
+     "default": 75
+    }
+   ]
+  }
+ },
+ {
+  "slug": "waist-to-hip-height-ratio-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "waist",
+     "label": "Waist (cm)",
+     "type": "number",
+     "min": 30,
+     "max": 250,
+     "default": 80
+    },
+    {
+     "name": "hip",
+     "label": "Hip (cm)",
+     "type": "number",
+     "min": 30,
+     "max": 250,
+     "default": 100
+    },
+    {
+     "name": "height",
+     "label": "Height (cm)",
+     "type": "number",
+     "min": 100,
+     "max": 230,
+     "default": 170
+    },
+    {
+     "name": "sex",
+     "label": "Sex",
+     "type": "select",
+     "default": "female",
+     "options": [
+      {
+       "value": "female",
+       "label": "Female"
+      },
+      {
+       "value": "male",
+       "label": "Male"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "vo2-max-fitness-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "method",
+     "label": "Method",
+     "type": "select",
+     "default": "cooper",
+     "options": [
+      {
+       "value": "cooper",
+       "label": "Cooper 12-minute run"
+      },
+      {
+       "value": "rockport",
+       "label": "Rockport 1-mile walk"
+      },
+      {
+       "value": "hr",
+       "label": "Resting and max heart rate"
+      }
+     ]
+    },
+    {
+     "name": "age",
+     "label": "Age (years)",
+     "type": "number",
+     "min": 13,
+     "max": 90,
+     "default": 30
+    },
+    {
+     "name": "sex",
+     "label": "Sex",
+     "type": "select",
+     "default": "male",
+     "options": [
+      {
+       "value": "male",
+       "label": "Male"
+      },
+      {
+       "value": "female",
+       "label": "Female"
+      }
+     ]
+    },
+    {
+     "name": "distance",
+     "label": "Cooper: metres run in 12 minutes",
+     "type": "number",
+     "min": 500,
+     "max": 5000,
+     "default": 2400
+    },
+    {
+     "name": "weight",
+     "label": "Rockport: weight (kg)",
+     "type": "number",
+     "min": 30,
+     "max": 250,
+     "default": 70
+    },
+    {
+     "name": "walk_time",
+     "label": "Rockport: time to walk 1 mile (mm:ss)",
+     "type": "text",
+     "required": false,
+     "default": "14:30",
+     "placeholder": "14:30",
+     "example": "14:30"
+    },
+    {
+     "name": "end_hr",
+     "label": "Rockport: heart rate at the end (bpm)",
+     "type": "number",
+     "min": 60,
+     "max": 220,
+     "default": 130
+    },
+    {
+     "name": "rest_hr",
+     "label": "Resting heart rate (bpm)",
+     "type": "number",
+     "min": 30,
+     "max": 120,
+     "default": 60
+    },
+    {
+     "name": "max_hr",
+     "label": "Maximum heart rate (bpm)",
+     "type": "number",
+     "min": 100,
+     "max": 230,
+     "default": 190
+    }
+   ]
+  }
+ },
+ {
+  "slug": "calories-burned-activity-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "activity",
+     "label": "Activity",
+     "type": "select",
+     "default": "Running, 8 km/h",
+     "options": [
+      {
+       "value": "Walking, slow (3 km/h)",
+       "label": "Walking, slow (3 km/h) (MET 2.8)"
+      },
+      {
+       "value": "Walking, moderate (5 km/h)",
+       "label": "Walking, moderate (5 km/h) (MET 3.5)"
+      },
+      {
+       "value": "Walking, brisk (6.4 km/h)",
+       "label": "Walking, brisk (6.4 km/h) (MET 5)"
+      },
+      {
+       "value": "Hiking",
+       "label": "Hiking (MET 6)"
+      },
+      {
+       "value": "Running, 8 km/h",
+       "label": "Running, 8 km/h (MET 8.3)"
+      },
+      {
+       "value": "Running, 9.7 km/h",
+       "label": "Running, 9.7 km/h (MET 9.8)"
+      },
+      {
+       "value": "Running, 11 km/h",
+       "label": "Running, 11 km/h (MET 11)"
+      },
+      {
+       "value": "Running, 12.9 km/h",
+       "label": "Running, 12.9 km/h (MET 11.8)"
+      },
+      {
+       "value": "Cycling, leisure",
+       "label": "Cycling, leisure (MET 4)"
+      },
+      {
+       "value": "Cycling, moderate",
+       "label": "Cycling, moderate (MET 8)"
+      },
+      {
+       "value": "Cycling, vigorous",
+       "label": "Cycling, vigorous (MET 10)"
+      },
+      {
+       "value": "Swimming, easy",
+       "label": "Swimming, easy (MET 5.8)"
+      },
+      {
+       "value": "Swimming, vigorous",
+       "label": "Swimming, vigorous (MET 9.8)"
+      },
+      {
+       "value": "Jumping rope",
+       "label": "Jumping rope (MET 11.8)"
+      },
+      {
+       "value": "Yoga",
+       "label": "Yoga (MET 2.5)"
+      },
+      {
+       "value": "Pilates",
+       "label": "Pilates (MET 3)"
+      },
+      {
+       "value": "Weight training, light",
+       "label": "Weight training, light (MET 3.5)"
+      },
+      {
+       "value": "Weight training, vigorous",
+       "label": "Weight training, vigorous (MET 6)"
+      },
+      {
+       "value": "HIIT / circuit training",
+       "label": "HIIT / circuit training (MET 8)"
+      },
+      {
+       "value": "Aerobics",
+       "label": "Aerobics (MET 7.3)"
+      },
+      {
+       "value": "Dancing",
+       "label": "Dancing (MET 5.5)"
+      },
+      {
+       "value": "Basketball game",
+       "label": "Basketball game (MET 8)"
+      },
+      {
+       "value": "Football (soccer)",
+       "label": "Football (soccer) (MET 7)"
+      },
+      {
+       "value": "Tennis singles",
+       "label": "Tennis singles (MET 8)"
+      },
+      {
+       "value": "Badminton",
+       "label": "Badminton (MET 5.5)"
+      },
+      {
+       "value": "Volleyball",
+       "label": "Volleyball (MET 3)"
+      },
+      {
+       "value": "Table tennis",
+       "label": "Table tennis (MET 4)"
+      },
+      {
+       "value": "Golf, walking",
+       "label": "Golf, walking (MET 4.8)"
+      },
+      {
+       "value": "Rowing machine",
+       "label": "Rowing machine (MET 7)"
+      },
+      {
+       "value": "Elliptical trainer",
+       "label": "Elliptical trainer (MET 5)"
+      },
+      {
+       "value": "Stair climbing machine",
+       "label": "Stair climbing machine (MET 9)"
+      },
+      {
+       "value": "Martial arts",
+       "label": "Martial arts (MET 10.3)"
+      },
+      {
+       "value": "Boxing, sparring",
+       "label": "Boxing, sparring (MET 7.8)"
+      },
+      {
+       "value": "Gardening",
+       "label": "Gardening (MET 4)"
+      },
+      {
+       "value": "House cleaning",
+       "label": "House cleaning (MET 3.3)"
+      },
+      {
+       "value": "Rock climbing",
+       "label": "Rock climbing (MET 8)"
+      },
+      {
+       "value": "Sitting, office work",
+       "label": "Sitting, office work (MET 1.3)"
+      },
+      {
+       "value": "Sleeping",
+       "label": "Sleeping (MET 0.95)"
+      }
+     ]
+    },
+    {
+     "name": "weight",
+     "label": "Body weight (kg)",
+     "type": "number",
+     "min": 20,
+     "max": 400,
+     "default": 70
+    },
+    {
+     "name": "minutes",
+     "label": "Time spent (minutes)",
+     "type": "number",
+     "min": 1,
+     "max": 1440,
+     "default": 30
+    },
+    {
+     "name": "custom_met",
+     "label": "Or type your own MET value (0 = use the list)",
+     "type": "number",
+     "min": 0,
+     "max": 25,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "pregnancy-due-date-trimester-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "method",
+     "label": "Starting from",
+     "type": "select",
+     "default": "lmp",
+     "options": [
+      {
+       "value": "lmp",
+       "label": "First day of last period"
+      },
+      {
+       "value": "conception",
+       "label": "Conception date"
+      },
+      {
+       "value": "ivf",
+       "label": "IVF embryo transfer date"
+      }
+     ]
+    },
+    {
+     "name": "date",
+     "label": "That date (YYYY-MM-DD)",
+     "type": "text",
+     "required": false,
+     "default": "2026-01-01",
+     "placeholder": "2026-01-01",
+     "example": "2026-01-01"
+    },
+    {
+     "name": "cycle",
+     "label": "Cycle length in days (for last period)",
+     "type": "number",
+     "min": 20,
+     "max": 45,
+     "default": 28
+    },
+    {
+     "name": "embryo",
+     "label": "Embryo age at IVF transfer",
+     "type": "select",
+     "default": "5",
+     "options": [
+      {
+       "value": "3",
+       "label": "Day 3"
+      },
+      {
+       "value": "5",
+       "label": "Day 5"
+      }
+     ]
+    },
+    {
+     "name": "as_of",
+     "label": "Today's date (empty = today)",
+     "type": "text",
+     "required": false,
+     "default": "2026-03-12",
+     "placeholder": "2026-03-12",
+     "example": "2026-03-12"
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sleep-debt-caffeine-half-life-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "intake",
+     "label": "Caffeine drinks: time and mg, one per line",
+     "type": "textarea",
+     "required": false,
+     "placeholder": "08:00 95",
+     "example": "08:00 95\n13:00 95\n16:00 80"
+    },
+    {
+     "name": "bedtime",
+     "label": "Bedtime (HH:MM)",
+     "type": "text",
+     "required": false,
+     "default": "23:00",
+     "placeholder": "23:00",
+     "example": "23:00"
+    },
+    {
+     "name": "half",
+     "label": "Caffeine half-life (hours)",
+     "type": "number",
+     "min": 1.5,
+     "max": 12,
+     "default": 5
+    },
+    {
+     "name": "slept",
+     "label": "Hours slept each night (comma separated, up to 14)",
+     "type": "text",
+     "required": false,
+     "default": "6, 7, 6, 8, 5, 9, 7",
+     "placeholder": "6, 7, 6, 8, 5, 9, 7",
+     "example": "6, 7, 6, 8, 5, 9, 7"
+    },
+    {
+     "name": "need",
+     "label": "Hours of sleep you need per night",
+     "type": "number",
+     "min": 4,
+     "max": 12,
+     "default": 8
+    },
+    {
+     "name": "safe_mg",
+     "label": "Level you consider safe at bedtime (mg)",
+     "type": "number",
+     "min": 0,
+     "max": 400,
+     "default": 50
+    }
+   ]
+  }
+ },
+ {
+  "slug": "blood-pressure-map-pp-classifier",
+  "definition": {
+   "options": [
+    {
+     "name": "systolic",
+     "label": "Systolic (top number, mmHg)",
+     "type": "number",
+     "min": 50,
+     "max": 300,
+     "default": 118
+    },
+    {
+     "name": "diastolic",
+     "label": "Diastolic (bottom number, mmHg)",
+     "type": "number",
+     "min": 30,
+     "max": 200,
+     "default": 76
+    }
+   ]
+  }
+ },
+ {
+  "slug": "tdee-daily-calorie-goal-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "sex",
+     "label": "Sex (used by the formula)",
+     "type": "select",
+     "default": "male",
+     "options": [
+      {
+       "value": "male",
+       "label": "Male"
+      },
+      {
+       "value": "female",
+       "label": "Female"
+      }
+     ]
+    },
+    {
+     "name": "age",
+     "label": "Age (years)",
+     "type": "number",
+     "min": 15,
+     "max": 100,
+     "default": 30
+    },
+    {
+     "name": "weight",
+     "label": "Weight (kg)",
+     "type": "number",
+     "min": 30,
+     "max": 300,
+     "default": 80
+    },
+    {
+     "name": "height",
+     "label": "Height (cm)",
+     "type": "number",
+     "min": 120,
+     "max": 230,
+     "default": 180
+    },
+    {
+     "name": "activity",
+     "label": "Activity",
+     "type": "select",
+     "default": "moderate",
+     "options": [
+      {
+       "value": "sedentary",
+       "label": "Little or no exercise"
+      },
+      {
+       "value": "light",
+       "label": "Light exercise 1-3 days a week"
+      },
+      {
+       "value": "moderate",
+       "label": "Moderate exercise 3-5 days a week"
+      },
+      {
+       "value": "active",
+       "label": "Hard exercise 6-7 days a week"
+      },
+      {
+       "value": "athlete",
+       "label": "Very hard exercise or a physical job"
+      }
+     ]
+    },
+    {
+     "name": "goal",
+     "label": "Goal",
+     "type": "select",
+     "default": "lose_half",
+     "options": [
+      {
+       "value": "lose_quarter",
+       "label": "Lose 0.25 kg per week"
+      },
+      {
+       "value": "lose_half",
+       "label": "Lose 0.5 kg per week"
+      },
+      {
+       "value": "maintain",
+       "label": "Maintain weight"
+      },
+      {
+       "value": "gain_quarter",
+       "label": "Gain 0.25 kg per week"
+      },
+      {
+       "value": "gain_half",
+       "label": "Gain 0.5 kg per week"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "slug": "protein-intake-goal-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "weight",
+     "label": "Body weight (kg)",
+     "type": "number",
+     "min": 30,
+     "max": 300,
+     "default": 70
+    },
+    {
+     "name": "profile",
+     "label": "Lifestyle",
+     "type": "select",
+     "default": "active",
+     "options": [
+      {
+       "value": "sedentary",
+       "label": "Mostly sitting (0.8 g/kg)"
+      },
+      {
+       "value": "older",
+       "label": "Over 65 (1.0 to 1.2 g/kg)"
+      },
+      {
+       "value": "active",
+       "label": "Regular exercise (1.2 to 1.6 g/kg)"
+      },
+      {
+       "value": "strength",
+       "label": "Strength training (1.6 to 2.2 g/kg)"
+      },
+      {
+       "value": "endurance",
+       "label": "Endurance training (1.2 to 1.7 g/kg)"
+      }
+     ]
+    },
+    {
+     "name": "meals",
+     "label": "Meals per day",
+     "type": "number",
+     "min": 1,
+     "max": 8,
+     "default": 3
+    },
+    {
+     "name": "calories",
+     "label": "Daily calories (optional, 0 = skip)",
+     "type": "number",
+     "min": 0,
+     "max": 10000,
+     "default": 0
+    }
+   ]
+  }
+ },
+ {
+  "slug": "cycling-power-watts-ftp-zones-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "source",
+     "label": "Start from",
+     "type": "select",
+     "default": "ftp",
+     "options": [
+      {
+       "value": "ftp",
+       "label": "My FTP"
+      },
+      {
+       "value": "test20",
+       "label": "20-minute test average power"
+      }
+     ]
+    },
+    {
+     "name": "watts",
+     "label": "Watts",
+     "type": "number",
+     "min": 20,
+     "max": 2500,
+     "default": 250
+    },
+    {
+     "name": "weight",
+     "label": "Body weight (kg)",
+     "type": "number",
+     "min": 30,
+     "max": 200,
+     "default": 70
+    }
+   ]
+  }
+ },
+ {
+  "slug": "swim-pace-css-split-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "t400",
+     "label": "400 m time (m:ss)",
+     "type": "text",
+     "required": false,
+     "default": "6:00",
+     "placeholder": "6:00",
+     "example": "6:00"
+    },
+    {
+     "name": "t200",
+     "label": "200 m time (m:ss)",
+     "type": "text",
+     "required": false,
+     "default": "2:50",
+     "placeholder": "2:50",
+     "example": "2:50"
+    },
+    {
+     "name": "pool",
+     "label": "Pool length (m)",
+     "type": "number",
+     "min": 10,
+     "max": 100,
+     "default": 25
+    }
+   ]
+  }
+ },
+ {
+  "slug": "blood-alcohol-bac-estimator",
+  "definition": {
+   "options": [
+    {
+     "name": "drinks",
+     "label": "Standard drinks (14 g pure alcohol each)",
+     "type": "number",
+     "min": 0.1,
+     "max": 40,
+     "default": 4
+    },
+    {
+     "name": "weight",
+     "label": "Body weight (kg)",
+     "type": "number",
+     "min": 30,
+     "max": 250,
+     "default": 80
+    },
+    {
+     "name": "sex",
+     "label": "Body water factor",
+     "type": "select",
+     "default": "male",
+     "options": [
+      {
+       "value": "male",
+       "label": "Male (0.68)"
+      },
+      {
+       "value": "female",
+       "label": "Female (0.55)"
+      }
+     ]
+    },
+    {
+     "name": "hours",
+     "label": "Hours since the first drink",
+     "type": "number",
+     "min": 0,
+     "max": 48,
+     "default": 2
+    }
+   ]
+  }
+ },
+ {
+  "slug": "body-surface-area-bsa-calculator",
+  "definition": {
+   "options": [
+    {
+     "name": "height",
+     "label": "Height (cm)",
+     "type": "number",
+     "min": 30,
+     "max": 250,
+     "default": 180
+    },
+    {
+     "name": "weight",
+     "label": "Weight (kg)",
+     "type": "number",
+     "min": 2,
+     "max": 400,
+     "default": 80
+    }
+   ]
+  }
+ },
+ {
+  "slug": "target-steps-distance-calories-converter",
+  "definition": {
+   "options": [
+    {
+     "name": "from",
+     "label": "Start from",
+     "type": "select",
+     "default": "steps",
+     "options": [
+      {
+       "value": "steps",
+       "label": "Steps"
+      },
+      {
+       "value": "km",
+       "label": "Distance (km)"
+      },
+      {
+       "value": "kcal",
+       "label": "Calories to burn"
+      }
+     ]
+    },
+    {
+     "name": "value",
+     "label": "Amount",
+     "type": "number",
+     "min": 1,
+     "max": 1000000,
+     "default": 10000
+    },
+    {
+     "name": "height",
+     "label": "Height (cm)",
+     "type": "number",
+     "min": 100,
+     "max": 230,
+     "default": 175
+    },
+    {
+     "name": "weight",
+     "label": "Weight (kg)",
+     "type": "number",
+     "min": 30,
+     "max": 250,
+     "default": 70
+    },
+    {
+     "name": "sex",
+     "label": "Sex (for stride length)",
+     "type": "select",
+     "default": "male",
+     "options": [
+      {
+       "value": "male",
+       "label": "Male"
+      },
+      {
+       "value": "female",
+       "label": "Female"
+      }
+     ]
+    },
+    {
+     "name": "speed",
+     "label": "Walking speed (km/h)",
+     "type": "number",
+     "min": 2,
+     "max": 8,
+     "default": 5
+    }
+   ]
+  }
+ },
+ {
+  "slug": "sleep-efficiency-schedule-analyzer",
+  "definition": {
+   "options": [
+    {
+     "name": "nights",
+     "label": "Nights (date | bedtime | wake time | minutes to fall asleep | minutes awake at night)",
+     "type": "textarea",
+     "required": true,
+     "placeholder": "Mon | 23:00 | 06:30 | 15 | 20",
+     "example": "Mon | 23:00 | 06:30 | 15 | 20\nTue | 23:30 | 06:30 | 25 | 30\nWed | 22:45 | 06:15 | 10 | 10"
+    },
+    {
+     "name": "need",
+     "label": "Hours of sleep you aim for",
+     "type": "number",
+     "min": 4,
+     "max": 12,
+     "default": 8
+    }
+   ]
+  }
+ }
+]

@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "i18n:check": "node scripts/check-i18n.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "specs:sync": "node scripts/sync-client-option-specs.mjs",
+    "specs:check": "node scripts/sync-client-option-specs.mjs --check"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
@@ -58,7 +60,6 @@
     "cookies-next": "^6.2.0",
     "dompurify": "^3.5.1",
     "exceljs": "^4.4.0",
-    "exifreader": "^4.57.0",
     "fast-png": "^8.0.0",
     "framer-motion": "^14.14.0",
     "gifenc": "^1.0.3",

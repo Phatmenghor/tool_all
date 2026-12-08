@@ -1,5 +1,5 @@
 /* All 14 Legal & Compliance Templates (100% browser-side, port of legal_tools.py). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/legal-compliance-tools.json";
+import catalog from "../specs/legal-compliance-tools.json";
 import { addDays, daysInMonth, iso, parseIsoDate, type Ymd } from "../shared/dates";
 import { buildPdfDoc } from "../shared/pdf-doc";
 import { pyRound } from "../shared/py";

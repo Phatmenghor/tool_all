@@ -1,5 +1,5 @@
 /* 58 Image Conversion, Compression, Editing, Filtering & Composition Tools (HEIC remains SERVER_PYTHON). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/image-tools.json";
+import catalog from "../specs/image-tools.json";
 import { xkitEngine } from "../shared/xkit";
 import { COMPRESS_HANDLERS } from "./compress";
 import { COMPOSE_HANDLERS } from "./compose";

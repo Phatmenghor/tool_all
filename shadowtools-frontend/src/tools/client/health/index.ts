@@ -1,5 +1,5 @@
 /* All 20 Health & Fitness Tools (100% browser-side, port of hlth_tools.py). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/health-fitness-tools.json";
+import catalog from "../specs/health-fitness-tools.json";
 import { addDays, diffDays, iso, parseIsoDate, today, type Ymd } from "../shared/dates";
 import { pyRound } from "../shared/py";
 import { linesOf, xErr, xkitEngine } from "../shared/xkit";

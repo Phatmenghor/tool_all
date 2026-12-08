@@ -1,5 +1,5 @@
 /* All 20 SEO & Website Management Tools (100% browser-side, port of seo_tools.py). */
-import catalog from "../../../../../shadowtools-backend/src/main/resources/catalog/seo-website-tools.json";
+import catalog from "../specs/seo-website-tools.json";
 import { addDays, daysInMonth, parseIsoDate, toOrdinal, weekday, type Ymd } from "../shared/dates";
 import { pyRound } from "../shared/py";
 import { linesOf, xErr, xkitEngine } from "../shared/xkit";
