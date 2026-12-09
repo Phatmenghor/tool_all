@@ -5,7 +5,7 @@ import { AlertTriangle, Eye, Sparkles } from "lucide-react";
 import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
-import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
+import { FileDropzone } from "@/components/tools/file-dropzone";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { OptionsForm, OptionValues, defaultsFor, serializeOptions, validateOptions } from "@/components/tools/options-form";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
@@ -227,8 +227,8 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
       {phase === "uploading" && (
         <ActivityProgress
           label={t("workspace.uploading")}
-          detail={t("workspace.uploadingProgress", { size: formatBytes(files.reduce((s, f) => s + f.size, 0)), progress })}
           percent={progress}
+          totalBytes={files.reduce((s, f) => s + f.size, 0)}
         />
       )}
       {phase === "processing" && (

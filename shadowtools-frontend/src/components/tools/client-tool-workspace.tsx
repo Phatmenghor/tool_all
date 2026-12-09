@@ -8,7 +8,7 @@ import { TextArea } from "@/components/admin/entity-fields";
 import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
-import { OptionsForm, OptionValues, defaultsFor, validateOptions } from "@/components/tools/options-form";
+import { OptionsForm, OptionValues, defaultsFor, validateOptions, withDefaults } from "@/components/tools/options-form";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/result-panel";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { createSmoothProgress } from "@/lib/progress";
@@ -173,7 +173,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
       return;
     }
     const timer = window.setTimeout(() => {
-      void execute(text, values, engine);
+      void execute(text, withDefaults(fields, values), engine);
     }, 80);
     return () => window.clearTimeout(timer);
   }, [engine, fields, text, values, execute]);
@@ -213,7 +213,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
     setLocalFiles(list);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(list[0] ? URL.createObjectURL(list[0]) : null);
-    if (list.length > 0) void execute(text, values, engine, list);
+    if (list.length > 0) void execute(text, withDefaults(fields, values), engine, list);
     else setOutput(null);
   };
 
@@ -418,7 +418,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
               loading={running}
               disabled={!engine || !!reason}
               leftIcon={<Play className="h-4 w-4" />}
-              onClick={() => void execute(text, values, engine)}
+              onClick={() => void execute(text, withDefaults(fields, values), engine)}
             >
               {t("workspace.run")}
             </AppButton>

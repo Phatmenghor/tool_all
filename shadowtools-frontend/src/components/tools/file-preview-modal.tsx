@@ -118,13 +118,18 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       const name = active.filename.trim();
       try {
         if (/\.pdf$/i.test(name) || active.file.type === "application/pdf") {
-          const url = URL.createObjectURL(active.file);
+          // files unpacked from a ZIP carry no type; without one the browser shows the raw PDF bytes as text
+          const pdf = active.file.type === "application/pdf" ? active.file : new Blob([active.file], { type: "application/pdf" });
+          const url = URL.createObjectURL(pdf);
           urlsToRevoke.push(url);
           if (!cancelled) setLoaded({ kind: "pdf", url });
           return;
         }
         if (IMAGE_RE.test(name) || active.file.type.startsWith("image/")) {
-          const url = URL.createObjectURL(active.file);
+          const ext = name.split(".").pop()?.toLowerCase() ?? "png";
+          const img = active.file.type ? active.file
+            : new Blob([active.file], { type: ext === "svg" ? "image/svg+xml" : `image/${ext === "jpg" ? "jpeg" : ext}` });
+          const url = URL.createObjectURL(img);
           urlsToRevoke.push(url);
           if (!cancelled) setLoaded({ kind: "image", url });
           return;

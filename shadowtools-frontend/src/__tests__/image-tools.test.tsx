@@ -94,7 +94,8 @@ describe("Image Tools in the workspace", () => {
       { name: "keep_aspect", label: "Keep the original proportions", type: "boolean", default: true },
     ] }));
     expect(screen.getByRole("combobox", { name: "Resize by" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Width (px)")).toHaveValue(1024);
+    expect(screen.getByLabelText("Width (px)")).toHaveValue(null);
+    expect(screen.getByLabelText("Width (px)")).toHaveAttribute("placeholder", "Default: 1024");
     expect(screen.getByLabelText(/Keep the original proportions/)).toBeChecked();
   });
 

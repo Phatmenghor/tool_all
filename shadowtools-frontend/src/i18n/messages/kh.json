@@ -215,6 +215,7 @@
     "chipFiles": "{{count}} ឯកសារ",
     "chipFilesOne": "{{count}} ឯកសារ",
     "chipFailed": "បរាជ័យ {{count}}",
+    "defaultValue": "លំនាំដើម",
     "perFileResults": "លទ្ធផលតាមឯកសារនីមួយៗ",
     "itemOk": "រួចរាល់",
     "itemFailed": "បរាជ័យ",

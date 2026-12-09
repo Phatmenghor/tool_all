@@ -457,3 +457,42 @@ export function pdfBlob(bytes: Uint8Array): Blob {
   copy.set(bytes);
   return new Blob([copy], { type: "application/pdf" });
 }
+
+/**
+ * Returns the image as a PNG with rounded (transparent) corners. radiusPercent is a share of the shorter side:
+ * 0 keeps the image as it is, 50 makes a square image a circle. Used both for the on-page preview and for the
+ * PDF output, so the two always match.
+ */
+export async function roundImageCorners(image: Blob, radiusPercent: number): Promise<Blob> {
+  const pct = Math.max(0, Math.min(50, radiusPercent || 0));
+  if (pct === 0 || typeof document === "undefined") return image;
+  const url = URL.createObjectURL(image);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("The image could not be read."));
+      el.src = url;
+    });
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const r = (Math.min(w, h) * pct) / 100;
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return image;
+    ctx.beginPath();
+    ctx.moveTo(r, 0);
+    ctx.arcTo(w, 0, w, h, r);
+    ctx.arcTo(w, h, 0, h, r);
+    ctx.arcTo(0, h, 0, 0, r);
+    ctx.arcTo(0, 0, w, 0, r);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(img, 0, 0, w, h);
+    return await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("The image could not be rounded."))), "image/png"));
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}

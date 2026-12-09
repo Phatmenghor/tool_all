@@ -91,9 +91,23 @@ describe("ResultPanel header, chips and actions", () => {
     expect(screen.getByRole("link", { name: "Download PDF" })).toBeInTheDocument();
   });
 
-  it("shows icon-only action buttons on mobile", () => {
+  it("keeps action labels visible on mobile, as full-width buttons", () => {
     render(<ResultPanel result={job({ filename: "doc.pdf", contentType: "application/pdf" })} isJson={false} />);
-    expect(screen.getByTestId("result-actions").innerHTML).toMatch(/max-sm:sr-only/);
+    const actions = screen.getByTestId("result-actions");
+    expect(actions.className).toMatch(/grid-cols-1/);
+    expect(actions.innerHTML).not.toMatch(/sr-only/);
+  });
+
+  it("shows a chevron and ok / failed counts on the per-file results toggle", () => {
+    const meta = { filesCount: 2, items: [
+      { input: "a.pdf", output: "a_out.pdf", status: "ok" },
+      { input: "bad.pdf", status: "failed", error: "Broken" },
+    ] };
+    get.mockResolvedValue({ data: new Blob([]) });
+    render(<ResultPanel result={job({ filename: "batch.zip", metaJson: JSON.stringify(meta) })} isJson={false} />);
+    const summary = screen.getByTestId("batch-report").querySelector("summary")!;
+    expect(summary.querySelector("svg.lucide-chevron-down")).not.toBeNull();
+    expect(summary).toHaveTextContent("1");
   });
 
   it("lists per-file results of a batch and opens failures", () => {
@@ -109,7 +123,7 @@ describe("ResultPanel header, chips and actions", () => {
     expect(report).toHaveTextContent("bad.pdf");
     expect(report).toHaveTextContent("This file is not a valid PDF or is damaged.");
     expect(report).toHaveTextContent("a_compressed.pdf");
-    expect(screen.getByTestId("result-chips")).toHaveTextContent("2 files processed");
+    expect(screen.getByTestId("result-chips")).not.toHaveTextContent("files processed");
     expect(screen.getByTestId("result-chips")).toHaveTextContent("1 failed");
   });
 
@@ -200,7 +214,7 @@ describe("ToolWorkspace multi-file", () => {
     await waitFor(() => expect(sent).toHaveLength(1));
     expect(sent[0].getAll("files").map((f) => (f as File).name)).toEqual(["a.pdf", "b.pdf", "c.pdf"]);
     expect(await screen.findByTestId("result-header")).toBeInTheDocument();
-    expect(screen.getByTestId("result-chips")).toHaveTextContent("3 files processed");
+    expect(screen.queryByText(/files processed/)).toBeNull();
     vi.unstubAllGlobals();
   });
 

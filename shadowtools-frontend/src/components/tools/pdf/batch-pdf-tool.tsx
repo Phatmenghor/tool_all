@@ -43,6 +43,8 @@ import {
   type PdfToolOptionField,
 } from "@/tools/pdf";
 import type { ToolUiComponentProps } from "@/tools/ui-registry";
+import { ImagePlacer } from "@/components/tools/pdf/image-placer";
+import { fillDefaults, numberPlaceholder } from "@/lib/option-defaults";
 
 interface QueuedFileItem {
   id: string;
@@ -64,11 +66,19 @@ type ModalPreviewState =
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
+/** Starting values: number fields start empty (placeholder shows the default), the rest get their default. */
 function defaultsFromFields(fields: PdfToolOptionField[]): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const f of fields) {
-    if (f.default !== undefined) out[f.key] = f.default;
+    if (f.default !== undefined && f.type !== "number") out[f.key] = f.default;
   }
+  return out;
+}
+
+/** Every field's default, used to fill empty fields when the tool runs. */
+function allDefaults(fields: PdfToolOptionField[]): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const f of fields) if (f.default !== undefined) out[f.key] = f.default;
   return out;
 }
 
@@ -175,6 +185,8 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
   const inspecting = queue.some((q) => q.status === "inspecting");
   const busy = inspecting || running || zipping;
   const validItems = useMemo(() => queue.filter((q) => q.status === "ready"), [queue]);
+  // what the tool actually uses: empty fields fall back to their defaults
+  const effectiveValues = useMemo(() => fillDefaults(values, allDefaults(config?.options ?? [])), [values, config]);
 
   const primaryFormFields = useMemo(() => {
     const first = validItems.find((v) => v.formFields && v.formFields.length > 0);
@@ -340,7 +352,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
       const signatureBlob = config.needsSignature ? await getSignatureBlob() : null;
       const produced = await config.runBatch({
         items: validItems.map((q) => ({ file: q.file, password: q.password })),
-        values,
+        values: effectiveValues,
         overlayFile,
         signatureBlob,
         pastedText,
@@ -495,6 +507,73 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
 
   const tableResults = results.filter((r): r is Extract<BatchResultItem, { kind: "tables" }> => r.kind === "tables");
   const activeTableRes = tableResults.find((r) => r.id === activeTableResultId) ?? tableResults[0] ?? null;
+
+  const optionsSection = (
+    <FormSection title={t("workspace.options") === "workspace.options" ? "Options" : t("workspace.options")}>
+      {config.options.map((f) => {
+        const val = values[f.key];
+        if (f.type === "select" && f.options) {
+          return (
+            <SelectInput
+              key={f.key}
+              id={`opt-${f.key}`}
+              label={f.label}
+              required={f.required}
+              value={String(val ?? f.default ?? f.options[0]?.value ?? "")}
+              disabled={busy}
+              options={f.options}
+              onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: v }))}
+            />
+          );
+        }
+        if (f.type === "checkbox") {
+          return (
+            <CheckInput
+              key={f.key}
+              id={`opt-${f.key}`}
+              label={f.label}
+              required={f.required}
+              checked={Boolean(val)}
+              disabled={busy}
+              onChange={(checked) => setValues((prev) => ({ ...prev, [f.key]: checked }))}
+            />
+          );
+        }
+        if (f.type === "textarea") {
+          return (
+            <TextArea
+              key={f.key}
+              id={`opt-${f.key}`}
+              label={f.label}
+              required={f.required}
+              rows={3}
+              showCount={false}
+              disabled={busy}
+              value={String(val ?? "")}
+              placeholder={f.placeholder}
+              onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: v }))}
+              className="md:col-span-2"
+            />
+          );
+        }
+        return (
+          <TextInput
+            key={f.key}
+            id={`opt-${f.key}`}
+            label={f.label}
+            required={f.required}
+            type={f.type === "number" ? "number" : f.type === "color" ? "color" : "text"}
+            min={f.min}
+            max={f.max}
+            value={String(val ?? "")}
+            placeholder={f.type === "number" ? numberPlaceholder(f.default, f.placeholder) : f.placeholder}
+            disabled={busy}
+            onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: f.type === "number" && v !== "" ? Number(v) : v }))}
+          />
+        );
+      })}
+    </FormSection>
+  );
 
   return (
     <AppCard className="rounded-3xl border-border/80 shadow-2xs" data-testid={`batch-pdf-tool-${slug}`}>
@@ -740,31 +819,6 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
           </div>
         )}
 
-        {/* Special Input: Secondary Image for add-images-to-pdf */}
-        {config.needsOverlayImage && (
-          <FormSection title="Overlay image" description="Choose the PNG, JPG, or WebP logo/stamp to place onto each PDF.">
-            <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
-              <label
-                htmlFor={overlayInputId}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-medium shadow-2xs hover:bg-muted"
-              >
-                <ImagePlus className="h-4 w-4 text-primary" aria-hidden="true" />
-                {overlayFile ? overlayFile.name : "Choose stamp / logo image"}
-              </label>
-              <input
-                id={overlayInputId}
-                type="file"
-                accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
-                className="sr-only"
-                onChange={(e) => setOverlayFile(e.target.files?.[0] ?? null)}
-              />
-              {overlayFile && (
-                <span className="text-xs text-muted-foreground">{formatBytes(overlayFile.size)}</span>
-              )}
-            </div>
-          </FormSection>
-        )}
-
         {/* Special Input: Signature Pad for sign-pdf */}
         {config.needsSignature && (
           <FormSection title="Draw or upload signature" description="Draw below, upload a PNG/JPG signature, or use the typed signature field.">
@@ -876,73 +930,47 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
           </FormSection>
         )}
 
-        {/* Standard Tool Options */}
-        {config.options.length > 0 && (
-          <FormSection title={t("workspace.options") === "workspace.options" ? "Options" : t("workspace.options")}>
-            {config.options.map((f) => {
-              const val = values[f.key];
-              if (f.type === "select" && f.options) {
-                return (
-                  <SelectInput
-                    key={f.key}
-                    id={`opt-${f.key}`}
-                    label={f.label}
-                    required={f.required}
-                    value={String(val ?? f.default ?? f.options[0]?.value ?? "")}
-                    disabled={busy}
-                    options={f.options}
-                    onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: v }))}
-                  />
-                );
-              }
-              if (f.type === "checkbox") {
-                return (
-                  <CheckInput
-                    key={f.key}
-                    id={`opt-${f.key}`}
-                    label={f.label}
-                    required={f.required}
-                    checked={Boolean(val)}
-                    disabled={busy}
-                    onChange={(checked) => setValues((prev) => ({ ...prev, [f.key]: checked }))}
-                  />
-                );
-              }
-              if (f.type === "textarea") {
-                return (
-                  <TextArea
-                    key={f.key}
-                    id={`opt-${f.key}`}
-                    label={f.label}
-                    required={f.required}
-                    rows={3}
-                    showCount={false}
-                    disabled={busy}
-                    value={String(val ?? "")}
-                    placeholder={f.placeholder}
-                    onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: v }))}
-                    className="md:col-span-2"
-                  />
-                );
-              }
-              return (
-                <TextInput
-                  key={f.key}
-                  id={`opt-${f.key}`}
-                  label={f.label}
-                  required={f.required}
-                  type={f.type === "number" ? "number" : f.type === "color" ? "color" : "text"}
-                  min={f.min}
-                  max={f.max}
-                  value={String(val ?? "")}
-                  placeholder={f.placeholder}
-                  disabled={busy}
-                  onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: f.type === "number" ? Number(v) : v }))}
-                />
-              );
-            })}
+        {/* Overlay image + live page placer (add-images-to-pdf), then the standard tool options */}
+        {config.needsOverlayImage && (
+          <FormSection title="Overlay image" description="Choose the PNG, JPG, or WebP logo/stamp to place onto each PDF.">
+            <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
+              <label
+                htmlFor={overlayInputId}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-medium shadow-2xs hover:bg-muted"
+              >
+                <ImagePlus className="h-4 w-4 text-primary" aria-hidden="true" />
+                {overlayFile ? overlayFile.name : "Choose stamp / logo image"}
+              </label>
+              <input
+                id={overlayInputId}
+                type="file"
+                accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                className="sr-only"
+                onChange={(e) => setOverlayFile(e.target.files?.[0] ?? null)}
+              />
+              {overlayFile && (
+                <span className="text-xs text-muted-foreground">{formatBytes(overlayFile.size)}</span>
+              )}
+            </div>
+            <div className="sm:col-span-2">
+              <ImagePlacer
+                pdf={validItems[0]?.file ?? null}
+                image={overlayFile}
+                pages={String(effectiveValues.pages ?? "")}
+                radiusPercent={Number(effectiveValues.cornerRadius ?? 0)}
+                opacity={Number(effectiveValues.opacity ?? 1) || 1}
+                disabled={busy}
+                placement={{
+                  xPercent: Number(effectiveValues.xPercent ?? 65),
+                  yPercent: Number(effectiveValues.yPercent ?? 78),
+                  widthPercent: Number(effectiveValues.widthPercent ?? 25),
+                }}
+                onChange={(p) => setValues((prev) => ({ ...prev, ...p }))}
+              />
+            </div>
           </FormSection>
         )}
+        {config.options.length > 0 && optionsSection}
 
         {/* Primary Action Footer */}
         <div className="space-y-3 border-t border-border/50 pt-4 sm:pt-5">

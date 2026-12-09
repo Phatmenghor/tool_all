@@ -4,7 +4,7 @@
  * ResultPanel so people never have to guess what is in an archive. Everything is read in the browser from the result
  * the user already downloaded from our API; nothing is uploaded and no entry is ever executed or rendered as HTML. */
 import JSZip from "jszip";
-import { Download, Eye, FileText, FolderOpen, ImageIcon, Loader2 } from "lucide-react";
+import { ChevronDown, Download, Eye, FileArchive, FileText, FolderOpen, ImageIcon, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AppButton } from "@/components/custom";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -107,8 +107,14 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
   );
 
   return (
-    <div className="space-y-3" data-testid="archive-gallery" aria-label={t("workspace.archiveContents")} role="region">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("workspace.archiveContents")} · {state.total}</p>
+    <details open className="group/archive overflow-hidden rounded-xl border border-border/70 bg-background/70" data-testid="archive-gallery" aria-label={t("workspace.archiveContents")} role="region">
+      <summary className="flex cursor-pointer list-none items-center gap-2.5 px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden sm:px-4">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary" aria-hidden="true"><FileArchive className="h-4 w-4" /></span>
+        <span className="min-w-0 flex-1 truncate">{t("workspace.archiveContents")}</span>
+        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-semibold tabular-nums text-muted-foreground">{state.total}</span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open/archive:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="space-y-3 border-t border-border/50 p-2.5 sm:p-3">
       {groups.map(([folder, list]) => (
         <div key={folder || "_root"} className="space-y-2" data-testid="archive-group">
           {groups.length > 1 && (
@@ -143,22 +149,25 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
         </div>
       ))}
       {others.length > 0 && (
-        <ul className="divide-y divide-border/50 rounded-xl border border-border/70 bg-background/70" aria-label={t("workspace.archiveFiles")}>
+        <ul className="divide-y divide-border/50 overflow-hidden rounded-lg border border-border/60" aria-label={t("workspace.archiveFiles")}>
           {others.map((i) => (
-            <li key={i.path} className="flex items-center gap-2.5 px-3 py-2" data-testid="archive-file">
-              <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary")} aria-hidden="true">
+            <li key={i.path} className="flex items-center gap-2.5 px-2.5 py-2 transition-colors hover:bg-muted/40 sm:px-3" data-testid="archive-file">
+              <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg", /\.pdf$/i.test(i.name) ? "bg-red-500/10 text-red-600 dark:text-red-400" : "bg-primary/10 text-primary")} aria-hidden="true">
                 {i.isImage ? <ImageIcon className="h-4 w-4" /> : <FileText className="h-4 w-4" />}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium" title={i.path}>{i.path}</p>
+                <p className="truncate text-sm font-medium" title={i.path}>{i.name}</p>
+                <p className="truncate text-[11px] text-muted-foreground">
+                  {formatBytes(i.sizeBytes)}{i.path !== i.name ? ` · ${i.path.slice(0, i.path.lastIndexOf("/"))}` : ""}
+                </p>
               </div>
-              <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{formatBytes(i.sizeBytes)}</span>
               {actions(i)}
             </li>
           ))}
         </ul>
       )}
       {hidden > 0 && <p className="text-xs text-muted-foreground">{t("workspace.archiveMore", { count: hidden })}</p>}
-    </div>
+      </div>
+    </details>
   );
 }

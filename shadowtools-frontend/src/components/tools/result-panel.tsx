@@ -8,7 +8,7 @@ import { colorGroupOf } from "@/lib/color-tools";
 import { fontGroupOf } from "@/lib/font-tools";
 import { extraToolOf } from "@/lib/extra-tools";
 import { useEffect, useState } from "react";
-import { AlertTriangle, Check, CheckCircle2, Copy, Download, Eye, FileArchive, Loader2, Maximize2 } from "lucide-react";
+import { AlertTriangle, Check, CheckCircle2, ChevronDown, Copy, Download, Eye, FileArchive, ListChecks, Loader2, Maximize2, ShieldCheck } from "lucide-react";
 import { AppButton } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
@@ -99,7 +99,7 @@ export function statChips(metaJson: string | null | undefined, t: Translate): st
   const num = (k: string) => (typeof m[k] === "number" ? (m[k] as number) : null);
   const chips: string[] = [];
   const batch = num("filesProcessed") ?? num("filesCount");
-  if (batch !== null && batch > 1) chips.push(t("workspace.chipInputs", { count: batch }));
+  // the batch size is not shown as a chip: the "Results per file" card below already counts the files
   const plural = (key: string, n: number) => t(n === 1 ? `workspace.${key}One` : `workspace.${key}`, { count: n });
   const images = num("images"); if (images !== null) chips.push(plural("chipImages", images));
   const pages = num("pages"); if (pages !== null) chips.push(plural("chipPages", pages));
@@ -510,6 +510,8 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
   const rows = metaRows(result.metaJson, extraToolOf(result.tool) !== null);
   const chips = statChips(result.metaJson, t as Translate);
   const batch = batchItemsOf(result.metaJson);
+  const batchFailed = batch.filter((b) => b.status === "failed").length;
+  const batchOk = batch.length - batchFailed;
   const note = noteOf(result.metaJson);
   const preview = previewOf(result.metaJson);
   // an output declared as text can still arrive as a ZIP (for example every sheet of a workbook): only text files are shown in the page
@@ -525,7 +527,7 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
 
   return (
     <section aria-live="polite" aria-label="Result" className="space-y-4 rounded-2xl border border-border/60 bg-muted/30 p-3.5 sm:p-5">
-      <div className="space-y-2.5" data-testid="result-header">
+      <div className="space-y-2.5 border-b border-border/50 pb-3.5" data-testid="result-header">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> {result.durationMs ? t("workspace.doneIn", { sec: (result.durationMs / 1000).toFixed(1) }) : t("workspace.done")}
@@ -547,19 +549,24 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
       </div>
       {note && <p className="text-sm text-muted-foreground">{note}</p>}
       {batch.length > 0 && (
-        <details className="group rounded-xl border border-border/70 bg-background/70" open={batch.some((b) => b.status === "failed")} data-testid="batch-report">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-sm font-medium">
-            {t("workspace.perFileResults")}
-            <span className="text-xs text-muted-foreground">{batch.length}</span>
+        <details className="group overflow-hidden rounded-xl border border-border/70 bg-background/70" open={batch.some((b) => b.status === "failed")} data-testid="batch-report">
+          <summary className="flex cursor-pointer list-none items-center gap-2.5 px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden sm:px-4">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary" aria-hidden="true"><ListChecks className="h-4 w-4" /></span>
+            <span className="min-w-0 flex-1 truncate">{t("workspace.perFileResults")}</span>
+            <span className="flex shrink-0 items-center gap-1.5 text-xs">
+              {batchOk > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 font-semibold text-emerald-700 dark:text-emerald-400"><CheckCircle2 className="h-3 w-3" aria-hidden="true" />{batchOk}</span>}
+              {batchFailed > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 font-semibold text-destructive"><AlertTriangle className="h-3 w-3" aria-hidden="true" />{batchFailed}</span>}
+            </span>
+            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
           </summary>
           <ul className="divide-y divide-border/50 border-t border-border/50">
             {batch.map((b, i) => (
-              <li key={`${b.input}-${i}`} className="flex items-start gap-2 px-3 py-2 text-xs">
+              <li key={`${b.input}-${i}`} className="flex items-start gap-2.5 px-3 py-2.5 text-xs sm:px-4">
                 {b.status === "failed"
-                  ? <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-destructive" aria-label={t("workspace.itemFailed")} />
-                  : <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label={t("workspace.itemOk")} />}
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium" title={b.input}>{b.input}</p>
+                  ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-label={t("workspace.itemFailed")} />
+                  : <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label={t("workspace.itemOk")} />}
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <p className="truncate text-sm font-medium" title={b.input}>{b.input}</p>
                   <p className={cn("break-words", b.status === "failed" ? "text-destructive" : "text-muted-foreground")}>{b.status === "failed" ? (b.error ?? t("workspace.itemFailed")) : [b.output, b.count ? t("workspace.chipFiles", { count: b.count }) : null, b.sizeBytes ? formatBytes(b.sizeBytes) : null].filter(Boolean).join(" · ")}</p>
                 </div>
               </li>
@@ -613,13 +620,13 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
 
       {url && !showText && editedTables === null && (
         <div className="space-y-3">
-          <div className="flex items-center gap-2.5 max-sm:justify-end sm:flex-wrap sm:gap-3" data-testid="result-actions">
+          <div className="grid grid-cols-1 gap-2 min-[380px]:flex min-[380px]:flex-wrap sm:gap-3" data-testid="result-actions">
             {isPreviewableFile(result.filename) && (
               <AppButton
                 type="button"
                 variant="secondary"
                 size="default"
-                className="max-sm:h-11 max-sm:w-11 max-sm:gap-0 max-sm:rounded-full max-sm:px-0"
+                className="h-11 min-[380px]:flex-1 sm:h-10 sm:flex-none"
                 data-testid="result-preview-btn"
                 loading={previewLoading}
                 leftIcon={<Eye className="h-4 w-4" />}
@@ -627,10 +634,10 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
                 title={isZip ? t("workspace.openGallery") : t("nUp.previewFile")}
                 onClick={() => void openResultPreview()}
               >
-                <span className="max-sm:sr-only">{isZip ? t("workspace.openGallery") : t("nUp.previewFile")}</span>
+                <span className="truncate">{isZip ? t("workspace.openGallery") : t("nUp.previewFile")}</span>
               </AppButton>
             )}
-            <AppButton asChild size="default" className="max-sm:h-11 max-sm:w-11 max-sm:gap-0 max-sm:rounded-full max-sm:px-0">
+            <AppButton asChild size="default" className="h-11 min-[380px]:flex-1 sm:h-10 sm:flex-none">
               <a
                 href={url}
                 download={result.filename ?? undefined}
@@ -640,14 +647,14 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
                 onClick={handleTrackedDownload}
               >
                 {downloading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" /> : <Download className="h-4 w-4 shrink-0" />}
-                <span className="max-sm:sr-only">{dlLabel}</span>
+                <span className="truncate">{dlLabel}</span>
               </a>
             </AppButton>
           </div>
-          {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
+          {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} totalBytes={result.sizeBytes ?? undefined} />}
         </div>
       )}
-      <p className="text-xs text-muted-foreground">{t(showText ? "workspace.privacyTextNote" : "workspace.privacyDeleteNote")}</p>
+      <p className="flex items-start gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />{t(showText ? "workspace.privacyTextNote" : "workspace.privacyDeleteNote")}</p>
       <FilePreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
     </section>
   );

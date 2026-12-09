@@ -7,19 +7,28 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { OptionField } from "@/types/catalog";
+import { fillDefaults, numberPlaceholder } from "@/lib/option-defaults";
 
 export type OptionValues = Record<string, string | number | boolean | undefined>;
 
+/** Starting values: number fields start empty (their placeholder shows the default), everything else gets its default. */
 export function defaultsFor(fields: OptionField[]): OptionValues {
   const v: OptionValues = {};
-  for (const f of fields) if (f.default !== undefined) v[f.name] = f.default;
+  for (const f of fields) if (f.default !== undefined && f.type !== "number") v[f.name] = f.default;
   return v;
+}
+
+/** Values as the tool should use them: every empty field is replaced by its default. */
+export function withDefaults(fields: OptionField[], values: OptionValues): OptionValues {
+  const defaults: OptionValues = {};
+  for (const f of fields) if (f.default !== undefined) defaults[f.name] = f.default;
+  return fillDefaults(values, defaults);
 }
 
 /** Returns a user-facing reason why the options are not valid yet, or null when they are. Mirrors (never replaces) server validation. */
 export function validateOptions(fields: OptionField[], values: OptionValues): string | null {
   for (const f of fields) {
-    const v = values[f.name];
+    const v = values[f.name] === "" || values[f.name] === undefined ? f.default : values[f.name];
     const empty = v === undefined || v === "" || v === null;
     if (f.type === "boolean") {
       if (f.required && v !== true) return `Please confirm: ${f.label}`;
@@ -39,8 +48,9 @@ export function validateOptions(fields: OptionField[], values: OptionValues): st
 
 export function serializeOptions(fields: OptionField[], values: OptionValues): Record<string, unknown> {
   const out: Record<string, unknown> = {};
+  const filled = withDefaults(fields, values);
   for (const f of fields) {
-    const v = values[f.name];
+    const v = filled[f.name];
     if (v === undefined || v === "") continue;
     out[f.name] = f.type === "number" ? Number(v) : v;
   }
@@ -103,7 +113,7 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
                   <AppInput
                     id={id}
                     type={f.type === "number" ? "number" : f.type === "password" ? "password" : "text"}
-                    placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
+                    placeholder={f.type === "number" ? numberPlaceholder(f.default, placeholder ?? `Enter ${label.toLowerCase()}`, t("workspace.defaultValue") === "workspace.defaultValue" ? "Default" : t("workspace.defaultValue")) : placeholder ?? `Enter ${label.toLowerCase()}`}
                     spellCheck={f.type === "password" || f.name !== "input" ? false : undefined}
                     value={String(values[f.name] ?? "")}
                     min={f.min}

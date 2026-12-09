@@ -51,6 +51,7 @@ import {
 import {
   buildZipArchive,
   inspectPdfSummary,
+  roundImageCorners,
   stemOf,
   type PaperSizePreset,
   type RenderedPageImage,
@@ -170,6 +171,7 @@ export interface MigratedPdfToolConfig {
 
 const str = (v: unknown, fb = "") => (typeof v === "string" ? v : v == null ? fb : String(v));
 const num = (v: unknown, fb: number) => {
+  if (v === null || v === undefined || (typeof v === "string" && v.trim() === "")) return fb; // empty field = default
   const n = typeof v === "number" ? v : Number(v);
   return Number.isFinite(n) ? n : fb;
 };
@@ -645,20 +647,22 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
       { key: "yPercent", label: "Top Y (%)", type: "number", default: 78, min: 0, max: 95 },
       { key: "widthPercent", label: "Image width (%)", type: "number", default: 25, min: 5, max: 100 },
       { key: "opacity", label: "Opacity (0.1 – 1.0)", type: "number", default: 1, min: 0.1, max: 1, step: 0.1 },
-      { key: "pages", label: "Pages (blank = all)", type: "text", default: "1", placeholder: "1 or 1-3" },
+      { key: "cornerRadius", label: "Corner radius (%)", type: "number", default: 0, min: 0, max: 50 },
+      { key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "All pages, or 1 / 1-3 / 2,5" },
     ],
     runBatch: async ({ items, values, overlayFile, onProgress }) => {
       if (!overlayFile) throw new Error("Please select an overlay image (PNG, JPG, or WebP) first.");
+      const stamp = await roundImageCorners(overlayFile, num(values.cornerRadius, 0));
       return mapPdfBatch(items, onProgress, async (entry, idx) =>
         pdfOut(
           `img-${idx}`,
           entry.file.name,
-          await addImageOverlayToPdf(entry.file, overlayFile, {
+          await addImageOverlayToPdf(entry.file, stamp, {
             xPercent: num(values.xPercent, 65),
             yPercent: num(values.yPercent, 78),
             widthPercent: num(values.widthPercent, 25),
             opacity: num(values.opacity, 1),
-            pages: str(values.pages, "1"),
+            pages: str(values.pages, ""),
             password: entry.password,
             nameHint: overlayFile.name,
           }),

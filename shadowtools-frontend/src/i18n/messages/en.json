@@ -215,6 +215,7 @@
     "chipFiles": "{{count}} files",
     "chipFilesOne": "{{count}} file",
     "chipFailed": "{{count}} failed",
+    "defaultValue": "Default",
     "perFileResults": "Results per file",
     "itemOk": "Done",
     "itemFailed": "Failed",

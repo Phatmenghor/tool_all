@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { OptionsForm, defaultsFor, serializeOptions, validateOptions } from "@/components/tools/options-form";
+import { OptionsForm, defaultsFor, serializeOptions, validateOptions, withDefaults } from "@/components/tools/options-form";
 import { OptionField } from "@/types/catalog";
 
 const FIELDS: OptionField[] = [
@@ -13,8 +13,12 @@ const FIELDS: OptionField[] = [
 ];
 
 describe("option validation (mirrors server rules, never replaces them)", () => {
-  it("applies catalog defaults", () => {
-    expect(defaultsFor(FIELDS)).toEqual({ dpi: 150, mode: "a" });
+  it("applies catalog defaults: number fields start empty and fall back to their default when run", () => {
+    expect(defaultsFor(FIELDS)).toEqual({ mode: "a" });
+    expect(withDefaults(FIELDS, defaultsFor(FIELDS))).toMatchObject({ dpi: 150, mode: "a" });
+    expect(withDefaults(FIELDS, { dpi: "" })).toMatchObject({ dpi: 150 });
+    expect(withDefaults(FIELDS, { dpi: 300 })).toMatchObject({ dpi: 300 });
+    expect(serializeOptions(FIELDS, { pages: "1" })).toMatchObject({ dpi: 150 });
   });
 
   it("reports the first problem in field order", () => {
