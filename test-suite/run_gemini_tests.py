@@ -31,6 +31,28 @@ import openpyxl
 import pymupdf
 from PIL import Image
 
+
+class PoliteTransport(httpx.HTTPTransport):
+    """Retries HTTP 429 (rate limited): waits for Retry-After (default 5 s), up to 5 minutes per request."""
+
+    def handle_request(self, request):
+        deadline = time.time() + 300
+        while True:
+            resp = super().handle_request(request)
+            if resp.status_code != 429 or time.time() > deadline:
+                return resp
+            resp.read()
+            resp.close()
+            try:
+                wait = float(resp.headers.get("retry-after") or 5)
+            except ValueError:
+                wait = 5.0
+            time.sleep(min(max(wait, 1.0), 30.0))
+
+
+def polite_client(**kw) -> httpx.Client:
+    return httpx.Client(transport=PoliteTransport(), **kw)
+
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import negatives as NEG  # noqa: E402
 
@@ -712,7 +734,7 @@ def verify_output(slug: str, category: str, data: bytes, content_type: str, file
 def fetch_all_tools(backend: str, refresh: bool = True) -> list[dict]:
     if CACHE_PATH.exists() and not refresh:
         return json.loads(CACHE_PATH.read_text(encoding="utf-8"))
-    with httpx.Client(timeout=20.0) as client:
+    with polite_client(timeout=20.0) as client:
         tools = []
         for cat in GEMINI_CATEGORIES:
             page = 1
@@ -740,7 +762,7 @@ class SuiteRunner:
 
     def client(self) -> httpx.Client:
         if not hasattr(self.tl, "c"):
-            self.tl.c = httpx.Client(timeout=httpx.Timeout(300.0, connect=10.0))
+            self.tl.c = polite_client(timeout=httpx.Timeout(300.0, connect=10.0))
         return self.tl.c
 
     def run_tool(self, t: dict, health: dict[str, bool]) -> dict:
@@ -881,7 +903,7 @@ def run_negative_checks(backend: str, worker: str, key: str, tools: list[dict], 
     count = 0
     if not skip_backend_jobs:
         # 0. a real upload over the backend's public per-file limit -> structured 413 (never 500, never accepted)
-        with httpx.Client(timeout=120.0) as big:
+        with polite_client(timeout=120.0) as big:
             try:
                 label, fail = NEG.backend_oversize_check(big.request, backend, [t for t in tools if health.get(t["slug"], False)])
             except Exception as e:  # noqa: BLE001
@@ -891,7 +913,7 @@ def run_negative_checks(backend: str, worker: str, key: str, tools: list[dict], 
             failures.append({"slug": "(suite)", "check": "oversized-backend", "http": 0, "detail": fail})
         else:
             print(f"suite negative ok: {label}", flush=True)
-    with httpx.Client(timeout=30.0) as c:
+    with polite_client(timeout=30.0) as c:
         # 1. Missing required files -> clean 4xx through backend (if enabled) + worker
         file_req = [t for t in tools if (t["definition"].get("files") or {}).get("min", 0) > 0 and health.get(t["slug"], False)]
         # Test a representative sample across categories (including audio/video/printing/database/email)

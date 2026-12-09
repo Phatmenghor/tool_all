@@ -45,6 +45,28 @@ sys.path.insert(0, str(HERE / "lib"))
 
 import httpx  # noqa: E402
 
+
+class PoliteTransport(httpx.HTTPTransport):
+    """Retries HTTP 429 (rate limited): waits for Retry-After (default 5 s), up to 5 minutes per request."""
+
+    def handle_request(self, request):
+        deadline = time.time() + 300
+        while True:
+            resp = super().handle_request(request)
+            if resp.status_code != 429 or time.time() > deadline:
+                return resp
+            resp.read()
+            resp.close()
+            try:
+                wait = float(resp.headers.get("retry-after") or 5)
+            except ValueError:
+                wait = 5.0
+            time.sleep(min(max(wait, 1.0), 30.0))
+
+
+def polite_client(**kw) -> httpx.Client:
+    return httpx.Client(transport=PoliteTransport(), **kw)
+
 import fixtures as FX  # noqa: E402
 from verify import VerifyError, verify_output  # noqa: E402
 from claims import CLAIMS, OVERRIDES  # noqa: E402
@@ -201,7 +223,7 @@ class Runner:
 
     def client(self) -> httpx.Client:
         if not hasattr(self.local, "c"):
-            self.local.c = httpx.Client(timeout=httpx.Timeout(240, connect=10))
+            self.local.c = polite_client(timeout=httpx.Timeout(240, connect=10))
         return self.local.c
 
     def http(self, method: str, url: str, **kw) -> httpx.Response:
@@ -436,7 +458,7 @@ def main() -> int:
         print("WORKER_API_KEY not found (env or .env)", file=sys.stderr)
         return 2
     cats = [a.category] if a.category else CATEGORIES
-    with httpx.Client(timeout=60) as c:
+    with polite_client(timeout=60) as c:
         defs = fetch_definitions(c, cats)
     slugs = [s for s in defs if not a.only or s in a.only.split(",")]
     print(f"{len(slugs)} tools in {len(cats)} categories")

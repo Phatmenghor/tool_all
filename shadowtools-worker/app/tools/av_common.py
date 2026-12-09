@@ -60,11 +60,28 @@ def _clean(msg: str, tmp: str) -> str:
     return re.sub(r"[^\x20-\x7e]", "", ln)[:160]
 
 
+# ffmpeg sizes its filter-graph and decoder thread pools by CPU count. Each thread reserves stack + malloc-arena
+# address space, so on an 8-CPU host a multi-input filter graph (video-merger-concatenator) hit the job's RLIMIT_AS
+# and died with "Terminating thread ... Resource temporarily unavailable". Fixed small pools keep memory need
+# independent of the host's core count; encoders already pass their own "-threads".
+_THREAD_CAP = ["-filter_threads", "2", "-filter_complex_threads", "2"]
+
+
+def _cap_decoders(args: list[str]) -> list[str]:
+    """Add "-threads 2" before each input that does not set its own."""
+    out: list[str] = []
+    for i, a in enumerate(args):
+        if a == "-i" and not (i >= 2 and args[i - 2] == "-threads"):
+            out += ["-threads", "2"]
+        out.append(a)
+    return out
+
+
 def run(args: list[str], tmp: str, timeout: int = FFMPEG_TIMEOUT, loglevel: str = "error", tool: str = "ffmpeg") -> subprocess.CompletedProcess:
     """Run ffmpeg with an argument list (never a shell). Returns the finished process (stderr text in .stderr)."""
     need()
     exe = ffmpeg_bin() if tool == "ffmpeg" else ffprobe_bin()
-    cmd = [exe, "-nostdin", "-hide_banner", "-loglevel", loglevel, *(["-y"] if tool == "ffmpeg" else []), *args]
+    cmd = [exe, "-nostdin", "-hide_banner", "-loglevel", loglevel, *(["-y", *_THREAD_CAP] if tool == "ffmpeg" else []), *_cap_decoders(args)]
     try:
         r = subprocess.run(cmd, cwd=tmp, shell=False, capture_output=True, timeout=timeout, env=_env(tmp), check=False)
     except subprocess.TimeoutExpired:

@@ -70,6 +70,10 @@ services:
       WORKER_URL: http://worker:8090
       WORKER_API_KEY: ${WORKER_API_KEY}
       IP_HASH_SALT: ${IP_HASH_SALT:?set IP_HASH_SALT in .env}
+      # Per-IP limits (application-prod.yaml defaults). Raise them only for a local test stack.
+      RATE_LIMIT_RPM: ${RATE_LIMIT_RPM:-240}
+      RATE_LIMIT_AUTH_RPM: ${RATE_LIMIT_AUTH_RPM:-20}
+      RATE_LIMIT_JOBS_RPM: ${RATE_LIMIT_JOBS_RPM:-20}
       APP_ADMIN_EMAIL: ${APP_ADMIN_EMAIL:?set APP_ADMIN_EMAIL in .env}
       APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:?set APP_ADMIN_PASSWORD in .env}
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:3000}
