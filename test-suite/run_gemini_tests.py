@@ -31,6 +31,9 @@ import openpyxl
 import pymupdf
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+import negatives as NEG  # noqa: E402
+
 warnings.filterwarnings("ignore")
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -759,7 +762,7 @@ class SuiteRunner:
                     time.sleep(3)
                     continue
                 return r
-            except (httpx.ConnectError, httpx.ReadError, httpx.RemoteProtocolError, httpx.WriteError):
+            except (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout, httpx.ReadError, httpx.RemoteProtocolError, httpx.WriteError):
                 self.tl.__dict__.pop("c", None)
                 if time.time() > deadline:
                     raise
@@ -805,10 +808,10 @@ class SuiteRunner:
         if not ok:
             return {"category": cat, "slug": slug, "strategy": strategy, "status": "FAIL_OUTPUT", "http": 200, "detail": detail, "seconds": round(time.time() - t0, 2)}
 
-        neg = self.negative(t, opts)
+        neg = self.negative(t, opts) or self.negative_options_and_size(t, opts, upload_files)
         if neg:
             return {"category": cat, "slug": slug, "strategy": strategy, "status": "FAIL_NEGATIVE", "http": 200, "detail": neg, "seconds": round(time.time() - t0, 2)}
-        detail = f"{detail}; negative check ok"
+        detail = f"{detail}; negative checks ok (input, bad options, oversized)"
 
         return {
             "category": cat, "slug": slug, "strategy": strategy, "status": "PASS",
@@ -846,8 +849,48 @@ def _negative_check(self, t: dict, opts: dict) -> str | None:
 SuiteRunner.negative = _negative_check
 
 
-def run_negative_checks(backend: str, worker: str, key: str, tools: list[dict], health: dict[str, bool], skip_backend_jobs: bool) -> list[dict]:
+def _negative_options_and_size(self, t: dict, opts: dict, files: list[tuple[str, bytes]]) -> str | None:
+    """Bad options through the backend (invalid select choice, out-of-range number, wrong type: each one the tool
+    declares, sent alone with valid files) and an upload over the per-file limit straight to the worker (413).
+    Returns the first problem, or None."""
+    if not self.skip_backend_jobs:
+        for label, bad in NEG.bad_option_cases(t["definition"], opts):
+            mp = [("tool", (None, t["slug"])), ("options", (None, json.dumps(bad)))]
+            mp += [("files", (n, b, "application/octet-stream")) for n, b in files]
+            fail = NEG.structured_4xx(self.http("POST", f"{self.backend}/api/v1/public/jobs", files=mp), f"bad option ({label})")
+            if fail:
+                return fail
+    if files:
+        mp = [("files", (n, b, "application/octet-stream")) for n, b in files]
+        r = self.http("POST", f"{self.worker}/v1/process", data={"tool": t["slug"], "options": json.dumps(opts), "limits": NEG.oversize_limits(files)},
+                      files=mp, headers={"X-Worker-Key": self.key})
+        fail = NEG.structured_4xx(r, "oversized upload to the worker")
+        if fail:
+            return fail
+        if r.status_code != 413:
+            return f"oversized upload to the worker: expected HTTP 413, got {r.status_code} {NEG.error_code(r)}"
+    return None
+
+
+SuiteRunner.negative_options_and_size = _negative_options_and_size
+
+
+def run_negative_checks(backend: str, worker: str, key: str, tools: list[dict], health: dict[str, bool], skip_backend_jobs: bool) -> tuple[list[dict], int]:
+    """Suite-level negative checks. Returns (failures, number of checks run)."""
     failures = []
+    count = 0
+    if not skip_backend_jobs:
+        # 0. a real upload over the backend's public per-file limit -> structured 413 (never 500, never accepted)
+        with httpx.Client(timeout=120.0) as big:
+            try:
+                label, fail = NEG.backend_oversize_check(big.request, backend, [t for t in tools if health.get(t["slug"], False)])
+            except Exception as e:  # noqa: BLE001
+                label, fail = "backend oversized upload", f"{type(e).__name__}: {e}"
+        count += 1
+        if fail:
+            failures.append({"slug": "(suite)", "check": "oversized-backend", "http": 0, "detail": fail})
+        else:
+            print(f"suite negative ok: {label}", flush=True)
     with httpx.Client(timeout=30.0) as c:
         # 1. Missing required files -> clean 4xx through backend (if enabled) + worker
         file_req = [t for t in tools if (t["definition"].get("files") or {}).get("min", 0) > 0 and health.get(t["slug"], False)]
@@ -867,6 +910,7 @@ def run_negative_checks(backend: str, worker: str, key: str, tools: list[dict], 
                 r = c.post(target_url, data={"tool": slug, "options": "{}"}, headers={"X-Worker-Key": key})
             else:
                 r = c.post(target_url, files=[("tool", (None, slug)), ("options", (None, "{}"))])
+            count += 1
             if not (400 <= r.status_code < 500):
                 failures.append({"slug": slug, "check": "missing-file", "http": r.status_code, "detail": r.text[:200]})
             else:
@@ -890,19 +934,22 @@ def run_negative_checks(backend: str, worker: str, key: str, tools: list[dict], 
             garbage = b"\x00\xffCORRUPT_INVALID_PAYLOAD\xfe\xfa" * 16
             mp = [("files", (f"bad{i}{acc}", garbage, "application/octet-stream")) for i in range(need)]
             r = c.post(f"{worker}/v1/process", data={"tool": t["slug"], "options": "{}"}, files=mp, headers={"X-Worker-Key": key})
+            count += 1
             if not (400 <= r.status_code < 500):
                 failures.append({"slug": t["slug"], "check": "corrupt-binary", "http": r.status_code, "detail": r.text[:200]})
 
         # 3. Unknown tool slug -> 404 on worker & backend
         unk_w = c.post(f"{worker}/v1/process", data={"tool": "nonexistent-gemini-xyz", "options": "{}"}, headers={"X-Worker-Key": key})
+        count += 1
         if unk_w.status_code != 404:
             failures.append({"slug": "nonexistent-gemini-xyz", "check": "unknown-worker", "http": unk_w.status_code, "detail": unk_w.text[:160]})
         if not skip_backend_jobs:
             unk_b = c.post(f"{backend}/api/v1/public/jobs", files=[("tool", (None, "nonexistent-gemini-xyz")), ("options", (None, "{}"))])
+            count += 1
             if not (400 <= unk_b.status_code < 500):
                 failures.append({"slug": "nonexistent-gemini-xyz", "check": "unknown-backend", "http": unk_b.status_code, "detail": unk_b.text[:160]})
 
-    return failures
+    return failures, count
 
 
 def write_report(results: list[dict], neg_failures: list[dict], neg_count: int, elapsed: float, backend: str, worker: str, via_backend: bool) -> Path:
@@ -943,7 +990,12 @@ def write_report(results: list[dict], neg_failures: list[dict], neg_count: int, 
         c = by[cat]
         lines.append(f"| {idx} | `{cat}` | {c['total']} | {c['client']} | {c['server']} | {c['PASS']} | {c['FAIL']} |")
 
-    lines += ["", "## Fixes Applied & Proof", "", fixes_txt, "", "## Negative Error Checks", ""]
+    lines += ["", "## Fixes Applied & Proof", "", fixes_txt, "", "## Negative Error Checks", "",
+              "Per tool (part of every PASS): missing / disallowed / unexpected input and bad options through the backend "
+              "(an invalid select choice, an out-of-range number and a wrong option type, each the tool declares), plus an upload "
+              "over the per-file limit straight to the worker (413). Each must return a structured 4xx, never a 500.", "",
+              "Suite-level (counted below): a real upload over the backend's public per-file limit, missing files on a sample, "
+              "corrupt binaries straight to the worker, and an unknown tool on worker and backend.", ""]
     if neg_failures:
         for nf in neg_failures:
             lines.append(f"- FAIL `{nf['slug']}` ({nf['check']}): HTTP {nf['http']} {nf['detail']}")
@@ -1022,8 +1074,9 @@ def main() -> int:
                 f_cnt = idx - p_cnt
                 print(f"Progress: {idx}/{len(tools)} (PASS={p_cnt}, FAIL={f_cnt})", flush=True)
 
-    neg_failures = run_negative_checks(args.backend, args.worker, key, tools, health, args.skip_backend_jobs)
-    neg_count = min(25, len([t for t in tools if (t["definition"].get("files") or {}).get("min", 0) > 0])) + 5 + (1 if args.skip_backend_jobs else 2)
+    neg_failures, neg_count = run_negative_checks(args.backend, args.worker, key, tools, health, args.skip_backend_jobs)
+    for nf in neg_failures:
+        print(f"[NEG_FAIL] {nf['slug']} ({nf['check']}): HTTP {nf['http']} {nf['detail'][:200]}", flush=True)
     elapsed = time.time() - t0
 
     if not args.no_report and not args.only and not args.category:

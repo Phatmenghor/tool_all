@@ -1,4 +1,5 @@
 import os
+import sys
 import tempfile
 import time
 
@@ -71,3 +72,48 @@ def test_settings_refuse_weak_worker_key(monkeypatch):
     monkeypatch.setenv("WORKER_API_KEY", "short")
     with pytest.raises(RuntimeError):
         load_settings()
+
+
+@pytest.mark.parametrize("target, code, status", [
+    ("segfault_child", "PROCESSING_FAILED", 422),
+    ("exit_child", "PROCESSING_FAILED", 422),
+    ("sigkill_child", "RESOURCE_LIMIT", 413),
+])
+def test_runner_reports_a_dead_child_at_once_not_as_timeout(target, code, status):
+    # a native crash in the job process must surface immediately as a structured error, never as a 120 s TIMEOUT
+    import _runner_crashers as crashers
+    start = time.time()
+    with pytest.raises(ToolError) as e:
+        run_isolated("merge-pdf", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0, _target=getattr(crashers, target))
+    assert (e.value.code, e.value.status) == (code, status)
+    assert time.time() - start < 10
+
+
+def test_runner_keeps_a_result_posted_just_before_exit():
+    import _runner_crashers as crashers
+    r = run_isolated("merge-pdf", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0, _target=crashers.ok_then_exit_child)
+    assert r.data == b"done" and r.filename == "x.txt"
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="glibc malloc arenas / RLIMIT_AS are Linux-only")
+def test_job_processes_get_few_malloc_arenas(monkeypatch):
+    monkeypatch.delenv("MALLOC_ARENA_MAX", raising=False)  # the runner itself must set it, not only the Dockerfile
+    import _runner_crashers as crashers
+    r = run_isolated("merge-pdf", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0, _target=crashers.env_child)
+    assert r.data == b"2"
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="the 2 GB RLIMIT_AS cap is only applied on Linux")
+@pytest.mark.parametrize("slug", ["pdf-to-excel", "pdf-to-markdown"])
+def test_layout_model_tools_finish_under_the_memory_cap(slug, monkeypatch):
+    monkeypatch.delenv("MALLOC_ARENA_MAX", raising=False)
+    # PyMuPDF 2.x runs an onnxruntime table/layout model; under RLIMIT_AS with one glibc arena per thread its session
+    # creation deadlocked and these tools always ended as a 120 s TIMEOUT. They must now finish well inside the cap.
+    data = make_pdf(pages=2, table=True)
+    start = time.time()
+    try:
+        res = run_isolated(slug, [("t.pdf", data)], {}, {}, Limits(10_000_000, 10), timeout=60, memory_limit_mb=2048)
+        assert res.data
+    except ToolError as e:
+        assert e.code not in ("TIMEOUT", "PROCESSING_FAILED", "RESOURCE_LIMIT"), e.code
+    assert time.time() - start < 45

@@ -558,8 +558,11 @@ def video_watermark_text_overlay(p, files_in, limits):
             raise err("WATERMARK_TOO_BIG", "The watermark is larger than the video. Lower the size.")
         mark.save(f"{tmp}/wm.png")
         out = f"out{CONT[cont][0]}"
-        fc = f"[0:v][1:v]overlay={_POS[p['position']].format(m=m)}:shortest=1[v]"
-        vrun(["-i", src, "-loop", "1", "-i", "wm.png", "-filter_complex", fc, "-map", "[v]", "-map", "0:a:0?", *venc(cont, QUALITY[p["quality"]]), "-c:a", "copy", *tail(cont), out], tmp)
+        # The mark is read once as a single still frame; overlay's eof_action=repeat keeps it on every frame and the
+        # output ends with the main video. (An infinite "-loop 1" image input cut by shortest=1 can end with no
+        # packets at all under the ffmpeg 7 scheduler: "Nothing was written into output file".)
+        fc = f"[0:v][1:v]overlay={_POS[p['position']].format(m=m)}:eof_action=repeat[v]"
+        vrun(["-i", src, "-i", "wm.png", "-filter_complex", fc, "-map", "[v]", "-map", "0:a:0?", *venc(cont, QUALITY[p["quality"]]), "-c:a", "copy", *tail(cont), out], tmp)
         return out_video(p, tmp, vids, out, cont, "watermarked", limits, {"position": p["position"], "markWidth": mark.width, "markHeight": mark.height, "kind": "logo" if logos else "text"})
 
 
@@ -881,7 +884,8 @@ def video_image_slideshow_maker(p, files_in, limits):
     if not 2 <= len(imgs) <= 30:
         raise err("WRONG_PICTURE_COUNT", f"Add between 2 and 30 pictures (you added {len(imgs)}).")
     W, H = _SIZES[p["size"]]
-    d = float(p["seconds"])
+    frames = max(1, math.floor(float(p["seconds"]) * 25 + 0.5))  # every picture becomes exactly this many 25 fps frames
+    d = frames / 25
     cf = 0.5 if p["transition"] == "fade" else 0.0
     if cf and d < 1.0:
         raise err("INVALID_RANGE", "Crossfade needs at least 1 second per picture.")
@@ -896,8 +900,11 @@ def video_image_slideshow_maker(p, files_in, limits):
             im = ImageOps.exif_transpose(im).convert("RGB")
             im = ImageOps.fit(im, (W, H), Image.LANCZOS) if p["fit"] == "cover" else ImageOps.pad(im, (W, H), Image.LANCZOS, color=(0, 0, 0))
             im.save(f"{tmp}/img{i:02d}.png")
-        ins = [x for i in range(n) for x in ("-loop", "1", "-t", f"{d:.3f}", "-framerate", "25", "-i", f"img{i:02d}.png")]
-        parts = [f"[{i}:v]setsar=1,format=yuv420p,fps=25[v{i}]" for i in range(n)]
+        # Each picture is read once (one frame) and repeated by the loop filter into a clip of exactly `frames`
+        # frames with clean timestamps, instead of an endless "-loop 1" input cut by -t: that form can end with no
+        # packets at all under the ffmpeg 7 scheduler ("Nothing was written into output file").
+        ins = [x for i in range(n) for x in ("-framerate", "25", "-i", f"img{i:02d}.png")]
+        parts = [f"[{i}:v]loop=loop={frames - 1}:size=1:start=0,setpts=N/25/TB,setsar=1,format=yuv420p,fps=25[v{i}]" for i in range(n)]
         if cf:
             chain, prev = [], "v0"
             for i in range(1, n):

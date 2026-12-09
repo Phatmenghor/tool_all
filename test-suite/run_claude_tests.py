@@ -5,8 +5,10 @@ For EVERY tool in the 19 categories it:
   2. runs the tool end-to-end through the backend job API (backend -> worker) with generated fixtures;
   3. downloads the result and verifies it deeply (PDF via PyMuPDF, images via Pillow, QR/barcodes via zxing-cpp,
      ZIP/TAR/DOCX/XLSX/PPTX/fonts/JSON/CSV/text structurally, plus tool-specific "does it do what it claims" checks);
-  4. negative checks: missing/unexpected input through the backend and a corrupt upload straight to the worker
-     (http://127.0.0.1:8090) must give a clean structured 4xx, never a 500.
+  4. negative checks: missing/unexpected input and bad options (invalid choice, out-of-range number, wrong type)
+     through the backend, plus a corrupt upload and an oversized upload straight to the worker
+     (http://127.0.0.1:8090), and once per run a real over-limit upload through the backend: each must give a
+     clean structured 4xx, never a 500.
 
 Outputs land in test-suite/outputs/claude/<category>/, results in test-suite/reports/claude_results.json and the
 report in test-suite/reports/claude_report.md. Exit code 0 when nothing FAILED (host-environment skips are listed).
@@ -46,12 +48,14 @@ import httpx  # noqa: E402
 import fixtures as FX  # noqa: E402
 from verify import VerifyError, verify_output  # noqa: E402
 from claims import CLAIMS, OVERRIDES  # noqa: E402
+import negatives as NEG  # noqa: E402
 
 BACKEND = os.environ.get("SHADOWTOOLS_BACKEND", "http://127.0.0.1:8081")
 WORKER = os.environ.get("SHADOWTOOLS_WORKER", "http://127.0.0.1:8090")
 API = BACKEND + "/api/v1/public"
 OUT = HERE / "outputs" / "claude"
 REPORTS = HERE / "reports"
+SUITE_NEG: dict = {}  # the once-per-run backend oversized-upload check
 
 CATEGORIES = ["pdf-tools", "image-tools", "developer-tools", "text-tools", "file-archive-tools", "document-office-tools", "data-csv-tools",
               "qr-barcode-tools", "calculator-tools", "date-time-tools", "unit-conversion-tools", "random-generator-tools", "color-tools",
@@ -211,7 +215,7 @@ class Runner:
                     time.sleep(3)
                     continue
                 return r
-            except (httpx.ConnectError, httpx.ReadError, httpx.RemoteProtocolError, httpx.WriteError):
+            except (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout, httpx.ReadError, httpx.RemoteProtocolError, httpx.WriteError):
                 self.local.__dict__.pop("c", None)
                 if time.time() > deadline:
                     raise
@@ -233,8 +237,10 @@ class Runner:
         return r.content
 
     # -- worker direct
-    def worker(self, slug: str, files: list[tuple[str, bytes]], options: dict) -> httpx.Response:
+    def worker(self, slug: str, files: list[tuple[str, bytes]], options: dict, limits: str | None = None) -> httpx.Response:
         mp = [("tool", (None, slug)), ("options", (None, jdump(options)))]
+        if limits is not None:
+            mp.append(("limits", (None, limits)))
         mp += [("files", (n, b, "application/octet-stream")) for n, b in files]
         return self.http("POST", f"{WORKER}/v1/process", files=mp, headers={"X-Worker-Key": self.key})
 
@@ -302,8 +308,11 @@ class Runner:
 
             # 4. negative checks
             res["checks"].append(self.negative(slug, defn, files))
+            res["checks"] += self.bad_options(slug, defn, files, options, extra)
             if defn.get("files"):
                 res["checks"].append(self.corrupt(slug, defn, options))
+                if files:
+                    res["checks"].append(self.oversized(slug, files, options))
         except VerifyError as e:
             res.update(status="FAIL", error=str(e))
         except Exception as e:  # noqa: BLE001
@@ -333,6 +342,19 @@ class Runner:
         if r.status_code < 300 and ext in (".txt", ".csv", ".tsv", ".log", ".md", ".json", ".ndjson", ".html", ".js", ".css", ".text", ".markdown", ".svg", ".pem", ".bin"):
             return f"worker accepts arbitrary bytes for {ext} (text-like input) - HTTP {r.status_code}"
         return self._expect_4xx(r, f"worker rejects corrupt {ext}")
+
+    def bad_options(self, slug: str, defn: dict, files, options: dict, extra) -> list[str]:
+        out = []
+        for label, bad in NEG.bad_option_cases(defn, options):
+            out.append(self._expect_4xx(self.submit(slug, files, bad, extra), f"backend rejects {label}"))
+        return out
+
+    def oversized(self, slug: str, files, options: dict) -> str:
+        r = self.worker(slug, files, options, NEG.oversize_limits(files))
+        msg = self._expect_4xx(r, "worker rejects an upload over the per-file limit")
+        if r.status_code != 413:
+            raise VerifyError(f"oversized upload: expected HTTP 413, got {r.status_code}")
+        return msg
 
     @staticmethod
     def _expect_4xx(r: httpx.Response, label: str) -> str:
@@ -372,7 +394,9 @@ def write_report(results: list[dict], started: float, defs: dict) -> Path:
          "- The output opened cleanly with a real parser for its type (PyMuPDF, Pillow, zipfile, tarfile, python-docx, openpyxl, python-pptx, fontTools, json, csv).",
          "- Where the tool makes a checkable claim, that claim was proven on the output (see the claim column).",
          "- Missing or unexpected input through the backend gave a structured 4xx error.",
-         "- A corrupt upload sent straight to the worker gave a structured 4xx error, never a 500.", "",
+         "- Bad options through the backend (an invalid select choice, an out-of-range number, a wrong option type; each the tool declares) gave a structured 4xx error.",
+         "- A corrupt upload, and an upload over the per-file limit, sent straight to the worker gave a structured 4xx error (413 for size), never a 500.", "",
+         f"Suite-level: {SUITE_NEG.get('label', 'backend oversized upload not run')} - {'PASS' if not SUITE_NEG.get('fail') else 'FAIL: ' + SUITE_NEG['fail']}.", "",
          "## Per category", "", "| # | Category | Tools | Client-side | Server | Passed | Failed | Skipped |", "|---:|---|---:|---:|---:|---:|---:|---:|"]
     for i, cat in enumerate(CATEGORIES, 1):
         c = by.get(cat)
@@ -417,6 +441,12 @@ def main() -> int:
     slugs = [s for s in defs if not a.only or s in a.only.split(",")]
     print(f"{len(slugs)} tools in {len(cats)} categories")
     runner = Runner(key, defs)
+    try:
+        label, fail = NEG.backend_oversize_check(runner.http, BACKEND, [{"slug": s, "definition": defs[s]["definition"]} for s in slugs if s not in BROWSER_ONLY])
+    except Exception as e:  # noqa: BLE001
+        label, fail = "backend oversized upload", f"{type(e).__name__}: {e}"
+    SUITE_NEG.update(label=label, fail=fail)
+    print(("[FAIL] " + fail) if fail else ("suite negative ok: " + label), flush=True)
     results = []
     with cf.ThreadPoolExecutor(a.workers) as pool:
         for i, r in enumerate(pool.map(runner.run, slugs), 1):
@@ -435,7 +465,7 @@ def main() -> int:
     elif not a.no_report:
         (REPORTS).mkdir(parents=True, exist_ok=True)
         (REPORTS / "claude_partial_results.json").write_text(json.dumps(results, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
-    return 1 if fails else 0
+    return 1 if fails or SUITE_NEG.get("fail") else 0
 
 
 if __name__ == "__main__":

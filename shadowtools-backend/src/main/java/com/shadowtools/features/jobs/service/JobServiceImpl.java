@@ -133,6 +133,7 @@ public class JobServiceImpl implements JobService {
                     HttpStatus.PAYLOAD_TOO_LARGE, "FILE_TOO_LARGE");
         }
         JsonNode options = parseOptions(optionsJson);
+        ToolOptionValidator.validate(def, options);
         String subject = limitService.subjectKey(user, clientIp);
 
         long inBytes = files.stream().mapToLong(MultipartFile::getSize).sum();

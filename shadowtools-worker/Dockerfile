@@ -3,7 +3,7 @@ FROM python:3.14-slim
 ARG INSTALL_LIBREOFFICE=0
 # Set to 0 for a slim image without OCR / PDF-A tooling. Default 1: Ghostscript (PDF/A, PDF compression) and Tesseract English + Khmer (OCR tools, via ocrmypdf).
 ARG INSTALL_OCR=1
-ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 MALLOC_ARENA_MAX=2
 # Retry flaky mirror downloads instead of failing the whole build on one dropped connection.
 RUN echo 'Acquire::Retries "5"; Acquire::http::Timeout "60";' > /etc/apt/apt.conf.d/80-retries
 # Image Tools: libcairo2 renders SVG (cairosvg); fonts-dejavu draws watermark / caption text.
