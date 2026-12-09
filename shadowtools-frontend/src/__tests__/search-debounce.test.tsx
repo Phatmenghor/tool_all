@@ -1,4 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
+import { configureStore } from "@reduxjs/toolkit";
+import { Provider } from "react-redux";
+import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const post = vi.fn();
@@ -10,13 +13,19 @@ vi.mock("@/hooks/use-encrypted-route-state", () => ({
 }));
 
 import { useServerList } from "@/hooks/use-server-list";
+import { reducers } from "@/redux/store/reducers";
+import { listCacheActions } from "@/redux/store/list-cache-slice";
+
+/** Each test gets its own Redux store, so the table cache never leaks between tests. */
+const makeStore = () => configureStore({ reducer: reducers, middleware: (g) => g({ serializableCheck: false, immutableCheck: false }) });
+const withStore = (store: ReturnType<typeof makeStore>) => ({ children }: { children: ReactNode }) => <Provider store={store}>{children}</Provider>;
 import { SEARCH_DEBOUNCE_MS } from "@/utils/debounce/debounce";
 
 const ok = { data: { data: { content: [], pageNo: 1, pageSize: 15, totalElements: 0, totalPages: 1 } } };
 
-async function mount() {
+async function mount(store = makeStore()) {
   post.mockResolvedValue(ok);
-  const hook = renderHook(() => useServerList<{ id: string }>({ endpoint: "/x" }));
+  const hook = renderHook(() => useServerList<{ id: string }>({ endpoint: "/x" }), { wrapper: withStore(store) });
   await act(async () => { await Promise.resolve(); });
   post.mockClear();
   return hook;
@@ -70,6 +79,27 @@ describe("search debounce + dedupe", () => {
     await tick(50);
     expect(post).toHaveBeenCalledTimes(0);
     await act(async () => { await result.current.reload(); });
+    expect(post).toHaveBeenCalledTimes(1);
+  });
+  it("coming back to a table shows the cached page from Redux with no new request", async () => {
+    const store = makeStore();
+    const first = await mount(store);
+    first.unmount();
+    post.mockClear();
+    renderHook(() => useServerList<{ id: string }>({ endpoint: "/x" }), { wrapper: withStore(store) });
+    await act(async () => { await Promise.resolve(); });
+    expect(post).toHaveBeenCalledTimes(0);
+  });
+
+  it("a data write clears the cache, so the next visit loads fresh rows", async () => {
+    const store = makeStore();
+    const first = await mount(store);
+    first.unmount();
+    store.dispatch(listCacheActions.invalidateAll());
+    post.mockClear();
+    post.mockResolvedValue(ok);
+    renderHook(() => useServerList<{ id: string }>({ endpoint: "/x" }), { wrapper: withStore(store) });
+    await act(async () => { await Promise.resolve(); });
     expect(post).toHaveBeenCalledTimes(1);
   });
 });

@@ -9,6 +9,7 @@ import { Eye } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { RecordDetailModal, RowDetail } from "./row-detail";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { scrollPageToTop } from "@/lib/scroll";
 
 export const DEFAULT_PAGE_SIZE_OPTIONS = [5, 10, 15, 25, 50, 100];
 /** The page-size selector only appears once there are at least this many rows in total. */
@@ -104,6 +105,8 @@ export function DataTableWithPagination<T = any>({
   showPagination = true,
 }: DataTableWithPaginationProps<T>) {
   const tableData: T[] = Array.isArray(data) ? data : [];
+  // every page change brings the reader back to the top of the page
+  const goToPage = (p: number) => { onPageChange(p); scrollPageToTop(); };
   const { t } = useOptionalI18n();
   const total = totalElements ?? tableData.length;
   const showPageSize = !!onPageSizeChange && total >= PAGE_SIZE_MIN_TOTAL;
@@ -417,7 +420,7 @@ export function DataTableWithPagination<T = any>({
               size="sm"
               className={cn("rounded-xl", classes.button)}
               disabled={currentPage <= 1}
-              onClick={() => onPageChange(currentPage - 1)}
+              onClick={() => goToPage(currentPage - 1)}
             >
               <ChevronLeft className={classes.icon} />
               <span className="ml-1 hidden sm:inline">Previous</span>
@@ -434,7 +437,7 @@ export function DataTableWithPagination<T = any>({
                   variant={item === currentPage ? "default" : "outline"}
                   size="sm"
                   className={cn("rounded-xl", classes.pageButton)}
-                  onClick={() => onPageChange(item)}
+                  onClick={() => goToPage(item)}
                 >
                   {item}
                 </AppButton>
@@ -446,7 +449,7 @@ export function DataTableWithPagination<T = any>({
               size="sm"
               className={cn("rounded-xl", classes.button)}
               disabled={currentPage >= totalPages}
-              onClick={() => onPageChange(currentPage + 1)}
+              onClick={() => goToPage(currentPage + 1)}
             >
               <span className="mr-1 hidden sm:inline">Next</span>
               <ChevronRight className={classes.icon} />

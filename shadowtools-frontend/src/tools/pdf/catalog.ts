@@ -15,6 +15,7 @@ export interface PdfToolOptionField {
 }
 import {
   addHeadersAndFootersToPdf,
+  HEADER_FOOTER_SLOTS,
   addImageOverlayToPdf,
   addPageNumbersToPdf,
   addTextOverlayToPdf,
@@ -33,6 +34,7 @@ import {
   textToPdf,
   viewPdfMetadataReport,
 } from "./extract-convert-engines";
+import type { SvgPageMode } from "./svg-engine";
 import { markdownToPdf, pdfToHtmlResult, pdfToPptxResult, pdfToXlsxResult, tiffToPdf } from "./convert-extra-engines";
 import {
   cropPdfPages,
@@ -49,6 +51,9 @@ import {
   type GeneratedPdfOutput,
 } from "./organize-engines";
 import {
+  IMAGE_ORIENTATION_OPTIONS,
+  ORIENTATION_OPTIONS,
+  PAGE_SIZE_OPTIONS,
   buildZipArchive,
   inspectPdfSummary,
   roundImageCorners,
@@ -162,11 +167,37 @@ export interface MigratedPdfToolConfig {
   maxFiles?: number;
   reorderable?: boolean;
   needsOverlayImage?: boolean;
+  /** Shows the on-page text placer (drag to position, corner to size) for the text / xPercent / yPercent / fontSize options. */
+  needsTextPlacer?: boolean;
+  /** Shows the header / footer page preview with draggable top / bottom / left / right margin guides. */
+  needsHeaderFooterPlacer?: boolean;
+  /** Shows the crop page preview (top / right / bottom / left keys) with draggable edges. */
+  needsCropPlacer?: boolean;
   needsSignature?: boolean;
   needsFormFields?: boolean;
   allowsPastedText?: boolean;
   options: PdfToolOptionField[];
   runBatch: (ctx: BatchExecutionContext) => Promise<BatchResultItem[]>;
+}
+
+/** Text-style tools: convert every uploaded file AND the pasted text (as its own output), in that order. */
+async function filesAndPasted(
+  items: unknown[],
+  pastedText: string | undefined,
+  onProgress: ((pct: number) => void) | undefined,
+  emptyMessage: string,
+  fromPasted: (body: string) => Promise<BatchResultItem>,
+  fromFiles: () => Promise<BatchResultItem[]>,
+): Promise<BatchResultItem[]> {
+  const body = (pastedText ?? "").trim();
+  if (items.length === 0 && !body) throw new Error(emptyMessage);
+  const out = items.length > 0 ? await fromFiles() : [];
+  if (body) {
+    onProgress?.(items.length > 0 ? 95 : 60);
+    out.push(await fromPasted(body));
+  }
+  onProgress?.(100);
+  return out;
 }
 
 const str = (v: unknown, fb = "") => (typeof v === "string" ? v : v == null ? fb : String(v));
@@ -386,14 +417,15 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     inputKind: "pdf",
     accept: ".pdf,application/pdf",
     dropPrompt: "Drop one or more PDFs to trim margins",
-    dropHint: "Specify top, right, bottom, left trim margins in points (72 pt = 1 inch)",
+    dropHint: "Drag the edges on the page preview to choose what to keep",
     submitLabel: "Crop PDF",
+    needsCropPlacer: true,
     options: [
       { key: "top", label: "Top trim (pt)", type: "number", default: 24, min: 0, max: 300 },
       { key: "right", label: "Right trim (pt)", type: "number", default: 24, min: 0, max: 300 },
       { key: "bottom", label: "Bottom trim (pt)", type: "number", default: 24, min: 0, max: 300 },
       { key: "left", label: "Left trim (pt)", type: "number", default: 24, min: 0, max: 300 },
-      { key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "e.g. 1-3" },
+      { key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "All pages, or 1 / 1-3 / 2,5" },
     ],
     runBatch: async ({ items, values, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) =>
@@ -425,13 +457,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
         label: "Paper size",
         type: "select",
         default: "A4",
-        options: [
-          { value: "A4", label: "A4" },
-          { value: "Letter", label: "US Letter" },
-          { value: "Legal", label: "US Legal" },
-          { value: "A3", label: "A3" },
-          { value: "A5", label: "A5" },
-        ],
+        options: PAGE_SIZE_OPTIONS,
       },
       {
         key: "orientation",
@@ -524,15 +550,21 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     dropPrompt: "Drop one or more PDFs to stamp headers & footers",
     dropHint: "Supports {page}, {pages}, and {filename} placeholders",
     submitLabel: "Apply headers & footers",
+    needsHeaderFooterPlacer: true,
     options: [
       { key: "headerLeft", label: "Header left", type: "text", default: "", placeholder: "{filename}" },
-      { key: "headerCenter", label: "Header center", type: "text", default: "Confidential Report", placeholder: "Document title" },
+      { key: "headerCenter", label: "Header center", type: "text", default: "", placeholder: "Document title" },
       { key: "headerRight", label: "Header right", type: "text", default: "", placeholder: "Draft" },
       { key: "footerLeft", label: "Footer left", type: "text", default: "", placeholder: "Company Name" },
       { key: "footerCenter", label: "Footer center", type: "text", default: "Page {page} of {pages}", placeholder: "Page {page} of {pages}" },
       { key: "footerRight", label: "Footer right", type: "text", default: "", placeholder: "2026" },
       { key: "fontSize", label: "Font size (pt)", type: "number", default: 10, min: 6, max: 32 },
-      { key: "margin", label: "Margin (pt)", type: "number", default: 24, min: 10, max: 90 },
+      { key: "colorHex", label: "Text color", type: "color", default: "#3f3f46" },
+      { key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "All pages, or 1 / 1-3 / 2,5" },
+      { key: "marginTop", label: "Top margin (pt)", type: "number", default: 24, min: 0, max: 200 },
+      { key: "marginBottom", label: "Bottom margin (pt)", type: "number", default: 24, min: 0, max: 200 },
+      { key: "marginLeft", label: "Left margin (pt)", type: "number", default: 36, min: 0, max: 200 },
+      { key: "marginRight", label: "Right margin (pt)", type: "number", default: 36, min: 0, max: 200 },
     ],
     runBatch: async ({ items, values, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) =>
@@ -547,8 +579,14 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
             footerCenter: str(values.footerCenter),
             footerRight: str(values.footerRight),
             fontSize: num(values.fontSize, 10),
-            margin: num(values.margin, 24),
-            colorHex: "#3f3f46",
+            marginTop: num(values.marginTop, 24),
+            marginBottom: num(values.marginBottom, 24),
+            marginLeft: num(values.marginLeft, 36),
+            marginRight: num(values.marginRight, 36),
+            colorHex: str(values.colorHex, "#3f3f46"),
+            slotStyles: Object.fromEntries(HEADER_FOOTER_SLOTS.map((k) => [k, { fontSize: num(values[`${k}Size`], 0) || undefined, colorHex: str(values[`${k}Color`], "") || undefined, bold: typeof values[`${k}Bold`] === "boolean" ? (values[`${k}Bold`] as boolean) : undefined }])),
+            bold: values.bold === true,
+            pages: str(values.pages, ""),
             opacity: 0.9,
             password: entry.password,
           }),
@@ -605,15 +643,16 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     inputKind: "pdf",
     accept: ".pdf,application/pdf",
     dropPrompt: "Drop one or more PDFs to stamp custom text",
-    dropHint: "Position text by percentage across pages locally",
+    dropHint: "Drag the text into place on the page preview",
     submitLabel: "Add text to PDF",
+    needsTextPlacer: true,
     options: [
       { key: "text", label: "Text to insert", type: "textarea", default: "Reviewed & Approved", placeholder: "Enter text..." },
-      { key: "xPercent", label: "Horizontal X (%)", type: "number", default: 10, min: 0, max: 95 },
-      { key: "yPercent", label: "Top Y (%)", type: "number", default: 12, min: 0, max: 95 },
+      { key: "xPercent", label: "Horizontal X (%)", type: "number", default: 62, min: 0, max: 95 },
+      { key: "yPercent", label: "Top Y (%)", type: "number", default: 92, min: 0, max: 95 },
       { key: "fontSize", label: "Font size (pt)", type: "number", default: 16, min: 8, max: 72 },
       { key: "colorHex", label: "Text color", type: "color", default: "#1d4ed8" },
-      { key: "pages", label: "Pages (blank = all)", type: "text", default: "1", placeholder: "1, 2-4" },
+      { key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "All pages, or 1 / 1-3 / 2,5" },
     ],
     runBatch: async ({ items, values, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) =>
@@ -622,8 +661,8 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
           entry.file.name,
           await addTextOverlayToPdf(entry.file, {
             text: str(values.text, "Reviewed & Approved"),
-            xPercent: num(values.xPercent, 10),
-            yPercent: num(values.yPercent, 12),
+            xPercent: num(values.xPercent, 62),
+            yPercent: num(values.yPercent, 92),
             fontSize: num(values.fontSize, 16),
             colorHex: str(values.colorHex, "#1d4ed8"),
             opacity: 1,
@@ -643,8 +682,8 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     submitLabel: "Add image to PDF",
     needsOverlayImage: true,
     options: [
-      { key: "xPercent", label: "Horizontal X (%)", type: "number", default: 65, min: 0, max: 95 },
-      { key: "yPercent", label: "Top Y (%)", type: "number", default: 78, min: 0, max: 95 },
+      { key: "xPercent", label: "Horizontal X (%)", type: "number", default: 70, min: 0, max: 95 },
+      { key: "yPercent", label: "Top Y (%)", type: "number", default: 80, min: 0, max: 95 },
       { key: "widthPercent", label: "Image width (%)", type: "number", default: 25, min: 5, max: 100 },
       { key: "opacity", label: "Opacity (0.1 – 1.0)", type: "number", default: 1, min: 0.1, max: 1, step: 0.1 },
       { key: "cornerRadius", label: "Corner radius (%)", type: "number", default: 0, min: 0, max: 50 },
@@ -658,8 +697,8 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
           `img-${idx}`,
           entry.file.name,
           await addImageOverlayToPdf(entry.file, stamp, {
-            xPercent: num(values.xPercent, 65),
-            yPercent: num(values.yPercent, 78),
+            xPercent: num(values.xPercent, 70),
+            yPercent: num(values.yPercent, 80),
             widthPercent: num(values.widthPercent, 25),
             opacity: num(values.opacity, 1),
             pages: str(values.pages, ""),
@@ -1064,19 +1103,16 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
         label: "Page size",
         type: "select",
         default: "A4",
-        options: [
-          { value: "A4", label: "A4" },
-          { value: "Letter", label: "Letter" },
-          { value: "fit", label: "Fit to image size" },
-        ],
+        options: [...PAGE_SIZE_OPTIONS, { value: "fit", label: "Fit to each image" }],
       },
+      { key: "orientation", label: "Orientation", type: "select", default: "auto", options: IMAGE_ORIENTATION_OPTIONS },
       { key: "margin", label: "Margin (pt)", type: "number", default: 16, min: 0, max: 72 },
       { key: "combine", label: "Combine all images into one PDF", type: "checkbox", default: true },
     ],
     runBatch: async ({ items, values, onProgress }) => {
       const outs = await imagesToPdf(
         items.map((x) => x.file),
-        { pageSize: str(values.pageSize, "A4") as PaperSizePreset, margin: num(values.margin, 16), combine: bool(values.combine, true) },
+        { pageSize: str(values.pageSize, "A4") as PaperSizePreset, orientation: str(values.orientation, "auto"), margin: num(values.margin, 16), combine: bool(values.combine, true) },
         onProgress,
       );
       return outs.map((o, idx) => pdfOut(`j2p-${idx}`, items[idx]?.file.name ?? "images", o));
@@ -1097,19 +1133,16 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
         label: "Page size",
         type: "select",
         default: "A4",
-        options: [
-          { value: "A4", label: "A4" },
-          { value: "Letter", label: "Letter" },
-          { value: "fit", label: "Fit to image size" },
-        ],
+        options: [...PAGE_SIZE_OPTIONS, { value: "fit", label: "Fit to each image" }],
       },
+      { key: "orientation", label: "Orientation", type: "select", default: "auto", options: IMAGE_ORIENTATION_OPTIONS },
       { key: "margin", label: "Margin (pt)", type: "number", default: 16, min: 0, max: 72 },
       { key: "combine", label: "Combine all images into one PDF", type: "checkbox", default: true },
     ],
     runBatch: async ({ items, values, onProgress }) => {
       const outs = await imagesToPdf(
         items.map((x) => x.file),
-        { pageSize: str(values.pageSize, "A4") as PaperSizePreset, margin: num(values.margin, 16), combine: bool(values.combine, true) },
+        { pageSize: str(values.pageSize, "A4") as PaperSizePreset, orientation: str(values.orientation, "auto"), margin: num(values.margin, 16), combine: bool(values.combine, true) },
         onProgress,
       );
       return outs.map((o, idx) => pdfOut(`p2p-${idx}`, items[idx]?.file.name ?? "images", o));
@@ -1130,19 +1163,16 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
         label: "Page size",
         type: "select",
         default: "A4",
-        options: [
-          { value: "A4", label: "A4" },
-          { value: "Letter", label: "Letter" },
-          { value: "fit", label: "Fit to image size" },
-        ],
+        options: [...PAGE_SIZE_OPTIONS, { value: "fit", label: "Fit to each image" }],
       },
+      { key: "orientation", label: "Orientation", type: "select", default: "auto", options: IMAGE_ORIENTATION_OPTIONS },
       { key: "margin", label: "Margin (pt)", type: "number", default: 16, min: 0, max: 72 },
       { key: "combine", label: "Combine all images into one PDF", type: "checkbox", default: true },
     ],
     runBatch: async ({ items, values, onProgress }) => {
       const outs = await imagesToPdf(
         items.map((x) => x.file),
-        { pageSize: str(values.pageSize, "A4") as PaperSizePreset, margin: num(values.margin, 16), combine: bool(values.combine, true) },
+        { pageSize: str(values.pageSize, "A4") as PaperSizePreset, orientation: str(values.orientation, "auto"), margin: num(values.margin, 16), combine: bool(values.combine, true) },
         onProgress,
       );
       return outs.map((o, idx) => pdfOut(`w2p-${idx}`, items[idx]?.file.name ?? "images", o));
@@ -1164,32 +1194,23 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
         label: "Page size",
         type: "select",
         default: "A4",
-        options: [
-          { value: "A4", label: "A4" },
-          { value: "Letter", label: "Letter" },
-        ],
+        options: PAGE_SIZE_OPTIONS,
       },
+      { key: "orientation", label: "Orientation", type: "select", default: "portrait", options: ORIENTATION_OPTIONS },
       { key: "fontSize", label: "Font size (pt)", type: "number", default: 11, min: 8, max: 24 },
       { key: "monospace", label: "Use monospace font (Courier)", type: "checkbox", default: false },
     ],
     runBatch: async ({ items, values, pastedText, onProgress }) => {
       const opts = {
         pageSize: str(values.pageSize, "A4") as Exclude<PaperSizePreset, "fit">,
+        orientation: str(values.orientation, "portrait"),
         fontSize: num(values.fontSize, 11),
         monospace: bool(values.monospace, false),
       };
-      if (items.length === 0) {
-        const body = (pastedText ?? "").trim();
-        if (!body) throw new Error("Upload one or more .txt files or paste text to convert.");
-        onProgress?.(60);
-        const out = await textToPdf({ name: "notes.txt", content: body }, opts);
-        onProgress?.(100);
-        return [pdfOut("txt-pasted", "notes.txt", out)];
-      }
-      return mapPdfBatch(items, onProgress, async (entry, idx) => {
-        const content = await entry.file.text();
-        return pdfOut(`t2p-${idx}`, entry.file.name, await textToPdf({ name: entry.file.name, content }, opts));
-      });
+      return filesAndPasted(items, pastedText, onProgress, "Upload one or more .txt files or paste text to convert.",
+        async (body) => pdfOut("txt-pasted", "pasted-text.txt", await textToPdf({ name: "pasted-text.txt", content: body }, opts)),
+        () => mapPdfBatch(items, onProgress, async (entry, idx) =>
+          pdfOut(`t2p-${idx}`, entry.file.name, await textToPdf({ name: entry.file.name, content: await entry.file.text() }, opts))));
     },
   },
 
@@ -1203,12 +1224,13 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     maxFiles: 50,
     reorderable: true,
     options: [
-      { key: "pageSize", label: "Page size", type: "select", default: "A4", options: [{ value: "A4", label: "A4" }, { value: "Letter", label: "Letter" }, { value: "fit", label: "Fit to image size" }] },
+      { key: "pageSize", label: "Page size", type: "select", default: "A4", options: [...PAGE_SIZE_OPTIONS, { value: "fit", label: "Fit to each image" }] },
+      { key: "orientation", label: "Orientation", type: "select", default: "auto", options: IMAGE_ORIENTATION_OPTIONS },
       { key: "margin", label: "Margin (pt)", type: "number", default: 16, min: 0, max: 72 },
       { key: "combine", label: "Combine all TIFFs into one PDF", type: "checkbox", default: true },
     ],
     runBatch: async ({ items, values, onProgress }) => {
-      const outs = await tiffToPdf(items.map((x) => x.file), { pageSize: str(values.pageSize, "A4") as PaperSizePreset, margin: num(values.margin, 16), combine: bool(values.combine, true) }, onProgress);
+      const outs = await tiffToPdf(items.map((x) => x.file), { pageSize: str(values.pageSize, "A4") as PaperSizePreset, orientation: str(values.orientation, "auto"), margin: num(values.margin, 16), combine: bool(values.combine, true) }, onProgress);
       return outs.map((o, idx) => pdfOut(`tif2p-${idx}`, items[idx]?.file.name ?? "tiff", o));
     },
   },
@@ -1224,20 +1246,15 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     maxFiles: 50,
     allowsPastedText: true,
     options: [
-      { key: "pageSize", label: "Page size", type: "select", default: "A4", options: [{ value: "A4", label: "A4" }, { value: "Letter", label: "Letter" }] },
+      { key: "pageSize", label: "Page size", type: "select", default: "A4", options: PAGE_SIZE_OPTIONS },
+      { key: "orientation", label: "Orientation", type: "select", default: "portrait", options: ORIENTATION_OPTIONS },
       { key: "fontSize", label: "Font size (pt)", type: "number", default: 11, min: 8, max: 20 },
     ],
     runBatch: async ({ items, values, pastedText, onProgress }) => {
-      const opts = { pageSize: str(values.pageSize, "A4") as Exclude<PaperSizePreset, "fit">, fontSize: num(values.fontSize, 11) };
-      if (items.length === 0) {
-        const body = (pastedText ?? "").trim();
-        if (!body) throw new Error("Upload one or more Markdown files or paste Markdown to convert.");
-        onProgress?.(60);
-        const out = await markdownToPdf({ name: "document.md", content: body }, opts);
-        onProgress?.(100);
-        return [pdfOut("md2p-pasted", "document.md", out)];
-      }
-      return mapPdfBatch(items, onProgress, async (entry, idx) => pdfOut(`md2p-${idx}`, entry.file.name, await markdownToPdf({ name: entry.file.name, content: await entry.file.text() }, opts)));
+      const opts = { pageSize: str(values.pageSize, "A4") as Exclude<PaperSizePreset, "fit">, orientation: str(values.orientation, "portrait"), fontSize: num(values.fontSize, 11) };
+      return filesAndPasted(items, pastedText, onProgress, "Upload one or more Markdown files or paste Markdown to convert.",
+        async (body) => pdfOut("md2p-pasted", "pasted-markdown.md", await markdownToPdf({ name: "pasted-markdown.md", content: body }, opts)),
+        () => mapPdfBatch(items, onProgress, async (entry, idx) => pdfOut(`md2p-${idx}`, entry.file.name, await markdownToPdf({ name: entry.file.name, content: await entry.file.text() }, opts))));
     },
   },
 
@@ -1301,13 +1318,16 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     maxFiles: 50,
     reorderable: true,
     options: [
-      { key: "pageMode", label: "Page size", type: "select", default: "fit", options: [{ value: "fit", label: "Fit to SVG size" }, { value: "a4", label: "A4" }, { value: "letter", label: "Letter" }] },
+      { key: "pageSize", label: "Page size", type: "select", default: "fit", options: [...PAGE_SIZE_OPTIONS, { value: "fit", label: "Fit to each image" }] },
+      { key: "orientation", label: "Orientation", type: "select", default: "auto", options: IMAGE_ORIENTATION_OPTIONS },
       { key: "margin", label: "Margin (pt)", type: "number", default: 0, min: 0, max: 144 },
       { key: "combine", label: "Combine all SVGs into one PDF", type: "checkbox", default: true },
     ],
     runBatch: async ({ items, values, onProgress }) => {
       const { svgsToPdf, svgOutputName } = await import("./svg-engine");
-      const common = { pageMode: str(values.pageMode, "fit") as "fit" | "a4" | "letter", marginPt: num(values.margin, 0) };
+      const size = str(values.pageSize ?? values.pageMode, "fit");
+      const orient = str(values.orientation, "auto");
+      const common = { pageMode: (size === "fit" ? "fit" : size.toLowerCase()) as SvgPageMode, landscape: orient === "auto" ? ("auto" as const) : orient === "landscape", marginPt: num(values.margin, 0) };
       const read = async (e: BatchQueueEntry) => ({ name: e.file.name, text: await e.file.text() });
       if (bool(values.combine, true)) {
         onProgress?.(30);
@@ -1373,23 +1393,18 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     maxFiles: 50,
     allowsPastedText: true,
     options: [
-      { key: "pageSize", label: "Page size", type: "select", default: "A4", options: [{ value: "A4", label: "A4" }, { value: "Letter", label: "Letter" }] },
+      { key: "pageSize", label: "Page size", type: "select", default: "A4", options: PAGE_SIZE_OPTIONS },
+      { key: "orientation", label: "Orientation", type: "select", default: "portrait", options: ORIENTATION_OPTIONS },
       { key: "margin", label: "Margin (mm)", type: "number", default: 15, min: 0, max: 50 },
       { key: "fontSize", label: "Font size (pt)", type: "number", default: 11, min: 8, max: 24 },
     ],
     runBatch: async ({ items, values, pastedText, onProgress }) => {
       const { htmlToPdf } = await import("./html-engine");
-      const opts = { pageSize: str(values.pageSize, "A4") as "A4" | "Letter", marginMm: num(values.margin, 15), fontSize: num(values.fontSize, 11) };
+      const opts = { pageSize: str(values.pageSize, "A4"), orientation: str(values.orientation, "portrait"), marginMm: num(values.margin, 15), fontSize: num(values.fontSize, 11) };
       const toItem = (id: string, source: string, r: Awaited<ReturnType<typeof htmlToPdf>>): BatchResultItem => ({ id, kind: "pdf", sourceName: source, outputName: r.filename, blob: r.blob, pageCount: r.pageCount, sizeBytes: r.blob.size, summary: "Sanitised" });
-      if (items.length === 0) {
-        const body = (pastedText ?? "").trim();
-        if (!body) throw new Error("Upload one or more HTML files or paste HTML to convert.");
-        onProgress?.(60);
-        const r = await htmlToPdf(body, "document.html", opts);
-        onProgress?.(100);
-        return [toItem("html2p-pasted", "document.html", r)];
-      }
-      return mapPdfBatch(items, onProgress, async (entry, idx) => toItem(`html2p-${idx}`, entry.file.name, await htmlToPdf(await entry.file.text(), entry.file.name, opts)));
+      return filesAndPasted(items, pastedText, onProgress, "Upload one or more HTML files or paste HTML to convert.",
+        async (body) => toItem("html2p-pasted", "pasted-html.html", await htmlToPdf(body, "pasted-html.html", opts)),
+        () => mapPdfBatch(items, onProgress, async (entry, idx) => toItem(`html2p-${idx}`, entry.file.name, await htmlToPdf(await entry.file.text(), entry.file.name, opts))));
     },
   },
 

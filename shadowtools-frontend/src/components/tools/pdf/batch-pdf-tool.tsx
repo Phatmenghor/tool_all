@@ -21,8 +21,8 @@ import {
   Trash2,
   UploadCloud,
 } from "lucide-react";
-import { CheckInput, FormSection, SelectInput, TextArea, TextInput } from "@/components/admin/entity-fields";
-import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppInput } from "@/components/custom";
+import { CheckInput, FieldShell, FormSection, SelectInput, TextArea, TextInput } from "@/components/admin/entity-fields";
+import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppColorInput, AppInput, AppMarginInput } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -44,7 +44,13 @@ import {
 } from "@/tools/pdf";
 import type { ToolUiComponentProps } from "@/tools/ui-registry";
 import { ImagePlacer } from "@/components/tools/pdf/image-placer";
-import { fillDefaults, numberPlaceholder } from "@/lib/option-defaults";
+import { TextPlacer } from "@/components/tools/pdf/text-placer";
+import { FilePreviewModal, isPreviewableFile, textCounts, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
+import { HeaderFooterPlacer } from "@/components/tools/pdf/header-footer-placer";
+import { HeaderFooterFields } from "@/components/tools/pdf/header-footer-fields";
+import { CropPlacer } from "@/components/tools/pdf/crop-placer";
+import { HEADER_FOOTER_SLOTS } from "@/tools/pdf/annotate-engines";
+import { fillDefaults, isEmptyValue, numberPlaceholder } from "@/lib/option-defaults";
 
 interface QueuedFileItem {
   id: string;
@@ -107,6 +113,9 @@ async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
+/** Option keys that make up one four-side field, in top, right, bottom, left order. */
+const MARGIN_KEY_SETS = [["marginTop", "marginRight", "marginBottom", "marginLeft"], ["top", "right", "bottom", "left"]];
+
 export function BatchPdfTool({ detail }: ToolUiComponentProps) {
   const { t } = useOptionalI18n();
   const slug = detail.tool.engineCode || detail.tool.slug;
@@ -130,6 +139,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
   const [signatureFile, setSignatureFile] = useState<File | null>(null);
   const [hasDrawnSignature, setHasDrawnSignature] = useState(false);
   const [pastedText, setPastedText] = useState("");
+  const [viewFile, setViewFile] = useState<FilePreviewTarget | null>(null);
   const [formValues, setFormValues] = useState<Record<string, string | boolean>>({});
 
   const [running, setRunning] = useState(false);
@@ -508,10 +518,102 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
   const tableResults = results.filter((r): r is Extract<BatchResultItem, { kind: "tables" }> => r.kind === "tables");
   const activeTableRes = tableResults.find((r) => r.id === activeTableResultId) ?? tableResults[0] ?? null;
 
+  const headerFooterPreview = config.needsHeaderFooterPlacer ? (
+    <HeaderFooterPlacer
+        pdf={validItems[0]?.file ?? null}
+        pageCount={validItems[0]?.pageCount}
+        texts={{
+          headerLeft: String(effectiveValues.headerLeft ?? ""), headerCenter: String(effectiveValues.headerCenter ?? ""), headerRight: String(effectiveValues.headerRight ?? ""),
+          footerLeft: String(effectiveValues.footerLeft ?? ""), footerCenter: String(effectiveValues.footerCenter ?? ""), footerRight: String(effectiveValues.footerRight ?? ""),
+        }}
+        fontSize={Number(effectiveValues.fontSize ?? 10)}
+        styles={Object.fromEntries(HEADER_FOOTER_SLOTS.map((k) => [k, { size: Number(effectiveValues[`${k}Size`]) || undefined, color: String(effectiveValues[`${k}Color`] ?? "") || undefined, bold: typeof effectiveValues[`${k}Bold`] === "boolean" ? (effectiveValues[`${k}Bold`] as boolean) : undefined }]))}
+        bold={effectiveValues.bold === true}
+        color={String(effectiveValues.colorHex ?? "#3f3f46")}
+        pages={String(effectiveValues.pages ?? "")}
+        disabled={busy}
+        margins={{
+          marginTop: Number(effectiveValues.marginTop ?? 24), marginBottom: Number(effectiveValues.marginBottom ?? 24),
+          marginLeft: Number(effectiveValues.marginLeft ?? 36), marginRight: Number(effectiveValues.marginRight ?? 36),
+        }}
+        onChange={(m) => setValues((prev) => ({ ...prev, ...m }))}
+      />
+  ) : null;
+
   const optionsSection = (
     <FormSection title={t("workspace.options") === "workspace.options" ? "Options" : t("workspace.options")}>
       {config.options.map((f) => {
         const val = values[f.key];
+        // header / footer tools: the six texts + their styles render as one field
+        if (config.needsHeaderFooterPlacer && ([...HEADER_FOOTER_SLOTS, "fontSize", "colorHex", "pages"] as string[]).includes(f.key)) {
+          if (f.key !== "headerLeft") return null;
+          const opt = (k: string) => config.options.find((o) => o.key === k);
+          return (
+            <HeaderFooterFields
+              key="header-footer"
+              values={values}
+              defaults={{ size: Number(opt("fontSize")?.default ?? 10), color: String(opt("colorHex")?.default ?? "#3f3f46") }}
+              placeholders={Object.fromEntries(HEADER_FOOTER_SLOTS.map((k) => [k, opt(k)?.placeholder ?? ""]))}
+              disabled={busy}
+              onChange={(patch) => setValues((prev) => ({ ...prev, ...patch }))}
+              pagesField={opt("pages") && (
+                <TextInput
+                  id="opt-pages"
+                  label={opt("pages")!.label}
+                  value={String(values.pages ?? "")}
+                  placeholder={opt("pages")!.placeholder}
+                  disabled={busy}
+                  onChange={(v) => setValues((prev) => ({ ...prev, pages: v }))}
+                />
+              )}
+            />
+          );
+        }
+        // four side values (marginTop… or crop's top…) render together as one margin field, with the page preview beside it
+        const sideKeys = MARGIN_KEY_SETS.find((set) => set.includes(f.key) && set.every((k) => config.options.some((o) => o.key === k)));
+        if (sideKeys) {
+          if (f.key !== sideKeys[0]) return null;
+          const [kTop, kRight, kBottom, kLeft] = sideKeys;
+          const opt = (k: string) => config.options.find((o) => o.key === k);
+          const v = (k: string) => (values[k] === "" || values[k] === undefined ? "" : Number(values[k]));
+          const isCrop = !!config.needsCropPlacer;
+          const preview = isCrop ? (
+            <CropPlacer
+              pdf={validItems[0]?.file ?? null}
+              pages={String(effectiveValues.pages ?? "")}
+              disabled={busy}
+              trim={{ top: Number(effectiveValues[kTop] ?? 0), right: Number(effectiveValues[kRight] ?? 0), bottom: Number(effectiveValues[kBottom] ?? 0), left: Number(effectiveValues[kLeft] ?? 0) }}
+              onChange={(t) => setValues((prev) => ({ ...prev, [kTop]: t.top, [kRight]: t.right, [kBottom]: t.bottom, [kLeft]: t.left }))}
+            />
+          ) : headerFooterPreview;
+          const marginField = (
+            <AppMarginInput
+              key="margins"
+              idPrefix="opt-margin"
+              label={isCrop ? "Trim from each side" : "Margins"}
+              className={preview ? undefined : "md:col-span-2"}
+              min={f.min}
+              max={f.max}
+              disabled={busy}
+              presets={isCrop ? [{ label: "None", value: 0 }, { label: "Small · 18", value: 18 }, { label: "Medium · 36", value: 36 }, { label: "Large · 72", value: 72 }] : undefined}
+              hint={isCrop ? "72 pt = 1 inch (25.4 mm). Empty uses the default shown." : undefined}
+              value={{ top: v(kTop), right: v(kRight), bottom: v(kBottom), left: v(kLeft) }}
+              defaults={{ top: Number(opt(kTop)?.default), right: Number(opt(kRight)?.default), bottom: Number(opt(kBottom)?.default), left: Number(opt(kLeft)?.default) }}
+              onChange={(m) => setValues((prev) => ({ ...prev, [kTop]: m.top, [kRight]: m.right, [kBottom]: m.bottom, [kLeft]: m.left }))}
+            />
+          );
+          if (!preview) return marginField;
+          // margins on the left, live page preview on the right (stacked on small screens)
+          return (
+            <div key="margins" className="grid gap-4 md:col-span-2 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)] md:items-start md:gap-6">
+              {marginField}
+              <div className="min-w-0 space-y-1.5" data-testid="hf-preview-column">
+                <p className="text-sm font-medium">Preview</p>
+                {preview}
+              </div>
+            </div>
+          );
+        }
         if (f.type === "select" && f.options) {
           return (
             <SelectInput
@@ -556,13 +658,21 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
             />
           );
         }
+        if (f.type === "color") {
+          return (
+            <FieldShell key={f.key} id={`opt-${f.key}`} label={f.label} required={f.required}>
+              <AppColorInput id={`opt-${f.key}`} value={String(val ?? f.default ?? "#000000")} disabled={busy} aria-label={f.label}
+                onChange={(hex) => setValues((prev) => ({ ...prev, [f.key]: hex }))} />
+            </FieldShell>
+          );
+        }
         return (
           <TextInput
             key={f.key}
             id={`opt-${f.key}`}
             label={f.label}
             required={f.required}
-            type={f.type === "number" ? "number" : f.type === "color" ? "color" : "text"}
+            type={f.type === "number" ? "number" : "text"}
             min={f.min}
             max={f.max}
             value={String(val ?? "")}
@@ -627,7 +737,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                 <p className="text-xs text-muted-foreground">{config.dropHint}</p>
               </div>
               <span className="mt-0.5 inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-background/80 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-colors group-hover:border-primary/40">
-                {t("pdfMeta.selectFilesCta")}
+                {isPdfInput ? t("pdfMeta.selectFilesCta") : t("workspace.chooseFiles")}
               </span>
               <input
                 ref={fileInputRef}
@@ -758,6 +868,21 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                         </AppButton>
                       </>
                     )}
+                    {!isPdfInput && isPreviewableFile(item.file.name) && (
+                      <AppButton
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        title="View the whole file"
+                        disabled={busy}
+                        className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-2.5"
+                        leftIcon={<Eye className="h-3.5 w-3.5" />}
+                        onClick={() => setViewFile({ file: item.file, filename: item.file.name })}
+                        data-testid={`view-file-${idx}`}
+                      >
+                        <span className="sr-only sm:not-sr-only">View</span>
+                      </AppButton>
+                    )}
                     {isPdfInput && item.status === "ready" && (
                       <AppButton
                         type="button"
@@ -805,7 +930,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
         {config.allowsPastedText && (
           <div className="space-y-1.5">
             <label htmlFor="txt-paste-area" className="text-xs font-medium text-foreground">
-              Or paste plain text directly
+              {/markdown/i.test(config.accept) ? "Or paste Markdown directly" : /html/i.test(config.accept) ? "Or paste HTML directly" : "Or paste plain text directly"}
             </label>
             <textarea
               id="txt-paste-area"
@@ -813,9 +938,15 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
               disabled={busy}
-              placeholder="Paste or type text to convert into a wrapped PDF..."
-              className="w-full rounded-xl border border-border/70 bg-background p-3 text-sm outline-none focus:border-primary/70 focus:ring-2 focus:ring-primary/20"
+              placeholder={config.inputKind === "text" && /markdown/i.test(config.accept) ? "# Title\n\nPaste or type Markdown…" : /html/i.test(config.accept) ? "<h1>Title</h1>\n<p>Paste or type HTML…</p>" : "Paste or type text to convert into a PDF…"}
+              className="w-full rounded-xl border border-border/70 bg-background p-3 font-mono text-sm outline-none focus:border-primary/70 focus:ring-2 focus:ring-primary/20"
+              data-testid="paste-area"
             />
+            {pastedText.trim() && (
+              <p className="text-[11px] text-muted-foreground" data-testid="paste-note">
+                {textCounts(pastedText).words.toLocaleString()} words · becomes its own PDF{validItems.length > 0 ? `, next to your ${validItems.length} file${validItems.length === 1 ? "" : "s"}` : ""}.
+              </p>
+            )}
           </div>
         )}
 
@@ -954,6 +1085,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
             </div>
             <div className="sm:col-span-2">
               <ImagePlacer
+                autoPlace={isEmptyValue(values.xPercent) && isEmptyValue(values.yPercent)}
                 pdf={validItems[0]?.file ?? null}
                 image={overlayFile}
                 pages={String(effectiveValues.pages ?? "")}
@@ -961,9 +1093,29 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                 opacity={Number(effectiveValues.opacity ?? 1) || 1}
                 disabled={busy}
                 placement={{
-                  xPercent: Number(effectiveValues.xPercent ?? 65),
-                  yPercent: Number(effectiveValues.yPercent ?? 78),
+                  xPercent: Number(effectiveValues.xPercent ?? 70),
+                  yPercent: Number(effectiveValues.yPercent ?? 80),
                   widthPercent: Number(effectiveValues.widthPercent ?? 25),
+                }}
+                onChange={(p) => setValues((prev) => ({ ...prev, ...p }))}
+              />
+            </div>
+          </FormSection>
+        )}
+        {config.needsTextPlacer && (
+          <FormSection title="Position on page" description="Drag the text where you want it, or pick a quick position.">
+            <div className="sm:col-span-2">
+              <TextPlacer
+                autoPlace={isEmptyValue(values.xPercent) && isEmptyValue(values.yPercent)}
+                pdf={validItems[0]?.file ?? null}
+                text={String(effectiveValues.text ?? "")}
+                color={String(effectiveValues.colorHex ?? "#1d4ed8")}
+                pages={String(effectiveValues.pages ?? "")}
+                disabled={busy}
+                placement={{
+                  xPercent: Number(effectiveValues.xPercent ?? 62),
+                  yPercent: Number(effectiveValues.yPercent ?? 92),
+                  fontSize: Number(effectiveValues.fontSize ?? 16),
                 }}
                 onChange={(p) => setValues((prev) => ({ ...prev, ...p }))}
               />
@@ -1296,6 +1448,9 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
           </pre>
         )}
       </PreviewModal>
+
+      {/* Full view of an uploaded text / Markdown / HTML / image file */}
+      <FilePreviewModal target={viewFile} onClose={() => setViewFile(null)} />
     </AppCard>
   );
 }

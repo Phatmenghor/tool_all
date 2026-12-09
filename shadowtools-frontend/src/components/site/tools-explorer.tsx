@@ -219,7 +219,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
 
       {data && data.totalPages > 1 && (
         <div className="flex justify-center pt-2">
-          <CustomPagination currentPage={page} totalPages={data.totalPages} onPageChange={(p) => { setPage(p); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+          <CustomPagination currentPage={page} totalPages={data.totalPages} onPageChange={setPage} />
         </div>
       )}
     </div>

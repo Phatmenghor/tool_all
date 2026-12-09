@@ -60,6 +60,9 @@ export async function addPageNumbersToPdf(
   return { filename: `${stemOf(file.name)}_numbered.pdf`, blob: pdfBlob(saved), pageCount: total };
 }
 
+export type HeaderFooterSlot = "headerLeft" | "headerCenter" | "headerRight" | "footerLeft" | "footerCenter" | "footerRight";
+export const HEADER_FOOTER_SLOTS: HeaderFooterSlot[] = ["headerLeft", "headerCenter", "headerRight", "footerLeft", "footerCenter", "footerRight"];
+
 export async function addHeadersAndFootersToPdf(
   file: File,
   options: {
@@ -70,8 +73,17 @@ export async function addHeadersAndFootersToPdf(
     footerCenter?: string;
     footerRight?: string;
     fontSize: number;
-    margin: number;
+    /** One margin for all sides (older callers); the per-side values below win when given. */
+    margin?: number;
+    marginTop?: number;
+    marginBottom?: number;
+    marginLeft?: number;
+    marginRight?: number;
     colorHex: string;
+    /** Per-text overrides; a text without one uses fontSize / colorHex. */
+    slotStyles?: Partial<Record<HeaderFooterSlot, { fontSize?: number; colorHex?: string; bold?: boolean }>>;
+    /** Default weight for texts without their own. */
+    bold?: boolean;
     opacity: number;
     pages?: string;
     password?: string;
@@ -79,10 +91,12 @@ export async function addHeadersAndFootersToPdf(
 ): Promise<GeneratedPdfOutput> {
   const doc = await loadPdfLibDocument(file, options.password);
   const font = await doc.embedFont(StandardFonts.Helvetica);
+  let boldFont: Awaited<ReturnType<typeof doc.embedFont>> | undefined;
   const total = doc.getPageCount();
   const indices = parsePageSelection(options.pages, total);
   const size = Math.max(6, Math.min(36, options.fontSize || 10));
-  const margin = Math.max(10, Math.min(100, options.margin || 24));
+  const side = (v: number | undefined) => Math.max(0, Math.min(300, Number.isFinite(v) ? (v as number) : options.margin ?? 24));
+  const m = { top: side(options.marginTop), bottom: side(options.marginBottom), left: side(options.marginLeft), right: side(options.marginRight) };
   const color = parseHexColor(options.colorHex, [0.25, 0.25, 0.3]);
   const opacity = Math.max(0.05, Math.min(1, options.opacity ?? 0.9));
 
@@ -99,23 +113,30 @@ export async function addHeadersAndFootersToPdf(
     const { width, height } = page.getSize();
     const pageNum = idx + 1;
     const slots = [
-      { txt: expand(options.headerLeft, pageNum), xMode: "left" as const, y: height - margin - size },
-      { txt: expand(options.headerCenter, pageNum), xMode: "center" as const, y: height - margin - size },
-      { txt: expand(options.headerRight, pageNum), xMode: "right" as const, y: height - margin - size },
-      { txt: expand(options.footerLeft, pageNum), xMode: "left" as const, y: margin },
-      { txt: expand(options.footerCenter, pageNum), xMode: "center" as const, y: margin },
-      { txt: expand(options.footerRight, pageNum), xMode: "right" as const, y: margin },
+      // header: the top of the text sits on the top margin; footer: the text baseline sits on the bottom margin
+      { key: "headerLeft" as const, xMode: "left" as const, header: true },
+      { key: "headerCenter" as const, xMode: "center" as const, header: true },
+      { key: "headerRight" as const, xMode: "right" as const, header: true },
+      { key: "footerLeft" as const, xMode: "left" as const, header: false },
+      { key: "footerCenter" as const, xMode: "center" as const, header: false },
+      { key: "footerRight" as const, xMode: "right" as const, header: false },
     ];
     for (const slot of slots) {
-      if (!slot.txt) continue;
-      const w = font.widthOfTextAtSize(slot.txt, size);
+      const txt = expand(options[slot.key], pageNum);
+      if (!txt) continue;
+      const own = options.slotStyles?.[slot.key];
+      const sz = own?.fontSize ? Math.max(6, Math.min(72, own.fontSize)) : size;
+      const col = own?.colorHex ? parseHexColor(own.colorHex, [0.25, 0.25, 0.3]) : color;
+      const f = (own?.bold ?? options.bold) ? (boldFont ??= await doc.embedFont(StandardFonts.HelveticaBold)) : font;
+      const y = slot.header ? height - m.top - f.heightAtSize(sz, { descender: false }) : m.bottom;
+      const w = f.widthOfTextAtSize(txt, sz);
       const x =
         slot.xMode === "left"
-          ? margin
+          ? m.left
           : slot.xMode === "right"
-          ? Math.max(margin, width - margin - w)
-          : Math.max(margin, (width - w) / 2);
-      page.drawText(slot.txt, { x, y: slot.y, size, font, color, opacity });
+          ? Math.max(0, width - m.right - w)
+          : Math.max(0, m.left + (width - m.left - m.right - w) / 2); // centred between the side margins
+      page.drawText(txt, { x, y, size: sz, font: f, color: col, opacity });
     }
   }
   const saved = await doc.save();
@@ -195,10 +216,13 @@ export async function addTextOverlayToPdf(
   for (const idx of indices) {
     const page = doc.getPage(idx);
     const { width, height } = page.getSize();
-    const x = Math.max(8, Math.min(width - 20, ((options.xPercent ?? 10) / 100) * width));
-    const topY = Math.max(20, Math.min(height - 16, height - ((options.yPercent ?? 12) / 100) * height));
+    // X / Y are the top-left corner of the text block (as in the on-page placer); the first baseline sits one ascent lower
+    const x = Math.max(0, Math.min(width - 20, ((options.xPercent ?? 10) / 100) * width));
+    const top = height - ((options.yPercent ?? 12) / 100) * height;
+    const ascent = font.heightAtSize(size, { descender: false });
+    const firstBaseline = Math.max(size * 0.3, Math.min(height - ascent, top - ascent));
     lines.forEach((line, lIdx) => {
-      page.drawText(line, { x, y: topY - lIdx * (size * 1.3), size, font, color, opacity });
+      page.drawText(line, { x, y: firstBaseline - lIdx * (size * 1.3), size, font, color, opacity });
     });
   }
   const saved = await doc.save();

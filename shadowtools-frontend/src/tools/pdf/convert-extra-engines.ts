@@ -6,7 +6,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "@cantoo/pdf-lib";
 import { encodePng, extractImagesFromPdf } from "./extract-images-engine";
 import { extractTablesFromPdf, DEFAULT_EXTRACT_TABLES_OPTIONS, type ExtractedPdfTable } from "@/tools/engines/extract-pdf-tables";
-import { PAPER_SIZES, extractPdfPagesText, pdfBlob, renderPdfPagesToImages, stemOf, type PaperSizePreset, type RenderedPageImage } from "./pdf-shared";
+import { orientationFor, paperSize, PAPER_SIZES, extractPdfPagesText, pdfBlob, renderPdfPagesToImages, stemOf, type PaperSizePreset, type RenderedPageImage } from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
 
 const readBytes = async (b: Blob): Promise<Uint8Array> => {
@@ -44,7 +44,7 @@ export async function decodeTiffFrames(file: Blob): Promise<TiffFrame[]> {
 
 export async function tiffToPdf(
   files: File[],
-  options: { pageSize: PaperSizePreset; margin: number; combine: boolean },
+  options: { pageSize: PaperSizePreset; orientation?: string; margin: number; combine: boolean },
   onProgress?: (pct: number) => void,
 ): Promise<GeneratedPdfOutput[]> {
   const out: GeneratedPdfOutput[] = [];
@@ -54,7 +54,7 @@ export async function tiffToPdf(
     for (const src of sources) {
       for (const f of src.frames) {
         const img = await doc.embedPng(f.png);
-        const [pw, ph] = options.pageSize === "fit" ? [f.width + margin * 2, f.height + margin * 2] : PAPER_SIZES[options.pageSize] ?? PAPER_SIZES.A4;
+        const [pw, ph] = options.pageSize === "fit" ? [f.width + margin * 2, f.height + margin * 2] : paperSize(options.pageSize, orientationFor(options.orientation, f.width, f.height));
         const page = doc.addPage([pw, ph]);
         const scale = Math.min(Math.max(20, pw - margin * 2) / f.width, Math.max(20, ph - margin * 2) / f.height);
         page.drawImage(img, { x: (pw - f.width * scale) / 2, y: (ph - f.height * scale) / 2, width: f.width * scale, height: f.height * scale });
@@ -99,7 +99,7 @@ function inlineRuns(tokens: MdToken[] | undefined, base: Omit<Run, "text"> = {})
   return runs;
 }
 
-export async function markdownToPdf(source: { name: string; content: string }, options: { pageSize: Exclude<PaperSizePreset, "fit">; fontSize: number }): Promise<GeneratedPdfOutput> {
+export async function markdownToPdf(source: { name: string; content: string }, options: { pageSize: Exclude<PaperSizePreset, "fit">; orientation?: string; fontSize: number }): Promise<GeneratedPdfOutput> {
   const { marked } = await import("marked");
   const tokens = marked.lexer(source.content) as unknown as MdToken[];
   const doc = await PDFDocument.create();
@@ -107,7 +107,7 @@ export async function markdownToPdf(source: { name: string; content: string }, o
     regular: await doc.embedFont(StandardFonts.Helvetica), bold: await doc.embedFont(StandardFonts.HelveticaBold),
     italic: await doc.embedFont(StandardFonts.HelveticaOblique), boldItalic: await doc.embedFont(StandardFonts.HelveticaBoldOblique), mono: await doc.embedFont(StandardFonts.Courier),
   };
-  const [pw, ph] = PAPER_SIZES[options.pageSize] ?? PAPER_SIZES.A4;
+  const [pw, ph] = paperSize(options.pageSize, options.orientation);
   const margin = 54, maxW = pw - margin * 2;
   const body = Math.max(8, Math.min(20, options.fontSize || 11));
   let page = doc.addPage([pw, ph]);

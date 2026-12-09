@@ -3,12 +3,18 @@
  * page size, sort, the filter drawer and the open modal (create / edit / view). Search is debounced unless submitted. */
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+
+// runs before paint in the browser, so a cached page replaces the loading state without a flash
+const useBeforePaint = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { axiosClientWithAuth } from "@/utils/axios";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
 import { filterParam } from "@/constants/filters";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { countActiveFilters, ROUTE_UI_DEFAULTS, useListUiState, type RouteUiState, type UiAction } from "@/hooks/use-list-ui-state";
+import { useStore } from "react-redux";
+import { useAppDispatch, useAppSelector, type RootState } from "@/redux/store";
+import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
 
 export interface PagedData<T> {
   content: T[];
@@ -49,7 +55,11 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     setFilters(s.filters);
     uiRef.current?.apply(s.ui);
   });
-  const start = split((initial ?? defaults) as Base & F & RouteUiState);
+  const dispatch = useAppDispatch();
+  const reduxStore = useStore<RootState>();
+  // without ?q= (e.g. back from a detail page through a menu link) the table opens on its last view, kept in Redux
+  const savedView = useAppSelector((s) => s.listCache.views[endpoint]) as (Base & F & RouteUiState) | undefined;
+  const start = split((initial ?? (savedView ? { ...defaults, ...savedView } : defaults)) as Base & F & RouteUiState);
   if (committed.current === "" && start.base.search) committed.current = start.base.search;
 
   const [search, setSearchState] = useState(start.base.search);
@@ -71,7 +81,9 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   uiRef.current = uiState;
 
   useEffect(() => {
-    write({ search: trimmed, pageNo: page, pageSize, ...filters, ...uiState.routeState } as Base & F & RouteUiState);
+    const view = { search: trimmed, pageNo: page, pageSize, ...filters, ...uiState.routeState } as Base & F & RouteUiState;
+    write(view);
+    dispatch(listCacheActions.storeView({ list: endpoint, view: view as unknown as Record<string, unknown> }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trimmed, page, pageSize, filters, uiState.routeState]);
 
@@ -88,7 +100,10 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     setLoading(true);
     try {
       const res = await axiosClientWithAuth.post<{ data: PagedData<T> }>(endpoint, params);
-      if (id === requestId.current) setData(res.data.data);
+      if (id === requestId.current) {
+        setData(res.data.data);
+        dispatch(listCacheActions.storePage({ key: JSON.stringify([endpoint, params]), data: res.data.data }));
+      }
     } catch {
       if (id === requestId.current) setData(null);
     } finally {
@@ -99,9 +114,17 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   // strict dedupe: fetch only when the normalized request key differs from the last one sent; reload() always fetches
   const paramsKey = JSON.stringify([endpoint, params]);
   const lastFetchedKeyRef = useRef<string | null>(null);
-  useEffect(() => {
+  useBeforePaint(() => {
     if (lastFetchedKeyRef.current === paramsKey) return;
     lastFetchedKeyRef.current = paramsKey;
+    // same request as one already loaded (and no data write since): show it from Redux, no new request
+    const cached = reduxStore.getState().listCache.pages[paramsKey];
+    if (isFresh(cached?.at)) {
+      requestId.current++;
+      setData(cached.data as PagedData<T>);
+      setLoading(false);
+      return;
+    }
     load();
   }, [paramsKey, load]);
 

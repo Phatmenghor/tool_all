@@ -5,7 +5,7 @@ import { PdfPasswordRequiredError } from "@/tools/engines/pdf-metadata-editor";
 
 export { PdfPasswordRequiredError };
 
-export type PaperSizePreset = "A4" | "Letter" | "Legal" | "A3" | "A5" | "fit";
+export type PaperSizePreset = "A4" | "Letter" | "Legal" | "A3" | "A5" | "A6" | "B4" | "B5" | "Tabloid" | "Executive" | "HalfLetter" | "fit";
 
 export const PAPER_SIZES: Record<Exclude<PaperSizePreset, "fit">, [number, number]> = {
   A4: [595.28, 841.89],
@@ -13,7 +13,58 @@ export const PAPER_SIZES: Record<Exclude<PaperSizePreset, "fit">, [number, numbe
   Legal: [612, 1008],
   A3: [841.89, 1190.55],
   A5: [419.53, 595.28],
+  A6: [297.64, 419.53],
+  B4: [708.66, 1000.63],
+  B5: [498.9, 708.66],
+  Tabloid: [792, 1224],
+  Executive: [521.86, 756],
+  HalfLetter: [396, 612],
 };
+
+export type PageOrientation = "portrait" | "landscape";
+
+/** Page width / height in points for a preset (unknown → A4), turned for landscape. */
+export function paperSize(preset: string | undefined, orientation?: string): [number, number] {
+  const key = (Object.keys(PAPER_SIZES) as Exclude<PaperSizePreset, "fit">[]).find((k) => k.toLowerCase() === String(preset ?? "").toLowerCase());
+  const [w, h] = key ? PAPER_SIZES[key] : PAPER_SIZES.A4;
+  return orientation === "landscape" ? [Math.max(w, h), Math.min(w, h)] : [Math.min(w, h), Math.max(w, h)];
+}
+
+/** Shared "Page size" choices for every tool that creates pages (real sizes in the label). */
+export const PAGE_SIZE_OPTIONS: { value: Exclude<PaperSizePreset, "fit">; label: string }[] = [
+  { value: "A4", label: "A4 · 210 × 297 mm" },
+  { value: "Letter", label: "US Letter · 8.5 × 11 in" },
+  { value: "Legal", label: "US Legal · 8.5 × 14 in" },
+  { value: "A3", label: "A3 · 297 × 420 mm" },
+  { value: "A5", label: "A5 · 148 × 210 mm" },
+  { value: "A6", label: "A6 · 105 × 148 mm" },
+  { value: "B4", label: "B4 · 250 × 353 mm" },
+  { value: "B5", label: "B5 · 176 × 250 mm" },
+  { value: "Tabloid", label: "Tabloid · 11 × 17 in" },
+  { value: "Executive", label: "Executive · 7.25 × 10.5 in" },
+  { value: "HalfLetter", label: "Half Letter · 5.5 × 8.5 in" },
+];
+
+/** Lower-case size keys ("a4", "tabloid", …) used by tools that also offer "source". */
+export type PaperKey = Lowercase<Exclude<PaperSizePreset, "fit">>;
+export const isPaperKey = (v: unknown): v is PaperKey => Object.keys(PAPER_SIZES).some((k) => k.toLowerCase() === String(v).toLowerCase());
+/** PAGE_SIZE_OPTIONS with lower-case values. */
+export const PAGE_SIZE_OPTIONS_LOWER = PAGE_SIZE_OPTIONS.map((o) => ({ value: o.value.toLowerCase() as PaperKey, label: o.label }));
+
+/** For pictures: "auto" turns each page to match the picture's own shape. */
+export const IMAGE_ORIENTATION_OPTIONS: { value: PageOrientation | "auto"; label: string }[] = [
+  { value: "auto", label: "Auto (match each image)" },
+  { value: "portrait", label: "Portrait (tall)" },
+  { value: "landscape", label: "Landscape (wide)" },
+];
+/** The orientation to use for one picture: "auto" follows its width / height. */
+export const orientationFor = (orientation: string | undefined, width: number, height: number) =>
+  orientation === "auto" ? (width > height ? "landscape" : "portrait") : orientation;
+
+export const ORIENTATION_OPTIONS: { value: PageOrientation; label: string }[] = [
+  { value: "portrait", label: "Portrait (tall)" },
+  { value: "landscape", label: "Landscape (wide)" },
+];
 
 export interface InspectedFormField {
   name: string;

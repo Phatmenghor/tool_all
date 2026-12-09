@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { scrollPageToTop } from "@/lib/scroll";
 
 interface CustomPaginationProps {
   currentPage: number;
@@ -39,12 +40,14 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
   const handlePreviousPage = useCallback(() => {
     if (currentPage > 1) {
       onPageChange(currentPage - 1);
+      scrollPageToTop();
     }
   }, [currentPage, onPageChange]);
 
   const handleNextPage = useCallback(() => {
     if (currentPage < totalPages) {
       onPageChange(currentPage + 1);
+      scrollPageToTop();
     }
   }, [currentPage, totalPages, onPageChange]);
 
@@ -130,7 +133,7 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
           return (
             <button
               key={item}
-              onClick={() => onPageChange(item)}
+              onClick={() => { onPageChange(item); scrollPageToTop(); }}
               className={`
                 ${classes.pageButton}
                 rounded-lg font-medium px-2 transition-all duration-200 

@@ -4,6 +4,7 @@ import "../styles/globals.css";
 import { ReactNode, Suspense } from "react";
 import { TopLoader } from "@/components/shared/common/top-loader";
 import { ClientProviders } from "@/context/client-provider";
+import { ScrollToTopOnRouteChange } from "@/components/shared/common/scroll-to-top-on-route-change";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { getLocale } from "@/i18n/server";
 import { toHtmlLang } from "@/i18n";
@@ -39,6 +40,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Suspense fallback={null}>
           <TopLoader />
         </Suspense>
+        <ScrollToTopOnRouteChange />
         <ClientProviders initialLocale={locale}>
           {children}
         </ClientProviders>

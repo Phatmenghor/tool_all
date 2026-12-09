@@ -1,0 +1,138 @@
+"use client";
+
+/* One font-style field for the whole app: size (pt) and colour side by side in one compact control.
+ * - Empty size / colour means "use the default", which is shown faded (same rule as every number field).
+ * - Compact mode (per-item style): a swatch only, with a small reset when the item has its own style.
+ * - showHex mode (the default style for many items): the swatch plus the smart colour text box. */
+import { Bold, RotateCcw, Type } from "lucide-react";
+import * as React from "react";
+import { AppColorInput } from "@/components/custom/app-color-input";
+import { Input } from "@/components/ui/input";
+import { parseColor } from "@/lib/color";
+import { cn } from "@/lib/utils";
+
+/** "" = use the default (size, colour or bold). */
+export interface FontStyleValue { size: number | ""; color: string; bold?: boolean | "" }
+
+export interface AppFontStyleInputProps {
+  id?: string;
+  /** Spoken name, e.g. "Header left". */
+  label?: string;
+  value: FontStyleValue;
+  /** What an empty size / colour falls back to (shown faded). */
+  defaults: { size: number; color: string; bold?: boolean };
+  onChange: (v: FontStyleValue) => void;
+  min?: number;
+  max?: number;
+  /** Show the colour as text too (for a default style); otherwise a swatch only. */
+  showHex?: boolean;
+  disabled?: boolean;
+  className?: string;
+}
+
+export function AppFontStyleInput({ id, label = "Text", value, defaults, onChange, min = 6, max = 72, showHex, disabled, className }: AppFontStyleInputProps) {
+  const ownColor = parseColor(value.color);
+  const shownColor = ownColor ?? defaults.color;
+  // showHex (a full-width default style) matches regular inputs at h-10; per-item controls stay compact at h-9
+  const h = showHex ? "h-10" : "h-9";
+  const ownBold = typeof value.bold === "boolean";
+  const isBold = ownBold ? (value.bold as boolean) : !!defaults.bold;
+  const custom = value.size !== "" || !!ownColor || ownBold;
+
+  const boldBtn = (
+    <button
+      type="button"
+      onClick={() => onChange({ ...value, bold: !isBold })}
+      disabled={disabled}
+      aria-pressed={isBold}
+      aria-label={`${label} bold`}
+      title={isBold ? "Bold (click for regular)" : "Regular (click for bold)"}
+      className={cn("flex shrink-0 items-center justify-center rounded-lg border shadow-2xs", showHex ? "h-10 w-10" : "h-9 w-9", "transition disabled:cursor-not-allowed disabled:opacity-50",
+        isBold ? "border-primary/60 bg-primary/15 text-primary" : "border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] text-muted-foreground hover:text-foreground",
+        !ownBold && !showHex && "border-dashed")}
+      data-testid={id ? `${id}-bold` : "font-bold"}
+    >
+      <Bold className="h-4 w-4" strokeWidth={isBold ? 3 : 2} aria-hidden="true" />
+    </button>
+  );
+
+  const setSize = (raw: string) => {
+    if (raw === "") return onChange({ ...value, size: "" });
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return;
+    onChange({ ...value, size: Math.max(0, Math.min(max, n)) });
+  };
+  // keep a typed size inside the range once the user leaves the box
+  const onSizeBlur = () => {
+    if (value.size !== "" && value.size < min) onChange({ ...value, size: min });
+  };
+
+  const sizeBox = (
+    <div className={cn("flex items-center rounded-lg border", h, "border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] pl-2 pr-2 shadow-2xs focus-within:border-primary/70 focus-within:ring-2 focus-within:ring-primary/20",
+      disabled && "opacity-50")} title="Font size">
+      <Type className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <Input
+        id={id ? `${id}Size` : undefined}
+        type="number"
+        inputMode="decimal"
+        min={min}
+        max={max}
+        value={value.size === "" ? "" : String(value.size)}
+        placeholder={String(defaults.size)}
+        onChange={(e) => setSize(e.target.value)}
+        onBlur={onSizeBlur}
+        disabled={disabled}
+        aria-label={`${label} font size (pt)`}
+        className="h-8 w-11 rounded-none border-0 bg-transparent px-1 text-center tabular-nums shadow-none focus-visible:ring-0"
+        data-testid={id ? `${id}-size` : "font-size"}
+      />
+      <span className="text-[11px] text-muted-foreground">pt</span>
+    </div>
+  );
+
+  if (showHex) {
+    return (
+      <div className={cn("flex flex-wrap items-start gap-2", className)}>
+        {sizeBox}
+        {boldBtn}
+        <AppColorInput id={id ? `${id}Color` : undefined} value={shownColor} onChange={(hex) => onChange({ ...value, color: hex })} disabled={disabled} aria-label={`${label} colour`} className="min-w-[10rem] flex-1" />
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn("flex items-center gap-1.5", className)}>
+      {sizeBox}
+      {boldBtn}
+      <label
+        className={cn("relative h-9 w-9 shrink-0 cursor-pointer overflow-hidden rounded-lg border shadow-2xs transition hover:border-primary/60 focus-within:ring-2 focus-within:ring-primary/30",
+          ownColor ? "border-[var(--border-subtle-hex)]" : "border-dashed border-muted-foreground/40",
+          disabled && "cursor-not-allowed opacity-50")}
+        title={ownColor ? `Colour ${ownColor}` : `Default colour ${defaults.color}`}
+      >
+        <span className={cn("absolute inset-1 rounded-md", !ownColor && "opacity-45")} style={{ backgroundColor: shownColor }} aria-hidden="true" />
+        <input
+          type="color"
+          value={shownColor}
+          onChange={(e) => onChange({ ...value, color: e.target.value.toLowerCase() })}
+          disabled={disabled}
+          aria-label={`${label} colour`}
+          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          data-testid={id ? `${id}-color` : "font-color"}
+        />
+      </label>
+      {custom && !disabled && (
+        <button
+          type="button"
+          onClick={() => onChange({ size: "", color: "", bold: "" })}
+          title="Use the default style"
+          aria-label={`${label}: use the default style`}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
+          data-testid={id ? `${id}-reset` : "font-reset"}
+        >
+          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  );
+}

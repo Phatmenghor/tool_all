@@ -3,7 +3,7 @@
  * (no script/style/svg/iframe, no href/src/remote resources, no url()/@import/expression in inline styles), then laid out
  * as real, selectable text with jsPDF (multi-page). Nothing is ever fetched.
  */
-import { stemOf } from "./pdf-shared";
+import { paperSize, stemOf } from "./pdf-shared";
 
 export const ALLOWED_TAGS = ["html", "body", "div", "span", "p", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6", "b", "strong", "i", "em", "u", "s", "small", "sub", "sup",
   "ul", "ol", "li", "table", "thead", "tbody", "tfoot", "tr", "td", "th", "caption", "pre", "code", "blockquote", "a", "center", "dl", "dt", "dd"];
@@ -25,18 +25,17 @@ export async function sanitizeHtml(raw: string): Promise<string> {
   } finally { purify.removeAllHooks(); }
 }
 
-const PAPER = { A4: [595.28, 841.89], Letter: [612, 792] } as const;
 
 interface Run { text: string; bold: boolean; italic: boolean; mono: boolean; size: number }
 
-export interface HtmlPdfOptions { pageSize?: "A4" | "Letter"; marginMm?: number; fontSize?: number }
+export interface HtmlPdfOptions { pageSize?: string; orientation?: string; marginMm?: number; fontSize?: number }
 
 export async function htmlToPdf(rawHtml: string, name: string, options: HtmlPdfOptions = {}): Promise<{ filename: string; blob: Blob; pageCount: number; sanitizedHtml: string }> {
   const clean = await sanitizeHtml(rawHtml);
   const doc = new DOMParser().parseFromString(`<body>${clean}</body>`, "text/html");
   if (!(doc.body.textContent ?? "").trim()) throw new Error("Nothing printable was left after removing scripts and external resources.");
   const { jsPDF } = await import("jspdf");
-  const [pw, ph] = PAPER[options.pageSize ?? "A4"];
+  const [pw, ph] = paperSize(options.pageSize, options.orientation);
   const m = ((options.marginMm ?? 15) * 72) / 25.4;
   const base = options.fontSize ?? 11;
   const pdf = new jsPDF({ unit: "pt", format: [pw, ph], compress: true });

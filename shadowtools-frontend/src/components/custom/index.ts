@@ -13,6 +13,9 @@ export {
   AppCardTitle,
 } from "./app-card";
 export { AppInput, type AppInputProps } from "./app-input";
+export { AppColorInput, type AppColorInputProps } from "./app-color-input";
+export { AppFontStyleInput, type AppFontStyleInputProps, type FontStyleValue } from "./app-font-style-input";
+export { AppMarginInput, type AppMarginInputProps, type MarginValues } from "./app-margin-input";
 export { AppBadge } from "./app-badge";
 export { AppDatePicker, type AppDatePickerProps } from "./app-date-picker";
 export { AppCombobox, type ComboboxOption, type AppComboboxProps } from "./app-combobox";

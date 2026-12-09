@@ -1,7 +1,8 @@
 /** SVG -> vector PDF in the browser (svg2pdf.js + jsPDF). Output keeps paths/text as vector operators - nothing is rasterised. */
 import { stemOf } from "./pdf-shared";
+import { paperSize, type PaperKey } from "./pdf-shared";
 
-export type SvgPageMode = "fit" | "a4" | "letter";
+export type SvgPageMode = "fit" | PaperKey;
 export interface SvgPdfOptions { pageMode?: SvgPageMode; marginPt?: number; landscape?: boolean | "auto" }
 
 /** Strips scripts / event handlers / external references before the SVG is touched by the DOM. */
@@ -26,7 +27,6 @@ export function parseSvg(src: string): { el: SVGSVGElement; width: number; heigh
   return { el: root as unknown as SVGSVGElement, width: w, height: h };
 }
 
-const PAGE: Record<"a4" | "letter", [number, number]> = { a4: [595.28, 841.89], letter: [612, 792] };
 
 export async function svgsToPdf(items: { name: string; text: string }[], options: SvgPdfOptions = {}): Promise<{ blob: Blob; pageCount: number }> {
   const { jsPDF } = await import("jspdf");
@@ -39,7 +39,7 @@ export async function svgsToPdf(items: { name: string; text: string }[], options
     const { el, width, height } = parseSvg(it.text);
     let pageW = width + 2 * margin, pageH = height + 2 * margin;
     if (mode !== "fit") {
-      let [pw, ph] = PAGE[mode];
+      let [pw, ph] = paperSize(mode);
       const land = options.landscape === "auto" || options.landscape === undefined ? width > height : options.landscape;
       if (land) [pw, ph] = [ph, pw];
       pageW = pw; pageH = ph;

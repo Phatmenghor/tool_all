@@ -20,13 +20,15 @@ interface Props {
   placement: Placement;
   opacity: number;
   disabled?: boolean;
+  /** True while the user has not positioned the image: it is then placed at the bottom right of the page. */
+  autoPlace?: boolean;
   onChange: (p: Placement) => void;
 }
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const round = (v: number) => Math.round(v);
 
-const PRESETS: { label: string; x: (w: number) => number; y: (h: number) => number }[] = [
+export const PRESETS: { label: string; x: (w: number) => number; y: (h: number) => number }[] = [
   { label: "Top left", x: () => 5, y: () => 5 },
   { label: "Top right", x: (w) => 95 - w, y: () => 5 },
   { label: "Center", x: (w) => (100 - w) / 2, y: (h) => (100 - h) / 2 },
@@ -34,30 +36,40 @@ const PRESETS: { label: string; x: (w: number) => number; y: (h: number) => numb
   { label: "Bottom right", x: (w) => 95 - w, y: (h) => 95 - h },
 ];
 
-export function ImagePlacer({ pdf, image, pages, placement, opacity, radiusPercent = 0, disabled, onChange }: Props) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [page, setPage] = useState<{ url: string; ratio: number } | null>(null);
-  const [pageError, setPageError] = useState(false);
-  const [img, setImg] = useState<{ url: string; ratio: number } | null>(null);
-  const drag = useRef<{ mode: "move" | "resize"; startX: number; startY: number; start: Placement } | null>(null);
-  const pageNo = Math.max(1, Number((pages.match(/\d+/) ?? ["1"])[0]) || 1);
+/** First page number in a "Pages" value ("2-4" -> 2, blank -> 1). */
+export const firstPageOf = (pages: string) => Math.max(1, Number((pages.match(/\d+/) ?? ["1"])[0]) || 1);
 
-  // render the preview page
+export interface PagePreview { url: string; /** height / width */ ratio: number; /** page width in PDF points */ widthPt: number }
+
+/** Renders one PDF page as a picture for the placers (96 dpi is plenty for an on-screen preview). */
+export function usePdfPagePreview(pdf: File | null, pageNo: number): { page: PagePreview | null; error: boolean } {
+  const [page, setPage] = useState<PagePreview | null>(null);
+  const [error, setError] = useState(false);
   useEffect(() => {
     if (!pdf) { setPage(null); return; }
     let cancelled = false;
     let url: string | null = null;
-    setPageError(false);
+    setError(false);
     setPage(null);
     renderPdfPagesToImages(pdf, "preview", { pages: String(pageNo), dpi: 96, format: "png" })
       .then(([r]) => {
         if (cancelled || !r) return;
         url = URL.createObjectURL(r.blob);
-        setPage({ url, ratio: r.height / Math.max(1, r.width) });
+        setPage({ url, ratio: r.height / Math.max(1, r.width), widthPt: (r.width * 72) / 96 });
       })
-      .catch(() => !cancelled && setPageError(true));
+      .catch(() => !cancelled && setError(true));
     return () => { cancelled = true; if (url) URL.revokeObjectURL(url); };
   }, [pdf, pageNo]);
+  return { page, error };
+}
+
+export function ImagePlacer({ pdf, image, pages, placement, opacity, radiusPercent = 0, disabled, autoPlace = false, onChange }: Props) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [img, setImg] = useState<{ url: string; ratio: number } | null>(null);
+  const drag = useRef<{ mode: "move" | "resize"; startX: number; startY: number; start: Placement } | null>(null);
+  const pageNo = firstPageOf(pages);
+  const { page, error: pageError } = usePdfPagePreview(pdf, pageNo);
+
 
   // read the stamp image size (its height follows its width)
   // the preview uses the exact rounded image the PDF will get
@@ -80,6 +92,15 @@ export function ImagePlacer({ pdf, image, pages, placement, opacity, radiusPerce
     }, 120);
     return () => { cancelled = true; window.clearTimeout(timer); if (url) URL.revokeObjectURL(url); };
   }, [image, radius]);
+
+  // default spot: bottom right, worked out from the real image and page shapes
+  useEffect(() => {
+    if (!autoPlace || !img || !page) return;
+    const w = clamp(placement.widthPercent, 5, 100);
+    const h = w * img.ratio / page.ratio;
+    onChange({ widthPercent: Math.round(w), xPercent: Math.round(Math.max(0, 95 - w)), yPercent: Math.round(Math.max(0, 95 - h)) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlace, img, page]);
 
   if (!pdf) return <p className="text-xs text-muted-foreground">Add a PDF above to place the image on its page.</p>;
   if (pageError) return <p className="text-xs text-destructive">This page could not be shown. You can still use the number fields below.</p>;

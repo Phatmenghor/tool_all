@@ -11,10 +11,30 @@ import { PreviewModal } from "@/components/tools/preview-modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
 
-const PREVIEWABLE_RE = /\.(pdf|png|jpe?g|webp|gif|svg|zip|html?|txt|md|json|csv|tsv|xml|ya?ml|sql|log|diff|ini)$/i;
+const PREVIEWABLE_RE = /\.(pdf|png|jpe?g|webp|gif|svg|tiff?|zip|html?|txt|md|markdown|json|csv|tsv|xml|ya?ml|sql|log|diff|ini)$/i;
 const IMAGE_RE = /\.(png|jpe?g|webp|gif|svg)$/i;
 const HTML_RE = /\.html?$/i;
+const MD_RE = /\.(md|markdown)$/i;
+const TIFF_RE = /\.tiff?$/i;
 const TEXT_RE = /\.(txt|md|json|csv|tsv|xml|ya?ml|sql|log|diff|ini)$/i;
+
+/** Line / word / character counts for a text preview. */
+export function textCounts(text: string) {
+  return { lines: text ? text.split(/\r?\n/).length : 0, words: (text.match(/\S+/g) ?? []).length, chars: text.length };
+}
+
+/** A readable standalone page for rendered Markdown (shown in a sandboxed frame). */
+function markdownDoc(body: string) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:15px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1f2937;max-width:820px;margin:0 auto;padding:28px 32px;word-wrap:break-word}
+h1,h2,h3,h4{line-height:1.25;margin:1.4em 0 .5em;color:#111827}h1{font-size:1.9em;border-bottom:1px solid #e5e7eb;padding-bottom:.3em}h2{font-size:1.45em;border-bottom:1px solid #f0f1f3;padding-bottom:.25em}
+code{background:#f3f4f6;padding:.15em .35em;border-radius:4px;font:13px ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:#f6f8fa;padding:14px;border-radius:8px;overflow:auto}pre code{background:none;padding:0}
+blockquote{margin:0;padding:0 1em;color:#6b7280;border-left:4px solid #e5e7eb}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #e5e7eb;padding:6px 12px}th{background:#f9fafb}
+img{max-width:100%}a{color:#2563eb}hr{border:0;border-top:1px solid #e5e7eb;margin:1.6em 0}
+</style></head><body>${body}</body></html>`;
+}
 
 export function isPreviewableFile(filename?: string | null): boolean {
   return Boolean(filename && PREVIEWABLE_RE.test(filename.trim()));
@@ -38,8 +58,11 @@ interface ZipEntryItem {
 type LoadedPreview =
   | { kind: "pdf"; url: string }
   | { kind: "image"; url: string }
+  /** Multi-page images browsers cannot show natively (TIFF), decoded to one PNG per page. */
+  | { kind: "frames"; urls: string[]; sizes: { width: number; height: number }[] }
   | { kind: "html"; text: string }
   | { kind: "text"; text: string }
+  | { kind: "markdown"; text: string; html: string }
   | { kind: "zip"; entries: ZipEntryItem[] }
   | { kind: "unsupported" };
 
@@ -125,7 +148,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           if (!cancelled) setLoaded({ kind: "pdf", url });
           return;
         }
-        if (IMAGE_RE.test(name) || active.file.type.startsWith("image/")) {
+        if (!TIFF_RE.test(name) && active.file.type !== "image/tiff" && (IMAGE_RE.test(name) || active.file.type.startsWith("image/"))) {
           const ext = name.split(".").pop()?.toLowerCase() ?? "png";
           const img = active.file.type ? active.file
             : new Blob([active.file], { type: ext === "svg" ? "image/svg+xml" : `image/${ext === "jpg" ? "jpeg" : ext}` });
@@ -137,6 +160,21 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         if (HTML_RE.test(name)) {
           const text = await active.file.text();
           if (!cancelled) setLoaded({ kind: "html", text });
+          return;
+        }
+        if (TIFF_RE.test(name) || active.file.type === "image/tiff") {
+          const { decodeTiffFrames } = await import("@/tools/pdf/convert-extra-engines");
+          const frames = await decodeTiffFrames(active.file);
+          const urls = frames.map((f) => URL.createObjectURL(new Blob([f.png as BlobPart], { type: "image/png" })));
+          urlsToRevoke.push(...urls);
+          if (!cancelled) setLoaded({ kind: "frames", urls, sizes: frames.map((f) => ({ width: f.width, height: f.height })) });
+          return;
+        }
+        if (MD_RE.test(name) || active.file.type === "text/markdown") {
+          const text = await active.file.text();
+          const [{ marked }, { default: DOMPurify }] = await Promise.all([import("marked"), import("dompurify")]);
+          const html = DOMPurify.sanitize(await marked.parse(text, { gfm: true }));
+          if (!cancelled) setLoaded({ kind: "markdown", text, html: markdownDoc(html) });
           return;
         }
         if (TEXT_RE.test(name) || active.file.type.startsWith("text/")) {
@@ -204,7 +242,8 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
 
   const title = active?.filename ?? "";
   const subtitle = active ? active.subtitle ?? formatBytes(active.file.size) : undefined;
-  const isFullHeightFrame = loaded?.kind === "pdf" || (loaded?.kind === "html" && !htmlSourceMode);
+  const isFullHeightFrame = loaded?.kind === "pdf" || ((loaded?.kind === "html" || loaded?.kind === "markdown") && !htmlSourceMode);
+  const counts = loaded && (loaded.kind === "text" || loaded.kind === "markdown" || loaded.kind === "html") ? textCounts(loaded.text) : null;
 
   return (
     <PreviewModal
@@ -228,7 +267,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 <span className="hidden sm:inline">Back to ZIP</span>
               </AppButton>
             )}
-            {loaded?.kind === "html" && (
+            {(loaded?.kind === "html" || loaded?.kind === "markdown") && (
               <AppButton
                 type="button"
                 variant="outline"
@@ -240,7 +279,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 <span className="sr-only sm:not-sr-only">{htmlSourceMode ? "Visual" : "Source"}</span>
               </AppButton>
             )}
-            {(loaded?.kind === "text" || loaded?.kind === "html") && (
+            {(loaded?.kind === "text" || loaded?.kind === "html" || loaded?.kind === "markdown") && (
               <AppButton
                 type="button"
                 variant="outline"
@@ -309,6 +348,45 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             sandbox=""
             srcDoc={loaded.text}
             className="min-h-0 w-full flex-1 rounded-xl border border-border/60 bg-white"
+          />
+        )
+      )}
+
+      {!loading && !loadError && loaded?.kind === "frames" && (
+        <div className="space-y-4" data-testid="preview-frames">
+          <p className="text-[11px] text-muted-foreground">{loaded.urls.length} page{loaded.urls.length === 1 ? "" : "s"}</p>
+          {loaded.urls.map((url, i) => (
+            <figure key={url} className="space-y-1.5">
+              <div className="flex justify-center rounded-xl border border-border/60 bg-background/80 p-2 sm:p-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={url} alt={`${title} page ${i + 1}`} className="max-h-[75dvh] w-auto max-w-full rounded-md object-contain shadow-sm" />
+              </div>
+              <figcaption className="text-center text-[11px] text-muted-foreground tabular-nums">
+                Page {i + 1} of {loaded.urls.length} · {loaded.sizes[i].width} × {loaded.sizes[i].height} px
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {!loading && !loadError && counts && (
+        <p className="mb-2 text-[11px] text-muted-foreground tabular-nums" data-testid="preview-counts">
+          {counts.lines.toLocaleString()} lines · {counts.words.toLocaleString()} words · {counts.chars.toLocaleString()} characters
+        </p>
+      )}
+
+      {!loading && !loadError && loaded?.kind === "markdown" && (
+        htmlSourceMode ? (
+          <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-background p-4 font-mono text-xs leading-relaxed">
+            {loaded.text}
+          </pre>
+        ) : (
+          <iframe
+            title={title}
+            sandbox=""
+            srcDoc={loaded.html}
+            className="min-h-0 w-full flex-1 rounded-xl border border-border/60 bg-white"
+            data-testid="markdown-frame"
           />
         )
       )}

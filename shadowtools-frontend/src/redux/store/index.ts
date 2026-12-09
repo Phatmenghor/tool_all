@@ -1,4 +1,4 @@
-﻿import { configureStore } from "@reduxjs/toolkit";
+import { configureStore } from "@reduxjs/toolkit";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
 import {
   authLoggingMiddleware,
@@ -6,6 +6,8 @@ import {
   errorLoggingMiddleware,
 } from "./middleware";
 import { reducers } from "./reducers";
+import { listCacheActions } from "./list-cache-slice";
+import { onDataChanged } from "@/lib/data-change";
 
 /**
  * Redux Store Configuration
@@ -30,6 +32,9 @@ const store = configureStore({
     ]),
   devTools: process.env.NODE_ENV !== "production",
 });
+
+// any successful data write drops the cached table pages, so lists never show stale rows
+onDataChanged(() => store.dispatch(listCacheActions.invalidateAll()));
 
 // Export store as default (for your ClientProviders)
 export default store;

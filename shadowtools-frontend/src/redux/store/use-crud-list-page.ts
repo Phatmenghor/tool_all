@@ -7,7 +7,8 @@ import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { countActiveFilters, ROUTE_UI_DEFAULTS, useListUiState, type RouteUiState, type UiAction } from "@/hooks/use-list-ui-state";
-import { AppDispatch } from "@/redux/store";
+import { AppDispatch, useAppSelector } from "@/redux/store";
+import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
 import type { BaseFilters } from "@/redux/store/crud-factory";
 
 export interface ListSort {
@@ -62,15 +63,19 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
     uiRef.current?.apply(next);
   });
 
-  const start = (initial ?? defaults) as RouteShape<F>;
+  // without ?q= (back from a detail / preview page through a link) the table opens on its last view, kept in Redux
+  const listId = o.baseRoute ?? o.entityName;
+  const savedView = useAppSelector((s) => s.listCache.views[listId]) as RouteShape<F> | undefined;
+  const restored = initial ?? (savedView ? ({ ...defaults, ...savedView } as RouteShape<F>) : null);
+  const start = (restored ?? defaults) as RouteShape<F>;
   const uiState = useListUiState(start, countActiveFilters(start, o.defaults) > 0);
   uiRef.current = uiState;
 
-  // restore the stored (or default) view before the first fetch
+  // restore the view (from ?q=, else the last view kept in Redux) before the first fetch
   const [ready, setReady] = useState(false);
   useEffect(() => {
     committedSearch.current = start.search ?? "";
-    o.dispatch(o.hydrateFilters((initial ?? {}) as Partial<F>));
+    o.dispatch(o.hydrateFilters((restored ?? {}) as Partial<F>));
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -81,8 +86,10 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   const sortKeyStr = JSON.stringify(uiState.sort ?? null);
 
   // strict dedupe: a request is sent only when its normalized key differs from the last one that was sent (or reload() forces it)
-  const lastFetchedKeyRef = useRef<string | null>(null);
-  const lastSearchRef = useRef<string | null>(null);
+  // the last request is kept in Redux (listCache), so a table that is left and opened again does not ask the server again
+  const cachedKey = useAppSelector((s) => s.listCache.lastKeys[listId]);
+  const lastFetchedKeyRef = useRef<string | null>(isFresh(cachedKey?.at) ? cachedKey!.key : null);
+  const lastSearchRef = useRef<string | null>(isFresh(cachedKey?.at) ? (o.filters.search ?? "").trim() : null);
   const forceRef = useRef(false);
   const trimmedSearch = effectiveSearch.trim();
   useEffect(() => {
@@ -97,13 +104,16 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
     if (!forceRef.current && key === lastFetchedKeyRef.current) return;
     forceRef.current = false;
     lastFetchedKeyRef.current = key;
+    o.dispatch(listCacheActions.storeLastKey({ list: listId, key }));
     o.fetchList(f, trimmedSearch, uiState.sort);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, o.dispatch, trimmedSearch, o.filters.pageNo, filterKey, sortKeyStr, reloadTick]);
 
   useEffect(() => {
     if (!ready) return;
-    write({ ...o.filters, search: trimmedSearch, ...uiState.routeState } as RouteShape<F>);
+    const view = { ...o.filters, search: trimmedSearch, ...uiState.routeState } as RouteShape<F>;
+    write(view);
+    o.dispatch(listCacheActions.storeView({ list: listId, view: view as unknown as Record<string, unknown> }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, trimmedSearch, filterKey, uiState.routeState]);
 

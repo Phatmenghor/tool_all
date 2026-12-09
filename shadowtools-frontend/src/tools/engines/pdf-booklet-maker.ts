@@ -1,10 +1,11 @@
 import JSZip from "jszip";
+import { isPaperKey, paperSize, type PaperKey } from "@/tools/pdf/pdf-shared";
 import { PDFDocument, rgb, type PDFEmbeddedPage, type PDFPage } from "@cantoo/pdf-lib";
 import { clampPercent } from "@/lib/progress";
 import { PdfPasswordRequiredError } from "@/tools/engines/pdf-metadata-editor";
 import type { ClientTool } from "@/tools/types";
 
-export type BookletPageSize = "a4" | "letter" | "legal" | "source";
+export type BookletPageSize = PaperKey | "source";
 export type BookletBinding = "ltr" | "rtl";
 export type BookletPadding = "end" | "beforeBackCover";
 export type BookletMargin = "none" | "small" | "medium" | "large";
@@ -67,11 +68,6 @@ const MARGIN_PT: Record<BookletMargin, number> = {
   large: 36,
 };
 
-const LANDSCAPE_PAPER_PT: Record<Exclude<BookletPageSize, "source">, [number, number]> = {
-  a4: [841.89, 595.28],
-  letter: [792, 612],
-  legal: [1008, 612],
-};
 
 const stemOf = (name: string) => name.replace(/\.pdf$/i, "").trim() || "document";
 
@@ -148,7 +144,7 @@ function computeSpreadLayout(options: BookletOptions, firstWidth: number, firstH
   const [sheetW, sheetH] =
     options.pageSize === "source"
       ? [Math.max(144, firstWidth * 2), Math.max(72, firstHeight)]
-      : LANDSCAPE_PAPER_PT[options.pageSize];
+      : paperSize(options.pageSize, "landscape");
 
   const margin = MARGIN_PT[options.margin] ?? MARGIN_PT.small;
   const gutter = margin > 0 ? Math.max(10, Math.round(margin * 0.9)) : 0;
@@ -353,7 +349,7 @@ export const pdfBookletMakerTool: ClientTool = {
       throw new Error("Select at least one PDF file.");
     }
     const resolved: BookletOptions = {
-      pageSize: (["a4", "letter", "legal", "source"].includes(String(options.pageSize)) ? options.pageSize : "a4") as BookletPageSize,
+      pageSize: (options.pageSize === "source" || isPaperKey(options.pageSize) ? String(options.pageSize).toLowerCase() : "a4") as BookletPageSize,
       binding: options.binding === "rtl" ? "rtl" : "ltr",
       padding: options.padding === "beforeBackCover" ? "beforeBackCover" : "end",
       margin: (["none", "small", "medium", "large"].includes(String(options.margin)) ? options.margin : "small") as BookletMargin,

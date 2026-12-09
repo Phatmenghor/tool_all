@@ -83,7 +83,7 @@ describe("other migrated tools through the UI", () => {
     await waitFor(() => expect(screen.getByTestId("batch-pdf-submit-btn")).toBeEnabled());
     fireEvent.click(screen.getByTestId("batch-pdf-submit-btn"));
     const results = await waitFor(() => screen.getByTestId("batch-pdf-results"), { timeout: 10000 });
-    expect(results).toHaveTextContent("document.pdf");
+    expect(results).toHaveTextContent("pasted-markdown.pdf");
   });
 });
 

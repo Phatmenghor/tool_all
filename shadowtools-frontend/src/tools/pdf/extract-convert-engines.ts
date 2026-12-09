@@ -5,7 +5,7 @@ import {
   tablesToJson,
   type ExtractedPdfTable,
 } from "@/tools/engines/extract-pdf-tables";
-import {
+import { orientationFor, paperSize,
   PAPER_SIZES,
   embedRasterImage,
   extractPdfPagesText,
@@ -133,7 +133,7 @@ export async function pdfToImagesResult(
 
 export async function imagesToPdf(
   files: File[],
-  options: { pageSize: PaperSizePreset; margin: number; combine: boolean },
+  options: { pageSize: PaperSizePreset; orientation?: string; margin: number; combine: boolean },
   onProgress?: (pct: number) => void,
 ): Promise<GeneratedPdfOutput[]> {
   const buildFromSubset = async (subset: File[], outName: string): Promise<GeneratedPdfOutput> => {
@@ -146,7 +146,7 @@ export async function imagesToPdf(
       const [pw, ph] =
         options.pageSize === "fit"
           ? [iw + margin * 2, ih + margin * 2]
-          : PAPER_SIZES[options.pageSize] ?? PAPER_SIZES.A4;
+          : paperSize(options.pageSize, orientationFor(options.orientation, iw, ih));
       const page = doc.addPage([pw, ph]);
       const maxW = Math.max(20, pw - margin * 2);
       const maxH = Math.max(20, ph - margin * 2);
@@ -180,11 +180,11 @@ export async function imagesToPdf(
 
 export async function textToPdf(
   source: { name: string; content: string },
-  options: { pageSize: Exclude<PaperSizePreset, "fit">; fontSize: number; monospace?: boolean },
+  options: { pageSize: Exclude<PaperSizePreset, "fit">; orientation?: string; fontSize: number; monospace?: boolean },
 ): Promise<GeneratedPdfOutput> {
   const doc = await PDFDocument.create();
   const font = await doc.embedFont(options.monospace ? StandardFonts.Courier : StandardFonts.Helvetica);
-  const [pw, ph] = PAPER_SIZES[options.pageSize] ?? PAPER_SIZES.A4;
+  const [pw, ph] = paperSize(options.pageSize, options.orientation);
   const size = Math.max(8, Math.min(24, options.fontSize || 11));
   const margin = 48;
   const maxWidth = pw - margin * 2;

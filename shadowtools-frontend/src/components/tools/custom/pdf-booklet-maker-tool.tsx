@@ -1,5 +1,6 @@
 "use client";
 
+import { PAGE_SIZE_OPTIONS_LOWER } from "@/tools/pdf/pdf-shared";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { DragEvent, KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import {
@@ -664,12 +665,7 @@ export function PdfBookletMakerTool(_props: ToolUiComponentProps) {
             value={options.pageSize}
             onChange={(v) => setOptions((prev) => ({ ...prev, pageSize: v as BookletPageSize }))}
             disabled={busy}
-            options={[
-              { value: "a4", label: t("booklet.sizeA4") },
-              { value: "letter", label: t("booklet.sizeLetter") },
-              { value: "legal", label: t("booklet.sizeLegal") },
-              { value: "source", label: t("booklet.sizeSource") },
-            ]}
+            options={[...PAGE_SIZE_OPTIONS_LOWER, { value: "source", label: t("booklet.sizeSource") }]}
           />
           <SelectInput
             id="booklet-binding"

@@ -8,6 +8,7 @@ import { clearToken, getRefreshToken, getToken, storeRefreshToken, storeToken } 
 import { clearUserInfo, storeUserInfo } from "../local-storage/userInfo";
 import type { UserAuthResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
 import { toast } from "sonner";
+import { isDataWrite, notifyDataChanged } from "@/lib/data-change";
 
 // Define types
 type RequestMetadata = {
@@ -429,6 +430,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
   // Response interceptor
   axiosInstance.interceptors.response.use(
     (response: AxiosResponse): AxiosResponse => {
+      if (isDataWrite(response.config.method, response.config.url)) notifyDataChanged();
       // Get request metadata with ID
       const { startTime, requestId } = response.config.metadata || {
         startTime: Date.now(),

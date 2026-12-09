@@ -1,11 +1,12 @@
 import JSZip from "jszip";
+import { isPaperKey, paperSize, type PaperKey } from "@/tools/pdf/pdf-shared";
 import { PDFDocument, rgb, type PDFEmbeddedPage, type PDFPage } from "@cantoo/pdf-lib";
 import { clampPercent } from "@/lib/progress";
 import { PdfPasswordRequiredError } from "@/tools/engines/pdf-metadata-editor";
 import type { ClientTool } from "@/tools/types";
 
 export type NUpCount = 1 | 2 | 3 | 4 | 6 | 9 | 16;
-export type NUpPageSize = "a4" | "letter" | "legal" | "source";
+export type NUpPageSize = PaperKey | "source";
 export type NUpOrientation = "auto" | "match" | "portrait" | "landscape";
 export type NUpOrder = "ltr" | "ttb" | "rtl";
 export type NUpMargin = "none" | "small" | "medium" | "large";
@@ -66,11 +67,6 @@ const MARGIN_PT: Record<NUpMargin, number> = {
   large: 36,
 };
 
-const PAPER_PT: Record<Exclude<NUpPageSize, "source">, [number, number]> = {
-  a4: [595.28, 841.89],
-  letter: [612, 792],
-  legal: [612, 1008],
-};
 
 const stemOf = (name: string) => name.replace(/\.pdf$/i, "").trim() || "document";
 
@@ -103,7 +99,7 @@ export function resolveSheetDimensions(
   const [shortSide, longSide] =
     pageSize === "source"
       ? [Math.max(72, Math.min(firstWidth, firstHeight)), Math.max(72, Math.max(firstWidth, firstHeight))]
-      : PAPER_PT[pageSize];
+      : paperSize(pageSize);
 
   let isLandscape: boolean;
   if (orientation === "landscape") {
@@ -364,7 +360,7 @@ export const nUpPdfTool: ClientTool = {
     }
     const resolved: NUpOptions = {
       pagesPerSheet: normalizeNUpCount(options.n ?? options.pagesPerSheet),
-      pageSize: (["a4", "letter", "legal", "source"].includes(String(options.pageSize)) ? options.pageSize : "a4") as NUpPageSize,
+      pageSize: (options.pageSize === "source" || isPaperKey(options.pageSize) ? String(options.pageSize).toLowerCase() : "a4") as NUpPageSize,
       orientation: (["auto", "match", "portrait", "landscape"].includes(String(options.orientation)) ? options.orientation : "auto") as NUpOrientation,
       order: (["ltr", "ttb", "rtl"].includes(String(options.order)) ? options.order : "ltr") as NUpOrder,
       margin: (["none", "small", "medium", "large"].includes(String(options.margin)) ? options.margin : "small") as NUpMargin,

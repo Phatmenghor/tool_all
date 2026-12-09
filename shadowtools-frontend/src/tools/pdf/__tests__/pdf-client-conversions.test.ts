@@ -256,14 +256,20 @@ describe("webp-to-pdf", () => {
 
   it("creates one PDF per image on a standard page size when not combining", async () => {
     const files = [await webpFile("a.webp", 200, 100, "#00ff00"), await webpFile("b.webp", 100, 200, "#00ff00")];
-    const res = await run("webp-to-pdf", files.map((file) => ({ file })), { pageSize: "A4", margin: 16, combine: false });
-    expect(res.map((r) => r.outputName)).toEqual(["a.pdf", "b.pdf"]);
-    for (const r of res) {
-      const doc = await PDFDocument.load(await bytes(pdf(r).blob));
-      expect(doc.getPageCount()).toBe(1);
-      const { width, height } = doc.getPage(0).getSize();
-      expect([Math.round(width), Math.round(height)]).toEqual([595, 842]);
-    }
+    const sizes = async (orientation: string) => {
+      const res = await run("webp-to-pdf", files.map((file) => ({ file })), { pageSize: "A4", orientation, margin: 16, combine: false });
+      expect(res.map((r) => r.outputName)).toEqual(["a.pdf", "b.pdf"]);
+      return Promise.all(res.map(async (r) => {
+        const doc = await PDFDocument.load(await bytes(pdf(r).blob));
+        expect(doc.getPageCount()).toBe(1);
+        const { width, height } = doc.getPage(0).getSize();
+        return [Math.round(width), Math.round(height)];
+      }));
+    };
+    // auto (the default): the wide image gets a wide page, the tall one a tall page
+    expect(await sizes("auto")).toEqual([[842, 595], [595, 842]]);
+    // portrait: every page stays tall A4
+    expect(await sizes("portrait")).toEqual([[595, 842], [595, 842]]);
   });
 
   it("rejects a file that is not a decodable image", async () => {

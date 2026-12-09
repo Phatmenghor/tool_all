@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckInput } from "@/components/admin/entity-fields";
-import { AppButton, AppInput } from "@/components/custom";
+import { AppButton, AppColorInput, AppInput } from "@/components/custom";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -108,7 +108,7 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
                   <Textarea id={id} rows={f.rows ?? 8} placeholder={placeholder ?? `Enter ${label.toLowerCase()}`} value={String(values[f.name] ?? "")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled}
                     spellCheck={false} autoCapitalize="off" autoCorrect="off" aria-describedby={help ? `${id}-help` : undefined} className="max-h-[480px] min-h-[140px] font-mono text-sm leading-relaxed" />
                 ) : f.type === "color" ? (
-                  <AppInput id={id} type="color" value={String(values[f.name] ?? "#000000")} onChange={(e) => set(f.name, e.target.value)} disabled={disabled} className="h-10 w-20 p-1" />
+                  <AppColorInput id={id} value={String(values[f.name] ?? "#000000")} onChange={(hex) => set(f.name, hex)} disabled={disabled} aria-label={label} aria-describedby={help ? `${id}-help` : undefined} />
                 ) : (
                   <AppInput
                     id={id}
