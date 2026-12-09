@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 449.08,
+  "elapsed_s": 403.59,
   "results": [
     {
       "category": "accounting-invoicing-tools",
@@ -9,7 +9,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'closing', 'openingAdjusted', 'change'], 588B); negative checks ok (input, bad options, oversized)",
       "out_name": "retained-earnings-statement-calculator.json",
-      "seconds": 3.45
+      "seconds": 4.66
     },
     {
       "category": "accounting-invoicing-tools",
@@ -19,7 +19,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'result', 'gainOrLoss', 'percentOfBooked'], 270B); negative checks ok (input, bad options, oversized)",
       "out_name": "currency-exchange-gain-loss-calculator.json",
-      "seconds": 3.43
+      "seconds": 2.45
     },
     {
       "category": "accounting-invoicing-tools",
@@ -29,7 +29,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'outputTax', 'inputTax', 'netTaxDue'], 551B); negative checks ok (input, bad options, oversized)",
       "out_name": "vat-gst-return-summary-calculator.json",
-      "seconds": 3.54
+      "seconds": 4.62
     },
     {
       "category": "accounting-invoicing-tools",
@@ -39,7 +39,7 @@
       "http": 200,
       "detail": "Valid CSV (37x6, 1572B); negative checks ok (input, bad options, oversized)",
       "out_name": "loan-schedule.csv",
-      "seconds": 6.72
+      "seconds": 2.41
     },
     {
       "category": "accounting-invoicing-tools",
@@ -49,7 +49,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'revenue', 'costOfSales', 'grossProfit'], 345B); negative checks ok (input, bad options, oversized)",
       "out_name": "profit-loss-income-statement-pdf.json",
-      "seconds": 6.84
+      "seconds": 5.69
     },
     {
       "category": "accounting-invoicing-tools",
@@ -59,7 +59,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalAssets', 'totalLiabilities', 'totalEquity'], 312B); negative checks ok (input, bad options, oversized)",
       "out_name": "balance-sheet-summary-generator.json",
-      "seconds": 6.63
+      "seconds": 2.41
     },
     {
       "category": "accounting-invoicing-tools",
@@ -69,7 +69,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44325B); negative checks ok (input, bad options, oversized)",
       "out_name": "petty-cash-PC-0001.pdf",
-      "seconds": 7.61
+      "seconds": 4.62
     },
     {
       "category": "accounting-invoicing-tools",
@@ -79,7 +79,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'valid', 'entries', 'lines'], 442B); negative checks ok (input, bad options, oversized)",
       "out_name": "double-entry-journal-validator.json",
-      "seconds": 7.42
+      "seconds": 4.65
     },
     {
       "category": "accounting-invoicing-tools",
@@ -89,7 +89,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'matched', 'amountDifferences', 'onlyInBank'], 558B); negative checks ok (input, bad options, oversized)",
       "out_name": "bank-reconciliation-matcher.json",
-      "seconds": 7.48
+      "seconds": 4.69
     },
     {
       "category": "accounting-invoicing-tools",
@@ -99,7 +99,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'netBurnMonth1', 'runwayMonths', 'zeroCashDate'], 1808B); negative checks ok (input, bad options, oversized)",
       "out_name": "cash-flow-runway-burn-rate-calculator.json",
-      "seconds": 7.41
+      "seconds": 4.87
     },
     {
       "category": "accounting-invoicing-tools",
@@ -109,7 +109,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'sales', 'commission', 'effectiveRate'], 452B); negative checks ok (input, bad options, oversized)",
       "out_name": "commission-tiered-payout-calculator.json",
-      "seconds": 7.49
+      "seconds": 4.93
     },
     {
       "category": "accounting-invoicing-tools",
@@ -119,7 +119,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'basePay', 'overtimePay', 'grossTotal'], 628B); negative checks ok (input, bad options, oversized)",
       "out_name": "payroll-deduction-net-pay-calculator.json",
-      "seconds": 7.35
+      "seconds": 3.99
     },
     {
       "category": "accounting-invoicing-tools",
@@ -129,7 +129,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'priceBeforeTax', 'taxAmount', 'invoiceTotal'], 217B); negative checks ok (input, bad options, oversized)",
       "out_name": "net-to-gross-tax-reverse-calculator.json",
-      "seconds": 6.24
+      "seconds": 4.93
     },
     {
       "category": "accounting-invoicing-tools",
@@ -139,7 +139,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'contributionPerUnit', 'contributionMargin', 'breakEvenUnits'], 300B); negative checks ok (input, bad options, oversized)",
       "out_name": "break-even-unit-economics-calculator.json",
-      "seconds": 6.21
+      "seconds": 5.03
     },
     {
       "category": "accounting-invoicing-tools",
@@ -149,7 +149,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'asOf', 'invoices', 'totalOutstanding'], 1430B); negative checks ok (input, bad options, oversized)",
       "out_name": "accounts-receivable-aging-analyzer.json",
-      "seconds": 6.15
+      "seconds": 4.97
     },
     {
       "category": "accounting-invoicing-tools",
@@ -159,7 +159,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'method', 'depreciableAmount', 'totalDepreciation'], 833B); negative checks ok (input, bad options, oversized)",
       "out_name": "asset-depreciation-calculator.json",
-      "seconds": 6.27
+      "seconds": 5.06
     },
     {
       "category": "accounting-invoicing-tools",
@@ -169,7 +169,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'total', 'expenses', 'categories'], 701B); negative checks ok (input, bad options, oversized)",
       "out_name": "expense-ledger-csv-summarizer.json",
-      "seconds": 6.41
+      "seconds": 4.98
     },
     {
       "category": "accounting-invoicing-tools",
@@ -179,7 +179,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44478B); negative checks ok (input, bad options, oversized)",
       "out_name": "credit-note-CN-0001.pdf",
-      "seconds": 6.39
+      "seconds": 5.0
     },
     {
       "category": "accounting-invoicing-tools",
@@ -189,7 +189,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44676B); negative checks ok (input, bad options, oversized)",
       "out_name": "receipt-RC-0001.pdf",
-      "seconds": 6.39
+      "seconds": 5.0
     },
     {
       "category": "accounting-invoicing-tools",
@@ -199,7 +199,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44675B); negative checks ok (input, bad options, oversized)",
       "out_name": "invoice-INV-0001.pdf",
-      "seconds": 6.62
+      "seconds": 4.88
     },
     {
       "category": "business-ecommerce-tools",
@@ -209,7 +209,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'cohorts', 'monthsTracked', 'averageRetention'], 779B); negative checks ok (input, bad options, oversized)",
       "out_name": "customer-churn-cohort-retention-calculator.json",
-      "seconds": 6.55
+      "seconds": 4.84
     },
     {
       "category": "business-ecommerce-tools",
@@ -219,7 +219,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'separatePrice', 'bundlePrice', 'customerSaves'], 351B); negative checks ok (input, bad options, oversized)",
       "out_name": "bundle-pricing-margin-calculator.json",
-      "seconds": 6.49
+      "seconds": 4.95
     },
     {
       "category": "business-ecommerce-tools",
@@ -229,7 +229,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'landedCost', 'duty', 'importTax'], 363B); negative checks ok (input, bad options, oversized)",
       "out_name": "dropshipping-landed-cost-calculator.json",
-      "seconds": 6.41
+      "seconds": 4.79
     },
     {
       "category": "business-ecommerce-tools",
@@ -239,7 +239,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'zScore', 'combinedStdDev', 'safetyStock'], 786B); negative checks ok (input, bad options, oversized)",
       "out_name": "safety-stock-service-level-calculator.json",
-      "seconds": 6.37
+      "seconds": 4.78
     },
     {
       "category": "business-ecommerce-tools",
@@ -249,7 +249,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44620B); negative checks ok (input, bad options, oversized)",
       "out_name": "delivery-note-DN-0001.pdf",
-      "seconds": 6.47
+      "seconds": 5.12
     },
     {
       "category": "business-ecommerce-tools",
@@ -259,7 +259,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44704B); negative checks ok (input, bad options, oversized)",
       "out_name": "proforma-PF-0001.pdf",
-      "seconds": 6.45
+      "seconds": 5.13
     },
     {
       "category": "business-ecommerce-tools",
@@ -269,7 +269,7 @@
       "http": 200,
       "detail": "Valid text (41 lines, 1089 chars); negative checks ok (input, bad options, oversized)",
       "out_name": "return-warranty-policy.md",
-      "seconds": 6.4
+      "seconds": 5.23
     },
     {
       "category": "business-ecommerce-tools",
@@ -279,7 +279,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'subtotal', 'tax', 'shipping'], 682B); negative checks ok (input, bad options, oversized)",
       "out_name": "shopping-budget-split-planner.json",
-      "seconds": 6.33
+      "seconds": 5.18
     },
     {
       "category": "business-ecommerce-tools",
@@ -289,7 +289,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'endingMrr', 'endingArr', 'netNewMrr'], 1279B); negative checks ok (input, bad options, oversized)",
       "out_name": "subscription-mrr-arr-churn-calculator.json",
-      "seconds": 6.51
+      "seconds": 5.13
     },
     {
       "category": "business-ecommerce-tools",
@@ -299,7 +299,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'monthlyGrossProfitPerCustomer', 'customerLifetimeMonths', 'ltv'], 285B); negative checks ok (input, bad options, oversized)",
       "out_name": "customer-ltv-cac-payback-calculator.json",
-      "seconds": 6.65
+      "seconds": 5.22
     },
     {
       "category": "business-ecommerce-tools",
@@ -309,7 +309,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'tiersBelowMinimumMargin', 'lowestUnitPrice', 'breakEvenPrice'], 909B); negative checks ok (input, bad options, oversized)",
       "out_name": "tiered-bulk-discount-table-generator.json",
-      "seconds": 6.35
+      "seconds": 5.1
     },
     {
       "category": "business-ecommerce-tools",
@@ -319,7 +319,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'bestOption', 'worstOption', 'potentialSavingVsWorst'], 467B); negative checks ok (input, bad options, oversized)",
       "out_name": "unit-price-comparator.json",
-      "seconds": 6.36
+      "seconds": 5.02
     },
     {
       "category": "business-ecommerce-tools",
@@ -329,7 +329,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'carrier', 'divisor', 'volumeCm3'], 315B); negative checks ok (input, bad options, oversized)",
       "out_name": "shipping-dimensional-weight-calculator.json",
-      "seconds": 6.46
+      "seconds": 5.11
     },
     {
       "category": "business-ecommerce-tools",
@@ -339,7 +339,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalFees', 'profitBeforeAds', 'netProfit'], 272B); negative checks ok (input, bad options, oversized)",
       "out_name": "marketplace-fee-profit-calculator.json",
-      "seconds": 6.17
+      "seconds": 5.33
     },
     {
       "category": "business-ecommerce-tools",
@@ -349,7 +349,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'skus', 'totalYearlyValue', 'summary'], 966B); negative checks ok (input, bad options, oversized)",
       "out_name": "abc-inventory-classifier.json",
-      "seconds": 6.12
+      "seconds": 5.31
     },
     {
       "category": "business-ecommerce-tools",
@@ -359,7 +359,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'eoq', 'eoqRounded', 'ordersPerYear'], 399B); negative checks ok (input, bad options, oversized)",
       "out_name": "inventory-reorder-eoq-calculator.json",
-      "seconds": 6.04
+      "seconds": 5.3
     },
     {
       "category": "business-ecommerce-tools",
@@ -369,7 +369,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'count', 'first', 'last'], 493B); negative checks ok (input, bad options, oversized)",
       "out_name": "sku-batch-code-generator.json",
-      "seconds": 5.97
+      "seconds": 5.69
     },
     {
       "category": "business-ecommerce-tools",
@@ -379,7 +379,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44660B); negative checks ok (input, bad options, oversized)",
       "out_name": "packing-slip-PS-0001.pdf",
-      "seconds": 6.15
+      "seconds": 5.48
     },
     {
       "category": "business-ecommerce-tools",
@@ -389,7 +389,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44827B); negative checks ok (input, bad options, oversized)",
       "out_name": "purchase-order-PO-0001.pdf",
-      "seconds": 6.09
+      "seconds": 5.6
     },
     {
       "category": "business-ecommerce-tools",
@@ -399,7 +399,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44784B); negative checks ok (input, bad options, oversized)",
       "out_name": "quotation-QT-0001.pdf",
-      "seconds": 5.92
+      "seconds": 5.58
     },
     {
       "category": "printing-scanning-tools",
@@ -409,7 +409,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 25455B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-mirrored.pdf",
-      "seconds": 6.4
+      "seconds": 5.71
     },
     {
       "category": "printing-scanning-tools",
@@ -419,7 +419,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'pagesUsed', 'sheets', 'sheetThicknessMm'], 362B); negative checks ok (input, bad options, oversized)",
       "out_name": "book-spine-width-calculator.json",
-      "seconds": 6.28
+      "seconds": 5.55
     },
     {
       "category": "printing-scanning-tools",
@@ -429,7 +429,7 @@
       "http": 200,
       "detail": "Valid PNG (576x492, 29788B); negative checks ok (input, bad options, oversized)",
       "out_name": "receipt-80mm.png",
-      "seconds": 6.77
+      "seconds": 5.62
     },
     {
       "category": "printing-scanning-tools",
@@ -439,7 +439,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 43432B); negative checks ok (input, bad options, oversized)",
       "out_name": "envelope-dl.pdf",
-      "seconds": 6.89
+      "seconds": 5.31
     },
     {
       "category": "printing-scanning-tools",
@@ -449,7 +449,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'gsm', 'lbBond', 'lbText'], 363B); negative checks ok (input, bad options, oversized)",
       "out_name": "paper-weight-gsm-caliper-converter.json",
-      "seconds": 6.84
+      "seconds": 5.33
     },
     {
       "category": "printing-scanning-tools",
@@ -459,7 +459,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'posterMm', 'bestOrientation', 'sheets'], 550B); negative checks ok (input, bad options, oversized)",
       "out_name": "poster-banner-margin-calculator.json",
-      "seconds": 7.12
+      "seconds": 5.5
     },
     {
       "category": "printing-scanning-tools",
@@ -469,7 +469,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 46176B); negative checks ok (input, bad options, oversized)",
       "out_name": "contact-sheet.pdf",
-      "seconds": 6.83
+      "seconds": 5.66
     },
     {
       "category": "printing-scanning-tools",
@@ -479,7 +479,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44015B); negative checks ok (input, bad options, oversized)",
       "out_name": "business-cards.pdf",
-      "seconds": 6.77
+      "seconds": 5.59
     },
     {
       "category": "printing-scanning-tools",
@@ -489,7 +489,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'pages', 'averageCyan', 'averageMagenta'], 610B); negative checks ok (input, bad options, oversized)",
       "out_name": "ink-toner-coverage-estimator.json",
-      "seconds": 6.85
+      "seconds": 6.02
     },
     {
       "category": "printing-scanning-tools",
@@ -499,7 +499,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'pages', 'paddedTo', 'blankPages'], 655B); negative checks ok (input, bad options, oversized)",
       "out_name": "duplex-page-order-calculator.json",
-      "seconds": 6.64
+      "seconds": 6.01
     },
     {
       "category": "printing-scanning-tools",
@@ -509,7 +509,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 130689B); negative checks ok (input, bad options, oversized)",
       "out_name": "dots-paper.pdf",
-      "seconds": 6.94
+      "seconds": 6.22
     },
     {
       "category": "printing-scanning-tools",
@@ -519,7 +519,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 43773B); negative checks ok (input, bad options, oversized)",
       "out_name": "badges.pdf",
-      "seconds": 6.99
+      "seconds": 6.02
     },
     {
       "category": "printing-scanning-tools",
@@ -529,7 +529,7 @@
       "http": 200,
       "detail": "Valid PDF (4p, 45846B); negative checks ok (input, bad options, oversized)",
       "out_name": "flashcards.pdf",
-      "seconds": 7.0
+      "seconds": 18.92
     },
     {
       "category": "printing-scanning-tools",
@@ -539,7 +539,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'picturePixels', 'printSize', 'effectivePpi'], 654B); negative checks ok (input, bad options, oversized)",
       "out_name": "print-dpi-resolution-checker.json",
-      "seconds": 7.12
+      "seconds": 19.05
     },
     {
       "category": "printing-scanning-tools",
@@ -549,7 +549,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 6890B); negative checks ok (input, bad options, oversized)",
       "out_name": "print-ready-bleed.pdf",
-      "seconds": 6.89
+      "seconds": 5.99
     },
     {
       "category": "printing-scanning-tools",
@@ -559,7 +559,7 @@
       "http": 200,
       "detail": "Valid PDF (6p, 468632B); negative checks ok (input, bad options, oversized)",
       "out_name": "poster-tiles.pdf",
-      "seconds": 11.37
+      "seconds": 8.43
     },
     {
       "category": "printing-scanning-tools",
@@ -569,7 +569,7 @@
       "http": 200,
       "detail": "Valid PNG (322x242, 5090B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-straight.png",
-      "seconds": 7.01
+      "seconds": 19.04
     },
     {
       "category": "printing-scanning-tools",
@@ -579,7 +579,7 @@
       "http": 200,
       "detail": "Valid PNG (320x240, 875B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-clean.png",
-      "seconds": 8.55
+      "seconds": 6.62
     },
     {
       "category": "printing-scanning-tools",
@@ -589,7 +589,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 22677B); negative checks ok (input, bad options, oversized)",
       "out_name": "address-labels.pdf",
-      "seconds": 8.65
+      "seconds": 16.56
     },
     {
       "category": "printing-scanning-tools",
@@ -599,7 +599,7 @@
       "http": 200,
       "detail": "Valid PNG (1200x1800, 29183B); negative checks ok (input, bad options, oversized)",
       "out_name": "photo-sheet.png",
-      "seconds": 11.47
+      "seconds": 2.83
     },
     {
       "category": "project-productivity-tools",
@@ -609,7 +609,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 43764B); negative checks ok (input, bad options, oversized)",
       "out_name": "swot-analysis.pdf",
-      "seconds": 8.81
+      "seconds": 2.63
     },
     {
       "category": "project-productivity-tools",
@@ -619,7 +619,7 @@
       "http": 200,
       "detail": "Valid text (16 lines, 316 chars); negative checks ok (input, bad options, oversized)",
       "out_name": "retro-board.md",
-      "seconds": 8.37
+      "seconds": 2.36
     },
     {
       "category": "project-productivity-tools",
@@ -629,7 +629,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'sprintsUsed', 'averageVelocity', 'best'], 453B); negative checks ok (input, bad options, oversized)",
       "out_name": "story-point-velocity-forecaster.json",
-      "seconds": 6.91
+      "seconds": 2.38
     },
     {
       "category": "project-productivity-tools",
@@ -639,7 +639,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'attendees', 'costPerHourOfRoom', 'costPerMinute'], 485B); negative checks ok (input, bad options, oversized)",
       "out_name": "meeting-cost-calculator.json",
-      "seconds": 6.9
+      "seconds": 2.6
     },
     {
       "category": "project-productivity-tools",
@@ -649,7 +649,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'solved', 'wip', 'throughputPerWeek'], 749B); negative checks ok (input, bad options, oversized)",
       "out_name": "kanban-wip-limit-throughput-calculator.json",
-      "seconds": 6.66
+      "seconds": 2.93
     },
     {
       "category": "project-productivity-tools",
@@ -659,7 +659,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'focusMinutes', 'breakMinutes', 'totalMinutes'], 1524B); negative checks ok (input, bad options, oversized)",
       "out_name": "pomodoro-session-log-calculator.json",
-      "seconds": 6.17
+      "seconds": 3.31
     },
     {
       "category": "project-productivity-tools",
@@ -669,7 +669,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'winner', 'winnerScore', 'marginOverSecond'], 666B); negative checks ok (input, bad options, oversized)",
       "out_name": "decision-weighted-scoring-matrix.json",
-      "seconds": 6.13
+      "seconds": 3.45
     },
     {
       "category": "project-productivity-tools",
@@ -679,7 +679,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'averageScore', 'lowRisks', 'mediumRisks'], 1042B); negative checks ok (input, bad options, oversized)",
       "out_name": "risk-matrix-score-calculator.json",
-      "seconds": 6.14
+      "seconds": 4.1
     },
     {
       "category": "project-productivity-tools",
@@ -689,7 +689,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'members', 'blockers', 'digest'], 454B); negative checks ok (input, bad options, oversized)",
       "out_name": "team-standup-report-formatter.json",
-      "seconds": 6.14
+      "seconds": 4.6
     },
     {
       "category": "project-productivity-tools",
@@ -699,7 +699,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 43490B); negative checks ok (input, bad options, oversized)",
       "out_name": "checklist.pdf",
-      "seconds": 6.05
+      "seconds": 4.1
     },
     {
       "category": "project-productivity-tools",
@@ -709,7 +709,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'overallProgress', 'overallStatus', 'objectives'], 722B); negative checks ok (input, bad options, oversized)",
       "out_name": "okr-goal-progress-calculator.json",
-      "seconds": 6.06
+      "seconds": 5.83
     },
     {
       "category": "project-productivity-tools",
@@ -719,7 +719,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 43930B); negative checks ok (input, bad options, oversized)",
       "out_name": "daily-planner.pdf",
-      "seconds": 6.01
+      "seconds": 6.22
     },
     {
       "category": "project-productivity-tools",
@@ -729,7 +729,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 45038B); negative checks ok (input, bad options, oversized)",
       "out_name": "habit-tracker.pdf",
-      "seconds": 6.0
+      "seconds": 6.12
     },
     {
       "category": "project-productivity-tools",
@@ -739,7 +739,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'tasks', 'dofirstCount', 'scheduleCount'], 1105B); negative checks ok (input, bad options, oversized)",
       "out_name": "eisenhower-task-prioritizer.json",
-      "seconds": 5.94
+      "seconds": 6.34
     },
     {
       "category": "project-productivity-tools",
@@ -749,7 +749,7 @@
       "http": 200,
       "detail": "Valid text (31 lines, 432 chars); negative checks ok (input, bad options, oversized)",
       "out_name": "meeting-minutes.md",
-      "seconds": 6.3
+      "seconds": 6.31
     },
     {
       "category": "project-productivity-tools",
@@ -759,7 +759,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'expectedTotal', 'totalStdDev', 'range68'], 800B); negative checks ok (input, bad options, oversized)",
       "out_name": "pert-three-point-estimator.json",
-      "seconds": 6.29
+      "seconds": 6.15
     },
     {
       "category": "project-productivity-tools",
@@ -769,7 +769,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'valid', 'tasks', 'roles'], 294B); negative checks ok (input, bad options, oversized)",
       "out_name": "raci-responsibility-matrix-builder.json",
-      "seconds": 6.06
+      "seconds": 6.11
     },
     {
       "category": "project-productivity-tools",
@@ -779,7 +779,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'teamFocusHours', 'fullAttendanceHours', 'availability'], 584B); negative checks ok (input, bad options, oversized)",
       "out_name": "sprint-velocity-capacity-planner.json",
-      "seconds": 6.66
+      "seconds": 6.04
     },
     {
       "category": "project-productivity-tools",
@@ -789,7 +789,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'projectStart', 'projectEnd', 'totalWorkingDays'], 1091B); negative checks ok (input, bad options, oversized)",
       "out_name": "project-milestone-deadline-planner.json",
-      "seconds": 6.8
+      "seconds": 5.88
     },
     {
       "category": "project-productivity-tools",
@@ -799,7 +799,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalHours', 'regularHours', 'overtimeHours'], 902B); negative checks ok (input, bad options, oversized)",
       "out_name": "timesheet-billable-hours-generator.json",
-      "seconds": 6.52
+      "seconds": 6.12
     },
     {
       "category": "education-career-forms-tools",
@@ -809,7 +809,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'offerVsMarket', 'offerPositionInRange', 'anchor'], 719B); negative checks ok (input, bad options, oversized)",
       "out_name": "salary-negotiation-counter-offer-calculator.json",
-      "seconds": 6.36
+      "seconds": 6.02
     },
     {
       "category": "education-career-forms-tools",
@@ -819,7 +819,7 @@
       "http": 200,
       "detail": "Valid PDF (2p, 44249B); negative checks ok (input, bad options, oversized)",
       "out_name": "matching-worksheet.pdf",
-      "seconds": 6.45
+      "seconds": 6.09
     },
     {
       "category": "education-career-forms-tools",
@@ -829,7 +829,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44966B); negative checks ok (input, bad options, oversized)",
       "out_name": "attendance-sheet.pdf",
-      "seconds": 6.23
+      "seconds": 6.26
     },
     {
       "category": "education-career-forms-tools",
@@ -839,7 +839,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44663B); negative checks ok (input, bad options, oversized)",
       "out_name": "lesson-plan.pdf",
-      "seconds": 5.99
+      "seconds": 6.21
     },
     {
       "category": "education-career-forms-tools",
@@ -849,7 +849,7 @@
       "http": 200,
       "detail": "Valid text (9 lines, 519 chars); negative checks ok (input, bad options, oversized)",
       "out_name": "rubric.md",
-      "seconds": 5.88
+      "seconds": 6.55
     },
     {
       "category": "education-career-forms-tools",
@@ -859,7 +859,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 43939B); negative checks ok (input, bad options, oversized)",
       "out_name": "certificate.pdf",
-      "seconds": 5.92
+      "seconds": 6.52
     },
     {
       "category": "education-career-forms-tools",
@@ -869,7 +869,7 @@
       "http": 200,
       "detail": "Valid text (41 lines, 3203 chars); negative checks ok (input, bad options, oversized)",
       "out_name": "feedback-form.html",
-      "seconds": 5.92
+      "seconds": 6.49
     },
     {
       "category": "education-career-forms-tools",
@@ -879,7 +879,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44067B); negative checks ok (input, bad options, oversized)",
       "out_name": "survey.pdf",
-      "seconds": 6.18
+      "seconds": 6.55
     },
     {
       "category": "education-career-forms-tools",
@@ -889,7 +889,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalWords', 'speakingTimeSeconds', 'balance'], 903B); negative checks ok (input, bad options, oversized)",
       "out_name": "star-interview-answer-builder.json",
-      "seconds": 6.05
+      "seconds": 6.49
     },
     {
       "category": "education-career-forms-tools",
@@ -899,7 +899,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'applications', 'responseRate', 'interviewRate'], 423B); negative checks ok (input, bad options, oversized)",
       "out_name": "job-application-tracker-csv-builder.json",
-      "seconds": 6.23
+      "seconds": 6.31
     },
     {
       "category": "education-career-forms-tools",
@@ -909,7 +909,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalYears', 'totalMonths', 'totalDays'], 951B); negative checks ok (input, bad options, oversized)",
       "out_name": "work-experience-tenure-calculator.json",
-      "seconds": 6.31
+      "seconds": 6.2
     },
     {
       "category": "education-career-forms-tools",
@@ -919,7 +919,7 @@
       "http": 200,
       "detail": "Valid text (18 lines, 541 chars); negative checks ok (input, bad options, oversized)",
       "out_name": "cover-letter.txt",
-      "seconds": 6.25
+      "seconds": 6.19
     },
     {
       "category": "education-career-forms-tools",
@@ -929,7 +929,7 @@
       "http": 200,
       "detail": "Valid PDF (1p, 44173B); negative checks ok (input, bad options, oversized)",
       "out_name": "resume.pdf",
-      "seconds": 6.17
+      "seconds": 6.18
     },
     {
       "category": "education-career-forms-tools",
@@ -939,7 +939,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalWords', 'effectiveSpeedWpm', 'totalMinutes'], 372B); negative checks ok (input, bad options, oversized)",
       "out_name": "reading-time-comprehension-planner.json",
-      "seconds": 6.13
+      "seconds": 6.1
     },
     {
       "category": "education-career-forms-tools",
@@ -949,7 +949,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'currentPointsEarned', 'currentAverage', 'neededOnFinal'], 859B); negative checks ok (input, bad options, oversized)",
       "out_name": "weighted-final-grade-needed-calculator.json",
-      "seconds": 6.07
+      "seconds": 6.5
     },
     {
       "category": "education-career-forms-tools",
@@ -959,7 +959,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'daysPlanned', 'totalStudyHours', 'shortfallHours'], 2557B); negative checks ok (input, bad options, oversized)",
       "out_name": "study-schedule-exam-planner.json",
-      "seconds": 5.9
+      "seconds": 6.37
     },
     {
       "category": "education-career-forms-tools",
@@ -969,7 +969,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'cards', 'duplicateFronts', 'avgWordsFront'], 515B); negative checks ok (input, bad options, oversized)",
       "out_name": "anki-flashcard-csv-tsv-builder.json",
-      "seconds": 5.97
+      "seconds": 6.29
     },
     {
       "category": "education-career-forms-tools",
@@ -977,9 +977,9 @@
       "strategy": "CLIENT_SIDE",
       "status": "PASS",
       "http": 200,
-      "detail": "Valid ZIP (4 entries, 161499B); negative checks ok (input, bad options, oversized)",
+      "detail": "Valid ZIP (4 entries, 161494B); negative checks ok (input, bad options, oversized)",
       "out_name": "exam-versions.zip",
-      "seconds": 6.01
+      "seconds": 6.29
     },
     {
       "category": "education-career-forms-tools",
@@ -989,7 +989,7 @@
       "http": 200,
       "detail": "Valid text (17 lines, 335 chars); negative checks ok (input, bad options, oversized)",
       "out_name": "references.bib",
-      "seconds": 5.92
+      "seconds": 6.09
     },
     {
       "category": "education-career-forms-tools",
@@ -999,7 +999,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'note', 'apa', 'mla'], 1073B); negative checks ok (input, bad options, oversized)",
       "out_name": "citation-reference-generator.json",
-      "seconds": 5.98
+      "seconds": 5.86
     },
     {
       "category": "location-geography-tools",
@@ -1009,7 +1009,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'total', 'valid', 'invalid'], 1592B); negative checks ok (input, bad options, oversized)",
       "out_name": "dms-batch-coordinate-validator.json",
-      "seconds": 5.88
+      "seconds": 5.92
     },
     {
       "category": "location-geography-tools",
@@ -1029,7 +1029,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'bbox', 'bboxText', 'boxCenter'], 595B); negative checks ok (input, bad options, oversized)",
       "out_name": "geojson-bounding-box-centroid-extractor.json",
-      "seconds": 5.98
+      "seconds": 5.74
     },
     {
       "category": "location-geography-tools",
@@ -1039,7 +1039,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'gradePercent', 'angleDegrees', 'ratio'], 343B); negative checks ok (input, bad options, oversized)",
       "out_name": "elevation-slope-grade-calculator.json",
-      "seconds": 32.14
+      "seconds": 6.18
     },
     {
       "category": "location-geography-tools",
@@ -1049,7 +1049,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'scale', 'groundMeters', 'groundKm'], 348B); negative checks ok (input, bad options, oversized)",
       "out_name": "map-scale-ground-distance-calculator.json",
-      "seconds": 6.98
+      "seconds": 6.22
     },
     {
       "category": "location-geography-tools",
@@ -1059,7 +1059,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['sunrise', 'sunset', 'civilDawn', 'civilDusk'], 468B); negative checks ok (input, bad options, oversized)",
       "out_name": "sunrise-sunset-golden-hour-calculator.json",
-      "seconds": 20.01
+      "seconds": 6.05
     },
     {
       "category": "location-geography-tools",
@@ -1069,7 +1069,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'matches', 'results', 'note'], 496B); negative checks ok (input, bad options, oversized)",
       "out_name": "country-capital-timezone-lookup.json",
-      "seconds": 20.08
+      "seconds": 6.01
     },
     {
       "category": "location-geography-tools",
@@ -1079,7 +1079,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'geohash', 'centerLat', 'centerLon'], 525B); negative checks ok (input, bad options, oversized)",
       "out_name": "geohash-encoder-decoder.json",
-      "seconds": 19.71
+      "seconds": 19.06
     },
     {
       "category": "location-geography-tools",
@@ -1089,7 +1089,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'parsed', 'skipped', 'coordinates'], 1099B); negative checks ok (input, bad options, oversized)",
       "out_name": "batch-coordinate-parser-cleaner.json",
-      "seconds": 19.59
+      "seconds": 18.94
     },
     {
       "category": "location-geography-tools",
@@ -1099,7 +1099,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'antipode', 'dms', 'plusCode'], 374B); negative checks ok (input, bad options, oversized)",
       "out_name": "antipode-point-calculator.json",
-      "seconds": 32.36
+      "seconds": 18.9
     },
     {
       "category": "location-geography-tools",
@@ -1109,7 +1109,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'distanceKm', 'distanceNauticalMiles', 'initialBearing'], 2062B); negative checks ok (input, bad options, oversized)",
       "out_name": "great-circle-flight-path-points.json",
-      "seconds": 1.83
+      "seconds": 18.94
     },
     {
       "category": "location-geography-tools",
@@ -1119,7 +1119,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'solarNoonLocal', 'sunDeclinationDeg', 'equationOfTimeMin'], 467B); negative checks ok (input, bad options, oversized)",
       "out_name": "magnetic-sun-azimuth-solar-noon-helper.json",
-      "seconds": 1.83
+      "seconds": 5.87
     },
     {
       "category": "location-geography-tools",
@@ -1129,7 +1129,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'valid', 'geometryCounts', 'vertices'], 142B); negative checks ok (input, bad options, oversized)",
       "out_name": "geojson-validator-simplifier.json",
-      "seconds": 2.14
+      "seconds": 5.64
     },
     {
       "category": "location-geography-tools",
@@ -1139,7 +1139,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'tracks', 'points', 'distanceKm'], 536B); negative checks ok (input, bad options, oversized)",
       "out_name": "gpx-track-stats-analyzer.json",
-      "seconds": 2.06
+      "seconds": 2.64
     },
     {
       "category": "location-geography-tools",
@@ -1149,7 +1149,7 @@
       "http": 200,
       "detail": "Valid XML (448B); negative checks ok (input, bad options, oversized)",
       "out_name": "converted.kml",
-      "seconds": 2.29
+      "seconds": 2.64
     },
     {
       "category": "location-geography-tools",
@@ -1159,7 +1159,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'destination', 'latitude', 'longitude'], 334B); negative checks ok (input, bad options, oversized)",
       "out_name": "destination-point-bearing-calculator.json",
-      "seconds": 3.51
+      "seconds": 2.56
     },
     {
       "category": "location-geography-tools",
@@ -1169,7 +1169,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'points', 'geographicMidpoint', 'simpleAverage'], 503B); negative checks ok (input, bad options, oversized)",
       "out_name": "geographic-midpoint-bounding-box.json",
-      "seconds": 2.26
+      "seconds": 2.3
     },
     {
       "category": "location-geography-tools",
@@ -1179,7 +1179,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'corners', 'areaSquareMetres', 'areaHectares'], 436B); negative checks ok (input, bad options, oversized)",
       "out_name": "gps-polygon-area-perimeter-calculator.json",
-      "seconds": 2.96
+      "seconds": 2.29
     },
     {
       "category": "location-geography-tools",
@@ -1189,7 +1189,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'distanceKm', 'distanceMiles', 'distanceNauticalMiles'], 356B); negative checks ok (input, bad options, oversized)",
       "out_name": "geodesic-distance-bearing-calculator.json",
-      "seconds": 4.01
+      "seconds": 2.44
     },
     {
       "category": "location-geography-tools",
@@ -1199,7 +1199,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'decimalDegrees', 'latitude', 'longitude'], 486B); negative checks ok (input, bad options, oversized)",
       "out_name": "coordinate-format-converter.json",
-      "seconds": 2.84
+      "seconds": 2.6
     },
     {
       "category": "real-estate-tools",
@@ -1209,7 +1209,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'newRent', 'increasePerMonth', 'extraIncomeOverLease'], 552B); negative checks ok (input, bad options, oversized)",
       "out_name": "lease-renewal-rent-increase-calculator.json",
-      "seconds": 3.62
+      "seconds": 3.18
     },
     {
       "category": "real-estate-tools",
@@ -1219,7 +1219,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'volumeM3', 'volumeWithWasteM3', 'volumeWithWasteYd3'], 277B); negative checks ok (input, bad options, oversized)",
       "out_name": "concrete-tile-drywall-material-estimator.json",
-      "seconds": 4.76
+      "seconds": 3.39
     },
     {
       "category": "real-estate-tools",
@@ -1229,7 +1229,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'earnestMoney', 'closingDate', 'weekendWarnings'], 1225B); negative checks ok (input, bad options, oversized)",
       "out_name": "earnest-money-escrow-timeline-helper.json",
-      "seconds": 3.1
+      "seconds": 3.41
     },
     {
       "category": "real-estate-tools",
@@ -1239,7 +1239,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'homeEquity', 'equityPercent', 'maxBorrowable'], 471B); negative checks ok (input, bad options, oversized)",
       "out_name": "home-equity-heloc-calculator.json",
-      "seconds": 3.7
+      "seconds": 5.62
     },
     {
       "category": "real-estate-tools",
@@ -1249,7 +1249,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'paidByOwners', 'paidFromReserve', 'units'], 804B); negative checks ok (input, bad options, oversized)",
       "out_name": "hoa-condo-special-assessment-splitter.json",
-      "seconds": 5.5
+      "seconds": 3.85
     },
     {
       "category": "real-estate-tools",
@@ -1259,7 +1259,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'rentCollectedPerYear', 'monthlyFees', 'leasingFees'], 467B); negative checks ok (input, bad options, oversized)",
       "out_name": "property-management-fee-calculator.json",
-      "seconds": 5.07
+      "seconds": 3.81
     },
     {
       "category": "real-estate-tools",
@@ -1269,7 +1269,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'nightsBookedPerMonth', 'staysPerMonth', 'grossIncomePerMonth'], 560B); negative checks ok (input, bad options, oversized)",
       "out_name": "airbnb-short-term-rental-calculator.json",
-      "seconds": 4.21
+      "seconds": 6.63
     },
     {
       "category": "real-estate-tools",
@@ -1279,7 +1279,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'allInCost', 'refinanceLoan', 'cashLeftInDeal'], 507B); negative checks ok (input, bad options, oversized)",
       "out_name": "brrrr-strategy-calculator.json",
-      "seconds": 6.13
+      "seconds": 6.71
     },
     {
       "category": "real-estate-tools",
@@ -1289,7 +1289,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'floorAreaSqm', 'floorAreaSqft', 'grossWallAreaSqm'], 439B); negative checks ok (input, bad options, oversized)",
       "out_name": "room-square-footage-paint-flooring-estimator.json",
-      "seconds": 5.52
+      "seconds": 6.5
     },
     {
       "category": "real-estate-tools",
@@ -1299,7 +1299,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'loanAmount', 'downPayment', 'buyerClosingCosts'], 1188B); negative checks ok (input, bad options, oversized)",
       "out_name": "closing-cost-transfer-tax-estimator.json",
-      "seconds": 6.29
+      "seconds": 6.8
     },
     {
       "category": "real-estate-tools",
@@ -1309,7 +1309,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'firstMonthDays', 'firstMonthDaysInMonth', 'firstMonthProratedRent'], 431B); negative checks ok (input, bad options, oversized)",
       "out_name": "security-deposit-prorated-rent-calculator.json",
-      "seconds": 6.27
+      "seconds": 6.91
     },
     {
       "category": "real-estate-tools",
@@ -1319,7 +1319,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalBaseRent', 'totalNnn', 'totalLeaseCost'], 1478B); negative checks ok (input, bad options, oversized)",
       "out_name": "commercial-nnn-lease-escalator-calculator.json",
-      "seconds": 6.02
+      "seconds": 6.81
     },
     {
       "category": "real-estate-tools",
@@ -1329,7 +1329,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'maoByRule', 'maoByCosts', 'holdingCosts'], 416B); negative checks ok (input, bad options, oversized)",
       "out_name": "house-flip-arv-mao-calculator.json",
-      "seconds": 5.84
+      "seconds": 6.22
     },
     {
       "category": "real-estate-tools",
@@ -1339,7 +1339,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'areaSquareMetres', 'pricePerSquareMetre', 'pricePerSquareFoot'], 241B); negative checks ok (input, bad options, oversized)",
       "out_name": "land-floor-price-per-area-calculator.json",
-      "seconds": 5.84
+      "seconds": 6.15
     },
     {
       "category": "real-estate-tools",
@@ -1349,7 +1349,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'maxHomePrice', 'loanAmount', 'monthlyIncome'], 450B); negative checks ok (input, bad options, oversized)",
       "out_name": "home-affordability-dti-calculator.json",
-      "seconds": 5.71
+      "seconds": 6.14
     },
     {
       "category": "real-estate-tools",
@@ -1359,7 +1359,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'regularPayment', 'monthsWithoutExtra', 'monthsWithExtra'], 392B); negative checks ok (input, bad options, oversized)",
       "out_name": "extra-mortgage-payment-payoff-calculator.json",
-      "seconds": 5.78
+      "seconds": 5.94
     },
     {
       "category": "real-estate-tools",
@@ -1369,7 +1369,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'currentPayment', 'newPayment', 'monthlySavings'], 392B); negative checks ok (input, bad options, oversized)",
       "out_name": "mortgage-refinance-break-even-calculator.json",
-      "seconds": 5.75
+      "seconds": 5.84
     },
     {
       "category": "real-estate-tools",
@@ -1389,7 +1389,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'loanAmount', 'monthlyMortgagePayment', 'effectiveRent'], 643B); negative checks ok (input, bad options, oversized)",
       "out_name": "property-cash-flow-roi-calculator.json",
-      "seconds": 5.85
+      "seconds": 5.98
     },
     {
       "category": "real-estate-tools",
@@ -1399,7 +1399,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'grossYieldPercent', 'capRatePercent', 'netYieldPercent'], 396B); negative checks ok (input, bad options, oversized)",
       "out_name": "rental-yield-cap-rate-calculator.json",
-      "seconds": 5.65
+      "seconds": 6.1
     },
     {
       "category": "engineering-science-tools",
@@ -1409,7 +1409,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'limitingReactant', 'reactionExtentMol', 'reactants'], 877B); negative checks ok (input, bad options, oversized)",
       "out_name": "stoichiometry-limiting-reactant-calculator.json",
-      "seconds": 5.72
+      "seconds": 6.04
     },
     {
       "category": "engineering-science-tools",
@@ -1419,7 +1419,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'powerKw', 'powerHp', 'powerPs'], 362B); negative checks ok (input, bad options, oversized)",
       "out_name": "torque-horsepower-rpm-calculator.json",
-      "seconds": 5.65
+      "seconds": 6.01
     },
     {
       "category": "engineering-science-tools",
@@ -1429,7 +1429,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'capacitorBankKvar', 'capacitorPerPhaseDeltaMicroF', 'capacitorPerPhaseStarMicroF'], 612B); negative checks ok (input, bad options, oversized)",
       "out_name": "three-phase-power-factor-correction-calculator.json",
-      "seconds": 5.47
+      "seconds": 5.98
     },
     {
       "category": "engineering-science-tools",
@@ -1439,7 +1439,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'turnsRatio', 'type', 'secondaryTurns'], 535B); negative checks ok (input, bad options, oversized)",
       "out_name": "transformer-turns-ratio-calculator.json",
-      "seconds": 5.55
+      "seconds": 6.01
     },
     {
       "category": "engineering-science-tools",
@@ -1449,7 +1449,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'reynoldsNumber', 'regime', 'fluid'], 411B); negative checks ok (input, bad options, oversized)",
       "out_name": "fluid-reynolds-pipe-flow-calculator.json",
-      "seconds": 5.81
+      "seconds": 6.06
     },
     {
       "category": "engineering-science-tools",
@@ -1459,7 +1459,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'gearRatio', 'speedRatio', 'outputRpm'], 245B); negative checks ok (input, bad options, oversized)",
       "out_name": "gear-ratio-pulley-rpm-torque-calculator.json",
-      "seconds": 5.71
+      "seconds": 6.04
     },
     {
       "category": "engineering-science-tools",
@@ -1469,7 +1469,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'remaining', 'remainingPercent', 'decayed'], 277B); negative checks ok (input, bad options, oversized)",
       "out_name": "radioactive-half-life-decay-calculator.json",
-      "seconds": 5.9
+      "seconds": 6.05
     },
     {
       "category": "engineering-science-tools",
@@ -1479,7 +1479,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'pH', 'pOH', 'hydrogenIonMolPerL'], 236B); negative checks ok (input, bad options, oversized)",
       "out_name": "ph-poh-buffer-henderson-calculator.json",
-      "seconds": 5.91
+      "seconds": 6.09
     },
     {
       "category": "engineering-science-tools",
@@ -1489,7 +1489,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'molarityMolPerL', 'moles', 'molarMassUsed'], 149B); negative checks ok (input, bad options, oversized)",
       "out_name": "chemistry-molarity-dilution-calculator.json",
-      "seconds": 5.92
+      "seconds": 6.2
     },
     {
       "category": "engineering-science-tools",
@@ -1499,7 +1499,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'molarMassGramsPerMol', 'elements', 'totalAtoms'], 586B); negative checks ok (input, bad options, oversized)",
       "out_name": "molar-mass-formula-parser.json",
-      "seconds": 5.89
+      "seconds": 6.03
     },
     {
       "category": "engineering-science-tools",
@@ -1509,7 +1509,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'solvedFor', 'pressurePa', 'pressureAtm'], 262B); negative checks ok (input, bad options, oversized)",
       "out_name": "ideal-gas-law-calculator.json",
-      "seconds": 5.68
+      "seconds": 6.13
     },
     {
       "category": "engineering-science-tools",
@@ -1519,7 +1519,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'distanceM', 'startSpeed', 'endSpeed'], 213B); negative checks ok (input, bad options, oversized)",
       "out_name": "physics-kinematics-projectile-calculator.json",
-      "seconds": 5.68
+      "seconds": 6.11
     },
     {
       "category": "engineering-science-tools",
@@ -1529,7 +1529,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'transmitMilliwatts', 'transmitWatts', 'transmitDbw'], 391B); negative checks ok (input, bad options, oversized)",
       "out_name": "decibel-rf-link-budget-calculator.json",
-      "seconds": 5.62
+      "seconds": 6.17
     },
     {
       "category": "engineering-science-tools",
@@ -1539,7 +1539,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'equivalent', 'unit', 'count'], 126B); negative checks ok (input, bad options, oversized)",
       "out_name": "capacitor-series-parallel-reactance-calculator.json",
-      "seconds": 5.49
+      "seconds": 6.06
     },
     {
       "category": "engineering-science-tools",
@@ -1549,7 +1549,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'dailyEnergyNeededWh', 'batteryBankWh', 'batteryBankAh'], 295B); negative checks ok (input, bad options, oversized)",
       "out_name": "battery-runtime-solar-sizing-calculator.json",
-      "seconds": 5.56
+      "seconds": 5.94
     },
     {
       "category": "engineering-science-tools",
@@ -1559,7 +1559,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'awg', 'diameterMm', 'areaMm2'], 473B); negative checks ok (input, bad options, oversized)",
       "out_name": "wire-gauge-awg-voltage-drop-calculator.json",
-      "seconds": 5.59
+      "seconds": 5.97
     },
     {
       "category": "engineering-science-tools",
@@ -1569,7 +1569,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'cutoffHz', 'timeConstantSeconds', 'timeConstantMs'], 240B); negative checks ok (input, bad options, oversized)",
       "out_name": "rc-rl-lc-filter-frequency-calculator.json",
-      "seconds": 5.58
+      "seconds": 5.6
     },
     {
       "category": "engineering-science-tools",
@@ -1589,7 +1589,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'ohms', 'readable', 'tolerancePercent'], 155B); negative checks ok (input, bad options, oversized)",
       "out_name": "resistor-color-code-smd-decoder.json",
-      "seconds": 5.92
+      "seconds": 5.62
     },
     {
       "category": "engineering-science-tools",
@@ -1599,7 +1599,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'voltageV', 'currentA', 'resistanceOhm'], 166B); negative checks ok (input, bad options, oversized)",
       "out_name": "ohms-law-electrical-power-calculator.json",
-      "seconds": 6.36
+      "seconds": 5.81
     },
     {
       "category": "health-fitness-tools",
@@ -1609,7 +1609,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'nights', 'averageEfficiencyPercent', 'averageSleepHours'], 787B); negative checks ok (input, bad options, oversized)",
       "out_name": "sleep-efficiency-schedule-analyzer.json",
-      "seconds": 6.36
+      "seconds": 5.79
     },
     {
       "category": "health-fitness-tools",
@@ -1619,7 +1619,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'steps', 'distanceKm', 'distanceMiles'], 352B); negative checks ok (input, bad options, oversized)",
       "out_name": "target-steps-distance-calories-converter.json",
-      "seconds": 6.26
+      "seconds": 5.86
     },
     {
       "category": "health-fitness-tools",
@@ -1629,7 +1629,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'mosteller', 'duBois', 'haycock'], 278B); negative checks ok (input, bad options, oversized)",
       "out_name": "body-surface-area-bsa-calculator.json",
-      "seconds": 6.36
+      "seconds": 6.07
     },
     {
       "category": "health-fitness-tools",
@@ -1639,7 +1639,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'alcoholGrams', 'peakBacPercent', 'estimatedBacPercent'], 544B); negative checks ok (input, bad options, oversized)",
       "out_name": "blood-alcohol-bac-estimator.json",
-      "seconds": 6.43
+      "seconds": 5.96
     },
     {
       "category": "health-fitness-tools",
@@ -1649,7 +1649,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'cssMetersPerSecond', 'cssPacePer100m', 'cssPacePer50m'], 1096B); negative checks ok (input, bad options, oversized)",
       "out_name": "swim-pace-css-split-calculator.json",
-      "seconds": 5.93
+      "seconds": 5.94
     },
     {
       "category": "health-fitness-tools",
@@ -1659,7 +1659,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'ftpWatts', 'wattsPerKg', 'level'], 1102B); negative checks ok (input, bad options, oversized)",
       "out_name": "cycling-power-watts-ftp-zones-calculator.json",
-      "seconds": 5.77
+      "seconds": 5.92
     },
     {
       "category": "health-fitness-tools",
@@ -1669,7 +1669,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'lowGrams', 'highGrams', 'middleGrams'], 650B); negative checks ok (input, bad options, oversized)",
       "out_name": "protein-intake-goal-calculator.json",
-      "seconds": 5.95
+      "seconds": 5.98
     },
     {
       "category": "health-fitness-tools",
@@ -1679,7 +1679,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'bmr', 'activityMultiplier', 'tdee'], 395B); negative checks ok (input, bad options, oversized)",
       "out_name": "tdee-daily-calorie-goal-calculator.json",
-      "seconds": 5.8
+      "seconds": 5.86
     },
     {
       "category": "health-fitness-tools",
@@ -1689,7 +1689,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'category', 'meanArterialPressure', 'mapNote'], 442B); negative checks ok (input, bad options, oversized)",
       "out_name": "blood-pressure-map-pp-classifier.json",
-      "seconds": 5.97
+      "seconds": 5.65
     },
     {
       "category": "health-fitness-tools",
@@ -1699,7 +1699,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['caffeineBeforeBedtimeMg', 'caffeineRemainingAtBedtimeMg', 'percentRemaining', 'bedtimeLevel'], 874B); negative checks ok (input, bad options, oversized)",
       "out_name": "sleep-debt-caffeine-half-life-calculator.json",
-      "seconds": 6.14
+      "seconds": 5.75
     },
     {
       "category": "health-fitness-tools",
@@ -1709,7 +1709,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'estimatedDueDate', 'lastPeriodEquivalent', 'gestationalAge'], 1362B); negative checks ok (input, bad options, oversized)",
       "out_name": "pregnancy-due-date-trimester-calculator.json",
-      "seconds": 6.04
+      "seconds": 5.76
     },
     {
       "category": "health-fitness-tools",
@@ -1719,7 +1719,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'caloriesBurned', 'kilojoules', 'metValue'], 635B); negative checks ok (input, bad options, oversized)",
       "out_name": "calories-burned-activity-calculator.json",
-      "seconds": 5.9
+      "seconds": 5.85
     },
     {
       "category": "health-fitness-tools",
@@ -1729,7 +1729,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'vo2MaxMlKgMin', 'approxPercentile', 'fitnessLevel'], 294B); negative checks ok (input, bad options, oversized)",
       "out_name": "vo2-max-fitness-estimator.json",
-      "seconds": 6.02
+      "seconds": 5.72
     },
     {
       "category": "health-fitness-tools",
@@ -1739,7 +1739,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'waistToHipRatio', 'whrCategory', 'waistToHeightRatio'], 304B); negative checks ok (input, bad options, oversized)",
       "out_name": "waist-to-hip-height-ratio-calculator.json",
-      "seconds": 5.97
+      "seconds": 5.69
     },
     {
       "category": "health-fitness-tools",
@@ -1749,7 +1749,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'averageIdealKg', 'healthyBmiRangeKg', 'leanBodyMassBoerKg'], 771B); negative checks ok (input, bad options, oversized)",
       "out_name": "ideal-body-weight-lean-mass-calculator.json",
-      "seconds": 5.93
+      "seconds": 5.92
     },
     {
       "category": "health-fitness-tools",
@@ -1759,7 +1759,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalMl', 'totalLitres', 'totalFlOz'], 871B); negative checks ok (input, bad options, oversized)",
       "out_name": "daily-water-hydration-calculator.json",
-      "seconds": 6.11
+      "seconds": 5.79
     },
     {
       "category": "health-fitness-tools",
@@ -1769,7 +1769,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'epley', 'brzycki', 'averageOneRepMax'], 1149B); negative checks ok (input, bad options, oversized)",
       "out_name": "one-rep-max-strength-calculator.json",
-      "seconds": 6.07
+      "seconds": 5.72
     },
     {
       "category": "health-fitness-tools",
@@ -1779,7 +1779,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'maxHeartRate', 'heartRateReserve', 'restingHeartRate'], 902B); negative checks ok (input, bad options, oversized)",
       "out_name": "heart-rate-training-zones-calculator.json",
-      "seconds": 6.1
+      "seconds": 5.72
     },
     {
       "category": "health-fitness-tools",
@@ -1789,7 +1789,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalTime', 'paceMinPerKm', 'paceMinPerMile'], 1064B); negative checks ok (input, bad options, oversized)",
       "out_name": "running-pace-split-race-predictor.json",
-      "seconds": 6.24
+      "seconds": 5.59
     },
     {
       "category": "health-fitness-tools",
@@ -1799,7 +1799,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'proteinG', 'carbsG', 'fatG'], 671B); negative checks ok (input, bad options, oversized)",
       "out_name": "macro-nutrient-split-calculator.json",
-      "seconds": 6.2
+      "seconds": 5.69
     },
     {
       "category": "cooking-recipe-tools",
@@ -1809,7 +1809,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'items', 'lines', 'inputLines'], 457B); negative checks ok (input, bad options, oversized)",
       "out_name": "meal-prep-grocery-list-aggregator.json",
-      "seconds": 5.93
+      "seconds": 5.81
     },
     {
       "category": "cooking-recipe-tools",
@@ -1819,7 +1819,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'food', 'thawHours', 'fridgeHours'], 524B); negative checks ok (input, bad options, oversized)",
       "out_name": "freezing-thawing-time-calculator.json",
-      "seconds": 6.08
+      "seconds": 5.68
     },
     {
       "category": "cooking-recipe-tools",
@@ -1829,7 +1829,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'ovenOrStovetopMinutes', 'slowCookerLowHours', 'slowCookerHighHours'], 448B); negative checks ok (input, bad options, oversized)",
       "out_name": "pressure-cooker-slow-cooker-converter.json",
-      "seconds": 6.07
+      "seconds": 5.73
     },
     {
       "category": "cooking-recipe-tools",
@@ -1839,7 +1839,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'drinks', 'liquidMlPerDrink', 'dilutionWaterMl'], 695B); negative checks ok (input, bad options, oversized)",
       "out_name": "cocktail-batch-party-scaler.json",
-      "seconds": 5.85
+      "seconds": 5.55
     },
     {
       "category": "cooking-recipe-tools",
@@ -1849,7 +1849,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'dryGrams', 'cookedGrams', 'yieldRatio'], 302B); negative checks ok (input, bad options, oversized)",
       "out_name": "pasta-rice-dry-to-cooked-calculator.json",
-      "seconds": 5.9
+      "seconds": 5.58
     },
     {
       "category": "cooking-recipe-tools",
@@ -1859,7 +1859,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'sugarCups', 'sugarGrams', 'replacements'], 1557B); negative checks ok (input, bad options, oversized)",
       "out_name": "sugar-sweetener-conversion-calculator.json",
-      "seconds": 5.88
+      "seconds": 5.38
     },
     {
       "category": "cooking-recipe-tools",
@@ -1869,7 +1869,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'grams', 'cups', 'sticks'], 270B); negative checks ok (input, bad options, oversized)",
       "out_name": "butter-oil-cup-stick-gram-converter.json",
-      "seconds": 6.18
+      "seconds": 5.57
     },
     {
       "category": "cooking-recipe-tools",
@@ -1879,7 +1879,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'freshGrams', 'activeDryGrams', 'instantGrams'], 385B); negative checks ok (input, bad options, oversized)",
       "out_name": "yeast-fresh-active-instant-converter.json",
-      "seconds": 6.74
+      "seconds": 5.43
     },
     {
       "category": "cooking-recipe-tools",
@@ -1889,7 +1889,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'newTemperature', 'newTemperatureOtherUnit', 'newMinutes'], 307B); negative checks ok (input, bad options, oversized)",
       "out_name": "oven-convection-air-fryer-converter.json",
-      "seconds": 6.35
+      "seconds": 5.38
     },
     {
       "category": "cooking-recipe-tools",
@@ -1899,7 +1899,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'kcalPerServing', 'proteinPerServingG', 'carbsPerServingG'], 1520B); negative checks ok (input, bad options, oversized)",
       "out_name": "food-nutrition-macro-per-serving-calculator.json",
-      "seconds": 6.54
+      "seconds": 5.56
     },
     {
       "category": "cooking-recipe-tools",
@@ -1909,7 +1909,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalCost', 'costPerServing', 'menuPriceAtTargetFoodCost'], 535B); negative checks ok (input, bad options, oversized)",
       "out_name": "recipe-cost-per-serving-calculator.json",
-      "seconds": 6.35
+      "seconds": 5.35
     },
     {
       "category": "cooking-recipe-tools",
@@ -1919,7 +1919,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'ingredient', 'scale', 'note'], 442B); negative checks ok (input, bad options, oversized)",
       "out_name": "ingredient-substitution-finder.json",
-      "seconds": 6.42
+      "seconds": 6.39
     },
     {
       "category": "cooking-recipe-tools",
@@ -1929,7 +1929,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'saltGrams', 'sugarGrams', 'finalSaltPercentOfSolution'], 320B); negative checks ok (input, bad options, oversized)",
       "out_name": "brine-cure-salt-ratio-calculator.json",
-      "seconds": 6.14
+      "seconds": 5.33
     },
     {
       "category": "cooking-recipe-tools",
@@ -1939,7 +1939,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'cookingMinutes', 'cookingTime', 'targetInternalTempC'], 404B); negative checks ok (input, bad options, oversized)",
       "out_name": "meat-roast-cooking-time-calculator.json",
-      "seconds": 5.34
+      "seconds": 5.29
     },
     {
       "category": "cooking-recipe-tools",
@@ -1949,7 +1949,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalDoughGrams', 'flourGrams', 'waterGrams'], 595B); negative checks ok (input, bad options, oversized)",
       "out_name": "pizza-dough-ball-calculator.json",
-      "seconds": 5.92
+      "seconds": 5.33
     },
     {
       "category": "cooking-recipe-tools",
@@ -1959,7 +1959,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'coffeeGrams', 'waterMl', 'ratio'], 269B); negative checks ok (input, bad options, oversized)",
       "out_name": "coffee-brew-ratio-calculator.json",
-      "seconds": 5.7
+      "seconds": 5.16
     },
     {
       "category": "cooking-recipe-tools",
@@ -1969,7 +1969,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalFlourGrams', 'totalWaterGrams', 'trueHydrationPercent'], 410B); negative checks ok (input, bad options, oversized)",
       "out_name": "sourdough-hydration-levain-calculator.json",
-      "seconds": 5.73
+      "seconds": 5.22
     },
     {
       "category": "cooking-recipe-tools",
@@ -1979,7 +1979,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'volumeRatio', 'recipeVolumeCubicInches', 'yourVolumeCubicInches'], 509B); negative checks ok (input, bad options, oversized)",
       "out_name": "baking-pan-size-converter.json",
-      "seconds": 5.93
+      "seconds": 4.22
     },
     {
       "category": "cooking-recipe-tools",
@@ -1989,7 +1989,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'flourGrams', 'waterGrams', 'totalDoughGrams'], 554B); negative checks ok (input, bad options, oversized)",
       "out_name": "bakers-percentage-dough-calculator.json",
-      "seconds": 6.01
+      "seconds": 4.94
     },
     {
       "category": "cooking-recipe-tools",
@@ -1999,7 +1999,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'factor', 'linesScaled', 'linesLeftAsIs'], 985B); negative checks ok (input, bad options, oversized)",
       "out_name": "recipe-serving-scaler.json",
-      "seconds": 5.92
+      "seconds": 4.82
     },
     {
       "category": "audio-tools",
@@ -2009,7 +2009,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "voiceover-mix.mp3",
-      "seconds": 6.46
+      "seconds": 5.84
     },
     {
       "category": "audio-tools",
@@ -2019,7 +2019,7 @@
       "http": 200,
       "detail": "Valid ZIP (2 entries, 35136B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-segments.zip",
-      "seconds": 6.61
+      "seconds": 5.41
     },
     {
       "category": "audio-tools",
@@ -2029,7 +2029,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-karaoke.mp3",
-      "seconds": 6.92
+      "seconds": 5.26
     },
     {
       "category": "audio-tools",
@@ -2039,7 +2039,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-panned.mp3",
-      "seconds": 7.85
+      "seconds": 5.94
     },
     {
       "category": "audio-tools",
@@ -2049,7 +2049,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-eq.mp3",
-      "seconds": 8.31
+      "seconds": 5.71
     },
     {
       "category": "audio-tools",
@@ -2059,7 +2059,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-cleaned.mp3",
-      "seconds": 8.42
+      "seconds": 5.75
     },
     {
       "category": "audio-tools",
@@ -2069,7 +2069,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'container', 'formatName', 'codec'], 494B); negative checks ok (input, bad options, oversized)",
       "out_name": "audio-inspector-ffprobe.json",
-      "seconds": 8.23
+      "seconds": 18.22
     },
     {
       "category": "audio-tools",
@@ -2079,7 +2079,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'tagCount', 'title', 'artist'], 238B); negative checks ok (input, bad options, oversized)",
       "out_name": "audio-metadata-tag-editor.json",
-      "seconds": 8.14
+      "seconds": 3.14
     },
     {
       "category": "audio-tools",
@@ -2089,7 +2089,7 @@
       "http": 200,
       "detail": "Valid PNG (1200x300, 8869B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-waveform.png",
-      "seconds": 7.81
+      "seconds": 5.27
     },
     {
       "category": "audio-tools",
@@ -2099,7 +2099,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=2.00s, audio:aac, 33029B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-ringtone.m4r",
-      "seconds": 7.24
+      "seconds": 4.81
     },
     {
       "category": "audio-tools",
@@ -2109,7 +2109,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-mono.mp3",
-      "seconds": 6.55
+      "seconds": 3.18
     },
     {
       "category": "audio-tools",
@@ -2119,7 +2119,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-faded.mp3",
-      "seconds": 6.56
+      "seconds": 5.04
     },
     {
       "category": "audio-tools",
@@ -2129,7 +2129,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=2.90s, audio:pcm_s16le, 511622B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample_silence-trimmed.wav",
-      "seconds": 6.96
+      "seconds": 5.39
     },
     {
       "category": "audio-tools",
@@ -2139,7 +2139,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-reversed.mp3",
-      "seconds": 6.73
+      "seconds": 3.31
     },
     {
       "category": "audio-tools",
@@ -2149,7 +2149,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=2.43s, audio:mp3, 58975B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-speed-1.25x.mp3",
-      "seconds": 6.65
+      "seconds": 5.41
     },
     {
       "category": "audio-tools",
@@ -2159,7 +2159,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-volume.mp3",
-      "seconds": 6.95
+      "seconds": 5.51
     },
     {
       "category": "audio-tools",
@@ -2169,7 +2169,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 48944B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-small.mp3",
-      "seconds": 6.81
+      "seconds": 3.7
     },
     {
       "category": "audio-tools",
@@ -2179,7 +2179,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=5.54s, audio:mp3, 133581B); negative checks ok (input, bad options, oversized)",
       "out_name": "joined-2-tracks.mp3",
-      "seconds": 6.89
+      "seconds": 5.26
     },
     {
       "category": "audio-tools",
@@ -2189,7 +2189,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=1.54s, audio:mp3, 37659B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-trimmed.mp3",
-      "seconds": 6.53
+      "seconds": 5.47
     },
     {
       "category": "audio-tools",
@@ -2199,7 +2199,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.03s, audio:mp3, 73394B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-converted.mp3",
-      "seconds": 6.62
+      "seconds": 3.19
     },
     {
       "category": "video-tools",
@@ -2209,7 +2209,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=5.52s, video:h264, 19119B); negative checks ok (input, bad options, oversized)",
       "out_name": "slideshow.mp4",
-      "seconds": 8.81
+      "seconds": 6.48
     },
     {
       "category": "video-tools",
@@ -2219,7 +2219,7 @@
       "http": 200,
       "detail": "Valid ZIP (2 entries, 63758B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-segments.zip",
-      "seconds": 6.98
+      "seconds": 5.24
     },
     {
       "category": "video-tools",
@@ -2229,7 +2229,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 64970B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-subtitled.mp4",
-      "seconds": 7.58
+      "seconds": 5.88
     },
     {
       "category": "video-tools",
@@ -2239,7 +2239,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 66313B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-30fps.mp4",
-      "seconds": 8.62
+      "seconds": 5.82
     },
     {
       "category": "video-tools",
@@ -2249,7 +2249,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 66109B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-pixelate.mp4",
-      "seconds": 7.71
+      "seconds": 6.53
     },
     {
       "category": "video-tools",
@@ -2259,7 +2259,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 63509B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-sepia.mp4",
-      "seconds": 7.67
+      "seconds": 6.03
     },
     {
       "category": "video-tools",
@@ -2269,7 +2269,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 68015B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-adjusted.mp4",
-      "seconds": 20.0
+      "seconds": 5.85
     },
     {
       "category": "video-tools",
@@ -2279,7 +2279,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.02s, video:h264,audio:aac, 68789B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-faded.mp4",
-      "seconds": 6.89
+      "seconds": 5.54
     },
     {
       "category": "video-tools",
@@ -2289,7 +2289,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.02s, video:h264,audio:aac, 66141B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-reversed.mp4",
-      "seconds": 7.08
+      "seconds": 5.66
     },
     {
       "category": "video-tools",
@@ -2299,7 +2299,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=9.10s, video:h264,audio:aac, 188222B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-loop.mp4",
-      "seconds": 7.51
+      "seconds": 5.81
     },
     {
       "category": "video-tools",
@@ -2309,7 +2309,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 52055B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-cropped.mp4",
-      "seconds": 19.87
+      "seconds": 5.58
     },
     {
       "category": "video-tools",
@@ -2319,7 +2319,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'container', 'durationSeconds', 'fileBytes'], 1043B); negative checks ok (input, bad options, oversized)",
       "out_name": "video-metadata-inspector-stripper.json",
-      "seconds": 7.22
+      "seconds": 5.46
     },
     {
       "category": "video-tools",
@@ -2329,7 +2329,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 63834B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-watermarked.mp4",
-      "seconds": 7.18
+      "seconds": 5.82
     },
     {
       "category": "video-tools",
@@ -2339,7 +2339,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 67933B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-rotated.mp4",
-      "seconds": 5.46
+      "seconds": 5.57
     },
     {
       "category": "video-tools",
@@ -2349,7 +2349,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=1.51s, video:h264,audio:aac, 37871B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-2x.mp4",
-      "seconds": 18.01
+      "seconds": 5.67
     },
     {
       "category": "video-tools",
@@ -2359,7 +2359,7 @@
       "http": 200,
       "detail": "Valid JPEG (320x240, 8970B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-frame.jpg",
-      "seconds": 17.88
+      "seconds": 5.61
     },
     {
       "category": "video-tools",
@@ -2369,7 +2369,7 @@
       "http": 200,
       "detail": "Valid GIF (160x120, 28531B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample.gif",
-      "seconds": 3.32
+      "seconds": 5.57
     },
     {
       "category": "video-tools",
@@ -2379,7 +2379,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 66627B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-audio.mp4",
-      "seconds": 17.43
+      "seconds": 6.28
     },
     {
       "category": "video-tools",
@@ -2389,7 +2389,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264, 16805B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-muted.mp4",
-      "seconds": 17.31
+      "seconds": 5.62
     },
     {
       "category": "video-tools",
@@ -2399,7 +2399,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.06s, audio:mp3, 74124B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample.mp3",
-      "seconds": 2.18
+      "seconds": 5.64
     },
     {
       "category": "video-tools",
@@ -2409,7 +2409,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.00s, video:h264,audio:aac, 97874B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-960x720.mp4",
-      "seconds": 2.81
+      "seconds": 7.57
     },
     {
       "category": "video-tools",
@@ -2419,7 +2419,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=5.53s, video:h264,audio:aac, 111226B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-merged.mp4",
-      "seconds": 2.73
+      "seconds": 6.27
     },
     {
       "category": "video-tools",
@@ -2429,7 +2429,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=1.50s, video:h264,audio:aac, 36631B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-cut.mp4",
-      "seconds": 19.59
+      "seconds": 6.0
     },
     {
       "category": "video-tools",
@@ -2439,7 +2439,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.02s, video:h264,audio:aac, 53635B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-compressed.mp4",
-      "seconds": 2.24
+      "seconds": 6.65
     },
     {
       "category": "video-tools",
@@ -2449,7 +2449,7 @@
       "http": 200,
       "detail": "ffprobe ok (dur=3.02s, video:h264,audio:aac, 65083B); negative checks ok (input, bad options, oversized)",
       "out_name": "sample-converted.mp4",
-      "seconds": 2.99
+      "seconds": 6.65
     },
     {
       "category": "database-tools",
@@ -2459,7 +2459,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'high', 'medium', 'low'], 1027B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-static-safety-lint-checker.json",
-      "seconds": 2.86
+      "seconds": 5.92
     },
     {
       "category": "database-tools",
@@ -2469,7 +2469,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'rows', 'tables', 'columns'], 276B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-insert-to-json-csv-converter.json",
-      "seconds": 3.17
+      "seconds": 5.77
     },
     {
       "category": "database-tools",
@@ -2479,7 +2479,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'matches', 'firstMatch', 'results'], 157B); negative checks ok (input, bad options, oversized)",
       "out_name": "jsonb-path-query-tester.json",
-      "seconds": 3.16
+      "seconds": 5.55
     },
     {
       "category": "database-tools",
@@ -2499,7 +2499,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'backup', 'restore', 'passwordNote'], 406B); negative checks ok (input, bad options, oversized)",
       "out_name": "db-backup-restore-command-builder.json",
-      "seconds": 5.81
+      "seconds": 5.74
     },
     {
       "category": "database-tools",
@@ -2509,7 +2509,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'items', 'duplicatesRemoved', 'lists'], 146B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-in-clause-list-formatter.json",
-      "seconds": 4.3
+      "seconds": 5.46
     },
     {
       "category": "database-tools",
@@ -2519,7 +2519,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'queries', 'suggestions', 'note'], 717B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-index-advisor-checker.json",
-      "seconds": 4.77
+      "seconds": 5.52
     },
     {
       "category": "database-tools",
@@ -2529,7 +2529,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'changed', 'notes', 'sql'], 302B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-dialect-converter.json",
-      "seconds": 5.93
+      "seconds": 6.08
     },
     {
       "category": "database-tools",
@@ -2539,7 +2539,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'rows', 'sql'], 947B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-mock-seed-data-generator.json",
-      "seconds": 4.35
+      "seconds": 6.22
     },
     {
       "category": "database-tools",
@@ -2549,7 +2549,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'differences', 'tablesOld', 'tablesNew'], 210B); negative checks ok (input, bad options, oversized)",
       "out_name": "sqlite-schema-diff-comparator.json",
-      "seconds": 4.98
+      "seconds": 6.25
     },
     {
       "category": "database-tools",
@@ -2559,7 +2559,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'stages', 'pipelineJson', 'mongosh'], 752B); negative checks ok (input, bad options, oversized)",
       "out_name": "mongodb-query-aggregation-builder.json",
-      "seconds": 6.2
+      "seconds": 6.34
     },
     {
       "category": "database-tools",
@@ -2569,7 +2569,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'bytesPerKey', 'totalBytes', 'totalHuman'], 391B); negative checks ok (input, bad options, oversized)",
       "out_name": "redis-memory-ttl-estimator.json",
-      "seconds": 6.3
+      "seconds": 6.46
     },
     {
       "category": "database-tools",
@@ -2579,7 +2579,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'steps', 'sequentialScans', 'highestCost'], 534B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-explain-plan-formatter.json",
-      "seconds": 6.1
+      "seconds": 6.57
     },
     {
       "category": "database-tools",
@@ -2589,7 +2589,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'uri', 'maskedUri', 'port'], 299B); negative checks ok (input, bad options, oversized)",
       "out_name": "db-connection-string-builder-parser.json",
-      "seconds": 6.24
+      "seconds": 6.18
     },
     {
       "category": "database-tools",
@@ -2599,7 +2599,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'tables', 'relationships', 'mermaid'], 361B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-ddl-to-mermaid-erd.json",
-      "seconds": 5.97
+      "seconds": 6.17
     },
     {
       "category": "database-tools",
@@ -2609,7 +2609,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'beforeChars', 'afterChars', 'sql'], 182B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-minifier-compressor.json",
-      "seconds": 5.73
+      "seconds": 6.28
     },
     {
       "category": "database-tools",
@@ -2619,7 +2619,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'columns', 'rows', 'inserts'], 653B); negative checks ok (input, bad options, oversized)",
       "out_name": "json-csv-to-sql-ddl-inserts.json",
-      "seconds": 5.88
+      "seconds": 6.01
     },
     {
       "category": "database-tools",
@@ -2629,7 +2629,7 @@
       "http": 200,
       "detail": "Valid CSV (3x3, 48B); negative checks ok (input, bad options, oversized)",
       "out_name": "items.csv",
-      "seconds": 6.04
+      "seconds": 6.1
     },
     {
       "category": "database-tools",
@@ -2639,7 +2639,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'columns', 'ddl'], 315B); negative checks ok (input, bad options, oversized)",
       "out_name": "sql-create-table-ddl-builder.json",
-      "seconds": 6.16
+      "seconds": 6.13
     },
     {
       "category": "database-tools",
@@ -2649,7 +2649,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'rowCount', 'truncated', 'columns'], 256B); negative checks ok (input, bad options, oversized)",
       "out_name": "sqlite-readonly-query-runner.json",
-      "seconds": 6.23
+      "seconds": 6.13
     },
     {
       "category": "system-admin-tools",
@@ -2659,7 +2659,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'matches', 'results', 'rangeNote'], 288B); negative checks ok (input, bad options, oversized)",
       "out_name": "well-known-port-protocol-lookup.json",
-      "seconds": 5.99
+      "seconds": 6.12
     },
     {
       "category": "system-admin-tools",
@@ -2669,7 +2669,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'xmxMB', 'xmsMB', 'containerMemLimitMB'], 536B); negative checks ok (input, bad options, oversized)",
       "out_name": "jvm-heap-memory-swap-calculator.json",
-      "seconds": 6.26
+      "seconds": 6.23
     },
     {
       "category": "system-admin-tools",
@@ -2679,7 +2679,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'monthlyTB', 'monthlyGB', 'dailyGB'], 359B); negative checks ok (input, bad options, oversized)",
       "out_name": "server-bandwidth-transfer-calculator.json",
-      "seconds": 6.04
+      "seconds": 6.38
     },
     {
       "category": "system-admin-tools",
@@ -2689,7 +2689,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'usableTB', 'usableTiB', 'rawTB'], 399B); negative checks ok (input, bad options, oversized)",
       "out_name": "raid-disk-capacity-iops-calculator.json",
-      "seconds": 5.86
+      "seconds": 6.34
     },
     {
       "category": "system-admin-tools",
@@ -2699,7 +2699,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'entries', 'levelCounts', 'shownEntries'], 742B); negative checks ok (input, bad options, oversized)",
       "out_name": "log-level-stacktrace-filter.json",
-      "seconds": 6.07
+      "seconds": 6.52
     },
     {
       "category": "system-admin-tools",
@@ -2709,7 +2709,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'workflow', 'saveAs', 'note'], 611B); negative checks ok (input, bad options, oversized)",
       "out_name": "github-actions-ci-workflow-generator.json",
-      "seconds": 5.87
+      "seconds": 6.32
     },
     {
       "category": "system-admin-tools",
@@ -2719,7 +2719,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'stacks', 'rules', 'gitignore'], 620B); negative checks ok (input, bad options, oversized)",
       "out_name": "gitignore-template-generator.json",
-      "seconds": 5.8
+      "seconds": 6.31
     },
     {
       "category": "system-admin-tools",
@@ -2729,7 +2729,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'hosts', 'config', 'permissions'], 578B); negative checks ok (input, bad options, oversized)",
       "out_name": "ssh-config-file-generator.json",
-      "seconds": 6.08
+      "seconds": 6.33
     },
     {
       "category": "system-admin-tools",
@@ -2739,7 +2739,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'addresses', 'duplicatesRemoved', 'conflicts'], 456B); negative checks ok (input, bad options, oversized)",
       "out_name": "hosts-file-formatter-deduplicator.json",
-      "seconds": 6.0
+      "seconds": 6.02
     },
     {
       "category": "system-admin-tools",
@@ -2749,7 +2749,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'config', 'protocols', 'note'], 780B); negative checks ok (input, bad options, oversized)",
       "out_name": "tls-ssl-cipher-config-generator.json",
-      "seconds": 5.67
+      "seconds": 6.07
     },
     {
       "category": "system-admin-tools",
@@ -2759,7 +2759,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'command', 'warnings', 'note'], 207B); negative checks ok (input, bad options, oversized)",
       "out_name": "linux-cli-command-builder.json",
-      "seconds": 6.03
+      "seconds": 5.98
     },
     {
       "category": "system-admin-tools",
@@ -2769,7 +2769,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'lines', 'skippedLines', 'totalBytes'], 1182B); negative checks ok (input, bad options, oversized)",
       "out_name": "nginx-apache-access-log-analyzer.json",
-      "seconds": 5.89
+      "seconds": 6.08
     },
     {
       "category": "system-admin-tools",
@@ -2779,7 +2779,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'onlyInFirst', 'onlyInSecond', 'changedKeys'], 353B); negative checks ok (input, bad options, oversized)",
       "out_name": "env-diff-example-sanitizer.json",
-      "seconds": 5.77
+      "seconds": 6.3
     },
     {
       "category": "system-admin-tools",
@@ -2789,7 +2789,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'manifests', 'yaml', 'apply'], 1642B); negative checks ok (input, bad options, oversized)",
       "out_name": "kubernetes-yaml-manifest-generator.json",
-      "seconds": 5.91
+      "seconds": 6.14
     },
     {
       "category": "system-admin-tools",
@@ -2799,7 +2799,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'cron', 'onCalendar', 'firstRun'], 509B); negative checks ok (input, bad options, oversized)",
       "out_name": "cron-next-runs-systemd-converter.json",
-      "seconds": 5.89
+      "seconds": 6.01
     },
     {
       "category": "system-admin-tools",
@@ -2809,7 +2809,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'serviceFile', 'saveServiceAs', 'timerFile'], 880B); negative checks ok (input, bad options, oversized)",
       "out_name": "systemd-service-timer-generator.json",
-      "seconds": 6.0
+      "seconds": 6.08
     },
     {
       "category": "system-admin-tools",
@@ -2819,7 +2819,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'htaccess', 'note'], 1610B); negative checks ok (input, bad options, oversized)",
       "out_name": "apache-htaccess-rule-generator.json",
-      "seconds": 6.17
+      "seconds": 5.91
     },
     {
       "category": "system-admin-tools",
@@ -2829,7 +2829,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'config', 'saveAs', 'next'], 1464B); negative checks ok (input, bad options, oversized)",
       "out_name": "nginx-server-block-generator.json",
-      "seconds": 6.11
+      "seconds": 6.09
     },
     {
       "category": "system-admin-tools",
@@ -2839,7 +2839,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'services', 'errors', 'startOrder'], 751B); negative checks ok (input, bad options, oversized)",
       "out_name": "docker-compose-validator-mapper.json",
-      "seconds": 6.12
+      "seconds": 6.06
     },
     {
       "category": "system-admin-tools",
@@ -2849,7 +2849,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'high', 'medium', 'low'], 1645B); negative checks ok (input, bad options, oversized)",
       "out_name": "dockerfile-linter-best-practices.json",
-      "seconds": 6.17
+      "seconds": 5.92
     },
     {
       "category": "api-integration-tools",
@@ -2859,7 +2859,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'operations', 'variables', 'variablesJson'], 699B); negative checks ok (input, bad options, oversized)",
       "out_name": "graphql-variables-extractor.json",
-      "seconds": 6.13
+      "seconds": 6.11
     },
     {
       "category": "api-integration-tools",
@@ -2869,7 +2869,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'headers', 'noticeDays', 'note'], 503B); negative checks ok (input, bad options, oversized)",
       "out_name": "api-versioning-deprecation-header-builder.json",
-      "seconds": 5.88
+      "seconds": 6.25
     },
     {
       "category": "api-integration-tools",
@@ -2879,7 +2879,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['kind', 'method', 'target', 'path'], 770B); negative checks ok (input, bad options, oversized)",
       "out_name": "http-raw-request-response-parser.json",
-      "seconds": 5.76
+      "seconds": 6.08
     },
     {
       "category": "api-integration-tools",
@@ -2889,7 +2889,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'events', 'comments', 'lastEventId'], 724B); negative checks ok (input, bad options, oversized)",
       "out_name": "sse-event-stream-parser.json",
-      "seconds": 5.76
+      "seconds": 5.99
     },
     {
       "category": "api-integration-tools",
@@ -2899,7 +2899,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'contentType', 'body', 'bytes'], 197B); negative checks ok (input, bad options, oversized)",
       "out_name": "multipart-form-urlencoded-builder.json",
-      "seconds": 5.75
+      "seconds": 5.93
     },
     {
       "category": "api-integration-tools",
@@ -2909,7 +2909,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'samples', 'percentiles', 'meanMs'], 889B); negative checks ok (input, bad options, oversized)",
       "out_name": "api-latency-percentile-sla-calculator.json",
-      "seconds": 5.85
+      "seconds": 6.03
     },
     {
       "category": "api-integration-tools",
@@ -2919,7 +2919,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'messages', 'enums', 'fields'], 652B); negative checks ok (input, bad options, oversized)",
       "out_name": "grpc-proto-to-json-template.json",
-      "seconds": 5.72
+      "seconds": 5.93
     },
     {
       "category": "api-integration-tools",
@@ -2929,7 +2929,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'valid', 'batch', 'messages'], 318B); negative checks ok (input, bad options, oversized)",
       "out_name": "json-rpc-request-response-validator.json",
-      "seconds": 5.79
+      "seconds": 5.93
     },
     {
       "category": "api-integration-tools",
@@ -2939,7 +2939,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'headers', 'warnings', 'note'], 600B); negative checks ok (input, bad options, oversized)",
       "out_name": "http-cache-control-header-builder.json",
-      "seconds": 6.33
+      "seconds": 6.02
     },
     {
       "category": "api-integration-tools",
@@ -2949,7 +2949,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalWorstSeconds', 'totalBestSeconds', 'schedule'], 1164B); negative checks ok (input, bad options, oversized)",
       "out_name": "api-rate-limit-backoff-calculator.json",
-      "seconds": 6.27
+      "seconds": 5.99
     },
     {
       "category": "api-integration-tools",
@@ -2959,7 +2959,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'command', 'oneLine', 'note'], 604B); negative checks ok (input, bad options, oversized)",
       "out_name": "curl-command-builder.json",
-      "seconds": 6.13
+      "seconds": 6.24
     },
     {
       "category": "api-integration-tools",
@@ -2969,7 +2969,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'codeVerifier', 'codeChallenge', 'codeChallengeMethod'], 815B); negative checks ok (input, bad options, oversized)",
       "out_name": "oauth2-pkce-auth-url-builder.json",
-      "seconds": 6.18
+      "seconds": 6.26
     },
     {
       "category": "api-integration-tools",
@@ -2979,7 +2979,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'contentType', 'headers', 'body'], 1042B); negative checks ok (input, bad options, oversized)",
       "out_name": "rest-api-pagination-envelope-builder.json",
-      "seconds": 6.25
+      "seconds": 6.29
     },
     {
       "category": "api-integration-tools",
@@ -2989,7 +2989,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'schemas', 'properties', 'schema'], 1029B); negative checks ok (input, bad options, oversized)",
       "out_name": "json-to-openapi-schema-generator.json",
-      "seconds": 6.07
+      "seconds": 6.31
     },
     {
       "category": "api-integration-tools",
@@ -2999,7 +2999,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'definitions', 'typescript'], 147B); negative checks ok (input, bad options, oversized)",
       "out_name": "graphql-sdl-to-typescript-converter.json",
-      "seconds": 5.79
+      "seconds": 6.22
     },
     {
       "category": "api-integration-tools",
@@ -3009,7 +3009,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'operations', 'inputChars', 'outputChars'], 281B); negative checks ok (input, bad options, oversized)",
       "out_name": "graphql-query-formatter-minifier.json",
-      "seconds": 5.85
+      "seconds": 6.14
     },
     {
       "category": "api-integration-tools",
@@ -3019,7 +3019,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'provider', 'computedSignature', 'headerName'], 214B); negative checks ok (input, bad options, oversized)",
       "out_name": "webhook-hmac-signature-verifier.json",
-      "seconds": 5.78
+      "seconds": 5.91
     },
     {
       "category": "api-integration-tools",
@@ -3029,7 +3029,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'method', 'url', 'headers'], 413B); negative checks ok (input, bad options, oversized)",
       "out_name": "curl-to-multi-language-converter.json",
-      "seconds": 6.16
+      "seconds": 5.89
     },
     {
       "category": "api-integration-tools",
@@ -3039,7 +3039,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'collection', 'converted', 'warnings'], 324B); negative checks ok (input, bad options, oversized)",
       "out_name": "postman-collection-converter.json",
-      "seconds": 6.23
+      "seconds": 6.25
     },
     {
       "category": "api-integration-tools",
@@ -3049,7 +3049,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'specVersion', 'title', 'paths'], 973B); negative checks ok (input, bad options, oversized)",
       "out_name": "openapi-swagger-validator-lister.json",
-      "seconds": 6.19
+      "seconds": 6.28
     },
     {
       "category": "email-communication-tools",
@@ -3059,7 +3059,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'subject', 'body', 'words'], 275B); negative checks ok (input, bad options, oversized)",
       "out_name": "professional-email-template-generator.json",
-      "seconds": 6.76
+      "seconds": 6.18
     },
     {
       "category": "email-communication-tools",
@@ -3069,7 +3069,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'kept', 'typosFixed', 'removedInvalid'], 453B); negative checks ok (input, bad options, oversized)",
       "out_name": "email-list-domain-grouper-cleaner.json",
-      "seconds": 6.9
+      "seconds": 6.23
     },
     {
       "category": "email-communication-tools",
@@ -3079,7 +3079,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'from', 'to', 'subject'], 337B); negative checks ok (input, bad options, oversized)",
       "out_name": "eml-attachment-text-extractor.json",
-      "seconds": 6.94
+      "seconds": 6.28
     },
     {
       "category": "email-communication-tools",
@@ -3089,7 +3089,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'html', 'length'], 877B); negative checks ok (input, bad options, oversized)",
       "out_name": "plain-text-to-html-email-converter.json",
-      "seconds": 7.33
+      "seconds": 6.07
     },
     {
       "category": "email-communication-tools",
@@ -3099,7 +3099,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'words', 'readingMinutes', 'linkCount'], 815B); negative checks ok (input, bad options, oversized)",
       "out_name": "newsletter-reading-time-link-auditor.json",
-      "seconds": 7.4
+      "seconds": 5.92
     },
     {
       "category": "email-communication-tools",
@@ -3109,7 +3109,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'health', 'deliveryRatePct', 'bounceRatePct'], 451B); negative checks ok (input, bad options, oversized)",
       "out_name": "email-campaign-deliverability-calculator.json",
-      "seconds": 7.78
+      "seconds": 5.75
     },
     {
       "category": "email-communication-tools",
@@ -3119,7 +3119,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'json', 'limitProblems', 'note'], 923B); negative checks ok (input, bad options, oversized)",
       "out_name": "slack-discord-embed-block-builder.json",
-      "seconds": 7.54
+      "seconds": 5.88
     },
     {
       "category": "email-communication-tools",
@@ -3129,7 +3129,7 @@
       "http": 200,
       "detail": "Valid text (13 lines, 303 chars); negative checks ok (input, bad options, oversized)",
       "out_name": "contact.vcf",
-      "seconds": 7.56
+      "seconds": 6.25
     },
     {
       "category": "email-communication-tools",
@@ -3139,7 +3139,7 @@
       "http": 200,
       "detail": "Valid text (23 lines, 654 chars); negative checks ok (input, bad options, oversized)",
       "out_name": "event.ics",
-      "seconds": 7.38
+      "seconds": 6.3
     },
     {
       "category": "email-communication-tools",
@@ -3149,7 +3149,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'total', 'valid', 'invalid'], 862B); negative checks ok (input, bad options, oversized)",
       "out_name": "batch-email-syntax-role-validator.json",
-      "seconds": 6.58
+      "seconds": 6.28
     },
     {
       "category": "email-communication-tools",
@@ -3159,7 +3159,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'score', 'grade', 'subjectLength'], 598B); negative checks ok (input, bad options, oversized)",
       "out_name": "email-subject-preheader-spam-checker.json",
-      "seconds": 6.58
+      "seconds": 6.27
     },
     {
       "category": "email-communication-tools",
@@ -3169,7 +3169,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'html', 'plainText', 'note'], 2854B); negative checks ok (input, bad options, oversized)",
       "out_name": "transactional-email-inline-html-starter.json",
-      "seconds": 6.06
+      "seconds": 6.36
     },
     {
       "category": "email-communication-tools",
@@ -3179,7 +3179,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'html', 'plainText', 'htmlLength'], 2448B); negative checks ok (input, bad options, oversized)",
       "out_name": "html-email-signature-generator.json",
-      "seconds": 5.75
+      "seconds": 6.17
     },
     {
       "category": "email-communication-tools",
@@ -3189,7 +3189,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'url', 'html', 'length'], 503B); negative checks ok (input, bad options, oversized)",
       "out_name": "mailto-link-builder.json",
-      "seconds": 5.75
+      "seconds": 5.8
     },
     {
       "category": "email-communication-tools",
@@ -3199,7 +3199,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'hostName', 'recordType', 'keyInfo'], 1572B); negative checks ok (input, bad options, oversized)",
       "out_name": "dkim-dns-record-formatter.json",
-      "seconds": 5.69
+      "seconds": 5.86
     },
     {
       "category": "email-communication-tools",
@@ -3209,7 +3209,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'record', 'recordType', 'hostName'], 601B); negative checks ok (input, bad options, oversized)",
       "out_name": "dmarc-dns-record-builder-parser.json",
-      "seconds": 5.87
+      "seconds": 5.8
     },
     {
       "category": "email-communication-tools",
@@ -3219,7 +3219,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'record', 'length', 'dnsLookups'], 1180B); negative checks ok (input, bad options, oversized)",
       "out_name": "spf-dns-record-builder-checker.json",
-      "seconds": 6.04
+      "seconds": 5.81
     },
     {
       "category": "email-communication-tools",
@@ -3239,7 +3239,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'usSize', 'ukSize', 'euSize'], 277B); negative checks ok (input, bad options, oversized)",
       "out_name": "shoe-ring-clothing-gift-size-finder.json",
-      "seconds": 5.88
+      "seconds": 6.07
     },
     {
       "category": "household-daily-life-tools",
@@ -3249,7 +3249,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'checklist'], 2009B); negative checks ok (input, bad options, oversized)",
       "out_name": "home-maintenance-seasonal-checklist-pdf.json",
-      "seconds": 5.95
+      "seconds": 6.18
     },
     {
       "category": "household-daily-life-tools",
@@ -3259,7 +3259,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'totalBudget', 'sumOfCaps', 'totalSpent'], 785B); negative checks ok (input, bad options, oversized)",
       "out_name": "gift-event-budget-planner.json",
-      "seconds": 5.96
+      "seconds": 6.13
     },
     {
       "category": "household-daily-life-tools",
@@ -3269,7 +3269,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'diameterChangePct', 'speedometerError', 'trueSpeedWhenShown'], 720B); negative checks ok (input, bad options, oversized)",
       "out_name": "tire-size-speedometer-error-calculator.json",
-      "seconds": 6.04
+      "seconds": 6.28
     },
     {
       "category": "household-daily-life-tools",
@@ -3279,7 +3279,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'monthlyEssentials', 'targetAmount', 'currentRunwayMonths'], 310B); negative checks ok (input, bad options, oversized)",
       "out_name": "emergency-fund-runway-calculator.json",
-      "seconds": 5.92
+      "seconds": 6.31
     },
     {
       "category": "household-daily-life-tools",
@@ -3289,7 +3289,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'subtotal', 'tax', 'tip'], 484B); negative checks ok (input, bad options, oversized)",
       "out_name": "itemized-receipt-tax-tip-splitter.json",
-      "seconds": 5.99
+      "seconds": 6.13
     },
     {
       "category": "household-daily-life-tools",
@@ -3299,7 +3299,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'turnsPerPerson', 'schedule'], 1188B); negative checks ok (input, bad options, oversized)",
       "out_name": "roommate-chore-rotation-schedule-pdf.json",
-      "seconds": 6.17
+      "seconds": 6.11
     },
     {
       "category": "household-daily-life-tools",
@@ -3309,7 +3309,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'count', 'perMonth', 'perYear'], 1049B); negative checks ok (input, bad options, oversized)",
       "out_name": "subscription-tracker-annual-cost-auditor.json",
-      "seconds": 6.19
+      "seconds": 6.01
     },
     {
       "category": "household-daily-life-tools",
@@ -3319,7 +3319,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'perDayBudget', 'checklist', 'budgetSplit'], 1574B); negative checks ok (input, bad options, oversized)",
       "out_name": "travel-packing-checklist-budget-pdf.json",
-      "seconds": 6.22
+      "seconds": 5.99
     },
     {
       "category": "household-daily-life-tools",
@@ -3329,7 +3329,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'cheaper', 'difference', 'yearlyRunningSavingWithEv'], 829B); negative checks ok (input, bad options, oversized)",
       "out_name": "car-ev-vs-gas-cost-depreciation-calculator.json",
-      "seconds": 6.0
+      "seconds": 5.91
     },
     {
       "category": "household-daily-life-tools",
@@ -3339,7 +3339,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'bedAreaM2', 'soilLiters', 'soilCubicFeet'], 304B); negative checks ok (input, bad options, oversized)",
       "out_name": "garden-soil-mulch-plant-spacing-calculator.json",
-      "seconds": 6.04
+      "seconds": 6.17
     },
     {
       "category": "household-daily-life-tools",
@@ -3349,7 +3349,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'humanAgeYears', 'lifeStage', 'rerKcal'], 351B); negative checks ok (input, bad options, oversized)",
       "out_name": "pet-age-calorie-feeding-calculator.json",
-      "seconds": 6.05
+      "seconds": 6.29
     },
     {
       "category": "household-daily-life-tools",
@@ -3359,7 +3359,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'stain', 'fabric', 'steps'], 447B); negative checks ok (input, bad options, oversized)",
       "out_name": "laundry-care-symbol-stain-guide.json",
-      "seconds": 5.74
+      "seconds": 18.45
     },
     {
       "category": "household-daily-life-tools",
@@ -3369,7 +3369,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'itemsVolumeM3', 'boxCount', 'boxesVolumeM3'], 1086B); negative checks ok (input, bad options, oversized)",
       "out_name": "moving-box-truck-volume-estimator.json",
-      "seconds": 5.79
+      "seconds": 3.81
     },
     {
       "category": "household-daily-life-tools",
@@ -3379,7 +3379,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'dailyWh', 'energyForBackupWh', 'totalPeakWatts'], 951B); negative checks ok (input, bad options, oversized)",
       "out_name": "home-solar-backup-sizing-calculator.json",
-      "seconds": 5.82
+      "seconds": 5.87
     },
     {
       "category": "household-daily-life-tools",
@@ -3389,7 +3389,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'roomAreaM2', 'roomAreaFt2', 'baseBtu'], 449B); negative checks ok (input, bad options, oversized)",
       "out_name": "ac-btu-room-cooling-calculator.json",
-      "seconds": 5.81
+      "seconds": 6.1
     },
     {
       "category": "household-daily-life-tools",
@@ -3399,7 +3399,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'unit', 'monthlyVolume', 'monthlyCost'], 736B); negative checks ok (input, bad options, oversized)",
       "out_name": "water-usage-drip-leak-cost-calculator.json",
-      "seconds": 5.94
+      "seconds": 3.42
     },
     {
       "category": "household-daily-life-tools",
@@ -3409,7 +3409,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'kWhMonth', 'billMonth', 'billYear'], 1066B); negative checks ok (input, bad options, oversized)",
       "out_name": "multi-appliance-electricity-bill-estimator.json",
-      "seconds": 6.0
+      "seconds": 5.57
     },
     {
       "category": "household-daily-life-tools",
@@ -3419,7 +3419,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'balances', 'transfers', 'note'], 591B); negative checks ok (input, bad options, oversized)",
       "out_name": "group-expense-debt-settler.json",
-      "seconds": 6.04
+      "seconds": 5.8
     },
     {
       "category": "household-daily-life-tools",
@@ -3429,7 +3429,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'income', 'totalPlanned', 'unallocated'], 1236B); negative checks ok (input, bad options, oversized)",
       "out_name": "household-50-30-20-budget-planner.json",
-      "seconds": 6.1
+      "seconds": 3.58
     },
     {
       "category": "ai-prompt-utilities",
@@ -3439,7 +3439,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'cheapest', 'mostExpensive', 'matrix'], 965B); negative checks ok (input, bad options, oversized)",
       "out_name": "llm-context-price-comparison-matrix.json",
-      "seconds": 6.01
+      "seconds": 5.9
     },
     {
       "category": "ai-prompt-utilities",
@@ -3449,7 +3449,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'tokensBefore', 'tokensAfter', 'tokensSaved'], 366B); negative checks ok (input, bad options, oversized)",
       "out_name": "prompt-whitespace-token-compressor.json",
-      "seconds": 6.04
+      "seconds": 6.09
     },
     {
       "category": "ai-prompt-utilities",
@@ -3459,7 +3459,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'examples', 'skipped', 'estimatedTokens'], 487B); negative checks ok (input, bad options, oversized)",
       "out_name": "csv-to-prompt-jsonl-builder.json",
-      "seconds": 5.99
+      "seconds": 3.76
     },
     {
       "category": "ai-prompt-utilities",
@@ -3469,7 +3469,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'vectorsGB', 'hnswGraphGB', 'metadataGB'], 465B); negative checks ok (input, bad options, oversized)",
       "out_name": "embedding-vector-storage-calculator.json",
-      "seconds": 5.89
+      "seconds": 5.86
     },
     {
       "category": "ai-prompt-utilities",
@@ -3489,7 +3489,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'valid', 'toolCount', 'errors'], 357B); negative checks ok (input, bad options, oversized)",
       "out_name": "tool-function-calling-schema-validator.json",
-      "seconds": 6.07
+      "seconds": 5.76
     },
     {
       "category": "ai-prompt-utilities",
@@ -3499,7 +3499,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'redactedCount', 'byType', 'cleanText'], 459B); negative checks ok (input, bad options, oversized)",
       "out_name": "prompt-pii-secret-scrubber.json",
-      "seconds": 5.91
+      "seconds": 6.04
     },
     {
       "category": "ai-prompt-utilities",
@@ -3509,7 +3509,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'unit', 'added', 'removed'], 724B); negative checks ok (input, bad options, oversized)",
       "out_name": "prompt-ab-diff-comparator.json",
-      "seconds": 6.06
+      "seconds": 5.91
     },
     {
       "category": "ai-prompt-utilities",
@@ -3519,7 +3519,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'chunkCount', 'largestChunkTokens', 'smallestChunkTokens'], 1006B); negative checks ok (input, bad options, oversized)",
       "out_name": "rag-text-chunker-preview.json",
-      "seconds": 6.11
+      "seconds": 5.98
     },
     {
       "category": "ai-prompt-utilities",
@@ -3529,7 +3529,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'prompt', 'estimatedTokens', 'exampleCount'], 507B); negative checks ok (input, bad options, oversized)",
       "out_name": "xml-tag-prompt-wrapper.json",
-      "seconds": 5.96
+      "seconds": 6.24
     },
     {
       "category": "ai-prompt-utilities",
@@ -3539,7 +3539,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'schema', 'topLevelFields', 'note'], 880B); negative checks ok (input, bad options, oversized)",
       "out_name": "structured-output-json-schema-builder.json",
-      "seconds": 6.09
+      "seconds": 6.07
     },
     {
       "category": "ai-prompt-utilities",
@@ -3549,7 +3549,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'costPerCall', 'costPerDay', 'costPerMonth30'], 471B); negative checks ok (input, bad options, oversized)",
       "out_name": "llm-api-cost-throughput-calculator.json",
-      "seconds": 6.22
+      "seconds": 6.18
     },
     {
       "category": "ai-prompt-utilities",
@@ -3559,7 +3559,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'markdown', 'estimatedTokens'], 179B); negative checks ok (input, bad options, oversized)",
       "out_name": "chat-transcript-json-markdown-converter.json",
-      "seconds": 6.12
+      "seconds": 6.22
     },
     {
       "category": "ai-prompt-utilities",
@@ -3569,7 +3569,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'examples', 'valid', 'invalid'], 250B); negative checks ok (input, bad options, oversized)",
       "out_name": "finetuning-jsonl-validator-counter.json",
-      "seconds": 6.05
+      "seconds": 6.15
     },
     {
       "category": "ai-prompt-utilities",
@@ -3579,7 +3579,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'variables', 'count', 'totalEstimatedTokens'], 365B); negative checks ok (input, bad options, oversized)",
       "out_name": "prompt-template-variable-expander.json",
-      "seconds": 6.14
+      "seconds": 5.86
     },
     {
       "category": "ai-prompt-utilities",
@@ -3589,7 +3589,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'estimatedTokens', 'lowEstimate', 'highEstimate'], 968B); negative checks ok (input, bad options, oversized)",
       "out_name": "llm-token-context-window-estimator.json",
-      "seconds": 6.02
+      "seconds": 5.95
     },
     {
       "category": "legal-compliance-tools",
@@ -3599,7 +3599,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'document', 'sections', 'disclaimer'], 977B); negative checks ok (input, bad options, oversized)",
       "out_name": "website-imprint-legal-notice-generator.json",
-      "seconds": 5.97
+      "seconds": 5.89
     },
     {
       "category": "legal-compliance-tools",
@@ -3609,7 +3609,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'document', 'rowCount', 'warnings'], 1233B); negative checks ok (input, bad options, oversized)",
       "out_name": "data-retention-schedule-builder.json",
-      "seconds": 5.99
+      "seconds": 5.85
     },
     {
       "category": "legal-compliance-tools",
@@ -3619,7 +3619,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'document', 'types', 'disclaimer'], 1258B); negative checks ok (input, bad options, oversized)",
       "out_name": "affiliate-disclosure-disclaimer-generator.json",
-      "seconds": 5.92
+      "seconds": 5.82
     },
     {
       "category": "legal-compliance-tools",
@@ -3629,7 +3629,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'document', 'standard', 'disclaimer'], 1747B); negative checks ok (input, bad options, oversized)",
       "out_name": "wcag-accessibility-statement-generator.json",
-      "seconds": 6.02
+      "seconds": 5.82
     },
     {
       "category": "legal-compliance-tools",
@@ -3639,7 +3639,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'document', 'vendorCount', 'regions'], 1172B); negative checks ok (input, bad options, oversized)",
       "out_name": "subprocessor-list-page-generator.json",
-      "seconds": 6.07
+      "seconds": 6.32
     },
     {
       "category": "legal-compliance-tools",
@@ -3649,7 +3649,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'letter', 'requestRight', 'receivedOn'], 1233B); negative checks ok (input, bad options, oversized)",
       "out_name": "gdpr-dsr-response-template-generator.json",
-      "seconds": 5.96
+      "seconds": 6.32
     },
     {
       "category": "legal-compliance-tools",
@@ -3659,7 +3659,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'spdx', 'license', 'sourceFileHeader'], 1485B); negative checks ok (input, bad options, oversized)",
       "out_name": "open-source-license-file-generator.json",
-      "seconds": 6.06
+      "seconds": 6.14
     },
     {
       "category": "legal-compliance-tools",
@@ -3669,7 +3669,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'promisedUptime', 'downtimePerDay', 'downtimePerWeek'], 1328B); negative checks ok (input, bad options, oversized)",
       "out_name": "sla-uptime-downtime-calculator.json",
-      "seconds": 6.08
+      "seconds": 14.76
     },
     {
       "category": "legal-compliance-tools",
@@ -3679,7 +3679,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'notice', 'urlCount', 'checklist'], 1803B); negative checks ok (input, bad options, oversized)",
       "out_name": "dmca-takedown-notice-generator.json",
-      "seconds": 6.05
+      "seconds": 5.55
     },
     {
       "category": "legal-compliance-tools",
@@ -3689,7 +3689,7 @@
       "http": 200,
       "detail": "Valid PDF (2p, 46262B); negative checks ok (input, bad options, oversized)",
       "out_name": "service-agreement.pdf",
-      "seconds": 19.1
+      "seconds": 19.12
     },
     {
       "category": "legal-compliance-tools",
@@ -3699,7 +3699,7 @@
       "http": 200,
       "detail": "Valid PDF (2p, 46158B); negative checks ok (input, bad options, oversized)",
       "out_name": "nda-agreement.pdf",
-      "seconds": 6.08
+      "seconds": 3.51
     },
     {
       "category": "legal-compliance-tools",
@@ -3709,7 +3709,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'cookiePolicy', 'consentConfig', 'cookieCount'], 2761B); negative checks ok (input, bad options, oversized)",
       "out_name": "cookie-policy-consent-config-generator.json",
-      "seconds": 6.16
+      "seconds": 5.44
     },
     {
       "category": "legal-compliance-tools",
@@ -3719,7 +3719,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'document', 'sections', 'words'], 2492B); negative checks ok (input, bad options, oversized)",
       "out_name": "terms-of-service-generator.json",
-      "seconds": 18.47
+      "seconds": 5.7
     },
     {
       "category": "legal-compliance-tools",
@@ -3729,7 +3729,7 @@
       "http": 200,
       "detail": "Valid JSON (keys=['answer', 'document', 'sections', 'words'], 3569B); negative checks ok (input, bad options, oversized)",
       "out_name": "privacy-policy-generator.json",
-      "seconds": 8.77
+      "seconds": 3.65
     }
   ],
   "negative_failures": []

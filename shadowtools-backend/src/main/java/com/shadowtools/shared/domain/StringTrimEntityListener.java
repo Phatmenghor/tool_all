@@ -14,9 +14,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * JPA entity listener that trims all {@link String} fields before every
  * {@code INSERT} ({@link PrePersist}) and {@code UPDATE} ({@link PreUpdate}).
  *
- * <p>This is the final safety net in the trim pipeline:
+ * <p>This is the persistence-layer safety net alongside {@code WebMvcConfig}:
  * <ol>
- *   <li>JSON body  → trimmed by {@code StringTrimDeserializer} (Jackson)</li>
  *   <li>@RequestParam → trimmed by {@code WebMvcConfig} (InitBinder)</li>
  *   <li>Database write → trimmed here (JPA listener, catches anything missed above)</li>
  * </ol>

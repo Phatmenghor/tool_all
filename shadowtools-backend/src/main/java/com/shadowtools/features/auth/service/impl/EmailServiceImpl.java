@@ -4,6 +4,7 @@ import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.auth.service.EmailService;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
+import java.nio.charset.StandardCharsets;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
@@ -11,8 +12,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
-
-import java.nio.charset.StandardCharsets;
 
 @Service
 @Slf4j
@@ -95,4 +94,5 @@ public class EmailServiceImpl implements EmailService {
                 </td></tr></table></td></tr></table></body></html>
                 """.formatted(action, code, minutes);
     }
+
 }

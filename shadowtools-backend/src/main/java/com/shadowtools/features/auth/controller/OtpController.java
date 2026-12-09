@@ -1,7 +1,7 @@
 package com.shadowtools.features.auth.controller;
 
-import com.shadowtools.features.auth.dto.request.OtpSendRequest;
-import com.shadowtools.features.auth.dto.request.OtpVerifyRequest;
+import com.shadowtools.features.auth.dto.AuthDtos.OtpSendRequest;
+import com.shadowtools.features.auth.dto.AuthDtos.OtpVerifyRequest;
 import com.shadowtools.features.auth.service.EmailService;
 import com.shadowtools.features.auth.service.OtpService;
 import com.shadowtools.features.auth.service.OtpService.IssuedOtp;

@@ -2,13 +2,6 @@ package com.shadowtools.features.auth.service.impl;
 
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.auth.service.OtpService;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -21,20 +14,16 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
 
-/**
- * Redis-backed (shadowtools:otp:* keys) with a thread-safe in-memory fallback when Redis is not connected (H2 / unit tests, or a Redis outage).
- * Keys: ban:&lt;email&gt; (24 h), cooldown:&lt;email&gt; (60 s), code:&lt;email&gt;:&lt;purpose&gt; (5 min, salted SHA-256), fail:&lt;email&gt; (24 h).
- */
 @Service
 @Slf4j
 public class OtpServiceImpl implements OtpService {
-
-    public static final Duration OTP_TTL = Duration.ofMinutes(5);
-    public static final Duration COOLDOWN = Duration.ofSeconds(60);
-    public static final Duration FAIL_TTL = Duration.ofHours(24);
-    public static final Duration BAN_TTL = Duration.ofHours(24);
-    public static final int MAX_FAILS = 3;
     private static final String P = "shadowtools:otp:";
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -55,9 +44,9 @@ public class OtpServiceImpl implements OtpService {
         this.memory = new MemoryStore(clock);
     }
 
+    @Override
     // ───────────────────────────── public API ─────────────────────────────
 
-    @Override
     public IssuedOtp issue(String email, String purpose) {
         String e = norm(email), pur = purposeOf(purpose);
         requireNotBanned(e);
@@ -281,4 +270,5 @@ public class OtpServiceImpl implements OtpService {
             return e == null ? 0 : Math.max(0, (e.expiresAt - clock.millis() + 999) / 1000);
         }
     }
+
 }

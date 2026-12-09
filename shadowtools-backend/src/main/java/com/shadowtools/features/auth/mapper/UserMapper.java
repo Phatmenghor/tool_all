@@ -1,7 +1,7 @@
 package com.shadowtools.features.auth.mapper;
 
-import com.shadowtools.features.auth.dto.response.UserResponse;
-import com.shadowtools.features.auth.dto.update.UserUpdateRequest;
+import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
+import com.shadowtools.features.auth.dto.UserDtos.UserUpdateRequest;
 import com.shadowtools.features.auth.models.User;
 import com.shadowtools.shared.dto.PaginationResponse;
 import com.shadowtools.shared.mapper.PaginationMapper;

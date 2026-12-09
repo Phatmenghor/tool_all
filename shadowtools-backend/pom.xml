@@ -21,7 +21,6 @@
 		<springdoc.version>2.8.17</springdoc.version>
 		<jwt.version>0.13.0</jwt.version>
 		<lombok.version>1.18.48</lombok.version>
-		<commons-lang3.version>3.22.0</commons-lang3.version>
 		<logstash-logback.version>8.1</logstash-logback.version>
 		<bucket4j.version>8.10.1</bucket4j.version>
 		<tika.version>3.4.0</tika.version>
@@ -54,7 +53,6 @@
 		<dependency><groupId>org.springdoc</groupId><artifactId>springdoc-openapi-starter-webmvc-ui</artifactId><version>${springdoc.version}</version></dependency>
 		<dependency><groupId>com.github.ben-manes.caffeine</groupId><artifactId>caffeine</artifactId></dependency>
 		<dependency><groupId>io.micrometer</groupId><artifactId>micrometer-registry-prometheus</artifactId></dependency>
-		<dependency><groupId>org.apache.commons</groupId><artifactId>commons-lang3</artifactId><version>${commons-lang3.version}</version></dependency>
 		<dependency><groupId>org.apache.tika</groupId><artifactId>tika-core</artifactId><version>${tika.version}</version></dependency>
 		<dependency><groupId>org.jsoup</groupId><artifactId>jsoup</artifactId><version>1.18.3</version></dependency>
 		<dependency><groupId>net.logstash.logback</groupId><artifactId>logstash-logback-encoder</artifactId><version>${logstash-logback.version}</version></dependency>

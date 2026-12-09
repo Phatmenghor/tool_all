@@ -30,7 +30,7 @@
    },
    "extra": null
   },
-  "seconds": 11.84
+  "seconds": 8.4
  },
  {
   "slug": "n-up-pdf",
@@ -68,7 +68,7 @@
    },
    "extra": null
   },
-  "seconds": 9.16
+  "seconds": 9.17
  },
  {
   "slug": "pdf-booklet-maker",
@@ -104,7 +104,7 @@
    },
    "extra": null
   },
-  "seconds": 9.05
+  "seconds": 10.9
  },
  {
   "slug": "pdf-reader",
@@ -147,7 +147,7 @@
    },
    "extra": null
   },
-  "seconds": 12.03
+  "seconds": 11.86
  },
  {
   "slug": "extract-pdf-images",
@@ -176,7 +176,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.21
+  "seconds": 11.75
  },
  {
   "slug": "verify-pdf-signature",
@@ -205,7 +205,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 10.21
+  "seconds": 9.07
  },
  {
   "slug": "flatten-pdf-forms",
@@ -235,7 +235,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.71
+  "seconds": 11.43
  },
  {
   "slug": "fill-pdf-forms",
@@ -267,7 +267,7 @@
    },
    "extra": null
   },
-  "seconds": 15.33
+  "seconds": 11.32
  },
  {
   "slug": "ocr-pdf",
@@ -299,7 +299,7 @@
    },
    "extra": null
   },
-  "seconds": 17.23
+  "seconds": 13.89
  },
  {
   "slug": "repair-pdf",
@@ -328,7 +328,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 14.01
+  "seconds": 10.65
  },
  {
   "slug": "flatten-pdf",
@@ -357,7 +357,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.68
+  "seconds": 10.59
  },
  {
   "slug": "redact-pdf",
@@ -391,7 +391,7 @@
    },
    "extra": null
   },
-  "seconds": 15.53
+  "seconds": 12.41
  },
  {
   "slug": "remove-watermark",
@@ -423,7 +423,7 @@
    },
    "extra": null
   },
-  "seconds": 12.23
+  "seconds": 11.05
  },
  {
   "slug": "add-images-to-pdf",
@@ -459,7 +459,7 @@
    },
    "extra": "sample.png"
   },
-  "seconds": 12.17
+  "seconds": 11.29
  },
  {
   "slug": "add-text-to-pdf",
@@ -497,7 +497,7 @@
    },
    "extra": null
   },
-  "seconds": 12.42
+  "seconds": 11.17
  },
  {
   "slug": "split-pdf-by-page-count",
@@ -517,7 +517,7 @@
   "output": {
    "filename": "split-pdf-by-page-count_split.zip",
    "mime": "application/zip",
-   "bytes": 3410,
+   "bytes": 3408,
    "saved": "outputs/claude/pdf-tools/split-pdf-by-page-count__split-pdf-by-page-count_split.zip",
    "meta": "{\"files\":2}"
   },
@@ -530,7 +530,7 @@
    },
    "extra": null
   },
-  "seconds": 12.47
+  "seconds": 11.39
  },
  {
   "slug": "split-pdf-by-file-size",
@@ -563,7 +563,7 @@
    },
    "extra": null
   },
-  "seconds": 12.24
+  "seconds": 11.45
  },
  {
   "slug": "add-headers-and-footers",
@@ -594,7 +594,7 @@
    },
    "extra": null
   },
-  "seconds": 12.21
+  "seconds": 11.31
  },
  {
   "slug": "resize-pdf-pages",
@@ -626,7 +626,7 @@
    },
    "extra": null
   },
-  "seconds": 12.91
+  "seconds": 12.27
  },
  {
   "slug": "crop-pdf",
@@ -663,7 +663,7 @@
    },
    "extra": null
   },
-  "seconds": 12.33
+  "seconds": 12.23
  },
  {
   "slug": "markdown-to-pdf",
@@ -693,7 +693,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.04
+  "seconds": 12.31
  },
  {
   "slug": "svg-to-pdf",
@@ -711,7 +711,7 @@
   "output": {
    "filename": "svg-to-pdf.pdf",
    "mime": "application/pdf",
-   "bytes": 6213,
+   "bytes": 6215,
    "saved": "outputs/claude/pdf-tools/svg-to-pdf__svg-to-pdf.pdf",
    "meta": "{}"
   },
@@ -722,7 +722,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.41
+  "seconds": 12.53
  },
  {
   "slug": "tiff-to-pdf",
@@ -754,7 +754,7 @@
    },
    "extra": null
   },
-  "seconds": 12.07
+  "seconds": 12.6
  },
  {
   "slug": "webp-to-pdf",
@@ -787,7 +787,7 @@
    },
    "extra": null
   },
-  "seconds": 12.11
+  "seconds": 12.79
  },
  {
   "slug": "pdf-to-pdfa",
@@ -816,7 +816,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.87
+  "seconds": 13.44
  },
  {
   "slug": "pdf-to-json",
@@ -845,7 +845,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.83
+  "seconds": 13.17
  },
  {
   "slug": "pdf-to-markdown",
@@ -874,7 +874,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.42
+  "seconds": 14.6
  },
  {
   "slug": "pdf-to-csv",
@@ -903,7 +903,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.13
+  "seconds": 13.08
  },
  {
   "slug": "pdf-to-txt",
@@ -933,7 +933,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.81
+  "seconds": 12.91
  },
  {
   "slug": "pdf-to-html",
@@ -962,7 +962,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.59
+  "seconds": 13.7
  },
  {
   "slug": "pdf-to-webp",
@@ -995,7 +995,7 @@
    },
    "extra": null
   },
-  "seconds": 11.49
+  "seconds": 12.28
  },
  {
   "slug": "pdf-metadata-viewer",
@@ -1024,7 +1024,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.45
+  "seconds": 11.97
  },
  {
   "slug": "pdf-comparison",
@@ -1057,7 +1057,7 @@
    },
    "extra": null
   },
-  "seconds": 11.45
+  "seconds": 11.76
  },
  {
   "slug": "extract-pdf-text",
@@ -1087,7 +1087,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.91
+  "seconds": 12.05
  },
  {
   "slug": "sign-pdf",
@@ -1126,7 +1126,7 @@
    },
    "extra": null
   },
-  "seconds": 11.81
+  "seconds": 11.86
  },
  {
   "slug": "remove-pdf-metadata",
@@ -1156,7 +1156,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.91
+  "seconds": 11.9
  },
  {
   "slug": "convert-pdf-to-grayscale",
@@ -1189,7 +1189,7 @@
    },
    "extra": null
   },
-  "seconds": 12.14
+  "seconds": 12.42
  },
  {
   "slug": "compress-pdf",
@@ -1221,7 +1221,7 @@
    },
    "extra": null
   },
-  "seconds": 12.02
+  "seconds": 12.65
  },
  {
   "slug": "unlock-pdf",
@@ -1255,7 +1255,7 @@
    },
    "extra": null
   },
-  "seconds": 12.03
+  "seconds": 12.75
  },
  {
   "slug": "protect-pdf",
@@ -1290,7 +1290,7 @@
    },
    "extra": null
   },
-  "seconds": 11.95
+  "seconds": 12.83
  },
  {
   "slug": "watermark-pdf",
@@ -1330,7 +1330,7 @@
    },
    "extra": null
   },
-  "seconds": 11.93
+  "seconds": 13.03
  },
  {
   "slug": "add-page-numbers",
@@ -1368,7 +1368,7 @@
    },
    "extra": null
   },
-  "seconds": 11.68
+  "seconds": 12.91
  },
  {
   "slug": "reverse-pdf-pages",
@@ -1398,7 +1398,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.68
+  "seconds": 12.22
  },
  {
   "slug": "rotate-pdf",
@@ -1431,7 +1431,7 @@
    },
    "extra": null
   },
-  "seconds": 11.4
+  "seconds": 12.35
  },
  {
   "slug": "rearrange-pdf-pages",
@@ -1463,7 +1463,7 @@
    },
    "extra": null
   },
-  "seconds": 11.65
+  "seconds": 12.14
  },
  {
   "slug": "extract-pdf-pages",
@@ -1495,7 +1495,7 @@
    },
    "extra": null
   },
-  "seconds": 11.69
+  "seconds": 12.13
  },
  {
   "slug": "delete-pdf-pages",
@@ -1527,7 +1527,7 @@
    },
    "extra": null
   },
-  "seconds": 11.68
+  "seconds": 12.19
  },
  {
   "slug": "split-pdf",
@@ -1563,7 +1563,7 @@
    },
    "extra": null
   },
-  "seconds": 11.56
+  "seconds": 11.95
  },
  {
   "slug": "merge-pdf",
@@ -1594,7 +1594,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.14
+  "seconds": 12.03
  },
  {
   "slug": "text-to-pdf",
@@ -1628,7 +1628,7 @@
    },
    "extra": null
   },
-  "seconds": 5.85
+  "seconds": 5.95
  },
  {
   "slug": "html-to-pdf",
@@ -1661,7 +1661,7 @@
    },
    "extra": null
   },
-  "seconds": 5.63
+  "seconds": 6.05
  },
  {
   "slug": "png-to-pdf",
@@ -1694,7 +1694,7 @@
    },
    "extra": null
   },
-  "seconds": 11.97
+  "seconds": 14.09
  },
  {
   "slug": "jpg-to-pdf",
@@ -1731,7 +1731,7 @@
    },
    "extra": null
   },
-  "seconds": 12.59
+  "seconds": 13.72
  },
  {
   "slug": "powerpoint-to-pdf",
@@ -1760,7 +1760,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.99
+  "seconds": 15.2
  },
  {
   "slug": "excel-to-pdf",
@@ -1789,7 +1789,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.93
+  "seconds": 13.82
  },
  {
   "slug": "word-to-pdf",
@@ -1818,7 +1818,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 14.17
+  "seconds": 14.28
  },
  {
   "slug": "pdf-to-png",
@@ -1851,7 +1851,7 @@
    },
    "extra": null
   },
-  "seconds": 12.26
+  "seconds": 13.92
  },
  {
   "slug": "pdf-to-jpg",
@@ -1887,7 +1887,7 @@
    },
    "extra": null
   },
-  "seconds": 13.03
+  "seconds": 13.6
  },
  {
   "slug": "pdf-to-powerpoint",
@@ -1919,7 +1919,7 @@
    },
    "extra": null
   },
-  "seconds": 14.05
+  "seconds": 14.24
  },
  {
   "slug": "pdf-to-excel",
@@ -1937,7 +1937,7 @@
   "output": {
    "filename": "pdf-to-excel.xlsx",
    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-   "bytes": 5724,
+   "bytes": 5725,
    "saved": "outputs/claude/pdf-tools/pdf-to-excel__pdf-to-excel.xlsx",
    "meta": "{\"tables\":2}"
   },
@@ -1948,7 +1948,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.97
+  "seconds": 15.55
  },
  {
   "slug": "pdf-to-word",
@@ -1981,7 +1981,7 @@
    },
    "extra": null
   },
-  "seconds": 13.5
+  "seconds": 14.23
  },
  {
   "slug": "color-palette-extractor",
@@ -2016,7 +2016,7 @@
    },
    "extra": null
   },
-  "seconds": 13.37
+  "seconds": 14.62
  },
  {
   "slug": "favicon-generator",
@@ -2048,7 +2048,7 @@
    },
    "extra": null
   },
-  "seconds": 13.09
+  "seconds": 14.81
  },
  {
   "slug": "change-image-dpi",
@@ -2081,7 +2081,7 @@
    },
    "extra": null
   },
-  "seconds": 12.32
+  "seconds": 14.24
  },
  {
   "slug": "round-image-corners",
@@ -2116,7 +2116,7 @@
    },
    "extra": null
   },
-  "seconds": 11.9
+  "seconds": 14.36
  },
  {
   "slug": "split-image-grid",
@@ -2152,7 +2152,7 @@
    },
    "extra": null
   },
-  "seconds": 11.79
+  "seconds": 13.25
  },
  {
   "slug": "image-collage-maker",
@@ -2193,7 +2193,7 @@
    },
    "extra": null
   },
-  "seconds": 11.91
+  "seconds": 12.94
  },
  {
   "slug": "merge-images",
@@ -2233,7 +2233,7 @@
    },
    "extra": null
   },
-  "seconds": 11.84
+  "seconds": 12.47
  },
  {
   "slug": "image-metadata-viewer",
@@ -2263,7 +2263,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.85
+  "seconds": 12.38
  },
  {
   "slug": "strip-image-metadata",
@@ -2299,7 +2299,7 @@
    },
    "extra": null
   },
-  "seconds": 11.76
+  "seconds": 12.18
  },
  {
   "slug": "blur-image-region",
@@ -2338,7 +2338,7 @@
    },
    "extra": null
   },
-  "seconds": 11.67
+  "seconds": 12.28
  },
  {
   "slug": "add-text-to-image",
@@ -2378,7 +2378,7 @@
    },
    "extra": null
   },
-  "seconds": 11.73
+  "seconds": 12.15
  },
  {
   "slug": "watermark-image",
@@ -2418,7 +2418,7 @@
    },
    "extra": null
   },
-  "seconds": 11.42
+  "seconds": 12.38
  },
  {
   "slug": "duotone-filter",
@@ -2450,7 +2450,7 @@
    },
    "extra": null
   },
-  "seconds": 11.7
+  "seconds": 12.13
  },
  {
   "slug": "vignette-filter",
@@ -2484,7 +2484,7 @@
    },
    "extra": null
   },
-  "seconds": 11.71
+  "seconds": 12.01
  },
  {
   "slug": "pixelate-image",
@@ -2517,7 +2517,7 @@
    },
    "extra": null
   },
-  "seconds": 11.94
+  "seconds": 11.85
  },
  {
   "slug": "gamma-correction",
@@ -2550,7 +2550,7 @@
    },
    "extra": null
   },
-  "seconds": 11.86
+  "seconds": 12.01
  },
  {
   "slug": "adjust-saturation-hue",
@@ -2584,7 +2584,7 @@
    },
    "extra": null
   },
-  "seconds": 11.83
+  "seconds": 11.96
  },
  {
   "slug": "adjust-brightness-contrast",
@@ -2618,7 +2618,7 @@
    },
    "extra": null
   },
-  "seconds": 11.92
+  "seconds": 12.18
  },
  {
   "slug": "sharpen-image",
@@ -2653,7 +2653,7 @@
    },
    "extra": null
   },
-  "seconds": 11.83
+  "seconds": 12.27
  },
  {
   "slug": "blur-image",
@@ -2688,7 +2688,7 @@
    },
    "extra": null
   },
-  "seconds": 12.11
+  "seconds": 11.97
  },
  {
   "slug": "sepia-filter",
@@ -2721,7 +2721,7 @@
    },
    "extra": null
   },
-  "seconds": 11.71
+  "seconds": 11.81
  },
  {
   "slug": "invert-image-colors",
@@ -2754,7 +2754,7 @@
    },
    "extra": null
   },
-  "seconds": 11.61
+  "seconds": 11.97
  },
  {
   "slug": "black-and-white-image",
@@ -2789,7 +2789,7 @@
    },
    "extra": null
   },
-  "seconds": 11.57
+  "seconds": 11.83
  },
  {
   "slug": "grayscale-image",
@@ -2823,7 +2823,7 @@
    },
    "extra": null
   },
-  "seconds": 11.55
+  "seconds": 11.91
  },
  {
   "slug": "trim-image-whitespace",
@@ -2857,7 +2857,7 @@
    },
    "extra": null
   },
-  "seconds": 11.67
+  "seconds": 12.45
  },
  {
   "slug": "pad-image-to-square",
@@ -2892,7 +2892,7 @@
    },
    "extra": null
   },
-  "seconds": 11.46
+  "seconds": 11.62
  },
  {
   "slug": "add-image-border",
@@ -2928,7 +2928,7 @@
    },
    "extra": null
   },
-  "seconds": 11.51
+  "seconds": 10.66
  },
  {
   "slug": "straighten-image",
@@ -2964,7 +2964,7 @@
    },
    "extra": null
   },
-  "seconds": 11.48
+  "seconds": 11.23
  },
  {
   "slug": "auto-orient-image",
@@ -2993,7 +2993,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.61
+  "seconds": 11.0
  },
  {
   "slug": "flip-image",
@@ -3025,7 +3025,7 @@
    },
    "extra": null
   },
-  "seconds": 11.76
+  "seconds": 10.62
  },
  {
   "slug": "rotate-image",
@@ -3061,7 +3061,7 @@
    },
    "extra": null
   },
-  "seconds": 11.38
+  "seconds": 10.68
  },
  {
   "slug": "aspect-ratio-cropper",
@@ -3094,7 +3094,7 @@
    },
    "extra": null
   },
-  "seconds": 11.51
+  "seconds": 10.66
  },
  {
   "slug": "crop-image",
@@ -3133,7 +3133,7 @@
    },
    "extra": null
   },
-  "seconds": 11.54
+  "seconds": 10.48
  },
  {
   "slug": "bulk-resize-images",
@@ -3171,7 +3171,7 @@
    },
    "extra": null
   },
-  "seconds": 11.85
+  "seconds": 10.17
  },
  {
   "slug": "resize-image",
@@ -3210,7 +3210,7 @@
    },
    "extra": null
   },
-  "seconds": 11.69
+  "seconds": 10.28
  },
  {
   "slug": "optimize-image-for-web",
@@ -3246,7 +3246,7 @@
    },
    "extra": null
   },
-  "seconds": 11.76
+  "seconds": 10.22
  },
  {
   "slug": "compress-webp",
@@ -3280,7 +3280,7 @@
    },
    "extra": null
   },
-  "seconds": 11.7
+  "seconds": 10.26
  },
  {
   "slug": "compress-png",
@@ -3314,7 +3314,7 @@
    },
    "extra": null
   },
-  "seconds": 11.51
+  "seconds": 9.99
  },
  {
   "slug": "compress-jpg",
@@ -3348,7 +3348,7 @@
    },
    "extra": null
   },
-  "seconds": 11.52
+  "seconds": 9.86
  },
  {
   "slug": "compress-image",
@@ -3383,7 +3383,7 @@
    },
    "extra": null
   },
-  "seconds": 11.59
+  "seconds": 9.81
  },
  {
   "slug": "base64-to-image",
@@ -3413,7 +3413,7 @@
    },
    "extra": null
   },
-  "seconds": 5.71
+  "seconds": 4.94
  },
  {
   "slug": "image-to-base64",
@@ -3446,7 +3446,7 @@
    },
    "extra": null
   },
-  "seconds": 11.47
+  "seconds": 9.83
  },
  {
   "slug": "ico-to-png",
@@ -3481,7 +3481,7 @@
    },
    "extra": null
   },
-  "seconds": 12.09
+  "seconds": 10.17
  },
  {
   "slug": "ico-converter",
@@ -3513,7 +3513,7 @@
    },
    "extra": null
   },
-  "seconds": 11.99
+  "seconds": 10.1
  },
  {
   "slug": "svg-to-jpg",
@@ -3548,7 +3548,7 @@
    },
    "extra": null
   },
-  "seconds": 12.23
+  "seconds": 10.15
  },
  {
   "slug": "svg-to-png",
@@ -3581,7 +3581,7 @@
    },
    "extra": null
   },
-  "seconds": 12.03
+  "seconds": 10.21
  },
  {
   "slug": "heic-to-png",
@@ -3611,7 +3611,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.6
+  "seconds": 9.83
  },
  {
   "slug": "heic-to-jpg",
@@ -3645,7 +3645,7 @@
    },
    "extra": null
   },
-  "seconds": 11.6
+  "seconds": 9.63
  },
  {
   "slug": "gif-to-jpg",
@@ -3681,7 +3681,7 @@
    },
    "extra": null
   },
-  "seconds": 11.56
+  "seconds": 9.75
  },
  {
   "slug": "gif-to-png",
@@ -3714,7 +3714,7 @@
    },
    "extra": null
   },
-  "seconds": 11.91
+  "seconds": 9.86
  },
  {
   "slug": "tiff-to-jpg",
@@ -3751,7 +3751,7 @@
    },
    "extra": null
   },
-  "seconds": 11.81
+  "seconds": 9.7
  },
  {
   "slug": "tiff-to-png",
@@ -3784,7 +3784,7 @@
    },
    "extra": null
   },
-  "seconds": 11.93
+  "seconds": 9.95
  },
  {
   "slug": "bmp-to-jpg",
@@ -3818,7 +3818,7 @@
    },
    "extra": null
   },
-  "seconds": 11.96
+  "seconds": 9.92
  },
  {
   "slug": "bmp-to-png",
@@ -3848,7 +3848,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.72
+  "seconds": 10.15
  },
  {
   "slug": "jpg-to-webp",
@@ -3883,7 +3883,7 @@
    },
    "extra": null
   },
-  "seconds": 11.85
+  "seconds": 10.07
  },
  {
   "slug": "webp-to-jpg",
@@ -3920,7 +3920,7 @@
    },
    "extra": null
   },
-  "seconds": 11.88
+  "seconds": 10.77
  },
  {
   "slug": "png-to-webp",
@@ -3955,7 +3955,7 @@
    },
    "extra": null
   },
-  "seconds": 11.64
+  "seconds": 10.37
  },
  {
   "slug": "webp-to-png",
@@ -3988,7 +3988,7 @@
    },
    "extra": null
   },
-  "seconds": 11.59
+  "seconds": 10.65
  },
  {
   "slug": "png-to-jpg",
@@ -4023,7 +4023,7 @@
    },
    "extra": null
   },
-  "seconds": 11.48
+  "seconds": 10.47
  },
  {
   "slug": "jpg-to-png",
@@ -4053,7 +4053,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.62
+  "seconds": 10.5
  },
  {
   "slug": "user-agent-parser",
@@ -4080,7 +4080,7 @@
    },
    "extra": null
   },
-  "seconds": 5.65
+  "seconds": 5.37
  },
  {
   "slug": "mime-type-lookup",
@@ -4109,7 +4109,7 @@
    },
    "extra": null
   },
-  "seconds": 5.71
+  "seconds": 5.26
  },
  {
   "slug": "http-status-code-lookup",
@@ -4138,7 +4138,7 @@
    },
    "extra": null
   },
-  "seconds": 5.88
+  "seconds": 5.38
  },
  {
   "slug": "number-base-converter",
@@ -4169,7 +4169,7 @@
    },
    "extra": null
   },
-  "seconds": 6.56
+  "seconds": 5.36
  },
  {
   "slug": "subnet-cidr-calculator",
@@ -4198,7 +4198,7 @@
    },
    "extra": null
   },
-  "seconds": 6.55
+  "seconds": 5.35
  },
  {
   "slug": "query-string-to-json",
@@ -4233,7 +4233,7 @@
    },
    "extra": null
   },
-  "seconds": 6.62
+  "seconds": 5.3
  },
  {
   "slug": "url-parser",
@@ -4260,7 +4260,7 @@
    },
    "extra": null
   },
-  "seconds": 7.42
+  "seconds": 5.39
  },
  {
   "slug": "unix-timestamp-converter",
@@ -4290,7 +4290,7 @@
    },
    "extra": null
   },
-  "seconds": 6.94
+  "seconds": 5.35
  },
  {
   "slug": "qr-code-generator",
@@ -4327,7 +4327,7 @@
    },
    "extra": null
   },
-  "seconds": 6.64
+  "seconds": 5.51
  },
  {
   "slug": "svg-optimizer",
@@ -4360,7 +4360,7 @@
    },
    "extra": null
   },
-  "seconds": 5.74
+  "seconds": 5.75
  },
  {
   "slug": "meta-tag-generator",
@@ -4395,7 +4395,7 @@
    },
    "extra": null
   },
-  "seconds": 6.0
+  "seconds": 5.69
  },
  {
   "slug": "wcag-contrast-checker",
@@ -4423,7 +4423,7 @@
    },
    "extra": null
   },
-  "seconds": 5.96
+  "seconds": 5.76
  },
  {
   "slug": "color-converter",
@@ -4451,7 +4451,7 @@
    },
    "extra": null
   },
-  "seconds": 4.77
+  "seconds": 5.96
  },
  {
   "slug": "js-minifier",
@@ -4480,7 +4480,7 @@
    },
    "extra": null
   },
-  "seconds": 5.54
+  "seconds": 5.85
  },
  {
   "slug": "css-minifier",
@@ -4509,7 +4509,7 @@
    },
    "extra": null
   },
-  "seconds": 5.83
+  "seconds": 5.81
  },
  {
   "slug": "html-minifier",
@@ -4539,7 +4539,7 @@
    },
    "extra": null
   },
-  "seconds": 5.9
+  "seconds": 5.92
  },
  {
   "slug": "html-to-markdown",
@@ -4566,7 +4566,7 @@
    },
    "extra": null
   },
-  "seconds": 5.76
+  "seconds": 5.92
  },
  {
   "slug": "markdown-to-html",
@@ -4598,7 +4598,7 @@
    },
    "extra": null
   },
-  "seconds": 5.88
+  "seconds": 5.92
  },
  {
   "slug": "ascii-table-generator",
@@ -4630,7 +4630,7 @@
    },
    "extra": null
   },
-  "seconds": 5.8
+  "seconds": 6.16
  },
  {
   "slug": "semver-comparator",
@@ -4661,7 +4661,7 @@
    },
    "extra": null
   },
-  "seconds": 5.67
+  "seconds": 6.17
  },
  {
   "slug": "cron-expression-parser",
@@ -4692,7 +4692,7 @@
    },
    "extra": null
   },
-  "seconds": 5.77
+  "seconds": 6.15
  },
  {
   "slug": "curl-to-fetch-converter",
@@ -4721,7 +4721,7 @@
    },
    "extra": null
   },
-  "seconds": 5.74
+  "seconds": 6.25
  },
  {
   "slug": "word-char-byte-counter",
@@ -4748,7 +4748,7 @@
    },
    "extra": null
   },
-  "seconds": 5.83
+  "seconds": 6.16
  },
  {
   "slug": "line-sorter-deduplicator",
@@ -4782,7 +4782,7 @@
    },
    "extra": null
   },
-  "seconds": 5.85
+  "seconds": 6.12
  },
  {
   "slug": "lorem-ipsum-generator",
@@ -4815,7 +4815,7 @@
    },
    "extra": null
   },
-  "seconds": 6.01
+  "seconds": 6.49
  },
  {
   "slug": "slug-generator",
@@ -4852,7 +4852,7 @@
    },
    "extra": null
   },
-  "seconds": 6.01
+  "seconds": 6.52
  },
  {
   "slug": "case-converter",
@@ -4884,7 +4884,7 @@
    },
    "extra": null
   },
-  "seconds": 5.96
+  "seconds": 6.48
  },
  {
   "slug": "json-diff-checker",
@@ -4914,7 +4914,7 @@
    },
    "extra": null
   },
-  "seconds": 5.93
+  "seconds": 6.68
  },
  {
   "slug": "text-diff-checker",
@@ -4947,7 +4947,7 @@
    },
    "extra": null
   },
-  "seconds": 5.88
+  "seconds": 6.6
  },
  {
   "slug": "regex-tester",
@@ -4981,7 +4981,7 @@
    },
    "extra": null
   },
-  "seconds": 5.93
+  "seconds": 6.55
  },
  {
   "slug": "chmod-calculator",
@@ -5008,7 +5008,7 @@
    },
    "extra": null
   },
-  "seconds": 6.02
+  "seconds": 6.39
  },
  {
   "slug": "x509-certificate-decoder",
@@ -5035,7 +5035,7 @@
    },
    "extra": null
   },
-  "seconds": 6.05
+  "seconds": 6.23
  },
  {
   "slug": "rsa-keypair-generator",
@@ -5054,7 +5054,7 @@
    "mime": "application/x-pem-file",
    "bytes": 2215,
    "saved": "outputs/claude/developer-tools/rsa-keypair-generator__rsa-keypair.pem",
-   "meta": "{\"bits\":2048,\"publicKeyFingerprint\":\"SHA256:citLGuLNUqLh/KhH34C17V3vLEsnCGfn+Qf5xekj2HU\",\"privateKeyEncrypted\":false}"
+   "meta": "{\"bits\":2048,\"publicKeyFingerprint\":\"SHA256:LsMyBpOONYMfcRFZMDyzv4RYWQy9GfbDPYcGVVPeBjA\",\"privateKeyEncrypted\":false}"
   },
   "input": {
    "files": [],
@@ -5064,7 +5064,7 @@
    },
    "extra": null
   },
-  "seconds": 6.1
+  "seconds": 6.16
  },
  {
   "slug": "basic-auth-header-generator",
@@ -5094,7 +5094,7 @@
    },
    "extra": null
   },
-  "seconds": 6.27
+  "seconds": 6.03
  },
  {
   "slug": "password-strength-analyzer",
@@ -5121,7 +5121,7 @@
    },
    "extra": null
   },
-  "seconds": 6.14
+  "seconds": 6.07
  },
  {
   "slug": "password-generator",
@@ -5157,7 +5157,7 @@
    },
    "extra": null
   },
-  "seconds": 6.04
+  "seconds": 6.02
  },
  {
   "slug": "ulid-generator",
@@ -5177,7 +5177,7 @@
    "mime": "text/plain;charset=utf-8",
    "bytes": 27,
    "saved": "outputs/claude/developer-tools/ulid-generator__ulids.txt",
-   "meta": "{\"count\":1,\"timestampMs\":1796786621806,\"utc\":\"2026-12-09 03:23:41.806 UTC\"}"
+   "meta": "{\"count\":1,\"timestampMs\":1796793671746,\"utc\":\"2026-12-09 05:21:11.746 UTC\"}"
   },
   "input": {
    "files": [],
@@ -5187,7 +5187,7 @@
    },
    "extra": null
   },
-  "seconds": 6.06
+  "seconds": 6.07
  },
  {
   "slug": "uuid-generator",
@@ -5197,7 +5197,7 @@
   "checks": [
    "text ok (1 lines)",
    "declared output text matches .txt",
-   "claim: f0ad17ae-fdcb-447b-969e-916adff8f220 is a valid v4 UUID",
+   "claim: 7c68284e-6af4-43c4-8c63-52cb9d1ee4a1 is a valid v4 UUID",
    "backend rejects an unexpected file: HTTP 400 WRONG_FILE_COUNT",
    "backend rejects invalid choice version='__not-a-listed-choice__': HTTP 400 INVALID_OPTION",
    "backend rejects out-of-range count=11000: HTTP 400 INVALID_OPTION",
@@ -5222,7 +5222,7 @@
    },
    "extra": null
   },
-  "seconds": 5.9
+  "seconds": 6.28
  },
  {
   "slug": "hmac-generator",
@@ -5255,7 +5255,7 @@
    },
    "extra": null
   },
-  "seconds": 6.0
+  "seconds": 6.14
  },
  {
   "slug": "hash-generator",
@@ -5288,7 +5288,7 @@
    },
    "extra": null
   },
-  "seconds": 6.12
+  "seconds": 6.14
  },
  {
   "slug": "json-escape-unescape",
@@ -5320,7 +5320,7 @@
    },
    "extra": null
   },
-  "seconds": 5.86
+  "seconds": 6.35
  },
  {
   "slug": "binary-text-converter",
@@ -5350,7 +5350,7 @@
    },
    "extra": null
   },
-  "seconds": 5.93
+  "seconds": 6.26
  },
  {
   "slug": "hex-text-converter",
@@ -5382,7 +5382,7 @@
    },
    "extra": null
   },
-  "seconds": 6.23
+  "seconds": 6.13
  },
  {
   "slug": "unicode-escape-converter",
@@ -5414,7 +5414,7 @@
    },
    "extra": null
   },
-  "seconds": 5.98
+  "seconds": 6.1
  },
  {
   "slug": "jwt-generator",
@@ -5447,7 +5447,7 @@
    },
    "extra": null
   },
-  "seconds": 5.9
+  "seconds": 6.1
  },
  {
   "slug": "jwt-decoder",
@@ -5476,7 +5476,7 @@
    },
    "extra": null
   },
-  "seconds": 5.94
+  "seconds": 6.1
  },
  {
   "slug": "html-entity-decoder",
@@ -5503,7 +5503,7 @@
    },
    "extra": null
   },
-  "seconds": 6.03
+  "seconds": 6.02
  },
  {
   "slug": "html-entity-encoder",
@@ -5533,7 +5533,7 @@
    },
    "extra": null
   },
-  "seconds": 5.92
+  "seconds": 5.88
  },
  {
   "slug": "url-decoder",
@@ -5562,7 +5562,7 @@
    },
    "extra": null
   },
-  "seconds": 5.69
+  "seconds": 6.37
  },
  {
   "slug": "url-encoder",
@@ -5592,7 +5592,7 @@
    },
    "extra": null
   },
-  "seconds": 5.82
+  "seconds": 6.27
  },
  {
   "slug": "base64-decoder",
@@ -5623,7 +5623,7 @@
    },
    "extra": null
   },
-  "seconds": 5.7
+  "seconds": 6.29
  },
  {
   "slug": "base64-encoder",
@@ -5656,7 +5656,7 @@
    },
    "extra": null
   },
-  "seconds": 5.73
+  "seconds": 6.5
  },
  {
   "slug": "env-to-json",
@@ -5688,7 +5688,7 @@
    },
    "extra": null
   },
-  "seconds": 5.82
+  "seconds": 6.33
  },
  {
   "slug": "sql-formatter",
@@ -5721,7 +5721,7 @@
    },
    "extra": null
   },
-  "seconds": 5.83
+  "seconds": 6.56
  },
  {
   "slug": "yaml-formatter",
@@ -5752,7 +5752,7 @@
    },
    "extra": null
   },
-  "seconds": 6.04
+  "seconds": 6.25
  },
  {
   "slug": "xml-formatter",
@@ -5784,7 +5784,7 @@
    },
    "extra": null
   },
-  "seconds": 6.01
+  "seconds": 6.11
  },
  {
   "slug": "json-to-typescript",
@@ -5817,7 +5817,7 @@
    },
    "extra": null
   },
-  "seconds": 5.91
+  "seconds": 6.27
  },
  {
   "slug": "toml-to-json",
@@ -5848,7 +5848,7 @@
    },
    "extra": null
   },
-  "seconds": 6.3
+  "seconds": 6.21
  },
  {
   "slug": "json-to-toml",
@@ -5877,7 +5877,7 @@
    },
    "extra": null
   },
-  "seconds": 6.09
+  "seconds": 6.19
  },
  {
   "slug": "xml-to-json",
@@ -5909,7 +5909,7 @@
    },
    "extra": null
   },
-  "seconds": 5.98
+  "seconds": 6.27
  },
  {
   "slug": "json-to-xml",
@@ -5942,7 +5942,7 @@
    },
    "extra": null
   },
-  "seconds": 6.23
+  "seconds": 6.13
  },
  {
   "slug": "csv-to-json",
@@ -5976,7 +5976,7 @@
    },
    "extra": null
   },
-  "seconds": 6.15
+  "seconds": 6.38
  },
  {
   "slug": "json-to-csv",
@@ -6008,7 +6008,7 @@
    },
    "extra": null
   },
-  "seconds": 6.01
+  "seconds": 6.24
  },
  {
   "slug": "yaml-to-json",
@@ -6039,7 +6039,7 @@
    },
    "extra": null
   },
-  "seconds": 6.33
+  "seconds": 5.96
  },
  {
   "slug": "json-to-yaml",
@@ -6070,7 +6070,7 @@
    },
    "extra": null
   },
-  "seconds": 6.38
+  "seconds": 6.19
  },
  {
   "slug": "json-schema-validator",
@@ -6098,7 +6098,7 @@
    },
    "extra": null
   },
-  "seconds": 6.26
+  "seconds": 6.05
  },
  {
   "slug": "json-minifier",
@@ -6127,7 +6127,7 @@
    },
    "extra": null
   },
-  "seconds": 6.3
+  "seconds": 6.0
  },
  {
   "slug": "json-formatter",
@@ -6159,7 +6159,7 @@
    },
    "extra": null
   },
-  "seconds": 6.41
+  "seconds": 6.03
  },
  {
   "slug": "random-text-picker",
@@ -6177,7 +6177,7 @@
   "output": {
    "filename": "result.txt",
    "mime": "text/plain;charset=utf-8",
-   "bytes": 6,
+   "bytes": 4,
    "saved": "outputs/claude/text-tools/random-text-picker__result.txt",
    "meta": "{\"picked\":1,\"from\":6,\"seeded\":false}"
   },
@@ -6190,7 +6190,7 @@
    },
    "extra": null
   },
-  "seconds": 6.35
+  "seconds": 6.09
  },
  {
   "slug": "nato-phonetic-converter",
@@ -6222,7 +6222,7 @@
    },
    "extra": null
   },
-  "seconds": 6.13
+  "seconds": 6.19
  },
  {
   "slug": "rot13-caesar-cipher",
@@ -6256,7 +6256,7 @@
    },
    "extra": null
   },
-  "seconds": 7.27
+  "seconds": 6.22
  },
  {
   "slug": "morse-code-converter",
@@ -6286,7 +6286,7 @@
    },
    "extra": null
   },
-  "seconds": 6.1
+  "seconds": 6.21
  },
  {
   "slug": "upside-down-text",
@@ -6315,7 +6315,7 @@
    },
    "extra": null
   },
-  "seconds": 6.23
+  "seconds": 6.17
  },
  {
   "slug": "fancy-unicode-text",
@@ -6344,7 +6344,7 @@
    },
    "extra": null
   },
-  "seconds": 6.1
+  "seconds": 6.03
  },
  {
   "slug": "text-repeater",
@@ -6377,7 +6377,7 @@
    },
    "extra": null
   },
-  "seconds": 6.23
+  "seconds": 6.0
  },
  {
   "slug": "text-readability-analyzer",
@@ -6409,7 +6409,7 @@
    },
    "extra": null
   },
-  "seconds": 6.08
+  "seconds": 6.27
  },
  {
   "slug": "word-frequency-counter",
@@ -6445,7 +6445,7 @@
    },
    "extra": null
   },
-  "seconds": 5.97
+  "seconds": 6.13
  },
  {
   "slug": "extract-hashtags-mentions",
@@ -6480,7 +6480,7 @@
    },
    "extra": null
   },
-  "seconds": 5.02
+  "seconds": 6.18
  },
  {
   "slug": "extract-numbers",
@@ -6516,7 +6516,7 @@
    },
    "extra": null
   },
-  "seconds": 5.65
+  "seconds": 6.62
  },
  {
   "slug": "extract-phone-numbers",
@@ -6552,7 +6552,7 @@
    },
    "extra": null
   },
-  "seconds": 5.82
+  "seconds": 6.67
  },
  {
   "slug": "extract-urls",
@@ -6585,7 +6585,7 @@
    },
    "extra": null
   },
-  "seconds": 6.67
+  "seconds": 6.44
  },
  {
   "slug": "extract-emails",
@@ -6618,7 +6618,7 @@
    },
    "extra": null
   },
-  "seconds": 5.54
+  "seconds": 6.41
  },
  {
   "slug": "compare-lists",
@@ -6652,7 +6652,7 @@
    },
    "extra": null
   },
-  "seconds": 5.84
+  "seconds": 6.35
  },
  {
   "slug": "join-split-text",
@@ -6688,7 +6688,7 @@
    },
    "extra": null
   },
-  "seconds": 5.71
+  "seconds": 6.0
  },
  {
   "slug": "extract-column-from-text",
@@ -6755,7 +6755,7 @@
    },
    "extra": null
   },
-  "seconds": 6.09
+  "seconds": 5.95
  },
  {
   "slug": "add-prefix-suffix-lines",
@@ -6787,7 +6787,7 @@
    },
    "extra": null
   },
-  "seconds": 6.09
+  "seconds": 5.94
  },
  {
   "slug": "add-line-numbers",
@@ -6823,7 +6823,7 @@
    },
    "extra": null
   },
-  "seconds": 6.06
+  "seconds": 6.14
  },
  {
   "slug": "shuffle-lines",
@@ -6853,7 +6853,7 @@
    },
    "extra": null
   },
-  "seconds": 5.98
+  "seconds": 6.04
  },
  {
   "slug": "reverse-text",
@@ -6883,7 +6883,7 @@
    },
    "extra": null
   },
-  "seconds": 5.98
+  "seconds": 6.28
  },
  {
   "slug": "indent-unindent-text",
@@ -6917,7 +6917,7 @@
    },
    "extra": null
   },
-  "seconds": 5.78
+  "seconds": 6.13
  },
  {
   "slug": "find-and-replace-text",
@@ -6953,7 +6953,7 @@
    },
    "extra": null
   },
-  "seconds": 5.7
+  "seconds": 6.01
  },
  {
   "slug": "normalize-unicode-text",
@@ -6987,7 +6987,7 @@
    },
    "extra": null
   },
-  "seconds": 4.7
+  "seconds": 6.16
  },
  {
   "slug": "strip-punctuation-symbols",
@@ -7018,7 +7018,7 @@
    },
    "extra": null
   },
-  "seconds": 5.89
+  "seconds": 5.91
  },
  {
   "slug": "remove-empty-lines",
@@ -7050,7 +7050,7 @@
    },
    "extra": null
   },
-  "seconds": 5.92
+  "seconds": 6.02
  },
  {
   "slug": "add-line-breaks",
@@ -7085,7 +7085,7 @@
    },
    "extra": null
   },
-  "seconds": 5.93
+  "seconds": 5.91
  },
  {
   "slug": "remove-line-breaks",
@@ -7118,7 +7118,7 @@
    },
    "extra": null
   },
-  "seconds": 5.85
+  "seconds": 5.92
  },
  {
   "slug": "remove-extra-spaces",
@@ -7150,7 +7150,7 @@
    },
    "extra": null
   },
-  "seconds": 6.29
+  "seconds": 5.93
  },
  {
   "slug": "sqlite-db-inspector",
@@ -7184,7 +7184,7 @@
    },
    "extra": null
   },
-  "seconds": 12.47
+  "seconds": 11.91
  },
  {
   "slug": "file-encoding-converter",
@@ -7217,7 +7217,7 @@
    },
    "extra": null
   },
-  "seconds": 12.26
+  "seconds": 12.01
  },
  {
   "slug": "line-ending-converter",
@@ -7249,7 +7249,7 @@
    },
    "extra": null
   },
-  "seconds": 12.49
+  "seconds": 12.04
  },
  {
   "slug": "base64-file-decoder",
@@ -7275,7 +7275,7 @@
    },
    "extra": null
   },
-  "seconds": 6.24
+  "seconds": 6.22
  },
  {
   "slug": "file-to-base64",
@@ -7309,7 +7309,7 @@
    },
    "extra": null
   },
-  "seconds": 12.37
+  "seconds": 12.16
  },
  {
   "slug": "merge-file-chunks",
@@ -7341,7 +7341,7 @@
    },
    "extra": null
   },
-  "seconds": 12.2
+  "seconds": 12.1
  },
  {
   "slug": "split-file-into-chunks",
@@ -7379,7 +7379,7 @@
    },
    "extra": null
   },
-  "seconds": 11.91
+  "seconds": 11.89
  },
  {
   "slug": "hex-file-viewer",
@@ -7417,7 +7417,7 @@
    },
    "extra": null
   },
-  "seconds": 11.62
+  "seconds": 11.98
  },
  {
   "slug": "compare-two-files",
@@ -7453,7 +7453,7 @@
    },
    "extra": null
   },
-  "seconds": 11.66
+  "seconds": 12.02
  },
  {
   "slug": "file-size-analyzer",
@@ -7486,7 +7486,7 @@
    },
    "extra": null
   },
-  "seconds": 11.35
+  "seconds": 11.93
  },
  {
   "slug": "file-type-detector",
@@ -7515,7 +7515,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.38
+  "seconds": 11.85
  },
  {
   "slug": "file-checksum-verifier",
@@ -7548,7 +7548,7 @@
    },
    "extra": null
   },
-  "seconds": 11.32
+  "seconds": 11.99
  },
  {
   "slug": "file-hash-generator",
@@ -7582,7 +7582,7 @@
    },
    "extra": null
   },
-  "seconds": 11.59
+  "seconds": 11.74
  },
  {
   "slug": "merge-csv-files",
@@ -7621,7 +7621,7 @@
    },
    "extra": null
   },
-  "seconds": 11.39
+  "seconds": 11.95
  },
  {
   "slug": "csv-delimiter-converter",
@@ -7660,7 +7660,7 @@
    },
    "extra": null
   },
-  "seconds": 11.65
+  "seconds": 11.82
  },
  {
   "slug": "json-file-to-excel",
@@ -7679,9 +7679,9 @@
   "output": {
    "filename": "sample.xlsx",
    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-   "bytes": 5146,
+   "bytes": 5145,
    "saved": "outputs/claude/file-archive-tools/json-file-to-excel__sample.xlsx",
-   "meta": "{\"sheets\":1,\"rows\":1,\"sizeAfter\":5146}"
+   "meta": "{\"sheets\":1,\"rows\":1,\"sizeAfter\":5145}"
   },
   "input": {
    "files": [
@@ -7693,7 +7693,7 @@
    },
    "extra": null
   },
-  "seconds": 11.47
+  "seconds": 11.73
  },
  {
   "slug": "excel-to-json",
@@ -7727,7 +7727,7 @@
    },
    "extra": null
   },
-  "seconds": 12.06
+  "seconds": 11.75
  },
  {
   "slug": "excel-to-csv",
@@ -7765,7 +7765,7 @@
    },
    "extra": null
   },
-  "seconds": 12.15
+  "seconds": 11.39
  },
  {
   "slug": "csv-to-excel",
@@ -7803,7 +7803,7 @@
    },
    "extra": null
   },
-  "seconds": 12.02
+  "seconds": 11.3
  },
  {
   "slug": "tar-gz-to-zip",
@@ -7838,7 +7838,7 @@
    },
    "extra": null
   },
-  "seconds": 11.75
+  "seconds": 11.16
  },
  {
   "slug": "zip-to-tar-gz",
@@ -7872,7 +7872,7 @@
    },
    "extra": null
   },
-  "seconds": 12.09
+  "seconds": 11.42
  },
  {
   "slug": "gzip-decompress-file",
@@ -7900,7 +7900,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.82
+  "seconds": 11.17
  },
  {
   "slug": "gzip-compress-file",
@@ -7932,7 +7932,7 @@
    },
    "extra": null
   },
-  "seconds": 12.05
+  "seconds": 11.11
  },
  {
   "slug": "extract-tar-gz-archive",
@@ -7965,7 +7965,7 @@
    },
    "extra": null
   },
-  "seconds": 11.53
+  "seconds": 10.92
  },
  {
   "slug": "create-tar-gz-archive",
@@ -7998,7 +7998,7 @@
    },
    "extra": null
   },
-  "seconds": 11.43
+  "seconds": 11.0
  },
  {
   "slug": "zip-inspector",
@@ -8031,7 +8031,7 @@
    },
    "extra": null
   },
-  "seconds": 11.71
+  "seconds": 11.21
  },
  {
   "slug": "extract-zip-archive",
@@ -8064,7 +8064,7 @@
    },
    "extra": null
   },
-  "seconds": 11.77
+  "seconds": 11.12
  },
  {
   "slug": "create-zip-archive",
@@ -8100,7 +8100,7 @@
    },
    "extra": null
   },
-  "seconds": 11.75
+  "seconds": 11.09
  },
  {
   "slug": "remove-office-metadata",
@@ -8133,7 +8133,7 @@
    },
    "extra": null
   },
-  "seconds": 11.49
+  "seconds": 11.28
  },
  {
   "slug": "powerpoint-inspector",
@@ -8162,7 +8162,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.18
+  "seconds": 11.53
  },
  {
   "slug": "odp-to-powerpoint",
@@ -8180,9 +8180,9 @@
   "output": {
    "filename": "sample.pptx",
    "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-   "bytes": 8159,
+   "bytes": 8158,
    "saved": "outputs/claude/document-office-tools/odp-to-powerpoint__sample.pptx",
-   "meta": "{\"from\":\"odp\",\"to\":\"pptx\",\"sizeBefore\":786,\"sizeAfter\":8159}"
+   "meta": "{\"from\":\"odp\",\"to\":\"pptx\",\"sizeBefore\":786,\"sizeAfter\":8158}"
   },
   "input": {
    "files": [
@@ -8191,7 +8191,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.95
+  "seconds": 14.03
  },
  {
   "slug": "powerpoint-to-odp",
@@ -8220,7 +8220,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.38
+  "seconds": 13.74
  },
  {
   "slug": "merge-powerpoint-presentations",
@@ -8255,7 +8255,7 @@
    },
    "extra": null
   },
-  "seconds": 11.96
+  "seconds": 11.57
  },
  {
   "slug": "extract-images-from-powerpoint",
@@ -8287,7 +8287,7 @@
    },
    "extra": null
   },
-  "seconds": 13.31
+  "seconds": 12.72
  },
  {
   "slug": "images-to-powerpoint",
@@ -8320,7 +8320,7 @@
    },
    "extra": null
   },
-  "seconds": 12.14
+  "seconds": 11.56
  },
  {
   "slug": "powerpoint-to-images",
@@ -8357,7 +8357,7 @@
    },
    "extra": null
   },
-  "seconds": 13.02
+  "seconds": 12.57
  },
  {
   "slug": "powerpoint-to-txt",
@@ -8391,7 +8391,7 @@
    },
    "extra": null
   },
-  "seconds": 12.37
+  "seconds": 11.16
  },
  {
   "slug": "excel-sheet-inspector",
@@ -8424,7 +8424,7 @@
    },
    "extra": null
   },
-  "seconds": 11.68
+  "seconds": 11.11
  },
  {
   "slug": "excel-formula-to-values",
@@ -8442,7 +8442,7 @@
   "output": {
    "filename": "sample-values.xlsx",
    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-   "bytes": 5585,
+   "bytes": 5584,
    "saved": "outputs/claude/document-office-tools/excel-formula-to-values__sample-values.xlsx",
    "meta": "{\"formulas\":4,\"sheets\":2,\"withoutSavedValue\":4,\"note\":\"4 formula cell(s) had no saved result, because the workbook was never calculated and saved in Excel. Those cells are empty. Open the file in Excel, save it once, and run this tool again.\"}"
   },
@@ -8453,7 +8453,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.86
+  "seconds": 11.53
  },
  {
   "slug": "remove-duplicate-excel-rows",
@@ -8489,7 +8489,7 @@
    },
    "extra": null
   },
-  "seconds": 11.61
+  "seconds": 12.25
  },
  {
   "slug": "clean-excel-whitespace",
@@ -8525,7 +8525,7 @@
    },
    "extra": null
   },
-  "seconds": 11.65
+  "seconds": 11.45
  },
  {
   "slug": "ods-to-excel",
@@ -8554,7 +8554,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.7
+  "seconds": 12.88
  },
  {
   "slug": "excel-to-ods",
@@ -8583,7 +8583,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.3
+  "seconds": 11.82
  },
  {
   "slug": "excel-to-markdown",
@@ -8616,7 +8616,7 @@
    },
    "extra": null
   },
-  "seconds": 11.47
+  "seconds": 10.67
  },
  {
   "slug": "excel-to-html",
@@ -8650,7 +8650,7 @@
    },
    "extra": null
   },
-  "seconds": 12.01
+  "seconds": 10.88
  },
  {
   "slug": "split-excel-sheets",
@@ -8669,7 +8669,7 @@
   "output": {
    "filename": "sample-sheets.zip",
    "mime": "application/zip",
-   "bytes": 9044,
+   "bytes": 9052,
    "saved": "outputs/claude/document-office-tools/split-excel-sheets__sample-sheets.zip",
    "meta": "{\"files\":2,\"preview\":[\"Sales.xlsx\",\"People.xlsx\"]}"
   },
@@ -8682,7 +8682,7 @@
    },
    "extra": null
   },
-  "seconds": 11.49
+  "seconds": 10.66
  },
  {
   "slug": "merge-excel-workbooks",
@@ -8702,7 +8702,7 @@
   "output": {
    "filename": "merged-workbook.xlsx",
    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-   "bytes": 6226,
+   "bytes": 6227,
    "saved": "outputs/claude/document-office-tools/merge-excel-workbooks__merged-workbook.xlsx",
    "meta": "{\"workbooks\":2,\"sheets\":3}"
   },
@@ -8718,7 +8718,7 @@
    },
    "extra": null
   },
-  "seconds": 11.54
+  "seconds": 10.67
  },
  {
   "slug": "word-inspector",
@@ -8747,7 +8747,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.67
+  "seconds": 10.66
  },
  {
   "slug": "odt-to-txt",
@@ -8779,7 +8779,7 @@
    },
    "extra": null
   },
-  "seconds": 11.52
+  "seconds": 11.08
  },
  {
   "slug": "rtf-to-txt",
@@ -8808,7 +8808,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.7
+  "seconds": 11.25
  },
  {
   "slug": "extract-images-from-word",
@@ -8840,7 +8840,7 @@
    },
    "extra": null
   },
-  "seconds": 11.91
+  "seconds": 11.74
  },
  {
   "slug": "merge-word-documents",
@@ -8877,7 +8877,7 @@
    },
    "extra": null
   },
-  "seconds": 11.66
+  "seconds": 10.96
  },
  {
   "slug": "rtf-to-word",
@@ -8906,7 +8906,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.92
+  "seconds": 12.06
  },
  {
   "slug": "odt-to-word",
@@ -8935,7 +8935,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.0
+  "seconds": 12.12
  },
  {
   "slug": "html-to-word",
@@ -8970,7 +8970,7 @@
    },
    "extra": null
   },
-  "seconds": 12.12
+  "seconds": 11.06
  },
  {
   "slug": "markdown-to-word",
@@ -9005,7 +9005,7 @@
    },
    "extra": null
   },
-  "seconds": 12.71
+  "seconds": 11.82
  },
  {
   "slug": "txt-to-word",
@@ -9041,7 +9041,7 @@
    },
    "extra": null
   },
-  "seconds": 11.82
+  "seconds": 10.53
  },
  {
   "slug": "word-to-odt",
@@ -9059,9 +9059,9 @@
   "output": {
    "filename": "sample.odt",
    "mime": "application/vnd.oasis.opendocument.text",
-   "bytes": 22102,
+   "bytes": 22103,
    "saved": "outputs/claude/document-office-tools/word-to-odt__sample.odt",
-   "meta": "{\"from\":\"docx\",\"to\":\"odt\",\"sizeBefore\":38929,\"sizeAfter\":22102}"
+   "meta": "{\"from\":\"docx\",\"to\":\"odt\",\"sizeBefore\":38929,\"sizeAfter\":22103}"
   },
   "input": {
    "files": [
@@ -9070,7 +9070,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 13.0
+  "seconds": 12.18
  },
  {
   "slug": "word-to-rtf",
@@ -9099,7 +9099,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.76
+  "seconds": 11.72
  },
  {
   "slug": "word-to-markdown",
@@ -9131,7 +9131,7 @@
    },
    "extra": null
   },
-  "seconds": 13.83
+  "seconds": 11.68
  },
  {
   "slug": "word-to-html",
@@ -9165,7 +9165,7 @@
    },
    "extra": null
   },
-  "seconds": 13.42
+  "seconds": 11.24
  },
  {
   "slug": "word-to-txt",
@@ -9198,7 +9198,7 @@
    },
    "extra": null
   },
-  "seconds": 14.49
+  "seconds": 11.27
  },
  {
   "slug": "generate-mock-csv-data",
@@ -9233,7 +9233,7 @@
    },
    "extra": null
   },
-  "seconds": 5.68
+  "seconds": 5.69
  },
  {
   "slug": "ndjson-to-json",
@@ -9265,7 +9265,7 @@
    },
    "extra": null
   },
-  "seconds": 14.84
+  "seconds": 11.42
  },
  {
   "slug": "json-to-ndjson",
@@ -9297,7 +9297,7 @@
    },
    "extra": null
   },
-  "seconds": 15.52
+  "seconds": 11.26
  },
  {
   "slug": "ndjson-to-csv",
@@ -9333,7 +9333,7 @@
    },
    "extra": null
   },
-  "seconds": 15.26
+  "seconds": 11.51
  },
  {
   "slug": "csv-to-ndjson",
@@ -9370,7 +9370,7 @@
    },
    "extra": null
   },
-  "seconds": 14.56
+  "seconds": 23.65
  },
  {
   "slug": "csv-to-html-table",
@@ -9407,7 +9407,7 @@
    },
    "extra": null
   },
-  "seconds": 13.57
+  "seconds": 11.65
  },
  {
   "slug": "csv-to-markdown-table",
@@ -9444,7 +9444,7 @@
    },
    "extra": null
   },
-  "seconds": 13.37
+  "seconds": 10.35
  },
  {
   "slug": "csv-to-sql-inserts",
@@ -9484,7 +9484,7 @@
    },
    "extra": null
   },
-  "seconds": 13.17
+  "seconds": 9.21
  },
  {
   "slug": "anonymize-csv-columns",
@@ -9532,7 +9532,7 @@
    },
    "extra": null
   },
-  "seconds": 12.66
+  "seconds": 10.83
  },
  {
   "slug": "compare-csv-files",
@@ -9572,7 +9572,7 @@
    },
    "extra": null
   },
-  "seconds": 12.8
+  "seconds": 10.16
  },
  {
   "slug": "validate-csv-structure",
@@ -9610,7 +9610,7 @@
    },
    "extra": null
   },
-  "seconds": 12.89
+  "seconds": 9.25
  },
  {
   "slug": "csv-profiler-summary",
@@ -9647,7 +9647,7 @@
    },
    "extra": null
   },
-  "seconds": 12.95
+  "seconds": 11.08
  },
  {
   "slug": "group-aggregate-csv",
@@ -9687,7 +9687,7 @@
    },
    "extra": null
   },
-  "seconds": 12.93
+  "seconds": 12.41
  },
  {
   "slug": "join-csv-files",
@@ -9732,7 +9732,7 @@
    },
    "extra": null
   },
-  "seconds": 13.15
+  "seconds": 13.06
  },
  {
   "slug": "unpivot-csv-table",
@@ -9773,7 +9773,7 @@
    },
    "extra": null
   },
-  "seconds": 13.16
+  "seconds": 12.81
  },
  {
   "slug": "pivot-csv-table",
@@ -9817,7 +9817,7 @@
    },
    "extra": null
   },
-  "seconds": 13.31
+  "seconds": 12.98
  },
  {
   "slug": "transpose-csv",
@@ -9854,7 +9854,7 @@
    },
    "extra": null
   },
-  "seconds": 13.1
+  "seconds": 12.67
  },
  {
   "slug": "split-csv-file",
@@ -9896,7 +9896,7 @@
    },
    "extra": null
   },
-  "seconds": 13.2
+  "seconds": 12.69
  },
  {
   "slug": "select-reorder-csv-columns",
@@ -9938,7 +9938,7 @@
    },
    "extra": null
   },
-  "seconds": 12.94
+  "seconds": 12.72
  },
  {
   "slug": "sort-csv-rows",
@@ -9983,7 +9983,7 @@
    },
    "extra": null
   },
-  "seconds": 12.33
+  "seconds": 12.62
  },
  {
   "slug": "filter-csv-rows",
@@ -10029,7 +10029,7 @@
    },
    "extra": null
   },
-  "seconds": 12.79
+  "seconds": 12.23
  },
  {
   "slug": "fill-missing-csv-values",
@@ -10071,7 +10071,7 @@
    },
    "extra": null
   },
-  "seconds": 12.4
+  "seconds": 12.21
  },
  {
   "slug": "deduplicate-csv-rows",
@@ -10112,7 +10112,7 @@
    },
    "extra": null
   },
-  "seconds": 12.51
+  "seconds": 12.14
  },
  {
   "slug": "clean-csv-data",
@@ -10155,7 +10155,7 @@
    },
    "extra": null
   },
-  "seconds": 12.25
+  "seconds": 12.24
  },
  {
   "slug": "barcode-label-sheet-generator",
@@ -10195,7 +10195,7 @@
    },
    "extra": null
   },
-  "seconds": 6.19
+  "seconds": 5.99
  },
  {
   "slug": "qr-label-sheet-generator",
@@ -10235,7 +10235,7 @@
    },
    "extra": null
   },
-  "seconds": 6.48
+  "seconds": 6.04
  },
  {
   "slug": "barcode-check-digit-validator",
@@ -10265,7 +10265,7 @@
    },
    "extra": null
   },
-  "seconds": 6.12
+  "seconds": 6.09
  },
  {
   "slug": "qr-from-pdf-scanner",
@@ -10302,7 +10302,7 @@
    },
    "extra": null
   },
-  "seconds": 13.2
+  "seconds": 12.44
  },
  {
   "slug": "barcode-scanner",
@@ -10336,7 +10336,7 @@
    },
    "extra": null
   },
-  "seconds": 12.98
+  "seconds": 12.28
  },
  {
   "slug": "qr-code-scanner",
@@ -10369,7 +10369,7 @@
    },
    "extra": null
   },
-  "seconds": 13.18
+  "seconds": 12.19
  },
  {
   "slug": "bulk-barcode-generator",
@@ -10408,7 +10408,7 @@
    },
    "extra": null
   },
-  "seconds": 6.5
+  "seconds": 6.51
  },
  {
   "slug": "isbn-barcode-generator",
@@ -10446,7 +10446,7 @@
    },
    "extra": null
   },
-  "seconds": 6.36
+  "seconds": 6.14
  },
  {
   "slug": "code128-barcode-generator",
@@ -10483,7 +10483,7 @@
    },
    "extra": null
   },
-  "seconds": 6.75
+  "seconds": 6.07
  },
  {
   "slug": "upca-barcode-generator",
@@ -10521,7 +10521,7 @@
    },
    "extra": null
   },
-  "seconds": 7.23
+  "seconds": 6.18
  },
  {
   "slug": "ean13-barcode-generator",
@@ -10559,7 +10559,7 @@
    },
    "extra": null
   },
-  "seconds": 7.07
+  "seconds": 6.06
  },
  {
   "slug": "barcode-generator",
@@ -10598,7 +10598,7 @@
    },
    "extra": null
   },
-  "seconds": 6.62
+  "seconds": 6.2
  },
  {
   "slug": "bulk-qr-code-generator",
@@ -10635,7 +10635,7 @@
    },
    "extra": null
   },
-  "seconds": 6.62
+  "seconds": 6.13
  },
  {
   "slug": "styled-qr-code-generator",
@@ -10680,7 +10680,7 @@
    },
    "extra": null
   },
-  "seconds": 13.03
+  "seconds": 12.55
  },
  {
   "slug": "whatsapp-qr-generator",
@@ -10718,7 +10718,7 @@
    },
    "extra": null
   },
-  "seconds": 6.77
+  "seconds": 6.15
  },
  {
   "slug": "calendar-event-qr-generator",
@@ -10761,7 +10761,7 @@
    },
    "extra": null
   },
-  "seconds": 6.51
+  "seconds": 6.08
  },
  {
   "slug": "geo-location-qr-generator",
@@ -10800,7 +10800,7 @@
    },
    "extra": null
   },
-  "seconds": 6.74
+  "seconds": 6.15
  },
  {
   "slug": "phone-qr-generator",
@@ -10837,7 +10837,7 @@
    },
    "extra": null
   },
-  "seconds": 6.65
+  "seconds": 5.9
  },
  {
   "slug": "sms-qr-generator",
@@ -10875,7 +10875,7 @@
    },
    "extra": null
   },
-  "seconds": 6.52
+  "seconds": 6.33
  },
  {
   "slug": "email-qr-generator",
@@ -10914,7 +10914,7 @@
    },
    "extra": null
   },
-  "seconds": 6.31
+  "seconds": 6.12
  },
  {
   "slug": "vcard-qr-generator",
@@ -10954,7 +10954,7 @@
    },
    "extra": null
   },
-  "seconds": 6.22
+  "seconds": 6.62
  },
  {
   "slug": "wifi-qr-generator",
@@ -10994,7 +10994,7 @@
    },
    "extra": null
   },
-  "seconds": 6.1
+  "seconds": 6.6
  },
  {
   "slug": "random-number-generator",
@@ -11012,7 +11012,7 @@
   "output": {
    "filename": "random-number-generator.json",
    "mime": "application/json",
-   "bytes": 176,
+   "bytes": 177,
    "saved": "outputs/claude/calculator-tools/random-number-generator__random-number-generator.json",
    "meta": "{}"
   },
@@ -11028,7 +11028,7 @@
    },
    "extra": null
   },
-  "seconds": 6.6
+  "seconds": 6.46
  },
  {
   "slug": "geometry-area-volume-calculator",
@@ -11069,7 +11069,7 @@
    },
    "extra": null
   },
-  "seconds": 6.49
+  "seconds": 6.48
  },
  {
   "slug": "electricity-cost-calculator",
@@ -11104,7 +11104,7 @@
    },
    "extra": null
   },
-  "seconds": 6.42
+  "seconds": 6.55
  },
  {
   "slug": "fuel-trip-cost-calculator",
@@ -11141,7 +11141,7 @@
    },
    "extra": null
   },
-  "seconds": 6.54
+  "seconds": 6.42
  },
  {
   "slug": "unit-converter",
@@ -11172,7 +11172,7 @@
    },
    "extra": null
   },
-  "seconds": 6.47
+  "seconds": 6.33
  },
  {
   "slug": "body-fat-calculator",
@@ -11210,7 +11210,7 @@
    },
    "extra": null
   },
-  "seconds": 6.35
+  "seconds": 6.3
  },
  {
   "slug": "bmr-calorie-calculator",
@@ -11248,7 +11248,7 @@
    },
    "extra": null
   },
-  "seconds": 6.39
+  "seconds": 6.33
  },
  {
   "slug": "bmi-calculator",
@@ -11315,7 +11315,7 @@
    },
    "extra": null
   },
-  "seconds": 6.36
+  "seconds": 6.23
  },
  {
   "slug": "time-duration-calculator",
@@ -11349,7 +11349,7 @@
    },
    "extra": null
   },
-  "seconds": 6.57
+  "seconds": 6.27
  },
  {
   "slug": "date-difference-calculator",
@@ -11385,7 +11385,7 @@
    },
    "extra": null
   },
-  "seconds": 6.38
+  "seconds": 6.1
  },
  {
   "slug": "age-calculator",
@@ -11413,7 +11413,7 @@
    },
    "extra": null
   },
-  "seconds": 6.51
+  "seconds": 5.96
  },
  {
   "slug": "salary-hourly-converter",
@@ -11447,7 +11447,7 @@
    },
    "extra": null
   },
-  "seconds": 6.47
+  "seconds": 5.98
  },
  {
   "slug": "tip-bill-split-calculator",
@@ -11480,7 +11480,7 @@
    },
    "extra": null
   },
-  "seconds": 6.51
+  "seconds": 6.02
  },
  {
   "slug": "sales-tax-vat-calculator",
@@ -11512,7 +11512,7 @@
    },
    "extra": null
   },
-  "seconds": 6.67
+  "seconds": 6.1
  },
  {
   "slug": "discount-calculator",
@@ -11544,7 +11544,7 @@
    },
    "extra": null
   },
-  "seconds": 6.37
+  "seconds": 6.03
  },
  {
   "slug": "profit-margin-markup-calculator",
@@ -11578,7 +11578,7 @@
    },
    "extra": null
   },
-  "seconds": 6.46
+  "seconds": 6.01
  },
  {
   "slug": "roi-investment-calculator",
@@ -11610,7 +11610,7 @@
    },
    "extra": null
   },
-  "seconds": 6.38
+  "seconds": 6.24
  },
  {
   "slug": "simple-interest-calculator",
@@ -11643,7 +11643,7 @@
    },
    "extra": null
   },
-  "seconds": 6.43
+  "seconds": 6.21
  },
  {
   "slug": "compound-interest-calculator",
@@ -11678,7 +11678,7 @@
    },
    "extra": null
   },
-  "seconds": 6.42
+  "seconds": 6.01
  },
  {
   "slug": "mortgage-calculator",
@@ -11716,7 +11716,7 @@
    },
    "extra": null
   },
-  "seconds": 6.17
+  "seconds": 6.08
  },
  {
   "slug": "loan-emi-calculator",
@@ -11751,7 +11751,7 @@
    },
    "extra": null
   },
-  "seconds": 6.72
+  "seconds": 6.11
  },
  {
   "slug": "quadratic-equation-solver",
@@ -11782,7 +11782,7 @@
    },
    "extra": null
   },
-  "seconds": 6.66
+  "seconds": 6.05
  },
  {
   "slug": "prime-gcd-lcm-calculator",
@@ -11812,7 +11812,7 @@
    },
    "extra": null
   },
-  "seconds": 6.52
+  "seconds": 6.0
  },
  {
   "slug": "average-statistics-calculator",
@@ -11839,7 +11839,7 @@
    },
    "extra": null
   },
-  "seconds": 6.57
+  "seconds": 6.01
  },
  {
   "slug": "fraction-ratio-calculator",
@@ -11874,7 +11874,7 @@
    },
    "extra": null
   },
-  "seconds": 6.55
+  "seconds": 6.18
  },
  {
   "slug": "percentage-calculator",
@@ -11907,7 +11907,7 @@
    },
    "extra": null
   },
-  "seconds": 6.45
+  "seconds": 6.1
  },
  {
   "slug": "scientific-calculator",
@@ -11966,7 +11966,7 @@
    },
    "extra": null
   },
-  "seconds": 6.16
+  "seconds": 6.32
  },
  {
   "slug": "zodiac-birthstone-finder",
@@ -11993,7 +11993,7 @@
    },
    "extra": null
   },
-  "seconds": 6.1
+  "seconds": 6.12
  },
  {
   "slug": "chronological-date-sorter",
@@ -12025,7 +12025,7 @@
    },
    "extra": null
   },
-  "seconds": 6.0
+  "seconds": 6.05
  },
  {
   "slug": "work-schedule-block-builder",
@@ -12059,7 +12059,7 @@
    },
    "extra": null
   },
-  "seconds": 6.07
+  "seconds": 6.11
  },
  {
   "slug": "sleep-cycle-bedtime-calculator",
@@ -12092,7 +12092,7 @@
    },
    "extra": null
   },
-  "seconds": 5.8
+  "seconds": 6.15
  },
  {
   "slug": "period-progress-calculator",
@@ -12121,7 +12121,7 @@
    },
    "extra": null
   },
-  "seconds": 5.83
+  "seconds": 5.99
  },
  {
   "slug": "date-format-converter",
@@ -12150,7 +12150,7 @@
    },
    "extra": null
   },
-  "seconds": 5.72
+  "seconds": 6.11
  },
  {
   "slug": "epoch-batch-converter",
@@ -12180,7 +12180,7 @@
    },
    "extra": null
   },
-  "seconds": 5.63
+  "seconds": 6.38
  },
  {
   "slug": "business-hours-checker",
@@ -12213,7 +12213,7 @@
    },
    "extra": null
   },
-  "seconds": 5.88
+  "seconds": 6.21
  },
  {
   "slug": "time-zone-difference-calculator",
@@ -12242,7 +12242,7 @@
    },
    "extra": null
   },
-  "seconds": 5.75
+  "seconds": 6.04
  },
  {
   "slug": "time-unit-converter",
@@ -12274,7 +12274,7 @@
    },
    "extra": null
   },
-  "seconds": 5.9
+  "seconds": 6.14
  },
  {
   "slug": "roman-numeral-date-converter",
@@ -12301,7 +12301,7 @@
    },
    "extra": null
   },
-  "seconds": 6.09
+  "seconds": 6.07
  },
  {
   "slug": "sunrise-sunset-calculator",
@@ -12333,7 +12333,7 @@
    },
    "extra": null
   },
-  "seconds": 6.11
+  "seconds": 5.61
  },
  {
   "slug": "moon-phase-calculator",
@@ -12360,7 +12360,7 @@
    },
    "extra": null
   },
-  "seconds": 6.08
+  "seconds": 5.73
  },
  {
   "slug": "day-of-week-finder",
@@ -12393,7 +12393,7 @@
    },
    "extra": null
   },
-  "seconds": 7.25
+  "seconds": 5.64
  },
  {
   "slug": "yearly-calendar-generator",
@@ -12422,7 +12422,7 @@
    },
    "extra": null
   },
-  "seconds": 7.39
+  "seconds": 5.72
  },
  {
   "slug": "monthly-calendar-generator",
@@ -12454,7 +12454,7 @@
    },
    "extra": null
   },
-  "seconds": 7.39
+  "seconds": 5.74
  },
  {
   "slug": "leap-year-checker",
@@ -12483,7 +12483,7 @@
    },
    "extra": null
   },
-  "seconds": 8.08
+  "seconds": 5.64
  },
  {
   "slug": "quarter-fiscal-year-calculator",
@@ -12513,7 +12513,7 @@
    },
    "extra": null
   },
-  "seconds": 8.17
+  "seconds": 5.35
  },
  {
   "slug": "week-number-calculator",
@@ -12542,7 +12542,7 @@
    },
    "extra": null
   },
-  "seconds": 8.31
+  "seconds": 5.42
  },
  {
   "slug": "pay-period-schedule-generator",
@@ -12576,7 +12576,7 @@
    },
    "extra": null
   },
-  "seconds": 7.4
+  "seconds": 5.5
  },
  {
   "slug": "recurring-dates-generator",
@@ -12610,7 +12610,7 @@
    },
    "extra": null
   },
-  "seconds": 7.76
+  "seconds": 5.27
  },
  {
   "slug": "countdown-target-calculator",
@@ -12639,7 +12639,7 @@
    },
    "extra": null
   },
-  "seconds": 8.97
+  "seconds": 5.5
  },
  {
   "slug": "working-days-calculator",
@@ -12674,7 +12674,7 @@
    },
    "extra": null
   },
-  "seconds": 9.41
+  "seconds": 5.42
  },
  {
   "slug": "add-subtract-time-calculator",
@@ -12713,7 +12713,7 @@
    },
    "extra": null
   },
-  "seconds": 9.31
+  "seconds": 5.67
  },
  {
   "slug": "military-time-converter",
@@ -12740,7 +12740,7 @@
    },
    "extra": null
   },
-  "seconds": 9.06
+  "seconds": 5.56
  },
  {
   "slug": "dst-transition-checker",
@@ -12771,7 +12771,7 @@
    },
    "extra": null
   },
-  "seconds": 10.47
+  "seconds": 5.59
  },
  {
   "slug": "utc-iso8601-converter",
@@ -12799,7 +12799,7 @@
    },
    "extra": null
   },
-  "seconds": 10.2
+  "seconds": 5.51
  },
  {
   "slug": "world-clock-meeting-planner",
@@ -12832,7 +12832,7 @@
    },
    "extra": null
   },
-  "seconds": 8.96
+  "seconds": 5.44
  },
  {
   "slug": "timezone-converter",
@@ -12863,7 +12863,7 @@
    },
    "extra": null
   },
-  "seconds": 8.43
+  "seconds": 5.5
  },
  {
   "slug": "metric-si-prefix-converter",
@@ -12897,7 +12897,7 @@
    },
    "extra": null
   },
-  "seconds": 8.61
+  "seconds": 5.44
  },
  {
   "slug": "paper-size-converter",
@@ -12932,7 +12932,7 @@
    },
    "extra": null
   },
-  "seconds": 8.65
+  "seconds": 5.36
  },
  {
   "slug": "clothing-shoe-size-converter",
@@ -12965,7 +12965,7 @@
    },
    "extra": null
   },
-  "seconds": 7.37
+  "seconds": 5.41
  },
  {
   "slug": "cooking-measurement-converter",
@@ -13000,7 +13000,7 @@
    },
    "extra": null
   },
-  "seconds": 7.48
+  "seconds": 5.36
  },
  {
   "slug": "radiation-dose-converter",
@@ -13034,7 +13034,7 @@
    },
    "extra": null
   },
-  "seconds": 7.39
+  "seconds": 5.18
  },
  {
   "slug": "sound-decibel-converter",
@@ -13067,7 +13067,7 @@
    },
    "extra": null
   },
-  "seconds": 6.74
+  "seconds": 5.35
  },
  {
   "slug": "luminance-illuminance-converter",
@@ -13101,7 +13101,7 @@
    },
    "extra": null
   },
-  "seconds": 6.91
+  "seconds": 5.22
  },
  {
   "slug": "electrical-unit-converter",
@@ -13135,7 +13135,7 @@
    },
    "extra": null
   },
-  "seconds": 6.87
+  "seconds": 5.05
  },
  {
   "slug": "resolution-dpi-ppi-converter",
@@ -13174,7 +13174,7 @@
    },
    "extra": null
   },
-  "seconds": 6.52
+  "seconds": 5.26
  },
  {
   "slug": "css-typography-unit-converter",
@@ -13212,7 +13212,7 @@
    },
    "extra": null
   },
-  "seconds": 6.66
+  "seconds": 5.45
  },
  {
   "slug": "data-transfer-rate-converter",
@@ -13246,7 +13246,7 @@
    },
    "extra": null
   },
-  "seconds": 6.8
+  "seconds": 5.25
  },
  {
   "slug": "data-storage-converter",
@@ -13280,7 +13280,7 @@
    },
    "extra": null
   },
-  "seconds": 6.81
+  "seconds": 5.23
  },
  {
   "slug": "fuel-economy-converter",
@@ -13314,7 +13314,7 @@
    },
    "extra": null
   },
-  "seconds": 6.98
+  "seconds": 5.11
  },
  {
   "slug": "frequency-converter",
@@ -13348,7 +13348,7 @@
    },
    "extra": null
   },
-  "seconds": 6.93
+  "seconds": 5.22
  },
  {
   "slug": "flow-rate-converter",
@@ -13382,7 +13382,7 @@
    },
    "extra": null
   },
-  "seconds": 6.9
+  "seconds": 5.04
  },
  {
   "slug": "density-converter",
@@ -13416,7 +13416,7 @@
    },
    "extra": null
   },
-  "seconds": 6.93
+  "seconds": 4.78
  },
  {
   "slug": "torque-converter",
@@ -13450,7 +13450,7 @@
    },
    "extra": null
   },
-  "seconds": 6.68
+  "seconds": 4.86
  },
  {
   "slug": "force-converter",
@@ -13484,7 +13484,7 @@
    },
    "extra": null
   },
-  "seconds": 6.66
+  "seconds": 4.72
  },
  {
   "slug": "power-converter",
@@ -13518,7 +13518,7 @@
    },
    "extra": null
   },
-  "seconds": 6.63
+  "seconds": 5.12
  },
  {
   "slug": "energy-work-converter",
@@ -13552,7 +13552,7 @@
    },
    "extra": null
   },
-  "seconds": 6.65
+  "seconds": 5.06
  },
  {
   "slug": "pressure-converter",
@@ -13586,7 +13586,7 @@
    },
    "extra": null
   },
-  "seconds": 8.16
+  "seconds": 4.94
  },
  {
   "slug": "angle-converter",
@@ -13620,7 +13620,7 @@
    },
    "extra": null
   },
-  "seconds": 8.22
+  "seconds": 5.22
  },
  {
   "slug": "speed-velocity-converter",
@@ -13654,7 +13654,7 @@
    },
    "extra": null
   },
-  "seconds": 8.25
+  "seconds": 5.2
  },
  {
   "slug": "volume-capacity-converter",
@@ -13688,7 +13688,7 @@
    },
    "extra": null
   },
-  "seconds": 11.35
+  "seconds": 5.19
  },
  {
   "slug": "area-converter",
@@ -13722,7 +13722,7 @@
    },
    "extra": null
   },
-  "seconds": 11.38
+  "seconds": 5.12
  },
  {
   "slug": "temperature-converter",
@@ -13757,7 +13757,7 @@
    },
    "extra": null
   },
-  "seconds": 11.71
+  "seconds": 5.13
  },
  {
   "slug": "weight-mass-converter",
@@ -13791,7 +13791,7 @@
    },
    "extra": null
   },
-  "seconds": 10.33
+  "seconds": 6.07
  },
  {
   "slug": "length-distance-converter",
@@ -13825,7 +13825,7 @@
    },
    "extra": null
   },
-  "seconds": 10.13
+  "seconds": 5.28
  },
  {
   "slug": "weighted-random-selector",
@@ -13857,7 +13857,7 @@
    },
    "extra": null
   },
-  "seconds": 10.38
+  "seconds": 5.33
  },
  {
   "slug": "random-hex-bytes-generator",
@@ -13889,7 +13889,7 @@
    },
    "extra": null
   },
-  "seconds": 7.23
+  "seconds": 5.24
  },
  {
   "slug": "random-word-generator",
@@ -13925,7 +13925,7 @@
    },
    "extra": null
   },
-  "seconds": 6.93
+  "seconds": 5.34
  },
  {
   "slug": "random-string-generator",
@@ -13943,7 +13943,7 @@
   "output": {
    "filename": "random-string-generator.json",
    "mime": "application/json",
-   "bytes": 620,
+   "bytes": 619,
    "saved": "outputs/claude/random-generator-tools/random-string-generator__random-string-generator.json",
    "meta": "{}"
   },
@@ -13962,7 +13962,7 @@
    },
    "extra": null
   },
-  "seconds": 6.92
+  "seconds": 5.51
  },
  {
   "slug": "random-date-time-generator",
@@ -13998,7 +13998,7 @@
    },
    "extra": null
   },
-  "seconds": 7.1
+  "seconds": 4.52
  },
  {
   "slug": "random-ip-address-generator",
@@ -14032,7 +14032,7 @@
    },
    "extra": null
   },
-  "seconds": 6.84
+  "seconds": 5.21
  },
  {
   "slug": "random-color-generator",
@@ -14064,7 +14064,7 @@
    },
    "extra": null
   },
-  "seconds": 6.84
+  "seconds": 5.28
  },
  {
   "slug": "bingo-card-generator",
@@ -14096,7 +14096,7 @@
    },
    "extra": null
   },
-  "seconds": 6.93
+  "seconds": 5.28
  },
  {
   "slug": "spin-wheel-decision-maker",
@@ -14128,7 +14128,7 @@
    },
    "extra": null
   },
-  "seconds": 6.78
+  "seconds": 5.13
  },
  {
   "slug": "random-team-generator",
@@ -14160,7 +14160,7 @@
    },
    "extra": null
   },
-  "seconds": 6.76
+  "seconds": 5.02
  },
  {
   "slug": "playing-card-shuffler-drawer",
@@ -14193,7 +14193,7 @@
    },
    "extra": null
   },
-  "seconds": 6.33
+  "seconds": 4.95
  },
  {
   "slug": "lottery-number-generator",
@@ -14227,7 +14227,7 @@
    },
    "extra": null
   },
-  "seconds": 6.36
+  "seconds": 5.22
  },
  {
   "slug": "coin-flip-simulator",
@@ -14260,7 +14260,7 @@
    },
    "extra": null
   },
-  "seconds": 6.42
+  "seconds": 5.01
  },
  {
   "slug": "dice-roller",
@@ -14291,7 +14291,7 @@
    },
    "extra": null
   },
-  "seconds": 6.49
+  "seconds": 5.08
  },
  {
   "slug": "random-address-generator",
@@ -14323,7 +14323,7 @@
    },
    "extra": null
   },
-  "seconds": 6.56
+  "seconds": 5.23
  },
  {
   "slug": "random-company-brand-name-generator",
@@ -14356,7 +14356,7 @@
    },
    "extra": null
   },
-  "seconds": 6.68
+  "seconds": 5.16
  },
  {
   "slug": "random-email-address-generator",
@@ -14389,7 +14389,7 @@
    },
    "extra": null
   },
-  "seconds": 6.46
+  "seconds": 5.1
  },
  {
   "slug": "fake-profile-generator",
@@ -14423,7 +14423,7 @@
    },
    "extra": null
   },
-  "seconds": 6.54
+  "seconds": 5.21
  },
  {
   "slug": "random-name-generator",
@@ -14457,7 +14457,7 @@
    },
    "extra": null
   },
-  "seconds": 6.51
+  "seconds": 6.22
  },
  {
   "slug": "username-generator",
@@ -14492,7 +14492,7 @@
    },
    "extra": null
   },
-  "seconds": 6.06
+  "seconds": 6.14
  },
  {
   "slug": "mac-address-generator",
@@ -14526,7 +14526,7 @@
    },
    "extra": null
   },
-  "seconds": 6.25
+  "seconds": 5.24
  },
  {
   "slug": "pin-code-generator",
@@ -14557,7 +14557,7 @@
    },
    "extra": null
   },
-  "seconds": 19.1
+  "seconds": 5.15
  },
  {
   "slug": "passphrase-generator",
@@ -14576,7 +14576,7 @@
   "output": {
    "filename": "passphrase-generator.json",
    "mime": "application/json",
-   "bytes": 930,
+   "bytes": 939,
    "saved": "outputs/claude/random-generator-tools/passphrase-generator__passphrase-generator.json",
    "meta": "{}"
   },
@@ -14591,7 +14591,7 @@
    },
    "extra": null
   },
-  "seconds": 19.14
+  "seconds": 5.28
  },
  {
   "slug": "api-key-secret-generator",
@@ -14624,7 +14624,7 @@
    },
    "extra": null
   },
-  "seconds": 6.47
+  "seconds": 5.15
  },
  {
   "slug": "nanoid-generator",
@@ -14657,7 +14657,7 @@
    },
    "extra": null
   },
-  "seconds": 19.5
+  "seconds": 4.26
  },
  {
   "slug": "guid-generator",
@@ -14689,7 +14689,7 @@
    },
    "extra": null
   },
-  "seconds": 6.49
+  "seconds": 4.36
  },
  {
   "slug": "color-difference-delta-e-calculator",
@@ -14719,7 +14719,7 @@
    },
    "extra": null
   },
-  "seconds": 6.46
+  "seconds": 5.43
  },
  {
   "slug": "cmyk-ink-coverage-calculator",
@@ -14749,7 +14749,7 @@
    },
    "extra": null
   },
-  "seconds": 3.54
+  "seconds": 5.51
  },
  {
   "slug": "hsv-hsb-color-converter",
@@ -14776,7 +14776,7 @@
    },
    "extra": null
   },
-  "seconds": 3.05
+  "seconds": 5.5
  },
  {
   "slug": "lab-lch-color-converter",
@@ -14808,7 +14808,7 @@
    },
    "extra": null
   },
-  "seconds": 3.05
+  "seconds": 5.73
  },
  {
   "slug": "oklch-oklab-color-converter",
@@ -14838,7 +14838,7 @@
    },
    "extra": null
   },
-  "seconds": 3.1
+  "seconds": 5.5
  },
  {
   "slug": "color-picker-inspector",
@@ -14865,7 +14865,7 @@
    },
    "extra": null
   },
-  "seconds": 2.99
+  "seconds": 5.61
  },
  {
   "slug": "color-swatch-card-generator",
@@ -14899,7 +14899,7 @@
    },
    "extra": null
   },
-  "seconds": 3.07
+  "seconds": 5.65
  },
  {
   "slug": "css-mesh-gradient-generator",
@@ -14935,7 +14935,7 @@
    },
    "extra": null
   },
-  "seconds": 3.03
+  "seconds": 5.59
  },
  {
   "slug": "gradient-midpoint-steps-generator",
@@ -14967,7 +14967,7 @@
    },
    "extra": null
   },
-  "seconds": 3.24
+  "seconds": 5.58
  },
  {
   "slug": "css-gradient-generator",
@@ -15004,7 +15004,7 @@
    },
    "extra": null
   },
-  "seconds": 3.31
+  "seconds": 5.86
  },
  {
   "slug": "alpha-rgba-to-hex-flattener",
@@ -15032,7 +15032,7 @@
    },
    "extra": null
   },
-  "seconds": 3.14
+  "seconds": 5.82
  },
  {
   "slug": "color-temperature-kelvin-converter",
@@ -15064,7 +15064,7 @@
    },
    "extra": null
   },
-  "seconds": 4.93
+  "seconds": 18.85
  },
  {
   "slug": "color-brightness-saturation-adjuster",
@@ -15096,7 +15096,7 @@
    },
    "extra": null
   },
-  "seconds": 3.48
+  "seconds": 6.16
  },
  {
   "slug": "color-inverter-complement",
@@ -15123,7 +15123,7 @@
    },
    "extra": null
   },
-  "seconds": 3.33
+  "seconds": 6.16
  },
  {
   "slug": "color-mixer-blender",
@@ -15158,7 +15158,7 @@
    },
    "extra": null
   },
-  "seconds": 5.48
+  "seconds": 19.23
  },
  {
   "slug": "color-contrast-matrix-checker",
@@ -15185,7 +15185,7 @@
    },
    "extra": null
   },
-  "seconds": 5.59
+  "seconds": 5.98
  },
  {
   "slug": "brand-palette-export-generator",
@@ -15215,7 +15215,7 @@
    },
    "extra": null
   },
-  "seconds": 5.19
+  "seconds": 19.14
  },
  {
   "slug": "css-named-color-lookup",
@@ -15246,7 +15246,7 @@
    },
    "extra": null
   },
-  "seconds": 6.2
+  "seconds": 3.14
  },
  {
   "slug": "accessible-text-color-finder",
@@ -15276,7 +15276,7 @@
    },
    "extra": null
   },
-  "seconds": 5.96
+  "seconds": 18.77
  },
  {
   "slug": "color-blindness-simulator",
@@ -15306,7 +15306,7 @@
    },
    "extra": null
   },
-  "seconds": 6.04
+  "seconds": 3.09
  },
  {
   "slug": "tints-and-shades-generator",
@@ -15338,7 +15338,7 @@
    },
    "extra": null
   },
-  "seconds": 6.15
+  "seconds": 2.96
  },
  {
   "slug": "color-harmony-generator",
@@ -15370,7 +15370,7 @@
    },
    "extra": null
   },
-  "seconds": 6.1
+  "seconds": 2.81
  },
  {
   "slug": "kerning-tracking-letter-spacing-calculator",
@@ -15402,7 +15402,7 @@
    },
    "extra": null
   },
-  "seconds": 6.08
+  "seconds": 2.8
  },
  {
   "slug": "font-size-contrast-readability-checker",
@@ -15434,7 +15434,7 @@
    },
    "extra": null
   },
-  "seconds": 5.91
+  "seconds": 2.71
  },
  {
   "slug": "font-base64-data-uri-encoder",
@@ -15471,7 +15471,7 @@
    },
    "extra": null
   },
-  "seconds": 12.15
+  "seconds": 5.92
  },
  {
   "slug": "font-subsetter",
@@ -15509,7 +15509,7 @@
    },
    "extra": null
   },
-  "seconds": 12.08
+  "seconds": 6.0
  },
  {
   "slug": "font-file-converter",
@@ -15541,7 +15541,7 @@
    },
    "extra": null
   },
-  "seconds": 11.9
+  "seconds": 6.33
  },
  {
   "slug": "font-glyph-unicode-coverage-checker",
@@ -15574,7 +15574,7 @@
    },
    "extra": null
   },
-  "seconds": 12.0
+  "seconds": 8.92
  },
  {
   "slug": "font-metrics-baseline-analyzer",
@@ -15603,7 +15603,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 11.97
+  "seconds": 10.25
  },
  {
   "slug": "font-metadata-license-inspector",
@@ -15632,7 +15632,7 @@
    "options": {},
    "extra": null
   },
-  "seconds": 12.02
+  "seconds": 10.49
  },
  {
   "slug": "font-unicode-range-generator",
@@ -15660,7 +15660,7 @@
    },
    "extra": null
   },
-  "seconds": 6.12
+  "seconds": 4.62
  },
  {
   "slug": "opentype-feature-settings-builder",
@@ -15687,7 +15687,7 @@
    },
    "extra": null
   },
-  "seconds": 6.12
+  "seconds": 5.83
  },
  {
   "slug": "css-gradient-text-effects-generator",
@@ -15721,7 +15721,7 @@
    },
    "extra": null
   },
-  "seconds": 6.48
+  "seconds": 4.97
  },
  {
   "slug": "css-text-shadow-stroke-generator",
@@ -15759,7 +15759,7 @@
    },
    "extra": null
   },
-  "seconds": 6.41
+  "seconds": 5.79
  },
  {
   "slug": "google-fonts-import-snippet-generator",
@@ -15789,7 +15789,7 @@
    },
    "extra": null
   },
-  "seconds": 6.4
+  "seconds": 6.11
  },
  {
   "slug": "system-font-stack-generator",
@@ -15821,7 +15821,7 @@
    },
    "extra": null
   },
-  "seconds": 6.4
+  "seconds": 6.24
  },
  {
   "slug": "css-font-face-rule-generator",
@@ -15857,7 +15857,7 @@
    },
    "extra": null
   },
-  "seconds": 6.11
+  "seconds": 6.09
  },
  {
   "slug": "variable-font-css-previewer",
@@ -15884,7 +15884,7 @@
    },
    "extra": null
   },
-  "seconds": 6.06
+  "seconds": 6.2
  },
  {
   "slug": "line-height-measure-calculator",
@@ -15919,7 +15919,7 @@
    },
    "extra": null
   },
-  "seconds": 6.04
+  "seconds": 6.34
  },
  {
   "slug": "fluid-typography-clamp-calculator",
@@ -15953,7 +15953,7 @@
    },
    "extra": null
   },
-  "seconds": 5.99
+  "seconds": 6.48
  },
  {
   "slug": "typography-scale-generator",
@@ -15990,7 +15990,7 @@
    },
    "extra": null
   },
-  "seconds": 6.04
+  "seconds": 6.15
  },
  {
   "slug": "font-glyph-sheet-generator",
@@ -16030,7 +16030,7 @@
    },
    "extra": null
   },
-  "seconds": 11.92
+  "seconds": 12.13
  },
  {
   "slug": "font-specimen-waterfall-generator",
@@ -16068,7 +16068,7 @@
    },
    "extra": null
   },
-  "seconds": 11.86
+  "seconds": 12.29
  },
  {
   "slug": "font-pairing-recommender",
@@ -16103,7 +16103,7 @@
    },
    "extra": null
   },
-  "seconds": 6.23
+  "seconds": 6.33
  },
  {
   "slug": "apng-to-gif-converter",
@@ -16138,7 +16138,7 @@
    },
    "extra": null
   },
-  "seconds": 11.87
+  "seconds": 12.16
  },
  {
   "slug": "gif-border-frame-adder",
@@ -16175,7 +16175,7 @@
    },
    "extra": null
   },
-  "seconds": 12.17
+  "seconds": 12.15
  },
  {
   "slug": "gif-crop-circle-rounded",
@@ -16210,7 +16210,7 @@
    },
    "extra": null
   },
-  "seconds": 11.57
+  "seconds": 12.12
  },
  {
   "slug": "gif-background-remover",
@@ -16247,7 +16247,7 @@
    },
    "extra": null
   },
-  "seconds": 11.65
+  "seconds": 12.02
  },
  {
   "slug": "gif-metadata-frame-inspector",
@@ -16280,7 +16280,7 @@
    },
    "extra": null
   },
-  "seconds": 12.54
+  "seconds": 12.16
  },
  {
   "slug": "animated-text-banner-gif-maker",
@@ -16318,7 +16318,7 @@
    },
    "extra": null
   },
-  "seconds": 6.34
+  "seconds": 6.31
  },
  {
   "slug": "animated-loading-spinner-generator",
@@ -16353,7 +16353,7 @@
    },
    "extra": null
   },
-  "seconds": 6.15
+  "seconds": 6.33
  },
  {
   "slug": "gif-color-palette-reducer",
@@ -16387,7 +16387,7 @@
    },
    "extra": null
   },
-  "seconds": 13.07
+  "seconds": 12.44
  },
  {
   "slug": "gif-text-watermark-overlay",
@@ -16427,7 +16427,7 @@
    },
    "extra": null
   },
-  "seconds": 12.78
+  "seconds": 12.33
  },
  {
   "slug": "sprite-sheet-to-gif",
@@ -16464,7 +16464,7 @@
    },
    "extra": null
   },
-  "seconds": 13.02
+  "seconds": 12.13
  },
  {
   "slug": "gif-to-sprite-sheet",
@@ -16500,7 +16500,7 @@
    },
    "extra": null
   },
-  "seconds": 12.91
+  "seconds": 12.13
  },
  {
   "slug": "gif-loop-delay-editor",
@@ -16537,7 +16537,7 @@
    },
    "extra": null
   },
-  "seconds": 12.96
+  "seconds": 11.99
  },
  {
   "slug": "gif-rotate-flip-editor",
@@ -16570,7 +16570,7 @@
    },
    "extra": null
   },
-  "seconds": 12.81
+  "seconds": 12.06
  },
  {
   "slug": "gif-reverse-boomerang-maker",
@@ -16602,7 +16602,7 @@
    },
    "extra": null
   },
-  "seconds": 12.45
+  "seconds": 12.3
  },
  {
   "slug": "gif-speed-fps-changer",
@@ -16638,7 +16638,7 @@
    },
    "extra": null
   },
-  "seconds": 12.35
+  "seconds": 12.19
  },
  {
   "slug": "gif-frame-extractor",
@@ -16669,7 +16669,7 @@
    },
    "extra": null
   },
-  "seconds": 12.21
+  "seconds": 12.49
  },
  {
   "slug": "gif-resizer-cropper",
@@ -16709,7 +16709,7 @@
    },
    "extra": null
   },
-  "seconds": 12.21
+  "seconds": 12.38
  },
  {
   "slug": "gif-optimizer-compressor",
@@ -16745,7 +16745,7 @@
    },
    "extra": null
   },
-  "seconds": 12.2
+  "seconds": 12.35
  },
  {
   "slug": "animated-webp-maker",
@@ -16785,7 +16785,7 @@
    },
    "extra": null
   },
-  "seconds": 12.03
+  "seconds": 12.34
  },
  {
   "slug": "gif-maker-from-images",
@@ -16825,7 +16825,7 @@
    },
    "extra": null
   },
-  "seconds": 12.05
+  "seconds": 12.25
  },
  {
   "slug": "rss-atom-feed-generator",
@@ -16860,7 +16860,7 @@
    },
    "extra": null
   },
-  "seconds": 7.12
+  "seconds": 6.14
  },
  {
   "slug": "manifest-webmanifest-generator",
@@ -16901,7 +16901,7 @@
    },
    "extra": null
   },
-  "seconds": 6.22
+  "seconds": 5.91
  },
  {
   "slug": "cookie-set-cookie-parser",
@@ -16928,7 +16928,7 @@
    },
    "extra": null
   },
-  "seconds": 6.29
+  "seconds": 6.23
  },
  {
   "slug": "http-security-headers-checker",
@@ -16955,7 +16955,7 @@
    },
    "extra": null
   },
-  "seconds": 6.01
+  "seconds": 6.16
  },
  {
   "slug": "ads-txt-app-ads-generator",
@@ -16987,7 +16987,7 @@
    },
    "extra": null
   },
-  "seconds": 5.0
+  "seconds": 6.13
  },
  {
   "slug": "security-txt-generator",
@@ -17019,7 +17019,7 @@
    },
    "extra": null
   },
-  "seconds": 6.3
+  "seconds": 6.28
  },
  {
   "slug": "utm-campaign-url-builder",
@@ -17053,7 +17053,7 @@
    },
    "extra": null
   },
-  "seconds": 6.38
+  "seconds": 6.0
  },
  {
   "slug": "redirect-rules-generator",
@@ -17083,7 +17083,7 @@
    },
    "extra": null
   },
-  "seconds": 7.51
+  "seconds": 5.73
  },
  {
   "slug": "html-image-alt-auditor",
@@ -17110,7 +17110,7 @@
    },
    "extra": null
   },
-  "seconds": 6.61
+  "seconds": 6.11
  },
  {
   "slug": "html-link-extractor-auditor",
@@ -17138,7 +17138,7 @@
    },
    "extra": null
   },
-  "seconds": 6.61
+  "seconds": 6.06
  },
  {
   "slug": "html-heading-structure-auditor",
@@ -17165,7 +17165,7 @@
    },
    "extra": null
   },
-  "seconds": 6.57
+  "seconds": 6.13
  },
  {
   "slug": "canonical-hreflang-tag-generator",
@@ -17196,7 +17196,7 @@
    },
    "extra": null
   },
-  "seconds": 6.23
+  "seconds": 6.26
  },
  {
   "slug": "keyword-density-ngram-analyzer",
@@ -17231,7 +17231,7 @@
    },
    "extra": null
   },
-  "seconds": 6.01
+  "seconds": 6.25
  },
  {
   "slug": "serp-snippet-pixel-previewer",
@@ -17262,7 +17262,7 @@
    },
    "extra": null
   },
-  "seconds": 4.88
+  "seconds": 6.11
  },
  {
   "slug": "json-ld-schema-generator",
@@ -17301,7 +17301,7 @@
    },
    "extra": null
   },
-  "seconds": 6.07
+  "seconds": 6.22
  },
  {
   "slug": "open-graph-twitter-card-generator",
@@ -17336,7 +17336,7 @@
    },
    "extra": null
   },
-  "seconds": 5.95
+  "seconds": 6.22
  },
  {
   "slug": "robots-txt-path-tester",
@@ -17365,7 +17365,7 @@
    },
    "extra": null
   },
-  "seconds": 5.94
+  "seconds": 6.0
  },
  {
   "slug": "robots-txt-generator",
@@ -17400,7 +17400,7 @@
    },
    "extra": null
   },
-  "seconds": 5.95
+  "seconds": 6.26
  },
  {
   "slug": "xml-sitemap-validator",
@@ -17427,7 +17427,7 @@
    },
    "extra": null
   },
-  "seconds": 5.9
+  "seconds": 6.23
  },
  {
   "slug": "xml-sitemap-generator",
@@ -17460,7 +17460,7 @@
    },
    "extra": null
   },
-  "seconds": 6.0
+  "seconds": 6.35
  },
  {
   "slug": "zero-width-steganography-detector",
@@ -17492,7 +17492,7 @@
    },
    "extra": null
   },
-  "seconds": 5.69
+  "seconds": 6.23
  },
  {
   "slug": "random-recovery-codes-generator",
@@ -17526,7 +17526,7 @@
    },
    "extra": null
   },
-  "seconds": 5.59
+  "seconds": 6.17
  },
  {
   "slug": "jwt-signature-verifier",
@@ -17554,7 +17554,7 @@
    },
    "extra": null
   },
-  "seconds": 5.62
+  "seconds": 6.03
  },
  {
   "slug": "ed25519-x25519-keypair-generator",
@@ -17582,7 +17582,7 @@
    },
    "extra": null
   },
-  "seconds": 5.75
+  "seconds": 6.0
  },
  {
   "slug": "fernet-token-encryptor-decryptor",
@@ -17615,7 +17615,7 @@
    },
    "extra": null
   },
-  "seconds": 5.62
+  "seconds": 6.04
  },
  {
   "slug": "hkdf-key-derivation-tool",
@@ -17650,7 +17650,7 @@
    },
    "extra": null
   },
-  "seconds": 5.77
+  "seconds": 5.88
  },
  {
   "slug": "password-entropy-crack-time-calculator",
@@ -17683,7 +17683,7 @@
    },
    "extra": null
   },
-  "seconds": 6.31
+  "seconds": 6.06
  },
  {
   "slug": "pem-der-certificate-converter",
@@ -17715,7 +17715,7 @@
    },
    "extra": null
   },
-  "seconds": 12.44
+  "seconds": 12.0
  },
  {
   "slug": "sri-subresource-integrity-generator",
@@ -17750,7 +17750,7 @@
    },
    "extra": null
   },
-  "seconds": 12.56
+  "seconds": 12.02
  },
  {
   "slug": "api-key-leak-scanner",
@@ -17781,7 +17781,7 @@
    },
    "extra": null
   },
-  "seconds": 6.36
+  "seconds": 6.32
  },
  {
   "slug": "pii-secret-redactor",
@@ -17816,7 +17816,7 @@
    },
    "extra": null
   },
-  "seconds": 6.54
+  "seconds": 6.26
  },
  {
   "slug": "cors-policy-header-generator",
@@ -17854,7 +17854,7 @@
    },
    "extra": null
   },
-  "seconds": 6.35
+  "seconds": 6.22
  },
  {
   "slug": "csp-header-builder",
@@ -17895,7 +17895,7 @@
    },
    "extra": null
   },
-  "seconds": 6.14
+  "seconds": 6.04
  },
  {
   "slug": "totp-2fa-authenticator-helper",
@@ -17914,7 +17914,7 @@
   "output": {
    "filename": "totp-2fa-authenticator-helper.json",
    "mime": "application/json",
-   "bytes": 365,
+   "bytes": 366,
    "saved": "outputs/claude/security-privacy-tools/totp-2fa-authenticator-helper__totp-2fa-authenticator-helper.json",
    "meta": "{}"
   },
@@ -17930,7 +17930,7 @@
    },
    "extra": null
   },
-  "seconds": 6.47
+  "seconds": 5.76
  },
  {
   "slug": "csr-generator-decoder",
@@ -17947,7 +17947,7 @@
   "output": {
    "filename": "csr-generator-decoder.json",
    "mime": "application/json",
-   "bytes": 3047,
+   "bytes": 3051,
    "saved": "outputs/claude/security-privacy-tools/csr-generator-decoder__csr-generator-decoder.json",
    "meta": "{}"
   },
@@ -17963,7 +17963,7 @@
    },
    "extra": null
   },
-  "seconds": 6.37
+  "seconds": 5.67
  },
  {
   "slug": "ssh-public-key-inspector",
@@ -17990,7 +17990,7 @@
    },
    "extra": null
   },
-  "seconds": 6.49
+  "seconds": 5.8
  },
  {
   "slug": "ssh-keypair-generator",
@@ -18020,7 +18020,7 @@
    },
    "extra": null
   },
-  "seconds": 6.2
+  "seconds": 6.08
  },
  {
   "slug": "pbkdf2-scrypt-password-hasher",
@@ -18054,7 +18054,7 @@
    },
    "extra": null
   },
-  "seconds": 6.44
+  "seconds": 6.13
  },
  {
   "slug": "encrypted-file-vault",
@@ -18090,7 +18090,7 @@
    },
    "extra": null
   },
-  "seconds": 13.18
+  "seconds": 12.43
  },
  {
   "slug": "aes-gcm-text-encryptor",
@@ -18123,7 +18123,7 @@
    },
    "extra": null
   },
-  "seconds": 6.44
+  "seconds": 6.21
  },
  {
   "slug": "word-cloud-frequency-svg-generator",
@@ -18162,7 +18162,7 @@
    },
    "extra": null
   },
-  "seconds": 6.35
+  "seconds": 6.25
  },
  {
   "slug": "dot-plot-lollipop-chart-generator",
@@ -18200,7 +18200,7 @@
    },
    "extra": null
   },
-  "seconds": 6.52
+  "seconds": 6.19
  },
  {
   "slug": "candlestick-ohlc-chart-generator",
@@ -18236,7 +18236,7 @@
    },
    "extra": null
   },
-  "seconds": 6.78
+  "seconds": 6.17
  },
  {
   "slug": "stacked-area-100-chart-generator",
@@ -18272,7 +18272,7 @@
    },
    "extra": null
   },
-  "seconds": 6.51
+  "seconds": 6.04
  },
  {
   "slug": "treemap-chart-generator",
@@ -18309,7 +18309,7 @@
    },
    "extra": null
   },
-  "seconds": 6.15
+  "seconds": 19.36
  },
  {
   "slug": "waterfall-chart-generator",
@@ -18347,7 +18347,7 @@
    },
    "extra": null
   },
-  "seconds": 6.23
+  "seconds": 19.32
  },
  {
   "slug": "csv-quick-chart-recommender",
@@ -18384,7 +18384,7 @@
    },
    "extra": null
   },
-  "seconds": 6.23
+  "seconds": 19.48
  },
  {
   "slug": "kpi-summary-card-generator",
@@ -18426,7 +18426,7 @@
    },
    "extra": null
   },
-  "seconds": 5.7
+  "seconds": 19.28
  },
  {
   "slug": "sparkline-svg-generator",
@@ -18465,7 +18465,7 @@
    },
    "extra": null
   },
-  "seconds": 5.76
+  "seconds": 6.32
  },
  {
   "slug": "gantt-timeline-chart-generator",
@@ -18502,7 +18502,7 @@
    },
    "extra": null
   },
-  "seconds": 5.71
+  "seconds": 5.91
  },
  {
   "slug": "gauge-kpi-meter-generator",
@@ -18545,7 +18545,7 @@
    },
    "extra": null
   },
-  "seconds": 5.78
+  "seconds": 29.55
  },
  {
   "slug": "funnel-chart-generator",
@@ -18582,7 +18582,7 @@
    },
    "extra": null
   },
-  "seconds": 5.67
+  "seconds": 17.05
  },
  {
   "slug": "heatmap-matrix-chart-generator",
@@ -18620,7 +18620,7 @@
    },
    "extra": null
   },
-  "seconds": 5.69
+  "seconds": 2.1
  },
  {
   "slug": "radar-spider-chart-generator",
@@ -18658,7 +18658,7 @@
    },
    "extra": null
   },
-  "seconds": 5.95
+  "seconds": 2.16
  },
  {
   "slug": "box-whisker-plot-generator",
@@ -18695,7 +18695,7 @@
    },
    "extra": null
   },
-  "seconds": 5.85
+  "seconds": 2.25
  },
  {
   "slug": "histogram-distribution-chart",
@@ -18733,7 +18733,7 @@
    },
    "extra": null
   },
-  "seconds": 5.76
+  "seconds": 2.34
  },
  {
   "slug": "scatter-bubble-plot-generator",
@@ -18771,7 +18771,7 @@
    },
    "extra": null
   },
-  "seconds": 5.95
+  "seconds": 2.41
  },
  {
   "slug": "pie-donut-chart-generator",
@@ -18809,7 +18809,7 @@
    },
    "extra": null
   },
-  "seconds": 5.83
+  "seconds": 2.61
  },
  {
   "slug": "line-area-chart-generator",
@@ -18848,7 +18848,7 @@
    },
    "extra": null
   },
-  "seconds": 5.86
+  "seconds": 3.43
  },
  {
   "slug": "bar-chart-generator",
@@ -18887,7 +18887,7 @@
    },
    "extra": null
   },
-  "seconds": 5.93
+  "seconds": 4.45
  },
  {
   "slug": "social-content-calendar-csv-generator",
@@ -18922,7 +18922,7 @@
    },
    "extra": null
   },
-  "seconds": 5.84
+  "seconds": 4.34
  },
  {
   "slug": "whatsapp-telegram-link-generator",
@@ -18952,7 +18952,7 @@
    },
    "extra": null
   },
-  "seconds": 5.88
+  "seconds": 4.41
  },
  {
   "slug": "linkedin-post-hook-formatter",
@@ -18982,7 +18982,7 @@
    },
    "extra": null
   },
-  "seconds": 5.99
+  "seconds": 4.27
  },
  {
   "slug": "tiktok-reel-safe-zone-overlay",
@@ -19016,7 +19016,7 @@
    },
    "extra": null
   },
-  "seconds": 12.79
+  "seconds": 8.42
  },
  {
   "slug": "youtube-title-description-previewer",
@@ -19044,7 +19044,7 @@
    },
    "extra": null
   },
-  "seconds": 5.89
+  "seconds": 3.7
  },
  {
   "slug": "social-poll-question-card-maker",
@@ -19076,7 +19076,7 @@
    },
    "extra": null
   },
-  "seconds": 6.22
+  "seconds": 4.74
  },
  {
   "slug": "social-engagement-rate-calculator",
@@ -19114,7 +19114,7 @@
    },
    "extra": null
   },
-  "seconds": 6.45
+  "seconds": 4.41
  },
  {
   "slug": "og-social-share-preview-card-maker",
@@ -19148,7 +19148,7 @@
    },
    "extra": null
   },
-  "seconds": 6.7
+  "seconds": 4.09
  },
  {
   "slug": "link-in-bio-static-html-generator",
@@ -19180,7 +19180,7 @@
    },
    "extra": null
   },
-  "seconds": 6.07
+  "seconds": 4.41
  },
  {
   "slug": "podcast-episode-show-notes-formatter",
@@ -19214,7 +19214,7 @@
    },
    "extra": null
   },
-  "seconds": 5.93
+  "seconds": 3.96
  },
  {
   "slug": "social-handle-availability-formatter",
@@ -19245,7 +19245,7 @@
    },
    "extra": null
   },
-  "seconds": 5.94
+  "seconds": 5.38
  },
  {
   "slug": "youtube-chapter-timestamp-formatter",
@@ -19272,7 +19272,7 @@
    },
    "extra": null
   },
-  "seconds": 5.99
+  "seconds": 4.63
  },
  {
   "slug": "social-thread-splitter",
@@ -19302,7 +19302,7 @@
    },
    "extra": null
   },
-  "seconds": 5.9
+  "seconds": 3.86
  },
  {
   "slug": "hashtag-cleaner-grouper",
@@ -19336,7 +19336,7 @@
    },
    "extra": null
   },
-  "seconds": 6.05
+  "seconds": 4.25
  },
  {
   "slug": "social-character-truncation-checker",
@@ -19363,7 +19363,7 @@
    },
    "extra": null
   },
-  "seconds": 5.99
+  "seconds": 4.02
  },
  {
   "slug": "social-bio-caption-formatter",
@@ -19397,7 +19397,7 @@
    },
    "extra": null
   },
-  "seconds": 5.95
+  "seconds": 2.94
  },
  {
   "slug": "youtube-thumbnail-safe-zone-previewer",
@@ -19433,7 +19433,7 @@
    },
    "extra": null
   },
-  "seconds": 9.58
+  "seconds": 6.85
  },
  {
   "slug": "instagram-grid-splitter",
@@ -19467,7 +19467,7 @@
    },
    "extra": null
   },
-  "seconds": 8.87
+  "seconds": 7.65
  },
  {
   "slug": "social-carousel-image-splitter",
@@ -19504,7 +19504,7 @@
    },
    "extra": null
   },
-  "seconds": 10.79
+  "seconds": 8.71
  },
  {
   "slug": "social-post-image-resizer",
@@ -19540,6 +19540,6 @@
    },
    "extra": null
   },
-  "seconds": 9.07
+  "seconds": 7.71
  }
 ]

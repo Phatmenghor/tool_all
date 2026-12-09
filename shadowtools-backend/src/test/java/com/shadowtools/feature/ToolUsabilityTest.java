@@ -2,8 +2,8 @@ package com.shadowtools.feature;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.shadowtools.enums.catalog.CategoryStatus;
-import com.shadowtools.enums.catalog.ToolStatus;
+import com.shadowtools.enums.CategoryStatus;
+import com.shadowtools.enums.ToolStatus;
 import com.shadowtools.features.catalog.models.ToolCategory;
 import com.shadowtools.features.catalog.models.ToolDefinition;
 import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;

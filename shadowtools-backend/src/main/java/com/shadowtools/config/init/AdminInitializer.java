@@ -1,7 +1,7 @@
 package com.shadowtools.config.init;
 
 import com.shadowtools.config.AppProperties;
-import com.shadowtools.enums.common.Status;
+import com.shadowtools.enums.Status;
 import com.shadowtools.features.auth.models.User;
 import com.shadowtools.features.auth.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

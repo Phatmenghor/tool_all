@@ -1,32 +1,35 @@
 package com.shadowtools.features.auth.service.impl;
 
-import com.shadowtools.enums.common.Status;
+import com.shadowtools.enums.Status;
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.audit.service.AuditLogService;
-import com.shadowtools.features.auth.dto.filter.UserFilterRequest;
-import com.shadowtools.features.auth.dto.request.PasswordChangeRequest;
-import com.shadowtools.features.auth.dto.request.UserCreateRequest;
-import com.shadowtools.features.auth.dto.response.UserResponse;
-import com.shadowtools.features.auth.dto.update.ProfileUpdateRequest;
-import com.shadowtools.features.auth.dto.update.UserUpdateRequest;
+import com.shadowtools.features.admin.service.AuditLogService;
+import com.shadowtools.features.auth.dto.UserDtos.PasswordChangeRequest;
+import com.shadowtools.features.auth.dto.UserDtos.ProfileUpdateRequest;
+import com.shadowtools.features.auth.dto.UserDtos.ResetPasswordResponse;
+import com.shadowtools.features.auth.dto.UserDtos.UserCreateRequest;
+import com.shadowtools.features.auth.dto.UserDtos.UserFilterRequest;
+import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
+import com.shadowtools.features.auth.dto.UserDtos.UserUpdateRequest;
 import com.shadowtools.features.auth.mapper.UserMapper;
 import com.shadowtools.features.auth.models.User;
 import com.shadowtools.features.auth.repository.UserRepository;
+import com.shadowtools.features.auth.service.RoleCatalog;
 import com.shadowtools.features.auth.service.UserService;
 import com.shadowtools.features.auth.specification.UserSpecification;
 import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.PaginationResponse;
 import com.shadowtools.shared.mapper.PaginationMapper;
 import com.shadowtools.shared.pagination.PaginationUtils;
+import com.shadowtools.shared.specification.BaseSpecification;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -49,7 +52,7 @@ public class UserServiceImpl implements UserService {
                 filter.getPageNo(), filter.getPageSize(), filter.getSortBy(), filter.getSortDirection(),
                 java.util.Set.of("createdAt", "updatedAt", "lastLoginAt"), "createdAt", "DESC");
         Page<User> page = userRepository.findAll(
-                UserSpecification.filter(filter.getSearch(), filter.getRole(), filter.getStatus(), filter.getAuthProvider()), pageable);
+                UserSpecification.filter(filter), pageable);
         return userMapper.toPaginationResponse(page, paginationMapper);
     }
 
@@ -99,9 +102,9 @@ public class UserServiceImpl implements UserService {
     private String defaultPassword;
 
     @Override
-    public String resetPassword(UUID id) {
+    public ResetPasswordResponse resetPassword(UUID id) {
         User user = find(id);
-        if (securityUtils.getCurrentUser().getId().equals(id)) {
+        if (securityUtils.currentUserId().equals(id)) {
             throw BusinessException.badRequest("Use Change password in your profile to change your own password");
         }
         user.setPassword(passwordEncoder.encode(defaultPassword));
@@ -109,13 +112,13 @@ public class UserServiceImpl implements UserService {
         user.refreshAuthProvider();
         userRepository.save(user);
         audit("RESET_PASSWORD", user, "reset to the default password");
-        return defaultPassword;
+        return new ResetPasswordResponse(defaultPassword);
     }
 
     @Override
     public UserResponse deleteUser(UUID id) {
         User user = find(id);
-        if (securityUtils.getCurrentUser().getId().equals(id)) {
+        if (securityUtils.currentUserId().equals(id)) {
             throw BusinessException.badRequest("You cannot delete your own account");
         }
         user.softDelete();
@@ -127,12 +130,12 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional(readOnly = true)
     public UserResponse getProfile() {
-        return userMapper.toResponse(find(securityUtils.getCurrentUser().getId()));
+        return userMapper.toResponse(find(securityUtils.currentUserId()));
     }
 
     @Override
     public UserResponse updateProfile(ProfileUpdateRequest request) {
-        User user = find(securityUtils.getCurrentUser().getId());
+        User user = find(securityUtils.currentUserId());
         if (request.getDisplayName() != null) user.setDisplayName(request.getDisplayName());
         if (request.getAvatarUrl() != null) user.setAvatarUrl(request.getAvatarUrl());
         if (request.getCoverUrl() != null) user.setCoverUrl(request.getCoverUrl());
@@ -147,7 +150,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void changePassword(PasswordChangeRequest request) {
-        User user = find(securityUtils.getCurrentUser().getId());
+        User user = find(securityUtils.currentUserId());
         if (user.isHasPassword()) {
             if (request.getCurrentPassword() == null || request.getCurrentPassword().isBlank()
                     || !passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
@@ -169,6 +172,7 @@ public class UserServiceImpl implements UserService {
     }
 
     private void audit(String action, User user, String details) {
-        auditLogService.record(securityUtils.getCurrentUser().getEmail(), action, "USER", user.getId().toString(), details);
+        auditLogService.record(securityUtils.currentEmail(), action, "USER", user.getId().toString(), details);
     }
+
 }

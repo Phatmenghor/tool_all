@@ -17,6 +17,7 @@ spring:
 
 server:
   port: "${SERVER_PORT:8081}"
+  forward-headers-strategy: native   # real client IP from X-Forwarded-For, trusted only from internal proxies
   compression: { enabled: true, mime-types: application/json, min-response-size: 2048 }
 
 jwt:

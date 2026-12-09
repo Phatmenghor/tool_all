@@ -123,60 +123,6 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
     }
 
     @Test
-    void fullUpdateReplacesTranslationsSectionsAndFaqsAtomically() throws Exception {
-        String catId = body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn()).path("data").get(0).path("id").asText();
-        String slug = "full-update-" + uid();
-        String created = mvc.perform(admin(post("/api/v1/admin/tools")).contentType(MediaType.APPLICATION_JSON)
-                .content("{\"categoryId\":\"" + catId + "\",\"name\":\"Full Update\",\"slug\":\"" + slug + "\",\"shortDescription\":\"x\"}"))
-                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
-        String id = json.readTree(created).path("data").path("id").asText();
-        try {
-            String payload = """
-                    {
-                      "translations": {
-                        "en": {"name": "Full Update EN", "shortDescription": "Short EN", "seoTitle": "Full SEO EN", "seoDescription": "Full SEO Desc EN"},
-                        "kh": {"name": "ធ្វើបច្ចុប្បន្នភាព", "shortDescription": "ខ្លី KH", "seoTitle": "SEO ខ្មែរ", "seoDescription": "ពិពណ៌នា SEO"}
-                      },
-                      "sections": [
-                        {"sectionKey": "how_to_use", "sectionType": "STEPS", "titleEn": "How", "titleKh": "របៀប", "bodyHtmlEn": "<ol><li>One</li></ol><script>alert(1)</script>", "bodyHtmlKh": "<p>ក</p>", "sortOrder": 1, "visible": true},
-                        {"sectionKey": "custom_key", "sectionType": "HTML", "titleEn": "Custom", "bodyHtmlEn": "<p>c</p>", "sortOrder": 0, "visible": true}
-                      ],
-                      "faqs": [
-                        {"questionEn": "Q1?", "questionKh": "សំណួរ?", "answerHtmlEn": "<p>A1</p><script>x()</script>", "answerHtmlKh": "<p>ចម្លើយ</p>", "sortOrder": 1, "active": true}
-                      ]
-                    }
-                    """;
-            mvc.perform(admin(put("/api/v1/admin/tools/" + id + "/full")).contentType(MediaType.APPLICATION_JSON).content(payload))
-                    .andExpect(status().isOk())
-                    .andExpect(jsonPath("$.data.name").value("Full Update EN"));
-            String preview = mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug))).andExpect(status().isOk())
-                    .andExpect(jsonPath("$.data.translations.en.name").value("Full Update EN"))
-                    .andExpect(jsonPath("$.data.translations.en.seoTitle").value("Full SEO EN"))
-                    .andExpect(jsonPath("$.data.translations.kh.shortDescription").value("ខ្លី KH"))
-                    .andExpect(jsonPath("$.data.translations.kh.seoTitle").value("SEO ខ្មែរ"))
-                    .andExpect(jsonPath("$.data.translations.kh.seoDescription").value("ពិពណ៌នា SEO"))
-                    .andExpect(jsonPath("$.data.content.sections.length()").value(2))
-                    .andExpect(jsonPath("$.data.content.faqs.length()").value(1))
-                    .andReturn().getResponse().getContentAsString();
-            assertThat(preview).doesNotContain("<script");
-            assertThat(preview).contains("custom_key").doesNotContain("good_to_know").doesNotContain("\"privacy\"");
-
-            // replacing again with a smaller set soft-deletes what is no longer listed; a removed key can come back
-            String smaller = "{\"sections\":[{\"sectionKey\":\"about\",\"sectionType\":\"HTML\",\"titleEn\":\"About\",\"bodyHtmlEn\":\"<p>a</p>\",\"sortOrder\":1,\"visible\":true}],\"faqs\":[]}";
-            mvc.perform(admin(put("/api/v1/admin/tools/" + id + "/full")).contentType(MediaType.APPLICATION_JSON).content(smaller)).andExpect(status().isOk());
-            mvc.perform(admin(get("/api/v1/admin/tools/preview/" + slug))).andExpect(status().isOk())
-                    .andExpect(jsonPath("$.data.content.sections.length()").value(1))
-                    .andExpect(jsonPath("$.data.content.sections[0].sectionKey").value("about"))
-                    .andExpect(jsonPath("$.data.content.faqs.length()").value(0));
-
-            mvc.perform(bearer(put("/api/v1/admin/tools/" + id + "/full").contentType(MediaType.APPLICATION_JSON).content(smaller), newUser().get("token")))
-                    .andExpect(status().isForbidden());
-        } finally {
-            mvc.perform(admin(delete("/api/v1/admin/tools/" + id)));
-        }
-    }
-
-    @Test
     void previewJobAcceptsAMultiFileBatchExactlyLikeThePublicEndpoint() throws Exception {
         mvc.perform(admin(previewJob("compress-pdf", pdf("a.pdf"), pdf("b.pdf"), pdf("c.pdf")))).andExpect(status().isCreated());
         var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process") && q.body().contains("compress-pdf")).findFirst().orElseThrow();

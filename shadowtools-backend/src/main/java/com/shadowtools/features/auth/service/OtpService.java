@@ -1,23 +1,49 @@
 package com.shadowtools.features.auth.service;
 
-/** One-time 6-digit codes with a 5-minute lifetime, a 60 s resend cooldown and a 24 h ban after 3 wrong codes (per email). */
+import com.shadowtools.exception.BusinessException;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.time.Clock;
+import java.time.Duration;
+import java.util.Base64;
+import java.util.HexFormat;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * Redis-backed (shadowtools:otp:* keys) with a thread-safe in-memory fallback when Redis is not connected (H2 / unit tests, or a Redis outage).
+ * Keys: ban:&lt;email&gt; (24 h), cooldown:&lt;email&gt; (60 s), code:&lt;email&gt;:&lt;purpose&gt; (5 min, salted SHA-256), fail:&lt;email&gt; (24 h).
+ */
 public interface OtpService {
 
     /** A freshly generated code. Only the caller that emails it ever sees the plaintext; it is stored salted and hashed. */
     record IssuedOtp(String code, int expiresInSeconds) {}
 
-    /**
-     * Ban check, then cooldown, then generate + store.
-     * @throws com.shadowtools.exception.BusinessException 429 OTP_EMAIL_BANNED or OTP_COOLDOWN
-     */
-    IssuedOtp issue(String email, String purpose);
+    Duration OTP_TTL = Duration.ofMinutes(5);
 
-    /**
-     * Ban check first. A correct code is consumed (single use). A wrong or expired code counts as a failure; the 3rd failure bans the email for 24 h.
-     * @throws com.shadowtools.exception.BusinessException 400 OTP_INVALID (with attemptsRemaining) / OTP_EXPIRED_OR_INVALID, 429 OTP_EMAIL_BANNED
-     */
+    Duration COOLDOWN = Duration.ofSeconds(60);
+
+    Duration FAIL_TTL = Duration.ofHours(24);
+
+    Duration BAN_TTL = Duration.ofHours(24);
+
+    int MAX_FAILS = 3;
+
+    // ───────────────────────────── API ─────────────────────────────
+
+    public IssuedOtp issue(String email, String purpose);
+
     void verify(String email, String code, String purpose);
 
-    /** Forgets the active code and the resend cooldown (used when the email could not be delivered). */
     void discard(String email, String purpose);
 }

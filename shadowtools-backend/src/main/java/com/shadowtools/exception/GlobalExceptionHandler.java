@@ -1,6 +1,5 @@
 package com.shadowtools.exception;
 
-import com.shadowtools.exception.custom.*;
 import com.shadowtools.shared.dto.ApiResponse;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -115,60 +114,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
                 .body(ApiResponse.failure("Your account has been locked. Please contact support.",
                         Map.of("errorCode", "ACCOUNT_LOCKED")));
-    }
-
-    // =========================================================================
-    // LEGACY custom exceptions — kept until callers migrate to BusinessException
-    // =========================================================================
-
-    @ExceptionHandler({NotFoundException.class, UserNotFoundException.class, ResourceNotFoundException.class})
-    public ResponseEntity<ApiResponse<Object>> handleNotFound(
-            RuntimeException ex, HttpServletRequest request) {
-        log.warn("Not found: {}", ex.getMessage());
-        tagResponse(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(ApiResponse.failure(ex.getMessage(),
-                        Map.of("errorCode", "RESOURCE_NOT_FOUND")));
-    }
-
-    @ExceptionHandler({ValidationException.class, BusinessValidationException.class})
-    public ResponseEntity<ApiResponse<Object>> handleLegacyValidation(
-            RuntimeException ex, HttpServletRequest request) {
-        log.warn("Validation error: {}", ex.getMessage());
-        tagResponse(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(ApiResponse.failure(ex.getMessage(),
-                        Map.of("errorCode", "VALIDATION_ERROR")));
-    }
-
-    @ExceptionHandler({AccountLockedException.class})
-    public ResponseEntity<ApiResponse<Object>> handleAccountStatus(
-            RuntimeException ex, HttpServletRequest request) {
-        log.warn("Account status error: {}", ex.getMessage());
-        tagResponse(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                .body(ApiResponse.failure(ex.getMessage(),
-                        Map.of("errorCode", "ACCOUNT_LOCKED")));
-    }
-
-    @ExceptionHandler(CustomException.class)
-    public ResponseEntity<ApiResponse<Object>> handleCustom(
-            CustomException ex, HttpServletRequest request) {
-        log.warn("Custom exception [{}]: {}", ex.getErrorCode(), ex.getMessage());
-        tagResponse(ex.getMessage());
-        return ResponseEntity.status(ex.getHttpStatus())
-                .body(ApiResponse.failure(ex.getMessage(),
-                        Map.of("errorCode", ex.getErrorCode())));
-    }
-
-    @ExceptionHandler(InvalidOperationException.class)
-    public ResponseEntity<ApiResponse<Object>> handleInvalidOperation(
-            InvalidOperationException ex, HttpServletRequest request) {
-        log.warn("Invalid operation: {}", ex.getMessage());
-        tagResponse(ex.getMessage());
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
-                .body(ApiResponse.failure(ex.getMessage(),
-                        Map.of("errorCode", "INVALID_OPERATION")));
     }
 
     // =========================================================================

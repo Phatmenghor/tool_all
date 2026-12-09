@@ -1,6 +1,6 @@
 package com.shadowtools.features.jobs.models;
 
-import com.shadowtools.enums.job.JobStatus;
+import com.shadowtools.enums.JobStatus;
 import com.shadowtools.shared.domain.BaseUUIDEntity;
 import jakarta.persistence.*;
 import lombok.Getter;

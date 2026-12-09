@@ -1,8 +1,8 @@
 package com.shadowtools.features.auth.controller;
 
-import com.shadowtools.features.auth.dto.request.PasswordChangeRequest;
-import com.shadowtools.features.auth.dto.response.UserResponse;
-import com.shadowtools.features.auth.dto.update.ProfileUpdateRequest;
+import com.shadowtools.features.auth.dto.UserDtos.PasswordChangeRequest;
+import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
+import com.shadowtools.features.auth.dto.UserDtos.ProfileUpdateRequest;
 import com.shadowtools.features.auth.service.UserService;
 import com.shadowtools.shared.dto.ApiResponse;
 import jakarta.validation.Valid;

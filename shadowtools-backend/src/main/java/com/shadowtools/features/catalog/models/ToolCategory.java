@@ -1,6 +1,6 @@
 package com.shadowtools.features.catalog.models;
 
-import com.shadowtools.enums.catalog.CategoryStatus;
+import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.shared.domain.BaseUUIDEntity;
 import jakarta.persistence.*;
 import lombok.Getter;

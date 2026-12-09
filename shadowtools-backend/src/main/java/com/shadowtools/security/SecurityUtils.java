@@ -7,7 +7,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
+import java.util.UUID;
 
+/** The one place services read the signed-in user (from the JWT principal, no DB query). */
 @Component
 public class SecurityUtils {
 
@@ -24,5 +26,20 @@ public class SecurityUtils {
             return Optional.of(d.getUser());
         }
         return Optional.empty();
+    }
+
+    /** Id of the signed-in user, or a 401. */
+    public UUID currentUserId() {
+        return getCurrentUser().getId();
+    }
+
+    /** Email of the signed-in user, or a 401 - used as the actor in audit records and soft deletes. */
+    public String currentEmail() {
+        return getCurrentUser().getEmail();
+    }
+
+    /** Email of the signed-in user, or "system" for background work and anonymous calls. */
+    public String currentActor() {
+        return getCurrentUserOptional().map(User::getEmail).orElse("system");
     }
 }

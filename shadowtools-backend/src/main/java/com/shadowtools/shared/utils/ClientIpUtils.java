@@ -13,8 +13,4 @@ public class ClientIpUtils {
     public static String getClientIp(HttpServletRequest request) {
         return request.getRemoteAddr();
     }
-
-    public static String getUserAgent(HttpServletRequest request) {
-        return request.getHeader("User-Agent");
-    }
 }

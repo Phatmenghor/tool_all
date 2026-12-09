@@ -1,6 +1,6 @@
 package com.shadowtools.features.jobs.repository;
 
-import com.shadowtools.enums.job.JobStatus;
+import com.shadowtools.enums.JobStatus;
 import com.shadowtools.features.jobs.models.ProcessingJob;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

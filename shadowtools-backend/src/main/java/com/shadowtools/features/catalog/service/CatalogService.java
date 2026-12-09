@@ -1,45 +1,90 @@
 package com.shadowtools.features.catalog.service;
 
+import com.shadowtools.features.catalog.mapper.ToolContentMapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.shadowtools.config.AppProperties;
+import com.shadowtools.enums.CategoryStatus;
+import com.shadowtools.enums.ToolStatus;
+import com.shadowtools.exception.BusinessException;
+import com.shadowtools.features.admin.service.AuditLogService;
 import com.shadowtools.features.catalog.dto.CatalogDtos.*;
+import com.shadowtools.features.catalog.models.CategoryTranslation;
+import com.shadowtools.features.catalog.models.ToolCategory;
+import com.shadowtools.features.catalog.models.ToolDefinition;
+import com.shadowtools.features.catalog.models.ToolTranslation;
+import com.shadowtools.features.catalog.repository.CategoryTranslationRepository;
+import com.shadowtools.features.catalog.repository.ToolCategoryRepository;
+import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
+import com.shadowtools.features.catalog.repository.ToolTranslationRepository;
+import com.shadowtools.features.jobs.service.WorkerClient;
+import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.PaginationResponse;
-
+import com.shadowtools.shared.mapper.PaginationMapper;
+import com.shadowtools.shared.pagination.PaginationUtils;
+import com.shadowtools.features.catalog.specification.CategorySpecification;
+import com.shadowtools.features.catalog.specification.ToolSpecification;
+import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public interface CatalogService {
+
     List<CategorySummary> getCategories();
+
     List<CategorySummary> getCategories(String locale);
 
-    PaginationResponse<ToolSummary> searchTools(ToolFilterRequest filter, boolean admin);
-    PaginationResponse<ToolSummary> searchTools(ToolFilterRequest filter, boolean admin, String locale);
+    List<CategorySummary> getAllCategoriesForAdmin();
+
+    PaginationResponse<ToolSummary> searchTools(ToolFilterRequest f, boolean admin);
+
+    PaginationResponse<ToolSummary> searchTools(ToolFilterRequest f, boolean admin, String locale);
 
     ToolDetail getTool(String slug);
+
     ToolDetail getTool(String slug, String locale);
 
-    /** Admin-only: any non-deleted tool by slug, regardless of status / published / enabled / engine. Never cached, never public. */
     ToolDetail getToolForAdmin(String slug, String locale);
-    /** Admin: both locales' editable header texts ("en" falls back to the tool's own fields, "kh" to empty). */
-    java.util.Map<String, ToolTranslationDto> getToolTranslations(UUID toolId);
-    void updateToolTranslations(UUID toolId, ToolTranslationsUpdate update);
 
     List<ToolSummary> getPopular(int limit);
+
     List<ToolSummary> getPopular(int limit, String locale);
 
     List<ToolSummary> getRecent(int limit);
+
     List<ToolSummary> getRecent(int limit, String locale);
 
-    List<SitemapEntry> getSitemapEntries();
+    List<SitemapEntryResponse> getSitemapEntries();
 
-    // admin
-    ToolSummary updateTool(UUID id, ToolAdminUpdate update);
+    PaginationResponse<CategorySummary> searchCategories(CategoryFilterRequest f);
 
-    /** Atomically replaces translations / sections / faqs. */
-    ToolSummary updateToolFull(UUID id, ToolFullUpdate update);
-    CategorySummary updateCategory(UUID id, CategoryAdminUpdate update);
-    List<CategorySummary> getAllCategoriesForAdmin();
-    PaginationResponse<CategorySummary> searchCategories(CategoryFilterRequest filter);
-    CategorySummary createCategory(CategoryCreate create);
+    Map<String, ToolTranslationDto> getToolTranslations(UUID toolId);
+
+    List<CategorySummary> getCategories(String locale, String search);
+
+    ToolSummary updateTool(UUID id, ToolUpdateRequest u);
+
+    CategorySummary updateCategory(UUID id, CategoryUpdateRequest u);
+
+    CategorySummary createCategory(CategoryCreateRequest r);
+
     void deleteCategory(UUID id);
-    ToolSummary createTool(ToolCreate create);
+
+    ToolSummary createTool(ToolCreateRequest r);
+
     void deleteTool(UUID id);
+
+    void updateToolTranslations(UUID toolId, ToolTranslationsUpdateRequest u);
 }

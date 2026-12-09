@@ -1,11 +1,11 @@
 package com.shadowtools.features.auth.controller;
 
-import com.shadowtools.features.auth.dto.request.GoogleLoginRequest;
-import com.shadowtools.features.auth.dto.request.LoginRequest;
-import com.shadowtools.features.auth.dto.request.RefreshTokenRequest;
-import com.shadowtools.features.auth.dto.request.RegisterRequest;
-import com.shadowtools.features.auth.dto.response.LoginResponse;
-import com.shadowtools.features.auth.dto.response.UserResponse;
+import com.shadowtools.features.auth.dto.AuthDtos.GoogleLoginRequest;
+import com.shadowtools.features.auth.dto.AuthDtos.LoginRequest;
+import com.shadowtools.features.auth.dto.AuthDtos.RefreshTokenRequest;
+import com.shadowtools.features.auth.dto.AuthDtos.RegisterRequest;
+import com.shadowtools.features.auth.dto.AuthDtos.LoginResponse;
+import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
 import com.shadowtools.features.auth.service.AuthService;
 import com.shadowtools.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
@@ -26,19 +26,16 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<LoginResponse>> login(@Valid @RequestBody LoginRequest request) {
-        log.info("Endpoint: login");
         return ResponseEntity.ok(ApiResponse.success("Login successful", authService.login(request)));
     }
 
     @PostMapping("/google")
     public ResponseEntity<ApiResponse<LoginResponse>> google(@Valid @RequestBody GoogleLoginRequest request) {
-        log.info("Endpoint: google login");
         return ResponseEntity.ok(ApiResponse.success("Login successful", authService.googleLogin(request)));
     }
 
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<UserResponse>> register(@Valid @RequestBody RegisterRequest request) {
-        log.info("Endpoint: register - email={}", request.getEmail());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Registration successful", authService.register(request)));
     }

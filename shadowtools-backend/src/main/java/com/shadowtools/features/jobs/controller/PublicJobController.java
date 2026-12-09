@@ -1,13 +1,13 @@
 package com.shadowtools.features.jobs.controller;
 
 import com.shadowtools.features.jobs.dto.JobDtos.JobResponse;
+import com.shadowtools.features.jobs.dto.JobDtos.JobSubmitRequest;
+import com.shadowtools.features.jobs.dto.JobDtos.JobTokenQuery;
 import com.shadowtools.features.jobs.service.JobService;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.utils.ClientIpUtils;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
@@ -17,10 +17,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.nio.charset.StandardCharsets;
-import java.util.List;
 import java.util.UUID;
 
 /** Anonymous-friendly processing endpoints. Results are protected by an unguessable per-job token. */
@@ -33,25 +31,19 @@ public class PublicJobController {
     private final JobService jobService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ApiResponse<JobResponse>> submit(
-            @RequestParam("tool") @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 100) String tool,
-            @RequestParam(value = "options", required = false) @Size(max = 2_100_000) String options,
-            @RequestPart(value = "files", required = false) List<MultipartFile> files,
-            @RequestParam(value = "extraName", required = false) @Size(max = 60) String extraName,
-            @RequestPart(value = "extra", required = false) MultipartFile extra,
-            HttpServletRequest request) {
-        JobResponse job = jobService.submit(tool, files == null ? List.of() : files, options, extraName, extra, ClientIpUtils.getClientIp(request));
+    public ResponseEntity<ApiResponse<JobResponse>> submit(@Valid @ModelAttribute JobSubmitRequest body, HttpServletRequest request) {
+        JobResponse job = jobService.submit(body.getTool(), body.filesOrEmpty(), body.getOptions(), body.getExtraName(), body.getExtra(), ClientIpUtils.getClientIp(request));
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Processing completed", job));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<JobResponse>> status(@PathVariable UUID id, @RequestParam @NotBlank @Size(max = 128) String token) {
-        return ResponseEntity.ok(ApiResponse.success("Job retrieved successfully", jobService.status(id, token)));
+    public ResponseEntity<ApiResponse<JobResponse>> status(@PathVariable UUID id, @Valid @ModelAttribute JobTokenQuery query) {
+        return ResponseEntity.ok(ApiResponse.success("Job retrieved successfully", jobService.status(id, query.getToken())));
     }
 
     @GetMapping("/{id}/download")
-    public ResponseEntity<org.springframework.core.io.Resource> download(@PathVariable UUID id, @RequestParam @NotBlank @Size(max = 128) String token) {
-        JobService.Download d = jobService.download(id, token);
+    public ResponseEntity<org.springframework.core.io.Resource> download(@PathVariable UUID id, @Valid @ModelAttribute JobTokenQuery query) {
+        JobService.Download d = jobService.download(id, query.getToken());
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType(d.contentType()))
                 .contentLength(d.size())

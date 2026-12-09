@@ -1,88 +1,57 @@
 package com.shadowtools.shared.specification;
 
+import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Root;
 import org.springframework.data.jpa.domain.Specification;
 
-import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Arrays;
+import java.util.Locale;
 
 /**
- * Base Specification class providing common filtering methods.
- * All feature-specific Specifications should extend this for consistency.
- * Provides reusable methods for common filtering patterns across all entities.
+ * Shared building blocks for every feature's {@code *Specification}. Each helper is a no-op when its value is empty,
+ * so a filter DTO can be applied field by field without null checks in the services.
  */
 public class BaseSpecification {
 
-    /**
-     * Filter by deleted flag - all entities should have isDeleted field
-     */
-    public static <T> Specification<T> isNotDeleted(String fieldName) {
-        return (root, query, cb) -> cb.equal(root.get(fieldName), false);
-    }
+    protected BaseSpecification() {}
 
-    /**
-     * Default isDeleted filter using standard "isDeleted" field name
-     */
+    /** Filters out soft-deleted entities ({@code isDeleted = false}). */
     public static <T> Specification<T> active() {
         return (root, query, cb) -> cb.equal(root.get("isDeleted"), false);
     }
 
     /**
-     * Filter by null or specific value
+     * Case-insensitive "contains" over any of the given fields (dotted paths such as {@code category.slug} work).
+     * SQL wildcards typed by the user are removed, null columns count as empty, and a blank term adds no filter.
      */
-    public static <T, V> Specification<T> filterByField(String fieldName, V value) {
-        return (root, query, cb) -> {
-            if (value == null) {
-                return cb.conjunction();
-            }
-            return cb.equal(root.get(fieldName), value);
-        };
+    public static <T> Specification<T> search(String term, String... fields) {
+        String pattern = likePattern(term);
+        if (pattern == null) return (root, query, cb) -> cb.conjunction();
+        return (root, query, cb) -> cb.or(Arrays.stream(fields)
+                .map(f -> cb.like(cb.lower(cb.coalesce(path(root, f).as(String.class), "")), pattern))
+                .toArray(jakarta.persistence.criteria.Predicate[]::new));
     }
 
-    /**
-     * Filter by null or range of values
-     */
-    public static <T, V> Specification<T> filterByFieldIn(String fieldName, List<V> values) {
-        return (root, query, cb) -> {
-            if (values == null || values.isEmpty()) {
-                return cb.conjunction();
-            }
-            return root.get(fieldName).in(values);
-        };
+    /** {@code field = value}, skipped when the value is null (or a blank string). */
+    public static <T> Specification<T> equalIfPresent(String field, Object value) {
+        if (value == null || (value instanceof String s && s.isBlank())) return (root, query, cb) -> cb.conjunction();
+        return (root, query, cb) -> cb.equal(path(root, field), value);
     }
 
-    /**
-     * Search by string field with LIKE and case-insensitive matching
-     */
-    public static <T> Specification<T> searchByField(String fieldName, String searchValue) {
-        return (root, query, cb) -> {
-            if (searchValue == null || searchValue.isBlank()) {
-                return cb.conjunction();
-            }
-            return cb.like(cb.lower(root.get(fieldName)), "%" + searchValue.toLowerCase() + "%");
-        };
+    /** {@code field = VALUE} for upper-case codes (roles, actions, providers), skipped when blank. */
+    public static <T> Specification<T> codeIfPresent(String field, String value) {
+        return equalIfPresent(field, value == null ? null : value.trim().toUpperCase(Locale.ROOT));
     }
 
-    /**
-     * Filter by date range - greater than or equal
-     */
-    public static <T> Specification<T> dateFrom(String fieldName, LocalDateTime startDate) {
-        return (root, query, cb) -> {
-            if (startDate == null) {
-                return cb.conjunction();
-            }
-            return cb.greaterThanOrEqualTo(root.get(fieldName), startDate);
-        };
+    /** "%term%" in lower case with % and _ removed, or null for a blank term. */
+    public static String likePattern(String term) {
+        if (term == null || term.isBlank()) return null;
+        return "%" + term.trim().toLowerCase(Locale.ROOT).replace("%", "").replace("_", "") + "%";
     }
 
-    /**
-     * Filter by date range - less than or equal
-     */
-    public static <T> Specification<T> dateTo(String fieldName, LocalDateTime endDate) {
-        return (root, query, cb) -> {
-            if (endDate == null) {
-                return cb.conjunction();
-            }
-            return cb.lessThanOrEqualTo(root.get(fieldName), endDate);
-        };
+    private static Path<?> path(Root<?> root, String dotted) {
+        Path<?> p = root;
+        for (String part : dotted.split("[.]")) p = p.get(part);
+        return p;
     }
 }

@@ -36,11 +36,11 @@ public interface ToolDefinitionRepository extends JpaRepository<ToolDefinition, 
 
     @EntityGraph(attributePaths = {"category", "presetOf"})
     @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.enabled = true and t.published = true and t.archived = false and t.status in :usable order by t.useCount desc, t.sortOrder asc")
-    List<ToolDefinition> findPopular(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable, Pageable pageable);
+    List<ToolDefinition> findPopular(@Param("usable") Collection<com.shadowtools.enums.ToolStatus> usable, Pageable pageable);
 
     @EntityGraph(attributePaths = {"category", "presetOf"})
     @Query("select t from ToolDefinition t where t.isDeleted = false and t.active = true and t.enabled = true and t.published = true and t.archived = false and t.status in :usable order by t.createdAt desc, t.sortOrder desc")
-    List<ToolDefinition> findRecent(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable, Pageable pageable);
+    List<ToolDefinition> findRecent(@Param("usable") Collection<com.shadowtools.enums.ToolStatus> usable, Pageable pageable);
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update ToolDefinition t set t.useCount = t.useCount + 1 where t.slug = :slug")
@@ -49,5 +49,5 @@ public interface ToolDefinitionRepository extends JpaRepository<ToolDefinition, 
     long countByCategoryIdAndIsDeletedFalse(UUID categoryId);
 
     @Query("select t.category.id, count(t), sum(case when t.status in :usable and t.active = true and t.enabled = true and t.published = true and t.archived = false then 1 else 0 end) from ToolDefinition t where t.isDeleted = false group by t.category.id")
-    List<Object[]> countsByCategory(@Param("usable") Collection<com.shadowtools.enums.catalog.ToolStatus> usable);
+    List<Object[]> countsByCategory(@Param("usable") Collection<com.shadowtools.enums.ToolStatus> usable);
 }

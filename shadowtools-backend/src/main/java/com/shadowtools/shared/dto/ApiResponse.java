@@ -62,18 +62,4 @@ public class ApiResponse<T> {
                 .timestamp(ZonedDateTime.now(ZoneId.of("Asia/Phnom_Penh")))
                 .build();
     }
-
-    // ─── Deprecated: kept for backward compatibility during migration ────────
-
-    /** @deprecated Use {@link #failure(String)} */
-    @Deprecated(since = "2.0", forRemoval = true)
-    public static <T> ApiResponse<T> error(String message) {
-        return failure(message);
-    }
-
-    /** @deprecated Use {@link #failure(String, Object)} */
-    @Deprecated(since = "2.0", forRemoval = true)
-    public static <T> ApiResponse<T> error(String message, T errorData) {
-        return failure(message, errorData);
-    }
 }

@@ -8,11 +8,6 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwsHeader;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.LocatorAdapter;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-
 import java.math.BigInteger;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -28,11 +23,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
 
-/**
- * Checks Google ID tokens against Google's published signing keys (JWKS), cached in memory for the response's max-age (default 1 hour).
- * Signature (RS256 only), expiry, issuer, audience (= our client id), subject and a verified email are all required.
- */
 @Service
 @Slf4j
 public class GoogleTokenVerifierImpl implements GoogleTokenVerifier {
@@ -65,7 +60,6 @@ public class GoogleTokenVerifierImpl implements GoogleTokenVerifier {
         try {
             c = Jwts.parser()
                     .keyLocator(new LocatorAdapter<Key>() {
-                        @Override
                         protected Key locate(JwsHeader header) {
                             if (!"RS256".equals(header.getAlgorithm()) || header.getKeyId() == null) throw new IllegalArgumentException("bad header");
                             PublicKey k = keyFor(header.getKeyId());
@@ -151,4 +145,5 @@ public class GoogleTokenVerifierImpl implements GoogleTokenVerifier {
         this.keysExpireAt = System.currentTimeMillis() + DEFAULT_TTL_MS;
         this.lastFetchAt = System.currentTimeMillis();
     }
+
 }

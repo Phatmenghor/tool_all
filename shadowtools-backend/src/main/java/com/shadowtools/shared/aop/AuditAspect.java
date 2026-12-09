@@ -1,6 +1,6 @@
 package com.shadowtools.shared.aop;
 
-import com.shadowtools.features.audit.service.AuditLogService;
+import com.shadowtools.features.admin.service.AuditLogService;
 import com.shadowtools.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,7 +24,7 @@ public class AuditAspect {
     @AfterReturning(pointcut = "@annotation(audited)")
     public void recordAudit(JoinPoint jp, Audited audited) {
         try {
-            String actor = securityUtils.getCurrentUser().getEmail();
+            String actor = securityUtils.currentEmail();
             String entityId = jp.getArgs().length > 0 && jp.getArgs()[0] != null ? jp.getArgs()[0].toString() : null;
             String details = audited.details().isBlank() ? jp.getSignature().getName() : audited.details();
             auditLogService.record(actor, audited.action(), audited.entityType(), entityId, details);

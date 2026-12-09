@@ -1,9 +1,10 @@
 package com.shadowtools.features.auth.controller;
 
-import com.shadowtools.features.auth.dto.filter.UserFilterRequest;
-import com.shadowtools.features.auth.dto.request.UserCreateRequest;
-import com.shadowtools.features.auth.dto.response.UserResponse;
-import com.shadowtools.features.auth.dto.update.UserUpdateRequest;
+import com.shadowtools.features.auth.dto.UserDtos.UserFilterRequest;
+import com.shadowtools.features.auth.dto.UserDtos.UserCreateRequest;
+import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
+import com.shadowtools.features.auth.dto.UserDtos.UserUpdateRequest;
+import com.shadowtools.features.auth.dto.UserDtos.ResetPasswordResponse;
 import com.shadowtools.features.auth.service.UserService;
 import com.shadowtools.shared.constants.Access;
 import com.shadowtools.shared.dto.ApiResponse;
@@ -51,11 +52,10 @@ public class AdminUserController {
         return ResponseEntity.ok(ApiResponse.success("User deleted successfully", userService.deleteUser(id)));
     }
 
-    public record ResetPasswordResponse(String defaultPassword) {}
 
     /** Resets the user's password to the default password (shown once to the admin). */
     @PostMapping("/{id}/reset-password")
     public ResponseEntity<ApiResponse<ResetPasswordResponse>> resetPassword(@PathVariable UUID id) {
-        return ResponseEntity.ok(ApiResponse.success("Password reset successfully", new ResetPasswordResponse(userService.resetPassword(id))));
+        return ResponseEntity.ok(ApiResponse.success("Password reset successfully", userService.resetPassword(id)));
     }
 }

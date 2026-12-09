@@ -1,15 +1,18 @@
 package com.shadowtools.features.files.controller;
 
-import com.shadowtools.features.files.models.StoredFile;
+import com.shadowtools.features.files.dto.FileDtos.FileResponse;
+import com.shadowtools.features.files.dto.FileDtos.FileUploadRequest;
+import com.shadowtools.features.files.dto.FileDtos.FilesUploadRequest;
+import com.shadowtools.features.files.dto.FileDtos.ImageQuery;
 import com.shadowtools.features.files.service.FileStorageService;
 import com.shadowtools.shared.dto.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.time.Duration;
 import java.util.List;
@@ -24,26 +27,24 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class FileController {
 
-    private static final String READ_PATH = "/api/v1/public/files/";
 
     private final FileStorageService storage;
 
-    public record FileResponse(UUID id, String filename, String contentType, int width, int height, String url, String thumbUrl, String mediumUrl, String largeUrl) {}
 
     @PostMapping(value = "/files/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ApiResponse<FileResponse>> upload(@RequestPart("file") MultipartFile file) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Image uploaded successfully", toResponse(storage.store(file))));
+    public ResponseEntity<ApiResponse<FileResponse>> upload(@Valid @ModelAttribute FileUploadRequest body) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Image uploaded successfully", storage.upload(body.getFile())));
     }
 
     @PostMapping(value = "/files/upload-multiple", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ApiResponse<List<FileResponse>>> uploadMultiple(@RequestPart("files") List<MultipartFile> files) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Images uploaded successfully", storage.storeAll(files).stream().map(this::toResponse).toList()));
+    public ResponseEntity<ApiResponse<List<FileResponse>>> uploadMultiple(@Valid @ModelAttribute FilesUploadRequest body) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Images uploaded successfully", storage.uploadAll(body.getFiles())));
     }
 
     /** GET /api/v1/public/files/{id}?size=thumb|medium|large (default large). Immutable, so cached for a year. */
     @GetMapping("/public/files/{id}")
-    public ResponseEntity<byte[]> get(@PathVariable UUID id, @RequestParam(required = false) String size) {
-        FileStorageService.Image image = storage.read(id, FileStorageService.Size.parse(size));
+    public ResponseEntity<byte[]> get(@PathVariable UUID id, @Valid @ModelAttribute ImageQuery query) {
+        FileStorageService.Image image = storage.read(id, FileStorageService.Size.parse(query.getSize()));
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType(image.contentType()))
                 .cacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable())
@@ -51,9 +52,4 @@ public class FileController {
                 .body(image.data());
     }
 
-    private FileResponse toResponse(StoredFile f) {
-        String url = READ_PATH + f.getId();
-        return new FileResponse(f.getId(), f.getFilename(), f.getContentType(), f.getWidth(), f.getHeight(), url,
-                url + "?size=thumb", url + "?size=medium", url + "?size=large");
-    }
 }

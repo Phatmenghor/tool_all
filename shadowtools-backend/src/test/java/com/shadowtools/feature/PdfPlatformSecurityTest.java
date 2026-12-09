@@ -1,5 +1,6 @@
 package com.shadowtools.feature;
 
+import com.shadowtools.features.catalog.dto.ToolContentDtos;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.catalog.models.ToolContentSection;
 import com.shadowtools.features.catalog.models.ToolDefinition;
@@ -105,9 +106,9 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
     @Test
     void toolContentSanitizesOnSaveAndOnRender() {
         ToolDefinition merge = toolRepository.findBySlug("merge-pdf").get(0);
-        ToolContentService.SectionDto saved = contentService.saveSection(
+        ToolContentDtos.SectionDto saved = contentService.saveSection(
                 merge.getId(),
-                new ToolContentService.SectionDto(null, "guide", "HTML", "Guide", "Guide KH",
+                new ToolContentDtos.SectionDto(null, "guide", "HTML", "Guide", "Guide KH",
                         "<p>Good</p><img/src=x/onerror=alert(1)><a href=javascript:alert(2)>bad</a>",
                         "<p>Kh</p><svg/onload=alert(3)>", 1, true));
         assertThat(saved.bodyHtmlEn()).doesNotContain("onerror", "javascript:");
@@ -118,7 +119,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         row.setBodyHtmlEn("<p>Bypassed</p><script>alert(9)</script>");
         sectionRepository.save(row);
 
-        ToolContentService.ToolContentDto rendered = contentService.getPublicContent("merge-pdf");
+        ToolContentDtos.ToolContentResponse rendered = contentService.getPublicContent("merge-pdf");
         assertThat(rendered.sections()).hasSize(1);
         assertThat(rendered.sections().get(0).bodyHtmlEn()).doesNotContain("<script>", "alert(9)");
         contentService.deleteSection(merge.getId(), saved.id());
@@ -183,15 +184,15 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
     @Test
     void adminContentSupportsDeleteAndReorderWithSanitization() {
         ToolDefinition merge = toolRepository.findBySlug("merge-pdf").get(0);
-        ToolContentService.SectionDto s1 = contentService.saveSection(
+        ToolContentDtos.SectionDto s1 = contentService.saveSection(
                 merge.getId(),
-                new ToolContentService.SectionDto(null, "sec-a", "HTML", "A", null, "<p>A</p>", null, 1, true));
-        ToolContentService.SectionDto s2 = contentService.saveSection(
+                new ToolContentDtos.SectionDto(null, "sec-a", "HTML", "A", null, "<p>A</p>", null, 1, true));
+        ToolContentDtos.SectionDto s2 = contentService.saveSection(
                 merge.getId(),
-                new ToolContentService.SectionDto(null, "sec-b", "HTML", "B", null, "<p>B</p>", null, 2, true));
+                new ToolContentDtos.SectionDto(null, "sec-b", "HTML", "B", null, "<p>B</p>", null, 2, true));
 
         contentService.reorderSections(merge.getId(), List.of(s2.id(), s1.id()));
-        List<ToolContentService.SectionDto> afterReorder = contentService.getPublicContent("merge-pdf").sections();
+        List<ToolContentDtos.SectionDto> afterReorder = contentService.getPublicContent("merge-pdf").sections();
         assertThat(afterReorder.get(0).sectionKey()).isEqualTo("sec-b");
 
         contentService.deleteSection(merge.getId(), s1.id());

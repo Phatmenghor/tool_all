@@ -1,31 +1,32 @@
 package com.shadowtools.features.auth.service.impl;
 
-import com.shadowtools.enums.common.Status;
+import com.shadowtools.enums.Status;
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.auth.dto.request.GoogleLoginRequest;
-import com.shadowtools.features.auth.dto.request.LoginRequest;
-import com.shadowtools.features.auth.dto.request.RefreshTokenRequest;
-import com.shadowtools.features.auth.dto.request.RegisterRequest;
-import com.shadowtools.features.auth.dto.response.LoginResponse;
-import com.shadowtools.features.auth.dto.response.UserResponse;
+import com.shadowtools.features.admin.service.AuditLogService;
+import com.shadowtools.features.auth.dto.AuthDtos.*;
+import com.shadowtools.features.auth.dto.AuthDtos.GoogleLoginRequest;
+import com.shadowtools.features.auth.dto.AuthDtos.LoginRequest;
+import com.shadowtools.features.auth.dto.AuthDtos.LoginResponse;
+import com.shadowtools.features.auth.dto.AuthDtos.RefreshTokenRequest;
+import com.shadowtools.features.auth.dto.AuthDtos.RegisterRequest;
+import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
 import com.shadowtools.features.auth.mapper.UserMapper;
 import com.shadowtools.features.auth.models.User;
 import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.auth.service.AuthService;
-import com.shadowtools.features.auth.service.GoogleTokenVerifier;
 import com.shadowtools.features.auth.service.GoogleTokenVerifier.GoogleIdentity;
-import com.shadowtools.features.audit.service.AuditLogService;
+import com.shadowtools.features.auth.service.GoogleTokenVerifier;
+import com.shadowtools.features.auth.service.RoleCatalog;
 import com.shadowtools.security.jwt.JWTGenerator;
 import com.shadowtools.security.jwt.TokenBlacklistService;
 import io.jsonwebtoken.Claims;
+import java.time.LocalDateTime;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -171,4 +172,5 @@ public class AuthServiceImpl implements AuthService {
                 .user(userMapper.toResponse(user))
                 .build();
     }
+
 }

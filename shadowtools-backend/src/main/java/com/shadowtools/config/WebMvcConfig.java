@@ -12,10 +12,6 @@ import java.beans.PropertyEditorSupport;
  * Global Spring MVC configuration that trims whitespace from all
  * {@code @RequestParam}, {@code @PathVariable}, and form-field {@code String} values.
  *
- * <p>Works alongside {@link StringTrimDeserializer} (which covers {@code @RequestBody} JSON)
- * to ensure <em>every</em> string that enters the application is whitespace-free before
- * it reaches any controller method.</p>
- *
  * <p>Behaviour:
  * <ul>
  *   <li>{@code ?name=+%20hello%20+} → {@code "hello"}</li>

@@ -1,6 +1,7 @@
 package com.shadowtools.features.auth.models;
 
-import com.shadowtools.enums.common.Status;
+import com.shadowtools.enums.AuthProvider;
+import com.shadowtools.enums.Status;
 import com.shadowtools.shared.domain.BaseUUIDEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -71,8 +72,9 @@ public class User extends BaseUUIDEntity {
     private String googleSub;
 
     /** LOCAL (email + password), GOOGLE (Google only) or BOTH. */
+    @Enumerated(EnumType.STRING)
     @Column(name = "auth_provider", nullable = false, length = 20)
-    private String authProvider = "LOCAL";
+    private AuthProvider authProvider = AuthProvider.LOCAL;
 
     @Column(name = "email_verified", nullable = false)
     private boolean emailVerified = false;
@@ -83,6 +85,6 @@ public class User extends BaseUUIDEntity {
 
     /** Recomputes authProvider from googleSub / hasPassword. */
     public void refreshAuthProvider() {
-        this.authProvider = googleSub != null ? (hasPassword ? "BOTH" : "GOOGLE") : "LOCAL";
+        this.authProvider = googleSub != null ? (hasPassword ? AuthProvider.BOTH : AuthProvider.GOOGLE) : AuthProvider.LOCAL;
     }
 }
