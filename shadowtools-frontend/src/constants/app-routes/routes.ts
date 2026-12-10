@@ -1,5 +1,5 @@
 /* Application routes, grouped admin sidebar navigation, and breadcrumb helpers. */
-import { BarChart3, FolderTree, Megaphone, ScrollText, Settings, ShieldCheck, Users, Wrench, Home, LucideIcon } from "lucide-react";
+import { BarChart3, FolderTree, MessageSquareText, Megaphone, ScrollText, Settings, ShieldCheck, Users, Wrench, Home, LucideIcon } from "lucide-react";
 
 export const ROUTES = {
   PUBLIC: {
@@ -29,6 +29,7 @@ export const ROUTES = {
     ROLES: "/admin/roles",
     SETTINGS: "/admin/settings",
     AUDIT_LOGS: "/admin/audit-logs",
+    FEEDBACK: "/admin/feedback",
     PROFILE: "/admin/profile",
   },
 } as const;
@@ -38,6 +39,8 @@ export type SidebarItem = {
   href?: string;
   icon?: LucideIcon;
   items?: SidebarItem[];
+  /** Live counter shown next to the title (read from Redux by the sidebar). */
+  badge?: "feedbackUnread";
 };
 
 /* Grouped admin sidebar menu (collapsible sections, Users & Roles on top). */
@@ -59,6 +62,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
       { title: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS, icon: Wrench },
     ],
   },
+  { title: "Feedback", href: ROUTES.DASHBOARD.FEEDBACK, icon: MessageSquareText, badge: "feedbackUnread" },
   {
     title: "System",
     icon: Settings,
@@ -83,6 +87,7 @@ const ADMIN_LABELS: Record<string, string> = {
   "/admin/categories": "Categories",
   "/admin/settings": "Settings",
   "/admin/audit-logs": "Audit logs",
+  "/admin/feedback": "Feedback",
   "/admin/profile": "My profile",
 };
 

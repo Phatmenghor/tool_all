@@ -74,16 +74,45 @@ describe("CardHeaderSection", () => {
     expect(screen.getByTestId("filters-panel")).toHaveAttribute("data-open", "true");
   });
 
-  it("controlled filtersOpen reports changes and shows the active count badge + Reset / Clear filters", () => {
+  it("controlled filtersOpen reports changes and shows the active count badge + one icon-only Clear", () => {
     const onOpen = vi.fn();
     const p = setup({ filtersOpen: true, onFiltersOpenChange: onOpen, activeFilterCount: 2 });
     expect(screen.getByTestId("filters-badge")).toHaveTextContent("2");
     expect(screen.getByTestId("filters-panel")).toHaveAttribute("data-open", "true");
     fireEvent.click(screen.getByTestId("filters-toggle"));
     expect(onOpen).toHaveBeenCalledWith(false);
-    fireEvent.click(screen.getByTestId("filters-reset"));
-    fireEvent.click(screen.getByTestId("filters-clear"));
-    expect(p.onClearFilters).toHaveBeenCalledTimes(2);
+    const clear = screen.getByTestId("filters-clear");
+    expect(clear).toHaveAccessibleName("Clear filters");
+    expect(clear.textContent).toBe("");
+    fireEvent.click(clear);
+    expect(p.onClearFilters).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps two filters next to the search and puts the rest under More (wrapping on their own line)", () => {
+    setup({
+      customSelect: (
+        <>
+          <select aria-label="A" />
+          <select aria-label="B" />
+          <select aria-label="C" />
+          <select aria-label="D" />
+        </>
+      ),
+    });
+    expect(screen.getAllByTestId("filter-inline")).toHaveLength(2);
+    const extras = screen.getAllByTestId("filter-extra");
+    expect(extras).toHaveLength(2);
+    expect(extras[0]).toHaveClass("lg:hidden"); // closed: hidden on wide screens until More is opened
+    expect(screen.getByTestId("filters-toggle")).toHaveTextContent("More (2)");
+    expect(screen.getByTestId("filters-toggle")).not.toHaveClass("lg:hidden");
+    fireEvent.click(screen.getByTestId("filters-toggle"));
+    expect(screen.getAllByTestId("filter-extra")[0]).not.toHaveClass("lg:hidden");
+  });
+
+  it("with two filters or fewer the toggle is only for small screens", () => {
+    setup({ customSelect: <><select aria-label="A" /><select aria-label="B" /></> });
+    expect(screen.queryAllByTestId("filter-extra")).toHaveLength(0);
+    expect(screen.getByTestId("filters-toggle")).toHaveClass("lg:hidden");
   });
 
   it("opens by default when filters are already active", () => {
@@ -94,7 +123,6 @@ describe("CardHeaderSection", () => {
   it("no badge / reset / clear when no filter is active; no toggle without filters", () => {
     setup();
     expect(screen.queryByTestId("filters-badge")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("filters-reset")).not.toBeInTheDocument();
     expect(screen.queryByTestId("filters-clear")).not.toBeInTheDocument();
   });
 
@@ -103,7 +131,7 @@ describe("CardHeaderSection", () => {
     expect(screen.queryByTestId("filters-toggle")).not.toBeInTheDocument();
   });
 
-  it("places filters right-aligned next to left-pinned bounded search on lg+ and matches h-10 height", () => {
+  it("puts the filters right after a bounded search on lg+ and matches h-10 height", () => {
     const { unmount } = render(
       <CardHeaderSection
         title="Users"
@@ -115,8 +143,8 @@ describe("CardHeaderSection", () => {
       />
     );
     const form = screen.getByRole("search");
-    expect(form).toHaveClass("flex-1", "lg:mr-auto", "lg:max-w-xs");
-    expect(form.parentElement).toHaveClass("lg:justify-end");
+    expect(form).toHaveClass("flex-1", "lg:max-w-md");
+    expect(form.parentElement).toHaveClass("flex-wrap");
 
     const searchInput = screen.getByPlaceholderText("Search...");
     expect(searchInput).toHaveClass("h-10");

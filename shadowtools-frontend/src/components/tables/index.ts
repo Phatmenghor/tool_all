@@ -5,3 +5,4 @@ export { categoriesTableColumns } from "./categories-table";
 export { toolsTableColumns } from "./tools-table";
 export { settingsTableColumns } from "./settings-table";
 export { auditTableColumns } from "./audit-table";
+export { feedbackTableColumns } from "./feedback-table";

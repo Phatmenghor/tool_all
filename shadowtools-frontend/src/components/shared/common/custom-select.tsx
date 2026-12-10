@@ -43,7 +43,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   };
 
   return (
-    <div className="w-full min-w-0 flex-1 basis-[150px] max-w-full space-y-1 lg:max-w-[240px]">
+    <div className="w-full min-w-0 space-y-1">
       {label && (
         <Label className="text-xs font-medium text-muted-foreground">
           {label}

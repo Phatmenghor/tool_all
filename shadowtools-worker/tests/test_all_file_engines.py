@@ -378,9 +378,14 @@ def test_csv_to_excel_types_text_and_formulas():
     assert rows[2][1].value == "Bob, Jr." and rows[2][4].value == "line1\nline2" and rows[3][1].value == "សួស្តី"
     assert rows[3][3].value == "+85512345678" and rows[3][4].value == "@SUM(A1)" and rows[3][2].value == "1e3"
     assert ws.freeze_panes == "A2"
+    # shared table look: coloured header, filter over the whole table, banded body
+    assert rows[0][0].fill.fgColor.rgb == "FF1F4E79" and rows[0][0].font.color.rgb == "FFFFFFFF"
+    assert ws.auto_filter.ref == "A1:E4"
+    assert rows[2][0].fill.fgColor.rgb == "FFF3F6FA" and rows[1][0].fill.fill_type is None
     txt = run("csv-to-excel", [("data.csv", csv.encode())], numbers=False, header=False, freeze=False, sheetName="My: Data?")
     ws2 = load_workbook(io.BytesIO(txt.data)).active
     assert ws2.title == "My Data" and ws2["A2"].value == "1" and ws2.freeze_panes is None and not ws2["A1"].font.bold
+    assert ws2.auto_filter.ref is None and ws2["A1"].fill.fill_type is None  # no header: data left as is
 
 
 def test_csv_to_excel_delimiters_encodings_and_bad_input():

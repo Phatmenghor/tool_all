@@ -48,6 +48,7 @@ def pdf_to_word(files, extra, options, limits: Limits) -> Result:
 
 def pdf_to_excel(files, extra, options, limits: Limits) -> Result:
     from openpyxl import Workbook
+    from .xlsx_style import style_table_sheet
     o = Opts(options)
     doc = pdf_in(files, limits)
     pages = parse_pages(o.str("pages"), doc.page_count)
@@ -59,9 +60,10 @@ def pdf_to_excel(files, extra, options, limits: Limits) -> Result:
             rows = tab.extract()
             if not rows:
                 continue
-            ws = wb.create_sheet(f"p{pno + 1}_t{ti}"[:31])
+            ws = wb.create_sheet(f"Page {pno + 1} - Table {ti}"[:31])
             for r in rows:
                 ws.append([("" if c is None else str(c).replace("\n", " ").strip()) for c in r])
+            style_table_sheet(ws)
             tables += 1
     doc.close()
     if not tables:

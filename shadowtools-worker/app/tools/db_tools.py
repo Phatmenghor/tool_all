@@ -232,6 +232,8 @@ def sqlite_table_exporter(p, files_in, limits):
     ws.append(cols)
     for r in rows:
         ws.append([_plain(v) if isinstance(_plain(v), (int, float, str, type(None))) else str(v) for v in r])
+    from .xlsx_style import style_table_sheet
+    style_table_sheet(ws)
     b = io.BytesIO()
     wb.save(b)
     return binary(p, b.getvalue(), f"{t}.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", limits, meta)

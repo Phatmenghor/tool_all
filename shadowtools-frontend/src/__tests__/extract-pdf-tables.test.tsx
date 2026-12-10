@@ -167,21 +167,18 @@ describe("Reusable TableResultEditor", () => {
 
     rerender(<TableResultEditor tables={latest} onChangeTables={onChange} fileName="sample.pdf" />);
     fireEvent.click(screen.getByRole("button", { name: "Copy" }));
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Book\t9")));
+    // copies in the tool's format (CSV by default), no format menu
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Book,9")));
+    expect(screen.queryByRole("combobox", { name: "Copy format" })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "JSON" }));
-    expect(screen.getByLabelText("JSON table editor")).toBeInTheDocument();
-    expect(screen.getByRole("combobox", { name: "Copy format" })).toHaveTextContent("JSON");
-
+    // only the tool's own raw view next to Table
+    expect(screen.queryByRole("button", { name: "JSON" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "CSV" }));
     expect(screen.getByLabelText("CSV table editor")).toBeInTheDocument();
-    expect(screen.getByRole("combobox", { name: "Copy format" })).toHaveTextContent("CSV");
 
     fireEvent.click(screen.getByTestId("table-editor-fullscreen-btn"));
     const dialog = await waitFor(() => screen.getByRole("dialog"));
     expect(dialog).toHaveTextContent("Fullscreen table editor");
-    // Merged Copy & Download format selectors are also available inside fullscreen Preview Editor
-    expect(screen.getAllByRole("combobox", { name: "Copy format" }).length).toBeGreaterThanOrEqual(1);
     // Toggle desktop fullscreen state inside shared PreviewModal
     const exitFullscreenBtn = screen.getByRole("button", { name: "Exit fullscreen" });
     fireEvent.click(exitFullscreenBtn);
@@ -190,6 +187,29 @@ describe("Reusable TableResultEditor", () => {
     expect(screen.getByRole("button", { name: "Exit fullscreen" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+});
+
+describe("TableResultEditor: one format per tool", () => {
+  it("a JSON tool shows Table + JSON, copies JSON and has a single Download button", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    const onDownload = vi.fn();
+    render(
+      <TableResultEditor
+        tables={[{ id: "t1", page: 1, table: 1, rows: [["Item", "Qty"], ["Book", "2"]] }]}
+        onChangeTables={() => {}}
+        format="json"
+        download={{ label: "Download JSON", onDownload }}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "JSON" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "CSV" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(expect.stringContaining('"Book"')));
+    fireEvent.click(screen.getByTestId("table-editor-download"));
+    expect(onDownload).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("combobox", { name: "Download format" })).not.toBeInTheDocument();
   });
 });
 
@@ -253,11 +273,11 @@ describe("ExtractPdfTablesTool UI component", () => {
     expect(resultsBox).toHaveTextContent("Extracted 6 tables");
     expect(screen.getByDisplayValue("Cloud Storage Pro")).toBeInTheDocument();
 
-    // Merged [format | Download] and [format | Copy] controls replace scattered buttons
-    expect(screen.getByRole("combobox", { name: "Download format" })).toHaveTextContent(/Download all 2 \(\.zip\)/);
-    expect(screen.getByRole("combobox", { name: "Copy format" })).toBeInTheDocument();
+    // One Copy and one Download button: no format menus
+    expect(screen.queryByRole("combobox", { name: "Download format" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Copy format" })).not.toBeInTheDocument();
     vi.clearAllMocks();
-    fireEvent.click(screen.getByRole("button", { name: /^Download$/ }));
+    fireEvent.click(screen.getByTestId("table-editor-download"));
     await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalledTimes(1), { timeout: 10000 });
 
     // Switch to second PDF results tab

@@ -1,7 +1,7 @@
 /* Collapsible grouped admin sidebar navigation. */
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronLeft, Zap } from "lucide-react";
 import { AppButton, AppLink } from "@/components/custom";
@@ -9,6 +9,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { ROUTES, SIDEBAR_MENU } from "@/constants/app-routes/routes";
 import { useIsMobile } from "@/redux/store/use-mobile";
+import { useAppDispatch, useAppSelector } from "@/redux/store";
+import { fetchFeedbackUnreadService } from "@/redux/features/feedback/store/thunks/feedback-thunks";
 
 interface DashboardSidebarProps {
   isOpen: boolean;
@@ -26,6 +28,18 @@ export function DashboardSidebar({
   const pathname = usePathname();
   const isMobile = useIsMobile();
   const isCollapsed = !isMobile && collapsed;
+  const dispatch = useAppDispatch();
+  const feedbackUnread = useAppSelector((s) => s.feedback.unread);
+
+  // Unread feedback badge: load once, then refresh every 2 minutes and when the tab gets focus again.
+  useEffect(() => {
+    const load = () => { if (document.visibilityState === "visible") dispatch(fetchFeedbackUnreadService()); };
+    load();
+    const timer = window.setInterval(load, 120_000);
+    document.addEventListener("visibilitychange", load);
+    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", load); };
+  }, [dispatch]);
+  const badgeValue = (b?: string) => (b === "feedbackUnread" ? feedbackUnread : 0);
 
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     "Users & Roles": true,
@@ -212,11 +226,19 @@ export function DashboardSidebar({
                   <AppLink
                     href={route.href || "#"}
                     onClick={() => isMobile && onToggle()}
-                    className={cn("flex items-center gap-2.5", isCollapsed && "justify-center")}
+                    className={cn("flex w-full items-center gap-2.5", isCollapsed && "justify-center")}
                     title={isCollapsed ? route.title : undefined}
                   >
-                    {route.icon && <route.icon className="h-4 w-4 shrink-0" />}
+                    <span className="relative shrink-0">
+                      {route.icon && <route.icon className="h-4 w-4" />}
+                      {isCollapsed && badgeValue(route.badge) > 0 && <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />}
+                    </span>
                     {!isCollapsed && <span className="truncate text-sm">{route.title}</span>}
+                    {!isCollapsed && badgeValue(route.badge) > 0 && (
+                      <span className="ml-auto rounded-full bg-primary px-1.5 py-px text-[11px] font-semibold tabular-nums text-primary-foreground" aria-label={`${badgeValue(route.badge)} unread`}>
+                        {badgeValue(route.badge) > 99 ? "99+" : badgeValue(route.badge)}
+                      </span>
+                    )}
                   </AppLink>
                 </AppButton>
               );

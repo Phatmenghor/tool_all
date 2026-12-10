@@ -7,12 +7,20 @@ import { CategorySummary } from "@/types/catalog";
 
 export interface AdminDashboard {
   users: number;
+  usersLast30d: number;
   jobsLast24h: number;
   jobsByStatus7d: Record<string, number>;
   topTools7d: { tool: string; jobs: number }[];
   toolsByStatus: Record<string, number>;
   workerTools: Record<string, boolean>;
   workerReachable: boolean;
+  jobsDaily14d: { date: string; completed: number; failed: number; other: number }[];
+  signupsDaily30d: { date: string; count: number }[];
+  feedbackDaily30d: { date: string; count: number }[];
+  avgDurationMs7d: number | null;
+  inputBytes7d: number;
+  inputFiles7d: number;
+  feedback: { total: number; unread: number; pending: number; avgRating: number | null };
 }
 
 export interface SiteSetting {

@@ -17,45 +17,37 @@ import {
 import { AppButton, AppInput } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { PreviewModal } from "@/components/tools/preview-modal";
-import { SelectActionButton, type SelectActionOption } from "@/components/tools/select-action-button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import {
   parseCsvToRows,
   tableToCsv,
-  tableToMarkdown,
-  tableToTsv,
   tablesToJson,
   type ExtractedPdfTable,
 } from "@/tools/engines/extract-pdf-tables";
 
 export type EditableTable = ExtractedPdfTable;
 export type TableEditorMode = "table" | "json" | "csv";
-type CopyFormat = "cells" | "csv" | "json" | "markdown";
-
-const COPY_FORMAT_FOR_MODE: Record<TableEditorMode, CopyFormat> = { table: "cells", json: "json", csv: "csv" };
-
 export interface TableResultEditorProps {
   tables: EditableTable[];
   onChangeTables: (next: EditableTable[]) => void;
   fileName?: string;
-  onDownloadCsv?: (table: EditableTable) => void;
-  onDownloadJson?: () => void;
-  downloadingKey?: string | null;
-  downloadPercent?: number;
-  /** Extra entries merged into the [format ▾ | Download] control (e.g. "All tables (.zip)"). Listed first. */
-  extraDownloadOptions?: ExtraDownloadOption[];
+  /** The tool's output format: the only raw view, the format Copy uses, and what Download gives. */
+  format?: TableOutputFormat;
+  /** Download button(s): the tool's own result first (e.g. CSV), then any extra file type (e.g. Excel). */
+  download?: TableDownload | TableDownload[];
 }
 
-export interface ExtraDownloadOption {
-  value: string;
+export type TableOutputFormat = "csv" | "json";
+
+export interface TableDownload {
   label: string;
-  shortLabel?: string;
   onDownload: () => void;
   busy?: boolean;
   busyText?: string;
 }
+
 
 async function copyTextToClipboard(text: string): Promise<boolean> {
   try {
@@ -127,11 +119,8 @@ export function TableResultEditor({
   tables,
   onChangeTables,
   fileName,
-  onDownloadCsv,
-  onDownloadJson,
-  downloadingKey = null,
-  downloadPercent = 0,
-  extraDownloadOptions = [],
+  format = "csv",
+  download,
 }: TableResultEditorProps) {
   const { t } = useOptionalI18n();
   const [viewMode, setViewMode] = useState<TableEditorMode>("table");
@@ -143,14 +132,6 @@ export function TableResultEditor({
   const [jsonValid, setJsonValid] = useState(true);
   const [csvDraft, setCsvDraft] = useState(() => (tables[0] ? tableToCsv(tables[0].rows) : ""));
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const [copyFormat, setCopyFormat] = useState<CopyFormat>("cells");
-  const [downloadFormat, setDownloadFormat] = useState<string>("csv");
-
-  // Pre-select the format that matches the current view; the user can still change it before copying / downloading.
-  useEffect(() => {
-    setCopyFormat(COPY_FORMAT_FOR_MODE[viewMode]);
-    setDownloadFormat(viewMode === "json" ? "json" : "");
-  }, [viewMode]);
 
   const activeTable = useMemo(
     () => tables.find((tbl) => tbl.id === selectedId) ?? tables[0] ?? null,
@@ -240,21 +221,14 @@ export function TableResultEditor({
   const handleCopy = async () => {
     let text = "";
     let toast = "";
-    if (copyFormat === "json") {
+    // Copy always uses the tool's own format.
+    if (format === "json") {
       text = viewMode === "json" && jsonValid ? jsonDraft : tablesToJson(tables);
       toast = t("tableEditor.copiedJson");
     } else {
       if (!activeTable) return;
-      if (copyFormat === "csv") {
-        text = tableToCsv(activeTable.rows);
-        toast = t("tableEditor.copiedCsv");
-      } else if (copyFormat === "markdown") {
-        text = tableToMarkdown(activeTable.rows);
-        toast = t("tableEditor.copiedMarkdown");
-      } else {
-        text = tableToTsv(activeTable.rows);
-        toast = t("tableEditor.copiedCells");
-      }
+      text = tableToCsv(activeTable.rows);
+      toast = t("tableEditor.copiedCsv");
     }
     if (await copyTextToClipboard(text)) markCopied("copy", toast);
   };
@@ -277,32 +251,6 @@ export function TableResultEditor({
       if (!queryLower || idx === 0) return true;
       return row.some((c) => c.toLowerCase().includes(queryLower));
     });
-
-  const copyOptions: SelectActionOption[] = [
-    { value: "cells", label: t("tableEditor.formatCells"), shortLabel: "Excel" },
-    { value: "csv", label: t("tableEditor.formatCsv") },
-    { value: "json", label: t("tableEditor.formatJson") },
-    { value: "markdown", label: t("tableEditor.formatMarkdown"), shortLabel: "MD" },
-  ];
-  const downloadOptions: SelectActionOption[] = [
-    ...extraDownloadOptions.map(({ value, label, shortLabel }) => ({ value, label, shortLabel })),
-    ...(onDownloadCsv ? [{ value: "csv", label: t("tableEditor.downloadCsvTable"), shortLabel: "CSV" }] : []),
-    ...(onDownloadJson ? [{ value: "json", label: t("tableEditor.downloadJsonAll"), shortLabel: "JSON" }] : []),
-  ];
-  const effectiveDownloadFormat = downloadOptions.some((o) => o.value === downloadFormat)
-    ? downloadFormat
-    : downloadOptions[0]?.value ?? "csv";
-  const selectedExtra = extraDownloadOptions.find((o) => o.value === effectiveDownloadFormat);
-  const downloadKey =
-    effectiveDownloadFormat === "csv" && activeTable ? `csv-${activeTable.id}` : "json-editor";
-  const anyExtraBusy = extraDownloadOptions.some((o) => o.busy);
-  const downloadBusy = selectedExtra ? !!selectedExtra.busy : downloadingKey === downloadKey;
-  const downloadBusyText = selectedExtra?.busyText ?? `${downloadPercent}%`;
-  const handleDownload = () => {
-    if (selectedExtra) selectedExtra.onDownload();
-    else if (effectiveDownloadFormat === "csv" && activeTable && onDownloadCsv) onDownloadCsv(activeTable);
-    else if (onDownloadJson) onDownloadJson();
-  };
 
   const tableSelector =
     tables.length > 1 ? (
@@ -332,8 +280,9 @@ export function TableResultEditor({
           {(
             [
               { id: "table", label: t("tableEditor.tabTable"), Icon: Table2 },
-              { id: "json", label: t("tableEditor.tabJson"), Icon: Code2 },
-              { id: "csv", label: t("tableEditor.tabCsv"), Icon: FileSpreadsheet },
+              format === "json"
+                ? { id: "json", label: t("tableEditor.tabJson"), Icon: Code2 }
+                : { id: "csv", label: t("tableEditor.tabCsv"), Icon: FileSpreadsheet },
             ] as const
           ).map(({ id, label, Icon }) => {
             const active = viewMode === id;
@@ -341,7 +290,7 @@ export function TableResultEditor({
               <button
                 key={id}
                 type="button"
-                onClick={() => setViewMode(id)}
+                onClick={() => setViewMode(id as TableEditorMode)}
                 aria-pressed={active}
                 className={cn(
                   "inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium transition-colors sm:gap-1.5 sm:px-2.5",
@@ -358,34 +307,34 @@ export function TableResultEditor({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <SelectActionButton
-            data-testid="table-editor-copy"
-            options={copyOptions}
-            value={copyFormat}
-            onValueChange={(v) => setCopyFormat(v as CopyFormat)}
-            selectLabel={t("tableEditor.copyFormatLabel")}
-            actionLabel={copiedKey === "copy" ? t("workspace.copied") : t("tableEditor.copyTable")}
-            icon={copiedKey === "copy" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            onAction={() => void handleCopy()}
+          <AppButton
+            type="button"
             variant="ghost"
-          />
+            size="sm"
+            data-testid="table-editor-copy"
+            className="h-8 gap-1.5 px-2.5"
+            leftIcon={copiedKey === "copy" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+            onClick={() => void handleCopy()}
+          >
+            {copiedKey === "copy" ? t("workspace.copied") : t("tableEditor.copyTable")}
+          </AppButton>
 
-          {downloadOptions.length > 0 && (
-            <SelectActionButton
-              data-testid="table-editor-download"
-              options={downloadOptions}
-              value={effectiveDownloadFormat}
-              onValueChange={setDownloadFormat}
-              selectLabel={t("tableEditor.downloadFormatLabel")}
-              actionLabel={t("tableEditor.download")}
-              icon={<Download className="h-3.5 w-3.5" />}
-              onAction={handleDownload}
+          {(Array.isArray(download) ? download : download ? [download] : []).map((d, i) => (
+            <AppButton
+              key={d.label}
+              type="button"
               variant="soft"
-              loading={downloadBusy}
-              loadingText={downloadBusyText}
-              disabled={(downloadingKey !== null || anyExtraBusy) && !downloadBusy}
-            />
-          )}
+              size="sm"
+              data-testid={i === 0 ? "table-editor-download" : `table-editor-download-${i + 1}`}
+              className="h-8 gap-1.5 px-3"
+              leftIcon={<Download className="h-3.5 w-3.5" />}
+              loading={!!d.busy}
+              loadingText={d.busyText}
+              onClick={d.onDownload}
+            >
+              {d.label}
+            </AppButton>
+          ))}
 
           {!isModal && (
             <AppButton

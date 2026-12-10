@@ -3,6 +3,7 @@
  * PDF -> Excel, PDF -> PowerPoint. Heavy libraries (utif2, marked, exceljs, pptxgenjs, pako) are imported lazily
  * inside each function so they never reach the initial page bundle.
  */
+import { styleTableSheet } from "@/lib/excel-style";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "@cantoo/pdf-lib";
 import { encodePng, extractImagesFromPdf } from "./extract-images-engine";
 import { extractTablesFromPdf, DEFAULT_EXTRACT_TABLES_OPTIONS, type ExtractedPdfTable } from "@/tools/engines/extract-pdf-tables";
@@ -240,6 +241,51 @@ export async function pdfToHtmlResult(file: File, options: { pages?: string; pas
 
 // ───────────────────────── PDF -> Excel ─────────────────────────
 
+const CURRENCY: Record<string, string> = { "$": '"$"', "€": '"€"', "£": '"£"', "¥": '"¥"', "៛": '"៛"' };
+
+/** A table cell as Excel should store it: real numbers for amounts, money and percentages (with a matching format),
+ *  text for everything else, including ids with leading zeros ("00123") and phone numbers ("+855..."). */
+export function toExcelCell(raw: string): { value: string | number; numFmt?: string } {
+  const c = raw.trim();
+  const m = /^(\()?(-)?([$€£¥៛])?\s?(-)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(%)?(\))?$/.exec(c);
+  if (!m || (m[1] && !m[8]) || (!m[1] && m[8])) return { value: raw };
+  const [, open, neg1, cur, neg2, int, frac = "", pct] = m;
+  if (/^0\d/.test(int.replace(/,/g, ""))) return { value: raw }; // leading zero: an id, keep as text
+  let n = Number(int.replace(/,/g, "") + frac);
+  if (open || neg1 || neg2) n = -n;
+  const decimals = frac ? "." + "0".repeat(frac.length - 1) : "";
+  const grouped = int.includes(",") || !!cur ? "#,##0" : "0";
+  if (pct) return { value: n / 100, numFmt: `0${decimals}%` };
+  if (cur) {
+    const f = `${CURRENCY[cur]}${grouped}${decimals}`;
+    return { value: n, numFmt: open ? `${f};(${f})` : `${f};-${f}` };
+  }
+  return { value: n, numFmt: int.includes(",") ? `#,##0${decimals}` : undefined };
+}
+
+/** Styled workbook: one sheet per table ("Page 1 - Table 2"), coloured header, filter, frozen header, banding.
+ *  Numbers like "1,200" become real numbers; "$49.00", ids with leading zeros etc. stay text. */
+export async function tablesToXlsxBlob(tables: Pick<ExtractedPdfTable, "page" | "table" | "rows">[]): Promise<Blob> {
+  const ExcelJS = (await import("exceljs")).default;
+  const wb = new ExcelJS.Workbook();
+  wb.creator = "ShadowTools";
+  const used = new Set<string>();
+  for (const t of tables) {
+    let name = `Page ${t.page} - Table ${t.table}`.slice(0, 31);
+    for (let n = 2; used.has(name.toLowerCase()); n++) name = `${name.slice(0, 26)} (${n})`;
+    used.add(name.toLowerCase());
+    const ws = wb.addWorksheet(name);
+    t.rows.forEach((r, ri) => {
+      const row = ws.addRow(r.map((c) => (ri === 0 ? c : toExcelCell(c).value)));
+      if (ri > 0) r.forEach((c, ci) => { const f = toExcelCell(c).numFmt; if (f) row.getCell(ci + 1).numFmt = f; });
+    });
+    styleTableSheet(ws);
+  }
+  if (tables.length === 0) wb.addWorksheet("Sheet1");
+  const buf = await wb.xlsx.writeBuffer();
+  return new Blob([buf as ArrayBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+
 export async function pdfToXlsxResult(file: File, options: { pages?: string; password?: string }, onProgress?: (pct: number) => void): Promise<{ filename: string; blob: Blob; sheets: number; tables: number }> {
   const extracted = await extractTablesFromPdf(file, { ...DEFAULT_EXTRACT_TABLES_OPTIONS, pages: options.pages ?? "" }, options.password, (p) => onProgress?.(Math.round(p * 0.7)));
   let tables: ExtractedPdfTable[] = extracted.tables;
@@ -250,17 +296,9 @@ export async function pdfToXlsxResult(file: File, options: { pages?: string; pas
     tables = txt.pages.filter((p) => p.lines.length).map((p, i) => ({ id: `p${p.page}-t${i + 1}`, page: p.page, table: 1, rows: p.lines.map((l) => l.split(/\s{2,}|\t/).map((c) => c.trim())) }));
   }
   if (tables.length === 0) throw new Error("No tables or text were found in this PDF.");
-  const ExcelJS = (await import("exceljs")).default;
-  const wb = new ExcelJS.Workbook();
-  wb.creator = "ShadowTools";
-  for (const t of tables) {
-    const ws = wb.addWorksheet(`p${t.page}_t${t.table}`.slice(0, 31));
-    for (const r of t.rows) ws.addRow(r.map((c) => { const n = c.replace(/,/g, ""); return c !== "" && /^-?\d+(\.\d+)?$/.test(n) ? Number(n) : c; }));
-    ws.columns.forEach((col) => { let m = 8; col.eachCell?.({ includeEmpty: false }, (cell) => { m = Math.max(m, Math.min(60, String(cell.value ?? "").length + 2)); }); col.width = m; });
-  }
-  const buf = await wb.xlsx.writeBuffer();
+  const blob = await tablesToXlsxBlob(tables);
   onProgress?.(100);
-  return { filename: `${stemOf(file.name)}.xlsx`, blob: new Blob([buf as ArrayBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), sheets: tables.length, tables: fromText ? 0 : tables.length };
+  return { filename: `${stemOf(file.name)}.xlsx`, blob, sheets: tables.length, tables: fromText ? 0 : tables.length };
 }
 
 // ───────────────────────── PDF -> PowerPoint ─────────────────────────

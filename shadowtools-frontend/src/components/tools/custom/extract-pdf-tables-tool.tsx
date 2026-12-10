@@ -5,7 +5,6 @@ import { DragEvent, KeyboardEvent, useEffect, useId, useMemo, useRef, useState }
 import {
   AlertTriangle,
   CheckCircle2,
-  Download,
   Eye,
   Loader2,
   RotateCcw,
@@ -29,8 +28,6 @@ import {
   buildExtractedTablesZip,
   extractTablesFromPdf,
   inspectPdfForTables,
-  tableToCsv,
-  tablesToJson,
   type ExtractTablesOptions,
   type ProcessedTablePdfItem,
   type TableDetectionMode,
@@ -91,8 +88,6 @@ export function ExtractPdfTablesTool(_props: ToolUiComponentProps) {
 
   const [zipping, setZipping] = useState(false);
   const [zipPercent, setZipPercent] = useState(0);
-  const [downloadingKey, setDownloadingKey] = useState<string | null>(null);
-  const [downloadPercent, setDownloadPercent] = useState(0);
 
   const [previewLoadingKey, setPreviewLoadingKey] = useState<string | null>(null);
   const [modalPreview, setModalPreview] = useState<{
@@ -342,22 +337,8 @@ export function ExtractPdfTablesTool(_props: ToolUiComponentProps) {
     setRunPercent(0);
   };
 
-  const handleDownloadBlob = async (key: string, blob: Blob, filename: string) => {
-    if (downloadingKey !== null || zipping) return;
-    setDownloadingKey(key);
-    const ctrl = createSmoothProgress((pct) => setDownloadPercent(pct), { start: 1, ceiling: 92, intervalMs: 40 });
-    try {
-      await waitMs(220);
-      ctrl.finish();
-      triggerBrowserDownload(blob, filename);
-    } finally {
-      setDownloadingKey(null);
-      setDownloadPercent(0);
-    }
-  };
-
   const handleDownloadAllZip = async () => {
-    if (results.length === 0 || downloadingKey !== null || zipping) return;
+    if (results.length === 0 || zipping) return;
     const startedAt = Date.now();
     setZipping(true);
     setZipPercent(1);
@@ -703,9 +684,6 @@ export function ExtractPdfTablesTool(_props: ToolUiComponentProps) {
             </div>
 
             {zipping && <ActivityProgress label={t("pdfMeta.preparingZip")} percent={zipPercent || 1} />}
-            {downloadingKey !== null && downloadPercent > 0 && (
-              <ActivityProgress label={t("workspace.downloading")} percent={downloadPercent} />
-            )}
 
             {results.length > 1 && (
               <div className="flex flex-wrap items-center gap-1.5 border-b border-border/50 pb-3" role="tablist">
@@ -737,35 +715,13 @@ export function ExtractPdfTablesTool(_props: ToolUiComponentProps) {
               tables={activeResult.tables}
               onChangeTables={updateActiveTables}
               fileName={activeResult.originalName}
-              downloadingKey={downloadingKey}
-              downloadPercent={downloadPercent}
-              onDownloadCsv={(tbl) =>
-                void handleDownloadBlob(
-                  `csv-${tbl.id}`,
-                  new Blob([tableToCsv(tbl.rows)], { type: "text/csv;charset=utf-8" }),
-                  `${activeResult.baseName}_p${tbl.page}_table${tbl.table}.csv`,
-                )
-              }
-              extraDownloadOptions={[
-                {
-                  value: "zip",
-                  label:
-                    results.length > 1
-                      ? t("pdfMeta.downloadAllZip", { count: results.length })
-                      : t("pdfTables.downloadZipSingle"),
-                  shortLabel: "ZIP",
-                  onDownload: () => void handleDownloadAllZip(),
-                  busy: zipping,
-                  busyText: `${zipPercent}%`,
-                },
-              ]}
-              onDownloadJson={() =>
-                void handleDownloadBlob(
-                  "json-editor",
-                  new Blob([tablesToJson(activeResult.tables)], { type: "application/json;charset=utf-8" }),
-                  `${activeResult.baseName}_tables.json`,
-                )
-              }
+              format={options.exportFormat === "json" ? "json" : "csv"}
+              download={{
+                label: results.length > 1 ? t("pdfMeta.downloadAllZip", { count: results.length }) : t("pdfTables.downloadZipSingle"),
+                busy: zipping,
+                busyText: `${zipPercent}%`,
+                onDownload: () => void handleDownloadAllZip(),
+              }}
             />
           </section>
         )}

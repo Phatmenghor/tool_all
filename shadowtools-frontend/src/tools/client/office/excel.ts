@@ -1,5 +1,6 @@
 /* 8 Excel Workbook Tools (port of office_excel.py). */
 import ExcelJS from "exceljs";
+import { styleTableSheet } from "@/lib/excel-style";
 import { strToU8 } from "fflate";
 import { FileOut, TextOut } from "../shared/report";
 import { needInputs } from "../shared/tabular";
@@ -82,10 +83,12 @@ async function writeBook(sheets: Array<{ title: string; rows: unknown[][] }>, he
     while (usedNames.has(name.toLowerCase())) name = `${name.slice(0, 27)}_${usedNames.size}`;
     usedNames.add(name.toLowerCase());
     const ws = wb.addWorksheet(name, freeze ? { views: [{ state: "frozen", ySplit: 1 }] } : undefined);
-    sh.rows.forEach((r, ri) => {
-      const row = ws.addRow(r);
-      if (header && ri === 0) row.font = { bold: true };
-    });
+    sh.rows.forEach((r) => ws.addRow(r));
+    // sheets with a header row get the shared table look; plain sheets keep the user's data as is
+    if (header && sh.rows.length > 0) {
+      styleTableSheet(ws);
+      if (!freeze) ws.views = [];
+    }
   }
   const buf = await wb.xlsx.writeBuffer();
   return new Uint8Array(buf);

@@ -69,6 +69,13 @@ describe("pdf-to-excel (client)", () => {
     expect(r.sheets).toBeGreaterThan(0);
     const sheet = await zip.file("xl/worksheets/sheet1.xml")!.async("string");
     expect(sheet).toContain("<sheetData>");
+    // header row: frozen, with a filter over the table; sheets named by page and table
+    expect(sheet).toContain('ySplit="1"');
+    expect(sheet).toMatch(/<autoFilter ref="A1:[A-Z]+\d+"/);
+    const styles = await zip.file("xl/styles.xml")!.async("string");
+    expect(styles).toContain("FF1F4E79");
+    const workbook = await zip.file("xl/workbook.xml")!.async("string");
+    expect(workbook).toMatch(/name="Page \d+ - Table \d+"/);
   }, 30_000);
 });
 

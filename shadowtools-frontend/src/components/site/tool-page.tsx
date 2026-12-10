@@ -11,6 +11,7 @@ import { toolVisual } from "@/lib/tool-visual";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { FavoriteToolButton } from "@/components/site/favorite-tool-button";
 import { AdSlot } from "@/components/site/ad-slot";
+import { ToolFeedbackSection } from "@/components/site/tool-feedback-section";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { API_ENDPOINTS } from "@/constants/api/endpoints";
 import { getT } from "@/i18n/server";
@@ -109,6 +110,8 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
         definition={definition}
         content={content}
       />
+
+      <ToolFeedbackSection toolSlug={tool.slug} toolName={tool.name} />
 
       {d.related.length > 0 && (
         <section aria-labelledby="related" className="space-y-4">

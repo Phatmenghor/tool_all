@@ -13,6 +13,7 @@ import {
   Copy,
   Download,
   Eye,
+  FileSpreadsheet,
   ImagePlus,
   Loader2,
   PenTool,
@@ -31,7 +32,8 @@ import { TableResultEditor, type EditableTable } from "@/components/tools/table-
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { createSmoothProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
-import { tableToCsv, tablesToJson } from "@/tools/engines/extract-pdf-tables";
+import { tablesToCombinedCsv } from "@/tools/engines/extract-pdf-tables";
+import { tablesToXlsxBlob } from "@/tools/pdf/convert-extra-engines";
 import {
   MIGRATED_PDF_TOOLS,
   PdfPasswordRequiredError,
@@ -419,18 +421,14 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
               data: im.blob,
             }));
           }
-          if (res.kind === "tables") {
-            return [
-              { name: `${res.baseName}_tables.json`, data: tablesToJson(res.tables) },
-              ...res.tables.map((tbl) => ({
-                name: `${res.baseName}_p${tbl.page}_table${tbl.table}.csv`,
-                data: tableToCsv(tbl.rows),
-              })),
-            ];
-          }
+          if (res.kind === "tables") return [{ name: `${res.baseName}.csv`, data: tablesToCombinedCsv(res.tables) }];
           return [];
         },
       );
+      // PDF to CSV: each PDF also as a styled Excel workbook next to its CSV
+      for (const res of results) {
+        if (res.kind === "tables") entries.push({ name: `${res.baseName}.xlsx`, data: await tablesToXlsxBlob(res.tables) });
+      }
       const blob = await buildZipArchive(entries, setZipPercent);
       await triggerDownloadBlob("zip-all", blob, `${slug}-results.zip`);
     } catch (err) {
@@ -517,6 +515,17 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
 
   const tableResults = results.filter((r): r is Extract<BatchResultItem, { kind: "tables" }> => r.kind === "tables");
   const activeTableRes = tableResults.find((r) => r.id === activeTableResultId) ?? tableResults[0] ?? null;
+  // One PDF: the table editor. Several PDFs: a plain file list, one CSV per PDF (like the other converters).
+  const showTableEditor = tableResults.length === 1;
+  const combinedCsvBlob = (res: Extract<BatchResultItem, { kind: "tables" }>) => new Blob([tablesToCombinedCsv(res.tables)], { type: "text/csv;charset=utf-8" });
+  // Same tables as a styled workbook: one sheet per table, coloured header, filters (CSV cannot hold any of that).
+  const downloadTablesXlsx = async (res: Extract<BatchResultItem, { kind: "tables" }>, key: string) => {
+    try {
+      await triggerDownloadBlob(key, await tablesToXlsxBlob(res.tables), `${res.baseName}.xlsx`);
+    } catch {
+      showToast.error("Could not build the Excel file.");
+    }
+  };
 
   const headerFooterPreview = config.needsHeaderFooterPlacer ? (
     <HeaderFooterPlacer
@@ -1200,68 +1209,48 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
             )}
 
             {/* Table CSV Interactive Editor when pdf-to-csv */}
-            {tableResults.length > 0 && activeTableRes && (
+            {showTableEditor && activeTableRes && (
               <div className="space-y-3">
-                {tableResults.length > 1 && (
-                  <div className="flex flex-wrap gap-1.5" role="tablist">
-                    {tableResults.map((tr) => (
-                      <button
-                        key={tr.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={tr.id === activeTableRes.id}
-                        onClick={() => setActiveTableResultId(tr.id)}
-                        className={cn(
-                          "max-w-[220px] truncate rounded-full px-3 py-1 text-xs font-medium",
-                          tr.id === activeTableRes.id ? "bg-primary text-primary-foreground" : "bg-background text-muted-foreground",
-                        )}
-                      >
-                        {tr.sourceName}
-                      </button>
-                    ))}
-                  </div>
-                )}
                 <TableResultEditor
                   tables={activeTableRes.tables}
                   fileName={activeTableRes.sourceName}
-                  downloadingKey={downloadingKey}
-                  downloadPercent={downloadPercent}
+                  format="csv"
                   onChangeTables={(next: EditableTable[]) =>
                     setResults((prev) => prev.map((r) => (r.id === activeTableRes.id && r.kind === "tables" ? { ...r, tables: next } : r)))
                   }
-                  onDownloadCsv={(tbl) =>
-                    void triggerDownloadBlob(
-                      `csv-${tbl.id}`,
-                      new Blob([tableToCsv(tbl.rows)], { type: "text/csv;charset=utf-8" }),
-                      `${activeTableRes.baseName}_p${tbl.page}_table${tbl.table}.csv`,
-                    )
-                  }
-                  onDownloadJson={() =>
-                    void triggerDownloadBlob(
-                      "json-editor",
-                      new Blob([tablesToJson(activeTableRes.tables)], { type: "application/json;charset=utf-8" }),
-                      `${activeTableRes.baseName}_tables.json`,
-                    )
-                  }
+                  download={[
+                    {
+                      label: "Download CSV",
+                      busy: downloadingKey === "csv-all",
+                      busyText: `${downloadPercent}%`,
+                      onDownload: () => void triggerDownloadBlob("csv-all", combinedCsvBlob(activeTableRes), `${activeTableRes.baseName}.csv`),
+                    },
+                    {
+                      label: "Download Excel",
+                      busy: downloadingKey === "xlsx-all",
+                      busyText: `${downloadPercent}%`,
+                      onDownload: () => void downloadTablesXlsx(activeTableRes, "xlsx-all"),
+                    },
+                  ]}
                 />
               </div>
             )}
 
             {/* Non-table result rows */}
-            {results.some((r) => r.kind !== "tables") && (
+            {results.some((r) => r.kind !== "tables" || !showTableEditor) && (
               <ul className="divide-y divide-border/50">
                 {results
-                  .filter((r) => r.kind !== "tables")
+                  .filter((r) => r.kind !== "tables" || !showTableEditor)
                   .map((res) => (
                     <li key={res.id} className="space-y-2 py-3">
                       <div className="flex flex-wrap items-center gap-3">
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium" title={res.outputName}>
-                            {res.outputName}
+                          <p className="truncate text-sm font-medium" title={res.kind === "tables" ? `${res.baseName}.csv` : res.outputName}>
+                            {res.kind === "tables" ? `${res.baseName}.csv` : res.outputName}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            {formatBytes(res.sizeBytes)}
+                            {res.kind === "tables" ? `CSV · ${res.tables.length} table${res.tables.length === 1 ? "" : "s"}` : formatBytes(res.sizeBytes)}
                             {res.kind === "pdf" ? ` · ${res.pageCount} pages${res.summary ? ` · ${res.summary}` : ""}` : ""}
                             {res.kind === "file" ? ` · ${res.mimeLabel}${res.summary ? ` · ${res.summary}` : ""}` : ""}
                             {res.kind === "images" ? ` · ${res.images.length} ${res.unitLabel ?? "rendered page(s)"}` : ""}
@@ -1308,6 +1297,23 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                             </AppButton>
                           )}
 
+                          {res.kind === "tables" && (
+                            <AppButton
+                              type="button"
+                              variant="soft"
+                              size="sm"
+                              title="Download Excel"
+                              data-testid="download-xlsx"
+                              loading={downloadingKey === `${res.id}-xlsx`}
+                              loadingText={t("workspace.downloading")}
+                              className="h-8 gap-1.5 px-3"
+                              leftIcon={<FileSpreadsheet className="h-3.5 w-3.5" />}
+                              onClick={() => void downloadTablesXlsx(res, `${res.id}-xlsx`)}
+                            >
+                              Excel
+                            </AppButton>
+                          )}
+
                           <AppButton
                             type="button"
                             variant="soft"
@@ -1323,8 +1329,8 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                             onClick={() =>
                               void triggerDownloadBlob(
                                 res.id,
-                                res.kind === "images" ? res.zipBlob : res.blob,
-                                res.outputName,
+                                res.kind === "images" ? res.zipBlob : res.kind === "tables" ? combinedCsvBlob(res) : res.blob,
+                                res.kind === "tables" ? `${res.baseName}.csv` : res.outputName,
                               )
                             }
                           >

@@ -46,3 +46,17 @@ export const AUDIT_ENTITY_FILTER = withAll("All entities", [
 
 /** Drops the "ALL" placeholder so a filter is only sent to the API when it is really selected. */
 export const filterParam = (value?: string | null): string | undefined => (!value || value === ALL ? undefined : value);
+
+/* ── tool feedback ── */
+export const FEEDBACK_STATUS_OPTIONS: FilterOption[] = [
+  { value: "PENDING", label: "Pending" },
+  { value: "APPROVED", label: "Approved" },
+  { value: "REJECTED", label: "Rejected" },
+  { value: "DONE", label: "Done" },
+];
+export const FEEDBACK_STATUS_FILTER = withAll("All status", FEEDBACK_STATUS_OPTIONS);
+export const FEEDBACK_READ_FILTER = withAll("Read and unread", [
+  { value: "false", label: "Unread" },
+  { value: "true", label: "Read" },
+]);
+export const FEEDBACK_RATING_FILTER = withAll("Any rating", [5, 4, 3, 2, 1].map((n) => ({ value: String(n), label: `${n} star${n > 1 ? "s" : ""}` })));

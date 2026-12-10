@@ -15,7 +15,7 @@ const AUDIT_KEYS = ["createdAt", "createdBy", "updatedAt", "updatedBy"];
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 const URL_RE = /^https?:\/\/\S+$/i;
 /** Fields that are long-form content: always full width. */
-const WIDE_KEYS = new Set(["description", "shortDescription", "seoDescription", "introContent", "details", "value", "definition", "presetOptions"]);
+const WIDE_KEYS = new Set(["description", "shortDescription", "seoDescription", "introContent", "details", "value", "definition", "presetOptions", "message", "adminNote"]);
 const CONDITION_KEYS = new Set(["status", "action", "entityType"]);
 const LABELS: Record<string, string> = { lastLoginAt: "Last sign-in", actorEmail: "Actor", engineCode: "Engine", categoryName: "Category", implementedTools: "Live tools", plannedTools: "Planned tools" };
 
@@ -39,6 +39,10 @@ const TEXT_TONE: Record<string, string> = {
   DELETE: "text-destructive",
   FAILED: "text-destructive",
   BLOCKED: "text-destructive",
+  PENDING: "text-amber-700 dark:text-amber-400",
+  APPROVED: "text-blue-700 dark:text-blue-400",
+  REJECTED: "text-destructive",
+  DONE: "text-emerald-700 dark:text-emerald-400",
   INACTIVE: "text-muted-foreground",
   DISABLED: "text-muted-foreground",
 };
@@ -102,7 +106,10 @@ export function detailSizeFor(entries: [string, unknown][]): AppModalSize {
 }
 
 /** Controlled record detail dialog (Information + Audit sections). Used by RowDetail and by pages that load the record first. */
-export function RecordDetailModal({ data, title, onClose, onEdit, hide = [], auditKeys = AUDIT_KEYS }: { data: unknown; title: string; onClose: () => void; onEdit?: () => void; hide?: string[]; auditKeys?: string[] }) {
+/** Per-page tweaks to the Information section: custom value rendering, labels, and fields moved to the end. */
+export type DetailFields = { render?: Record<string, (value: unknown) => ReactNode>; labels?: Record<string, string>; last?: string[] };
+
+export function RecordDetailModal({ data, title, onClose, onEdit, hide = [], auditKeys = AUDIT_KEYS, extra, fields }: { data: unknown; title: string; onClose: () => void; onEdit?: () => void; hide?: string[]; auditKeys?: string[]; /** Page-specific section shown after Information (e.g. a history table). */ extra?: ReactNode; fields?: DetailFields }) {
   if (!data || typeof data !== "object") return null;
   const record = data as Record<string, unknown>;
   // database ids are never shown: hide id fields (id, userId, ...) and any UUID value
@@ -110,24 +117,27 @@ export function RecordDetailModal({ data, title, onClose, onEdit, hide = [], aud
     ([k, v]) => !HIDDEN_KEYS.has(k) && !hide.includes(k) && k !== "id" && !/Id$/.test(k) && !(typeof v === "string" && UUID.test(v))
   );
   const audit = [...auditKeys, ...("lastLoginAt" in record && !auditKeys.includes("lastLoginAt") ? ["lastLoginAt"] : [])];
-  const info = entries.filter(([k]) => !audit.includes(k));
+  const last = fields?.last ?? [];
+  const info = entries.filter(([k]) => !audit.includes(k)).sort(([a], [b]) => (last.includes(a) ? 1 : 0) - (last.includes(b) ? 1 : 0));
   const status = typeof record.status === "string" ? record.status : undefined;
   return (
     <DetailModal
       isOpen
       onClose={onClose}
       title={title}
-      size={detailSizeFor(info)}
+      size={extra && detailSizeFor(info) === "2xl" ? "3xl" : detailSizeFor(info)}
       onEdit={onEdit}
       badge={status ? <span className={`text-xs font-semibold uppercase tracking-wide ${TEXT_TONE[status.toUpperCase()] ?? "text-foreground"}`}>{status}</span> : undefined}
     >
       <div className="space-y-4">
         <DetailSection title="Information" columns={2}>
           {info.map(([key, value]) => {
-            const f = formatValue(key, value);
-            return <DetailItem key={key} label={humanize(key)} value={f.node} wide={f.wide} />;
+            const custom = fields?.render?.[key];
+            const f = custom ? { node: custom(value), wide: last.includes(key) } : formatValue(key, value);
+            return <DetailItem key={key} label={fields?.labels?.[key] ?? humanize(key)} value={f.node} wide={f.wide || last.includes(key)} />;
           })}
         </DetailSection>
+        {extra}
         <AuditSection
           items={audit.map((k) => {
             const v = record[k];

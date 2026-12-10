@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import zipfile
 
 import pymupdf
@@ -82,6 +83,37 @@ def test_convert_pdf_formats(call):
         r = call(slug, [("a.pdf", pdf)])
         assert r.status_code == 200, f"{slug} failed: {r.text}"
         assert len(r.content) > 20
+
+
+def test_pdf_to_excel_one_styled_sheet_per_table(call):
+    from openpyxl import load_workbook
+    from reportlab.platypus import PageBreak, SimpleDocTemplate, Table, TableStyle
+    from reportlab.lib import colors
+    buf = io.BytesIO()
+    grid = TableStyle([("GRID", (0, 0), (-1, -1), 1, colors.black)])
+    t1 = Table([["Name", "Score"], ["Alice", "95"], ["Bob", "88"]]); t1.setStyle(grid)
+    t2 = Table([["Month", "Revenue", "Cost"], ["Jan", "1200", "800"], ["Feb", "1300", "900"], ["Mar", "1250", "850"]]); t2.setStyle(grid)
+    SimpleDocTemplate(buf).build([t1, PageBreak(), t2])
+    r = call("pdf-to-excel", [("two.pdf", buf.getvalue())])
+    assert r.status_code == 200, r.text
+    wb = load_workbook(io.BytesIO(r.content))
+    assert len(wb.worksheets) == 2 and wb.sheetnames[0].startswith("Page 1 - Table")
+    for ws in wb.worksheets:
+        assert ws["A1"].fill.fgColor.rgb == "FF1F4E79" and ws["A1"].font.bold
+        assert ws.freeze_panes == "A2" and ws.auto_filter.ref and ws.auto_filter.ref.startswith("A1:")
+
+
+def test_pdf_to_pdfa_is_real_pdfa(call):
+    """The output must carry what PDF/A-2b requires: the sRGB OutputIntent, the PDF/A XMP id and embedded fonts."""
+    r = call("pdf-to-pdfa", [("a.pdf", _pdf_bytes(["Archive me\nPage text"]))])
+    assert r.status_code == 200, r.text
+    doc = pymupdf.open(stream=r.content, filetype="pdf")
+    kind, value = doc.xref_get_key(doc.pdf_catalog(), "OutputIntents")
+    assert kind == "array" and value != "[]"
+    xmp = doc.get_xml_metadata()
+    assert re.search(r"pdfaid:part\W{1,2}2", xmp) and re.search(r"pdfaid:conformance\W{1,2}B", xmp)
+    assert all(f[1] not in ("", "n/a") for page in doc for f in page.get_fonts())
+    doc.close()
 
 
 def test_pdf_to_csv_and_extract_tables(call):

@@ -173,13 +173,17 @@ def expense_ledger_csv_summarizer(p, files_in, limits):
     if p["format"] == "xlsx":
         from openpyxl import Workbook
         from openpyxl.styles import Font
+        from .xlsx_style import style_table_sheet
         wb = Workbook()
         ws = wb.active
         ws.title = "By category"
         ws.append(["Category", "Total", "Share %"])
         for c, v in cats:
             ws.append([c, float(q2(v)), float(q2(v / total * 100)) if total else 0])
+        style_table_sheet(ws)
         ws.append(["Total", float(q2(total)), 100])
+        for cell in ws[ws.max_row]:
+            cell.font = Font(bold=True)
         w2 = wb.create_sheet("By month")
         w2.append(["Month"] + [c for c, _ in cats] + ["Total"])
         for m, v in months:
@@ -188,9 +192,8 @@ def expense_ledger_csv_summarizer(p, files_in, limits):
         w3.append(["Date", "Category", "Amount", "Description"])
         for a, d, c, ds in top:
             w3.append([d, c, float(q2(a)), ds])
-        for w in wb.worksheets:
-            for cell in w[1]:
-                cell.font = Font(bold=True)
+        style_table_sheet(w2)
+        style_table_sheet(w3)
         buf = io.BytesIO()
         wb.save(buf)
         return binary(p, buf.getvalue(), "expense-summary.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", limits, {"total": str(q2(total)), "categories": len(cats), "months": len(months)})

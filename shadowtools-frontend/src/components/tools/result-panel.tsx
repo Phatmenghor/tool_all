@@ -20,7 +20,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import { downloadUrlWithProgress } from "@/lib/progress";
 import { saveBlobAs } from "@/lib/download";
-import { tableToCsv, tablesToJson } from "@/tools/engines/extract-pdf-tables";
+import { tablesToJson } from "@/tools/engines/extract-pdf-tables";
 import { JobResponse } from "@/types/catalog";
 import { axiosClient } from "@/utils/axios";
 import { getToken } from "@/utils/local-storage/token";
@@ -30,6 +30,7 @@ const API = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
 const META_LABELS: Record<string, string> = {
   pages: "Pages", rotated: "Pages rotated", removed: "Pages removed", sizeBefore: "Size before", sizeAfter: "Size after", savedPercent: "Saved (%)",
   tables: "Tables found", slides: "Slides", files: "Files in ZIP", edit: "Edit", page: "Page", encryption: "Encryption",
+  conformance: "Standard", colorProfile: "Colour profile", fonts: "Fonts",
   // Image Tools
   originalBytes: "Size before", newBytes: "Size after", withMetadata: "Pictures with hidden data", pieces: "Pieces", dpi: "DPI",
   sizes: "Icon sizes", images: "Pictures", hasLocation: "Contains a location", colors: "Colours",
@@ -589,18 +590,11 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
             tables={editedTables}
             onChangeTables={setEditedTables}
             fileName={result.filename ?? undefined}
-            onDownloadCsv={(tbl) =>
-              saveBlobAs(
-                new Blob([tableToCsv(tbl.rows)], { type: "text/csv;charset=utf-8" }),
-                `page-${tbl.page}-table-${tbl.table}.csv`,
-              )
-            }
-            onDownloadJson={() =>
-              saveBlobAs(
-                new Blob([tablesToJson(editedTables)], { type: "application/json;charset=utf-8" }),
-                result.filename ?? "extracted_tables.json",
-              )
-            }
+            format="json"
+            download={{
+              label: "Download JSON",
+              onDownload: () => saveBlobAs(new Blob([tablesToJson(editedTables)], { type: "application/json;charset=utf-8" }), result.filename ?? "extracted_tables.json"),
+            }}
           />
         )
         : json ? <KeyValueReport data={json} {...reportStyleFor(result.tool)} /> : null

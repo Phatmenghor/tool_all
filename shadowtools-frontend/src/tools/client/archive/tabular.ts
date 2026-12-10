@@ -1,5 +1,6 @@
 /* Spreadsheet & CSV conversion tools (port of file_tabular.py). */
 import ExcelJS from "exceljs";
+import { styleTableSheet } from "@/lib/excel-style";
 import { FileOut, TextOut } from "../shared/report";
 import { csvRead } from "../shared/pytext";
 import {
@@ -60,14 +61,10 @@ async function makeXlsxBytes(sheets: Array<[string, unknown[][]]>, header = true
   const used = new Set<string>();
   for (const [title, rows] of sheets) {
     const ws = wb.addWorksheet(sanitizeSheetTitle(title, used));
-    if (header && freeze && rows.length > 0) {
-      ws.views = [{ state: "frozen", ySplit: 1 }];
-    }
-    for (let r = 0; r < rows.length; r++) {
-      const row = ws.addRow(rows[r] as ExcelJS.CellValue[]);
-      if (header && r === 0) {
-        row.font = { bold: true };
-      }
+    for (let r = 0; r < rows.length; r++) ws.addRow(rows[r] as ExcelJS.CellValue[]);
+    if (header && rows.length > 0) {
+      styleTableSheet(ws);
+      if (!freeze) ws.views = [];
     }
   }
   const ab = await wb.xlsx.writeBuffer();

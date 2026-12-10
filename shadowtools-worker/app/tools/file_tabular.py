@@ -20,11 +20,11 @@ import time
 from openpyxl import Workbook, load_workbook
 from openpyxl.cell import WriteOnlyCell
 from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
-from openpyxl.styles import Font
 from openpyxl.utils import get_column_letter
 
 from ..errors import ToolError
 from ..options import Opts
+from .xlsx_style import MAX_STYLED_ROWS, filter_ref, style_body_cell, style_header_cell
 from .file_common import (
     build_zip, check_zip_headers, decode_text, ascii_name, ascii_stem, looks_binary, need_inputs, open_zip, result, Member, unique_name,
 )
@@ -41,7 +41,6 @@ DELIMS = {"comma": ",", "semicolon": ";", "tab": "\t", "pipe": "|"}
 DELIM_CHOICES = ("auto",) + tuple(DELIMS)
 OUT_DELIM_CHOICES = tuple(DELIMS)
 ENCODINGS = {"auto": "auto", "utf-8": "utf-8", "windows-1252": "cp1252", "iso-8859-1": "latin-1", "utf-16": "utf-16"}
-_BOLD = Font(bold=True)
 _NUMBER = re.compile(r"^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$")
 _INT = re.compile(r"^-?(0|[1-9]\d{0,14})$")
 _FLOAT = re.compile(r"^-?(0|[1-9]\d{0,14})\.\d{1,14}$")
@@ -144,7 +143,7 @@ def _sheet_title(raw: str | None, taken: set[str], default: str = "Sheet1") -> s
     return t
 
 
-def _cell(ws, v, bold: bool):
+def _cell(ws, v, header: bool, row_number: int = 0, banded: bool = False):
     if isinstance(v, str):
         c = WriteOnlyCell(ws, value=ILLEGAL_CHARACTERS_RE.sub("", v)[:MAX_CELL_CHARS])
         c.data_type = "s"  # text, even when it starts with '=': never a formula
@@ -152,8 +151,10 @@ def _cell(ws, v, bold: bool):
         c = WriteOnlyCell(ws, value=None)
     else:
         c = WriteOnlyCell(ws, value=v)
-    if bold:
-        c.font = _BOLD
+    if header:
+        style_header_cell(c)
+    elif banded:
+        style_body_cell(c, row_number)
     return c
 
 
@@ -175,8 +176,16 @@ def make_xlsx(sheets: list[tuple[str, list[list]]], *, header: bool = True, free
             ws.column_dimensions[get_column_letter(i)].width = w
         if freeze and header and rows:
             ws.freeze_panes = "A2"
+        # a header row gets the shared table look: coloured header, filter on every column, light banding
+        if header and len(rows) > 1 and ncols:
+            ws.auto_filter.ref = filter_ref(ncols, len(rows))
+        banded = header and len(rows) <= MAX_STYLED_ROWS
         for idx, r in enumerate(rows):
-            ws.append([_cell(ws, v, header and idx == 0) for v in r])
+            is_header = header and idx == 0
+            cells = [_cell(ws, v, is_header, idx + 1, banded) for v in r]
+            if (is_header or banded) and len(r) < ncols:  # short rows: still fill the styled box
+                cells += [_cell(ws, None, is_header, idx + 1, banded) for _ in range(ncols - len(r))]
+            ws.append(cells)
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()

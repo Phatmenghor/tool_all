@@ -723,6 +723,11 @@ export function tableToCsv(rows: string[][]): string {
     .join("\r\n");
 }
 
+/** Every table of one PDF in a single CSV: tables one after another, a blank line between them. */
+export function tablesToCombinedCsv(tables: Pick<ExtractedPdfTable, "rows">[]): string {
+  return tables.map((t) => tableToCsv(t.rows)).filter((csv) => csv.length > 0).join("\r\n\r\n");
+}
+
 export function tableToTsv(rows: string[][]): string {
   return rows.map((r) => r.map((cell) => String(cell ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n");
 }

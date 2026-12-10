@@ -2,7 +2,7 @@
 
 /* Admin Tool Studio: Guide & Content (EN / KH). Add / edit inside EntityFormModal, filterable & route-synced, with numeric sortOrder. */
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Plus, RotateCcw, Search, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Plus, FilterX, Search, Trash2, X } from "lucide-react";
 import { FieldShell, FormSection, SelectInput, TextInput } from "@/components/admin/entity-fields";
 import { ActionButton } from "@/components/button/action-button";
 import { AppButton, AppCard, AppCardContent, AppCardHeader, AppCardTitle, AppInput } from "@/components/custom";
@@ -187,6 +187,7 @@ export function GuideTab({
               }
             />
           </div>
+          <div className="w-full sm:w-auto sm:[&_button[role=combobox]]:w-auto sm:[&_button[role=combobox]]:min-w-[9rem] sm:[&_button[role=combobox]]:max-w-[16rem]">
           <CustomSelect
             label={t("admin.toolStudio.visibilityFilter")}
             value={visibility}
@@ -197,9 +198,19 @@ export function GuideTab({
               { value: "HIDDEN", label: t("admin.toolStudio.hidden") },
             ]}
           />
+          </div>
           {isFiltered && (
-            <AppButton type="button" variant="outline" className="h-10" leftIcon={<RotateCcw />} onClick={() => { setSearch(""); setVisibility("ALL"); }}>
-              {t("admin.toolStudio.clearFilters")}
+            <AppButton
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="h-10 w-10 shrink-0 text-muted-foreground hover:text-foreground"
+              aria-label={t("admin.toolStudio.clearFilters")}
+              title={t("admin.toolStudio.clearFilters")}
+              data-testid="filters-clear"
+              onClick={() => { setSearch(""); setVisibility("ALL"); }}
+            >
+              <FilterX className="h-4 w-4" />
             </AppButton>
           )}
         </div>

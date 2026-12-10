@@ -4,6 +4,7 @@
     "viewAll": "View All",
     "retry": "Try again",
     "filters": "Filters",
+    "more": "More",
     "clearFilters": "Clear filters",
     "reset": "Reset",
     "clear": "Clear",
@@ -635,7 +636,7 @@
     "filterRows": "Filter rows...",
     "addRow": "Row",
     "addColumn": "Column",
-    "editHint": "Click any cell to edit inline. Changes update Copy, CSV, JSON, and ZIP exports automatically.",
+    "editHint": "Click any cell to edit it. Your changes are included when you copy or download.",
     "validJson": "Valid JSON",
     "invalidJson": "Invalid JSON syntax (fix to sync table)",
     "formatJson": "JSON",
@@ -657,5 +658,26 @@
     "close": "Close",
     "fullscreen": "Fullscreen",
     "exitFullscreen": "Exit fullscreen"
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "subtitle": "Ideas, problems or praise for {{tool}}? We read every message.",
+    "rating": "How would you rate this tool?",
+    "stars": "{{n}} out of 5 stars",
+    "optional": "Optional",
+    "message": "Your message",
+    "placeholder": "What would make this tool better for you?",
+    "name": "Name",
+    "email": "Email",
+    "emailHint": "Optional, if you want a reply",
+    "privacy": "We only use your email to reply about this message.",
+    "send": "Send feedback",
+    "sending": "Sending…",
+    "thanks": "Thank you! Your feedback was sent.",
+    "thanksHint": "Our team reviews every message and uses it to improve the tools.",
+    "another": "Send another",
+    "errMessage": "Please write at least 5 characters.",
+    "errEmail": "Enter a valid email or leave it empty.",
+    "errSend": "Could not send your feedback. Please try again."
   }
 }

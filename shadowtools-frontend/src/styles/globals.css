@@ -757,3 +757,17 @@ html:not(.dark) { color-scheme: light; }
 .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: hsl(var(--muted-foreground)); }
 .ProseMirror table { table-layout: fixed; }
 .ProseMirror .selectedCell { background: hsl(var(--primary) / 0.1); }
+
+/* Chart colours (validated: CVD + contrast, light and dark). Slot order is fixed; never cycle. */
+:root {
+  --viz-1: #257de0;
+  --viz-2: #f47230;
+  --viz-3: #00b894;
+  --viz-4: #f2a600;
+}
+.dark {
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+  --viz-4: #d28e05;
+}

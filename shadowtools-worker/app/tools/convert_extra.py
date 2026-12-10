@@ -149,32 +149,100 @@ def ghostscript_path() -> str | None:
     return shutil.which("gs") or shutil.which("gswin64c") or shutil.which("gswin32c")
 
 
+def srgb_icc_path(exe: str) -> str | None:
+    """The sRGB profile that ships with Ghostscript (Linux packages and the Windows installer)."""
+    import glob
+    exe_dir = os.path.dirname(os.path.realpath(exe))
+    patterns = [
+        "/usr/share/ghostscript/*/iccprofiles/srgb.icc",
+        "/usr/local/share/ghostscript/*/iccprofiles/srgb.icc",
+        "/opt/homebrew/share/ghostscript/*/iccprofiles/srgb.icc",
+        os.path.join(exe_dir, "..", "iccprofiles", "srgb.icc"),
+        os.path.join(exe_dir, "..", "share", "ghostscript", "*", "iccprofiles", "srgb.icc"),
+    ]
+    for pattern in patterns:
+        hits = sorted(glob.glob(pattern))
+        if hits:
+            return os.path.abspath(hits[-1])
+    return None
+
+
+def _ps_string(value: str) -> str:
+    return "(" + value.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)") + ")"
+
+
+def _pdfa_def(icc: str) -> str:
+    """PostScript prologue that adds the sRGB OutputIntent every PDF/A file must carry (Ghostscript's PDFA_def.ps, trimmed)."""
+    return f"""%!
+/ICCProfile {_ps_string(icc.replace(os.sep, "/"))} def
+[/_objdef {{icc_PDFA}} /type /stream /OBJ pdfmark
+[{{icc_PDFA}} << /N 3 >> /PUT pdfmark
+[{{icc_PDFA}} ICCProfile (r) file /PUT pdfmark
+[/_objdef {{OutputIntent_PDFA}} /type /dict /OBJ pdfmark
+[{{OutputIntent_PDFA}} <<
+  /Type /OutputIntent
+  /S /GTS_PDFA1
+  /DestOutputProfile {{icc_PDFA}}
+  /OutputConditionIdentifier (sRGB IEC61966-2.1)
+  /Info (sRGB IEC61966-2.1)
+>> /PUT pdfmark
+[{{Catalog}} << /OutputIntents [ {{OutputIntent_PDFA}} ] >> /PUT pdfmark
+"""
+
+
 def pdf_to_pdfa(files, extra, options, limits: Limits) -> Result:
+    """PDF/A-2b via Ghostscript: fonts embedded, colours converted to sRGB, the sRGB OutputIntent and the PDF/A XMP id added.
+    The pages are meant to look the same: PDF/A changes how the file is stored for long-term archiving, not its content."""
     doc = pdf_in(files, limits)
     doc.close()
+    exe = ghostscript_path()
+    if not exe:
+        raise ToolError("CONVERTER_UNAVAILABLE", "Ghostscript is not installed on this server.", 503)
+    icc = srgb_icc_path(exe)
+    if not icc:
+        raise ToolError("CONVERTER_UNAVAILABLE", "The sRGB colour profile needed for PDF/A is missing on this server.", 503)
     with tempfile.TemporaryDirectory(prefix="st_pdfa_") as tmp:
         src = os.path.join(tmp, "in.pdf")
         dst = os.path.join(tmp, "out_pdfa.pdf")
+        definition = os.path.join(tmp, "pdfa_def.ps")
         with open(src, "wb") as fh:
             fh.write(files[0][1])
-        exe = ghostscript_path()
-        if not exe:
-            raise ToolError("CONVERTER_UNAVAILABLE", "Ghostscript is not installed on this server.", 503)
+        with open(definition, "w", encoding="ascii") as fh:
+            fh.write(_pdfa_def(icc))
         cmd = [
-            exe, "-dPDFA=2", "-dBATCH", "-dNOPAUSE", "-dNOOUTERSAVE",
+            exe, "-dPDFA=2", "-dBATCH", "-dNOPAUSE", "-dNOOUTERSAVE", "-dQUIET",
             "-sColorConversionStrategy=RGB", "-sDEVICE=pdfwrite",
-            "-dPDFACompatibilityPolicy=1", f"-sOutputFile={dst}", src,
+            "-dPDFACompatibilityPolicy=1", f"--permit-file-read={icc}",
+            f"-sOutputFile={dst}", definition, src,
         ]
         try:
             subprocess.run(cmd, cwd=tmp, timeout=90, check=True, capture_output=True)
         except FileNotFoundError:
             raise ToolError("CONVERTER_UNAVAILABLE", "Ghostscript is not installed on this server.", 503) from None
+        except subprocess.TimeoutExpired:
+            raise ToolError("CONVERSION_FAILED", "Converting this PDF to PDF/A took too long.", 422) from None
         except subprocess.CalledProcessError:
             raise ToolError("CONVERSION_FAILED", "Could not convert this PDF to PDF/A.", 422) from None
         with open(dst, "rb") as fh:
             out = fh.read()
-    open_pdf(out, limits).close()
-    return pdf_result(out, f"{stem(files[0][0])}_pdfa.pdf", limits, {"conformance": "PDF/A-2b"})
+    check = open_pdf(out, limits)
+    try:
+        intents = check.xref_get_key(check.pdf_catalog(), "OutputIntents")
+        unembedded = sorted({f[3] for page in check for f in page.get_fonts() if f[1] in ("", "n/a")})
+    finally:
+        check.close()
+    # never hand back a file that claims PDF/A but is missing what PDF/A requires
+    if intents[0] == "null":
+        raise ToolError("CONVERSION_FAILED", "Could not add the colour profile PDF/A requires.", 422)
+    if unembedded:
+        raise ToolError("CONVERSION_FAILED", "Some fonts in this PDF could not be embedded, so it cannot be made PDF/A.", 422)
+    return pdf_result(out, f"{stem(files[0][0])}_pdfa.pdf", limits, {
+        "conformance": "PDF/A-2b",
+        "colorProfile": "sRGB",
+        "fonts": "All embedded",
+        "note": "PDF/A changes how the file is stored for long-term archiving, so the pages look the same as before. "
+                "Fonts are now embedded and an sRGB colour profile and the PDF/A mark were added.",
+    })
 
 
 def _images_to_pdf(files, options, limits: Limits, accept: list[str]) -> Result:

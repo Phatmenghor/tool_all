@@ -7,7 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ArrowLeft, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, FilterX, Search, SlidersHorizontal, X } from "lucide-react";
 import React, { useId, useState } from "react";
 import { AppButton, AppCard, AppCardContent, AppInput, AppLink } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -36,7 +36,7 @@ export interface CardHeaderSectionProps {
   buttonHref?: string;
   back?: boolean;
   openModal?: () => void;
-  /** The filter dropdowns. Shown inline on lg+, in a collapsible panel below lg. */
+  /** The filter dropdowns (a fragment of selects is fine). On lg+ the first two sit next to the search and the rest open under "More"; below lg all of them are in a collapsible panel. */
   customSelect?: React.ReactNode;
   /** Number of filters that differ from their defaults: drives the badge and the Clear / Reset buttons. */
   activeFilterCount?: number;
@@ -47,6 +47,16 @@ export interface CardHeaderSectionProps {
   tabs?: React.ReactNode;
   children?: React.ReactNode;
   children1?: React.ReactNode;
+}
+
+/** How many filters sit next to the search on wide screens. */
+const INLINE_FILTERS = 2;
+
+/** Children of `node`, with fragments unwrapped and empty values dropped. */
+function flattenChildren(node: React.ReactNode): React.ReactNode[] {
+  return React.Children.toArray(node).flatMap((c) =>
+    React.isValidElement(c) && c.type === React.Fragment ? flattenChildren((c.props as { children?: React.ReactNode }).children) : [c]
+  );
 }
 
 export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
@@ -79,9 +89,12 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
   const open = filtersOpen ?? innerOpen;
   const setOpen = (v: boolean) => (onFiltersOpenChange ? onFiltersOpenChange(v) : setInnerOpen(v));
 
+  const filterItems = flattenChildren(customSelect);
+  const extraCount = Math.max(0, filterItems.length - INLINE_FILTERS);
+
   const hasNew = !!((buttonText && buttonHref) || customAddNewButton || (buttonText && openModal));
   const showTopRow = !!(back || isMobile || title || hasNew);
-  const hasBodyBelowTitle = !!(onSearchChange || customSelect || children || children1);
+  const hasBodyBelowTitle = !!(onSearchChange || filterItems.length || children || children1);
 
   const newButton = (
     <>
@@ -143,15 +156,15 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
             </div>
           )}
 
-          {(onSearchChange || customSelect) && (
-            <div className={cn("flex w-full min-w-0 flex-wrap items-end justify-start gap-3", customSelect && "lg:justify-end")}>
+          {(onSearchChange || filterItems.length > 0) && (
+            <div className="flex w-full min-w-0 flex-wrap items-end justify-start gap-3">
               {onSearchChange && (
                 <form
                   role="search"
                   onSubmit={submit}
                   className={cn(
-                    "flex min-w-0 flex-1 items-center",
-                    customSelect ? "basis-[160px] lg:mr-auto lg:basis-[200px] lg:max-w-xs" : "w-full max-w-full lg:max-w-md"
+                    "order-0 flex min-w-0 flex-1 items-center",
+                    filterItems.length ? "basis-[200px] lg:max-w-md" : "w-full max-w-full lg:max-w-md"
                   )}
                 >
                   <div className="relative min-w-0 flex-1">
@@ -180,52 +193,77 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                 </form>
               )}
 
-              {customSelect && (
+              {filterItems.length > 0 && (
                 <>
-                  {/* below lg: toggle (+ Reset) next to the search row */}
-                  <div className="flex shrink-0 items-center gap-2 lg:hidden">
-                    <AppButton
-                      type="button"
-                      variant="outline"
-                      data-testid="filters-toggle"
-                      aria-expanded={open}
-                      aria-controls={panelId}
-                      className="h-10 gap-2 px-3 py-0"
-                      onClick={() => setOpen(!open)}
-                    >
-                      <SlidersHorizontal className="h-4 w-4" />
-                      <span>{t("common.filters")}</span>
-                      {activeFilterCount > 0 && (
-                        <span data-testid="filters-badge" className="rounded-full bg-primary px-1.5 text-xs font-semibold leading-5 text-primary-foreground">{activeFilterCount}</span>
-                      )}
-                      <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")} />
-                    </AppButton>
-                    {activeFilterCount > 0 && onClearFilters && (
-                      <AppButton type="button" variant="ghost" data-testid="filters-reset" className="h-10 px-3 py-0" onClick={onClearFilters}>
-                        {t("common.reset")}
-                      </AppButton>
+                  {/* Filters toggle: always below lg; on lg+ only when there are more than INLINE_FILTERS filters ("More") */}
+                  <AppButton
+                    type="button"
+                    variant="outline"
+                    data-testid="filters-toggle"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    className={cn("order-2 h-10 shrink-0 gap-2 px-3 py-0", extraCount === 0 && "lg:hidden")}
+                    onClick={() => setOpen(!open)}
+                  >
+                    <SlidersHorizontal className="h-4 w-4" />
+                    <span className="lg:hidden">{t("common.filters")}</span>
+                    {extraCount > 0 && <span className="hidden lg:inline">{t("common.more")} ({extraCount})</span>}
+                    {activeFilterCount > 0 && (
+                      <span data-testid="filters-badge" className="rounded-full bg-primary px-1.5 text-xs font-semibold leading-5 text-primary-foreground">{activeFilterCount}</span>
                     )}
-                  </div>
+                    <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")} />
+                  </AppButton>
+                  {activeFilterCount > 0 && onClearFilters && (
+                    <TooltipProvider>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <AppButton
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            data-testid="filters-clear"
+                            aria-label={t("common.clearFilters")}
+                            className="order-3 h-10 w-10 shrink-0 text-muted-foreground hover:text-foreground"
+                            onClick={onClearFilters}
+                          >
+                            <FilterX className="h-4 w-4" />
+                          </AppButton>
+                        </TooltipTrigger>
+                        <TooltipContent><p>{t("common.clearFilters")}</p></TooltipContent>
+                      </Tooltip>
+                    </TooltipProvider>
+                  )}
 
-                  {/* the filters: collapsible panel below lg, inline siblings on lg+ via lg:contents */}
+                  {/* One set of filters, placed by CSS: below lg a wrapping grid panel; on lg+ the first ones sit next to the search and the rest wrap onto their own line */}
                   <div
                     id={panelId}
                     data-testid="filters-panel"
                     data-open={open}
                     className={cn(
-                      "grid w-full min-w-0 grid-cols-1 gap-3 rounded-xl border border-border/70 bg-muted/25 p-3.5 sm:grid-cols-2",
+                      "order-5 grid w-full min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,170px),1fr))] gap-3 rounded-xl border border-border/70 bg-muted/25 p-3.5",
                       "lg:contents",
                       !open && "max-lg:hidden"
                     )}
                   >
-                    {customSelect}
-                    {activeFilterCount > 0 && onClearFilters && (
-                      <AppButton type="button" variant="ghost" data-testid="filters-clear" className="hidden h-10 shrink-0 px-3 py-0 text-muted-foreground lg:inline-flex" onClick={onClearFilters}>
-                        <X className="mr-1 h-4 w-4" />
-                        {t("common.clearFilters")}
-                      </AppButton>
-                    )}
+                    {filterItems.map((item, i) => {
+                      const extra = i >= INLINE_FILTERS;
+                      return (
+                        <div
+                          key={i}
+                          data-testid={extra ? "filter-extra" : "filter-inline"}
+                          className={cn(
+                            "min-w-0 [&>*]:w-full",
+                            "lg:w-auto lg:max-w-[16rem] lg:[&_button[role=combobox]]:w-auto lg:[&_button[role=combobox]]:min-w-[9rem] lg:[&_button[role=combobox]]:max-w-[16rem]",
+                            extra ? cn("lg:order-5", !open && "lg:hidden") : "lg:order-1"
+                          )}
+                        >
+                          {item}
+                        </div>
+                      );
+                    })}
                   </div>
+                  {/* line break on lg+ so extra filters start on their own row */}
+                  {extraCount > 0 && open && <div aria-hidden="true" className="order-4 hidden h-0 basis-full lg:block" />}
                 </>
               )}
             </div>

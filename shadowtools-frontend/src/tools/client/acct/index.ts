@@ -1,6 +1,7 @@
 /* All 20 Accounting & Invoicing Tools (100% browser-side, port of acct_tools.py). */
 import DecimalBase from "decimal.js";
 import ExcelJS from "exceljs";
+import { styleTableSheet } from "@/lib/excel-style";
 import catalog from "../specs/accounting-invoicing-tools.json";
 import { addDays, daysInMonth, iso, parseIsoDate, toOrdinal, type Ymd } from "../shared/dates";
 import { SequenceMatcher } from "../shared/difflib";
@@ -345,19 +346,22 @@ export const ACCT_ENGINES = xkitEngine(catalog, {
     if (p.format === "xlsx") {
       const wb = new ExcelJS.Workbook();
       const ws = wb.addWorksheet("By category");
-      ws.addRow(["Category", "Total", "Share %"]).font = { bold: true };
+      ws.addRow(["Category", "Total", "Share %"]);
       for (const [c, v] of cats) {
         ws.addRow([c, Number(q2Str(v)), !total.isZero() ? Number(q2Str(v.div(total).mul(100))) : 0]);
       }
-      ws.addRow(["Total", Number(q2Str(total)), 100]);
+      styleTableSheet(ws);
+      ws.addRow(["Total", Number(q2Str(total)), 100]).font = { bold: true };
       const w2 = wb.addWorksheet("By month");
-      w2.addRow(["Month", ...cats.map(([c]) => c), "Total"]).font = { bold: true };
+      w2.addRow(["Month", ...cats.map(([c]) => c), "Total"]);
       for (const [m, v] of months) {
         w2.addRow([m, ...cats.map(([c]) => Number(q2Str(grid[`${m}\0${c}`] ?? new Dec(0)))), Number(q2Str(v))]);
       }
       const w3 = wb.addWorksheet("Biggest items");
-      w3.addRow(["Date", "Category", "Amount", "Description"]).font = { bold: true };
-      for (const [a, d, c, ds] of top) ws.addRow && w3.addRow([d, c, Number(q2Str(a)), ds]);
+      w3.addRow(["Date", "Category", "Amount", "Description"]);
+      for (const [a, d, c, ds] of top) w3.addRow([d, c, Number(q2Str(a)), ds]);
+      styleTableSheet(w2);
+      styleTableSheet(w3);
       const buf = await wb.xlsx.writeBuffer();
       return new FileOut(
         new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }),

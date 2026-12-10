@@ -7,7 +7,7 @@ import { AppButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
 import { Eye } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
-import { RecordDetailModal, RowDetail } from "./row-detail";
+import { RecordDetailModal, RowDetail, type DetailFields } from "./row-detail";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { scrollPageToTop } from "@/lib/scroll";
 
@@ -52,8 +52,12 @@ interface DataTableWithPaginationProps<T = any> {
   detailHide?: string[];
   /** Fields shown in the detail's Audit section (defaults to created/updated at/by). */
   detailAudit?: string[];
+  /** Extra section in the controlled detail dialog, built from the open row (e.g. its history). */
+  detailExtra?: (item: T) => ReactNode;
+  /** Custom rendering / labels / ordering for the controlled detail dialog's Information section. */
+  detailFields?: DetailFields;
   loading?: boolean;
-  emptyMessage?: string;
+  emptyMessage?: ReactNode;
   className?: string;
   onRowClick?: (item: T) => void;
   getRowKey?: (item: T, index: number) => string | number;
@@ -87,6 +91,8 @@ export function DataTableWithPagination<T = any>({
   onEditRow,
   detailHide,
   detailAudit,
+  detailExtra,
+  detailFields,
   loading = false,
   emptyMessage = "No data found",
   className = "",
@@ -460,7 +466,7 @@ export function DataTableWithPagination<T = any>({
       )}
       {viewKey != null && onViewKeyChange && (() => {
         const i = tableData.findIndex((r, idx) => String(getRowKey(r, idx)) === viewKey);
-        return i >= 0 ? <RecordDetailModal data={tableData[i]} hide={detailHide} auditKeys={detailAudit} title={tableTitle ? `${tableTitle} details` : "Details"} onClose={() => onViewKeyChange(null)} onEdit={onEditRow ? () => onEditRow(tableData[i]) : undefined} /> : null;
+        return i >= 0 ? <RecordDetailModal data={tableData[i]} hide={detailHide} auditKeys={detailAudit} title={tableTitle ? `${tableTitle} details` : "Details"} onClose={() => onViewKeyChange(null)} onEdit={onEditRow ? () => onEditRow(tableData[i]) : undefined} extra={detailExtra?.(tableData[i])} fields={detailFields} /> : null;
       })()}
     </div>
   );

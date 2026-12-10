@@ -1,5 +1,6 @@
 /* All 20 Database Tools (100% browser-side, port of db_tools.py + sql.js for SQLite). */
 import ExcelJS from "exceljs";
+import { styleTableSheet } from "@/lib/excel-style";
 import initSqlJs, { type Database, type SqlJsStatic } from "sql.js";
 import catalog from "../specs/database-tools.json";
 import { addDays, iso } from "../shared/dates";
@@ -583,6 +584,7 @@ export const DB_ENGINES = xkitEngine(catalog, {
     const ws = wb.addWorksheet(t.slice(0, 31));
     ws.addRow(cols);
     for (const r of rows) ws.addRow(r.map((v) => plainVal(v)));
+    styleTableSheet(ws);
     const buf = await wb.xlsx.writeBuffer();
     return new FileOut(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `${t}.xlsx`, meta);
   },

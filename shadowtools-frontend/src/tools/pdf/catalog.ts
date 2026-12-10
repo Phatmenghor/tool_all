@@ -930,7 +930,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     inputKind: "pdf",
     accept: ".pdf,application/pdf",
     dropPrompt: "Drop one or more PDFs to extract as CSV tables",
-    dropHint: "Edit extracted tables inline and export CSV / JSON / ZIP",
+    dropHint: "Each PDF becomes one CSV with all its tables; one PDF opens in an editor first",
     submitLabel: "Convert to CSV",
     options: [{ key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "e.g. 1-2" }],
     runBatch: async ({ items, values, onProgress }) =>
