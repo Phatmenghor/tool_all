@@ -16,6 +16,7 @@ import {
   FileSpreadsheet,
   ImagePlus,
   Loader2,
+  LockOpen,
   PenTool,
   RotateCcw,
   Sparkles,
@@ -23,7 +24,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { CheckInput, FieldShell, FormSection, SelectInput, TextArea, TextInput } from "@/components/admin/entity-fields";
-import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppColorInput, AppInput, AppMarginInput } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppColorInput, AppMarginInput } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -32,6 +33,7 @@ import { TableResultEditor, type EditableTable } from "@/components/tools/table-
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { createSmoothProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { PdfPasswordCard } from "@/components/tools/pdf/pdf-password-card";
 import { tablesToCombinedCsv } from "@/tools/engines/extract-pdf-tables";
 import { tablesToXlsxBlob } from "@/tools/pdf/convert-extra-engines";
 import {
@@ -54,6 +56,8 @@ import { CropPlacer } from "@/components/tools/pdf/crop-placer";
 import { HEADER_FOOTER_SLOTS } from "@/tools/pdf/annotate-engines";
 import { fillDefaults, isEmptyValue, numberPlaceholder } from "@/lib/option-defaults";
 
+
+const pagesLabel = (n: number) => `${n} ${n === 1 ? "page" : "pages"}`;
 interface QueuedFileItem {
   id: string;
   file: File;
@@ -64,6 +68,10 @@ interface QueuedFileItem {
   error?: string;
   password?: string;
   passwordInput?: string;
+  /** The last password tried was wrong (vs. none tried yet). */
+  wrongPassword?: boolean;
+  /** Opened with a password the user typed. */
+  unlocked?: boolean;
   unlocking?: boolean;
 }
 
@@ -197,6 +205,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
   const inspecting = queue.some((q) => q.status === "inspecting");
   const busy = inspecting || running || zipping;
   const validItems = useMemo(() => queue.filter((q) => q.status === "ready"), [queue]);
+  const lockedCount = queue.filter((q) => q.status === "needsPassword").length;
   // what the tool actually uses: empty fields fall back to their defaults
   const effectiveValues = useMemo(() => fillDefaults(values, allDefaults(config?.options ?? [])), [values, config]);
 
@@ -240,6 +249,8 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                 password,
                 error: undefined,
                 unlocking: false,
+                wrongPassword: false,
+                unlocked: !!password,
               }
             : q,
         ),
@@ -249,7 +260,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
         setQueue((prev) =>
           prev.map((q) =>
             q.id === id
-              ? { ...q, status: "needsPassword", error: err.message, unlocking: false }
+              ? { ...q, status: "needsPassword", error: err.message, unlocking: false, wrongPassword: !!password }
               : q,
           ),
         );
@@ -451,7 +462,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
 
   const openResultPreview = (res: BatchResultItem) => {
     if (res.kind === "pdf") {
-      openPdfModal(`res-${res.id}`, res.outputName, `${formatBytes(res.sizeBytes)} · ${res.pageCount} pages`, res.blob, res.outputName);
+      openPdfModal(`res-${res.id}`, res.outputName, `${formatBytes(res.sizeBytes)} · ${pagesLabel(res.pageCount)}`, res.blob, res.outputName);
     } else if (res.kind === "images") {
       revokeModalUrls(modalPreviewRef.current);
       setModalPreview({
@@ -686,6 +697,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
             max={f.max}
             value={String(val ?? "")}
             placeholder={f.type === "number" ? numberPlaceholder(f.default, f.placeholder) : f.placeholder}
+            hint={f.help}
             disabled={busy}
             onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: f.type === "number" && v !== "" ? Number(v) : v }))}
           />
@@ -798,7 +810,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                       </span>
                       <span className="text-xs text-muted-foreground">· {formatBytes(item.file.size)}</span>
                       {item.pageCount !== undefined && (
-                        <span className="text-xs text-muted-foreground">· {item.pageCount} pages</span>
+                        <span className="text-xs text-muted-foreground">· {pagesLabel(item.pageCount)}</span>
                       )}
                       {item.dimensionsLabel && (
                         <span className="text-xs text-muted-foreground">· {item.dimensionsLabel}</span>
@@ -812,41 +824,23 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
 
                     {item.status === "error" && <p className="text-xs font-medium text-destructive">{item.error}</p>}
 
+                    {item.unlocked && item.status === "ready" && (
+                      <p className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                        <LockOpen className="h-3.5 w-3.5" aria-hidden="true" /> {t("pdfMeta.unlockedOk")}
+                      </p>
+                    )}
+
                     {item.status === "needsPassword" && (
-                      <div className="space-y-1.5 pt-0.5">
-                        <p className="text-xs font-medium text-amber-700 dark:text-amber-400">{item.error}</p>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <AppInput
-                            type="password"
-                            aria-label={`${t("pdfMeta.passwordPlaceholder")} ${item.file.name}`}
-                            placeholder={t("pdfMeta.passwordPlaceholder")}
-                            value={item.passwordInput ?? ""}
-                            disabled={busy || item.unlocking}
-                            onChange={(e) =>
-                              setQueue((prev) =>
-                                prev.map((q) => (q.id === item.id ? { ...q, passwordInput: e.target.value } : q)),
-                              )
-                            }
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                e.preventDefault();
-                                void handleUnlock(item.id);
-                              }
-                            }}
-                            className="h-8 max-w-[220px] text-xs"
-                          />
-                          <AppButton
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            loading={!!item.unlocking}
-                            disabled={busy}
-                            onClick={() => void handleUnlock(item.id)}
-                          >
-                            {t("pdfMeta.unlockBtn")}
-                          </AppButton>
-                        </div>
-                      </div>
+                      <PdfPasswordCard
+                        id={item.id}
+                        fileName={item.file.name}
+                        value={item.passwordInput ?? ""}
+                        onChange={(v) => setQueue((prev) => prev.map((q) => (q.id === item.id ? { ...q, passwordInput: v } : q)))}
+                        onUnlock={() => void handleUnlock(item.id)}
+                        wrong={!!item.wrongPassword}
+                        unlocking={!!item.unlocking}
+                        disabled={busy}
+                      />
                     )}
                   </div>
 
@@ -906,7 +900,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                           openPdfModal(
                             `q-${item.id}`,
                             item.file.name,
-                            `${formatBytes(item.file.size)}${item.pageCount ? ` · ${item.pageCount} pages` : ""}`,
+                            `${formatBytes(item.file.size)}${item.pageCount ? ` · ${pagesLabel(item.pageCount)}` : ""}`,
                             item.file,
                           )
                         }
@@ -1137,7 +1131,9 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
         <div className="space-y-3 border-t border-border/50 pt-4 sm:pt-5">
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted-foreground">
-              {validItems.length > 0
+              {lockedCount > 0
+                ? t("pdfMeta.enterPasswordToContinue", { count: lockedCount })
+                : validItems.length > 0
                 ? `${validItems.length} file(s) ready on device`
                 : config.allowsPastedText
                 ? "Upload .txt file(s) or paste text above"
@@ -1251,7 +1247,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                           </p>
                           <p className="text-xs text-muted-foreground">
                             {res.kind === "tables" ? `CSV · ${res.tables.length} table${res.tables.length === 1 ? "" : "s"}` : formatBytes(res.sizeBytes)}
-                            {res.kind === "pdf" ? ` · ${res.pageCount} pages${res.summary ? ` · ${res.summary}` : ""}` : ""}
+                            {res.kind === "pdf" ? ` · ${pagesLabel(res.pageCount)}${res.summary ? ` · ${res.summary}` : ""}` : ""}
                             {res.kind === "file" ? ` · ${res.mimeLabel}${res.summary ? ` · ${res.summary}` : ""}` : ""}
                             {res.kind === "images" ? ` · ${res.images.length} ${res.unitLabel ?? "rendered page(s)"}` : ""}
                             {res.kind === "comparison"

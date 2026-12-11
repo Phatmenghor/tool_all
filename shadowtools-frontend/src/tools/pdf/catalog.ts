@@ -7,6 +7,8 @@ export interface PdfToolOptionField {
   type: "text" | "textarea" | "number" | "select" | "checkbox" | "color";
   default?: string | number | boolean;
   placeholder?: string;
+  /** Small grey help line under the field. */
+  help?: string;
   required?: boolean;
   min?: number;
   max?: number;
@@ -328,9 +330,9 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     inputKind: "pdf",
     accept: ".pdf,application/pdf",
     dropPrompt: "Drop one or more PDFs to remove pages from",
-    dropHint: "Specify pages or ranges like 2, 4-5, last",
+    dropHint: "Remove several pages at once, e.g. 1, 2, 3 or 2, 4-6",
     submitLabel: "Remove pages",
-    options: [{ key: "pages", label: "Pages to remove", type: "text", default: "1", placeholder: "1, 3-4" }],
+    options: [{ key: "pages", label: "Pages to remove", type: "text", default: "1", placeholder: "e.g. 1, 2, 3 or 2, 4-6", help: "Type several pages separated by commas (1, 2, 3), a dash for a range (4-6), and \"last\" for the final page. Example: 1, 3, 5-7, last" }],
     runBatch: async ({ items, values, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) =>
         pdfOut(`del-${idx}`, entry.file.name, await deletePdfPages(entry.file, str(values.pages, "1"), entry.password)),
@@ -342,9 +344,9 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     inputKind: "pdf",
     accept: ".pdf,application/pdf",
     dropPrompt: "Drop one or more PDFs to extract pages from",
-    dropHint: "Extract specific pages or ranges into a new PDF",
+    dropHint: "Keep several pages at once, e.g. 1, 2, 3 or 1-3, 5",
     submitLabel: "Extract pages",
-    options: [{ key: "pages", label: "Pages to extract", type: "text", default: "1", placeholder: "1, 3-5" }],
+    options: [{ key: "pages", label: "Pages to extract", type: "text", default: "1", placeholder: "e.g. 1, 2, 3 or 1-3, 5", help: "Type several pages separated by commas (1, 2, 3), a dash for a range (1-3), and \"last\" for the final page. Example: 1, 3, 5-7, last" }],
     runBatch: async ({ items, values, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) =>
         pdfOut(`ext-${idx}`, entry.file.name, await extractPdfPages(entry.file, str(values.pages, "1"), entry.password)),
@@ -790,18 +792,16 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     slug: "unlock-pdf",
     inputKind: "pdf",
     accept: ".pdf,application/pdf",
-    dropPrompt: "Drop protected PDFs and enter their password",
-    dropHint: "Removes PDF encryption locally — password never sent to any server",
-    submitLabel: "Unlock PDF",
-    options: [
-      { key: "password", label: "Default password (or unlock per-file above)", type: "text", default: "", placeholder: "PDF password" },
-    ],
+    dropPrompt: "Drop a password-protected PDF",
+    dropHint: "Enter its password once and get a copy that opens without one. Runs in your browser; the password never leaves your device.",
+    submitLabel: "Remove password",
+    options: [],
     runBatch: async ({ items, values, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) =>
         pdfOut(
           `unlock-${idx}`,
           entry.file.name,
-          await unlockProtectedPdf(entry.file, entry.password ?? str(values.password)),
+          await unlockProtectedPdf(entry.file, entry.password ?? ""),
         ),
       ),
   },

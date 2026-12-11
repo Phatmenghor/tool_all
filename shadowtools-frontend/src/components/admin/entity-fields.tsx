@@ -22,9 +22,9 @@ export function FieldShell({ id, label, required, hint, className, children }: {
   );
 }
 
-export function TextInput({ id, label, value, onChange, disabled, placeholder, required, className, type = "text", min, max, step, lang }: { id: string; label: string; value: string; onChange: (v: string) => void; disabled?: boolean; placeholder?: string; required?: boolean; className?: string; type?: string; min?: number; max?: number; step?: number; lang?: string }) {
+export function TextInput({ id, label, value, onChange, disabled, placeholder, required, className, type = "text", min, max, step, lang, hint }: { id: string; label: string; value: string; onChange: (v: string) => void; disabled?: boolean; placeholder?: string; required?: boolean; className?: string; type?: string; min?: number; max?: number; step?: number; lang?: string; hint?: ReactNode }) {
   return (
-    <FieldShell id={id} label={label} required={required} className={className}>
+    <FieldShell id={id} label={label} required={required} className={className} hint={hint ? <p className="text-xs text-muted-foreground">{hint}</p> : undefined}>
       <AppInput id={id} type={type} min={min} max={max} step={step} lang={lang} value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled} placeholder={placeholder ?? `Enter ${label.toLowerCase()}`} autoComplete="off" className="h-10" />
     </FieldShell>
   );

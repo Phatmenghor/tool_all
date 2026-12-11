@@ -463,7 +463,13 @@
     "passwordRequired": "Password required to open this PDF",
     "passwordPlaceholder": "Enter PDF password",
     "unlockBtn": "Unlock",
-    "wrongPassword": "Incorrect password. Please try again."
+    "wrongPassword": "That password didn't work. Passwords are case-sensitive, so check Caps Lock and try again.",
+    "lockedTitle": "Password protected",
+    "lockedHint": "Enter the password this PDF opens with.",
+    "unlockedOk": "Unlocked",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "enterPasswordToContinue": "Enter the password for {{count}} locked file(s) to continue"
   },
   "nUp": {
     "optionsHeading": "Page layout",

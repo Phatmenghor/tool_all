@@ -463,7 +463,13 @@
     "passwordRequired": "ត្រូវការពាក្យសម្ងាត់ដើម្បីបើក PDF នេះ",
     "passwordPlaceholder": "បញ្ចូលពាក្យសម្ងាត់ PDF",
     "unlockBtn": "ដោះសោ",
-    "wrongPassword": "ពាក្យសម្ងាត់មិនត្រឹមត្រូវ។ សូមសាកល្បងម្តងទៀត។"
+    "wrongPassword": "ពាក្យសម្ងាត់នោះមិនត្រឹមត្រូវទេ។ អក្សរធំ និងតូចខុសគ្នា សូមពិនិត្យ Caps Lock ហើយសាកល្បងម្តងទៀត។",
+    "lockedTitle": "មានពាក្យសម្ងាត់ការពារ",
+    "lockedHint": "បញ្ចូលពាក្យសម្ងាត់ដែលប្រើបើក PDF នេះ។",
+    "unlockedOk": "បានដោះសោ",
+    "showPassword": "បង្ហាញពាក្យសម្ងាត់",
+    "hidePassword": "លាក់ពាក្យសម្ងាត់",
+    "enterPasswordToContinue": "បញ្ចូលពាក្យសម្ងាត់សម្រាប់ឯកសារជាប់សោ {{count}} ដើម្បីបន្ត"
   },
   "nUp": {
     "optionsHeading": "ប្លង់ទំព័រ (N-up)",

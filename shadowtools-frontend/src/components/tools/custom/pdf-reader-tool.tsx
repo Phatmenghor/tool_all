@@ -17,7 +17,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { FormSection, SelectInput, TextInput } from "@/components/admin/entity-fields";
-import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppInput } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -26,6 +26,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { createSmoothProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { PdfPasswordCard } from "@/components/tools/pdf/pdf-password-card";
 import { PdfPasswordRequiredError } from "@/tools/engines/pdf-metadata-editor";
 import {
   DEFAULT_READER_OPTIONS,
@@ -515,39 +516,16 @@ export function PdfReaderTool(_props: ToolUiComponentProps) {
                     )}
 
                     {item.status === "needsPassword" && (
-                      <div className="space-y-1.5 pt-0.5">
-                        <p className="text-xs font-medium text-amber-700 dark:text-amber-400">{item.error}</p>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <AppInput
-                            type="password"
-                            aria-label={`${t("pdfMeta.passwordPlaceholder")} ${item.file.name}`}
-                            placeholder={t("pdfMeta.passwordPlaceholder")}
-                            value={item.passwordInput ?? ""}
-                            disabled={item.unlocking}
-                            onChange={(e) =>
-                              setQueue((prev) =>
-                                prev.map((q) => (q.id === item.id ? { ...q, passwordInput: e.target.value } : q)),
-                              )
-                            }
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                e.preventDefault();
-                                void handleUnlock(item.id);
-                              }
-                            }}
-                            className="h-8 max-w-[240px] text-xs"
-                          />
-                          <AppButton
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            loading={!!item.unlocking}
-                            onClick={() => void handleUnlock(item.id)}
-                          >
-                            {t("pdfMeta.unlockBtn")}
-                          </AppButton>
-                        </div>
-                      </div>
+                      <PdfPasswordCard
+                        id={item.id}
+                        fileName={item.file.name}
+                        value={item.passwordInput ?? ""}
+                        onChange={(v) => setQueue((prev) => prev.map((q) => (q.id === item.id ? { ...q, passwordInput: v } : q)))}
+                        onUnlock={() => void handleUnlock(item.id)}
+                        wrong={item.error === t("pdfMeta.wrongPassword")}
+                        error={item.error && item.error !== t("pdfMeta.wrongPassword") && item.error !== t("pdfMeta.passwordRequired") ? item.error : undefined}
+                        unlocking={!!item.unlocking}
+                      />
                     )}
                   </div>
 

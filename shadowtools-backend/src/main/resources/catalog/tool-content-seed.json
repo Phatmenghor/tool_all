@@ -63732,8 +63732,8 @@
         "sortOrder": 1,
         "titleEn": "How to use",
         "titleKh": "របៀបប្រើប្រាស់",
-        "bodyHtmlEn": "<ol><li>Choose your PDF file or drag it onto the upload box above. Accepted formats: .PDF. Picked the wrong one? Just remove it and add another.</li><li>Take a quick look at the settings (Current password, I confirm I own this file or have permission to unlock it). The defaults suit most files, so you can leave them as they are if you are not sure.</li><li>Press the button and give it a moment. Bigger files and longer documents take a little more time, so please keep this page open.</li><li>When it is ready, download your PDF result. Download it soon, because results are removed automatically after a short time.</li></ol>",
-        "bodyHtmlKh": "<ol><li>ជ្រើសរើស PDF file របស់អ្នក ឬអូសវាទៅក្នុងប្រអប់បង្ហោះខាងលើ។ ទ្រង់ទ្រាយដែលទទួលយក៖ .PDF។ ប្រសិនបើជ្រើសខុស គ្រាន់តែដកវាចេញ ហើយបន្ថែមឯកសារផ្សេង។</li><li>សូមមើលការកំណត់ (Current password, I confirm I own this file or have permission to unlock it) បន្តិច។ តម្លៃលំនាំដើមស័ក្តិសមសម្រាប់ឯកសារភាគច្រើន ដូច្នេះបើអ្នកមិនប្រាកដ អាចទុកវាដូចដើម។</li><li>ចុចប៊ូតុង រួចរង់ចាំបន្តិច។ ឯកសារធំៗ ឬឯកសារវែងៗត្រូវការពេលច្រើនជាងបន្តិច ដូច្នេះសូមបើកទំព័រនេះទុក។</li><li>នៅពេលរួចរាល់ សូមទាញយកលទ្ធផល PDF របស់អ្នក។ សូមទាញយកឱ្យបានឆាប់ ព្រោះលទ្ធផលត្រូវបានលុបដោយស្វ័យប្រវត្តិបន្ទាប់ពីរយៈពេលខ្លី។</li></ol>"
+        "bodyHtmlEn": "<ol><li>Choose your locked PDF or drag it onto the upload box above.</li><li>Type the password the PDF opens with and press <strong>Unlock</strong>. If it is wrong you will see a message straight away, so you can try again.</li><li>Press <strong>Remove password</strong>.</li><li>Download the new copy. It opens without a password, and your original file is not changed.</li></ol>",
+        "bodyHtmlKh": "<ol><li>ជ្រើសរើស PDF ដែលជាប់សោ ឬអូសវាទៅក្នុងប្រអប់ផ្ទុកឡើងខាងលើ។</li><li>វាយពាក្យសម្ងាត់ដែលប្រើបើក PDF នេះ ហើយចុច <strong>ដោះសោ</strong>។ ប្រសិនបើខុស អ្នកនឹងឃើញសារភ្លាមៗ ដើម្បីសាកល្បងម្តងទៀត។</li><li>ចុច <strong>Remove password</strong>។</li><li>ទាញយកច្បាប់ចម្លងថ្មី។ វាបើកបានដោយមិនចាំបាច់មានពាក្យសម្ងាត់ ហើយឯកសារដើមរបស់អ្នកមិនត្រូវបានផ្លាស់ប្តូរទេ។</li></ol>"
       },
       {
         "sectionKey": "about",
@@ -63741,8 +63741,8 @@
         "sortOrder": 2,
         "titleEn": "About this tool",
         "titleKh": "អំពីឧបករណ៍នេះ",
-        "bodyHtmlEn": "<p>Unlock PDF runs on our secure servers. Your file is checked, processed in an isolated sandbox and removed automatically a short while after you download it. There is nothing to install and no account is needed for typical files.</p>",
-        "bodyHtmlKh": "<p>Unlock PDF ដំណើរការលើម៉ាស៊ីនមេដែលមានសុវត្ថិភាពរបស់យើង។ ឯកសាររបស់អ្នកត្រូវបានពិនិត្យ ដំណើរការក្នុងបរិយាកាសដាច់ដោយឡែក ហើយត្រូវបានលុបដោយស្វ័យប្រវត្តិមិនយូរក្រោយពេលអ្នកទាញយក។ មិនចាំបាច់ដំឡើងអ្វីទេ ហើយក៏មិនចាំបាច់មានគណនីសម្រាប់ឯកសារធម្មតាដែរ។</p>"
+        "bodyHtmlEn": "<p>Unlock PDF makes a copy of your PDF that opens without a password. You need to know the current password: the tool uses it once to open the file, then saves a copy with the protection removed. Everything happens in your browser, so the file and the password never leave your device.</p>",
+        "bodyHtmlKh": "<p>Unlock PDF បង្កើតច្បាប់ចម្លងនៃ PDF របស់អ្នកដែលបើកបានដោយមិនចាំបាច់មានពាក្យសម្ងាត់។ អ្នកត្រូវដឹងពាក្យសម្ងាត់បច្ចុប្បន្ន៖ ឧបករណ៍ប្រើវាម្តងដើម្បីបើកឯកសារ រួចរក្សាទុកច្បាប់ចម្លងដែលបានដកការការពារចេញ។ អ្វីៗទាំងអស់ដំណើរការក្នុងកម្មវិធីរុករករបស់អ្នក ដូច្នេះឯកសារ និងពាក្យសម្ងាត់មិនចាកចេញពីឧបករណ៍របស់អ្នកឡើយ។</p>"
       },
       {
         "sectionKey": "good_to_know",
@@ -63750,8 +63750,8 @@
         "sortOrder": 3,
         "titleEn": "Good to know",
         "titleKh": "ព័ត៌មានគួរដឹង",
-        "bodyHtmlEn": "<ul><li>Works best with PDFs that contain real, selectable text. If your PDF is a scan or a photo of a page, the computer only sees a picture, so try an OCR tool first (OCR PDF) to turn it into text.</li><li>Password-protected files cannot be opened unless you unlock them first.</li><li>Your plan sets the largest file and the number of pages you can process. If you hit the limit, split the document into smaller parts first.</li><li>Results are kept only for a short time after processing, so download your file as soon as it is ready.</li><li>About this tool: **Authorization-only:** Requires user-provided password to decrypt user/open-encrypted PDFs (or removes owner permission flags only when user attests legal right). Does NOT crack/brute-force passwords.</li></ul>",
-        "bodyHtmlKh": "<ul><li>ដំណើរការបានល្អបំផុតជាមួយ PDF ដែលមានអក្សរពិតប្រាកដ ដែលអាចជ្រើសរើសបាន។ ប្រសិនបើ PDF របស់អ្នកជាឯកសារស្កេន ឬរូបថតទំព័រ កុំព្យូទ័រឃើញតែរូបភាព ដូច្នេះសូមសាកល្បងឧបករណ៍ OCR មុន (OCR PDF) ដើម្បីបំប្លែងវាជាអក្សរ។</li><li>ឯកសារដែលមានពាក្យសម្ងាត់មិនអាចបើកបានទេ លុះត្រាតែអ្នកដោះសោវាជាមុន។</li><li>គម្រោងរបស់អ្នកកំណត់ទំហំឯកសារធំបំផុត និងចំនួនទំព័រដែលអាចដំណើរការបាន។ បើអ្នកជួបកំណត់នេះ សូមបំបែកឯកសារជាផ្នែកតូចៗជាមុនសិន។</li><li>លទ្ធផលត្រូវបានរក្សាទុកតែរយៈពេលខ្លីបន្ទាប់ពីដំណើរការ ដូច្នេះសូមទាញយកឯកសាររបស់អ្នកភ្លាមៗពេលរួចរាល់។</li></ul>"
+        "bodyHtmlEn": "<ul><li>You must know the password. This tool does not guess, crack or recover forgotten passwords.</li><li>Passwords are case-sensitive: \"Secret\" and \"secret\" are different. If it does not work, check Caps Lock and your keyboard language.</li><li>Only unlock files you own or have permission to change.</li><li>Anyone who gets the unlocked copy can open it, so share it with care.</li><li>Several locked PDFs? Add them together and enter each file's password.</li></ul>",
+        "bodyHtmlKh": "<ul><li>អ្នកត្រូវតែដឹងពាក្យសម្ងាត់។ ឧបករណ៍នេះមិនទាយ មិនបំបែក ឬមិនស្តារពាក្យសម្ងាត់ដែលភ្លេចឡើយ។</li><li>ពាក្យសម្ងាត់បែងចែកអក្សរធំ និងតូច៖ \"Secret\" និង \"secret\" ខុសគ្នា។ ប្រសិនបើមិនដំណើរការ សូមពិនិត្យ Caps Lock និងភាសាក្តារចុចរបស់អ្នក។</li><li>ដោះសោតែឯកសារដែលអ្នកជាម្ចាស់ ឬមានសិទ្ធិកែប្រែប៉ុណ្ណោះ។</li><li>អ្នកណាក៏ដោយដែលទទួលបានច្បាប់ចម្លងដែលបានដោះសោ អាចបើកវាបាន ដូច្នេះសូមចែករំលែកដោយប្រុងប្រយ័ត្ន។</li><li>មាន PDF ជាប់សោច្រើន? បន្ថែមវាទាំងអស់ជាមួយគ្នា ហើយបញ្ចូលពាក្យសម្ងាត់សម្រាប់ឯកសារនីមួយៗ។</li></ul>"
       },
       {
         "sectionKey": "privacy",
@@ -63759,51 +63759,51 @@
         "sortOrder": 4,
         "titleEn": "Privacy",
         "titleKh": "ឯកជនភាព",
-        "bodyHtmlEn": "<p>Your files stay private. They are processed in isolation and deleted automatically shortly afterwards, never stored permanently.</p>",
-        "bodyHtmlKh": "<p>ឯកសាររបស់អ្នកត្រូវបានរក្សាជាឯកជន។ ឯកសារត្រូវបានដំណើរការដាច់ដោយឡែក ហើយលុបចោលដោយស្វ័យប្រវត្តិបន្តិចក្រោយមក ដោយមិនរក្សាទុកជាអចិន្ត្រៃយ៍ឡើយ។</p>"
+        "bodyHtmlEn": "<p>Your PDF and its password stay on your device. Unlocking runs in your browser, so nothing is uploaded to our servers.</p>",
+        "bodyHtmlKh": "<p>PDF និងពាក្យសម្ងាត់របស់អ្នកនៅលើឧបករណ៍របស់អ្នក។ ការដោះសោដំណើរការក្នុងកម្មវិធីរុករក ដូច្នេះគ្មានអ្វីត្រូវបានផ្ទុកឡើងទៅម៉ាស៊ីនមេរបស់យើងទេ។</p>"
       }
     ],
     "faqs": [
       {
         "questionEn": "Can you recover a forgotten password?",
-        "questionKh": null,
-        "answerHtmlEn": "<p>No. This tool never guesses or cracks passwords; it only removes protection when you supply the correct one.</p>",
-        "answerHtmlKh": null,
+        "questionKh": "តើអាចស្តារពាក្យសម្ងាត់ដែលភ្លេចបានទេ?",
+        "answerHtmlEn": "<p>No. This tool never guesses or cracks passwords. It only removes the protection when you type the correct one.</p>",
+        "answerHtmlKh": "<p>ទេ។ ឧបករណ៍នេះមិនដែលទាយ ឬបំបែកពាក្យសម្ងាត់ទេ។ វាដកការការពារចេញតែនៅពេលអ្នកវាយពាក្យសម្ងាត់ត្រឹមត្រូវប៉ុណ្ណោះ។</p>",
         "sortOrder": 1
       },
       {
-        "questionEn": "Are my files kept private?",
-        "questionKh": "តើឯកសាររបស់ខ្ញុំត្រូវបានរក្សាជាឯកជនដែរឬទេ?",
-        "answerHtmlEn": "<p>Yes. Files are processed in an isolated environment, never shared or used for training, and removed automatically shortly after processing. They are never stored permanently.</p>",
-        "answerHtmlKh": "<p>បាទ/ចាស។ ឯកសារត្រូវបានដំណើរការក្នុងបរិយាកាសដាច់ដោយឡែក មិនត្រូវបានចែករំលែក ឬប្រើសម្រាប់បណ្តុះបណ្តាលឡើយ ហើយត្រូវបានលុបដោយស្វ័យប្រវត្តិបន្តិចក្រោយដំណើរការ។ វាមិនត្រូវបានរក្សាទុកជាអចិន្ត្រៃយ៍ឡើយ។</p>",
+        "questionEn": "Is my password sent anywhere?",
+        "questionKh": "តើពាក្យសម្ងាត់របស់ខ្ញុំត្រូវបានផ្ញើទៅកន្លែងណាទេ?",
+        "answerHtmlEn": "<p>No. The PDF is opened and unlocked in your browser. The file and the password never leave your device.</p>",
+        "answerHtmlKh": "<p>ទេ។ PDF ត្រូវបានបើក និងដោះសោក្នុងកម្មវិធីរុករករបស់អ្នក។ ឯកសារ និងពាក្យសម្ងាត់មិនចាកចេញពីឧបករណ៍របស់អ្នកឡើយ។</p>",
         "sortOrder": 2
       },
       {
-        "questionEn": "Which formats can I use?",
-        "questionKh": "តើខ្ញុំអាចប្រើទ្រង់ទ្រាយអ្វីខ្លះ?",
-        "answerHtmlEn": "<p>You can upload .PDF and you will get PDF back.</p>",
-        "answerHtmlKh": "<p>អ្នកអាចបង្ហោះ .PDF ហើយនឹងទទួលបាន PDF ត្រឡប់មកវិញ។</p>",
+        "questionEn": "Why does it say the password didn't work?",
+        "questionKh": "ហេតុអ្វីបានជាវាថាពាក្យសម្ងាត់មិនត្រឹមត្រូវ?",
+        "answerHtmlEn": "<p>The password must match exactly, including capital letters and spaces. Check Caps Lock and that your keyboard is set to the right language (for example English, not Khmer), then try again.</p>",
+        "answerHtmlKh": "<p>ពាក្យសម្ងាត់ត្រូវតែដូចគ្នាទាំងស្រុង រួមទាំងអក្សរធំ និងដកឃ្លា។ សូមពិនិត្យ Caps Lock និងថាក្តារចុចរបស់អ្នកកំណត់ជាភាសាត្រឹមត្រូវ (ឧទាហរណ៍ អង់គ្លេស មិនមែនខ្មែរ) រួចសាកល្បងម្តងទៀត។</p>",
         "sortOrder": 3
       },
       {
-        "questionEn": "Why is it taking a while?",
-        "questionKh": "ហេតុអ្វីបានជាវាចំណាយពេលយូរ?",
-        "answerHtmlEn": "<p>Large files, many pages and detailed images need more processing time. Keep the page open and it will finish by itself. If a file is very big, try splitting it into smaller parts.</p>",
-        "answerHtmlKh": "<p>ឯកសារធំ ទំព័រច្រើន និងរូបភាពលម្អិតត្រូវការពេលដំណើរការច្រើនជាង។ សូមបើកទំព័រនេះទុក វានឹងបញ្ចប់ដោយខ្លួនឯង។ ប្រសិនបើឯកសារធំខ្លាំង សូមសាកល្បងបំបែកវាជាផ្នែកតូចៗ។</p>",
+        "questionEn": "Will the unlocked PDF look different?",
+        "questionKh": "តើ PDF ដែលបានដោះសោនឹងមើលទៅខុសពីមុនទេ?",
+        "answerHtmlEn": "<p>No. The pages, text and images stay the same. Only the password protection is removed.</p>",
+        "answerHtmlKh": "<p>ទេ។ ទំព័រ អត្ថបទ និងរូបភាពនៅដដែល។ មានតែការការពារដោយពាក្យសម្ងាត់ប៉ុណ្ណោះដែលត្រូវបានដកចេញ។</p>",
         "sortOrder": 4
       },
       {
-        "questionEn": "Does it work on scanned PDFs?",
-        "questionKh": "តើវាដំណើរការលើ PDF ស្កេនដែរឬទេ?",
-        "answerHtmlEn": "<p>Scanned PDFs contain pictures of text, not real text, so tools that read or edit text cannot see anything to work with. Run the file through an OCR tool first (OCR PDF) and then use this tool on the result.</p>",
-        "answerHtmlKh": "<p>PDF ស្កេនមានតែរូបភាពនៃអក្សរ មិនមែនអក្សរពិតទេ ដូច្នេះឧបករណ៍ដែលអាន ឬកែអក្សរមិនឃើញអ្វីដើម្បីធ្វើការទេ។ សូមដំណើរការឯកសារតាមឧបករណ៍ OCR មុន (OCR PDF) រួចប្រើឧបករណ៍នេះលើលទ្ធផល។</p>",
+        "questionEn": "Can I unlock several PDFs at once?",
+        "questionKh": "តើខ្ញុំអាចដោះសោ PDF ច្រើនក្នុងពេលតែមួយបានទេ?",
+        "answerHtmlEn": "<p>Yes. Add them together and enter each file's password. Then download each copy, or all of them as one ZIP.</p>",
+        "answerHtmlKh": "<p>បាន។ បន្ថែមវាទាំងអស់ជាមួយគ្នា ហើយបញ្ចូលពាក្យសម្ងាត់សម្រាប់ឯកសារនីមួយៗ។ បន្ទាប់មកទាញយកម្តងមួយៗ ឬទាំងអស់ជាឯកសារ ZIP តែមួយ។</p>",
         "sortOrder": 5
       },
       {
-        "questionEn": "What if something goes wrong?",
-        "questionKh": "ចុះបើមានអ្វីមួយខុសប្រក្រតី?",
-        "answerHtmlEn": "<p>Check that the file opens normally on your device and is not password-protected, then try again. If it keeps failing, try a smaller file or another tool from the same category.</p>",
-        "answerHtmlKh": "<p>សូមពិនិត្យថាឯកសារអាចបើកបានធម្មតានៅលើឧបករណ៍របស់អ្នក ហើយមិនមានពាក្យសម្ងាត់ រួចសាកល្បងម្តងទៀត។ ប្រសិនបើនៅតែមានបញ្ហា សូមសាកល្បងឯកសារតូចជាងនេះ ឬឧបករណ៍ផ្សេងក្នុងប្រភេទតែមួយ។</p>",
+        "questionEn": "Is my original file changed?",
+        "questionKh": "តើឯកសារដើមរបស់ខ្ញុំត្រូវបានផ្លាស់ប្តូរទេ?",
+        "answerHtmlEn": "<p>No. You get a new file whose name ends in <code>_unlocked.pdf</code>. The original stays exactly as it was.</p>",
+        "answerHtmlKh": "<p>ទេ។ អ្នកទទួលបានឯកសារថ្មីដែលឈ្មោះបញ្ចប់ដោយ <code>_unlocked.pdf</code>។ ឯកសារដើមនៅដដែលទាំងស្រុង។</p>",
         "sortOrder": 6
       }
     ]
