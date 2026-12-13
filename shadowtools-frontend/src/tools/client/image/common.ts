@@ -7,11 +7,221 @@ import * as jpeg from "jpeg-js";
 import { strToU8, zipSync } from "fflate";
 import UPNG from "upng-js";
 import * as UTIF from "utif2";
+import type { ClientBatchItem } from "@/tools/types";
 import { decodeImage, encodeImage, makeRgbaImage, resizeBilinear, tryCanvas2d, type RgbaImage } from "../shared/img-canvas";
-import { FileOut, type ReportData, type TextOut } from "../shared/report";
+import { FileOut, TextOut, type ReportData } from "../shared/report";
+import { extOf, needInputs, type UploadedFile } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 
 export type ImgHandler = (p: Record<string, any>, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
+
+export interface ProducedFile {
+  name: string;
+  bytes: Uint8Array;
+  mime: string;
+}
+
+export interface BatchImageOutput {
+  /** Single output file (most tools), or multiple files (e.g. grid tiles, favicon bundle, animation frames). */
+  files: ProducedFile[];
+  /** Optional subfolder name in the combined batch ZIP (used by split-image-grid / favicon-generator). */
+  folder?: string;
+  /** Optional per-file ZIP name when `files.length > 1`. */
+  rowZipName?: string;
+  /** Optional summary text (e.g. "9 tiles"). */
+  summary?: string;
+}
+
+function dedupeKey(candidate: string, seen: Set<string>): string {
+  let out = candidate;
+  let i = 2;
+  while (seen.has(out)) {
+    const dot = candidate.lastIndexOf(".");
+    out = dot > 0 ? `${candidate.slice(0, dot)}-${i}${candidate.slice(dot)}` : `${candidate}-${i}`;
+    i++;
+  }
+  seen.add(out);
+  return out;
+}
+
+/** Validate and read a single uploaded file (mirrors `needInputs` per file so one bad file never aborts a multi-file batch). */
+async function readOneUploadedFile(f: File, accept: string[] | "*"): Promise<UploadedFile> {
+  const ext = extOf(f.name);
+  if (accept !== "*" && !accept.includes(ext)) {
+    throw xErr("UNSUPPORTED_TYPE", `Unsupported file type '${ext || "unknown"}'. Accepted: ${accept.join(", ")}.`);
+  }
+  const bytes = new Uint8Array(await f.arrayBuffer());
+  if (!bytes.length) throw xErr("EMPTY_FILE", "The uploaded file is empty.");
+  return { name: f.name, bytes };
+}
+
+/**
+ * Shared multi-file batch runner for image tools:
+ * - Preserves exact single-file output & error throwing when 1 file is uploaded.
+ * - For >= 2 files, processes every file in upload order, collects per-file errors cleanly,
+ *   packs succeeded items into a combined ZIP, and attaches per-file `batchItems` for the Grouped Results UI.
+ */
+export async function runImageBatch(
+  files: File[],
+  maxFiles: number,
+  accept: string[],
+  label: string,
+  zipFilename: string,
+  processOne: (f: UploadedFile) => Promise<ProducedFile | BatchImageOutput>,
+  singleSummary?: ReportData,
+): Promise<FileOut> {
+  if (files.length < 1 || files.length > maxFiles) {
+    throw xErr(
+      "WRONG_FILE_COUNT",
+      maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`,
+    );
+  }
+  if (files.length === 1) {
+    const up = await needInputs(files, 1, maxFiles, accept, label);
+    const out = await processOne(up[0]);
+    const produced = "files" in out ? out.files : [out];
+    return finishFiles(produced, zipFilename, singleSummary);
+  }
+
+  const zipEntries: Record<string, Uint8Array> = {};
+  const seenFiles = new Set<string>();
+  const seenFolders = new Set<string>();
+  const batchItems: ClientBatchItem[] = [];
+  let okCount = 0;
+
+  for (const f of files) {
+    try {
+      const up = await readOneUploadedFile(f, accept);
+      const out = await processOne(up);
+      const produced = "files" in out ? out.files : [out];
+      const folder = "files" in out ? out.folder : undefined;
+      const summary = "files" in out ? out.summary : undefined;
+
+      if (produced.length === 1 && !folder) {
+        const entry = produced[0];
+        const unique = dedupeKey(entry.name, seenFiles);
+        zipEntries[unique] = entry.bytes;
+        const blob = new Blob([entry.bytes.slice().buffer], { type: entry.mime });
+        batchItems.push({
+          input: f.name,
+          status: "ok",
+          outputName: unique,
+          mime: entry.mime,
+          sizeBytes: blob.size,
+          blob,
+          ...(summary ? { summary } : {}),
+        });
+      } else {
+        const dir = dedupeKey(folder || stemName(f.name), seenFolders);
+        const perFileEntries: Record<string, Uint8Array> = {};
+        const seenInner = new Set<string>();
+        for (const p of produced) {
+          const inner = dedupeKey(p.name, seenInner);
+          zipEntries[`${dir}/${inner}`] = p.bytes;
+          perFileEntries[inner] = p.bytes;
+        }
+        const rowZipBytes = zipSync(perFileEntries, { level: 6 });
+        const rowZipName = "files" in out && out.rowZipName ? dedupeKey(out.rowZipName, seenFiles) : dedupeKey(`${dir}.zip`, seenFiles);
+        const blob = new Blob([rowZipBytes.slice().buffer], { type: "application/zip" });
+        batchItems.push({
+          input: f.name,
+          status: "ok",
+          outputName: rowZipName,
+          mime: "application/zip",
+          sizeBytes: blob.size,
+          blob,
+          summary: summary ?? `${produced.length} files`,
+        });
+      }
+      okCount++;
+    } catch (err) {
+      batchItems.push({
+        input: f.name,
+        status: "error",
+        error: err instanceof Error ? err.message : "Could not process the image.",
+      });
+    }
+  }
+
+  const masterZip = okCount > 0 ? zipSync(zipEntries, { level: 6 }) : new Uint8Array();
+  return new FileOut(
+    new Blob([masterZip.slice().buffer], { type: "application/zip" }),
+    zipFilename,
+    { files: okCount, failed: files.length - okCount, ...(singleSummary ?? {}) },
+    batchItems,
+  );
+}
+
+/** Shared multi-file batch runner for text/JSON image tools (image-to-base64, image-metadata-viewer, color-palette-extractor). */
+export async function runImageTextBatch(
+  files: File[],
+  maxFiles: number,
+  accept: string[],
+  label: string,
+  processOne: (f: UploadedFile) => Promise<{
+    outputName: string;
+    mime: string;
+    text: string;
+    jsonEntry?: unknown;
+    meta?: ReportData;
+  }>,
+  combinedFilename: string,
+  combinedMime: string,
+): Promise<TextOut> {
+  if (files.length < 1 || files.length > maxFiles) {
+    throw xErr(
+      "WRONG_FILE_COUNT",
+      maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`,
+    );
+  }
+  if (files.length === 1) {
+    const up = await needInputs(files, 1, maxFiles, accept, label);
+    const single = await processOne(up[0]);
+    return new TextOut(single.text, single.outputName, single.mime, single.meta ?? {});
+  }
+
+  const batchItems: ClientBatchItem[] = [];
+  const seenNames = new Set<string>();
+  const jsonEntries: unknown[] = [];
+  const textSections: string[] = [];
+  let okCount = 0;
+
+  for (const f of files) {
+    try {
+      const up = await readOneUploadedFile(f, accept);
+      const res = await processOne(up);
+      const outName = dedupeKey(res.outputName, seenNames);
+      const blob = new Blob([res.text], { type: res.mime });
+      batchItems.push({
+        input: f.name,
+        status: "ok",
+        outputName: outName,
+        mime: res.mime,
+        sizeBytes: blob.size,
+        blob,
+        text: res.text,
+      });
+      if (res.jsonEntry !== undefined) jsonEntries.push(res.jsonEntry);
+      textSections.push(`=== ${f.name} ===\n${res.text}`);
+      okCount++;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Could not process the image.";
+      batchItems.push({ input: f.name, status: "error", error: message });
+      jsonEntries.push({ file: f.name, error: message });
+      textSections.push(`=== ${f.name} (Error) ===\n${message}`);
+    }
+  }
+
+  const isJson = combinedMime.includes("json");
+  const combinedText = isJson ? JSON.stringify(jsonEntries, null, 2) : textSections.join("\n\n");
+  return new TextOut(
+    combinedText,
+    combinedFilename,
+    combinedMime,
+    { images: okCount, failed: files.length - okCount },
+    batchItems,
+  );
+}
 
 export function flipRgba(img: RgbaImage, horizontal: boolean): RgbaImage {
   const { width: w, height: h, rgba } = img;
@@ -309,12 +519,14 @@ export async function decodeBrowserBitmap(bytes: Uint8Array, mime: string): Prom
   if (typeof createImageBitmap !== "undefined") {
     try {
       const bmp = await createImageBitmap(new Blob([bytes.slice().buffer], { type: mime }));
-      const ctxInfo = tryCanvas2d(bmp.width, bmp.height);
+      const w = bmp.width;
+      const h = bmp.height;
+      const ctxInfo = tryCanvas2d(w, h);
       if (ctxInfo) {
         ctxInfo.ctx.drawImage(bmp, 0, 0);
-        const data = ctxInfo.ctx.getImageData(0, 0, bmp.width, bmp.height).data;
+        const data = ctxInfo.ctx.getImageData(0, 0, w, h).data;
         bmp.close();
-        return { width: bmp.width, height: bmp.height, rgba: new Uint8Array(data) };
+        return { width: w, height: h, rgba: new Uint8Array(data) };
       }
       bmp.close();
     } catch {

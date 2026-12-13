@@ -1,7 +1,6 @@
 /* 18 Format Conversion & Encoding tools (port of image_convert.py; HEIC remains SERVER_PYTHON). */
 import { resizeBilinear } from "../shared/img-canvas";
-import { FileOut, TextOut } from "../shared/report";
-import { needInputs } from "../shared/tabular";
+import { FileOut } from "../shared/report";
 import { xErr } from "../shared/xkit";
 import {
   CONVERT_TARGET_EXT,
@@ -12,9 +11,10 @@ import {
   decodeImageEx,
   encodeIco,
   encodeImageEx,
-  finishFiles,
   hexRgba,
   rasterizeSvg,
+  runImageBatch,
+  runImageTextBatch,
   stemName,
   type ImgHandler,
 } from "./common";
@@ -46,7 +46,7 @@ function fromBase64(b64: string): Uint8Array {
   return out;
 }
 
-async function convertRaster(
+function convertRaster(
   files: File[],
   allowed: string[],
   label: string,
@@ -54,26 +54,24 @@ async function convertRaster(
   p: Record<string, unknown>,
   multiFrame = false,
 ): Promise<FileOut> {
-  const up = await needInputs(files, 1, 20, allowed, label);
   const q = Number(p.quality ?? 85);
   const bg = hexRgba(p.background, [255, 255, 255, 255]);
   const allFrames = multiFrame && String(p.frames ?? "first") === "all";
-  const outputs: Array<{ name: string; bytes: Uint8Array; mime: string }> = [];
-
-  for (const f of up) {
+  return runImageBatch(files, 20, allowed, label, `converted-${targetFmt}.zip`, async (f) => {
     const dec = await decodeImageEx(f.bytes, f.name, allFrames);
     const stem = stemName(f.name);
     if (dec.frames.length === 1) {
       const enc = await encodeImageEx(dec.frames[0], targetFmt, { quality: q, bg });
-      outputs.push({ name: `${stem}.${enc.ext}`, bytes: enc.bytes, mime: enc.mime });
-    } else {
-      for (let i = 0; i < dec.frames.length; i++) {
-        const enc = await encodeImageEx(dec.frames[i], targetFmt, { quality: q, bg });
-        outputs.push({ name: `${stem}-frame-${String(i + 1).padStart(3, "0")}.${enc.ext}`, bytes: enc.bytes, mime: enc.mime });
-      }
+      return { name: `${stem}.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
     }
-  }
-  return finishFiles(outputs, `converted-${targetFmt}.zip`);
+    const frameFiles = await Promise.all(
+      dec.frames.map(async (fr, i) => {
+        const enc = await encodeImageEx(fr, targetFmt, { quality: q, bg });
+        return { name: `${stem}-frame-${String(i + 1).padStart(3, "0")}.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
+      }),
+    );
+    return { files: frameFiles, folder: stem, rowZipName: `${stem}-frames.zip`, summary: `${frameFiles.length} frames` };
+  });
 }
 
 export const CONVERT_HANDLERS: Record<string, ImgHandler> = {
@@ -90,91 +88,115 @@ export const CONVERT_HANDLERS: Record<string, ImgHandler> = {
   "gif-to-png": (p, f) => convertRaster(f, [".gif"], "GIF image", "png", p, true),
   "gif-to-jpg": (p, f) => convertRaster(f, [".gif"], "GIF image", "jpg", p, true),
 
-  "svg-to-png": async (p, files) => {
-    const up = await needInputs(files, 1, 20, [".svg"], "SVG file");
+  "svg-to-png": (p, files) => {
     const reqW = Number(p.width ?? 0) || undefined;
-    const items: Array<{ name: string; bytes: Uint8Array; mime: string }> = [];
-    for (const f of up) {
+    return runImageBatch(files, 20, [".svg"], "SVG file", "svg-to-png.zip", async (f) => {
       const img = await rasterizeSvg(f.bytes, reqW);
       const enc = await encodeImageEx(img, "png");
-      items.push({ name: `${stemName(f.name)}.png`, bytes: enc.bytes, mime: "image/png" });
-    }
-    return finishFiles(items, "svg-to-png.zip");
+      return { name: `${stemName(f.name)}.png`, bytes: enc.bytes, mime: "image/png" };
+    });
   },
 
-  "svg-to-jpg": async (p, files) => {
-    const up = await needInputs(files, 1, 20, [".svg"], "SVG file");
+  "svg-to-jpg": (p, files) => {
     const reqW = Number(p.width ?? 0) || undefined;
     const bg = hexRgba(p.background, [255, 255, 255, 255]);
     const q = Number(p.quality ?? 85);
-    const items: Array<{ name: string; bytes: Uint8Array; mime: string }> = [];
-    for (const f of up) {
+    return runImageBatch(files, 20, [".svg"], "SVG file", "svg-to-jpg.zip", async (f) => {
       const img = await rasterizeSvg(f.bytes, reqW);
       const enc = await encodeImageEx(img, "jpg", { quality: q, bg });
-      items.push({ name: `${stemName(f.name)}.jpg`, bytes: enc.bytes, mime: "image/jpeg" });
-    }
-    return finishFiles(items, "svg-to-jpg.zip");
+      return { name: `${stemName(f.name)}.jpg`, bytes: enc.bytes, mime: "image/jpeg" };
+    });
   },
 
-  "ico-converter": async (p, files) => {
-    const up = await needInputs(files, 1, 1, RASTER_EXT, "image");
-    const dec = await decodeImageEx(up[0].bytes, up[0].name);
-    const src = dec.frames[0];
+  "ico-converter": (p, files) => {
     const preset = String(p.sizes ?? "16,32,48,64,128,256");
     const sizes = preset
       .split(",")
       .map((s) => Math.max(16, Math.min(256, parseInt(s.trim(), 10) || 32)))
       .filter((v, i, a) => a.indexOf(v) === i);
-    const frames = sizes.map((sz) => {
-      const r = Math.min(sz / src.width, sz / src.height);
-      const nw = Math.max(1, Math.round(src.width * r));
-      const nh = Math.max(1, Math.round(src.height * r));
-      return resizeBilinear(src, nw, nh);
-    });
-    const ico = encodeIco(frames);
-    return new FileOut(new Blob([ico.slice().buffer], { type: "image/x-icon" }), `${stemName(up[0].name)}.ico`, { sizes });
+    return runImageBatch(
+      files,
+      20,
+      RASTER_EXT,
+      "image",
+      "icons.zip",
+      async (f) => {
+        const dec = await decodeImageEx(f.bytes, f.name);
+        const src = dec.frames[0];
+        const frames = sizes.map((sz) => {
+          const r = Math.min(sz / src.width, sz / src.height);
+          const nw = Math.max(1, Math.round(src.width * r));
+          const nh = Math.max(1, Math.round(src.height * r));
+          return resizeBilinear(src, nw, nh);
+        });
+        return { name: `${stemName(f.name)}.ico`, bytes: encodeIco(frames), mime: "image/x-icon" };
+      },
+      files.length === 1 ? { sizes } : undefined,
+    );
   },
 
-  "ico-to-png": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [".ico"], "ICO file");
-    const list = await decodeIcoAll(up[0].bytes);
-    const stem = stemName(up[0].name);
-    if (Boolean(p.all_sizes)) {
-      const items = await Promise.all(
-        list.map(async (it) => {
-          const enc = await encodeImageEx(it.img, "png");
-          return { name: `${stem}-${it.img.width}x${it.img.height}.png`, bytes: enc.bytes, mime: "image/png" };
-        }),
-      );
-      return finishFiles(items, `${stem}-icons.zip`);
-    }
+  "ico-to-png": (p, files) => {
+    const allSizes = Boolean(p.all_sizes);
     const want = String(p.size ?? "largest");
-    const picked = want === "largest"
-      ? list[0]
-      : list.reduce((best, cur) => (Math.abs(cur.size - Number(want)) < Math.abs(best.size - Number(want)) ? cur : best), list[0]);
-    const enc = await encodeImageEx(picked.img, "png");
-    return new FileOut(new Blob([enc.bytes.slice().buffer], { type: "image/png" }), `${stem}.png`, { width: picked.img.width, height: picked.img.height });
+    const singleZip = files[0] ? `${stemName(files[0].name)}-icons.zip` : "ico-to-png.zip";
+    return runImageBatch(files, 20, [".ico"], "ICO file", files.length === 1 ? singleZip : "ico-to-png.zip", async (f) => {
+      const list = await decodeIcoAll(f.bytes);
+      const stem = stemName(f.name);
+      if (allSizes) {
+        const items = await Promise.all(
+          list.map(async (it) => {
+            const enc = await encodeImageEx(it.img, "png");
+            return { name: `${stem}-${it.img.width}x${it.img.height}.png`, bytes: enc.bytes, mime: "image/png" };
+          }),
+        );
+        return { files: items, folder: stem, rowZipName: `${stem}-icons.zip`, summary: `${items.length} sizes` };
+      }
+      const picked = want === "largest"
+        ? list[0]
+        : list.reduce((best, cur) => (Math.abs(cur.size - Number(want)) < Math.abs(best.size - Number(want)) ? cur : best), list[0]);
+      const enc = await encodeImageEx(picked.img, "png");
+      return { name: `${stem}.png`, bytes: enc.bytes, mime: "image/png" };
+    });
   },
 
-  "image-to-base64": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [...RASTER_EXT, ".svg"], "image");
-    const b64 = toBase64(up[0].bytes);
-    const ext = up[0].name.split(".").pop()?.toLowerCase() ?? "png";
-    const mime = ext === "svg" ? "image/svg+xml" : MIME_MAP[ext] ?? "image/png";
-    const dataUri = `data:${mime};base64,${b64}`;
+  "image-to-base64": (p, files) => {
     const style = String(p.style ?? "datauri");
-    const output =
-      style === "raw"
-        ? b64
-        : style === "css"
-          ? `background-image: url('${dataUri}');`
-          : style === "html"
-            ? `<img src="${dataUri}" alt="${stemName(up[0].name)}" />`
-            : dataUri;
-    return new TextOut(output, `${stemName(up[0].name)}-base64.txt`, "text/plain", {
-      chars: output.length,
-      mime,
-    });
+    return runImageTextBatch(
+      files,
+      20,
+      [...RASTER_EXT, ".svg"],
+      "image",
+      async (f) => {
+        const ext = f.name.split(".").pop()?.toLowerCase() ?? "png";
+        if (ext === "svg") {
+          const text = new TextDecoder().decode(f.bytes);
+          if (!/<svg[\s>]/i.test(text)) {
+            throw xErr("INVALID_IMAGE", "The uploaded SVG file is not valid.");
+          }
+        } else {
+          await decodeImageEx(f.bytes, f.name);
+        }
+        const b64 = toBase64(f.bytes);
+        const mime = ext === "svg" ? "image/svg+xml" : MIME_MAP[ext] ?? "image/png";
+        const dataUri = `data:${mime};base64,${b64}`;
+        const output =
+          style === "raw"
+            ? b64
+            : style === "css"
+              ? `background-image: url('${dataUri}');`
+              : style === "html"
+                ? `<img src="${dataUri}" alt="${stemName(f.name)}" />`
+                : dataUri;
+        return {
+          outputName: `${stemName(f.name)}-base64.txt`,
+          mime: "text/plain",
+          text: output,
+          meta: { chars: output.length, mime },
+        };
+      },
+      "images-base64.txt",
+      "text/plain",
+    );
   },
 
   "base64-to-image": async (p) => {

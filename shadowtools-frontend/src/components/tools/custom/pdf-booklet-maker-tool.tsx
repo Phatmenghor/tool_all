@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { FormSection, SelectInput } from "@/components/admin/entity-fields";
 import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent } from "@/components/custom";
+import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-area";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -464,7 +465,7 @@ export function PdfBookletMakerTool(_props: ToolUiComponentProps) {
                 size="sm"
                 title={t("workspace.clear")}
                 aria-label={t("workspace.clear")}
-                className="absolute right-2.5 top-2.5 z-10 h-8 w-8 gap-0 bg-background/80 px-0 text-muted-foreground backdrop-blur-md hover:text-foreground sm:right-3 sm:top-3 sm:w-auto sm:gap-1.5 sm:px-3"
+                className={cn("absolute z-10 h-8 w-8 gap-0 bg-background/80 px-0 text-muted-foreground backdrop-blur-md hover:text-foreground sm:w-auto sm:gap-1.5 sm:px-3", queue.length > 0 ? "right-2 top-1/2 -translate-y-1/2 sm:right-2.5" : "right-2.5 top-2.5 sm:right-3 sm:top-3")}
                 leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
                 disabled={busy}
                 onClick={handleClearAll}
@@ -473,13 +474,18 @@ export function PdfBookletMakerTool(_props: ToolUiComponentProps) {
               </AppButton>
             )}
 
-            <div
-              role="button"
-              tabIndex={busy ? -1 : 0}
-              aria-label={t("pdfMeta.dropAria")}
-              aria-describedby={`${inputId}-hint`}
-              aria-disabled={busy}
-              onClick={() => !busy && inputRef.current?.click()}
+            <UploadDropArea
+              title={t("workspace.uploadTitleMany")}
+              cta={t("workspace.chooseFilesBtn")}
+              ariaLabel={t("pdfMeta.dropAria")}
+              hint={t("pdfMeta.dropHint")}
+              hintId={`${inputId}-hint`}
+              compact={queue.length > 0}
+              compactTitle={t("workspace.addMoreFiles")}
+              reserveRight
+              dragging={dragging}
+              disabled={busy}
+              onOpen={() => inputRef.current?.click()}
               onKeyDown={handleKeyDown}
               onDragOver={(e) => {
                 e.preventDefault();
@@ -487,44 +493,23 @@ export function PdfBookletMakerTool(_props: ToolUiComponentProps) {
               }}
               onDragLeave={() => setDragging(false)}
               onDrop={handleDrop}
-              className={cn(
-                "group flex cursor-pointer flex-col items-center justify-center gap-3.5 rounded-2xl border-2 border-dashed px-4 py-7 text-center transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-6 sm:py-10",
-                dragging
-                  ? "scale-[1.01] border-primary bg-primary/5 shadow-sm"
-                  : "border-border/80 bg-muted/20 hover:border-primary/50 hover:bg-muted/35",
-                busy && "cursor-not-allowed opacity-60",
-              )}
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-transform duration-200 group-hover:scale-105">
-                <UploadCloud className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <div className="space-y-1">
-                <p className="text-sm font-semibold text-foreground">
-                  {dragging ? t("workspace.dropHere") : queue.length > 0 ? t("pdfMeta.dropMore") : t("pdfMeta.dropPrompt")}
-                </p>
-                <p id={`${inputId}-hint`} className="text-xs text-muted-foreground">
-                  {t("pdfMeta.dropHint")}
-                </p>
-              </div>
-              <span className="mt-0.5 inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-background/80 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-colors group-hover:border-primary/40">
-                {t("pdfMeta.selectFilesCta")}
-              </span>
-              <input
-                ref={inputRef}
-                id={inputId}
-                data-testid="booklet-file-input"
-                type="file"
-                accept=".pdf,application/pdf"
-                multiple
-                disabled={busy}
-                tabIndex={-1}
-                className="sr-only"
-                onChange={(e) => {
-                  void addFiles(Array.from(e.target.files ?? []));
-                  e.target.value = "";
-                }}
-              />
-            </div>
+                <input
+                  ref={inputRef}
+                  id={inputId}
+                  data-testid="booklet-file-input"
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  multiple
+                  disabled={busy}
+                  tabIndex={-1}
+                  className="sr-only"
+                  onChange={(e) => {
+                    void addFiles(Array.from(e.target.files ?? []));
+                    e.target.value = "";
+                  }}
+                />
+            </UploadDropArea>
           </div>
 
           {inspectPercent > 0 && (
@@ -539,22 +524,12 @@ export function PdfBookletMakerTool(_props: ToolUiComponentProps) {
           )}
 
           {queue.length > 0 && (
-            <ul className="divide-y divide-border/50" aria-label={t("pdfMeta.selectedList")}>
+            <ul className="space-y-2" aria-label={t("pdfMeta.selectedList")}>
               {queue.map((item) => {
                 const est = item.pageCount !== undefined ? estimateBookletCounts(item.pageCount) : undefined;
                 return (
-                  <li key={item.id} className="flex flex-wrap items-start gap-3 py-3">
-                    <span
-                      className={cn(
-                        "mt-2 h-1.5 w-1.5 shrink-0 rounded-full",
-                        item.status === "error"
-                          ? "bg-destructive"
-                          : item.status === "needsPassword"
-                          ? "bg-amber-500"
-                          : "bg-primary",
-                      )}
-                      aria-hidden="true"
-                    />
+                  <li key={item.id} className="flex flex-wrap items-start gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 sm:p-3">
+                    <FileTypeTile filename={item.file.name} status={item.status} />
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
                         <span className="truncate font-medium" title={item.file.name}>

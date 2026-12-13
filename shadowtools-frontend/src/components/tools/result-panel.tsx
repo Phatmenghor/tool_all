@@ -9,6 +9,7 @@ import { fontGroupOf } from "@/lib/font-tools";
 import { extraToolOf } from "@/lib/extra-tools";
 import { useEffect, useState } from "react";
 import { AlertTriangle, Check, CheckCircle2, ChevronDown, Copy, Download, Eye, FileArchive, ListChecks, Loader2, Maximize2, ShieldCheck } from "lucide-react";
+import { fileKind } from "@/components/tools/file-kind";
 import { AppButton } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
@@ -429,7 +430,6 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
   const [jsonError, setJsonError] = useState<string | null>(null);
   const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
   const [previewBlob, setPreviewBlob] = useState<Blob | null>(null);
-  const [previewLoading, setPreviewLoading] = useState(false);
   const [previewTarget, setPreviewTarget] = useState<FilePreviewTarget | null>(null);
   const url = result.downloadUrl ? `${API}${result.downloadUrl}` : null;
   const downloading = downloadProgress !== null;
@@ -461,24 +461,34 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
     return () => { cancelled = true; };
   }, [isZip, isJson, isText, tooBigToUnpack, result.downloadUrl]);
 
-  const openResultPreview = async () => {
-    if (!result.downloadUrl || previewLoading) return;
+  // The modal opens at once and downloads the result itself (with progress); the blob is kept for the next opening.
+  const openResultPreview = () => {
+    if (!result.downloadUrl) return;
     const filename = result.filename ?? "result";
     if (previewBlob) {
       setPreviewTarget({ file: previewBlob, filename });
       return;
     }
-    setPreviewLoading(true);
-    try {
-      const res = await axiosClient.get<Blob>(result.downloadUrl, { responseType: "blob" });
-      const blob = res.data;
-      setPreviewBlob(blob);
-      setPreviewTarget({ file: blob, filename });
-    } catch {
-      showToast.error("Could not load file preview.");
-    } finally {
-      setPreviewLoading(false);
-    }
+    const downloadUrl = result.downloadUrl;
+    setPreviewTarget({
+      filename,
+      loadFile: async (onProgress) => {
+        try {
+          const res = await axiosClient.get<Blob>(downloadUrl, {
+            responseType: "blob",
+            onDownloadProgress: (e) => {
+              const total = e.total || result.sizeBytes || 0;
+              if (total > 0) onProgress(Math.min(100, Math.round((e.loaded / total) * 100)));
+            },
+          });
+          setPreviewBlob(res.data);
+          return res.data;
+        } catch {
+          showToast.error("Could not load file preview.");
+          throw new Error("The result could not be downloaded for the preview. Try Download instead.");
+        }
+      },
+    });
   };
 
   const handleTrackedDownload = async (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -526,25 +536,85 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
     : t("workspace.downloadFile");
   const isPicture = !isJson && !showText && /\.(png|svg|gif|webp|jpe?g)$/i.test(result.filename ?? "");
 
+  const kind = fileKind(result.filename);
+  const ext = (result.filename ?? "").includes(".") ? (result.filename ?? "").split(".").pop()!.toUpperCase() : "";
+  const doneLabel = result.durationMs ? t("workspace.doneIn", { sec: (result.durationMs / 1000).toFixed(1) }) : t("workspace.done");
+  const showActions = !!url && !showText && editedTables === null;
+
   return (
-    <section aria-live="polite" aria-label="Result" className="space-y-4 rounded-2xl border border-border/60 bg-muted/30 p-3.5 sm:p-5">
-      <div className="space-y-2.5 border-b border-border/50 pb-3.5" data-testid="result-header">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> {result.durationMs ? t("workspace.doneIn", { sec: (result.durationMs / 1000).toFixed(1) }) : t("workspace.done")}
-          </span>
-          {result.filename && (
-            <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-border/70 bg-background px-2.5 py-1 text-xs font-medium" title={result.filename} data-testid="result-filename">
-              {isZip && <FileArchive className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />}
-              <span className="truncate">{result.filename}</span>
-              {result.sizeBytes ? <span className="shrink-0 rounded-full bg-muted px-1.5 py-0.5 text-[11px] text-muted-foreground">{formatBytes(result.sizeBytes)}</span> : null}
-            </span>
+    <section
+      aria-live="polite"
+      aria-label="Result"
+      className="overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-b from-emerald-500/[0.07] via-card to-card shadow-sm"
+    >
+      <div className="space-y-4 p-4 sm:p-6">
+      <div className="space-y-4" data-testid="result-header">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+          {/* file tile + name: what you got, at a glance */}
+          <div className="flex min-w-0 flex-1 items-center gap-3.5">
+            <div className="relative shrink-0">
+              <div className={cn("flex h-14 w-14 flex-col items-center justify-center gap-0.5 rounded-2xl ring-1 ring-inset", kind.tone)} aria-hidden="true">
+                <kind.Icon className="h-6 w-6" strokeWidth={1.75} />
+                {ext && ext.length <= 4 && <span className="text-[9px] font-bold leading-none tracking-wide">{ext}</span>}
+              </div>
+              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm ring-2 ring-card" aria-hidden="true">
+                <Check className="h-3 w-3" strokeWidth={3} />
+              </span>
+            </div>
+            <div className="min-w-0 flex-1 space-y-1">
+              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> {doneLabel}
+              </p>
+              {result.filename ? (
+                <p className="flex min-w-0 items-baseline gap-2" title={result.filename} data-testid="result-filename">
+                  <span className="truncate text-base font-semibold text-foreground sm:text-lg">{result.filename}</span>
+                  {result.sizeBytes ? <span className="shrink-0 text-xs font-medium text-muted-foreground tabular-nums">{formatBytes(result.sizeBytes)}</span> : null}
+                </p>
+              ) : (
+                <p className="text-base font-semibold text-foreground sm:text-lg">{t("workspace.done")}</p>
+              )}
+            </div>
+          </div>
+
+          {/* primary actions sit beside the file on desktop, full width under it on phones */}
+          {showActions && (
+            <div className="grid grid-cols-1 gap-2 min-[380px]:flex min-[380px]:flex-wrap sm:shrink-0 sm:flex-nowrap sm:gap-2.5" data-testid="result-actions">
+              {isPreviewableFile(result.filename) && (
+                <AppButton
+                  type="button"
+                  variant="outline"
+                  size="default"
+                  className="h-11 rounded-xl min-[380px]:flex-1 sm:h-10 sm:flex-none"
+                  data-testid="result-preview-btn"
+                  leftIcon={<Eye className="h-4 w-4" />}
+                  aria-label={isZip ? t("workspace.openGallery") : t("nUp.previewFile")}
+                  title={isZip ? t("workspace.openGallery") : t("nUp.previewFile")}
+                  onClick={openResultPreview}
+                >
+                  <span className="truncate">{isZip ? t("workspace.openGallery") : t("nUp.previewFile")}</span>
+                </AppButton>
+              )}
+              <AppButton asChild size="default" className="h-11 rounded-xl shadow-sm shadow-primary/25 min-[380px]:flex-1 sm:h-10 sm:flex-none sm:px-5">
+                <a
+                  href={url}
+                  download={result.filename ?? undefined}
+                  aria-busy={downloading || undefined}
+                  aria-label={dlLabel}
+                  title={dlLabel}
+                  onClick={handleTrackedDownload}
+                >
+                  {downloading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" /> : <Download className="h-4 w-4 shrink-0" />}
+                  <span className="truncate">{dlLabel}</span>
+                </a>
+              </AppButton>
+            </div>
           )}
         </div>
+        {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} totalBytes={result.sizeBytes ?? undefined} />}
         {(chips.length > 0 || rows.length > 0) && (
           <ul className="flex flex-wrap gap-1.5" aria-label={t("workspace.resultStats")} data-testid="result-chips">
             {chips.map((c) => <li key={c} className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{c}</li>)}
-            {rows.map(([k, v]) => <li key={k} className="rounded-full border border-border/70 bg-background px-2.5 py-1 text-xs"><span className="text-muted-foreground">{k}: </span><span className="font-medium">{v}</span></li>)}
+            {rows.map(([k, v]) => <li key={k} className="rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-xs"><span className="text-muted-foreground">{k}: </span><span className="font-medium">{v}</span></li>)}
           </ul>
         )}
       </div>
@@ -612,43 +682,11 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
         <ArchiveGallery blob={previewBlob} loading={zipLoading} onPreview={(target) => setPreviewTarget(target)} />
       )}
 
-      {url && !showText && editedTables === null && (
-        <div className="space-y-3">
-          <div className="grid grid-cols-1 gap-2 min-[380px]:flex min-[380px]:flex-wrap sm:gap-3" data-testid="result-actions">
-            {isPreviewableFile(result.filename) && (
-              <AppButton
-                type="button"
-                variant="secondary"
-                size="default"
-                className="h-11 min-[380px]:flex-1 sm:h-10 sm:flex-none"
-                data-testid="result-preview-btn"
-                loading={previewLoading}
-                leftIcon={<Eye className="h-4 w-4" />}
-                aria-label={isZip ? t("workspace.openGallery") : t("nUp.previewFile")}
-                title={isZip ? t("workspace.openGallery") : t("nUp.previewFile")}
-                onClick={() => void openResultPreview()}
-              >
-                <span className="truncate">{isZip ? t("workspace.openGallery") : t("nUp.previewFile")}</span>
-              </AppButton>
-            )}
-            <AppButton asChild size="default" className="h-11 min-[380px]:flex-1 sm:h-10 sm:flex-none">
-              <a
-                href={url}
-                download={result.filename ?? undefined}
-                aria-busy={downloading || undefined}
-                aria-label={dlLabel}
-                title={dlLabel}
-                onClick={handleTrackedDownload}
-              >
-                {downloading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" /> : <Download className="h-4 w-4 shrink-0" />}
-                <span className="truncate">{dlLabel}</span>
-              </a>
-            </AppButton>
-          </div>
-          {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} totalBytes={result.sizeBytes ?? undefined} />}
-        </div>
-      )}
-      <p className="flex items-start gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />{t(showText ? "workspace.privacyTextNote" : "workspace.privacyDeleteNote")}</p>
+      </div>
+      <p className="flex items-start gap-2 border-t border-border/50 bg-muted/30 px-4 py-3 text-xs text-muted-foreground sm:px-6">
+        <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+        {t(showText ? "workspace.privacyTextNote" : "workspace.privacyDeleteNote")}
+      </p>
       <FilePreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
     </section>
   );

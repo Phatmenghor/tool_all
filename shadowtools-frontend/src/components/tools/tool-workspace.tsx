@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Eye, Sparkles } from "lucide-react";
+import { AlertTriangle, Eye, RotateCcw, Sparkles } from "lucide-react";
 import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
@@ -202,7 +202,7 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
             {!busy && reason ? reason : !busy && files.length > 1 ? t("workspace.batchHint", { count: files.length }) : ""}
           </p>
           <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5">
-            {fileRules && files[0] && isPreviewableFile(files[0].name) && (
+            {fileRules && files[0] && isPreviewableFile(files[0].name) && phase !== "done" && (
               <AppButton
                 type="button"
                 variant="secondary"
@@ -215,8 +215,9 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
                 {t("nUp.previewFile")}
               </AppButton>
             )}
-            <AppButton size="default" className={cn("w-full sm:w-auto", !(fileRules && files[0] && isPreviewableFile(files[0].name)) && "col-span-2 sm:col-span-1")} loading={busy} disabled={!!reason} leftIcon={<Sparkles className="h-4 w-4" />} onClick={submit}>
-              {phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isText ? t("workspace.run") : isJson ? t("workspace.analyse") : files.length > 1 ? t("workspace.processFiles", { count: files.length }) : t("workspace.processFile")}
+            {/* once a result is shown, the result card holds the main actions: this becomes a quiet "run again" */}
+            <AppButton size="default" variant={phase === "done" ? "outline" : "default"} className={cn("w-full sm:w-auto", (phase === "done" || !(fileRules && files[0] && isPreviewableFile(files[0].name))) && "col-span-2 sm:col-span-1")} loading={busy} disabled={!!reason} leftIcon={phase === "done" ? <RotateCcw className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />} onClick={submit}>
+              {phase === "done" ? "Process again" : phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isText ? t("workspace.run") : isJson ? t("workspace.analyse") : files.length > 1 ? t("workspace.processFiles", { count: files.length }) : t("workspace.processFile")}
             </AppButton>
           </div>
         </div>
@@ -249,8 +250,10 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
       {phase === "done" && result && (
         <div ref={resultRef} className="scroll-mt-20 space-y-4" data-testid="result-anchor">
           <ResultPanel result={result} isJson={jsonCapable && /\.json$/i.test(result.filename ?? "")} isText={isText} />
-          <div className="flex justify-end">
-            <AppButton variant="secondary" size="default" onClick={() => { setFiles([]); setExtra(null); reset(); }}>{isText ? t("workspace.editInput") : "Start over"}</AppButton>
+          <div className="flex justify-center sm:justify-end">
+            <AppButton variant="ghost" size="default" className="rounded-xl text-muted-foreground hover:text-foreground" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={() => { setFiles([]); setExtra(null); reset(); }}>
+              {isText ? t("workspace.editInput") : "Start over"}
+            </AppButton>
           </div>
         </div>
       )}

@@ -1,7 +1,7 @@
 /* Shared output + error helpers for every table-driven CLIENT_SIDE engine.
  * Engines mirror the Python worker contract: a flat JSON report (summary values first, then breakdown tables),
  * returned as `json` for the in-page KeyValueReport and as a downloadable `<slug>.json` file. */
-import type { ClientToolInput, ClientToolOutput } from "@/tools/types";
+import type { ClientBatchItem, ClientToolInput, ClientToolOutput } from "@/tools/types";
 
 /** A user-facing problem with the input (same codes/messages as the Python worker's ToolError). */
 export class ClientToolError extends Error {
@@ -19,12 +19,23 @@ export type ReportData = Record<string, unknown>;
 
 /** A plain-text / code result (the worker's `text_result`): shown in the output box and downloadable. */
 export class TextOut {
-  constructor(readonly text: string, readonly filename: string, readonly mime = "text/plain", readonly meta: ReportData = {}) {}
+  constructor(
+    readonly text: string,
+    readonly filename: string,
+    readonly mime = "text/plain",
+    readonly meta: ReportData = {},
+    readonly batchItems?: ClientBatchItem[],
+  ) {}
 }
 
 /** A binary result (image, PDF, ZIP, font, …): previewed when possible and downloadable. */
 export class FileOut {
-  constructor(readonly blob: Blob, readonly filename: string, readonly summary?: ReportData) {}
+  constructor(
+    readonly blob: Blob,
+    readonly filename: string,
+    readonly summary?: ReportData,
+    readonly batchItems?: ClientBatchItem[],
+  ) {}
 }
 
 export type EngineResult = ReportData | TextOut | FileOut;
@@ -41,10 +52,13 @@ export function toOutput(slug: string, r: EngineResult): ClientToolOutput {
     const stats = Object.entries(r.meta)
       .filter(([, v]) => typeof v === "string" || typeof v === "number" || typeof v === "boolean")
       .map(([k, v]) => ({ label: k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()), value: typeof v === "boolean" ? (v ? "yes" : "no") : (v as string | number) }));
-    return { text: r.text, file: { name: r.filename, content: r.text, mime: r.mime }, stats, meta: r.meta };
+    return { text: r.text, file: { name: r.filename, content: r.text, mime: r.mime }, stats, meta: r.meta, ...(r.batchItems ? { items: r.batchItems } : {}) };
   }
   if (r instanceof FileOut) {
-    const out: ClientToolOutput = { file: { name: r.filename, content: r.blob, mime: r.blob.type || "application/octet-stream" } };
+    const out: ClientToolOutput = {
+      file: { name: r.filename, content: r.blob, mime: r.blob.type || "application/octet-stream" },
+      ...(r.batchItems ? { items: r.batchItems } : {}),
+    };
     if (r.summary) out.json = r.summary;
     return out;
   }

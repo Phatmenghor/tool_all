@@ -1,0 +1,318 @@
+"use client";
+
+/**
+ * App-like previews for Office files inside the file preview modal:
+ *  - SpreadsheetViewer: an Excel-style grid (column letters, row numbers, gridlines, cell styles, merged cells,
+ *    a name box + value bar for the selected cell, sheet tabs at the bottom).
+ *  - SlideViewer: a PowerPoint-style slide show (thumbnail rail, big slide, previous / next, arrow keys).
+ *  - PageViewer: a Word-style page view (white pages on a grey desk, page counter).
+ * Slides and pages are images of the real pages (rendered by the server's LibreOffice, then by pdf.js).
+ * The grid and desk use fixed light colours, like the real apps, in both site themes.
+ */
+import * as React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import { AppButton } from "@/components/custom";
+import { cn } from "@/lib/utils";
+import type { CellPreview, SheetPreview } from "@/tools/office/office-preview";
+
+export interface PageImage {
+  url: string;
+  width: number;
+  height: number;
+}
+
+// ─────────────────────────────── Excel ───────────────────────────────
+
+export function columnLetter(index: number): string {
+  let n = index + 1;
+  let s = "";
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    s = String.fromCharCode(65 + r) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+function cellStyle(c: CellPreview | undefined): React.CSSProperties {
+  if (!c) return {};
+  const deco = [c.underline && "underline", c.strike && "line-through"].filter(Boolean).join(" ");
+  return {
+    fontWeight: c.bold ? 700 : undefined,
+    fontStyle: c.italic ? "italic" : undefined,
+    textDecoration: deco || undefined,
+    color: c.color,
+    background: c.bg,
+    textAlign: c.align ?? (c.numeric ? "right" : "left"),
+    whiteSpace: c.wrap ? "pre-wrap" : "pre",
+  };
+}
+
+const MIN_COLS = 12;
+const MIN_ROWS = 30;
+
+export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
+  const [sheetIndex, setSheetIndex] = React.useState(0);
+  const [sel, setSel] = React.useState<{ r: number; c: number }>({ r: 0, c: 0 });
+  const sheet = sheets[sheetIndex];
+
+  // merged ranges: the top-left cell spans, the others are not drawn
+  const { spans, hidden } = React.useMemo(() => {
+    const spans = new Map<string, { rowSpan: number; colSpan: number }>();
+    const hidden = new Set<string>();
+    for (const m of sheet?.merges ?? []) {
+      spans.set(`${m.row}:${m.col}`, { rowSpan: m.rowSpan, colSpan: m.colSpan });
+      for (let r = m.row; r < m.row + m.rowSpan; r++)
+        for (let c = m.col; c < m.col + m.colSpan; c++) if (r !== m.row || c !== m.col) hidden.add(`${r}:${c}`);
+    }
+    return { spans, hidden };
+  }, [sheet]);
+
+  if (!sheet) {
+    return <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">This workbook has no sheets.</p>;
+  }
+  // like Excel, the empty grid continues past the data (display only)
+  const cols = Math.max(sheet.colWidths.length, MIN_COLS);
+  const rowCount = Math.max(sheet.cells.length, MIN_ROWS);
+  const widths = Array.from({ length: cols }, (_, c) => sheet.colWidths[c] ?? 64);
+  const selected = sheet.rows[sel.r]?.[sel.c] ?? "";
+
+  return (
+    <div className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#d4d4d4] bg-white text-[#1f1f1f]" data-testid="preview-sheets">
+      {/* name box + value bar, as above Excel's grid */}
+      <div className="flex items-center gap-2 border-b border-[#d4d4d4] bg-[#f8f8f8] px-2 py-1.5 text-xs">
+        <span className="w-14 shrink-0 rounded border border-[#d4d4d4] bg-white px-1.5 py-0.5 text-center font-medium tabular-nums" data-testid="name-box">
+          {columnLetter(sel.c)}
+          {sel.r + 1}
+        </span>
+        <span className="text-[#7a7a7a] italic">fx</span>
+        <span className="min-w-0 flex-1 truncate rounded border border-[#d4d4d4] bg-white px-2 py-0.5" title={selected} data-testid="value-bar">
+          {selected}
+        </span>
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-auto">
+          <table className="border-separate border-spacing-0 text-[13px] leading-5" style={{ tableLayout: "fixed", width: 44 + widths.reduce((a, b) => a + b, 0) }}>
+            <colgroup>
+              <col style={{ width: 44 }} />
+              {widths.map((w, c) => (
+                <col key={c} style={{ width: w }} />
+              ))}
+            </colgroup>
+            <thead>
+              <tr>
+                <th className="sticky left-0 top-0 z-30 border-b border-r border-[#c8c8c8] bg-[#efefef]" />
+                {Array.from({ length: cols }, (_, c) => (
+                  <th
+                    key={c}
+                    className={cn(
+                      "sticky top-0 z-20 border-b border-r border-[#c8c8c8] bg-[#efefef] px-1 py-0.5 text-center text-xs font-normal text-[#555]",
+                      c === sel.c && "bg-[#d3e3d9] font-semibold text-[#185c37]",
+                    )}
+                  >
+                    {columnLetter(c)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: rowCount }, (_, r) => sheet.cells[r] ?? []).map((row, r) => (
+                <tr key={r} className="h-[22px]">
+                  <th
+                    className={cn(
+                      "sticky left-0 z-10 border-b border-r border-[#c8c8c8] bg-[#efefef] px-1 text-center text-xs font-normal tabular-nums text-[#555]",
+                      r === sel.r && "bg-[#d3e3d9] font-semibold text-[#185c37]",
+                    )}
+                  >
+                    {r + 1}
+                  </th>
+                  {Array.from({ length: cols }, (_, c) => {
+                    const key = `${r}:${c}`;
+                    if (hidden.has(key)) return null;
+                    const span = spans.get(key);
+                    const cell = row[c];
+                    const isSel = sel.r === r && sel.c === c;
+                    return (
+                      <td
+                        key={c}
+                        rowSpan={span?.rowSpan}
+                        colSpan={span?.colSpan}
+                        onClick={() => setSel({ r, c })}
+                        title={cell?.text || undefined}
+                        className={cn(
+                          "cursor-cell overflow-hidden text-ellipsis border-b border-r border-[#e1e1e1] px-1.5 py-0 align-bottom",
+                          isSel && "outline outline-2 -outline-offset-1 outline-[#107c41]",
+                        )}
+                        style={cellStyle(cell)}
+                      >
+                        {cell?.text}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+      </div>
+
+      {(sheet.truncatedRows || sheet.truncatedCols) && (
+        <p className="border-t border-[#d4d4d4] bg-[#fffbe6] px-3 py-1 text-[11px] text-[#6b5900]">
+          Only the first {sheet.rows.length} rows and {sheet.colWidths.length} columns are shown. Download the file to see all of it.
+        </p>
+      )}
+
+      {/* sheet tabs, as at the bottom of Excel */}
+      <div className="flex items-end gap-0.5 overflow-x-auto border-t border-[#d4d4d4] bg-[#f3f3f3] px-2 pt-1" role="tablist" aria-label="Sheets">
+        {sheets.map((sh, i) => (
+          <button
+            key={sh.name + i}
+            type="button"
+            role="tab"
+            aria-selected={i === sheetIndex}
+            onClick={() => {
+              setSheetIndex(i);
+              setSel({ r: 0, c: 0 });
+            }}
+            className={cn(
+              "shrink-0 rounded-t-md px-3 py-1 text-xs",
+              i === sheetIndex ? "border-b-2 border-[#107c41] bg-white font-semibold text-[#107c41] shadow-sm" : "text-[#444] hover:bg-[#e6e6e6]",
+            )}
+          >
+            {sh.name}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────── PowerPoint ───────────────────────────────
+
+export function SlideViewer({ slides, title }: { slides: PageImage[]; title: string }) {
+  const [index, setIndex] = React.useState(0);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const thumbRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const go = React.useCallback((i: number) => setIndex(Math.max(0, Math.min(slides.length - 1, i))), [slides.length]);
+
+  React.useEffect(() => {
+    thumbRefs.current[index]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [index]);
+
+  if (slides.length === 0) {
+    return <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">This presentation has no slides.</p>;
+  }
+  const slide = slides[index];
+
+  return (
+    <div
+      ref={rootRef}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") {
+          e.preventDefault();
+          go(index + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+          e.preventDefault();
+          go(index - 1);
+        }
+      }}
+      className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#cfcfcf] bg-[#e9e9e9] outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-row"
+      data-testid="preview-deck"
+      aria-label={`${title}: slide ${index + 1} of ${slides.length}`}
+    >
+      {/* thumbnail rail (left on desktop, bottom strip on phones) */}
+      <div className="order-2 flex shrink-0 gap-2 overflow-auto border-t border-[#cfcfcf] bg-[#f3f3f3] p-2 sm:order-1 sm:w-44 sm:flex-col sm:border-r sm:border-t-0">
+        {slides.map((s, i) => (
+          <button
+            key={s.url}
+            ref={(el) => {
+              thumbRefs.current[i] = el;
+            }}
+            type="button"
+            onClick={() => go(i)}
+            aria-label={`Slide ${i + 1}`}
+            aria-current={i === index}
+            className="flex shrink-0 items-start gap-1.5 text-left"
+          >
+            <span className={cn("w-4 pt-0.5 text-right text-[11px] tabular-nums", i === index ? "font-semibold text-[#c43e1c]" : "text-[#666]")}>{i + 1}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={s.url}
+              alt=""
+              className={cn("w-24 rounded-sm border bg-white sm:w-32", i === index ? "border-2 border-[#c43e1c]" : "border-[#cfcfcf] hover:border-[#999]")}
+            />
+          </button>
+        ))}
+      </div>
+
+      {/* current slide */}
+      <div className="order-1 flex min-h-0 min-w-0 flex-1 flex-col sm:order-2">
+        <div className="flex min-h-0 flex-1 items-center justify-center p-3 sm:p-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={slide.url}
+            alt={`Slide ${index + 1}`}
+            className="max-h-[62dvh] w-auto max-w-full bg-white shadow-[0_2px_12px_rgba(0,0,0,0.18)]"
+            style={{ aspectRatio: `${slide.width} / ${slide.height}` }}
+          />
+        </div>
+        <div className="flex items-center justify-between gap-2 border-t border-[#cfcfcf] bg-[#f3f3f3] px-3 py-1.5 text-xs text-[#444]">
+          <span className="tabular-nums" data-testid="slide-counter">
+            Slide {index + 1} of {slides.length}
+          </span>
+          <div className="flex items-center gap-1">
+            <AppButton type="button" size="icon" variant="ghost" className="h-7 w-7 text-[#444]" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide">
+              <ChevronLeft className="h-4 w-4" />
+            </AppButton>
+            <AppButton type="button" size="icon" variant="ghost" className="h-7 w-7 text-[#444]" onClick={() => go(index + 1)} disabled={index === slides.length - 1} aria-label="Next slide">
+              <ChevronRight className="h-4 w-4" />
+            </AppButton>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────── Word ───────────────────────────────
+
+export function PageViewer({ pages, title }: { pages: PageImage[]; title: string }) {
+  const [current, setCurrent] = React.useState(1);
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+
+  // page counter follows scrolling, like Word's status bar
+  const onScroll = () => {
+    const box = scrollRef.current;
+    if (!box) return;
+    const mid = box.scrollTop + box.clientHeight / 3;
+    const imgs = Array.from(box.querySelectorAll<HTMLElement>("[data-page]"));
+    let n = 1;
+    for (const el of imgs) if (el.offsetTop <= mid) n = Number(el.dataset.page);
+    setCurrent(n);
+  };
+
+  return (
+    <div className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#cfcfcf] bg-[#e6e6e6]" data-testid="preview-pages">
+      <div ref={scrollRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-auto px-3 py-5 sm:px-8">
+        <div className="mx-auto flex max-w-[820px] flex-col items-center gap-5">
+          {pages.map((p, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={p.url}
+              data-page={i + 1}
+              src={p.url}
+              alt={`${title} page ${i + 1}`}
+              className="w-full bg-white shadow-[0_1px_6px_rgba(0,0,0,0.2)]"
+              style={{ aspectRatio: `${p.width} / ${p.height}` }}
+              loading={i < 3 ? "eager" : "lazy"}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="border-t border-[#cfcfcf] bg-[#f3f3f3] px-3 py-1.5 text-xs tabular-nums text-[#444]" data-testid="page-counter">
+        Page {current} of {pages.length}
+      </div>
+    </div>
+  );
+}

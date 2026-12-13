@@ -19,6 +19,7 @@ import {
   LockOpen,
   PenTool,
   RotateCcw,
+  ShieldCheck,
   Sparkles,
   Trash2,
   UploadCloud,
@@ -50,12 +51,26 @@ import type { ToolUiComponentProps } from "@/tools/ui-registry";
 import { ImagePlacer } from "@/components/tools/pdf/image-placer";
 import { TextPlacer } from "@/components/tools/pdf/text-placer";
 import { FilePreviewModal, isPreviewableFile, textCounts, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
+import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-area";
+import { fileExtLabel, fileKind } from "@/components/tools/file-kind";
 import { HeaderFooterPlacer } from "@/components/tools/pdf/header-footer-placer";
 import { HeaderFooterFields } from "@/components/tools/pdf/header-footer-fields";
 import { CropPlacer } from "@/components/tools/pdf/crop-placer";
 import { HEADER_FOOTER_SLOTS } from "@/tools/pdf/annotate-engines";
 import { fillDefaults, isEmptyValue, numberPlaceholder } from "@/lib/option-defaults";
 
+
+/** Small file-type tile for a result row (same look as the result card). */
+function ResultFileTile({ filename }: { filename: string }) {
+  const kind = fileKind(filename);
+  const ext = fileExtLabel(filename);
+  return (
+    <span className={cn("flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl ring-1 ring-inset", kind.tone)} aria-hidden="true">
+      <kind.Icon className="h-5 w-5" strokeWidth={1.75} />
+      {ext && <span className="text-[8px] font-bold leading-none tracking-wide">{ext}</span>}
+    </span>
+  );
+}
 
 const pagesLabel = (n: number) => `${n} ${n === 1 ? "page" : "pages"}`;
 interface QueuedFileItem {
@@ -488,6 +503,9 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
         blob: res.blob,
         filename: res.outputName,
       });
+    } else if (res.kind === "file") {
+      // Word / Excel / PowerPoint / other files: the shared preview shows them like their app
+      setViewFile({ file: res.blob, filename: res.outputName });
     }
   };
 
@@ -718,7 +736,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                 variant="secondary"
                 size="sm"
                 title={t("workspace.clear")}
-                className="absolute right-2.5 top-2.5 z-10 h-8 w-8 gap-0 bg-background/80 px-0 text-muted-foreground backdrop-blur-md hover:text-foreground sm:right-3 sm:top-3 sm:w-auto sm:gap-1.5 sm:px-3"
+                className={cn("absolute z-10 h-8 w-8 gap-0 bg-background/80 px-0 text-muted-foreground backdrop-blur-md hover:text-foreground sm:w-auto sm:gap-1.5 sm:px-3", queue.length > 0 ? "right-2 top-1/2 -translate-y-1/2 sm:right-2.5" : "right-2.5 top-2.5 sm:right-3 sm:top-3")}
                 leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
                 disabled={busy}
                 onClick={handleClearAll}
@@ -727,12 +745,18 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
               </AppButton>
             )}
 
-            <div
-              role="button"
-              tabIndex={busy ? -1 : 0}
-              aria-label={config.dropPrompt}
-              aria-disabled={busy}
-              onClick={() => !busy && fileInputRef.current?.click()}
+            <UploadDropArea
+              title={config.dropPrompt}
+              cta={maxFiles > 1 ? t("workspace.chooseFilesBtn") : t("workspace.chooseFileBtn")}
+              ariaLabel={config.dropPrompt}
+              hint={config.dropHint}
+              hintId={`${inputId}-hint`}
+              compact={queue.length > 0}
+              compactTitle={maxFiles > 1 ? t("workspace.addMoreFiles") : t("workspace.replaceFile")}
+              reserveRight
+              dragging={dragging}
+              disabled={busy}
+              onOpen={() => fileInputRef.current?.click()}
               onKeyDown={handleKeyDown}
               onDragOver={(e) => {
                 e.preventDefault();
@@ -740,42 +764,24 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
               }}
               onDragLeave={() => setDragging(false)}
               onDrop={handleDrop}
-              className={cn(
-                "group flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-4 py-7 text-center transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-6 sm:py-9",
-                dragging
-                  ? "scale-[1.01] border-primary bg-primary/5 shadow-sm"
-                  : "border-border/80 bg-muted/20 hover:border-primary/50 hover:bg-muted/35",
-                busy && "cursor-not-allowed opacity-60",
-              )}
+              testId="batch-pdf-dropzone"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-transform duration-200 group-hover:scale-105">
-                <UploadCloud className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <div className="space-y-1">
-                <p className="text-sm font-semibold text-foreground">
-                  {dragging ? t("workspace.dropHere") : config.dropPrompt}
-                </p>
-                <p className="text-xs text-muted-foreground">{config.dropHint}</p>
-              </div>
-              <span className="mt-0.5 inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-background/80 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-2xs transition-colors group-hover:border-primary/40">
-                {isPdfInput ? t("pdfMeta.selectFilesCta") : t("workspace.chooseFiles")}
-              </span>
-              <input
-                ref={fileInputRef}
-                id={inputId}
-                data-testid="batch-pdf-file-input"
-                type="file"
-                accept={config.accept}
-                multiple={maxFiles > 1}
-                disabled={busy}
-                tabIndex={-1}
-                className="sr-only"
-                onChange={(e) => {
-                  void addFiles(Array.from(e.target.files ?? []));
-                  e.target.value = "";
-                }}
-              />
-            </div>
+                <input
+                  ref={fileInputRef}
+                  id={inputId}
+                  data-testid="batch-pdf-file-input"
+                  type="file"
+                  accept={config.accept}
+                  multiple={maxFiles > 1}
+                  disabled={busy}
+                  tabIndex={-1}
+                  className="sr-only"
+                  onChange={(e) => {
+                    void addFiles(Array.from(e.target.files ?? []));
+                    e.target.value = "";
+                  }}
+                />
+            </UploadDropArea>
           </div>
 
           {inspectPercent > 0 && <ActivityProgress label={t("nUp.reading")} percent={inspectPercent} />}
@@ -789,20 +795,10 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
 
           {/* File Queue */}
           {queue.length > 0 && (
-            <ul className="divide-y divide-border/50" aria-label={t("pdfMeta.selectedList")}>
+            <ul className="space-y-2" aria-label={t("pdfMeta.selectedList")}>
               {queue.map((item, idx) => (
-                <li key={item.id} className="flex flex-wrap items-start gap-2.5 py-2.5 sm:gap-3 sm:py-3">
-                  <span
-                    className={cn(
-                      "mt-2 h-1.5 w-1.5 shrink-0 rounded-full",
-                      item.status === "error"
-                        ? "bg-destructive"
-                        : item.status === "needsPassword"
-                        ? "bg-amber-500"
-                        : "bg-primary",
-                    )}
-                    aria-hidden="true"
-                  />
+                <li key={item.id} className="flex flex-wrap items-start gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 sm:p-3">
+                  <FileTypeTile filename={item.file.name} status={item.status} />
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
                       <span className="truncate font-medium" title={item.file.name}>
@@ -1173,14 +1169,18 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
         {results.length > 0 && (
           <section
             ref={resultsRef} data-testid="batch-pdf-results"
-            className="space-y-3.5 rounded-2xl border border-border/60 bg-muted/30 p-3.5 sm:space-y-4 sm:p-5"
+            className="space-y-4 rounded-2xl border border-emerald-500/25 bg-gradient-to-b from-emerald-500/[0.07] via-card to-card p-4 shadow-sm sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 ring-1 ring-inset ring-emerald-500/25 dark:text-emerald-400" aria-hidden="true">
+                  <CheckCircle2 className="h-5 w-5" />
+                </span>
                 <div>
-                  <h3 className="text-sm font-semibold">Ready ({results.length} result{results.length > 1 ? "s" : ""})</h3>
-                  <p className="text-xs text-muted-foreground">Processed locally on your device.</p>
+                  <h3 className="text-base font-semibold">Ready ({results.length} result{results.length > 1 ? "s" : ""})</h3>
+                  <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> Processed locally on your device.
+                  </p>
                 </div>
               </div>
 
@@ -1234,15 +1234,15 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
 
             {/* Non-table result rows */}
             {results.some((r) => r.kind !== "tables" || !showTableEditor) && (
-              <ul className="divide-y divide-border/50">
+              <ul className="space-y-2">
                 {results
                   .filter((r) => r.kind !== "tables" || !showTableEditor)
                   .map((res) => (
-                    <li key={res.id} className="space-y-2 py-3">
+                    <li key={res.id} className="space-y-2 rounded-xl border border-border/60 bg-background/60 p-3 sm:p-3.5">
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" aria-hidden="true" />
+                        <ResultFileTile filename={res.kind === "tables" ? `${res.baseName}.csv` : res.outputName} />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium" title={res.kind === "tables" ? `${res.baseName}.csv` : res.outputName}>
+                          <p className="truncate text-sm font-semibold sm:text-[15px]" title={res.kind === "tables" ? `${res.baseName}.csv` : res.outputName}>
                             {res.kind === "tables" ? `${res.baseName}.csv` : res.outputName}
                           </p>
                           <p className="text-xs text-muted-foreground">
@@ -1259,13 +1259,14 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                         </div>
 
                         <div className="flex shrink-0 items-center gap-1.5">
-                          {(res.kind === "pdf" || res.kind === "images" || res.kind === "text" || res.kind === "json") && (
+                          {(res.kind === "pdf" || res.kind === "images" || res.kind === "text" || res.kind === "json" || res.kind === "file") && (
                             <AppButton
                               type="button"
-                              variant="ghost"
+                              variant="outline"
                               size="sm"
                               title={t("nUp.previewFile")}
-                              className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-2.5"
+                              data-testid="local-result-preview"
+                              className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
                               leftIcon={<Eye className="h-3.5 w-3.5" />}
                               onClick={() => openResultPreview(res)}
                             >
@@ -1312,14 +1313,14 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
 
                           <AppButton
                             type="button"
-                            variant="soft"
+                            variant="default"
                             size="sm"
                             title={t("workspace.download")}
                             loading={downloadingKey === res.id}
                             loadingText={t("workspace.downloading")}
                             className={cn(
-                              "h-8 gap-0 sm:gap-1.5",
-                              downloadingKey === res.id ? "px-2.5" : "w-8 px-0 sm:w-auto sm:px-3",
+                              "h-9 gap-0 rounded-xl shadow-sm shadow-primary/25 sm:gap-1.5",
+                              downloadingKey === res.id ? "px-3" : "w-9 px-0 sm:w-auto sm:px-3.5",
                             )}
                             leftIcon={<Download className="h-3.5 w-3.5" />}
                             onClick={() =>

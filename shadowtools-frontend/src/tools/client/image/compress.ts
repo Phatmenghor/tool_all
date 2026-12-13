@@ -3,7 +3,7 @@ import { quantize, applyPalette } from "gifenc";
 import UPNG from "upng-js";
 import { resizeBilinear } from "../shared/img-canvas";
 import { needInputs } from "../shared/tabular";
-import { RASTER_EXT, decodeImageEx, encodeImageEx, finishFiles, hasTransparency, stemName, type ImgHandler } from "./common";
+import { RASTER_EXT, decodeImageEx, encodeImageEx, hasTransparency, runImageBatch, stemName, type ImgHandler } from "./common";
 
 function downscaleMaxWidth(img: { width: number; height: number; rgba: Uint8Array }, maxWidth: number) {
   if (maxWidth > 0 && img.width > maxWidth) {
@@ -14,31 +14,27 @@ function downscaleMaxWidth(img: { width: number; height: number; rgba: Uint8Arra
 }
 
 export const COMPRESS_HANDLERS: Record<string, ImgHandler> = {
-  "compress-image": async (p, files) => {
-    const up = await needInputs(files, 1, 20, RASTER_EXT, "image");
+  "compress-image": (p, files) => {
     const maxW = Number(p.max_width ?? 0);
     const q = Number(p.quality ?? 80);
     const reqFmt = String(p.format ?? "same");
-    const items: Array<{ name: string; bytes: Uint8Array; mime: string }> = [];
-    for (const f of up) {
+    return runImageBatch(files, 20, RASTER_EXT, "image", "compressed-images.zip", async (f) => {
       const dec = await decodeImageEx(f.bytes, f.name);
       const im = downscaleMaxWidth(dec.frames[0], maxW);
       const fmt = reqFmt === "same" ? (dec.format.toLowerCase() === "jpeg" ? "jpg" : dec.format.toLowerCase()) : reqFmt;
       const enc = await encodeImageEx(im, fmt, { quality: q });
-      items.push({ name: `${stemName(f.name)}-compressed.${enc.ext}`, bytes: enc.bytes, mime: enc.mime });
-    }
-    return finishFiles(items, "compressed-images.zip");
+      return { name: `${stemName(f.name)}-compressed.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
+    });
   },
 
-  "compress-jpg": async (p, files) => {
-    const up = await needInputs(files, 1, 20, RASTER_EXT, "JPG or image");
+  "compress-jpg": (p, files) => {
     const maxW = Number(p.max_width ?? 0);
     const targetKb = Number(p.target_kb ?? 0);
-    let q = Number(p.quality ?? 80);
-    const items: Array<{ name: string; bytes: Uint8Array; mime: string }> = [];
-    for (const f of up) {
+    const baseQ = Number(p.quality ?? 80);
+    return runImageBatch(files, 20, RASTER_EXT, "JPG or image", "compressed-jpg.zip", async (f) => {
       const dec = await decodeImageEx(f.bytes, f.name);
       const im = downscaleMaxWidth(dec.frames[0], maxW);
+      let q = baseQ;
       let enc = await encodeImageEx(im, "jpg", { quality: q });
       if (targetKb > 0) {
         let lo = 10, hi = q;
@@ -50,18 +46,15 @@ export const COMPRESS_HANDLERS: Record<string, ImgHandler> = {
           q = mid;
         }
       }
-      items.push({ name: `${stemName(f.name)}-compressed.jpg`, bytes: enc.bytes, mime: "image/jpeg" });
-    }
-    return finishFiles(items, "compressed-jpg.zip");
+      return { name: `${stemName(f.name)}-compressed.jpg`, bytes: enc.bytes, mime: "image/jpeg" };
+    });
   },
 
-  "compress-png": async (p, files) => {
-    const up = await needInputs(files, 1, 20, RASTER_EXT, "PNG or image");
+  "compress-png": (p, files) => {
     const maxW = Number(p.max_width ?? 0);
     const colStr = String(p.colors ?? "256");
     const colors = colStr === "lossless" ? 0 : Math.max(2, Math.min(256, parseInt(colStr, 10) || 256));
-    const items: Array<{ name: string; bytes: Uint8Array; mime: string }> = [];
-    for (const f of up) {
+    return runImageBatch(files, 20, RASTER_EXT, "PNG or image", "compressed-png.zip", async (f) => {
       const dec = await decodeImageEx(f.bytes, f.name);
       const im = downscaleMaxWidth(dec.frames[0], maxW);
       let outBytes: Uint8Array;
@@ -81,38 +74,32 @@ export const COMPRESS_HANDLERS: Record<string, ImgHandler> = {
       } else {
         outBytes = new Uint8Array(UPNG.encode([im.rgba.slice().buffer], im.width, im.height, 0));
       }
-      items.push({ name: `${stemName(f.name)}-compressed.png`, bytes: outBytes, mime: "image/png" });
-    }
-    return finishFiles(items, "compressed-png.zip");
+      return { name: `${stemName(f.name)}-compressed.png`, bytes: outBytes, mime: "image/png" };
+    });
   },
 
-  "compress-webp": async (p, files) => {
-    const up = await needInputs(files, 1, 20, RASTER_EXT, "WebP or image");
+  "compress-webp": (p, files) => {
     const maxW = Number(p.max_width ?? 0);
     const q = Number(p.quality ?? 80);
-    const items: Array<{ name: string; bytes: Uint8Array; mime: string }> = [];
-    for (const f of up) {
+    const lossless = Boolean(p.lossless);
+    return runImageBatch(files, 20, RASTER_EXT, "WebP or image", "compressed-webp.zip", async (f) => {
       const dec = await decodeImageEx(f.bytes, f.name);
       const im = downscaleMaxWidth(dec.frames[0], maxW);
-      const enc = await encodeImageEx(im, "webp", { quality: Boolean(p.lossless) ? 100 : q });
-      items.push({ name: `${stemName(f.name)}-compressed.webp`, bytes: enc.bytes, mime: "image/webp" });
-    }
-    return finishFiles(items, "compressed-webp.zip");
+      const enc = await encodeImageEx(im, "webp", { quality: lossless ? 100 : q });
+      return { name: `${stemName(f.name)}-compressed.webp`, bytes: enc.bytes, mime: "image/webp" };
+    });
   },
 
-  "optimize-image-for-web": async (p, files) => {
-    const up = await needInputs(files, 1, 20, RASTER_EXT, "image");
+  "optimize-image-for-web": (p, files) => {
     const maxW = Number(p.max_width ?? 1600);
     const q = Number(p.quality ?? 82);
     const reqFmt = String(p.format ?? "auto");
-    const items: Array<{ name: string; bytes: Uint8Array; mime: string }> = [];
-    for (const f of up) {
+    return runImageBatch(files, 20, RASTER_EXT, "image", "web-optimized.zip", async (f) => {
       const dec = await decodeImageEx(f.bytes, f.name);
       const im = downscaleMaxWidth(dec.frames[0], maxW);
       const fmt = reqFmt === "auto" ? "webp" : reqFmt;
       const enc = await encodeImageEx(im, fmt, { quality: q });
-      items.push({ name: `${stemName(f.name)}-compressed.${enc.ext}`, bytes: enc.bytes, mime: enc.mime });
-    }
-    return finishFiles(items, "web-optimized.zip");
+      return { name: `${stemName(f.name)}-compressed.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
+    });
   },
 };

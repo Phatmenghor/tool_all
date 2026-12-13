@@ -833,7 +833,7 @@
           ".gif"
         ],
         "min": 1,
-        "max": 1
+        "max": 20
       },
       "options": [
         {
@@ -1257,7 +1257,7 @@
           ".gif"
         ],
         "min": 1,
-        "max": 1
+        "max": 20
       },
       "options": [
         {
@@ -1429,7 +1429,7 @@
           ".gif"
         ],
         "min": 1,
-        "max": 1
+        "max": 20
       },
       "options": [
         {
@@ -2833,7 +2833,7 @@
           ".gif"
         ],
         "min": 1,
-        "max": 1
+        "max": 20
       },
       "options": [
         {
@@ -2995,7 +2995,7 @@
           ".gif"
         ],
         "min": 1,
-        "max": 1
+        "max": 20
       },
       "options": [],
       "output": "json"
@@ -3243,7 +3243,7 @@
           ".gif"
         ],
         "min": 1,
-        "max": 1
+        "max": 20
       },
       "options": [
         {
@@ -3420,7 +3420,7 @@
           ".gif"
         ],
         "min": 1,
-        "max": 1
+        "max": 20
       },
       "options": [
         {
@@ -3461,7 +3461,7 @@
           ".gif"
         ],
         "min": 1,
-        "max": 1
+        "max": 20
       },
       "options": [
         {

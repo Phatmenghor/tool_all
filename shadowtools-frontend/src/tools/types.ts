@@ -1,3 +1,15 @@
+export interface ClientBatchItem {
+  input: string;
+  status: "ok" | "error";
+  outputName?: string;
+  mime?: string;
+  sizeBytes?: number;
+  blob?: Blob;
+  text?: string;
+  summary?: string;
+  error?: string;
+}
+
 export interface ClientToolOutput {
   text?: string;
   html?: string;
@@ -6,6 +18,8 @@ export interface ClientToolOutput {
   file?: { name: string; content: string | Blob; mime: string };
   stats?: { label: string; value: string | number }[];
   meta?: Record<string, unknown>;
+  /** Per-file results and errors when a batch runs across multiple uploaded files. */
+  items?: ClientBatchItem[];
 }
 
 export interface ClientToolInput {

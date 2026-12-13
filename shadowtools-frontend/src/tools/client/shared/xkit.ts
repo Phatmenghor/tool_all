@@ -35,7 +35,12 @@ function parseOne(spec: XOptionSpec, raw: unknown): unknown {
     if (!d.isFinite()) throw xErr("INVALID_NUMBER", `${cap(label)} must be a finite number.`);
     if (spec.min !== undefined && d.lt(spec.min)) throw xErr("INVALID_RANGE", `${cap(label)} must be between ${spec.min} and ${spec.max}.`);
     if (spec.max !== undefined && d.gt(spec.max)) throw xErr("INVALID_RANGE", `${cap(label)} must be between ${spec.min} and ${spec.max}.`);
-    if (typeof spec.default === "number" && Number.isInteger(spec.default)) {
+    const isIntSpec =
+      typeof spec.default === "number" &&
+      Number.isInteger(spec.default) &&
+      (spec.min === undefined || Number.isInteger(spec.min)) &&
+      (spec.max === undefined || Number.isInteger(spec.max));
+    if (isIntSpec) {
       if (!d.isInteger()) throw xErr("INVALID_NUMBER", `${cap(label)} must be a whole number.`);
       return d.toNumber();
     }

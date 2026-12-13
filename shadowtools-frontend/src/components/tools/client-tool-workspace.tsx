@@ -3,17 +3,20 @@
 import { saveBlobAs } from "@/lib/download";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Check, Copy, Download, FileIcon, Play, RotateCcw, Sparkles } from "lucide-react";
+import { AlertTriangle, Archive, Check, CheckCircle2, Copy, Download, Eye, FileIcon, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
 import { TextArea } from "@/components/admin/entity-fields";
 import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
+import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { OptionsForm, OptionValues, defaultsFor, validateOptions, withDefaults } from "@/components/tools/options-form";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/result-panel";
+import { FileTypeTile } from "@/components/tools/upload-drop-area";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { createSmoothProgress } from "@/lib/progress";
+import { cn } from "@/lib/utils";
 import { loadClientTool } from "@/tools/registry";
-import type { ClientTool, ClientToolOutput } from "@/tools/types";
+import type { ClientBatchItem, ClientTool, ClientToolOutput } from "@/tools/types";
 import type { ToolDetail } from "@/types/catalog";
 
 /** Largest text a browser-only tool accepts in its main box (it never leaves the device, so this only protects the tab). */
@@ -48,12 +51,15 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [localFiles, setLocalFiles] = useState<File[]>([]);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [outputFileUrl, setOutputFileUrl] = useState<string | null>(null);
   const [values, setValues] = useState<OptionValues>(() => mergeDefaults(fields, presetOptions));
   const [output, setOutput] = useState<ClientToolOutput | null>(null);
   const [runError, setRunError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
+  const [doneSec, setDoneSec] = useState<string | null>(null);
+  const [dirty, setDirty] = useState(false);
+  const [previewTarget, setPreviewTarget] = useState<FilePreviewTarget | null>(null);
+  const [itemCopiedIdx, setItemCopiedIdx] = useState<number | null>(null);
   const outRef = useScrollToResult<HTMLDivElement>(!!output && !running && !engine?.liveRun);
   const [runProgress, setRunProgress] = useState(0);
   const [downloading, setDownloading] = useState(false);
@@ -89,6 +95,10 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
     setRunError(null);
     setLoadError(null);
     setEngine(null);
+    setDoneSec(null);
+    setDirty(false);
+    setPreviewTarget(null);
+    setItemCopiedIdx(null);
     setValues(mergeDefaults(fields, presetOptions));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tool.slug, engineCode]);
@@ -124,19 +134,26 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
       const invalid = validateOptions(fields, nextValues);
       if (invalid) {
         setOutput(null);
+        setDoneSec(null);
         setRunError(invalid);
         return;
       }
+      const startedAt = typeof performance !== "undefined" ? performance.now() : Date.now();
       setRunning(true);
+      setDirty(false);
       setRunError(null);
+      setRunProgress(1);
       const ctrl = createSmoothProgress((pct) => setRunProgress(pct), { start: 1, ceiling: 90, intervalMs: 60 });
       try {
         const res = await activeEngine.run({ text: nextText, options: nextValues, files: filesArg ?? localFiles });
         ctrl.finish();
+        const elapsedMs = Math.max(10, (typeof performance !== "undefined" ? performance.now() : Date.now()) - startedAt);
+        setDoneSec((elapsedMs / 1000).toFixed(elapsedMs < 1000 ? 2 : 1));
         setOutput(res);
       } catch (err) {
         ctrl.stop();
         setOutput(null);
+        setDoneSec(null);
         setRunError(err instanceof Error ? err.message : "Processing failed.");
       } finally {
         setRunning(false);
@@ -144,12 +161,6 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
     },
     [fields, localFiles]
   );
-
-  useEffect(() => {
-    return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-    };
-  }, [previewUrl]);
 
   useEffect(() => {
     if (!output?.file) {
@@ -211,20 +222,39 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
 
   const handleFiles = (list: File[]) => {
     setLocalFiles(list);
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(list[0] ? URL.createObjectURL(list[0]) : null);
-    if (list.length > 0) void execute(text, withDefaults(fields, values), engine, list);
-    else setOutput(null);
+    setRunError(null);
+    if (list.length === 0) {
+      setOutput(null);
+      setDoneSec(null);
+      setDirty(false);
+      return;
+    }
+    if (engine?.liveRun) {
+      void execute(text, withDefaults(fields, values), engine, list);
+    } else if (output) {
+      setDirty(true);
+    }
+  };
+
+  const handleValuesChange = (next: OptionValues) => {
+    setValues(next);
+    if (output && !engine?.liveRun) setDirty(true);
+  };
+
+  const handleTextChange = (next: string) => {
+    setText(next);
+    if (output && !engine?.liveRun) setDirty(true);
   };
 
   const handleReset = () => {
     setText("");
     setLocalFiles([]);
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    setPreviewUrl(null);
     setValues(mergeDefaults(fields, presetOptions));
     setOutput(null);
     setRunError(null);
+    setDoneSec(null);
+    setDirty(false);
+    setPreviewTarget(null);
   };
 
   if (loadError) {
@@ -236,8 +266,80 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
     );
   }
 
+  const explicitBatch: ClientBatchItem[] = output?.items ?? [];
+  const isBinaryOut = Boolean(
+    output?.file &&
+      (output.file.mime.startsWith("image/") ||
+        output.file.mime === "application/zip" ||
+        output.file.mime === "application/pdf")
+  );
+  const singleSynthesized: ClientBatchItem[] =
+    explicitBatch.length === 0 && output && (showFiles ? (output.file || output.text) : (output.file && (!report || isBinaryOut)))
+      ? (() => {
+          const rawText = (output.text ?? "").trim();
+          const isJson = rawText.startsWith("{") || rawText.startsWith("[");
+          const fallbackBase = (localFiles[0]?.name ?? detail.tool.slug).replace(/\.[^.]+$/, "");
+          const outName = output.file?.name ?? `${fallbackBase}.${isJson ? "json" : "txt"}`;
+          const mime = output.file?.mime ?? (outName.endsWith(".json") ? "application/json" : "text/plain");
+          const fileBlob = output.file
+            ? output.file.content instanceof Blob
+              ? output.file.content
+              : new Blob([output.file.content], { type: output.file.mime })
+            : new Blob([output.text ?? ""], { type: `${mime};charset=utf-8` });
+          return [
+            {
+              input: localFiles[0]?.name ?? outName,
+              status: "ok" as const,
+              outputName: outName,
+              mime,
+              sizeBytes: fileBlob.size,
+              blob: fileBlob,
+              text: output.text,
+            },
+          ];
+        })()
+      : [];
+  const batchItems: ClientBatchItem[] = explicitBatch.length > 0 ? explicitBatch : singleSynthesized;
+  const hasBatch = batchItems.length > 0;
+  const okBatch = batchItems.filter((item) => item.status === "ok");
+
+  const doneBadge = !engine?.liveRun && doneSec && output ? (
+    <span data-testid="done-in-badge" className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+      {t("workspace.doneIn", { sec: doneSec })}
+    </span>
+  ) : null;
+
+  const staleBanner = dirty && output && !running && !engine?.liveRun ? (
+    <AppAlert role="status" data-testid="stale-result-banner" className="border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300">
+      <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+      <AppAlertTitle>{t("workspace.settingsChanged")}</AppAlertTitle>
+    </AppAlert>
+  ) : null;
+
+  const openSinglePreview = () => {
+    if (!output?.file) return;
+    const blob =
+      output.file.content instanceof Blob
+        ? output.file.content
+        : new Blob([output.file.content], { type: output.file.mime });
+    setPreviewTarget({ file: blob, filename: output.file.name });
+  };
+
   const outputActions = (output?.text || output?.file) ? (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
+      {output?.file && !output?.text && isPreviewableFile(output.file.name) && (
+        <AppButton
+          type="button"
+          size="sm"
+          variant="outline"
+          data-testid="client-result-preview"
+          leftIcon={<Eye className="h-3.5 w-3.5" />}
+          onClick={openSinglePreview}
+        >
+          {t("nUp.previewFile")}
+        </AppButton>
+      )}
       {output?.text && (
         <AppButton
           type="button"
@@ -294,8 +396,6 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
         )}
       </div>
 
-      {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={running} />}
-
       {showFiles && (
         <div className="space-y-3">
           <FileDropzone
@@ -307,19 +407,222 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
             disabled={running}
             maxFileMb={MAX_LOCAL_FILE_MB}
           />
-          {previewUrl && localFiles[0]?.type.startsWith("image/") && (
-            <img src={previewUrl} alt={localFiles[0].name} className="max-h-[420px] rounded-2xl border bg-background object-contain" />
-          )}
-          {previewUrl && localFiles[0]?.type === "application/pdf" && (
-            <iframe src={previewUrl} title={tool.name} className="h-[520px] w-full rounded-2xl border bg-background" />
-          )}
         </div>
       )}
 
-      {report ? (
+      {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={handleValuesChange} disabled={running} />}
+
+      {showFiles && (
+        <>
+          <div className="space-y-3 border-t border-border/50 pt-4 sm:pt-5">
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
+                {!running && reason
+                  ? reason
+                  : localFiles.length > 0
+                    ? `${localFiles.length} file(s) ready on device`
+                    : ""}
+              </p>
+              <div className="flex flex-wrap items-center justify-end gap-2.5">
+                <AppButton type="button" variant="secondary" size="default" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={handleReset}>
+                  {t("workspace.clear")}
+                </AppButton>
+                {!engine?.liveRun && (
+                  <AppButton
+                    type="button"
+                    size="default"
+                    className="w-full sm:w-auto"
+                    loading={running}
+                    loadingText={`${t("workspace.processing")} ${runProgress}%`}
+                    disabled={!engine || running || !!reason}
+                    leftIcon={<Sparkles className="h-4 w-4" />}
+                    onClick={() => void execute(text, withDefaults(fields, values), engine)}
+                  >
+                    {localFiles.length > 1 ? `${t("workspace.run")} (${localFiles.length})` : t("workspace.run")}
+                  </AppButton>
+                )}
+              </div>
+            </div>
+
+            {running && <ActivityProgress label={t("workspace.processing")} percent={runProgress} />}
+            {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
+          </div>
+
+          {runError && (
+            <AppAlert variant="destructive" role="alert">
+              <AlertTriangle className="h-4 w-4" />
+              <AppAlertTitle>{runError}</AppAlertTitle>
+            </AppAlert>
+          )}
+        </>
+      )}
+
+      {staleBanner}
+
+      {hasBatch ? (
+        <section
+          ref={outRef}
+          data-testid="client-batch-results"
+          aria-live="polite"
+          aria-label="Result"
+          className="scroll-mt-20 space-y-4 rounded-2xl border border-emerald-500/25 bg-gradient-to-b from-emerald-500/[0.07] via-card to-card p-4 shadow-sm sm:p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 ring-1 ring-inset ring-emerald-500/25 dark:text-emerald-400" aria-hidden="true">
+                <CheckCircle2 className="h-5 w-5" />
+              </span>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base font-semibold">
+                    {t(batchItems.length === 1 ? "workspace.readyResultsOne" : "workspace.readyResults", { count: batchItems.length })}
+                  </h3>
+                  {doneBadge}
+                </div>
+                <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  {t("workspace.processedLocally")}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {okBatch.length > 1 && output?.text && (
+                <AppButton
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  onClick={handleCopy}
+                >
+                  {copied ? t("workspace.copied") : t("workspace.copy")}
+                </AppButton>
+              )}
+              {okBatch.length > 1 && output?.text && output?.file ? (
+                <AppButton
+                  type="button"
+                  size="default"
+                  loading={downloading}
+                  loadingText={t("workspace.downloading")}
+                  leftIcon={<Download className="h-4 w-4" />}
+                  onClick={() => void handleDownload()}
+                >
+                  {t("workspace.download")}
+                </AppButton>
+              ) : okBatch.length > 1 && output?.file ? (
+                <AppButton
+                  type="button"
+                  size="default"
+                  loading={downloading}
+                  loadingText={t("workspace.downloading")}
+                  leftIcon={<Archive className="h-4 w-4" />}
+                  onClick={() => void handleDownload()}
+                >
+                  {t("workspace.downloadAllZip", { count: okBatch.length })}
+                </AppButton>
+              ) : null}
+            </div>
+          </div>
+
+          <ul className="space-y-2">
+            {batchItems.map((item, idx) => {
+              const failed = item.status === "error";
+              const displayName = failed ? item.input : (item.outputName ?? item.input);
+              return (
+                <li
+                  key={`${item.input}-${idx}`}
+                  data-testid={`client-result-row-${idx}`}
+                  className={cn(
+                    "space-y-2 rounded-xl border p-3 sm:p-3.5",
+                    failed ? "border-destructive/50 bg-destructive/5" : "border-border/60 bg-background/60",
+                  )}
+                >
+                  <div className="flex flex-wrap items-center gap-3">
+                    <FileTypeTile filename={displayName} status={failed ? "error" : undefined} />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold sm:text-[15px]" title={displayName}>
+                        {displayName}
+                      </p>
+                      {failed ? (
+                        <p className="break-words text-xs font-medium text-destructive">{item.error}</p>
+                      ) : (
+                        <p className="text-xs text-muted-foreground">
+                          {item.sizeBytes !== undefined ? formatBytes(item.sizeBytes) : ""}
+                          {item.summary ? ` · ${item.summary}` : ""}
+                        </p>
+                      )}
+                    </div>
+
+                    {!failed && (
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        {item.blob && isPreviewableFile(displayName) && (
+                          <AppButton
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            data-testid={`client-result-preview-${idx}`}
+                            title={t("nUp.previewFile")}
+                            className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
+                            leftIcon={<Eye className="h-3.5 w-3.5" />}
+                            onClick={() => setPreviewTarget({ file: item.blob!, filename: displayName, subtitle: item.input })}
+                          >
+                            <span className="sr-only sm:not-sr-only">{t("nUp.previewFile")}</span>
+                          </AppButton>
+                        )}
+                        {item.text !== undefined && (
+                          <AppButton
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            title={t("workspace.copy")}
+                            className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-2.5"
+                            leftIcon={itemCopiedIdx === idx ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                            onClick={async () => {
+                              try {
+                                await navigator.clipboard.writeText(item.text ?? "");
+                                setItemCopiedIdx(idx);
+                                window.setTimeout(() => setItemCopiedIdx((c) => (c === idx ? null : c)), 1500);
+                              } catch { /* ignore */ }
+                            }}
+                          >
+                            <span className="sr-only sm:not-sr-only">{itemCopiedIdx === idx ? t("workspace.copied") : t("workspace.copy")}</span>
+                          </AppButton>
+                        )}
+                        {item.blob && (
+                          <AppButton
+                            type="button"
+                            variant="default"
+                            size="sm"
+                            data-testid={`client-result-download-${idx}`}
+                            title={t("workspace.download")}
+                            className="h-9 w-9 gap-0 rounded-xl px-0 shadow-sm shadow-primary/25 sm:w-auto sm:gap-1.5 sm:px-3.5"
+                            leftIcon={<Download className="h-3.5 w-3.5" />}
+                            onClick={() => saveBlobAs(item.blob!, displayName)}
+                          >
+                            <span className="sr-only sm:not-sr-only">{t("workspace.download")}</span>
+                          </AppButton>
+                        )}
+                      </div>
+                    )}
+                  </div>
+
+                  {!failed && item.text !== undefined && (
+                    <pre className="max-h-48 overflow-auto rounded-lg border border-border/50 bg-muted/30 p-3 font-mono text-xs whitespace-pre-wrap break-all">
+                      {item.text}
+                    </pre>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : report ? (
         <div ref={outRef} className="scroll-mt-20 space-y-3" data-testid="client-report">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-medium">{engine?.outputLabel ?? t("workspace.output")}</h3>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h3 className="text-sm font-medium">{engine?.outputLabel ?? t("workspace.output")}</h3>
+              {doneBadge}
+            </div>
             {outputActions}
           </div>
           <section aria-live="polite" aria-label="Result" className="rounded-2xl border border-border/60 bg-muted/30 p-3.5 sm:p-5">
@@ -327,15 +630,18 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           </section>
         </div>
       ) : output?.file && !output?.text ? (
-        <div ref={outRef} className="scroll-mt-20 space-y-3">
+        <div ref={outRef} className="scroll-mt-20 space-y-3" data-testid="client-file-result">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-medium">{engine?.outputLabel ?? t("workspace.output")}</h3>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h3 className="text-sm font-medium">{engine?.outputLabel ?? t("workspace.output")}</h3>
+              {doneBadge}
+            </div>
             {outputActions}
           </div>
           <div className="rounded-2xl border border-border/60 bg-muted/30 p-4 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-medium">
+            <div className="flex flex-wrap items-center gap-2 text-sm font-medium">
               <FileIcon className="h-4 w-4 text-primary" aria-hidden="true" />
-              <span>{output.file.name}</span>
+              <span className="min-w-0 truncate">{output.file.name}</span>
               {output.file.content instanceof Blob && (
                 <span className="text-xs text-muted-foreground">({formatBytes(output.file.content.size)})</span>
               )}
@@ -355,7 +661,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
               id="client-tool-input"
               label={inputLabel ?? engine?.inputLabel ?? t("workspace.input")}
               value={text}
-              onChange={setText}
+              onChange={handleTextChange}
               placeholder={inputPlaceholder ?? engine?.inputPlaceholder ?? t("workspace.inputPlaceholder")}
               rows={10}
               max={MAX_TEXT}
@@ -378,6 +684,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
               rows={engine?.hideTextInput ? 5 : 10}
               textareaClassName="rounded-2xl border-border/80 bg-muted/30 p-4 font-mono text-sm"
             />
+            {doneBadge && <div className="mt-1.5">{doneBadge}</div>}
           </div>
         </div>
       )}
@@ -393,38 +700,46 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
         </div>
       )}
 
-      {running && <ActivityProgress label={t("workspace.processing")} percent={runProgress} />}
-      {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
+      {!showFiles && (
+        <>
+          {running && <ActivityProgress label={t("workspace.processing")} percent={runProgress} />}
+          {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
 
-      {runError && (
-        <AppAlert variant="destructive" role="alert">
-          <AlertTriangle className="h-4 w-4" />
-          <AppAlertTitle>{runError}</AppAlertTitle>
-        </AppAlert>
+          {runError && (
+            <AppAlert variant="destructive" role="alert">
+              <AlertTriangle className="h-4 w-4" />
+              <AppAlertTitle>{runError}</AppAlertTitle>
+            </AppAlert>
+          )}
+
+          <div className="flex flex-col-reverse gap-3 border-t border-border/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
+              {!running && reason ? reason : ""}
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
+              <AppButton type="button" variant="secondary" size="default" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={handleReset}>
+                {t("workspace.clear")}
+              </AppButton>
+              {!engine?.liveRun && (
+                <AppButton
+                  type="button"
+                  size="default"
+                  className="w-full sm:w-auto"
+                  loading={running}
+                  loadingText={`${t("workspace.processing")} ${runProgress}%`}
+                  disabled={!engine || running || !!reason}
+                  leftIcon={<Sparkles className="h-4 w-4" />}
+                  onClick={() => void execute(text, withDefaults(fields, values), engine)}
+                >
+                  {t("workspace.run")}
+                </AppButton>
+              )}
+            </div>
+          </div>
+        </>
       )}
 
-      <div className="flex flex-col-reverse gap-3 border-t border-border/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
-          {!running && reason ? reason : ""}
-        </p>
-        <div className="flex flex-wrap items-center justify-end gap-2.5">
-          <AppButton type="button" variant="secondary" size="default" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={handleReset}>
-            {t("workspace.clear")}
-          </AppButton>
-          {!engine?.liveRun && (
-            <AppButton
-              type="button"
-              size="default"
-              loading={running}
-              disabled={!engine || !!reason}
-              leftIcon={<Play className="h-4 w-4" />}
-              onClick={() => void execute(text, withDefaults(fields, values), engine)}
-            >
-              {t("workspace.run")}
-            </AppButton>
-          )}
-        </div>
-      </div>
+      <FilePreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
     </AppCard>
   );
 }

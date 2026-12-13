@@ -1,7 +1,6 @@
 /* 12 Colour Filters, Convolutions & Adjustments (port of image_filters.py). */
 import { type RgbaImage } from "../shared/img-canvas";
-import { needInputs } from "../shared/tabular";
-import { RASTER_EXT, clampByte, decodeImageEx, encodeImageEx, finishFiles, gaussianBlurRgba, hexRgba, stemName, type ImgHandler } from "./common";
+import { RASTER_EXT, clampByte, decodeImageEx, encodeImageEx, gaussianBlurRgba, hexRgba, runImageBatch, stemName, type ImgHandler } from "./common";
 
 function boxBlurRgba(img: RgbaImage, radius: number): RgbaImage {
   const r = Math.max(1, Math.min(30, Math.round(radius)));
@@ -71,18 +70,19 @@ function hslToRgb(h: number, s: number, l: number): [number, number, number] {
   return [clampByte(hue2rgb(p, q, h + 1 / 3) * 255), clampByte(hue2rgb(p, q, h) * 255), clampByte(hue2rgb(p, q, h - 1 / 3) * 255)];
 }
 
-async function mapSingle(files: File[], suffix: string, transform: (im: RgbaImage) => RgbaImage) {
-  const up = await needInputs(files, 1, 1, RASTER_EXT, "image");
-  const dec = await decodeImageEx(up[0].bytes, up[0].name);
-  const out = transform(dec.frames[0]);
-  const enc = await encodeImageEx(out, dec.format.toLowerCase());
-  return finishFiles([{ name: `${stemName(up[0].name)}-${suffix}.${enc.ext}`, bytes: enc.bytes, mime: enc.mime }]);
+function mapImages(files: File[], suffix: string, transform: (im: RgbaImage) => RgbaImage) {
+  return runImageBatch(files, 20, RASTER_EXT, "image", `${suffix}-images.zip`, async (f) => {
+    const dec = await decodeImageEx(f.bytes, f.name);
+    const out = transform(dec.frames[0]);
+    const enc = await encodeImageEx(out, dec.format.toLowerCase());
+    return { name: `${stemName(f.name)}-${suffix}.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
+  });
 }
 
 export const FILTER_HANDLERS: Record<string, ImgHandler> = {
   "grayscale-image": (p, f) => {
     const k = Math.max(0, Math.min(1, Number(p.strength ?? 100) / 100));
-    return mapSingle(f, "gray", (im) => {
+    return mapImages(f, "gray", (im) => {
       const out = new Uint8Array(im.rgba);
       for (let i = 0; i < out.length; i += 4) {
         const y = 0.299 * out[i] + 0.587 * out[i + 1] + 0.114 * out[i + 2];
@@ -97,7 +97,7 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
   "black-and-white-image": (p, f) => {
     const thr = Math.max(0, Math.min(255, Number(p.threshold ?? 128)));
     const dither = String(p.dither ?? "none");
-    return mapSingle(f, "bw", (im) => {
+    return mapImages(f, "bw", (im) => {
       const w = im.width, h = im.height;
       const gray = new Float32Array(w * h);
       for (let i = 0; i < w * h; i++) {
@@ -136,7 +136,7 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
 
   "invert-image-colors": (p, f) => {
     const k = Math.max(0, Math.min(1, Number(p.strength ?? 100) / 100));
-    return mapSingle(f, "inverted", (im) => {
+    return mapImages(f, "inverted", (im) => {
       const out = new Uint8Array(im.rgba);
       for (let i = 0; i < out.length; i += 4) {
         out[i] = clampByte(out[i] * (1 - k) + (255 - out[i]) * k);
@@ -149,7 +149,7 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
 
   "sepia-filter": (p, f) => {
     const k = Math.max(0, Math.min(1, Number(p.strength ?? 100) / 100));
-    return mapSingle(f, "sepia", (im) => {
+    return mapImages(f, "sepia", (im) => {
       const out = new Uint8Array(im.rgba);
       for (let i = 0; i < out.length; i += 4) {
         const r = out[i], g = out[i + 1], b = out[i + 2];
@@ -167,14 +167,14 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
   "blur-image": (p, f) => {
     const radius = Number(p.radius ?? 4);
     const kind = String(p.kind ?? "gaussian");
-    return mapSingle(f, "blurred", (im) => (kind === "box" ? boxBlurRgba(im, radius) : gaussianBlurRgba(im, radius)));
+    return mapImages(f, "blurred", (im) => (kind === "box" ? boxBlurRgba(im, radius) : gaussianBlurRgba(im, radius)));
   },
 
   "sharpen-image": (p, f) => {
     const amount = Number(p.amount ?? 150) / 100;
     const radius = Number(p.radius ?? 2);
     const thr = Number(p.threshold ?? 3);
-    return mapSingle(f, "sharpened", (im) => {
+    return mapImages(f, "sharpened", (im) => {
       const blurred = gaussianBlurRgba(im, Math.max(1, radius));
       const out = new Uint8Array(im.rgba);
       for (let i = 0; i < out.length; i += 4) {
@@ -190,7 +190,7 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
   "adjust-brightness-contrast": (p, f) => {
     const bFactor = Math.max(0, 1 + Number(p.brightness ?? 0) / 100);
     const cFactor = Math.max(0, 1 + Number(p.contrast ?? 0) / 100);
-    return mapSingle(f, "adjusted", (im) => {
+    return mapImages(f, "adjusted", (im) => {
       const out = new Uint8Array(im.rgba);
       for (let i = 0; i < out.length; i += 4) {
         for (let c = 0; c < 3; c++) {
@@ -205,7 +205,7 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
   "adjust-saturation-hue": (p, f) => {
     const satMult = Math.max(0, 1 + Number(p.saturation ?? 0) / 100);
     const hueShift = Number(p.hue ?? 0) / 360;
-    return mapSingle(f, "colors", (im) => {
+    return mapImages(f, "colors", (im) => {
       const out = new Uint8Array(im.rgba);
       for (let i = 0; i < out.length; i += 4) {
         const [h, s, l] = rgbToHsl(out[i], out[i + 1], out[i + 2]);
@@ -220,7 +220,7 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
     const gamma = Math.max(0.1, Number(p.gamma ?? 1));
     const lut = new Uint8Array(256);
     for (let i = 0; i < 256; i++) lut[i] = clampByte(Math.pow(i / 255, 1 / gamma) * 255);
-    return mapSingle(f, "gamma", (im) => {
+    return mapImages(f, "gamma", (im) => {
       const out = new Uint8Array(im.rgba);
       for (let i = 0; i < out.length; i += 4) {
         out[i] = lut[out[i]]; out[i + 1] = lut[out[i + 1]]; out[i + 2] = lut[out[i + 2]];
@@ -231,7 +231,7 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
 
   "pixelate-image": (p, f) => {
     const block = Math.max(2, Math.round(Number(p.block ?? 12)));
-    return mapSingle(f, "pixelated", (im) => {
+    return mapImages(f, "pixelated", (im) => {
       const w = im.width, h = im.height;
       const out = new Uint8Array(im.rgba);
       for (let by = 0; by < h; by += block) {
@@ -261,7 +261,7 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
   "vignette-filter": (p, f) => {
     const strength = Math.max(0, Math.min(1, Number(p.strength ?? 60) / 100));
     const size = Math.max(0.1, Number(p.size ?? 65) / 100);
-    return mapSingle(f, "vignette", (im) => {
+    return mapImages(f, "vignette", (im) => {
       const w = im.width, h = im.height;
       const out = new Uint8Array(im.rgba);
       const cx = w / 2, cy = h / 2;
@@ -284,7 +284,7 @@ export const FILTER_HANDLERS: Record<string, ImgHandler> = {
   "duotone-filter": (p, f) => {
     const dark = hexRgba(p.dark, [25, 25, 112, 255]);
     const light = hexRgba(p.light, [255, 215, 0, 255]);
-    return mapSingle(f, "duotone", (im) => {
+    return mapImages(f, "duotone", (im) => {
       const out = new Uint8Array(im.rgba);
       for (let i = 0; i < out.length; i += 4) {
         const lum = (0.299 * out[i] + 0.587 * out[i + 1] + 0.114 * out[i + 2]) / 255;

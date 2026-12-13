@@ -58,9 +58,15 @@ class CatalogApiTest extends AbstractApiTest {
 
         JsonNode d = body(mvc.perform(get("/api/v1/public/tools/resize-image")).andExpect(status().isOk()).andReturn()).path("data");
         assertThat(d.path("tool").path("name").asText()).isEqualTo("Resize Image");
-        assertThat(d.path("definition").path("files").path("max").asInt()).isEqualTo(1);
+        assertThat(d.path("definition").path("files").path("max").asInt()).isEqualTo(20);
         assertThat(d.path("definition").path("options")).isNotEmpty();
         assertThat(d.path("canonicalUrl").asText()).isEqualTo("https://example.test/resize-image");
+
+        for (String multiImgSlug : new String[]{"crop-image", "image-to-base64", "blur-image-region", "image-metadata-viewer", "split-image-grid", "favicon-generator", "color-palette-extractor"}) {
+            JsonNode md = body(mvc.perform(get("/api/v1/public/tools/" + multiImgSlug)).andExpect(status().isOk()).andReturn()).path("data");
+            assertThat(md.path("definition").path("files").path("min").asInt()).as(multiImgSlug).isEqualTo(1);
+            assertThat(md.path("definition").path("files").path("max").asInt()).as(multiImgSlug).isEqualTo(20);
+        }
 
         JsonNode khTool = body(mvc.perform(get("/api/v1/public/tools/jpg-to-png").header("Accept-Language", "kh")).andExpect(status().isOk()).andReturn()).path("data");
         assertThat(khTool.path("tool").path("name").asText()).isEqualTo("បំលែង JPG ទៅជា PNG");
