@@ -1,3 +1,4 @@
+import { formatPageNumber, LEGACY_LAYOUT_STYLE, layoutPageNumber, layoutWatermark, watermarkStyleById, type WatermarkFont } from "./watermark-styles";
 import { StandardFonts, degrees } from "@cantoo/pdf-lib";
 import {
   embedRasterImage,
@@ -16,11 +17,14 @@ export async function addPageNumbersToPdf(
   file: File,
   options: {
     position: "bottom-center" | "bottom-right" | "bottom-left" | "top-center" | "top-right" | "top-left";
-    format: "n" | "n-of-total" | "page-n";
+    format: string;
     startNumber: number;
     fontSize: number;
     colorHex: string;
     margin: number;
+    /** Drag offset, % of the page (x right, y down). */
+    offsetX?: number;
+    offsetY?: number;
     pages?: string;
     password?: string;
   },
@@ -39,22 +43,10 @@ export async function addPageNumbersToPdf(
     const page = doc.getPage(pageIdx);
     const { width, height } = page.getSize();
     const num = start + i;
-    const rawText =
-      options.format === "n-of-total"
-        ? `${num} / ${start + indices.length - 1}`
-        : options.format === "page-n"
-        ? `Page ${num}`
-        : String(num);
+    const rawText = formatPageNumber(options.format, num, start + indices.length - 1);
     const text = winAnsiSafe(rawText);
-    const textW = font.widthOfTextAtSize(text, size);
-    const y = options.position.startsWith("top") ? height - margin - size : margin;
-    const x = options.position.endsWith("left")
-      ? margin
-      : options.position.endsWith("right")
-      ? Math.max(margin, width - margin - textW)
-      : Math.max(margin, (width - textW) / 2);
-
-    page.drawText(text, { x, y, size, font, color });
+    const [op] = layoutPageNumber({ text, position: options.position, size, margin, color: "#000000", offsetX: options.offsetX, offsetY: options.offsetY, pageW: width, pageH: height, measure: (sz) => font.widthOfTextAtSize(text, sz) });
+    if (op.type === "text") page.drawText(op.text, { x: op.x, y: op.y, size, font, color });
   }
   const saved = await doc.save();
   return { filename: `${stemOf(file.name)}_numbered.pdf`, blob: pdfBlob(saved), pageCount: total };
@@ -147,44 +139,50 @@ export async function addWatermarkToPdf(
   file: File,
   options: {
     text: string;
-    layout: "diagonal" | "center" | "tiled";
+    /** Legacy three-way layout; `style` wins when both are given. */
+    layout?: "diagonal" | "center" | "tiled";
+    style?: string;
+    font?: WatermarkFont;
     opacity: number;
     fontSize: number;
-    rotation: number;
+    /** Degrees; defaults to the style's own angle. */
+    rotation?: number;
     colorHex: string;
+    /** Drag offset, % of the page (x right, y down). */
+    offsetX?: number;
+    offsetY?: number;
     pages?: string;
     password?: string;
   },
 ): Promise<GeneratedPdfOutput> {
   const text = winAnsiSafe((options.text || "CONFIDENTIAL").trim() || "CONFIDENTIAL");
+  const style = watermarkStyleById(options.style ?? LEGACY_LAYOUT_STYLE[options.layout ?? "diagonal"]);
+  const fontKey: WatermarkFont = options.font ?? "sans";
   const doc = await loadPdfLibDocument(file, options.password);
-  const font = await doc.embedFont(StandardFonts.HelveticaBold);
+  const font = await doc.embedFont({ sans: StandardFonts.HelveticaBold, serif: StandardFonts.TimesRomanBold, mono: StandardFonts.CourierBold, script: StandardFonts.TimesRomanBoldItalic }[fontKey]);
   const total = doc.getPageCount();
   const indices = parsePageSelection(options.pages, total);
-  const size = Math.max(10, Math.min(120, options.fontSize || 44));
-  const opacity = Math.max(0.05, Math.min(1, options.opacity ?? 0.25));
-  const color = parseHexColor(options.colorHex, [0.55, 0.55, 0.6]);
-  const angle = options.layout === "center" ? 0 : options.rotation ?? 45;
+  const baseSize = Math.max(10, Math.min(120, options.fontSize || 44));
+  const color = parseHexColor(options.colorHex, [0.4, 0.45, 0.55]);
+  const hex = options.colorHex;
 
   for (const idx of indices) {
     const page = doc.getPage(idx);
     const { width, height } = page.getSize();
-    const textW = font.widthOfTextAtSize(text, size);
-    if (options.layout === "tiled") {
-      const stepX = Math.max(160, textW + 60);
-      const stepY = Math.max(130, size * 3.2);
-      for (let y = stepY / 2; y < height; y += stepY) {
-        for (let x = 24; x < width; x += stepX) {
-          page.drawText(text, { x, y, size: Math.round(size * 0.7), font, color, opacity, rotate: degrees(angle) });
-        }
+    const ops = layoutWatermark({
+      text, style, baseSize, opacity: options.opacity ?? style.opacity ?? 0.25, color: hex, font: fontKey,
+      angle: Number.isFinite(options.rotation) ? (options.rotation as number) : style.rotation,
+      offsetX: options.offsetX, offsetY: options.offsetY, pageW: width, pageH: height,
+      measure: (size) => font.widthOfTextAtSize(text, size),
+    });
+    for (const op of ops) {
+      if (op.type === "rect") {
+        page.drawRectangle(op.fill
+          ? { x: op.x, y: op.y, width: op.w, height: op.h, rotate: degrees(op.rot), color, opacity: op.opacity }
+          : { x: op.x, y: op.y, width: op.w, height: op.h, rotate: degrees(op.rot), borderColor: color, borderWidth: op.border, borderOpacity: op.opacity });
+      } else {
+        page.drawText(op.text, { x: op.x, y: op.y, size: op.size, font, color, opacity: op.opacity, rotate: degrees(op.rot) });
       }
-    } else {
-      const rad = (angle * Math.PI) / 180;
-      const cx = width / 2;
-      const cy = height / 2;
-      const x = cx - (textW / 2) * Math.cos(rad);
-      const y = cy - (textW / 2) * Math.sin(rad);
-      page.drawText(text, { x, y, size, font, color, opacity, rotate: degrees(angle) });
     }
   }
   const saved = await doc.save();
@@ -316,4 +314,30 @@ export async function removePdfMetadata(file: File, password?: string): Promise<
   doc.setProducer("");
   const saved = await doc.save();
   return { filename: `${stemOf(file.name)}_clean_meta.pdf`, blob: pdfBlob(saved), pageCount: doc.getPageCount() };
+}
+
+/** Signs one PDF with any number of signatures, each on its own page and position (percent of the page, top-left origin). */
+export async function signPdfWithStamps(
+  file: File,
+  stamps: { page: number; x: number; y: number; w: number; /** height / width of the drawn signature (stretched shape); falls back to the image shape */ ratio?: number; image: Blob }[],
+  password?: string,
+): Promise<GeneratedPdfOutput> {
+  if (stamps.length === 0) throw new Error("Add at least one signature to the page first.");
+  const doc = await loadPdfLibDocument(file, password);
+  const total = doc.getPageCount();
+  const cache = new Map<Blob, Awaited<ReturnType<typeof embedRasterImage>>>();
+  for (const s of stamps) {
+    if (s.page < 1 || s.page > total) continue;
+    let img = cache.get(s.image);
+    if (!img) { img = await embedRasterImage(doc, s.image, "signature.png"); cache.set(s.image, img); }
+    const page = doc.getPage(s.page - 1);
+    const { width, height } = page.getSize();
+    const drawW = Math.max(24, Math.min(width, (s.w / 100) * width));
+    const drawH = Math.min(height, drawW * (s.ratio && s.ratio > 0 ? s.ratio : img.height / Math.max(1, img.width)));
+    const x = Math.max(0, Math.min(width - drawW, (s.x / 100) * width));
+    const y = Math.max(0, Math.min(height - drawH, height - (s.y / 100) * height - drawH));
+    page.drawImage(img, { x, y, width: drawW, height: drawH });
+  }
+  const saved = await doc.save();
+  return { filename: `${stemOf(file.name)}_signed.pdf`, blob: pdfBlob(saved), pageCount: total };
 }

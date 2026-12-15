@@ -9,7 +9,7 @@ import re
 from . import av_common as av
 from . import xkit
 from .audio_tools import FMT as AFMT, hex6
-from .gif_common import zip_bytes
+from .av_common import zip_bytes
 from .xkit import binary, boolean, err, num, rep, sel, stem_of, text, tool
 
 CAT = "video"

@@ -124,7 +124,13 @@ describe("1%–100% progress helpers and ActivityProgress", () => {
     render(<ActivityProgress label="Uploading PDF" detail="2.4 MB" percent={0} />);
     expect(screen.getByRole("status")).toHaveTextContent("Uploading PDF");
     expect(screen.getByRole("status")).toHaveTextContent("1%");
-    expect(screen.getByText("2.4 MB")).toBeInTheDocument();
+    expect(screen.getByTestId("activity-progress-detail")).toHaveTextContent("2.4 MB");
+  });
+
+  it("omits empty footer detail row when neither detail nor totalBytes is provided", () => {
+    render(<ActivityProgress label="Processing..." percent={42} />);
+    expect(screen.getByRole("status")).toHaveTextContent("42%");
+    expect(screen.queryByTestId("activity-progress-detail")).toBeNull();
   });
 });
 

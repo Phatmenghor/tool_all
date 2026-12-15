@@ -33,8 +33,22 @@ function parseOne(spec: XOptionSpec, raw: unknown): unknown {
       throw xErr("INVALID_NUMBER", `${cap(label)} must be a number, not '${String(raw).slice(0, 20)}'.`);
     }
     if (!d.isFinite()) throw xErr("INVALID_NUMBER", `${cap(label)} must be a finite number.`);
-    if (spec.min !== undefined && d.lt(spec.min)) throw xErr("INVALID_RANGE", `${cap(label)} must be between ${spec.min} and ${spec.max}.`);
-    if (spec.max !== undefined && d.gt(spec.max)) throw xErr("INVALID_RANGE", `${cap(label)} must be between ${spec.min} and ${spec.max}.`);
+    if (spec.min !== undefined && d.lt(spec.min)) {
+      throw xErr(
+        "INVALID_RANGE",
+        spec.max !== undefined
+          ? `${cap(label)} must be between ${spec.min} and ${spec.max}.`
+          : `${cap(label)} must be at least ${spec.min}.`,
+      );
+    }
+    if (spec.max !== undefined && d.gt(spec.max)) {
+      throw xErr(
+        "INVALID_RANGE",
+        spec.min !== undefined
+          ? `${cap(label)} must be between ${spec.min} and ${spec.max}.`
+          : `${cap(label)} must be at most ${spec.max}.`,
+      );
+    }
     const isIntSpec =
       typeof spec.default === "number" &&
       Number.isInteger(spec.default) &&
@@ -81,19 +95,28 @@ export function linesOf(s: string, capLines = 5000, keepBlank = false): string[]
 
 export function xkitEngine(
   catalogTools: readonly { slug: string; definition?: { options?: unknown[] } }[],
-  handlers: Record<string, (p: Record<string, any>, files: File[]) => ReportData | TextOut | FileOut | Promise<ReportData | TextOut | FileOut>>,
+  handlers: Record<
+    string,
+    (
+      p: Record<string, any>,
+      files: File[],
+      onProgress?: (percent: number, detail?: string) => void,
+    ) => ReportData | TextOut | FileOut | Promise<ReportData | TextOut | FileOut>
+  >,
 ): Record<string, ReportEngine> {
   const specsBySlug = Object.fromEntries(
     catalogTools.map((t) => [t.slug, (t.definition?.options ?? []) as XOptionSpec[]]),
   );
   return Object.fromEntries(
-    Object.entries(handlers).map(([slug, fn]) => [
-      slug,
-      async (input) => {
-        const specs = specsBySlug[slug] ?? [];
-        const p = parseXkitOptions(specs, input.options);
-        return fn(p, input.files ?? []);
-      },
-    ]),
+    Object.entries(handlers)
+      .filter(([slug]) => slug in specsBySlug)
+      .map(([slug, fn]) => [
+        slug,
+        async (input) => {
+          const specs = specsBySlug[slug] ?? [];
+          const p = parseXkitOptions(specs, input.options);
+          return fn(p, input.files ?? [], input.onProgress);
+        },
+      ]),
   );
 }

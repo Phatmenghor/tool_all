@@ -7,6 +7,7 @@ import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
+import { ToolAssist } from "@/components/tools/tool-assist";
 import { OptionsForm, OptionValues, defaultsFor, serializeOptions, validateOptions } from "@/components/tools/options-form";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { ResultPanel } from "@/components/tools/result-panel";
@@ -106,13 +107,13 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
     if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable && e.total > 0) {
-        setProgress(clampPercent(Math.round((e.loaded / e.total) * 100), 1, 100));
+        setProgress(clampPercent(Math.round((e.loaded / e.total) * 45), 1, 45));
       }
     };
     xhr.upload.onload = () => {
       setPhase("processing");
       smoothRef.current?.stop();
-      smoothRef.current = createSmoothProgress((pct) => setProgress(pct), { start: 1, ceiling: 94, intervalMs: 140 });
+      smoothRef.current = createSmoothProgress((pct) => setProgress(pct), { start: 46, ceiling: 94, intervalMs: 180 });
     };
     xhr.onerror = () => {
       smoothRef.current?.stop();
@@ -165,7 +166,7 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
   }
 
   if (tool.strategy === "CLIENT_SIDE" || (tool.strategy === "HYBRID" && !fileRules)) {
-    return <ClientToolWorkspace detail={detail} />;
+    return <ClientToolWorkspace detail={detail} previewMode={previewMode} />;
   }
 
   return (
@@ -177,7 +178,16 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
       )}
 
       {fileRules && (
-        <FileDropzone label={fileRules.label} accept={fileRules.accept} max={fileRules.max} files={files} onChange={(f) => { setFiles(f); if (phase !== "uploading") reset(); }} disabled={busy} maxFileMb={maxFileMb} />
+        <FileDropzone
+          label={fileRules.label}
+          accept={fileRules.accept}
+          max={fileRules.max}
+          files={files}
+          onChange={(f) => { setFiles(f); if (phase !== "uploading") reset(); }}
+          disabled={busy}
+          maxFileMb={maxFileMb}
+          testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
+        />
       )}
 
       {definition.extraFile && (
@@ -188,6 +198,7 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
         </div>
       )}
 
+      <ToolAssist slug={tool.slug} fieldNames={fields.map((f) => f.name)} files={files} values={values} onChange={setValues} disabled={busy} />
       {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={setValues} disabled={busy} />}
 
       <div className="space-y-3 border-t border-border/50 pt-4 sm:pt-5">
@@ -230,18 +241,12 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
 
       <FilePreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
 
-      {phase === "uploading" && (
+      {(phase === "uploading" || phase === "processing") && (
         <ActivityProgress
-          label={t("workspace.uploading")}
+          label={phase === "uploading" ? t("workspace.uploading") : t("workspace.processing")}
+          detail={phase === "processing" ? t(isText ? "workspace.processingText" : "workspace.processingLong") : undefined}
           percent={progress}
-          totalBytes={files.reduce((s, f) => s + f.size, 0)}
-        />
-      )}
-      {phase === "processing" && (
-        <ActivityProgress
-          label={t("workspace.processing")}
-          detail={t(isText ? "workspace.processingText" : "workspace.processingLong")}
-          percent={progress}
+          totalBytes={phase === "uploading" ? files.reduce((s, f) => s + f.size, 0) : undefined}
         />
       )}
 

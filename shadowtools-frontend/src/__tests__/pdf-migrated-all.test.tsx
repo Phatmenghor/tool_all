@@ -14,7 +14,6 @@ import {
   MIGRATED_PDF_SLUGS,
   MIGRATED_PDF_TOOLS,
   PdfPasswordRequiredError,
-  extractFormFields,
   inspectPdfSummary,
 } from "@/tools/pdf";
 import type { JobResponse, ToolDetail } from "@/types/catalog";
@@ -51,9 +50,9 @@ function makeDetail(slug: string): ToolDetail {
   };
 }
 
-describe("All 49 migrated PDF frontend engines with test-pdfs fixtures", () => {
+describe("Curated 20 migrated PDF frontend engines with test-pdfs fixtures", () => {
   it("registers every migrated PDF tool in MIGRATED_PDF_TOOLS, CLIENT_TOOL_REGISTRY, and CUSTOM_TOOL_UI_REGISTRY", async () => {
-    expect(MIGRATED_PDF_SLUGS.length).toBe(49);
+    expect(MIGRATED_PDF_SLUGS.length).toBe(20);
     for (const slug of MIGRATED_PDF_SLUGS) {
       expect(getCustomToolUi(slug)).toBeTruthy();
       const tool = await loadClientTool(slug);
@@ -62,7 +61,7 @@ describe("All 49 migrated PDF frontend engines with test-pdfs fixtures", () => {
     }
   });
 
-  it("runs merge-pdf, split-pdf, split-pdf-by-page-count, split-pdf-by-file-size with multi-PDF support", async () => {
+  it("runs merge-pdf and split-pdf with multi-PDF support", async () => {
     const f1 = loadFixture("merge-pdf.pdf");
     const f2 = loadFixture("merge-pdf-2.pdf");
     const merged = await MIGRATED_PDF_TOOLS["merge-pdf"].runBatch({
@@ -82,20 +81,14 @@ describe("All 49 migrated PDF frontend engines with test-pdfs fixtures", () => {
     });
     expect(split.length).toBe(6);
 
-    const byCount = await MIGRATED_PDF_TOOLS["split-pdf-by-page-count"].runBatch({
-      items: [{ file: loadFixture("split-pdf-by-page-count.pdf") }],
-      values: { pagesPerFile: 2 },
-    });
-    expect(byCount).toHaveLength(2);
-
-    const bySize = await MIGRATED_PDF_TOOLS["split-pdf-by-file-size"].runBatch({
-      items: [{ file: loadFixture("split-pdf-by-file-size.pdf") }],
-      values: { maxMb: 1 },
-    });
-    expect(bySize.length).toBeGreaterThanOrEqual(1);
+    const one = (values: Record<string, unknown>) => MIGRATED_PDF_TOOLS["split-pdf"].runBatch({ items: [{ file: loadFixture("split-pdf.pdf") }], values });
+    expect((await one({ mode: "every-n", every: 3 })).length).toBe(2); // 4 pages -> 3 + 1
+    expect((await one({ mode: "parts", parts: 2 })).length).toBe(2);
+    expect((await one({ mode: "ranges", ranges: "1-2; 3-4" })).length).toBe(2);
+    expect((await one({ mode: "size", maxMb: 5 })).length).toBeGreaterThanOrEqual(1);
   });
 
-  it("runs delete, extract, rearrange, reverse, rotate, crop, and resize cleanly on multi-PDF batches", async () => {
+  it("runs delete, extract, rearrange, and rotate cleanly on multi-PDF batches", async () => {
     const del = await MIGRATED_PDF_TOOLS["delete-pdf-pages"].runBatch({
       items: [{ file: loadFixture("delete-pdf-pages.pdf") }],
       values: { pages: "1,3" },
@@ -114,12 +107,6 @@ describe("All 49 migrated PDF frontend engines with test-pdfs fixtures", () => {
     });
     expect(rearr[0].kind === "pdf" && rearr[0].pageCount).toBe(4);
 
-    const rev = await MIGRATED_PDF_TOOLS["reverse-pdf-pages"].runBatch({
-      items: [{ file: loadFixture("reverse-pdf-pages.pdf") }, { file: loadFixture("merge-pdf-2.pdf") }],
-      values: {},
-    });
-    expect(rev).toHaveLength(2);
-
     const rot = await MIGRATED_PDF_TOOLS["rotate-pdf"].runBatch({
       items: [{ file: loadFixture("rotate-pdf.pdf") }],
       values: { angle: "90", pages: "1-2" },
@@ -129,35 +116,14 @@ describe("All 49 migrated PDF frontend engines with test-pdfs fixtures", () => {
       expect(loaded.getPage(0).getRotation().angle).toBe(90);
       expect(loaded.getPage(2).getRotation().angle).toBe(0);
     }
-
-    const cropped = await MIGRATED_PDF_TOOLS["crop-pdf"].runBatch({
-      items: [{ file: loadFixture("crop-pdf.pdf") }],
-      values: { top: 20, right: 20, bottom: 20, left: 20 },
-    });
-    expect(cropped[0].kind === "pdf" && cropped[0].pageCount).toBe(4);
-
-    const resized = await MIGRATED_PDF_TOOLS["resize-pdf-pages"].runBatch({
-      items: [{ file: loadFixture("resize-pdf-pages.pdf") }],
-      values: { targetSize: "Letter", orientation: "portrait" },
-    });
-    if (resized[0].kind === "pdf") {
-      const loaded = await PDFDocument.load(await resized[0].blob.arrayBuffer());
-      expect(Math.round(loaded.getPage(0).getSize().width)).toBe(612);
-    }
   });
 
-  it("runs page-numbers, headers/footers, watermark, add-text, add-images, sign, and remove-metadata", async () => {
+  it("runs add-page-numbers, watermark-pdf, and sign-pdf", async () => {
     const numRes = await MIGRATED_PDF_TOOLS["add-page-numbers"].runBatch({
       items: [{ file: loadFixture("add-page-numbers.pdf") }],
       values: { position: "bottom-center", format: "n-of-total", startNumber: 1, fontSize: 11, margin: 24 },
     });
     expect(numRes[0].kind).toBe("pdf");
-
-    const hfRes = await MIGRATED_PDF_TOOLS["add-headers-and-footers"].runBatch({
-      items: [{ file: loadFixture("add-headers-and-footers.pdf") }],
-      values: { headerCenter: "QA Header", footerCenter: "Page {page} of {pages}" },
-    });
-    expect(hfRes[0].kind).toBe("pdf");
 
     const wmRes = await MIGRATED_PDF_TOOLS["watermark-pdf"].runBatch({
       items: [{ file: loadFixture("watermark-pdf.pdf") }],
@@ -165,45 +131,26 @@ describe("All 49 migrated PDF frontend engines with test-pdfs fixtures", () => {
     });
     expect(wmRes[0].kind).toBe("pdf");
 
-    const txtRes = await MIGRATED_PDF_TOOLS["add-text-to-pdf"].runBatch({
-      items: [{ file: loadFixture("add-text-to-pdf.pdf") }],
-      values: { text: "Reviewed Line", pages: "1" },
-    });
-    expect(txtRes[0].kind).toBe("pdf");
-
     const overlayPng = loadFixture("add-images-to-pdf-overlay.png", "image/png");
-    const imgRes = await MIGRATED_PDF_TOOLS["add-images-to-pdf"].runBatch({
-      items: [{ file: loadFixture("add-images-to-pdf.pdf") }],
-      overlayFile: overlayPng,
-      values: { pages: "1", xPercent: 60, yPercent: 75, widthPercent: 25, opacity: 1 },
-    });
-    expect(imgRes[0].kind).toBe("pdf");
-
-    const signTyped = await MIGRATED_PDF_TOOLS["sign-pdf"].runBatch({
+    const stamps = [
+      { page: 1, x: 60, y: 80, w: 26, file: overlayPng },
+      { page: 2, x: 10, y: 20, w: 30, ratio: 0.2, file: overlayPng },
+      { page: 2, x: 50, y: 50, w: 10, ratio: 3, file: overlayPng },
+    ];
+    const signed = await MIGRATED_PDF_TOOLS["sign-pdf"].runBatch({
       items: [{ file: loadFixture("sign-pdf.pdf") }],
-      values: { signerName: "Jane Doe", pages: "last" },
+      values: { signStamps: [stamps] },
     });
-    expect(signTyped[0].kind).toBe("pdf");
+    expect(signed[0].kind).toBe("pdf");
 
-    const signImg = await MIGRATED_PDF_TOOLS["sign-pdf"].runBatch({
+    // no signature placed: a clear message, not a silent unsigned PDF
+    await expect(MIGRATED_PDF_TOOLS["sign-pdf"].runBatch({
       items: [{ file: loadFixture("sign-pdf.pdf") }],
-      signatureBlob: overlayPng,
-      values: { pages: "last" },
-    });
-    expect(signImg[0].kind).toBe("pdf");
-
-    const cleanMeta = await MIGRATED_PDF_TOOLS["remove-pdf-metadata"].runBatch({
-      items: [{ file: loadFixture("remove-pdf-metadata.pdf") }],
-      values: {},
-    });
-    if (cleanMeta[0].kind === "pdf") {
-      const doc = await PDFDocument.load(await cleanMeta[0].blob.arrayBuffer());
-      expect(doc.getTitle() ?? "").toBe("");
-      expect(doc.getAuthor() ?? "").toBe("");
-    }
+      values: { signStamps: [[]] },
+    })).rejects.toThrow(/signature/i);
   });
 
-  it("runs protect-pdf, unlock-pdf (real encrypted PDF), fill-pdf-forms, and flatten-pdf-forms", async () => {
+  it("runs protect-pdf, unlock-pdf (real encrypted PDF), jpg-to-pdf, and png-to-pdf", async () => {
     const encFile = loadFixture("unlock-pdf.pdf");
     await expect(inspectPdfSummary(encFile)).rejects.toThrow(PdfPasswordRequiredError);
 
@@ -231,71 +178,6 @@ describe("All 49 migrated PDF frontend engines with test-pdfs fixtures", () => {
       expect(reUnlocked[0].kind).toBe("pdf");
     }
 
-    const formPdf = loadFixture("fill-pdf-forms.pdf");
-    const formInfo = await inspectPdfSummary(formPdf);
-    expect(formInfo.formFields.map((f) => f.name)).toContain("full_name");
-
-    const filled = await MIGRATED_PDF_TOOLS["fill-pdf-forms"].runBatch({
-      items: [{ file: formPdf }],
-      formValues: { full_name: "Bob Builder", email: "bob@example.com", agree_terms: true, plan: "Enterprise" },
-      values: { flattenAfterFill: false },
-    });
-    if (filled[0].kind === "pdf") {
-      const doc = await PDFDocument.load(await filled[0].blob.arrayBuffer());
-      const fields = extractFormFields(doc);
-      expect(fields.find((f) => f.name === "full_name")?.value).toBe("Bob Builder");
-    }
-
-    const flattened = await MIGRATED_PDF_TOOLS["flatten-pdf-forms"].runBatch({
-      items: [{ file: loadFixture("flatten-pdf-forms.pdf") }],
-      values: {},
-    });
-    if (flattened[0].kind === "pdf") {
-      const doc = await PDFDocument.load(await flattened[0].blob.arrayBuffer());
-      expect(extractFormFields(doc)).toHaveLength(0);
-    }
-  });
-
-  it("runs metadata-viewer, extract-text, to-txt, to-markdown, to-json, to-csv, comparison, image->pdf, and text->pdf", async () => {
-    const mv = await MIGRATED_PDF_TOOLS["pdf-metadata-viewer"].runBatch({
-      items: [{ file: loadFixture("pdf-metadata-viewer.pdf") }],
-      values: {},
-    });
-    expect(mv[0].kind === "json" && mv[0].json.title).toBe("Annual Financial Review");
-
-    const et = await MIGRATED_PDF_TOOLS["extract-pdf-text"].runBatch({
-      items: [{ file: loadFixture("extract-pdf-text.pdf") }],
-      values: {},
-    });
-    expect(et[0].kind === "text" && et[0].text).toContain("Extract Pdf Text");
-
-    const md = await MIGRATED_PDF_TOOLS["pdf-to-markdown"].runBatch({
-      items: [{ file: loadFixture("pdf-to-markdown.pdf") }],
-      values: {},
-    });
-    expect(md[0].kind === "text" && md[0].text).toContain("Page 1");
-
-    const js = await MIGRATED_PDF_TOOLS["pdf-to-json"].runBatch({
-      items: [{ file: loadFixture("pdf-to-json.pdf") }],
-      values: {},
-    });
-    expect(js[0].kind === "json" && js[0].json.pageCount).toBe(4);
-
-    const csv = await MIGRATED_PDF_TOOLS["pdf-to-csv"].runBatch({
-      items: [{ file: loadFixture("pdf-to-csv.pdf") }],
-      values: {},
-    });
-    expect(csv[0].kind === "tables" && csv[0].tables.length).toBeGreaterThanOrEqual(2);
-
-    const cmp = await MIGRATED_PDF_TOOLS["pdf-comparison"].runBatch({
-      items: [{ file: loadFixture("pdf-comparison.pdf") }, { file: loadFixture("pdf-comparison-b.pdf") }],
-      values: { ignoreWhitespace: true },
-    });
-    expect(cmp[0].kind === "comparison" && cmp[0].comparison.identicalText).toBe(false);
-    if (cmp[0].kind === "comparison") {
-      expect(cmp[0].comparison.pagesWithChanges).toBeGreaterThanOrEqual(1);
-    }
-
     const jpgRes = await MIGRATED_PDF_TOOLS["jpg-to-pdf"].runBatch({
       items: [{ file: loadFixture("jpg-to-pdf.jpg", "image/jpeg") }],
       values: { pageSize: "A4", margin: 16, combine: true },
@@ -307,12 +189,6 @@ describe("All 49 migrated PDF frontend engines with test-pdfs fixtures", () => {
       values: { pageSize: "fit", margin: 12, combine: true },
     });
     expect(pngRes[0].kind === "pdf" && pngRes[0].pageCount).toBe(1);
-
-    const t2p = await MIGRATED_PDF_TOOLS["text-to-pdf"].runBatch({
-      items: [{ file: loadFixture("text-to-pdf.txt", "text/plain") }],
-      values: { pageSize: "A4", fontSize: 11, monospace: false },
-    });
-    expect(t2p[0].kind === "pdf" && t2p[0].pageCount).toBe(1);
   });
 });
 
@@ -340,13 +216,6 @@ describe("BatchPdfTool UI component", () => {
     const results = await waitFor(() => screen.getByTestId("batch-pdf-results"));
     expect(results).toHaveTextContent("merged.pdf");
     expect(results).toHaveTextContent("6 pages");
-  });
-
-  it("renders interactive AcroForm fields automatically when fill-pdf-forms loads a fillable PDF", async () => {
-    render(<BatchPdfTool detail={makeDetail("fill-pdf-forms")} />);
-    fireEvent.change(screen.getByTestId("batch-pdf-file-input"), { target: { files: [loadFixture("fill-pdf-forms.pdf")] } });
-    await waitFor(() => expect(screen.getByDisplayValue("Alice Demo")).toBeInTheDocument());
-    expect(screen.getByDisplayValue("alice@example.com")).toBeInTheDocument();
   });
 });
 
@@ -400,9 +269,9 @@ describe("Unified FilePreviewModal for Dropzone and ResultPanel", () => {
 
     const result: JobResponse = {
       id: "job-zip-1",
-      tool: "extract-pdf-images",
+      tool: "pdf-to-png",
       status: "COMPLETED",
-      filename: "extract-pdf-images_images.zip",
+      filename: "pdf-to-png_images.zip",
       contentType: "application/zip",
       sizeBytes: zipBlob.size,
       downloadUrl: "/api/jobs/job-zip-1/download",

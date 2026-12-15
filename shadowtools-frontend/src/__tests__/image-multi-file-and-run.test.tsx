@@ -66,7 +66,13 @@ describe("Task 1: ClientToolWorkspace Run lifecycle & stale banner", () => {
 
   it("never auto-runs on file upload, disables Run when invalid, shows spinner + Done in + scroll, refreshes on re-Run, and flags stale changes", async () => {
     let resolveRun!: (v: Awaited<ReturnType<ClientTool["run"]>>) => void;
-    const runSpy = vi.fn<ClientTool["run"]>(() => new Promise((res) => { resolveRun = res; }));
+    const runSpy = vi.fn<ClientTool["run"]>(
+      ({ onProgress }) =>
+        new Promise((res) => {
+          onProgress?.(55, "5 / 9");
+          resolveRun = res;
+        }),
+    );
     const mockEngine: ClientTool = {
       engineCode: "resize-image",
       hideTextInput: true,
@@ -93,7 +99,11 @@ describe("Task 1: ClientToolWorkspace Run lifecycle & stale banner", () => {
     await waitFor(() => expect(runBtn).toBeEnabled());
     fireEvent.click(runBtn);
     await waitFor(() => expect(runSpy).toHaveBeenCalledTimes(1));
+    expect(runBtn).toHaveTextContent("Processing…");
+    expect(runBtn).not.toHaveTextContent(/%/);
     expect(screen.getByRole("progressbar")).toBeInTheDocument();
+    expect(screen.getByTestId("activity-progress")).toHaveTextContent("55%");
+    expect(screen.getByTestId("activity-progress-detail")).toHaveTextContent("5 / 9");
 
     await act(async () => {
       resolveRun({ file: { name: "a-resized.png", content: new Blob([makePngBytes().slice().buffer], { type: "image/png" }), mime: "image/png" } });
@@ -138,66 +148,29 @@ describe("Task 1: ClientToolWorkspace Run lifecycle & stale banner", () => {
   });
 });
 
-describe("Task 2: All 8 newly multi-file image engines (1, 3, and mixed good/bad files)", () => {
-  const binaryEight = ["resize-image", "crop-image", "blur-image-region", "split-image-grid", "favicon-generator"] as const;
-  const textEight = ["image-to-base64", "image-metadata-viewer", "color-palette-extractor"] as const;
+describe("Task 2: Multi-file image engines (1, 3, and mixed good/bad files)", () => {
+  const multiFileFive = ["resize-image", "crop-image", "compress-image", "image-editor", "strip-image-metadata"] as const;
 
-  it.each(binaryEight)("%s supports 1 file, 3 files (ZIP), and mixed good+corrupt batches", async (slug) => {
+  it.each(multiFileFive)("%s supports 1 file, 3 files (ZIP), and mixed good+corrupt batches", async (slug) => {
     const fn = IMAGE_ENGINES[slug];
-    const opts = slug === "crop-image" ? { x: 0, y: 0, width: 10, height: 10 } : slug === "split-image-grid" ? { columns: 2, rows: 2 } : {};
+    const opts = slug === "crop-image" ? { x: 0, y: 0, width: 10, height: 10 } : {};
 
     // 1 file: legacy single-file contract preserved (no batchItems)
     const one = (await fn({ text: "", options: opts, files: [pngFile("one.png")] })) as FileOut;
     expect(one).toBeInstanceOf(FileOut);
     expect(one.batchItems).toBeUndefined();
-    if (slug === "split-image-grid") expect(one.filename).toBe("image-pieces.zip");
-    if (slug === "favicon-generator") expect(one.filename).toBe("favicons.zip");
 
-    // 3 files: 3 batchItems, valid ZIP (folder per input for split-image-grid & favicon-generator)
+    // 3 files: 3 batchItems, valid ZIP
     const three = (await fn({ text: "", options: opts, files: [pngFile("a.png"), pngFile("b.png"), pngFile("c.png")] })) as FileOut;
     expect(three.batchItems).toHaveLength(3);
     expect(three.batchItems!.every((r) => r.status === "ok" && r.blob && (r.sizeBytes ?? 0) > 0)).toBe(true);
     const entries = unzipSync(new Uint8Array(await three.blob.arrayBuffer()));
-    const names = Object.keys(entries);
-    if (slug === "split-image-grid" || slug === "favicon-generator") {
-      expect(names.some((n) => n.startsWith("a/"))).toBe(true);
-      expect(names.some((n) => n.startsWith("b/"))).toBe(true);
-      expect(names.some((n) => n.startsWith("c/"))).toBe(true);
-    } else {
-      expect(names).toHaveLength(3);
-    }
+    expect(Object.keys(entries)).toHaveLength(3);
 
     // Mixed good + corrupt: preserves upload order, keeps good files, records clear error on corrupt
     const mixed = (await fn({ text: "", options: opts, files: [pngFile("ok1.png"), corruptJpg("bad.jpg"), pngFile("ok2.png")] })) as FileOut;
     expect(mixed.batchItems?.map((r) => r.status)).toEqual(["ok", "error", "ok"]);
     expect(mixed.batchItems![1].input).toBe("bad.jpg");
-    expect(mixed.batchItems![1].error).toBeTruthy();
-  });
-
-  it.each(textEight)("%s supports 1 file, 3 files (sections / JSON array), and mixed good+corrupt", async (slug) => {
-    const fn = IMAGE_ENGINES[slug];
-
-    // 1 file
-    const one = (await fn({ text: "", options: {}, files: [pngFile("one.png")] })) as TextOut;
-    expect(one).toBeInstanceOf(TextOut);
-    expect(one.batchItems).toBeUndefined();
-
-    // 3 files
-    const three = (await fn({ text: "", options: {}, files: [pngFile("a.png"), pngFile("b.png"), pngFile("c.png")] })) as TextOut;
-    expect(three.batchItems).toHaveLength(3);
-    expect(three.batchItems!.every((r) => r.status === "ok")).toBe(true);
-    if (slug === "image-to-base64") {
-      expect(three.text).toContain("=== a.png ===");
-      expect(three.text).toContain("=== b.png ===");
-      expect(three.text).toContain("=== c.png ===");
-    } else {
-      const parsed = JSON.parse(three.text) as Array<{ file: string }>;
-      expect(parsed.map((x) => x.file)).toEqual(["a.png", "b.png", "c.png"]);
-    }
-
-    // Mixed good + corrupt
-    const mixed = (await fn({ text: "", options: {}, files: [pngFile("good.png"), corruptJpg("corrupt.jpg"), pngFile("good2.png")] })) as TextOut;
-    expect(mixed.batchItems?.map((r) => r.status)).toEqual(["ok", "error", "ok"]);
     expect(mixed.batchItems![1].error).toBeTruthy();
   });
 });
@@ -235,5 +208,57 @@ describe("Task 2.3 & 2.4: Grouped Results UI with Preview, Download, ZIP, and re
 
     fireEvent.click(screen.getByTestId("client-result-preview-0"));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("image-collage-maker handles columns=0 automatic grid, mode=fit/fill, transparent=true, and cell_size > 1200", async () => {
+    // 6 images with columns=0 -> round(sqrt(6) + 0.3) = 3 columns x 2 rows
+    const sixFiles = Array.from({ length: 6 }, (_, i) => pngFile(`p${i + 1}.png`, 20, 10));
+    const autoOut = (await IMAGE_ENGINES["image-collage-maker"]({
+      text: "",
+      options: { columns: 0, cell_size: 200, gap: 10, mode: "fill", background: "#ffffff", transparent: false, format: "png" },
+      files: sixFiles,
+    })) as FileOut;
+    const autoDec = UPNG.decode(new Uint8Array(await autoOut.blob.arrayBuffer()));
+    expect(autoDec.width).toBe(3 * 200 + 4 * 10);
+    expect(autoDec.height).toBe(2 * 200 + 3 * 10);
+
+    // Wide 40x10 red images with mode="fit" + transparent=true -> top-left gap corner is alpha 0 and top of cell (above 10px bar) stays transparent
+    const widePng = (name: string) => {
+      const w = 40;
+      const h = 10;
+      const buf = new Uint8Array(w * h * 4);
+      for (let i = 0; i < buf.length; i += 4) {
+        buf[i] = 220; buf[i + 1] = 38; buf[i + 2] = 38; buf[i + 3] = 255;
+      }
+      return new File([new Uint8Array(UPNG.encode([buf.buffer], w, h, 0)).slice().buffer], name, { type: "image/png" });
+    };
+    const fitOut = (await IMAGE_ENGINES["image-collage-maker"]({
+      text: "",
+      options: { columns: 2, cell_size: 80, gap: 10, mode: "fit", background: "#ffffff", transparent: true, format: "png" },
+      files: [widePng("w1.png"), widePng("w2.png")],
+    })) as FileOut;
+    const fitDec = UPNG.decode(new Uint8Array(await fitOut.blob.arrayBuffer()));
+    const fitRgba = new Uint8Array(UPNG.toRGBA8(fitDec)[0]);
+    expect(fitDec.width).toBe(2 * 80 + 3 * 10);
+    expect(fitDec.height).toBe(1 * 80 + 2 * 10);
+    // Corner pixel (0,0) in transparent gap has alpha = 0
+    expect(fitRgba[3]).toBe(0);
+    // Inside first cell at top-middle (x=50, y=12): scaled height of 40x10 in 80x80 is 20px centered at y=30..50, so y=12 stays transparent (not cropped/filled)
+    const topCellIdx = (12 * fitDec.width + 50) * 4;
+    expect(fitRgba[topCellIdx + 3]).toBe(0);
+    // Center of first cell (x=50, y=50) is opaque red
+    const midCellIdx = (50 * fitDec.width + 50) * 4;
+    expect(fitRgba[midCellIdx]).toBeGreaterThan(200);
+    expect(fitRgba[midCellIdx + 3]).toBe(255);
+
+    // cell_size > 1200 (e.g. 1500) is no longer silently clamped to 1200
+    const bigOut = (await IMAGE_ENGINES["image-collage-maker"]({
+      text: "",
+      options: { columns: 2, cell_size: 1500, gap: 0, mode: "fill", transparent: false, format: "png" },
+      files: [pngFile("b1.png", 10, 10), pngFile("b2.png", 10, 10)],
+    })) as FileOut;
+    const bigDec = UPNG.decode(new Uint8Array(await bigOut.blob.arrayBuffer()));
+    expect(bigDec.width).toBe(3000);
+    expect(bigDec.height).toBe(1500);
   });
 });

@@ -5,11 +5,9 @@ import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { DragEvent, KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
-  Archive,
   ArrowDown,
   ArrowUp,
   Check,
-  CheckCircle2,
   Copy,
   Download,
   Eye,
@@ -17,9 +15,7 @@ import {
   ImagePlus,
   Loader2,
   LockOpen,
-  PenTool,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
   Trash2,
   UploadCloud,
@@ -49,8 +45,15 @@ import {
 } from "@/tools/pdf";
 import type { ToolUiComponentProps } from "@/tools/ui-registry";
 import { ImagePlacer } from "@/components/tools/pdf/image-placer";
+import { SignEditor } from "@/components/tools/pdf/sign-editor";
+import { PagePicker } from "@/components/tools/pdf/page-picker";
+import { SplitPlanner } from "@/components/tools/pdf/split-planner";
+import { WatermarkStylePicker } from "@/components/tools/pdf/watermark-style-picker";
+import { PageNumberLivePreview, WatermarkLivePreview } from "@/components/tools/pdf/tool-live-previews";
+import type { SignStamp } from "@/components/tools/pdf/signature-utils";
 import { TextPlacer } from "@/components/tools/pdf/text-placer";
 import { FilePreviewModal, isPreviewableFile, textCounts, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
+import { AdminTestFilesModal } from "@/components/tools/admin-test-files-modal";
 import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-area";
 import { fileExtLabel, fileKind } from "@/components/tools/file-kind";
 import { HeaderFooterPlacer } from "@/components/tools/pdf/header-footer-placer";
@@ -141,16 +144,15 @@ async function copyToClipboard(text: string): Promise<boolean> {
 /** Option keys that make up one four-side field, in top, right, bottom, left order. */
 const MARGIN_KEY_SETS = [["marginTop", "marginRight", "marginBottom", "marginLeft"], ["top", "right", "bottom", "left"]];
 
-export function BatchPdfTool({ detail }: ToolUiComponentProps) {
+export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentProps) {
   const { t } = useOptionalI18n();
+  const [testPickerOpen, setTestPickerOpen] = useState(false);
+  const [testPickerManual, setTestPickerManual] = useState(false);
   const slug = detail.tool.engineCode || detail.tool.slug;
   const config: MigratedPdfToolConfig | undefined = MIGRATED_PDF_TOOLS[slug];
   const inputId = useId();
   const overlayInputId = useId();
-  const sigInputId = useId();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const sigCanvasRef = useRef<HTMLCanvasElement>(null);
-  const sigDrawingRef = useRef(false);
 
   const [queue, setQueue] = useState<QueuedFileItem[]>([]);
   const [dragging, setDragging] = useState(false);
@@ -161,8 +163,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
     defaultsFromFields(config?.options ?? []),
   );
   const [overlayFile, setOverlayFile] = useState<File | null>(null);
-  const [signatureFile, setSignatureFile] = useState<File | null>(null);
-  const [hasDrawnSignature, setHasDrawnSignature] = useState(false);
+  const [signStamps, setSignStamps] = useState<Record<string, SignStamp[]>>({});
   const [pastedText, setPastedText] = useState("");
   const [viewFile, setViewFile] = useState<FilePreviewTarget | null>(null);
   const [formValues, setFormValues] = useState<Record<string, string | boolean>>({});
@@ -194,8 +195,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
     setDropError(null);
     setFormValues({});
     setOverlayFile(null);
-    setSignatureFile(null);
-    setHasDrawnSignature(false);
+    setSignStamps({});
     setPastedText("");
   }, [slug, config]);
 
@@ -349,16 +349,6 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
     closeModal();
   };
 
-  const getSignatureBlob = async (): Promise<Blob | null> => {
-    if (signatureFile) return signatureFile;
-    if (hasDrawnSignature && sigCanvasRef.current) {
-      return await new Promise<Blob | null>((resolve) =>
-        sigCanvasRef.current!.toBlob((b) => resolve(b), "image/png"),
-      );
-    }
-    return null;
-  };
-
   const handleRun = async () => {
     if (busy) return;
     if (validItems.length < minFiles) {
@@ -387,10 +377,10 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
     smoothRef.current = smooth;
 
     try {
-      const signatureBlob = config.needsSignature ? await getSignatureBlob() : null;
+      const signatureBlob = null;
       const produced = await config.runBatch({
         items: validItems.map((q) => ({ file: q.file, password: q.password })),
-        values: effectiveValues,
+        values: config.needsSignature ? { ...effectiveValues, signStamps: validItems.map((q) => signStamps[q.id] ?? []) } : effectiveValues,
         overlayFile,
         signatureBlob,
         pastedText,
@@ -507,24 +497,6 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
       // Word / Excel / PowerPoint / other files: the shared preview shows them like their app
       setViewFile({ file: res.blob, filename: res.outputName });
     }
-  };
-
-  // Signature pad pointer helpers
-  const canvasPoint = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    return {
-      x: ((e.clientX - rect.left) / Math.max(1, rect.width)) * e.currentTarget.width,
-      y: ((e.clientY - rect.top) / Math.max(1, rect.height)) * e.currentTarget.height,
-    };
-  };
-
-  const clearSigCanvas = () => {
-    const c = sigCanvasRef.current;
-    if (!c) return;
-    const ctx = c.getContext("2d");
-    ctx?.clearRect(0, 0, c.width, c.height);
-    setHasDrawnSignature(false);
-    setSignatureFile(null);
   };
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
@@ -756,7 +728,7 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
               reserveRight
               dragging={dragging}
               disabled={busy}
-              onOpen={() => fileInputRef.current?.click()}
+              onOpen={() => { if (previewMode) { setTestPickerManual(false); setTestPickerOpen(true); } else fileInputRef.current?.click(); }}
               onKeyDown={handleKeyDown}
               onDragOver={(e) => {
                 e.preventDefault();
@@ -782,6 +754,25 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                   }}
                 />
             </UploadDropArea>
+            {previewMode && !busy && (
+              <AppButton type="button" variant="link" size="sm" data-testid="pick-test-file" className="mt-2 h-auto p-0 text-xs" onClick={() => { setTestPickerManual(true); setTestPickerOpen(true); }}>
+                Choose a different test file…
+              </AppButton>
+            )}
+            {previewMode && (
+              <AdminTestFilesModal
+                open={testPickerOpen}
+                onOpenChange={setTestPickerOpen}
+                categorySlug={detail.tool.categorySlug}
+                toolSlug={detail.tool.slug}
+                toolName={detail.tool.name}
+                accept={config.accept.split(",").map((a) => a.trim().toLowerCase()).filter(Boolean)}
+                multiple={maxFiles > 1}
+                autoSelect={!testPickerManual}
+                onSelectFiles={(picked) => void addFiles(picked)}
+                onBrowseLocal={() => fileInputRef.current?.click()}
+              />
+            )}
           </div>
 
           {inspectPercent > 0 && <ActivityProgress label={t("nUp.reading")} percent={inspectPercent} />}
@@ -800,19 +791,13 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                 <li key={item.id} className="flex flex-wrap items-start gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 sm:p-3">
                   <FileTypeTile filename={item.file.name} status={item.status} />
                   <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
-                      <span className="truncate font-medium" title={item.file.name}>
-                        {item.file.name}
-                      </span>
-                      <span className="text-xs text-muted-foreground">· {formatBytes(item.file.size)}</span>
-                      {item.pageCount !== undefined && (
-                        <span className="text-xs text-muted-foreground">· {pagesLabel(item.pageCount)}</span>
-                      )}
-                      {item.dimensionsLabel && (
-                        <span className="text-xs text-muted-foreground">· {item.dimensionsLabel}</span>
-                      )}
+                    <p className="truncate text-sm font-medium" title={item.file.name}>{item.file.name}</p>
+                    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
+                      <span>{formatBytes(item.file.size)}</span>
+                      {item.pageCount !== undefined && <span>· {pagesLabel(item.pageCount)}</span>}
+                      {item.dimensionsLabel && <span>· {item.dimensionsLabel}</span>}
                       {item.status === "inspecting" && (
-                        <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                        <span className="inline-flex items-center gap-1">
                           <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" /> {t("nUp.reading")}
                         </span>
                       )}
@@ -949,62 +934,15 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
           </div>
         )}
 
-        {/* Special Input: Signature Pad for sign-pdf */}
         {config.needsSignature && (
-          <FormSection title="Draw or upload signature" description="Draw below, upload a PNG/JPG signature, or use the typed signature field.">
-            <div className="sm:col-span-2 space-y-2.5">
-              <canvas
-                ref={sigCanvasRef}
-                width={560}
-                height={140}
-                aria-label="Signature drawing pad"
-                onPointerDown={(e) => {
-                  sigDrawingRef.current = true;
-                  const ctx = e.currentTarget.getContext("2d");
-                  if (!ctx) return;
-                  const pt = canvasPoint(e);
-                  ctx.strokeStyle = "#1d4ed8";
-                  ctx.lineWidth = 3;
-                  ctx.lineCap = "round";
-                  ctx.beginPath();
-                  ctx.moveTo(pt.x, pt.y);
-                }}
-                onPointerMove={(e) => {
-                  if (!sigDrawingRef.current) return;
-                  const ctx = e.currentTarget.getContext("2d");
-                  if (!ctx) return;
-                  const pt = canvasPoint(e);
-                  ctx.lineTo(pt.x, pt.y);
-                  ctx.stroke();
-                  setHasDrawnSignature(true);
-                }}
-                onPointerUp={() => {
-                  sigDrawingRef.current = false;
-                }}
-                onPointerLeave={() => {
-                  sigDrawingRef.current = false;
-                }}
-                className="h-32 w-full touch-none rounded-xl border border-border bg-white shadow-2xs"
+          <FormSection title="Sign your PDF" description="Draw, type or upload a signature, drag it where it belongs, and add as many as you need on any page.">
+            <div className="sm:col-span-2">
+              <SignEditor
+                files={validItems.map((q) => ({ id: q.id, name: q.file.name, file: q.file, pageCount: q.pageCount ?? 1 }))}
+                stamps={signStamps}
+                onChange={setSignStamps}
+                disabled={busy}
               />
-              <div className="flex flex-wrap items-center gap-2">
-                <AppButton type="button" variant="outline" size="sm" onClick={clearSigCanvas}>
-                  Clear pad
-                </AppButton>
-                <label
-                  htmlFor={sigInputId}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-xs font-medium hover:bg-muted"
-                >
-                  <PenTool className="h-3.5 w-3.5" aria-hidden="true" />
-                  {signatureFile ? signatureFile.name : "Upload signature image"}
-                </label>
-                <input
-                  id={sigInputId}
-                  type="file"
-                  accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
-                  className="sr-only"
-                  onChange={(e) => setSignatureFile(e.target.files?.[0] ?? null)}
-                />
-              </div>
             </div>
           </FormSection>
         )}
@@ -1121,6 +1059,62 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
             </div>
           </FormSection>
         )}
+        {config.pagePicker && (
+          <FormSection title={config.pagePicker.mode === "order" ? "Drag to reorder" : "Pick pages"} description={config.pagePicker.mode === "order" ? "Drag a page to its new place." : (config.pagePicker.verb === "remove" ? "Tap the pages to remove. Use the buttons for all, odd or even." : "All pages start selected. Tap a page to untick it, or use the buttons for none, odd or even.")}>
+            <div className="sm:col-span-2">
+              <PagePicker
+                file={validItems[0]?.file ?? null}
+                pageCount={validItems[0]?.pageCount ?? 0}
+                mode={config.pagePicker.mode}
+                verb={config.pagePicker.verb}
+                blankMeansAll={config.pagePicker.blankMeansAll}
+                autoSelectAll={config.pagePicker.verb !== "remove"}
+                value={String(effectiveValues[config.pagePicker.key] ?? "")}
+                onChange={(v) => setValues((prev) => ({ ...prev, [config.pagePicker!.key]: v }))}
+                fileCount={validItems.length}
+                disabled={busy}
+              />
+            </div>
+          </FormSection>
+        )}
+        {config.needsSplitPlanner && (
+          <FormSection title="How to split" description="Pick a way to cut the PDF. The result shows before you run.">
+            <div className="sm:col-span-2">
+              <SplitPlanner values={effectiveValues} setValues={(patch) => setValues((prev) => ({ ...prev, ...patch }))} pageCount={validItems[0]?.pageCount} fileCount={validItems.length} disabled={busy} />
+            </div>
+          </FormSection>
+        )}
+        {config.needsWatermarkStyles && (
+          <FormSection title="Choose a style" description="Every card shows your text and colour. Tap one, then fine-tune below.">
+            <div className="sm:col-span-2">
+              <WatermarkStylePicker
+                value={String(values.style ?? "diagonal")}
+                text={String(effectiveValues.text ?? "")}
+                color={String(effectiveValues.colorHex ?? "#64748b")}
+                font={(String(effectiveValues.font ?? "sans")) as "sans" | "serif" | "mono" | "script"}
+                disabled={busy}
+                onChange={(st) => setValues((prev) => ({ ...prev, style: st.id, rotation: st.rotation, ...(st.opacity !== undefined ? { opacity: st.opacity } : {}), ...(st.color ? { colorHex: st.color } : {}) }))}
+              />
+            </div>
+          </FormSection>
+        )}
+        {(config.needsWatermarkStyles || config.needsPageNumberPreview) && (
+          <FormSection title="Live preview" description="This is your real PDF. Changes show instantly; drag on the page to place it anywhere.">
+            <div className="sm:col-span-2">
+              {config.needsWatermarkStyles ? (
+                <WatermarkLivePreview
+                  items={validItems.map((q) => ({ id: q.id, name: q.file.name, file: q.file, pageCount: q.pageCount ?? 1 }))}
+                  values={effectiveValues} setValues={(patch) => setValues((prev) => ({ ...prev, ...patch }))} disabled={busy}
+                />
+              ) : (
+                <PageNumberLivePreview
+                  items={validItems.map((q) => ({ id: q.id, name: q.file.name, file: q.file, pageCount: q.pageCount ?? 1 }))}
+                  values={effectiveValues} setValues={(patch) => setValues((prev) => ({ ...prev, ...patch }))} disabled={busy}
+                />
+              )}
+            </div>
+          </FormSection>
+        )}
         {config.options.length > 0 && optionsSection}
 
         {/* Primary Action Footer */}
@@ -1172,16 +1166,9 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
             className="space-y-4 rounded-2xl border border-emerald-500/25 bg-gradient-to-b from-emerald-500/[0.07] via-card to-card p-4 shadow-sm sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 ring-1 ring-inset ring-emerald-500/25 dark:text-emerald-400" aria-hidden="true">
-                  <CheckCircle2 className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-base font-semibold">Ready ({results.length} result{results.length > 1 ? "s" : ""})</h3>
-                  <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> Processed locally on your device.
-                  </p>
-                </div>
+              <div>
+                <h3 className="text-base font-semibold">Ready ({results.length} result{results.length > 1 ? "s" : ""})</h3>
+                <p className="text-xs text-muted-foreground">Processed locally on your device.</p>
               </div>
 
               {results.length > 1 && (
@@ -1191,7 +1178,6 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                   loading={zipping}
                   loadingText={`Zipping ${zipPercent}%`}
                   disabled={downloadingKey !== null}
-                  leftIcon={<Archive className="h-4 w-4" />}
                   onClick={() => void handleDownloadAllZip()}
                 >
                   Download all ({results.length}) (.zip)
@@ -1266,8 +1252,8 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                               size="sm"
                               title={t("nUp.previewFile")}
                               data-testid="local-result-preview"
-                              className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
-                              leftIcon={<Eye className="h-3.5 w-3.5" />}
+                              className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:px-3"
+                              leftIcon={<Eye className="h-3.5 w-3.5 sm:hidden" />}
                               onClick={() => openResultPreview(res)}
                             >
                               <span className="sr-only sm:not-sr-only">{t("nUp.previewFile")}</span>
@@ -1319,10 +1305,10 @@ export function BatchPdfTool({ detail }: ToolUiComponentProps) {
                             loading={downloadingKey === res.id}
                             loadingText={t("workspace.downloading")}
                             className={cn(
-                              "h-9 gap-0 rounded-xl shadow-sm shadow-primary/25 sm:gap-1.5",
+                              "h-9 gap-0 rounded-xl shadow-sm shadow-primary/25",
                               downloadingKey === res.id ? "px-3" : "w-9 px-0 sm:w-auto sm:px-3.5",
                             )}
-                            leftIcon={<Download className="h-3.5 w-3.5" />}
+                            leftIcon={<Download className="h-3.5 w-3.5 sm:hidden" />}
                             onClick={() =>
                               void triggerDownloadBlob(
                                 res.id,

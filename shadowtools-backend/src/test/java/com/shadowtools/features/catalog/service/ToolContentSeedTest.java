@@ -18,7 +18,7 @@ class ToolContentSeedTest {
         try (var in = new ClassPathResource(ToolContentSeeder.SEED_RESOURCE).getInputStream()) {
             seed = new ObjectMapper().readTree(in);
         }
-        assertThat(seed.size()).isGreaterThanOrEqualTo(957);
+        assertThat(seed.size()).isGreaterThanOrEqualTo(146);
         for (String slug : new String[]{"json-formatter", "merge-pdf", "mortgage-calculator"}) {
             JsonNode t = seed.get(slug);
             assertThat(t).as(slug).isNotNull();

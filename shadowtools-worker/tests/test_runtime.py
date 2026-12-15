@@ -50,7 +50,7 @@ def test_concurrent_requests_all_succeed(client):
     pdf = make_pdf(3)
 
     def one(i):
-        return client.post("/v1/process", data={"tool": "rotate-pdf", "options": json.dumps({"angle": "90"}), "limits": "{}"},
+        return client.post("/v1/process", data={"tool": "compress-pdf", "options": json.dumps({}), "limits": "{}"},
                            files=[("files", (f"{i}.pdf", pdf, "application/pdf"))], headers={"X-Worker-Key": KEY}).status_code
 
     with ThreadPoolExecutor(8) as ex:
@@ -84,14 +84,14 @@ def test_runner_reports_a_dead_child_at_once_not_as_timeout(target, code, status
     import _runner_crashers as crashers
     start = time.time()
     with pytest.raises(ToolError) as e:
-        run_isolated("merge-pdf", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0, _target=getattr(crashers, target))
+        run_isolated("compress-pdf", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0, _target=getattr(crashers, target))
     assert (e.value.code, e.value.status) == (code, status)
     assert time.time() - start < 10
 
 
 def test_runner_keeps_a_result_posted_just_before_exit():
     import _runner_crashers as crashers
-    r = run_isolated("merge-pdf", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0, _target=crashers.ok_then_exit_child)
+    r = run_isolated("compress-pdf", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0, _target=crashers.ok_then_exit_child)
     assert r.data == b"done" and r.filename == "x.txt"
 
 
@@ -99,12 +99,12 @@ def test_runner_keeps_a_result_posted_just_before_exit():
 def test_job_processes_get_few_malloc_arenas(monkeypatch):
     monkeypatch.delenv("MALLOC_ARENA_MAX", raising=False)  # the runner itself must set it, not only the Dockerfile
     import _runner_crashers as crashers
-    r = run_isolated("merge-pdf", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0, _target=crashers.env_child)
+    r = run_isolated("compress-pdf", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0, _target=crashers.env_child)
     assert r.data == b"2"
 
 
 @pytest.mark.skipif(not sys.platform.startswith("linux"), reason="the 2 GB RLIMIT_AS cap is only applied on Linux")
-@pytest.mark.parametrize("slug", ["pdf-to-excel", "pdf-to-markdown"])
+@pytest.mark.parametrize("slug", ["pdf-to-word", "compress-pdf"])
 def test_layout_model_tools_finish_under_the_memory_cap(slug, monkeypatch):
     monkeypatch.delenv("MALLOC_ARENA_MAX", raising=False)
     # PyMuPDF 2.x runs an onnxruntime table/layout model; under RLIMIT_AS with one glibc arena per thread its session

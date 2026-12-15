@@ -26,7 +26,6 @@ import {
 } from "./common";
 import { ARCHIVE_INSPECT_HANDLERS } from "./inspect";
 import { ARCHIVE_TABULAR_HANDLERS } from "./tabular";
-import { ARCHIVE_UTILS_HANDLERS } from "./utils";
 
 const ANY = "*" as const;
 const ZIP_MIME = "application/zip";
@@ -227,5 +226,4 @@ export const ARCHIVE_ENGINES = xkitEngine(catalog, {
 
   ...ARCHIVE_TABULAR_HANDLERS,
   ...ARCHIVE_INSPECT_HANDLERS,
-  ...ARCHIVE_UTILS_HANDLERS,
 });

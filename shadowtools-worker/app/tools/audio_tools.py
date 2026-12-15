@@ -11,7 +11,7 @@ import numpy as np
 
 from . import av_common as av
 from . import xkit
-from .gif_common import zip_bytes
+from .av_common import zip_bytes
 from .xkit import binary, boolean, err, num, rep, sel, stem_of, text, tool
 
 CAT = "audio"

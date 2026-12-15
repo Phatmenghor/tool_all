@@ -46,7 +46,7 @@ afterEach(() => {
 
 describe("catalog + registry wiring", () => {
   it("every calculator is CLIENT_SIDE in the catalog and registered as a browser engine", () => {
-    expect(SLUGS).toHaveLength(28);
+    expect(SLUGS).toHaveLength(10);
     for (const slug of SLUGS) {
       const entry = CATALOG.find((c) => c.slug === slug);
       expect(entry?.strategy, slug).toBe("CLIENT_SIDE");
@@ -71,12 +71,7 @@ describe("catalog + registry wiring", () => {
     expect(tool?.hideTextInput).toBe(true);
     const entry = CATALOG.find((c) => c.slug === slug)!;
     const defaults = Object.fromEntries(entry.definition.options.filter((o) => o.default !== undefined).map((o) => [o.name, o.default]));
-    const extra: Record<string, Record<string, unknown>> = {
-      "average-statistics-calculator": { numbers: "4 8 15 16 23 42" },
-      "gpa-grade-calculator": { courses: "Math, A, 3\nPhysics, B+, 4" },
-      "time-duration-calculator": {},
-    };
-    const out = await tool!.run({ text: "", options: { ...defaults, ...(extra[slug] ?? {}) }, files: [] });
+    const out = await tool!.run({ text: "", options: defaults, files: [] });
     expect(out.json, slug).toBeTruthy();
     expect(out.file?.name).toBe(`${slug}.json`);
     expect(JSON.parse(String(out.file?.content))).toEqual(out.json);
@@ -99,25 +94,25 @@ describe("ClientToolWorkspace with a calculator", () => {
   });
 
   it("required (*) fields show the asterisk, block Run and explain why", async () => {
-    render(<ClientToolWorkspace detail={detail("average-statistics-calculator")} />);
+    render(<ClientToolWorkspace detail={detail("scientific-calculator", [{ name: "expression", default: "" }])} />);
     const run = await screen.findByRole("button", { name: /run/i });
     await waitFor(() => expect(screen.getByTestId("submit-hint")).toHaveTextContent(/is required/));
     expect(run).toBeDisabled();
-    const label = screen.getByText((_, el) => el?.tagName === "LABEL" && /\*/.test(el.textContent ?? "") && el.getAttribute("for") === "opt-numbers");
+    const label = screen.getByText((_, el) => el?.tagName === "LABEL" && /\*/.test(el.textContent ?? "") && el.getAttribute("for") === "opt-expression");
     expect(label).toBeInTheDocument();
-    fireEvent.change(document.getElementById("opt-numbers")!, { target: { value: "2 4 4 4 5 5 7 9" } });
+    fireEvent.change(document.getElementById("opt-expression")!, { target: { value: "2 + 3" } });
     await waitFor(() => expect(run).toBeEnabled());
     fireEvent.click(run);
     const report = await screen.findByTestId("client-report");
-    expect(within(report).getAllByText("5").length).toBeGreaterThan(0); // mean
+    expect(within(report).getAllByText("5").length).toBeGreaterThan(0);
     expect(axiosClient.post).not.toHaveBeenCalled();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it("shows the worker's exact validation message when the maths is impossible", async () => {
-    render(<ClientToolWorkspace detail={detail("quadratic-equation-solver", [{ name: "a", default: 0 }])} />);
+    render(<ClientToolWorkspace detail={detail("scientific-calculator", [{ name: "expression", default: "1/0" }])} />);
     fireEvent.click(await screen.findByRole("button", { name: /run/i }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("a cannot be 0. With a = 0 the equation is a straight line, not a quadratic.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Division by zero: the divisor in your expression is 0.");
   });
 
   it("uses only shared controls: no raw <button>/<input>/<textarea> outside the shared components", async () => {

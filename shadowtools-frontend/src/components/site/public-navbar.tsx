@@ -44,6 +44,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
   const favLabel = labels.favorites || "Favorites";
   const nav = [
     { href: ROUTES.PUBLIC.TOOLS, label: labels.tools, badge: 0, isFav: false },
+    { href: ROUTES.PUBLIC.CATEGORIES, label: labels.categories, badge: 0, isFav: false },
     { href: ROUTES.PUBLIC.FAVORITES, label: favLabel, badge: isAuthenticated ? favCount : 0, isFav: true },
   ];
 

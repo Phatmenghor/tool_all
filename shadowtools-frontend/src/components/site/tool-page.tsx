@@ -21,10 +21,12 @@ import { ToolDetail } from "@/types/catalog";
 
 
 
+const VALID_SLUG = /^[a-z0-9-]+$/;
 const isLive = (s: string) => s === "IMPLEMENTED" || s === "TESTED" || s === "READY";
 
 /** `category` is optional: /tools/{tool} and /tools/{category}/{tool} show the same page; the canonical URL is always the short /{tool}. */
 export async function toolMetadata(category: string | undefined, tool: string): Promise<Metadata> {
+  if (!VALID_SLUG.test(tool) || (category && !VALID_SLUG.test(category))) notFound();
   const d = await serverGet<ToolDetail>(API_ENDPOINTS.PUBLIC.TOOL_DETAIL(tool));
   if (category && d.tool.categorySlug !== category) notFound();
   const path = ROUTES.PUBLIC.TOOL(tool);
@@ -42,6 +44,7 @@ export async function toolMetadata(category: string | undefined, tool: string): 
 }
 
 export async function ToolPageView({ category, toolSlug }: { category?: string; toolSlug: string }) {
+  if (!VALID_SLUG.test(toolSlug) || (category && !VALID_SLUG.test(category))) notFound();
   const { t, locale } = await getT();
   const [d, content, settings] = await Promise.all([
     serverGet<ToolDetail>(API_ENDPOINTS.PUBLIC.TOOL_DETAIL(toolSlug)),
@@ -60,6 +63,8 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
     .filter((f) => f.q && f.a);
   const live = isLive(tool.status);
   const visual = toolVisual(tool.slug);
+  const backHref = tool.categorySlug ? ROUTES.PUBLIC.CATEGORY(tool.categorySlug) : ROUTES.PUBLIC.TOOLS;
+  const backLabel = tool.categoryName || t("nav.tools");
 
   return (
     <div className="space-y-5 sm:space-y-6">
@@ -70,13 +75,13 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
 
       <header className="flex items-center gap-2.5 rounded-2xl border border-border bg-card px-2.5 py-2 shadow-2xs sm:gap-4 sm:px-4 sm:py-3">
         <AppLink
-          href={ROUTES.PUBLIC.TOOLS}
-          title={t("nav.tools")}
-          aria-label={t("nav.tools")}
+          href={backHref}
+          title={backLabel}
+          aria-label={backLabel}
           className="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-0 rounded-full border border-border px-0 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:w-auto sm:gap-1.5 sm:px-3"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">{t("nav.tools")}</span>
+          <span className="sr-only sm:not-sr-only">{backLabel}</span>
         </AppLink>
         <span
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10"

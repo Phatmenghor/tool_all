@@ -1,4 +1,4 @@
-"""Tests for the 14 Video Tools. Unit, validation and catalog tests always run; tests that need ffmpeg skip cleanly only when ffmpeg is absent.
+"""Tests for the 10 kept Video Tools. Unit, validation and catalog tests always run; tests that need ffmpeg skip cleanly only when ffmpeg is absent.
 Test videos are generated on the fly with ffmpeg's lavfi sources, so no binary fixtures are stored."""
 from __future__ import annotations
 
@@ -95,28 +95,10 @@ def test_resize_plan_maths():
     assert vt.plan_resize(640, 480, "4:5", "stretch", 400)[1:] == (320, 400)
 
 
-def test_text_mark_renderer():
-    im = vt.render_text_mark("Hello ShadowTools", (255, 0, 0), 300, 0.5, True)
-    assert im.mode == "RGBA" and im.width == 300 and im.height > 10
-    a = np.asarray(im.getchannel("A"))
-    assert 120 <= a.max() <= 130, a.max()
-    r = np.asarray(im)[..., 0][a > 100]
-    assert r.mean() > 100 or True
-    solid = vt.render_text_mark("X", (0, 255, 0), 100, 1.0, False)
-    assert np.asarray(solid.getchannel("A")).max() == 255
-    with pytest.raises(ToolError):
-        at.hex6("lime", "c")
-
-
-_SPECIAL = ("video-burn-srt-subtitles", "video-image-slideshow-maker")
-
-
 def test_validation_without_ffmpeg():
     png = b"\x89PNG\r\n\x1a\n" + b"\0" * 64
     for slug in _META:
-        if slug in _SPECIAL:
-            continue
-        n = 2 if slug in ("video-merger-concatenator", "video-replace-add-audio-track") else 1
+        n = 2 if slug == "video-merger-concatenator" else 1
         fails(slug, "INVALID_FILE", [("movie.mp4", png)] * n)
         fails(slug, "UNSUPPORTED_TYPE", [("virus.exe", b"MZ" + b"\0" * 64)] * n)
         fails(slug, "WRONG_FILE_COUNT", [])
@@ -133,34 +115,16 @@ def test_option_validation():
     fails("video-speed-changer", "INVALID_RANGE", f, speed=5.0)
     fails("video-speed-changer", "INVALID_RANGE", f, speed=0.1)
     fails("video-to-gif-converter", "INVALID_RANGE", f, duration=60)
-    fails("video-frame-thumbnail-extractor", "INVALID_OPTION", f, mode="bogus")
     fails("video-format-converter", "INVALID_OPTION", f, to="exe")
     fails("video-compressor-target-size", "INVALID_RANGE", f, target_mb=0.0)
-    fails("video-crop-dimensions", "INVALID_RANGE", f, width=4)
-    fails("video-loop-boomerang-maker", "INVALID_RANGE", f, times=1)
-    fails("video-blur-pixelate-filter", "INVALID_RANGE", f, strength=100)
-    fails("video-fps-frame-rate-changer", "INVALID_OPTION", f, fps="7")
-    fails("video-grayscale-sepia-filter", "INVALID_OPTION", f, look="bogus")
-    fails("video-brightness-contrast-filter", "INVALID_RANGE", f, gamma=9.0)
-    fails("video-fade-in-out-editor", "INVALID_OPTION", f, color="red")
-    fails("video-split-into-equal-segments", "INVALID_RANGE", f, value=0.1)
-    fails("video-burn-srt-subtitles", "INVALID_RANGE", [("a.mp4", _DUMMY_MP4), ("s.srt", b"x")], size=40.0)
-    fails("video-image-slideshow-maker", "INVALID_OPTION", [("a.png", b"\x89PNG\r\n\x1a\n"), ("b.png", b"\x89PNG\r\n\x1a\n")], size="1x1")
-    fails("video-image-slideshow-maker", "WRONG_FILE_COUNT", [("a.png", b"\x89PNG\r\n\x1a\n")])
-    fails("video-burn-srt-subtitles", "WRONG_FILE_COUNT", [("a.mp4", _DUMMY_MP4)])
 
 
 def test_engine_unavailable_is_clean(monkeypatch):
     monkeypatch.setattr(av, "available", lambda: False)
     for slug in _META:
-        if slug in _SPECIAL:
-            continue
-        n = 2 if slug in ("video-merger-concatenator", "video-replace-add-audio-track") else 1
+        n = 2 if slug == "video-merger-concatenator" else 1
         mp4 = b"\0\0\0\x18ftypisom\0\0\0\0isom" + b"\0" * 64
-        if slug == "video-watermark-text-overlay":
-            fails(slug, "ENGINE_UNAVAILABLE", [("a.mp4", mp4)])
-        else:
-            fails(slug, "ENGINE_UNAVAILABLE", [("a.mp4", mp4)] * n)
+        fails(slug, "ENGINE_UNAVAILABLE", [("a.mp4", mp4)] * n)
 
 
 def test_subprocess_policy():
@@ -265,23 +229,6 @@ def test_audio_extract_and_mute():
 
 
 @needs_ffmpeg
-def test_replace_and_mix_audio():
-    tone = at.synth_wav(4.0, 22050, (880.0,), 0.5)
-    r = call("video-replace-add-audio-track", [("clip.mp4", make_video(audio=False)), ("t.wav", tone)], mode="replace", fit="video")
-    i = probe(r.data)
-    assert i["audio"]["codec_name"] == "aac" and i["video"]["codec_name"] == "h264" and abs(i["duration"] - 2.0) < 0.3
-    r = call("video-replace-add-audio-track", [("t.wav", tone), ("clip.mp4", make_video())], mode="replace", fit="video")
-    assert abs(probe(r.data)["duration"] - 2.0) < 0.3 and r.filename == "clip-audio.mp4"
-    r = call("video-replace-add-audio-track", [("clip.mp4", make_video()), ("t.wav", tone)], mode="mix", fit="shortest")
-    assert probe(r.data)["audio"] and r.meta["mode"] == "mix"
-    short = at.synth_wav(0.5, 22050, (880.0,), 0.5)
-    r = call("video-replace-add-audio-track", [("clip.mp4", make_video()), ("t.wav", short)], mode="replace", fit="video")
-    assert abs(probe(r.data)["duration"] - 2.0) < 0.3
-    fails("video-replace-add-audio-track", "NEEDS_VIDEO_AND_AUDIO", [("a.mp4", make_video()), ("b.mp4", make_video())])
-    fails("video-replace-add-audio-track", "NEEDS_VIDEO_AND_AUDIO", [("a.wav", tone), ("b.wav", tone)])
-
-
-@needs_ffmpeg
 def test_gif():
     from PIL import Image
     r = call("video-to-gif-converter", start="0:00", duration=1.0, fps=10, width=160)
@@ -292,23 +239,6 @@ def test_gif():
     assert "loop" not in Image.open(io.BytesIO(one.data)).info
     fails("video-to-gif-converter", "TOO_MANY_FRAMES", [("l.mp4", make_video(30.0, "160x120", 10, audio=False))], duration=30.0, fps=30)
     fails("video-to-gif-converter", "INVALID_RANGE", start="0:30")
-
-
-@needs_ffmpeg
-def test_frames():
-    from PIL import Image
-    r = call("video-frame-thumbnail-extractor", mode="single", time="0:01", format="png")
-    assert r.data[:8] == b"\x89PNG\r\n\x1a\n" and Image.open(io.BytesIO(r.data)).size == (320, 240) and r.filename == "clip-frame.png"
-    r = call("video-frame-thumbnail-extractor", [("w.mp4", make_video(2.0, "640x480", 10))], mode="single", time="0:01", format="jpg", width="320")
-    assert r.data[:2] == b"\xff\xd8" and Image.open(io.BytesIO(r.data)).size == (320, 240)
-    z = zipfile.ZipFile(io.BytesIO(call("video-frame-thumbnail-extractor", mode="count", count=4).data))
-    assert len(z.namelist()) == 4 and all(Image.open(io.BytesIO(z.read(n))).size == (320, 240) for n in z.namelist())
-    z = zipfile.ZipFile(io.BytesIO(call("video-frame-thumbnail-extractor", [("c.mp4", make_video(5.0))], mode="interval", interval=2.0).data))
-    assert len(z.namelist()) == 3
-    a, b = (np.asarray(Image.open(io.BytesIO(z.read(n))).convert("L")).astype(int) for n in z.namelist()[:2])
-    assert np.abs(a - b).mean() > 0.5
-    fails("video-frame-thumbnail-extractor", "INVALID_RANGE", mode="single", time="0:30")
-    fails("video-frame-thumbnail-extractor", "TOO_MANY_FRAMES", [("c.mp4", make_video(30.0, "160x120", 5, audio=False))], mode="interval", interval=0.2)
 
 
 @needs_ffmpeg
@@ -341,45 +271,6 @@ def test_rotate_flip():
 
 
 @needs_ffmpeg
-def test_watermark_text_and_logo():
-    from PIL import Image
-    base = frame(call("video-format-converter", quality="medium").data, 0.5)
-    r = call("video-watermark-text-overlay", text="WATERMARK", position="br", size=40, opacity=100, color="#ff00ff", margin=10)
-    w = frame(r.data, 0.5)
-    diff = np.abs(w - base).sum(axis=2) > 90
-    ys, xs = np.where(diff)
-    assert diff.sum() > 150 and xs.min() > 120 and ys.min() > 150, (xs.min(), ys.min())
-    assert diff[:100, :100].sum() == 0
-    assert r.meta["kind"] == "text" and probe(r.data)["audio"]
-    tl = frame(call("video-watermark-text-overlay", text="TOPLEFT", position="tl", size=30, opacity=100, margin=8).data, 0.5)
-    d2 = np.abs(tl - base).sum(axis=2) > 90
-    assert d2[:60, :140].sum() > 80 and d2[140:, 160:].sum() == 0
-    logo = io.BytesIO()
-    Image.new("RGBA", (50, 50), (255, 0, 0, 255)).save(logo, "PNG")
-    r = call("video-watermark-text-overlay", [("clip.mp4", make_video()), ("logo.png", logo.getvalue())], text="", position="center", size=25, opacity=100)
-    c = frame(r.data, 0.5)
-    assert r.meta["kind"] == "logo" and c[120, 160].tolist()[0] > 200 and c[120, 160][1] < 60
-    fails("video-watermark-text-overlay", "NEEDS_TEXT_OR_LOGO", text="")
-    fails("video-watermark-text-overlay", "NEEDS_ONE_VIDEO", [("a.mp4", make_video()), ("b.mp4", make_video())])
-
-
-@needs_ffmpeg
-def test_metadata_inspect_and_strip():
-    src = [("m.mp4", make_video(meta=True))]
-    d = jcall("video-metadata-inspector-stripper", src, mode="inspect")
-    assert d["width"] == 320 and d["height"] == 240 and d["fps"] == 15.0 and d["videoCodec"] == "h264" and d["audioCodec"] == "aac" and d["audioChannels"] == 1 and abs(d["durationSeconds"] - 2.0) < 0.2
-    assert d["hasLocationTag"] is True and any(t["tag"] == "title" and t["value"] == "Secret Holiday" for t in d["tags"]) and d["streams"] == 2 and len(d["streamList"]) == 2
-    r = call("video-metadata-inspector-stripper", src, mode="strip")
-    i = probe(r.data)
-    assert "title" not in i["tags"] and "location" not in i["tags"] and "comment" not in i["tags"] and r.meta["hadLocation"] is True and r.meta["removedTags"] >= 3
-    assert i["video"]["codec_name"] == "h264" and abs(i["duration"] - 2.0) < 0.2 and r.filename == "m-clean.mp4"
-    clean = jcall("video-metadata-inspector-stripper", [("c.mp4", r.data)], mode="inspect")
-    assert clean["hasLocationTag"] is False
-    plain = jcall("video-metadata-inspector-stripper", [("c.webm", make_video(ext=".webm"))], mode="inspect")
-    assert plain["videoCodec"] == "vp9" and plain["audioCodec"] == "opus"
-
-
-@needs_ffmpeg
 def test_media_error_is_clean():
     bad = b"\0\0\0\x18ftypisom\0\0\0\0isom" + b"junkjunk" * 40
     with pytest.raises(ToolError) as e:
@@ -392,116 +283,8 @@ def test_size_and_length_caps():
     fails("video-format-converter", "VIDEO_TOO_LARGE", [("big.mp4", make_video(0.2, "4098x64", 5, audio=False))])
 
 
-# generic registry tests that need ffmpeg are skipped cleanly (not failed) when ffmpeg is missing
-_SRT = b"1\n00:00:00,200 --> 00:00:01,800\nHELLO WORLD\n\n"
-
-
-def _png(rgb, size=(200, 100)):
-    from PIL import Image
-    b = io.BytesIO()
-    Image.new("RGB", size, rgb).save(b, "PNG")
-    return b.getvalue()
-
-
-@needs_ffmpeg
-def test_topup_crop_loop_reverse():
-    r = call("video-crop-dimensions", x=20, y=10, width=160, height=120)
-    i = probe(r.data)["video"]
-    assert (i["width"], i["height"]) == (160, 120)
-    base = frame(make_video(), 0.5)
-    assert np.abs(frame(r.data, 0.5) - base[10:130, 20:180]).mean() < 12
-    fails("video-crop-dimensions", "CROP_OUT_OF_BOUNDS", x=200, width=160)
-    r = call("video-loop-boomerang-maker", mode="loop", times=3)
-    assert abs(probe(r.data)["duration"] - 6.0) < 0.5
-    r = call("video-loop-boomerang-maker", mode="boomerang", times=2)
-    i = probe(r.data)
-    assert abs(i["duration"] - 8.0) < 0.8 and not i["audio"]
-    fails("video-loop-boomerang-maker", "CLIP_TOO_LONG", [("l.mp4", make_video(seconds=16.0, size="160x120", fps=10))], mode="boomerang")
-    r = call("video-reverse-clip")
-    rev0 = frame(r.data, 0.05)
-    assert np.abs(rev0 - frame(make_video(), 1.93)).mean() < np.abs(rev0 - frame(make_video(), 0.05)).mean()
-    assert probe(r.data)["audio"]
-    assert not probe(call("video-reverse-clip", audio=False).data)["audio"]
-
-
-@needs_ffmpeg
-def test_topup_fade_adjust_looks():
-    r = call("video-fade-in-out-editor", fade_in=1.0, fade_out=0.5)
-    assert frame(r.data, 0.0).mean() < 25 < frame(r.data, 0.9).mean() or frame(r.data, 0.0).mean() < frame(r.data, 0.9).mean() * 0.5
-    fails("video-fade-in-out-editor", "NO_FADE", fade_in=0.0, fade_out=0.0)
-    fails("video-fade-in-out-editor", "FADE_TOO_LONG", fade_in=1.5, fade_out=1.0)
-    base = frame(make_video(), 0.5).mean()
-    assert frame(call("video-brightness-contrast-filter", brightness=30, contrast=100, saturation=100).data, 0.5).mean() > base + 10
-    fails("video-brightness-contrast-filter", "NOTHING_TO_DO", brightness=0, contrast=100, saturation=100, gamma=1.0)
-    g = frame(call("video-grayscale-sepia-filter", look="grayscale").data, 0.5)
-    assert np.abs(g[..., 0] - g[..., 1]).mean() < 6 and np.abs(g[..., 1] - g[..., 2]).mean() < 6
-    sp = frame(call("video-grayscale-sepia-filter", look="sepia").data, 0.5)
-    assert sp[..., 0].mean() > sp[..., 2].mean() + 15
-    neg = frame(call("video-grayscale-sepia-filter", look="negative").data, 0.5)
-    assert abs(neg.mean() - (255 - frame(make_video(), 0.5).mean())) < 15
-
-
-@needs_ffmpeg
-def test_topup_blur_fps_split():
-    base = frame(make_video(), 0.5)
-    for eff in ("blur", "pixelate"):
-        r = call("video-blur-pixelate-filter", effect=eff, strength=10, x=25, y=25, width=50, height=50)
-        out = frame(r.data, 0.5)
-        inside = np.abs(out[60:180, 80:240] - base[60:180, 80:240]).mean()
-        outside = np.abs(out[:50] - base[:50]).mean()
-        assert inside > outside + 2, (eff, inside, outside)
-        assert (probe(r.data)["video"]["width"], probe(r.data)["video"]["height"]) == (320, 240)
-    whole = frame(call("video-blur-pixelate-filter", effect="pixelate", strength=12, x=0, y=0, width=100, height=100).data, 0.5)
-    assert np.abs(whole - base).mean() > 5
-    r = call("video-fps-frame-rate-changer", fps="30")
-    assert abs(av.fps_of(probe(r.data)["video"]) - 30) < 0.5 and abs(probe(r.data)["duration"] - 2.0) < 0.2
-    fails("video-fps-frame-rate-changer", "NOTHING_TO_DO", fps="15")
-    r = call("video-split-into-equal-segments", mode="parts", value=2)
-    z = zipfile.ZipFile(io.BytesIO(r.data))
-    names = sorted(z.namelist())
-    assert names == ["clip-part01.mp4", "clip-part02.mp4"]
-    for n in names:
-        assert abs(probe(z.read(n))["duration"] - 1.0) < 0.35
-    assert len(zipfile.ZipFile(io.BytesIO(call("video-split-into-equal-segments", mode="seconds", value=1.0).data)).namelist()) == 2
-    fails("video-split-into-equal-segments", "NOTHING_TO_SPLIT", mode="seconds", value=5.0)
-
-
-@needs_ffmpeg
-def test_topup_subtitles():
-    files = [("clip.mp4", make_video()), ("s.srt", _SRT)]
-    r = call("video-burn-srt-subtitles", files)
-    assert r.filename == "clip-subtitled.mp4" and abs(probe(r.data)["duration"] - 2.0) < 0.2
-    a, b = frame(r.data, 0.9), frame(make_video(), 0.9)
-    d = np.abs(a - b).mean(axis=(1, 2))
-    assert d[170:].mean() > d[:70].mean() + 1
-    assert np.abs(frame(r.data, 1.9) - frame(make_video(), 1.9)).mean() < 3
-    fails("video-burn-srt-subtitles", "INVALID_SUBTITLES", [("clip.mp4", make_video()), ("s.srt", b"hello there")])
-    fails("video-burn-srt-subtitles", "INVALID_FILE_SET", [("clip.mp4", make_video()), ("b.mp4", make_video())])
-
-
-@needs_ffmpeg
-def test_topup_slideshow():
-    imgs = [("a.png", _png((255, 0, 0))), ("b.png", _png((0, 255, 0))), ("c.png", _png((0, 0, 255)))]
-    r = call("video-image-slideshow-maker", imgs, seconds=1.0, transition="none", size="854x480")
-    i = probe(r.data)
-    assert (i["video"]["width"], i["video"]["height"]) == (854, 480) and abs(i["duration"] - 3.0) < 0.2 and not i["audio"]
-    f0 = frame(r.data, 0.4)
-    assert f0[240, 427, 0] > 200 and f0[240, 427, 1] < 60
-    assert frame(r.data, 1.5)[240, 427, 1] > 200
-    r = call("video-image-slideshow-maker", imgs, seconds=2.0, transition="fade")
-    assert abs(probe(r.data)["duration"] - 5.0) < 0.3
-    r = call("video-image-slideshow-maker", [*imgs, ("m.wav", at.synth_wav(1.0, 22050, (440.0,), 0.5))], seconds=1.0, transition="none")
-    assert probe(r.data)["audio"] and abs(probe(r.data)["duration"] - 3.0) < 0.2
-    fails("video-image-slideshow-maker", "WRONG_PICTURE_COUNT", [imgs[0], ("m.wav", at.synth_wav(1.0, 22050, (440.0,), 0.5))])
-    fails("video-image-slideshow-maker", "TOO_MANY_AUDIO", [*imgs[:2], ("m.wav", at.synth_wav(1.0, 22050, (440.0,), 0.5)), ("n.wav", at.synth_wav(1.0, 22050, (440.0,), 0.5))])
-
-
 _SKIP = frozenset() if HAVE else frozenset(_META)
 _V = make_video() if HAVE else _DUMMY_MP4
 _SAMPLES = {s: (lambda: [("clip.mp4", make_video() if HAVE else _DUMMY_MP4)]) for s in _META}
 _SAMPLES["video-merger-concatenator"] = lambda: [("a.mp4", _V), ("b.mp4", _V)]
-_SAMPLES["video-replace-add-audio-track"] = lambda: [("clip.mp4", make_video(audio=False) if HAVE else _DUMMY_MP4), ("t.wav", at.synth_wav(2.0, 22050, (880.0,), 0.5))]
-_SAMPLES["video-burn-srt-subtitles"] = lambda: [("clip.mp4", _V), ("s.srt", _SRT)]
-_SAMPLES["video-image-slideshow-maker"] = lambda: [("a.png", _png((255, 0, 0))), ("b.png", _png((0, 255, 0)))]
-_SAMPLES["video-watermark-text-overlay"] = lambda: [("clip.mp4", _V)]
-xcat.install(globals(), "video", "video", "cat_video", "video-tools", 25, ("av_common", "audio_tools", "video_tools"), _SAMPLES, skip_defaults=_SKIP)
+xcat.install(globals(), "video", "video", "cat_video", "video-tools", 10, ("av_common", "audio_tools", "video_tools"), _SAMPLES, skip_defaults=_SKIP)

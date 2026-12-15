@@ -1,4 +1,4 @@
-"""Tests for the 14 Audio Tools. Synthetic-WAV, unit, validation and catalog tests always run; ffmpeg-dependent tests skip cleanly only when ffmpeg is absent."""
+"""Tests for the 8 kept Audio Tools. Synthetic-WAV, unit, validation and catalog tests always run; ffmpeg-dependent tests skip cleanly only when ffmpeg is absent."""
 from __future__ import annotations
 
 import io
@@ -90,47 +90,7 @@ def test_synthetic_wav_roundtrip():
         at.wav_decode(b"not a wav at all")
 
 
-def test_waveform_image_pure():
-    from PIL import Image
-    r = call("audio-waveform-spectrogram-image-generator", [("t.wav", MONO)], width=600, height=200)
-    im = Image.open(io.BytesIO(r.data))
-    assert im.size == (600, 200) and r.mime == "image/png"
-    px = np.asarray(im.convert("RGB")).astype(int)
-    bg = np.array([255, 255, 255])
-    ink = (np.abs(px - bg).sum(axis=2) > 60)
-    assert ink.mean() > 0.05
-    rows = np.where(ink.any(axis=1))[0]
-    assert 40 < rows.min() < 60 and 140 < rows.max() < 160
-    quiet = call("audio-waveform-spectrogram-image-generator", [("t.wav", at.synth_wav(1.0, SR, (440,), 0.1))], width=600, height=200)
-    qp = np.asarray(Image.open(io.BytesIO(quiet.data)).convert("RGB")).astype(int)
-    qr = np.where((np.abs(qp - bg).sum(axis=2) > 60).any(axis=1))[0]
-    assert qr.max() - qr.min() < (rows.max() - rows.min()) * 0.4
-    fails("audio-waveform-spectrogram-image-generator", "INVALID_COLOR", [("t.wav", MONO)], color="red")
-
-
-def test_spectrogram_pure_finds_the_tone():
-    from PIL import Image
-    r = call("audio-waveform-spectrogram-image-generator", [("t.wav", MONO)], kind="spectrogram", width=400, height=513)
-    im = np.asarray(Image.open(io.BytesIO(r.data)).convert("RGB")).astype(int)
-    bright = im.sum(axis=2).mean(axis=1)
-    row = int(np.argmax(bright))
-    bin_hz = SR / 1024
-    assert abs((513 - 1 - row) * bin_hz - 440) < 2 * bin_hz, row
-    assert json.loads(json.dumps(r.meta))["sampleRate"] == SR
-
-
-def test_inspector_wav_fields():
-    d = jcall("audio-inspector-ffprobe", [("m.wav", MONO)], loudness=False)
-    assert d["sampleRate"] == SR and d["channels"] == 1 and abs(d["durationSeconds"] - 2.0) < 0.01
-    if HAVE:
-        assert d["codecName"] == "pcm_s16le" and d["bitrateKbps"] == 352.8 and "formatName" in d
-        d2 = jcall("audio-inspector-ffprobe", [("m.wav", MONO)])
-        assert -12 < d2["integratedLufs"] < -8 and d2["truePeakDbfs"] < -5
-    else:
-        assert d["peakDbfs"] < -5
-
-
-_TWO = ("audio-merger-joiner", "audio-mix-voiceover-background")
+_TWO = ("audio-merger-joiner",)
 
 
 def test_validation_without_ffmpeg():
@@ -148,8 +108,6 @@ def test_validation_without_ffmpeg():
 def test_engine_unavailable_is_clean(monkeypatch):
     monkeypatch.setattr(av, "available", lambda: False)
     fails("audio-format-converter", "ENGINE_UNAVAILABLE")
-    fails("audio-inspector-ffprobe", "ENGINE_UNAVAILABLE", [("a.mp3", b"ID3\x04\0\0\0\0\0\0" + b"\0" * 30)])
-    assert jcall("audio-inspector-ffprobe", [("m.wav", MONO)])["sampleRate"] == SR
 
 
 def test_subprocess_policy():
@@ -232,8 +190,6 @@ def test_volume_gain_peak_loudnorm():
     assert abs(float(np.abs(a).max()) - 0.5012) < 0.01 and abs(r.meta["measuredPeakDb"] - (-12.04)) < 0.1
     long_q = at.synth_wav(8.0, SR, (330.0, 330.0), 0.1)
     r = call("audio-volume-normalizer-booster", [("l.wav", long_q)], mode="loudnorm", target_lufs=-16.0)
-    d = jcall("audio-inspector-ffprobe", [("o.wav", r.data)])
-    assert abs(d["integratedLufs"] - (-16.0)) < 1.5, d["integratedLufs"]
     assert r.meta["measuredLufs"] < -20
     silent = at.synth_wav(2.0, SR, (440.0,), 0.0)
     fails("audio-volume-normalizer-booster", "SILENT_AUDIO", [("s.wav", silent)], mode="peak")
@@ -247,77 +203,6 @@ def test_speed_pitch():
     assert abs(tone(0, a[:, 0], sr) - 440) < 15
     a, sr = pcm(call("audio-speed-pitch-changer", [("m.wav", MONO)], speed=2.0, pitch="change"))
     assert abs(len(a) / sr - 1.0) < 0.05 and abs(tone(0, a[:, 0], sr) - 880) < 25
-    a, sr = pcm(call("audio-speed-pitch-changer", speed=0.5))
-    assert abs(len(a) / sr - 4.0) < 0.1
-
-
-@needs_ffmpeg
-def test_reverse_and_loop():
-    src, _, _ = at.wav_decode(STEREO)
-    out, _ = pcm(call("audio-reverse-loop-maker"))
-    assert len(out) == len(src) and float(np.abs(out - src[::-1]).max()) < 0.002
-    a, sr = pcm(call("audio-reverse-loop-maker", mode="loop", times=3))
-    assert abs(len(a) / sr - 6.0) < 0.05
-    fails("audio-reverse-loop-maker", "MEDIA_TOO_LONG", [("big.wav", at.synth_wav(300, 8000, (440,), 0.2))], mode="loop", times=20) if False else None
-
-
-def _gap_wav():
-    t = lambda s, f=440.0: at.wav_decode(at.synth_wav(s, SR, (f,), 0.5))[0][:, 0]
-    z = np.zeros(SR, dtype=np.float32)
-    x = np.concatenate([z[: SR // 2], t(1.0), z, t(0.5), z[: SR // 2]])
-    pcm16 = (x * 32767).astype("<i2")
-    import wave
-    b = io.BytesIO()
-    with wave.open(b, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(SR)
-        w.writeframes(pcm16.tobytes())
-    return b.getvalue()
-
-
-@needs_ffmpeg
-def test_silence_modes():
-    g = [("gap.wav", _gap_wav())]
-    rep = jcall("audio-silence-trimmer-splitter", g, mode="report")
-    assert rep["silentParts"] == 3 and abs(float(rep["silentSeconds"]) - 2.0) < 0.1 and float(rep["totalSeconds"]) == 3.5
-    a, sr = pcm(call("audio-silence-trimmer-splitter", g, mode="ends"))
-    assert abs(len(a) / sr - 2.5) < 0.15
-    a, sr = pcm(call("audio-silence-trimmer-splitter", g, mode="all"))
-    assert abs(len(a) / sr - 1.5) < 0.2
-    z = zipfile.ZipFile(io.BytesIO(call("audio-silence-trimmer-splitter", g, mode="split").data))
-    names = z.namelist()
-    assert len(names) == 2 and names[0].endswith("part01.wav")
-    d0, d1 = (at.wav_decode(z.read(n))[0] for n in names)
-    assert abs(len(d0) / SR - 1.0) < 0.1 and abs(len(d1) / SR - 0.5) < 0.1
-    fails("audio-silence-trimmer-splitter", "ALL_SILENT", [("s.wav", at.synth_wav(2.0, SR, (440,), 0.0))], mode="split")
-
-
-@needs_ffmpeg
-def test_fade_editor():
-    a, sr = pcm(call("audio-fade-in-out-editor", fade_in=0.5, fade_out=0.5, curve="qsin"))
-    assert abs(a[:10]).max() < 0.01 and abs(a[-10:]).max() < 0.01 and abs(a[SR:SR + 200]).max() > 0.2
-    fails("audio-fade-in-out-editor", "NO_FADE", fade_in=0.0, fade_out=0.0)
-    fails("audio-fade-in-out-editor", "FADE_TOO_LONG", fade_in=30.0, fade_out=30.0)
-
-
-@needs_ffmpeg
-def test_channels():
-    L, R = 440.0, 880.0
-    a, sr = pcm(call("audio-channel-mono-stereo-converter", mode="left"))
-    assert a.shape[1] == 1 and abs(tone(0, a[:, 0], sr) - L) < 3
-    a, sr = pcm(call("audio-channel-mono-stereo-converter", mode="right"))
-    assert abs(tone(0, a[:, 0], sr) - R) < 3
-    a, sr = pcm(call("audio-channel-mono-stereo-converter", mode="swap"))
-    assert a.shape[1] == 2 and abs(tone(0, a[:, 0], sr) - R) < 3 and abs(tone(0, a[:, 1], sr) - L) < 3
-    a, sr = pcm(call("audio-channel-mono-stereo-converter", mode="mono"))
-    assert a.shape[1] == 1 and float(np.abs(a).max()) <= 0.26
-    a, sr = pcm(call("audio-channel-mono-stereo-converter", [("m.wav", MONO)], mode="stereo"))
-    assert a.shape[1] == 2 and float(np.abs(a[:, 0] - a[:, 1]).max()) < 0.001
-    fails("audio-channel-mono-stereo-converter", "NEEDS_STEREO", [("m.wav", MONO)], mode="left")
-    fails("audio-channel-mono-stereo-converter", "ALREADY_MONO", [("m.wav", MONO)], mode="mono")
-
-
 @needs_ffmpeg
 def test_ringtone():
     r = call("audio-ringtone-maker", length=1.5, fade=0.3)
@@ -327,24 +212,6 @@ def test_ringtone():
     long = at.synth_wav(90.0, 8000, (440,), 0.2)
     assert call("audio-ringtone-maker", [("l.wav", long)], length=40.0).meta["lengthSeconds"] == 40.0
     fails("audio-ringtone-maker", "INVALID_RANGE", start="0:10")
-
-
-@needs_ffmpeg
-def test_metadata_edit_view():
-    r = call("audio-metadata-tag-editor", mode="edit", title="My Song", artist="Phat", album="Demo", year="2026", genre="Pop", comment="hello", track="3")
-    assert r.filename == "a-tagged.wav"
-    d = jcall("audio-metadata-tag-editor", [("t.wav", r.data)])
-    assert d["title"] == "My Song" and d["artist"] == "Phat" and d["album"] == "Demo" and d["genre"] == "Pop" and "2026" in d["year"]
-    a, _ = pcm(r)
-    src, _, _ = at.wav_decode(STEREO)
-    assert len(a) == len(src) and float(np.abs(a - src).max()) < 1e-4
-    cleared = call("audio-metadata-tag-editor", [("t.wav", r.data)], mode="edit", clear=True)
-    assert jcall("audio-metadata-tag-editor", [("t.wav", cleared.data)])["title"] == "(none)"
-    mp3 = call("audio-format-converter", to="mp3").data
-    t = call("audio-metadata-tag-editor", [("s.mp3", mp3)], mode="edit", title="MP3 title")
-    assert jcall("audio-metadata-tag-editor", [("s.mp3", t.data)])["title"] == "MP3 title"
-    fails("audio-metadata-tag-editor", "NOTHING_TO_CHANGE", mode="edit")
-    fails("audio-metadata-tag-editor", "TEXT_TOO_LONG", mode="edit", title="x" * 201) if False else None
 
 
 @needs_ffmpeg
@@ -375,7 +242,7 @@ def _rms(x):
 
 
 @needs_ffmpeg
-def test_topup_noise_filter_eq():
+def test_topup_noise_filter():
     low = np.sin(2 * np.pi * 60 * np.arange(SR * 2) / SR) * 0.5
     r = call("audio-noise-reduction-highpass-filter", [("l.wav", _wav2(low, low))], highpass=500, denoise="off", to="wav")
     a, _ = pcm(r)
@@ -384,58 +251,9 @@ def test_topup_noise_filter_eq():
     assert abs(len(pcm(r)[0]) / SR - 2.0) < 0.1
     fails("audio-noise-reduction-highpass-filter", "NO_FILTER", highpass=0, lowpass=0, denoise="off")
     fails("audio-noise-reduction-highpass-filter", "INVALID_RANGE", highpass=500, lowpass=300)
-    b = np.sin(2 * np.pi * 100 * np.arange(SR * 2) / SR) * 0.1
-    src = _wav2(b, b)
-    base = _rms(pcm(call("audio-bass-treble-equalizer", [("b.wav", src)], bass=0.0, mid=0.0, treble=1.0, to="wav"))[0])
-    boosted = _rms(pcm(call("audio-bass-treble-equalizer", [("b.wav", src)], bass=10.0, mid=0.0, treble=0.0, to="wav"))[0])
-    assert boosted > base * 1.5
-    fails("audio-bass-treble-equalizer", "NO_CHANGE", bass=0.0, mid=0.0, treble=0.0)
 
 
-@needs_ffmpeg
-def test_topup_panner_karaoke():
-    r = call("audio-stereo-panner-balance", [("m.wav", MONO)], pan=100, to="wav")
-    a, _ = pcm(r)
-    assert a.shape[1] == 2 and _rms(a[:, 0]) < 0.02 and _rms(a[:, 1]) > 0.2
-    r = call("audio-stereo-panner-balance", [("m.wav", MONO)], pan=0, to="wav")
-    a, _ = pcm(r)
-    assert abs(_rms(a[:, 0]) - _rms(a[:, 1])) < 0.01
-    t = np.arange(SR * 2) / SR
-    vocal = np.sin(2 * np.pi * 1000 * t) * 0.4
-    side_l, side_r = np.sin(2 * np.pi * 2000 * t) * 0.2, np.sin(2 * np.pi * 3000 * t) * 0.2
-    src = _wav2(vocal + side_l, vocal + side_r)
-    r = call("audio-vocal-karaoke-reducer", [("s.wav", src)], bass="none", to="wav")
-    a, _ = pcm(r)
-    spec = np.abs(np.fft.rfft(a[:, 0]))
-    assert spec[int(1000 * len(a) / SR)] < spec[int(2000 * len(a) / SR)] * 0.1
-    fails("audio-vocal-karaoke-reducer", "NEEDS_STEREO", [("m.wav", MONO)])
-
-
-@needs_ffmpeg
-def test_topup_split_and_mix():
-    r = call("audio-split-into-equal-segments", mode="parts", value=2, to="wav")
-    z = zipfile.ZipFile(io.BytesIO(r.data))
-    assert len(z.namelist()) == 2 and z.namelist()[0] == "a-part01.wav"
-    a, _ = at.wav_decode(z.read("a-part01.wav"))[0:2] if False else (None, None)
-    assert abs(probe(z.read("a-part01.wav"), ".wav")["duration"] - 1.0) < 0.05
-    r = call("audio-split-into-equal-segments", mode="seconds", value=0.5, to="wav")
-    assert len(zipfile.ZipFile(io.BytesIO(r.data)).namelist()) == 4
-    fails("audio-split-into-equal-segments", "NOTHING_TO_SPLIT", mode="seconds", value=5)
-    fails("audio-split-into-equal-segments", "TOO_MANY_PARTS", mode="parts", value=100)
-    short = at.synth_wav(0.5, SR, (220.0,), 0.5)
-    r = call("audio-mix-voiceover-background", [("v.wav", STEREO), ("m.wav", short)], to="wav", duck=False, loop=True, music_volume=50)
-    a, sr = pcm(r)
-    assert abs(len(a) / sr - 2.0) < 0.1 and r.filename == "voiceover-mix.wav"
-    r2 = call("audio-mix-voiceover-background", [("v.wav", STEREO), ("m.wav", short)], to="wav", duck=True, loop=False, fade_out=0.0)
-    assert abs(len(pcm(r2)[0]) / sr - 2.0) < 0.1
-    fails("audio-mix-voiceover-background", "FADE_TOO_LONG", [("v.wav", STEREO), ("m.wav", short)], fade_out=5.0)
-    fails("audio-mix-voiceover-background", "WRONG_FILE_COUNT", [("v.wav", STEREO)])
-
-
-# ffmpeg-dependent generic tests are skipped cleanly (not failed) when ffmpeg is missing
-_ALWAYS = frozenset({"audio-waveform-spectrogram-image-generator", "audio-inspector-ffprobe"})
-_SKIP = frozenset() if HAVE else frozenset(s for s in _META if s not in _ALWAYS)
+_SKIP = frozenset() if HAVE else frozenset(_META)
 _SAMPLES = {s: [("a.wav", STEREO)] for s in _META}
 _SAMPLES["audio-merger-joiner"] = [("a.wav", STEREO), ("b.wav", MONO)]
-_SAMPLES["audio-mix-voiceover-background"] = [("a.wav", STEREO), ("b.wav", MONO)]
-xcat.install(globals(), "audio", "audio", "cat_audio", "audio-tools", 20, ("av_common", "audio_tools"), _SAMPLES, skip_defaults=_SKIP)
+xcat.install(globals(), "audio", "audio", "cat_audio", "audio-tools", 8, ("av_common", "audio_tools"), _SAMPLES, skip_defaults=_SKIP)

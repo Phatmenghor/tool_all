@@ -2,7 +2,8 @@
  * 50-digit decimal maths with exact definitions (unit-data.json is exported from unit_data.py by scripts/export_py_data.py),
  * one table-driven `linear` converter for 22 tools and dedicated engines for temperature, CSS, DPI, sound, cooking, sizes, paper and SI prefixes. */
 import DecimalBase from "decimal.js";
-import { ClientToolError, noFiles, optBool, optStr, type Options, type ReportData, type ReportEngine } from "../shared/report";
+import { ClientToolError, noFiles, optBool, optStr, pickSlugs, type Options, type ReportData, type ReportEngine } from "../shared/report";
+import { CLIENT_CATEGORY_SLUGS } from "../slugs";
 import RAW from "./unit-data.json";
 
 const X = DecimalBase.clone({ precision: 50, rounding: DecimalBase.ROUND_HALF_EVEN, toExpNeg: -9e15, toExpPos: 9e15 });
@@ -778,58 +779,20 @@ const rateExtra: Extra = (_v, _f, _t, base, _o, sig) => ({ bytesPerSecond: fmt(b
 const frequencyExtra: Extra = (_v, _f, _t, base, _o, sig) =>
   base.gt(0) ? { periodSeconds: fmt(new X(1).div(base), sig), wavelengthMetres: fmt(ev("299792458").div(base), sig) } : {};
 
-export const UNIT_ENGINES: Record<string, ReportEngine> = {
-  "length-distance-converter": lin("length-distance-converter"),
-  "weight-mass-converter": lin("weight-mass-converter", { Mass: "Mass is shown in avoirdupois units (1 lb = 0.45359237 kg); troy ounces and carats are for metals and gems." }),
-  "temperature-converter": temperatureConverter,
-  "area-converter": lin("area-converter"),
-  "volume-capacity-converter": lin("volume-capacity-converter", { Volume: "US and imperial (UK) pints, quarts and gallons are different sizes, so each is labelled." }),
-  "speed-velocity-converter": lin("speed-velocity-converter", { Speed: "Mach is shown at sea level and 15 °C (340.29 m/s); the real speed of sound changes with temperature and altitude." }),
-  "angle-converter": lin("angle-converter"),
-  "pressure-converter": lin("pressure-converter", { Pressure: "Values are absolute pressure. A gauge reading is the difference from the air around it (about 101.325 kPa at sea level)." }),
-  "energy-work-converter": lin("energy-work-converter", { Energy: "Calories use the thermochemical definition (1 cal = 4.184 J); a food Calorie is a kilocalorie. BTU is the International Table BTU." }),
-  "power-converter": lin("power-converter", { Power: "Mechanical horsepower is 745.7 W; metric horsepower (PS) is 735.49875 W." }),
-  "force-converter": lin("force-converter", { Force: "Kilogram-force and pound-force use standard gravity (9.80665 m/s²)." }),
-  "torque-converter": lin("torque-converter"),
-  "density-converter": lin("density-converter", { Density: "Water at about 4 °C is 1 g/cm³ = 1000 kg/m³ = 62.43 lb/ft³." }),
-  "flow-rate-converter": lin("flow-rate-converter"),
-  "frequency-converter": lin("frequency-converter", { Frequency: "Wavelength is for a wave travelling at the speed of light (radio, light); sound waves are much slower." }, frequencyExtra),
-  "fuel-economy-converter": lin(
-    "fuel-economy-converter",
-    { "Fuel economy": "US and UK (imperial) gallons are different sizes, so mpg (US) and mpg (UK) differ by about 20%." },
-    () => ({ costNote: "Lower is better for L/100 km and gal/100 mi; higher is better for km/L and mpg." }),
-  ),
-  "data-storage-converter": lin(
-    "data-storage-converter",
-    { "Data size": "Decimal (SI) units: 1 GB = 1,000,000,000 bytes. Binary (IEC) units: 1 GiB = 1,073,741,824 bytes (1,024³). Drives are sold in GB, operating systems often show GiB." },
-    storageExtra,
-  ),
-  "data-transfer-rate-converter": lin(
-    "data-transfer-rate-converter",
-    { "Transfer rate": "Internet speeds are in bits per second (Mbit/s); download tools show bytes per second (MB/s). 8 bits = 1 byte, so 100 Mbit/s = 12.5 MB/s." },
-    rateExtra,
-  ),
-  "css-typography-unit-converter": cssTypographyUnitConverter,
-  "resolution-dpi-ppi-converter": resolutionDpiPpiConverter,
-  "electrical-unit-converter": lin("electrical-unit-converter", {
-    mismatch: "Pick two units of the same electrical quantity (for example volts and millivolts, or mAh and Ah).",
-    Charge: "mAh and Ah are battery charge: 1 mAh = 3.6 coulombs (1,000 mAh = 1 Ah).",
-  }),
-  "luminance-illuminance-converter": lin("luminance-illuminance-converter", {
-    mismatch: "Illuminance (lux, foot-candle) is light arriving on a surface; luminance (cd/m², nit) is the brightness of a surface. They cannot be converted into each other without more information.",
-    Illuminance: "Illuminance is light falling on a surface: 1 foot-candle = 10.7639 lux.",
-    Luminance: "Luminance is surface brightness: phone and monitor brightness is quoted in nits (cd/m²).",
-  }),
-  "sound-decibel-converter": soundDecibelConverter,
-  "radiation-dose-converter": lin("radiation-dose-converter", {
-    mismatch: "Gray (absorbed dose), sievert (equivalent dose), becquerel (activity) and roentgen (exposure) measure different things. Converting between them needs the radiation type and tissue weighting, so only same-kind units are converted.",
-    "Absorbed dose": "1 Gy = 100 rad.",
-    "Equivalent dose": "1 Sv = 100 rem. For X-rays and gamma rays 1 Gy of absorbed dose is 1 Sv of equivalent dose, but not for other radiation.",
-    Activity: "1 Ci = 37 GBq (exactly).",
-    Exposure: "1 R = 0.000258 C/kg (exactly).",
-  }),
-  "cooking-measurement-converter": cookingMeasurementConverter,
-  "clothing-shoe-size-converter": clothingShoeSizeConverter,
-  "paper-size-converter": paperSizeConverter,
-  "metric-si-prefix-converter": metricSiPrefixConverter,
-};
+export const UNIT_ENGINES: Record<string, ReportEngine> = pickSlugs(
+  {
+    "length-distance-converter": lin("length-distance-converter"),
+    "weight-mass-converter": lin("weight-mass-converter", { Mass: "Mass is shown in avoirdupois units (1 lb = 0.45359237 kg); troy ounces and carats are for metals and gems." }),
+    "temperature-converter": temperatureConverter,
+    "area-converter": lin("area-converter"),
+    "volume-capacity-converter": lin("volume-capacity-converter", { Volume: "US and imperial (UK) pints, quarts and gallons are different sizes, so each is labelled." }),
+    "speed-velocity-converter": lin("speed-velocity-converter", { Speed: "Mach is shown at sea level and 15 °C (340.29 m/s); the real speed of sound changes with temperature and altitude." }),
+    "data-storage-converter": lin(
+      "data-storage-converter",
+      { "Data size": "Decimal (SI) units: 1 GB = 1,000,000,000 bytes. Binary (IEC) units: 1 GiB = 1,073,741,824 bytes (1,024³). Drives are sold in GB, operating systems often show GiB." },
+      storageExtra,
+    ),
+    "css-typography-unit-converter": cssTypographyUnitConverter,
+  },
+  CLIENT_CATEGORY_SLUGS["unit-conversion-tools"],
+);

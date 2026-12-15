@@ -58,8 +58,8 @@ class ToolUsabilityTest extends AbstractApiTest {
         cat.setStatus(CategoryStatus.ACTIVE);
 
         ToolDefinition base = new ToolDefinition();
-        base.setSlug("pdf-reader");
-        base.setEngineCode("pdf-reader");
+        base.setSlug("merge-pdf");
+        base.setEngineCode("merge-pdf");
         base.setStrategy("CLIENT_SIDE");
         base.setStatus(ToolStatus.READY);
         base.setCategory(cat);
@@ -98,13 +98,13 @@ class ToolUsabilityTest extends AbstractApiTest {
         preset.setEnabled(true);
         preset.setPublished(true);
         preset.setArchived(false);
-        assertThat(toolUsability.effectiveEngineCode(preset)).isEqualTo("pdf-reader");
+        assertThat(toolUsability.effectiveEngineCode(preset)).isEqualTo("merge-pdf");
         assertThat(toolUsability.isPubliclyVisibleAndUsable(preset, emptyWorker)).isTrue();
     }
 
     @Test
     void corePdfToolsAreServedWithStrategyAndEngineCode() throws Exception {
-        for (String slug : Set.of("merge-pdf", "pdf-to-png", "extract-pdf-text")) {
+        for (String slug : Set.of("merge-pdf", "pdf-to-png", "rotate-pdf")) {
             String bodyStr = mvc.perform(get("/api/v1/public/tools/" + slug))
                     .andExpect(status().isOk())
                     .andReturn().getResponse().getContentAsString();

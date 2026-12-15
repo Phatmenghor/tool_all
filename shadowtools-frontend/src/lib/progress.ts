@@ -46,7 +46,7 @@ export function createSmoothProgress(
 ): SmoothProgressController {
   const start = clampPercent(opts?.start ?? 1, 1, 99);
   const ceiling = clampPercent(opts?.ceiling ?? 92, start, 99);
-  const intervalMs = opts?.intervalMs ?? 80;
+  const intervalMs = opts?.intervalMs ?? 160;
 
   let current = start;
   let stopped = false;
@@ -57,7 +57,7 @@ export function createSmoothProgress(
       ? window.setInterval(() => {
           if (stopped || current >= ceiling) return;
           const remaining = ceiling - current;
-          const step = Math.max(1, Math.round(remaining * 0.08));
+          const step = Math.min(4, Math.max(1, Math.round(remaining * 0.055)));
           current = Math.min(ceiling, current + step);
           onUpdate(current);
         }, intervalMs)

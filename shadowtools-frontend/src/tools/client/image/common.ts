@@ -15,6 +15,31 @@ import { xErr } from "../shared/xkit";
 
 export type ImgHandler = (p: Record<string, any>, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
 
+let activeProgress: ((pct: number, detail?: string) => void) | undefined;
+
+export async function runWithImageProgress<T>(
+  cb: ((pct: number, detail?: string) => void) | undefined,
+  fn: () => Promise<T> | T,
+): Promise<T> {
+  const prev = activeProgress;
+  activeProgress = cb;
+  try {
+    return await fn();
+  } finally {
+    activeProgress = prev;
+  }
+}
+
+export function reportImageProgress(pct: number, detail?: string): void {
+  activeProgress?.(pct, detail);
+}
+
+export async function yieldToBrowser(): Promise<void> {
+  if (typeof window !== "undefined") {
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  }
+}
+
 export interface ProducedFile {
   name: string;
   bytes: Uint8Array;
@@ -77,10 +102,16 @@ export async function runImageBatch(
     );
   }
   if (files.length === 1) {
+    reportImageProgress(15, files[0].name);
+    await yieldToBrowser();
     const up = await needInputs(files, 1, maxFiles, accept, label);
     const out = await processOne(up[0]);
     const produced = "files" in out ? out.files : [out];
-    return finishFiles(produced, zipFilename, singleSummary);
+    const itemSummary = "files" in out ? out.summary : undefined;
+    const meta = itemSummary ? { ...(singleSummary ?? {}), summary: itemSummary } : singleSummary;
+    reportImageProgress(90);
+    await yieldToBrowser();
+    return finishFiles(produced, zipFilename, meta);
   }
 
   const zipEntries: Record<string, Uint8Array> = {};
@@ -89,7 +120,10 @@ export async function runImageBatch(
   const batchItems: ClientBatchItem[] = [];
   let okCount = 0;
 
-  for (const f of files) {
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    reportImageProgress(Math.round(8 + (i / files.length) * 80), `${i + 1} / ${files.length} · ${f.name}`);
+    await yieldToBrowser();
     try {
       const up = await readOneUploadedFile(f, accept);
       const out = await processOne(up);
@@ -143,6 +177,8 @@ export async function runImageBatch(
     }
   }
 
+  reportImageProgress(92);
+  await yieldToBrowser();
   const masterZip = okCount > 0 ? zipSync(zipEntries, { level: 6 }) : new Uint8Array();
   return new FileOut(
     new Blob([masterZip.slice().buffer], { type: "application/zip" }),
@@ -175,8 +211,11 @@ export async function runImageTextBatch(
     );
   }
   if (files.length === 1) {
+    reportImageProgress(15, files[0].name);
+    await yieldToBrowser();
     const up = await needInputs(files, 1, maxFiles, accept, label);
     const single = await processOne(up[0]);
+    reportImageProgress(90);
     return new TextOut(single.text, single.outputName, single.mime, single.meta ?? {});
   }
 
@@ -186,7 +225,10 @@ export async function runImageTextBatch(
   const textSections: string[] = [];
   let okCount = 0;
 
-  for (const f of files) {
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    reportImageProgress(Math.round(8 + (i / files.length) * 84), `${i + 1} / ${files.length} · ${f.name}`);
+    await yieldToBrowser();
     try {
       const up = await readOneUploadedFile(f, accept);
       const res = await processOne(up);
@@ -241,7 +283,8 @@ export function flipRgba(img: RgbaImage, horizontal: boolean): RgbaImage {
 export const MAX_SIDE = 10_000;
 export const MAX_PX = 40_000_000;
 
-export const RASTER_EXT = [".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff", ".tif", ".gif", ".ico"];
+export const RASTER_EXT = [".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif"];
+export const WEB_IMAGE_EXT = [".jpg", ".jpeg", ".png", ".webp"];
 export const MULTI_FRAME_EXT = [".webp", ".tiff", ".tif", ".gif"];
 export const CONVERT_TARGET_EXT = [".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff", ".tif", ".gif"];
 

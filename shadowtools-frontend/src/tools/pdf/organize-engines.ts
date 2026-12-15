@@ -106,6 +106,14 @@ export async function splitPdfByPageCount(
   return out;
 }
 
+/** Split into N files of (nearly) equal page count. */
+export async function splitPdfIntoParts(file: File, parts: number, password?: string): Promise<GeneratedPdfOutput[]> {
+  const src = await loadPdfLibDocument(file, password);
+  const total = src.getPageCount();
+  const n = Math.max(1, Math.min(total, Math.floor(parts) || 2));
+  return splitPdfByPageCount(file, Math.ceil(total / n), password);
+}
+
 export async function splitPdfByFileSize(
   file: File,
   maxMb: number,

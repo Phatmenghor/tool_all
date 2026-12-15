@@ -1,18 +1,29 @@
-/* 58 Image Conversion, Compression, Editing, Filtering & Composition Tools (HEIC remains SERVER_PYTHON). */
+/* 15 Client Image Tools (HEIC remains SERVER_PYTHON). */
 import catalog from "../specs/image-tools.json";
 import { xkitEngine } from "../shared/xkit";
+import { runWithImageProgress } from "./common";
 import { COMPRESS_HANDLERS } from "./compress";
 import { COMPOSE_HANDLERS } from "./compose";
 import { CONVERT_HANDLERS } from "./convert";
-import { FILTER_HANDLERS } from "./filters";
+import { EDITOR_HANDLERS } from "./editor";
 import { PRIVACY_HANDLERS } from "./privacy";
 import { TRANSFORM_HANDLERS } from "./transform";
 
-export const IMAGE_ENGINES = xkitEngine(catalog, {
+const RAW_IMAGE_HANDLERS = {
   ...CONVERT_HANDLERS,
   ...COMPRESS_HANDLERS,
   ...TRANSFORM_HANDLERS,
-  ...FILTER_HANDLERS,
+  ...EDITOR_HANDLERS,
   ...PRIVACY_HANDLERS,
   ...COMPOSE_HANDLERS,
-});
+};
+
+const IMAGE_HANDLERS = Object.fromEntries(
+  Object.entries(RAW_IMAGE_HANDLERS).map(([slug, fn]) => [
+    slug,
+    (p: Record<string, any>, files: File[], onProgress?: (pct: number, detail?: string) => void) =>
+      runWithImageProgress(onProgress, () => fn(p, files)),
+  ]),
+);
+
+export const IMAGE_ENGINES = xkitEngine(catalog, IMAGE_HANDLERS);

@@ -1,0 +1,168 @@
+/* Word (.docx) and Excel (.xlsx) to PDF in the browser.
+ *  Word: docx-preview draws the pages as the browser would show them (fonts, lists, tables, pictures, Khmer),
+ *        then every page is captured as an image into the PDF (text in the result is a picture, not selectable).
+ *  Excel: every sheet becomes paginated tables with real, selectable text (numbers shown as in Excel,
+ *        merged cells, fills, bold, alignment, column widths); wide sheets turn landscape.
+ * Headers / footers are drawn by docx-preview; charts, text boxes in Excel and macros are not reproduced. */
+import { readXlsxSheets } from "@/tools/office/office-preview";
+import { stemOf } from "./pdf-shared";
+import type { GeneratedPdfOutput } from "./organize-engines";
+
+const MAX_PAGES = 80;
+const NON_LATIN = /[^\u0000-ɏ -⁯₠-⃏]/;
+
+// ─────────────────────────────── Word ───────────────────────────────
+
+export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfOutput> {
+  const buf = await file.arrayBuffer();
+  const head = new Uint8Array(buf.slice(0, 2));
+  if (head[0] !== 0x50 || head[1] !== 0x4b) throw new Error("This does not look like a Word (.docx) file. Older .doc files are not supported here.");
+
+  const [{ renderAsync }, { default: html2canvas }, { jsPDF }] = await Promise.all([import("docx-preview"), import("html2canvas"), import("jspdf")]);
+
+  const host = document.createElement("div");
+  host.setAttribute("aria-hidden", "true");
+  host.style.cssText = "position:fixed;left:-20000px;top:0;width:900px;background:#fff;pointer-events:none;";
+  document.body.appendChild(host);
+  try {
+    try {
+      await renderAsync(buf, host, undefined, { inWrapper: false, breakPages: true, ignoreLastRenderedPageBreak: false, renderHeaders: true, renderFooters: true, renderFootnotes: true });
+    } catch {
+      throw new Error("This Word file could not be read. It may be damaged or password protected.");
+    }
+    const pages = Array.from(host.querySelectorAll<HTMLElement>("section.docx"));
+    if (!pages.length) throw new Error("This Word file has no pages to convert.");
+    if (pages.length > MAX_PAGES) throw new Error(`This document has ${pages.length} pages. The limit in the browser is ${MAX_PAGES}.`);
+    if (document.fonts?.ready) await document.fonts.ready;
+
+    let pdf: InstanceType<typeof jsPDF> | undefined;
+    for (const page of pages) {
+      const canvas = await html2canvas(page, { scale: 2, backgroundColor: "#ffffff", logging: false });
+      const w = page.offsetWidth * 0.75;
+      const h = page.offsetHeight * 0.75;
+      if (!pdf) pdf = new jsPDF({ unit: "pt", format: [w, h], orientation: w > h ? "landscape" : "portrait", compress: true });
+      else pdf.addPage([w, h], w > h ? "landscape" : "portrait");
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, w, h, undefined, "FAST");
+    }
+    const blob = pdf!.output("blob");
+    return { filename: `${stemOf(name)}.pdf`, blob: new Blob([blob], { type: "application/pdf" }), pageCount: pages.length, summary: `${pages.length} page(s)` };
+  } finally {
+    host.remove();
+  }
+}
+
+// ─────────────────────────────── Excel ───────────────────────────────
+
+const hexRgb = (hex?: string): [number, number, number] | undefined => {
+  const m = hex?.match(/^#?([0-9a-f]{6})$/i);
+  return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)] : undefined;
+};
+
+/** Draws text the PDF fonts cannot (Khmer, CJK, Arabic…) as a small picture. */
+function textImage(text: string, fontPx: number, bold: boolean, colour: string, maxW: number): { url: string; w: number; h: number } {
+  const scale = 3;
+  const c = document.createElement("canvas");
+  const ctx = c.getContext("2d")!;
+  const font = `${bold ? "bold " : ""}${fontPx * scale}px system-ui, "Khmer OS", "Noto Sans Khmer", sans-serif`;
+  ctx.font = font;
+  const w = Math.min(Math.ceil(ctx.measureText(text).width) + 2, Math.ceil(maxW * scale));
+  c.width = Math.max(w, 2);
+  c.height = Math.ceil(fontPx * scale * 1.6);
+  const g = c.getContext("2d")!;
+  g.font = font;
+  g.fillStyle = colour;
+  g.textBaseline = "middle";
+  g.fillText(text, 1, c.height / 2);
+  return { url: c.toDataURL("image/png"), w: c.width / scale, h: c.height / scale };
+}
+
+export async function excelToPdf(file: Blob, name: string): Promise<GeneratedPdfOutput> {
+  const buf = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  if (buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error("This does not look like an Excel (.xlsx) file. Older .xls files are not supported here.");
+  let sheets;
+  try {
+    sheets = await readXlsxSheets(file, 5000, 40);
+  } catch {
+    throw new Error("This Excel file could not be read. It may be damaged or password protected.");
+  }
+  if (!sheets.length) throw new Error("This workbook has no sheets.");
+
+  const [{ jsPDF }, { autoTable }] = await Promise.all([import("jspdf"), import("jspdf-autotable")]);
+  let pdf: InstanceType<typeof jsPDF> | undefined;
+  const notes: string[] = [];
+
+  for (const sh of sheets) {
+    const cols = sh.colWidths.length ? sh.colWidths : (sh.rows[0] ?? []).map(() => 80);
+    const totalPt = cols.reduce((a, b) => a + b, 0) * 0.75;
+    const landscape = totalPt > 480;
+    if (!pdf) pdf = new jsPDF({ orientation: landscape ? "landscape" : "portrait", unit: "pt", format: "a4", compress: true });
+    else pdf.addPage("a4", landscape ? "landscape" : "portrait");
+    const M = 30;
+    const usable = pdf.internal.pageSize.getWidth() - M * 2;
+    const shrink = totalPt > usable ? usable / totalPt : 1;
+    const fontSize = Math.max(5, Math.min(9, 9 * Math.max(shrink, 0.6)));
+
+    pdf.setFontSize(11);
+    pdf.setFont("helvetica", "bold");
+    if (NON_LATIN.test(sh.name)) {
+      const im = textImage(sh.name, 11, true, "#000000", usable);
+      pdf.addImage(im.url, "PNG", M, 14, im.w, im.h);
+    } else pdf.text(sh.name, M, 28);
+
+    // merged cells: the first cell spans, the covered ones are dropped
+    const covered = new Set<string>();
+    const spans = new Map<string, { r: number; c: number }>();
+    for (const m of sh.merges) {
+      spans.set(`${m.row},${m.col}`, { r: m.rowSpan, c: m.colSpan });
+      for (let r = 0; r < m.rowSpan; r++) for (let c = 0; c < m.colSpan; c++) if (r || c) covered.add(`${m.row + r},${m.col + c}`);
+    }
+    const body = sh.cells.map((row, ri) => {
+      const out: unknown[] = [];
+      row.forEach((cell, ci) => {
+        if (covered.has(`${ri},${ci}`)) return;
+        const sp = spans.get(`${ri},${ci}`);
+        const fill = hexRgb(cell.bg);
+        const colour = hexRgb(cell.color);
+        out.push({
+          content: NON_LATIN.test(cell.text) ? "" : cell.text,
+          colSpan: sp?.c,
+          rowSpan: sp?.r,
+          _raw: NON_LATIN.test(cell.text) ? cell.text : "",
+          styles: {
+            fontStyle: cell.bold && cell.italic ? "bolditalic" : cell.bold ? "bold" : cell.italic ? "italic" : "normal",
+            halign: cell.align ?? (cell.numeric ? "right" : "left"),
+            ...(fill ? { fillColor: fill } : {}),
+            ...(colour ? { textColor: colour } : {}),
+            overflow: cell.wrap ? "linebreak" : "ellipsize",
+          },
+        });
+      });
+      return out;
+    });
+
+    const colStyles: Record<number, { cellWidth: number }> = {};
+    cols.forEach((w, i) => (colStyles[i] = { cellWidth: Math.max(18, w * 0.75 * shrink) }));
+
+    autoTable(pdf, {
+      body: body as never,
+      startY: 38,
+      theme: "grid",
+      margin: { left: M, right: M, top: 30, bottom: 30 },
+      tableWidth: "wrap",
+      styles: { fontSize, cellPadding: 2, lineColor: [210, 210, 210], lineWidth: 0.4, textColor: [20, 20, 20], overflow: "ellipsize", minCellHeight: fontSize + 5 },
+      columnStyles: colStyles,
+      didDrawCell: (d) => {
+        const raw = (d.cell.raw as { _raw?: string } | null)?._raw;
+        if (!raw || !pdf) return;
+        const bold = d.cell.styles.fontStyle === "bold";
+        const im = textImage(raw, fontSize, bold, "#141414", d.cell.width - 4);
+        const x = d.cell.styles.halign === "right" ? d.cell.x + d.cell.width - im.w - 2 : d.cell.x + 2;
+        pdf.addImage(im.url, "PNG", x, d.cell.y + (d.cell.height - Math.min(im.h, d.cell.height)) / 2, im.w, Math.min(im.h, d.cell.height));
+      },
+    });
+    if (sh.truncatedRows || sh.truncatedCols) notes.push(`${sh.name}: showing the first ${sh.rows.length} rows and ${cols.length} columns`);
+  }
+
+  const pageCount = pdf!.getNumberOfPages();
+  return { filename: `${stemOf(name)}.pdf`, blob: new Blob([pdf!.output("blob")], { type: "application/pdf" }), pageCount, summary: notes.join("; ") || `${sheets.length} sheet(s) · ${pageCount} page(s)` };
+}

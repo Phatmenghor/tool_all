@@ -14,7 +14,7 @@ export const PPTX_RE = /\.(pptx|pptm|potx)$/i;
 
 const XML_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
-function decodeXml(s: string): string {
+export function decodeXml(s: string): string {
   return s.replace(/&(#x?[0-9a-fA-F]+|\w+);/g, (m, e: string) => {
     if (e[0] === "#") {
       const code = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
@@ -96,7 +96,27 @@ function parseRef(ref: string): { row: number; col: number } | null {
   return m ? { row: Number(m[2]) - 1, col: colIndex(m[1]) } : null;
 }
 
+/** Applies the common Excel number formats (decimals, thousands, %, currency); anything else shows the plain value. */
+export function formatNumberValue(n: number, fmt?: string): string {
+  if (!fmt || fmt === "General") return String(n);
+  const sect = fmt.split(";")[0];
+  if (/[ymdhs]/i.test(sect.replace(/"[^"]*"|\[[^\]]*\]/g, "")) && !/0|#/.test(sect)) return String(n);
+  const pct = sect.includes("%");
+  const v = pct ? n * 100 : n;
+  const dec = (sect.match(/\.([0#]+)/)?.[1] ?? "").length;
+  const grouped = /#,##|0,0/.test(sect);
+  let out = Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: grouped });
+  const lit = sect.match(/"([^"]*)"/g)?.map((x) => x.slice(1, -1)).join("") ?? "";
+  const cur = sect.match(/[$€£¥]|\[\$([^\]-]*)/);
+  const sym = cur ? (cur[1] ?? cur[0]) : "";
+  const idx = sect.search(/[0#]/);
+  const prefixSym = sym && sect.slice(0, idx).includes(cur![0]);
+  out = (prefixSym ? sym : "") + out + (!prefixSym && sym ? sym : "") + (pct ? "%" : "") + (lit && !sym ? lit : "");
+  return (v < 0 ? "-" : "") + out;
+}
+
 interface ExcelCellLike {
+  numFmt?: string;
   value: unknown;
   type?: number;
   font?: { bold?: boolean; italic?: boolean; underline?: unknown; strike?: boolean; color?: { argb?: string } };
@@ -105,10 +125,11 @@ interface ExcelCellLike {
 }
 
 function cellPreview(cell: ExcelCellLike): CellPreview {
-  const text = cellText(cell.value);
-  const out: CellPreview = { text };
+  let text = cellText(cell.value);
   const v = cell.value as { result?: unknown } | null;
   const raw = v && typeof v === "object" && "result" in v ? v.result : cell.value;
+  if (typeof raw === "number" && cell.numFmt) text = formatNumberValue(raw, cell.numFmt);
+  const out: CellPreview = { text };
   if (typeof raw === "number" || raw instanceof Date) out.numeric = true;
   const f = cell.font;
   if (f?.bold) out.bold = true;
@@ -189,12 +210,12 @@ const WEB_IMAGE_MIME: Record<string, string> = {
   png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", bmp: "image/bmp", webp: "image/webp", svg: "image/svg+xml",
 };
 
-function attr(tag: string, name: string): string | undefined {
+export function attr(tag: string, name: string): string | undefined {
   return tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 }
 
 /** Resolve "../media/image1.png" against the folder of the part that references it. */
-function resolvePath(baseDir: string, target: string): string {
+export function resolvePath(baseDir: string, target: string): string {
   const parts = (target.startsWith("/") ? target.slice(1) : `${baseDir}/${target}`).split("/");
   const out: string[] = [];
   for (const p of parts) {
@@ -205,7 +226,7 @@ function resolvePath(baseDir: string, target: string): string {
 }
 
 /** rId -> zip path of every relationship of one part (e.g. ppt/slides/_rels/slide1.xml.rels). */
-async function readRels(zip: JSZip, relsPath: string, baseDir: string): Promise<Map<string, string>> {
+export async function readRels(zip: JSZip, relsPath: string, baseDir: string): Promise<Map<string, string>> {
   const map = new Map<string, string>();
   const rels = zip.files[relsPath];
   if (!rels) return map;
@@ -218,7 +239,7 @@ async function readRels(zip: JSZip, relsPath: string, baseDir: string): Promise<
   return map;
 }
 
-async function readPicture(zip: JSZip, path: string | undefined): Promise<Blob | null> {
+export async function readPicture(zip: JSZip, path: string | undefined): Promise<Blob | null> {
   if (!path || !zip.files[path]) return null;
   const mime = WEB_IMAGE_MIME[path.split(".").pop()?.toLowerCase() ?? ""];
   if (!mime) return null;
@@ -234,7 +255,7 @@ export interface SlidePreview {
 }
 
 /** Slide part names in presentation order (presentation.xml's slide list), falling back to slide number order. */
-async function slideOrder(zip: JSZip): Promise<string[]> {
+export async function slideOrder(zip: JSZip): Promise<string[]> {
   const numbered = Object.keys(zip.files)
     .filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))
     .sort((a, b) => Number(a.match(/(\d+)/)![1]) - Number(b.match(/(\d+)/)![1]));

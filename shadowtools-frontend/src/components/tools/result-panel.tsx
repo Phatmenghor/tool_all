@@ -385,7 +385,7 @@ function TextResult({ url, filename }: { url: string; filename: string | null })
               aria-busy={downloading || undefined}
               onClick={handleTrackedDownload}
             >
-              {downloading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" /> : <Download className="h-4 w-4 shrink-0" />}
+              {downloading && <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />}
               {downloading ? `${t("workspace.downloading")} ${downloadProgress}%` : t("workspace.download")}
             </a>
           </AppButton>
@@ -554,14 +554,9 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
                 <kind.Icon className="h-6 w-6" strokeWidth={1.75} />
                 {ext && ext.length <= 4 && <span className="text-[9px] font-bold leading-none tracking-wide">{ext}</span>}
               </div>
-              <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm ring-2 ring-card" aria-hidden="true">
-                <Check className="h-3 w-3" strokeWidth={3} />
-              </span>
             </div>
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> {doneLabel}
-              </p>
+              <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{doneLabel}</p>
               {result.filename ? (
                 <p className="flex min-w-0 items-baseline gap-2" title={result.filename} data-testid="result-filename">
                   <span className="truncate text-base font-semibold text-foreground sm:text-lg">{result.filename}</span>
@@ -582,7 +577,6 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
                 size="default"
                 className="h-10 rounded-xl"
                 data-testid="result-preview-btn"
-                leftIcon={<Eye className="h-4 w-4" />}
                 onClick={openResultPreview}
               >
                 {t("nUp.previewFile")}
@@ -598,7 +592,6 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
                   size="default"
                   className="h-11 rounded-xl min-[380px]:flex-1 sm:h-10 sm:flex-none"
                   data-testid="result-preview-btn"
-                  leftIcon={<Eye className="h-4 w-4" />}
                   aria-label={t("nUp.previewFile")}
                   title={t("nUp.previewFile")}
                   onClick={openResultPreview}
@@ -695,8 +688,7 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
       )}
 
       </div>
-      <p className="flex items-start gap-2 border-t border-border/50 bg-muted/30 px-4 py-3 text-xs text-muted-foreground sm:px-6">
-        <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+      <p className="border-t border-border/50 bg-muted/30 px-4 py-3 text-xs text-muted-foreground sm:px-6">
         {t(showText ? "workspace.privacyTextNote" : "workspace.privacyDeleteNote")}
       </p>
       <FilePreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />

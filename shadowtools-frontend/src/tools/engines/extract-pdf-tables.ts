@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 import { clampPercent } from "@/lib/progress";
-import { PdfPasswordRequiredError } from "@/tools/engines/pdf-metadata-editor";
+import { PdfPasswordRequiredError } from "@/tools/pdf/pdf-shared";
 import type { ClientTool } from "@/tools/types";
 
 export type TableDetectionMode = "auto" | "lattice" | "stream";

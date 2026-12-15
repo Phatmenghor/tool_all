@@ -26,6 +26,7 @@ export interface ClientToolInput {
   text: string;
   options: Record<string, unknown>;
   files?: File[];
+  onProgress?: (percent: number, detail?: string) => void;
 }
 
 export interface ClientToolExample {

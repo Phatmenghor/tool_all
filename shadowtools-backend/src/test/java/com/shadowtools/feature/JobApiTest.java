@@ -118,8 +118,8 @@ class JobApiTest extends AbstractApiTest {
     void validatesToolFileCountAndSize() throws Exception {
         mvc.perform(job("merge-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isBadRequest()).andExpect(jsonPath("$.data.errorCode").value("WRONG_FILE_COUNT"));
         mvc.perform(job("rotate-pdf", "{}", ip())).andExpect(status().isBadRequest()).andExpect(jsonPath("$.data.errorCode").value("WRONG_FILE_COUNT"));
-        mvc.perform(job("text-to-pdf", "{\"text\":\"x\"}", ip(), pdf("a.pdf"))).andExpect(status().isBadRequest());
-        mvc.perform(job("text-to-pdf", "{\"text\":\"hello\"}", ip())).andExpect(status().isCreated());   // content tools take no file
+        mvc.perform(job("json-formatter", "{\"input\":\"{}\"}", ip(), pdf("a.pdf"))).andExpect(status().isBadRequest());
+        mvc.perform(job("json-formatter", "{\"input\":\"{\\\"hello\\\":1}\"}", ip())).andExpect(status().isCreated());   // content tools take no file
         byte[] big = new byte[16 * 1024 * 1024];
         mvc.perform(job("rotate-pdf", "{}", ip(), new MockMultipartFile("files", "big.pdf", "application/pdf", big)))
                 .andExpect(status().isPayloadTooLarge()).andExpect(jsonPath("$.data.errorCode").value("FILE_TOO_LARGE"));
@@ -132,7 +132,7 @@ class JobApiTest extends AbstractApiTest {
         mvc.perform(job("no-such-tool", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
         mvc.perform(job("summarize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
         mvc.perform(job("optimize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound()); // archived
-        mvc.perform(job("repair-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())          // implemented SERVER_PYTHON tool, but stub worker does not report it
+        mvc.perform(job("word-to-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())          // implemented SERVER_PYTHON tool, but stub worker does not report it
                 .andExpect(jsonPath("$.data.errorCode").value("TOOL_UNAVAILABLE"));
         assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process"))).isEmpty();             // never reached the worker
     }
@@ -181,7 +181,7 @@ class JobApiTest extends AbstractApiTest {
         JsonNode d = body(mvc.perform(admin(get("/api/v1/admin/dashboard"))).andExpect(status().isOk()).andReturn()).path("data");
         assertThat(d.path("workerReachable").asBoolean()).isTrue();
         assertThat(d.path("jobsLast24h").asInt()).isGreaterThanOrEqualTo(1);
-        assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(957);
+        assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(146);
         assertThat(d.path("topTools7d")).isNotEmpty();
     }
 

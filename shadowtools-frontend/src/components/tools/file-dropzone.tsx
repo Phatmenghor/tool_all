@@ -3,6 +3,7 @@
 import { DragEvent, KeyboardEvent, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Eye, RotateCcw, Trash2 } from "lucide-react";
 import { AppButton } from "@/components/custom";
+import { AdminTestFilesModal } from "@/components/tools/admin-test-files-modal";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-area";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -18,36 +19,51 @@ interface Props {
   onChange: (files: File[]) => void;
   disabled?: boolean;
   maxFileMb: number;
+  testPicker?: {
+    categorySlug: string;
+    toolSlug: string;
+    toolName?: string;
+  };
 }
 
 /** Click, keyboard (Enter/Space) and drag-and-drop file picker with ordering for multi-file tools. Validation messages are announced via aria-live. */
-export function FileDropzone({ label, accept, max, files, onChange, disabled, maxFileMb }: Props) {
+export function FileDropzone({ label, accept, max, files, onChange, disabled, maxFileMb, testPicker }: Props) {
   // File & Archive Tools accept "*": any file type (the server still checks the real content)
-  const anyType = accept.includes("*");
+  const normalizedAccept = accept.map((a) => a.trim().toLowerCase()).filter(Boolean);
+  const anyType = normalizedAccept.includes("*");
+  const useTestPicker = Boolean(testPicker);
   const { t } = useOptionalI18n();
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [previewTarget, setPreviewTarget] = useState<FilePreviewTarget | null>(null);
+  const [testPickerOpen, setTestPickerOpen] = useState(false);
+  const [testPickerManual, setTestPickerManual] = useState(false);
   const multiple = max > 1;
 
   const add = (incoming: File[]) => {
     const problems: string[] = [];
     const ok: File[] = [];
     for (const f of incoming) {
-      const ext = `.${f.name.split(".").pop()?.toLowerCase() ?? ""}`;
-      if (!anyType && !accept.includes(ext)) problems.push(t("workspace.notSupported", { name: f.name, accept: accept.join(", ") }));
+      const dot = f.name.lastIndexOf(".");
+      const ext = dot > 0 ? f.name.slice(dot).toLowerCase() : "";
+      if (!anyType && (!ext || !normalizedAccept.includes(ext))) problems.push(t("workspace.notSupported", { name: f.name, accept: normalizedAccept.join(", ") }));
       else if (f.size === 0) problems.push(t("workspace.emptyFile", { name: f.name }));
       else if (f.size > maxFileMb * 1024 * 1024) problems.push(t("workspace.tooLarge", { name: f.name, mb: maxFileMb }));
       else ok.push(f);
     }
-    const next = multiple ? [...files, ...ok] : ok.slice(0, 1);
+    const next = multiple ? [...files, ...ok] : ok.length > 0 ? ok.slice(0, 1) : files;
     if (next.length > max) problems.push(t("workspace.tooManyFiles", { max }));
     setProblem(problems.length ? problems.join(" ") : null);
     onChange(next.slice(0, max));
   };
 
+  const openPicker = () => {
+    if (disabled) return;
+    if (useTestPicker) { setTestPickerManual(false); setTestPickerOpen(true); }
+    else inputRef.current?.click();
+  };
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
     setDragging(false);
@@ -56,7 +72,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      inputRef.current?.click();
+      openPicker();
     }
   };
   const move = (i: number, d: -1 | 1) => {
@@ -75,15 +91,15 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
           cta={multiple ? t("workspace.chooseFilesBtn") : t("workspace.chooseFileBtn")}
           ariaLabel={`${label}: choose ${multiple ? "files" : "a file"} or drop here`}
           hint={multiple
-            ? t("workspace.hintMulti", { max, accept: anyType ? t("workspace.anyFileType") : accept.join(", "), mb: maxFileMb })
-            : `${anyType ? t("workspace.anyFileType") : accept.join(", ")} · ${t("workspace.upToMb", { mb: maxFileMb })}`}
+            ? t("workspace.hintMulti", { max, accept: anyType ? t("workspace.anyFileType") : normalizedAccept.join(", "), mb: maxFileMb })
+            : `${anyType ? t("workspace.anyFileType") : normalizedAccept.join(", ")} · ${t("workspace.upToMb", { mb: maxFileMb })}`}
           hintId={`${inputId}-hint`}
           compact={files.length > 0}
           compactTitle={multiple ? t("workspace.addMoreFiles") : t("workspace.replaceFile")}
           reserveRight={files.length > 0 && !dragging}
           dragging={dragging}
           disabled={disabled}
-          onOpen={() => inputRef.current?.click()}
+          onOpen={openPicker}
           onKeyDown={onKey}
           onDragOver={(e) => { e.preventDefault(); if (!disabled) setDragging(true); }}
           onDragLeave={() => setDragging(false)}
@@ -95,7 +111,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
             type="file"
             className="sr-only"
             tabIndex={-1}
-            accept={anyType ? undefined : accept.join(",")}
+            accept={anyType ? undefined : normalizedAccept.join(",")}
             multiple={multiple}
             disabled={disabled}
             onChange={(e) => {
@@ -123,6 +139,12 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
           </AppButton>
         )}
       </div>
+
+      {useTestPicker && !disabled && (
+        <AppButton type="button" variant="link" size="sm" data-testid="pick-test-file" className="h-auto p-0 text-xs" onClick={() => { setTestPickerManual(true); setTestPickerOpen(true); }}>
+          Choose a different test file…
+        </AppButton>
+      )}
 
       <p role="alert" aria-live="polite" className={cn("text-sm text-destructive", !problem && "sr-only")}>{problem}</p>
 
@@ -164,6 +186,20 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
         </div>
       )}
       <FilePreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
+      {useTestPicker && testPicker && (
+        <AdminTestFilesModal
+          open={testPickerOpen}
+          onOpenChange={setTestPickerOpen}
+          categorySlug={testPicker.categorySlug}
+          toolSlug={testPicker.toolSlug}
+          toolName={testPicker.toolName}
+          accept={normalizedAccept}
+          multiple={multiple}
+          autoSelect={!testPickerManual}
+          onSelectFiles={(picked) => add(picked)}
+          onBrowseLocal={() => inputRef.current?.click()}
+        />
+      )}
     </div>
   );
 }

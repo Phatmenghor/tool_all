@@ -1,0 +1,6 @@
+name,age,city,email,score
+Alice,31,Phnom Penh,alice@example.com,88.5
+Bob,45,Siem Reap,bob@example.com,72
+Cara,,Battambang,cara@example.com,91
+Bob,45,Siem Reap,bob@example.com,72
+Dan,29, Kampot ,dan@example.com,65.25

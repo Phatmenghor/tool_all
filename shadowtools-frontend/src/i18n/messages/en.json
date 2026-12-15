@@ -315,6 +315,23 @@
       "errorTitle": "Could not load the tool preview",
       "categoryLabel": "Category"
     },
+    "testFiles": {
+      "title": "Test images for {{tool}}",
+      "subtitle": "Click an image to load it straight into this tool — filtered to the files for testing.",
+      "tabMatched": "For this tool ({{count}})",
+      "tabCompatible": "Matching format ({{count}})",
+      "tabNegative": "Negative tests ({{count}})",
+      "loadAll": "Load all ({{count}})",
+      "loadSelected": "Load selected ({{count}})",
+      "useFile": "Use image",
+      "browsePc": "Browse from computer…",
+      "searchPlaceholder": "Filter test images...",
+      "emptyMatched": "No dedicated test image matched this tool slug. Check Matching format or browse from computer.",
+      "emptySearch": "No test images match your filter.",
+      "loading": "Loading test images…",
+      "loadingFiles": "Loading file(s)…",
+      "loadError": "Could not load test images."
+    },
     "toolStudio": {
       "title": "Tool Studio",
       "save": "Save",

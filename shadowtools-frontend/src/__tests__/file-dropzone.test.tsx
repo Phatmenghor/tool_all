@@ -64,4 +64,26 @@ describe("FileDropzone", () => {
     fireEvent.drop(screen.getByRole("button"), { dataTransfer: { files: [file("a.pdf")] } });
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  it("normalizes accept extensions and rejects extensionless or mismatched image types while keeping existing valid selection", () => {
+    const { onChange, container, rerender } = setup({ label: "JPG images", accept: [".JPG", " .JPEG "] });
+    const input = container.querySelector("input[type=file]") as HTMLInputElement;
+    expect(input).toHaveAttribute("accept", ".jpg,.jpeg");
+
+    // Accepts uppercase extension matching normalized rule
+    fireEvent.drop(screen.getByRole("button"), { dataTransfer: { files: [file("PHOTO.JPG", 120, "image/jpeg")] } });
+    expect(onChange).toHaveBeenLastCalledWith([expect.objectContaining({ name: "PHOTO.JPG" })]);
+
+    // Rerender with the accepted file selected, then drop extensionless "jpg" and wrong format "photo.png"
+    const valid = file("PHOTO.JPG", 120, "image/jpeg");
+    rerender(<FileDropzone label="JPG images" accept={[".jpg", ".jpeg"]} max={1} files={[valid]} onChange={onChange} maxFileMb={1} />);
+    const dropzone = screen.getByRole("button", { name: /JPG images: choose a file or drop here/i });
+    fireEvent.drop(dropzone, { dataTransfer: { files: [file("jpg", 120, "image/jpeg")] } });
+    expect(onChange).toHaveBeenLastCalledWith([valid]);
+    expect(screen.getByRole("alert")).toHaveTextContent(/"jpg" is not supported \(\.jpg, \.jpeg\)/);
+
+    fireEvent.drop(dropzone, { dataTransfer: { files: [file("photo.png", 120, "image/png")] } });
+    expect(onChange).toHaveBeenLastCalledWith([valid]);
+    expect(screen.getByRole("alert")).toHaveTextContent(/"photo\.png" is not supported \(\.jpg, \.jpeg\)/);
+  });
 });

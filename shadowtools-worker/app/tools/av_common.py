@@ -5,12 +5,14 @@ argument, captions are drawn with Pillow); every file lives in a temporary direc
 written); every run has a timeout; duration, size, resolution and frame-rate caps are checked with ffprobe before any heavy work."""
 from __future__ import annotations
 
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import tempfile
+import zipfile
 from contextlib import contextmanager
 
 from ..errors import ToolError
@@ -233,3 +235,11 @@ def target_bitrate_kbps(target_mb: float, seconds: float, audio_kbps: float = 0.
     """Video/audio bitrate (kbit/s) that fits a target size. `audio_kbps` is subtracted for the video case."""
     total = target_mb * 1024 * 1024 * 8 * overhead / max(seconds, 0.001) / 1000
     return total - audio_kbps
+
+
+def zip_bytes(members: list[tuple[str, bytes]]) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for n, d in members:
+            z.writestr(n, d)
+    return buf.getvalue()

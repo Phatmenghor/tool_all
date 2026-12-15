@@ -59,17 +59,17 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         while (m.find()) {
             workerCodes.add(m.group(1));
         }
-        Pattern xkitPat = Pattern.compile("@tool\\([^,]+,\\s*\"([a-z0-9-]+)\"");
-        try (var stream = Files.list(workerInit.getParent())) {
-            for (Path p : stream.filter(f -> f.getFileName().toString().endsWith("_tools.py")).toList()) {
-                Matcher xm = xkitPat.matcher(Files.readString(p));
-                while (xm.find()) {
-                    workerCodes.add(xm.group(1));
-                }
-            }
+        Matcher xkBlock = Pattern.compile("KEEP_SERVER_XK\\s*=\\s*frozenset\\(\\{([\\s\\S]*?)\\}\\)").matcher(content);
+        assertThat(xkBlock.find()).isTrue();
+        Matcher xkSlug = Pattern.compile("\"([a-z0-9-]+)\"").matcher(xkBlock.group(1));
+        while (xkSlug.find()) {
+            workerCodes.add(xkSlug.group(1));
         }
-        assertThat(workerCodes).hasSize(956);   // 61 PDF + 60 Image + 68 Developer + 30 Text + 28 File + 34 Office + 24 Data + 22 QR & Barcode + 28 Calculator + 30 Date & Time + 28 Unit Conversion + 26 Random & Generator + 22 Color + 22 Font engines
-        assertThat(engineRegistry.registeredCodes()).containsExactlyInAnyOrderElementsOf(workerCodes);
+        assertThat(workerCodes).hasSize(25);
+        assertThat(engineRegistry.registeredCodes()).containsAll(workerCodes);
+        assertThat(engineRegistry.registeredCodes()).hasSize(146);
+        var activeSlugs = toolRepository.findAllActive().stream().map(ToolDefinition::getSlug).toList();
+        assertThat(engineRegistry.registeredCodes()).containsExactlyInAnyOrderElementsOf(activeSlugs);
 
         assertThat(engineRegistry.isRegistered("rm -rf /")).isFalse();
         assertThatThrownBy(() -> engineRegistry.requireRegistered("not-a-real-engine"))
@@ -167,18 +167,18 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         long topCategories = categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
                 .filter(c -> Integer.valueOf(0).equals(c.getLevel()))
                 .count();
-        assertThat(topCategories).isEqualTo(38);   // pdf-tools + image-tools + developer-tools + text-tools + file-archive-tools + document-office-tools + data-csv-tools + qr-barcode-tools + calculator-tools + date-time-tools + unit-conversion-tools + random-generator-tools
+        assertThat(topCategories).isEqualTo(15);
         var activeTools = toolRepository.findAllActive();
-        assertThat(activeTools).hasSize(957);   // 62 PDF + 60 Image + 68 Developer + 30 Text + 28 File + 34 Office + 24 Data + 22 QR & Barcode + 28 Calculator + 30 Date & Time + 28 Unit Conversion + 26 Random & Generator + 22 Color + 22 Font
+        assertThat(activeTools).hasSize(146);
         var activeIds = activeTools.stream().map(ToolDefinition::getId).collect(java.util.stream.Collectors.toSet());
         long realKh = translationRepository.findAll().stream()
                 .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && !Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() != null && !t.getName().isBlank())
                 .count();
-        assertThat(realKh).isGreaterThanOrEqualTo(957);
+        assertThat(realKh).isGreaterThanOrEqualTo(146);
         long placeholderKh = translationRepository.findAll().stream()
                 .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() == null)
                 .count();
-        assertThat(realKh + placeholderKh).isEqualTo(957);
+        assertThat(realKh + placeholderKh).isEqualTo(146);
     }
 
     @Test

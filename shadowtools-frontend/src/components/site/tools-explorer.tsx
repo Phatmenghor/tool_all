@@ -3,6 +3,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
 import { AppCombobox } from "@/components/custom/app-combobox";
 import { AppSkeleton, ToolGridSkeleton } from "@/components/custom/app-skeleton";
@@ -28,14 +29,32 @@ interface GroupChip {
 
 export function ToolsExplorer({ initialCategory = "", initialGroup = "", initialQuery = "" }: { initialCategory?: string; initialGroup?: string; initialQuery?: string }) {
   const { t, locale } = useI18n();
+  const searchParams = useSearchParams();
+  const hasToken = Boolean(searchParams.get("q"));
+  const legacyCategory = !hasToken ? (searchParams.get("category") ?? "").slice(0, 80) : "";
+  const legacyGroup = !hasToken ? (searchParams.get("group") ?? "").slice(0, 80) : "";
+
   // category / group / search / page live in the encrypted ?q= token; the old plain ?category= ?group= ?q=word links still work once
   const defaults = useMemo(() => ({ search: "", category: "", group: "", pageNo: 1 }), []);
   const { initial, write } = useEncryptedRouteState(
     defaults,
-    (st) => { submitted.current = st.search; setQuery(st.search); setCategory(st.category); setGroup(st.group); setPageState({ page: st.pageNo, forSearch: st.search.trim() }); },
+    (st) => {
+      const nextCategory = !hasToken && legacyCategory ? legacyCategory : st.category;
+      const nextGroup = !hasToken && (legacyCategory || legacyGroup) ? legacyGroup : st.group;
+      submitted.current = st.search;
+      setQuery(st.search);
+      setCategory(nextCategory);
+      setGroup(nextGroup);
+      setPageState({ page: st.pageNo, forSearch: st.search.trim() });
+    },
     { legacyParams: ["category", "group"] }
   );
-  const start = initial ?? { search: initialQuery, category: initialCategory, group: initialGroup, pageNo: 1 };
+  const start = initial ?? {
+    search: initialQuery,
+    category: legacyCategory || initialCategory,
+    group: legacyGroup || initialGroup,
+    pageNo: 1,
+  };
   const submitted = useRef<string>(start.search);
   const [category, setCategory] = useState(start.category);
   const [group, setGroup] = useState(start.group);
@@ -52,6 +71,24 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
   const page = pageState.forSearch === trimmed ? pageState.page : 1;
   const setPage = (n: number) => setPageState({ page: n, forSearch: trimmed });
 
+  const mountedLegacyRef = useRef(false);
+  const prevLegacyRef = useRef(`${hasToken ? "1" : "0"}|${legacyCategory}|${legacyGroup}`);
+  useEffect(() => {
+    const sig = `${hasToken ? "1" : "0"}|${legacyCategory}|${legacyGroup}`;
+    if (!mountedLegacyRef.current) {
+      mountedLegacyRef.current = true;
+      prevLegacyRef.current = sig;
+      return;
+    }
+    if (sig === prevLegacyRef.current) return;
+    prevLegacyRef.current = sig;
+    if (!hasToken && (legacyCategory || legacyGroup)) {
+      setCategory(legacyCategory);
+      setGroup(legacyGroup);
+      setPageState((prev) => ({ page: 1, forSearch: prev.forSearch }));
+    }
+  }, [hasToken, legacyCategory, legacyGroup]);
+
   useEffect(() => {
     write({ search: trimmed, category, group, pageNo: page });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -63,10 +100,12 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
   };
   const request = useRef(0);
   const { categories, loading: loadingCategories, search: searchCategories } = usePublicCategories();
+  const activeCategory = useMemo(() => categories.find((c) => c.slug === category), [categories, category]);
 
   useEffect(() => {
     const targetCat = category || "pdf-tools";
     let active = true;
+    setGroups([]);
     setLoadingGroups(true);
     axiosClient
       .get<{ data: GroupChip[] }>(`/api/v1/public/categories/${targetCat}/groups`, { params: { lang: locale } })
@@ -116,7 +155,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
       {/* header: title on the left, category combobox + search on the right */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{t("nav.tools")}</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{activeCategory ? activeCategory.name : t("nav.tools")}</h1>
           <p className="mt-1 text-muted-foreground" aria-live="polite">
             {loading && !data ? t("catalog.loading") : total === 1 ? t("catalog.readyCountOne") : t("catalog.readyCount", { count: total })}
           </p>

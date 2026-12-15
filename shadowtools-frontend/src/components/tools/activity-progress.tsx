@@ -27,12 +27,13 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
   const done = pct >= 100;
   const startRef = useRef(Date.now());
   const [now, setNow] = useState(() => Date.now());
+  const hasTransfer = Boolean(totalBytes && totalBytes > 0);
 
   useEffect(() => {
     if (done) return;
-    const id = window.setInterval(() => setNow(Date.now()), 500);
+    const id = window.setInterval(() => setNow(Date.now()), hasTransfer ? 500 : 1000);
     return () => window.clearInterval(id);
-  }, [done]);
+  }, [done, hasTransfer]);
 
   const elapsed = (now - startRef.current) / 1000;
   let transfer: string | null = null;
@@ -48,7 +49,10 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
     <div
       role="status"
       aria-live="polite"
-      className={cn("space-y-2 rounded-2xl border border-border/60 bg-muted/30 px-3.5 py-3 sm:px-4", className)}
+      className={cn(
+        "animate-in fade-in-0 duration-150 space-y-2 rounded-2xl border border-border/60 bg-muted/30 px-3.5 py-3 sm:px-4",
+        className,
+      )}
       data-testid="activity-progress"
     >
       <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
@@ -60,18 +64,21 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
           )}
           <span className="truncate">{label}</span>
         </span>
-        <span className="shrink-0 font-semibold tabular-nums text-primary">{pct}%</span>
+        <div className="flex shrink-0 items-center gap-2.5">
+          {elapsed >= 1 && (
+            <span className="inline-flex items-center gap-1 text-[11px] tabular-nums text-muted-foreground" aria-label={`Elapsed ${secs(elapsed)}`}>
+              <Clock className="h-3 w-3" aria-hidden="true" /> {secs(elapsed)}
+            </span>
+          )}
+          <span className="font-semibold tabular-nums text-primary">{pct}%</span>
+        </div>
       </div>
       <AppProgress value={pct} aria-label={label} className="h-2" />
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-muted-foreground sm:text-xs">
-        <span className="min-w-0 break-words tabular-nums">{transfer ?? detail ?? ""}</span>
-        {elapsed >= 1 && (
-          <span className="inline-flex shrink-0 items-center gap-1 tabular-nums" aria-label={`Elapsed ${secs(elapsed)}`}>
-            <Clock className="h-3 w-3" aria-hidden="true" /> {secs(elapsed)}
-          </span>
-        )}
-      </div>
-      {transfer && detail && <p className="text-[11px] leading-relaxed text-muted-foreground">{detail}</p>}
+      {(transfer || detail) && (
+        <p className="min-w-0 truncate text-[11px] tabular-nums text-muted-foreground sm:text-xs" data-testid="activity-progress-detail">
+          {transfer && detail ? `${transfer} · ${detail}` : (transfer ?? detail)}
+        </p>
+      )}
     </div>
   );
 }

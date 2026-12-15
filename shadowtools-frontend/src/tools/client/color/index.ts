@@ -1,6 +1,7 @@
 /* All 22 Color Tools (100% browser-side, using shared/png.ts for PNG outputs). */
-import { FileOut, type ReportEngine } from "../shared/report";
+import { FileOut, pickSlugs, type ReportEngine } from "../shared/report";
 import { Opts } from "../shared/opts";
+import { CLIENT_CATEGORY_SLUGS } from "../slugs";
 import { encodePng } from "../shared/png";
 import { pyRound } from "../shared/py";
 import { PyRandom } from "../shared/py-random";
@@ -725,6 +726,7 @@ const RAW: Record<string, RawColorFn> = {
   "color-difference-delta-e-calculator": colorDifferenceDeltaECalculator,
 };
 
-export const COLOR_ENGINES: Record<string, ReportEngine> = Object.fromEntries(
-  Object.entries(RAW).map(([k, fn]) => [k, (input) => fn(new Opts(input.options))]),
+export const COLOR_ENGINES: Record<string, ReportEngine> = pickSlugs(
+  Object.fromEntries(Object.entries(RAW).map(([k, fn]) => [k, (input) => fn(new Opts(input.options))])),
+  CLIENT_CATEGORY_SLUGS["color-tools"],
 );

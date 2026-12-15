@@ -10,6 +10,7 @@ import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import accountReducer from "@/redux/features/account/store/slice/account-slice";
 import type { JobResponse, PlanLimits, ToolDetail } from "@/types/catalog";
 import { IMAGE_GROUPS, IMAGE_TOOL_SLUGS, imageExtraKey, imageGroupOf } from "@/lib/image-tools";
+import { IMAGE_ENGINES } from "@/tools/client/image";
 import { toolVisual } from "@/lib/tool-visual";
 import type { ToolDefinitionJson } from "@/types/catalog";
 
@@ -22,11 +23,11 @@ const generic = (slug: string): ToolDefinitionJson => ({
 });
 
 describe("Image Tools classification", () => {
-  it("has exactly 60 unique slugs across six groups", () => {
-    expect(SLUGS).toHaveLength(60);
-    expect(new Set(SLUGS).size).toBe(60);
-    expect(IMAGE_TOOL_SLUGS.size).toBe(60);
-    expect(Object.fromEntries(Object.entries(IMAGE_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ convert: 20, compress: 5, geometry: 11, filters: 12, privacy: 5, compose: 7 });
+  it("has exactly 16 curated slugs across six groups", () => {
+    expect(SLUGS).toHaveLength(16);
+    expect(new Set(SLUGS).size).toBe(16);
+    expect(IMAGE_TOOL_SLUGS.size).toBe(16);
+    expect(Object.fromEntries(Object.entries(IMAGE_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ convert: 9, compress: 1, geometry: 2, filters: 1, privacy: 2, compose: 1 });
   });
 
   it("does not touch PDF slugs", () => {
@@ -34,11 +35,12 @@ describe("Image Tools classification", () => {
     expect(imageGroupOf("jpg-to-pdf")).toBeNull();
     expect(imageGroupOf("compress-pdf")).toBeNull();
     expect(imageGroupOf("jpg-to-png")).toBe("convert");
+    expect(imageGroupOf("image-editor")).toBe("filters");
   });
 
   it("builds camelCase keys for per-tool extras", () => {
     expect(imageExtraKey("svg-to-png")).toBe("svgToPng");
-    expect(imageExtraKey("optimize-image-for-web")).toBe("optimizeImageForWeb");
+    expect(imageExtraKey("image-collage-maker")).toBe("imageCollageMaker");
   });
 });
 
@@ -125,5 +127,37 @@ describe("Image Tools in the workspace", () => {
     expect(screen.getByText("3 files")).toBeInTheDocument();
     expect(screen.getByText("200.0 KB")).toBeInTheDocument();
     expect(screen.getByText("50.0 KB")).toBeInTheDocument();
+  });
+
+  it("keeps strict per-tool image extensions in the catalog and rejects mismatched image formats in engines", async () => {
+    const catalogPath = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog/image-tools.json");
+    if (existsSync(catalogPath)) {
+      const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as Array<{
+        slug: string;
+        definition?: { files?: { accept?: string[] } | null };
+      }>;
+      const allowedImageExts = new Set([".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif", ".heic", ".heif", ".svg", ".ico"]);
+      expect(catalog).toHaveLength(16);
+      for (const tool of catalog) {
+        const accept = tool.definition?.files?.accept ?? [];
+        expect(accept.length, tool.slug).toBeGreaterThan(0);
+        expect(accept, tool.slug).not.toContain("*");
+        for (const ext of accept) {
+          expect(allowedImageExts.has(ext), `${tool.slug} -> ${ext}`).toBe(true);
+        }
+      }
+      const bySlug = Object.fromEntries(catalog.map((t) => [t.slug, t.definition?.files?.accept ?? []]));
+      expect(bySlug["jpg-to-png"]).toEqual([".jpg", ".jpeg"]);
+      expect(bySlug["png-to-jpg"]).toEqual([".png"]);
+      expect(bySlug["webp-to-png"]).toEqual([".webp"]);
+      expect(bySlug["heic-to-jpg"]).toEqual([".heic", ".heif"]);
+      expect(bySlug["svg-to-png"]).toEqual([".svg"]);
+      expect(bySlug["compress-image"]).toEqual([".jpg", ".jpeg", ".png", ".webp"]);
+    }
+
+    await expect(IMAGE_ENGINES["jpg-to-png"]({ text: "", options: {}, files: [file("wrong.png", "image/png")] })).rejects.toMatchObject({ code: "UNSUPPORTED_TYPE" });
+    await expect(IMAGE_ENGINES["png-to-jpg"]({ text: "", options: {}, files: [file("wrong.jpg", "image/jpeg")] })).rejects.toMatchObject({ code: "UNSUPPORTED_TYPE" });
+    await expect(IMAGE_ENGINES["webp-to-png"]({ text: "", options: {}, files: [file("wrong.png", "image/png")] })).rejects.toMatchObject({ code: "UNSUPPORTED_TYPE" });
+    await expect(IMAGE_ENGINES["compress-image"]({ text: "", options: {}, files: [file("wrong.bmp", "image/bmp")] })).rejects.toMatchObject({ code: "UNSUPPORTED_TYPE" });
   });
 });

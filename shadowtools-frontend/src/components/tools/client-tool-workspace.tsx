@@ -9,6 +9,7 @@ import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
+import { ToolAssist } from "@/components/tools/tool-assist";
 import { OptionsForm, OptionValues, defaultsFor, validateOptions, withDefaults } from "@/components/tools/options-form";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/result-panel";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -23,6 +24,11 @@ const MAX_TEXT = 2_000_000;
 /** Local files are read in the tab; this cap keeps very large files from freezing it. */
 const MAX_LOCAL_FILE_MB = 200;
 
+const waitForPaint = () =>
+  typeof requestAnimationFrame === "function"
+    ? new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
+    : new Promise<void>((r) => setTimeout(r, 0));
+
 function mergeDefaults(fields: ToolDetail["definition"]["options"], presetOptions?: Record<string, unknown> | null): OptionValues {
   const base = defaultsFor(fields ?? []);
   if (!presetOptions) return base;
@@ -35,7 +41,24 @@ function mergeDefaults(fields: ToolDetail["definition"]["options"], presetOption
   return merged;
 }
 
-export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
+/** Tools that answer instantly and keep nothing secret or random: results update as you type, with no Run click. */
+const LIVE_RUN_SLUGS = new Set([
+  // generators that redraw
+  "styled-qr-code-generator", "wifi-qr-generator", "vcard-qr-generator", "barcode-generator",
+  // text
+  "remove-extra-spaces", "remove-line-breaks", "remove-empty-lines", "find-and-replace-text", "compare-lists", "extract-emails", "extract-urls", "word-frequency-counter",
+  // converters (calculators keep an explicit Run, so required fields can block it)
+  "length-distance-converter", "weight-mass-converter", "temperature-converter", "area-converter", "volume-capacity-converter", "speed-velocity-converter", "data-storage-converter", "css-typography-unit-converter",
+  // colour
+  "color-picker-inspector", "color-harmony-generator", "tints-and-shades-generator", "css-gradient-generator", "color-contrast-matrix-checker",
+  // date and time
+  "timezone-converter", "world-clock-meeting-planner", "add-subtract-time-calculator", "working-days-calculator",
+  // developer
+  "json-formatter", "json-minifier", "json-to-yaml", "yaml-to-json", "json-to-csv", "csv-to-json", "sql-formatter", "base64-encoder", "base64-decoder", "url-encoder", "url-decoder", "jwt-decoder", "hash-generator", "regex-tester", "text-diff-checker", "case-converter", "word-char-byte-counter", "unix-timestamp-converter", "cron-expression-parser",
+  "password-entropy-crack-time-calculator",
+]);
+
+export function ClientToolWorkspace({ detail, previewMode = false }: { detail: ToolDetail; previewMode?: boolean }) {
   const { t, locale } = useOptionalI18n();
   const kh = locale === "kh";
   const { tool, definition, presetOptions } = detail;
@@ -62,6 +85,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const [rowDownloadingIdx, setRowDownloadingIdx] = useState<number | null>(null);
   const outRef = useScrollToResult<HTMLDivElement>(!!output && !running && !engine?.liveRun);
   const [runProgress, setRunProgress] = useState(0);
+  const [runDetail, setRunDetail] = useState<string | null>(null);
   const [downloading, setDownloading] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -112,7 +136,8 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           setLoadError("Client tool engine is not registered in this build.");
           return;
         }
-        setEngine(mod);
+        // generators redraw as you type, so the QR / barcode is always what the options say
+        setEngine(LIVE_RUN_SLUGS.has(engineCode) && !mod.liveRun ? { ...mod, liveRun: true } : mod);
       })
       .catch(() => {
         if (!cancelled) setLoadError("Failed to load client tool engine.");
@@ -142,15 +167,22 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
       setRunning(true);
       setDirty(false);
       setRunError(null);
-      setRunProgress(1);
-      const ctrl = createSmoothProgress((pct) => setRunProgress(pct), { start: 1, ceiling: 92, intervalMs: 80 });
+      setRunDetail(null);
+      setRunProgress(4);
+      const ctrl = createSmoothProgress((pct) => setRunProgress(pct), { start: 4, ceiling: 92, intervalMs: 160 });
       try {
         if (!activeEngine.liveRun) {
-          await new Promise<void>((r) =>
-            typeof requestAnimationFrame === "function" ? requestAnimationFrame(() => r()) : setTimeout(r, 0),
-          );
+          await waitForPaint();
         }
-        const res = await activeEngine.run({ text: nextText, options: nextValues, files: filesArg ?? localFiles });
+        const res = await activeEngine.run({
+          text: nextText,
+          options: nextValues,
+          files: filesArg ?? localFiles,
+          onProgress: (pct, detail) => {
+            ctrl.set(pct);
+            if (detail !== undefined) setRunDetail(detail);
+          },
+        });
         ctrl.finish();
         const elapsedMs = Math.max(10, (typeof performance !== "undefined" ? performance.now() : Date.now()) - startedAt);
         setDoneSec((elapsedMs / 1000).toFixed(elapsedMs < 1000 ? 2 : 1));
@@ -162,6 +194,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
         setRunError(err instanceof Error ? err.message : "Processing failed.");
       } finally {
         setRunning(false);
+        setRunDetail(null);
       }
     },
     [fields, localFiles]
@@ -291,6 +324,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
               ? output.file.content
               : new Blob([output.file.content], { type: output.file.mime })
             : new Blob([output.text ?? ""], { type: `${mime};charset=utf-8` });
+          const itemSummary = typeof output.json?.summary === "string" ? output.json.summary : undefined;
           return [
             {
               input: localFiles[0]?.name ?? outName,
@@ -300,6 +334,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
               sizeBytes: fileBlob.size,
               blob: fileBlob,
               text: output.text,
+              ...(itemSummary ? { summary: itemSummary } : {}),
             },
           ];
         })()
@@ -428,10 +463,12 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
             onChange={handleFiles}
             disabled={running}
             maxFileMb={MAX_LOCAL_FILE_MB}
+            testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
           />
         </div>
       )}
 
+      <ToolAssist slug={tool.slug} fieldNames={fields.map((f) => f.name)} files={localFiles} values={values} onChange={(v) => handleValuesChange(v)} disabled={running} />
       {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={handleValuesChange} disabled={running} />}
 
       {showFiles && (
@@ -452,7 +489,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
                     size="default"
                     className="w-full sm:w-auto"
                     loading={running}
-                    loadingText={`${t("workspace.processing")} ${runProgress}%`}
+                    loadingText={t("workspace.processing")}
                     disabled={!engine || running || !!reason}
                     leftIcon={<Sparkles className="h-4 w-4" />}
                     onClick={() => void execute(text, withDefaults(fields, values), engine)}
@@ -463,7 +500,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
               </div>
             </div>
 
-            {running && <ActivityProgress label={t("workspace.processing")} percent={runProgress} />}
+            {running && <ActivityProgress label={t("workspace.processing")} detail={runDetail ?? undefined} percent={runProgress} />}
             {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
           </div>
 
@@ -484,7 +521,10 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           data-testid="client-batch-results"
           aria-live="polite"
           aria-label="Result"
-          className="scroll-mt-20 space-y-3 rounded-2xl border border-border/70 bg-muted/15 p-4 sm:p-5"
+          className={cn(
+            "scroll-mt-20 space-y-3 rounded-2xl border border-border/70 bg-muted/15 p-4 transition-opacity duration-200 sm:p-5",
+            running && "pointer-events-none opacity-60",
+          )}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -652,7 +692,10 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           data-testid="client-report"
           aria-live="polite"
           aria-label="Result"
-          className="scroll-mt-20 space-y-3 rounded-2xl border border-border/70 bg-muted/15 p-4 sm:p-5"
+          className={cn(
+            "scroll-mt-20 space-y-3 rounded-2xl border border-border/70 bg-muted/15 p-4 transition-opacity duration-200 sm:p-5",
+            running && "pointer-events-none opacity-60",
+          )}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -676,7 +719,11 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           </div>
         </section>
       ) : output?.file && !output?.text ? (
-        <div ref={outRef} className="scroll-mt-20 space-y-3" data-testid="client-file-result">
+        <div
+          ref={outRef}
+          className={cn("scroll-mt-20 space-y-3 transition-opacity duration-200", running && "pointer-events-none opacity-60")}
+          data-testid="client-file-result"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5">
               <h3 className="text-sm font-medium">{engine?.outputLabel ?? t("workspace.output")}</h3>
@@ -717,7 +764,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           )}
 
           {output && (
-            <div ref={outRef} className="relative scroll-mt-20">
+            <div ref={outRef} className={cn("relative scroll-mt-20 transition-opacity duration-200", running && "pointer-events-none opacity-60")}>
               {outputActions && <div className="absolute right-0 top-[-6px] z-10">{outputActions}</div>}
               <TextArea
                 id="client-tool-output"
@@ -750,7 +797,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
 
       {!showFiles && (
         <>
-          {running && <ActivityProgress label={t("workspace.processing")} percent={runProgress} />}
+          {running && <ActivityProgress label={t("workspace.processing")} detail={runDetail ?? undefined} percent={runProgress} />}
           {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
 
           {runError && (
@@ -774,7 +821,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
                   size="default"
                   className="w-full sm:w-auto"
                   loading={running}
-                  loadingText={`${t("workspace.processing")} ${runProgress}%`}
+                  loadingText={t("workspace.processing")}
                   disabled={!engine || running || !!reason}
                   leftIcon={<Sparkles className="h-4 w-4" />}
                   onClick={() => void execute(text, withDefaults(fields, values), engine)}

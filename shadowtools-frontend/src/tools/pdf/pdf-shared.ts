@@ -1,9 +1,13 @@
 import JSZip from "jszip";
 import { PDFDocument, rgb } from "@cantoo/pdf-lib";
 import { clampPercent } from "@/lib/progress";
-import { PdfPasswordRequiredError } from "@/tools/engines/pdf-metadata-editor";
 
-export { PdfPasswordRequiredError };
+export class PdfPasswordRequiredError extends Error {
+  constructor(message = "This PDF requires a password to open.") {
+    super(message);
+    this.name = "PdfPasswordRequiredError";
+  }
+}
 
 export type PaperSizePreset = "A4" | "Letter" | "Legal" | "A3" | "A5" | "A6" | "B4" | "B5" | "Tabloid" | "Executive" | "HalfLetter" | "fit";
 
