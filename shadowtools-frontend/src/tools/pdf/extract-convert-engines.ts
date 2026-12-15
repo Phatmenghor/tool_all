@@ -1,4 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from "@cantoo/pdf-lib";
+import { UnicodeInk, loadFontsFor, measureUnicode, needsUnicode, wrapMeasured } from "./unicode-text";
 import {
   extractTablesFromPdf,
   tableToCsv,
@@ -190,27 +191,19 @@ export async function textToPdf(
   const maxWidth = pw - margin * 2;
   const lineHeight = size * 1.45;
 
-  const clean = source.content.replace(/[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/g, " ");
-  const wrappedLines: string[] = [];
-  for (const para of clean.split(/\r?\n/)) {
+  const ink = new UnicodeInk(doc);
+  await loadFontsFor(source.content);
+  const wrappedLines: { text: string; uni: boolean }[] = [];
+  for (const para of source.content.replace(/\t/g, "    ").split(/\r?\n/)) {
     if (!para) {
-      wrappedLines.push("");
+      wrappedLines.push({ text: "", uni: false });
       continue;
     }
-    const words = para.split(" ");
-    let cur = "";
-    for (const word of words) {
-      const candidate = cur ? `${cur} ${word}` : word;
-      if (font.widthOfTextAtSize(candidate, size) <= maxWidth) {
-        cur = candidate;
-      } else {
-        if (cur) wrappedLines.push(cur);
-        cur = word;
-      }
-    }
-    if (cur) wrappedLines.push(cur);
+    const uni = needsUnicode(para);
+    const measure = uni ? (t: string) => measureUnicode(t, size, { }) : (t: string) => font.widthOfTextAtSize(t, size);
+    for (const text of wrapMeasured(para, maxWidth, measure)) wrappedLines.push({ text, uni });
   }
-  if (wrappedLines.length === 0) wrappedLines.push("");
+  if (wrappedLines.length === 0) wrappedLines.push({ text: "", uni: false });
 
   let page = doc.addPage([pw, ph]);
   let y = ph - margin - size;
@@ -219,12 +212,14 @@ export async function textToPdf(
       page = doc.addPage([pw, ph]);
       y = ph - margin - size;
     }
-    if (line) {
-      page.drawText(line, { x: margin, y, size, font, color: rgb(0.1, 0.1, 0.14) });
+    if (line.text) {
+      if (line.uni) ink.draw(page, line.text, { x: margin, y, size, color: rgb(0.1, 0.1, 0.14) });
+      else page.drawText(line.text, { x: margin, y, size, font, color: rgb(0.1, 0.1, 0.14) });
     }
     y -= lineHeight;
   }
 
+  await ink.flush();
   const saved = await doc.save();
   return { filename: `${stemOf(source.name)}.pdf`, blob: pdfBlob(saved), pageCount: doc.getPageCount() };
 }

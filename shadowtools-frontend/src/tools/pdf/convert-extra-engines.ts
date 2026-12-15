@@ -3,6 +3,7 @@
  * PDF -> Excel, PDF -> PowerPoint. Heavy libraries (utif2, marked, exceljs, pptxgenjs, pako) are imported lazily
  * inside each function so they never reach the initial page bundle.
  */
+import { UnicodeInk, loadFontsFor, measureUnicode, needsUnicode, wrapMeasured } from "./unicode-text";
 import { styleTableSheet } from "@/lib/excel-style";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "@cantoo/pdf-lib";
 import { encodePng, extractImagesFromPdf } from "./extract-images-engine";
@@ -80,7 +81,7 @@ type MdToken = { type: string; raw?: string; text?: string; depth?: number; toke
 interface Run { text: string; bold?: boolean; italic?: boolean; code?: boolean }
 
 const WIN_ANSI = /[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/g;
-const clean = (s: string) => s.replace(/‘|’/g, "'").replace(/“|”/g, '"').replace(/–|—/g, "-").replace(/•/g, "*").replace(/…/g, "...").replace(WIN_ANSI, "?");
+const clean = (s: string) => needsUnicode(s) ? s : s.replace(/‘|’/g, "'").replace(/“|”/g, '"').replace(/–|—/g, "-").replace(/•/g, "*").replace(/…/g, "...").replace(WIN_ANSI, "?");
 const decodeEntities = (s: string) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
 function inlineRuns(tokens: MdToken[] | undefined, base: Omit<Run, "text"> = {}): Run[] {
@@ -103,6 +104,7 @@ function inlineRuns(tokens: MdToken[] | undefined, base: Omit<Run, "text"> = {})
 export async function markdownToPdf(source: { name: string; content: string }, options: { pageSize: Exclude<PaperSizePreset, "fit">; orientation?: string; fontSize: number }): Promise<GeneratedPdfOutput> {
   const { marked } = await import("marked");
   const tokens = marked.lexer(source.content) as unknown as MdToken[];
+  await loadFontsFor(source.content);
   const doc = await PDFDocument.create();
   const fonts = {
     regular: await doc.embedFont(StandardFonts.Helvetica), bold: await doc.embedFont(StandardFonts.HelveticaBold),
@@ -114,19 +116,30 @@ export async function markdownToPdf(source: { name: string; content: string }, o
   let page = doc.addPage([pw, ph]);
   let y = ph - margin;
   const ink = rgb(0.1, 0.1, 0.14);
+  const uink = new UnicodeInk(doc);
   const ensure = (h: number) => { if (y - h < margin) { page = doc.addPage([pw, ph]); y = ph - margin; } };
   const fontOf = (r: Run): PDFFont => (r.code ? fonts.mono : r.bold && r.italic ? fonts.boldItalic : r.bold ? fonts.bold : r.italic ? fonts.italic : fonts.regular);
 
   /** Word-wraps styled runs and draws them. `indent` shifts the left edge; returns nothing, moves `y`. */
   const paragraph = (runs: Run[], size: number, indent = 0, color = ink, bullet?: string) => {
     const width = maxW - indent;
-    type Word = { text: string; font: PDFFont; w: number };
+    type Word = { text: string; font: PDFFont; w: number; uni?: boolean; bold?: boolean; italic?: boolean };
     const words: Word[] = [];
+    const pushWord = (r: Run, part: string) => {
+      const f = fontOf(r);
+      if (needsUnicode(part)) {
+        // languages written without spaces (Khmer, Thai, Chinese…) are cut between letters so they can wrap
+        const pieces = measureUnicode(part, size, { bold: r.bold, italic: r.italic }) > width ? wrapMeasured(part, width, (t) => measureUnicode(t, size, { bold: r.bold, italic: r.italic })) : [part];
+        pieces.forEach((pc, k) => {
+          if (k) words.push({ text: "\n", font: f, w: 0 });
+          words.push({ text: pc, font: f, uni: true, bold: r.bold, italic: r.italic, w: measureUnicode(pc, size, { bold: r.bold, italic: r.italic }) });
+        });
+      } else words.push({ text: part, font: f, w: f.widthOfTextAtSize(part, size) });
+    };
     for (const r of runs) for (const part of clean(r.text).split(/(\s+)/)) {
       if (!part) continue;
       if (part.includes("\n")) { words.push({ text: "\n", font: fontOf(r), w: 0 }); continue; }
-      const f = fontOf(r);
-      words.push({ text: part, font: f, w: f.widthOfTextAtSize(part, size) });
+      pushWord(r, part);
     }
     const lines: Word[][] = [[]];
     let cur = 0;
@@ -142,7 +155,7 @@ export async function markdownToPdf(source: { name: string; content: string }, o
       y -= lh;
       let x = margin + indent;
       if (i === 0 && bullet) page.drawText(clean(bullet), { x: x - size * 1.4, y, size, font: fonts.regular, color });
-      for (const w of ln) { page.drawText(w.text, { x, y, size, font: w.font, color }); x += w.w; }
+      for (const w of ln) { if (w.uni) uink.draw(page, w.text, { x, y, size, color, bold: w.bold, italic: w.italic }); else page.drawText(w.text, { x, y, size, font: w.font, color }); x += w.w; }
     });
   };
   const gap = (h: number) => { y -= h; };
@@ -200,6 +213,7 @@ export async function markdownToPdf(source: { name: string; content: string }, o
     }
   };
   block(tokens);
+  await uink.flush();
   return { filename: `${stemOf(source.name)}.pdf`, blob: pdfBlob(await doc.save()), pageCount: doc.getPageCount() };
 }
 

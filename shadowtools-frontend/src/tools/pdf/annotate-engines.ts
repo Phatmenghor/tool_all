@@ -9,6 +9,7 @@ import {
   stemOf,
 } from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
+import { UnicodeInk, loadFontsFor, measureUnicode, needsUnicode } from "./unicode-text";
 
 const winAnsiSafe = (txt: string) =>
   txt.replace(/[^\x20-\x7e\xa0-\xff]/g, " ");
@@ -84,6 +85,7 @@ export async function addHeadersAndFootersToPdf(
   const doc = await loadPdfLibDocument(file, options.password);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   let boldFont: Awaited<ReturnType<typeof doc.embedFont>> | undefined;
+  await loadFontsFor(HEADER_FOOTER_SLOTS.map((k) => options[k] ?? "").join(" "));
   const total = doc.getPageCount();
   const indices = parsePageSelection(options.pages, total);
   const size = Math.max(6, Math.min(36, options.fontSize || 10));
@@ -93,12 +95,12 @@ export async function addHeadersAndFootersToPdf(
   const opacity = Math.max(0.05, Math.min(1, options.opacity ?? 0.9));
 
   const expand = (tpl: string | undefined, pageNum: number) =>
-    winAnsiSafe(
-      (tpl ?? "")
-        .replace(/\{page\}/gi, String(pageNum))
-        .replace(/\{pages\}/gi, String(total))
-        .replace(/\{filename\}/gi, stemOf(file.name)),
-    ).trim();
+    (tpl ?? "")
+      .replace(/\{page\}/gi, String(pageNum))
+      .replace(/\{pages\}/gi, String(total))
+      .replace(/\{filename\}/gi, stemOf(file.name))
+      .trim();
+  const ink = new UnicodeInk(doc);
 
   for (const idx of indices) {
     const page = doc.getPage(idx);
@@ -121,16 +123,20 @@ export async function addHeadersAndFootersToPdf(
       const col = own?.colorHex ? parseHexColor(own.colorHex, [0.25, 0.25, 0.3]) : color;
       const f = (own?.bold ?? options.bold) ? (boldFont ??= await doc.embedFont(StandardFonts.HelveticaBold)) : font;
       const y = slot.header ? height - m.top - f.heightAtSize(sz, { descender: false }) : m.bottom;
-      const w = f.widthOfTextAtSize(txt, sz);
+      const uni = needsUnicode(txt);
+      const isBold = !!(own?.bold ?? options.bold);
+      const w = uni ? measureUnicode(txt, sz, { bold: isBold }) : f.widthOfTextAtSize(txt, sz);
       const x =
         slot.xMode === "left"
           ? m.left
           : slot.xMode === "right"
           ? Math.max(0, width - m.right - w)
           : Math.max(0, m.left + (width - m.left - m.right - w) / 2); // centred between the side margins
-      page.drawText(txt, { x, y, size: sz, font: f, color: col, opacity });
+      if (uni) ink.draw(page, txt, { x, y, size: sz, color: col, opacity, bold: isBold });
+      else page.drawText(txt, { x, y, size: sz, font: f, color: col, opacity });
     }
   }
+  await ink.flush();
   const saved = await doc.save();
   return { filename: `${stemOf(file.name)}_headers_footers.pdf`, blob: pdfBlob(saved), pageCount: total };
 }
@@ -155,11 +161,14 @@ export async function addWatermarkToPdf(
     password?: string;
   },
 ): Promise<GeneratedPdfOutput> {
-  const text = winAnsiSafe((options.text || "CONFIDENTIAL").trim() || "CONFIDENTIAL");
+  const text = (options.text || "CONFIDENTIAL").trim() || "CONFIDENTIAL";
+  const uni = needsUnicode(text);
+  if (uni) await loadFontsFor(text);
   const style = watermarkStyleById(options.style ?? LEGACY_LAYOUT_STYLE[options.layout ?? "diagonal"]);
   const fontKey: WatermarkFont = options.font ?? "sans";
   const doc = await loadPdfLibDocument(file, options.password);
   const font = await doc.embedFont({ sans: StandardFonts.HelveticaBold, serif: StandardFonts.TimesRomanBold, mono: StandardFonts.CourierBold, script: StandardFonts.TimesRomanBoldItalic }[fontKey]);
+  const ink = new UnicodeInk(doc);
   const total = doc.getPageCount();
   const indices = parsePageSelection(options.pages, total);
   const baseSize = Math.max(10, Math.min(120, options.fontSize || 44));
@@ -173,18 +182,21 @@ export async function addWatermarkToPdf(
       text, style, baseSize, opacity: options.opacity ?? style.opacity ?? 0.25, color: hex, font: fontKey,
       angle: Number.isFinite(options.rotation) ? (options.rotation as number) : style.rotation,
       offsetX: options.offsetX, offsetY: options.offsetY, pageW: width, pageH: height,
-      measure: (size) => font.widthOfTextAtSize(text, size),
+      measure: (size) => (uni ? measureUnicode(text, size, { bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" }) : font.widthOfTextAtSize(text, size)),
     });
     for (const op of ops) {
       if (op.type === "rect") {
         page.drawRectangle(op.fill
           ? { x: op.x, y: op.y, width: op.w, height: op.h, rotate: degrees(op.rot), color, opacity: op.opacity }
           : { x: op.x, y: op.y, width: op.w, height: op.h, rotate: degrees(op.rot), borderColor: color, borderWidth: op.border, borderOpacity: op.opacity });
+      } else if (uni) {
+        ink.draw(page, op.text, { x: op.x, y: op.y, size: op.size, color, opacity: op.opacity, rotate: op.rot, bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" });
       } else {
         page.drawText(op.text, { x: op.x, y: op.y, size: op.size, font, color, opacity: op.opacity, rotate: degrees(op.rot) });
       }
     }
   }
+  await ink.flush();
   const saved = await doc.save();
   return { filename: `${stemOf(file.name)}_watermarked.pdf`, blob: pdfBlob(saved), pageCount: total };
 }
@@ -202,9 +214,11 @@ export async function addTextOverlayToPdf(
     password?: string;
   },
 ): Promise<GeneratedPdfOutput> {
-  const lines = winAnsiSafe(options.text || "Note").split(/\r?\n/);
+  const lines = (options.text || "Note").split(/\r?\n/);
+  await loadFontsFor(options.text || "");
   const doc = await loadPdfLibDocument(file, options.password);
   const font = await doc.embedFont(StandardFonts.Helvetica);
+  const ink = new UnicodeInk(doc);
   const total = doc.getPageCount();
   const indices = parsePageSelection(options.pages, total);
   const size = Math.max(8, Math.min(96, options.fontSize || 16));
@@ -220,9 +234,12 @@ export async function addTextOverlayToPdf(
     const ascent = font.heightAtSize(size, { descender: false });
     const firstBaseline = Math.max(size * 0.3, Math.min(height - ascent, top - ascent));
     lines.forEach((line, lIdx) => {
-      page.drawText(line, { x, y: firstBaseline - lIdx * (size * 1.3), size, font, color, opacity });
+      const ly = firstBaseline - lIdx * (size * 1.3);
+      if (needsUnicode(line)) ink.draw(page, line, { x, y: ly, size, color, opacity });
+      else page.drawText(line, { x, y: ly, size, font, color, opacity });
     });
   }
+  await ink.flush();
   const saved = await doc.save();
   return { filename: `${stemOf(file.name)}_text.pdf`, blob: pdfBlob(saved), pageCount: total };
 }
@@ -286,9 +303,11 @@ export async function signPdfDocument(
       nameHint: "signature.png",
     });
   }
-  const name = winAnsiSafe((options.signerName || "Signed Electronically").trim());
+  const name = (options.signerName || "Signed Electronically").trim();
+  await loadFontsFor(name);
   const doc = await loadPdfLibDocument(file, options.password);
   const font = await doc.embedFont(StandardFonts.TimesRomanItalic);
+  const ink = new UnicodeInk(doc);
   const total = doc.getPageCount();
   const indices = parsePageSelection(options.pages || "last", total);
   const size = 22;
@@ -298,8 +317,10 @@ export async function signPdfDocument(
     const { width, height } = page.getSize();
     const x = Math.max(12, Math.min(width - 140, ((options.xPercent ?? 62) / 100) * width));
     const y = Math.max(18, Math.min(height - 30, height - ((options.yPercent ?? 82) / 100) * height));
-    page.drawText(name, { x, y, size, font, color });
+    if (needsUnicode(name)) ink.draw(page, name, { x, y, size, color, italic: true, serif: true });
+    else page.drawText(name, { x, y, size, font, color });
   }
+  await ink.flush();
   const saved = await doc.save();
   return { filename: `${stemOf(file.name)}_signed.pdf`, blob: pdfBlob(saved), pageCount: total };
 }

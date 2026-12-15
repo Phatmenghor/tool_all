@@ -6,6 +6,7 @@
  * Headers / footers are drawn by docx-preview; charts, text boxes in Excel and macros are not reproduced. */
 import { readXlsxSheets } from "@/tools/office/office-preview";
 import { stemOf } from "./pdf-shared";
+import { FONT_STACK, loadFontsFor } from "./unicode-text";
 import type { GeneratedPdfOutput } from "./organize-engines";
 
 const MAX_PAGES = 80;
@@ -30,6 +31,10 @@ export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfO
     } catch {
       throw new Error("This Word file could not be read. It may be damaged or password protected.");
     }
+    // any language: add the bundled fonts behind each font the document names, then wait for them
+    host.querySelectorAll<HTMLElement>("*").forEach((el) => { if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`; });
+    host.style.fontFamily = FONT_STACK;
+    await loadFontsFor(host.textContent ?? "");
     const pages = Array.from(host.querySelectorAll<HTMLElement>("section.docx"));
     if (!pages.length) throw new Error("This Word file has no pages to convert.");
     if (pages.length > MAX_PAGES) throw new Error(`This document has ${pages.length} pages. The limit in the browser is ${MAX_PAGES}.`);
@@ -63,7 +68,7 @@ function textImage(text: string, fontPx: number, bold: boolean, colour: string, 
   const scale = 3;
   const c = document.createElement("canvas");
   const ctx = c.getContext("2d")!;
-  const font = `${bold ? "bold " : ""}${fontPx * scale}px system-ui, "Khmer OS", "Noto Sans Khmer", sans-serif`;
+  const font = `${bold ? "bold " : ""}${fontPx * scale}px ${FONT_STACK}`;
   ctx.font = font;
   const w = Math.min(Math.ceil(ctx.measureText(text).width) + 2, Math.ceil(maxW * scale));
   c.width = Math.max(w, 2);
@@ -87,6 +92,7 @@ export async function excelToPdf(file: Blob, name: string): Promise<GeneratedPdf
   }
   if (!sheets.length) throw new Error("This workbook has no sheets.");
 
+  await loadFontsFor(sheets.map((sh) => sh.name + " " + sh.rows.map((r) => r.join(" ")).join(" ")).join(" "));
   const [{ jsPDF }, { autoTable }] = await Promise.all([import("jspdf"), import("jspdf-autotable")]);
   let pdf: InstanceType<typeof jsPDF> | undefined;
   const notes: string[] = [];
