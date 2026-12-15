@@ -62,16 +62,18 @@ export function UploadDropArea({
       <div
         {...common}
         className={cn(
-          "group flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-border/80 bg-muted/15 px-3 py-2.5 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:border-primary/50 hover:bg-primary/[0.04] sm:px-4",
-          reserveRight && "pr-12 sm:pr-28",
+          "group flex min-h-[78px] cursor-pointer items-center gap-3.5 rounded-2xl border-2 border-dashed border-border/80 bg-gradient-to-b from-primary/[0.04] to-muted/15 px-4 py-3.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:border-primary/60 hover:from-primary/[0.08] hover:to-primary/[0.02] sm:px-5",
+          reserveRight && "pr-14 sm:pr-28",
           disabled && "cursor-not-allowed opacity-60",
         )}
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/15" aria-hidden="true">
-          <Plus className="h-4 w-4" />
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/20 transition-colors group-hover:bg-primary/15" aria-hidden="true">
+          <Plus className="h-5 w-5" />
         </span>
-        <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{compactTitle ?? title}</span>
-        <span className={cn("hidden shrink-0 text-xs text-muted-foreground", reserveRight ? "lg:inline" : "sm:inline")}>{t("workspace.orDropHere")}</span>
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="truncate text-sm font-semibold text-foreground">{compactTitle ?? title}</span>
+          <span className="truncate text-xs text-muted-foreground">{t("workspace.dropFiles")}</span>
+        </span>
         {hintEl}
         {children}
       </div>

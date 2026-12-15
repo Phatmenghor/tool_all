@@ -69,7 +69,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
 
   return (
     <div className="space-y-3.5">
-      <div>
+      <div className="relative">
         <UploadDropArea
           title={multiple ? t("workspace.uploadTitleMany") : t("workspace.uploadTitleOne")}
           cta={multiple ? t("workspace.chooseFilesBtn") : t("workspace.chooseFileBtn")}
@@ -80,6 +80,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
           hintId={`${inputId}-hint`}
           compact={files.length > 0}
           compactTitle={multiple ? t("workspace.addMoreFiles") : t("workspace.replaceFile")}
+          reserveRight={files.length > 0 && !dragging}
           dragging={dragging}
           disabled={disabled}
           onOpen={() => inputRef.current?.click()}
@@ -103,31 +104,34 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
             }}
           />
         </UploadDropArea>
+        {files.length > 0 && !dragging && (
+          <AppButton
+            type="button"
+            variant="outline"
+            size="sm"
+            title={t("workspace.clear")}
+            aria-label={t("workspace.clear")}
+            className="absolute right-4 top-1/2 h-9 -translate-y-1/2 rounded-xl px-3 text-xs font-medium text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+            leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+            disabled={disabled}
+            onClick={(e) => {
+              e.stopPropagation();
+              onChange([]);
+            }}
+          >
+            <span className="sr-only sm:not-sr-only">{t("workspace.clear")}</span>
+          </AppButton>
+        )}
       </div>
 
       <p role="alert" aria-live="polite" className={cn("text-sm text-destructive", !problem && "sr-only")}>{problem}</p>
 
       {files.length > 0 && (
         <div className="space-y-2.5" data-testid="file-queue">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-semibold text-foreground" aria-live="polite" data-testid="queue-summary">
-              {t(files.length === 1 ? "workspace.filesReadyOne" : "workspace.filesReady", { count: files.length })}
-              <span className="font-normal text-muted-foreground"> · {t("workspace.totalSize", { size: formatBytes(files.reduce((n, f) => n + f.size, 0)) })}</span>
-            </p>
-            <AppButton
-              type="button"
-              variant="ghost"
-              size="sm"
-              title={multiple ? t("workspace.clearAll") : t("workspace.clear")}
-              aria-label={multiple ? t("workspace.clearAll") : t("workspace.clear")}
-              className="h-8 shrink-0 gap-1.5 px-2.5 text-muted-foreground hover:text-foreground"
-              leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
-              disabled={disabled}
-              onClick={() => onChange([])}
-            >
-              <span className="sr-only sm:not-sr-only">{multiple ? t("workspace.clearAll") : t("workspace.clear")}</span>
-            </AppButton>
-          </div>
+          <p className="text-xs font-semibold text-foreground" aria-live="polite" data-testid="queue-summary">
+            {t(files.length === 1 ? "workspace.filesReadyOne" : "workspace.filesReady", { count: files.length })}
+            <span className="font-normal text-muted-foreground"> · {t("workspace.totalSize", { size: formatBytes(files.reduce((n, f) => n + f.size, 0)) })}</span>
+          </p>
           <ul className="space-y-2" aria-label="Selected files">
             {files.map((f, i) => (
                 <li key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 transition-colors hover:border-border sm:p-3">

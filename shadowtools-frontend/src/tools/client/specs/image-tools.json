@@ -1895,10 +1895,9 @@
     },
     {
      "name": "radius",
-     "label": "Corner radius (% of the shorter side)",
+     "label": "Corner radius (px)",
      "type": "number",
      "min": 0,
-     "max": 50,
      "default": 20
     }
    ]

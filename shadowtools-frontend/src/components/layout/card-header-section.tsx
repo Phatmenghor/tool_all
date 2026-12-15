@@ -50,7 +50,7 @@ export interface CardHeaderSectionProps {
 }
 
 /** How many filters sit next to the search on wide screens. */
-const INLINE_FILTERS = 2;
+const INLINE_FILTERS = 4;
 
 /** Children of `node`, with fragments unwrapped and empty values dropped. */
 function flattenChildren(node: React.ReactNode): React.ReactNode[] {
@@ -157,14 +157,14 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
           )}
 
           {(onSearchChange || filterItems.length > 0) && (
-            <div className="flex w-full min-w-0 flex-wrap items-end justify-start gap-3">
+            <div className="flex w-full min-w-0 flex-wrap items-end justify-between gap-3">
               {onSearchChange && (
                 <form
                   role="search"
                   onSubmit={submit}
                   className={cn(
                     "order-0 flex min-w-0 flex-1 items-center",
-                    filterItems.length ? "basis-[200px] lg:max-w-md" : "w-full max-w-full lg:max-w-md"
+                    filterItems.length ? "basis-[220px] lg:mr-auto lg:max-w-sm" : "w-full max-w-full lg:max-w-md"
                   )}
                 >
                   <div className="relative min-w-0 flex-1">

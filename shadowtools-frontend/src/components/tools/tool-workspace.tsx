@@ -201,23 +201,28 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
           <p className="text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
             {!busy && reason ? reason : !busy && files.length > 1 ? t("workspace.batchHint", { count: files.length }) : ""}
           </p>
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5">
-            {fileRules && files[0] && isPreviewableFile(files[0].name) && phase !== "done" && (
+          <div className="flex flex-wrap items-center justify-end gap-2.5">
+            {!fileRules && (
               <AppButton
                 type="button"
                 variant="secondary"
                 size="default"
-                className="w-full sm:w-auto"
                 disabled={busy}
-                leftIcon={<Eye className="h-4 w-4" />}
-                onClick={() => setPreviewTarget({ file: files[0], filename: files[0].name })}
+                leftIcon={<RotateCcw className="h-4 w-4" />}
+                onClick={() => { setFiles([]); setExtra(null); reset(); }}
               >
-                {t("nUp.previewFile")}
+                {t("workspace.clear")}
               </AppButton>
             )}
-            {/* once a result is shown, the result card holds the main actions: this becomes a quiet "run again" */}
-            <AppButton size="default" variant={phase === "done" ? "outline" : "default"} className={cn("w-full sm:w-auto", (phase === "done" || !(fileRules && files[0] && isPreviewableFile(files[0].name))) && "col-span-2 sm:col-span-1")} loading={busy} disabled={!!reason} leftIcon={phase === "done" ? <RotateCcw className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />} onClick={submit}>
-              {phase === "done" ? "Process again" : phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isText ? t("workspace.run") : isJson ? t("workspace.analyse") : files.length > 1 ? t("workspace.processFiles", { count: files.length }) : t("workspace.processFile")}
+            <AppButton
+              size="default"
+              className="w-full sm:w-auto"
+              loading={busy}
+              disabled={!!reason}
+              leftIcon={<Sparkles className="h-4 w-4" />}
+              onClick={submit}
+            >
+              {phase === "uploading" ? t("workspace.uploading") : phase === "processing" ? t("workspace.processing") : isText ? t("workspace.run") : isJson ? t("workspace.analyse") : files.length > 1 ? t("workspace.processFiles", { count: files.length }) : t("workspace.processFile")}
             </AppButton>
           </div>
         </div>

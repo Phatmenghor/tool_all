@@ -87,7 +87,8 @@ describe("Admin feedback page", () => {
     expect(screen.getAllByTestId("filter-inline")[0]).toHaveTextContent("Status");
     expect(screen.getAllByTestId("filter-inline")[0]).toHaveTextContent(/^Status\s*All status$/);
     expect(screen.getAllByTestId("filter-inline")[1]).toHaveTextContent("Read");
-    expect(screen.getAllByTestId("filter-extra")).toHaveLength(1); // Rating goes under More
+    expect(screen.getAllByTestId("filter-inline")[2]).toHaveTextContent("Rating");
+    expect(screen.queryAllByTestId("filter-extra")).toHaveLength(0); // All 3 filters fit on one row on desktop
     expect(screen.getByTestId("feedback-summary")).toHaveTextContent("3 unread");
     await waitFor(() => expect(post).toHaveBeenCalledWith("/api/v1/admin/feedback/all", expect.objectContaining({ pageNo: 1 })));
     expect(await screen.findByText("Slow on big files")).toBeInTheDocument();

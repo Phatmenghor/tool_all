@@ -530,10 +530,7 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
   // a picture result (QR code PNG / SVG) is previewed in an <img>, where scripts can never run
   const dlLabel = downloading
     ? `${t("workspace.downloading")} ${downloadProgress}%`
-    : isJson ? t("workspace.downloadJson")
-    : isZip ? t("workspace.downloadZip")
-    : /\.pdf$/i.test(result.filename ?? "") ? t("workspace.downloadPdf")
-    : t("workspace.downloadFile");
+    : t("workspace.download");
   const isPicture = !isJson && !showText && /\.(png|svg|gif|webp|jpe?g)$/i.test(result.filename ?? "");
 
   const kind = fileKind(result.filename);
@@ -577,6 +574,21 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
           </div>
 
           {/* primary actions sit beside the file on desktop, full width under it on phones */}
+          {showText && url && isPreviewableFile(result.filename) && (
+            <div className="flex shrink-0 items-center gap-2" data-testid="result-actions">
+              <AppButton
+                type="button"
+                variant="outline"
+                size="default"
+                className="h-10 rounded-xl"
+                data-testid="result-preview-btn"
+                leftIcon={<Eye className="h-4 w-4" />}
+                onClick={openResultPreview}
+              >
+                {t("nUp.previewFile")}
+              </AppButton>
+            </div>
+          )}
           {showActions && (
             <div className="grid grid-cols-1 gap-2 min-[380px]:flex min-[380px]:flex-wrap sm:shrink-0 sm:flex-nowrap sm:gap-2.5" data-testid="result-actions">
               {isPreviewableFile(result.filename) && (
@@ -587,11 +599,11 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
                   className="h-11 rounded-xl min-[380px]:flex-1 sm:h-10 sm:flex-none"
                   data-testid="result-preview-btn"
                   leftIcon={<Eye className="h-4 w-4" />}
-                  aria-label={isZip ? t("workspace.openGallery") : t("nUp.previewFile")}
-                  title={isZip ? t("workspace.openGallery") : t("nUp.previewFile")}
+                  aria-label={t("nUp.previewFile")}
+                  title={t("nUp.previewFile")}
                   onClick={openResultPreview}
                 >
-                  <span className="truncate">{isZip ? t("workspace.openGallery") : t("nUp.previewFile")}</span>
+                  <span className="truncate">{t("nUp.previewFile")}</span>
                 </AppButton>
               )}
               <AppButton asChild size="default" className="h-11 rounded-xl shadow-sm shadow-primary/25 min-[380px]:flex-1 sm:h-10 sm:flex-none sm:px-5">

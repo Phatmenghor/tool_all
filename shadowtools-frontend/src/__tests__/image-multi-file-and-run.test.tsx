@@ -92,7 +92,7 @@ describe("Task 1: ClientToolWorkspace Run lifecycle & stale banner", () => {
 
     await waitFor(() => expect(runBtn).toBeEnabled());
     fireEvent.click(runBtn);
-    expect(runSpy).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(runSpy).toHaveBeenCalledTimes(1));
     expect(screen.getByRole("progressbar")).toBeInTheDocument();
 
     await act(async () => {
@@ -115,7 +115,7 @@ describe("Task 1: ClientToolWorkspace Run lifecycle & stale banner", () => {
     fireEvent.change(document.getElementById("opt-width")!, { target: { value: "600" } });
     expect(runBtn).toBeEnabled();
     fireEvent.click(runBtn);
-    expect(runSpy).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(runSpy).toHaveBeenCalledTimes(2));
     await act(async () => {
       resolveRun({ file: { name: "a-resized.png", content: new Blob([makePngBytes().slice().buffer], { type: "image/png" }), mime: "image/png" } });
     });

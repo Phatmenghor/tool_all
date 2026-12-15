@@ -37,7 +37,7 @@ describe("FileDropzone multi-file queue", () => {
     const summary = screen.getByTestId("queue-summary");
     expect(summary).toHaveTextContent("3 files ready");
     expect(summary).toHaveTextContent("3.0 MB total");
-    await userEvent.click(screen.getByRole("button", { name: "Clear all" }));
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
     expect(onChange).toHaveBeenCalledWith([]);
   });
 
@@ -78,17 +78,17 @@ describe("ResultPanel header, chips and actions", () => {
     expect(screen.queryByText(/Files in ZIP/)).not.toBeInTheDocument();
   });
 
-  it("keeps the long filename out of the buttons: Download ZIP / PDF / result and Open gallery", () => {
+  it("keeps the long filename out of the buttons: standardized Download and Preview", () => {
     get.mockResolvedValue({ data: new Blob([]) });
     const long = "extract-pdf-images_images_with_a_really_long_name.zip";
     const { unmount } = render(<ResultPanel result={job({ filename: long })} isJson={false} />);
     const actions = screen.getByTestId("result-actions");
-    expect(within(actions).getByRole("link", { name: "Download ZIP" })).toHaveAttribute("download", long);
-    expect(within(actions).getByRole("button", { name: "Open gallery" })).toBeInTheDocument();
+    expect(within(actions).getByRole("link", { name: "Download" })).toHaveAttribute("download", long);
+    expect(within(actions).getByRole("button", { name: "Preview" })).toBeInTheDocument();
     expect(actions).not.toHaveTextContent(long);
     unmount();
     render(<ResultPanel result={job({ filename: "doc_compressed.pdf", contentType: "application/pdf" })} isJson={false} />);
-    expect(screen.getByRole("link", { name: "Download PDF" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Download" })).toBeInTheDocument();
   });
 
   it("keeps action labels visible on mobile, as full-width buttons", () => {
@@ -166,14 +166,14 @@ describe("ResultPanel inline archive gallery", () => {
     get.mockResolvedValue({ data: new Blob(["definitely not a zip"]) });
     render(<ResultPanel result={job()} isJson={false} />);
     expect(await screen.findByText(/could not be opened here/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Download ZIP" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Download" })).toBeInTheDocument();
   });
 
   it("does not unpack in the page when the archive is very large", () => {
     render(<ResultPanel result={job({ sizeBytes: 200 * 1024 * 1024 })} isJson={false} />);
     expect(get).not.toHaveBeenCalled();
     expect(screen.queryByTestId("archive-gallery")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Download ZIP" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Download" })).toBeInTheDocument();
   });
 
   it("shows file names as text, never as markup", async () => {

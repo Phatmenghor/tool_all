@@ -103,15 +103,14 @@ export function PreviewModal({
             // Mobile: native bottom sheet
             "inset-x-0 bottom-0 top-[calc(env(safe-area-inset-top)+10px)] rounded-t-[22px] border-t border-border/60",
             "data-[state=open]:slide-in-from-bottom-full data-[state=closed]:slide-out-to-bottom-full",
-            // Desktop
+            // Desktop: keep centered anchoring constant so Fullscreen smoothly zooms in/out
+            "sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:transition-[width,height,max-width,border-radius,border-color,box-shadow] sm:duration-300 sm:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            "sm:data-[state=open]:zoom-in-95 sm:data-[state=closed]:zoom-out-95",
+            "sm:data-[state=open]:slide-in-from-left-1/2 sm:data-[state=open]:slide-in-from-top-[48%]",
+            "sm:data-[state=closed]:slide-out-to-left-1/2 sm:data-[state=closed]:slide-out-to-top-[48%]",
             isFullscreen
-              ? "sm:inset-0 sm:rounded-none sm:border-0 sm:data-[state=open]:slide-in-from-bottom-0 sm:data-[state=closed]:slide-out-to-bottom-0"
-              : cn(
-                  "sm:inset-auto sm:left-1/2 sm:top-1/2 sm:h-[90dvh] sm:w-[96vw] sm:max-w-6xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border sm:border-border/80 sm:duration-200",
-                  "sm:data-[state=open]:zoom-in-95 sm:data-[state=closed]:zoom-out-95",
-                  "sm:data-[state=open]:slide-in-from-left-1/2 sm:data-[state=open]:slide-in-from-top-[48%]",
-                  "sm:data-[state=closed]:slide-out-to-left-1/2 sm:data-[state=closed]:slide-out-to-top-[48%]",
-                ),
+              ? "sm:h-[100dvh] sm:w-[100vw] sm:max-w-[100vw] sm:rounded-none sm:border-0"
+              : "sm:h-[90dvh] sm:w-[96vw] sm:max-w-[72rem] sm:rounded-2xl sm:border sm:border-border/80",
             className,
           )}
         >
@@ -141,7 +140,7 @@ export function PreviewModal({
                 </DialogPrimitive.Description>
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5">
+              <div className="flex shrink-0 items-center gap-2">
                 {headerActions}
                 {allowFullscreenToggle && (
                   <AppButton
@@ -151,7 +150,7 @@ export function PreviewModal({
                     onClick={() => setIsFullscreen((prev) => !prev)}
                     title={fullscreenLabel}
                     aria-label={fullscreenLabel}
-                    className="hidden h-8 w-8 rounded-lg px-0 sm:inline-flex md:w-auto md:px-2.5"
+                    className="hidden h-9 w-9 rounded-xl px-0 sm:inline-flex md:w-auto md:gap-1.5 md:px-3"
                   >
                     {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
                     <span className="sr-only md:not-sr-only">{fullscreenLabel}</span>
@@ -162,7 +161,7 @@ export function PreviewModal({
                   onClick={() => onOpenChange(false)}
                   title={closeLabel}
                   aria-label={closeLabel}
-                  className="inline-flex h-8 items-center justify-center rounded-lg px-2 text-[15px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:w-8 sm:px-0 sm:text-muted-foreground sm:hover:bg-muted sm:hover:text-foreground"
+                  className="inline-flex h-9 items-center justify-center rounded-xl px-2 text-[15px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:w-9 sm:px-0 sm:text-muted-foreground sm:hover:bg-muted sm:hover:text-foreground"
                 >
                   <span className="sm:hidden" aria-hidden="true">
                     {t("previewModal.done")}

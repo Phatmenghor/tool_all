@@ -238,14 +238,24 @@
 
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="menuitem"]:not([data-disabled]),
+  [role="option"]:not([data-disabled]),
+  [role="checkbox"]:not([data-disabled]),
+  [role="switch"]:not([data-disabled]),
+  [role="combobox"]:not(:disabled),
   a[href],
   select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  label[for],
   summary {
     cursor: pointer;
   }
 
   button:disabled,
-  [aria-disabled="true"] {
+  [aria-disabled="true"],
+  [data-disabled] {
     cursor: not-allowed;
   }
 

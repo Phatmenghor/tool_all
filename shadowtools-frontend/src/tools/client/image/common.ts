@@ -806,13 +806,35 @@ export async function encodeImageEx(
 
   if (fmt === "png") {
     const cnum = opts.colors && opts.colors > 0 && opts.colors <= 256 ? Math.round(opts.colors) : 0;
-    let bytes = new Uint8Array(UPNG.encode([img.rgba.slice().buffer], img.width, img.height, cnum));
+    let bytes: Uint8Array | null = null;
+    if (cnum === 0 && typeof document !== "undefined" && typeof ImageData !== "undefined") {
+      const ctxInfo = tryCanvas2d(img.width, img.height);
+      if (ctxInfo) {
+        ctxInfo.ctx.putImageData(new ImageData(new Uint8ClampedArray(img.rgba), img.width, img.height), 0, 0);
+        const blob = await new Promise<Blob | null>((res) => ctxInfo.canvas.toBlob(res, "image/png"));
+        if (blob) bytes = new Uint8Array(await blob.arrayBuffer());
+      }
+    }
+    if (!bytes) {
+      bytes = new Uint8Array(UPNG.encode([img.rgba.slice().buffer], img.width, img.height, cnum));
+    }
     if (opts.dpi) bytes = new Uint8Array(injectPngPhys(bytes, opts.dpi));
     return { bytes, ext: "png", mime: "image/png" };
   }
   if (fmt === "jpg") {
     const flat = flattenOnBg(img, bg);
-    let bytes = new Uint8Array(jpeg.encode({ data: flat.rgba, width: flat.width, height: flat.height }, q).data);
+    let bytes: Uint8Array | null = null;
+    if (typeof document !== "undefined" && typeof ImageData !== "undefined") {
+      const ctxInfo = tryCanvas2d(flat.width, flat.height);
+      if (ctxInfo) {
+        ctxInfo.ctx.putImageData(new ImageData(new Uint8ClampedArray(flat.rgba), flat.width, flat.height), 0, 0);
+        const blob = await new Promise<Blob | null>((res) => ctxInfo.canvas.toBlob(res, "image/jpeg", q / 100));
+        if (blob) bytes = new Uint8Array(await blob.arrayBuffer());
+      }
+    }
+    if (!bytes) {
+      bytes = new Uint8Array(jpeg.encode({ data: flat.rgba, width: flat.width, height: flat.height }, q).data);
+    }
     if (opts.dpi) bytes = new Uint8Array(injectJpgDpi(bytes, opts.dpi));
     return { bytes, ext: "jpg", mime: "image/jpeg" };
   }
@@ -820,7 +842,8 @@ export async function encodeImageEx(
     return { bytes: encodeBmp(img), ext: "bmp", mime: "image/bmp" };
   }
   if (fmt === "tiff") {
-    const ab = UTIF.encodeImage(img.rgba, img.width, img.height);
+    const meta = opts.dpi ? { t282: [[opts.dpi, 1]], t283: [[opts.dpi, 1]], t296: [2] } : undefined;
+    const ab = UTIF.encodeImage(img.rgba, img.width, img.height, meta);
     return { bytes: new Uint8Array(ab), ext: "tiff", mime: "image/tiff" };
   }
   if (fmt === "gif") {

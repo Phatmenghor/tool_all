@@ -1,16 +1,45 @@
 /* 7 Merge, Collage, Split Grid, Round Corners, DPI, Favicon & Palette tools (port of image_compose.py). */
 import { quantize } from "gifenc";
 import { strToU8 } from "fflate";
-import { compositeOver, cropImage, makeRgbaImage, resizeBilinear, type RgbaImage } from "../shared/img-canvas";
+import { compositeOver, cropImage, makeRgbaImage, resizeBilinear, tryCanvas2d, type RgbaImage } from "../shared/img-canvas";
 import { FileOut } from "../shared/report";
 import { asciiName, needInputs } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import { RASTER_EXT, checkDim, decodeImageEx, encodeIco, encodeImageEx, hexRgba, runImageBatch, runImageTextBatch, stemName, type ImgHandler } from "./common";
 
 function roundCornersRgba(im: RgbaImage, radius: number, circle: boolean): RgbaImage {
-  const out = new Uint8Array(im.rgba);
   const w = im.width, h = im.height;
   const r = circle ? Math.min(w, h) / 2 : Math.max(0, Math.min(Math.min(w, h) / 2, radius));
+  const ctxInfo = tryCanvas2d(w, h);
+  if (ctxInfo && typeof ImageData !== "undefined") {
+    const { ctx } = ctxInfo;
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(im.rgba), w, h), 0, 0);
+    if (circle || r > 0) {
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.fillStyle = "#000";
+      ctx.beginPath();
+      if (circle) {
+        ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+      } else if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(0, 0, w, h, r);
+      } else {
+        ctx.moveTo(r, 0);
+        ctx.lineTo(w - r, 0);
+        ctx.quadraticCurveTo(w, 0, w, r);
+        ctx.lineTo(w, h - r);
+        ctx.quadraticCurveTo(w, h, w - r, h);
+        ctx.lineTo(r, h);
+        ctx.quadraticCurveTo(0, h, 0, h - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    return { width: w, height: h, rgba: new Uint8Array(ctx.getImageData(0, 0, w, h).data) };
+  }
+  const out = new Uint8Array(im.rgba);
   const cx = w / 2, cy = h / 2;
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -153,9 +182,14 @@ export const COMPOSE_HANDLERS: Record<string, ImgHandler> = {
       `images-${dpi}dpi.zip`,
       async (f) => {
         const dec = await decodeImageEx(f.bytes, f.name);
+        const im = dec.frames[0];
         const fmt = dec.format.toLowerCase() === "jpeg" ? "jpg" : dec.format.toLowerCase();
-        const enc = await encodeImageEx(dec.frames[0], fmt, { dpi });
-        return { name: `${stemName(f.name)}-${dpi}dpi.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
+        const enc = await encodeImageEx(im, fmt, { dpi });
+        const fromDpi = dec.dpi ? `${dec.dpi[0]} → ` : "";
+        return {
+          files: [{ name: `${stemName(f.name)}-${dpi}dpi.${enc.ext}`, bytes: enc.bytes, mime: enc.mime }],
+          summary: `${fromDpi}${dpi} DPI · ${im.width}×${im.height} px`,
+        };
       },
       files.length === 1 ? { dpi } : undefined,
     );

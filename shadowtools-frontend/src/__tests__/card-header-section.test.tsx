@@ -88,7 +88,7 @@ describe("CardHeaderSection", () => {
     expect(p.onClearFilters).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps two filters next to the search and puts the rest under More (wrapping on their own line)", () => {
+  it("keeps four filters next to the search and puts the rest under More (wrapping on their own line)", () => {
     setup({
       customSelect: (
         <>
@@ -96,10 +96,12 @@ describe("CardHeaderSection", () => {
           <select aria-label="B" />
           <select aria-label="C" />
           <select aria-label="D" />
+          <select aria-label="E" />
+          <select aria-label="F" />
         </>
       ),
     });
-    expect(screen.getAllByTestId("filter-inline")).toHaveLength(2);
+    expect(screen.getAllByTestId("filter-inline")).toHaveLength(4);
     const extras = screen.getAllByTestId("filter-extra");
     expect(extras).toHaveLength(2);
     expect(extras[0]).toHaveClass("lg:hidden"); // closed: hidden on wide screens until More is opened
@@ -143,7 +145,7 @@ describe("CardHeaderSection", () => {
       />
     );
     const form = screen.getByRole("search");
-    expect(form).toHaveClass("flex-1", "lg:max-w-md");
+    expect(form).toHaveClass("flex-1", "lg:mr-auto", "lg:max-w-sm");
     expect(form.parentElement).toHaveClass("flex-wrap");
 
     const searchInput = screen.getByPlaceholderText("Search...");

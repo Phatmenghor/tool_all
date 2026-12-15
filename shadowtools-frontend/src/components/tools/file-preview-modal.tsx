@@ -19,7 +19,7 @@ const HTML_RE = /\.html?$/i;
 const MD_RE = /\.(md|markdown)$/i;
 const TIFF_RE = /\.tiff?$/i;
 const TEXT_RE =
-  /\.(txt|md|json|csv|tsv|xml|ya?ml|sql|log|diff|patch|ini|toml|conf|cfg|properties|env|srt|vtt|ics|vcf|tex|js|mjs|cjs|jsx|ts|tsx|css|scss|less|py|java|kt|c|h|cpp|hpp|cs|go|rs|rb|php|sh|bash|zsh|bat|ps1|gitignore)$/i;
+  /\.(txt|md|json|webmanifest|manifest|geojson|ndjson|jsonl|map|csv|tsv|xml|ya?ml|sql|log|diff|patch|ini|toml|conf|cfg|properties|env|srt|vtt|ics|vcf|tex|rst|graphql|gql|prisma|tf|hcl|js|mjs|cjs|jsx|ts|tsx|css|scss|less|py|java|kt|c|h|cpp|hpp|cs|go|rs|rb|php|sh|bash|zsh|bat|ps1|gitignore|gitattributes|editorconfig|dockerignore|htaccess|lock|sum)$/i;
 const VIDEO_RE = /\.(mp4|m4v|webm|ogv|mov|mkv)$/i;
 const AUDIO_RE = /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|weba)$/i;
 const MEDIA_MIME: Record<string, string> = {
@@ -144,6 +144,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [htmlSourceMode, setHtmlSourceMode] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
+  const [downloading, setDownloading] = React.useState(false);
   const [mediaError, setMediaError] = React.useState(false);
   const [steps, setSteps] = React.useState<PreviewStep[]>([]);
   /** The file being shown (the target's file, or the one fetched with loadFile). */
@@ -412,7 +413,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-2.5"
+                className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
                 leftIcon={<Code2 className="h-3.5 w-3.5" />}
                 onClick={() => setHtmlSourceMode((p) => !p)}
               >
@@ -424,7 +425,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-2.5"
+                className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
                 leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 onClick={() =>
                   void copyText(loaded.text).then((ok) => {
@@ -442,12 +443,22 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             <AppButton
               type="button"
               size="sm"
-              className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-3"
+              className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3.5"
               leftIcon={<Download className="h-3.5 w-3.5" />}
-              disabled={!file}
-              onClick={() => file && safeSave(file, active.filename)}
+              loading={downloading}
+              disabled={!file || downloading}
+              onClick={async () => {
+                if (!file || downloading) return;
+                setDownloading(true);
+                try {
+                  safeSave(file, active.filename);
+                  await new Promise<void>((r) => window.setTimeout(r, 250));
+                } finally {
+                  setDownloading(false);
+                }
+              }}
             >
-              <span className="sr-only sm:not-sr-only">{t("workspace.download")}</span>
+              <span className="sr-only sm:not-sr-only">{downloading ? t("workspace.downloading") : t("workspace.download")}</span>
             </AppButton>
           </div>
         )

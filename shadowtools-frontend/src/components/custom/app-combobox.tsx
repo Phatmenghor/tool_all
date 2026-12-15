@@ -134,7 +134,7 @@ export function AppCombobox({
                 disabled={o.disabled}
                 onClick={() => pick(o.value)}
                 className={cn(
-                  "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-accent disabled:pointer-events-none disabled:opacity-50",
+                  "flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50",
                   value === o.value && "bg-primary/10 font-semibold text-primary"
                 )}
               >

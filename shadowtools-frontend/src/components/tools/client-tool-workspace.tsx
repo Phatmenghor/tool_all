@@ -3,7 +3,7 @@
 import { saveBlobAs } from "@/lib/download";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Archive, Check, CheckCircle2, Copy, Download, Eye, FileIcon, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
+import { AlertTriangle, Archive, Check, CheckCircle2, Copy, Download, Eye, FileIcon, RotateCcw, Sparkles } from "lucide-react";
 import { TextArea } from "@/components/admin/entity-fields";
 import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
@@ -11,7 +11,6 @@ import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { OptionsForm, OptionValues, defaultsFor, validateOptions, withDefaults } from "@/components/tools/options-form";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/result-panel";
-import { FileTypeTile } from "@/components/tools/upload-drop-area";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { createSmoothProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -60,6 +59,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const [dirty, setDirty] = useState(false);
   const [previewTarget, setPreviewTarget] = useState<FilePreviewTarget | null>(null);
   const [itemCopiedIdx, setItemCopiedIdx] = useState<number | null>(null);
+  const [rowDownloadingIdx, setRowDownloadingIdx] = useState<number | null>(null);
   const outRef = useScrollToResult<HTMLDivElement>(!!output && !running && !engine?.liveRun);
   const [runProgress, setRunProgress] = useState(0);
   const [downloading, setDownloading] = useState(false);
@@ -143,8 +143,13 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
       setDirty(false);
       setRunError(null);
       setRunProgress(1);
-      const ctrl = createSmoothProgress((pct) => setRunProgress(pct), { start: 1, ceiling: 90, intervalMs: 60 });
+      const ctrl = createSmoothProgress((pct) => setRunProgress(pct), { start: 1, ceiling: 92, intervalMs: 80 });
       try {
+        if (!activeEngine.liveRun) {
+          await new Promise<void>((r) =>
+            typeof requestAnimationFrame === "function" ? requestAnimationFrame(() => r()) : setTimeout(r, 0),
+          );
+        }
         const res = await activeEngine.run({ text: nextText, options: nextValues, files: filesArg ?? localFiles });
         ctrl.finish();
         const elapsedMs = Math.max(10, (typeof performance !== "undefined" ? performance.now() : Date.now()) - startedAt);
@@ -304,8 +309,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   const okBatch = batchItems.filter((item) => item.status === "ok");
 
   const doneBadge = !engine?.liveRun && doneSec && output ? (
-    <span data-testid="done-in-badge" className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+    <span data-testid="done-in-badge" className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
       {t("workspace.doneIn", { sec: doneSec })}
     </span>
   ) : null;
@@ -318,22 +322,38 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
   ) : null;
 
   const openSinglePreview = () => {
-    if (!output?.file) return;
-    const blob =
-      output.file.content instanceof Blob
-        ? output.file.content
-        : new Blob([output.file.content], { type: output.file.mime });
-    setPreviewTarget({ file: blob, filename: output.file.name });
+    if (output?.file) {
+      const blob =
+        output.file.content instanceof Blob
+          ? output.file.content
+          : new Blob([output.file.content], { type: output.file.mime });
+      setPreviewTarget({ file: blob, filename: output.file.name });
+      return;
+    }
+    if (output?.json) {
+      const jsonStr = JSON.stringify(output.json, null, 2);
+      const name = `${detail.tool.slug}-report.json`;
+      setPreviewTarget({ file: new Blob([jsonStr], { type: "application/json;charset=utf-8" }), filename: name });
+      return;
+    }
+    if (output?.text) {
+      const raw = output.text.trim();
+      const isJson = raw.startsWith("{") || raw.startsWith("[");
+      const name = engine?.downloadFilename ?? `${detail.tool.slug}.${isJson ? "json" : "txt"}`;
+      const mime = isJson ? "application/json" : "text/plain";
+      setPreviewTarget({ file: new Blob([output.text], { type: `${mime};charset=utf-8` }), filename: name });
+    }
   };
 
-  const outputActions = (output?.text || output?.file) ? (
-    <div className="flex flex-wrap items-center gap-2">
-      {output?.file && !output?.text && isPreviewableFile(output.file.name) && (
+  const outputActions = (output?.text || output?.file || output?.json) ? (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {(output?.file ? isPreviewableFile(output.file.name) : Boolean(output?.text || output?.json)) && (
         <AppButton
           type="button"
           size="sm"
           variant="outline"
           data-testid="client-result-preview"
+          className="h-9 rounded-xl px-3"
           leftIcon={<Eye className="h-3.5 w-3.5" />}
           onClick={openSinglePreview}
         >
@@ -345,6 +365,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           type="button"
           size="sm"
           variant="ghost"
+          className="h-8 px-2.5"
           leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           onClick={handleCopy}
         >
@@ -354,7 +375,8 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
       <AppButton
         type="button"
         size="sm"
-        variant="soft"
+        variant="default"
+        className="h-9 rounded-xl px-3.5 shadow-sm shadow-primary/25"
         loading={downloading}
         loadingText={t("workspace.downloading")}
         leftIcon={<Download className="h-3.5 w-3.5" />}
@@ -424,9 +446,6 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
                     : ""}
               </p>
               <div className="flex flex-wrap items-center justify-end gap-2.5">
-                <AppButton type="button" variant="secondary" size="default" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={handleReset}>
-                  {t("workspace.clear")}
-                </AppButton>
                 {!engine?.liveRun && (
                   <AppButton
                     type="button"
@@ -465,22 +484,19 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
           data-testid="client-batch-results"
           aria-live="polite"
           aria-label="Result"
-          className="scroll-mt-20 space-y-4 rounded-2xl border border-emerald-500/25 bg-gradient-to-b from-emerald-500/[0.07] via-card to-card p-4 shadow-sm sm:p-6"
+          className="scroll-mt-20 space-y-3 rounded-2xl border border-border/70 bg-muted/15 p-4 sm:p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 ring-1 ring-inset ring-emerald-500/25 dark:text-emerald-400" aria-hidden="true">
-                <CheckCircle2 className="h-5 w-5" />
-              </span>
+            <div className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base font-semibold">
+                  <h3 className="text-sm font-semibold sm:text-base">
                     {t(batchItems.length === 1 ? "workspace.readyResultsOne" : "workspace.readyResults", { count: batchItems.length })}
                   </h3>
                   {doneBadge}
                 </div>
-                <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <p className="text-xs text-muted-foreground">
                   {t("workspace.processedLocally")}
                 </p>
               </div>
@@ -537,19 +553,28 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
                     failed ? "border-destructive/50 bg-destructive/5" : "border-border/60 bg-background/60",
                   )}
                 >
-                  <div className="flex flex-wrap items-center gap-3">
-                    <FileTypeTile filename={displayName} status={failed ? "error" : undefined} />
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <span
+                      className={cn(
+                        "h-2 w-2 shrink-0 rounded-full",
+                        failed ? "bg-destructive" : "bg-emerald-500",
+                      )}
+                      aria-hidden="true"
+                    />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold sm:text-[15px]" title={displayName}>
-                        {displayName}
-                      </p>
-                      {failed ? (
-                        <p className="break-words text-xs font-medium text-destructive">{item.error}</p>
-                      ) : (
-                        <p className="text-xs text-muted-foreground">
-                          {item.sizeBytes !== undefined ? formatBytes(item.sizeBytes) : ""}
-                          {item.summary ? ` · ${item.summary}` : ""}
+                      <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                        <p className="truncate text-sm font-medium text-foreground" title={displayName}>
+                          {displayName}
                         </p>
+                        {!failed && (
+                          <p className="text-xs text-muted-foreground tabular-nums">
+                            {item.sizeBytes !== undefined ? formatBytes(item.sizeBytes) : ""}
+                            {item.summary ? ` · ${item.summary}` : ""}
+                          </p>
+                        )}
+                      </div>
+                      {failed && (
+                        <p className="break-words text-xs font-medium text-destructive">{item.error}</p>
                       )}
                     </div>
 
@@ -558,11 +583,11 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
                         {item.blob && isPreviewableFile(displayName) && (
                           <AppButton
                             type="button"
-                            variant="outline"
+                            variant="ghost"
                             size="sm"
                             data-testid={`client-result-preview-${idx}`}
                             title={t("nUp.previewFile")}
-                            className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
+                            className="h-8 w-8 gap-0 rounded-lg px-0 text-muted-foreground hover:text-foreground sm:w-auto sm:gap-1.5 sm:px-2.5"
                             leftIcon={<Eye className="h-3.5 w-3.5" />}
                             onClick={() => setPreviewTarget({ file: item.blob!, filename: displayName, subtitle: item.input })}
                           >
@@ -575,7 +600,7 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
                             variant="ghost"
                             size="sm"
                             title={t("workspace.copy")}
-                            className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-2.5"
+                            className="h-8 w-8 gap-0 rounded-lg px-0 text-muted-foreground hover:text-foreground sm:w-auto sm:gap-1.5 sm:px-2.5"
                             leftIcon={itemCopiedIdx === idx ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                             onClick={async () => {
                               try {
@@ -591,44 +616,65 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
                         {item.blob && (
                           <AppButton
                             type="button"
-                            variant="default"
+                            variant="soft"
                             size="sm"
                             data-testid={`client-result-download-${idx}`}
                             title={t("workspace.download")}
-                            className="h-9 w-9 gap-0 rounded-xl px-0 shadow-sm shadow-primary/25 sm:w-auto sm:gap-1.5 sm:px-3.5"
+                            loading={rowDownloadingIdx === idx}
+                            disabled={rowDownloadingIdx !== null}
+                            className="h-8 w-8 gap-0 rounded-lg px-0 sm:w-auto sm:gap-1.5 sm:px-3"
                             leftIcon={<Download className="h-3.5 w-3.5" />}
-                            onClick={() => saveBlobAs(item.blob!, displayName)}
+                            onClick={async () => {
+                              if (!item.blob || rowDownloadingIdx !== null) return;
+                              setRowDownloadingIdx(idx);
+                              try {
+                                saveBlobAs(item.blob, displayName);
+                                await new Promise<void>((r) => window.setTimeout(r, 250));
+                              } finally {
+                                setRowDownloadingIdx(null);
+                              }
+                            }}
                           >
-                            <span className="sr-only sm:not-sr-only">{t("workspace.download")}</span>
+                            <span className="sr-only sm:not-sr-only">{rowDownloadingIdx === idx ? t("workspace.downloading") : t("workspace.download")}</span>
                           </AppButton>
                         )}
                       </div>
                     )}
                   </div>
-
-                  {!failed && item.text !== undefined && (
-                    <pre className="max-h-48 overflow-auto rounded-lg border border-border/50 bg-muted/30 p-3 font-mono text-xs whitespace-pre-wrap break-all">
-                      {item.text}
-                    </pre>
-                  )}
                 </li>
               );
             })}
           </ul>
         </section>
       ) : report ? (
-        <div ref={outRef} className="scroll-mt-20 space-y-3" data-testid="client-report">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h3 className="text-sm font-medium">{engine?.outputLabel ?? t("workspace.output")}</h3>
-              {doneBadge}
+        <section
+          ref={outRef}
+          data-testid="client-report"
+          aria-live="polite"
+          aria-label="Result"
+          className="scroll-mt-20 space-y-3 rounded-2xl border border-border/70 bg-muted/15 p-4 sm:p-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-sm font-semibold sm:text-base">
+                    {engine?.outputLabel ?? t("workspace.readyResultsOne", { count: 1 })}
+                  </h3>
+                  {doneBadge}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {t("workspace.processedLocally")}
+                </p>
+              </div>
             </div>
             {outputActions}
           </div>
-          <section aria-live="polite" aria-label="Result" className="rounded-2xl border border-border/60 bg-muted/30 p-3.5 sm:p-5">
+          <div className="rounded-xl border border-border/60 bg-background/60 p-3.5 sm:p-5">
             <KeyValueReport data={report} friendly={reportStyle.friendly} swatches={reportStyle.swatches} />
-          </section>
-        </div>
+          </div>
+        </section>
       ) : output?.file && !output?.text ? (
         <div ref={outRef} className="scroll-mt-20 space-y-3" data-testid="client-file-result">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -654,8 +700,8 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
             )}
           </div>
         </div>
-      ) : (
-        <div className={engine?.hideTextInput ? "space-y-4" : "grid gap-5 lg:grid-cols-2"}>
+      ) : showFiles ? null : (
+        <div className={engine?.hideTextInput || !output ? "space-y-4" : "grid gap-5 lg:grid-cols-2"}>
           {!engine?.hideTextInput && (
             <TextArea
               id="client-tool-input"
@@ -670,22 +716,24 @@ export function ClientToolWorkspace({ detail }: { detail: ToolDetail }) {
             />
           )}
 
-          <div ref={outRef} className="relative scroll-mt-20">
-            {outputActions && <div className="absolute right-0 top-[-6px] z-10">{outputActions}</div>}
-            <TextArea
-              id="client-tool-output"
-              label={engine?.outputLabel ?? t("workspace.output")}
-              value={output?.text ?? ""}
-              onChange={() => undefined}
-              readOnly
-              showCount={false}
-              max={MAX_TEXT * 4}
-              placeholder={t("workspace.outputPlaceholder")}
-              rows={engine?.hideTextInput ? 5 : 10}
-              textareaClassName="rounded-2xl border-border/80 bg-muted/30 p-4 font-mono text-sm"
-            />
-            {doneBadge && <div className="mt-1.5">{doneBadge}</div>}
-          </div>
+          {output && (
+            <div ref={outRef} className="relative scroll-mt-20">
+              {outputActions && <div className="absolute right-0 top-[-6px] z-10">{outputActions}</div>}
+              <TextArea
+                id="client-tool-output"
+                label={engine?.outputLabel ?? t("workspace.output")}
+                value={output?.text ?? ""}
+                onChange={() => undefined}
+                readOnly
+                showCount={false}
+                max={MAX_TEXT * 4}
+                placeholder={t("workspace.outputPlaceholder")}
+                rows={engine?.hideTextInput ? 5 : 10}
+                textareaClassName="rounded-2xl border-border/80 bg-muted/30 p-4 font-mono text-sm"
+              />
+              {doneBadge && <div className="mt-1.5">{doneBadge}</div>}
+            </div>
+          )}
         </div>
       )}
 
