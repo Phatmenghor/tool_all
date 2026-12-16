@@ -17,18 +17,25 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
 }));
 
-function makeDetail(slug: string, accept: string[], min = 1, max = 20): ToolDetail {
+function makeDetail(
+  slug: string,
+  accept: string[],
+  min = 1,
+  max = 20,
+  categorySlug = "image-tools",
+  strategy: "CLIENT_SIDE" | "SERVER_PYTHON" = "CLIENT_SIDE",
+): ToolDetail {
   return {
     tool: {
       id: slug,
       code: slug,
-      name: slug === "split-image-grid" ? "Split Image Grid" : "Image Collage Maker",
+      name: slug === "image-editor" ? "Image Editor & Filters" : slug,
       slug,
-      categorySlug: "image-tools",
-      categoryName: "Image Tools",
+      categorySlug,
+      categoryName: categorySlug,
       status: "READY",
       usable: true,
-      strategy: "CLIENT_SIDE",
+      strategy,
       engineCode: slug,
     },
     definition: {
@@ -141,7 +148,7 @@ describe("AdminTestFilesModal integration via FileDropzone", () => {
     vi.restoreAllMocks();
   });
 
-  it("auto-selects the matched default file (image-editor.jpg) on click in previewMode", async () => {
+  it("opens AdminTestFilesModal on previewMode click for image-editor and loads image-editor.jpg on click", async () => {
     const mockList = {
       available: true,
       folder: "image-tools",
@@ -181,11 +188,17 @@ describe("AdminTestFilesModal integration via FileDropzone", () => {
     const dropBtn = screen.getByRole("button", { name: /Images: choose files or drop here/i });
     fireEvent.click(dropBtn);
 
-    // Auto-select: no dialog, the matched default file is loaded straight away.
+    const modal = await screen.findByTestId("admin-test-files-modal");
+    expect(modal).toBeInTheDocument();
+    expect(await screen.findByTestId("test-file-card-image-editor.jpg")).toBeInTheDocument();
+    expect(screen.queryByTestId("test-file-card-resize-image.jpg")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("use-test-file-image-editor.jpg"));
+    await waitFor(() => expect(screen.queryByTestId("admin-test-files-modal")).not.toBeInTheDocument());
     expect(await screen.findByTestId("file-queue")).toHaveTextContent("image-editor.jpg");
   });
 
-  it("auto-loads all 6 collage files for image-collage-maker on click", async () => {
+  it("shows all 6 collage files for image-collage-maker in the modal and loads them with Load all (6)", async () => {
     const matched = [1, 2, 3, 4, 5, 6].map((n) => ({
       folder: "image-tools",
       name: `image-collage-maker-${n}.jpg`,
@@ -211,6 +224,9 @@ describe("AdminTestFilesModal integration via FileDropzone", () => {
     renderWorkspace(makeDetail("image-collage-maker", [".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif"], 2, 30), true);
     fireEvent.click(screen.getByRole("button", { name: /Images: choose files or drop here/i }));
 
+    const loadAllBtn = await screen.findByTestId("test-load-all");
+    expect(loadAllBtn).toHaveTextContent("Load all (6)");
+    fireEvent.click(loadAllBtn);
 
     const queue = await screen.findByTestId("file-queue");
     expect(queue).toHaveTextContent("6 files ready");
@@ -218,28 +234,45 @@ describe("AdminTestFilesModal integration via FileDropzone", () => {
     expect(queue).toHaveTextContent("image-collage-maker-6.jpg");
   });
 
-  it("falls back to native OS file picker when no default file exists", async () => {
+  it("opens AdminTestFilesModal for non-image categories (audio-tools) and Browse from computer falls back to native OS picker", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(
-          JSON.stringify({
-            available: true,
-            folder: "image-tools",
-            matched: [],
-            compatible: [],
-            negative: [],
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } },
-        ),
-      ),
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("category=audio-tools")) {
+          return new Response(
+            JSON.stringify({
+              available: true,
+              folder: "audio-tools",
+              matched: [
+                {
+                  folder: "audio-tools",
+                  name: "audio-format-converter.wav",
+                  size: 128044,
+                  mime: "audio/wav",
+                  previewable: false,
+                  url: "/api/admin/test-files?folder=audio-tools&file=audio-format-converter.wav",
+                },
+              ],
+              compatible: [],
+              negative: [],
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          );
+        }
+        return new Response(new Uint8Array([1, 2, 3]), { status: 200, headers: { "Content-Type": "audio/wav" } });
+      }),
     );
     const inputClickSpy = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
 
-    renderWorkspace(makeDetail("image-editor", [".jpg", ".jpeg"], 1, 20), true);
-    fireEvent.click(screen.getByRole("button", { name: /Images: choose files or drop here/i }));
+    renderWorkspace(makeDetail("audio-format-converter", [".mp3", ".wav"], 1, 1, "audio-tools", "SERVER_PYTHON"), true);
+    fireEvent.click(screen.getByRole("button", { name: /Images: choose a file or drop here/i }));
 
-    await waitFor(() => expect(inputClickSpy).toHaveBeenCalledTimes(1));
+    expect(await screen.findByTestId("admin-test-files-modal")).toBeInTheDocument();
+    expect(await screen.findByTestId("test-file-card-audio-format-converter.wav")).toBeInTheDocument();
+
+    fireEvent.click(await screen.findByTestId("test-browse-pc"));
+    expect(inputClickSpy).toHaveBeenCalledTimes(1);
   });
 
   it("opens native OS file picker directly on public pages (previewMode=false) without opening test-images modal", () => {
@@ -273,6 +306,12 @@ describe("default test files exist for every category", () => {
     expect(res.available).toBe(true);
     expect(res.matched.length + res.compatible.length).toBeGreaterThan(0);
   });
+  it("matches merge-pdf-1.pdf and merge-pdf-2.pdf from test-images/pdf-tools", () => {
+    const res = listTestFilesForTool({ category: "pdf-tools", slug: "merge-pdf", accept: [".pdf"], rootDir });
+    expect(res.available).toBe(true);
+    expect(res.matched.map((f) => f.name)).toEqual(["merge-pdf-1.pdf", "merge-pdf-2.pdf"]);
+  });
+
   it("serves shared sample folders safely", () => {
     expect(resolveSafeTestFilePath("sample-data", "sample.csv", rootDir)).toBeTruthy();
     expect(resolveSafeTestFilePath("sample-data", "../sample.pdf", rootDir)).toBeNull();

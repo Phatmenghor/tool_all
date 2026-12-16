@@ -3,10 +3,16 @@
 /* Visual helpers shown above a tool's option form: they read the picked file and fill the matching options.
  *  - trim tools: play the file and set start / end from the playhead
  *  - crop-image: drag a crop box on the picture */
-import { Flag, FlagTriangleRight, Loader2 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { AppButton } from "@/components/custom";
+import { Clock, Eye, Flag, FlagTriangleRight, Loader2, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AppButton, AppCombobox, type ComboboxOption } from "@/components/custom";
+import { ImageResizeAssist } from "@/components/tools/image-resize-assist";
+import { ImageWatermarkAssist } from "@/components/tools/image-watermark-assist";
 import type { OptionValues } from "@/components/tools/options-form";
+import { decodeImageEx } from "@/tools/client/image/common";
+import { applyExifOrientation, applyImageEditorPipeline, scalePreviewRgba } from "@/tools/client/image/editor";
+import { exifOrientation } from "@/tools/client/shared/exif";
+import type { RgbaImage } from "@/tools/client/shared/img-canvas";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -28,7 +34,7 @@ const TRIM: Record<string, { kind: "video" | "audio"; end: "end" | "length" | "d
 
 const CSV_TOOLS = new Set(["filter-csv-rows", "sort-csv-rows", "deduplicate-csv-rows", "split-csv-file"]);
 
-export const hasToolAssist = (slug: string) => slug in TRIM || slug === "crop-image" || slug === "image-editor" || slug === "watermark-image" || CSV_TOOLS.has(slug);
+export const hasToolAssist = (slug: string) => slug in TRIM || slug === "crop-image" || slug === "resize-image" || slug === "image-editor" || slug === "watermark-image" || slug === "cron-expression-parser" || CSV_TOOLS.has(slug);
 
 /** 75.4 -> "1:15", 3725 -> "1:02:05" */
 export function formatClock(sec: number): string {
@@ -46,8 +52,18 @@ export function parseClock(v: unknown): number {
 }
 
 function useObjectUrl(file: File | undefined) {
-  const url = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
-  useEffect(() => () => { if (url) URL.revokeObjectURL(url); }, [url]);
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!file) {
+      setUrl(null);
+      return;
+    }
+    const next = URL.createObjectURL(file);
+    setUrl(next);
+    return () => {
+      URL.revokeObjectURL(next);
+    };
+  }, [file]);
   return url;
 }
 
@@ -116,7 +132,13 @@ function CropAssist({ file, values, onChange, disabled }: { file: File; values: 
     const w = c(n.w, 2, 100), h = c(n.h, 2, 100);
     const x = c(n.x, 0, 100 - w), y = c(n.y, 0, 100 - h);
     if (pixels && nat) onChange({ ...values, x: Math.round((x / 100) * nat.w), y: Math.round((y / 100) * nat.h), width: Math.round((w / 100) * nat.w), height: Math.round((h / 100) * nat.h) });
-    else onChange({ ...values, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, width: Math.round(w * 10) / 10, height: Math.round(h * 10) / 10 });
+    else {
+      const rw = Math.max(2, Math.min(100, Math.round(w)));
+      const rh = Math.max(2, Math.min(100, Math.round(h)));
+      const rx = Math.max(0, Math.min(100 - rw, Math.round(x)));
+      const ry = Math.max(0, Math.min(100 - rh, Math.round(y)));
+      onChange({ ...values, x: rx, y: ry, width: rw, height: rh });
+    }
   };
   const down = (mode: "move" | "tl" | "tr" | "bl" | "br") => (e: React.PointerEvent) => {
     if (disabled) return;
@@ -163,60 +185,222 @@ function CropAssist({ file, values, onChange, disabled }: { file: File; values: 
 
 const nz = (v: unknown, d: number) => (v === undefined || v === "" || !Number.isFinite(Number(v)) ? d : Number(v));
 
-/** Live, approximate picture of the image editor settings (the real result is rendered when you run the tool). */
-function EditorAssist({ file, values }: { file: File; values: OptionValues }) {
+/** Real-time canvas live preview for Image Editor & Filters (matches the full export pipeline). */
+function EditorAssist({
+  files,
+  values,
+  onChange,
+  disabled,
+}: {
+  files: File[];
+  values: OptionValues;
+  onChange: (v: OptionValues) => void;
+  disabled?: boolean;
+}) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const idx = activeIdx < files.length ? activeIdx : 0;
+  const file = files[idx];
   const url = useObjectUrl(file);
-  const rot = nz(values.rotate, 0) + nz(values.straighten, 0);
-  const flip = String(values.flip ?? "none");
-  const sx = flip === "horizontal" || flip === "both" ? -1 : 1, sy = flip === "vertical" || flip === "both" ? -1 : 1;
-  const preset = String(values.filter ?? "none");
-  const presetCss = preset === "grayscale" || preset === "bw" ? "grayscale(1)" + (preset === "bw" ? " contrast(2)" : "") : preset === "sepia" ? "sepia(1)" : preset === "invert" ? "invert(1)" : preset === "duotone" ? "grayscale(1) sepia(1) hue-rotate(190deg)" : "";
-  const css = [`brightness(${Math.max(0, 1 + nz(values.brightness, 0) / 100)})`, `contrast(${Math.max(0, 1 + nz(values.contrast, 0) / 100)})`, `saturate(${Math.max(0, 1 + nz(values.saturation, 0) / 100)})`, `hue-rotate(${nz(values.hue, 0)}deg)`, nz(values.blur, 0) > 0 ? `blur(${nz(values.blur, 0) / 4}px)` : "", presetCss].filter(Boolean).join(" ");
-  const vig = nz(values.vignette, 0), bw = nz(values.border_width, 0);
-  return (
-    <div className="space-y-2 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="editor-assist">
-      <div className="mx-auto flex max-h-72 w-full max-w-lg items-center justify-center overflow-hidden rounded-xl bg-black/70 p-2">
-        <div className="relative inline-block max-w-full" style={{ outline: bw ? `${Math.min(24, Math.max(1, bw / 4))}px solid ${String(values.border_color ?? "#ffffff")}` : undefined, transform: `rotate(${rot}deg) scale(${sx}, ${sy})`, transition: "transform .2s" }}>
-          {url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={url} alt="Preview" draggable={false} className="block max-h-64 max-w-full" style={{ filter: css }} />
-          )}
-          {vig > 0 && <span className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(ellipse at center, transparent ${Math.max(20, 80 - vig * 0.5)}%, rgba(0,0,0,${Math.min(0.9, vig / 100)}) 100%)` }} />}
-        </div>
-      </div>
-      <p className="text-center text-[11px] text-muted-foreground">Live preview (approximate). Sharpen, pixelate and the exact tones are applied when you run the tool.</p>
-    </div>
-  );
-}
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const renderedOnceRef = useRef(false);
+  const [compareOriginal, setCompareOriginal] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+  const [previewBase, setPreviewBase] = useState<{
+    image: RgbaImage;
+    scale: number;
+    natW: number;
+    natH: number;
+  } | null>(null);
+  const [outDims, setOutDims] = useState<{ w: number; h: number } | null>(null);
 
-function WatermarkAssist({ file, values }: { file: File; values: OptionValues }) {
-  const url = useObjectUrl(file);
-  const text = String(values.text ?? "").trim() || "Your text";
-  const tile = String(values.layout ?? "single") === "tile";
-  const pos = String(values.position ?? "bottom-right");
-  const size = nz(values.size, 8), opacity = nz(values.opacity, 50) / 100, angle = nz(values.angle, 0);
-  const color = String(values.color ?? "#ffffff");
-  const place: React.CSSProperties = { top: pos.startsWith("top") ? "4%" : pos.startsWith("bottom") ? undefined : "50%", bottom: pos.startsWith("bottom") ? "4%" : undefined, left: pos.endsWith("left") ? "4%" : pos.endsWith("right") ? undefined : "50%", right: pos.endsWith("right") ? "4%" : undefined };
-  const tx = (pos.endsWith("center") || pos === "center" ? "-50%" : "0"), ty = (pos === "center" ? "-50%" : "0");
-  const fs = { fontSize: `${size * 0.6}cqw`, color, opacity, textShadow: "0 0 3px rgba(0,0,0,.5)", fontWeight: 700, whiteSpace: "nowrap" } as const;
+  useEffect(() => {
+    if (!file) return;
+    let cancelled = false;
+    renderedOnceRef.current = false;
+    setPreviewBase(null);
+    setOutDims(null);
+    setCanvasReady(false);
+
+    (async () => {
+      try {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        if (cancelled) return;
+        const orient = exifOrientation(bytes);
+        const dec = await decodeImageEx(bytes, file.name);
+        if (cancelled) return;
+        const oriented = orient > 1 ? applyExifOrientation(dec.frames[0], orient) : dec.frames[0];
+        const { image, scale } = scalePreviewRgba(oriented, 560);
+        if (!cancelled) {
+          setPreviewBase({ image, scale, natW: oriented.width, natH: oriented.height });
+        }
+      } catch {
+        // Keep the <img> fallback active if decode is unavailable
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [file]);
+
+  useEffect(() => {
+    if (!previewBase) return;
+    let cancelled = false;
+    const delay = renderedOnceRef.current ? 45 : 0;
+    const timer = setTimeout(() => {
+      if (cancelled) return;
+      const out = compareOriginal
+        ? previewBase.image
+        : applyImageEditorPipeline(previewBase.image, values, previewBase.scale);
+      const canvas = canvasRef.current;
+      const ctx = canvas?.getContext("2d");
+      if (canvas && ctx) {
+        canvas.width = out.width;
+        canvas.height = out.height;
+        const imgData =
+          typeof ImageData !== "undefined"
+            ? new ImageData(new Uint8ClampedArray(out.rgba), out.width, out.height)
+            : ctx.createImageData(out.width, out.height);
+        if (typeof ImageData === "undefined") {
+          imgData.data.set(out.rgba);
+        }
+        ctx.putImageData(imgData, 0, 0);
+        if (!cancelled) {
+          renderedOnceRef.current = true;
+          setCanvasReady(true);
+        }
+      }
+      if (!cancelled) {
+        const rotDeg = String(values.rotate ?? "0");
+        const swapped = rotDeg === "90" || rotDeg === "270";
+        const baseW = swapped ? previewBase.natH : previewBase.natW;
+        const baseH = swapped ? previewBase.natW : previewBase.natH;
+        const bw = Math.max(0, Math.min(500, Math.round(nz(values.border_width, 0))));
+        const sAngle = Math.max(-45, Math.min(45, nz(values.straighten, 0)));
+        if (sAngle !== 0) {
+          const rad = (Math.abs(sAngle) * Math.PI) / 180;
+          setOutDims({
+            w: Math.round(baseW * Math.cos(rad) + baseH * Math.sin(rad)) + bw * 2,
+            h: Math.round(baseW * Math.sin(rad) + baseH * Math.cos(rad)) + bw * 2,
+          });
+        } else {
+          setOutDims({ w: baseW + bw * 2, h: baseH + bw * 2 });
+        }
+      }
+    }, delay);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [previewBase, values, compareOriginal]);
+
+  const resetEdits = () => {
+    setCompareOriginal(false);
+    onChange({
+      rotate: "0",
+      flip: "none",
+      filter: "none",
+      format: "keep",
+      border_color: "#ffffff",
+    });
+  };
+
+  // Fallback CSS approximation while decoding or when canvas 2d context is unavailable
+  const rot = compareOriginal ? 0 : nz(values.rotate, 0) + nz(values.straighten, 0);
+  const flip = compareOriginal ? "none" : String(values.flip ?? "none");
+  const sx = flip === "horizontal" || flip === "both" ? -1 : 1, sy = flip === "vertical" || flip === "both" ? -1 : 1;
+  const preset = compareOriginal ? "none" : String(values.filter ?? "none");
+  const presetCss = preset === "grayscale" || preset === "bw" ? "grayscale(1)" + (preset === "bw" ? " contrast(2)" : "") : preset === "sepia" || preset === "vintage" ? "sepia(1)" : preset === "invert" ? "invert(1)" : preset === "duotone" ? "grayscale(1) sepia(1) hue-rotate(190deg)" : "";
+  const css = compareOriginal ? undefined : [`brightness(${Math.max(0, 1 + nz(values.brightness, 0) / 100)})`, `contrast(${Math.max(0, 1 + nz(values.contrast, 0) / 100)})`, `saturate(${Math.max(0, 1 + nz(values.saturation, 0) / 100)})`, `hue-rotate(${nz(values.hue, 0)}deg)`, nz(values.blur, 0) > 0 ? `blur(${nz(values.blur, 0) / 4}px)` : "", presetCss].filter(Boolean).join(" ");
+  const vig = compareOriginal ? 0 : nz(values.vignette, 0);
+  const bw = compareOriginal ? 0 : nz(values.border_width, 0);
+  const cr = compareOriginal ? 0 : nz(values.corner_radius, 0);
+
   return (
-    <div className="space-y-2 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="watermark-assist">
-      <div className="mx-auto w-full max-w-lg overflow-hidden rounded-xl bg-black/70">
-        <div className="relative" style={{ containerType: "inline-size" }}>
-          {url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={url} alt="Preview" draggable={false} className="block w-full" />
-          )}
-          {tile ? (
-            <div className="pointer-events-none absolute inset-0 grid place-content-center gap-[6cqw] overflow-hidden" style={{ transform: `rotate(${-angle || -30}deg) scale(1.5)` }}>
-              {Array.from({ length: 5 }, (_, i) => <span key={i} style={fs}>{`${text}   ${text}   ${text}`}</span>)}
+    <div className="space-y-2.5 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="editor-assist">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {files.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5" data-testid="editor-file-switcher">
+              {files.map((f, i) => (
+                <AppButton
+                  key={`${f.name}-${i}`}
+                  type="button"
+                  size="sm"
+                  variant={i === idx ? "default" : "outline"}
+                  disabled={disabled}
+                  onClick={() => setActiveIdx(i)}
+                  data-testid={`editor-file-pill-${i}`}
+                  className="h-7 max-w-[11rem] truncate px-2.5 text-xs"
+                >
+                  {f.name}
+                </AppButton>
+              ))}
             </div>
-          ) : (
-            <span className="pointer-events-none absolute" style={{ ...place, ...fs, transform: `translate(${tx}, ${ty}) rotate(${-angle}deg)` }}>{text}</span>
           )}
+          <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] tabular-nums text-muted-foreground" data-testid="editor-dims">
+            {previewBase
+              ? outDims && (outDims.w !== previewBase.natW || outDims.h !== previewBase.natH) && !compareOriginal
+                ? `${previewBase.natW} × ${previewBase.natH} → ${outDims.w} × ${outDims.h} px`
+                : `${previewBase.natW} × ${previewBase.natH} px`
+              : file?.name}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <AppButton
+            type="button"
+            size="sm"
+            variant={compareOriginal ? "default" : "outline"}
+            disabled={disabled}
+            onClick={() => setCompareOriginal((v) => !v)}
+            leftIcon={<Eye className="h-3.5 w-3.5" />}
+            data-testid="editor-compare-toggle"
+            className="h-7 px-2.5 text-xs"
+          >
+            {compareOriginal ? "Showing original" : "Compare original"}
+          </AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            onClick={resetEdits}
+            leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+            data-testid="editor-reset-btn"
+            className="h-7 px-2.5 text-xs"
+          >
+            Reset edits
+          </AppButton>
         </div>
       </div>
-      <p className="text-center text-[11px] text-muted-foreground">Live preview (approximate).</p>
+
+      <div className="mx-auto flex max-h-72 w-full max-w-lg items-center justify-center overflow-hidden rounded-xl bg-black/70 p-2">
+        <canvas
+          ref={canvasRef}
+          data-testid="editor-preview-canvas"
+          className={cn("block max-h-64 max-w-full rounded-sm object-contain", !canvasReady && "hidden")}
+        />
+        {!canvasReady && url && (
+          <div
+            className="relative inline-block max-w-full"
+            style={{
+              outline: bw ? `${Math.min(24, Math.max(1, bw / 4))}px solid ${String(values.border_color ?? "#ffffff")}` : undefined,
+              borderRadius: cr > 0 ? `${Math.min(48, cr)}px` : undefined,
+              overflow: cr > 0 ? "hidden" : undefined,
+              transform: `rotate(${rot}deg) scale(${sx}, ${sy})`,
+              transition: "transform .2s",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={url} alt="Preview" draggable={false} className="block max-h-64 max-w-full" style={css ? { filter: css } : undefined} />
+            {vig > 0 && <span className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(ellipse at center, transparent ${Math.max(20, 80 - vig * 0.5)}%, rgba(0,0,0,${Math.min(0.9, vig / 100)}) 100%)` }} />}
+          </div>
+        )}
+      </div>
+      <p className="text-center text-[11px] text-muted-foreground">
+        {compareOriginal ? "Showing original image — click Compare original to return to live edits." : "Real-time live preview — reflects all transforms, tones, filters, grain, corners and borders."}
+      </p>
     </div>
   );
 }
@@ -314,13 +498,57 @@ function CsvAssist({ file, values, onChange, disabled, fieldNames = [] }: { file
   );
 }
 
+const CRON_PRESETS: ComboboxOption[] = [
+  { label: "Every minute", value: "* * * * *", hint: "* * * * *" },
+  { label: "Every 5 minutes", value: "*/5 * * * *", hint: "*/5 * * * *" },
+  { label: "Every 15 minutes (work hours)", value: "*/15 9-17 * * 1-5", hint: "*/15 9-17 * * 1-5" },
+  { label: "Every 30 minutes", value: "*/30 * * * *", hint: "*/30 * * * *" },
+  { label: "Every hour", value: "0 * * * *", hint: "0 * * * *" },
+  { label: "Daily at midnight (00:00)", value: "0 0 * * *", hint: "0 0 * * *" },
+  { label: "Daily at 09:00", value: "0 9 * * *", hint: "0 9 * * *" },
+  { label: "Weekdays at 09:00 (Mon–Fri)", value: "0 9 * * 1-5", hint: "0 9 * * 1-5" },
+  { label: "Weekly (Sunday 00:00)", value: "0 0 * * 0", hint: "0 0 * * 0" },
+  { label: "Monthly (1st at 00:00)", value: "0 0 1 * *", hint: "0 0 1 * *" },
+  { label: "Every 30 seconds (6-field)", value: "*/30 * * * * *", hint: "*/30 * * * * *" },
+];
+
+function CronAssist({ values, onChange, disabled }: { values: OptionValues; onChange: (v: OptionValues) => void; disabled?: boolean }) {
+  const cur = String(values.input ?? "").trim();
+  const matched = CRON_PRESETS.some((p) => p.value === cur) ? cur : "";
+  return (
+    <div className="space-y-1.5" data-testid="cron-assist">
+      <label htmlFor="cron-preset-select" className="block text-xs font-medium text-foreground/80">
+        Common preset
+      </label>
+      <AppCombobox
+        id="cron-preset-select"
+        variant="field"
+        clearable={false}
+        options={CRON_PRESETS}
+        value={matched}
+        onValueChange={(expr) => onChange({ ...values, input: expr })}
+        placeholder="Choose a common preset…"
+        searchPlaceholder="Search schedule presets…"
+        emptyText="No matching preset"
+        disabled={disabled}
+        leadingIcon={<Clock className="h-4 w-4" aria-hidden="true" />}
+        triggerTestId="cron-preset-select"
+        searchInputTestId="cron-preset-search"
+        aria-label="Common preset"
+      />
+    </div>
+  );
+}
+
 export function ToolAssist({ slug, files, values, onChange, disabled, fieldNames }: Props) {
+  if (slug === "cron-expression-parser") return <CronAssist values={values} onChange={onChange} disabled={disabled} />;
   const file = files[0];
   if (!file) return null;
   if (slug in TRIM) return <TrimAssist slug={slug} file={file} values={values} onChange={onChange} disabled={disabled} />;
   if (CSV_TOOLS.has(slug)) return <CsvAssist file={file} values={values} onChange={onChange} disabled={disabled} fieldNames={fieldNames} />;
-  if (slug === "image-editor") return <EditorAssist file={file} values={values} />;
-  if (slug === "watermark-image") return <WatermarkAssist file={file} values={values} />;
+  if (slug === "image-editor") return <EditorAssist files={files} values={values} onChange={onChange} disabled={disabled} />;
+  if (slug === "watermark-image") return <ImageWatermarkAssist files={files} values={values} onChange={onChange} disabled={disabled} />;
+  if (slug === "resize-image") return <ImageResizeAssist files={files} values={values} onChange={onChange} disabled={disabled} />;
   if (slug === "crop-image") return <CropAssist file={file} values={values} onChange={onChange} disabled={disabled} />;
   return null;
 }

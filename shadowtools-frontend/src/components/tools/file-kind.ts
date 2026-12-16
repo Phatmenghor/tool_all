@@ -7,7 +7,7 @@ export function fileKind(filename: string | null | undefined): { Icon: LucideIco
   const ext = (filename ?? "").split(".").pop()?.toLowerCase() ?? "";
   if (ext === "pdf") return { Icon: FileText, tone: "bg-red-500/10 text-red-600 ring-red-500/20 dark:text-red-400" };
   if (["zip", "7z", "rar", "tar", "gz"].includes(ext)) return { Icon: FileArchive, tone: "bg-amber-500/10 text-amber-600 ring-amber-500/20 dark:text-amber-400" };
-  if (["png", "jpg", "jpeg", "webp", "gif", "svg", "bmp", "tif", "tiff", "ico", "avif", "heic"].includes(ext))
+  if (["png", "jpg", "jpeg", "webp", "gif", "svg", "bmp", "tif", "tiff", "ico", "avif", "heic", "heif"].includes(ext))
     return { Icon: FileImage, tone: "bg-violet-500/10 text-violet-600 ring-violet-500/20 dark:text-violet-400" };
   if (["doc", "docx", "odt", "rtf"].includes(ext)) return { Icon: FileText, tone: "bg-blue-500/10 text-blue-600 ring-blue-500/20 dark:text-blue-400" };
   if (["xls", "xlsx", "ods", "csv", "tsv"].includes(ext)) return { Icon: FileSpreadsheet, tone: "bg-emerald-500/10 text-emerald-600 ring-emerald-500/20 dark:text-emerald-400" };

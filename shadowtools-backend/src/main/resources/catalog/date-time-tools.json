@@ -28,11 +28,12 @@
         {
           "name": "fromZone",
           "label": "From time zone",
-          "type": "text",
+          "type": "timezone",
           "required": true,
+          "default": "Asia/Phnom_Penh",
           "placeholder": "Asia/Phnom_Penh",
           "example": "Asia/Phnom_Penh",
-          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+          "help": "Pick any world timezone, city or UTC offset."
         },
         {
           "name": "toZones",
@@ -232,12 +233,12 @@
         {
           "name": "zone",
           "label": "Time zone",
-          "type": "text",
+          "type": "timezone",
           "required": false,
           "default": "UTC",
           "placeholder": "Asia/Phnom_Penh",
           "example": "UTC",
-          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+          "help": "Pick any world timezone, city or UTC offset."
         }
       ],
       "output": "json"
@@ -360,12 +361,12 @@
         {
           "name": "zone",
           "label": "Time zone",
-          "type": "text",
+          "type": "timezone",
           "required": false,
           "default": "Asia/Phnom_Penh",
           "placeholder": "Asia/Phnom_Penh",
           "example": "Asia/Phnom_Penh",
-          "help": "Use a place name such as Asia/Phnom_Penh, America/New_York or Europe/London, or an offset such as UTC+7. Friendly names like Phnom Penh, London or Tokyo also work."
+          "help": "Pick any world timezone, city or UTC offset."
         },
         {
           "name": "now",

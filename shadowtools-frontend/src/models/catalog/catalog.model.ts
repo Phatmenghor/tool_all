@@ -51,7 +51,7 @@ export interface ToolSummary {
 export interface OptionField {
   name: string;
   label: string;
-  type: "select" | "number" | "text" | "textarea" | "boolean" | "password" | "pageRange" | "color";
+  type: "select" | "number" | "text" | "textarea" | "boolean" | "password" | "pageRange" | "color" | "timezone" | "utcOffset";
   required?: boolean;
   default?: string | number | boolean;
   min?: number;

@@ -409,6 +409,14 @@
      "default": 0
     },
     {
+     "name": "exposure",
+     "label": "Exposure (-100 to 100)",
+     "type": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0
+    },
+    {
      "name": "brightness",
      "label": "Brightness (-100 to 100)",
      "type": "number",
@@ -427,6 +435,14 @@
     {
      "name": "saturation",
      "label": "Saturation (-100 to 100)",
+     "type": "number",
+     "min": -100,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "temperature",
+     "label": "Temperature (-100 to 100)",
      "type": "number",
      "min": -100,
      "max": 100,
@@ -477,6 +493,26 @@
       {
        "value": "duotone",
        "label": "Duotone"
+      },
+      {
+       "value": "vintage",
+       "label": "Vintage"
+      },
+      {
+       "value": "warm",
+       "label": "Warm"
+      },
+      {
+       "value": "cool",
+       "label": "Cool"
+      },
+      {
+       "value": "dramatic",
+       "label": "Dramatic"
+      },
+      {
+       "value": "vivid",
+       "label": "Vivid"
       }
      ]
     },
@@ -510,6 +546,22 @@
      "type": "number",
      "min": 0,
      "max": 100,
+     "default": 0
+    },
+    {
+     "name": "noise",
+     "label": "Film grain / Noise (0–100)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "default": 0
+    },
+    {
+     "name": "corner_radius",
+     "label": "Rounded corners (px)",
+     "type": "number",
+     "min": 0,
+     "max": 500,
      "default": 0
     },
     {
@@ -569,57 +621,79 @@
      "name": "text",
      "label": "Watermark text",
      "type": "text",
+     "default": "CONFIDENTIAL",
+     "placeholder": "CONFIDENTIAL",
      "required": true
     },
     {
-     "name": "layout",
-     "label": "Layout",
+     "name": "style",
+     "label": "Watermark style",
      "type": "select",
-     "default": "single",
+     "default": "diagonal",
      "options": [
       {
-       "value": "single",
-       "label": "One watermark"
+       "value": "diagonal",
+       "label": "Diagonal"
       },
       {
-       "value": "tile",
-       "label": "Repeat across the image"
+       "value": "horizontal",
+       "label": "Horizontal"
+      },
+      {
+       "value": "tiled",
+       "label": "Grid — Diagonal tiles"
+      },
+      {
+       "value": "tiled-straight",
+       "label": "Grid — Straight tiles"
+      },
+      {
+       "value": "tiled-stagger",
+       "label": "Grid — Staggered tiles"
+      },
+      {
+       "value": "tiled-dense",
+       "label": "Grid — Dense tiles"
+      },
+      {
+       "value": "stamp-red",
+       "label": "Stamp — Red stamp"
+      },
+      {
+       "value": "stamp-green",
+       "label": "Stamp — Approved stamp"
+      },
+      {
+       "value": "ribbon",
+       "label": "Band — Diagonal ribbon"
+      },
+      {
+       "value": "banner",
+       "label": "Band — Horizontal banner"
       }
      ]
     },
     {
-     "name": "position",
-     "label": "Position",
+     "name": "font",
+     "label": "Font",
      "type": "select",
-     "default": "bottom-right",
+     "default": "sans",
      "options": [
       {
-       "value": "center",
-       "label": "Centre"
+       "value": "sans",
+       "label": "Sans bold"
       },
       {
-       "value": "top-left",
-       "label": "Top left"
+       "value": "serif",
+       "label": "Serif bold"
       },
       {
-       "value": "top-center",
-       "label": "Top centre"
+       "value": "mono",
+       "label": "Monospace bold"
       },
       {
-       "value": "top-right",
-       "label": "Top right"
-      },
-      {
-       "value": "bottom-left",
-       "label": "Bottom left"
-      },
-      {
-       "value": "bottom-center",
-       "label": "Bottom centre"
-      },
-      {
-       "value": "bottom-right",
-       "label": "Bottom right"
+       "value": "script",
+       "label": "Serif italic"
       }
      ]
     },
@@ -637,7 +711,7 @@
      "type": "number",
      "min": 5,
      "max": 100,
-     "default": 50
+     "default": 35
     },
     {
      "name": "color",
@@ -651,7 +725,57 @@
      "type": "number",
      "min": -180,
      "max": 180,
-     "default": 0
+     "default": 45
+    },
+    {
+     "name": "shadow",
+     "label": "Drop shadow",
+     "type": "boolean",
+     "default": true
+    },
+    {
+     "name": "outline",
+     "label": "Text outline",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "name": "outline_color",
+     "label": "Outline colour",
+     "type": "color",
+     "default": "#000000"
+    },
+    {
+     "name": "format",
+     "label": "Save as",
+     "type": "select",
+     "default": "keep",
+     "options": [
+      {
+       "value": "keep",
+       "label": "Same as original"
+      },
+      {
+       "value": "jpg",
+       "label": "JPG"
+      },
+      {
+       "value": "png",
+       "label": "PNG"
+      },
+      {
+       "value": "webp",
+       "label": "WebP"
+      }
+     ]
+    },
+    {
+     "name": "quality",
+     "label": "Quality (1-100)",
+     "type": "number",
+     "min": 1,
+     "max": 100,
+     "default": 90
     }
    ]
   }

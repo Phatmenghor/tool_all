@@ -115,6 +115,9 @@ export function xkitEngine(
         async (input) => {
           const specs = specsBySlug[slug] ?? [];
           const p = parseXkitOptions(specs, input.options);
+          for (const k of ["offset_x", "offset_y", "apply_to", "target_index"]) {
+            if (input.options[k] !== undefined && p[k] === undefined) p[k] = input.options[k];
+          }
           return fn(p, input.files ?? [], input.onProgress);
         },
       ]),

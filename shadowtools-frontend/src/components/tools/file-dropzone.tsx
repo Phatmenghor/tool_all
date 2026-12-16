@@ -39,7 +39,6 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
   const [problem, setProblem] = useState<string | null>(null);
   const [previewTarget, setPreviewTarget] = useState<FilePreviewTarget | null>(null);
   const [testPickerOpen, setTestPickerOpen] = useState(false);
-  const [testPickerManual, setTestPickerManual] = useState(false);
   const multiple = max > 1;
 
   const add = (incoming: File[]) => {
@@ -61,7 +60,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
 
   const openPicker = () => {
     if (disabled) return;
-    if (useTestPicker) { setTestPickerManual(false); setTestPickerOpen(true); }
+    if (useTestPicker) setTestPickerOpen(true);
     else inputRef.current?.click();
   };
   const onDrop = (e: DragEvent) => {
@@ -140,12 +139,6 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
         )}
       </div>
 
-      {useTestPicker && !disabled && (
-        <AppButton type="button" variant="link" size="sm" data-testid="pick-test-file" className="h-auto p-0 text-xs" onClick={() => { setTestPickerManual(true); setTestPickerOpen(true); }}>
-          Choose a different test file…
-        </AppButton>
-      )}
-
       <p role="alert" aria-live="polite" className={cn("text-sm text-destructive", !problem && "sr-only")}>{problem}</p>
 
       {files.length > 0 && (
@@ -195,7 +188,6 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
           toolName={testPicker.toolName}
           accept={normalizedAccept}
           multiple={multiple}
-          autoSelect={!testPickerManual}
           onSelectFiles={(picked) => add(picked)}
           onBrowseLocal={() => inputRef.current?.click()}
         />

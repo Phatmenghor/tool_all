@@ -21,7 +21,7 @@ import {
   UploadCloud,
 } from "lucide-react";
 import { CheckInput, FieldShell, FormSection, SelectInput, TextArea, TextInput } from "@/components/admin/entity-fields";
-import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppColorInput, AppMarginInput } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppColorInput, AppInput, AppMarginInput, AppSlider } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -48,8 +48,8 @@ import { ImagePlacer } from "@/components/tools/pdf/image-placer";
 import { SignEditor } from "@/components/tools/pdf/sign-editor";
 import { PagePicker } from "@/components/tools/pdf/page-picker";
 import { SplitPlanner } from "@/components/tools/pdf/split-planner";
-import { WatermarkStylePicker } from "@/components/tools/pdf/watermark-style-picker";
 import { PageNumberLivePreview, WatermarkLivePreview } from "@/components/tools/pdf/tool-live-previews";
+import { watermarkStyleById } from "@/tools/pdf/watermark-styles";
 import type { SignStamp } from "@/components/tools/pdf/signature-utils";
 import { TextPlacer } from "@/components/tools/pdf/text-placer";
 import { FilePreviewModal, isPreviewableFile, textCounts, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
@@ -147,7 +147,6 @@ const MARGIN_KEY_SETS = [["marginTop", "marginRight", "marginBottom", "marginLef
 export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentProps) {
   const { t } = useOptionalI18n();
   const [testPickerOpen, setTestPickerOpen] = useState(false);
-  const [testPickerManual, setTestPickerManual] = useState(false);
   const slug = detail.tool.engineCode || detail.tool.slug;
   const config: MigratedPdfToolConfig | undefined = MIGRATED_PDF_TOOLS[slug];
   const inputId = useId();
@@ -507,10 +506,15 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
     }
   };
 
+  const openPicker = () => {
+    if (previewMode) setTestPickerOpen(true);
+    else fileInputRef.current?.click();
+  };
+
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if ((e.key === "Enter" || e.key === " ") && !busy) {
       e.preventDefault();
-      fileInputRef.current?.click();
+      openPicker();
     }
   };
 
@@ -553,6 +557,7 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
   const optionsSection = (
     <FormSection title={t("workspace.options") === "workspace.options" ? "Options" : t("workspace.options")}>
       {config.options.map((f) => {
+        if (config.needsWatermarkStyles && f.key === "outlineColor" && !values.outline) return null;
         const val = values[f.key];
         // header / footer tools: the six texts + their styles render as one field
         if (config.needsHeaderFooterPlacer && ([...HEADER_FOOTER_SLOTS, "fontSize", "colorHex", "pages"] as string[]).includes(f.key)) {
@@ -634,7 +639,22 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
               value={String(val ?? f.default ?? f.options[0]?.value ?? "")}
               disabled={busy}
               options={f.options}
-              onChange={(v) => setValues((prev) => ({ ...prev, [f.key]: v }))}
+              onChange={(v) => {
+                if (config.needsWatermarkStyles && f.key === "style") {
+                  const st = watermarkStyleById(v);
+                  setValues((prev) => ({
+                    ...prev,
+                    style: st.id,
+                    rotation: st.rotation,
+                    ...(st.opacity !== undefined ? { opacity: Math.round(st.opacity * 100) } : {}),
+                    ...(st.color ? { colorHex: st.color } : {}),
+                    offsetX: 0,
+                    offsetY: 0,
+                  }));
+                  return;
+                }
+                setValues((prev) => ({ ...prev, [f.key]: v }));
+              }}
             />
           );
         }
@@ -673,6 +693,37 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
             <FieldShell key={f.key} id={`opt-${f.key}`} label={f.label} required={f.required}>
               <AppColorInput id={`opt-${f.key}`} value={String(val ?? f.default ?? "#000000")} disabled={busy} aria-label={f.label}
                 onChange={(hex) => setValues((prev) => ({ ...prev, [f.key]: hex }))} />
+            </FieldShell>
+          );
+        }
+        if (f.type === "number" && f.min !== undefined && f.max !== undefined && f.max > f.min && f.max - f.min <= 2000) {
+          const sliderVal = Number.isFinite(Number(val ?? f.default)) && String(val ?? f.default ?? "") !== "" ? Number(val ?? f.default) : f.min;
+          return (
+            <FieldShell key={f.key} id={`opt-${f.key}`} label={f.label} required={f.required} hint={f.help}>
+              <div className="flex items-center gap-3">
+                <div className="flex-1" aria-hidden="true">
+                  <AppSlider
+                    value={sliderVal}
+                    min={f.min}
+                    max={f.max}
+                    step={f.step ?? (f.max - f.min <= 10 ? 0.1 : 1)}
+                    disabled={busy}
+                    data-testid={`opt-slider-${f.key}`}
+                    onValueChange={(v) => setValues((prev) => ({ ...prev, [f.key]: v }))}
+                    className="flex [&_input]:w-full"
+                  />
+                </div>
+                <AppInput
+                  id={`opt-${f.key}`}
+                  type="number"
+                  step="any"
+                  value={String(val ?? "")}
+                  placeholder={numberPlaceholder(f.default, f.placeholder)}
+                  disabled={busy}
+                  onChange={(e) => setValues((prev) => ({ ...prev, [f.key]: e.target.value !== "" ? Number(e.target.value) : "" }))}
+                  className="w-24 text-center"
+                />
+              </div>
             </FieldShell>
           );
         }
@@ -728,7 +779,7 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
               reserveRight
               dragging={dragging}
               disabled={busy}
-              onOpen={() => { if (previewMode) { setTestPickerManual(false); setTestPickerOpen(true); } else fileInputRef.current?.click(); }}
+              onOpen={openPicker}
               onKeyDown={handleKeyDown}
               onDragOver={(e) => {
                 e.preventDefault();
@@ -754,11 +805,6 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
                   }}
                 />
             </UploadDropArea>
-            {previewMode && !busy && (
-              <AppButton type="button" variant="link" size="sm" data-testid="pick-test-file" className="mt-2 h-auto p-0 text-xs" onClick={() => { setTestPickerManual(true); setTestPickerOpen(true); }}>
-                Choose a different test file…
-              </AppButton>
-            )}
             {previewMode && (
               <AdminTestFilesModal
                 open={testPickerOpen}
@@ -768,7 +814,6 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
                 toolName={detail.tool.name}
                 accept={config.accept.split(",").map((a) => a.trim().toLowerCase()).filter(Boolean)}
                 multiple={maxFiles > 1}
-                autoSelect={!testPickerManual}
                 onSelectFiles={(picked) => void addFiles(picked)}
                 onBrowseLocal={() => fileInputRef.current?.click()}
               />
@@ -1065,6 +1110,7 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
               <PagePicker
                 file={validItems[0]?.file ?? null}
                 pageCount={validItems[0]?.pageCount ?? 0}
+                items={validItems.map((q) => ({ id: q.id, name: q.file.name, file: q.file, pageCount: q.pageCount ?? 0 }))}
                 mode={config.pagePicker.mode}
                 verb={config.pagePicker.verb}
                 blankMeansAll={config.pagePicker.blankMeansAll}
@@ -1080,20 +1126,13 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
         {config.needsSplitPlanner && (
           <FormSection title="How to split" description="Pick a way to cut the PDF. The result shows before you run.">
             <div className="sm:col-span-2">
-              <SplitPlanner values={effectiveValues} setValues={(patch) => setValues((prev) => ({ ...prev, ...patch }))} pageCount={validItems[0]?.pageCount} fileCount={validItems.length} disabled={busy} />
-            </div>
-          </FormSection>
-        )}
-        {config.needsWatermarkStyles && (
-          <FormSection title="Choose a style" description="Every card shows your text and colour. Tap one, then fine-tune below.">
-            <div className="sm:col-span-2">
-              <WatermarkStylePicker
-                value={String(values.style ?? "diagonal")}
-                text={String(effectiveValues.text ?? "")}
-                color={String(effectiveValues.colorHex ?? "#64748b")}
-                font={(String(effectiveValues.font ?? "sans")) as "sans" | "serif" | "mono" | "script"}
+              <SplitPlanner
+                values={effectiveValues}
+                setValues={(patch) => setValues((prev) => ({ ...prev, ...patch }))}
+                pageCount={validItems[0]?.pageCount}
+                items={validItems.map((q) => ({ id: q.id, name: q.file.name, pageCount: q.pageCount ?? 0 }))}
+                fileCount={validItems.length}
                 disabled={busy}
-                onChange={(st) => setValues((prev) => ({ ...prev, style: st.id, rotation: st.rotation, ...(st.opacity !== undefined ? { opacity: st.opacity } : {}), ...(st.color ? { colorHex: st.color } : {}) }))}
               />
             </div>
           </FormSection>
@@ -1220,11 +1259,23 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
 
             {/* Non-table result rows */}
             {results.some((r) => r.kind !== "tables" || !showTableEditor) && (
-              <ul className="space-y-2">
+              <ul
+                className={cn(
+                  "grid grid-cols-1 gap-2.5",
+                  results.filter((r) => r.kind !== "tables" || !showTableEditor).length > 1 && "md:grid-cols-2",
+                )}
+                data-testid="batch-pdf-result-grid"
+              >
                 {results
                   .filter((r) => r.kind !== "tables" || !showTableEditor)
                   .map((res) => (
-                    <li key={res.id} className="space-y-2 rounded-xl border border-border/60 bg-background/60 p-3 sm:p-3.5">
+                    <li
+                      key={res.id}
+                      className={cn(
+                        "min-w-0 space-y-2 rounded-xl border border-border/60 bg-background/60 p-3 sm:p-3.5",
+                        res.kind === "comparison" && "md:col-span-2",
+                      )}
+                    >
                       <div className="flex flex-wrap items-center gap-3">
                         <ResultFileTile filename={res.kind === "tables" ? `${res.baseName}.csv` : res.outputName} />
                         <div className="min-w-0 flex-1">

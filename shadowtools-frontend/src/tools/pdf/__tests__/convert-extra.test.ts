@@ -3,7 +3,7 @@ import path from "node:path";
 import JSZip from "jszip";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import { describe, expect, it } from "vitest";
-import { decodeTiffFrames, markdownToPdf, pdfToHtmlResult, pdfToPptxResult, pdfToXlsxResult, tiffToPdf } from "@/tools/pdf/convert-extra-engines";
+import { decodeTiffFrames, markdownToPdf, pdfToDocxResult, pdfToHtmlResult, pdfToPptxResult, pdfToXlsxResult, tiffToPdf } from "@/tools/pdf/convert-extra-engines";
 import { encodePng } from "@/tools/pdf/extract-images-engine";
 
 const FIX = path.resolve(__dirname, "../../../../../test-pdfs");
@@ -89,5 +89,19 @@ describe("pdf-to-powerpoint (client)", () => {
     const names = Object.keys(zip.files);
     expect(names).toEqual(expect.arrayContaining(["ppt/presentation.xml", "ppt/slides/slide1.xml", "ppt/slides/slide3.xml"]));
     expect(names.some((n) => n.startsWith("ppt/media/"))).toBe(true);
+  });
+});
+
+describe("pdf-to-word (client)", () => {
+  it("writes a valid .docx package containing extracted text and XML parts", async () => {
+    const r = await pdfToDocxResult(file("pdf-to-word.pdf", "application/pdf"), {});
+    expect(r.filename).toBe("pdf-to-word.docx");
+    expect(r.pages).toBeGreaterThan(0);
+    const zip = await JSZip.loadAsync(await bytesOf(r.blob));
+    const names = Object.keys(zip.files);
+    expect(names).toEqual(expect.arrayContaining(["[Content_Types].xml", "_rels/.rels", "word/document.xml", "word/styles.xml", "word/_rels/document.xml.rels"]));
+    const docXml = await zip.file("word/document.xml")!.async("string");
+    expect(docXml).toContain("<w:document");
+    expect(docXml).toContain("<w:t");
   });
 });

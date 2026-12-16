@@ -7,6 +7,7 @@ import { AlertTriangle, Archive, Check, CheckCircle2, Copy, Download, Eye, FileI
 import { TextArea } from "@/components/admin/entity-fields";
 import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
+import { DevResultView } from "@/components/tools/dev-timestamp-assist";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { ToolAssist } from "@/components/tools/tool-assist";
@@ -152,6 +153,18 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
     if (db.length > 0) return db.map((e) => ({ label: (kh && e.labelKh?.trim() ? e.labelKh : e.label) || e.label, text: e.text, options: e.options as Record<string, unknown> | undefined }));
     return (engine?.examples ?? []) as { label: string; text: string; options?: Record<string, unknown> }[];
   }, [ws, kh, engine]);
+
+  const examplePatch = useMemo(() => {
+    const patch: OptionValues = {};
+    for (const f of fields) {
+      const ex = kh && f.exampleKh && f.exampleKh.trim() ? f.exampleKh : f.example;
+      if (ex !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password")) {
+        patch[f.name] = ex;
+      }
+    }
+    return patch;
+  }, [fields, kh]);
+  const showHeaderTryExample = examples.length === 0 && Object.keys(examplePatch).length > 0;
 
   const execute = useCallback(
     async (nextText: string, nextValues: OptionValues, activeEngine: ClientTool | null, filesArg?: File[]) => {
@@ -312,7 +325,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
         output.file.mime === "application/pdf")
   );
   const singleSynthesized: ClientBatchItem[] =
-    explicitBatch.length === 0 && output && (showFiles ? (output.file || output.text) : (output.file && (!report || isBinaryOut)))
+    explicitBatch.length === 0 && output && (showFiles ? (output.file || output.text) : (output.file && (isBinaryOut || (!report && !output.text))))
       ? (() => {
           const rawText = (output.text ?? "").trim();
           const isJson = rawText.startsWith("{") || rawText.startsWith("[");
@@ -429,7 +442,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           <Sparkles className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
           Runs locally in your browser — your data never leaves this device
         </p>
-        {examples.length > 0 && (
+        {examples.length > 0 ? (
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted-foreground">Examples:</span>
             {examples.map((ex) => (
@@ -450,7 +463,19 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
               </AppButton>
             ))}
           </div>
-        )}
+        ) : showHeaderTryExample ? (
+          <AppButton
+            type="button"
+            size="sm"
+            variant="soft"
+            data-testid="workspace-try-example"
+            disabled={running}
+            className="h-7 rounded-full px-3 text-xs"
+            onClick={() => handleValuesChange({ ...values, ...examplePatch })}
+          >
+            {t("workspace.tryExample")}
+          </AppButton>
+        ) : null}
       </div>
 
       {showFiles && (
@@ -469,9 +494,9 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
       )}
 
       <ToolAssist slug={tool.slug} fieldNames={fields.map((f) => f.name)} files={localFiles} values={values} onChange={(v) => handleValuesChange(v)} disabled={running} />
-      {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={handleValuesChange} disabled={running} />}
+      {fields.length > 0 && <OptionsForm fields={fields} values={values} onChange={handleValuesChange} disabled={running} hideFieldExamples={showHeaderTryExample} />}
 
-      {showFiles && (
+      {showFiles ? (
         <>
           <div className="space-y-3 border-t border-border/50 pt-4 sm:pt-5">
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -510,6 +535,57 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
               <AppAlertTitle>{runError}</AppAlertTitle>
             </AppAlert>
           )}
+        </>
+      ) : (
+        <>
+          {!engine?.hideTextInput && (
+            <TextArea
+              id="client-tool-input"
+              label={inputLabel ?? engine?.inputLabel ?? t("workspace.input")}
+              value={text}
+              onChange={handleTextChange}
+              placeholder={inputPlaceholder ?? engine?.inputPlaceholder ?? t("workspace.inputPlaceholder")}
+              rows={10}
+              max={MAX_TEXT}
+              hint={<p className="text-right text-xs text-muted-foreground">{t("workspace.chars", { count: text.length })}</p>}
+              textareaClassName="rounded-2xl border-border/80 bg-background p-4 font-mono text-sm"
+            />
+          )}
+
+          {running && <ActivityProgress label={t("workspace.processing")} detail={runDetail ?? undefined} percent={runProgress} />}
+          {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
+
+          {runError && (
+            <AppAlert variant="destructive" role="alert">
+              <AlertTriangle className="h-4 w-4" />
+              <AppAlertTitle>{runError}</AppAlertTitle>
+            </AppAlert>
+          )}
+
+          <div className="flex flex-col-reverse gap-3 border-t border-border/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
+              {!running && reason ? reason : ""}
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
+              <AppButton type="button" variant="secondary" size="default" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={handleReset}>
+                {t("workspace.clear")}
+              </AppButton>
+              {!engine?.liveRun && (
+                <AppButton
+                  type="button"
+                  size="default"
+                  className="w-full sm:w-auto"
+                  loading={running}
+                  loadingText={t("workspace.processing")}
+                  disabled={!engine || running || !!reason}
+                  leftIcon={<Sparkles className="h-4 w-4" />}
+                  onClick={() => void execute(text, withDefaults(fields, values), engine)}
+                >
+                  {t("workspace.run")}
+                </AppButton>
+              )}
+            </div>
+          </div>
         </>
       )}
 
@@ -580,7 +656,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
             </div>
           </div>
 
-          <ul className="space-y-2">
+          <ul className={cn("grid grid-cols-1 gap-2.5", batchItems.length > 1 && "md:grid-cols-2")} data-testid="client-result-grid">
             {batchItems.map((item, idx) => {
               const failed = item.status === "error";
               const displayName = failed ? item.input : (item.outputName ?? item.input);
@@ -589,7 +665,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
                   key={`${item.input}-${idx}`}
                   data-testid={`client-result-row-${idx}`}
                   className={cn(
-                    "space-y-2 rounded-xl border p-3 sm:p-3.5",
+                    "min-w-0 space-y-2 rounded-xl border p-3 sm:p-3.5",
                     failed ? "border-destructive/50 bg-destructive/5" : "border-border/60 bg-background/60",
                   )}
                 >
@@ -601,18 +677,16 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
                       )}
                       aria-hidden="true"
                     />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                        <p className="truncate text-sm font-medium text-foreground" title={displayName}>
-                          {displayName}
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <p className="truncate text-sm font-medium text-foreground" title={displayName}>
+                        {displayName}
+                      </p>
+                      {!failed && (item.sizeBytes !== undefined || item.summary) && (
+                        <p className="truncate text-xs text-muted-foreground tabular-nums">
+                          {item.sizeBytes !== undefined ? formatBytes(item.sizeBytes) : ""}
+                          {item.summary ? `${item.sizeBytes !== undefined ? " · " : ""}${item.summary}` : ""}
                         </p>
-                        {!failed && (
-                          <p className="text-xs text-muted-foreground tabular-nums">
-                            {item.sizeBytes !== undefined ? formatBytes(item.sizeBytes) : ""}
-                            {item.summary ? ` · ${item.summary}` : ""}
-                          </p>
-                        )}
-                      </div>
+                      )}
                       {failed && (
                         <p className="break-words text-xs font-medium text-destructive">{item.error}</p>
                       )}
@@ -739,32 +813,17 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
                 <span className="text-xs text-muted-foreground">({formatBytes(output.file.content.size)})</span>
               )}
             </div>
-            {outputFileUrl && output.file.mime.startsWith("image/") && (
-              <img src={outputFileUrl} alt={output.file.name} className="max-h-[480px] rounded-xl border bg-background object-contain" />
-            )}
             {outputFileUrl && output.file.mime === "application/pdf" && (
               <iframe src={outputFileUrl} title={output.file.name} className="h-[520px] w-full rounded-xl border bg-background" />
             )}
           </div>
         </div>
-      ) : showFiles ? null : (
-        <div className={engine?.hideTextInput || !output ? "space-y-4" : "grid gap-5 lg:grid-cols-2"}>
-          {!engine?.hideTextInput && (
-            <TextArea
-              id="client-tool-input"
-              label={inputLabel ?? engine?.inputLabel ?? t("workspace.input")}
-              value={text}
-              onChange={handleTextChange}
-              placeholder={inputPlaceholder ?? engine?.inputPlaceholder ?? t("workspace.inputPlaceholder")}
-              rows={10}
-              max={MAX_TEXT}
-              hint={<p className="text-right text-xs text-muted-foreground">{t("workspace.chars", { count: text.length })}</p>}
-              textareaClassName="rounded-2xl border-border/80 bg-background p-4 font-mono text-sm"
-            />
-          )}
-
-          {output && (
-            <div ref={outRef} className={cn("relative scroll-mt-20 transition-opacity duration-200", running && "pointer-events-none opacity-60")}>
+      ) : showFiles || !output ? null : (
+        <div ref={outRef} className={cn("relative scroll-mt-20 transition-opacity duration-200", running && "pointer-events-none opacity-60")}>
+          {tool.categorySlug === "developer-tools" && output.text !== undefined ? (
+            <DevResultView slug={tool.slug} text={output.text} filename={output.file?.name} doneBadge={doneBadge} />
+          ) : (
+            <>
               {outputActions && <div className="absolute right-0 top-[-6px] z-10">{outputActions}</div>}
               <TextArea
                 id="client-tool-output"
@@ -775,11 +834,11 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
                 showCount={false}
                 max={MAX_TEXT * 4}
                 placeholder={t("workspace.outputPlaceholder")}
-                rows={engine?.hideTextInput ? 5 : 10}
+                rows={engine?.hideTextInput ? 8 : 12}
                 textareaClassName="rounded-2xl border-border/80 bg-muted/30 p-4 font-mono text-sm"
               />
               {doneBadge && <div className="mt-1.5">{doneBadge}</div>}
-            </div>
+            </>
           )}
         </div>
       )}
@@ -793,45 +852,6 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
             </div>
           ))}
         </div>
-      )}
-
-      {!showFiles && (
-        <>
-          {running && <ActivityProgress label={t("workspace.processing")} detail={runDetail ?? undefined} percent={runProgress} />}
-          {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
-
-          {runError && (
-            <AppAlert variant="destructive" role="alert">
-              <AlertTriangle className="h-4 w-4" />
-              <AppAlertTitle>{runError}</AppAlertTitle>
-            </AppAlert>
-          )}
-
-          <div className="flex flex-col-reverse gap-3 border-t border-border/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
-              {!running && reason ? reason : ""}
-            </p>
-            <div className="flex flex-wrap items-center justify-end gap-2.5">
-              <AppButton type="button" variant="secondary" size="default" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={handleReset}>
-                {t("workspace.clear")}
-              </AppButton>
-              {!engine?.liveRun && (
-                <AppButton
-                  type="button"
-                  size="default"
-                  className="w-full sm:w-auto"
-                  loading={running}
-                  loadingText={t("workspace.processing")}
-                  disabled={!engine || running || !!reason}
-                  leftIcon={<Sparkles className="h-4 w-4" />}
-                  onClick={() => void execute(text, withDefaults(fields, values), engine)}
-                >
-                  {t("workspace.run")}
-                </AppButton>
-              )}
-            </div>
-          </div>
-        </>
       )}
 
       <FilePreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />

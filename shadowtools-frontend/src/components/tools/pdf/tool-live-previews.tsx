@@ -2,11 +2,12 @@
 
 import { File as FileIcon, Files } from "lucide-react";
 import { useEffect, useState } from "react";
-import { AppButton, AppSelect } from "@/components/custom";
+import { AppButton } from "@/components/custom";
 import { LivePagePreview } from "@/components/tools/pdf/live-page-preview";
 import { measureText } from "@/components/tools/pdf/overlay-svg";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
 import { formatPageNumber, layoutPageNumber, layoutWatermark, watermarkStyleById, type WatermarkFont } from "@/tools/pdf/watermark-styles";
+import { PdfFileSwitcher } from "./pdf-file-switcher";
 
 export interface PreviewItem { id: string; name: string; file: File; pageCount: number }
 
@@ -26,9 +27,15 @@ function usePreviewTarget(items: PreviewItem[]) {
   const cur = items[Math.min(idx, Math.max(0, items.length - 1))];
   const pageCount = cur?.pageCount ?? 1;
   useEffect(() => { setPage((p) => Math.min(Math.max(1, p), pageCount)); }, [pageCount]);
-  const swap = items.length > 1 && (
-    <AppSelect size="sm" aria-label="Swap PDF" value={String(Math.min(idx, items.length - 1))} onValueChange={(v) => { setIdx(Number(v)); setPage(1); }}
-      options={items.map((f, i) => ({ value: String(i), label: f.name }))} />
+  const swap = (
+    <PdfFileSwitcher
+      compact
+      ariaLabel="Swap PDF"
+      testId="preview-swap-pdf"
+      items={items}
+      index={Math.min(idx, Math.max(0, items.length - 1))}
+      onIndexChange={(v) => { setIdx(v); setPage(1); }}
+    />
   );
   return { cur, pageCount, page, setPage, swap };
 }
@@ -41,6 +48,8 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
   const pages = String(values.pages ?? "");
   const included = new Set(parsePageSelection(pages, pageCount).map((i) => i + 1));
   const only = pages.trim() === String(page);
+  const rawOpacity = num(values.opacity, Math.round((style.opacity ?? 0.35) * 100));
+  const normOpacity = Math.max(0.05, Math.min(1, rawOpacity > 1 ? rawOpacity / 100 : rawOpacity));
   return (
     <LivePagePreview
       pdf={cur?.file ?? null}
@@ -49,6 +58,9 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
       onPageChange={setPage}
       disabled={disabled}
       skipped={!included.has(page)}
+      shadow={values.shadow !== false}
+      outline={values.outline === true}
+      outlineColor={String(values.outlineColor ?? "#000000")}
       offset={{ x: num(values.offsetX, 0), y: num(values.offsetY, 0) }}
       onOffsetChange={(o) => setValues({ offsetX: o.x, offsetY: o.y })}
       noBox={style.kind === "tile"}
@@ -57,13 +69,13 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
       toolbar={
         <>
           {swap}
-          <AppButton type="button" size="sm" variant={pages.trim() === "" ? "default" : "ghost"} disabled={disabled} aria-label="All pages" title="Apply to all pages" onClick={() => setValues({ pages: "" })}><Files className="h-4 w-4" /></AppButton>
-          <AppButton type="button" size="sm" variant={only ? "default" : "ghost"} disabled={disabled} aria-label="Only this page" title="Only this page" onClick={() => setValues({ pages: String(page) })}><FileIcon className="h-4 w-4" /></AppButton>
+          <AppButton type="button" size="sm" variant={pages.trim() === "" ? "default" : "ghost"} disabled={disabled} aria-label="Apply to all" title="Apply to all pages" data-testid="wm-pdf-apply-all" leftIcon={<Files className="h-3.5 w-3.5" />} onClick={() => setValues({ pages: "" })} className="h-7 px-2 text-xs">Apply to all</AppButton>
+          <AppButton type="button" size="sm" variant={only ? "default" : "ghost"} disabled={disabled} aria-label="Only this page" title="Only this page" data-testid="wm-pdf-only-page" leftIcon={<FileIcon className="h-3.5 w-3.5" />} onClick={() => setValues({ pages: String(page) })} className="h-7 px-2 text-xs">Only this page</AppButton>
         </>
       }
       buildOps={(w, h) =>
         layoutWatermark({
-          text, style, baseSize: Math.max(10, Math.min(120, num(values.fontSize, 44))), opacity: num(values.opacity, style.opacity ?? 0.25),
+          text, style, baseSize: Math.max(10, Math.min(120, num(values.fontSize, 44))), opacity: normOpacity,
           angle: values.rotation === undefined || values.rotation === "" ? style.rotation : num(values.rotation, style.rotation),
           color: String(values.colorHex ?? "#64748b"), font, offsetX: num(values.offsetX, 0), offsetY: num(values.offsetY, 0), pageW: w, pageH: h,
           measure: (sz) => measureText(text, font, sz),

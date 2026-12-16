@@ -12,7 +12,7 @@
     "khName": "បំលែង PDF ទៅជា Word",
     "khShortDesc": "បំលែងឯកសារ PDF ទៅជាឯកសារ Word (.docx) ដែលអាចកែសម្រួលបាន។",
     "sortOrder": 1,
-    "strategy": "PYTHON_WORKER"
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 2,

@@ -1,4 +1,5 @@
 import JSZip from "jszip";
+import UPNG from "upng-js";
 import { PDFDocument, rgb } from "@cantoo/pdf-lib";
 import { clampPercent } from "@/lib/progress";
 
@@ -382,13 +383,26 @@ export async function renderPdfPagesToImages(
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
       await page.render({ canvasContext: ctx, viewport, canvas } as Parameters<typeof page.render>[0]).promise;
-      const blob = await new Promise<Blob>((resolve, reject) =>
-        canvas.toBlob(
-          (b) => (b ? resolve(b) : reject(new Error(`Failed encoding page ${pageNum}.`))),
-          mime,
-          options.format === "png" ? undefined : quality,
-        ),
-      );
+      let blob: Blob | null = null;
+      if (options.format === "png" && options.quality !== undefined && options.quality < 100) {
+        try {
+          const rgba = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          const colors = Math.max(16, Math.min(256, Math.round((Math.max(20, Math.min(100, options.quality)) / 100) * 256)));
+          const encoded = UPNG.encode([rgba.buffer.slice(rgba.byteOffset, rgba.byteOffset + rgba.byteLength)], canvas.width, canvas.height, colors);
+          blob = new Blob([encoded], { type: "image/png" });
+        } catch {
+          blob = null;
+        }
+      }
+      if (!blob) {
+        blob = await new Promise<Blob>((resolve, reject) =>
+          canvas.toBlob(
+            (b) => (b ? resolve(b) : reject(new Error(`Failed encoding page ${pageNum}.`))),
+            mime,
+            options.format === "png" ? undefined : quality,
+          ),
+        );
+      }
       out.push({
         pageNumber: pageNum,
         filename: `${baseName}_page-${String(pageNum).padStart(3, "0")}.${ext}`,

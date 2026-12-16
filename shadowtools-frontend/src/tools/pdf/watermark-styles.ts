@@ -66,6 +66,20 @@ export const DEFAULT_WATERMARK_STYLE = "diagonal";
 export const watermarkStyleById = (id: string | undefined): WatermarkStyle =>
   WATERMARK_STYLES.find((s) => s.id === id) ?? WATERMARK_STYLES[0];
 
+/** Curated 10 common styles shared by watermark-pdf and watermark-image (drag handles custom placement). */
+export const COMMON_WATERMARK_STYLE_OPTIONS: { value: string; label: string }[] = [
+  { value: "diagonal", label: "Diagonal" },
+  { value: "horizontal", label: "Horizontal" },
+  { value: "tiled", label: "Grid — Diagonal tiles" },
+  { value: "tiled-straight", label: "Grid — Straight tiles" },
+  { value: "tiled-stagger", label: "Grid — Staggered tiles" },
+  { value: "tiled-dense", label: "Grid — Dense tiles" },
+  { value: "stamp-red", label: "Stamp — Red stamp" },
+  { value: "stamp-green", label: "Stamp — Approved stamp" },
+  { value: "ribbon", label: "Band — Diagonal ribbon" },
+  { value: "banner", label: "Band — Horizontal banner" },
+];
+
 /** Old `layout` option values map onto styles so existing callers keep working. */
 export const LEGACY_LAYOUT_STYLE: Record<string, string> = { diagonal: "diagonal", center: "horizontal", tiled: "tiled" };
 

@@ -633,8 +633,8 @@
     "categoryCode": "cat_image",
     "name": "Image Editor & Filters",
     "khName": "កែសម្រួល និងដាក់តម្រងរូបភាព",
-    "shortDescription": "Rotate, flip, straighten, adjust brightness, contrast, saturation, blur, sharpen, add borders and apply colour filters in one editor.",
-    "khShortDesc": "បង្វិល ត្រឡប់ កែឱ្យត្រង់ កែពន្លឺ កម្រិតពណ៌ ភាពឆ្អែត ធ្វើឱ្យព្រិល ធ្វើឱ្យច្បាស់ បន្ថែមស៊ុម និងដាក់តម្រងពណ៌ក្នុងកម្មវិធីតែមួយ។",
+    "shortDescription": "Rotate, flip, straighten, adjust exposure, temperature, brightness, contrast, saturation, blur, sharpen, film grain, rounded corners, borders and colour filters in one editor.",
+    "khShortDesc": "បង្វិល ត្រឡប់ កែឱ្យត្រង់ កែពន្លឺ សីតុណ្ហភាព កម្រិតពណ៌ ភាពឆ្អែត ធ្វើឱ្យព្រិល ធ្វើឱ្យច្បាស់ គ្រាប់ហ្វីល កែងមូល ស៊ុម និងតម្រងពណ៌ក្នុងកម្មវិធីតែមួយ។",
     "limitations": "Up to 20 images per run. Runs entirely in your browser and keeps your original aspect ratio unless straightened.",
     "group": "edit",
     "strategy": "CLIENT_SIDE",
@@ -715,6 +715,14 @@
           "default": 0
         },
         {
+          "name": "exposure",
+          "label": "Exposure (-100 to 100)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": 0
+        },
+        {
           "name": "brightness",
           "label": "Brightness (-100 to 100)",
           "type": "number",
@@ -733,6 +741,14 @@
         {
           "name": "saturation",
           "label": "Saturation (-100 to 100)",
+          "type": "number",
+          "min": -100,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "temperature",
+          "label": "Temperature (-100 to 100)",
           "type": "number",
           "min": -100,
           "max": 100,
@@ -783,6 +799,26 @@
             {
               "value": "duotone",
               "label": "Duotone"
+            },
+            {
+              "value": "vintage",
+              "label": "Vintage"
+            },
+            {
+              "value": "warm",
+              "label": "Warm"
+            },
+            {
+              "value": "cool",
+              "label": "Cool"
+            },
+            {
+              "value": "dramatic",
+              "label": "Dramatic"
+            },
+            {
+              "value": "vivid",
+              "label": "Vivid"
             }
           ]
         },
@@ -816,6 +852,22 @@
           "type": "number",
           "min": 0,
           "max": 100,
+          "default": 0
+        },
+        {
+          "name": "noise",
+          "label": "Film grain / Noise (0–100)",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "default": 0
+        },
+        {
+          "name": "corner_radius",
+          "label": "Rounded corners (px)",
+          "type": "number",
+          "min": 0,
+          "max": 500,
           "default": 0
         },
         {
@@ -874,8 +926,8 @@
     "categoryCode": "cat_image",
     "name": "Watermark Image",
     "khName": "ដាក់ស្លាកទឹកលើរូបភាព",
-    "shortDescription": "Stamp your name or brand text on photos, in one place or tiled across the image.",
-    "khShortDesc": "ដាក់ឈ្មោះ ឬអក្សរម៉ាកយីហោលើរូបថត ក្នុងទីតាំងមួយ ឬរាយពេញរូបភាព។",
+    "shortDescription": "Add stylish text watermarks with 24 presets, drag/resize/rotate placement, tiled grids, stamps, ribbons, shadows and outlines.",
+    "khShortDesc": "បន្ថែមស្លាកទឹកអក្សរស្អាតៗជាមួយទម្រង់ ២៤ ម៉ូដ អូសប្តូរទីតាំង ពង្រីកបង្រួម បង្វិល ក្រឡា ត្រា ស្រមោល និងគែមអក្សរ។",
     "limitations": "Text drawing supports Latin, Greek and Cyrillic letters. Khmer, Chinese and other scripts may not draw correctly.",
     "group": "privacy",
     "strategy": "CLIENT_SIDE",
@@ -903,58 +955,38 @@
           "name": "text",
           "label": "Watermark text",
           "type": "text",
+          "default": "CONFIDENTIAL",
+          "placeholder": "CONFIDENTIAL",
           "required": true
         },
         {
-          "name": "layout",
-          "label": "Layout",
+          "name": "style",
+          "label": "Watermark style",
           "type": "select",
-          "default": "single",
+          "default": "diagonal",
           "options": [
-            {
-              "value": "single",
-              "label": "One watermark"
-            },
-            {
-              "value": "tile",
-              "label": "Repeat across the image"
-            }
+            { "value": "diagonal", "label": "Diagonal" },
+            { "value": "horizontal", "label": "Horizontal" },
+            { "value": "tiled", "label": "Grid — Diagonal tiles" },
+            { "value": "tiled-straight", "label": "Grid — Straight tiles" },
+            { "value": "tiled-stagger", "label": "Grid — Staggered tiles" },
+            { "value": "tiled-dense", "label": "Grid — Dense tiles" },
+            { "value": "stamp-red", "label": "Stamp — Red stamp" },
+            { "value": "stamp-green", "label": "Stamp — Approved stamp" },
+            { "value": "ribbon", "label": "Band — Diagonal ribbon" },
+            { "value": "banner", "label": "Band — Horizontal banner" }
           ]
         },
         {
-          "name": "position",
-          "label": "Position",
+          "name": "font",
+          "label": "Font",
           "type": "select",
-          "default": "bottom-right",
+          "default": "sans",
           "options": [
-            {
-              "value": "center",
-              "label": "Centre"
-            },
-            {
-              "value": "top-left",
-              "label": "Top left"
-            },
-            {
-              "value": "top-center",
-              "label": "Top centre"
-            },
-            {
-              "value": "top-right",
-              "label": "Top right"
-            },
-            {
-              "value": "bottom-left",
-              "label": "Bottom left"
-            },
-            {
-              "value": "bottom-center",
-              "label": "Bottom centre"
-            },
-            {
-              "value": "bottom-right",
-              "label": "Bottom right"
-            }
+            { "value": "sans", "label": "Sans bold" },
+            { "value": "serif", "label": "Serif bold" },
+            { "value": "mono", "label": "Monospace bold" },
+            { "value": "script", "label": "Serif italic" }
           ]
         },
         {
@@ -971,7 +1003,7 @@
           "type": "number",
           "min": 5,
           "max": 100,
-          "default": 50
+          "default": 35
         },
         {
           "name": "color",
@@ -985,7 +1017,45 @@
           "type": "number",
           "min": -180,
           "max": 180,
-          "default": 0
+          "default": 45
+        },
+        {
+          "name": "shadow",
+          "label": "Drop shadow",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "outline",
+          "label": "Text outline",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "outline_color",
+          "label": "Outline colour",
+          "type": "color",
+          "default": "#000000"
+        },
+        {
+          "name": "format",
+          "label": "Save as",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            { "value": "keep", "label": "Same as original" },
+            { "value": "jpg", "label": "JPG" },
+            { "value": "png", "label": "PNG" },
+            { "value": "webp", "label": "WebP" }
+          ]
+        },
+        {
+          "name": "quality",
+          "label": "Quality (1-100)",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 90
         }
       ],
       "output": "zip"

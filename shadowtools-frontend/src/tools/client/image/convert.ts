@@ -18,8 +18,12 @@ function convertRaster(
     const dec = await decodeImageEx(f.bytes, f.name, allFrames);
     const stem = stemName(f.name);
     if (dec.frames.length === 1) {
-      const enc = await encodeImageEx(dec.frames[0], targetFmt, { quality: encQ, bg });
-      return { name: `${stem}.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
+      const fr = dec.frames[0];
+      const enc = await encodeImageEx(fr, targetFmt, { quality: encQ, bg });
+      return {
+        files: [{ name: `${stem}.${enc.ext}`, bytes: enc.bytes, mime: enc.mime }],
+        summary: `${fr.width}×${fr.height} px`,
+      };
     }
     const frameFiles = await Promise.all(
       dec.frames.map(async (fr, i) => {

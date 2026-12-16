@@ -1,5 +1,5 @@
 import { formatPageNumber, LEGACY_LAYOUT_STYLE, layoutPageNumber, layoutWatermark, watermarkStyleById, type WatermarkFont } from "./watermark-styles";
-import { StandardFonts, degrees } from "@cantoo/pdf-lib";
+import { StandardFonts, degrees, rgb } from "@cantoo/pdf-lib";
 import {
   embedRasterImage,
   loadPdfLibDocument,
@@ -157,6 +157,9 @@ export async function addWatermarkToPdf(
     /** Drag offset, % of the page (x right, y down). */
     offsetX?: number;
     offsetY?: number;
+    shadow?: boolean;
+    outline?: boolean;
+    outlineColor?: string;
     pages?: string;
     password?: string;
   },
@@ -174,12 +177,15 @@ export async function addWatermarkToPdf(
   const baseSize = Math.max(10, Math.min(120, options.fontSize || 44));
   const color = parseHexColor(options.colorHex, [0.4, 0.45, 0.55]);
   const hex = options.colorHex;
+  const rawOpacity = options.opacity ?? style.opacity ?? 0.35;
+  const normOpacity = Math.max(0.05, Math.min(1, rawOpacity > 1 ? rawOpacity / 100 : rawOpacity));
+  const outCol = options.outline ? parseHexColor(options.outlineColor, [0, 0, 0]) : null;
 
   for (const idx of indices) {
     const page = doc.getPage(idx);
     const { width, height } = page.getSize();
     const ops = layoutWatermark({
-      text, style, baseSize, opacity: options.opacity ?? style.opacity ?? 0.25, color: hex, font: fontKey,
+      text, style, baseSize, opacity: normOpacity, color: hex, font: fontKey,
       angle: Number.isFinite(options.rotation) ? (options.rotation as number) : style.rotation,
       offsetX: options.offsetX, offsetY: options.offsetY, pageW: width, pageH: height,
       measure: (size) => (uni ? measureUnicode(text, size, { bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" }) : font.widthOfTextAtSize(text, size)),
@@ -189,10 +195,25 @@ export async function addWatermarkToPdf(
         page.drawRectangle(op.fill
           ? { x: op.x, y: op.y, width: op.w, height: op.h, rotate: degrees(op.rot), color, opacity: op.opacity }
           : { x: op.x, y: op.y, width: op.w, height: op.h, rotate: degrees(op.rot), borderColor: color, borderWidth: op.border, borderOpacity: op.opacity });
-      } else if (uni) {
-        ink.draw(page, op.text, { x: op.x, y: op.y, size: op.size, color, opacity: op.opacity, rotate: op.rot, bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" });
       } else {
-        page.drawText(op.text, { x: op.x, y: op.y, size: op.size, font, color, opacity: op.opacity, rotate: degrees(op.rot) });
+        const drawTxt = (tx: number, ty: number, col: ReturnType<typeof parseHexColor>, opa: number) => {
+          if (uni) {
+            ink.draw(page, op.text, { x: tx, y: ty, size: op.size, color: col, opacity: opa, rotate: op.rot, bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" });
+          } else {
+            page.drawText(op.text, { x: tx, y: ty, size: op.size, font, color: col, opacity: opa, rotate: degrees(op.rot) });
+          }
+        };
+        if (options.shadow) {
+          const off = Math.max(1, op.size * 0.035);
+          drawTxt(op.x + off, op.y - off, rgb(0, 0, 0), op.opacity * 0.35);
+        }
+        if (outCol) {
+          const d = Math.max(0.8, op.size * 0.03);
+          for (const [ox, oy] of [[-d, 0], [d, 0], [0, -d], [0, d]]) {
+            drawTxt(op.x + ox, op.y + oy, outCol, op.opacity);
+          }
+        }
+        drawTxt(op.x, op.y, color, op.opacity);
       }
     }
   }

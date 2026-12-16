@@ -4,6 +4,7 @@ import { asciiName } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import { exifOrientation, exifReport } from "../shared/exif";
 import { pyDumps } from "../shared/py";
+import { layoutWatermark, watermarkStyleById, type OverlayOp, type WatermarkFont } from "../../pdf/watermark-styles";
 import { RASTER_EXT, decodeImageEx, encodeImageEx, flipRgba, gaussianBlurRgba, hexRgba, rotateArbitrary, runImageBatch, runImageTextBatch, stemName, type ImgHandler } from "./common";
 
 interface TextLayerOpts {
@@ -321,11 +322,186 @@ function stripJpegMetadataSegments(bytes: Uint8Array): Uint8Array | null {
   return out;
 }
 
+const WATERMARK_FONT_CSS: Record<WatermarkFont, { family: string; style: "normal" | "italic" }> = {
+  sans: { family: "Arial, Helvetica, sans-serif", style: "normal" },
+  serif: { family: "Georgia, 'Times New Roman', serif", style: "normal" },
+  mono: { family: "'Courier New', monospace", style: "normal" },
+  script: { family: "Georgia, 'Times New Roman', serif", style: "italic" },
+};
+
+function drawRotatedRectRgba(out: RgbaImage, op: Extract<OverlayOp, { type: "rect" }>): void {
+  const col = hexRgba(op.color, [100, 116, 139, 255]);
+  const ax = op.x;
+  const ay = out.height - op.y;
+  const theta = (-op.rot * Math.PI) / 180;
+  const cos = Math.cos(theta);
+  const sin = Math.sin(theta);
+  const corners = [
+    [0, 0],
+    [op.w, 0],
+    [op.w, -op.h],
+    [0, -op.h],
+  ].map(([lx, ly]) => [ax + lx * cos - ly * sin, ay + lx * sin + ly * cos] as const);
+  const minX = Math.max(0, Math.floor(Math.min(...corners.map((c) => c[0]))));
+  const maxX = Math.min(out.width - 1, Math.ceil(Math.max(...corners.map((c) => c[0]))));
+  const minY = Math.max(0, Math.floor(Math.min(...corners.map((c) => c[1]))));
+  const maxY = Math.min(out.height - 1, Math.ceil(Math.max(...corners.map((c) => c[1]))));
+  const sa = Math.max(0, Math.min(1, op.opacity));
+  for (let py = minY; py <= maxY; py++) {
+    for (let px = minX; px <= maxX; px++) {
+      const dx = px - ax;
+      const dy = py - ay;
+      const lx = dx * cos + dy * sin;
+      const ly = -dx * sin + dy * cos;
+      if (lx < 0 || lx > op.w || ly < -op.h || ly > 0) continue;
+      if (!op.fill && lx >= op.border && lx <= op.w - op.border && ly >= -op.h + op.border && ly <= -op.border) continue;
+      const di = (py * out.width + px) * 4;
+      const da = out.rgba[di + 3] / 255;
+      const outA = sa + da * (1 - sa);
+      if (outA <= 0) continue;
+      for (let c = 0; c < 3; c++) {
+        out.rgba[di + c] = Math.round((col[c] * sa + out.rgba[di + c] * da * (1 - sa)) / outA);
+      }
+      out.rgba[di + 3] = Math.round(outA * 255);
+    }
+  }
+}
+
+function renderStyledWatermark(
+  im: RgbaImage,
+  ops: OverlayOp[],
+  opts: { shadow: boolean; outline: boolean; outlineColorHex: string },
+): RgbaImage {
+  const c2d = tryCanvas2d(im.width, im.height);
+  if (c2d) {
+    const { ctx } = c2d;
+    const baseData = ctx.createImageData(im.width, im.height);
+    baseData.data.set(im.rgba);
+    ctx.putImageData(baseData, 0, 0);
+
+    for (const op of ops) {
+      ctx.save();
+      ctx.translate(op.x, im.height - op.y);
+      ctx.rotate((-op.rot * Math.PI) / 180);
+      ctx.globalAlpha = Math.max(0, Math.min(1, op.opacity));
+      if (op.type === "rect") {
+        if (op.fill) {
+          ctx.fillStyle = op.color;
+          ctx.fillRect(0, -op.h, op.w, op.h);
+        } else {
+          ctx.strokeStyle = op.color;
+          ctx.lineWidth = op.border;
+          ctx.strokeRect(0, -op.h, op.w, op.h);
+        }
+      } else {
+        const f = WATERMARK_FONT_CSS[op.font];
+        ctx.font = `${f.style} bold ${op.size}px ${f.family}`;
+        ctx.textBaseline = "alphabetic";
+        if (opts.shadow) {
+          ctx.shadowColor = "rgba(0,0,0,0.45)";
+          ctx.shadowBlur = Math.max(2, op.size * 0.08);
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = Math.max(1, op.size * 0.04);
+        }
+        if (opts.outline) {
+          ctx.strokeStyle = opts.outlineColorHex;
+          ctx.lineWidth = Math.max(1.5, op.size * 0.06);
+          ctx.lineJoin = "round";
+          ctx.strokeText(op.text, 0, 0);
+        }
+        ctx.fillStyle = op.color;
+        ctx.fillText(op.text, 0, 0);
+      }
+      ctx.restore();
+    }
+    return {
+      width: im.width,
+      height: im.height,
+      rgba: new Uint8Array(ctx.getImageData(0, 0, im.width, im.height).data),
+    };
+  }
+
+  // Headless bitmap fallback for Node/Vitest without Canvas2D
+  const out: RgbaImage = { width: im.width, height: im.height, rgba: new Uint8Array(im.rgba) };
+  const outlineCol = hexRgba(opts.outlineColorHex, [0, 0, 0, 255]);
+  for (const op of ops) {
+    if (op.type === "rect") {
+      drawRotatedRectRgba(out, op);
+    } else {
+      const layer = renderTextLayer(op.text, op.size, hexRgba(op.color, [255, 255, 255, 255]), {
+        opacity: op.opacity,
+        outline: opts.outline,
+        outlineColor: outlineCol,
+        angle: op.rot,
+      });
+      compositeOver(out, layer, Math.round(op.x), Math.round(im.height - op.y - layer.height * 0.8));
+    }
+  }
+  return out;
+}
+
 export const PRIVACY_HANDLERS: Record<string, ImgHandler> = {
   "watermark-image": (p, files) => {
     const txt = String(p.text ?? "").trim();
     if (!txt) throw xErr("EMPTY_INPUT", "Please enter watermark text.");
     const pct = Math.max(1, Math.min(50, Number(p.size ?? 8)));
+    const hasStyle = typeof p.style === "string" && p.style.trim().length > 0;
+    const reqFmt = String(p.format ?? "keep");
+    const quality = Math.max(1, Math.min(100, Number(p.quality ?? 90)));
+
+    if (hasStyle) {
+      const style = watermarkStyleById(String(p.style));
+      const font = (typeof p.font === "string" && p.font in WATERMARK_FONT_CSS ? p.font : "sans") as WatermarkFont;
+      const op = Math.max(0.05, Math.min(1, Number(p.opacity ?? Math.round((style.opacity ?? 0.35) * 100)) / 100));
+      const angle = p.angle === undefined || p.angle === "" ? style.rotation : Math.max(-180, Math.min(180, Number(p.angle)));
+      const colorHex = String(p.color ?? style.color ?? "#ffffff");
+      const offsetX = Math.max(-80, Math.min(80, Number(p.offset_x ?? 0)));
+      const offsetY = Math.max(-80, Math.min(80, Number(p.offset_y ?? 0)));
+      const shadow = p.shadow !== false;
+      const outline = p.outline === true;
+      const outlineColorHex = String(p.outline_color ?? "#000000");
+
+      const targetFiles =
+        p.apply_to === "current" && files.length > 1
+          ? [files[Math.max(0, Math.min(files.length - 1, Math.round(Number(p.target_index ?? 0)) || 0))]]
+          : files;
+
+      return runImageBatch(targetFiles, 20, RASTER_EXT, "image", "watermarked-images.zip", async (f) => {
+        const orient = exifOrientation(f.bytes);
+        const dec = await decodeImageEx(f.bytes, f.name);
+        const im = orient > 1 ? applyExifOrientation(dec.frames[0], orient) : dec.frames[0];
+        const baseSize = Math.max(8, Math.round(Math.min(im.width, im.height) * (pct / 100)));
+        const probe = tryCanvas2d(1, 1);
+        const fCss = WATERMARK_FONT_CSS[font];
+        const measure = (sz: number) => {
+          if (probe) {
+            probe.ctx.font = `${fCss.style} bold ${sz}px ${fCss.family}`;
+            return probe.ctx.measureText(txt).width;
+          }
+          return txt.length * sz * 0.6;
+        };
+        const ops = layoutWatermark({
+          text: txt,
+          style,
+          baseSize,
+          opacity: op,
+          angle,
+          color: colorHex,
+          font,
+          offsetX,
+          offsetY,
+          pageW: im.width,
+          pageH: im.height,
+          measure,
+        });
+        const out = renderStyledWatermark(im, ops, { shadow, outline, outlineColorHex });
+        const rawFmt = dec.format.toLowerCase();
+        const targetFmt = reqFmt === "keep" || reqFmt === "same" ? (rawFmt === "jpeg" ? "jpg" : rawFmt) : reqFmt;
+        const enc = await encodeImageEx(out, targetFmt, { quality });
+        return { name: `${stemName(f.name)}-watermarked.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
+      });
+    }
+
     const op = Math.max(0, Math.min(1, Number(p.opacity ?? 50) / 100));
     const angle = Math.max(-180, Math.min(180, Number(p.angle ?? 0)));
     const col = hexRgba(p.color, [255, 255, 255, 255]);

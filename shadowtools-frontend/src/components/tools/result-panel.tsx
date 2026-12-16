@@ -527,11 +527,9 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
   const preview = previewOf(result.metaJson);
   // an output declared as text can still arrive as a ZIP (for example every sheet of a workbook): only text files are shown in the page
   const showText = isText && isTextLike(result.filename);
-  // a picture result (QR code PNG / SVG) is previewed in an <img>, where scripts can never run
   const dlLabel = downloading
     ? `${t("workspace.downloading")} ${downloadProgress}%`
     : t("workspace.download");
-  const isPicture = !isJson && !showText && /\.(png|svg|gif|webp|jpe?g)$/i.test(result.filename ?? "");
 
   const kind = fileKind(result.filename);
   const ext = (result.filename ?? "").includes(".") ? (result.filename ?? "").split(".").pop()!.toUpperCase() : "";
@@ -635,9 +633,9 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
             </span>
             <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
           </summary>
-          <ul className="divide-y divide-border/50 border-t border-border/50">
+          <ul className={cn("grid grid-cols-1 gap-2 border-t border-border/50 p-2.5", batch.length > 1 && "md:grid-cols-2")} data-testid="server-batch-result-grid">
             {batch.map((b, i) => (
-              <li key={`${b.input}-${i}`} className="flex items-start gap-2.5 px-3 py-2.5 text-xs sm:px-4">
+              <li key={`${b.input}-${i}`} className="min-w-0 flex items-start gap-2.5 rounded-lg border border-border/50 bg-background/60 px-3 py-2.5 text-xs">
                 {b.status === "failed"
                   ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-label={t("workspace.itemFailed")} />
                   : <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-label={t("workspace.itemOk")} />}
@@ -678,10 +676,6 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
       {!isJson && url && /\.(mp3|wav|ogg|m4a|flac|opus|aac)$/i.test(result.filename ?? "") && <audio controls src={url} className="w-full" aria-label="Audio preview" />}
       {!isJson && url && /\.(mp4|webm|mov)$/i.test(result.filename ?? "") && <video controls src={url} className="max-h-72 w-full rounded-lg border bg-black" aria-label="Video preview" />}
       {showText && url && <TextResult url={url} filename={result.filename ?? null} />}
-      {isPicture && url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt={result.filename ?? "result"} className="max-h-72 w-auto rounded-lg border bg-white p-3" />
-      )}
 
       {isZip && !isJson && !showText && !tooBigToUnpack && (
         <ArchiveGallery blob={previewBlob} loading={zipLoading} onPreview={(target) => setPreviewTarget(target)} />

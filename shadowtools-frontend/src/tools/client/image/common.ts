@@ -108,10 +108,11 @@ export async function runImageBatch(
     const out = await processOne(up[0]);
     const produced = "files" in out ? out.files : [out];
     const itemSummary = "files" in out ? out.summary : undefined;
+    const singleZipName = "files" in out && out.rowZipName ? out.rowZipName : zipFilename;
     const meta = itemSummary ? { ...(singleSummary ?? {}), summary: itemSummary } : singleSummary;
     reportImageProgress(90);
     await yieldToBrowser();
-    return finishFiles(produced, zipFilename, meta);
+    return finishFiles(produced, singleZipName, meta);
   }
 
   const zipEntries: Record<string, Uint8Array> = {};
@@ -682,6 +683,53 @@ function readJpgDpi(b: Uint8Array): [number, number] | null {
   return [dpi, dpi];
 }
 
+type WebCodecsImageDecoder = {
+  tracks: { ready: Promise<void>; selectedTrack: { frameCount: number } | null };
+  decode: (opts?: { frameIndex: number }) => Promise<{
+    image: CanvasImageSource & {
+      displayWidth?: number;
+      displayHeight?: number;
+      codedWidth?: number;
+      codedHeight?: number;
+      close: () => void;
+    };
+  }>;
+  close: () => void;
+};
+
+async function decodeAnimatedWebpFrames(bytes: Uint8Array, maxFrames = 200): Promise<RgbaImage[] | null> {
+  const DecoderCtor = (globalThis as unknown as { ImageDecoder?: new (init: { data: Uint8Array; type: string }) => WebCodecsImageDecoder }).ImageDecoder;
+  if (!DecoderCtor) return null;
+  let decoder: WebCodecsImageDecoder | null = null;
+  try {
+    decoder = new DecoderCtor({ data: bytes.slice(), type: "image/webp" });
+    await decoder.tracks.ready;
+    const count = Math.min(maxFrames, decoder.tracks.selectedTrack?.frameCount ?? 1);
+    if (count <= 1) return null;
+    const frames: RgbaImage[] = [];
+    for (let i = 0; i < count; i++) {
+      const { image: vf } = await decoder.decode({ frameIndex: i });
+      try {
+        const w = Math.max(1, vf.displayWidth ?? vf.codedWidth ?? 1);
+        const h = Math.max(1, vf.displayHeight ?? vf.codedHeight ?? 1);
+        checkDim(w, h);
+        const ctxInfo = tryCanvas2d(w, h);
+        if (!ctxInfo) return null;
+        ctxInfo.ctx.drawImage(vf, 0, 0, w, h);
+        const data = ctxInfo.ctx.getImageData(0, 0, w, h).data;
+        frames.push({ width: w, height: h, rgba: new Uint8Array(data) });
+      } finally {
+        vf.close();
+      }
+    }
+    return frames.length > 0 ? frames : null;
+  } catch {
+    return null;
+  } finally {
+    decoder?.close();
+  }
+}
+
 export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames = false): Promise<DecodedImageInfo> {
   const fmt = detectImageFmt(bytes, nameHint);
   try {
@@ -765,17 +813,27 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
       return { frames: [im], format: "ICO", mode: hasTransparency(im) ? "RGBA" : "RGB", dpi: null, hasAlpha: hasTransparency(im) };
     }
     if (fmt === "webp") {
+      if (allFrames) {
+        const animFrames = await decodeAnimatedWebpFrames(bytes);
+        if (animFrames && animFrames.length > 0) {
+          const alpha = animFrames.some(hasTransparency);
+          return { frames: animFrames, format: "WEBP", mode: alpha ? "RGBA" : "RGB", dpi: null, hasAlpha: alpha };
+        }
+      }
       const bm = await decodeBrowserBitmap(bytes, "image/webp");
       if (bm) {
         checkDim(bm.width, bm.height);
         return { frames: [bm], format: "WEBP", mode: hasTransparency(bm) ? "RGBA" : "RGB", dpi: null, hasAlpha: hasTransparency(bm) };
       }
-      const dims = readWebpDims(bytes);
-      if (dims) {
-        checkDim(dims[0], dims[1]);
-        const fallback = makeRgbaImage(dims[0], dims[1], [96, 140, 210, 255]);
-        return { frames: [fallback], format: "WEBP", mode: "RGB", dpi: null, hasAlpha: false };
+      if (typeof createImageBitmap === "undefined") {
+        const dims = readWebpDims(bytes);
+        if (dims) {
+          checkDim(dims[0], dims[1]);
+          const fallback = makeRgbaImage(dims[0], dims[1], [96, 140, 210, 255]);
+          return { frames: [fallback], format: "WEBP", mode: "RGB", dpi: null, hasAlpha: false };
+        }
       }
+      throw xErr("INVALID_IMAGE", "The WebP image could not be decoded.");
     }
     const img = await decodeImage(bytes);
     checkDim(img.width, img.height);

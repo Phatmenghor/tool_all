@@ -4,7 +4,7 @@
     "categoryId": "cat_pdf",
     "name": "PDF to Word",
     "slug": "pdf-to-word",
-    "strategy": "PYTHON_WORKER",
+    "strategy": "CLIENT_SIDE",
     "engine": "PyMuPDF + pdf2docx / python-docx",
     "tier": "FREEMIUM",
     "limitations": "Complex multi-column layouts, custom embedded fonts, and scanned image-only PDFs may shift formatting; scanned PDFs yield images unless OCR is enabled.",

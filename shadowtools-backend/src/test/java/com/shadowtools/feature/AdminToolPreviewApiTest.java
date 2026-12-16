@@ -67,14 +67,14 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
 
     @Test
     void previewJobReportsToolUnavailableWhenTheEngineIsMissingOnTheWorker() throws Exception {
-        // the stub worker reports word-to-pdf as not available
-        mvc.perform(admin(get("/api/v1/admin/tools/preview/word-to-pdf"))).andExpect(status().isOk())
+        // the stub worker does not report powerpoint-to-pdf (SERVER_PYTHON) as available
+        mvc.perform(admin(get("/api/v1/admin/tools/preview/powerpoint-to-pdf"))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.engineAvailable").value(false))
                 .andExpect(jsonPath("$.data.publiclyVisible").value(false));
-        mvc.perform(admin(previewJob("word-to-pdf", new MockMultipartFile("files", "a.docx", "application/octet-stream", "x".getBytes()))))
+        mvc.perform(admin(previewJob("powerpoint-to-pdf", new MockMultipartFile("files", "a.pptx", "application/octet-stream", "x".getBytes()))))
                 .andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.data.errorCode").value("TOOL_UNAVAILABLE"));
-        int publicStatus = mvc.perform(job("word-to-pdf", "{}", "10.9.9.8", pdf("a.pdf"))).andReturn().getResponse().getStatus();
+        int publicStatus = mvc.perform(job("powerpoint-to-pdf", "{}", "10.9.9.8", pdf("a.pdf"))).andReturn().getResponse().getStatus();
         assertThat(publicStatus).isIn(404, 409, 503);   // the public endpoint never runs it
     }
 

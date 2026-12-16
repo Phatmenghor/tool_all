@@ -20,7 +20,25 @@ export function measureText(text: string, font: WatermarkFont, size: number, bol
 }
 
 /** Paints layout ops (PDF points, origin bottom-left) as an SVG that stretches over a page picture. */
-export function OverlaySvg({ ops, pageW, pageH, boost = 1, bold = true }: { ops: OverlayOp[]; pageW: number; pageH: number; boost?: number; bold?: boolean }) {
+export function OverlaySvg({
+  ops,
+  pageW,
+  pageH,
+  boost = 1,
+  bold = true,
+  shadow = false,
+  outline = false,
+  outlineColor = "#000000",
+}: {
+  ops: OverlayOp[];
+  pageW: number;
+  pageH: number;
+  boost?: number;
+  bold?: boolean;
+  shadow?: boolean;
+  outline?: boolean;
+  outlineColor?: string;
+}) {
   return (
     <svg viewBox={`0 0 ${pageW} ${pageH}`} className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
       {ops.map((op, i) =>
@@ -28,8 +46,27 @@ export function OverlaySvg({ ops, pageW, pageH, boost = 1, bold = true }: { ops:
           <rect key={i} transform={`translate(${op.x} ${pageH - op.y}) rotate(${-op.rot})`} x={0} y={-op.h} width={op.w} height={op.h}
             fill={op.fill ? op.color : "none"} fillOpacity={Math.min(1, op.opacity * boost)} stroke={op.fill ? "none" : op.color} strokeWidth={op.border} strokeOpacity={Math.min(1, op.opacity * boost)} />
         ) : (
-          <text key={i} transform={`translate(${op.x} ${pageH - op.y}) rotate(${-op.rot})`} fontSize={op.size} fontFamily={FONT_CSS[op.font].family}
-            fontStyle={FONT_CSS[op.font].style} fontWeight={bold ? 700 : 400} fill={op.color} fillOpacity={Math.min(1, op.opacity * boost)} style={{ whiteSpace: "pre" }}>{op.text}</text>
+          <text
+            key={i}
+            transform={`translate(${op.x} ${pageH - op.y}) rotate(${-op.rot})`}
+            fontSize={op.size}
+            fontFamily={FONT_CSS[op.font].family}
+            fontStyle={FONT_CSS[op.font].style}
+            fontWeight={bold ? 700 : 400}
+            fill={op.color}
+            fillOpacity={Math.min(1, op.opacity * boost)}
+            stroke={outline ? outlineColor : undefined}
+            strokeWidth={outline ? Math.max(1.5, op.size * 0.06) : undefined}
+            strokeOpacity={outline ? Math.min(1, op.opacity * boost) : undefined}
+            strokeLinejoin={outline ? "round" : undefined}
+            paintOrder={outline ? "stroke fill" : undefined}
+            style={{
+              whiteSpace: "pre",
+              filter: shadow ? "drop-shadow(0 1px 2px rgba(0,0,0,0.45))" : undefined,
+            }}
+          >
+            {op.text}
+          </text>
         ),
       )}
     </svg>

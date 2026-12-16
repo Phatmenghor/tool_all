@@ -21,11 +21,18 @@ export function officeRenderTool(filename: string): string | null {
 }
 
 const cache = new WeakMap<Blob, Promise<Blob>>();
+const heicCache = new WeakMap<Blob, Promise<Blob>>();
 
-async function convert(file: Blob, filename: string, tool: string): Promise<Blob> {
+async function runPreviewJob(
+  file: Blob,
+  filename: string,
+  tool: string,
+  optionsJson: string,
+  fallbackMime: string,
+): Promise<Blob> {
   const form = new FormData();
   form.append("tool", tool);
-  form.append("options", "{}");
+  form.append("options", optionsJson);
   form.append("files", file, filename);
   // fetch, not the shared axios client: its JSON default would send the upload as JSON (415). Same call as the tool page.
   const token = getToken();
@@ -34,10 +41,10 @@ async function convert(file: Blob, filename: string, tool: string): Promise<Blob
   const body = (await res.json().catch(() => ({}))) as { success?: boolean; data?: JobResponse };
   const job = body.data;
   if (!res.ok || !body.success || !job?.downloadUrl) throw new Error(job?.errorMessage || "The file could not be rendered.");
-  const pdf = await fetch(`${API}${job.downloadUrl}`, { headers });
-  if (!pdf.ok) throw new Error("The rendered pages could not be downloaded.");
-  const blob = await pdf.blob();
-  return blob.type === "application/pdf" ? blob : new Blob([blob], { type: "application/pdf" });
+  const dl = await fetch(`${API}${job.downloadUrl}`, { headers });
+  if (!dl.ok) throw new Error("The rendered preview could not be downloaded.");
+  const blob = await dl.blob();
+  return blob.type === fallbackMime ? blob : new Blob([blob], { type: fallbackMime });
 }
 
 /** PDF rendering of an Office file (PowerPoint, Word, Excel; old binary formats included). */
@@ -46,9 +53,20 @@ export function renderOfficeAsPdf(file: Blob, filename: string): Promise<Blob> {
   if (!tool) return Promise.reject(new Error("No renderer for this file type."));
   let pending = cache.get(file);
   if (!pending) {
-    pending = convert(file, filename, tool);
+    pending = runPreviewJob(file, filename, tool, "{}", "application/pdf");
     cache.set(file, pending);
     pending.catch(() => cache.delete(file)); // a failed attempt may succeed later
+  }
+  return pending;
+}
+
+/** JPEG preview of a HEIC/HEIF image via the server's libheif converter (cached per Blob). */
+export function renderHeicAsJpg(file: Blob, filename: string): Promise<Blob> {
+  let pending = heicCache.get(file);
+  if (!pending) {
+    pending = runPreviewJob(file, filename, "heic-to-jpg", '{"quality":82}', "image/jpeg");
+    heicCache.set(file, pending);
+    pending.catch(() => heicCache.delete(file));
   }
   return pending;
 }

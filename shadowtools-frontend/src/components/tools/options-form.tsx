@@ -1,10 +1,9 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 import { CheckInput } from "@/components/admin/entity-fields";
-import { AppButton, AppColorInput, AppInput, AppSlider } from "@/components/custom";
+import { AppButton, AppColorInput, AppInput, AppSlider, AppTimezoneSelect } from "@/components/custom";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -72,6 +71,19 @@ export function isFieldHidden(f: OptionField, fields: OptionField[], values: Opt
   }
   if (f.name === "radius" && fields.some((x) => x.name === "shape")) {
     return String(effectiveValue(fields, values, "shape") ?? "") === "circle";
+  }
+  if ((f.name === "namespace" || f.name === "name") && fields.some((x) => x.name === "version")) {
+    const ver = String(effectiveValue(fields, values, "version") ?? "");
+    return ver !== "v3" && ver !== "v5";
+  }
+  if (f.name === "charset" && fields.some((x) => x.name === "output")) {
+    return String(effectiveValue(fields, values, "output") ?? "") === "hex";
+  }
+  if (f.name === "uppercase" && fields.some((x) => x.name === "encoding")) {
+    return String(effectiveValue(fields, values, "encoding") ?? "") !== "hex";
+  }
+  if ((f.name === "paragraphLength" || f.name === "includeHeadings") && fields.some((x) => x.name === "unit")) {
+    return String(effectiveValue(fields, values, "unit") ?? "") !== "paragraphs";
   }
   return false;
 }
@@ -184,9 +196,10 @@ interface Props {
   values: OptionValues;
   onChange: (values: OptionValues) => void;
   disabled?: boolean;
+  hideFieldExamples?: boolean;
 }
 
-export function OptionsForm({ fields, values, onChange, disabled }: Props) {
+export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamples = false }: Props) {
   const { t, locale } = useOptionalI18n();
   const kh = locale === "kh";
   const L = (kh_: string | undefined, en: string | undefined) => (kh && kh_ && kh_.trim() ? kh_ : en);
@@ -199,18 +212,10 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
 
   const errorMap = validateOptionsMap(fields, values);
   const visibleFields = fields.filter((f) => !isFieldHidden(f, fields, values));
-  // Long forms show the first few fields; the rest sit behind "More options" (opens by itself if one of them is filled in or invalid).
-  const MAIN_COUNT = 6;
-  const longForm = visibleFields.length > MAIN_COUNT + 1;
-  const extra = longForm ? visibleFields.slice(MAIN_COUNT) : [];
-  const extraActive = extra.some((f) => errorMap[f.name] || (values[f.name] !== undefined && values[f.name] !== "" && values[f.name] !== f.default));
-  const [moreOpen, setMoreOpen] = useState(false);
-  const showExtra = moreOpen || extraActive;
-  const shown = longForm && !showExtra ? visibleFields.slice(0, MAIN_COUNT) : visibleFields;
 
   return (
     <div className="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
-      {shown.map((f) => {
+      {visibleFields.map((f) => {
         const id = `opt-${f.name}`;
         const label = L(f.labelKh, f.label) ?? f.label;
         const placeholder = L(f.placeholderKh, f.placeholder);
@@ -247,13 +252,25 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
                     {label}
                     {f.required && <span className="text-destructive"> *</span>}
                   </Label>
-                  {example !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password") && !disabled && (
+                  {!hideFieldExamples && example !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password") && !disabled && (
                     <AppButton type="button" variant="link" size="sm" onClick={() => set(f.name, example)} className="h-auto p-0 text-xs">
                       {t("workspace.tryExample")}
                     </AppButton>
                   )}
                 </div>
-                {f.type === "select" ? (
+                {f.type === "timezone" || f.type === "utcOffset" ? (
+                  <AppTimezoneSelect
+                    id={id}
+                    mode={f.type === "utcOffset" ? "offset" : "iana"}
+                    value={String(values[f.name] ?? f.default ?? "UTC")}
+                    onChange={(v) => set(f.name, v)}
+                    placeholder={placeholder}
+                    disabled={disabled}
+                    aria-label={label}
+                    aria-invalid={showErr || undefined}
+                    aria-describedby={describedBy}
+                  />
+                ) : f.type === "select" ? (
                   <Select value={String(values[f.name] ?? "")} onValueChange={(v) => set(f.name, v)} disabled={disabled}>
                     <SelectTrigger id={id} aria-invalid={showErr || undefined} className={cn(showErr && "border-destructive focus:ring-destructive/30")}>
                       <SelectValue />
@@ -362,14 +379,6 @@ export function OptionsForm({ fields, values, onChange, disabled }: Props) {
           </div>
         );
       })}
-      {longForm && (
-        <div className="md:col-span-2">
-          <AppButton type="button" variant="ghost" size="sm" onClick={() => setMoreOpen((o) => !o)} aria-expanded={showExtra} data-testid="opt-more" className="gap-1.5 text-xs">
-            <ChevronDown className={cn("h-4 w-4 transition-transform", showExtra && "rotate-180")} aria-hidden="true" />
-            {showExtra ? "Fewer options" : `More options (${extra.length})`}
-          </AppButton>
-        </div>
-      )}
     </div>
   );
 }

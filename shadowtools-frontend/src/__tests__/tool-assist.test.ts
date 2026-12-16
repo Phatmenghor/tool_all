@@ -12,7 +12,7 @@ describe("tool assist helpers", () => {
     expect(parseClock("abc")).toBeNaN();
   });
   it("covers the trim and crop tools", () => {
-    for (const s of ["video-trimmer-cutter", "audio-trimmer-cutter", "audio-ringtone-maker", "video-to-gif-converter", "crop-image", "image-editor", "watermark-image"]) expect(hasToolAssist(s)).toBe(true);
+    for (const s of ["video-trimmer-cutter", "audio-trimmer-cutter", "audio-ringtone-maker", "video-to-gif-converter", "crop-image", "resize-image", "image-editor", "watermark-image"]) expect(hasToolAssist(s)).toBe(true);
     expect(hasToolAssist("merge-pdf")).toBe(false);
   });
 });

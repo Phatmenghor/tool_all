@@ -22,6 +22,8 @@ export { AppSwatchPicker, type AppSwatchPickerProps } from "./app-swatch-picker"
 export { AppSegmentBar, type AppSegmentBarProps } from "./app-segment-bar";
 export { AppBadge } from "./app-badge";
 export { AppDatePicker, type AppDatePickerProps } from "./app-date-picker";
+export { AppCodeEditor, type AppCodeEditorProps, type CodeEditorLanguage } from "./app-code-editor";
+export { AppTimezoneSelect, type AppTimezoneSelectProps } from "./app-timezone-select";
 export { AppCombobox, type ComboboxOption, type AppComboboxProps } from "./app-combobox";
 export {
   AppSkeleton,

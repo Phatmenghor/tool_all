@@ -78,11 +78,12 @@ describe("QR & Barcode Tools icons", () => {
 describe("QR & Barcode Tools result panel", () => {
   const job = (over: Partial<JobResponse>): JobResponse => ({ id: "j", tool: "x", status: "SUCCEEDED", ...over }) as JobResponse;
 
-  it("previews a PNG or SVG code as a picture and names the new result details", () => {
+  it("offers Preview button and Download without inline <img> for PNG/SVG outputs and names the result details", () => {
     const meta = { version: 4, errorCorrection: "M", widthPx: 328, network: "Home", scansBack: true, checkDigit: "7", labels: 24, pagesScanned: 3, codes: 2, distinctCodes: 5 };
     for (const filename of ["wifi-qr.png", "qr.svg"]) {
-      const { container, getByText, unmount } = render(<ResultPanel result={job({ filename, downloadUrl: "/d/1", metaJson: JSON.stringify(meta) })} isJson={false} isText={false} />);
-      expect(container.querySelector("img"), filename).toBeTruthy();
+      const { container, getByTestId, getByText, unmount } = render(<ResultPanel result={job({ filename, downloadUrl: "/d/1", metaJson: JSON.stringify(meta) })} isJson={false} isText={false} />);
+      expect(container.querySelector("img"), filename).toBeNull();
+      expect(getByTestId("result-preview-btn")).toBeTruthy();
       expect(container.querySelector("a[download]"), filename).toBeTruthy();
       expect(getByText("QR version:")).toBeTruthy();
       expect(getByText("Read back by our scanner:")).toBeTruthy();

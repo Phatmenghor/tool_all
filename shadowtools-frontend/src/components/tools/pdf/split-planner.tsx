@@ -1,16 +1,25 @@
 "use client";
 
 /* Split PDF planner: pick how to cut with icon cards, fill the ONE input that mode needs, and see the files it will make. */
+import { useState } from "react";
 import { Files, FileText, Ruler, Scissors, SplitSquareHorizontal } from "lucide-react";
 import { AppInput } from "@/components/custom";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
 import { cn } from "@/lib/utils";
+import { PdfFileSwitcher } from "./pdf-file-switcher";
+
+interface SplitItem {
+  id: string;
+  name: string;
+  pageCount: number;
+}
 
 interface Props {
   values: Record<string, unknown>;
   setValues: (patch: Record<string, unknown>) => void;
-  /** Pages of the first PDF (used for the live summary). */
+  /** Pages of the first PDF (used for the live summary when items is not passed). */
   pageCount?: number;
+  items?: SplitItem[];
   fileCount: number;
   disabled?: boolean;
 }
@@ -46,9 +55,12 @@ export function planSplit(values: Record<string, unknown>, total: number): strin
   return null;
 }
 
-export function SplitPlanner({ values, setValues, pageCount, fileCount, disabled }: Props) {
+export function SplitPlanner({ values, setValues, pageCount, items = [], fileCount, disabled }: Props) {
+  const [pdfIdx, setPdfIdx] = useState(0);
+  const safeIdx = Math.min(pdfIdx, Math.max(0, items.length - 1));
+  const activeItem = items[safeIdx];
   const mode = String(values.mode ?? "every-page");
-  const total = pageCount ?? 0;
+  const total = activeItem?.pageCount ?? pageCount ?? 0;
   const plan = total ? planSplit(values, total) : null;
   const num = (key: string, label: string, min: number, max: number, def: number, suffix: string, step = 1) => (
     <div className="flex items-center gap-2">
@@ -91,17 +103,31 @@ export function SplitPlanner({ values, setValues, pageCount, fileCount, disabled
       <div className="rounded-xl border border-border/60 bg-muted/30 p-3 text-sm" data-testid="split-summary" aria-live="polite">
         {!total ? (
           <span className="text-muted-foreground">Add a PDF to see what it will make.</span>
-        ) : plan === null ? (
-          <span>Splits into files of up to <b>{String(values.maxMb ?? 2)} MB</b>, keeping whole pages together.</span>
-        ) : plan.length === 0 ? (
-          <span className="text-muted-foreground">Type the pages for each file to see the result.</span>
         ) : (
           <div className="space-y-2">
-            <p><b>{plan.length}</b> file{plan.length === 1 ? "" : "s"} from {total} pages{fileCount > 1 ? ` (first PDF; ${fileCount} PDFs total)` : ""}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {plan.slice(0, 24).map((g, i) => <span key={i} className="rounded-md border border-border bg-background px-2 py-0.5 text-xs tabular-nums">{g}</span>)}
-              {plan.length > 24 && <span className="text-xs text-muted-foreground">+{plan.length - 24} more</span>}
-            </div>
+            <PdfFileSwitcher
+              label="Preview PDF:"
+              ariaLabel="Select PDF to preview split"
+              testId="split-planner-pdf-select"
+              showCount={false}
+              className="border-0 bg-transparent p-0"
+              items={items}
+              index={safeIdx}
+              onIndexChange={setPdfIdx}
+            />
+            {plan === null ? (
+              <span>Splits into files of up to <b>{String(values.maxMb ?? 2)} MB</b>, keeping whole pages together.</span>
+            ) : plan.length === 0 ? (
+              <span className="text-muted-foreground">Type the pages for each file to see the result.</span>
+            ) : (
+              <>
+                <p><b>{plan.length}</b> file{plan.length === 1 ? "" : "s"} from {total} pages{fileCount > 1 ? ` · Previewing ${activeItem?.name ?? "PDF"}; ${fileCount} PDFs total` : ""}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {plan.slice(0, 24).map((g, i) => <span key={i} className="rounded-md border border-border bg-background px-2 py-0.5 text-xs tabular-nums">{g}</span>)}
+                  {plan.length > 24 && <span className="text-xs text-muted-foreground">+{plan.length - 24} more</span>}
+                </div>
+              </>
+            )}
           </div>
         )}
       </div>

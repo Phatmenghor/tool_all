@@ -203,8 +203,9 @@ class CatalogApiTest extends AbstractApiTest {
             mvc.perform(get("/api/v1/public/tools/" + gone)).andExpect(status().isNotFound());
         }
         // client-side PDF tools are active and usable directly from client-manifest.json
-        for (String clientSlug : new String[]{"merge-pdf", "split-pdf", "pdf-to-excel", "pdf-to-powerpoint", "pdf-to-jpg", "pdf-to-png",
-                "jpg-to-pdf", "png-to-pdf", "rotate-pdf", "watermark-pdf", "protect-pdf", "unlock-pdf", "sign-pdf"}) {
+        for (String clientSlug : new String[]{"merge-pdf", "split-pdf", "pdf-to-word", "word-to-pdf", "excel-to-pdf", "compress-pdf",
+                "pdf-to-excel", "pdf-to-powerpoint", "pdf-to-jpg", "pdf-to-png", "jpg-to-pdf", "png-to-pdf", "rotate-pdf", "watermark-pdf",
+                "protect-pdf", "unlock-pdf", "sign-pdf"}) {
             JsonNode t = body(mvc.perform(get("/api/v1/public/tools/" + clientSlug)).andExpect(status().isOk()).andReturn()).path("data").path("tool");
             assertThat(t.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
             assertThat(t.path("usable").asBoolean()).isTrue();
@@ -225,15 +226,15 @@ class CatalogApiTest extends AbstractApiTest {
             assertThat(t.path("usable").asBoolean()).as(clientSlug).isTrue();
         }
         // native/server tools remain SERVER_PYTHON
-        for (String serverSlug : new String[]{"heic-to-jpg", "compress-pdf", "pdf-to-word", "powerpoint-to-images", "audio-format-converter", "video-format-converter"}) {
+        for (String serverSlug : new String[]{"heic-to-jpg", "powerpoint-to-pdf", "powerpoint-to-images", "audio-format-converter", "video-format-converter"}) {
             JsonNode t = body(mvc.perform(get("/api/v1/public/tools/" + serverSlug)).andExpect(status().isOk()).andReturn()).path("data").path("tool");
             assertThat(t.path("strategy").asText()).as(serverSlug).isEqualTo("SERVER_PYTHON");
         }
     }
 
-    /** category slug -> {CLIENT_SIDE, SERVER_PYTHON} after flagship catalog curation (V45). */
+    /** category slug -> {CLIENT_SIDE, SERVER_PYTHON} after flagship catalog curation (V45 + V46). */
     private static final Map<String, int[]> STRATEGY_BY_CATEGORY = Map.ofEntries(
-            Map.entry("pdf-tools", new int[]{17, 5}), Map.entry("image-tools", new int[]{15, 1}),
+            Map.entry("pdf-tools", new int[]{21, 1}), Map.entry("image-tools", new int[]{15, 1}),
             Map.entry("developer-tools", new int[]{22, 0}), Map.entry("video-tools", new int[]{0, 10}),
             Map.entry("audio-tools", new int[]{0, 8}), Map.entry("text-tools", new int[]{8, 0}),
             Map.entry("document-office-tools", new int[]{7, 1}), Map.entry("file-archive-tools", new int[]{7, 0}),
@@ -263,8 +264,8 @@ class CatalogApiTest extends AbstractApiTest {
         assertThat(seen).isEqualTo(146);
         assertThat(actual.keySet()).containsExactlyInAnyOrderElementsOf(STRATEGY_BY_CATEGORY.keySet());
         STRATEGY_BY_CATEGORY.forEach((cat, want) -> assertThat(actual.get(cat)).as(cat).containsExactly(want));
-        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(121);
-        assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(25);
+        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(125);
+        assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(21);
     }
 
     @Test

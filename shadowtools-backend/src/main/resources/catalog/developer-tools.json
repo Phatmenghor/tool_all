@@ -1259,6 +1259,10 @@
             {
               "value": "words",
               "label": "Words"
+            },
+            {
+              "value": "lists",
+              "label": "List items"
             }
           ]
         },
@@ -1271,10 +1275,60 @@
           "default": 3
         },
         {
+          "name": "format",
+          "label": "Output format",
+          "type": "select",
+          "default": "plain",
+          "options": [
+            {
+              "value": "plain",
+              "label": "Plain text"
+            },
+            {
+              "value": "html",
+              "label": "HTML (<p> / <ul>)"
+            },
+            {
+              "value": "markdown",
+              "label": "Markdown"
+            },
+            {
+              "value": "json",
+              "label": "JSON array"
+            }
+          ]
+        },
+        {
+          "name": "paragraphLength",
+          "label": "Paragraph length",
+          "type": "select",
+          "default": "medium",
+          "options": [
+            {
+              "value": "short",
+              "label": "Short (2-3 sentences)"
+            },
+            {
+              "value": "medium",
+              "label": "Medium (4-7 sentences)"
+            },
+            {
+              "value": "long",
+              "label": "Long (8-12 sentences)"
+            }
+          ]
+        },
+        {
           "name": "startWithLorem",
           "label": "Start with \"Lorem ipsum dolor sit amet\"",
           "type": "boolean",
           "default": true
+        },
+        {
+          "name": "includeHeadings",
+          "label": "Include section headings",
+          "type": "boolean",
+          "default": false
         },
         {
           "name": "seed",
@@ -1344,10 +1398,8 @@
         {
           "name": "timezone",
           "label": "Also show time in (UTC offset)",
-          "type": "text",
-          "required": false,
-          "default": "UTC",
-          "placeholder": "UTC, +07:00 or -05:30"
+          "type": "utcOffset",
+          "default": "UTC"
         }
       ],
       "output": "text"
@@ -1361,7 +1413,7 @@
     "khName": "វិភាគ Cron Expression",
     "shortDescription": "Explain a cron expression in plain English and list the next times it will run (in UTC).",
     "khShortDesc": "ពន្យល់ cron expression ជាភាសាអង់គ្លេសងាយយល់ ហើយរាយបញ្ជីពេលវេលាបន្ទាប់ដែលវានឹងដំណើរការ (ជាម៉ោង UTC)។",
-    "limitations": "Standard 5-field cron, optional seconds, month and day names, ranges, lists and steps, and macros such as @daily. All times are UTC.",
+    "limitations": "Supports standard 5-field cron and 6-field cron with leading seconds (detected automatically), month and day names, ranges, lists, steps, and macros such as @daily. All times are UTC.",
     "group": "text",
     "strategy": "CLIENT_SIDE",
     "engineCode": "cron-expression-parser",
@@ -1375,18 +1427,12 @@
           "label": "Cron expression",
           "type": "text",
           "required": true,
-          "placeholder": "*/15 9-17 * * 1-5",
+          "placeholder": "*/15 9-17 * * 1-5 or */30 * * * * *",
           "example": "*/15 9-17 * * 1-5"
         },
         {
-          "name": "withSeconds",
-          "label": "The expression starts with a seconds field (6 fields)",
-          "type": "boolean",
-          "default": false
-        },
-        {
           "name": "count",
-          "label": "Show this many next runs",
+          "label": "Next runs to show",
           "type": "number",
           "min": 1,
           "max": 50,

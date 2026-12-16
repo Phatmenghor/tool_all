@@ -3,7 +3,7 @@ import path from "node:path";
 
 /** Per-tool test inputs live in test-images/<category-slug>. PDF tools use the larger test-pdfs set. */
 export const TEST_CATEGORY_FOLDERS = new Set([
-  "pdf-tools", "image-tools", "gif-animation-tools", "video-tools", "audio-tools", "text-tools",
+  "pdf-tools", "image-tools", "video-tools", "audio-tools", "text-tools",
   "document-office-tools", "file-archive-tools", "data-csv-tools", "qr-barcode-tools", "developer-tools",
   "calculator-tools", "unit-conversion-tools", "date-time-tools", "color-tools", "security-privacy-tools",
 ]);
@@ -94,6 +94,8 @@ export function getTestImagesRoot(cwd = process.cwd()): string {
 /** Resolve the on-disk directory for a folder key. */
 export function folderDir(root: string, folder: string): string {
   if (folder === "pdf-tools") {
+    const curated = path.join(root, "pdf-tools");
+    if (fs.existsSync(curated)) return curated;
     const pdfs = path.resolve(root, "..", "test-pdfs");
     if (fs.existsSync(pdfs)) return pdfs;
   }

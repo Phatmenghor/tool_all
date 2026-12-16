@@ -263,28 +263,81 @@ function sentence(r: Rng, first: boolean, start: boolean): string {
   return pyCap(words[0]) + " " + words.slice(1).join(" ") + ".";
 }
 
+function loremHeading(r: Rng): string {
+  const n = r.randint(2, 5);
+  const words = Array.from({ length: n }, () => r.choice(LOREM));
+  return pyCap(words[0]) + (words.length > 1 ? " " + words.slice(1).join(" ") : "");
+}
+
 function loremIpsumGenerator(o: Opts): TextOut {
-  const unit = o.choice("unit", ["paragraphs", "sentences", "words"] as const, "paragraphs");
-  const caps = { paragraphs: 100, sentences: 500, words: 5000 };
+  const unit = o.choice("unit", ["paragraphs", "sentences", "words", "lists"] as const, "paragraphs");
+  const format = o.choice("format", ["plain", "html", "markdown", "json"] as const, "plain");
+  const lengthOpt = o.choice("paragraphLength", ["short", "medium", "long"] as const, "medium");
+  const includeHeadings = o.bool("includeHeadings", false);
+  const caps = { paragraphs: 100, sentences: 500, words: 5000, lists: 500 };
   const count = o.int("count", 3, 1, caps[unit]) || 3;
   const start = o.bool("startWithLorem", true);
   const r = makeRng(o.int("seed", 1, 0, 2 ** 31 - 1) ?? 1);
-  let text: string;
+  const paraBounds: [number, number] = lengthOpt === "short" ? [2, 3] : lengthOpt === "long" ? [8, 12] : [4, 7];
+
+  const ext = format === "html" ? "html" : format === "markdown" ? "md" : format === "json" ? "json" : "txt";
+  const filename = `lorem-ipsum.${ext}`;
+
   if (unit === "words") {
     const words = start ? START.toLowerCase().replace(/,/g, "").split(" ") : [];
     while (words.length < count) words.push(r.choice(LOREM));
-    text = words.slice(0, count).join(" ");
-    text = text.slice(0, 1).toUpperCase() + text.slice(1) + ".";
-  } else if (unit === "sentences") text = Array.from({ length: count }, (_, i) => sentence(r, i === 0, start)).join(" ");
-  else {
-    const paras: string[] = [];
-    for (let p = 0; p < count; p++) {
-      const k = r.randint(4, 7);
-      paras.push(Array.from({ length: k }, (_, i) => sentence(r, i === 0 && p === 0, start)).join(" "));
-    }
-    text = paras.join("\n\n");
+    const picked = words.slice(0, count);
+    const plain = picked.join(" ").slice(0, 1).toUpperCase() + picked.join(" ").slice(1) + ".";
+    const out =
+      format === "html"
+        ? `<p>${plain}</p>`
+        : format === "json"
+          ? dumpJson(picked)
+          : plain;
+    return R(out + "\n", filename, { unit, count });
   }
-  return R(text + "\n", "lorem-ipsum.txt", { unit, count });
+
+  if (unit === "sentences") {
+    const items = Array.from({ length: count }, (_, i) => sentence(r, i === 0, start));
+    const out =
+      format === "html"
+        ? items.map((s) => `<p>${s}</p>`).join("\n")
+        : format === "json"
+          ? dumpJson(items)
+          : items.join(" ");
+    return R(out + "\n", filename, { unit, count });
+  }
+
+  if (unit === "lists") {
+    const items = Array.from({ length: count }, (_, i) => sentence(r, i === 0, start).replace(/\.$/, ""));
+    const out =
+      format === "html"
+        ? `<ul>\n${items.map((s) => `  <li>${s}</li>`).join("\n")}\n</ul>`
+        : format === "json"
+          ? dumpJson(items)
+          : items.map((s) => `- ${s}`).join("\n");
+    return R(out + "\n", filename, { unit, count });
+  }
+
+  const sections: { heading?: string; body: string }[] = [];
+  for (let p = 0; p < count; p++) {
+    const heading = includeHeadings ? loremHeading(r) : undefined;
+    const k = r.randint(paraBounds[0], paraBounds[1]);
+    const body = Array.from({ length: k }, (_, i) => sentence(r, i === 0 && p === 0, start)).join(" ");
+    sections.push({ ...(heading ? { heading } : {}), body });
+  }
+
+  let out: string;
+  if (format === "html") {
+    out = sections.map((s) => `${s.heading ? `<h2>${s.heading}</h2>\n` : ""}<p>${s.body}</p>`).join("\n\n");
+  } else if (format === "markdown") {
+    out = sections.map((s) => `${s.heading ? `## ${s.heading}\n\n` : ""}${s.body}`).join("\n\n");
+  } else if (format === "json") {
+    out = dumpJson(includeHeadings ? sections : sections.map((s) => s.body));
+  } else {
+    out = sections.map((s) => `${s.heading ? `${s.heading}\n` : ""}${s.body}`).join("\n\n");
+  }
+  return R(out + "\n", filename, { unit, count });
 }
 
 // ------------------------------------------------------------------------------------------------- lines
@@ -614,17 +667,18 @@ function describe(expr: string[], sets: Set<number>[]): string {
 
 function cronExpressionParser(o: Opts): TextOut {
   const raw = textIn(o, "input", true, 500, "a cron expression").trim();
-  const withsec = o.bool("withSeconds", false);
+  o.bool("withSeconds", false);
   const expr = MACROS[raw.toLowerCase()] ?? raw;
   let fields = pySplit(expr);
   let secs = new Set([0]);
   let secField = "";
-  if (withsec) {
-    if (fields.length !== 6) throw E("INVALID_CRON", `Expected 6 fields (second minute hour day-of-month month day-of-week) but found ${fields.length}.`);
+  let hasSeconds = false;
+  if (fields.length === 6) {
+    hasSeconds = true;
     [secField, ...fields] = fields;
     secs = parseField(secField, ["second", 0, 59, null]);
   } else if (fields.length !== 5) {
-    throw E("INVALID_CRON", `Expected 5 fields (minute hour day-of-month month day-of-week) but found ${fields.length}. Tick 'Includes a seconds field' for 6-field cron.`);
+    throw E("INVALID_CRON", `Expected 5 fields (minute hour day-of-month month day-of-week) or 6 fields (with leading seconds), but found ${fields.length}.`);
   }
   const sets = fields.map((f, i) => parseField(f, FIELD_SPEC[i]));
   const stars = fields.map((f) => f === "*" || f === "?" || f === "*/1");
@@ -671,10 +725,13 @@ function cronExpressionParser(o: Opts): TextOut {
     day += 86_400_000;
   }
   const sd = new Date(start);
-  const fieldsDict = new PyDict(FIELD_SPEC.map(([n], i) => [n, fields[i]]));
+  const fieldsDict = new PyDict([
+    ...(hasSeconds ? ([["second", secField]] as [string, PyVal][]) : []),
+    ...FIELD_SPEC.map(([n], i) => [n, fields[i]] as [string, PyVal]),
+  ]);
   const report = new PyDict([
     ["valid", true], ["expression", raw], ["normalized", raw.toLowerCase() in MACROS ? expr : null], ["fields", fieldsDict],
-    ["description", describe(fields, sets) + (withsec ? ` (seconds: ${secField})` : "")], ["timezone", "UTC"],
+    ["description", describe(fields, sets) + (hasSeconds ? ` (seconds: ${secField})` : "")], ["timezone", "UTC"],
     ["startedFrom", `${sd.getUTCFullYear()}-${p2(sd.getUTCMonth() + 1)}-${p2(sd.getUTCDate())} ${p2(sd.getUTCHours())}:${p2(sd.getUTCMinutes())}:${p2(sd.getUTCSeconds())} UTC`],
     ["nextRuns", runs],
   ] as [string, PyVal][]);

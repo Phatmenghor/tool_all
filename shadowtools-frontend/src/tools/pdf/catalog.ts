@@ -17,7 +17,7 @@ export interface PdfToolOptionField {
   options?: { value: string; label: string }[];
 }
 import { compressPdf, type CompressLevel } from "./compress-engine";
-import { PAGE_NUMBER_FORMATS, WATERMARK_FONT_OPTIONS, type WatermarkFont } from "./watermark-styles";
+import { COMMON_WATERMARK_STYLE_OPTIONS, PAGE_NUMBER_FORMATS, WATERMARK_FONT_OPTIONS, type WatermarkFont } from "./watermark-styles";
 import {
   addHeadersAndFootersToPdf,
   HEADER_FOOTER_SLOTS,
@@ -39,7 +39,7 @@ import {
   textToPdf,
   viewPdfMetadataReport,
 } from "./extract-convert-engines";
-import { markdownToPdf, pdfToHtmlResult, pdfToPptxResult, pdfToXlsxResult, tiffToPdf } from "./convert-extra-engines";
+import { markdownToPdf, pdfToDocxResult, pdfToHtmlResult, pdfToPptxResult, pdfToXlsxResult, tiffToPdf } from "./convert-extra-engines";
 import {
   cropPdfPages,
   deletePdfPages,
@@ -329,6 +329,40 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
       mapPdfBatch(items, onProgress, async (entry, idx) => pdfOut(`excel2pdf-${idx}`, entry.file.name, await excelToPdf(entry.file, entry.file.name))),
   },
 
+  "pdf-to-word": {
+    slug: "pdf-to-word",
+    inputKind: "pdf",
+    accept: ".pdf,application/pdf",
+    dropPrompt: "Drop one or more PDFs to convert to Word (.docx)",
+    dropHint: "Extracts text, tables and images cleanly into an editable .docx in your browser",
+    submitLabel: "Convert to Word",
+    maxFiles: 50,
+    pagePicker: { mode: "select", key: "pages", verb: "convert", blankMeansAll: true },
+    options: [
+      { key: "includeImages", label: "Include images", type: "checkbox", default: true },
+      { key: "pageBreaks", label: "Keep page breaks", type: "checkbox", default: true },
+    ],
+    runBatch: async ({ items, values, onProgress }) =>
+      mapPdfBatch(items, onProgress, async (entry, idx) => {
+        const res = await pdfToDocxResult(entry.file, {
+          pages: str(values.pages),
+          includeImages: bool(values.includeImages, true),
+          pageBreaks: bool(values.pageBreaks, true),
+          password: entry.password,
+        });
+        return {
+          id: `docx-${idx}`,
+          kind: "file",
+          sourceName: entry.file.name,
+          outputName: res.filename,
+          blob: res.blob,
+          sizeBytes: res.blob.size,
+          mimeLabel: "DOCX",
+          summary: `${res.pages} page${res.pages === 1 ? "" : "s"}${res.tables > 0 ? ` · ${res.tables} table${res.tables === 1 ? "" : "s"}` : ""}${res.images > 0 ? ` · ${res.images} image${res.images === 1 ? "" : "s"}` : ""}`,
+        };
+      }),
+  },
+
   "pdf-to-excel": {
     slug: "pdf-to-excel",
     inputKind: "pdf",
@@ -415,15 +449,21 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
         type: "select",
         default: "150",
         options: [
-          { value: "72", label: "72 DPI" },
-          { value: "150", label: "150 DPI" },
-          { value: "300", label: "300 DPI" },
+          { value: "72", label: "72 DPI (Screen)" },
+          { value: "150", label: "150 DPI (Standard)" },
+          { value: "300", label: "300 DPI (High quality)" },
         ],
       },
+      { key: "quality", label: "PNG quality (%)", type: "number", default: 90, min: 20, max: 100 },
     ],
     runBatch: async ({ items, values, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) => {
-        const imgs = await pdfToImagesResult(entry.file, "png", { dpi: num(values.dpi, 150), pages: str(values.pages), password: entry.password });
+        const imgs = await pdfToImagesResult(entry.file, "png", {
+          dpi: num(values.dpi, 150),
+          quality: num(values.quality, 90),
+          pages: str(values.pages),
+          password: entry.password,
+        });
         const zipBlob = await buildZipArchive(imgs.map((im) => ({ name: im.filename, data: im.blob })));
         return { id: `png-${idx}`, kind: "images", sourceName: entry.file.name, outputName: `${stemOf(entry.file.name)}_png.zip`, images: imgs, zipBlob, sizeBytes: zipBlob.size };
       }),
@@ -578,16 +618,26 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     options: [
       { key: "text", label: "Watermark text", type: "text", default: "CONFIDENTIAL", placeholder: "CONFIDENTIAL" },
       {
+        key: "style",
+        label: "Watermark style",
+        type: "select",
+        default: "diagonal",
+        options: COMMON_WATERMARK_STYLE_OPTIONS,
+      },
+      {
         key: "font",
         label: "Font",
         type: "select",
         default: "sans",
         options: WATERMARK_FONT_OPTIONS,
       },
-      { key: "fontSize", label: "Font size (pt)", type: "number", default: 44, min: 12, max: 120 },
-      { key: "rotation", label: "Angle (degrees)", type: "number", default: 45, min: -180, max: 180, step: 5 },
-      { key: "opacity", label: "Opacity (0.05 – 1.0)", type: "number", default: 0.25, min: 0.05, max: 1, step: 0.05 },
-      { key: "colorHex", label: "Color", type: "color", default: "#64748b" },
+      { key: "fontSize", label: "Text size (pt)", type: "number", default: 44, min: 12, max: 120 },
+      { key: "opacity", label: "Opacity (%)", type: "number", default: 35, min: 5, max: 100, step: 1 },
+      { key: "colorHex", label: "Colour", type: "color", default: "#64748b" },
+      { key: "rotation", label: "Angle (degrees)", type: "number", default: 45, min: -180, max: 180, step: 1 },
+      { key: "shadow", label: "Drop shadow", type: "checkbox", default: true },
+      { key: "outline", label: "Text outline", type: "checkbox", default: false },
+      { key: "outlineColor", label: "Outline colour", type: "color", default: "#000000" },
       { key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "e.g. 1-3" },
     ],
     runBatch: async ({ items, values, onProgress }) =>
@@ -601,9 +651,12 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
             layout: str(values.layout, "diagonal") as "diagonal" | "center" | "tiled",
             font: str(values.font, "sans") as WatermarkFont,
             fontSize: num(values.fontSize, 44),
-            opacity: num(values.opacity, 0.25),
+            opacity: num(values.opacity, 35),
             rotation: values.rotation === undefined || values.rotation === "" ? undefined : num(values.rotation, 45),
             colorHex: str(values.colorHex, "#64748b"),
+            shadow: values.shadow !== false,
+            outline: values.outline === true,
+            outlineColor: str(values.outlineColor, "#000000"),
             offsetX: num(values.offsetX, 0),
             offsetY: num(values.offsetY, 0),
             pages: str(values.pages),

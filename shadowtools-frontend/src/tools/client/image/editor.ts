@@ -17,7 +17,7 @@ import {
   type ImgHandler,
 } from "./common";
 
-function applyExifOrientation(im: RgbaImage, orient: number): RgbaImage {
+export function applyExifOrientation(im: RgbaImage, orient: number): RgbaImage {
   if (orient === 2) return flipRgba(im, true);
   if (orient === 3) return rotateExact(im, 180);
   if (orient === 4) return flipRgba(im, false);
@@ -74,15 +74,26 @@ function adjustColorAndTone(
   saturation: number,
   hue: number,
   gamma: number,
+  exposure = 0,
+  temperature = 0,
 ): RgbaImage {
-  if (brightness === 0 && contrast === 0 && saturation === 0 && hue === 0 && Math.abs(gamma - 1) < 0.001) {
+  if (
+    brightness === 0 &&
+    contrast === 0 &&
+    saturation === 0 &&
+    hue === 0 &&
+    Math.abs(gamma - 1) < 0.001 &&
+    exposure === 0 &&
+    temperature === 0
+  ) {
     return im;
   }
+  const expFactor = exposure === 0 ? 1 : Math.pow(2, exposure / 50);
   const bFactor = Math.max(0, 1 + brightness / 100);
   const cFactor = Math.max(0, 1 + contrast / 100);
   const satMult = Math.max(0, 1 + saturation / 100);
   const hueShift = hue / 360;
-  const hasTone = brightness !== 0 || contrast !== 0;
+  const hasTone = brightness !== 0 || contrast !== 0 || exposure !== 0 || temperature !== 0;
   const hasHsl = saturation !== 0 || hue !== 0;
   const hasGamma = Math.abs(gamma - 1) >= 0.001;
   const gammaLut = hasGamma ? new Uint8Array(256) : null;
@@ -95,9 +106,14 @@ function adjustColorAndTone(
   for (let i = 0; i < out.length; i += 4) {
     let r = out[i], g = out[i + 1], b = out[i + 2];
     if (hasTone) {
-      r = clampByte((r * bFactor - 128) * cFactor + 128);
-      g = clampByte((g * bFactor - 128) * cFactor + 128);
-      b = clampByte((b * bFactor - 128) * cFactor + 128);
+      if (exposure !== 0) {
+        r *= expFactor;
+        g *= expFactor;
+        b *= expFactor;
+      }
+      r = clampByte((r * bFactor - 128) * cFactor + 128 + temperature * 0.45);
+      g = clampByte((g * bFactor - 128) * cFactor + 128 + temperature * 0.08);
+      b = clampByte((b * bFactor - 128) * cFactor + 128 - temperature * 0.45);
     }
     if (gammaLut) {
       r = gammaLut[r];
@@ -149,6 +165,46 @@ function applyPresetFilter(im: RgbaImage, filter: string): RgbaImage {
       out[i + 1] = clampByte(dark[1] + (light[1] - dark[1]) * lum);
       out[i + 2] = clampByte(dark[2] + (light[2] - dark[2]) * lum);
     }
+  } else if (filter === "vintage") {
+    for (let i = 0; i < out.length; i += 4) {
+      const r = out[i], g = out[i + 1], b = out[i + 2];
+      const sr = 0.393 * r + 0.769 * g + 0.189 * b;
+      const sg = 0.349 * r + 0.686 * g + 0.168 * b;
+      const sb = 0.272 * r + 0.534 * g + 0.131 * b;
+      out[i] = clampByte(16 + (r * 0.55 + sr * 0.45) * 0.92);
+      out[i + 1] = clampByte(12 + (g * 0.6 + sg * 0.4) * 0.9);
+      out[i + 2] = clampByte(20 + (b * 0.55 + sb * 0.45) * 0.82);
+    }
+  } else if (filter === "warm") {
+    for (let i = 0; i < out.length; i += 4) {
+      out[i] = clampByte(out[i] * 1.1 + 8);
+      out[i + 1] = clampByte(out[i + 1] * 1.03 + 2);
+      out[i + 2] = clampByte(out[i + 2] * 0.88);
+    }
+  } else if (filter === "cool") {
+    for (let i = 0; i < out.length; i += 4) {
+      out[i] = clampByte(out[i] * 0.9);
+      out[i + 1] = clampByte(out[i + 1] * 1.01);
+      out[i + 2] = clampByte(out[i + 2] * 1.12 + 8);
+    }
+  } else if (filter === "dramatic") {
+    for (let i = 0; i < out.length; i += 4) {
+      const r = out[i], g = out[i + 1], b = out[i + 2];
+      const y = 0.299 * r + 0.587 * g + 0.114 * b;
+      out[i] = clampByte(((y + (r - y) * 0.65) - 128) * 1.35 + 128);
+      out[i + 1] = clampByte(((y + (g - y) * 0.65) - 128) * 1.35 + 128);
+      out[i + 2] = clampByte(((y + (b - y) * 0.65) - 128) * 1.35 + 128);
+    }
+  } else if (filter === "vivid") {
+    for (let i = 0; i < out.length; i += 4) {
+      const r = out[i], g = out[i + 1], b = out[i + 2];
+      const y = 0.299 * r + 0.587 * g + 0.114 * b;
+      out[i] = clampByte(((y + (r - y) * 1.35) - 128) * 1.1 + 128);
+      out[i + 1] = clampByte(((y + (g - y) * 1.35) - 128) * 1.1 + 128);
+      out[i + 2] = clampByte(((y + (b - y) * 1.35) - 128) * 1.1 + 128);
+    }
+  } else {
+    return im;
   }
   return { width: im.width, height: im.height, rgba: out };
 }
@@ -216,53 +272,145 @@ function applyVignette(im: RgbaImage, strengthPct: number): RgbaImage {
   return { width: w, height: h, rgba: out };
 }
 
+function applyNoise(im: RgbaImage, amountPct: number): RgbaImage {
+  if (amountPct <= 0) return im;
+  const amp = Math.max(0, Math.min(100, amountPct)) * 1.2;
+  const out = new Uint8Array(im.rgba);
+  for (let i = 0; i < out.length; i += 4) {
+    let h = (((i >> 2) + 1) * 2654435761) ^ 0x9e3779b9;
+    h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0;
+    const delta = (((h >>> 16) & 0xff) / 255 - 0.5) * amp;
+    out[i] = clampByte(out[i] + delta);
+    out[i + 1] = clampByte(out[i + 1] + delta);
+    out[i + 2] = clampByte(out[i + 2] + delta);
+  }
+  return { width: im.width, height: im.height, rgba: out };
+}
+
+function applyRoundedCorners(im: RgbaImage, radiusPx: number): RgbaImage {
+  if (radiusPx <= 0) return im;
+  const w = im.width, h = im.height;
+  const r = Math.min(radiusPx, Math.min(w, h) / 2);
+  if (r <= 0.5) return im;
+  const out = new Uint8Array(im.rgba);
+  const box = Math.ceil(r);
+  const corners: Array<[number, number, number, number, number, number, number, number]> = [
+    [0, box, 0, box, r, r, -1, -1],
+    [w - box, w, 0, box, w - r, r, 1, -1],
+    [0, box, h - box, h, r, h - r, -1, 1],
+    [w - box, w, h - box, h, w - r, h - r, 1, 1],
+  ];
+  for (const [x0, x1, y0, y1, cx, cy, sx, sy] of corners) {
+    for (let y = Math.max(0, y0); y < Math.min(h, y1); y++) {
+      for (let x = Math.max(0, x0); x < Math.min(w, x1); x++) {
+        const dx = x + 0.5 - cx;
+        const dy = y + 0.5 - cy;
+        if (dx * sx <= 0 || dy * sy <= 0) continue;
+        const dist = Math.hypot(dx, dy);
+        if (dist > r - 0.5) {
+          const alphaScale = Math.max(0, Math.min(1, r + 0.5 - dist));
+          const idx = (y * w + x) * 4 + 3;
+          out[idx] = clampByte(out[idx] * alphaScale);
+        }
+      }
+    }
+  }
+  return { width: w, height: h, rgba: out };
+}
+
+/** Downscale an image proportionally so its longest edge is <= maxSide (no-op if already smaller). */
+export function scalePreviewRgba(im: RgbaImage, maxSide = 560): { image: RgbaImage; scale: number } {
+  const longest = Math.max(im.width, im.height);
+  if (longest <= maxSide || longest <= 0) return { image: im, scale: 1 };
+  const scale = maxSide / longest;
+  const nw = Math.max(1, Math.round(im.width * scale));
+  const nh = Math.max(1, Math.round(im.height * scale));
+  const out = new Uint8Array(nw * nh * 4);
+  for (let y = 0; y < nh; y++) {
+    const sy = Math.min(im.height - 1, Math.floor((y + 0.5) / scale));
+    for (let x = 0; x < nw; x++) {
+      const sx = Math.min(im.width - 1, Math.floor((x + 0.5) / scale));
+      const si = (sy * im.width + sx) * 4;
+      const di = (y * nw + x) * 4;
+      out[di] = im.rgba[si];
+      out[di + 1] = im.rgba[si + 1];
+      out[di + 2] = im.rgba[si + 2];
+      out[di + 3] = im.rgba[si + 3];
+    }
+  }
+  return { image: { width: nw, height: nh, rgba: out }, scale };
+}
+
+const optNum = (v: unknown, fallback: number): number => {
+  if (v === undefined || v === "" || v === null) return fallback;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
+};
+
+/** Apply every Image Editor transform, tone adjustment, filter preset, effect, and border in exact export order. */
+export function applyImageEditorPipeline(im: RgbaImage, p: Record<string, unknown>, scale = 1): RgbaImage {
+  const rotateDeg = String(p.rotate ?? "0");
+  const flipMode = String(p.flip ?? "none");
+  const straighten = Math.max(-45, Math.min(45, optNum(p.straighten, 0)));
+  const exposure = Math.max(-100, Math.min(100, optNum(p.exposure, 0)));
+  const brightness = Math.max(-100, Math.min(100, optNum(p.brightness, 0)));
+  const contrast = Math.max(-100, Math.min(100, optNum(p.contrast, 0)));
+  const saturation = Math.max(-100, Math.min(100, optNum(p.saturation, 0)));
+  const hue = Math.max(-180, Math.min(180, optNum(p.hue, 0)));
+  const gamma = Math.max(0.2, Math.min(3.0, optNum(p.gamma, 1)));
+  const temperature = Math.max(-100, Math.min(100, optNum(p.temperature, 0)));
+  const filter = String(p.filter ?? "none");
+  const rawBlur = Math.max(0, Math.min(50, optNum(p.blur, 0)));
+  const blur = rawBlur > 0 ? Math.max(1, rawBlur * scale) : 0;
+  const sharpen = Math.max(0, Math.min(100, optNum(p.sharpen, 0)));
+  const rawPixelate = Math.max(0, Math.min(64, optNum(p.pixelate, 0)));
+  const pixelate = rawPixelate > 1 ? (scale === 1 ? rawPixelate : Math.max(2, Math.round(rawPixelate * scale))) : 0;
+  const vignette = Math.max(0, Math.min(100, optNum(p.vignette, 0)));
+  const noise = Math.max(0, Math.min(100, optNum(p.noise, 0)));
+  const rawCorner = Math.max(0, Math.min(500, optNum(p.corner_radius, 0)));
+  const cornerRadius = rawCorner > 0 ? (scale === 1 ? rawCorner : Math.max(1, rawCorner * scale)) : 0;
+  const rawBorderW = Math.max(0, Math.min(500, Math.round(optNum(p.border_width, 0))));
+  const borderW = rawBorderW > 0 ? (scale === 1 ? rawBorderW : Math.max(1, Math.round(rawBorderW * scale))) : 0;
+  const borderCol = hexRgba(p.border_color, [255, 255, 255, 255]);
+
+  let out = im;
+  if (rotateDeg === "90" || rotateDeg === "180" || rotateDeg === "270") {
+    out = rotateExact(out, Number(rotateDeg) as 90 | 180 | 270);
+  }
+  if (flipMode === "horizontal" || flipMode === "both") out = flipRgba(out, true);
+  if (flipMode === "vertical" || flipMode === "both") out = flipRgba(out, false);
+  if (straighten !== 0) out = rotateArbitrary(out, straighten, [0, 0, 0, 0], true);
+
+  out = adjustColorAndTone(out, brightness, contrast, saturation, hue, gamma, exposure, temperature);
+  out = applyPresetFilter(out, filter);
+  if (blur > 0) out = gaussianBlurRgba(out, blur);
+  out = applySharpen(out, sharpen);
+  out = applyPixelate(out, pixelate);
+  out = applyVignette(out, vignette);
+  out = applyNoise(out, noise);
+  out = applyRoundedCorners(out, cornerRadius);
+
+  if (borderW > 0) {
+    const nw = out.width + borderW * 2;
+    const nh = out.height + borderW * 2;
+    checkDim(nw, nh);
+    const framed = makeRgbaImage(nw, nh, borderCol);
+    compositeOver(framed, out, borderW, borderW);
+    out = framed;
+  }
+  return out;
+}
+
 export const EDITOR_HANDLERS: Record<string, ImgHandler> = {
   "image-editor": (p, files) => {
-    const rotateDeg = String(p.rotate ?? "0");
-    const flipMode = String(p.flip ?? "none");
-    const straighten = Math.max(-45, Math.min(45, Number(p.straighten ?? 0)));
-    const brightness = Math.max(-100, Math.min(100, Number(p.brightness ?? 0)));
-    const contrast = Math.max(-100, Math.min(100, Number(p.contrast ?? 0)));
-    const saturation = Math.max(-100, Math.min(100, Number(p.saturation ?? 0)));
-    const hue = Math.max(-180, Math.min(180, Number(p.hue ?? 0)));
-    const gamma = Math.max(0.2, Math.min(3.0, Number(p.gamma ?? 1)));
-    const filter = String(p.filter ?? "none");
-    const blur = Math.max(0, Math.min(50, Number(p.blur ?? 0)));
-    const sharpen = Math.max(0, Math.min(100, Number(p.sharpen ?? 0)));
-    const pixelate = Math.max(0, Math.min(64, Number(p.pixelate ?? 0)));
-    const vignette = Math.max(0, Math.min(100, Number(p.vignette ?? 0)));
-    const borderW = Math.max(0, Math.min(500, Math.round(Number(p.border_width ?? 0))));
-    const borderCol = hexRgba(p.border_color, [255, 255, 255, 255]);
     const reqFmt = String(p.format ?? "keep");
-    const q = Math.max(1, Math.min(100, Number(p.quality ?? 90)));
+    const q = Math.max(1, Math.min(100, optNum(p.quality, 90)));
 
     return runImageBatch(files, 20, RASTER_EXT, "image", "edited-images.zip", async (f) => {
       const orient = exifOrientation(f.bytes);
       const dec = await decodeImageEx(f.bytes, f.name);
-      let im = orient > 1 ? applyExifOrientation(dec.frames[0], orient) : dec.frames[0];
-
-      if (rotateDeg === "90" || rotateDeg === "180" || rotateDeg === "270") {
-        im = rotateExact(im, Number(rotateDeg) as 90 | 180 | 270);
-      }
-      if (flipMode === "horizontal" || flipMode === "both") im = flipRgba(im, true);
-      if (flipMode === "vertical" || flipMode === "both") im = flipRgba(im, false);
-      if (straighten !== 0) im = rotateArbitrary(im, straighten, [0, 0, 0, 0], true);
-
-      im = adjustColorAndTone(im, brightness, contrast, saturation, hue, gamma);
-      im = applyPresetFilter(im, filter);
-      if (blur > 0) im = gaussianBlurRgba(im, blur);
-      im = applySharpen(im, sharpen);
-      im = applyPixelate(im, pixelate);
-      im = applyVignette(im, vignette);
-
-      if (borderW > 0) {
-        const nw = im.width + borderW * 2;
-        const nh = im.height + borderW * 2;
-        checkDim(nw, nh);
-        const framed = makeRgbaImage(nw, nh, borderCol);
-        compositeOver(framed, im, borderW, borderW);
-        im = framed;
-      }
+      const oriented = orient > 1 ? applyExifOrientation(dec.frames[0], orient) : dec.frames[0];
+      const im = applyImageEditorPipeline(oriented, p, 1);
 
       const rawFmt = dec.format.toLowerCase();
       const targetFmt = reqFmt === "keep" || reqFmt === "same" ? (rawFmt === "jpeg" ? "jpg" : rawFmt) : reqFmt;

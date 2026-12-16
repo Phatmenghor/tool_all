@@ -104,7 +104,7 @@ class ToolUsabilityTest extends AbstractApiTest {
 
     @Test
     void corePdfToolsAreServedWithStrategyAndEngineCode() throws Exception {
-        for (String slug : Set.of("merge-pdf", "pdf-to-png", "rotate-pdf")) {
+        for (String slug : Set.of("merge-pdf", "pdf-to-word", "word-to-pdf", "compress-pdf", "pdf-to-png", "rotate-pdf")) {
             String bodyStr = mvc.perform(get("/api/v1/public/tools/" + slug))
                     .andExpect(status().isOk())
                     .andReturn().getResponse().getContentAsString();
@@ -112,7 +112,7 @@ class ToolUsabilityTest extends AbstractApiTest {
             assertThat(data.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
             assertThat(data.path("engineCode").asText()).isEqualTo(slug);
         }
-        for (String slug : Set.of("compress-pdf", "pdf-to-word")) {
+        for (String slug : Set.of("powerpoint-to-pdf", "heic-to-jpg")) {
             String bodyStr = mvc.perform(get("/api/v1/public/tools/" + slug))
                     .andExpect(status().isOk())
                     .andReturn().getResponse().getContentAsString();

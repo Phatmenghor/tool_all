@@ -1,32 +1,47 @@
 /* Image Resize & Crop tools. */
-import { cropImage, makeRgbaImage, resizeBilinear, compositeOver, type RgbaImage } from "../shared/img-canvas";
-import { RASTER_EXT, checkDim, decodeImageEx, encodeImageEx, hexRgba, runImageBatch, stemName, type ImgHandler } from "./common";
+import { cropImage, resizeBilinear } from "../shared/img-canvas";
+import { exifOrientation } from "../shared/exif";
+import { applyExifOrientation } from "./editor";
+import { RASTER_EXT, checkDim, decodeImageEx, encodeImageEx, runImageBatch, stemName, type ImgHandler } from "./common";
 
-function computeResizeTarget(src: RgbaImage, p: Record<string, unknown>): [number, number] {
-  const mode = String(p.mode ?? "dimensions");
-  let w = src.width, h = src.height;
+export function computeResizeTarget(srcW: number, srcH: number, p: Record<string, unknown>): [number, number] {
+  const mode = String(p.mode ?? "pixels");
+  const keepAspect = p.keep_aspect === undefined ? true : Boolean(p.keep_aspect);
+  const noUpscale = Boolean(p.no_upscale);
+  let w = srcW;
+  let h = srcH;
   if (mode === "percent") {
     const pct = Math.max(1, Number(p.percent ?? 50)) / 100;
-    w = Math.max(1, Math.round(src.width * pct));
-    h = Math.max(1, Math.round(src.height * pct));
+    w = Math.max(1, Math.round(srcW * pct));
+    h = Math.max(1, Math.round(srcH * pct));
   } else {
     const reqW = Math.round(Number(p.width ?? 0));
     const reqH = Math.round(Number(p.height ?? 0));
-    if (Boolean(p.keep_aspect ?? true)) {
+    if (keepAspect) {
       if (reqW > 0 && reqH > 0) {
-        const s = Math.min(reqW / src.width, reqH / src.height);
-        w = Math.max(1, Math.round(src.width * s));
-        h = Math.max(1, Math.round(src.height * s));
+        const s = Math.min(reqW / srcW, reqH / srcH);
+        w = Math.max(1, Math.round(srcW * s));
+        h = Math.max(1, Math.round(srcH * s));
       } else if (reqW > 0) {
         w = reqW;
-        h = Math.max(1, Math.round((src.height * reqW) / src.width));
+        h = Math.max(1, Math.round((srcH * reqW) / srcW));
       } else if (reqH > 0) {
         h = reqH;
-        w = Math.max(1, Math.round((src.width * reqH) / src.height));
+        w = Math.max(1, Math.round((srcW * reqH) / srcH));
       }
     } else {
       if (reqW > 0) w = reqW;
       if (reqH > 0) h = reqH;
+    }
+  }
+  if (noUpscale && (w > srcW || h > srcH)) {
+    if (mode === "percent" || keepAspect) {
+      const s = Math.min(srcW / w, srcH / h);
+      w = Math.max(1, Math.round(w * s));
+      h = Math.max(1, Math.round(h * s));
+    } else {
+      w = Math.min(w, srcW);
+      h = Math.min(h, srcH);
     }
   }
   checkDim(w, h);
@@ -38,13 +53,17 @@ export const TRANSFORM_HANDLERS: Record<string, ImgHandler> = {
     const reqFmt = String(p.format ?? "same");
     const q = Number(p.quality ?? 85);
     return runImageBatch(files, 20, RASTER_EXT, "image", "resized-images.zip", async (f) => {
+      const orient = exifOrientation(f.bytes);
       const dec = await decodeImageEx(f.bytes, f.name);
-      const src = dec.frames[0];
-      const [tw, th] = computeResizeTarget(src, p);
+      const src = orient > 1 ? applyExifOrientation(dec.frames[0], orient) : dec.frames[0];
+      const [tw, th] = computeResizeTarget(src.width, src.height, p);
       const out = resizeBilinear(src, tw, th);
       const fmt = reqFmt === "same" || reqFmt === "keep" ? (dec.format.toLowerCase() === "jpeg" ? "jpg" : dec.format.toLowerCase()) : reqFmt;
       const enc = await encodeImageEx(out, fmt, { quality: q });
-      return { name: `${stemName(f.name)}-resized.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
+      return {
+        files: [{ name: `${stemName(f.name)}-resized.${enc.ext}`, bytes: enc.bytes, mime: enc.mime }],
+        summary: `${src.width}×${src.height} → ${tw}×${th} px`,
+      };
     });
   },
 

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { unzipSync } from "fflate";
 import jpeg from "jpeg-js";
 import UPNG from "upng-js";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
@@ -127,15 +128,46 @@ describe("curated image-tools & unified image-editor", () => {
     expect(rotDec.frames[0].rgba[0]).toBe(255);
     expect(rotDec.frames[0].rgba[1]).toBe(0);
 
-    for (const filter of ["grayscale", "bw", "sepia", "invert", "duotone"] as const) {
+    for (const filter of ["grayscale", "bw", "sepia", "invert", "duotone", "vintage", "warm", "cool", "dramatic", "vivid"] as const) {
       const fOut = (await IMAGE_ENGINES["image-editor"]({
         text: "",
-        options: { filter, brightness: 15, contrast: 10, saturation: -20, blur: 2, sharpen: 20, pixelate: 4, vignette: 30, format: "jpg", quality: 85 },
+        options: {
+          filter,
+          exposure: 10,
+          temperature: 15,
+          brightness: 15,
+          contrast: 10,
+          saturation: -20,
+          blur: 2,
+          sharpen: 20,
+          pixelate: 4,
+          vignette: 30,
+          noise: 12,
+          corner_radius: 4,
+          format: "jpg",
+          quality: 85,
+        },
         files: [src],
       })) as FileOut;
       expect(fOut.filename).toBe("photo-edited.jpg");
       expect((await fileBytes(fOut)).length).toBeGreaterThan(0);
     }
+
+    const expBright = (await IMAGE_ENGINES["image-editor"]({
+      text: "",
+      options: { exposure: 40, temperature: 30, noise: 10, format: "png" },
+      files: [src],
+    })) as FileOut;
+    const eDec = await decodeImageEx(await fileBytes(expBright), expBright.filename);
+    expect(eDec.frames[0].rgba[0]).toBeGreaterThan(100);
+
+    const rounded = (await IMAGE_ENGINES["image-editor"]({
+      text: "",
+      options: { corner_radius: 10, format: "png" },
+      files: [src],
+    })) as FileOut;
+    const rcDec = await decodeImageEx(await fileBytes(rounded), rounded.filename);
+    expect(rcDec.frames[0].rgba[3]).toBe(0); // Top-left corner pixel cropped to transparent
 
     const gray = (await IMAGE_ENGINES["image-editor"]({
       text: "",
@@ -170,6 +202,14 @@ describe("curated image-tools & unified image-editor", () => {
 
     const keepComp = (await IMAGE_ENGINES["compress-image"]({ text: "", options: { format: "keep", quality: 80 }, files: [src] })) as FileOut;
     expect(keepComp.filename.endsWith(".png")).toBe(true);
+    expect((await fileBytes(keepComp)).length).toBeLessThanOrEqual(src.size);
+    expect(String(keepComp.summary?.summary ?? "")).toMatch(/Saved|Already optimal|From/);
+
+    const largeGrad = new File([makeGradientPngBytes(160, 160).slice().buffer], "photo-grad.png", { type: "image/png" });
+    const comp50 = (await IMAGE_ENGINES["compress-image"]({ text: "", options: { format: "keep", quality: 50 }, files: [largeGrad] })) as FileOut;
+    const comp50Bytes = await fileBytes(comp50);
+    expect(comp50.filename).toBe("photo-grad-compressed.png");
+    expect(comp50Bytes.length).toBeLessThan(largeGrad.size);
 
     const canvas = pngFile("canvas.png", 120, 80, [240, 240, 240, 255]);
     const wm0 = (await IMAGE_ENGINES["watermark-image"]({
@@ -213,6 +253,15 @@ describe("curated image-tools & unified image-editor", () => {
     render(<OptionsForm fields={editorFields} values={{ format: "png", quality: 90, border_width: 0 }} onChange={vi.fn()} />);
     expect(screen.queryByLabelText("Quality")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Border colour")).not.toBeInTheDocument();
+
+    const fullEditor = specsList.find((t) => t.slug === "image-editor")!;
+    render(<OptionsForm fields={fullEditor.definition.options} values={{ rotate: "0", flip: "none", filter: "none", format: "keep", border_width: 4 }} onChange={vi.fn()} />);
+    expect(screen.queryByTestId("opt-more")).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/Exposure/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Temperature/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Film grain/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Rounded corners/)).toBeInTheDocument();
+    expect(screen.getAllByLabelText(/Border colour/).length).toBeGreaterThan(0);
   });
 
   it("strip-image-metadata losslessly removes EXIF/GPS, handles all formats & orientation 6, and surfaces summary in ClientToolWorkspace", async () => {
@@ -306,5 +355,78 @@ describe("curated image-tools & unified image-editor", () => {
     const row = await screen.findByTestId("client-result-row-0");
     expect(row).toHaveTextContent("camera-clean.jpg");
     expect(row).toHaveTextContent(/Removed .*EXIF.*GPS location/i);
+  });
+
+  it("webp-to-png converts single-frame WebP with dimension summary and extracts all animated frames via ImageDecoder", async () => {
+    const webpFixturePath = path.resolve("D:/Development/tool_all/test-images/image-tools/webp-to-png.webp");
+    if (fs.existsSync(webpFixturePath)) {
+      const wBytes = new Uint8Array(fs.readFileSync(webpFixturePath));
+      const wFile = new File([wBytes.slice().buffer], "sample.webp", { type: "image/webp" });
+      const firstOut = (await IMAGE_ENGINES["webp-to-png"]({
+        text: "",
+        options: { frames: "first" },
+        files: [wFile],
+      })) as FileOut;
+      expect(firstOut.filename).toBe("sample.png");
+      expect(String(firstOut.summary?.summary ?? "")).toMatch(/\d+×\d+ px/);
+    }
+
+    // Minimal RIFF WEBP header for animated WebP detection + mocked ImageDecoder & Canvas2D
+    const fakeWebp = new Uint8Array([0x52, 0x49, 0x46, 0x46, 0x20, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x58, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 15, 0, 0]);
+    const animFile = new File([fakeWebp.slice().buffer], "anim.webp", { type: "image/webp" });
+    const g = globalThis as unknown as { ImageDecoder?: unknown };
+    const origDecoder = g.ImageDecoder;
+    const origGetCtx = HTMLCanvasElement.prototype.getContext;
+    let activeColor = 10;
+
+    g.ImageDecoder = class MockImageDecoder {
+      tracks = { ready: Promise.resolve(), selectedTrack: { frameCount: 3 } };
+      async decode({ frameIndex }: { frameIndex: number }) {
+        const c = (frameIndex + 1) * 50;
+        return {
+          image: {
+            displayWidth: 8,
+            displayHeight: 8,
+            _color: c,
+            close: vi.fn(),
+          },
+        };
+      }
+      close() {}
+    };
+    HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
+      drawImage: (vf: { _color?: number }) => {
+        activeColor = vf._color ?? 10;
+      },
+      getImageData: () => {
+        const data = new Uint8ClampedArray(8 * 8 * 4);
+        for (let i = 0; i < data.length; i += 4) {
+          data[i] = activeColor;
+          data[i + 1] = 100;
+          data[i + 2] = 200;
+          data[i + 3] = 255;
+        }
+        return { data };
+      },
+    })) as unknown as typeof HTMLCanvasElement.prototype.getContext;
+
+    try {
+      const zipOut = (await IMAGE_ENGINES["webp-to-png"]({
+        text: "",
+        options: { frames: "all" },
+        files: [animFile],
+      })) as FileOut;
+      expect(zipOut.filename).toBe("anim-frames.zip");
+      expect(String(zipOut.summary?.summary ?? "")).toBe("3 frames");
+      const entries = unzipSync(await fileBytes(zipOut));
+      expect(Object.keys(entries).sort()).toEqual([
+        "anim-frame-001.png",
+        "anim-frame-002.png",
+        "anim-frame-003.png",
+      ]);
+    } finally {
+      g.ImageDecoder = origDecoder;
+      HTMLCanvasElement.prototype.getContext = origGetCtx;
+    }
   });
 });

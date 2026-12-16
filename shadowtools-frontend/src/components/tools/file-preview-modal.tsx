@@ -213,9 +213,24 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           if (!cancelled) setLoaded({ kind: "pdf", url });
           return;
         }
-        // HEIC/HEIF has an image/* type but only Safari can draw it: it gets the info card instead of a broken image
+        // HEIC/HEIF cannot be decoded by Chromium/Firefox: convert via server heic-to-jpg for preview, falling back to info card
         const heic = /\.(heic|heif)$/i.test(name) || /image\/hei[cf]/.test(file.type);
-        if (!heic && !TIFF_RE.test(name) && file.type !== "image/tiff" && (IMAGE_RE.test(name) || file.type.startsWith("image/"))) {
+        if (heic) {
+          try {
+            step.begin("Converting HEIC for preview");
+            const { renderHeicAsJpg } = await import("@/tools/office/office-render");
+            const jpg = await renderHeicAsJpg(file, name);
+            if (cancelled) return;
+            const url = URL.createObjectURL(jpg);
+            urlsToRevoke.push(url);
+            if (!cancelled) setLoaded({ kind: "image", url });
+            return;
+          } catch {
+            if (!cancelled) setLoaded({ kind: "unsupported" });
+            return;
+          }
+        }
+        if (!TIFF_RE.test(name) && file.type !== "image/tiff" && (IMAGE_RE.test(name) || file.type.startsWith("image/"))) {
           const ext = name.split(".").pop()?.toLowerCase() ?? "png";
           const img = file.type ? file
             : new Blob([file], { type: ext === "svg" ? "image/svg+xml" : `image/${ext === "jpg" ? "jpeg" : ext}` });

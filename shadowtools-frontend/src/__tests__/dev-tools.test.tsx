@@ -154,9 +154,10 @@ describe("Developer Tools results", () => {
     expect(await screen.findByText(/could not be loaded/i)).toBeInTheDocument();
   });
 
-  it("previews a QR code picture in an <img> and offers the download", () => {
+  it("offers Preview and Download for a PNG image result without inline <img>", () => {
     render(<ResultPanel result={job({ tool: "qr-code-generator", filename: "qr-code.png", contentType: "image/png" })} isJson={false} />);
-    expect(screen.getByRole("img", { name: "qr-code.png" })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "qr-code.png" })).not.toBeInTheDocument();
+    expect(screen.getByTestId("result-preview-btn")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /^download$/i })).toHaveAttribute("download", "qr-code.png");
   });
 

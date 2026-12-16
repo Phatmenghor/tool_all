@@ -7,7 +7,7 @@ import { toolVisual } from "@/lib/tool-visual";
 import { CLIENT_CATEGORY_OF } from "@/tools/client";
 import { CLIENT_ENGINE_CODES } from "@/tools/registry";
 
-/** The 22 curated flagship PDF tools (2 server-side LibreOffice + 20 browser-side). */
+/** The 22 curated flagship PDF tools (1 server-side LibreOffice + 21 browser-side). */
 const PDF_22 = `
 pdf-to-word pdf-to-excel pdf-to-powerpoint pdf-to-jpg pdf-to-png
 word-to-pdf excel-to-pdf powerpoint-to-pdf jpg-to-pdf png-to-pdf
@@ -25,9 +25,9 @@ describe("curated PDF Tools (22)", () => {
     }
   });
 
-  it("registers the 20 frontend PDF tools inside PDF_22", () => {
+  it("registers the 21 frontend PDF tools inside PDF_22", () => {
     const pdfCodes = CLIENT_ENGINE_CODES.filter((c) => !(c in CLIENT_CATEGORY_OF));
-    expect(pdfCodes).toHaveLength(20);
+    expect(pdfCodes).toHaveLength(21);
     for (const code of pdfCodes) {
       expect(PDF_22).toContain(code);
     }

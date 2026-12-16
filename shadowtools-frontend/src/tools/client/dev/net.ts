@@ -102,19 +102,39 @@ function isoWeekNum(x: Ymd): number {
   return Math.floor((targetMon - jan4Mon) / 7) + 1;
 }
 
-function unixTimestampConverter(o: Opts): TextOut {
-  const raw = textIn(o, "input", true, 200, "a Unix timestamp or a date").trim();
-  const tzMin = parseOffsetMinutes(o.str("timezone", "UTC", false, null, 20) || "UTC");
-  let unit = o.choice("unit", ["auto", "s", "ms", "us", "ns"] as const, "auto");
+export interface UnixTimestampResult {
+  interpretedAs: string;
+  unixSeconds: number;
+  unixMilliseconds: number;
+  unixMicroseconds: number;
+  iso8601Utc: string;
+  rfc2822Utc: string;
+  dayOfWeek: string;
+  dayOfYear: number;
+  isoWeek: number;
+  timezone?: string;
+  iso8601Local?: string;
+  localDateTime?: string;
+}
+
+export function convertUnixTimestamp(
+  rawInput: string,
+  unitOpt: "auto" | "s" | "ms" | "us" | "ns" = "auto",
+  timezoneOpt = "UTC",
+): UnixTimestampResult {
+  const raw = rawInput.trim();
+  const tzMin = parseOffsetMinutes(timezoneOpt || "UTC");
+  let unit: "auto" | "s" | "ms" | "us" | "ns" = unitOpt;
   let micros = 0;
   let kind = "";
   const badTs = () => E("INVALID_TIMESTAMP", "Enter a Unix timestamp (like 1700000000 or 1700000000000), an ISO date (2026-01-31T08:30:00Z), 'YYYY-MM-DD HH:MM:SS' or 'now'.");
 
+  if (!raw) throw badTs();
   if (raw.toLowerCase() === "now") {
     micros = (Date.now() - EPOCH_MS) * 1000;
     kind = "current time";
   } else if (/^-?\d+(\.\d+)?$/.test(raw)) {
-    const num = raw.includes(".") ? Number(raw) : Number(raw);
+    const num = Number(raw);
     if (!Number.isFinite(num)) throw badTs();
     if (unit === "auto") {
       const a = Math.abs(num);
@@ -141,7 +161,7 @@ function unixTimestampConverter(o: Opts): TextOut {
   const dow = WEEKDAYS[dowIdx];
   const rfc2822Utc = `${DAYS_SHORT[dowIdx]}, ${isoPad(utc.d)} ${MONTHS_SHORT[utc.m - 1]} ${isoPad(utc.y, 4)} ${isoPad(utc.hh)}:${isoPad(utc.mm)}:${isoPad(utc.ss)} GMT`;
   const unixSeconds = micros >= 0 ? Math.floor(micros / 1_000_000) : -Math.floor((-micros) / 1_000_000);
-  const out: Record<string, unknown> = {
+  const out: UnixTimestampResult = {
     interpretedAs: kind,
     unixSeconds,
     unixMilliseconds: Math.trunc(micros / 1000),
@@ -159,7 +179,15 @@ function unixTimestampConverter(o: Opts): TextOut {
     out.iso8601Local = `${isoPad(loc.y, 4)}-${isoPad(loc.m)}-${isoPad(loc.d)}T${isoPad(loc.hh)}:${isoPad(loc.mm)}:${isoPad(loc.ss)}${fmtOffset(tzMin)}`;
     out.localDateTime = localDate;
   }
-  return R(dumpJson(out) + "\n", "timestamp.json", { unixSeconds });
+  return out;
+}
+
+function unixTimestampConverter(o: Opts): TextOut {
+  const raw = textIn(o, "input", true, 200, "a Unix timestamp or a date").trim();
+  const tz = o.str("timezone", "UTC", false, null, 20) || "UTC";
+  const unit = o.choice("unit", ["auto", "s", "ms", "us", "ns"] as const, "auto");
+  const out = convertUnixTimestamp(raw, unit, tz);
+  return R(dumpJson(out as unknown as Record<string, unknown>) + "\n", "timestamp.json", { unixSeconds: out.unixSeconds });
 }
 
 // ------------------------------------------------------------------------------------------------- URL parser

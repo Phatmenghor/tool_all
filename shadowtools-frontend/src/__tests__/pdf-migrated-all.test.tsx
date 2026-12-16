@@ -50,9 +50,9 @@ function makeDetail(slug: string): ToolDetail {
   };
 }
 
-describe("Curated 20 migrated PDF frontend engines with test-pdfs fixtures", () => {
+describe("Curated 21 migrated PDF frontend engines with test-pdfs fixtures", () => {
   it("registers every migrated PDF tool in MIGRATED_PDF_TOOLS, CLIENT_TOOL_REGISTRY, and CUSTOM_TOOL_UI_REGISTRY", async () => {
-    expect(MIGRATED_PDF_SLUGS.length).toBe(20);
+    expect(MIGRATED_PDF_SLUGS.length).toBe(21);
     for (const slug of MIGRATED_PDF_SLUGS) {
       expect(getCustomToolUi(slug)).toBeTruthy();
       const tool = await loadClientTool(slug);
@@ -130,6 +130,12 @@ describe("Curated 20 migrated PDF frontend engines with test-pdfs fixtures", () 
       values: { text: "DRAFT", layout: "tiled", opacity: 0.25 },
     });
     expect(wmRes[0].kind).toBe("pdf");
+
+    const wmStyledRes = await MIGRATED_PDF_TOOLS["watermark-pdf"].runBatch({
+      items: [{ file: loadFixture("watermark-pdf.pdf") }],
+      values: { text: "CONFIDENTIAL", style: "stamp-red", opacity: 60, shadow: true, outline: true, outlineColor: "#000000" },
+    });
+    expect(wmStyledRes[0].kind).toBe("pdf");
 
     const overlayPng = loadFixture("add-images-to-pdf-overlay.png", "image/png");
     const stamps = [

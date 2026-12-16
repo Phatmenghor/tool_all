@@ -343,4 +343,183 @@ export async function pdfToPptxResult(
   return { filename: `${stemOf(file.name)}.pptx`, blob: new Blob([out], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" }), slides: imgs.length };
 }
 
+// ───────────────────────── PDF -> Word (.docx) ─────────────────────────
+
+const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+// eslint-disable-next-line no-control-regex
+const CTRL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f]/g;
+const escXml = (s: string) =>
+  s.replace(CTRL_RE, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function docxParagraph(text: string, style?: "Heading2"): string {
+  const pPr = style ? `<w:pPr><w:pStyle w:val="${style}"/><w:spacing w:before="160" w:after="80"/></w:pPr>` : `<w:pPr><w:spacing w:after="100"/></w:pPr>`;
+  const rPr = style ? `<w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="1E293B"/></w:rPr>` : "";
+  return `<w:p>${pPr}<w:r>${rPr}<w:t xml:space="preserve">${escXml(text)}</w:t></w:r></w:p>`;
+}
+
+function docxTable(rows: string[][]): string {
+  const cols = Math.max(1, ...rows.map((r) => r.length));
+  const cellW = Math.floor(9360 / cols); // 6.5 in content width in dxa
+  const grid = `<w:tblGrid>${Array.from({ length: cols }, () => `<w:gridCol w:w="${cellW}"/>`).join("")}</w:tblGrid>`;
+  const trs = rows
+    .map((row, ri) => {
+      const cells = Array.from({ length: cols }, (_, ci) => {
+        const val = escXml(row[ci] ?? "");
+        const shd = ri === 0 ? `<w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/>` : "";
+        const rPr = ri === 0 ? `<w:rPr><w:b/></w:rPr>` : "";
+        return `<w:tc><w:tcPr><w:tcW w:w="${cellW}" w:type="dxa"/>${shd}<w:tcMar><w:top w:w="80" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:left w:w="120" w:type="dxa"/><w:right w:w="120" w:type="dxa"/></w:tcMar></w:tcPr><w:p><w:pPr><w:spacing w:after="40"/></w:pPr><w:r>${rPr}<w:t xml:space="preserve">${val}</w:t></w:r></w:p></w:tc>`;
+      }).join("");
+      return `<w:tr>${cells}</w:tr>`;
+    })
+    .join("");
+  return `<w:tbl><w:tblPr><w:tblW w:w="9360" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/></w:tblBorders></w:tblPr>${grid}${trs}</w:tbl>`;
+}
+
+function docxDrawing(rId: string, docPrId: number, pxW: number, pxH: number, name: string): string {
+  const maxEmuW = 5943600; // 6.5 in
+  const maxEmuH = 7772400; // 8.5 in
+  const rawW = Math.max(1, pxW) * 9525;
+  const rawH = Math.max(1, pxH) * 9525;
+  const scale = Math.min(1, maxEmuW / rawW, maxEmuH / rawH);
+  const cx = Math.max(9525, Math.round(rawW * scale));
+  const cy = Math.max(9525, Math.round(rawH * scale));
+  const safeName = escXml(name);
+  return `<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${docPrId}" name="${safeName}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${docPrId}" name="${safeName}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+}
+
+export async function pdfToDocxResult(
+  file: File,
+  options: { pages?: string; includeImages?: boolean; pageBreaks?: boolean; password?: string },
+  onProgress?: (pct: number) => void,
+): Promise<{ filename: string; blob: Blob; pages: number; tables: number; images: number }> {
+  const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, (p) =>
+    onProgress?.(Math.round(p * 0.4)),
+  );
+  if (res.pages.length === 0) throw new Error("This PDF has no pages to convert.");
+
+  const selectedSet = new Set(res.pages.map((p) => p.page));
+  const tablesByPage = new Map<number, ExtractedPdfTable[]>();
+  let tableCount = 0;
+  try {
+    const extTables = await extractTablesFromPdf(file, { ...DEFAULT_EXTRACT_TABLES_OPTIONS, pages: options.pages ?? "" }, options.password, (p) =>
+      onProgress?.(40 + Math.round(p * 0.2)),
+    );
+    for (const t of extTables.tables) {
+      if (!selectedSet.has(t.page) || t.rows.length === 0) continue;
+      const arr = tablesByPage.get(t.page) ?? [];
+      arr.push(t);
+      tablesByPage.set(t.page, arr);
+      tableCount++;
+    }
+  } catch { /* tables are optional */ }
+
+  interface ImgSlot { ext: "png" | "jpg"; bytes: Uint8Array; width: number; height: number; name: string }
+  const imgsByPage = new Map<number, ImgSlot[]>();
+  if (options.includeImages !== false) {
+    try {
+      const ex = await extractImagesFromPdf(file, { password: options.password, minSize: 24 });
+      let totalImgBytes = 0;
+      for (const im of ex.images) {
+        if (!selectedSet.has(im.pageNumber) || im.format === "jp2") continue;
+        if (totalImgBytes + im.blob.size > 25 * 1024 * 1024) break;
+        totalImgBytes += im.blob.size;
+        const arr = imgsByPage.get(im.pageNumber) ?? [];
+        arr.push({ ext: im.format === "jpg" ? "jpg" : "png", bytes: await readBytes(im.blob), width: im.width, height: im.height, name: im.filename });
+        imgsByPage.set(im.pageNumber, arr);
+      }
+    } catch { /* pictures are optional */ }
+  }
+
+  // Scanned PDF fallback: render empty pages as crisp page images so nothing is lost.
+  if (typeof document !== "undefined") {
+    for (const p of res.pages) {
+      const hasContent = p.lines.length > 0 || (tablesByPage.get(p.page)?.length ?? 0) > 0 || (imgsByPage.get(p.page)?.length ?? 0) > 0;
+      if (!hasContent) {
+        try {
+          const [rendered] = await renderPdfPagesToImages(file, stemOf(file.name), { pages: String(p.page), dpi: 150, format: "png", password: options.password });
+          if (rendered) {
+            imgsByPage.set(p.page, [{ ext: "png", bytes: await readBytes(rendered.blob), width: rendered.width, height: rendered.height, name: rendered.filename }]);
+          }
+        } catch { /* ignore fallback failure on headless canvas */ }
+      }
+    }
+  }
+
+  onProgress?.(75);
+  const JSZip = (await import("jszip")).default;
+  const zip = new JSZip();
+  const title = stemOf(file.name);
+  const mediaRels: { id: string; target: string; ext: "png" | "jpg"; bytes: Uint8Array }[] = [];
+  const usedExts = new Set<"png" | "jpg">();
+  let imgCounter = 0;
+  let relNum = 2; // rId1 = styles.xml
+
+  const bodyParts: string[] = [];
+  res.pages.forEach((p, idx) => {
+    const heads = new Set(p.headings ?? []);
+    for (const line of p.lines) {
+      bodyParts.push(docxParagraph(line, heads.has(line) ? "Heading2" : undefined));
+    }
+    for (const tbl of tablesByPage.get(p.page) ?? []) {
+      bodyParts.push(docxTable(tbl.rows));
+    }
+    for (const im of imgsByPage.get(p.page) ?? []) {
+      const n = ++imgCounter;
+      const rId = `rId${relNum++}`;
+      const target = `media/image${n}.${im.ext}`;
+      usedExts.add(im.ext);
+      mediaRels.push({ id: rId, target, ext: im.ext, bytes: im.bytes });
+      zip.file(`word/${target}`, im.bytes);
+      bodyParts.push(docxDrawing(rId, n, im.width, im.height, im.name));
+    }
+    if (options.pageBreaks !== false && idx < res.pages.length - 1) {
+      bodyParts.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`);
+    }
+  });
+  if (bodyParts.length === 0) bodyParts.push(docxParagraph(""));
+
+  const extDefaults = [
+    `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>`,
+    `<Default Extension="xml" ContentType="application/xml"/>`,
+    usedExts.has("png") ? `<Default Extension="png" ContentType="image/png"/>` : "",
+    usedExts.has("jpg") ? `<Default Extension="jpg" ContentType="image/jpeg"/>` : "",
+  ].join("");
+
+  zip.file(
+    "[Content_Types].xml",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">${extDefaults}<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`,
+  );
+  zip.file(
+    "_rels/.rels",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`,
+  );
+  zip.file(
+    "docProps/core.xml",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${escXml(title.slice(0, 200))}</dc:title></cp:coreProperties>`,
+  );
+  zip.file(
+    "word/styles.xml",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="1E293B"/></w:rPr></w:style></w:styles>`,
+  );
+  const relItems = [
+    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`,
+    ...mediaRels.map((m) => `<Relationship Id="${m.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${m.target}"/>`),
+  ].join("");
+  zip.file("word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${relItems}</Relationships>`);
+  zip.file(
+    "word/document.xml",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${bodyParts.join("")}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`,
+  );
+
+  const bytes = await zip.generateAsync({ type: "uint8array", compression: "DEFLATE" });
+  onProgress?.(100);
+  return {
+    filename: `${title}.docx`,
+    blob: new Blob([bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer], { type: DOCX_MIME }),
+    pages: res.pages.length,
+    tables: tableCount,
+    images: imgCounter,
+  };
+}
+
 export { readText as readTextFile };
