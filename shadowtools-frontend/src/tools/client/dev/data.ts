@@ -573,21 +573,41 @@ function jsonToTypescript(o: Opts): TextOut {
 }
 
 // ------------------------------------------------------------------------------------------------- SQL
+/** SQL dialects the formatter understands; "auto" tries them in this order and keeps the first that reads the query. */
+const SQL_DIALECTS = ["sql", "postgresql", "mysql", "mariadb", "tsql", "sqlite", "plsql", "bigquery", "snowflake", "redshift", "spark", "db2"] as const;
+const AUTO_ORDER = ["sql", "postgresql", "mysql", "tsql", "sqlite", "plsql", "bigquery"] as const;
+
 function sqlFormatter(o: Opts): TextOut {
   const text = textIn(o, "input", true, undefined, "some SQL");
   const kc = o.choice("keywordCase", ["upper", "lower", "capitalize", "preserve"] as const, "upper");
-  try {
-    let src = text;
-    if (o.bool("stripComments", false)) src = src.replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, "");
-    let out = sqlFormat(src, {
-      language: "sql", tabWidth: Number(o.choice("indent", ["2", "4", "8"] as const, "2")), keywordCase: kc === "capitalize" ? "preserve" : kc,
-      linesBetweenQueries: 1, ...(o.bool("commaFirst", false) ? { commaPosition: "before" as const } : {}),
-    } as Parameters<typeof sqlFormat>[1]);
-    if (kc === "capitalize") out = out.replace(/\b[A-Za-z_]+\b/g, (w) => (/^[A-Z_]+$/.test(w) ? w.charAt(0) + w.slice(1).toLowerCase() : w));
-    return R(out.trim() + "\n", "formatted.sql");
-  } catch {
-    throw E("INVALID_SQL", "This SQL could not be formatted. Check for unbalanced quotes or brackets.");
+  const wanted = o.choice("dialect", ["auto", ...SQL_DIALECTS] as const, "auto");
+  let src = text;
+  if (o.bool("stripComments", false)) src = src.replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, "");
+  const base = {
+    tabWidth: Number(o.choice("indent", ["2", "4", "8"] as const, "2")),
+    keywordCase: kc === "capitalize" ? "preserve" : kc,
+    linesBetweenQueries: 1,
+    indentStyle: o.choice("indentStyle", ["standard", "tabularLeft", "tabularRight"] as const, "standard"),
+    logicalOperatorNewline: o.choice("logicalOperatorNewline", ["before", "after"] as const, "before"),
+    denseOperators: o.bool("denseOperators", false),
+    newlineBeforeSemicolon: o.bool("newlineBeforeSemicolon", false),
+    expressionWidth: o.int("expressionWidth", 50, 20, 200) || 50,
+    ...(o.bool("commaFirst", false) ? { commaPosition: "before" as const } : {}),
+  };
+  const tryDialects = wanted === "auto" ? AUTO_ORDER : [wanted];
+  let firstError = "";
+  for (const language of tryDialects) {
+    try {
+      let out = sqlFormat(src, { ...base, language } as Parameters<typeof sqlFormat>[1]);
+      if (kc === "capitalize") out = out.replace(/\b[A-Za-z_]+\b/g, (w) => (/^[A-Z_]+$/.test(w) ? w.charAt(0) + w.slice(1).toLowerCase() : w));
+      // the dialect is reported only when it is not plain SQL, so the usual result is unchanged
+      return language === "sql" ? R(out.trim() + "\n", "formatted.sql") : R(out.trim() + "\n", "formatted.sql", { dialect: language });
+    } catch (e) {
+      if (!firstError) firstError = String((e as Error)?.message ?? "").split("\n")[0].replace(/^Parse error:?\s*/i, "");
+    }
   }
+  const where = firstError ? ` The reader stopped at: ${firstError}` : "";
+  throw E("INVALID_SQL", `This SQL could not be formatted. Check for unbalanced quotes or brackets, or pick the right SQL dialect.${where}`);
 }
 
 // ------------------------------------------------------------------------------------------------- .env

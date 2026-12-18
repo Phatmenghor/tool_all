@@ -21,8 +21,16 @@ export { AppSlider, type AppSliderProps } from "./app-slider";
 export { AppSwatchPicker, type AppSwatchPickerProps } from "./app-swatch-picker";
 export { AppSegmentBar, type AppSegmentBarProps } from "./app-segment-bar";
 export { AppBadge } from "./app-badge";
+export { AppPresetChips, type AppPresetChipsProps } from "./app-preset-chips";
+export { AppMultiSelect, type AppMultiSelectProps, type AppMultiSelectOption } from "./app-multi-select";
+export { AppCheckboxField, type AppCheckboxFieldProps } from "./app-checkbox-field";
 export { AppDatePicker, type AppDatePickerProps } from "./app-date-picker";
+export { AppDownloadMenu, type AppDownloadMenuProps, type ExportFormat } from "./app-download-menu";
+export { AppRegexHighlight, type AppRegexHighlightProps, type RegexMatchSpan } from "./app-regex-highlight";
 export { AppCodeEditor, type AppCodeEditorProps, type CodeEditorLanguage } from "./app-code-editor";
+export { AppDiffViewer, parseUnifiedDiff, type AppDiffViewerProps, type DiffRow, type ParsedDiff } from "./app-diff-viewer";
+export { AppSummaryGrid, type AppSummaryGridProps, type SummaryChip, type SummaryRow } from "./app-summary-grid";
+export { AppTextarea, type AppTextareaProps } from "./app-textarea";
 export { AppTimezoneSelect, type AppTimezoneSelectProps } from "./app-timezone-select";
 export { AppCombobox, type ComboboxOption, type AppComboboxProps } from "./app-combobox";
 export {
@@ -34,6 +42,7 @@ export {
   CategoryGridSkeleton,
   HeroSkeleton,
   ToolWorkspaceSkeleton,
+  ToolResultSkeleton,
   AccountPageSkeleton,
 } from "./app-skeleton";
 export { AppProgress } from "./app-progress";

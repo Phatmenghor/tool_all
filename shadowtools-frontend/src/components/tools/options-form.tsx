@@ -2,13 +2,11 @@
 
 import { useState } from "react";
 import { z } from "zod";
-import { CheckInput } from "@/components/admin/entity-fields";
-import { AppButton, AppColorInput, AppInput, AppSlider, AppTimezoneSelect } from "@/components/custom";
+import { AppButton, AppCheckboxField, AppColorInput, AppInput, AppSelect, AppTextarea, AppTimezoneSelect } from "@/components/custom";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { OptionField } from "@/types/catalog";
+import { OptionMultiSelect } from "./option-multi-select";
 import { fillDefaults, numberPlaceholder } from "@/lib/option-defaults";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +35,18 @@ function effectiveValue(fields: OptionField[], values: OptionValues, name: strin
 
 /** Hides fields that have no effect under the current options (e.g. solid background colour when transparent is enabled). */
 export function isFieldHidden(f: OptionField, fields: OptionField[], values: OptionValues): boolean {
+  // a size in MB is only asked for when the preset is "custom size" / "exact size"
+  if (f.name === "target_mb") {
+    const own = fields.find((x) => x.name === "preset")?.options?.find((o) => o.value === "custom" || o.value === "target")?.value;
+    if (own) return String(effectiveValue(fields, values, "preset") ?? "") !== own;
+  }
+  if (f.name === "gain_db" && fields.some((x) => x.name === "mode")) {
+    return String(effectiveValue(fields, values, "mode") ?? "") !== "gain";
+  }
+  // lossless formats have no quality to choose
+  if (f.name === "bitrate" && fields.some((x) => x.name === "to")) {
+    return ["wav", "flac"].includes(String(effectiveValue(fields, values, "to") ?? ""));
+  }
   if (f.name === "background" && fields.some((x) => x.name === "transparent" && x.type === "boolean")) {
     return effectiveValue(fields, values, "transparent") === true;
   }
@@ -84,6 +94,29 @@ export function isFieldHidden(f: OptionField, fields: OptionField[], values: Opt
   }
   if ((f.name === "paragraphLength" || f.name === "includeHeadings") && fields.some((x) => x.name === "unit")) {
     return String(effectiveValue(fields, values, "unit") ?? "") !== "paragraphs";
+  }
+  if (fields.some((x) => x.name === "mode" && x.options?.some((o) => o.value === "passphrase"))) {
+    const mode = String(effectiveValue(fields, values, "mode") ?? "random");
+    if (f.name === "wordCount" || f.name === "separator" || f.name === "capitalize" || f.name === "includeNumber") {
+      return mode !== "passphrase";
+    }
+    if (f.name === "length" || f.name === "noDuplicate") {
+      return mode === "passphrase";
+    }
+    if (
+      f.name === "lowercase" ||
+      f.name === "uppercase" ||
+      f.name === "digits" ||
+      f.name === "symbols" ||
+      f.name === "excludeAmbiguous" ||
+      f.name === "excludeChars" ||
+      f.name === "beginWithLetter"
+    ) {
+      return mode !== "random";
+    }
+    if (f.name === "customSymbols") {
+      return mode !== "random" || effectiveValue(fields, values, "symbols") === false;
+    }
   }
   return false;
 }
@@ -212,26 +245,43 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
 
   const errorMap = validateOptionsMap(fields, values);
   const visibleFields = fields.filter((f) => !isFieldHidden(f, fields, values));
+  const pairedTextareaNames = new Set<string>();
+  for (let i = 0; i < visibleFields.length - 1; i++) {
+    if (visibleFields[i].type === "textarea" && visibleFields[i + 1].type === "textarea") {
+      pairedTextareaNames.add(visibleFields[i].name);
+      pairedTextareaNames.add(visibleFields[i + 1].name);
+      i++;
+    }
+  }
+
+  // On/off options become one multi-select instead of a tall list of boxes
+  const toggleFields = visibleFields.filter((f) => f.type === "boolean" && !f.required);
+  const useMulti = toggleFields.length >= 2;
+  const toggleSet = new Set(useMulti ? toggleFields.map((f) => f.name) : []);
+  const firstToggle = useMulti ? toggleFields[0].name : "";
 
   return (
     <div className="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
       {visibleFields.map((f) => {
+        if (toggleSet.has(f.name)) {
+          return f.name === firstToggle ? <OptionMultiSelect key="__toggles" fields={toggleFields} values={values} disabled={disabled} onToggle={markTouched} onChange={onChange} /> : null;
+        }
         const id = `opt-${f.name}`;
         const label = L(f.labelKh, f.label) ?? f.label;
         const placeholder = L(f.placeholderKh, f.placeholder);
         const help = L(f.helpKh, f.help);
         const example = L(f.exampleKh, f.example);
-        const wide = f.type === "textarea";
+        const wide = f.type === "textarea" && !pairedTextareaNames.has(f.name);
         const err = errorMap[f.name];
         const hasValue = values[f.name] !== undefined && values[f.name] !== "";
         const showErr = Boolean(err) && (touched[f.name] || hasValue);
         const describedBy = [help ? `${id}-help` : null, showErr ? `${id}-error` : null].filter(Boolean).join(" ") || undefined;
 
         return (
-          <div key={f.name} className={wide ? "space-y-2 md:col-span-2" : f.type === "boolean" ? "flex flex-col justify-end space-y-1.5" : "space-y-2"}>
+          <div key={f.name} data-testid={`opt-field-${f.name}`} className={wide ? "space-y-2 md:col-span-2" : f.type === "boolean" ? "flex flex-col space-y-2" : "space-y-2"}>
             {f.type === "boolean" ? (
               <>
-                <CheckInput
+                <AppCheckboxField
                   id={id}
                   label={label}
                   required={f.required}
@@ -248,7 +298,7 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
             ) : (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <Label htmlFor={id} className="text-xs font-medium text-foreground/80">
+                  <Label htmlFor={id} className="block text-xs font-medium text-foreground/80">
                     {label}
                     {f.required && <span className="text-destructive"> *</span>}
                   </Label>
@@ -271,20 +321,18 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                     aria-describedby={describedBy}
                   />
                 ) : f.type === "select" ? (
-                  <Select value={String(values[f.name] ?? "")} onValueChange={(v) => set(f.name, v)} disabled={disabled}>
-                    <SelectTrigger id={id} aria-invalid={showErr || undefined} className={cn(showErr && "border-destructive focus:ring-destructive/30")}>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {f.options?.map((o) => (
-                        <SelectItem key={o.value} value={o.value}>
-                          {L(o.labelKh, o.label)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <AppSelect
+                    id={id}
+                    value={String(values[f.name] ?? "")}
+                    onValueChange={(v) => set(f.name, v)}
+                    disabled={disabled}
+                    options={(f.options ?? []).map((o) => ({ value: o.value, label: L(o.labelKh, o.label) ?? o.label }))}
+                    aria-invalid={showErr || undefined}
+                    aria-describedby={describedBy}
+                    className={cn("w-full max-w-none", showErr && "border-destructive focus:ring-destructive/30")}
+                  />
                 ) : f.type === "textarea" ? (
-                  <Textarea
+                  <AppTextarea
                     id={id}
                     rows={f.rows ?? 8}
                     placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
@@ -297,10 +345,7 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                     autoCorrect="off"
                     aria-invalid={showErr || undefined}
                     aria-describedby={describedBy}
-                    className={cn(
-                      "max-h-[480px] min-h-[140px] font-mono text-sm leading-relaxed",
-                      showErr && "border-destructive focus-visible:ring-destructive/30",
-                    )}
+                    className="max-h-[480px] min-h-[140px] font-mono text-sm leading-relaxed"
                   />
                 ) : f.type === "color" ? (
                   <AppColorInput
@@ -311,34 +356,6 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                     aria-label={label}
                     aria-describedby={describedBy}
                   />
-                ) : f.type === "number" && f.min !== undefined && f.max !== undefined && f.max - f.min <= 2000 && f.max > f.min ? (
-                  <div className="flex items-center gap-3">
-                    <div className="flex-1" aria-hidden="true">
-                    <AppSlider
-                      value={Number.isFinite(Number(values[f.name] ?? f.default)) && String(values[f.name] ?? f.default ?? "") !== "" ? Number(values[f.name] ?? f.default) : f.min}
-                      min={f.min}
-                      max={f.max}
-                      step={f.max - f.min <= 10 ? 0.1 : 1}
-                      disabled={disabled}
-                      data-testid={`opt-slider-${f.name}`}
-                      onValueChange={(v) => set(f.name, v)}
-                      className="flex [&_input]:w-full"
-                    />
-                    </div>
-                    <AppInput
-                      id={id}
-                      type="number"
-                      step="any"
-                      placeholder={numberPlaceholder(f.default, placeholder ?? `Enter ${label.toLowerCase()}`, t("workspace.defaultValue") === "workspace.defaultValue" ? "Default" : t("workspace.defaultValue"))}
-                      value={String(values[f.name] ?? "")}
-                      onChange={(e) => set(f.name, e.target.value)}
-                      onBlur={() => markTouched(f.name)}
-                      disabled={disabled}
-                      aria-invalid={showErr || undefined}
-                      aria-describedby={describedBy}
-                      className={cn("w-24 text-center", showErr && "border-destructive focus-visible:ring-destructive/30")}
-                    />
-                  </div>
                 ) : (
                   <AppInput
                     id={id}

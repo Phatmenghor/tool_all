@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 export interface AppSelectOption { value: string; label: string; disabled?: boolean }
 
 export interface AppSelectProps {
+  id?: string;
   value: string;
   onValueChange: (value: string) => void;
   options: AppSelectOption[];
@@ -16,15 +17,24 @@ export interface AppSelectProps {
   size?: "sm" | "md";
   className?: string;
   "aria-label"?: string;
+  "aria-invalid"?: boolean;
+  "aria-describedby"?: string;
   "data-testid"?: string;
 }
 
 /* Application-level Select: the themed dropdown (not the browser's native list), without a label wrapper, for toolbars and forms. */
-export function AppSelect({ value, onValueChange, options, placeholder, disabled, size = "md", className, ...aria }: AppSelectProps) {
+export function AppSelect({ id, value, onValueChange, options, placeholder, disabled, size = "md", className, ...aria }: AppSelectProps) {
   const h = size === "sm" ? "h-8 rounded-lg px-2.5 text-xs" : "h-10";
   return (
     <Select value={value} onValueChange={onValueChange} disabled={disabled}>
-      <SelectTrigger className={cn("w-auto min-w-28 max-w-56", h, className)} aria-label={aria["aria-label"]} data-testid={aria["data-testid"]}>
+      <SelectTrigger
+        id={id}
+        className={cn("w-auto min-w-28 max-w-56", h, className)}
+        aria-label={aria["aria-label"]}
+        aria-invalid={aria["aria-invalid"]}
+        aria-describedby={aria["aria-describedby"]}
+        data-testid={aria["data-testid"]}
+      >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>

@@ -61,5 +61,30 @@ describe("Video Tools icons", () => {
     const { container } = render(<CategoryIcon name="Video" />);
     expect(container.querySelector("svg")?.getAttribute("class")).not.toContain("lucide-wrench");
   });
+
+  it("sets video-speed-changer default speed to 1x with a sound choice, and keeps only the common GIF options", () => {
+    const specPath = resolve(__dirname, "../../../shadowtools-backend/src/main/resources/catalog/video-tools.json");
+    expect(existsSync(specPath)).toBe(true);
+    const catalog = JSON.parse(readFileSync(specPath, "utf8")) as { slug: string; definition: { options: { name: string; default?: unknown; min?: number; max?: number }[] } }[];
+    const speedTool = catalog.find((t) => t.slug === "video-speed-changer");
+    expect(speedTool).toBeTruthy();
+    const byName = Object.fromEntries(speedTool!.definition.options.map((o) => [o.name, o]));
+    expect(byName.speed).toMatchObject({ default: 1, min: 0.25, max: 4 });
+    expect(byName.audio.default).toBe("keep");
+    expect(Object.keys(byName)).toEqual(["speed", "audio"]);
+
+    const gifTool = catalog.find((t) => t.slug === "video-to-gif-converter");
+    expect(gifTool).toBeTruthy();
+    const gifByName = Object.fromEntries(gifTool!.definition.options.map((o) => [o.name, o]));
+    expect(gifByName.start.default).toBe("0:00");
+    expect(gifByName.duration).toMatchObject({ default: 5, min: 0.5, max: 30 });
+    expect(gifByName.fps).toMatchObject({ default: 12, min: 1, max: 30 });
+    expect(gifByName.width).toMatchObject({ default: 480, min: 64, max: 1080 });
+    expect(gifByName.preset.default).toBe("custom");
+    expect(gifByName.crop.default).toBe("original");
+    expect(Object.keys(gifByName)).toEqual(["start", "duration", "preset", "width", "fps", "crop", "loop", "boomerang"]);
+    expect(gifByName.loop.default).toBe(true);
+    expect(gifByName.boomerang.default).toBe(false);
+  });
 });
 

@@ -1,11 +1,11 @@
 "use client";
 
-import { Check, Code2, Copy, Download, Maximize2, Minimize2, RotateCcw, Sparkles, X } from "lucide-react";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { Check, Code2, Copy, Loader2, Maximize2, Minimize2, RotateCcw, Sparkles, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AppButton } from "@/components/custom/app-button";
+import { AppDownloadMenu } from "@/components/custom/app-download-menu";
 import { useFullscreenOverlay } from "@/hooks/use-fullscreen-overlay";
-import { saveBlobAs } from "@/lib/download";
 import { cn } from "@/lib/utils";
 
 export type CodeEditorLanguage = "json" | "yaml" | "csv" | "sql" | "diff" | "html" | "markdown" | "text";
@@ -19,6 +19,8 @@ export interface AppCodeEditorProps {
   downloadFilename?: string;
   minRows?: number;
   readOnly?: boolean;
+  loading?: boolean;
+  onClear?: () => void;
   /** Shows Copy and Save buttons in the editor toolbar (off by default to keep inline editors lean). */
   showFileActions?: boolean;
   className?: string;
@@ -32,12 +34,15 @@ export function AppCodeEditor({
   language = "json",
   originalValue,
   downloadFilename = "result.json",
-  minRows = 18,
+  minRows = 3,
   readOnly = false,
-  showFileActions = false,
+  loading = false,
+  onClear,
+  showFileActions: _showFileActions = false,
   className,
   "aria-label": ariaLabel = "Code editor",
 }: AppCodeEditorProps) {
+  void _showFileActions;
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const gutterRef = useRef<HTMLDivElement>(null);
@@ -93,21 +98,6 @@ export function AppCodeEditor({
     }
   };
 
-  const handleDownload = () => {
-    if (!value) return;
-    const mimeMap: Record<CodeEditorLanguage, string> = {
-      json: "application/json;charset=utf-8",
-      yaml: "application/yaml;charset=utf-8",
-      csv: "text/csv;charset=utf-8",
-      sql: "text/plain;charset=utf-8",
-      diff: "text/plain;charset=utf-8",
-      html: "text/html;charset=utf-8",
-      markdown: "text/markdown;charset=utf-8",
-      text: "text/plain;charset=utf-8",
-    };
-    saveBlobAs(new Blob([value], { type: mimeMap[language] }), downloadFilename);
-  };
-
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (readOnly || e.key !== "Tab") return;
     e.preventDefault();
@@ -125,7 +115,26 @@ export function AppCodeEditor({
   };
 
   const lineHeightPx = 24;
-  const minHeightPx = Math.max(4, minRows) * lineHeightPx + 24;
+  const minHeightPx = Math.max(1, minRows) * lineHeightPx + 24;
+  const contentMinPx = Math.max(minHeightPx, lines.length * lineHeightPx + 24);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    if (fullscreen) {
+      el.style.height = "";
+      return;
+    }
+    const resize = () => {
+      el.style.height = "auto";
+      el.style.height = `${Math.max(el.scrollHeight, contentMinPx)}px`;
+    };
+    resize();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(resize);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [value, language, fullscreen, contentMinPx]);
 
   const editorNode = (
     <div
@@ -174,11 +183,12 @@ export function AppCodeEditor({
                 variant="ghost"
                 disabled={!jsonState.valid}
                 data-testid="code-editor-format"
+                title="Format"
                 onClick={handleFormat}
                 leftIcon={<Sparkles className="h-3 w-3" />}
-                className="h-7 px-2 text-[11px]"
+                className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
               >
-                Format
+                <span className="sr-only sm:not-sr-only">Format</span>
               </AppButton>
               <AppButton
                 type="button"
@@ -186,11 +196,12 @@ export function AppCodeEditor({
                 variant="ghost"
                 disabled={!jsonState.valid}
                 data-testid="code-editor-minify"
+                title="Minify"
                 onClick={handleMinify}
                 leftIcon={<Minimize2 className="h-3 w-3" />}
-                className="h-7 px-2 text-[11px]"
+                className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
               >
-                Minify
+                <span className="sr-only sm:not-sr-only">Minify</span>
               </AppButton>
             </>
           )}
@@ -200,59 +211,72 @@ export function AppCodeEditor({
               size="sm"
               variant="ghost"
               data-testid="code-editor-reset"
+              title="Reset"
               onClick={() => onChange(originalValue)}
               leftIcon={<RotateCcw className="h-3 w-3" />}
-              className="h-7 px-2 text-[11px]"
+              className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
             >
-              Reset
+              <span className="sr-only sm:not-sr-only">Reset</span>
             </AppButton>
           )}
-          {showFileActions && (
-            <>
-              <AppButton
-                type="button"
-                size="sm"
-                variant="ghost"
-                data-testid="code-editor-copy"
-                onClick={() => void handleCopy()}
-                leftIcon={copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                className="h-7 px-2 text-[11px]"
-              >
-                {copied ? "Copied" : "Copy"}
-              </AppButton>
-              <AppButton
-                type="button"
-                size="sm"
-                variant="ghost"
-                disabled={!value}
-                data-testid="code-editor-download"
-                onClick={handleDownload}
-                leftIcon={<Download className="h-3 w-3" />}
-                className="h-7 px-2 text-[11px]"
-              >
-                Save
-              </AppButton>
-            </>
+          {onClear && (
+            <AppButton
+              type="button"
+              size="sm"
+              variant="ghost"
+              data-testid="code-editor-clear"
+              title="Clear"
+              onClick={onClear}
+              leftIcon={<RotateCcw className="h-3 w-3" />}
+              className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
+            >
+              <span className="sr-only sm:not-sr-only">Clear</span>
+            </AppButton>
           )}
           <AppButton
             type="button"
             size="sm"
             variant="ghost"
+            disabled={!value}
+            data-testid="code-editor-copy"
+            title={copied ? "Copied" : "Copy"}
+            onClick={() => void handleCopy()}
+            leftIcon={copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+            className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
+          >
+            <span className="sr-only sm:not-sr-only">{copied ? "Copied" : "Copy"}</span>
+          </AppButton>
+          <AppDownloadMenu
+            text={value}
+            filename={downloadFilename}
+            title={downloadFilename}
+            size="sm"
+            variant="ghost"
+            disabled={!value}
+            iconOnlyMobile
+            data-testid="code-editor-download"
+            className="h-7 px-1.5 text-[11px] sm:px-2"
+          />
+          <AppButton
+            type="button"
+            size="sm"
+            variant="ghost"
             data-testid="code-editor-fullscreen"
+            title={fullscreen ? "Exit" : "Fullscreen"}
             aria-pressed={fullscreen}
             onClick={() => setFullscreen((f) => !f)}
             leftIcon={fullscreen ? <X className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
-            className="h-7 px-2 text-[11px]"
+            className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
           >
-            {fullscreen ? "Exit" : "Fullscreen"}
+            <span className="sr-only sm:not-sr-only">{fullscreen ? "Exit" : "Fullscreen"}</span>
           </AppButton>
         </div>
       </div>
 
       {/* Gutter + Editable Code Area */}
       <div
-        className={cn("relative flex overflow-hidden", fullscreen ? "min-h-0 flex-1" : "max-h-[560px] flex-1")}
-        style={fullscreen ? undefined : { minHeight: `${minHeightPx}px` }}
+        className={cn("relative flex", fullscreen ? "min-h-0 flex-1 overflow-hidden" : "items-stretch")}
+        style={fullscreen ? undefined : { minHeight: `${contentMinPx}px` }}
       >
         <div
           ref={gutterRef}
@@ -276,12 +300,30 @@ export function AppCodeEditor({
           autoCapitalize="off"
           autoCorrect="off"
           className={cn(
-            "min-w-0 flex-1 resize-none overflow-y-auto bg-transparent px-3.5 py-3 font-mono text-xs leading-6 text-foreground outline-none",
-            fullscreen && "h-full",
-            language === "text" || language === "markdown" ? "whitespace-pre-wrap break-words" : "whitespace-pre",
+            "min-w-0 flex-1 resize-none bg-transparent px-3.5 py-3 font-mono text-xs leading-6 text-foreground outline-none transition-opacity duration-150",
+            fullscreen ? "h-full overflow-y-auto" : "overflow-y-hidden",
+            loading && "pointer-events-none opacity-40",
+            language === "text" || language === "markdown"
+              ? "whitespace-pre-wrap break-words"
+              : fullscreen
+                ? "whitespace-pre"
+                : "overflow-x-auto whitespace-pre",
           )}
-          style={fullscreen ? undefined : { minHeight: `${minHeightPx}px` }}
+          style={fullscreen ? undefined : { minHeight: `${contentMinPx}px` }}
         />
+        {loading && (
+          <div
+            role="status"
+            aria-live="polite"
+            data-testid="code-editor-loading"
+            className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-background/45 backdrop-blur-[1px]"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/95 px-3 py-1.5 text-xs font-medium text-foreground shadow-sm">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" aria-hidden="true" />
+              Updating…
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Inline JSON Syntax Error Banner */}

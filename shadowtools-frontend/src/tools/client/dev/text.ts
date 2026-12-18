@@ -14,10 +14,51 @@ const linesOf = (t: string) => t.replace(/\r\n/g, "\n").replace(/\r/g, "\n").spl
 const NESTED_QUANT = /\((?:[^()\\]|\\.)*[+*](?:[^()\\]|\\.)*\)\s*(?:[+*]|\{\d+,)/;
 
 // ------------------------------------------------------------------------------------------------- regex tester
+function normalizeReplacementTemplate(tpl: string): string {
+  let out = "";
+  for (let i = 0; i < tpl.length; ) {
+    const c = tpl[i];
+    if (c === "\\" && i + 1 < tpl.length) {
+      out += c + tpl[i + 1];
+      i += 2;
+      continue;
+    }
+    if (c === "$" && i + 1 < tpl.length) {
+      const n = tpl[i + 1];
+      if (n === "$") {
+        out += "$";
+        i += 2;
+        continue;
+      }
+      if (n === "&") {
+        out += "\\g<0>";
+        i += 2;
+        continue;
+      }
+      const namedMatch = /^<([A-Za-z_][A-Za-z0-9_]*)>/.exec(tpl.slice(i + 1));
+      if (namedMatch) {
+        out += `\\g<${namedMatch[1]}>`;
+        i += 1 + namedMatch[0].length;
+        continue;
+      }
+      const numMatch = /^\d{1,2}/.exec(tpl.slice(i + 1));
+      if (numMatch) {
+        out += `\\g<${numMatch[0]}>`;
+        i += 1 + numMatch[0].length;
+        continue;
+      }
+    }
+    out += c;
+    i += 1;
+  }
+  return out;
+}
+
 function regexTester(o: Opts): TextOut {
   const pattern = o.str("pattern", null, true, null, 1001) || "";
   if (pattern.length > 1000) throw E("PATTERN_TOO_LONG", "The pattern is longer than 1000 characters.");
   const subject = o.str("input", "", false, null, 200_000) || "";
+  const globalMatch = o.bool("global", true);
   const ic = o.bool("ignoreCase", false);
   const ml = o.bool("multiline", true);
   const dot = o.bool("dotAll", false);
@@ -49,6 +90,7 @@ function regexTester(o: Opts): TextOut {
         ["named", named && m.groups ? new PyDict(Object.entries(m.groups).map(([k, v]) => [k, v === undefined ? null : v])) : new PyDict()],
       ] as [string, PyVal][]));
     }
+    if (!globalMatch) break;
     if (total >= 50_000) {
       warnings.push("Stopped counting after 50,000 matches.");
       break;
@@ -59,14 +101,16 @@ function regexTester(o: Opts): TextOut {
   const repl = o.str("replacement", null, false, null, 5000);
   if (repl !== null) {
     try {
-      re.lastIndex = 0;
-      replaced = subject.replace(re, (...args) => {
+      const normRepl = normalizeReplacementTemplate(repl);
+      const replaceRe = globalMatch ? re : new RegExp(re.source, re.flags.replace(/g/g, ""));
+      replaceRe.lastIndex = 0;
+      replaced = subject.replace(replaceRe, (...args) => {
         const groups = args.filter((a) => typeof a === "string" || a === undefined).slice(0, groupCount + 1) as string[];
         const fake = Object.assign([...groups], { index: 0, input: subject, groups: typeof args[args.length - 1] === "object" ? args[args.length - 1] : undefined }) as unknown as RegExpExecArray;
-        return pyExpand(repl, fake);
+        return pyExpand(normRepl, fake);
       }).slice(0, 400_000);
     } catch {
-      throw E("INVALID_REPLACEMENT", "The replacement text refers to a group that does not exist (use \\1, \\g<name>).");
+      throw E("INVALID_REPLACEMENT", "The replacement text refers to a group that does not exist (use \\1, \\g<name>, $1, or $<name>).");
     }
   }
   const report = new PyDict([["valid", true], ["pattern", pattern], ["flags", [ic && "i", ml && "m", dot && "s"].filter(Boolean) as string[]], ["matchCount", total], ["matches", matches]] as [string, PyVal][]);
@@ -77,8 +121,9 @@ function regexTester(o: Opts): TextOut {
 }
 
 // ------------------------------------------------------------------------------------------------- diffs
-const key = (line: string, ws: boolean, kase: boolean) => {
+const key = (line: string, ws: boolean, kase: boolean, trim: boolean) => {
   if (ws) line = pySplit(line).join(" ");
+  else if (trim) line = line.trim();
   return kase ? line.toLowerCase() : line;
 };
 
@@ -86,12 +131,18 @@ function textDiffChecker(o: Opts): TextOut {
   const a = textIn(o, "original", false, undefined, "the original text");
   const b = textIn(o, "modified", false, undefined, "the changed text");
   if (!a.trim() && !b.trim()) throw E("MISSING_OPTION", "Paste the original and the changed text.");
-  const [la, lb] = [linesOf(a), linesOf(b)];
+  let [la, lb] = [linesOf(a), linesOf(b)];
   if (la.length > 10_000 || lb.length > 10_000) throw E("INPUT_TOO_LARGE", "Each text can have at most 10,000 lines.");
   const ws = o.bool("ignoreWhitespace", false);
   const kase = o.bool("ignoreCase", false);
+  const trim = o.bool("trimLines", false);
+  const skipBlank = o.bool("ignoreBlankLines", false);
+  if (skipBlank) {
+    la = la.filter((x) => x.trim().length > 0);
+    lb = lb.filter((x) => x.trim().length > 0);
+  }
   const ctx = o.int("contextLines", 3, 0, 50) || 0;
-  const sm = new SequenceMatcher(la.map((x) => key(x, ws, kase)), lb.map((x) => key(x, ws, kase)), la.length + lb.length > 4000);
+  const sm = new SequenceMatcher(la.map((x) => key(x, ws, kase, trim)), lb.map((x) => key(x, ws, kase, trim)), la.length + lb.length > 4000);
   const out = ["--- original", "+++ modified"];
   let added = 0;
   let removed = 0;

@@ -1,4 +1,4 @@
-import { excelToPdf, wordToPdf } from "./office-to-pdf";
+import { excelToPdf, pptxToPdf, wordToPdf } from "./office-to-pdf";
 import type { ClientTool } from "@/tools/types";
 import type { ExtractedPdfTable } from "@/tools/engines/extract-pdf-tables";
 
@@ -314,6 +314,19 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     options: [],
     runBatch: async ({ items, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) => pdfOut(`word2pdf-${idx}`, entry.file.name, await wordToPdf(entry.file, entry.file.name))),
+  },
+
+  "powerpoint-to-pdf": {
+    slug: "powerpoint-to-pdf",
+    inputKind: "images",
+    accept: ".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    dropPrompt: "Drop one or more PowerPoint (.pptx) files",
+    dropHint: "Converted in your browser. Older .ppt files are not supported",
+    submitLabel: "Convert to PDF",
+    maxFiles: 50,
+    options: [],
+    runBatch: async ({ items, onProgress }) =>
+      mapPdfBatch(items, onProgress, async (entry, idx) => pdfOut(`ppt2pdf-${idx}`, entry.file.name, await pptxToPdf(entry.file, entry.file.name))),
   },
 
   "excel-to-pdf": {
@@ -648,6 +661,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
           await addWatermarkToPdf(entry.file, {
             text: str(values.text, "CONFIDENTIAL"),
             style: typeof values.style === "string" ? values.style : undefined,
+            styles: typeof values.styles === "string" && values.styles ? values.styles.split(",") : undefined,
             layout: str(values.layout, "diagonal") as "diagonal" | "center" | "tiled",
             font: str(values.font, "sans") as WatermarkFont,
             fontSize: num(values.fontSize, 44),

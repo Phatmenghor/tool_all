@@ -50,9 +50,9 @@ function makeDetail(slug: string): ToolDetail {
   };
 }
 
-describe("Curated 21 migrated PDF frontend engines with test-pdfs fixtures", () => {
+describe("Curated 22 migrated PDF frontend engines with test-pdfs fixtures", () => {
   it("registers every migrated PDF tool in MIGRATED_PDF_TOOLS, CLIENT_TOOL_REGISTRY, and CUSTOM_TOOL_UI_REGISTRY", async () => {
-    expect(MIGRATED_PDF_SLUGS.length).toBe(21);
+    expect(MIGRATED_PDF_SLUGS.length).toBe(22);
     for (const slug of MIGRATED_PDF_SLUGS) {
       expect(getCustomToolUi(slug)).toBeTruthy();
       const tool = await loadClientTool(slug);

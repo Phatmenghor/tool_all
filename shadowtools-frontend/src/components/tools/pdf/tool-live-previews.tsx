@@ -42,7 +42,9 @@ function usePreviewTarget(items: PreviewItem[]) {
 
 export function WatermarkLivePreview({ items, values, setValues, disabled }: Common) {
   const { cur, pageCount, page, setPage, swap } = usePreviewTarget(items);
-  const style = watermarkStyleById(typeof values.style === "string" ? values.style : undefined);
+  const styleIds = (typeof values.styles === "string" && values.styles ? values.styles : typeof values.style === "string" ? values.style : "").split(",").filter(Boolean);
+  const styles = (styleIds.length ? styleIds : [undefined]).map((id) => watermarkStyleById(id));
+  const style = styles[styles.length - 1];
   const font = (typeof values.font === "string" ? values.font : "sans") as WatermarkFont;
   const text = String(values.text ?? "").trim() || "CONFIDENTIAL";
   const pages = String(values.pages ?? "");
@@ -74,12 +76,14 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
         </>
       }
       buildOps={(w, h) =>
-        layoutWatermark({
-          text, style, baseSize: Math.max(10, Math.min(120, num(values.fontSize, 44))), opacity: normOpacity,
-          angle: values.rotation === undefined || values.rotation === "" ? style.rotation : num(values.rotation, style.rotation),
-          color: String(values.colorHex ?? "#64748b"), font, offsetX: num(values.offsetX, 0), offsetY: num(values.offsetY, 0), pageW: w, pageH: h,
-          measure: (sz) => measureText(text, font, sz),
-        })
+        styles.flatMap((st) =>
+          layoutWatermark({
+            text, style: st, baseSize: Math.max(10, Math.min(120, num(values.fontSize, 44))), opacity: normOpacity,
+            angle: values.rotation === undefined || values.rotation === "" ? st.rotation : num(values.rotation, st.rotation),
+            color: String(values.colorHex ?? "#64748b"), font, offsetX: num(values.offsetX, 0), offsetY: num(values.offsetY, 0), pageW: w, pageH: h,
+            measure: (sz) => measureText(text, font, sz),
+          }),
+        )
       }
     />
   );

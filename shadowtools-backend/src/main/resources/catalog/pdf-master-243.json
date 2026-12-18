@@ -110,13 +110,14 @@
     "groupCode": "grp_pdf_02",
     "name": "PowerPoint to PDF",
     "slug": "powerpoint-to-pdf",
-    "status": "ENGINE_UNAVAILABLE",
+    "status": "READY",
     "engineCode": "powerpoint-to-pdf",
     "archived": false,
     "mergedIntoSlug": null,
     "khName": "បំលែង PowerPoint ទៅជា PDF",
     "khShortDesc": "បំលែងបទបង្ហាញ PowerPoint ទៅជា PDF។",
-    "sortOrder": 8
+    "sortOrder": 8,
+    "strategy": "CLIENT_SIDE"
   },
   {
     "num": 24,

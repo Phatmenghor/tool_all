@@ -1,8 +1,9 @@
-/* Word (.docx) and Excel (.xlsx) to PDF in the browser.
+/* Word (.docx), Excel (.xlsx) and PowerPoint (.pptx) to PDF in the browser.
  *  Word: docx-preview draws the pages as the browser would show them (fonts, lists, tables, pictures, Khmer),
  *        then every page is captured as an image into the PDF (text in the result is a picture, not selectable).
  *  Excel: every sheet becomes paginated tables with real, selectable text (numbers shown as in Excel,
  *        merged cells, fills, bold, alignment, column widths); wide sheets turn landscape.
+ *  PowerPoint: pptx-preview draws each slide (text, shapes, tables, pictures, charts), then every slide is captured as an image page.
  * Headers / footers are drawn by docx-preview; charts, text boxes in Excel and macros are not reproduced. */
 import { readXlsxSheets } from "@/tools/office/office-preview";
 import { stemOf } from "./pdf-shared";
@@ -54,6 +55,67 @@ export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfO
   } finally {
     host.remove();
   }
+}
+
+// ─────────────────────────────── PowerPoint ───────────────────────────────
+
+const SLIDE_PX = 1280; // render width; the slide height follows the deck's own shape
+
+export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfOutput> {
+  const buf = await file.arrayBuffer();
+  const head = new Uint8Array(buf.slice(0, 2));
+  if (head[0] !== 0x50 || head[1] !== 0x4b) throw new Error("This does not look like a PowerPoint (.pptx) file. Older .ppt files are not supported here.");
+
+  const [{ init }, { default: html2canvas }, { jsPDF }] = await Promise.all([import("pptx-preview"), import("html2canvas"), import("jspdf")]);
+
+  const host = document.createElement("div");
+  host.setAttribute("aria-hidden", "true");
+  host.style.cssText = `position:fixed;left:-20000px;top:0;width:${SLIDE_PX}px;background:#fff;pointer-events:none;`;
+  document.body.appendChild(host);
+  try {
+    // the deck's own slide shape decides the height (16:9 unless the file says otherwise)
+    const ratio = await slideRatio(buf);
+    const viewer = init(host, { width: SLIDE_PX, height: Math.round(SLIDE_PX * ratio), mode: "list" });
+    try {
+      await viewer.preview(buf);
+    } catch {
+      throw new Error("This PowerPoint file could not be read. It may be damaged or password protected.");
+    }
+    host.querySelectorAll<HTMLElement>("*").forEach((el) => { if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`; });
+    await loadFontsFor(host.textContent ?? "");
+    if (document.fonts?.ready) await document.fonts.ready;
+    const slides = Array.from(host.querySelectorAll<HTMLElement>(".pptx-preview-slide-wrapper"));
+    if (!slides.length) throw new Error("This presentation has no slides.");
+    if (slides.length > MAX_PAGES) throw new Error(`This presentation has ${slides.length} slides. The limit in the browser is ${MAX_PAGES}.`);
+    // charts draw after the first frame
+    await new Promise((r) => setTimeout(r, 400));
+
+    let pdf: InstanceType<typeof jsPDF> | undefined;
+    for (const slide of slides) {
+      const canvas = await html2canvas(slide, { scale: 2, backgroundColor: "#ffffff", logging: false });
+      const w = slide.offsetWidth * 0.75;
+      const h = slide.offsetHeight * 0.75;
+      if (!pdf) pdf = new jsPDF({ unit: "pt", format: [w, h], orientation: w > h ? "landscape" : "portrait", compress: true });
+      else pdf.addPage([w, h], w > h ? "landscape" : "portrait");
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, w, h, undefined, "FAST");
+    }
+    const blob = pdf!.output("blob");
+    return { filename: `${stemOf(name)}.pdf`, blob: new Blob([blob], { type: "application/pdf" }), pageCount: slides.length, summary: `${slides.length} slide(s)` };
+  } finally {
+    host.remove();
+  }
+}
+
+/** height / width of the slides, read from the file (defaults to 16:9). */
+async function slideRatio(buf: ArrayBuffer): Promise<number> {
+  try {
+    const { default: JSZip } = await import("jszip");
+    const zip = await JSZip.loadAsync(buf);
+    const xml = await zip.file("ppt/presentation.xml")?.async("string");
+    const m = xml?.match(/<p:sldSz[^>]*\bcx="(\d+)"[^>]*\bcy="(\d+)"/);
+    if (m && Number(m[1]) > 0) return Number(m[2]) / Number(m[1]);
+  } catch { /* fall through */ }
+  return 9 / 16;
 }
 
 // ─────────────────────────────── Excel ───────────────────────────────

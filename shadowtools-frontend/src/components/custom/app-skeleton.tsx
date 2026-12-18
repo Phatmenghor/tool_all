@@ -135,6 +135,93 @@ export function ToolWorkspaceSkeleton() {
   );
 }
 
+/* Animated loading skeleton for tool execution results (editor, 2-per-row summary cards, or file batch rows). */
+export function ToolResultSkeleton({
+  variant = "editor",
+  rows = 1,
+  className,
+}: {
+  variant?: "editor" | "summary" | "files";
+  rows?: number;
+  className?: string;
+}) {
+  const fileCount = Math.min(Math.max(1, rows), 4);
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-label="Generating result"
+      data-testid="workspace-result-skeleton"
+      className={cn(
+        "animate-in fade-in-0 duration-150 overflow-hidden rounded-2xl border border-border/70 bg-muted/20",
+        className,
+      )}
+    >
+      <div className="flex items-center justify-between gap-2 border-b border-border/60 bg-muted/35 px-3.5 py-2.5">
+        <div className="flex items-center gap-2">
+          <AppSkeleton className="h-4 w-4 rounded-md" />
+          <AppSkeleton className="h-4 w-16 rounded-md" />
+          <AppSkeleton className="h-5 w-28 rounded-md" />
+        </div>
+        <AppSkeleton className="h-8 w-20 rounded-xl" />
+      </div>
+
+      <div className="p-3">
+        {variant === "summary" ? (
+          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/80 px-4 py-3"
+              >
+                <AppSkeleton className="h-3.5 w-24 rounded-md" />
+                <AppSkeleton className="h-4 w-32 rounded-md" />
+              </div>
+            ))}
+            <div className="space-y-2 rounded-xl border border-border/60 bg-background/80 px-4 py-3 md:col-span-2">
+              <AppSkeleton className="h-3.5 w-28 rounded-md" />
+              <AppSkeleton className="h-4 w-4/5 rounded-md" />
+            </div>
+          </div>
+        ) : variant === "files" ? (
+          <div className={cn("grid grid-cols-1 gap-2.5", fileCount > 1 && "md:grid-cols-2")}>
+            {Array.from({ length: fileCount }).map((_, i) => (
+              <div
+                key={i}
+                className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/80 p-3.5"
+              >
+                <div className="min-w-0 flex-1 space-y-2">
+                  <AppSkeleton className="h-4 w-44 max-w-full rounded-md" />
+                  <AppSkeleton className="h-3 w-28 rounded-md" />
+                </div>
+                <AppSkeleton className="h-8 w-24 shrink-0 rounded-xl" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="overflow-hidden rounded-xl border border-border/70 bg-background/80">
+            <div className="flex items-center justify-between border-b border-border/60 bg-muted/35 px-3 py-2">
+              <AppSkeleton className="h-4 w-14 rounded-md" />
+              <div className="flex gap-1.5">
+                <AppSkeleton className="h-6 w-14 rounded-md" />
+                <AppSkeleton className="h-6 w-20 rounded-md" />
+              </div>
+            </div>
+            <div className="space-y-2.5 p-3.5">
+              {["w-11/12", "w-5/6", "w-4/5", "w-3/4", "w-11/12", "w-2/3", "w-5/6", "w-1/2"].map((w, i) => (
+                <div key={i} className="flex items-center gap-3">
+                  <AppSkeleton className="h-3 w-5 shrink-0 rounded" />
+                  <AppSkeleton className={cn("h-3.5 rounded-md", w)} />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /* Full animated skeleton for account pages while session restores. */
 export function AccountPageSkeleton() {
   return (

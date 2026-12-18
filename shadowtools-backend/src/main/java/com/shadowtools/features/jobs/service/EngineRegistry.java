@@ -55,7 +55,7 @@ public class EngineRegistry {
         // Developer Tools (22)
         for (String c : List.of(
                 "json-formatter", "json-minifier", "json-to-yaml", "yaml-to-json", "json-to-csv", "csv-to-json",
-                "sql-formatter", "base64-encoder", "base64-decoder", "url-encoder", "url-decoder", "jwt-decoder",
+                "sql-formatter", "base64-encoder", "base64-decoder", "url-encoder", "url-decoder", "jwt-decoder", "jwt-generator",
                 "hash-generator", "uuid-generator", "password-generator", "regex-tester", "text-diff-checker",
                 "case-converter", "word-char-byte-counter", "lorem-ipsum-generator",
                 "unix-timestamp-converter", "cron-expression-parser"

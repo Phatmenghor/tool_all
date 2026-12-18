@@ -3,10 +3,11 @@
 import * as asn1js from "asn1js";
 import { Certificate } from "pkijs";
 import { blake2b, blake2s } from "@noble/hashes/blake2.js";
+import { blake3 } from "@noble/hashes/blake3.js";
 import { hmac } from "@noble/hashes/hmac.js";
-import { md5, sha1 } from "@noble/hashes/legacy.js";
-import { sha224, sha256, sha384, sha512 } from "@noble/hashes/sha2.js";
-import { sha3_256, sha3_512 } from "@noble/hashes/sha3.js";
+import { md5, ripemd160, sha1 } from "@noble/hashes/legacy.js";
+import { sha224, sha256, sha384, sha512, sha512_224, sha512_256 } from "@noble/hashes/sha2.js";
+import { keccak_256, sha3_224, sha3_256, sha3_384, sha3_512 } from "@noble/hashes/sha3.js";
 import { ClientToolError, type TextOut } from "../shared/report";
 import { Opts, R, dumpJson, textIn } from "../shared/opts";
 import { commaNum, pf, pyCapitalize as pyCapitalizeWord, pyFixed, pyRound } from "../shared/py";
@@ -18,10 +19,22 @@ import { b64decodeStrict, b64encode, hexOf } from "./encoding";
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const utf8 = (s: string) => new TextEncoder().encode(s);
 type Hash = (msg: Uint8Array) => Uint8Array;
+/** CRC-32 (the checksum used by ZIP and PNG) as 4 bytes. */
+function crc32(msg: Uint8Array): Uint8Array {
+  let c = ~0;
+  for (const b of msg) {
+    c ^= b;
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+  }
+  const v = ~c >>> 0;
+  return new Uint8Array([v >>> 24, (v >>> 16) & 255, (v >>> 8) & 255, v & 255]);
+}
 const HASHES: Record<string, Hash> = {
-  md5, sha1, sha224, sha256, sha384, sha512, "sha3-256": sha3_256, "sha3-512": sha3_512, blake2b: (m) => blake2b(m), blake2s: (m) => blake2s(m),
+  md5, sha1, sha224, sha256, sha384, sha512, "sha512-224": sha512_224, "sha512-256": sha512_256,
+  "sha3-224": sha3_224, "sha3-256": sha3_256, "sha3-384": sha3_384, "sha3-512": sha3_512, "keccak-256": keccak_256,
+  blake2b: (m) => blake2b(m), blake2s: (m) => blake2s(m), blake3: (m) => blake3(m), ripemd160, crc32,
 };
-const WEAK = new Set(["md5", "sha1"]);
+const WEAK = new Set(["md5", "sha1", "ripemd160", "crc32"]);
 const encDigest = (d: Uint8Array, how: string, upper = false) => {
   const s = how === "hex" ? hexOf(d) : b64encode(d);
   return upper && how === "hex" ? s.toUpperCase() : s;
@@ -71,7 +84,8 @@ function uuidGenerator(o: Opts): TextOut {
   const count = o.int("count", 1, 1, 1000) || 1;
   let out: bigint[] = [];
   if (ver === "v3" || ver === "v5") {
-    const name = o.str("name", null, true, null, 5000) || "";
+    // the name is optional: without one, "example.com" is used so v3 / v5 always give an answer
+    const name = o.str("name", "example.com", false, null, 5000) || "example.com";
     const ns = Uint8Array.from(NAMESPACES[o.choice("namespace", Object.keys(NAMESPACES), "dns")].match(/../g)!.map((h) => parseInt(h, 16)));
     const data = new Uint8Array([...ns, ...utf8(name)]);
     const digest = (ver === "v3" ? md5 : sha1)(data).slice(0, 16);
@@ -138,21 +152,110 @@ const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const DIGITS = "0123456789";
 const SYMBOLS = "!@#$%^&*()-_=+[]{};:,.?/";
 const AMBIG = new Set("O0oIl1|`'\"");
+const PASSPHRASE_WORDS = Array.from(
+  new Set(
+    "amber anchor apple apricot arrow atlas autumn badge bamboo beacon berry birch blade bloom board boulder breeze brick bridge bright bronze brook bucket budget canyon cedar chalk charm cherry chess chime cider citadel cloud clover cobalt comet coral cosmos cradle creek crest crystal current curve cypress dagger daisy dawn delta denim dewdrop diamond dolphin domino dragon dusk eagle earth echo eclipse ember emerald falcon feather fern festival fiddle fjord flame flint flower forest fossil fountain foxglove frost galaxy garden garnet gecko gentle geyser glacier glass glade globe granite grape gravel grove harbor harvest hazel heather helium hemlock horizon husky iceberg indigo iris island ivory jacket jasmine jester jewel journey juniper kayak kettle kestrel kingdom kiosk kiwi lagoon lantern lark laurel lava lemon lentil leopard lilac lily linden linen lion lotus lunar lynx magnet maple marble meadow melon memory meteor mint mirror mistral mocha moonbeam moss mountain muffin nebula nectar nettle nickel nightfall nimble nomad nutria oasis ocean ochre octave olive opal orbit orchid otter owl oyster paddle pagoda palm panther papaya parcel parrot pathfinder pearl pebble pelican pepper petal phoenix picnic pine pioneer pistachio pixel planet plaster plum plume pocket polar pond poplar poppy prairie prism puddle puffin pulse pumpkin quartz quest quiver rabbit radish raindrop raven reef ripple river robin rocket rose ruby rudder saffron sage sailfish salmon sapphire scarlet sconce scout sequoia shadow shamrock shelter shimmer sierra silk silver skyline slate smile smoke snowdrop solar sonnet sparrow sphinx spice spider spruce squirrel starlight steam stencil stone stork stream studio sugar summit sunbeam sundial sunset surf swallow swan sycamore tablet tangerine tango tapir tartan teapot tempest temple terracotta thistle thorn thrush thunder thyme tidewater tiger timber tinsel titanium topaz torch tornado tortoise tower trail treasure trellis trident tropic tulip tundra turbine turtle twilight typhoon umbrella urchin valley velvet veranda vertex vessel vibrant vine violet viper vista voyage walnut walrus waterfall wave weasel wheat whisker willow windfall window winter wisteria wizard wombat wonder woodlark woodland wren yacht yarrow yellow yew yonder zenith zephyr zinc zinnia zodiac"
+      .split(/\s+/),
+  ),
+);
 
 function passwordGenerator(o: Opts): TextOut {
+  const mode = ((o.str("mode", "random") ?? "random").trim().toLowerCase() || "random");
+  const count = o.int("count", 1, 1, 100) || 1;
+  const rng = makeRng(null);
+
+  if (mode === "passphrase") {
+    const wordCount = o.int("wordCount", 4, 3, 12) || 4;
+    const rawSep = o.str("separator", "-") ?? "-";
+    const sep = rawSep === "none" ? "" : rawSep;
+    const cap = o.bool("capitalize", true);
+    const incNum = o.bool("includeNumber", true);
+    const out = Array.from({ length: count }, () => {
+      const words = Array.from({ length: wordCount }, () => {
+        const w = rng.choice(PASSPHRASE_WORDS);
+        return cap ? w[0].toUpperCase() + w.slice(1) : w;
+      });
+      if (incNum) {
+        const idx = rng.randbelow(words.length);
+        const num = 10 + rng.randbelow(90);
+        words[idx] = `${words[idx]}${num}`;
+      }
+      return words.join(sep);
+    });
+    const entropyBits = pyRound(wordCount * Math.log2(PASSPHRASE_WORDS.length) + (incNum ? Math.log2(90) : 0), 1);
+    return R(out.join("\n") + "\n", "passwords.txt", { mode: "passphrase", words: wordCount, count, entropyBits });
+  }
+
+  if (mode === "pin") {
+    const length = o.int("length", 6, 4, 256) || 6;
+    const noDup = o.bool("noDuplicate", false);
+    if (noDup && length > 10) {
+      throw E("INVALID_OPTION", "A PIN with no repeated digits can be at most 10 digits long.");
+    }
+    const digitList = [...DIGITS];
+    const out = Array.from({ length: count }, () => {
+      if (!noDup) return Array.from({ length }, () => rng.choice(digitList)).join("");
+      const pool = [...digitList];
+      rng.shuffle(pool);
+      return pool.slice(0, length).join("");
+    });
+    return R(out.join("\n") + "\n", "passwords.txt", { mode: "pin", length, entropyBits: pyRound(length * Math.log2(10), 1), alphabetSize: 10 });
+  }
+
   const length = o.int("length", 16, 4, 256) || 16;
-  const count = o.int("count", 1, 1, 50) || 1;
+  const excludeAmbiguous = o.bool("excludeAmbiguous", false);
+  const excludeChars = o.str("excludeChars", "") ?? "";
+  const excludeSet = new Set([...(excludeAmbiguous ? AMBIG : []), ...excludeChars]);
+  const customSymbols = o.str("customSymbols", "") ?? "";
+  const symPool = customSymbols ? Array.from(new Set(customSymbols)).join("") : SYMBOLS;
+  const noDup = o.bool("noDuplicate", false);
+  const beginLetter = o.bool("beginWithLetter", false);
+
   const pools: string[] = [];
-  for (const [flag, chars] of [["lowercase", LOWER], ["uppercase", UPPER], ["digits", DIGITS], ["symbols", SYMBOLS]]) {
-    if (o.bool(flag, true)) pools.push([...chars].filter((c) => !(o.bool("excludeAmbiguous", false) && AMBIG.has(c))).join(""));
+  for (const [flag, chars] of [["lowercase", LOWER], ["uppercase", UPPER], ["digits", DIGITS], ["symbols", symPool]]) {
+    if (o.bool(flag, true)) {
+      pools.push([...chars].filter((c) => !excludeSet.has(c)).join(""));
+    }
   }
   const used = pools.filter(Boolean);
   if (!used.length) throw E("INVALID_OPTION", "Choose at least one kind of character.");
   if (length < used.length) throw E("INVALID_OPTION", `The length must be at least ${used.length} to include every chosen kind of character.`);
-  const all = used.join("");
-  const rng = makeRng(null);
+  const all = Array.from(new Set(used.join(""))).join("");
+  if (noDup && length > all.length) {
+    throw E("INVALID_OPTION", `Cannot avoid repeated characters when length (${length}) exceeds available characters (${all.length}).`);
+  }
+  const letterPool = [...all].filter((c) => /[A-Za-z]/.test(c));
+  if (beginLetter && letterPool.length === 0) {
+    throw E("INVALID_OPTION", "Enable lowercase or uppercase letters to start with a letter.");
+  }
+
   const out = Array.from({ length: count }, () => {
-    const chars = [...used.map((p) => rng.choice([...p])), ...Array.from({ length: length - used.length }, () => rng.choice([...all]))];
+    const chars: string[] = [];
+    const seen = new Set<string>();
+    const pickFrom = (candidates: string[]) => {
+      const avail = noDup ? candidates.filter((c) => !seen.has(c)) : candidates;
+      const chosen = rng.choice(avail.length ? avail : candidates);
+      chars.push(chosen);
+      seen.add(chosen);
+      return chosen;
+    };
+
+    if (beginLetter) {
+      pickFrom(letterPool);
+    }
+    for (const p of used) {
+      if (chars.some((c) => p.includes(c))) continue;
+      pickFrom([...p]);
+    }
+    const allList = [...all];
+    while (chars.length < length) {
+      pickFrom(allList);
+    }
+    if (beginLetter) {
+      const rest = chars.slice(1);
+      rng.shuffle(rest);
+      return [chars[0], ...rest].join("");
+    }
     rng.shuffle(chars);
     return chars.join("");
   });

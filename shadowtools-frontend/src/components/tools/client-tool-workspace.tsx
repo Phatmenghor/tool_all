@@ -2,12 +2,12 @@
 
 import { saveBlobAs } from "@/lib/download";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Archive, Check, CheckCircle2, Copy, Download, Eye, FileIcon, RotateCcw, Sparkles } from "lucide-react";
 import { TextArea } from "@/components/admin/entity-fields";
-import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppButton, AppCard, AppDownloadMenu, ToolResultSkeleton } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
-import { DevResultView } from "@/components/tools/dev-timestamp-assist";
+import { DevResultView, STRUCTURED_REPORT_SLUGS } from "@/components/tools/dev-timestamp-assist";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { ToolAssist } from "@/components/tools/tool-assist";
@@ -25,10 +25,13 @@ const MAX_TEXT = 2_000_000;
 /** Local files are read in the tab; this cap keeps very large files from freezing it. */
 const MAX_LOCAL_FILE_MB = 200;
 
+/** Lets the "Processing" state paint first; the timer stops a background tab (no frames) from freezing the run. */
 const waitForPaint = () =>
-  typeof requestAnimationFrame === "function"
-    ? new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
-    : new Promise<void>((r) => setTimeout(r, 0));
+  new Promise<void>((resolve) => {
+    const done = () => resolve();
+    setTimeout(done, 120);
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => requestAnimationFrame(done));
+  });
 
 function mergeDefaults(fields: ToolDetail["definition"]["options"], presetOptions?: Record<string, unknown> | null): OptionValues {
   const base = defaultsFor(fields ?? []);
@@ -55,9 +58,12 @@ const LIVE_RUN_SLUGS = new Set([
   // date and time
   "timezone-converter", "world-clock-meeting-planner", "add-subtract-time-calculator", "working-days-calculator",
   // developer
-  "json-formatter", "json-minifier", "json-to-yaml", "yaml-to-json", "json-to-csv", "csv-to-json", "sql-formatter", "base64-encoder", "base64-decoder", "url-encoder", "url-decoder", "jwt-decoder", "hash-generator", "regex-tester", "text-diff-checker", "case-converter", "word-char-byte-counter", "unix-timestamp-converter", "cron-expression-parser",
+  "json-formatter", "json-minifier", "json-to-yaml", "yaml-to-json", "json-to-csv", "csv-to-json", "sql-formatter", "base64-encoder", "base64-decoder", "url-encoder", "url-decoder", "jwt-decoder", "hash-generator", "uuid-generator", "password-generator", "regex-tester", "text-diff-checker", "case-converter", "word-char-byte-counter", "lorem-ipsum-generator", "unix-timestamp-converter", "cron-expression-parser",
   "password-entropy-crack-time-calculator",
 ]);
+
+/** Tools that update live on option changes AND keep an explicit Run button to generate fresh values on demand. */
+const REGENERATE_SLUGS = new Set(["lorem-ipsum-generator", "uuid-generator", "password-generator"]);
 
 export function ClientToolWorkspace({ detail, previewMode = false }: { detail: ToolDetail; previewMode?: boolean }) {
   const { t, locale } = useOptionalI18n();
@@ -79,6 +85,8 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
   const [output, setOutput] = useState<ClientToolOutput | null>(null);
   const [runError, setRunError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
+  const [manualRunning, setManualRunning] = useState(false);
+  const runSeqRef = useRef(0);
   const [doneSec, setDoneSec] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
   const [previewTarget, setPreviewTarget] = useState<FilePreviewTarget | null>(null);
@@ -114,12 +122,14 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
 
   // A different tool (slug / engine) must never inherit the previous tool's input, output or options.
   useEffect(() => {
+    runSeqRef.current++;
     setText("");
     setLocalFiles([]);
     setOutput(null);
     setRunError(null);
     setLoadError(null);
     setEngine(null);
+    setManualRunning(false);
     setDoneSec(null);
     setDirty(false);
     setPreviewTarget(null);
@@ -137,8 +147,9 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           setLoadError("Client tool engine is not registered in this build.");
           return;
         }
-        // generators redraw as you type, so the QR / barcode is always what the options say
-        setEngine(LIVE_RUN_SLUGS.has(engineCode) && !mod.liveRun ? { ...mod, liveRun: true } : mod);
+        // Generators and all Developer Tools update in real time on input/option changes.
+        const shouldLiveRun = LIVE_RUN_SLUGS.has(engineCode) || tool.categorySlug === "developer-tools";
+        setEngine(shouldLiveRun && !mod.liveRun ? { ...mod, liveRun: true } : mod);
       })
       .catch(() => {
         if (!cancelled) setLoadError("Failed to load client tool engine.");
@@ -146,7 +157,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
     return () => {
       cancelled = true;
     };
-  }, [engineCode]);
+  }, [engineCode, tool.categorySlug]);
 
   const examples = useMemo(() => {
     const db = (ws?.examples ?? []).filter((e) => e && e.text);
@@ -167,24 +178,27 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
   const showHeaderTryExample = examples.length === 0 && Object.keys(examplePatch).length > 0;
 
   const execute = useCallback(
-    async (nextText: string, nextValues: OptionValues, activeEngine: ClientTool | null, filesArg?: File[]) => {
+    async (nextText: string, nextValues: OptionValues, activeEngine: ClientTool | null, filesArg?: File[], isLiveTrigger = false) => {
       if (!activeEngine) return;
       const invalid = validateOptions(fields, nextValues);
       if (invalid) {
+        runSeqRef.current++;
         setOutput(null);
         setDoneSec(null);
         setRunError(invalid);
         return;
       }
+      const seq = ++runSeqRef.current;
       const startedAt = typeof performance !== "undefined" ? performance.now() : Date.now();
       setRunning(true);
+      if (!isLiveTrigger) setManualRunning(true);
       setDirty(false);
       setRunError(null);
       setRunDetail(null);
       setRunProgress(4);
       const ctrl = createSmoothProgress((pct) => setRunProgress(pct), { start: 4, ceiling: 92, intervalMs: 160 });
       try {
-        if (!activeEngine.liveRun) {
+        if (!isLiveTrigger) {
           await waitForPaint();
         }
         const res = await activeEngine.run({
@@ -197,17 +211,22 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           },
         });
         ctrl.finish();
+        if (seq !== runSeqRef.current) return;
         const elapsedMs = Math.max(10, (typeof performance !== "undefined" ? performance.now() : Date.now()) - startedAt);
         setDoneSec((elapsedMs / 1000).toFixed(elapsedMs < 1000 ? 2 : 1));
         setOutput(res);
       } catch (err) {
         ctrl.stop();
+        if (seq !== runSeqRef.current) return;
         setOutput(null);
         setDoneSec(null);
         setRunError(err instanceof Error ? err.message : "Processing failed.");
       } finally {
-        setRunning(false);
-        setRunDetail(null);
+        if (seq === runSeqRef.current) {
+          setRunning(false);
+          setManualRunning(false);
+          setRunDetail(null);
+        }
       }
     },
     [fields, localFiles]
@@ -230,13 +249,14 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
   useEffect(() => {
     if (!engine?.liveRun) return;
     if ((!engine.hideTextInput && !text.trim()) || validateOptions(fields, values)) {
+      runSeqRef.current++;
       setOutput(null);
       setRunError(null);
       return;
     }
     const timer = window.setTimeout(() => {
-      void execute(text, withDefaults(fields, values), engine);
-    }, 80);
+      void execute(text, withDefaults(fields, values), engine, undefined, true);
+    }, 60);
     return () => window.clearTimeout(timer);
   }, [engine, fields, text, values, execute]);
 
@@ -420,18 +440,31 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           {copied ? t("workspace.copied") : t("workspace.copy")}
         </AppButton>
       )}
-      <AppButton
-        type="button"
-        size="sm"
-        variant="default"
-        className="h-9 rounded-xl px-3.5 shadow-sm shadow-primary/25"
-        loading={downloading}
-        loadingText={t("workspace.downloading")}
-        leftIcon={<Download className="h-3.5 w-3.5" />}
-        onClick={() => void handleDownload()}
-      >
-        {report ? t("workspace.downloadJson") : t("workspace.download")}
-      </AppButton>
+      {(isBinaryOut || (output?.file && output?.text === undefined && !report)) ? (
+        <AppButton
+          type="button"
+          size="sm"
+          variant="default"
+          className="h-9 rounded-xl px-3.5 shadow-sm shadow-primary/25"
+          loading={downloading}
+          loadingText={t("workspace.downloading")}
+          leftIcon={<Download className="h-3.5 w-3.5" />}
+          onClick={() => void handleDownload()}
+        >
+          {report ? t("workspace.downloadJson") : t("workspace.download")}
+        </AppButton>
+      ) : (
+        <AppDownloadMenu
+          text={output?.text ?? (report ? JSON.stringify(report, null, 2) : "")}
+          data={report}
+          filename={output?.file?.name ?? engine?.downloadFilename ?? `${tool.slug}.txt`}
+          title={tool.name}
+          size="md"
+          variant="default"
+          data-testid="client-download-menu"
+          className="h-9 rounded-xl px-3.5 shadow-sm shadow-primary/25"
+        />
+      )}
     </div>
   ) : null;
 
@@ -525,7 +558,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
               </div>
             </div>
 
-            {running && <ActivityProgress label={t("workspace.processing")} detail={runDetail ?? undefined} percent={runProgress} />}
+            {manualRunning && <ActivityProgress label={t("workspace.processing")} detail={runDetail ?? undefined} percent={runProgress} />}
             {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
           </div>
 
@@ -552,7 +585,6 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
             />
           )}
 
-          {running && <ActivityProgress label={t("workspace.processing")} detail={runDetail ?? undefined} percent={runProgress} />}
           {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
 
           {runError && (
@@ -562,36 +594,59 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
             </AppAlert>
           )}
 
-          <div className="flex flex-col-reverse gap-3 border-t border-border/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
-              {!running && reason ? reason : ""}
-            </p>
-            <div className="flex flex-wrap items-center justify-end gap-2.5">
-              <AppButton type="button" variant="secondary" size="default" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={handleReset}>
-                {t("workspace.clear")}
-              </AppButton>
-              {!engine?.liveRun && (
-                <AppButton
-                  type="button"
-                  size="default"
-                  className="w-full sm:w-auto"
-                  loading={running}
-                  loadingText={t("workspace.processing")}
-                  disabled={!engine || running || !!reason}
-                  leftIcon={<Sparkles className="h-4 w-4" />}
-                  onClick={() => void execute(text, withDefaults(fields, values), engine)}
-                >
-                  {t("workspace.run")}
-                </AppButton>
-              )}
-            </div>
-          </div>
+          {(() => {
+            const showRunButton =
+              !(engine?.liveRun ?? (LIVE_RUN_SLUGS.has(engineCode) || tool.categorySlug === "developer-tools")) ||
+              REGENERATE_SLUGS.has(tool.slug);
+            const moveClearToDevResult =
+              !showFiles && !showRunButton && tool.categorySlug === "developer-tools" && output?.text !== undefined;
+            if (moveClearToDevResult && !reason) return null;
+            return (
+              <div className="flex flex-col-reverse gap-3 border-t border-border/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
+                  {!running && reason ? reason : ""}
+                </p>
+                <div className="flex flex-wrap items-center justify-end gap-2.5">
+                  {!moveClearToDevResult && (
+                    <AppButton type="button" variant="secondary" size="default" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={handleReset}>
+                      {t("workspace.clear")}
+                    </AppButton>
+                  )}
+                  {showRunButton && (
+                    <AppButton
+                      type="button"
+                      size="default"
+                      className="w-full sm:w-auto"
+                      loading={manualRunning}
+                      loadingText={t("workspace.processing")}
+                      disabled={!engine || manualRunning || !!reason}
+                      leftIcon={<Sparkles className="h-4 w-4" />}
+                      onClick={() => void execute(text, withDefaults(fields, values), engine, undefined, false)}
+                    >
+                      {t("workspace.run")}
+                    </AppButton>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
         </>
       )}
 
-      {staleBanner}
+      {!manualRunning && staleBanner}
 
-      {hasBatch ? (
+      {manualRunning && (showFiles || !output) ? (
+        <ToolResultSkeleton
+          variant={
+            showFiles
+              ? "files"
+              : tool.categorySlug === "developer-tools" && !STRUCTURED_REPORT_SLUGS.has(tool.slug)
+                ? "editor"
+                : "summary"
+          }
+          rows={Math.max(1, localFiles.length)}
+        />
+      ) : hasBatch ? (
         <section
           ref={outRef}
           data-testid="client-batch-results"
@@ -599,7 +654,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           aria-label="Result"
           className={cn(
             "scroll-mt-20 space-y-3 rounded-2xl border border-border/70 bg-muted/15 p-4 transition-opacity duration-200 sm:p-5",
-            running && "pointer-events-none opacity-60",
+            manualRunning && "pointer-events-none opacity-60",
           )}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -768,7 +823,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           aria-label="Result"
           className={cn(
             "scroll-mt-20 space-y-3 rounded-2xl border border-border/70 bg-muted/15 p-4 transition-opacity duration-200 sm:p-5",
-            running && "pointer-events-none opacity-60",
+            manualRunning && "pointer-events-none opacity-60",
           )}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -795,7 +850,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
       ) : output?.file && !output?.text ? (
         <div
           ref={outRef}
-          className={cn("scroll-mt-20 space-y-3 transition-opacity duration-200", running && "pointer-events-none opacity-60")}
+          className={cn("scroll-mt-20 space-y-3 transition-opacity duration-200", manualRunning && "pointer-events-none opacity-60")}
           data-testid="client-file-result"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -819,9 +874,22 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           </div>
         </div>
       ) : showFiles || !output ? null : (
-        <div ref={outRef} className={cn("relative scroll-mt-20 transition-opacity duration-200", running && "pointer-events-none opacity-60")}>
+        <div ref={outRef} className={cn("relative scroll-mt-20 transition-opacity duration-200", tool.categorySlug !== "developer-tools" && manualRunning && "pointer-events-none opacity-60")}>
           {tool.categorySlug === "developer-tools" && output.text !== undefined ? (
-            <DevResultView slug={tool.slug} text={output.text} filename={output.file?.name} doneBadge={doneBadge} />
+            <DevResultView
+              slug={tool.slug}
+              text={output.text}
+              filename={output.file?.name}
+              doneBadge={doneBadge}
+              loading={manualRunning}
+              sourceInput={typeof values.input === "string" ? values.input : undefined}
+              onClear={
+                !(engine?.liveRun ?? (LIVE_RUN_SLUGS.has(engineCode) || tool.categorySlug === "developer-tools")) ||
+                REGENERATE_SLUGS.has(tool.slug)
+                  ? undefined
+                  : handleReset
+              }
+            />
           ) : (
             <>
               {outputActions && <div className="absolute right-0 top-[-6px] z-10">{outputActions}</div>}
@@ -834,8 +902,8 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
                 showCount={false}
                 max={MAX_TEXT * 4}
                 placeholder={t("workspace.outputPlaceholder")}
-                rows={engine?.hideTextInput ? 8 : 12}
-                textareaClassName="rounded-2xl border-border/80 bg-muted/30 p-4 font-mono text-sm"
+                rows={Math.max(3, (output?.text ?? "").split("\n").length)}
+                textareaClassName="resize-none overflow-hidden rounded-2xl border-border/80 bg-muted/30 p-4 font-mono text-sm"
               />
               {doneBadge && <div className="mt-1.5">{doneBadge}</div>}
             </>

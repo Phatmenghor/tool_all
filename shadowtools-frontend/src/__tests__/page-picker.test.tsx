@@ -58,23 +58,16 @@ describe("PagePicker", () => {
     expect(screen.getByTestId("val").textContent).toBe("");
   });
 
-  it("shows 1 line with '...' last slot when pages overflow, then expands and collapses back to 1 line", () => {
+  it("shows numbered buttons only, with the rest on request for long PDFs", () => {
     render(<Harness pages={100} />);
-    // Default row capacity = 6 -> 5 page cards + 1 '...' overflow slot on the single line.
-    expect(screen.getAllByRole("button", { name: /^Page \d+$/ })).toHaveLength(5);
-    expect(screen.getByTestId("page-picker-more")).toHaveTextContent("+95 more");
+    expect(screen.getAllByRole("button", { name: /^Page \d+$/ })).toHaveLength(60);
+    expect(screen.getByTestId("page-picker-more")).toHaveTextContent("40 more");
     expect(screen.getByTestId("val").textContent).toBe("1-100");
+    expect(document.querySelector("img, canvas")).toBeNull();
 
-    // Click '...' slot -> expands to 24 cards with Show 24 more & Show 1 line buttons.
     fireEvent.click(screen.getByTestId("page-picker-more"));
-    expect(screen.getAllByRole("button", { name: /^Page \d+$/ })).toHaveLength(24);
-    expect(screen.getByTestId("page-picker-more").textContent).toContain("76 more pages");
-
-    fireEvent.click(screen.getByRole("button", { name: /Show 24 more/ }));
-    expect(screen.getAllByRole("button", { name: /^Page \d+$/ })).toHaveLength(48);
-
-    fireEvent.click(screen.getByRole("button", { name: /Show 1 line/ }));
-    expect(screen.getAllByRole("button", { name: /^Page \d+$/ })).toHaveLength(5);
+    expect(screen.getAllByRole("button", { name: /^Page \d+$/ })).toHaveLength(100);
+    expect(screen.queryByTestId("page-picker-more")).not.toBeInTheDocument();
   });
 
   it("lets the user untick a page", () => {
@@ -97,25 +90,13 @@ describe("PagePicker", () => {
     fireEvent.click(screen.getByRole("option", { name: /second\.pdf/i }));
 
     expect(screen.getByTestId("page-picker-pdf-count")).toHaveTextContent("PDF 2 of 3");
-    // 9 pages overflows the 6-card single line -> 5 page cards + '...' overflow card.
-    expect(screen.getAllByRole("button", { name: /^Page \d+$/ })).toHaveLength(5);
-    expect(screen.getByTestId("page-picker-more")).toHaveTextContent("+4 more");
+    expect(screen.getAllByRole("button", { name: /^Page \d+$/ })).toHaveLength(9);
   });
 
-  it("opens full-page review modal without toggling selection, navigates pages, and toggles selection inside the modal", async () => {
+  it("has no per-page preview button", () => {
     render(<Harness pages={4} />);
-    fireEvent.click(screen.getByTestId("preview-page-2"));
-
-    // Value remains 1-4 (clicking preview does not untick page 2).
+    expect(screen.queryByTestId("preview-page-2")).not.toBeInTheDocument();
     expect(screen.getByTestId("val").textContent).toBe("1-4");
-    expect(await screen.findByText("Page 2 of 4")).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByTestId("preview-modal-page-image")).toBeInTheDocument());
-
-    // Navigate to page 3 and untick it from inside the review modal.
-    fireEvent.click(screen.getByRole("button", { name: "Next page" }));
-    expect(await screen.findByText("Page 3 of 4")).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("preview-modal-toggle"));
-    expect(screen.getByTestId("val").textContent).toBe("1, 2, 4");
   });
 
   it("writes page lists as ranges", () => {

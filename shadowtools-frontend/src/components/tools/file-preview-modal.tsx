@@ -101,6 +101,14 @@ function safeSave(blob: Blob, filename: string) {
   try { saveBlobAs(blob, filename); } catch (e) { showToast.error(e instanceof Error ? e.message : "Could not save the file."); }
 }
 
+/** Same as safeSave, but lets the button show its loading spinner for a moment while the browser takes the file. */
+async function saveWithBusy(name: string, blob: Blob, setBusy: (name: string | null) => void) {
+  setBusy(name);
+  await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
+  safeSave(blob, name);
+  window.setTimeout(() => setBusy(null), 400);
+}
+
 async function copyText(text: string): Promise<boolean> {
   try {
     if (navigator?.clipboard?.writeText) {
@@ -145,6 +153,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
   const [htmlSourceMode, setHtmlSourceMode] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
   const [downloading, setDownloading] = React.useState(false);
+  const [savingEntry, setSavingEntry] = React.useState<string | null>(null);
   const [mediaError, setMediaError] = React.useState(false);
   const [steps, setSteps] = React.useState<PreviewStep[]>([]);
   /** The file being shown (the target's file, or the one fetched with loadFile). */
@@ -607,7 +616,9 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                               variant="soft"
                               className="h-7 px-2"
                               leftIcon={<Download className="h-3 w-3" />}
-                              onClick={() => safeSave(entry.blob, entry.name)}
+                              loading={savingEntry === entry.name}
+                              disabled={savingEntry !== null}
+                              onClick={() => void saveWithBusy(entry.name, entry.blob, setSavingEntry)}
                             >
                               Save
                             </AppButton>
@@ -650,7 +661,9 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                             variant="soft"
                             className="h-7 px-2.5"
                             leftIcon={<Download className="h-3 w-3" />}
-                            onClick={() => safeSave(entry.blob, entry.name)}
+                            loading={savingEntry === entry.name}
+                            disabled={savingEntry !== null}
+                            onClick={() => void saveWithBusy(entry.name, entry.blob, setSavingEntry)}
                           >
                             Save
                           </AppButton>

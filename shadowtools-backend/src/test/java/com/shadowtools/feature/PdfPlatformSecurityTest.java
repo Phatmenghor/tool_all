@@ -67,7 +67,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         }
         assertThat(workerCodes).hasSize(25);
         assertThat(engineRegistry.registeredCodes()).containsAll(workerCodes);
-        assertThat(engineRegistry.registeredCodes()).hasSize(146);
+        assertThat(engineRegistry.registeredCodes()).hasSize(147);
         var activeSlugs = toolRepository.findAllActive().stream().map(ToolDefinition::getSlug).toList();
         assertThat(engineRegistry.registeredCodes()).containsExactlyInAnyOrderElementsOf(activeSlugs);
 
@@ -169,16 +169,16 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                 .count();
         assertThat(topCategories).isEqualTo(15);
         var activeTools = toolRepository.findAllActive();
-        assertThat(activeTools).hasSize(146);
+        assertThat(activeTools).hasSize(147);
         var activeIds = activeTools.stream().map(ToolDefinition::getId).collect(java.util.stream.Collectors.toSet());
         long realKh = translationRepository.findAll().stream()
                 .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && !Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() != null && !t.getName().isBlank())
                 .count();
-        assertThat(realKh).isGreaterThanOrEqualTo(146);
+        assertThat(realKh).isGreaterThanOrEqualTo(147);
         long placeholderKh = translationRepository.findAll().stream()
                 .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() == null)
                 .count();
-        assertThat(realKh + placeholderKh).isEqualTo(146);
+        assertThat(realKh + placeholderKh).isEqualTo(147);
     }
 
     @Test

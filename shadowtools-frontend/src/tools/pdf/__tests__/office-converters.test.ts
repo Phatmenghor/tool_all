@@ -5,14 +5,15 @@ import { MIGRATED_PDF_TOOLS } from "../catalog";
 import { formatNumberValue } from "@/tools/office/office-preview";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import JSZip from "jszip";
-import { excelToPdf, wordToPdf } from "../office-to-pdf";
+import { excelToPdf, pptxToPdf, wordToPdf } from "../office-to-pdf";
 import { joinLines, pdfToWord } from "../pdf-to-word";
 
 const dir = path.resolve(__dirname, "../../../../../test-pdfs");
 const read = (n: string) => new File([fs.readFileSync(path.join(dir, n))], n);
 
 describe("Office converters in the browser", () => {
-  it("registers word-to-pdf and excel-to-pdf as browser tools", () => {
+  it("registers word, excel and powerpoint to pdf as browser tools", () => {
+    expect(MIGRATED_PDF_TOOLS["powerpoint-to-pdf"]).toBeTruthy();
     expect(MIGRATED_PDF_TOOLS["word-to-pdf"]).toBeTruthy();
     expect(MIGRATED_PDF_TOOLS["excel-to-pdf"]).toBeTruthy();
   });
@@ -22,6 +23,10 @@ describe("Office converters in the browser", () => {
     expect(formatNumberValue(0.256, "0.0%")).toBe("25.6%");
     expect(formatNumberValue(1234.5, "$#,##0.00")).toBe("$1,234.50");
     expect(formatNumberValue(5, "General")).toBe("5");
+  });
+
+  it("rejects a file that is not a .pptx", async () => {
+    await expect(pptxToPdf(new File([new Uint8Array([1, 2, 3])], "x.pptx"), "x.pptx")).rejects.toThrow(/PowerPoint/);
   });
 
   it("rejects a non-zip Excel file", async () => {

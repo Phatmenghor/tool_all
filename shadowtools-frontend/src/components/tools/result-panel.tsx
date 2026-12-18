@@ -10,7 +10,7 @@ import { extraToolOf } from "@/lib/extra-tools";
 import { useEffect, useState } from "react";
 import { AlertTriangle, Check, CheckCircle2, ChevronDown, Copy, Download, Eye, FileArchive, ListChecks, Loader2, Maximize2, ShieldCheck } from "lucide-react";
 import { fileKind } from "@/components/tools/file-kind";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppDownloadMenu } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ArchiveGallery, MAX_GALLERY_BYTES } from "@/components/tools/archive-gallery";
@@ -187,10 +187,13 @@ function CopyBlock({ text, label }: { text: string; label: string }) {
   };
   return (
     <div className="space-y-2">
-      <pre data-testid="copy-block" tabIndex={0} aria-label={label} className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 font-mono text-xs leading-relaxed">{text}</pre>
-      <AppButton type="button" size="sm" variant="outline" className="gap-2" onClick={copy}>
-        {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? t("workspace.copied") : t("workspace.copy")}
-      </AppButton>
+      <pre data-testid="copy-block" tabIndex={0} aria-label={label} className="whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 font-mono text-xs leading-relaxed">{text}</pre>
+      <div className="flex flex-wrap items-center gap-2">
+        <AppButton type="button" size="sm" variant="outline" className="gap-2" onClick={copy}>
+          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? t("workspace.copied") : t("workspace.copy")}
+        </AppButton>
+        <AppDownloadMenu text={text} filename={`${label}.txt`} title={label} size="sm" variant="outline" />
+      </div>
     </div>
   );
 }
@@ -198,7 +201,7 @@ function CopyBlock({ text, label }: { text: string; label: string }) {
 function DataTable({ table, label, friendly = false }: { table: { columns: string[]; rows: Cell[][] }; label: string; friendly?: boolean }) {
   const shown = table.rows.slice(0, MAX_TABLE_ROWS);
   return (
-    <div className="max-h-80 overflow-auto rounded-lg border" tabIndex={0} role="region" aria-label={label}>
+    <div className="overflow-x-auto rounded-lg border" tabIndex={0} role="region" aria-label={label}>
       <table className="w-full min-w-max text-left text-xs">
         <thead className="sticky top-0 bg-muted"><tr>{table.columns.map((c) => <th key={c} scope="col" className="px-3 py-1.5 font-semibold">{friendly ? friendlyKey(c) : c}</th>)}</tr></thead>
         <tbody className="divide-y">
@@ -222,7 +225,7 @@ export function KeyValueReport({ data, friendly = false, swatches = false }: { d
             ))}
           </dl>
         )}
-        <pre className="max-h-[420px] overflow-auto whitespace-pre-wrap rounded-xl border bg-background p-4 text-sm leading-relaxed">
+        <pre className="whitespace-pre-wrap rounded-xl border bg-background p-4 text-sm leading-relaxed">
           {data.result}
         </pre>
       </div>
@@ -251,7 +254,7 @@ export function KeyValueReport({ data, friendly = false, swatches = false }: { d
         ) : typeof v === "object" && Object.keys(v as object).length > 0 ? (
           <div key={k} className="border-b py-1.5 sm:col-span-2">
             <dt className="mb-1 text-muted-foreground">{nice(k)}</dt>
-            <dd><pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 text-xs leading-relaxed">{JSON.stringify(v, null, 2)}</pre></dd>
+            <dd><pre className="whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 text-xs leading-relaxed">{JSON.stringify(v, null, 2)}</pre></dd>
           </div>
         ) : friendly && typeof v === "string" && (v.includes("\n") || v.length > 90) ? (
           <div key={k} className="border-b py-1.5 sm:col-span-2">
@@ -378,6 +381,15 @@ function TextResult({ url, filename }: { url: string; filename: string | null })
           <AppButton type="button" size="sm" variant="secondary" className="gap-2" onClick={copy}>
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />} {copied ? t("workspace.copied") : t("workspace.copy")}
           </AppButton>
+          <AppDownloadMenu
+            text={text}
+            filename={filename ?? "report.txt"}
+            title={filename ?? "Result"}
+            size="sm"
+            variant="outline"
+            label="Export"
+            data-testid="server-text-download-menu"
+          />
           <AppButton asChild size="sm" variant="soft">
             <a
               href={url}
@@ -392,7 +404,7 @@ function TextResult({ url, filename }: { url: string; filename: string | null })
         </div>
       </div>
       {downloading && <ActivityProgress label={t("workspace.downloading")} percent={downloadProgress} />}
-      <pre data-testid="text-result" tabIndex={0} aria-label={t("workspace.output")} className="max-h-[480px] overflow-auto whitespace-pre-wrap break-words rounded-xl border bg-background p-4 font-mono text-sm leading-relaxed">{shown}</pre>
+      <pre data-testid="text-result" tabIndex={0} aria-label={t("workspace.output")} className="whitespace-pre-wrap break-words rounded-xl border bg-background p-4 font-mono text-sm leading-relaxed">{shown}</pre>
       {text.length > MAX_SHOWN && <p className="text-xs text-muted-foreground">{t("workspace.truncated")}</p>}
       <FilePreviewModal target={textPreview} onClose={() => setTextPreview(null)} />
     </div>
@@ -435,6 +447,7 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
   const downloading = downloadProgress !== null;
   const isZip = /\.zip$/i.test(result.filename ?? "");
   const [zipLoading, setZipLoading] = useState(false);
+  const [savingJson, setSavingJson] = useState(false);
   const tooBigToUnpack = (result.sizeBytes ?? 0) > MAX_GALLERY_BYTES;
 
   useEffect(() => {
@@ -649,7 +662,7 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
         </details>
       )}
       {preview.length > 0 && (
-        <ul aria-label="Files inside" className="max-h-40 list-inside list-disc overflow-auto rounded-lg border bg-background/60 p-3 font-mono text-xs">
+        <ul aria-label="Files inside" className="list-inside list-disc rounded-lg border bg-background/60 p-3 font-mono text-xs">
           {preview.map((n, i) => <li key={i} className="break-all">{n}</li>)}
         </ul>
       )}
@@ -666,7 +679,14 @@ export function ResultPanel({ result, isJson, isText = false }: { result: JobRes
             format="json"
             download={{
               label: "Download JSON",
-              onDownload: () => saveBlobAs(new Blob([tablesToJson(editedTables)], { type: "application/json;charset=utf-8" }), result.filename ?? "extracted_tables.json"),
+              busy: savingJson,
+              onDownload: () => {
+                setSavingJson(true);
+                window.requestAnimationFrame(() => {
+                  try { saveBlobAs(new Blob([tablesToJson(editedTables)], { type: "application/json;charset=utf-8" }), result.filename ?? "extracted_tables.json"); }
+                  finally { window.setTimeout(() => setSavingJson(false), 400); }
+                });
+              },
             }}
           />
         )

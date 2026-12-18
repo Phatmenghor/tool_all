@@ -1,38 +1,43 @@
 "use client";
 
-import { Check, Copy, Maximize2, Terminal, X } from "lucide-react";
+import { Check, Copy, Maximize2, RotateCcw, Terminal, X } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { AppButton, AppCodeEditor, type CodeEditorLanguage } from "@/components/custom";
+import {
+  AppBadge,
+  AppButton,
+  AppCodeEditor,
+  AppDiffViewer,
+  AppDownloadMenu,
+  AppRegexHighlight,
+  AppSummaryGrid,
+  parseUnifiedDiff,
+  type CodeEditorLanguage,
+  type DiffRow,
+  type ParsedDiff,
+  type RegexMatchSpan,
+  type SummaryChip,
+  type SummaryRow,
+} from "@/components/custom";
 import { useFullscreenOverlay } from "@/hooks/use-fullscreen-overlay";
 import { cn } from "@/lib/utils";
 import type { UnixTimestampResult } from "@/tools/client/dev/net";
+
+export { parseUnifiedDiff, type DiffRow, type ParsedDiff, type SummaryChip, type SummaryRow };
 
 export interface DevResultViewProps {
   slug: string;
   text: string;
   filename?: string;
   doneBadge?: ReactNode;
+  loading?: boolean;
+  onClear?: () => void;
+  sourceInput?: string;
 }
 
 export interface TimestampResultViewProps {
   jsonText: string;
   doneBadge?: ReactNode;
-}
-
-export interface SummaryChip {
-  label: string;
-  count?: string;
-}
-
-export interface SummaryRow {
-  key: string;
-  label: string;
-  value: string;
-  kind?: "stat" | "prose" | "list" | "chips";
-  fullWidth?: boolean;
-  items?: string[];
-  chips?: SummaryChip[];
 }
 
 export const STRUCTURED_REPORT_SLUGS = new Set([
@@ -216,6 +221,48 @@ export function buildReadableSummaryRows(slug: string, data: Record<string, unkn
     }
   }
 
+  if (slug === "regex-tester") {
+    const flagsList = Array.isArray(data.flags) ? data.flags.map((f) => String(f)).filter(Boolean) : [];
+    const matchCount = Number(data.matchCount ?? 0);
+    const out: SummaryRow[] = [
+      makeTextRow("valid", "Status", data.valid ? "Valid" : "Invalid"),
+      makeTextRow("matchCount", "Matches Found", String(matchCount)),
+      makeTextRow("flags", "Flags", flagsList.length ? flagsList.join("") : "None"),
+      makeTextRow("pattern", "Pattern", String(data.pattern ?? "")),
+    ];
+    if (typeof data.note === "string" && data.note) {
+      out.push({ key: "note", label: "Note", value: data.note, kind: "prose", fullWidth: true });
+    }
+    if (typeof data.replaced === "string") {
+      out.push({ key: "replaced", label: "Replaced Output", value: data.replaced, kind: "prose", fullWidth: true });
+    }
+    if (Array.isArray(data.warnings) && data.warnings.length > 0) {
+      out.push({
+        key: "warnings",
+        label: `Warnings (${data.warnings.length})`,
+        value: data.warnings.map((w) => String(w)).join("\n"),
+        kind: "list",
+        fullWidth: true,
+        items: data.warnings.map((w) => String(w)),
+      });
+    }
+    const rawMatches = Array.isArray(data.matches) ? data.matches : [];
+    if (rawMatches.length === 0) {
+      out.push({ key: "matches", label: "Matches", value: "None (0)", kind: "stat" });
+    } else {
+      const items = rawMatches.map((item) => formatArrayItem(item));
+      out.push({
+        key: "matches",
+        label: `Matches (${rawMatches.length})`,
+        value: items.join("\n"),
+        kind: "list",
+        fullWidth: true,
+        items,
+      });
+    }
+    return out;
+  }
+
   const rows: SummaryRow[] = [];
   for (const [key, val] of Object.entries(data)) {
     if (val === undefined || val === null) continue;
@@ -268,7 +315,7 @@ export function buildReadableSummaryRows(slug: string, data: Record<string, unkn
 }
 
 /** Unified responsive result container for Developer Tools: 2-per-row Summary preview for structured reports, full-width code editor for code/text tools. */
-export function DevResultView({ slug, text, filename, doneBadge }: DevResultViewProps) {
+export function DevResultView({ slug, text, filename, doneBadge, loading = false, onClear, sourceInput }: DevResultViewProps) {
   const [draftText, setDraftText] = useState(text);
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -280,17 +327,30 @@ export function DevResultView({ slug, text, filename, doneBadge }: DevResultView
 
   const lang = useMemo(() => detectDevLanguage(slug, filename), [slug, filename]);
   const isStructured = STRUCTURED_REPORT_SLUGS.has(slug);
+  const isDiff = slug === "text-diff-checker";
 
   const summaryObj = useMemo(() => (isStructured ? parsePlainObject(text) : null), [isStructured, text]);
   const summaryRows = useMemo(
     () => (summaryObj ? buildReadableSummaryRows(slug, summaryObj) : []),
     [summaryObj, slug],
   );
+  const parsedDiff = useMemo(() => (isDiff ? parseUnifiedDiff(text) : null), [isDiff, text]);
+  const regexMatches = useMemo<RegexMatchSpan[]>(() => {
+    if (slug !== "regex-tester" || !summaryObj || !Array.isArray(summaryObj.matches)) return [];
+    return summaryObj.matches
+      .filter((m): m is Record<string, unknown> => Boolean(m) && typeof m === "object")
+      .map((m) => ({
+        index: Number(m.index ?? 0),
+        end: Number(m.end ?? 0),
+        match: String(m.match ?? ""),
+      }));
+  }, [slug, summaryObj]);
 
   const hasSummary = isStructured && summaryRows.length > 0;
-  const isFsSummary = fullscreen && hasSummary;
+  const hasCustomView = hasSummary || isDiff;
+  const isFsOverlay = fullscreen && hasCustomView;
   const exitFullscreen = useCallback(() => setFullscreen(false), []);
-  useFullscreenOverlay(isFsSummary, exitFullscreen);
+  useFullscreenOverlay(isFsOverlay, exitFullscreen);
 
   const statusPill =
     typeof summaryObj?.interpretedAs === "string"
@@ -300,7 +360,7 @@ export function DevResultView({ slug, text, filename, doneBadge }: DevResultView
   const targetFilename = filename || `${slug}.${lang === "yaml" ? "yaml" : lang === "csv" ? "csv" : lang === "sql" ? "sql" : lang === "diff" ? "diff" : lang === "json" ? "json" : "txt"}`;
 
   const handleCopy = async () => {
-    const content = hasSummary ? text : draftText;
+    const content = hasCustomView ? text : draftText;
     if (!content) return;
     try {
       await navigator?.clipboard?.writeText?.(content);
@@ -315,7 +375,7 @@ export function DevResultView({ slug, text, filename, doneBadge }: DevResultView
     <div
       className={cn(
         "overflow-hidden bg-muted/20",
-        isFsSummary ? "fixed inset-0 z-[9999] flex h-dvh w-screen flex-col rounded-none border-0 bg-background shadow-2xl" : "rounded-2xl border border-border/70",
+        isFsOverlay ? "fixed inset-0 z-[9999] flex h-dvh w-screen flex-col rounded-none border-0 bg-background shadow-2xl" : "rounded-2xl border border-border/70",
       )}
       data-testid="ts-ide-preview"
     >
@@ -324,112 +384,128 @@ export function DevResultView({ slug, text, filename, doneBadge }: DevResultView
           <Terminal className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <span className="font-semibold text-foreground">Result</span>
           {doneBadge}
-          {statusPill && (
-            <span className="max-w-full break-words rounded-md border border-border/60 bg-background/70 px-2 py-1 font-mono text-[11px] leading-none text-muted-foreground">
-              {statusPill}
-            </span>
+          {parsedDiff ? (
+            parsedDiff.identical ? (
+              <AppBadge
+                variant="secondary"
+                data-testid="diff-badge-identical"
+                className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-emerald-700 dark:text-emerald-300"
+              >
+                Identical
+              </AppBadge>
+            ) : (
+              <>
+                <AppBadge
+                  variant="secondary"
+                  data-testid="diff-badge-added"
+                  className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-emerald-700 dark:text-emerald-300"
+                >
+                  +{parsedDiff.added} added
+                </AppBadge>
+                <AppBadge
+                  variant="secondary"
+                  data-testid="diff-badge-removed"
+                  className="rounded-md bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-rose-700 dark:text-rose-300"
+                >
+                  -{parsedDiff.removed} removed
+                </AppBadge>
+              </>
+            )
+          ) : slug === "regex-tester" && summaryObj ? (
+            <AppBadge
+              variant="secondary"
+              data-testid="regex-match-badge"
+              className={cn(
+                "rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal",
+                Number(summaryObj.matchCount ?? 0) > 0
+                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                  : "bg-muted text-muted-foreground",
+              )}
+            >
+              {Number(summaryObj.matchCount ?? 0)} {Number(summaryObj.matchCount ?? 0) === 1 ? "match" : "matches"}
+            </AppBadge>
+          ) : (
+            statusPill && (
+              <AppBadge
+                variant="outline"
+                className="max-w-full break-words rounded-md border-border/60 bg-background/70 px-2 py-0.5 font-mono text-[11px] font-normal leading-normal text-muted-foreground"
+              >
+                {statusPill}
+              </AppBadge>
+            )
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          {hasSummary && (
+        {hasCustomView && (
+          <div className="flex shrink-0 items-center gap-1.5">
+            {onClear && (
+              <AppButton
+                type="button"
+                size="sm"
+                variant="outline"
+                data-testid="ts-clear-result"
+                title="Clear"
+                onClick={onClear}
+                leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+                className="h-8 gap-0 rounded-xl px-2 sm:gap-1.5 sm:px-2.5"
+              >
+                <span className="sr-only sm:not-sr-only">Clear</span>
+              </AppButton>
+            )}
             <AppButton
               type="button"
               size="sm"
               variant="outline"
               data-testid="ts-result-fullscreen"
+              title={fullscreen ? "Exit" : "Fullscreen"}
               aria-pressed={fullscreen}
               onClick={() => setFullscreen((f) => !f)}
               leftIcon={fullscreen ? <X className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-              className="h-8 rounded-xl px-2.5"
+              className="h-8 gap-0 rounded-xl px-2 sm:gap-1.5 sm:px-2.5"
             >
-              {fullscreen ? "Exit" : "Fullscreen"}
+              <span className="sr-only sm:not-sr-only">{fullscreen ? "Exit" : "Fullscreen"}</span>
             </AppButton>
-          )}
-          <AppButton
-            type="button"
-            size="sm"
-            variant="default"
-            data-testid="ts-copy-result"
-            onClick={() => void handleCopy()}
-            disabled={hasSummary ? !text : !draftText}
-            leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-            className="h-8 rounded-xl px-3 shadow-sm shadow-primary/25"
-          >
-            {copied ? "Copied" : "Copy"}
-          </AppButton>
-        </div>
+            <AppDownloadMenu
+              text={text}
+              data={summaryObj}
+              filename={targetFilename}
+              title={slug}
+              size="sm"
+              variant="outline"
+              disabled={!text}
+              iconOnlyMobile
+              data-testid="ts-download-menu"
+              className="h-8 rounded-xl px-2 sm:px-2.5"
+            />
+            <AppButton
+              type="button"
+              size="sm"
+              variant="default"
+              data-testid="ts-copy-result"
+              title={copied ? "Copied" : "Copy"}
+              onClick={() => void handleCopy()}
+              disabled={!text}
+              leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              className="h-8 gap-0 rounded-xl px-2.5 shadow-sm shadow-primary/25 sm:gap-1.5 sm:px-3"
+            >
+              <span className="sr-only sm:not-sr-only">{copied ? "Copied" : "Copy"}</span>
+            </AppButton>
+          </div>
+        )}
       </div>
 
-      <div className={cn("p-2.5 sm:p-3", hasSummary && (isFsSummary ? "min-h-0 flex-1 overflow-y-auto" : "max-h-[560px] overflow-y-auto"))}>
+      <div className={cn("p-2.5 sm:p-3", isFsOverlay && "min-h-0 flex-1 overflow-y-auto", hasCustomView && loading && "opacity-55 transition-opacity duration-150")}>
         {hasSummary ? (
-          <dl data-testid="ts-readable-list" className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            {summaryRows.map((row) => (
-              <div
-                key={row.key}
-                className={cn(
-                  "min-w-0 rounded-xl border border-border/60 bg-background/80 px-4 py-3",
-                  row.fullWidth && "md:col-span-2",
-                )}
-              >
-                {row.kind === "chips" && row.chips ? (
-                  <div>
-                    <dt className="text-xs font-medium text-muted-foreground">{row.label}</dt>
-                    <dd className="mt-2 flex flex-wrap gap-1.5">
-                      {row.chips.map((c, idx) => (
-                        <span
-                          key={`${c.label}-${idx}`}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-muted/35 px-2.5 py-1 text-xs font-medium text-foreground"
-                        >
-                          <span className="select-all">{c.label}</span>
-                          {c.count !== undefined && (
-                            <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-primary">
-                              {c.count}
-                            </span>
-                          )}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ) : row.kind === "list" && row.items ? (
-                  <div>
-                    <dt className="text-xs font-medium text-muted-foreground">{row.label}</dt>
-                    <dd className="mt-2">
-                      <ol className={cn("space-y-1.5", !isFsSummary && "max-h-72 overflow-y-auto pr-1")}>
-                        {row.items.map((item, idx) => (
-                          <li
-                            key={`${idx}-${item.slice(0, 24)}`}
-                            className="flex items-start gap-2.5 rounded-lg bg-muted/25 px-2.5 py-1.5"
-                          >
-                            <span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md bg-primary/12 px-1 font-mono text-[11px] font-semibold tabular-nums text-primary">
-                              {idx + 1}
-                            </span>
-                            <span className="select-all min-w-0 flex-1 whitespace-pre-wrap break-words font-mono text-xs font-medium leading-relaxed text-foreground">
-                              {item}
-                            </span>
-                          </li>
-                        ))}
-                      </ol>
-                    </dd>
-                  </div>
-                ) : row.kind === "prose" ? (
-                  <div className="space-y-1">
-                    <dt className="text-xs font-medium text-muted-foreground">{row.label}</dt>
-                    <dd className="select-all whitespace-pre-wrap break-words text-sm font-medium leading-relaxed text-foreground">
-                      {row.value}
-                    </dd>
-                  </div>
-                ) : (
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <dt className="text-xs font-medium text-muted-foreground">{row.label}</dt>
-                    <dd className="select-all whitespace-pre-wrap break-words font-mono text-sm font-semibold text-foreground sm:text-right">
-                      {row.value}
-                    </dd>
-                  </div>
-                )}
-              </div>
-            ))}
-          </dl>
+          slug === "regex-tester" && sourceInput !== undefined && sourceInput.length > 0 ? (
+            <div className="space-y-3">
+              <AppRegexHighlight text={sourceInput} matches={regexMatches} />
+              <AppSummaryGrid rows={summaryRows} data-testid="ts-readable-list" />
+            </div>
+          ) : (
+            <AppSummaryGrid rows={summaryRows} data-testid="ts-readable-list" />
+          )
+        ) : parsedDiff ? (
+          <AppDiffViewer diff={parsedDiff} />
         ) : (
           <AppCodeEditor
             value={draftText}
@@ -437,7 +513,9 @@ export function DevResultView({ slug, text, filename, doneBadge }: DevResultView
             originalValue={text}
             language={lang}
             downloadFilename={targetFilename}
-            minRows={18}
+            minRows={3}
+            loading={loading}
+            onClear={onClear}
             aria-label={`${slug} result editor`}
           />
         )}
@@ -445,7 +523,7 @@ export function DevResultView({ slug, text, filename, doneBadge }: DevResultView
     </div>
   );
 
-  return isFsSummary && typeof document !== "undefined" ? createPortal(panelNode, document.body) : panelNode;
+  return isFsOverlay && typeof document !== "undefined" ? createPortal(panelNode, document.body) : panelNode;
 }
 
 /** Backwards-compatible Timestamp Result wrapper around DevResultView. */

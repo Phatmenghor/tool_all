@@ -351,6 +351,11 @@ export function detectImageFmt(b: Uint8Array, nameHint = ""): string {
   if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpg";
   if (b.length >= 6 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) return "gif";
   if (b.length >= 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return "webp";
+  // HEIC / HEIF: an "ftyp" box naming a heic-family brand
+  if (b.length >= 12 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
+    const brand = String.fromCharCode(b[8], b[9], b[10], b[11]);
+    if (/^(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(brand)) return "heic";
+  }
   if (b.length >= 2 && b[0] === 0x42 && b[1] === 0x4d) return "bmp";
   if (b.length >= 4 && ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 0x2a && b[3] === 0x00) || (b[0] === 0x4d && b[1] === 0x4d && b[2] === 0x00 && b[3] === 0x2a))) return "tiff";
   if (b.length >= 4 && b[0] === 0x00 && b[1] === 0x00 && b[2] === 0x01 && b[3] === 0x00) return "ico";
@@ -806,6 +811,18 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
         }
       }
       return { frames, format: "GIF", mode: "P", dpi: null, hasAlpha: frames.some(hasTransparency) };
+    }
+    if (fmt === "heic" || fmt === "heif") {
+      // iPhone photos: decoded by a small WebAssembly build of libheif, loaded only when needed
+      const { default: decode } = (await import("heic-decode")) as unknown as { default: (o: { buffer: Uint8Array }) => Promise<{ width: number; height: number; data: Uint8ClampedArray }> };
+      let img;
+      try {
+        img = await decode({ buffer: bytes });
+      } catch {
+        throw xErr("INVALID_IMAGE", "This HEIC file could not be read. It may be damaged or use an unsupported variant.");
+      }
+      checkDim(img.width, img.height);
+      return { frames: [{ width: img.width, height: img.height, rgba: new Uint8Array(img.data.buffer, img.data.byteOffset, img.data.byteLength).slice() }], format: "HEIC", mode: "RGB", dpi: null, hasAlpha: false };
     }
     if (fmt === "ico") {
       const all = await decodeIcoAll(bytes);

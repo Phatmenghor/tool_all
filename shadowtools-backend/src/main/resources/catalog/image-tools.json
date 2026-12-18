@@ -266,7 +266,7 @@
     "khShortDesc": "បំលែងរូបភាព HEIC ទៅជា JPG យ៉ាងលឿន។ ប្រើបានជាមួយរូបថត iPhone។",
     "limitations": "Up to 20 images per run. Animated images use their first frame unless you choose to keep every frame.",
     "group": "convert",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "heic-to-jpg",
     "status": "READY",
     "sortOrder": 7,
@@ -493,7 +493,7 @@
           "name": "mode",
           "label": "Resize by",
           "type": "select",
-          "default": "pixels",
+          "default": "percent",
           "options": [
             {
               "value": "pixels",
@@ -532,7 +532,7 @@
           "type": "number",
           "min": 1,
           "max": 1000,
-          "default": 50
+          "default": 100
         },
         {
           "name": "no_upscale",
@@ -597,7 +597,7 @@
           "type": "number",
           "min": 0,
           "max": 100000,
-          "default": 10
+          "default": 0
         },
         {
           "name": "y",
@@ -605,7 +605,7 @@
           "type": "number",
           "min": 0,
           "max": 100000,
-          "default": 10
+          "default": 0
         },
         {
           "name": "width",
@@ -613,7 +613,7 @@
           "type": "number",
           "min": 0.01,
           "max": 100000,
-          "default": 80
+          "default": 100
         },
         {
           "name": "height",
@@ -621,7 +621,7 @@
           "type": "number",
           "min": 0.01,
           "max": 100000,
-          "default": 80
+          "default": 100
         }
       ],
       "output": "jpg|png|webp|gif|bmp|tiff"
@@ -965,16 +965,46 @@
           "type": "select",
           "default": "diagonal",
           "options": [
-            { "value": "diagonal", "label": "Diagonal" },
-            { "value": "horizontal", "label": "Horizontal" },
-            { "value": "tiled", "label": "Grid — Diagonal tiles" },
-            { "value": "tiled-straight", "label": "Grid — Straight tiles" },
-            { "value": "tiled-stagger", "label": "Grid — Staggered tiles" },
-            { "value": "tiled-dense", "label": "Grid — Dense tiles" },
-            { "value": "stamp-red", "label": "Stamp — Red stamp" },
-            { "value": "stamp-green", "label": "Stamp — Approved stamp" },
-            { "value": "ribbon", "label": "Band — Diagonal ribbon" },
-            { "value": "banner", "label": "Band — Horizontal banner" }
+            {
+              "value": "diagonal",
+              "label": "Diagonal"
+            },
+            {
+              "value": "horizontal",
+              "label": "Horizontal"
+            },
+            {
+              "value": "tiled",
+              "label": "Grid — Diagonal tiles"
+            },
+            {
+              "value": "tiled-straight",
+              "label": "Grid — Straight tiles"
+            },
+            {
+              "value": "tiled-stagger",
+              "label": "Grid — Staggered tiles"
+            },
+            {
+              "value": "tiled-dense",
+              "label": "Grid — Dense tiles"
+            },
+            {
+              "value": "stamp-red",
+              "label": "Stamp — Red stamp"
+            },
+            {
+              "value": "stamp-green",
+              "label": "Stamp — Approved stamp"
+            },
+            {
+              "value": "ribbon",
+              "label": "Band — Diagonal ribbon"
+            },
+            {
+              "value": "banner",
+              "label": "Band — Horizontal banner"
+            }
           ]
         },
         {
@@ -983,10 +1013,22 @@
           "type": "select",
           "default": "sans",
           "options": [
-            { "value": "sans", "label": "Sans bold" },
-            { "value": "serif", "label": "Serif bold" },
-            { "value": "mono", "label": "Monospace bold" },
-            { "value": "script", "label": "Serif italic" }
+            {
+              "value": "sans",
+              "label": "Sans bold"
+            },
+            {
+              "value": "serif",
+              "label": "Serif bold"
+            },
+            {
+              "value": "mono",
+              "label": "Monospace bold"
+            },
+            {
+              "value": "script",
+              "label": "Serif italic"
+            }
           ]
         },
         {
@@ -1043,10 +1085,22 @@
           "type": "select",
           "default": "keep",
           "options": [
-            { "value": "keep", "label": "Same as original" },
-            { "value": "jpg", "label": "JPG" },
-            { "value": "png", "label": "PNG" },
-            { "value": "webp", "label": "WebP" }
+            {
+              "value": "keep",
+              "label": "Same as original"
+            },
+            {
+              "value": "jpg",
+              "label": "JPG"
+            },
+            {
+              "value": "png",
+              "label": "PNG"
+            },
+            {
+              "value": "webp",
+              "label": "WebP"
+            }
           ]
         },
         {

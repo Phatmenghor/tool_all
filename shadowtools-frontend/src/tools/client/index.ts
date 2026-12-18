@@ -16,6 +16,8 @@ const CATEGORY_ENGINES: Record<ClientCategory, () => Promise<Record<string, Repo
   "data-csv-tools": () => import("./csv").then((m) => m.CSV_ENGINES),
   "file-archive-tools": () => import("./archive").then((m) => m.ARCHIVE_ENGINES),
   "image-tools": () => import("./image").then((m) => m.IMAGE_ENGINES),
+  "video-tools": () => import("./video").then((m) => m.VIDEO_ENGINES),
+  "audio-tools": () => import("./audio").then((m) => m.AUDIO_ENGINES),
   "document-office-tools": () => import("./office").then((m) => m.OFFICE_ENGINES),
 };
 

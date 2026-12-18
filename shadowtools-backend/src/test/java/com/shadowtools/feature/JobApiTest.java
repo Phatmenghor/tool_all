@@ -132,7 +132,7 @@ class JobApiTest extends AbstractApiTest {
         mvc.perform(job("no-such-tool", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
         mvc.perform(job("summarize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound());
         mvc.perform(job("optimize-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isNotFound()); // archived
-        mvc.perform(job("powerpoint-to-pdf", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())          // implemented SERVER_PYTHON tool, but stub worker does not report it
+        mvc.perform(job("powerpoint-to-images", "{}", ip(), pdf("a.pdf"))).andExpect(status().isServiceUnavailable())          // implemented SERVER_PYTHON tool, but stub worker does not report it
                 .andExpect(jsonPath("$.data.errorCode").value("TOOL_UNAVAILABLE"));
         assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process"))).isEmpty();             // never reached the worker
     }
@@ -181,7 +181,7 @@ class JobApiTest extends AbstractApiTest {
         JsonNode d = body(mvc.perform(admin(get("/api/v1/admin/dashboard"))).andExpect(status().isOk()).andReturn()).path("data");
         assertThat(d.path("workerReachable").asBoolean()).isTrue();
         assertThat(d.path("jobsLast24h").asInt()).isGreaterThanOrEqualTo(1);
-        assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(146);
+        assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(147);
         assertThat(d.path("topTools7d")).isNotEmpty();
     }
 

@@ -1,15 +1,12 @@
 "use client";
 
-/* Visual page chooser shared by PDF page tools: 1-line dynamic row with "..." overflow, multi-PDF selector, and full-page review modal. */
-import { ArrowDownUp, Ban, CheckCheck, FlipHorizontal2, RotateCcw } from "lucide-react";
+/* Page chooser shared by PDF page tools: plain numbered buttons (no thumbnails), quick buttons, a range box and a multi-PDF selector. */
+import { ArrowDownUp, Ban, FlipHorizontal2, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { AppButton, AppInput } from "@/components/custom";
-import { SingleRowOverflowGrid } from "@/components/tools/single-row-grid";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
 import { cn } from "@/lib/utils";
 import { PdfFileSwitcher } from "./pdf-file-switcher";
-import { PdfPagePreviewButton, PdfPageThumb } from "./pdf-page-thumb";
-import { PdfPagePreviewModal } from "./pdf-page-preview-modal";
 
 export interface PagePickerFileItem {
   id: string;
@@ -48,6 +45,9 @@ export function pagesToSpec(pages: number[]): string {
   return out.join(", ");
 }
 
+/** Page numbers drawn at first; the rest appear on request so a 500-page PDF stays light. */
+const PAGE_STEP = 60;
+
 export function PagePicker({
   file,
   pageCount,
@@ -75,9 +75,9 @@ export function PagePicker({
   const displayFileCount = Math.max(fileCount, pdfItems.length);
 
   const [text, setText] = useState(value);
+  const [limit, setLimit] = useState(PAGE_STEP);
   const [dragFrom, setDragFrom] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState<number | null>(null);
-  const [previewPage, setPreviewPage] = useState<number | null>(null);
 
   useEffect(() => {
     setText(value);
@@ -153,16 +153,12 @@ export function PagePicker({
       <PdfFileSwitcher
         items={pdfItems}
         index={safeIdx}
-        onIndexChange={(idx) => {
-          setPdfIdx(idx);
-          setPreviewPage(null);
-        }}
+        onIndexChange={(i) => { setPdfIdx(i); setLimit(PAGE_STEP); }}
       />
 
       <div className="flex flex-wrap items-center gap-1 rounded-xl border border-border/70 bg-muted/30 p-1.5">
         {mode === "select" ? (
           <>
-            {tool("All", <CheckCheck className="h-4 w-4" />, () => setSel(all))}
             {tool("None", <Ban className="h-4 w-4" />, () => setSel([]))}
             {tool("Odd", <span className="text-xs font-bold">1·3</span>, () => setSel(all.filter((n) => n % 2 === 1)))}
             {tool("Even", <span className="text-xs font-bold">2·4</span>, () => setSel(all.filter((n) => n % 2 === 0)))}
@@ -189,46 +185,28 @@ export function PagePicker({
         />
       </div>
 
-      <SingleRowOverflowGrid
-        items={listSource}
-        keyOf={(n) => n}
-        itemNoun="page"
-        resetKey={activeFile}
-        disabled={disabled}
-        role={mode === "select" ? "group" : "list"}
-        ariaLabel="Pages"
-        renderItem={(n, idx) => {
+      <div role={mode === "select" ? "group" : "list"} aria-label="Pages" className="flex flex-wrap gap-2">
+        {listSource.slice(0, limit).map((n, idx) => {
           const on = selected.has(n);
           return mode === "select" ? (
-            <div
+            <button
+              key={n}
+              type="button"
+              disabled={disabled}
+              aria-pressed={on}
+              aria-label={`Page ${n}`}
+              data-testid={`pick-page-${n}`}
+              onClick={() => toggle(n)}
               className={cn(
-                "group relative rounded-xl border p-1.5 transition",
-                on ? "border-primary bg-primary/10 ring-2 ring-primary/40" : "border-border/70 hover:border-primary/50",
+                "h-9 min-w-9 rounded-lg border px-2.5 text-sm font-medium tabular-nums transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-60",
+                on ? "border-primary bg-primary text-primary-foreground" : "border-border/70 bg-muted/30 text-foreground hover:border-primary/50",
               )}
             >
-              <PdfPagePreviewButton page={n} disabled={disabled} onClick={() => setPreviewPage(n)} />
-              <button
-                type="button"
-                disabled={disabled}
-                aria-pressed={on}
-                aria-label={`Page ${n}`}
-                data-testid={`pick-page-${n}`}
-                onClick={() => toggle(n)}
-                className="block w-full space-y-1 text-center focus:outline-none"
-              >
-                <PdfPageThumb file={activeFile} page={n} className={on ? "border-primary" : "border-border"}>
-                  {on && <span className="absolute inset-0 bg-primary/20" aria-hidden="true" />}
-                  {on && (
-                    <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
-                      ✓
-                    </span>
-                  )}
-                </PdfPageThumb>
-                <span className={cn("block text-[11px] font-medium tabular-nums", on && "text-primary")}>{n}</span>
-              </button>
-            </div>
+              {n}
+            </button>
           ) : (
             <div
+              key={n}
               role="listitem"
               draggable={!disabled}
               data-testid={`order-page-${idx}`}
@@ -251,39 +229,26 @@ export function PagePicker({
                 setDragOver(null);
               }}
               className={cn(
-                "group relative cursor-grab space-y-1 rounded-xl border p-1.5 text-center transition active:cursor-grabbing",
-                dragOver === idx && dragFrom !== idx ? "border-primary bg-primary/10" : "border-border/70",
+                "h-9 cursor-grab rounded-lg border px-2.5 text-sm font-medium tabular-nums leading-9 transition active:cursor-grabbing",
+                dragOver === idx && dragFrom !== idx ? "border-primary bg-primary/10" : "border-border/70 bg-muted/30",
                 dragFrom === idx && "opacity-40",
               )}
             >
-              <PdfPagePreviewButton page={n} disabled={disabled} onClick={() => setPreviewPage(n)} />
-              <PdfPageThumb file={activeFile} page={n} className="border-border" />
-              <span className="block text-[11px] font-medium tabular-nums">
-                {n}
-                <span className="text-muted-foreground"> → {idx + 1}</span>
-              </span>
+              {n}
+              <span className="text-muted-foreground"> → {idx + 1}</span>
             </div>
           );
-        }}
-      />
+        })}
+        {listSource.length > limit && (
+          <button type="button" data-testid="page-picker-more" onClick={() => setLimit((l) => l + PAGE_STEP)} className="h-9 rounded-lg border border-dashed border-border px-3 text-sm text-muted-foreground hover:text-foreground">
+            {listSource.length - limit} more… Show more
+          </button>
+        )}
+      </div>
 
       <p className="truncate text-xs text-muted-foreground" aria-live="polite">
         {summary}{displayFileCount > 1 ? ` · Applies to all ${displayFileCount} PDFs.` : ""}
       </p>
-
-      <PdfPagePreviewModal
-        file={activeFile}
-        fileName={activeItem.name}
-        pageCount={activePageCount}
-        page={previewPage}
-        onPageChange={setPreviewPage}
-        items={pdfItems}
-        pdfIndex={safeIdx}
-        onPdfIndexChange={setPdfIdx}
-        selectable={mode === "select"}
-        isSelected={previewPage !== null && selected.has(previewPage)}
-        onToggleSelected={toggle}
-      />
     </div>
   );
 }

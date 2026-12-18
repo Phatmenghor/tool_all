@@ -16,7 +16,11 @@ export {
   buildReadableSummaryRows,
   detectDevLanguage,
   parseTimestampResult,
+  parseUnifiedDiff,
   type DevResultViewProps,
+  type DiffRow,
+  type ParsedDiff,
+  type SummaryChip,
   type SummaryRow,
   type TimestampResultViewProps,
 } from "./dev-timestamp-assist";

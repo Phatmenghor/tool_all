@@ -406,8 +406,8 @@ export function TableResultEditor({
 
           <div
             className={cn(
-              "overflow-auto rounded-xl border border-border/70 bg-background",
-              isModal ? "min-h-0 flex-1" : "max-h-[380px] sm:max-h-[420px]",
+              "rounded-xl border border-border/70 bg-background",
+              isModal ? "min-h-0 flex-1 overflow-auto" : "overflow-x-auto",
             )}
           >
             <table className="w-full min-w-max border-collapse text-left text-xs">

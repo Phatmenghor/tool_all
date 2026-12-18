@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Eye, RotateCcw, Sparkles } from "lucide-react";
-import { AppAlert, AppAlertTitle, AppButton, AppCard } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppButton, AppCard, ToolResultSkeleton } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { FileDropzone } from "@/components/tools/file-dropzone";
@@ -242,12 +242,18 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
       <FilePreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
 
       {(phase === "uploading" || phase === "processing") && (
-        <ActivityProgress
-          label={phase === "uploading" ? t("workspace.uploading") : t("workspace.processing")}
-          detail={phase === "processing" ? t(isText ? "workspace.processingText" : "workspace.processingLong") : undefined}
-          percent={progress}
-          totalBytes={phase === "uploading" ? files.reduce((s, f) => s + f.size, 0) : undefined}
-        />
+        <>
+          <ActivityProgress
+            label={phase === "uploading" ? t("workspace.uploading") : t("workspace.processing")}
+            detail={phase === "processing" ? t(isText ? "workspace.processingText" : "workspace.processingLong") : undefined}
+            percent={progress}
+            totalBytes={phase === "uploading" ? files.reduce((s, f) => s + f.size, 0) : undefined}
+          />
+          <ToolResultSkeleton
+            variant={isText ? "editor" : isJson ? "summary" : "files"}
+            rows={Math.max(1, files.length)}
+          />
+        </>
       )}
 
       {phase === "error" && error && (

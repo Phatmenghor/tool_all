@@ -50,4 +50,17 @@ class ToolContentSeedTest {
         legacy.setQuestionEn("How do I merge two files?");
         assertThat(ToolContentSeeder.isLegacyFaq(legacy)).isFalse();
     }
+
+    @Test
+    void onlyRowsNoAdminHasTouchedFollowTheSeed() {
+        ToolFaq row = new ToolFaq();
+        row.setCreatedBy("system");
+        row.setUpdatedBy("system");
+        assertThat(ToolContentSeeder.isUntouched(row)).isTrue();
+        row.setUpdatedBy("admin@example.com");
+        assertThat(ToolContentSeeder.isUntouched(row)).isFalse();
+        row.setCreatedBy("admin@example.com");
+        row.setUpdatedBy("system");
+        assertThat(ToolContentSeeder.isUntouched(row)).isFalse();
+    }
 }

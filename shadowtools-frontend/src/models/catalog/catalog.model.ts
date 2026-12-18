@@ -56,6 +56,8 @@ export interface OptionField {
   default?: string | number | boolean;
   min?: number;
   max?: number;
+  /** Quick-pick values under a number box; leave out to use the shared list for the field name. */
+  presets?: { value: number; label?: string }[];
   help?: string;
   /** Khmer copy (falls back to the English field when blank). */
   labelKh?: string;

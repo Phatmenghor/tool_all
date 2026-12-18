@@ -5,27 +5,26 @@
     "categoryCode": "cat_video",
     "name": "Video Format Converter",
     "khName": "ឧបករណ៍បំលែងទ្រង់ទ្រាយវីដេអូ",
-    "shortDescription": "Convert a video to MP4, WebM, MOV, MKV or AVI with H.264 or VP9 video and AAC or Opus audio, with a quality choice and an optional smaller size.",
+    "shortDescription": "Convert a video to MP4, WebM, MOV, MKV, M4V or TS with a quality choice, a smaller size and a frame rate, or remove the sound.",
     "khShortDesc": "បំលែងវីដេអូទៅជា MP4 WebM MOV MKV ឬ AVI ជាមួយវីដេអូ H.264 ឬ VP9 និងសំឡេង AAC ឬ Opus ជាមួយជម្រើសគុណភាព និងទំហំតូចជាងបើចង់។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos (the file's real content is checked, so a renamed file is refused). Videos can be up to 20 minutes and 4096 x 4096 pixels, at up to 120 frames per second. Files are processed on our server with ffmpeg and deleted shortly afterwards.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "convert",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-format-converter",
     "status": "READY",
     "sortOrder": 1,
     "definition": {
       "files": {
-        "label": "Video file",
+        "label": "Video files (up to 10)",
         "accept": [
           ".mp4",
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 1,
-        "max": 1
+        "max": 10
       },
       "options": [
         {
@@ -51,8 +50,14 @@
               "label": "MKV (Matroska)"
             },
             {
-              "value": "avi",
-              "label": "AVI (older players)"
+              "value": "m4v",
+              "label": "M4V (Apple devices)",
+              "labelKh": "M4V (Apple devices)"
+            },
+            {
+              "value": "ts",
+              "label": "TS (streaming / TV)",
+              "labelKh": "TS (streaming / TV)"
             }
           ]
         },
@@ -60,7 +65,7 @@
           "name": "quality",
           "label": "Quality",
           "type": "select",
-          "default": "medium",
+          "default": "high",
           "options": [
             {
               "value": "high",
@@ -107,6 +112,54 @@
               "label": "240p"
             }
           ]
+        },
+        {
+          "name": "fps",
+          "label": "Frame rate",
+          "labelKh": "ចំនួនហ្វ្រេមក្នុងមួយវិនាទី",
+          "type": "select",
+          "default": "0",
+          "options": [
+            {
+              "value": "0",
+              "label": "Keep original",
+              "labelKh": "រក្សាដូចដើម"
+            },
+            {
+              "value": "24",
+              "label": "24 fps",
+              "labelKh": "24 fps"
+            },
+            {
+              "value": "30",
+              "label": "30 fps",
+              "labelKh": "30 fps"
+            },
+            {
+              "value": "60",
+              "label": "60 fps",
+              "labelKh": "60 fps"
+            }
+          ]
+        },
+        {
+          "name": "audio",
+          "label": "Sound",
+          "labelKh": "សំឡេង",
+          "type": "select",
+          "default": "keep",
+          "options": [
+            {
+              "value": "keep",
+              "label": "Keep sound",
+              "labelKh": "រក្សាសំឡេង"
+            },
+            {
+              "value": "remove",
+              "label": "Remove sound",
+              "labelKh": "ដកសំឡេងចេញ"
+            }
+          ]
         }
       ],
       "output": "video"
@@ -118,45 +171,28 @@
     "categoryCode": "cat_video",
     "name": "Video Compressor & Target Size",
     "khName": "ឧបករណ៍បង្រួមវីដេអូ និងកំណត់ទំហំគោលដៅ",
-    "shortDescription": "Shrink a video by quality, or aim for a target file size such as Discord, WhatsApp, email or a custom number of megabytes using a two-pass encode.",
+    "shortDescription": "Shrink a video by quality, or aim for a target file size such as Discord, WhatsApp, email or a custom number of megabytes.",
     "khShortDesc": "បង្រួមវីដេអូតាមគុណភាព ឬកំណត់ទំហំឯកសារគោលដៅដូចជា Discord WhatsApp អ៊ីមែល ឬចំនួន MB ផ្ទាល់ខ្លួន ដោយប្រើការអ៊ិនកូដពីរដង។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos (the file's real content is checked, so a renamed file is refused). Videos can be up to 20 minutes and 4096 x 4096 pixels, at up to 120 frames per second. Files are processed on our server with ffmpeg and deleted shortly afterwards.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "convert",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-compressor-target-size",
     "status": "READY",
     "sortOrder": 2,
     "definition": {
       "files": {
-        "label": "Video file",
+        "label": "Video files (up to 10)",
         "accept": [
           ".mp4",
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 1,
-        "max": 1
+        "max": 10
       },
       "options": [
-        {
-          "name": "mode",
-          "label": "How to shrink",
-          "type": "select",
-          "default": "target",
-          "options": [
-            {
-              "value": "quality",
-              "label": "By quality (CRF)"
-            },
-            {
-              "value": "target",
-              "label": "To a target size"
-            }
-          ]
-        },
         {
           "name": "preset",
           "label": "Target for",
@@ -192,26 +228,6 @@
           "min": 0.1,
           "max": 2000,
           "default": 5
-        },
-        {
-          "name": "quality",
-          "label": "Quality (for 'By quality')",
-          "type": "select",
-          "default": "low",
-          "options": [
-            {
-              "value": "high",
-              "label": "High quality (bigger file)"
-            },
-            {
-              "value": "medium",
-              "label": "Balanced"
-            },
-            {
-              "value": "low",
-              "label": "Small file (lower quality)"
-            }
-          ]
         },
         {
           "name": "height",
@@ -255,27 +271,26 @@
     "categoryCode": "cat_video",
     "name": "Video Trimmer & Cutter",
     "khName": "ឧបករណ៍កាត់វីដេអូ",
-    "shortDescription": "Cut a clip out of a video between a start and an end time. Fast mode copies the video without re-encoding; accurate mode re-encodes for a frame-exact cut.",
+    "shortDescription": "Cut a clip out of a video between a start and an end time, and open or close it with an animation (fade, slide, wipe, circle, zoom).",
     "khShortDesc": "កាត់ឈុតមួយពីវីដេអូរវាងពេលចាប់ផ្តើម និងពេលបញ្ចប់។ របៀបលឿនចម្លងវីដេអូដោយមិនអ៊ិនកូដឡើងវិញ របៀបត្រឹមត្រូវអ៊ិនកូដឡើងវិញដើម្បីកាត់ត្រឹមស៊ុម។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos of up to 20 minutes. Every job has a time limit, so very long or very large videos may be refused. Re-encoding can lower quality slightly. Files are deleted shortly after processing.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "edit",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-trimmer-cutter",
     "status": "READY",
     "sortOrder": 3,
     "definition": {
       "files": {
-        "label": "Video file",
+        "label": "Video files (up to 10)",
         "accept": [
           ".mp4",
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 1,
-        "max": 1
+        "max": 10
       },
       "options": [
         {
@@ -297,40 +312,109 @@
           "example": "0:01"
         },
         {
-          "name": "mode",
-          "label": "Cut method",
+          "name": "intro",
+          "label": "Animation at the start",
           "type": "select",
-          "default": "accurate",
+          "default": "none",
           "options": [
             {
-              "value": "fast",
-              "label": "Fast (no re-encode, nearest keyframe)"
+              "value": "none",
+              "label": "None (plain cut)"
             },
             {
-              "value": "accurate",
-              "label": "Accurate (re-encode)"
+              "value": "fade",
+              "label": "Fade from / to black"
+            },
+            {
+              "value": "dip",
+              "label": "Dip"
+            },
+            {
+              "value": "slide_left",
+              "label": "Slide left"
+            },
+            {
+              "value": "slide_right",
+              "label": "Slide right"
+            },
+            {
+              "value": "slide_up",
+              "label": "Slide up"
+            },
+            {
+              "value": "slide_down",
+              "label": "Slide down"
+            },
+            {
+              "value": "wipe",
+              "label": "Wipe"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            },
+            {
+              "value": "zoom",
+              "label": "Zoom"
             }
           ]
         },
         {
-          "name": "quality",
-          "label": "Quality (accurate mode)",
+          "name": "outro",
+          "label": "Animation at the end",
           "type": "select",
-          "default": "high",
+          "default": "none",
           "options": [
             {
-              "value": "high",
-              "label": "High quality (bigger file)"
+              "value": "none",
+              "label": "None (plain cut)"
             },
             {
-              "value": "medium",
-              "label": "Balanced"
+              "value": "fade",
+              "label": "Fade from / to black"
             },
             {
-              "value": "low",
-              "label": "Small file (lower quality)"
+              "value": "dip",
+              "label": "Dip"
+            },
+            {
+              "value": "slide_left",
+              "label": "Slide left"
+            },
+            {
+              "value": "slide_right",
+              "label": "Slide right"
+            },
+            {
+              "value": "slide_up",
+              "label": "Slide up"
+            },
+            {
+              "value": "slide_down",
+              "label": "Slide down"
+            },
+            {
+              "value": "wipe",
+              "label": "Wipe"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            },
+            {
+              "value": "zoom",
+              "label": "Zoom"
             }
           ]
+        },
+        {
+          "name": "anim_s",
+          "label": "Animation length (seconds)",
+          "type": "number",
+          "default": 0.5,
+          "min": 0.2,
+          "max": 3,
+          "required": false
         }
       ],
       "output": "video"
@@ -342,11 +426,11 @@
     "categoryCode": "cat_video",
     "name": "Video Merger & Concatenator",
     "khName": "ឧបករណ៍ភ្ជាប់វីដេអូ",
-    "shortDescription": "Join 2 to 10 video clips into one. Clips are matched to the same size, frame rate and sound so they play together smoothly, and clips with no audio get silence.",
+    "shortDescription": "Join 2 to 10 video clips into one, in the order you upload them, with an animated transition between clips (fade, slide, wipe, circle, zoom and more).",
     "khShortDesc": "ភ្ជាប់ឈុតវីដេអូ 2 ដល់ 10 ទៅជាមួយ។ ឈុតត្រូវបានកែឱ្យមានទំហំ ល្បឿនស៊ុម និងសំឡេងដូចគ្នា ហើយឈុតគ្មានសំឡេងទទួលបានភាពស្ងាត់។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos of up to 20 minutes. Every job has a time limit, so very long or very large videos may be refused. Re-encoding can lower quality slightly. Files are deleted shortly after processing.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "edit",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-merger-concatenator",
     "status": "READY",
     "sortOrder": 4,
@@ -358,13 +442,73 @@
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 2,
         "max": 10
       },
       "options": [
+        {
+          "name": "transition",
+          "label": "Animation between clips",
+          "type": "select",
+          "default": "fade",
+          "options": [
+            {
+              "value": "fade",
+              "label": "Fade (crossfade)"
+            },
+            {
+              "value": "dip",
+              "label": "Dip to black"
+            },
+            {
+              "value": "slide_left",
+              "label": "Slide left"
+            },
+            {
+              "value": "slide_right",
+              "label": "Slide right"
+            },
+            {
+              "value": "slide_up",
+              "label": "Slide up"
+            },
+            {
+              "value": "slide_down",
+              "label": "Slide down"
+            },
+            {
+              "value": "wipe",
+              "label": "Wipe"
+            },
+            {
+              "value": "circle",
+              "label": "Circle reveal"
+            },
+            {
+              "value": "zoom",
+              "label": "Zoom"
+            },
+            {
+              "value": "mixed",
+              "label": "Mixed (a different one at each cut)"
+            },
+            {
+              "value": "none",
+              "label": "None (hard cut)"
+            }
+          ]
+        },
+        {
+          "name": "transition_s",
+          "label": "Animation length (seconds)",
+          "type": "number",
+          "default": 0.5,
+          "min": 0.2,
+          "max": 3,
+          "required": false
+        },
         {
           "name": "size",
           "label": "Output size",
@@ -394,30 +538,6 @@
           ]
         },
         {
-          "name": "fps",
-          "label": "Frame rate",
-          "type": "select",
-          "default": "30",
-          "options": [
-            {
-              "value": "24",
-              "label": "24"
-            },
-            {
-              "value": "25",
-              "label": "25"
-            },
-            {
-              "value": "30",
-              "label": "30"
-            },
-            {
-              "value": "60",
-              "label": "60"
-            }
-          ]
-        },
-        {
           "name": "to",
           "label": "Save as",
           "type": "select",
@@ -440,26 +560,6 @@
               "label": "MKV (Matroska)"
             }
           ]
-        },
-        {
-          "name": "quality",
-          "label": "Quality",
-          "type": "select",
-          "default": "medium",
-          "options": [
-            {
-              "value": "high",
-              "label": "High quality (bigger file)"
-            },
-            {
-              "value": "medium",
-              "label": "Balanced"
-            },
-            {
-              "value": "low",
-              "label": "Small file (lower quality)"
-            }
-          ]
         }
       ],
       "output": "video"
@@ -471,68 +571,99 @@
     "categoryCode": "cat_video",
     "name": "Video Resizer & Aspect Ratio Cropper",
     "khName": "ឧបករណ៍ប្តូរទំហំ និងកាត់សមាមាត្រវីដេអូ",
-    "shortDescription": "Resize a video or change its aspect ratio for YouTube, Reels, TikTok or Instagram by cropping the middle, adding bars, or stretching.",
+    "shortDescription": "Resize a video or change its aspect ratio for YouTube, Facebook, Instagram, TikTok, Reels, Shorts, Pinterest or X, up to 4K. Crop the middle, add bars, or stretch.",
     "khShortDesc": "ប្តូរទំហំវីដេអូ ឬប្តូរសមាមាត្រសម្រាប់ YouTube Reels TikTok ឬ Instagram ដោយកាត់ពាក់កណ្តាល បន្ថែមរបារ ឬលាតសន្ធឹង។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos of up to 20 minutes. Every job has a time limit, so very long or very large videos may be refused. Re-encoding can lower quality slightly. Files are deleted shortly after processing.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "edit",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-resizer-aspect-ratio-cropper",
     "status": "READY",
     "sortOrder": 5,
     "definition": {
       "files": {
-        "label": "Video file",
+        "label": "Video files (up to 10)",
         "accept": [
           ".mp4",
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 1,
-        "max": 1
+        "max": 10
       },
       "options": [
         {
           "name": "ratio",
-          "label": "Aspect ratio",
+          "label": "Aspect ratio (platform)",
           "type": "select",
           "default": "original",
           "options": [
             {
               "value": "original",
-              "label": "Keep the original"
+              "label": "Keep the original shape"
             },
             {
               "value": "16:9",
-              "label": "16:9"
+              "label": "16:9 · YouTube, Facebook, X, LinkedIn, TV"
             },
             {
               "value": "9:16",
-              "label": "9:16"
+              "label": "9:16 · TikTok, Reels, Shorts, Stories, Snapchat"
             },
             {
               "value": "1:1",
-              "label": "1:1"
+              "label": "1:1 · Instagram, Facebook, LinkedIn feed (square)"
             },
             {
               "value": "4:5",
-              "label": "4:5"
+              "label": "4:5 · Instagram and Facebook feed (portrait)"
             },
             {
-              "value": "4:3",
-              "label": "4:3"
+              "value": "2:3",
+              "label": "2:3 · Pinterest"
             },
             {
               "value": "3:4",
-              "label": "3:4"
+              "label": "3:4 · Portrait"
+            },
+            {
+              "value": "4:3",
+              "label": "4:3 · Classic TV, iPad, slides"
+            },
+            {
+              "value": "5:4",
+              "label": "5:4 · Large-format photo"
+            },
+            {
+              "value": "3:2",
+              "label": "3:2 · Camera photo, Facebook link post"
             },
             {
               "value": "21:9",
-              "label": "21:9"
+              "label": "21:9 · Ultrawide, cinema"
+            },
+            {
+              "value": "2.39:1",
+              "label": "2.39:1 · Widescreen film"
+            },
+            {
+              "value": "3:1",
+              "label": "3:1 · Banner (X, LinkedIn, Facebook cover)"
+            },
+            {
+              "value": "custom",
+              "label": "Custom ratio…"
             }
           ]
+        },
+        {
+          "name": "custom_ratio",
+          "label": "Custom ratio (only when Custom is chosen, e.g. 5:7)",
+          "type": "text",
+          "required": false,
+          "default": "",
+          "placeholder": "5:7"
         },
         {
           "name": "fit",
@@ -556,62 +687,41 @@
         },
         {
           "name": "height",
-          "label": "Output height",
+          "label": "Resolution (shorter side)",
           "type": "select",
-          "default": "720",
+          "default": "0",
           "options": [
             {
               "value": "0",
-              "label": "Keep original"
+              "label": "Keep the original size"
             },
             {
-              "value": "1080",
-              "label": "1080p"
-            },
-            {
-              "value": "720",
-              "label": "720p"
-            },
-            {
-              "value": "480",
-              "label": "480p"
+              "value": "240",
+              "label": "240p"
             },
             {
               "value": "360",
               "label": "360p"
             },
             {
-              "value": "240",
-              "label": "240p"
-            }
-          ]
-        },
-        {
-          "name": "bar_color",
-          "label": "Bar colour (for bars)",
-          "type": "text",
-          "required": false,
-          "default": "#000000",
-          "placeholder": "#000000",
-          "example": "#000000"
-        },
-        {
-          "name": "quality",
-          "label": "Quality",
-          "type": "select",
-          "default": "medium",
-          "options": [
-            {
-              "value": "high",
-              "label": "High quality (bigger file)"
+              "value": "480",
+              "label": "480p (SD)"
             },
             {
-              "value": "medium",
-              "label": "Balanced"
+              "value": "720",
+              "label": "720p (HD)"
             },
             {
-              "value": "low",
-              "label": "Small file (lower quality)"
+              "value": "1080",
+              "label": "1080p (Full HD)"
+            },
+            {
+              "value": "1440",
+              "label": "1440p (2K)"
+            },
+            {
+              "value": "2160",
+              "label": "2160p (4K Ultra HD)"
             }
           ]
         }
@@ -627,27 +737,40 @@
     "khName": "ឧបករណ៍ទាញយកសំឡេងពីវីដេអូ",
     "shortDescription": "Pull the sound out of a video and save it as MP3, WAV, FLAC, OGG, OPUS or M4A.",
     "khShortDesc": "ទាញយកសំឡេងពីវីដេអូ ហើយរក្សាទុកជា MP3 WAV FLAC OGG OPUS ឬ M4A។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos (the file's real content is checked, so a renamed file is refused). Videos can be up to 20 minutes and 4096 x 4096 pixels, at up to 120 frames per second. Files are processed on our server with ffmpeg and deleted shortly afterwards.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "convert",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-to-audio-extractor",
     "status": "READY",
     "sortOrder": 6,
     "definition": {
       "files": {
-        "label": "Video file",
+        "label": "Video files (up to 10)",
         "accept": [
           ".mp4",
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 1,
-        "max": 1
+        "max": 10
       },
       "options": [
+        {
+          "name": "start",
+          "label": "Start time (e.g. 0:30)",
+          "type": "text",
+          "default": "",
+          "placeholder": "0:30"
+        },
+        {
+          "name": "end",
+          "label": "End time (empty = to the end)",
+          "type": "text",
+          "default": "",
+          "placeholder": "1:45"
+        },
         {
           "name": "to",
           "label": "Save as",
@@ -668,7 +791,7 @@
             },
             {
               "value": "ogg",
-              "label": "OGG Vorbis"
+              "label": "OGG (Opus)"
             },
             {
               "value": "opus",
@@ -726,36 +849,28 @@
     "categoryCode": "cat_video",
     "name": "Video Mute & Remove Audio",
     "khName": "ឧបករណ៍បិទសំឡេង និងលុបសំឡេងវីដេអូ",
-    "shortDescription": "Remove the sound from a video without touching the picture. The video is copied as it is, so it is fast and loses no quality.",
+    "shortDescription": "Remove the sound from a video without touching the picture. The video is not re-encoded, so it is very fast and loses no quality.",
     "khShortDesc": "លុបសំឡេងចេញពីវីដេអូដោយមិនប៉ះពាល់រូបភាព។ វីដេអូត្រូវបានចម្លងដូចដើម ដូច្នេះលឿន និងមិនបាត់បង់គុណភាព។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos of up to 20 minutes. Every job has a time limit, so very long or very large videos may be refused. Re-encoding can lower quality slightly. Files are deleted shortly after processing.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "edit",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-mute-remove-audio",
     "status": "READY",
     "sortOrder": 7,
     "definition": {
       "files": {
-        "label": "Video file",
+        "label": "Video files (up to 10)",
         "accept": [
           ".mp4",
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 1,
-        "max": 1
+        "max": 10
       },
-      "options": [
-        {
-          "name": "keep_subtitles",
-          "label": "Keep subtitle tracks if the file has them",
-          "type": "boolean",
-          "default": false
-        }
-      ],
+      "options": [],
       "output": "video"
     }
   },
@@ -765,27 +880,26 @@
     "categoryCode": "cat_video",
     "name": "Video to GIF Converter",
     "khName": "ឧបករណ៍បំលែងវីដេអូទៅ GIF",
-    "shortDescription": "Turn a part of a video into an animated GIF with a good colour palette. Choose where to start, how long, the frame rate and the width.",
+    "shortDescription": "Turn part of a video into an animated GIF. Pick a quick look or set the start, length, size, frame rate, crop and colours, and play it forwards, backwards or back-and-forth.",
     "khShortDesc": "បំលែងផ្នែកមួយនៃវីដេអូទៅជា GIF មានចលនាដែលមានក្រដាសពណ៌ល្អ។ ជ្រើសកន្លែងចាប់ផ្តើម រយៈពេល ល្បឿនស៊ុម និងទទឹង។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos of up to 20 minutes. Results are limited in size and number (for example up to 60 frames or 30 seconds of GIF). Files are read on our server, never shared, and deleted shortly afterwards.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "export",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-to-gif-converter",
     "status": "READY",
     "sortOrder": 8,
     "definition": {
       "files": {
-        "label": "Video file",
+        "label": "Video files (up to 10)",
         "accept": [
           ".mp4",
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 1,
-        "max": 1
+        "max": 10
       },
       "options": [
         {
@@ -803,23 +917,82 @@
           "type": "number",
           "min": 0.5,
           "max": 30,
-          "default": 5
+          "default": 5,
+          "placeholder": "5"
         },
         {
-          "name": "fps",
-          "label": "Frames per second",
-          "type": "number",
-          "min": 1,
-          "max": 30,
-          "default": 12
+          "name": "preset",
+          "label": "Quick look",
+          "type": "select",
+          "default": "custom",
+          "options": [
+            {
+              "value": "custom",
+              "label": "Custom (use the boxes below)"
+            },
+            {
+              "value": "chat",
+              "label": "Chat: small and fast (320 px, 10 fps)"
+            },
+            {
+              "value": "social",
+              "label": "Social: balanced (480 px, 15 fps)"
+            },
+            {
+              "value": "sharp",
+              "label": "Sharp: best quality (720 px, 20 fps)"
+            }
+          ]
         },
         {
           "name": "width",
-          "label": "Width (pixels)",
+          "label": "Width (pixels, 64–1080)",
           "type": "number",
           "min": 64,
           "max": 1080,
-          "default": 480
+          "default": 480,
+          "placeholder": "480"
+        },
+        {
+          "name": "fps",
+          "label": "Frames per second (1–30)",
+          "type": "number",
+          "min": 1,
+          "max": 30,
+          "default": 12,
+          "placeholder": "12"
+        },
+        {
+          "name": "crop",
+          "label": "Crop to",
+          "type": "select",
+          "default": "original",
+          "options": [
+            {
+              "value": "original",
+              "label": "Original shape"
+            },
+            {
+              "value": "1:1",
+              "label": "Square 1:1"
+            },
+            {
+              "value": "16:9",
+              "label": "Wide 16:9"
+            },
+            {
+              "value": "9:16",
+              "label": "Tall 9:16"
+            },
+            {
+              "value": "4:3",
+              "label": "Photo 4:3"
+            },
+            {
+              "value": "3:4",
+              "label": "Portrait 3:4"
+            }
+          ]
         },
         {
           "name": "loop",
@@ -828,24 +1001,10 @@
           "default": true
         },
         {
-          "name": "dither",
-          "label": "Dithering",
-          "type": "select",
-          "default": "bayer",
-          "options": [
-            {
-              "value": "bayer",
-              "label": "Bayer (smaller file)"
-            },
-            {
-              "value": "sierra2_4a",
-              "label": "Sierra (smoother)"
-            },
-            {
-              "value": "none",
-              "label": "None"
-            }
-          ]
+          "name": "boomerang",
+          "label": "Ping-pong loop (forward then reverse)",
+          "type": "boolean",
+          "default": false
         }
       ],
       "output": "image"
@@ -859,34 +1018,34 @@
     "khName": "ឧបករណ៍ប្តូរល្បឿនវីដេអូ",
     "shortDescription": "Make a video faster (time-lapse) or slower (slow motion) from 0.25x to 4x. The sound can follow the speed, or be removed.",
     "khShortDesc": "ធ្វើឱ្យវីដេអូលឿនជាង (time-lapse) ឬយឺតជាង (slow motion) ពី 0.25x ដល់ 4x។ សំឡេងអាចតាមល្បឿន ឬត្រូវបានដកចេញ។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos of up to 20 minutes. Every job has a time limit, so very long or very large videos may be refused. Re-encoding can lower quality slightly. Files are deleted shortly after processing.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "edit",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-speed-changer",
     "status": "READY",
     "sortOrder": 9,
     "definition": {
       "files": {
-        "label": "Video file",
+        "label": "Video files (up to 10)",
         "accept": [
           ".mp4",
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 1,
-        "max": 1
+        "max": 10
       },
       "options": [
         {
           "name": "speed",
-          "label": "Speed (0.5 = half, 2 = double)",
+          "label": "Speed (0.25x – 4x, 1 = normal)",
           "type": "number",
           "min": 0.25,
           "max": 4,
-          "default": 2
+          "default": 1,
+          "placeholder": "1"
         },
         {
           "name": "audio",
@@ -896,31 +1055,11 @@
           "options": [
             {
               "value": "keep",
-              "label": "Keep the sound, matching the speed"
+              "label": "Keep sound (match speed)"
             },
             {
               "value": "mute",
-              "label": "Remove the sound"
-            }
-          ]
-        },
-        {
-          "name": "quality",
-          "label": "Quality",
-          "type": "select",
-          "default": "medium",
-          "options": [
-            {
-              "value": "high",
-              "label": "High quality (bigger file)"
-            },
-            {
-              "value": "medium",
-              "label": "Balanced"
-            },
-            {
-              "value": "low",
-              "label": "Small file (lower quality)"
+              "label": "Remove sound (mute)"
             }
           ]
         }
@@ -936,32 +1075,31 @@
     "khName": "ឧបករណ៍បង្វិល និងត្រឡប់វីដេអូ",
     "shortDescription": "Rotate a video by 90 or 180 degrees and mirror it horizontally or vertically. Useful for phone videos that play sideways or upside down.",
     "khShortDesc": "បង្វិលវីដេអូ 90 ឬ 180 ដឺក្រេ ហើយត្រឡប់ជាកញ្ចក់ផ្តេក ឬបញ្ឈរ។ មានប្រយោជន៍សម្រាប់វីដេអូទូរស័ព្ទដែលលេងផ្អៀង ឬក្រឡាប់។",
-    "limitations": "Upload MP4, MOV, MKV, WEBM, AVI or M4V videos of up to 20 minutes. Every job has a time limit, so very long or very large videos may be refused. Re-encoding can lower quality slightly. Files are deleted shortly after processing.",
+    "limitations": "Works with MP4, MOV, MKV, WEBM and M4V videos (AVI is not supported in the browser). Videos can be up to 20 minutes and 4096 x 4096 pixels. Everything runs in your browser, so your video never leaves your device; a very large video uses your computer's memory and may be slow on an older phone.",
     "group": "edit",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "video-rotate-flip-editor",
     "status": "READY",
     "sortOrder": 10,
     "definition": {
       "files": {
-        "label": "Video file",
+        "label": "Video files (up to 10)",
         "accept": [
           ".mp4",
           ".mov",
           ".mkv",
           ".webm",
-          ".avi",
           ".m4v"
         ],
         "min": 1,
-        "max": 1
+        "max": 10
       },
       "options": [
         {
           "name": "rotate",
           "label": "Rotate",
           "type": "select",
-          "default": "90cw",
+          "default": "0",
           "options": [
             {
               "value": "0",
@@ -1002,26 +1140,6 @@
             {
               "value": "both",
               "label": "Both"
-            }
-          ]
-        },
-        {
-          "name": "quality",
-          "label": "Quality",
-          "type": "select",
-          "default": "high",
-          "options": [
-            {
-              "value": "high",
-              "label": "High quality (bigger file)"
-            },
-            {
-              "value": "medium",
-              "label": "Balanced"
-            },
-            {
-              "value": "low",
-              "label": "Small file (lower quality)"
             }
           ]
         }

@@ -7,6 +7,7 @@ import com.shadowtools.features.catalog.models.ToolDefinition;
 import com.shadowtools.features.catalog.models.ToolFaq;
 import com.shadowtools.features.catalog.repository.ToolContentSectionRepository;
 import com.shadowtools.features.catalog.repository.ToolFaqRepository;
+import com.shadowtools.shared.domain.BaseUUIDEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
@@ -20,12 +21,13 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 /**
  * Seeds every tool's guide sections, FAQs and workspace texts (EN + KH) from {@code catalog/tool-content-seed.json}.
- * Safe to run on every startup: legacy boilerplate rows are upgraded, anything an admin edited / deleted is left alone,
- * and a tool that already has real content is never touched again.
+ * Safe to run on every startup: legacy boilerplate rows are upgraded, rows only the system ever wrote follow the seed
+ * file, and anything an admin created, edited or deleted is left alone.
  */
 @Slf4j
 @Component
@@ -33,6 +35,8 @@ import java.util.UUID;
 public class ToolContentSeeder {
 
     static final String SEED_RESOURCE = "catalog/tool-content-seed.json";
+    /** The auditor name of everything written without a signed-in user (see ApplicationConfig). */
+    private static final String SYSTEM = "system";
 
     private final ToolContentSectionRepository sectionRepository;
     private final ToolFaqRepository faqRepository;
@@ -108,7 +112,7 @@ public class ToolContentSeeder {
             byKey.put(s.getSectionKey(), s);
             if (!isLegacySection(s)) admin = true;   // live or deleted: an admin has touched this tool, so leave it alone
         }
-        if (admin) return false;
+        if (admin) return existing.stream().allMatch(ToolContentSeeder::isUntouched) && refreshSections(td, entry, existing, out);
         boolean changed = false;
         for (ToolContentSection s : existing) {
             if (!Boolean.TRUE.equals(s.getIsDeleted())) { s.setIsDeleted(true); out.add(s); changed = true; }   // legacy boilerplate
@@ -136,6 +140,52 @@ public class ToolContentSeeder {
                 out.add(w);
             }
             changed = true;
+        }
+        return changed;
+    }
+
+    /** True when only the system (never an admin) has written this row, so it may follow the seed file. */
+    static boolean isUntouched(BaseUUIDEntity row) {
+        return SYSTEM.equals(row.getCreatedBy()) && (row.getUpdatedBy() == null || SYSTEM.equals(row.getUpdatedBy()));
+    }
+
+    private boolean refreshSections(ToolDefinition td, JsonNode entry, List<ToolContentSection> existing, List<ToolContentSection> out) {
+        JsonNode list = entry == null ? null : entry.get("sections");
+        if (list == null) return false;
+        boolean changed = false;
+        for (JsonNode n : list) {
+            ToolContentSection w = fromSeed(td, n);
+            for (ToolContentSection s : existing) {
+                if (Boolean.TRUE.equals(s.getIsDeleted()) || !s.getSectionKey().equals(w.getSectionKey())) continue;
+                if (Objects.equals(s.getTitleEn(), w.getTitleEn()) && Objects.equals(s.getTitleKh(), w.getTitleKh())
+                        && Objects.equals(s.getBodyHtmlEn(), w.getBodyHtmlEn()) && Objects.equals(s.getBodyHtmlKh(), w.getBodyHtmlKh())) continue;
+                s.setTitleEn(w.getTitleEn());
+                s.setTitleKh(w.getTitleKh());
+                s.setBodyHtmlEn(w.getBodyHtmlEn());
+                s.setBodyHtmlKh(w.getBodyHtmlKh());
+                out.add(s);
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
+    private boolean refreshFaqs(JsonNode entry, List<ToolFaq> existing, List<ToolFaq> out) {
+        JsonNode list = entry == null ? null : entry.get("faqs");
+        if (list == null) return false;
+        boolean changed = false;
+        for (JsonNode n : list) {
+            for (ToolFaq f : existing) {
+                if (Boolean.TRUE.equals(f.getIsDeleted()) || f.getSortOrder() == null || f.getSortOrder() != n.path("sortOrder").asInt(0)) continue;
+                if (Objects.equals(f.getQuestionEn(), text(n, "questionEn")) && Objects.equals(f.getQuestionKh(), text(n, "questionKh"))
+                        && Objects.equals(f.getAnswerHtmlEn(), text(n, "answerHtmlEn")) && Objects.equals(f.getAnswerHtmlKh(), text(n, "answerHtmlKh"))) continue;
+                f.setQuestionEn(text(n, "questionEn"));
+                f.setQuestionKh(text(n, "questionKh"));
+                f.setAnswerHtmlEn(text(n, "answerHtmlEn"));
+                f.setAnswerHtmlKh(text(n, "answerHtmlKh"));
+                out.add(f);
+                changed = true;
+            }
         }
         return changed;
     }
@@ -188,7 +238,9 @@ public class ToolContentSeeder {
     // ───────────────────────── FAQs ─────────────────────────
 
     private boolean seedFaqs(ToolDefinition td, JsonNode entry, List<ToolFaq> existing, List<ToolFaq> out) {
-        for (ToolFaq f : existing) if (!isLegacyFaq(f)) return false;   // an admin owns this tool's FAQs
+        for (ToolFaq f : existing) {
+            if (!isLegacyFaq(f)) return existing.stream().allMatch(ToolContentSeeder::isUntouched) && refreshFaqs(entry, existing, out);
+        }
         boolean changed = false;
         for (ToolFaq f : existing) {
             if (!Boolean.TRUE.equals(f.getIsDeleted())) { f.setIsDeleted(true); out.add(f); changed = true; }

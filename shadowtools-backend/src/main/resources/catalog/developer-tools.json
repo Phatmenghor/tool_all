@@ -387,6 +387,66 @@
           "example": "select id,name from users u join orders o on o.uid=u.id where u.age>18 and o.total>10 order by name"
         },
         {
+          "name": "dialect",
+          "label": "SQL dialect",
+          "type": "select",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Detect automatically"
+            },
+            {
+              "value": "sql",
+              "label": "Standard SQL"
+            },
+            {
+              "value": "postgresql",
+              "label": "PostgreSQL"
+            },
+            {
+              "value": "mysql",
+              "label": "MySQL"
+            },
+            {
+              "value": "mariadb",
+              "label": "MariaDB"
+            },
+            {
+              "value": "tsql",
+              "label": "SQL Server (T-SQL)"
+            },
+            {
+              "value": "sqlite",
+              "label": "SQLite"
+            },
+            {
+              "value": "plsql",
+              "label": "Oracle PL/SQL"
+            },
+            {
+              "value": "bigquery",
+              "label": "BigQuery"
+            },
+            {
+              "value": "snowflake",
+              "label": "Snowflake"
+            },
+            {
+              "value": "redshift",
+              "label": "Amazon Redshift"
+            },
+            {
+              "value": "spark",
+              "label": "Spark SQL"
+            },
+            {
+              "value": "db2",
+              "label": "IBM DB2"
+            }
+          ]
+        },
+        {
           "name": "keywordCase",
           "label": "Keywords",
           "type": "select",
@@ -441,6 +501,62 @@
           "label": "Put commas at the start of lines",
           "type": "boolean",
           "default": false
+        },
+        {
+          "name": "indentStyle",
+          "label": "Layout",
+          "type": "select",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "tabularLeft",
+              "label": "Aligned keywords (left)"
+            },
+            {
+              "value": "tabularRight",
+              "label": "Aligned keywords (right)"
+            }
+          ]
+        },
+        {
+          "name": "logicalOperatorNewline",
+          "label": "AND / OR goes",
+          "type": "select",
+          "default": "before",
+          "options": [
+            {
+              "value": "before",
+              "label": "At the start of the line"
+            },
+            {
+              "value": "after",
+              "label": "At the end of the line"
+            }
+          ]
+        },
+        {
+          "name": "expressionWidth",
+          "label": "Wrap long brackets after (characters)",
+          "type": "number",
+          "min": 20,
+          "max": 200,
+          "default": 50
+        },
+        {
+          "name": "denseOperators",
+          "label": "No spaces around operators",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "newlineBeforeSemicolon",
+          "label": "Put ; on its own line",
+          "type": "boolean",
+          "default": false
         }
       ],
       "output": "text"
@@ -472,6 +588,26 @@
           "example": "Hello, World! សួស្តី"
         },
         {
+          "name": "charset",
+          "label": "Text character set",
+          "type": "select",
+          "default": "utf-8",
+          "options": [
+            {
+              "value": "utf-8",
+              "label": "UTF-8 (any language)"
+            },
+            {
+              "value": "latin-1",
+              "label": "Latin-1"
+            },
+            {
+              "value": "utf-16le",
+              "label": "UTF-16"
+            }
+          ]
+        },
+        {
           "name": "urlSafe",
           "label": "URL-safe alphabet (- and _ instead of + and /)",
           "type": "boolean",
@@ -500,6 +636,46 @@
             {
               "value": "76",
               "label": "Every 76 characters (MIME)"
+            }
+          ]
+        },
+        {
+          "name": "dataUri",
+          "label": "Add a data: prefix",
+          "type": "select",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "No prefix"
+            },
+            {
+              "value": "text/plain",
+              "label": "text/plain"
+            },
+            {
+              "value": "application/json",
+              "label": "application/json"
+            },
+            {
+              "value": "text/html",
+              "label": "text/html"
+            },
+            {
+              "value": "image/png",
+              "label": "image/png"
+            },
+            {
+              "value": "image/jpeg",
+              "label": "image/jpeg"
+            },
+            {
+              "value": "image/svg+xml",
+              "label": "image/svg+xml"
+            },
+            {
+              "value": "application/pdf",
+              "label": "application/pdf"
             }
           ]
         }
@@ -545,6 +721,14 @@
             {
               "value": "hex",
               "label": "Hex bytes"
+            },
+            {
+              "value": "binary",
+              "label": "Binary (0 and 1)"
+            },
+            {
+              "value": "json",
+              "label": "Pretty JSON"
             }
           ]
         },
@@ -556,11 +740,19 @@
           "options": [
             {
               "value": "utf-8",
-              "label": "UTF-8"
+              "label": "UTF-8 (any language)"
             },
             {
               "value": "latin-1",
               "label": "Latin-1"
+            },
+            {
+              "value": "ascii",
+              "label": "ASCII"
+            },
+            {
+              "value": "utf-16le",
+              "label": "UTF-16"
             }
           ]
         }
@@ -705,6 +897,77 @@
     }
   },
   {
+    "code": "devt_049",
+    "slug": "jwt-generator",
+    "categoryCode": "cat_dev",
+    "name": "JWT Generator",
+    "khName": "បង្កើត JWT",
+    "shortDescription": "Create a signed JSON Web Token (HS256, HS384 or HS512) from a JSON payload and a secret.",
+    "khShortDesc": "បង្កើត JSON Web Token ដែលបានចុះហត្ថលេខា (HS256, HS384 ឬ HS512) ពី JSON payload និង secret។",
+    "limitations": "Tokens are signed with HMAC (HS256, HS384, HS512) only. Use a long random secret in real systems; the secret you type here never leaves your browser.",
+    "group": "encoding",
+    "strategy": "CLIENT_SIDE",
+    "engineCode": "jwt-generator",
+    "status": "READY",
+    "sortOrder": 13,
+    "definition": {
+      "files": null,
+      "options": [
+        {
+          "name": "payload",
+          "label": "Payload (JSON)",
+          "type": "textarea",
+          "required": true,
+          "placeholder": "{\"sub\": \"1234567890\", \"name\": \"Sok\"}",
+          "example": "{\"sub\": \"1234567890\", \"name\": \"Sok\", \"admin\": true}"
+        },
+        {
+          "name": "secret",
+          "label": "Secret",
+          "type": "text",
+          "required": true,
+          "default": "change-me-to-a-long-random-secret-0123456789",
+          "help": "The key used to sign the token. Anyone with it can create valid tokens, so keep it private."
+        },
+        {
+          "name": "algorithm",
+          "label": "Signing algorithm",
+          "type": "select",
+          "default": "HS256",
+          "options": [
+            {
+              "value": "HS256",
+              "label": "HS256"
+            },
+            {
+              "value": "HS384",
+              "label": "HS384"
+            },
+            {
+              "value": "HS512",
+              "label": "HS512"
+            }
+          ]
+        },
+        {
+          "name": "expiresInMinutes",
+          "label": "Expires in (minutes)",
+          "type": "number",
+          "min": 1,
+          "max": 5256000,
+          "default": 60
+        },
+        {
+          "name": "issuedAt",
+          "label": "Add the issue time (iat)",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "output": "text"
+    }
+  },
+  {
     "code": "devt_029",
     "slug": "hash-generator",
     "categoryCode": "cat_dev",
@@ -764,12 +1027,32 @@
               "label": "SHA-512"
             },
             {
+              "value": "sha512-224",
+              "label": "SHA-512/224"
+            },
+            {
+              "value": "sha512-256",
+              "label": "SHA-512/256"
+            },
+            {
+              "value": "sha3-224",
+              "label": "SHA-3 224"
+            },
+            {
               "value": "sha3-256",
               "label": "SHA-3 256"
             },
             {
+              "value": "sha3-384",
+              "label": "SHA-3 384"
+            },
+            {
               "value": "sha3-512",
               "label": "SHA-3 512"
+            },
+            {
+              "value": "keccak-256",
+              "label": "Keccak-256"
             },
             {
               "value": "blake2b",
@@ -778,6 +1061,18 @@
             {
               "value": "blake2s",
               "label": "BLAKE2s"
+            },
+            {
+              "value": "blake3",
+              "label": "BLAKE3"
+            },
+            {
+              "value": "ripemd160",
+              "label": "RIPEMD-160"
+            },
+            {
+              "value": "crc32",
+              "label": "CRC-32"
             }
           ]
         },
@@ -905,7 +1200,8 @@
           "label": "Name (v3 and v5)",
           "type": "text",
           "required": false,
-          "placeholder": "python.org"
+          "default": "example.com",
+          "placeholder": "example.com"
         }
       ],
       "output": "text"
@@ -929,6 +1225,26 @@
       "files": null,
       "options": [
         {
+          "name": "mode",
+          "label": "Generator mode",
+          "type": "select",
+          "default": "random",
+          "options": [
+            {
+              "value": "random",
+              "label": "Random characters"
+            },
+            {
+              "value": "passphrase",
+              "label": "Memorable passphrase"
+            },
+            {
+              "value": "pin",
+              "label": "Numeric PIN"
+            }
+          ]
+        },
+        {
           "name": "length",
           "label": "Length",
           "type": "number",
@@ -941,8 +1257,56 @@
           "label": "How many",
           "type": "number",
           "min": 1,
-          "max": 50,
+          "max": 100,
           "default": 1
+        },
+        {
+          "name": "wordCount",
+          "label": "Number of words",
+          "type": "number",
+          "min": 3,
+          "max": 12,
+          "default": 4
+        },
+        {
+          "name": "separator",
+          "label": "Word separator",
+          "type": "select",
+          "default": "-",
+          "options": [
+            {
+              "value": "-",
+              "label": "Hyphen (-)"
+            },
+            {
+              "value": " ",
+              "label": "Space"
+            },
+            {
+              "value": "_",
+              "label": "Underscore (_)"
+            },
+            {
+              "value": ".",
+              "label": "Dot (.)"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ]
+        },
+        {
+          "name": "capitalize",
+          "label": "Capitalize words",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "includeNumber",
+          "label": "Add a number",
+          "type": "boolean",
+          "default": true
         },
         {
           "name": "lowercase",
@@ -969,8 +1333,34 @@
           "default": true
         },
         {
+          "name": "customSymbols",
+          "label": "Custom symbols (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "!@#$%^&*()-_=+"
+        },
+        {
           "name": "excludeAmbiguous",
           "label": "Avoid look-alike characters (O 0 l 1 I)",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "excludeChars",
+          "label": "Exclude characters (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "e.g. {}[]()/'\""
+        },
+        {
+          "name": "noDuplicate",
+          "label": "No repeated characters",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "beginWithLetter",
+          "label": "Start with a letter",
           "type": "boolean",
           "default": false
         }
@@ -1004,37 +1394,44 @@
           "example": "(?P<user>\\w+)@(\\w+)\\.com"
         },
         {
+          "name": "replacement",
+          "label": "Replace with (optional)",
+          "type": "text",
+          "required": false,
+          "placeholder": "\\g<user> at \\2  or  $1 at $2"
+        },
+        {
           "name": "input",
           "label": "Text to test",
           "type": "textarea",
           "required": true,
+          "rows": 7,
           "placeholder": "Paste the text to search",
           "example": "contact: sok@shadow.com, dara@tools.com; bad@example.org"
         },
         {
+          "name": "global",
+          "label": "Find all matches (g)",
+          "type": "boolean",
+          "default": true
+        },
+        {
           "name": "ignoreCase",
-          "label": "Ignore upper/lower case",
+          "label": "Ignore upper/lower case (i)",
           "type": "boolean",
           "default": false
         },
         {
           "name": "multiline",
-          "label": "^ and $ match at every line",
+          "label": "^ and $ match at every line (m)",
           "type": "boolean",
           "default": true
         },
         {
           "name": "dotAll",
-          "label": "Dot also matches new lines",
+          "label": "Dot also matches new lines (s)",
           "type": "boolean",
           "default": false
-        },
-        {
-          "name": "replacement",
-          "label": "Replace with (optional)",
-          "type": "text",
-          "required": false,
-          "placeholder": "\\g<user> at \\2"
         },
         {
           "name": "maxMatches",
@@ -1070,6 +1467,7 @@
           "label": "Original text",
           "type": "textarea",
           "required": true,
+          "rows": 10,
           "placeholder": "Paste the original text",
           "example": "apple\nbanana\ncherry\ndate\n"
         },
@@ -1078,6 +1476,7 @@
           "label": "Changed text",
           "type": "textarea",
           "required": true,
+          "rows": 10,
           "placeholder": "Paste the changed text",
           "example": "apple\nbanana split\ncherry\ndate\nelderberry\n"
         },
@@ -1090,6 +1489,18 @@
         {
           "name": "ignoreCase",
           "label": "Ignore upper/lower case",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "trimLines",
+          "label": "Ignore leading & trailing spaces",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "ignoreBlankLines",
+          "label": "Ignore blank lines",
           "type": "boolean",
           "default": false
         },

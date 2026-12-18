@@ -13,7 +13,7 @@ const labelCls = "text-xs font-medium text-foreground/80";
 export function FieldShell({ id, label, required, hint, className, children }: { id?: string; label: string; required?: boolean; hint?: ReactNode; className?: string; children: ReactNode }) {
   return (
     <div className={`space-y-2 ${className ?? ""}`}>
-      <Label htmlFor={id} className={labelCls}>
+      <Label htmlFor={id} className={`block ${labelCls}`}>
         {label} {required && <span className="ml-1 text-destructive">*</span>}
       </Label>
       {children}

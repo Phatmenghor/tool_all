@@ -148,6 +148,8 @@ export async function addWatermarkToPdf(
     /** Legacy three-way layout; `style` wins when both are given. */
     layout?: "diagonal" | "center" | "tiled";
     style?: string;
+    /** Several styles stacked on each page (wins over `style`). */
+    styles?: string[];
     font?: WatermarkFont;
     opacity: number;
     fontSize: number;
@@ -167,7 +169,9 @@ export async function addWatermarkToPdf(
   const text = (options.text || "CONFIDENTIAL").trim() || "CONFIDENTIAL";
   const uni = needsUnicode(text);
   if (uni) await loadFontsFor(text);
-  const style = watermarkStyleById(options.style ?? LEGACY_LAYOUT_STYLE[options.layout ?? "diagonal"]);
+  // one or several styles stacked on each page
+  const styleIds = options.styles?.length ? options.styles : [options.style ?? LEGACY_LAYOUT_STYLE[options.layout ?? "diagonal"]];
+  const styles = styleIds.map((id) => watermarkStyleById(id));
   const fontKey: WatermarkFont = options.font ?? "sans";
   const doc = await loadPdfLibDocument(file, options.password);
   const font = await doc.embedFont({ sans: StandardFonts.HelveticaBold, serif: StandardFonts.TimesRomanBold, mono: StandardFonts.CourierBold, script: StandardFonts.TimesRomanBoldItalic }[fontKey]);
@@ -177,19 +181,23 @@ export async function addWatermarkToPdf(
   const baseSize = Math.max(10, Math.min(120, options.fontSize || 44));
   const color = parseHexColor(options.colorHex, [0.4, 0.45, 0.55]);
   const hex = options.colorHex;
-  const rawOpacity = options.opacity ?? style.opacity ?? 0.35;
-  const normOpacity = Math.max(0.05, Math.min(1, rawOpacity > 1 ? rawOpacity / 100 : rawOpacity));
+  const opacityOf = (style: (typeof styles)[number]) => {
+    const raw = options.opacity ?? style.opacity ?? 0.35;
+    return Math.max(0.05, Math.min(1, raw > 1 ? raw / 100 : raw));
+  };
   const outCol = options.outline ? parseHexColor(options.outlineColor, [0, 0, 0]) : null;
 
   for (const idx of indices) {
     const page = doc.getPage(idx);
     const { width, height } = page.getSize();
-    const ops = layoutWatermark({
-      text, style, baseSize, opacity: normOpacity, color: hex, font: fontKey,
-      angle: Number.isFinite(options.rotation) ? (options.rotation as number) : style.rotation,
-      offsetX: options.offsetX, offsetY: options.offsetY, pageW: width, pageH: height,
-      measure: (size) => (uni ? measureUnicode(text, size, { bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" }) : font.widthOfTextAtSize(text, size)),
-    });
+    const ops = styles.flatMap((style) =>
+      layoutWatermark({
+        text, style, baseSize, opacity: opacityOf(style), color: hex, font: fontKey,
+        angle: Number.isFinite(options.rotation) ? (options.rotation as number) : style.rotation,
+        offsetX: options.offsetX, offsetY: options.offsetY, pageW: width, pageH: height,
+        measure: (size) => (uni ? measureUnicode(text, size, { bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" }) : font.widthOfTextAtSize(text, size)),
+      }),
+    );
     for (const op of ops) {
       if (op.type === "rect") {
         page.drawRectangle(op.fill

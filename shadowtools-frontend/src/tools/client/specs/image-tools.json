@@ -243,7 +243,7 @@
      "name": "mode",
      "label": "Resize by",
      "type": "select",
-     "default": "pixels",
+     "default": "percent",
      "options": [
       {
        "value": "pixels",
@@ -282,7 +282,7 @@
      "type": "number",
      "min": 1,
      "max": 1000,
-     "default": 50
+     "default": 100
     },
     {
      "name": "no_upscale",
@@ -319,7 +319,7 @@
      "type": "number",
      "min": 0,
      "max": 100000,
-     "default": 10
+     "default": 0
     },
     {
      "name": "y",
@@ -327,7 +327,7 @@
      "type": "number",
      "min": 0,
      "max": 100000,
-     "default": 10
+     "default": 0
     },
     {
      "name": "width",
@@ -335,7 +335,7 @@
      "type": "number",
      "min": 0.01,
      "max": 100000,
-     "default": 80
+     "default": 100
     },
     {
      "name": "height",
@@ -343,7 +343,7 @@
      "type": "number",
      "min": 0.01,
      "max": 100000,
-     "default": 80
+     "default": 100
     }
    ]
   }

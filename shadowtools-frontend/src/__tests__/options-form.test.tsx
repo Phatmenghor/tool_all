@@ -65,6 +65,11 @@ describe("OptionsForm", () => {
     const dpiInput = screen.getByLabelText(/Resolution/);
     expect(dpiInput).not.toHaveAttribute("min");
     expect(dpiInput).not.toHaveAttribute("max");
+    expect(screen.queryByTestId("opt-slider-dpi")).not.toBeInTheDocument();
+
+    // Boolean options render a top title <label> above an h-10 Enabled/Disabled control matching inputs & selects
+    expect(screen.getByText("I am authorised").closest("label")).toHaveAttribute("for", "opt-authorized");
+    expect(screen.getByTestId("opt-field-authorized")).toHaveTextContent("Disabled");
 
     await userEvent.type(screen.getByLabelText(/Pages/), "1");
     expect(onChange).toHaveBeenLastCalledWith({ dpi: 150, mode: "a", pages: "1" });

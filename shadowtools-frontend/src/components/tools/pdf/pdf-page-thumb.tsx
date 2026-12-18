@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { renderPdfPagesToImages } from "@/tools/pdf/pdf-shared";
@@ -51,34 +51,6 @@ export function usePdfPageThumb(file: File | null, page: number) {
   }, [seen, file, page]);
 
   return { ref, url, ratio };
-}
-
-/** Sibling-safe Eye trigger rendered at the top-left corner of a thumbnail card to inspect a page full-size. */
-export function PdfPagePreviewButton({
-  page,
-  disabled,
-  onClick,
-}: {
-  page: number;
-  disabled?: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      aria-label={`Preview page ${page}`}
-      title={`Preview page ${page}`}
-      data-testid={`preview-page-${page}`}
-      onClick={(e) => {
-        e.stopPropagation();
-        onClick();
-      }}
-      className="absolute left-2 top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-background/90 text-foreground opacity-85 shadow-xs ring-1 ring-border/70 transition hover:bg-primary hover:text-primary-foreground hover:opacity-100 focus:opacity-100"
-    >
-      <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-    </button>
-  );
 }
 
 /** Lazy PDF page thumbnail frame with aspect-ratio lock and spinner fallback. */

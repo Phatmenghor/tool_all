@@ -3,9 +3,10 @@
 /* Visual helpers shown above a tool's option form: they read the picked file and fill the matching options.
  *  - trim tools: play the file and set start / end from the playhead
  *  - crop-image: drag a crop box on the picture */
-import { Clock, Eye, Flag, FlagTriangleRight, Loader2, RotateCcw } from "lucide-react";
+import { Clock, Eye, Flag, FlagTriangleRight, Loader2, Regex, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppButton, AppCombobox, type ComboboxOption } from "@/components/custom";
+import { PreviewModal } from "@/components/tools/preview-modal";
 import { ImageResizeAssist } from "@/components/tools/image-resize-assist";
 import { ImageWatermarkAssist } from "@/components/tools/image-watermark-assist";
 import type { OptionValues } from "@/components/tools/options-form";
@@ -34,7 +35,7 @@ const TRIM: Record<string, { kind: "video" | "audio"; end: "end" | "length" | "d
 
 const CSV_TOOLS = new Set(["filter-csv-rows", "sort-csv-rows", "deduplicate-csv-rows", "split-csv-file"]);
 
-export const hasToolAssist = (slug: string) => slug in TRIM || slug === "crop-image" || slug === "resize-image" || slug === "image-editor" || slug === "watermark-image" || slug === "cron-expression-parser" || CSV_TOOLS.has(slug);
+export const hasToolAssist = (slug: string) => slug in TRIM || slug === "crop-image" || slug === "resize-image" || slug === "image-editor" || slug === "watermark-image" || slug === "cron-expression-parser" || slug === "regex-tester" || CSV_TOOLS.has(slug);
 
 /** 75.4 -> "1:15", 3725 -> "1:02:05" */
 export function formatClock(sec: number): string {
@@ -67,7 +68,7 @@ function useObjectUrl(file: File | undefined) {
   return url;
 }
 
-function TrimAssist({ slug, file, values, onChange, disabled }: { slug: string; file: File; values: OptionValues; onChange: (v: OptionValues) => void; disabled?: boolean }) {
+function TrimPlayer({ slug, file, values, onChange, disabled }: { slug: string; file: File; values: OptionValues; onChange: (v: OptionValues) => void; disabled?: boolean }) {
   const cfg = TRIM[slug];
   const url = useObjectUrl(file);
   const ref = useRef<HTMLVideoElement & HTMLAudioElement>(null);
@@ -91,7 +92,7 @@ function TrimAssist({ slug, file, values, onChange, disabled }: { slug: string; 
   const common = { ref, src: url ?? undefined, controls: true, preload: "metadata", onLoadedMetadata: () => setDur(ref.current?.duration || 0), onTimeUpdate: () => setNow(ref.current?.currentTime || 0), className: "w-full rounded-xl bg-black" } as const;
 
   return (
-    <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="trim-assist">
+    <div className="space-y-3" data-testid="trim-assist">
       {cfg.kind === "video" ? <video {...common} className="max-h-64 w-full rounded-xl bg-black" /> : <audio {...common} className="w-full" />}
       <div role="presentation" onClick={seekTrack} className="relative h-3 cursor-pointer rounded-full bg-muted" data-testid="trim-track">
         {dur > 0 && <div className="absolute inset-y-0 rounded-full bg-primary/60" style={{ left: `${pct(startS)}%`, width: `${Math.max(0.5, pct(endS) - pct(startS))}%` }} />}
@@ -107,6 +108,28 @@ function TrimAssist({ slug, file, values, onChange, disabled }: { slug: string; 
         )}
       </div>
       <p className="text-[11px] text-muted-foreground">Play to the moment you want, then tap Start here or {cfg.end === "end" ? "End here" : "Length to here"}. The boxes below update.</p>
+    </div>
+  );
+}
+
+/** One quiet line under the file: the chosen part, and a button that opens the player in a window (nothing loads until then). */
+function TrimAssist({ slug, file, values, onChange, disabled }: { slug: string; file: File; values: OptionValues; onChange: (v: OptionValues) => void; disabled?: boolean }) {
+  const cfg = TRIM[slug];
+  const [open, setOpen] = useState(false);
+  const start = parseClock(values.start ?? "0:00");
+  const end = cfg.end === "end" ? parseClock(values.end) : (Number.isFinite(start) ? start : 0) + Number(values[cfg.end] ?? 0);
+  const label = Number.isFinite(end) && end > 0 ? `${formatClock(Number.isFinite(start) ? start : 0)} – ${formatClock(end)}` : `from ${formatClock(Number.isFinite(start) ? start : 0)}`;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/60 bg-muted/20 px-3 py-2" data-testid="trim-assist-bar">
+      <p className="text-xs text-muted-foreground">
+        Part to keep: <span className="font-medium tabular-nums text-foreground">{label}</span>
+      </p>
+      <AppButton type="button" size="sm" variant="outline" disabled={disabled} leftIcon={<Eye className="h-3.5 w-3.5" />} onClick={() => setOpen(true)} data-testid="trim-open">
+        Pick on the {cfg.kind}
+      </AppButton>
+      <PreviewModal open={open} onOpenChange={setOpen} title={file.name} subtitle="Play to the moment you want, then set the start and end" allowFullscreenToggle={false} className="sm:max-w-3xl sm:h-auto" bodyClassName="p-4">
+        {open && <TrimPlayer slug={slug} file={file} values={values} onChange={onChange} disabled={disabled} />}
+      </PreviewModal>
     </div>
   );
 }
@@ -540,8 +563,108 @@ function CronAssist({ values, onChange, disabled }: { values: OptionValues; onCh
   );
 }
 
+const REGEX_PRESETS: Array<ComboboxOption & { sample: string }> = [
+  {
+    label: "Email addresses",
+    value: String.raw`(?P<user>[\w.+-]+)@(?P<domain>[\w-]+\.[A-Za-z]{2,})`,
+    hint: "user@domain.com",
+    sample: "contact: sok@shadow.com, dara@tools.org; invalid@local",
+  },
+  {
+    label: "URLs (HTTP / HTTPS)",
+    value: String.raw`https?://[\w.-]+(?:/[\w./?%&=-]*)?`,
+    hint: "https://…",
+    sample: "Visit https://shadowtools.dev/admin?tab=1 or http://example.org/docs.",
+  },
+  {
+    label: "IPv4 addresses",
+    value: String.raw`\b(?:\d{1,3}\.){3}\d{1,3}\b`,
+    hint: "192.168.1.1",
+    sample: "Server 192.168.1.10 connected to upstream 10.0.0.254 on port 8080.",
+  },
+  {
+    label: "ISO dates (YYYY-MM-DD)",
+    value: String.raw`(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})`,
+    hint: "2026-12-17",
+    sample: "Created on 2026-12-17; updated on 2027-01-05.",
+  },
+  {
+    label: "Hex colors",
+    value: String.raw`#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b`,
+    hint: "#3b82f6",
+    sample: "Primary: #3b82f6, accent: #10b981, short: #fff.",
+  },
+  {
+    label: "Numbers & decimals",
+    value: String.raw`-?\d+(?:\.\d+)?`,
+    hint: "-42.5",
+    sample: "Items: 12, discount: -3.50, total: 149.99 USD",
+  },
+  {
+    label: "Phone numbers",
+    value: String.raw`\+?\d[\d\s()-]{6,}\d`,
+    hint: "+855 12 345 678",
+    sample: "Office: +855 12 345 678 or (555) 234-5678.",
+  },
+  {
+    label: "HTML tags",
+    value: String.raw`<(?P<tag>[a-zA-Z][a-zA-Z0-9]*)\b[^>]*>`,
+    hint: "<tag …>",
+    sample: `<div class="card"><h1>Hello</h1><a href="/home">Link</a></div>`,
+  },
+  {
+    label: "Usernames (@handles)",
+    value: String.raw`@(?P<handle>[a-zA-Z0-9_]{2,})`,
+    hint: "@username",
+    sample: "Assigned to @menghor and @shadow_team for review.",
+  },
+  {
+    label: "Duplicate words",
+    value: String.raw`\b(\w+)\s+\1\b`,
+    hint: "word word",
+    sample: "Check this this line for the the repeated words.",
+  },
+];
+
+function RegexAssist({ values, onChange, disabled }: { values: OptionValues; onChange: (v: OptionValues) => void; disabled?: boolean }) {
+  const cur = String(values.pattern ?? "");
+  const matched = REGEX_PRESETS.some((p) => p.value === cur) ? cur : "";
+  return (
+    <div className="space-y-1.5" data-testid="regex-assist">
+      <label htmlFor="regex-preset-select" className="block text-xs font-medium text-foreground/80">
+        Common regex preset
+      </label>
+      <AppCombobox
+        id="regex-preset-select"
+        variant="field"
+        clearable={false}
+        options={REGEX_PRESETS}
+        value={matched}
+        onValueChange={(pat) => {
+          const preset = REGEX_PRESETS.find((p) => p.value === pat);
+          const hasText = typeof values.input === "string" && values.input.trim().length > 0;
+          onChange({
+            ...values,
+            pattern: pat,
+            ...(preset && !hasText ? { input: preset.sample } : {}),
+          });
+        }}
+        placeholder="Choose a common regex preset…"
+        searchPlaceholder="Search regex presets…"
+        emptyText="No matching preset"
+        disabled={disabled}
+        leadingIcon={<Regex className="h-4 w-4" aria-hidden="true" />}
+        triggerTestId="regex-preset-select"
+        searchInputTestId="regex-preset-search"
+        aria-label="Common regex preset"
+      />
+    </div>
+  );
+}
+
 export function ToolAssist({ slug, files, values, onChange, disabled, fieldNames }: Props) {
   if (slug === "cron-expression-parser") return <CronAssist values={values} onChange={onChange} disabled={disabled} />;
+  if (slug === "regex-tester") return <RegexAssist values={values} onChange={onChange} disabled={disabled} />;
   const file = files[0];
   if (!file) return null;
   if (slug in TRIM) return <TrimAssist slug={slug} file={file} values={values} onChange={onChange} disabled={disabled} />;

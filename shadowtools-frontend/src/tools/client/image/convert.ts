@@ -43,6 +43,8 @@ export const CONVERT_HANDLERS: Record<string, ImgHandler> = {
   "webp-to-jpg": (p, f) => convertRaster(f, [".webp"], "WebP image", "jpg", p, true),
   "jpg-to-webp": (p, f) => convertRaster(f, [".jpg", ".jpeg"], "JPG image", "webp", p),
 
+  "heic-to-jpg": (p, f) => convertRaster(f, [".heic", ".heif"], "HEIC image", "jpg", p),
+
   "svg-to-png": (p, files) => {
     const reqW = Number(p.width ?? 0) || undefined;
     return runImageBatch(files, 20, [".svg"], "SVG file", "svg-to-png.zip", async (f) => {

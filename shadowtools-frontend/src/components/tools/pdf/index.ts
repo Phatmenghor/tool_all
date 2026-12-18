@@ -24,8 +24,7 @@ export {
   type PdfFileSwitcherProps,
   type PdfSwitcherItem,
 } from "./pdf-file-switcher";
-export { PdfPagePreviewModal, type PdfPagePreviewModalProps } from "./pdf-page-preview-modal";
-export { PdfPagePreviewButton, PdfPageThumb, usePdfPageThumb } from "./pdf-page-thumb";
+export { PdfPageThumb, usePdfPageThumb } from "./pdf-page-thumb";
 export { PdfPasswordCard } from "./pdf-password-card";
 export { SignEditor, type SignEditorFile } from "./sign-editor";
 export {
@@ -42,4 +41,3 @@ export {
 export { SplitPlanner, planSplit } from "./split-planner";
 export { TextPlacer, type TextPlacement } from "./text-placer";
 export { PageNumberLivePreview, WatermarkLivePreview, type PreviewItem } from "./tool-live-previews";
-export { WatermarkStylePicker } from "./watermark-style-picker";

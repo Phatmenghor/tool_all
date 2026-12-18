@@ -34,8 +34,23 @@ export function b64decodeStrict(s: string): Uint8Array | null {
 }
 
 // ------------------------------------------------------------------------------------------------- Base64
+/** Text to bytes in the character set the user picked (UTF-8 by default). */
+function encodeText(text: string, charset: string): Uint8Array {
+  if (charset === "latin-1") {
+    const bad = cps(text).find((c) => c.codePointAt(0)! > 255);
+    if (bad) throw E("INVALID_OPTION", `The character '${bad}' cannot be written in Latin-1. Choose UTF-8.`);
+    return Uint8Array.from(text, (c) => c.charCodeAt(0));
+  }
+  if (charset === "utf-16le") {
+    const out = new Uint8Array(text.length * 2);
+    for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); out[2 * i] = c & 255; out[2 * i + 1] = c >> 8; }
+    return out;
+  }
+  return utf8(text);
+}
+
 function base64Encoder(o: Opts): TextOut {
-  const raw = utf8(textIn(o, "input", true, undefined, "some text"));
+  const raw = encodeText(textIn(o, "input", true, undefined, "some text"), o.choice("charset", ["utf-8", "latin-1", "utf-16le"] as const, "utf-8"));
   let s = b64encode(raw, o.bool("urlSafe", false));
   if (!o.bool("padding", true)) s = s.replace(/=+$/, "");
   const wrap = o.choice("lineWrap", ["none", "64", "76"] as const, "none");
@@ -43,6 +58,9 @@ function base64Encoder(o: Opts): TextOut {
     const n = Number(wrap);
     s = (s.match(new RegExp(`.{1,${n}}`, "g")) ?? [""]).join("\n");
   }
+  // optional "data:" prefix so the result can be pasted straight into HTML or CSS
+  const mime = o.choice("dataUri", ["none", "text/plain", "application/json", "text/html", "image/png", "image/jpeg", "image/svg+xml", "application/pdf"] as const, "none");
+  if (mime !== "none") s = `data:${mime};base64,${s.replace(/\n/g, "")}`;
   return R(s + "\n", "encoded.txt", { inputBytes: raw.length, outputChars: s.length });
 }
 
@@ -67,13 +85,29 @@ export function decodeBase64(text: string): Uint8Array {
 
 function base64Decoder(o: Opts): TextOut {
   const raw = decodeBase64(textIn(o, "input", true, undefined, "some Base64"));
-  if (o.choice("output", ["text", "hex"] as const, "text") === "hex") return R(hexOf(raw, " ") + "\n", "decoded.txt", { bytes: raw.length });
-  const charset = o.choice("charset", ["utf-8", "latin-1"] as const, "utf-8");
+  const out = o.choice("output", ["text", "hex", "binary", "json"] as const, "text");
+  if (out === "hex") return R(hexOf(raw, " ") + "\n", "decoded.txt", { bytes: raw.length });
+  if (out === "binary") return R(Array.from(raw, (x) => x.toString(2).padStart(8, "0")).join(" ") + "\n", "decoded.txt", { bytes: raw.length });
+  const charset = o.choice("charset", ["utf-8", "latin-1", "ascii", "utf-16le"] as const, "utf-8");
+  let text: string;
   try {
-    return R(charset === "latin-1" ? latin1(raw) : decodeUtf8(raw), "decoded.txt", { bytes: raw.length });
+    if (charset === "latin-1") text = latin1(raw);
+    else if (charset === "ascii") {
+      if (raw.some((x) => x > 127)) throw new Error("not ascii");
+      text = latin1(raw);
+    } else if (charset === "utf-16le") text = new TextDecoder("utf-16le", { fatal: true }).decode(raw);
+    else text = decodeUtf8(raw);
   } catch {
-    throw E("NOT_TEXT", `The decoded data (${raw.length} bytes) is not valid text. Choose 'Hex' output to see the bytes.`);
+    throw E("NOT_TEXT", `The decoded data (${raw.length} bytes) is not valid ${charset} text. Choose 'Hex' output to see the bytes, or another character set.`);
   }
+  if (out === "json") {
+    try {
+      text = JSON.stringify(JSON.parse(text), null, 2);
+    } catch {
+      throw E("INVALID_JSON", "The decoded text is not valid JSON. Choose 'Text' output to see it as it is.");
+    }
+  }
+  return R(text, "decoded.txt", { bytes: raw.length });
 }
 
 // ------------------------------------------------------------------------------------------------- URL
@@ -239,8 +273,9 @@ function jwtDecoder(o: Opts): TextOut {
   return R(dumpJson(report) + "\n", "jwt-decoded.json", { verified: verified as boolean | null, algorithm: alg });
 }
 
-function jwtGenerator(o: Opts): TextOut {
-  const payload = loadJson(textIn(o, "payload", true, undefined, "a JSON payload"), "payload");
+/** Signs a JSON payload with HS256 / HS384 / HS512 and returns the token. */
+function signJwt(o: Opts, payloadText: string): TextOut {
+  const payload = loadJson(payloadText, "payload");
   if (!isDict(payload)) throw E("INVALID_JSON", 'The payload must be a JSON object, for example {"sub": "123"}.');
   const secret = o.str("secret", null, true, null, 10_000) || "";
   const alg = o.choice("algorithm", Object.keys(HS), "HS256");
@@ -254,6 +289,10 @@ function jwtGenerator(o: Opts): TextOut {
   const meta: Record<string, string> = { algorithm: alg };
   if (secret.length < 32) meta.warning = "Secret is shorter than 32 characters - use a long random secret in real systems.";
   return R(signing + "." + b64u(sig) + "\n", "jwt.txt", meta);
+}
+
+function jwtGenerator(o: Opts): TextOut {
+  return signJwt(o, textIn(o, "payload", true, undefined, "a JSON payload"));
 }
 
 // ------------------------------------------------------------------------------------------------- Unicode escapes

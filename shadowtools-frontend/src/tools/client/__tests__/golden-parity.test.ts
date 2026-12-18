@@ -22,6 +22,8 @@ type Case = {
   error?: { code: string; message: string };
   volatile?: boolean;
 };
+/** Tools checked by their own test with a real sample (a 1 MB photo is too big to keep inside a golden file). */
+const OWN_TEST = new Set(["heic-to-jpg", "jwt-generator"]);
 type Golden = { category: ClientCategory; generatedAt: string; cases: Case[] };
 
 const FILES = import.meta.glob<Golden>("../*/__tests__/golden.json", { eager: true, import: "default" });
@@ -72,7 +74,7 @@ for (const g of GOLDEN) {
       const engines = await loadCategoryEngines(g.category);
       expect(Object.keys(engines).sort()).toEqual([...CLIENT_CATEGORY_SLUGS[g.category]].sort());
       const covered = new Set(g.cases.map((c) => c.slug));
-      for (const slug of CLIENT_CATEGORY_SLUGS[g.category]) expect(covered.has(slug), `${slug} has no golden case`).toBe(true);
+      for (const slug of CLIENT_CATEGORY_SLUGS[g.category]) expect(covered.has(slug) || OWN_TEST.has(slug), `${slug} has no golden case`).toBe(true);
     }, 60_000); // first lazy import of a heavy category (archive, accounting PDFs) can exceed 5s under full-suite load
 
     it.each(g.cases.map((c, i) => [`${i + 1}. ${c.slug} ${JSON.stringify(c.options).slice(0, 140)}`, c] as const))("%s", async (_n, c) => {

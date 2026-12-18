@@ -55,9 +55,9 @@
     "categoryCode": "grp_pdf_02",
     "name": "PowerPoint to PDF",
     "khName": "បំលែង PowerPoint ទៅជា PDF",
-    "shortDescription": "Convert PowerPoint presentation files to PDF using LibreOffice.",
+    "shortDescription": "Convert PowerPoint presentation files to PDF in your browser.",
     "khShortDesc": "បំលែងឯកសារ PowerPoint presentation ទៅជា PDF។",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "CLIENT_SIDE",
     "engineCode": "powerpoint-to-pdf",
     "status": "READY",
     "definition": {

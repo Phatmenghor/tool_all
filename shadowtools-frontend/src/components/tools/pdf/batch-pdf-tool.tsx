@@ -1,5 +1,6 @@
 "use client";
 
+import { PdfOptionMultiSelect, isToggleOption } from "./pdf-option-multi-select";
 import { saveBlobAs } from "@/lib/download";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { DragEvent, KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from "react";
@@ -20,8 +21,8 @@ import {
   Trash2,
   UploadCloud,
 } from "lucide-react";
-import { CheckInput, FieldShell, FormSection, SelectInput, TextArea, TextInput } from "@/components/admin/entity-fields";
-import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppColorInput, AppInput, AppMarginInput, AppSlider } from "@/components/custom";
+import { FieldShell, FormSection, SelectInput, TextArea, TextInput } from "@/components/admin/entity-fields";
+import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppCheckboxField, AppColorInput, AppMarginInput } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -49,10 +50,11 @@ import { SignEditor } from "@/components/tools/pdf/sign-editor";
 import { PagePicker } from "@/components/tools/pdf/page-picker";
 import { SplitPlanner } from "@/components/tools/pdf/split-planner";
 import { PageNumberLivePreview, WatermarkLivePreview } from "@/components/tools/pdf/tool-live-previews";
-import { watermarkStyleById } from "@/tools/pdf/watermark-styles";
+import { WATERMARK_STYLES, watermarkStyleById } from "@/tools/pdf/watermark-styles";
+import { PositionFields } from "./position-fields";
 import type { SignStamp } from "@/components/tools/pdf/signature-utils";
 import { TextPlacer } from "@/components/tools/pdf/text-placer";
-import { FilePreviewModal, isPreviewableFile, textCounts, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
+import { FilePreviewModal, textCounts, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { AdminTestFilesModal } from "@/components/tools/admin-test-files-modal";
 import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-area";
 import { fileExtLabel, fileKind } from "@/components/tools/file-kind";
@@ -164,7 +166,6 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
   const [overlayFile, setOverlayFile] = useState<File | null>(null);
   const [signStamps, setSignStamps] = useState<Record<string, SignStamp[]>>({});
   const [pastedText, setPastedText] = useState("");
-  const [viewFile, setViewFile] = useState<FilePreviewTarget | null>(null);
   const [formValues, setFormValues] = useState<Record<string, string | boolean>>({});
 
   const [running, setRunning] = useState(false);
@@ -179,6 +180,7 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
   const [downloadingKey, setDownloadingKey] = useState<string | null>(null);
   const [downloadPercent, setDownloadPercent] = useState(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [viewFile, setViewFile] = useState<FilePreviewTarget | null>(null);
   const [previewLoadingKey, setPreviewLoadingKey] = useState<string | null>(null);
   const [modalPreview, setModalPreview] = useState<ModalPreviewState | null>(null);
 
@@ -554,9 +556,35 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
       />
   ) : null;
 
+  /** New style choice: also sets that style's own angle, opacity and colour, and resets the drag offset. */
+  const setWatermarkStyles = (next: string[]) => {
+    if (!next.length) return;
+    const single = next.length === 1 ? watermarkStyleById(next[0]) : null;
+    setValues((prev) => ({
+      ...prev,
+      styles: next.join(","),
+      style: next[next.length - 1],
+      ...(single ? { rotation: single.rotation, ...(single.opacity !== undefined ? { opacity: Math.round(single.opacity * 100) } : {}), ...(single.color ? { colorHex: single.color } : {}) } : { rotation: "" }),
+      offsetX: 0,
+      offsetY: 0,
+    }));
+  };
+
   const optionsSection = (
     <FormSection title={t("workspace.options") === "workspace.options" ? "Options" : t("workspace.options")}>
+      {config.needsWatermarkStyles && (
+        <SelectInput
+          id="opt-styles"
+          label="Watermark style"
+          disabled={busy}
+          value={String(effectiveValues.styles ?? effectiveValues.style ?? "diagonal").split(",")[0]}
+          options={WATERMARK_STYLES.map((st) => ({ value: st.id, label: `${st.group} · ${st.label}` }))}
+          onChange={(id) => setWatermarkStyles([id])}
+        />
+      )}
       {config.options.map((f) => {
+        // style and font are picked by the "Watermark style" field above, so the old dropdowns are not repeated
+        if (config.needsWatermarkStyles && (f.key === "style" || f.key === "font")) return null;
         if (config.needsWatermarkStyles && f.key === "outlineColor" && !values.outline) return null;
         const val = values[f.key];
         // header / footer tools: the six texts + their styles render as one field
@@ -640,27 +668,20 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
               disabled={busy}
               options={f.options}
               onChange={(v) => {
-                if (config.needsWatermarkStyles && f.key === "style") {
-                  const st = watermarkStyleById(v);
-                  setValues((prev) => ({
-                    ...prev,
-                    style: st.id,
-                    rotation: st.rotation,
-                    ...(st.opacity !== undefined ? { opacity: Math.round(st.opacity * 100) } : {}),
-                    ...(st.color ? { colorHex: st.color } : {}),
-                    offsetX: 0,
-                    offsetY: 0,
-                  }));
-                  return;
-                }
                 setValues((prev) => ({ ...prev, [f.key]: v }));
               }}
             />
           );
         }
+        if (isToggleOption(f) && config.options.filter(isToggleOption).length >= 2) {
+          // optional on/off settings share one row of toggle chips
+          return f.key === config.options.find(isToggleOption)!.key
+            ? <PdfOptionMultiSelect key="chips" options={config.options} values={values} disabled={busy} onChange={(patch) => setValues((prev) => ({ ...prev, ...patch }))} />
+            : null;
+        }
         if (f.type === "checkbox") {
           return (
-            <CheckInput
+            <AppCheckboxField
               key={f.key}
               id={`opt-${f.key}`}
               label={f.label}
@@ -696,37 +717,6 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
             </FieldShell>
           );
         }
-        if (f.type === "number" && f.min !== undefined && f.max !== undefined && f.max > f.min && f.max - f.min <= 2000) {
-          const sliderVal = Number.isFinite(Number(val ?? f.default)) && String(val ?? f.default ?? "") !== "" ? Number(val ?? f.default) : f.min;
-          return (
-            <FieldShell key={f.key} id={`opt-${f.key}`} label={f.label} required={f.required} hint={f.help}>
-              <div className="flex items-center gap-3">
-                <div className="flex-1" aria-hidden="true">
-                  <AppSlider
-                    value={sliderVal}
-                    min={f.min}
-                    max={f.max}
-                    step={f.step ?? (f.max - f.min <= 10 ? 0.1 : 1)}
-                    disabled={busy}
-                    data-testid={`opt-slider-${f.key}`}
-                    onValueChange={(v) => setValues((prev) => ({ ...prev, [f.key]: v }))}
-                    className="flex [&_input]:w-full"
-                  />
-                </div>
-                <AppInput
-                  id={`opt-${f.key}`}
-                  type="number"
-                  step="any"
-                  value={String(val ?? "")}
-                  placeholder={numberPlaceholder(f.default, f.placeholder)}
-                  disabled={busy}
-                  onChange={(e) => setValues((prev) => ({ ...prev, [f.key]: e.target.value !== "" ? Number(e.target.value) : "" }))}
-                  className="w-24 text-center"
-                />
-              </div>
-            </FieldShell>
-          );
-        }
         return (
           <TextInput
             key={f.key}
@@ -744,6 +734,9 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
           />
         );
       })}
+      {(config.needsWatermarkStyles || config.needsPageNumberPreview) && (
+        <PositionFields x={Number(effectiveValues.offsetX ?? 0)} y={Number(effectiveValues.offsetY ?? 0)} disabled={busy} onChange={(o) => setValues((prev) => ({ ...prev, offsetX: o.x, offsetY: o.y }))} />
+      )}
     </FormSection>
   );
 
@@ -897,43 +890,6 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
                         </AppButton>
                       </>
                     )}
-                    {!isPdfInput && isPreviewableFile(item.file.name) && (
-                      <AppButton
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        title="View the whole file"
-                        disabled={busy}
-                        className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-2.5"
-                        leftIcon={<Eye className="h-3.5 w-3.5" />}
-                        onClick={() => setViewFile({ file: item.file, filename: item.file.name })}
-                        data-testid={`view-file-${idx}`}
-                      >
-                        <span className="sr-only sm:not-sr-only">View</span>
-                      </AppButton>
-                    )}
-                    {isPdfInput && item.status === "ready" && (
-                      <AppButton
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        title={t("nUp.previewFile")}
-                        loading={previewLoadingKey === `q-${item.id}`}
-                        disabled={busy}
-                        className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-2.5"
-                        leftIcon={<Eye className="h-3.5 w-3.5" />}
-                        onClick={() =>
-                          openPdfModal(
-                            `q-${item.id}`,
-                            item.file.name,
-                            `${formatBytes(item.file.size)}${item.pageCount ? ` · ${pagesLabel(item.pageCount)}` : ""}`,
-                            item.file,
-                          )
-                        }
-                      >
-                        <span className="sr-only sm:not-sr-only">{t("nUp.previewFile")}</span>
-                      </AppButton>
-                    )}
                     <AppButton
                       type="button"
                       variant="ghost"
@@ -1006,7 +962,7 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
               const cur = formValues[field.name] ?? field.value;
               if (field.kind === "checkbox") {
                 return (
-                  <CheckInput
+                  <AppCheckboxField
                     key={field.name}
                     id={`acro-${field.name}`}
                     label={field.name}
@@ -1105,7 +1061,7 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
           </FormSection>
         )}
         {config.pagePicker && (
-          <FormSection title={config.pagePicker.mode === "order" ? "Drag to reorder" : "Pick pages"} description={config.pagePicker.mode === "order" ? "Drag a page to its new place." : (config.pagePicker.verb === "remove" ? "Tap the pages to remove. Use the buttons for all, odd or even." : "All pages start selected. Tap a page to untick it, or use the buttons for none, odd or even.")}>
+          <FormSection title={config.pagePicker.mode === "order" ? "Drag to reorder" : "Pick pages"}>
             <div className="sm:col-span-2">
               <PagePicker
                 file={validItems[0]?.file ?? null}
@@ -1137,6 +1093,7 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
             </div>
           </FormSection>
         )}
+        {config.options.length > 0 && optionsSection}
         {(config.needsWatermarkStyles || config.needsPageNumberPreview) && (
           <FormSection title="Live preview" description="This is your real PDF. Changes show instantly; drag on the page to place it anywhere.">
             <div className="sm:col-span-2">
@@ -1154,7 +1111,6 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
             </div>
           </FormSection>
         )}
-        {config.options.length > 0 && optionsSection}
 
         {/* Primary Action Footer */}
         <div className="space-y-3 border-t border-border/50 pt-4 sm:pt-5">
@@ -1436,6 +1392,8 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
                   size="sm"
                   className="h-8 w-8 gap-0 px-0 sm:w-auto sm:gap-1.5 sm:px-3"
                   leftIcon={<Download className="h-3.5 w-3.5" />}
+                  loading={downloadingKey === "modal"}
+                  disabled={downloadingKey !== null}
                   onClick={() => {
                     const b =
                       modalPreview.kind === "images"
@@ -1473,6 +1431,8 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
                     size="sm"
                     variant="soft"
                     leftIcon={<Download className="h-3 w-3" />}
+                    loading={downloadingKey === `img-${im.pageNumber}`}
+                    disabled={downloadingKey !== null}
                     onClick={() => void triggerDownloadBlob(`img-${im.pageNumber}`, im.blob, im.filename)}
                   >
                     Save
@@ -1489,7 +1449,6 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
         )}
       </PreviewModal>
 
-      {/* Full view of an uploaded text / Markdown / HTML / image file */}
       <FilePreviewModal target={viewFile} onClose={() => setViewFile(null)} />
     </AppCard>
   );
