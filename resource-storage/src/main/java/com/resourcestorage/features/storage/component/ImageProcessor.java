@@ -86,7 +86,7 @@ public class ImageProcessor {
                     var small = jpeg(image, orientation, SMALL_EDGE, .72f);
                     String contentType = format.equals("jpg") ? "image/jpeg" : "image/" + format;
                     return new EncodedImageVariantsResponse(
-                            compressed, small, new EncodedImageResponse(file.getBytes(), width, height, contentType));
+                            compressed, small, new EncodedImageResponse(file.getBytes(), contentType));
                 } finally {
                     image.flush();
                 }
@@ -159,7 +159,7 @@ public class ImageProcessor {
             writer.dispose();
             image.flush();
         }
-        return new EncodedImageResponse(buffer.toByteArray(), width, height, "image/jpeg");
+        return new EncodedImageResponse(buffer.toByteArray(), "image/jpeg");
     }
 
     private static ResponseStatusException unsupported() {
