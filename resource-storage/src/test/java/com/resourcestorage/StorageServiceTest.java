@@ -2,20 +2,20 @@ package com.resourcestorage;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.resourcestorage.config.MediaProperties;
+import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
-import com.resourcestorage.features.storage.models.MediaAsset;
-import com.resourcestorage.features.storage.models.MediaAssetData;
-import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
-import com.resourcestorage.features.storage.repository.MediaAssetRepository;
+import com.resourcestorage.features.storage.models.FileAsset;
+import com.resourcestorage.features.storage.models.FileAssetData;
+import com.resourcestorage.features.storage.repository.FileAssetDataRepository;
+import com.resourcestorage.features.storage.repository.FileAssetRepository;
 import com.resourcestorage.features.storage.component.ImageProcessor;
-import com.resourcestorage.features.storage.component.MediaAssetWriter;
-import com.resourcestorage.features.storage.component.MediaFiles;
+import com.resourcestorage.features.storage.component.FileWriter;
+import com.resourcestorage.features.storage.component.FileStore;
 import com.resourcestorage.features.storage.service.impl.StorageServiceImpl;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGenerator;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
@@ -57,8 +57,8 @@ class StorageServiceTest {
 
     @TempDir Path root;
 
-    private final Map<UUID, MediaAsset> saved = new LinkedHashMap<>();
-    private final Map<UUID, MediaAssetData> payloads = new LinkedHashMap<>();
+    private final Map<UUID, FileAsset> saved = new LinkedHashMap<>();
+    private final Map<UUID, FileAssetData> payloads = new LinkedHashMap<>();
     private int projectChecks;
 
     @Test
@@ -168,7 +168,7 @@ class StorageServiceTest {
     }
 
     private StorageServiceImpl service(StorageMode mode) {
-        var config = new MediaProperties(PROJECT, null, mode, root, 10, 8, 1_000_000);
+        var config = new FileProperties(PROJECT, null, mode, root, 10, 8, 1_000_000);
         var projects =
                 repository(
                         ProjectKeyRepository.class,
@@ -179,7 +179,6 @@ class StorageServiceTest {
                                     projectChecks++;
                                     yield Optional.of(new ProjectKeyEntity());
                                 }
-                                case "existsByCodeAndIsDeletedFalseAndStatus" -> true;
                                 default ->
                                         throw new AssertionError(
                                                 "Unexpected project operation " + method.getName());
@@ -187,11 +186,11 @@ class StorageServiceTest {
                         });
         var assets =
                 repository(
-                        MediaAssetRepository.class,
+                        FileAssetRepository.class,
                         (proxy, method, args) -> {
                             return switch (method.getName()) {
                                 case "save", "saveAndFlush" -> {
-                                    var asset = (MediaAsset) args[0];
+                                    var asset = (FileAsset) args[0];
                                     saved.put(asset.getId(), asset);
                                     yield asset;
                                 }
@@ -234,32 +233,32 @@ class StorageServiceTest {
                         });
         var data =
                 repository(
-                        MediaAssetDataRepository.class,
+                        FileAssetDataRepository.class,
                         (proxy, method, args) -> {
                             return switch (method.getName()) {
                                 case "save" -> {
-                                    var payload = (MediaAssetData) args[0];
+                                    var payload = (FileAssetData) args[0];
                                     assertTrue(saved.containsKey(payload.getId()));
                                     payloads.put(payload.getId(), payload);
                                     yield payload;
                                 }
                                 case "mainBytes" ->
                                         Optional.ofNullable(payloads.get(args[0]))
-                                                .map(MediaAssetData::getBase64Data);
+                                                .map(FileAssetData::getBase64Data);
                                 case "smallBytes" ->
                                         Optional.ofNullable(payloads.get(args[0]))
-                                                .map(MediaAssetData::getSmallBase64Data);
+                                                .map(FileAssetData::getSmallBase64Data);
                                 case "originalBytes" ->
                                         Optional.ofNullable(payloads.get(args[0]))
-                                                .map(MediaAssetData::getOriginalBase64Data);
+                                                .map(FileAssetData::getOriginalBase64Data);
                                 default ->
                                         throw new AssertionError(
                                                 "Unexpected payload operation " + method.getName());
                             };
                         });
-        var files = new MediaFiles(config);
+        var files = new FileStore(config);
         var mapper = Mappers.getMapper(StorageMapper.class);
-        var writer = new MediaAssetWriter(assets, data, config, files, mapper);
+        var writer = new FileWriter(assets, data, config, files, mapper);
         return new StorageServiceImpl(
                 new ProjectKeyGuard(projects, new ProjectKeyGenerator()),
                 assets,

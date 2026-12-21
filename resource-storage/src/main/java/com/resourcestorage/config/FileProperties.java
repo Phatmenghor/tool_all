@@ -1,6 +1,6 @@
 package com.resourcestorage.config;
 
-import com.resourcestorage.shared.constant.MediaNames;
+import com.resourcestorage.shared.constant.FileNames;
 import com.resourcestorage.shared.enums.StorageMode;
 
 import jakarta.validation.constraints.Max;
@@ -19,8 +19,8 @@ import java.nio.file.Path;
 @Validated
 @ConfigurationProperties("app.media")
 @Value
-public class MediaProperties {
-    @Pattern(regexp = MediaNames.PROJECT_CODE)
+public class FileProperties {
+    @Pattern(regexp = FileNames.PROJECT_CODE)
     String project;
 
     @ToString.Exclude String bootstrapProjectKey;

@@ -1,6 +1,6 @@
 package com.resourcestorage.features.projectkey.component;
 
-import com.resourcestorage.config.MediaProperties;
+import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -17,7 +17,7 @@ public class ProjectKeyLifecycle implements ApplicationRunner {
 
     private final ProjectKeyRepository projects;
     private final ProjectKeyGenerator keyGenerator;
-    private final MediaProperties config;
+    private final FileProperties config;
 
     @Override
     @Transactional

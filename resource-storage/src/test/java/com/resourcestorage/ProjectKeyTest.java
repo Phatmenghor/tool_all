@@ -23,7 +23,7 @@ import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.projectkey.service.impl.ProjectKeyServiceImpl;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGenerator;
-import com.resourcestorage.shared.constant.MediaNames;
+import com.resourcestorage.shared.constant.FileNames;
 import com.resourcestorage.shared.domain.StringTrimEntityListener;
 
 import org.junit.jupiter.api.Test;
@@ -71,8 +71,8 @@ class ProjectKeyTest {
         String code = keyGenerator.generateCode(name);
 
         assertEquals(expectedCode, code);
-        assertTrue(code.matches(MediaNames.PROJECT_CODE));
-        assertFalse(MediaNames.reservedProjectCode(code));
+        assertTrue(code.matches(FileNames.PROJECT_CODE));
+        assertFalse(FileNames.reservedProjectCode(code));
     }
 
     @Test

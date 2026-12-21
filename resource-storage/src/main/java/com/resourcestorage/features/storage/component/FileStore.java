@@ -1,6 +1,6 @@
 package com.resourcestorage.features.storage.component;
 
-import com.resourcestorage.config.MediaProperties;
+import com.resourcestorage.config.FileProperties;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -14,15 +14,11 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 @Component
-public class MediaFiles {
+public class FileStore {
     private final Path root;
 
-    public MediaFiles(MediaProperties config) {
+    public FileStore(FileProperties config) {
         this.root = config.getRoot().toAbsolutePath().normalize();
-    }
-
-    public Path root() {
-        return root;
     }
 
     public byte[] read(String key) throws IOException {

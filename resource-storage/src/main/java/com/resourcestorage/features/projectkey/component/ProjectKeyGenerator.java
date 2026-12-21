@@ -1,6 +1,6 @@
 package com.resourcestorage.features.projectkey.component;
 
-import com.resourcestorage.shared.constant.MediaNames;
+import com.resourcestorage.shared.constant.FileNames;
 
 import org.springframework.stereotype.Component;
 
@@ -32,7 +32,7 @@ public class ProjectKeyGenerator {
         if (code.length() > MAX_CODE_LENGTH) {
             code = code.substring(0, MAX_CODE_LENGTH).replaceFirst("-$", "");
         }
-        if (MediaNames.reservedProjectCode(code)) {
+        if (FileNames.reservedProjectCode(code)) {
             code = "p-" + code;
         }
         return code;

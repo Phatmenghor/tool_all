@@ -12,7 +12,7 @@ public class MediaCleanupRepository {
 
     public void softDelete(String path) {
         jdbc.update(
-                "UPDATE media_assets SET is_deleted = true WHERE path = ? AND is_deleted = false",
+                "UPDATE file_assets SET is_deleted = true WHERE path = ? AND is_deleted = false",
                 path);
     }
 }

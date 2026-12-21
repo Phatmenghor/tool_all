@@ -2,7 +2,7 @@ package com.resourcestorage.features.storage.component;
 
 import com.drew.imaging.ImageMetadataReader;
 import com.drew.metadata.exif.ExifIFD0Directory;
-import com.resourcestorage.config.MediaProperties;
+import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.features.storage.dto.response.EncodedImageResponse;
 import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsResponse;
 import com.resourcestorage.shared.enums.VariantMode;
@@ -37,7 +37,7 @@ public class ImageProcessor {
     private static final int LARGE_EDGE = 1600;
     private static final Set<String> FORMATS = Set.of("jpeg", "jpg", "png", "webp");
     private final Semaphore slots = new Semaphore(2);
-    private final MediaProperties config;
+    private final FileProperties config;
 
     public EncodedImageResponse encode(MultipartFile file, VariantMode mode) {
         return encode(file, mode, false).getPrimary();

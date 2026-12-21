@@ -6,16 +6,16 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-/** One stored size of an image. Saved inside MediaAsset.variants as JSON. */
+/** One stored size of an image. Saved inside FileAsset.variants as JSON. */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class MediaVariant {
+public class FileVariant {
 
     private long bytes;
     private String contentType;
 
-    /** Disk location. Null when the image bytes are kept in the database (media_asset_data). */
+    /** Disk location. Null when the image bytes are kept in the database (file_asset_data). */
     private String fileKey;
 }

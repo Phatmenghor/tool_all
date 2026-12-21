@@ -35,7 +35,6 @@ public interface ProjectKeyRepository
                     + " and p.isDeleted = false and p.status = 'ACTIVE'")
     Optional<String> resolveActiveKey(String projectKey);
 
-    boolean existsByCodeAndIsDeletedFalseAndStatus(String code, String status);
 
     @Lock(LockModeType.PESSIMISTIC_READ)
     Optional<ProjectKeyEntity> findByCodeAndIsDeletedFalseAndStatus(String code, String status);

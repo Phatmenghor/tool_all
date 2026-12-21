@@ -10,7 +10,7 @@ Use `SPRING_PROFILES_ACTIVE=local`, `dev`, or `prod` in the service environment.
 
 - `features/projectkey` handles project identity, credentials, credential rotation and project retirement.
 - `features/storage` handles image uploads, delivery, and soft deletion.
-- `shared/domain/BaseUUIDEntity` supplies the UUID, creation timestamp, and deletion flag for projects and image assets. PostgreSQL stores them in `media_projects` and `media_assets`.
+- `shared/domain/BaseUUIDEntity` supplies the UUID, creation timestamp, and deletion flag for projects and image assets. PostgreSQL stores them in `media_projects` and `file_assets`.
 
 ## Project access
 
@@ -18,9 +18,9 @@ Open the Resource Storage home page, enter the deployment's operator key, and se
 
 
 - Provision a project with `POST /api/v1/admin/media/projects`, header `X-Storage-Admin-Key`, and JSON such as `{"name":"My App"}`. The response contains the generated code, such as `my-app`, and the project key. Store the key securely on that app's server.
-- Send `X-Project-Key` to `/api/v1/media/...` for uploads, listing, metadata validation, and deletion. Upload a supported image in the multipart `file` field, or use repeated `files` at `/upload-multiple`. Resolve the returned `/media/{project}/{YYYY-MM}/{id}` path against the storage origin.
+- Send `X-Project-Key` to `/api/v1/media/...` for uploads and deletion. Upload a supported image in the multipart `file` field, or use repeated `files` at `/upload-multiple`. Resolve the returned `/media/{project}/{YYYY-MM}/{id}` path against the storage origin.
 - A key grants management of its own project. Treat public image URLs as public content. Rotate or revoke a project key through the operator API.
-- File storage writes one JPEG to `{project}/{YYYY-MM}/{id}.jpg` below the mounted directory. Database mode stores the JPEG as Base64 in `media_asset_data`. Back up the database and mount together.
+- File storage writes one folder per image, `{project}/{YYYY-MM}/{id}/`, below the mounted directory (one file per size: `small.jpg`, `medium.jpg`, `original`). Database mode stores the JPEG as Base64 in `file_asset_data`. Back up the database and mount together.
 
 ## ShadowMovies integration
 

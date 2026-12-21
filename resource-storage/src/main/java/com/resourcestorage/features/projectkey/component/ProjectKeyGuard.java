@@ -27,10 +27,6 @@ public class ProjectKeyGuard {
                 .orElseThrow(() -> ApiException.forbidden(message));
     }
 
-    public boolean isActive(String code) {
-        return projects.existsByCodeAndIsDeletedFalseAndStatus(code, "ACTIVE");
-    }
-
     @Transactional(propagation = Propagation.MANDATORY)
     public void lockActive(String code) {
         projects.findByCodeAndIsDeletedFalseAndStatus(code, "ACTIVE")

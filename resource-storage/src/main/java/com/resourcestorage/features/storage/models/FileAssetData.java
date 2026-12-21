@@ -15,11 +15,11 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "media_asset_data")
+@Table(name = "file_asset_data")
 @AttributeOverride(
         name = "id",
         column = @Column(name = "asset_id", nullable = false, updatable = false))
-public class MediaAssetData extends BaseUUIDEntity {
+public class FileAssetData extends BaseUUIDEntity {
 
     /** Main image (medium, or small when it is the only size). */
     @PreserveWhitespace

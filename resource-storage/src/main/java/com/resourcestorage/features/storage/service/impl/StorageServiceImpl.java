@@ -1,12 +1,12 @@
 package com.resourcestorage.features.storage.service.impl;
 
-import com.resourcestorage.config.MediaProperties;
+import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.exception.ApiException;
 import com.resourcestorage.exception.HttpErrorCode;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
 import com.resourcestorage.features.storage.component.ImageProcessor;
-import com.resourcestorage.features.storage.component.MediaFiles;
-import com.resourcestorage.features.storage.component.MediaAssetWriter;
+import com.resourcestorage.features.storage.component.FileStore;
+import com.resourcestorage.features.storage.component.FileWriter;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
@@ -16,9 +16,9 @@ import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsRes
 import com.resourcestorage.features.storage.dto.response.StoredImageResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
-import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
-import com.resourcestorage.features.storage.repository.MediaAssetRepository;
-import com.resourcestorage.features.storage.models.MediaAsset;
+import com.resourcestorage.features.storage.repository.FileAssetDataRepository;
+import com.resourcestorage.features.storage.repository.FileAssetRepository;
+import com.resourcestorage.features.storage.models.FileAsset;
 import com.resourcestorage.features.storage.service.StorageService;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.VariantMode;
@@ -44,11 +44,11 @@ import java.util.UUID;
 public class StorageServiceImpl implements StorageService {
 
     private final ProjectKeyGuard projectKeys;
-    private final MediaAssetRepository assets;
-    private final MediaAssetDataRepository assetData;
-    private final MediaProperties config;
-    private final MediaFiles files;
-    private final MediaAssetWriter writer;
+    private final FileAssetRepository assets;
+    private final FileAssetDataRepository assetData;
+    private final FileProperties config;
+    private final FileStore files;
+    private final FileWriter writer;
     private final ImageProcessor processor;
     private final StorageMapper mapper;
 
@@ -118,12 +118,12 @@ public class StorageServiceImpl implements StorageService {
         } catch (NoSuchFileException error) {
             throw ApiException.notFound("Image not found");
         } catch (IOException error) {
-            throw MediaFiles.storageError(error);
+            throw FileStore.storageError(error);
         }
     }
 
     /** Base64 text of one size: original and small have their own column, the main image uses base64_data. */
-    private String base64(MediaAsset asset, ImageSize size) {
+    private String base64(FileAsset asset, ImageSize size) {
         var text =
                 switch (size) {
                     case ORIGINAL -> assetData.originalBytes(asset.getId());

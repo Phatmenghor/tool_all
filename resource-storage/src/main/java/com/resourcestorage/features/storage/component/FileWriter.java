@@ -1,15 +1,15 @@
 package com.resourcestorage.features.storage.component;
 
-import com.resourcestorage.config.MediaProperties;
+import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.features.storage.dto.response.EncodedImageResponse;
 import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
-import com.resourcestorage.features.storage.models.MediaAsset;
-import com.resourcestorage.features.storage.models.MediaAssetData;
-import com.resourcestorage.features.storage.models.MediaVariant;
-import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
-import com.resourcestorage.features.storage.repository.MediaAssetRepository;
+import com.resourcestorage.features.storage.models.FileAsset;
+import com.resourcestorage.features.storage.models.FileAssetData;
+import com.resourcestorage.features.storage.models.FileVariant;
+import com.resourcestorage.features.storage.repository.FileAssetDataRepository;
+import com.resourcestorage.features.storage.repository.FileAssetRepository;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.StorageMode;
 
@@ -34,12 +34,12 @@ import java.util.UUID;
 @Component
 @RequiredArgsConstructor
 @Slf4j
-public class MediaAssetWriter {
+public class FileWriter {
 
-    private final MediaAssetRepository assets;
-    private final MediaAssetDataRepository assetData;
-    private final MediaProperties config;
-    private final MediaFiles files;
+    private final FileAssetRepository assets;
+    private final FileAssetDataRepository assetData;
+    private final FileProperties config;
+    private final FileStore files;
     private final StorageMapper mapper;
 
     public UploadResponse store(
@@ -65,11 +65,11 @@ public class MediaAssetWriter {
             filename = filename.substring(0, 200);
         }
 
-        // File mode writes files; database mode keeps base64 in media_asset_data
+        // File mode writes files; database mode keeps base64 in file_asset_data
         boolean database = config.getStorageMode() == StorageMode.DATABASE;
 
         // Every stored size goes into one JSON column
-        var variants = new LinkedHashMap<String, MediaVariant>();
+        var variants = new LinkedHashMap<String, FileVariant>();
         ImageSize mainSize = smallOnly ? ImageSize.SMALL : ImageSize.MEDIUM;
         variants.put(mainSize.queryValue(), variant(primary, database ? null : writeFile(prefix + "/" + mainSize.queryValue() + ".jpg", primary.getBytes())));
 
@@ -82,7 +82,7 @@ public class MediaAssetWriter {
         }
 
         // Asset row
-        var asset = new MediaAsset();
+        var asset = new FileAsset();
         asset.setId(id);
         asset.setCreatedAt(created);
         asset.setProject(project);
@@ -95,7 +95,7 @@ public class MediaAssetWriter {
 
         // Base64 text row, only for database storage
         if (database) {
-            var data = new MediaAssetData();
+            var data = new FileAssetData();
             data.setId(saved.getId());
             data.setCreatedAt(created);
             data.setBase64Data(base64(primary.getBytes()));
@@ -111,8 +111,8 @@ public class MediaAssetWriter {
         return mapper.toUpload(saved, batch);
     }
 
-    private static MediaVariant variant(EncodedImageResponse image, String fileKey) {
-        return new MediaVariant(image.getBytes().length, image.getContentType(), fileKey);
+    private static FileVariant variant(EncodedImageResponse image, String fileKey) {
+        return new FileVariant(image.getBytes().length, image.getContentType(), fileKey);
     }
 
     private String writeFile(String fileKey, byte[] bytes) {
@@ -121,7 +121,7 @@ public class MediaAssetWriter {
             removeOnRollback(fileKey);
             return fileKey;
         } catch (IOException error) {
-            throw MediaFiles.storageError(error);
+            throw FileStore.storageError(error);
         }
     }
 

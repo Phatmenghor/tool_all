@@ -22,8 +22,8 @@ import java.util.Optional;
 @Setter
 @Entity
 @DynamicUpdate
-@Table(name = "media_assets")
-public class MediaAsset extends BaseUUIDEntity {
+@Table(name = "file_assets")
+public class FileAsset extends BaseUUIDEntity {
 
     private String project;
     private String filename;
@@ -39,9 +39,9 @@ public class MediaAsset extends BaseUUIDEntity {
      */
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "variants", columnDefinition = "jsonb", nullable = false)
-    private Map<String, MediaVariant> variants = new LinkedHashMap<>();
+    private Map<String, FileVariant> variants = new LinkedHashMap<>();
 
-    public Optional<MediaVariant> variant(ImageSize size) {
+    public Optional<FileVariant> variant(ImageSize size) {
         return Optional.ofNullable(variants.get(size.queryValue()));
     }
 

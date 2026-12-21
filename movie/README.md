@@ -40,7 +40,7 @@ Compose runs PostgreSQL 16, Redis 7, the Spring Boot Movie backend, the Spring B
 
 Resource Storage validates JPEG, PNG, and WebP uploads and stores compressed JPEGs. Set its upload, batch, and image dimension limits with `IMAGE_MAX_SIZE_MB`, `IMAGE_MAX_BATCH`, and `IMAGE_MAX_PIXELS`. An upload produces one JPEG with a maximum edge of 1600 pixels, or 320 pixels with `variants=SMALL`, without upscaling. Transparent pixels use a white background. Batch uploads use repeated `files` parts and save three versions of each image. The Small JPEG fits within 320 pixels, the Large JPEG fits within 1600 pixels, and Original preserves the uploaded bytes and format. The Media assets table shows stored bytes and dimensions for each version.
 
-New uploads are indexed in PostgreSQL. File mode writes `{project}/{YYYY-MM}/{id}.jpg` under the configured Resource Storage root. The project comes from the server-side key, and the month uses UTC. Database mode stores Base64 JPEGs in PostgreSQL in `media_asset_data` and is the default for the Spring `dev` profile. Backups should include PostgreSQL and the media directory when using file storage.
+New uploads are indexed in PostgreSQL. File mode writes one folder `{project}/{YYYY-MM}/{id}/` with a file per size under the configured Resource Storage root. The project comes from the server-side key, and the month uses UTC. Database mode stores Base64 JPEGs in PostgreSQL in `file_asset_data` and is the default for the Spring `dev` profile. Backups should include PostgreSQL and the media directory when using file storage.
 
 | Endpoint | Use |
 | --- | --- |

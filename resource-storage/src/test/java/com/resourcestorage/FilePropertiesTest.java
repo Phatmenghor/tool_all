@@ -3,7 +3,7 @@ package com.resourcestorage;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import com.resourcestorage.config.MediaProperties;
+import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.shared.enums.StorageMode;
 
 import org.junit.jupiter.api.Test;
@@ -13,7 +13,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Configuration;
 
-class MediaPropertiesTest {
+class FilePropertiesTest {
     private static final String TEST_KEY = "bootstrap-project-key-for-configuration-test";
 
     @Test
@@ -23,7 +23,7 @@ class MediaPropertiesTest {
                         "--spring.profiles.active=local",
                         "--STORAGE_BOOTSTRAP_PROJECT_KEY=" + TEST_KEY,
                         "--MEDIA_STORAGE_MODE=DATABASE")) {
-            var properties = context.getBean(MediaProperties.class);
+            var properties = context.getBean(FileProperties.class);
             assertEquals(TEST_KEY, properties.getBootstrapProjectKey());
             assertEquals(StorageMode.DATABASE, properties.getStorage());
             assertFalse(properties.toString().contains(TEST_KEY));
@@ -37,7 +37,7 @@ class MediaPropertiesTest {
                         "--spring.profiles.active=dev",
                         "--app.storage.bootstrap-project-key=" + TEST_KEY,
                         "--MEDIA_STORAGE_MODE=FILE")) {
-            var properties = context.getBean(MediaProperties.class);
+            var properties = context.getBean(FileProperties.class);
             assertEquals(TEST_KEY, properties.getBootstrapProjectKey());
             assertEquals(StorageMode.FILE, properties.getStorage());
             assertEquals(StorageMode.FILESYSTEM, properties.getStorageMode());
@@ -52,6 +52,6 @@ class MediaPropertiesTest {
     }
 
     @Configuration(proxyBeanMethods = false)
-    @EnableConfigurationProperties(MediaProperties.class)
+    @EnableConfigurationProperties(FileProperties.class)
     static class MediaConfig {}
 }
