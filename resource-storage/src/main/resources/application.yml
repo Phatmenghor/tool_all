@@ -1,8 +1,5 @@
-# Settings shared by every profile. Only what differs per environment lives in
-# application-local.yml, application-dev.yml and application-prod.yml.
-server:
-  port: 8081
-
+# Settings shared by every profile. Port, connection, multipart limits, Swagger and storage mode
+# live in application-local.yml, application-dev.yml and application-prod.yml.
 spring:
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:local}
@@ -14,11 +11,6 @@ spring:
       ddl-auto: validate
   flyway:
     enabled: false # the tables are created by the movie backend migrations
-  servlet:
-    multipart:
-      file-size-threshold: 1MB
-      max-file-size: ${app.media.max-upload-mb}MB
-      max-request-size: 20MB
 
 app:
   media:
@@ -26,8 +18,3 @@ app:
     root: storage
     max-upload-mb: 10
     max-pixels: 40000000
-
-springdoc:
-  swagger-ui:
-    enabled: ${springdoc.api-docs.enabled}
-    persist-authorization: false

@@ -1,9 +1,17 @@
 # Your machine: images in the database, Swagger on, development keys.
+server:
+  port: 8081
+
 spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/movie}
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD}
+    password: ${DB_PASSWORD:}
+  servlet:
+    multipart:
+      file-size-threshold: 1MB
+      max-file-size: ${app.media.max-upload-mb}MB
+      max-request-size: 20MB
 
 app:
   media:
@@ -15,3 +23,6 @@ app:
 springdoc:
   api-docs:
     enabled: true
+  swagger-ui:
+    enabled: ${springdoc.api-docs.enabled}
+    persist-authorization: false

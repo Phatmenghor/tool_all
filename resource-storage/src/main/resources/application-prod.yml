@@ -1,9 +1,17 @@
-# Production: the only profile that keeps images on disk (FILE). Swagger off, keys from the environment.
+# Production: the only profile that keeps images as files (FILE). Swagger off, keys from the environment.
+server:
+  port: 8081
+
 spring:
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD}
+    password: ${DB_PASSWORD:}
+  servlet:
+    multipart:
+      file-size-threshold: 1MB
+      max-file-size: ${app.media.max-upload-mb}MB
+      max-request-size: 20MB
 
 app:
   media:
@@ -15,3 +23,6 @@ app:
 springdoc:
   api-docs:
     enabled: false
+  swagger-ui:
+    enabled: ${springdoc.api-docs.enabled}
+    persist-authorization: false
