@@ -24,14 +24,6 @@ public interface VideoQueries
             h.last_error_code, h.last_checked_at
             FROM video_providers p LEFT JOIN video_provider_health h ON h.provider_id=p.id\
             """;
-    String SOURCE_COLUMNS =
-            """
-            SELECT s.id, s.movie_id, p.provider_code AS provider, s.provider_id, s.external_video_id, s.source_url, s.embed_url,
-            s.display_name, s.priority, s.enabled, s.status, s.duration_seconds, s.last_checked_at, s.last_success_at, s.image_url
-            """;
-    String SOURCES =
-            SOURCE_COLUMNS
-                    + "FROM movie_video_sources s JOIN video_providers p ON p.id=s.provider_id";
 
     Optional<VideoProvider> findByProviderCode(String code);
 
@@ -40,36 +32,6 @@ public interface VideoQueries
 
     @Query(value = PROVIDERS + " WHERE p.id=:id", nativeQuery = true)
     Map<String, Object> provider(long id);
-
-    @Query(value = SOURCES + " WHERE s.movie_id=:id ORDER BY s.priority,s.id", nativeQuery = true)
-    List<Map<String, Object>> movieSources(long id);
-
-    @Query(value = SOURCES + " WHERE s.id=:id", nativeQuery = true)
-    Map<String, Object> source(long id);
-
-    @Query(
-            value =
-                    SOURCES
-                            + " JOIN movies m ON m.id=s.movie_id"
-                            + " WHERE s.id=:id AND s.movie_id=:movieId AND NOT m.is_deleted",
-            nativeQuery = true)
-    Map<String, Object> movieSource(long movieId, long id);
-
-    @Query(
-            value =
-                    SOURCES
-                            + " JOIN movies m ON m.id=s.movie_id WHERE s.id=:id AND"
-                            + " s.movie_id=:movieId AND NOT m.is_deleted FOR UPDATE OF s",
-            nativeQuery = true)
-    Map<String, Object> lockMovieSource(long movieId, long id);
-
-    @Modifying
-    @Query(
-            value =
-                    "UPDATE movie_video_sources SET image_url=:imageUrl, updated_at=now() WHERE"
-                            + " id=:id",
-            nativeQuery = true)
-    void updateArtwork(long id, String imageUrl);
 
     @Query(
             value =
@@ -153,69 +115,6 @@ public interface VideoQueries
                     """,
             nativeQuery = true)
     void saveHealth(long id, String outcome, int threshold, String reason);
-
-    @Query(
-            value =
-                    "SELECT EXISTS(SELECT 1 FROM movie_video_sources WHERE movie_id=:id AND"
-                            + " embed_url=:url)",
-            nativeQuery = true)
-    boolean sourceExists(long id, String url);
-
-    @Transactional
-    @Query(
-            value =
-                    """
-                    INSERT INTO movie_video_sources(movie_id,provider_id,external_video_id,source_url,embed_url,display_name,priority,enabled)
-                    VALUES (:movie,:provider,:external,:source,:embed,:name,:priority,:enabled) RETURNING id
-                    """,
-            nativeQuery = true)
-    long createSource(
-            long movie,
-            long provider,
-            String external,
-            String source,
-            String embed,
-            String name,
-            int priority,
-            boolean enabled);
-
-    @Transactional
-    @Modifying
-    @Query(
-            value =
-                    """
-                    UPDATE movie_video_sources SET display_name=COALESCE(:name,display_name), priority=COALESCE(:priority,priority),
-                    enabled=COALESCE(:enabled,enabled), updated_at=now() WHERE id=:id
-                    """,
-            nativeQuery = true)
-    void updateSource(long id, String name, Integer priority, Boolean enabled);
-
-    @Transactional
-    @Modifying
-    @Query(
-            value =
-                    """
-                    UPDATE movie_video_sources SET last_checked_at=now(),
-                    status=CASE WHEN :verified='true' THEN 'ACTIVE' WHEN :verified='false' THEN 'BROKEN' ELSE status END,
-                    duration_seconds=COALESCE(:duration,duration_seconds) WHERE id=:id
-                    """,
-            nativeQuery = true)
-    void verifySource(long id, String verified, Integer duration);
-
-    @Transactional
-    @Query(
-            value =
-                    """
-                    WITH deleted AS (
-                        DELETE FROM movie_video_sources WHERE id=:id AND movie_id=:movie
-                        AND EXISTS (SELECT 1 FROM movies WHERE id=:movie AND NOT is_deleted)
-                        RETURNING *
-                    )
-                    """
-                            + SOURCE_COLUMNS
-                            + "FROM deleted s JOIN video_providers p ON p.id=s.provider_id",
-            nativeQuery = true)
-    Map<String, Object> deleteSource(long id, long movie);
 
     @Transactional
     @Modifying

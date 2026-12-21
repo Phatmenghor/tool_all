@@ -219,20 +219,22 @@ class MappersTest {
     // ----- video -----
 
     @Test
-    void videoMapperConvertsNativeRows() {
+    void videoMapperUsesTheMovieAndProviderAssociations() {
         var mapper = Mappers.getMapper(VideoMapper.class);
-        var row = VideoFixtures.source(5, 7, "DAILYMOTION");
-        row.put("duration_seconds", 61);
-        row.put("last_checked_at", Timestamp.from(Instant.EPOCH));
+        var entity = VideoFixtures.source(5, 7, "DAILYMOTION");
+        entity.setDurationSeconds(61);
+        entity.setLastCheckedAt(Instant.EPOCH);
 
-        var source = mapper.source(row);
+        var source = mapper.source(entity, "https://example.test/player");
 
         assertEquals(5L, source.getId());
+        assertEquals(7L, source.getMovie_id());
         assertEquals("DAILYMOTION", source.getProvider());
+        assertEquals("https://example.test/player", source.getEmbed_url());
         assertEquals(61, source.getDuration_seconds());
         assertEquals(Instant.EPOCH, source.getLast_checked_at());
         assertTrue(source.isEnabled());
-        assertEquals(5L, mapper.playbackSource(row).getId());
+        assertEquals(5L, mapper.playbackSource(java.util.Map.of("id", 5L)).getId());
         assertEquals(
                 "DAILYMOTION",
                 mapper.provider(VideoFixtures.provider(1, "DAILYMOTION", "{}")).getProvider_code());

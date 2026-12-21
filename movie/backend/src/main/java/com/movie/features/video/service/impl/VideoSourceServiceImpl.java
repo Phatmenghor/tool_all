@@ -20,8 +20,11 @@ import com.movie.features.video.dto.request.Validate;
 import com.movie.features.video.dto.response.SourceResponse;
 import com.movie.features.video.dto.response.SourceVerificationResponse;
 import com.movie.features.video.dto.response.ValidationResponse;
+import com.movie.features.video.mapper.VideoMapper;
 import com.movie.features.video.mapper.VideoResponseAssembler;
+import com.movie.features.video.models.VideoSource;
 import com.movie.features.video.repository.VideoRepository;
+import com.movie.features.video.repository.VideoSourceRepository;
 import com.movie.features.video.service.VideoSourceService;
 import com.movie.shared.constant.HttpErrorCode;
 
@@ -30,6 +33,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Set;
 
@@ -37,6 +41,8 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class VideoSourceServiceImpl implements VideoSourceService {
     private final VideoRepository repository;
+    private final VideoSourceRepository sources;
+    private final VideoMapper mapper;
     private final VideoResponseAssembler responses;
     private final VideoProviderIntegration integration;
     private final ApprovedOrigins origins;
@@ -60,16 +66,17 @@ public class VideoSourceServiceImpl implements VideoSourceService {
 
     @Override
     public List<SourceResponse> adminSources(long id) {
-        return repository.movieSources(id).stream().map(responses::source).toList();
+        repository.requireMovie(id);
+        return sources.findForMovie(id).stream().map(responses::source).toList();
     }
 
     @Transactional
     @Override
     public SourceResponse addSource(long id, SourceInput input) {
-        repository.requireMovie(id);
+        var movie = repository.movie(id);
         Parsed parsed = parse(input.getProvider(), input.getUrl());
         var provider = repository.findProvider(parsed.getProvider());
-        if (repository.sourceExists(id, parsed.getEmbedUrl())) {
+        if (sources.existsByMovieMovieIdAndEmbedUrl(id, parsed.getEmbedUrl())) {
             throw ApiException.conflict("This video source is already added to the movie");
         }
 
@@ -85,20 +92,14 @@ public class VideoSourceServiceImpl implements VideoSourceService {
                     HttpErrorCode.INVALID_VIDEO_SOURCE.name(), "Display name is too long");
         }
 
-        return responses.source(
-                repository.addSource(
-                        id,
-                        provider.getProviderId(),
-                        parsed,
-                        name,
-                        priority,
-                        input.getEnabled() == null || input.getEnabled()));
+        var source = mapper.createSource(movie, provider, parsed, input, name, priority);
+        return responses.source(sources.saveAndFlush(source));
     }
 
     @Transactional
     @Override
     public SourceResponse updateSource(long id, long sourceId, SourceUpdate input) {
-        repository.source(id, sourceId);
+        var source = lockSource(id, sourceId);
         if (input.getPriority() != null)
             checkPriority(input.getPriority(), HttpErrorCode.INVALID_VIDEO_SOURCE.name());
         String name = input.getDisplay_name();
@@ -107,36 +108,55 @@ public class VideoSourceServiceImpl implements VideoSourceService {
                     HttpErrorCode.INVALID_VIDEO_SOURCE.name(),
                     "Display name must be 1 to %d characters".formatted(MAX_SOURCE_NAME));
         }
-        return responses.source(repository.updateSource(sourceId, input));
+        mapper.updateSource(input, source);
+        return responses.source(source);
     }
 
     @Override
     public SourceVerificationResponse verifySource(long id, long sourceId) {
-        var source = repository.source(id, sourceId);
-        Parsed parsed = parse((String) source.get("provider"), (String) source.get("source_url"));
+        var source = findSource(id, sourceId);
+        Parsed parsed = parse(source.getProvider().getProviderCode(), source.getSourceUrl());
         var check = integration.verify(parsed);
-        var updated =
-                repository.saveVerification(
-                        sourceId, check.getVerified(), check.getDurationSeconds());
-        return responses.verification(updated, check);
+        var status =
+                check.getVerified() == null
+                        ? null
+                        : check.getVerified()
+                                ? VideoSource.Status.ACTIVE
+                                : VideoSource.Status.BROKEN;
+        sources.saveVerification(source.getId(), status, check.getDurationSeconds(), Instant.now());
+        return responses.verification(findSource(id, sourceId), check);
     }
 
     @Transactional
     @Override
     public SourceResponse updateArtwork(long id, long sourceId, SourceArtwork artwork) {
-        var source = repository.lockMovieSource(id, sourceId);
+        var source = lockSource(id, sourceId);
         String image = files.asset(artwork.getImage_url());
-        files.deleteReplacedPath((String) source.get("image_url"), image);
-        return responses.source(repository.updateArtwork(sourceId, image));
+        files.deleteReplacedPath(source.getImageUrl(), image);
+        source.setImageUrl(image);
+        return responses.source(source);
     }
 
     @Transactional
     @Override
     public SourceResponse deleteSource(long id, long sourceId) {
-        var removed = repository.deleteSource(id, sourceId);
-        String image = (String) removed.get("image_url");
-        if (image != null) files.deleteReplacedPath(image, null);
-        return responses.source(removed);
+        var source = lockSource(id, sourceId);
+        var response = responses.source(source);
+        files.deleteReplacedPath(source.getImageUrl(), null);
+        sources.delete(source);
+        return response;
+    }
+
+    private VideoSource findSource(long movieId, long sourceId) {
+        return sources.findForMovie(movieId, sourceId).orElseThrow(VideoSourceServiceImpl::missing);
+    }
+
+    private VideoSource lockSource(long movieId, long sourceId) {
+        return sources.lockForMovie(movieId, sourceId).orElseThrow(VideoSourceServiceImpl::missing);
+    }
+
+    private static ApiException missing() {
+        return ApiException.notFound(HttpErrorCode.MOVIE_NOT_FOUND.name(), "Record not found");
     }
 
     private Parsed parse(String provider, String url) {

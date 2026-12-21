@@ -17,6 +17,7 @@ import com.movie.features.video.dto.response.ProviderResponse;
 import com.movie.features.video.dto.response.SourceResponse;
 import com.movie.features.video.dto.response.SourceVerificationResponse;
 import com.movie.features.video.dto.response.ValidationResponse;
+import com.movie.features.video.models.VideoSource;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,8 +39,13 @@ public class VideoResponseAssembler {
     private final ApprovedOrigins origins;
     private final VideoProviderIntegration integration;
 
-    public SourceResponse source(Map<String, Object> row) {
-        return mapper.source(withEmbed(row));
+    public SourceResponse source(VideoSource source) {
+        return mapper.source(
+                source,
+                integration.embed(
+                        source.getProvider().getProviderCode(),
+                        source.getEmbedUrl(),
+                        source.getExternalVideoId()));
     }
 
     public PlaybackSource playbackSource(Map<String, Object> row) {
@@ -82,27 +88,15 @@ public class VideoResponseAssembler {
     }
 
     public ValidationResponse validation(Parsed parsed, Verification check) {
-        return new ValidationResponse(
-                true,
-                parsed.getProvider(),
-                parsed.getExternalId(),
+        return mapper.validation(
+                parsed,
+                check,
                 integration.embed(
-                        parsed.getProvider(), parsed.getEmbedUrl(), parsed.getExternalId()),
-                parsed.getSourceUrl(),
-                check.getVerified(),
-                check.getMessage(),
-                check.getDurationSeconds(),
-                check.getTitle());
+                        parsed.getProvider(), parsed.getEmbedUrl(), parsed.getExternalId()));
     }
 
-    public SourceVerificationResponse verification(
-            Map<String, Object> updated, Verification check) {
-        return new SourceVerificationResponse(
-                check.getVerified(),
-                check.getMessage(),
-                check.getDurationSeconds(),
-                check.getTitle(),
-                source(updated));
+    public SourceVerificationResponse verification(VideoSource updated, Verification check) {
+        return mapper.verification(check, source(updated));
     }
 
     private Map<String, Object> withEmbed(Map<String, Object> row) {

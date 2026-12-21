@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.repository.MovieRepository;
 import com.movie.features.middleware.files.service.FileService;
 import com.movie.features.middleware.providers.component.DailymotionClient;
@@ -24,8 +25,10 @@ import com.movie.features.video.dto.request.Validate;
 import com.movie.features.video.mapper.VideoMapper;
 import com.movie.features.video.mapper.VideoResponseAssembler;
 import com.movie.features.video.models.VideoProvider;
+import com.movie.features.video.models.VideoSource;
 import com.movie.features.video.repository.VideoQueries;
 import com.movie.features.video.repository.VideoRepository;
+import com.movie.features.video.repository.VideoSourceRepository;
 import com.movie.features.video.service.impl.VideoPlaybackServiceImpl;
 import com.movie.features.video.service.impl.VideoProviderServiceImpl;
 import com.movie.features.video.service.impl.VideoSourceServiceImpl;
@@ -46,6 +49,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /** Providers, health probes, source CRUD and verification, public playback and events. */
 class VideoServiceTest {
@@ -53,7 +57,7 @@ class VideoServiceTest {
 
     private final List<String> calls = new ArrayList<>();
     private final Map<Long, Map<String, Object>> providers = new HashMap<>();
-    private final Map<Long, Map<String, Object>> sources = new HashMap<>();
+    private final Map<Long, VideoSource> sources = new HashMap<>();
     private final List<Long> movies = new ArrayList<>(List.of(7L));
     private String peertubeOrigins = "";
     private int failureCount;
@@ -68,7 +72,6 @@ class VideoServiceTest {
     private VideoSourceServiceImpl sourceService;
     private VideoPlaybackServiceImpl playbackService;
     private final List<String> retiredArtwork = new ArrayList<>();
-    private String sourceArtwork;
 
     private final VideoProviderHttp http =
             new VideoProviderHttp(new ObjectMapper(), Props.video()) {
@@ -129,42 +132,6 @@ class VideoServiceTest {
                                     return calls.add(
                                             "health:" + health + ":" + failures + ":" + args[3]);
                                 })
-                        .on("sourceExists", args -> sourceExists)
-                        .on(
-                                "lockMovieSource",
-                                args -> {
-                                    if (!Long.valueOf(7).equals(args[0])
-                                            || !Long.valueOf(5).equals(args[1])) return null;
-                                    var row = new HashMap<>(sources.get(5L));
-                                    row.put("image_url", sourceArtwork);
-                                    return row;
-                                })
-                        .on(
-                                "updateArtwork",
-                                args -> {
-                                    sourceArtwork = (String) args[1];
-                                    return null;
-                                })
-                        .on(
-                                "createSource",
-                                args -> {
-                                    calls.add("create:" + java.util.Arrays.toString(args));
-                                    return 5L;
-                                })
-                        .on("updateSource", args -> calls.add("updateSource"))
-                        .on("verifySource", args -> calls.add("verify:" + args[1] + ":" + args[2]))
-                        .on("deleteSource", args -> sources.get(args[0]))
-                        .on("movieSources", args -> new ArrayList<>(sources.values()))
-                        .on(
-                                "source",
-                                args -> {
-                                    var row = sources.get(args[0]);
-                                    if (row == null) return null;
-                                    var response = new HashMap<>(row);
-                                    response.put("image_url", sourceArtwork);
-                                    return response;
-                                })
-                        .on("movieSource", args -> sources.get(args[1]))
                         .on("publicSources", args -> List.of(publicRow()))
                         .on(
                                 "findByProviderCode",
@@ -176,6 +143,56 @@ class VideoServiceTest {
         var movieRepository =
                 Fake.of(MovieRepository.class)
                         .on("existsByMovieIdAndIsDeletedFalse", args -> movies.contains(args[0]))
+                        .on(
+                                "findByMovieIdAndIsDeletedFalse",
+                                args -> {
+                                    Long movieId = (Long) args[0];
+                                    if (!movies.contains(movieId)) return Optional.empty();
+                                    var movie = new Movie();
+                                    movie.setMovieId(movieId);
+                                    return Optional.of(movie);
+                                })
+                        .build();
+        var sourceRepository =
+                Fake.of(VideoSourceRepository.class)
+                        .on(
+                                "findForMovie",
+                                args ->
+                                        args.length == 1
+                                                ? sources.values().stream()
+                                                        .filter(
+                                                                source ->
+                                                                        source.getMovie()
+                                                                                .getMovieId()
+                                                                                .equals(args[0]))
+                                                        .toList()
+                                                : findSource((Long) args[0], (Long) args[1]))
+                        .on("lockForMovie", args -> findSource((Long) args[0], (Long) args[1]))
+                        .on("existsByMovieMovieIdAndEmbedUrl", args -> sourceExists)
+                        .on(
+                                "saveAndFlush",
+                                args -> {
+                                    var source = (VideoSource) args[0];
+                                    source.setSourceId(6L);
+                                    sources.put(source.getSourceId(), source);
+                                    return source;
+                                })
+                        .on(
+                                "saveVerification",
+                                args -> {
+                                    var source =
+                                            sources.values().stream()
+                                                    .filter(value -> value.getId().equals(args[0]))
+                                                    .findFirst()
+                                                    .orElseThrow();
+                                    if (args[1] != null)
+                                        source.setStatus((VideoSource.Status) args[1]);
+                                    if (args[2] != null)
+                                        source.setDurationSeconds((Integer) args[2]);
+                                    source.setLastCheckedAt((java.time.Instant) args[3]);
+                                    return 1;
+                                })
+                        .on("delete", args -> sources.remove(((VideoSource) args[0]).getSourceId()))
                         .build();
         var properties =
                 Props.video(
@@ -197,9 +214,8 @@ class VideoServiceTest {
                         return uploadConfigured;
                     }
                 };
-        var responses =
-                new VideoResponseAssembler(
-                        Mappers.getMapper(VideoMapper.class), json, origins, integration);
+        var mapper = Mappers.getMapper(VideoMapper.class);
+        var responses = new VideoResponseAssembler(mapper, json, origins, integration);
         providerService =
                 new VideoProviderServiceImpl(
                         repository,
@@ -216,8 +232,20 @@ class VideoServiceTest {
                         .build();
         sourceService =
                 new VideoSourceServiceImpl(
-                        repository, responses, integration, origins, files, null);
+                        repository,
+                        sourceRepository,
+                        mapper,
+                        responses,
+                        integration,
+                        origins,
+                        files,
+                        null);
         playbackService = new VideoPlaybackServiceImpl(repository, responses, properties);
+    }
+
+    private Optional<VideoSource> findSource(long movieId, long sourceId) {
+        return Optional.ofNullable(sources.get(sourceId))
+                .filter(source -> source.getMovie().getMovieId() == movieId);
     }
 
     private static VideoProvider providerEntity(String code) {
@@ -573,20 +601,25 @@ class VideoServiceTest {
                         new SourceInput("DAILYMOTION", "https://dai.ly/x8abcde", null, null, null));
 
         assertEquals("DAILYMOTION", created.getProvider());
-        var call = calls.getFirst();
-        assertTrue(
-                call.startsWith(
-                        "create:[7, 1, x8abcde, https://www.dailymotion.com/video/x8abcde, "
-                                + DM_EMBED
-                                + ", Provider DAILYMOTION, 20, true]"),
-                call);
+        assertEquals(7L, created.getMovie_id());
+        assertEquals(1L, created.getProvider_id());
+        assertEquals("x8abcde", created.getExternal_video_id());
+        assertEquals("https://www.dailymotion.com/video/x8abcde", created.getSource_url());
+        assertEquals(DM_EMBED, created.getEmbed_url());
+        assertEquals("Provider DAILYMOTION", created.getDisplay_name());
+        assertEquals(20, created.getPriority());
+        assertTrue(created.isEnabled());
     }
 
     @Test
     void addSourceHonoursExplicitValues() {
-        sourceService.addSource(7, new SourceInput("DAILYMOTION", "x8abcde", "Backup", 3, false));
+        var created =
+                sourceService.addSource(
+                        7, new SourceInput("DAILYMOTION", "x8abcde", "Backup", 3, false));
 
-        assertTrue(calls.getFirst().contains("Backup, 3, false]"), calls.getFirst());
+        assertEquals("Backup", created.getDisplay_name());
+        assertEquals(3, created.getPriority());
+        assertFalse(created.isEnabled());
     }
 
     @Test
@@ -626,7 +659,9 @@ class VideoServiceTest {
     void updateSourceValidatesAndSaves() {
         assertEquals(
                 5, sourceService.updateSource(7, 5, new SourceUpdate("New", 2, false)).getId());
-        assertTrue(calls.contains("updateSource"));
+        assertEquals("New", sources.get(5L).getDisplayName());
+        assertEquals(2, sources.get(5L).getPriority());
+        assertFalse(sources.get(5L).isEnabled());
         assertStatus(400, () -> sourceService.updateSource(7, 5, new SourceUpdate("", null, null)));
         assertStatus(
                 400,
@@ -649,7 +684,8 @@ class VideoServiceTest {
         assertTrue(result.getVerified());
         assertEquals(61, result.getDuration_seconds());
         assertEquals(5, result.getSource().getId());
-        assertTrue(calls.contains("verify:true:61"));
+        assertEquals("ACTIVE", result.getSource().getStatus());
+        assertEquals(61, result.getSource().getDuration_seconds());
         assertStatus(404, () -> sourceService.verifySource(7, 99));
     }
 
@@ -660,7 +696,7 @@ class VideoServiceTest {
         var result = sourceService.verifySource(7, 5);
 
         assertFalse(result.getVerified());
-        assertTrue(calls.contains("verify:false:null"));
+        assertEquals("BROKEN", result.getSource().getStatus());
     }
 
     @Test
@@ -682,7 +718,7 @@ class VideoServiceTest {
     }
 
     @Test
-    void publicSourcesAreCachedAndCarryTheConfiguredPlaybackSettings() {
+    void publicSourcesCarryTheConfiguredPlaybackSettings() {
         var playback = playbackService.publicSources(7);
 
         assertEquals(500, playback.getConfig().getReadinessTimeoutMs());

@@ -1,10 +1,9 @@
 package com.movie.features.video.repository;
 
 import com.movie.exception.ApiException;
+import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.repository.MovieRepository;
-import com.movie.features.middleware.providers.dto.Parsed;
 import com.movie.features.video.dto.request.ProviderUpdate;
-import com.movie.features.video.dto.request.SourceUpdate;
 import com.movie.features.video.models.VideoProvider;
 import com.movie.features.video.specification.VideoProviderSpecification;
 import com.movie.shared.constant.HttpErrorCode;
@@ -44,7 +43,9 @@ public class VideoRepository {
     }
 
     public Map<String, Object> provider(long id) {
-        return record(queries.provider(id));
+        var provider = queries.provider(id);
+        if (provider == null) throw missing();
+        return provider;
     }
 
     public String providerCode(long id) {
@@ -55,22 +56,12 @@ public class VideoRepository {
         return queries.findByProviderCode(code).orElseThrow(VideoRepository::missing);
     }
 
-    public List<Map<String, Object>> movieSources(long id) {
-        requireMovie(id);
-        return queries.movieSources(id);
-    }
-
-    public Map<String, Object> source(long id) {
-        return record(queries.source(id));
-    }
-
-    public Map<String, Object> source(long movie, long id) {
-        return record(queries.movieSource(movie, id), HttpErrorCode.MOVIE_NOT_FOUND.name());
+    public Movie movie(long id) {
+        return movies.findByMovieIdAndIsDeletedFalse(id).orElseThrow(VideoRepository::missingMovie);
     }
 
     public void requireMovie(long id) {
-        if (!movieExists(id))
-            throw ApiException.notFound(HttpErrorCode.MOVIE_NOT_FOUND.name(), "Record not found");
+        if (!movieExists(id)) throw missingMovie();
     }
 
     public List<Map<String, Object>> publicSources(long id) {
@@ -94,54 +85,6 @@ public class VideoRepository {
         return provider(id);
     }
 
-    public boolean sourceExists(long movieId, String embedUrl) {
-        return queries.sourceExists(movieId, embedUrl);
-    }
-
-    public Map<String, Object> addSource(
-            long movieId,
-            long providerId,
-            Parsed parsed,
-            String name,
-            int priority,
-            boolean enabled) {
-        long id =
-                queries.createSource(
-                        movieId,
-                        providerId,
-                        parsed.getExternalId(),
-                        parsed.getSourceUrl(),
-                        parsed.getEmbedUrl(),
-                        name,
-                        priority,
-                        enabled);
-        return source(id);
-    }
-
-    public Map<String, Object> updateSource(long id, SourceUpdate update) {
-        queries.updateSource(
-                id, update.getDisplay_name(), update.getPriority(), update.getEnabled());
-        return source(id);
-    }
-
-    public Map<String, Object> lockMovieSource(long movieId, long id) {
-        return record(queries.lockMovieSource(movieId, id), HttpErrorCode.MOVIE_NOT_FOUND.name());
-    }
-
-    public Map<String, Object> updateArtwork(long id, String imageUrl) {
-        queries.updateArtwork(id, imageUrl);
-        return source(id);
-    }
-
-    public Map<String, Object> saveVerification(long id, Boolean verified, Integer duration) {
-        queries.verifySource(id, String.valueOf(verified), duration);
-        return source(id);
-    }
-
-    public Map<String, Object> deleteSource(long movieId, long id) {
-        return record(queries.deleteSource(id, movieId), HttpErrorCode.MOVIE_NOT_FOUND.name());
-    }
-
     public int storePlayback(long movieId, Long sourceId, String eventType, String errorCode) {
         return queries.storePlayback(movieId, sourceId, eventType, errorCode);
     }
@@ -150,13 +93,8 @@ public class VideoRepository {
         queries.prunePlaybackEvents(cutoff);
     }
 
-    private static Map<String, Object> record(Map<String, Object> value) {
-        return record(value, HttpErrorCode.NOT_FOUND.name());
-    }
-
-    private static Map<String, Object> record(Map<String, Object> value, String code) {
-        if (value == null) throw ApiException.notFound(code, "Record not found");
-        return value;
+    private static ApiException missingMovie() {
+        return ApiException.notFound(HttpErrorCode.MOVIE_NOT_FOUND.name(), "Record not found");
     }
 
     private static ApiException missing() {
