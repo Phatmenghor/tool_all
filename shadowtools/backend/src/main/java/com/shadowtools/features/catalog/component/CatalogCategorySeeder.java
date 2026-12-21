@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
+import lombok.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
@@ -20,16 +21,18 @@ public class CatalogCategorySeeder {
     private final ToolCategoryRepository categoryRepository;
     private final CategoryTranslationRepository categoryTranslationRepository;
 
-    private record CategorySeed(
-            String code,
-            String slug,
-            String name,
-            String khName,
-            String icon,
-            String desc,
-            String khDesc,
-            int order,
-            int planned) {}
+    @Value
+    private static class CategorySeed {
+        String code;
+        String slug;
+        String name;
+        String khName;
+        String icon;
+        String desc;
+        String khDesc;
+        int order;
+        int planned;
+    }
 
     private static final List<CategorySeed> CATEGORIES =
             List.of(
@@ -271,102 +274,102 @@ public class CatalogCategorySeeder {
         for (CategorySeed g : CATEGORIES) {
             ToolCategory cat =
                     categoryRepository
-                            .findByCode(g.code())
+                            .findByCode(g.getCode())
                             .orElseGet(
                                     () -> {
                                         ToolCategory c = new ToolCategory();
-                                        c.setCode(g.code());
+                                        c.setCode(g.getCode());
                                         return c;
                                     });
             cat.setParent(null);
             cat.setLevel(0);
             cat.setStatus(CategoryStatus.ACTIVE);
-            cat.setName(g.name());
-            cat.setSlug(g.slug());
-            cat.setIcon(g.icon());
-            cat.setDescription(g.desc());
-            cat.setSortOrder(g.order());
-            cat.setPlannedTools(g.planned());
-            if ("cat_image".equals(g.code())) {
+            cat.setName(g.getName());
+            cat.setSlug(g.getSlug());
+            cat.setIcon(g.getIcon());
+            cat.setDescription(g.getDesc());
+            cat.setSortOrder(g.getOrder());
+            cat.setPlannedTools(g.getPlanned());
+            if ("cat_image".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online Image Tools - Convert, Compress, Resize & Edit Images |"
                                 + " ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_dev".equals(g.code())) {
+            if ("cat_dev".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online Developer Tools - JSON, YAML, JWT, Regex, Hash & More |"
                                 + " ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_text".equals(g.code())) {
+            if ("cat_text".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online Text Tools - Clean, Format, Extract & Analyze Text |"
                                 + " ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_file".equals(g.code())) {
+            if ("cat_file".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online File & Archive Tools - ZIP, TAR.GZ, CSV, Excel, Hash & More |"
                                 + " ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_office".equals(g.code())) {
+            if ("cat_office".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online Document & Office Tools - Word, Excel, PowerPoint, RTF, ODT &"
                                 + " More | ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_data".equals(g.code())) {
+            if ("cat_data".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online Data & CSV Tools - Clean, Filter, Join, Pivot, Convert CSV to"
                                 + " SQL & More | ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_qr".equals(g.code())) {
+            if ("cat_qr".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online QR Code & Barcode Tools - Generate, Scan, Bulk & Label Sheets"
                                 + " | ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_calc".equals(g.code())) {
+            if ("cat_calc".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online Calculators - Scientific, Loan EMI, Mortgage, Percentage, BMI"
                                 + " & Age | ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_time".equals(g.code())) {
+            if ("cat_time".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online Date & Time Tools - Timezone Converter, Working Days &"
                                 + " Countdown | ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_unit".equals(g.code())) {
+            if ("cat_unit".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online Unit Converters - Length, Weight, Temperature, Speed, Data"
                                 + " Size & CSS | ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if ("cat_color".equals(g.code())) {
+            if ("cat_color".equals(g.getCode())) {
                 cat.setSeoTitle(
                         "Free Online Color Tools - Color Picker, Harmony, Tints & Shades, Gradient"
                                 + " & Contrast | ShadowTools");
-                cat.setSeoDescription(g.desc());
+                cat.setSeoDescription(g.getDesc());
             }
-            if (XK_SEO_TITLES.containsKey(g.code())) {
-                cat.setSeoTitle(XK_SEO_TITLES.get(g.code()));
-                cat.setSeoDescription(g.desc());
+            if (XK_SEO_TITLES.containsKey(g.getCode())) {
+                cat.setSeoTitle(XK_SEO_TITLES.get(g.getCode()));
+                cat.setSeoDescription(g.getDesc());
             }
             if (cat.getSeoTitle() == null)
                 cat.setSeoTitle(
-                        g.name()
+                        g.getName()
                                 + " Online - Free "
-                                + ("cat_image".equals(g.code()) ? "Image" : "PDF")
+                                + ("cat_image".equals(g.getCode()) ? "Image" : "PDF")
                                 + " Tools | ShadowTools");
-            if (cat.getSeoDescription() == null) cat.setSeoDescription(g.desc());
+            if (cat.getSeoDescription() == null) cat.setSeoDescription(g.getDesc());
             ToolCategory saved = categoryRepository.save(cat);
-            ensureCategoryTranslations(categoryTranslations, saved, g.khName(), g.khDesc());
-            cats.put(g.code(), saved);
+            ensureCategoryTranslations(categoryTranslations, saved, g.getKhName(), g.getKhDesc());
+            cats.put(g.getCode(), saved);
         }
         return cats;
     }

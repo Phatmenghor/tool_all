@@ -68,11 +68,11 @@ class JobApiTest extends AbstractApiTest {
         // limits
         var call =
                 WORKER.requests.stream()
-                        .filter(q -> q.uri().startsWith("/v1/process"))
+                        .filter(q -> q.getUri().startsWith("/v1/process"))
                         .findFirst()
                         .orElseThrow();
-        assertThat(call.headers().getFirst("X-Worker-Key")).isEqualTo(WORKER_KEY);
-        assertThat(call.body())
+        assertThat(call.getHeaders().getFirst("X-Worker-Key")).isEqualTo(WORKER_KEY);
+        assertThat(call.getBody())
                 .contains("name=\"tool\"")
                 .contains("powerpoint-to-images")
                 .contains("slides.pptx")
@@ -84,7 +84,7 @@ class JobApiTest extends AbstractApiTest {
     void browserJobsNeverReachWorker() throws Exception {
         mvc.perform(job("merge-pdf", "{}", ip(), pdf("a.pdf"), pdf("b.pdf")))
                 .andExpect(status().isUnprocessableEntity());
-        assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process")))
+        assertThat(WORKER.requests.stream().filter(q -> q.getUri().startsWith("/v1/process")))
                 .isEmpty();
     }
 
@@ -178,7 +178,7 @@ class JobApiTest extends AbstractApiTest {
                         status().isServiceUnavailable()) // implemented SERVER_WORKER tool, but stub
                 // worker does not report it
                 .andExpect(jsonPath("$.data.errorCode").value("TOOL_UNAVAILABLE"));
-        assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process")))
+        assertThat(WORKER.requests.stream().filter(q -> q.getUri().startsWith("/v1/process")))
                 .isEmpty(); // never reached the worker
     }
 
@@ -282,11 +282,11 @@ class JobApiTest extends AbstractApiTest {
                 WORKER.requests.stream()
                         .filter(
                                 q ->
-                                        q.uri().startsWith("/v1/process")
-                                                && q.body().contains("powerpoint-to-images"))
+                                        q.getUri().startsWith("/v1/process")
+                                                && q.getBody().contains("powerpoint-to-images"))
                         .findFirst()
                         .orElseThrow();
-        assertThat(call.body())
+        assertThat(call.getBody())
                 .contains("\"maxOutputBytes\":62914560"); // 4 x 15 MB, unchanged for a single file
     }
 }

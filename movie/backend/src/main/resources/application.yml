@@ -1,5 +1,5 @@
-# Shared by every profile: only picks the profile. Every setting lives in application-local.yml,
-# application-dev.yml and application-prod.yml, each value as "${VARIABLE:default}".
 spring:
+  config:
+    import: classpath:api-rate-limits.yml
   profiles:
     active: "${SPRING_PROFILES_ACTIVE:local}"

@@ -11,6 +11,7 @@ import com.movie.features.auth.controller.AdminRoleController;
 import com.movie.features.auth.controller.AdminUserController;
 import com.movie.features.auth.dto.response.PasswordResetResponse;
 import com.movie.features.auth.service.AdministrationService;
+import com.movie.features.auth.service.RoleAdministrationService;
 import com.movie.shared.dto.PaginationResponse;
 import com.movie.support.Fake;
 import com.movie.support.Mvc;
@@ -19,9 +20,7 @@ import com.movie.support.TestData;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.http.HttpStatus;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -44,15 +43,17 @@ class AdminControllersTest {
                         .returns("deleteUser", TestData.user())
                         .returns("revokeSessions", TestData.user())
                         .returns("resetPassword", new PasswordResetResponse("temp-secret"))
+                        .returns("searchUsers", page(TestData.user()));
+        var roleService =
+                Fake.of(RoleAdministrationService.class)
                         .returns("roles", List.of(TestData.role()))
                         .returns("getRole", TestData.role())
                         .returns("createRole", TestData.role())
                         .returns("updateRole", TestData.role())
                         .returns("deleteRole", TestData.role())
-                        .returns("searchUsers", page(TestData.user()))
-                        .returns("searchRoles", page(TestData.role()));
-        var service = fake.build();
-        mvc = Mvc.of(new AdminUserController(service), new AdminRoleController(service));
+                        .returns("searchRoles", page(TestData.role()))
+                        .build();
+        mvc = Mvc.of(new AdminUserController(fake.build()), new AdminRoleController(roleService));
     }
 
     @AfterEach
@@ -121,8 +122,8 @@ class AdminControllersTest {
                         .on(
                                 "getUser",
                                 args -> {
-                                    throw new ResponseStatusException(
-                                            HttpStatus.NOT_FOUND, "User not found");
+                                    throw com.movie.exception.ApiException.notFound(
+                                            "User not found");
                                 })
                         .build();
         var response =
@@ -179,8 +180,8 @@ class AdminControllersTest {
                         .on(
                                 "createUser",
                                 args -> {
-                                    throw new ResponseStatusException(
-                                            HttpStatus.BAD_REQUEST, "Unknown role");
+                                    throw com.movie.exception.ApiException.badRequest(
+                                            "Unknown role");
                                 })
                         .build();
         var body =
@@ -320,12 +321,11 @@ class AdminControllersTest {
     @Test
     void deleteRoleMapsAConflictingRule() throws Exception {
         var service =
-                Fake.of(AdministrationService.class)
+                Fake.of(RoleAdministrationService.class)
                         .on(
                                 "deleteRole",
                                 args -> {
-                                    throw new ResponseStatusException(
-                                            HttpStatus.BAD_REQUEST,
+                                    throw com.movie.exception.ApiException.badRequest(
                                             "This role still has assigned users");
                                 })
                         .build();

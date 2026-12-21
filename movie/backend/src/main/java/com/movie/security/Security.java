@@ -1,6 +1,11 @@
 package com.movie.security;
 
+import static com.movie.shared.constant.AuthConstants.MAX_PASSWORD_BYTES;
+import static com.movie.shared.constant.AuthConstants.MIN_PASSWORD_CODE_POINTS;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.movie.config.AdminProperties;
+import com.movie.config.SecurityProperties;
 import com.movie.exception.Errors;
 import com.movie.features.auth.repository.AccountRepository;
 import com.movie.features.auth.repository.AuthSessionRepository;
@@ -8,13 +13,11 @@ import com.movie.security.jwt.JWTGenerator;
 
 import jakarta.servlet.DispatcherType;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -36,9 +39,6 @@ import java.util.UUID;
 @EnableMethodSecurity
 public class Security {
     private static final int MAX_EMAIL_LENGTH = 254;
-    private static final int MIN_PASSWORD_CODE_POINTS = 6;
-    private static final int MAX_PASSWORD_BYTES = 72;
-    private static final int BCRYPT_STRENGTH = 12;
 
     /** The authenticated account and the session its access token belongs to. */
     @lombok.Value
@@ -65,14 +65,15 @@ public class Security {
     }
 
     @Bean
-    BCryptPasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder(BCRYPT_STRENGTH);
+    BCryptPasswordEncoder passwordEncoder(SecurityProperties properties) {
+        return new BCryptPasswordEncoder(properties.getBcryptStrength());
     }
 
     @Bean
-    CorsConfigurationSource corsConfigurationSource() {
+    CorsConfigurationSource corsConfigurationSource(SecurityProperties properties) {
         var configuration = new CorsConfiguration();
-        configuration.setAllowedOriginPatterns(List.of("*"));
+        configuration.setAllowedOrigins(properties.getAllowedOrigins());
+        configuration.validateAllowCredentials();
         configuration.setAllowedMethods(List.of("*"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
@@ -85,12 +86,10 @@ public class Security {
     /** Creates the configured administrator on first start; never overwrites an existing one. */
     @Bean
     ApplicationRunner seedAdmin(
-            AccountRepository users,
-            BCryptPasswordEncoder password,
-            @Value("${app.admin.email}") String email,
-            @Value("${app.admin.password}") String initialPassword) {
+            AccountRepository users, BCryptPasswordEncoder password, AdminProperties admin) {
         return args -> {
-            String normalized = email == null ? null : email.trim().toLowerCase(Locale.ROOT);
+            String initialPassword = admin.getPassword();
+            String normalized = admin.getEmail().trim().toLowerCase(Locale.ROOT);
             if (!validPassword(initialPassword) || !validEmail(normalized)) {
                 throw new IllegalArgumentException(
                         "Configure a valid admin email and a password of at least 6 characters and"
@@ -106,7 +105,9 @@ public class Security {
             AuthSessionRepository sessions,
             JWTGenerator jwt,
             ObjectMapper mapper,
-            Errors errors)
+            Errors errors,
+            RedisRequestLimits limits,
+            CorsConfigurationSource corsConfigurationSource)
             throws Exception {
         String[] publicReads = {
             "/api/v1/movies",
@@ -117,9 +118,35 @@ public class Security {
             "/api/v1/groups",
             "/media/**"
         };
+        var cors = new org.springframework.web.filter.CorsFilter(corsConfigurationSource);
+        cors.setCorsProcessor(
+                new org.springframework.web.cors.DefaultCorsProcessor() {
+                    @Override
+                    public boolean processRequest(
+                            CorsConfiguration configuration,
+                            jakarta.servlet.http.HttpServletRequest request,
+                            jakarta.servlet.http.HttpServletResponse response)
+                            throws java.io.IOException {
+                        if (super.processRequest(configuration, request, response)) return true;
+                        errors.write(
+                                mapper,
+                                response,
+                                HttpStatus.FORBIDDEN,
+                                new ServletWebRequest(request));
+                        return false;
+                    }
+
+                    @Override
+                    protected void rejectRequest(
+                            org.springframework.http.server.ServerHttpResponse response) {}
+                });
         return http.csrf(csrf -> csrf.disable()) // Bearer API; cookie endpoints require a custom
                 // header.
-                .cors(Customizer.withDefaults())
+                .addFilter(cors)
+                .addFilterAfter(
+                        new ApiRateLimitFilter(limits, mapper, errors),
+                        org.springframework.web.filter.CorsFilter.class)
+                .headers(headers -> headers.cacheControl(cache -> cache.disable()))
                 .sessionManagement(
                         config -> config.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(
@@ -149,8 +176,10 @@ public class Security {
                                                 "/swagger-ui/**",
                                                 "/swagger-ui.html")
                                         .permitAll()
+                                        .requestMatchers(HttpMethod.DELETE, "/api/v1/media/**")
+                                        .hasRole("ADMIN")
                                         .requestMatchers("/api/v1/media/**")
-                                        .authenticated()
+                                        .hasAnyRole("ADMIN", "EDITOR")
                                         .requestMatchers(
                                                 HttpMethod.POST,
                                                 "/api/v1/auth/login",
@@ -162,7 +191,21 @@ public class Security {
                                         .permitAll()
                                         .requestMatchers(HttpMethod.HEAD, publicReads)
                                         .permitAll()
-                                        .requestMatchers("/api/v1/admin/**", "/api/v1/users/**")
+                                        .requestMatchers(
+                                                "/api/v1/admin/users/**",
+                                                "/api/v1/admin/roles/**",
+                                                "/api/v1/admin/providers/**")
+                                        .hasRole("ADMIN")
+                                        .requestMatchers(
+                                                "/api/v1/admin/movies/**",
+                                                "/api/v1/admin/categories/**",
+                                                "/api/v1/admin/movie-types/**",
+                                                "/api/v1/admin/groups/**",
+                                                "/api/v1/admin/sources/validate")
+                                        .hasAnyRole("ADMIN", "EDITOR")
+                                        .requestMatchers("/api/v1/admin/**")
+                                        .denyAll()
+                                        .requestMatchers("/api/v1/users/**")
                                         .authenticated()
                                         .anyRequest()
                                         .denyAll())

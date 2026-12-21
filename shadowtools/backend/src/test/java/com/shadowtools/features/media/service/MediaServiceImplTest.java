@@ -60,10 +60,10 @@ class MediaServiceImplTest {
     void uploadReturnsPublicUrlsAndStoredPath() {
         MediaResponse r = service.upload(image("a/b.png"));
 
-        assertThat(r.path()).isEqualTo(PATH);
-        assertThat(r.url()).isEqualTo("https://img.example.test" + PATH);
-        assertThat(r.thumbUrl()).isEqualTo("https://img.example.test" + PATH + "?size=sm");
-        assertThat(r.filename()).isEqualTo("a_b.png");
+        assertThat(r.getPath()).isEqualTo(PATH);
+        assertThat(r.getUrl()).isEqualTo("https://img.example.test" + PATH);
+        assertThat(r.getThumbUrl()).isEqualTo("https://img.example.test" + PATH + "?size=sm");
+        assertThat(r.getFilename()).isEqualTo("a_b.png");
     }
 
     @Test

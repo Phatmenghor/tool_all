@@ -207,7 +207,7 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
     void previewRejectsBrowserProcessing() throws Exception {
         mvc.perform(admin(previewJob("compress-pdf", pdf("a.pdf"))))
                 .andExpect(status().isUnprocessableEntity());
-        assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process")))
+        assertThat(WORKER.requests.stream().filter(q -> q.getUri().startsWith("/v1/process")))
                 .isEmpty();
     }
 }

@@ -3,7 +3,7 @@ package com.movie.features.auth.controller;
 import com.movie.features.auth.dto.filter.RoleFilterRequest;
 import com.movie.features.auth.dto.request.RoleRequest;
 import com.movie.features.auth.dto.response.RoleResponse;
-import com.movie.features.auth.service.AdministrationService;
+import com.movie.features.auth.service.RoleAdministrationService;
 import com.movie.security.Security;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.PaginationResponse;
@@ -23,7 +23,7 @@ import java.util.UUID;
 @RequestMapping("/api/v1/admin/roles")
 @RequiredArgsConstructor
 public class AdminRoleController {
-    private final AdministrationService service;
+    private final RoleAdministrationService service;
 
     @GetMapping
     public ApiResponse<List<RoleResponse>> list() {

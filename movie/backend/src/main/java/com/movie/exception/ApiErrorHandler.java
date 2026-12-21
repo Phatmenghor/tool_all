@@ -20,7 +20,6 @@ import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.dao.QueryTimeoutException;
-import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -43,7 +42,7 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.io.IOException;
@@ -79,9 +78,15 @@ public abstract class ApiErrorHandler extends ResponseEntityExceptionHandler {
             Map<String, String> fields) {
         String code = errorCode(status, error, request);
         String reason =
-                error instanceof ResponseStatusException explicit && status.is4xxClientError()
+                error instanceof ApiException explicit && status.is4xxClientError()
                         ? explicit.getReason()
                         : null;
+        if ("VALIDATION_FAILED".equals(code)
+                && request instanceof org.springframework.web.context.request.ServletWebRequest web
+                && "km".equals(web.getRequest().getLocale().getLanguage())) {
+            fields = new LinkedHashMap<>(fields);
+            fields.replaceAll((field, message) -> "សូមពិនិត្យតម្លៃដែលបានបញ្ចូល");
+        }
         return ApiResponse.failure(
                 errorMessage(code, reason, request), new ErrorDetails(code, fields));
     }
@@ -93,11 +98,21 @@ public abstract class ApiErrorHandler extends ResponseEntityExceptionHandler {
             HttpHeaders headers,
             HttpStatusCode status,
             WebRequest request) {
-        if (status.is5xxServerError())
-            log.error("Request failed with HTTP {}", status.value(), error);
+        // Record the exception type without logging dependency or request data.
+        if (status.is5xxServerError()) {
+            log.error(
+                    "Request failed with HTTP {} ({})",
+                    status.value(),
+                    error.getClass().getSimpleName());
+        } else {
+            log.warn(
+                    "Request rejected with HTTP {} ({}): {}",
+                    status.value(),
+                    errorCode(status, error, request),
+                    error.getClass().getSimpleName());
+        }
         var result = new HttpHeaders();
         result.putAll(headers);
-        result.setCacheControl(CacheControl.noStore());
         result.setContentType(MediaType.APPLICATION_JSON);
         return super.handleExceptionInternal(
                 error,
@@ -128,6 +143,9 @@ public abstract class ApiErrorHandler extends ResponseEntityExceptionHandler {
                     case AccessDeniedException _ -> HttpStatus.FORBIDDEN;
                     case DataIntegrityViolationException _, OptimisticLockingFailureException _ ->
                             HttpStatus.CONFLICT;
+                    case CannotCreateTransactionException failure
+                            when databaseUnavailable(failure) ->
+                            HttpStatus.SERVICE_UNAVAILABLE;
                     case DataAccessResourceFailureException _, QueryTimeoutException _ ->
                             HttpStatus.SERVICE_UNAVAILABLE;
                     case EntityNotFoundException _, NoSuchElementException _ ->
@@ -144,6 +162,19 @@ public abstract class ApiErrorHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(error, null, HttpHeaders.EMPTY, status, request);
     }
 
+    private static boolean databaseUnavailable(Throwable failure) {
+        for (Throwable cause = failure.getCause(); cause != null; cause = cause.getCause()) {
+            if (cause instanceof org.hibernate.exception.JDBCConnectionException
+                    || cause instanceof DataAccessResourceFailureException
+                    || (cause instanceof java.sql.SQLException sql
+                            && sql.getSQLState() != null
+                            && sql.getSQLState().startsWith("08"))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public final void write(
             ObjectMapper mapper,
             HttpServletResponse response,
@@ -151,7 +182,6 @@ public abstract class ApiErrorHandler extends ResponseEntityExceptionHandler {
             WebRequest request)
             throws IOException {
         response.setStatus(status.value());
-        response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         mapper.writeValue(response.getOutputStream(), failure(status, request));
     }

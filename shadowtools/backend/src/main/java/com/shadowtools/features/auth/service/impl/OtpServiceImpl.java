@@ -14,6 +14,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -278,7 +279,11 @@ public class OtpServiceImpl implements OtpService {
 
     /** Thread-safe TTL map on the given clock. */
     private static final class MemoryStore {
-        private record Entry(String value, long expiresAt) {}
+        @Value
+        private static class Entry {
+            String value;
+            long expiresAt;
+        }
 
         private final ConcurrentHashMap<String, Entry> map = new ConcurrentHashMap<>();
         private final Clock clock;

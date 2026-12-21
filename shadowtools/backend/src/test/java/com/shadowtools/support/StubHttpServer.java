@@ -1,6 +1,8 @@
 package com.shadowtools.support;
 
 import com.sun.net.httpserver.HttpServer;
+import lombok.AllArgsConstructor;
+import lombok.Value;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -12,10 +14,21 @@ import java.util.function.Function;
 /** Tiny real HTTP server standing in for YouTube / Anthropic in integration tests. */
 public class StubHttpServer implements AutoCloseable {
 
-    public record Req(
-            String method, String uri, String body, com.sun.net.httpserver.Headers headers) {}
+    @Value
+    public static class Req {
+        String method;
+        String uri;
+        String body;
+        com.sun.net.httpserver.Headers headers;
+    }
 
-    public record Res(int status, String body, String meta) {
+    @Value
+    @AllArgsConstructor
+    public static class Res {
+        int status;
+        String body;
+        String meta;
+
         public Res(int status, String body) {
             this(status, body, "{\"pages\":2}");
         }
@@ -44,15 +57,15 @@ public class StubHttpServer implements AutoCloseable {
                                     ex.getRequestHeaders());
                     requests.add(req);
                     Res res = handler.apply(req);
-                    byte[] bytes = res.body().getBytes(StandardCharsets.UTF_8);
-                    boolean isJson = res.body().startsWith("{");
+                    byte[] bytes = res.getBody().getBytes(StandardCharsets.UTF_8);
+                    boolean isJson = res.getBody().startsWith("{");
                     ex.getResponseHeaders()
                             .add("Content-Type", isJson ? "application/json" : "application/zip");
-                    if (res.status() == 200 && !isJson) {
+                    if (res.getStatus() == 200 && !isJson) {
                         ex.getResponseHeaders().add("X-Result-Filename", "slides.zip");
-                        ex.getResponseHeaders().add("X-Result-Meta", res.meta());
+                        ex.getResponseHeaders().add("X-Result-Meta", res.getMeta());
                     }
-                    ex.sendResponseHeaders(res.status(), bytes.length);
+                    ex.sendResponseHeaders(res.getStatus(), bytes.length);
                     ex.getResponseBody().write(bytes);
                     ex.close();
                 });

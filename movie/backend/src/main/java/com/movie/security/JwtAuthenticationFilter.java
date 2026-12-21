@@ -1,5 +1,7 @@
 package com.movie.security;
 
+import static com.movie.shared.constant.AuthHttp.BEARER_PREFIX;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.exception.Errors;
 import com.movie.features.auth.repository.AuthSessionRepository;
@@ -35,7 +37,6 @@ import java.util.UUID;
 @Slf4j
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
-    private static final String BEARER_PREFIX = "Bearer ";
     private static final String ROLE_PREFIX = "ROLE_";
 
     private final AuthSessionRepository sessions;
@@ -54,7 +55,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         .ifPresent(this::authenticate);
             } catch (DataAccessException error) {
                 SecurityContextHolder.clearContext();
-                log.warn("Unable to check the active session", error);
+                log.warn(
+                        "Unable to check the active session ({})",
+                        error.getClass().getSimpleName());
                 errors.write(
                         mapper,
                         response,

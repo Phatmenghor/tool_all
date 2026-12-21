@@ -1,6 +1,7 @@
 package com.shadowtools.features.jobs.service;
 
 import com.shadowtools.features.auth.models.User;
+import lombok.Value;
 import java.util.Optional;
 
 /**
@@ -9,13 +10,23 @@ import java.util.Optional;
  */
 public interface ProcessingLimitService {
 
-    record Limits(
-            int maxFileMb,
-            int maxPages,
-            boolean batchEnabled,
-            boolean authenticated,
-            int maxBatchMb,
-            int maxBatchOutputMb) {}
+    @Value
+    static class Limits {
+        int maxFileMb;
+        int maxPages;
+        boolean batchEnabled;
+        boolean authenticated;
+        int maxBatchMb;
+        int maxBatchOutputMb;
+
+        public boolean getAuthenticated() {
+            return authenticated;
+        }
+
+        public boolean getBatchEnabled() {
+            return batchEnabled;
+        }
+    }
 
     /** Returns the effective processing limits for the quota subject. */
     Limits limits(Optional<User> user);

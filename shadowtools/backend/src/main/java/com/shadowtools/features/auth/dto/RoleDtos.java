@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Value;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -45,14 +46,16 @@ public final class RoleDtos {
     // ── Responses ──
 
     /** Role identity, display details and permissions returned by the API. */
-    public record RoleResponse(
-            UUID id,
-            String code,
-            String name,
-            String description,
-            long userCount,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt,
-            String createdBy,
-            String updatedBy) {}
+    @Value
+    public static class RoleResponse {
+        UUID id;
+        String code;
+        String name;
+        String description;
+        long userCount;
+        LocalDateTime createdAt;
+        LocalDateTime updatedAt;
+        String createdBy;
+        String updatedBy;
+    }
 }

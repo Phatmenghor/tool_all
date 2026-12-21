@@ -1,39 +1,48 @@
 package com.movie.features.masterdata.service.impl;
 
+import static com.movie.shared.constant.CatalogConstants.MAX_MOVIE_TITLE_LENGTH;
+
+import com.movie.config.CatalogProperties;
+import com.movie.exception.ApiException;
 import com.movie.features.masterdata.dto.filter.MovieFilter;
+import com.movie.features.masterdata.dto.filter.MovieQuery;
 import com.movie.features.masterdata.dto.request.MovieRequest;
+import com.movie.features.masterdata.dto.response.CategoryResponse;
+import com.movie.features.masterdata.dto.response.HomeResponse;
+import com.movie.features.masterdata.dto.response.MovieGroupResponse;
 import com.movie.features.masterdata.dto.response.MovieResponse;
+import com.movie.features.masterdata.dto.response.MovieTypeResponse;
 import com.movie.features.masterdata.mapper.CatalogMapper;
-import com.movie.features.masterdata.models.Category;
-import com.movie.features.masterdata.models.MovieGroup;
-import com.movie.features.masterdata.models.MovieType;
+import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.repository.CatalogRepository;
-import com.movie.features.masterdata.repository.CategoryRepository;
-import com.movie.features.masterdata.repository.MovieGroupRepository;
-import com.movie.features.masterdata.repository.MovieRepository;
-import com.movie.features.masterdata.repository.MovieTypeRepository;
 import com.movie.features.masterdata.service.CatalogService;
+import com.movie.features.masterdata.service.CategoryService;
+import com.movie.features.masterdata.service.MovieGroupService;
+import com.movie.features.masterdata.service.MovieTypeService;
+import com.movie.features.masterdata.service.PublicCatalogService;
+import com.movie.features.masterdata.specification.CatalogSpecification;
 import com.movie.shared.dto.PaginationResponse;
 import com.movie.shared.mapper.PaginationMapper;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.util.List;
 
-@org.springframework.stereotype.Service
+/** Handles movie writes and public and administrative catalog reads. */
+@Service
 @RequiredArgsConstructor
-public class CatalogServiceImpl implements CatalogService {
-    private final MovieRepository movies;
-    private final CategoryRepository categories;
-    private final MovieTypeRepository movieTypes;
-    private final MovieGroupRepository groups;
+public class CatalogServiceImpl implements CatalogService, PublicCatalogService {
+    private final CategoryService categories;
+    private final MovieTypeService movieTypes;
+    private final MovieGroupService groups;
     private final CatalogRepository repository;
     private final CatalogMapper mapper;
     private final PaginationMapper pagination;
+    private final CatalogProperties properties;
 
     @Override
     public PaginationResponse<MovieResponse> searchMovies(MovieFilter filter) {
@@ -48,88 +57,83 @@ public class CatalogServiceImpl implements CatalogService {
     @Transactional
     @Override
     public MovieResponse createMovie(MovieRequest movie) {
-        return mapper.movie(saveMovie(null, movie));
+        return saveMovie(new Movie(), movie);
     }
 
     @Transactional
     @Override
     public MovieResponse updateMovie(long id, MovieRequest movie) {
-        return mapper.movie(saveMovie(id, movie));
+        return saveMovie(repository.requireMovie(id), movie);
     }
 
-    private com.movie.features.masterdata.models.Movie saveMovie(Long id, MovieRequest request) {
-        var record =
-                id == null
-                        ? new com.movie.features.masterdata.models.Movie()
-                        : movies.findByCatalogIdAndIsDeletedFalse(id)
-                                .orElseThrow(CatalogServiceImpl::missing);
-        validateRating(request);
+    private MovieResponse saveMovie(Movie record, MovieRequest request) {
+        var rating = request.getRating();
+        if (rating == null
+                || rating.compareTo(BigDecimal.ZERO) < 0
+                || rating.compareTo(BigDecimal.TEN) > 0) {
+            throw ApiException.badRequest("Rating must be between 0 and 10");
+        }
+        String title = request.getTitle();
+        if (title == null || title.isBlank() || title.length() > MAX_MOVIE_TITLE_LENGTH) {
+            throw ApiException.badRequest("Required text exceeds its allowed length or is missing");
+        }
+
         mapper.updateMovie(
                 request,
-                required(request.getTitle(), 200),
-                resolveCategory(request.getCategory_id(), record.getCategory()),
-                resolveMovieType(request.getMovie_type_id(), record.getMovieType()),
-                resolveGroup(request.getGroup_id(), record.getGroup()),
+                title,
+                categories.association(
+                        request.getCategory_id(), record.getCategory(), "Category does not exist"),
+                movieTypes.association(
+                        request.getMovie_type_id(),
+                        record.getMovieType(),
+                        "Movie type does not exist"),
+                groups.association(
+                        request.getGroup_id(), record.getGroup(), "Group does not exist"),
                 record);
-        return movies.saveAndFlush(record);
-    }
-
-    private void validateRating(MovieRequest request) {
-        if (request.getRating() == null
-                || request.getRating().compareTo(BigDecimal.ZERO) < 0
-                || request.getRating().compareTo(BigDecimal.TEN) > 0)
-            throw bad("Rating must be between 0 and 10");
-    }
-
-    private Category resolveCategory(Long id, Category current) {
-        if (id == null) return null;
-        if (current != null && id.equals(current.getCatalogId())) return current;
-        return categories
-                .findByCatalogIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> bad("Category does not exist"));
-    }
-
-    private MovieType resolveMovieType(Long id, MovieType current) {
-        if (id == null) return null;
-        if (current != null && id.equals(current.getCatalogId())) return current;
-        return movieTypes
-                .findByCatalogIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> bad("Movie type does not exist"));
-    }
-
-    private MovieGroup resolveGroup(Long id, MovieGroup current) {
-        if (id == null) return null;
-        if (current != null && id.equals(current.getCatalogId())) return current;
-        return groups.findByCatalogIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> bad("Group does not exist"));
+        return repository.save(record);
     }
 
     @Transactional
     @Override
     public MovieResponse deleteMovie(long id) {
-        var movie =
-                movies.findByCatalogIdAndIsDeletedFalse(id)
-                        .orElseThrow(CatalogServiceImpl::missing);
+        var movie = repository.requireMovie(id);
         movie.softDelete();
         return mapper.movie(movie);
     }
 
-    private static String optional(String value) {
-        return value == null || value.isBlank() ? null : value;
+    @Override
+    public List<MovieResponse> movies(MovieQuery query) {
+        return repository.movies(query);
     }
 
-    private static String required(String value, int max) {
-        value = optional(value);
-        if (value == null || value.length() > max)
-            throw bad("Required text exceeds its allowed length or is missing");
-        return value;
+    @Override
+    public HomeResponse home(Long category, Long movieType, Long group) {
+        var filters = CatalogSpecification.movieAssociations(category, movieType, group);
+        return new HomeResponse(
+                repository.row(
+                        filters.and(CatalogSpecification.homeGroup(properties.getFeaturedGroup())),
+                        properties.getFeaturedSize(),
+                        false),
+                repository.row(
+                        filters.and(CatalogSpecification.homeGroup(properties.getTrendingGroup())),
+                        properties.getTrendingSize(),
+                        false),
+                repository.row(filters, properties.getRowSize(), false),
+                repository.row(filters, properties.getRowSize(), true));
     }
 
-    private static ResponseStatusException missing() {
-        return new ResponseStatusException(HttpStatus.NOT_FOUND, "Record not found");
+    @Override
+    public List<CategoryResponse> categories() {
+        return categories.published();
     }
 
-    private static ResponseStatusException bad(String message) {
-        return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
+    @Override
+    public List<MovieTypeResponse> movieTypes() {
+        return movieTypes.published();
+    }
+
+    @Override
+    public List<MovieGroupResponse> groups() {
+        return groups.published();
     }
 }

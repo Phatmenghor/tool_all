@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Value;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -62,13 +63,15 @@ public final class SettingDtos {
     // ── Responses ──
 
     /** A site setting and its metadata. */
-    public record SettingResponse(
-            UUID id,
-            String key,
-            String value,
-            String description,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt,
-            String createdBy,
-            String updatedBy) {}
+    @Value
+    public static class SettingResponse {
+        UUID id;
+        String key;
+        String value;
+        String description;
+        LocalDateTime createdAt;
+        LocalDateTime updatedAt;
+        String createdBy;
+        String updatedBy;
+    }
 }

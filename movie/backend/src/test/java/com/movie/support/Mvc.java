@@ -28,6 +28,7 @@ public final class Mvc {
 
     public static MockMvc of(Object... controllers) {
         return MockMvcBuilders.standaloneSetup(controllers)
+                .addFilters(new com.movie.shared.component.ApiCacheControlFilter())
                 .setControllerAdvice(new Errors(), new WebMvcConfig())
                 .setCustomArgumentResolvers(new AuthenticationPrincipalArgumentResolver())
                 .build();

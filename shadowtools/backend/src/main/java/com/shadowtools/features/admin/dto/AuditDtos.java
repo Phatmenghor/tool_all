@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Pattern;
 import com.shadowtools.shared.dto.BaseFilterRequest;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Value;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -31,12 +32,14 @@ public final class AuditDtos {
     // ── Responses ──
 
     /** Actor, target and details of an audit event. */
-    public record AuditLogResponse(
-            UUID id,
-            String actorEmail,
-            String action,
-            String entityType,
-            String entityId,
-            String details,
-            LocalDateTime createdAt) {}
+    @Value
+    public static class AuditLogResponse {
+        UUID id;
+        String actorEmail;
+        String action;
+        String entityType;
+        String entityId;
+        String details;
+        LocalDateTime createdAt;
+    }
 }

@@ -1,5 +1,7 @@
 package com.movie.features.auth.repository;
 
+import lombok.Value;
+
 import org.springframework.dao.support.DataAccessUtils;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -12,7 +14,13 @@ import java.util.UUID;
 
 @Repository
 public class AuthSessionRepository {
-    public record SessionState(UUID id, Instant expiresAt, Instant revokedAt) {}
+    /** Lifetime of one session as stored. */
+    @Value
+    public static class SessionState {
+        UUID id;
+        Instant expiresAt;
+        Instant revokedAt;
+    }
 
     private final JdbcTemplate jdbc;
 
@@ -49,7 +57,7 @@ public class AuthSessionRepository {
                 jdbc.queryForList(
                         """
                         SELECT u.role FROM auth_sessions s JOIN users u ON u.id = s.user_id
-                        WHERE s.id = ? AND u.id = ? AND u.enabled AND NOT u.is_deleted
+                        WHERE s.id = ? AND u.id = ? AND u.status = 'ACTIVE' AND NOT u.is_deleted
                             AND s.revoked_at IS NULL AND s.expires_at > now()
                         """,
                         String.class,

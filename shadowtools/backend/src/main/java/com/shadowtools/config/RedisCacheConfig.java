@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.module.paramnames.ParameterNamesModule;
 import com.shadowtools.features.catalog.dto.CatalogDtos.CategorySummary;
 import com.shadowtools.features.catalog.dto.CatalogDtos.ToolDetail;
 import com.shadowtools.features.catalog.dto.CatalogDtos.ToolSummary;
@@ -25,8 +26,8 @@ import java.time.Duration;
 import java.util.List;
 
 /**
- * Configures typed Jackson Redis caching for catalog DTOs (records, UUIDs, JsonNode) with a
- * fail-open error handler so temporary Redis issues fall back to PostgreSQL.
+ * Configures typed Jackson Redis caching for catalog DTOs with a fail-open error handler so
+ * temporary Redis issues fall back to PostgreSQL.
  */
 @Configuration
 @EnableCaching
@@ -45,8 +46,8 @@ public class RedisCacheConfig implements CachingConfigurer {
      * user @Configuration that condition is evaluated before Spring Boot's Redis auto-configuration
      * has registered the connection factory, so it was always false: the customizer vanished and
      * Boot fell back to its default JDK value serializer, which cannot write our (non-Serializable)
-     * records and failed with "Cannot serialize" on every sync=true @Cacheable call. The customizer
-     * is only consumed when Boot builds a RedisCacheManager, so registering it unconditionally is
+     * DTOs and failed with "Cannot serialize" on every sync=true @Cacheable call. The customizer is
+     * only consumed when Boot builds a RedisCacheManager, so registering it unconditionally is
      * harmless for other cache types.
      */
     @Bean
@@ -90,6 +91,7 @@ public class RedisCacheConfig implements CachingConfigurer {
      */
     static ObjectMapper cacheMapper() {
         return new ObjectMapper()
+                .registerModule(new ParameterNamesModule())
                 .registerModule(new JavaTimeModule())
                 .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
                 .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);

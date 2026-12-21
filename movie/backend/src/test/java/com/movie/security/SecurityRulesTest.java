@@ -13,20 +13,7 @@ class SecurityRulesTest {
     @Test
     void accessTokenUsesTheReferenceClaimsAndShadowMoviesIssuer() {
         String secret = "a".repeat(64);
-        var signer = new com.movie.security.jwt.JWTGenerator();
-        try {
-            var key = signer.getClass().getDeclaredField("jwtSecret");
-            key.setAccessible(true);
-            key.set(signer, secret);
-            var ttl = signer.getClass().getDeclaredField("jwtExpiration");
-            ttl.setAccessible(true);
-            ttl.set(signer, 300000L);
-            var init = signer.getClass().getDeclaredMethod("init");
-            init.setAccessible(true);
-            init.invoke(signer);
-        } catch (ReflectiveOperationException exception) {
-            throw new AssertionError(exception);
-        }
+        var signer = com.movie.support.Jwt.generator(secret, 300000L);
         String session = java.util.UUID.randomUUID().toString();
         var token = signer.generateAccessToken("1", "tester@movie.local", "ADMIN", session);
         var claims =

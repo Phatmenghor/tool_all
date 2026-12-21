@@ -13,6 +13,7 @@ import com.shadowtools.features.catalog.models.ToolTranslation;
 import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
 import com.shadowtools.features.catalog.repository.ToolTranslationRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
@@ -61,7 +62,12 @@ public class CatalogSyncService implements ApplicationRunner {
     private static final String FREE_API_REGISTRY = "catalog/free-api.json";
     private static final String DEVELOPER_LABEL = "Developer Tool";
 
-    private record Registry(String category, String resource, String label) {}
+    @Value
+    private static class Registry {
+        String category;
+        String resource;
+        String label;
+    }
 
     private static final List<Registry> REGISTRIES =
             List.of(
@@ -307,15 +313,15 @@ public class CatalogSyncService implements ApplicationRunner {
         int newTools = 0;
         for (Registry registry : REGISTRIES) {
             // Preserve admin edits to the Free API listing once it has been seeded.
-            if (FREE_API_REGISTRY.equals(registry.resource())
+            if (FREE_API_REGISTRY.equals(registry.getResource())
                     && toolsBySlug.containsKey(FREE_API_SLUG)) {
                 bySlug.put(FREE_API_SLUG, toolsBySlug.get(FREE_API_SLUG));
             } else {
                 newTools +=
                         syncRegistryTools(
-                                cats.get(registry.category()),
-                                registry.resource(),
-                                registry.label(),
+                                cats.get(registry.getCategory()),
+                                registry.getResource(),
+                                registry.getLabel(),
                                 bySlug);
             }
         }

@@ -1,23 +1,24 @@
 package com.movie.shared.component;
 
+import com.movie.exception.ApiException;
 import static com.movie.shared.constant.VideoConstants.VIDEO_EXTENSIONS;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.movie.config.VideoIntegrationProperties;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import lombok.Value;
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.net.InetAddress;
 import java.net.URI;
-import java.net.UnknownHostException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublisher;
@@ -29,53 +30,126 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
+@Slf4j
 @Component
 public class VideoProviderHttp {
-    private static final int RESPONSE_LIMIT_BYTES = 256 * 1024;
+    private static final String USER_AGENT_HEADER = "User-Agent";
+    private static final String SCHEME_HTTPS = "https";
+    private static final int HTTPS_PORT = 443;
 
     private final ObjectMapper json;
-    private final HttpClient healthClient = client(Duration.ofSeconds(4));
-    private final HttpClient uploadClient = client(Duration.ofSeconds(5));
+    private final VideoIntegrationProperties.Http settings;
+    private final HttpClient healthClient;
+    private final HttpClient uploadClient;
+    private final HttpClient proxyHealthClient;
+    private final HttpClient proxyUploadClient;
 
-    public VideoProviderHttp(ObjectMapper json) {
+    /** Builds the two clients (probe and upload) from the configured timeouts. */
+    public VideoProviderHttp(ObjectMapper json, VideoIntegrationProperties properties) {
         this.json = json;
+        this.settings = properties.getHttp();
+        this.healthClient = client(Duration.ofMillis(settings.getHealthConnectTimeoutMs()));
+        this.uploadClient = client(Duration.ofMillis(settings.getUploadConnectTimeoutMs()));
+        String proxyHost = settings.getEgressProxyHost();
+        if (proxyHost == null || proxyHost.isBlank()) {
+            proxyHealthClient = null;
+            proxyUploadClient = null;
+        } else {
+            var proxy =
+                    java.net.ProxySelector.of(
+                            java.net.InetSocketAddress.createUnresolved(
+                                    proxyHost, settings.getEgressProxyPort()));
+            proxyHealthClient =
+                    clientBuilder(Duration.ofMillis(settings.getHealthConnectTimeoutMs()))
+                            .proxy(proxy)
+                            .build();
+            proxyUploadClient =
+                    clientBuilder(Duration.ofMillis(settings.getUploadConnectTimeoutMs()))
+                            .proxy(proxy)
+                            .build();
+        }
     }
 
     private static HttpClient client(Duration connectTimeout) {
-        return HttpClient.newBuilder()
-                .connectTimeout(connectTimeout)
-                .followRedirects(HttpClient.Redirect.NEVER)
-                .build();
+        return clientBuilder(connectTimeout).build();
     }
 
-    public record Response(int statusCode, String body) {}
+    private static HttpClient.Builder clientBuilder(Duration connectTimeout) {
+        return HttpClient.newBuilder()
+                .connectTimeout(connectTimeout)
+                .followRedirects(HttpClient.Redirect.NEVER);
+    }
+
+    /** Status code and the (size-limited) text body of a probe response. */
+    @Value
+    public static class Response {
+        int statusCode;
+        String body;
+    }
 
     /**
      * All outbound requests go to fixed provider hosts or to admin-approved PeerTube origins;
      * redirects are never followed.
      */
     public Response get(URI uri, boolean checkAddress) throws IOException, InterruptedException {
-        if (checkAddress) {
-            if (!"https".equals(uri.getScheme()) || !VideoUrls.publicHostname(uri.getHost()))
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Blocked address");
-            try {
-                if (resolvesToPrivateAddress(uri))
-                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Blocked address");
-            } catch (UnknownHostException exception) {
-                throw new IOException("unresolved");
-            }
-        }
+        var request = probeRequest(uri, checkAddress);
+        var client = checkAddress ? requireProxy(proxyHealthClient) : healthClient;
         var response =
-                healthClient.send(
-                        request(uri)
-                                .timeout(Duration.ofSeconds(6))
-                                .header("User-Agent", "ShadowMovies-health/1.0")
-                                .GET()
-                                .build(),
-                        HttpResponse.BodyHandlers.ofInputStream());
-        try (var in = response.body()) {
-            return new Response(
-                    response.statusCode(), new String(in.readNBytes(RESPONSE_LIMIT_BYTES), UTF_8));
+                exchange(
+                        client,
+                        request,
+                        info ->
+                                info.statusCode() == 200
+                                        ? limitedBody().apply(info)
+                                        : HttpResponse.BodySubscribers.replacing(new byte[0]));
+        return new Response(response.statusCode(), new String(response.body(), UTF_8));
+    }
+
+    /** Health checks use only the headers and immediately close the response stream. */
+    public int status(URI uri, boolean checkAddress) throws IOException, InterruptedException {
+        var request = probeRequest(uri, checkAddress);
+        var client = checkAddress ? requireProxy(proxyHealthClient) : healthClient;
+        var response = exchange(client, request, HttpResponse.BodyHandlers.ofInputStream());
+        try (var ignored = response.body()) {
+            return response.statusCode();
+        }
+    }
+
+    private HttpRequest probeRequest(URI uri, boolean checkAddress) {
+        if (checkAddress) validatePublicHost(uri);
+        return request(uri)
+                .timeout(Duration.ofMillis(settings.getProbeTimeoutMs()))
+                .header(USER_AGENT_HEADER, settings.getUserAgent())
+                .GET()
+                .build();
+    }
+
+    private static HttpClient requireProxy(HttpClient proxy) throws IOException {
+        if (proxy == null) throw new IOException("Provider egress proxy is not configured");
+        return proxy;
+    }
+
+    private HttpResponse.BodyHandler<byte[]> limitedBody() {
+        return HttpResponse.BodyHandlers.limiting(
+                HttpResponse.BodyHandlers.ofByteArray(), settings.getResponseLimitBytes());
+    }
+
+    private static <T> HttpResponse<T> exchange(
+            HttpClient client, HttpRequest request, HttpResponse.BodyHandler<T> body)
+            throws IOException, InterruptedException {
+        // The asynchronous exchange remains pending until the body subscriber completes.
+        var pending = client.sendAsync(request, body);
+        try {
+            long timeout = request.timeout().orElseThrow().toMillis();
+            return pending.get(timeout, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (java.util.concurrent.TimeoutException timeout) {
+            pending.cancel(true);
+            throw new java.net.http.HttpTimeoutException("Provider response timed out");
+        } catch (InterruptedException interrupted) {
+            pending.cancel(true);
+            throw interrupted;
+        } catch (java.util.concurrent.ExecutionException failed) {
+            throw new IOException("Provider exchange failed", failed.getCause());
         }
     }
 
@@ -119,7 +193,7 @@ public class VideoProviderHttp {
         body.add(BodyPublishers.ofString("\r\n--" + boundary + "--\r\n"));
         var request =
                 request(uri)
-                        .timeout(Duration.ofMinutes(8))
+                        .timeout(Duration.ofMinutes(settings.getMultipartTimeoutMinutes()))
                         .header(
                                 "Content-Type",
                                 MediaType.MULTIPART_FORM_DATA_VALUE + "; boundary=" + boundary);
@@ -128,12 +202,36 @@ public class VideoProviderHttp {
     }
 
     public JsonNode sendUpload(HttpRequest request) throws IOException, InterruptedException {
-        var result = uploadClient.send(request, HttpResponse.BodyHandlers.ofInputStream());
-        try (var stream = result.body()) {
-            if (result.statusCode() < 200 || result.statusCode() >= 300) throw remoteFailure();
-            var body = stream.readNBytes(RESPONSE_LIMIT_BYTES + 1);
-            if (body.length > RESPONSE_LIMIT_BYTES) throw remoteFailure();
-            return json.readTree(body);
+        return sendUpload(request, uploadClient);
+    }
+
+    /** Uses the policy-enforcing CONNECT proxy for runtime-supplied upload destinations. */
+    public JsonNode sendExternalUpload(HttpRequest request)
+            throws IOException, InterruptedException {
+        validatePublicHost(request.uri());
+        return sendUpload(request, requireProxy(proxyUploadClient));
+    }
+
+    private JsonNode sendUpload(HttpRequest request, HttpClient client)
+            throws InterruptedException {
+        try {
+            var result =
+                    exchange(
+                            client,
+                            request,
+                            info ->
+                                    info.statusCode() >= 200 && info.statusCode() < 300
+                                            ? limitedBody().apply(info)
+                                            : HttpResponse.BodySubscribers.replacing(new byte[0]));
+            if (result.statusCode() < 200 || result.statusCode() >= 300) {
+                log.warn("Provider returned HTTP {}", result.statusCode());
+                throw remoteFailure();
+            }
+            JsonNode body = json.readTree(result.body());
+            if (body == null || !body.isObject()) throw remoteFailure();
+            return body;
+        } catch (IOException failure) {
+            throw remoteFailure();
         }
     }
 
@@ -163,9 +261,9 @@ public class VideoProviderHttp {
         return request;
     }
 
-    private static HttpRequest.Builder request(URI uri) {
+    private HttpRequest.Builder request(URI uri) {
         return HttpRequest.newBuilder(uri)
-                .timeout(Duration.ofSeconds(20))
+                .timeout(Duration.ofMillis(settings.getRequestTimeoutMs()))
                 .header("Accept", MediaType.APPLICATION_JSON_VALUE);
     }
 
@@ -176,36 +274,30 @@ public class VideoProviderHttp {
         URI uri;
         try {
             uri = VideoUrls.https(value);
-        } catch (ResponseStatusException invalid) {
+        } catch (ApiException invalid) {
             throw remoteFailure();
         }
         if (!uri.getHost().toLowerCase(Locale.ROOT).endsWith(".dailymotion.com")
-                || uri.getPort() != -1 && uri.getPort() != 443) {
+                || uri.getPort() != -1 && uri.getPort() != HTTPS_PORT) {
             throw remoteFailure();
         }
-        checkPublicHost(uri);
+        if (!VideoUrls.publicHostname(uri.getHost())) throw remoteFailure();
         return uri;
     }
 
-    public void checkPublicHost(URI uri) throws IOException {
-        if (resolvesToPrivateAddress(uri)) throw remoteFailure();
-    }
-
-    private static boolean resolvesToPrivateAddress(URI uri) throws UnknownHostException {
-        for (InetAddress address : InetAddress.getAllByName(uri.getHost())) {
-            if (VideoUrls.privateAddress(address)) return true;
+    private static void validatePublicHost(URI uri) {
+        if (!SCHEME_HTTPS.equals(uri.getScheme()) || !VideoUrls.publicHostname(uri.getHost())) {
+            throw ApiException.badRequest("Blocked address");
         }
-        return false;
     }
 
     public String required(JsonNode data, String key) {
-        String value = data.path(key).asText("");
+        String value = data == null ? "" : data.path(key).asText("");
         if (value.isBlank()) throw remoteFailure();
         return value;
     }
 
-    public static ResponseStatusException remoteFailure() {
-        return new ResponseStatusException(
-                HttpStatus.BAD_GATEWAY, "The provider did not accept the video");
+    public static ApiException remoteFailure() {
+        return ApiException.badGateway("The provider did not accept the video", null);
     }
 }

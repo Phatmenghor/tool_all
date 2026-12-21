@@ -1,28 +1,16 @@
 package com.movie.features.masterdata.dto.request;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
+import static com.movie.shared.constant.MediaHttp.MAX_IMAGE_PATH_LENGTH;
+
 import jakarta.validation.constraints.Size;
 
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
+/** Create/update body for a category: the shared fields plus an image path. */
 @Data
-public class CategoryRequest {
-    @NotBlank
-    @Size(max = 120)
-    private String name;
-
-    @Size(max = 120)
-    private String name_km;
-
-    @Size(max = 500)
-    private String description;
-
-    private Integer sort_order;
-
-    @Pattern(regexp = "ACTIVE|INACTIVE")
-    private String status;
-
-    @Size(max = 255)
+@EqualsAndHashCode(callSuper = true)
+public class CategoryRequest extends CatalogRequest {
+    @Size(max = MAX_IMAGE_PATH_LENGTH)
     private String image_url;
 }

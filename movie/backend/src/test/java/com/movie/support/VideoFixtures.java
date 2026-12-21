@@ -14,7 +14,7 @@ public final class VideoFixtures {
         row.put("id", id);
         row.put("provider_code", code);
         row.put("display_name", code.charAt(0) + code.substring(1).toLowerCase());
-        row.put("enabled", true);
+        row.put("status", "ACTIVE");
         row.put("priority", 10);
         row.put("configuration", configuration);
         row.put("manual_upload_enabled", true);

@@ -14,7 +14,7 @@ public interface PublicCatalogService {
 
     HomeResponse home(Long category, Long movieType, Long group);
 
-    MovieResponse movie(long id);
+    MovieResponse getMovie(long id);
 
     List<CategoryResponse> categories();
 

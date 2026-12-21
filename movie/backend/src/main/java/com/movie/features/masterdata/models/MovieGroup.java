@@ -1,17 +1,22 @@
 package com.movie.features.masterdata.models;
 
 import com.movie.shared.domain.BaseUUIDEntity;
+import com.movie.shared.enums.EntityStatus;
 
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+
+import org.hibernate.annotations.Generated;
 
 import lombok.Getter;
 import lombok.Setter;
 
-import org.hibernate.annotations.Generated;
-
+/** Curated row on the home page, for example Featured or Trending. */
 @Getter
 @Setter
 @Entity
@@ -19,7 +24,7 @@ import org.hibernate.annotations.Generated;
 @AttributeOverride(
         name = "id",
         column = @Column(name = "public_id", nullable = false, updatable = false))
-public class MovieGroup extends BaseUUIDEntity {
+public class MovieGroup extends BaseUUIDEntity implements NamedCatalogEntry {
     @Generated
     @Column(name = "id", nullable = false, insertable = false, updatable = false)
     private Long catalogId;
@@ -28,5 +33,8 @@ public class MovieGroup extends BaseUUIDEntity {
     private String nameKm;
     private String description;
     private int sortOrder;
-    private String status = "ACTIVE";
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 20)
+    private EntityStatus status = EntityStatus.ACTIVE;
 }

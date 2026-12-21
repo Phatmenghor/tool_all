@@ -1,5 +1,7 @@
 package com.shadowtools.exception;
 
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -140,5 +142,10 @@ class GlobalExceptionHandlerTest {
         void body(@RequestBody @Valid Request request) {}
     }
 
-    record Request(@Size(max = 8) String password) {}
+    @Data
+    @NoArgsConstructor
+    static class Request {
+        @Size(max = 8)
+        private String password;
+    }
 }

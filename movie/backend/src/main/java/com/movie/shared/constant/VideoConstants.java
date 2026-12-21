@@ -4,7 +4,15 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+/** Video provider contracts and shared input limits. */
 public final class VideoConstants {
+    public static final int MAX_VIDEO_URL_LENGTH = 2048;
+    public static final int MIN_PRIORITY = 1;
+    public static final int MAX_PRIORITY = 1000;
+    public static final int MAX_PROVIDER_NAME = 50;
+    public static final int MAX_SOURCE_NAME = 80;
+    public static final int MAX_ORIGINS = 20;
+    public static final String ALLOWED_ORIGINS = "allowed_origins";
     public static final String DAILYMOTION = "DAILYMOTION";
     public static final String RUMBLE = "RUMBLE";
     public static final String PEERTUBE = "PEERTUBE";

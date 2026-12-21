@@ -32,7 +32,6 @@ import com.movie.support.Mvc;
 import com.movie.support.TestData;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.http.HttpStatus;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -79,7 +78,7 @@ class CatalogControllersTest {
     }
 
     private static ResponseStatusException notFound() {
-        return new ResponseStatusException(HttpStatus.NOT_FOUND, "Record not found");
+        return com.movie.exception.ApiException.notFound("Record not found");
     }
 
     // ----- categories -----
@@ -152,17 +151,25 @@ class CatalogControllersTest {
                 mvc.perform(
                                 Mvc.json(
                                         post(base),
-                                        "{\"name\":\"\",\"status\":\"HIDDEN\",\"image_url\":\""
+                                        "{\"name\":\"\",\"status\":\"ACTIVE\",\"image_url\":\""
                                                 + "x".repeat(256)
                                                 + "\"}"))
                         .andReturn()
                         .getResponse();
         var fields = Mvc.body(invalid).path("data").path("fields");
         assertEquals(400, invalid.getStatus());
-        assertTrue(fields.has("name") && fields.has("status") && fields.has("image_url"));
+        assertTrue(fields.has("name") && fields.has("image_url"));
+
+        // An unknown status is rejected while reading the body.
+        var unknownStatus =
+                mvc.perform(Mvc.json(post(base), "{\"name\":\"A\",\"status\":\"HIDDEN\"}"))
+                        .andReturn()
+                        .getResponse();
+        assertEquals(400, unknownStatus.getStatus());
+        assertTrue(Mvc.body(unknownStatus).path("data").path("fields").has("status"));
         assertEquals(
                 400,
-                mvc.perform(Mvc.json(post(base + "/all"), "{\"locale\":\"fr\"}"))
+                mvc.perform(Mvc.json(post(base + "/all"), "{\"sortDirection\":\"UP\"}"))
                         .andReturn()
                         .getResponse()
                         .getStatus());
@@ -370,11 +377,10 @@ class CatalogControllersTest {
         var response = mvc.perform(get("/api/v1/movies")).andReturn().getResponse();
         assertEquals(200, response.getStatus());
         assertEquals("Example", Mvc.body(response).path("data").path(0).path("title").asText());
-        mvc.perform(get("/api/v1/movies?q=ex&category=1&sort=rating&page=2"));
+        mvc.perform(get("/api/v1/movies?q=ex&category=1&page=2"));
         var query = (MovieQuery) fake.argsOf(1)[0];
         assertEquals("ex", query.getQ());
         assertEquals(1L, query.getCategory());
-        assertEquals("rating", query.getSort());
         assertEquals(2, query.getPage());
     }
 
@@ -382,7 +388,7 @@ class CatalogControllersTest {
     void publicMoviesRejectInvalidParameters() throws Exception {
         var mvc = publicMvc(Fake.of(PublicCatalogService.class));
 
-        for (String query : List.of("sort=popular", "page=-1", "category=0", "page=abc")) {
+        for (String query : List.of("page=-1", "category=0", "page=abc")) {
             var response = mvc.perform(get("/api/v1/movies?" + query)).andReturn().getResponse();
             assertEquals(400, response.getStatus(), query);
             assertEquals(
@@ -416,7 +422,8 @@ class CatalogControllersTest {
     @Test
     void publicMovieAndMissingMovie() throws Exception {
         var found =
-                publicMvc(Fake.of(PublicCatalogService.class).returns("movie", TestData.movie()));
+                publicMvc(
+                        Fake.of(PublicCatalogService.class).returns("getMovie", TestData.movie()));
         assertEquals(
                 200, found.perform(get("/api/v1/movies/7")).andReturn().getResponse().getStatus());
 
@@ -424,9 +431,10 @@ class CatalogControllersTest {
                 publicMvc(
                         Fake.of(PublicCatalogService.class)
                                 .on(
-                                        "movie",
+                                        "getMovie",
                                         args -> {
-                                            throw notFound();
+                                            throw com.movie.exception.ApiException.notFound(
+                                                    "MOVIE_NOT_FOUND", "Record not found");
                                         }));
         var response = missing.perform(get("/api/v1/movies/99")).andReturn().getResponse();
         assertEquals(404, response.getStatus());

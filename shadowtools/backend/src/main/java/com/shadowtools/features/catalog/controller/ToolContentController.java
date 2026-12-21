@@ -64,7 +64,7 @@ public class ToolContentController {
     @PreAuthorize(Access.ADMIN)
     public ResponseEntity<ApiResponse<Void>> reorderSections(
             @PathVariable UUID id, @Valid @RequestBody ReorderRequest body) {
-        contentService.reorderSections(id, body.orderedIds());
+        contentService.reorderSections(id, body.getOrderedIds());
         return ResponseEntity.ok(ApiResponse.success("Sections reordered successfully"));
     }
 
@@ -88,7 +88,7 @@ public class ToolContentController {
     @PreAuthorize(Access.ADMIN)
     public ResponseEntity<ApiResponse<Void>> reorderFaqs(
             @PathVariable UUID id, @Valid @RequestBody ReorderRequest body) {
-        contentService.reorderFaqs(id, body.orderedIds());
+        contentService.reorderFaqs(id, body.getOrderedIds());
         return ResponseEntity.ok(ApiResponse.success("FAQs reordered successfully"));
     }
 }

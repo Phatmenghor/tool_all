@@ -93,7 +93,7 @@ class RedisCacheConfigTest {
                         List.of(tool("b"), tool("c")));
         ToolDetail out = roundTrip(om.constructType(ToolDetail.class), in);
         assertEquals(in, out);
-        assertEquals(3, out.definition().get("options").get(0).get("default").asInt());
+        assertEquals(3, out.getDefinition().get("options").get(0).get("default").asInt());
     }
 
     @Test

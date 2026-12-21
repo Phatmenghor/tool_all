@@ -4,6 +4,7 @@ import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.auth.repository.RoleRepository;
 import com.shadowtools.shared.constants.Access;
 import lombok.RequiredArgsConstructor;
+import lombok.Value;
 import org.mapstruct.Named;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -18,7 +19,11 @@ import java.util.concurrent.ConcurrentHashMap;
 @RequiredArgsConstructor
 public class RoleCatalog {
 
-    private record Snapshot(String code, String name) {}
+    @Value
+    private static class Snapshot {
+        String code;
+        String name;
+    }
 
     private final RoleRepository roleRepository;
     private final Map<String, Snapshot> cache = new ConcurrentHashMap<>();
@@ -49,7 +54,7 @@ public class RoleCatalog {
         Snapshot s = snapshot(code);
         if (s == null)
             throw BusinessException.badRequest("Unknown role: " + code, "ROLE_NOT_FOUND", null);
-        return s.code();
+        return s.getCode();
     }
 
     /** Role given to new public registrations. */
@@ -62,7 +67,7 @@ public class RoleCatalog {
     @Transactional(readOnly = true)
     public boolean adminAccessOf(String code) {
         Snapshot s = snapshot(code);
-        return s != null && !Access.CUSTOMER_ROLE.equalsIgnoreCase(s.code());
+        return s != null && !Access.CUSTOMER_ROLE.equalsIgnoreCase(s.getCode());
     }
 
     /** Resolves the display name of the assigned role. */
@@ -70,7 +75,7 @@ public class RoleCatalog {
     @Transactional(readOnly = true)
     public String roleNameOf(String code) {
         Snapshot s = snapshot(code);
-        return s == null ? code : s.name();
+        return s == null ? code : s.getName();
     }
 
     /** Translates the assigned role into Spring Security authorities. */

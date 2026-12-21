@@ -1,5 +1,6 @@
 package com.movie.support;
 
+import com.movie.shared.enums.EntityStatus;
 import com.movie.features.auth.dto.response.RoleResponse;
 import com.movie.features.auth.dto.response.UserResponse;
 import com.movie.features.masterdata.dto.response.CategoryResponse;
@@ -24,8 +25,7 @@ public final class TestData {
                 "ADMIN",
                 "Administrator",
                 true,
-                "ACTIVE",
-                true,
+                EntityStatus.ACTIVE,
                 true,
                 "LOCAL",
                 null,

@@ -33,7 +33,7 @@ public final class JobUploads {
         validateFiles(definition, files, limits);
         if (extra != null
                 && !extra.isEmpty()
-                && extra.getSize() > limits.maxFileMb() * BYTES_PER_MIB) {
+                && extra.getSize() > limits.getMaxFileMb() * BYTES_PER_MIB) {
             throw fileTooLarge(extra, limits);
         }
     }
@@ -43,7 +43,7 @@ public final class JobUploads {
                 "File '"
                         + safeName(file.getOriginalFilename())
                         + "' is larger than the "
-                        + limits.maxFileMb()
+                        + limits.getMaxFileMb()
                         + " MB upload limit.",
                 "FILE_TOO_LARGE");
     }
@@ -70,12 +70,12 @@ public final class JobUploads {
         }
         Set<String> acceptedExts = new HashSet<>();
         rules.path("accept").forEach(a -> acceptedExts.add(a.asText("").toLowerCase(Locale.ROOT)));
-        long limit = limits.maxFileMb() * BYTES_PER_MIB;
+        long limit = limits.getMaxFileMb() * BYTES_PER_MIB;
         long total = files.stream().mapToLong(MultipartFile::getSize).sum();
-        if (files.size() > 1 && total > limits.maxBatchMb() * BYTES_PER_MIB) {
+        if (files.size() > 1 && total > limits.getMaxBatchMb() * BYTES_PER_MIB) {
             throw BusinessException.payloadTooLarge(
                     "The files together are larger than the "
-                            + limits.maxBatchMb()
+                            + limits.getMaxBatchMb()
                             + " MB batch limit.",
                     "BATCH_TOO_LARGE");
         }

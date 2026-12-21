@@ -160,17 +160,17 @@ public class JobServiceImpl implements JobService {
                     processUploads(workerSlug, files, options, limits, extraName, extra);
 
             String storageName = UUID.randomUUID().toString().replace("-", "");
-            Files.write(resolve(storageName), result.data());
+            Files.write(resolve(storageName), result.getData());
             String token = newToken();
             ProcessingJob job =
                     jobState.complete(
                             jobId,
                             storageName,
                             sha256(token),
-                            result.filename() == null ? "result" : result.filename(),
-                            result.contentType(),
-                            result.data().length,
-                            fitMeta(result.metaJson()),
+                            result.getFilename() == null ? "result" : result.getFilename(),
+                            result.getContentType(),
+                            result.getData().length,
+                            fitMeta(result.getMetaJson()),
                             System.currentTimeMillis() - started,
                             LocalDateTime.now().plusMinutes(props.getStorage().getTtlMinutes()));
             if (countUsage) jobState.bumpToolUse(tool.getSlug());
@@ -210,20 +210,20 @@ public class JobServiceImpl implements JobService {
                         ? new WorkerClient.UploadPart(
                                 safeName(extra.getOriginalFilename()), extra.getBytes())
                         : null;
-        long outputMb = limits.maxFileMb() * OUTPUT_LIMIT_MULTIPLIER;
+        long outputMb = limits.getMaxFileMb() * OUTPUT_LIMIT_MULTIPLIER;
         String workerLimits =
                 mapper.writeValueAsString(
                         Map.of(
                                 "maxFileBytes",
-                                limits.maxFileMb() * JobUploads.BYTES_PER_MIB,
+                                limits.getMaxFileMb() * JobUploads.BYTES_PER_MIB,
                                 "maxPages",
-                                limits.maxPages(),
+                                limits.getMaxPages(),
                                 "maxDpi",
                                 limitService.maxDpi(),
                                 "maxOutputBytes",
                                 outputMb * JobUploads.BYTES_PER_MIB,
                                 "maxBatchBytes",
-                                limits.maxBatchMb() * JobUploads.BYTES_PER_MIB));
+                                limits.getMaxBatchMb() * JobUploads.BYTES_PER_MIB));
         return workerClient.process(
                 workerSlug,
                 parts,

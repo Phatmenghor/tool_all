@@ -1,7 +1,8 @@
 package com.movie.features.auth.dto.request;
 
+import com.movie.shared.enums.EntityStatus;
+
 import jakarta.validation.constraints.Past;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import lombok.Value;
@@ -16,8 +17,7 @@ public class UserUpdate {
     @Size(max = 50)
     String role;
 
-    @Pattern(regexp = "ACTIVE|INACTIVE")
-    String status;
+    EntityStatus status;
 
     @Size(max = 500)
     String description;

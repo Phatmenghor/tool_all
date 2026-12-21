@@ -1,25 +1,20 @@
 package com.movie.features.auth.service;
 
-import com.movie.features.auth.dto.filter.RoleFilterRequest;
 import com.movie.features.auth.dto.filter.UserFilterRequest;
 import com.movie.features.auth.dto.request.PasswordChange;
 import com.movie.features.auth.dto.request.ProfileUpdate;
-import com.movie.features.auth.dto.request.RoleRequest;
 import com.movie.features.auth.dto.request.UserCreate;
 import com.movie.features.auth.dto.request.UserUpdate;
 import com.movie.features.auth.dto.response.PasswordResetResponse;
-import com.movie.features.auth.dto.response.RoleResponse;
 import com.movie.features.auth.dto.response.UserResponse;
 import com.movie.security.Security;
 import com.movie.shared.dto.PaginationResponse;
 
-import java.util.List;
 import java.util.UUID;
 
+/** Administration of user accounts and the signed-in user's own profile. */
 public interface AdministrationService {
     PaginationResponse<UserResponse> searchUsers(UserFilterRequest filter);
-
-    PaginationResponse<RoleResponse> searchRoles(RoleFilterRequest filter);
 
     UserResponse getUser(UUID id);
 
@@ -38,14 +33,4 @@ public interface AdministrationService {
     UserResponse updateProfile(ProfileUpdate body, Security.Principal actor);
 
     UserResponse changePassword(PasswordChange body, Security.Principal actor);
-
-    RoleResponse getRole(UUID id);
-
-    List<RoleResponse> roles();
-
-    RoleResponse createRole(RoleRequest request, Security.Principal actor);
-
-    RoleResponse updateRole(UUID id, RoleRequest request, Security.Principal actor);
-
-    RoleResponse deleteRole(UUID id, Security.Principal actor);
 }

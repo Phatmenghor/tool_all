@@ -78,20 +78,20 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public LoginResponse googleLogin(GoogleLoginRequest request) {
         GoogleIdentity g = googleTokenVerifier.verify(request.getIdToken());
-        String email = g.email().toLowerCase();
+        String email = g.getEmail().toLowerCase();
 
-        User user = userRepository.findByGoogleSubAndIsDeletedFalse(g.sub()).orElse(null);
+        User user = userRepository.findByGoogleSubAndIsDeletedFalse(g.getSub()).orElse(null);
         if (user == null) {
             user = userRepository.findByEmailIgnoreCaseAndIsDeletedFalse(email).orElse(null);
             if (user != null) {
                 // Case A: an existing account (email + password) signs in with Google -> link it
-                if (user.getGoogleSub() != null && !user.getGoogleSub().equals(g.sub())) {
+                if (user.getGoogleSub() != null && !user.getGoogleSub().equals(g.getSub())) {
                     throw BusinessException.conflict(
                             "This email is linked to a different Google account.",
                             "GOOGLE_ACCOUNT_MISMATCH");
                 }
                 requireActive(user);
-                user.setGoogleSub(g.sub());
+                user.setGoogleSub(g.getSub());
             } else if (userRepository.existsByEmailIgnoreCase(email)) {
                 throw BusinessException.conflict(
                         "Email is already registered",
@@ -106,7 +106,7 @@ public class AuthServiceImpl implements AuthService {
                 user.setHasPassword(false);
                 user.setRole(roleCatalog.defaultRoleCode());
                 user.setStatus(Status.ACTIVE);
-                user.setGoogleSub(g.sub());
+                user.setGoogleSub(g.getSub());
             }
         } else {
             requireActive(user); // Case B: already linked
@@ -114,9 +114,10 @@ public class AuthServiceImpl implements AuthService {
         user.setEmailVerified(true);
         user.refreshAuthProvider();
         if ((user.getAvatarUrl() == null || user.getAvatarUrl().isBlank())
-                && g.picture() != null
-                && !g.picture().isBlank()) {
-            user.setAvatarUrl(g.picture().length() > MAX_GOOGLE_AVATAR_LENGTH ? null : g.picture());
+                && g.getPicture() != null
+                && !g.getPicture().isBlank()) {
+            user.setAvatarUrl(
+                    g.getPicture().length() > MAX_GOOGLE_AVATAR_LENGTH ? null : g.getPicture());
         }
         return completeLogin(user);
     }
@@ -130,9 +131,9 @@ public class AuthServiceImpl implements AuthService {
 
     private static String googleDisplayName(GoogleIdentity g, String email) {
         String n =
-                g.name() == null || g.name().isBlank()
+                g.getName() == null || g.getName().isBlank()
                         ? email.substring(0, email.indexOf('@'))
-                        : g.name().trim();
+                        : g.getName().trim();
         return n.length() > MAX_DISPLAY_NAME_LENGTH ? n.substring(0, MAX_DISPLAY_NAME_LENGTH) : n;
     }
 

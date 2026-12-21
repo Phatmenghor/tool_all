@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Value;
 
 /** Request and response types for profile and administrator account operations. */
 public final class UserDtos {
@@ -194,5 +195,8 @@ public final class UserDtos {
     }
 
     /** Admin reset result: the default password the user can now sign in with. */
-    public record ResetPasswordResponse(String defaultPassword) {}
+    @Value
+    public static class ResetPasswordResponse {
+        String defaultPassword;
+    }
 }

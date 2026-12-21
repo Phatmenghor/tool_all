@@ -1,5 +1,6 @@
 package com.movie.features.video;
 
+import com.movie.support.Props;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -24,7 +25,7 @@ import java.util.Map;
 
 /** Outbound provider HTTP helper against a loopback server. */
 class VideoProviderHttpTest {
-    private final VideoProviderHttp http = new VideoProviderHttp(new ObjectMapper());
+    private final VideoProviderHttp http = new VideoProviderHttp(new ObjectMapper(), Props.video());
     private final List<String> received = new ArrayList<>();
     private HttpServer server;
     private String base;
@@ -77,10 +78,10 @@ class VideoProviderHttpTest {
     void getReadsStatusAndBodyWithoutFollowingRedirects() throws Exception {
         var response = http.get(URI.create(base + "/ok"), false);
 
-        assertEquals(200, response.statusCode());
-        assertTrue(response.body().contains("video_id"));
-        assertEquals(500, http.get(URI.create(base + "/fail"), false).statusCode());
-        assertEquals(256 * 1024, http.get(URI.create(base + "/huge"), false).body().length());
+        assertEquals(200, response.getStatusCode());
+        assertTrue(response.getBody().contains("video_id"));
+        assertEquals(500, http.get(URI.create(base + "/fail"), false).getStatusCode());
+        assertThrows(IOException.class, () -> http.get(URI.create(base + "/huge"), false));
     }
 
     @Test

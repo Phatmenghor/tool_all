@@ -30,6 +30,8 @@ public class Movie extends BaseUUIDEntity {
     private Long catalogId;
 
     private String title;
+
+    @Column(precision = 3, scale = 1)
     private BigDecimal rating;
 
     @ManyToOne(fetch = FetchType.LAZY)

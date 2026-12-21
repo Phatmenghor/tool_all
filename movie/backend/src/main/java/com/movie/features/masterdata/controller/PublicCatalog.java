@@ -40,7 +40,7 @@ public class PublicCatalog {
 
     @GetMapping("/movies/{id}")
     public ApiResponse<MovieResponse> movie(@PathVariable long id) {
-        return ApiResponse.success("Movie retrieved successfully", catalog.movie(id));
+        return ApiResponse.success("Movie retrieved successfully", catalog.getMovie(id));
     }
 
     @GetMapping("/categories")

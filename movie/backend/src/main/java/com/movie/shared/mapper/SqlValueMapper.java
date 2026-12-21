@@ -1,5 +1,7 @@
 package com.movie.shared.mapper;
 
+import com.movie.shared.enums.EntityStatus;
+
 import org.mapstruct.Condition;
 
 import java.sql.Timestamp;
@@ -25,6 +27,10 @@ public final class SqlValueMapper {
 
     public static UUID uuid(Object value) {
         return (UUID) value;
+    }
+
+    public static EntityStatus status(Object value) {
+        return value == null ? null : EntityStatus.valueOf(value.toString());
     }
 
     public static Boolean bool(Object value) {

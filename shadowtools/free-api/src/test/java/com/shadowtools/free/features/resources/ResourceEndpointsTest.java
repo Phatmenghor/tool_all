@@ -69,7 +69,7 @@ class ResourceEndpointsTest extends ApiTestSupport {
 
     @TestFactory
     Stream<DynamicTest> crudLifecycleForEveryResource() throws Exception {
-        var key = newKey().secret();
+        var key = newKey().getSecret();
         return crudBases().stream().map(base -> dynamicTest(base, () -> lifecycle(base, key)));
     }
 
@@ -142,7 +142,7 @@ class ResourceEndpointsTest extends ApiTestSupport {
 
     @TestFactory
     Stream<DynamicTest> everyOtherRouteAnswersForAKeyAndRejectsAMissingOne() throws Exception {
-        var key = newKey().secret();
+        var key = newKey().getSecret();
         var crud = crudBases();
         var tests = new TreeMap<String, DynamicTest>();
         for (String[] route : routes()) {
@@ -173,7 +173,7 @@ class ResourceEndpointsTest extends ApiTestSupport {
 
     @Test
     void validationAndConflictRulesAreReported() throws Exception {
-        var key = newKey().secret();
+        var key = newKey().getSecret();
         call("PATCH", "ecommerce/products/1").key(key).body(Map.of("price", -1)).expect(400);
         call("DELETE", "roles/1").key(key).expect(409);
         call("PATCH", "users/1").key(key).body(Map.of("roleId", 2)).expect(409);
@@ -188,7 +188,7 @@ class ResourceEndpointsTest extends ApiTestSupport {
 
     @Test
     void dashboardSummariesMatchResourceCounts() throws Exception {
-        var key = newKey().secret();
+        var key = newKey().getSecret();
         JsonNode movie = call("GET", "movie/dashboard/summary").key(key).expect(200).path("data");
         assertThat(movie.path("movies").asInt())
                 .isEqualTo(
@@ -206,7 +206,7 @@ class ResourceEndpointsTest extends ApiTestSupport {
 
     @Test
     void paginationReportsPageFlags() throws Exception {
-        var key = newKey().secret();
+        var key = newKey().getSecret();
         JsonNode page =
                 call("GET", "ecommerce/products?page=2&size=5&sort=id&order=desc&fields=id")
                         .key(key)

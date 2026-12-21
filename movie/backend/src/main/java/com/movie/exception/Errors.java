@@ -5,28 +5,18 @@ import com.movie.shared.constant.HttpErrorCode;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.ErrorDetails;
 
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.http.HttpStatusCode;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
 public class Errors extends ApiErrorHandler {
     @Override
     protected String errorCode(HttpStatusCode status, Exception error, WebRequest request) {
         if (error instanceof ExpiredSessionException) return AuthHttp.SESSION_EXPIRED;
-        if (error instanceof ResponseStatusException && !(error instanceof ApiException)) {
-            if (request instanceof ServletWebRequest servlet) {
-                String path = requestPath(servlet.getRequest());
-                if (status.value() == 400 && path.contains("/sources"))
-                    return "INVALID_VIDEO_SOURCE";
-                if (status.value() == 404 && path.contains("/movies/")) return "MOVIE_NOT_FOUND";
-            }
-        }
         return super.errorCode(status, error, request);
     }
 
@@ -53,6 +43,12 @@ public class Errors extends ApiErrorHandler {
                             ? "សូមចូលប្រើដើម្បីបន្ត"
                             : HttpErrorCode.AUTHENTICATION_REQUIRED.getMessage();
             case "ACCESS_DENIED" -> km ? "អ្នកមិនមានសិទ្ធិចូលប្រើទេ" : "Access denied";
+            case "ACCOUNT_LOCKED" ->
+                    km
+                            ? "គណនីនេះត្រូវបានចាក់សោ សូមទាក់ទងអ្នកគ្រប់គ្រង"
+                            : HttpErrorCode.ACCOUNT_LOCKED.getMessage();
+            case "ACCOUNT_INACTIVE" ->
+                    km ? "គណនីនេះមិនសកម្ម" : HttpErrorCode.ACCOUNT_INACTIVE.getMessage();
             case "MOVIE_NOT_FOUND" -> km ? "រកមិនឃើញភាពយន្ត" : "Movie not found";
             case "NOT_FOUND" -> km ? "រកមិនឃើញទិន្នន័យ" : "Record not found";
             case "METHOD_NOT_ALLOWED" ->
@@ -90,21 +86,7 @@ public class Errors extends ApiErrorHandler {
     }
 
     private static boolean useKhmer(HttpServletRequest request) {
-        if (!"km".equals(request.getLocale().getLanguage())) return false;
-        String path = requestPath(request);
-        return path.equals("/api/v1/movies")
-                || path.startsWith("/api/v1/movies/")
-                || path.equals("/api/v1/categories")
-                || path.equals("/api/v1/movie-types")
-                || path.equals("/api/v1/groups")
-                || path.equals("/api/v1/playback/events");
-    }
-
-    private static String requestPath(HttpServletRequest request) {
-        var original = request.getAttribute(RequestDispatcher.ERROR_REQUEST_URI);
-        String uri = original instanceof String path ? path : request.getRequestURI();
-        String context = request.getContextPath();
-        return uri.startsWith(context) ? uri.substring(context.length()) : uri;
+        return "km".equals(request.getLocale().getLanguage());
     }
 
     private static String english(String code) {

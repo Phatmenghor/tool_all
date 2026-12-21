@@ -15,7 +15,6 @@ import com.movie.features.video.dto.response.ValidationResponse;
 import com.movie.features.video.service.VideoService;
 import com.movie.shared.dto.ApiResponse;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
@@ -105,9 +104,8 @@ public class VideoController {
     }
 
     @PostMapping("/playback/events")
-    public ApiResponse<Void> playbackEvent(
-            @Valid @RequestBody PlaybackEvent event, HttpServletRequest request) {
-        service.playbackEvent(event, request.getRemoteAddr());
+    public ApiResponse<Void> playbackEvent(@Valid @RequestBody PlaybackEvent event) {
+        service.playbackEvent(event);
         return ApiResponse.success("Playback event recorded");
     }
 }

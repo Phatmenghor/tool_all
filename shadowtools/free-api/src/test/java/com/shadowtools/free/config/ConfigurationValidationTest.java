@@ -27,7 +27,7 @@ class ConfigurationValidationTest {
                             assertThat(app.getEnvironment().getDefaultProfiles())
                                     .containsExactly("local");
                             assertThat(app).doesNotHaveBean(ProductionSecrets.class);
-                            assertThat(app.getBean(WebIntegrationProperties.class).bridge())
+                            assertThat(app.getBean(WebIntegrationProperties.class).getBridge())
                                     .isEmpty();
                             assertThat(app.getBean(MediaIntegrationProperties.class).configured())
                                     .isFalse();
@@ -74,7 +74,7 @@ class ConfigurationValidationTest {
                                     .isEqualTo("127.0.0.1");
                             assertThat(binder.bind("server.port", Integer.class).get())
                                     .isEqualTo(18082);
-                            assertThat(app.getBean(WebIntegrationProperties.class).bridge())
+                            assertThat(app.getBean(WebIntegrationProperties.class).getBridge())
                                     .isEqualTo(bridge);
                         });
     }

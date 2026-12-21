@@ -90,7 +90,7 @@ class SecurityChainTest {
 
         @Bean
         JWTGenerator jwt() {
-            return new JWTGenerator();
+            return Jwt.generator();
         }
 
         @Bean
@@ -99,13 +99,48 @@ class SecurityChainTest {
         }
 
         @Bean
+        com.movie.config.SecurityProperties securityProperties() {
+            return com.movie.support.Props.security();
+        }
+
+        @Bean
+        com.movie.config.AdminProperties adminProperties() {
+            var admin = new com.movie.config.AdminProperties();
+            admin.setEmail("a@b.co");
+            admin.setPassword("secret1");
+            return admin;
+        }
+
+        @Bean
+        RedisRequestLimits limits() {
+            return new RedisRequestLimits(
+                    new org.springframework.data.redis.core.StringRedisTemplate() {
+                        @Override
+                        public <T> T execute(
+                                org.springframework.data.redis.core.script.RedisScript<T> script,
+                                java.util.List<String> keys,
+                                Object... args) {
+                            @SuppressWarnings("unchecked")
+                            T result = (T) Long.valueOf(RETRY.get());
+                            return result;
+                        }
+                    },
+                    com.movie.support.Props.security(),
+                    com.movie.support.Props.rateLimits());
+        }
+
+        @Bean
         Errors errors() {
             return new Errors();
         }
     }
 
+    private static final java.util.concurrent.atomic.AtomicLong RETRY =
+            new java.util.concurrent.atomic.AtomicLong();
+
     @BeforeEach
     void setUp() {
+        RETRY.set(0);
         ROLE.set(Optional.of("ADMIN"));
         FAILURE.set(null);
         context = new AnnotationConfigWebApplicationContext();
@@ -128,7 +163,9 @@ class SecurityChainTest {
         context.refresh();
         mvc =
                 MockMvcBuilders.webAppContextSetup(context)
-                        .addFilters(context.getBean("springSecurityFilterChain", Filter.class))
+                        .addFilters(
+                                new com.movie.shared.component.ApiCacheControlFilter(),
+                                context.getBean("springSecurityFilterChain", Filter.class))
                         .build();
     }
 
@@ -206,6 +243,42 @@ class SecurityChainTest {
                 }) {
             assertEquals(200, status(get(path).header("Authorization", bearer())), path);
         }
+    }
+
+    @Test
+    void redisRejectionUsesTheApiEnvelopeAndRetryAfter() throws Exception {
+        RETRY.set(17);
+        var response = mvc.perform(get("/api/v1/movies")).andReturn().getResponse();
+        assertEquals(429, response.getStatus());
+        assertEquals("17", response.getHeader("Retry-After"));
+        assertEquals("no-store", response.getHeader("Cache-Control"));
+        assertEquals("RATE_LIMITED", Mvc.body(response).path("data").path("errorCode").asText());
+    }
+
+    @Test
+    void regularAccountsCannotManageUsersOrMedia() throws Exception {
+        ROLE.set(Optional.of("VIEWER"));
+        for (String path : java.util.List.of("/api/v1/admin/users", "/api/v1/media/upload")) {
+            var response =
+                    mvc.perform(get(path).header("Authorization", bearer()))
+                            .andReturn()
+                            .getResponse();
+            assertEquals(403, response.getStatus());
+            assertEquals("no-store", response.getHeader("Cache-Control"));
+            assertEquals(
+                    "ACCESS_DENIED", Mvc.body(response).path("data").path("errorCode").asText());
+        }
+    }
+
+    @Test
+    void rejectedBrowserOriginsGetTheJsonEnvelope() throws Exception {
+        var response =
+                mvc.perform(get("/api/v1/movies").header("Origin", "https://untrusted.example"))
+                        .andReturn()
+                        .getResponse();
+        assertEquals(403, response.getStatus());
+        assertEquals("no-store", response.getHeader("Cache-Control"));
+        assertEquals("ACCESS_DENIED", Mvc.body(response).path("data").path("errorCode").asText());
     }
 
     @Test

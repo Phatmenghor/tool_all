@@ -29,6 +29,14 @@ public class WebMvcConfig {
     }
 
     @Bean
+    org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer
+            integralJson() {
+        return builder ->
+                builder.featuresToDisable(
+                        com.fasterxml.jackson.databind.DeserializationFeature.ACCEPT_FLOAT_AS_INT);
+    }
+
+    @Bean
     SimpleModule stringTrimmingModule() {
         var module = new SimpleModule();
         module.addDeserializer(String.class, new TrimmingStringDeserializer());

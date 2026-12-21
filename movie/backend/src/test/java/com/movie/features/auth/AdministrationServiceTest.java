@@ -22,7 +22,12 @@ import com.movie.features.auth.repository.RoleRepository;
 import com.movie.features.auth.repository.UserRepository;
 import com.movie.features.auth.service.AdministrationService;
 import com.movie.features.auth.service.AuthService;
+import com.movie.features.auth.component.AccountGuard;
+import com.movie.features.auth.component.ProfileJson;
+import com.movie.features.auth.service.RoleAdministrationService;
 import com.movie.features.auth.service.impl.AdministrationServiceImpl;
+import com.movie.features.auth.service.impl.RoleAdministrationServiceImpl;
+import com.movie.shared.enums.EntityStatus;
 import com.movie.features.masterdata.service.MediaReferences;
 import com.movie.security.Security;
 import com.movie.shared.mapper.PaginationMapper;
@@ -55,6 +60,7 @@ class AdministrationServiceTest {
     private final List<String> replacedImages = new ArrayList<>();
     private final List<String> sessionEvents = new ArrayList<>();
     private AdministrationService service;
+    private RoleAdministrationService roleService;
     private long adminId;
     private long editorId;
     private Security.Principal admin;
@@ -122,6 +128,12 @@ class AdministrationServiceTest {
                                     for (var row : accounts.rows.values()) {
                                         var user = new User();
                                         user.setId((UUID) row.get("public_id"));
+                                        user.setEmail((String) row.get("email"));
+                                        user.setRole((String) row.get("role"));
+                                        user.setRoleName((String) row.get("role_name"));
+                                        user.setStatus(
+                                                EntityStatus.valueOf((String) row.get("status")));
+                                        user.setProfile(new ObjectMapper().createObjectNode());
                                         users.add(user);
                                     }
                                     return new PageImpl<>(users, (Pageable) args[1], users.size());
@@ -144,6 +156,7 @@ class AdministrationServiceTest {
                                                 : args[0])
                         .on("deleteReplaced", args -> replacedImages.add("replaced"))
                         .build();
+        var guard = new AccountGuard(accounts.repository(), roleRepository);
         service =
                 new AdministrationServiceImpl(
                         accounts.repository(),
@@ -153,10 +166,16 @@ class AdministrationServiceTest {
                                 new ObjectMapper(), Mappers.getMapper(UserMapper.class)),
                         userRepository,
                         roleRepository,
-                        Mappers.getMapper(RoleMapper.class),
                         new PaginationMapper(),
-                        new ObjectMapper(),
-                        media);
+                        guard,
+                        new ProfileJson(new ObjectMapper(), media));
+        roleService =
+                new RoleAdministrationServiceImpl(
+                        roleRepository,
+                        accounts.repository(),
+                        guard,
+                        Mappers.getMapper(RoleMapper.class),
+                        new PaginationMapper());
     }
 
     @AfterEach
@@ -181,15 +200,7 @@ class AdministrationServiceTest {
 
         assertEquals(2, page.getContent().size());
         assertEquals(2, page.getTotalElements());
-        assertEquals("ACTIVE", page.getContent().getFirst().getStatus());
-    }
-
-    @Test
-    void searchUsersRejectsAnUnknownStatus() {
-        var filter = new UserFilterRequest();
-        filter.setStatus("BANNED");
-
-        assertStatus(400, () -> service.searchUsers(filter));
+        assertEquals(EntityStatus.ACTIVE, page.getContent().getFirst().getStatus());
     }
 
     @Test
@@ -244,7 +255,7 @@ class AdministrationServiceTest {
                         new UserUpdate(
                                 "Eddie",
                                 "VIEWER",
-                                "INACTIVE",
+                                EntityStatus.INACTIVE,
                                 "bio",
                                 "+855 12 345",
                                 LocalDate.of(1990, 1, 1)),
@@ -252,7 +263,7 @@ class AdministrationServiceTest {
 
         assertEquals("Eddie", updated.getDisplayName());
         assertEquals("VIEWER", updated.getRole());
-        assertEquals("INACTIVE", updated.getStatus());
+        assertEquals(EntityStatus.INACTIVE, updated.getStatus());
         assertEquals("bio", updated.getDescription());
         assertEquals(List.of("revokeOther:" + editorId + ":null"), sessionEvents);
     }
@@ -288,11 +299,6 @@ class AdministrationServiceTest {
                 () ->
                         service.updateUser(
                                 id, new UserUpdate(null, "GHOST", null, null, null, null), admin));
-        assertStatus(
-                400,
-                () ->
-                        service.updateUser(
-                                id, new UserUpdate(null, null, "BANNED", null, null, null), admin));
     }
 
     @Test
@@ -309,7 +315,7 @@ class AdministrationServiceTest {
                 () ->
                         service.updateUser(
                                 id,
-                                new UserUpdate(null, null, "INACTIVE", null, null, null),
+                                new UserUpdate(null, null, EntityStatus.INACTIVE, null, null, null),
                                 admin));
         assertStatus(400, () -> service.deleteUser(id, admin));
     }
@@ -461,34 +467,35 @@ class AdministrationServiceTest {
 
     @Test
     void rolesAreListedAndSearched() {
-        assertEquals(3, service.roles().size());
-        var page = service.searchRoles(new RoleFilterRequest());
+        assertEquals(3, roleService.roles().size());
+        var page = roleService.searchRoles(new RoleFilterRequest());
         assertEquals(3, page.getContent().size());
         assertEquals("ADMIN", page.getContent().getFirst().getCode());
     }
 
     @Test
     void getRoleOrNotFound() {
-        assertEquals("EDITOR", service.getRole(roles.get(1).getId()).getCode());
-        assertStatus(404, () -> service.getRole(UUID.randomUUID()));
+        assertEquals("EDITOR", roleService.getRole(roles.get(1).getId()).getCode());
+        assertStatus(404, () -> roleService.getRole(UUID.randomUUID()));
     }
 
     @Test
     void createRoleUpperCasesTheCodeAndValidatesIt() {
         var created =
-                service.createRole(new RoleRequest("support_team", "Support", "Helps"), admin);
+                roleService.createRole(new RoleRequest("support_team", "Support", "Helps"), admin);
 
         assertEquals("SUPPORT_TEAM", created.getCode());
         assertEquals(String.valueOf(adminId), created.getCreatedBy());
         for (String bad : new String[] {null, "", "1abc", "a", "has space", "x".repeat(60)}) {
-            assertStatus(400, () -> service.createRole(new RoleRequest(bad, "Name", null), admin));
+            assertStatus(
+                    400, () -> roleService.createRole(new RoleRequest(bad, "Name", null), admin));
         }
     }
 
     @Test
     void updateRoleChangesNameAndDescription() {
         var updated =
-                service.updateRole(
+                roleService.updateRole(
                         roles.get(2).getId(), new RoleRequest(null, "Viewers", "Read only"), admin);
 
         assertEquals("Viewers", updated.getName());
@@ -497,7 +504,7 @@ class AdministrationServiceTest {
         assertStatus(
                 404,
                 () ->
-                        service.updateRole(
+                        roleService.updateRole(
                                 UUID.randomUUID(), new RoleRequest(null, "x", null), admin));
     }
 
@@ -505,23 +512,24 @@ class AdministrationServiceTest {
     void deleteRoleProtectsBuiltInRolesAndRolesInUse() {
         accounts.add("viewer@movie.local", "secret1", "VIEWER", true);
 
-        assertStatus(400, () -> service.deleteRole(roles.get(0).getId(), admin));
-        assertStatus(400, () -> service.deleteRole(roles.get(1).getId(), admin));
-        assertStatus(400, () -> service.deleteRole(roles.get(2).getId(), admin));
-        assertStatus(404, () -> service.deleteRole(UUID.randomUUID(), admin));
+        assertStatus(400, () -> roleService.deleteRole(roles.get(0).getId(), admin));
+        assertStatus(400, () -> roleService.deleteRole(roles.get(1).getId(), admin));
+        assertStatus(400, () -> roleService.deleteRole(roles.get(2).getId(), admin));
+        assertStatus(404, () -> roleService.deleteRole(UUID.randomUUID(), admin));
 
-        var custom = service.createRole(new RoleRequest("TEMP", "Temp", null), admin);
-        service.deleteRole(custom.getId(), admin);
+        var custom = roleService.createRole(new RoleRequest("TEMP", "Temp", null), admin);
+        roleService.deleteRole(custom.getId(), admin);
         assertTrue(roles.getLast().getIsDeleted());
         assertEquals(String.valueOf(adminId), roles.getLast().getDeletedBy());
-        assertStatus(404, () -> service.getRole(custom.getId()));
+        assertStatus(404, () -> roleService.getRole(custom.getId()));
     }
 
     @Test
     void roleChangesRequireAnEnabledAdministrator() {
-        accounts.rows.get(adminId).put("enabled", false);
+        accounts.rows.get(adminId).put("status", "INACTIVE");
         signIn(admin);
 
-        assertStatus(403, () -> service.createRole(new RoleRequest("TEMP", "Temp", null), admin));
+        assertStatus(
+                403, () -> roleService.createRole(new RoleRequest("TEMP", "Temp", null), admin));
     }
 }

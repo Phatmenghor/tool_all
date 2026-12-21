@@ -1,5 +1,7 @@
 package com.shadowtools.features.auth.service;
 
+import lombok.Value;
+
 /**
  * Checks Google ID tokens against Google's published signing keys (JWKS), cached in memory for the
  * response's max-age (default 1 hour). Signature (RS256 only), expiry, issuer, audience (= our
@@ -8,7 +10,13 @@ package com.shadowtools.features.auth.service;
 public interface GoogleTokenVerifier {
 
     /** Verified claims of a Google ID token. */
-    record GoogleIdentity(String sub, String email, String name, String picture) {}
+    @Value
+    static class GoogleIdentity {
+        String sub;
+        String email;
+        String name;
+        String picture;
+    }
 
     GoogleIdentity verify(String idToken);
 }

@@ -1,5 +1,7 @@
 package com.movie.features.auth.dto.response;
 
+import com.movie.shared.enums.EntityStatus;
+
 import lombok.Value;
 
 import java.time.Instant;
@@ -13,8 +15,7 @@ public class UserResponse {
     String role;
     String roleName;
     boolean adminAccess;
-    String status;
-    boolean enabled;
+    EntityStatus status;
     boolean hasPassword;
     String authProvider;
     Instant lastLoginAt;

@@ -40,5 +40,5 @@ public interface VideoService {
 
     PlaybackResponse publicSources(long id);
 
-    void playbackEvent(PlaybackEvent event, String clientAddress);
+    void playbackEvent(PlaybackEvent event);
 }

@@ -1,5 +1,7 @@
 package com.movie.features.video.dto.request;
 
+import static com.movie.shared.constant.VideoConstants.MAX_VIDEO_URL_LENGTH;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -12,7 +14,7 @@ public class Validate {
     String provider;
 
     @NotBlank
-    @Size(max = 2048)
+    @Size(max = MAX_VIDEO_URL_LENGTH)
     String url;
 
     Boolean check;

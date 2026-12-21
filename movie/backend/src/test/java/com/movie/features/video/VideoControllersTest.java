@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 import com.movie.features.video.controller.VideoController;
 import com.movie.features.video.controller.VideoUploadController;
+import com.movie.features.video.dto.request.PlaybackEvent;
 import com.movie.features.video.dto.request.UploadRequest;
 import com.movie.features.video.dto.response.PlaybackConfig;
 import com.movie.features.video.dto.response.PlaybackResponse;
@@ -22,6 +23,7 @@ import com.movie.features.video.dto.response.UploadedVideo;
 import com.movie.features.video.dto.response.ValidationResponse;
 import com.movie.features.video.service.ProviderUploadService;
 import com.movie.features.video.service.VideoService;
+import com.movie.shared.enums.EntityStatus;
 import com.movie.support.Fake;
 import com.movie.support.Mvc;
 
@@ -42,7 +44,7 @@ class VideoControllersTest {
                     1,
                     "DAILYMOTION",
                     "Dailymotion",
-                    true,
+                    EntityStatus.ACTIVE,
                     10,
                     true,
                     false,
@@ -87,7 +89,15 @@ class VideoControllersTest {
                                 "health",
                                 List.of(
                                         new ProviderHealthResponse(
-                                                1, "DAILYMOTION", true, "UP", 0, null, null, 3, 0)))
+                                                1,
+                                                "DAILYMOTION",
+                                                EntityStatus.ACTIVE,
+                                                "UP",
+                                                0,
+                                                null,
+                                                null,
+                                                3,
+                                                0)))
                         .returns("updateProvider", PROVIDER)
                         .returns(
                                 "testProvider",
@@ -274,7 +284,7 @@ class VideoControllersTest {
                                                     throw new ResponseStatusException(
                                                             HttpStatus.CONFLICT,
                                                             "This video source is already added to"
-                                                                + " the movie");
+                                                                    + " the movie");
                                                 })
                                         .build()));
         var response =
@@ -297,9 +307,10 @@ class VideoControllersTest {
                                         .on(
                                                 "addSource",
                                                 args -> {
-                                                    throw new ResponseStatusException(
-                                                            HttpStatus.BAD_REQUEST,
-                                                            "Unsupported provider");
+                                                    throw com.movie.exception.ApiException
+                                                            .badRequest(
+                                                                    "INVALID_VIDEO_SOURCE",
+                                                                    "Unsupported provider");
                                                 })
                                         .build()));
 
@@ -333,7 +344,10 @@ class VideoControllersTest {
                         .getResponse();
         assertEquals(200, event.getStatus());
         assertEquals("Playback event recorded", Mvc.body(event).path("message").asText());
-        assertEquals("127.0.0.1", fake.argsOf(fake.calls().size() - 1)[1]);
+        var forwarded = (PlaybackEvent) fake.argsOf(fake.calls().size() - 1)[0];
+        assertEquals(7L, forwarded.getMovie_id());
+        assertEquals(5L, forwarded.getSource_id());
+        assertEquals("playing", forwarded.getEvent_type());
     }
 
     @Test
@@ -428,7 +442,7 @@ class VideoControllersTest {
                                                     throw new ResponseStatusException(
                                                             HttpStatus.CONFLICT,
                                                             "Upload is unavailable for this"
-                                                                + " provider");
+                                                                    + " provider");
                                                 })
                                         .build()));
         var base = ADMIN + "/movies/7/sources/upload";

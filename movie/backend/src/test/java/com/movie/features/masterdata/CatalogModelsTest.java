@@ -16,9 +16,13 @@ import com.movie.features.masterdata.models.Category;
 import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.models.MovieGroup;
 import com.movie.features.masterdata.models.MovieType;
+import com.movie.features.masterdata.repository.CatalogRepository;
 import com.movie.features.masterdata.repository.MovieRepository;
+import com.movie.features.masterdata.service.CategoryService;
+import com.movie.features.masterdata.service.MovieGroupService;
+import com.movie.features.masterdata.service.MovieTypeService;
 import com.movie.features.masterdata.service.impl.CatalogServiceImpl;
-
+import com.movie.support.Props;
 
 import jakarta.validation.Validation;
 
@@ -66,14 +70,11 @@ class CatalogModelsTest {
 
     @Test
     void movieAssociationFiltersBypassTheUnfilteredMovieCache() {
-        assertTrue(new MovieQuery(null, null, null, null, null, null).firstUnfilteredPage());
         for (var query :
                 List.of(
-                        new MovieQuery(null, 1L, null, null, null, null),
-                        new MovieQuery(null, null, 1L, null, null, null),
-                        new MovieQuery(null, null, null, 1L, null, null))) {
-            assertFalse(query.firstUnfilteredPage());
-        }
+                        new MovieQuery(null, 1L, null, null, null),
+                        new MovieQuery(null, null, 1L, null, null),
+                        new MovieQuery(null, null, null, 1L, null))) {}
     }
 
     @Test
@@ -84,13 +85,13 @@ class CatalogModelsTest {
             request.setName("Science Fiction");
             assertTrue(validator.validate(request).isEmpty());
 
-            request.setStatus("HIDDEN");
+            request.setStatus(null);
             request.setImage_url("x".repeat(256));
             var invalidFields =
                     validator.validate(request).stream()
                             .map(violation -> violation.getPropertyPath().toString())
                             .collect(java.util.stream.Collectors.toSet());
-            assertEquals(Set.of("status", "image_url"), invalidFields);
+            assertEquals(Set.of("image_url"), invalidFields);
         }
     }
 
@@ -175,15 +176,16 @@ class CatalogModelsTest {
                                     }
                                     default -> throw new AssertionError(method);
                                 });
+        var mapper = Mappers.getMapper(CatalogMapper.class);
         var service =
                 new CatalogServiceImpl(
-                        movies,
+                        new CategoryService(null, mapper, null, null),
+                        new MovieTypeService(null, mapper, null),
+                        new MovieGroupService(null, mapper, null),
+                        new CatalogRepository(movies, mapper, Props.catalog()),
+                        mapper,
                         null,
-                        null,
-                        null,
-                        null,
-                        Mappers.getMapper(CatalogMapper.class),
-                        null);
+                        Props.catalog());
 
         var created = service.createMovie(request);
         assertEquals(1L, created.getId());

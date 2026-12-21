@@ -1,10 +1,13 @@
 package com.movie.features.auth.models;
 
 import com.movie.shared.domain.BaseUUIDEntity;
+import com.movie.shared.enums.EntityStatus;
 
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 
 import lombok.Getter;
@@ -12,6 +15,7 @@ import lombok.Setter;
 
 import java.time.Instant;
 
+/** Staff account; {@code status} decides whether it may sign in. */
 @Getter
 @Setter
 @Entity
@@ -20,9 +24,21 @@ import java.time.Instant;
         name = "id",
         column = @Column(name = "public_id", updatable = false, nullable = false))
 public class User extends BaseUUIDEntity {
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 20)
+    private EntityStatus status = EntityStatus.ACTIVE;
+
     private String email;
     private String displayName;
     private String role;
-    private boolean enabled;
     private Instant lastLoginAt;
+    private String avatarUrl;
+    private String coverUrl;
+
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private com.fasterxml.jackson.databind.JsonNode profile;
+
+    @org.hibernate.annotations.Formula("(select r.name from roles r where r.code = role)")
+    private String roleName;
 }

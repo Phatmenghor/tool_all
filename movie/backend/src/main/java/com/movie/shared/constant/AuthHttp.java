@@ -1,6 +1,9 @@
 package com.movie.shared.constant;
 
+/** HTTP routes, headers, cookies and response codes for authentication. */
 public final class AuthHttp {
+    public static final String BEARER = "Bearer";
+    public static final String BEARER_PREFIX = BEARER + " ";
     public static final String PATH = "/api/v1/auth";
     public static final String REFRESH_COOKIE = "sm-refresh";
     public static final String REQUEST_MARKER = "X-Requested-With";

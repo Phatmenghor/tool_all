@@ -12,8 +12,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.Value;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -51,9 +54,13 @@ public final class CatalogDtos {
     // ── Requests ──
 
     /** PUT /admin/tools/{id}/translations body. */
-    public record ToolTranslationsUpdateRequest(
-            @jakarta.validation.Valid ToolTranslationDto en,
-            @jakarta.validation.Valid ToolTranslationDto kh) {}
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ToolTranslationsUpdateRequest {
+        @jakarta.validation.Valid private ToolTranslationDto en;
+        @jakarta.validation.Valid private ToolTranslationDto kh;
+    }
 
     /** Editable catalog fields for an existing tool. */
     @Data
@@ -203,80 +210,115 @@ public final class CatalogDtos {
 
     /** Audit fields are only filled for admin responses (they are omitted from public JSON). */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public record CategorySummary(
-            UUID id,
-            String code,
-            String name,
-            String slug,
-            String icon,
-            String description,
-            CategoryStatus status,
-            int plannedTools,
-            int implementedTools,
-            String seoTitle,
-            String seoDescription,
-            String introContent,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt,
-            String createdBy,
-            String updatedBy) {}
+    @Value
+    public static class CategorySummary {
+        UUID id;
+        String code;
+        String name;
+        String slug;
+        String icon;
+        String description;
+        CategoryStatus status;
+        int plannedTools;
+        int implementedTools;
+        String seoTitle;
+        String seoDescription;
+        String introContent;
+        LocalDateTime createdAt;
+        LocalDateTime updatedAt;
+        String createdBy;
+        String updatedBy;
+    }
 
     /** Tool metadata returned in listings. */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public record ToolSummary(
-            UUID id,
-            String code,
-            String name,
-            String slug,
-            String categorySlug,
-            String categoryName,
-            String categoryIcon,
-            String shortDescription,
-            String strategy,
-            String engineCode,
-            ToolStatus status,
-            boolean usable,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt,
-            String createdBy,
-            String updatedBy) {}
+    @Value
+    public static class ToolSummary {
+        UUID id;
+        String code;
+        String name;
+        String slug;
+        String categorySlug;
+        String categoryName;
+        String categoryIcon;
+        String shortDescription;
+        String strategy;
+        String engineCode;
+        ToolStatus status;
+        boolean usable;
+        LocalDateTime createdAt;
+        LocalDateTime updatedAt;
+        String createdBy;
+        String updatedBy;
+
+        public boolean getUsable() {
+            return usable;
+        }
+    }
 
     /** Full tool metadata, options and related tools. */
-    public record ToolDetail(
-            ToolSummary tool,
-            JsonNode definition,
-            String limitations,
-            String seoTitle,
-            String seoDescription,
-            String keywords,
-            String canonicalUrl,
-            String version,
-            String presetOfSlug,
-            JsonNode presetOptions,
-            List<ToolSummary> related) {}
+    @Value
+    public static class ToolDetail {
+        ToolSummary tool;
+        JsonNode definition;
+        String limitations;
+        String seoTitle;
+        String seoDescription;
+        String keywords;
+        String canonicalUrl;
+        String version;
+        String presetOfSlug;
+        JsonNode presetOptions;
+        List<ToolSummary> related;
+    }
 
     /**
      * Staff preview: the customer detail + ALL content (hidden items too), both locales' header
      * texts and honest availability flags.
      */
-    public record AdminToolPreviewResponse(
-            ToolDetail detail,
-            boolean engineAvailable,
-            boolean publiclyVisible,
-            String effectiveEngineCode,
-            String effectiveStrategy,
-            com.shadowtools.features.catalog.dto.ToolContentDtos.ToolContentResponse content,
-            Map<String, ToolTranslationDto> translations) {}
+    @Value
+    public static class AdminToolPreviewResponse {
+        ToolDetail detail;
+        boolean engineAvailable;
+        boolean publiclyVisible;
+        String effectiveEngineCode;
+        String effectiveStrategy;
+        com.shadowtools.features.catalog.dto.ToolContentDtos.ToolContentResponse content;
+        Map<String, ToolTranslationDto> translations;
+
+        public boolean getPubliclyVisible() {
+            return publiclyVisible;
+        }
+
+        public boolean getEngineAvailable() {
+            return engineAvailable;
+        }
+    }
 
     /** Public tool path and its last modification date. */
-    public record SitemapEntryResponse(String path, String lastModified) {}
+    @Value
+    public static class SitemapEntryResponse {
+        String path;
+        String lastModified;
+    }
 
     // ── Shared (request and response) ──
 
     /** One locale's editable header + SEO texts (tool_translations). */
-    public record ToolTranslationDto(
-            @Size(max = MAX_TOOL_NAME_LENGTH) String name,
-            @Size(max = MAX_SHORT_DESCRIPTION_LENGTH) String shortDescription,
-            @Size(max = MAX_SEO_TITLE_LENGTH) String seoTitle,
-            @Size(max = MAX_SEO_DESCRIPTION_LENGTH) String seoDescription) {}
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ToolTranslationDto {
+        @Size(max = MAX_TOOL_NAME_LENGTH)
+        private String name;
+
+        @Size(max = MAX_SHORT_DESCRIPTION_LENGTH)
+        private String shortDescription;
+
+        @Size(max = MAX_SEO_TITLE_LENGTH)
+        private String seoTitle;
+
+        @Size(max = MAX_SEO_DESCRIPTION_LENGTH)
+        private String seoDescription;
+    }
 }

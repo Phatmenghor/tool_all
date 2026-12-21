@@ -102,8 +102,8 @@ public class CatalogServiceImpl implements CatalogService {
         return all.stream()
                 .filter(
                         c ->
-                                c.name().toLowerCase(java.util.Locale.ROOT).contains(q)
-                                        || c.slug().contains(q))
+                                c.getName().toLowerCase(java.util.Locale.ROOT).contains(q)
+                                        || c.getSlug().contains(q))
                 .toList();
     }
 

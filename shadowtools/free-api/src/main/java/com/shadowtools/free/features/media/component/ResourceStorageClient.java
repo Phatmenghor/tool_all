@@ -37,9 +37,9 @@ public class ResourceStorageClient {
 
     private static RestClient client(MediaIntegrationProperties props, RestClient.Builder builder) {
         var factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(props.connectTimeout());
-        factory.setReadTimeout(props.readTimeout());
-        return builder.baseUrl(props.middlewareUrl()).requestFactory(factory).build();
+        factory.setConnectTimeout(props.getConnectTimeout());
+        factory.setReadTimeout(props.getReadTimeout());
+        return builder.baseUrl(props.getMiddlewareUrl()).requestFactory(factory).build();
     }
 
     /**
@@ -60,7 +60,7 @@ public class ResourceStorageClient {
             JsonNode reply =
                     http.post()
                             .uri(UPLOAD_PATH)
-                            .header(KEY_HEADER, props.key())
+                            .header(KEY_HEADER, props.getKey())
                             .body(parts)
                             .retrieve()
                             .body(JsonNode.class);
@@ -78,7 +78,7 @@ public class ResourceStorageClient {
         try {
             http.delete()
                     .uri(DELETE_PATH, uuid(url))
-                    .header(KEY_HEADER, props.key())
+                    .header(KEY_HEADER, props.getKey())
                     .retrieve()
                     .toBodilessEntity();
         } catch (RestClientResponseException e) {
@@ -99,7 +99,7 @@ public class ResourceStorageClient {
 
     /** Full URL a browser can use; {@code size} is sm, md or o. */
     public String publicUrl(String url, String size) {
-        return props.publicUrl() + url + "?size=" + size;
+        return props.getPublicUrl() + url + "?size=" + size;
     }
 
     private static String uuid(String url) {

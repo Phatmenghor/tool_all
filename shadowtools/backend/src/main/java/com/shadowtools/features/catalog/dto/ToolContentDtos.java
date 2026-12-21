@@ -4,6 +4,10 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.Value;
 
 import java.util.List;
 import java.util.UUID;
@@ -17,48 +21,104 @@ public final class ToolContentDtos {
     // ── Requests ──
 
     /** IDs in the desired display order. */
-    public record ReorderRequest(
-            @NotEmpty(message = "orderedIds is required") @Size(max = 500) List<UUID> orderedIds) {}
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ReorderRequest {
+        @NotEmpty(message = "orderedIds is required")
+        @Size(max = 500)
+        private List<UUID> orderedIds;
+    }
 
     // ── Responses ──
 
     /** Localized guide sections and frequently asked questions for a tool. */
-    public record ToolContentResponse(List<SectionDto> sections, List<FaqItemDto> faqs) {}
+    @Value
+    public static class ToolContentResponse {
+        List<SectionDto> sections;
+        List<FaqItemDto> faqs;
+    }
 
     /** A sub-group of a category (GET /public/categories/{slug}/groups). */
-    public record GroupResponse(
-            UUID id,
-            String code,
-            String name,
-            String slug,
-            String icon,
-            String description,
-            int sortOrder,
-            String status,
-            int plannedTools) {}
+    @Value
+    public static class GroupResponse {
+        UUID id;
+        String code;
+        String name;
+        String slug;
+        String icon;
+        String description;
+        int sortOrder;
+        String status;
+        int plannedTools;
+    }
 
     // ── Shared (request and response) ──
 
     /** A guide section; also the PUT /admin/tools/{id}/sections body (upsert by sectionKey). */
-    public record SectionDto(
-            UUID id,
-            @NotBlank(message = "sectionKey is required") @Size(max = 80) String sectionKey,
-            @Size(max = 40) String sectionType,
-            @Size(max = 200) String titleEn,
-            @Size(max = 200) String titleKh,
-            @Size(max = MAX_HTML) String bodyHtmlEn,
-            @Size(max = MAX_HTML) String bodyHtmlKh,
-            @Min(0) int sortOrder,
-            boolean visible) {}
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SectionDto {
+        private UUID id;
+
+        @NotBlank(message = "sectionKey is required")
+        @Size(max = 80)
+        private String sectionKey;
+
+        @Size(max = 40)
+        private String sectionType;
+
+        @Size(max = 200)
+        private String titleEn;
+
+        @Size(max = 200)
+        private String titleKh;
+
+        @Size(max = MAX_HTML)
+        private String bodyHtmlEn;
+
+        @Size(max = MAX_HTML)
+        private String bodyHtmlKh;
+
+        @Min(0)
+        private int sortOrder;
+
+        private boolean visible;
+
+        public boolean getVisible() {
+            return visible;
+        }
+    }
 
     /** A FAQ item; also the PUT /admin/tools/{id}/faqs body (upsert by id). */
-    public record FaqItemDto(
-            UUID id,
-            @NotBlank(message = "questionEn is required") @Size(max = 300) String questionEn,
-            @Size(max = 300) String questionKh,
-            @NotBlank(message = "answerHtmlEn is required") @Size(max = MAX_HTML)
-                    String answerHtmlEn,
-            @Size(max = MAX_HTML) String answerHtmlKh,
-            @Min(0) int sortOrder,
-            boolean active) {}
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class FaqItemDto {
+        private UUID id;
+
+        @NotBlank(message = "questionEn is required")
+        @Size(max = 300)
+        private String questionEn;
+
+        @Size(max = 300)
+        private String questionKh;
+
+        @NotBlank(message = "answerHtmlEn is required")
+        @Size(max = MAX_HTML)
+        private String answerHtmlEn;
+
+        @Size(max = MAX_HTML)
+        private String answerHtmlKh;
+
+        @Min(0)
+        private int sortOrder;
+
+        private boolean active;
+
+        public boolean getActive() {
+            return active;
+        }
+    }
 }

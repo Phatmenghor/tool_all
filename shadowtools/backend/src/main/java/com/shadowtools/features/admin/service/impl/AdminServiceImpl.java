@@ -87,7 +87,9 @@ public class AdminServiceImpl implements AdminService {
         }
         FeedbackStatsResponse fb = feedbackService.stats();
         List<CountDay> feedbackDaily =
-                fb.daily30d().stream().map(d -> new CountDay(d.date(), d.count())).toList();
+                fb.getDaily30d().stream()
+                        .map(d -> new CountDay(d.getDate(), d.getCount()))
+                        .toList();
 
         return new DashboardResponse(
                 userRepository.countByIsDeletedFalse(),
@@ -109,10 +111,10 @@ public class AdminServiceImpl implements AdminService {
                 inBytes,
                 inFiles,
                 new FeedbackSummary(
-                        fb.total(),
-                        fb.unread(),
-                        fb.byStatus().getOrDefault("PENDING", 0L),
-                        fb.avgRating()));
+                        fb.getTotal(),
+                        fb.getUnread(),
+                        fb.getByStatus().getOrDefault("PENDING", 0L),
+                        fb.getAvgRating()));
     }
 
     /**

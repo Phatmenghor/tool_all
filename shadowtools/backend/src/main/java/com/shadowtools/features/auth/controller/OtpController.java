@@ -42,9 +42,9 @@ public class OtpController {
             delivery =
                     emailService.sendOtpEmail(
                             request.getEmail().trim().toLowerCase(),
-                            otp.code(),
+                            otp.getCode(),
                             request.getPurpose(),
-                            otp.expiresInSeconds() / 60);
+                            otp.getExpiresInSeconds() / 60);
         } catch (RuntimeException e) {
             otpService.discard(
                     request.getEmail(),
@@ -58,7 +58,7 @@ public class OtpController {
                                 "sent",
                                 true,
                                 "expiresInSeconds",
-                                otp.expiresInSeconds(),
+                                otp.getExpiresInSeconds(),
                                 "delivery",
                                 delivery)));
     }

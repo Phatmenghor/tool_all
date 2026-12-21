@@ -19,7 +19,7 @@ public class WebConfiguration {
             public void addCorsMappings(CorsRegistry r) {
                 for (String path : new String[] {"/api/v1/**", "/v3/api-docs"})
                     r.addMapping(path)
-                            .allowedOrigins(properties.origin())
+                            .allowedOrigins(properties.getOrigin())
                             .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE")
                             .allowedHeaders("Authorization", "Content-Type", "X-API-Key")
                             .exposedHeaders("X-RateLimit-Remaining");

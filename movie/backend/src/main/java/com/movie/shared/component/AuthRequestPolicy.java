@@ -1,37 +1,38 @@
 package com.movie.shared.component;
 
-import com.movie.security.LoginLimiter;
+import com.movie.config.SecurityProperties;
+import com.movie.exception.ApiException;
+import com.movie.security.RedisRequestLimits;
 import com.movie.shared.constant.AuthHttp;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-import org.springframework.http.HttpStatus;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Component;
-import org.springframework.web.server.ResponseStatusException;
 
+/** Validates browser auth requests and applies the login account budget. */
 @Component
+@RequiredArgsConstructor
 public class AuthRequestPolicy {
-    private final LoginLimiter limiter;
+    private final SecurityProperties properties;
+    private final RedisRequestLimits limits;
 
-    public AuthRequestPolicy(LoginLimiter limiter) {
-        this.limiter = limiter;
+    public void checkLogin(HttpServletRequest request, String email) {
+        checkOrigin(request);
+        limits.checkLoginAccount(email);
     }
 
     public void checkOrigin(HttpServletRequest request) {
-        if (!AuthHttp.REQUEST_MARKER_VALUE.equals(request.getHeader(AuthHttp.REQUEST_MARKER))) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Access denied");
-        }
-    }
-
-    public void checkLoginLimit(HttpServletRequest request) {
-        if (!limiter.allowed(request.getRemoteAddr())) {
-            throw new ResponseStatusException(
-                    HttpStatus.TOO_MANY_REQUESTS, "Try again in a minute");
+        String origin = request.getHeader(HttpHeaders.ORIGIN);
+        if (!AuthHttp.REQUEST_MARKER_VALUE.equals(request.getHeader(AuthHttp.REQUEST_MARKER))
+                || (origin != null && !properties.getAllowedOrigins().contains(origin))) {
+            throw ApiException.forbidden("Access denied");
         }
     }
 
     public boolean secureCookie(HttpServletRequest request) {
-        return request.isSecure()
-                || "https".equalsIgnoreCase(request.getHeader("X-Forwarded-Proto"));
+        return properties.isSecureCookies() || request.isSecure();
     }
 }

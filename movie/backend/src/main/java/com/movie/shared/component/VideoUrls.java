@@ -2,10 +2,9 @@ package com.movie.shared.component;
 
 import static com.movie.shared.constant.VideoConstants.*;
 
+import com.movie.exception.ApiException;
 import com.movie.features.video.dto.Parsed;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
+import com.movie.shared.constant.HttpErrorCode;
 
 import java.net.InetAddress;
 import java.net.URI;
@@ -18,7 +17,8 @@ public final class VideoUrls {
 
     public static Parsed parse(String provider, String input, Set<String> peertubeOrigins) {
         String value = input == null ? "" : input.strip();
-        if (value.isEmpty() || value.length() > 2048) throw bad("Enter a video URL or ID");
+        if (value.isEmpty() || value.length() > MAX_VIDEO_URL_LENGTH)
+            throw bad("Enter a video URL or ID");
         if (value.contains("<")
                 || value.contains(">")
                 || value.chars().anyMatch(Character::isWhitespace)) {
@@ -171,7 +171,7 @@ public final class VideoUrls {
         return null;
     }
 
-    private static ResponseStatusException bad(String message) {
-        return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
+    private static ApiException bad(String message) {
+        return ApiException.badRequest(HttpErrorCode.INVALID_VIDEO_SOURCE.name(), message);
     }
 }

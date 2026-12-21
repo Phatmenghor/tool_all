@@ -15,6 +15,10 @@ import java.util.UUID;
 public interface RoleRepository extends JpaRepository<Role, UUID>, JpaSpecificationExecutor<Role> {
     boolean existsByCodeAndIsDeletedFalse(String code);
 
+    /**
+     * Shared last-admin guard. Account and role mutations acquire it in a transaction before
+     * locking accounts.
+     */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select r from Role r where r.code = 'ADMIN'")
     Optional<Role> lockAdminRole();

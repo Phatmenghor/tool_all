@@ -286,18 +286,18 @@ public class CatalogEditor {
     /** Saves supplied locales and mirrors English fields onto the tool. */
     public void updateToolTranslations(UUID toolId, ToolTranslationsUpdateRequest u) {
         ToolDefinition t = catalogLookup.requireTool(toolId);
-        if (u.en() != null) {
-            applyTranslation(t, ENGLISH, u.en());
-            if (u.en().name() != null
-                    && u.en().name().trim().length() >= MIN_TRANSLATED_NAME_LENGTH)
-                t.setName(u.en().name().trim());
-            if (u.en().shortDescription() != null)
-                t.setShortDescription(trimmedOrNull(u.en().shortDescription()));
-            t.setSeoTitle(trimmedOrNull(u.en().seoTitle()));
-            t.setSeoDescription(trimmedOrNull(u.en().seoDescription()));
+        if (u.getEn() != null) {
+            applyTranslation(t, ENGLISH, u.getEn());
+            if (u.getEn().getName() != null
+                    && u.getEn().getName().trim().length() >= MIN_TRANSLATED_NAME_LENGTH)
+                t.setName(u.getEn().getName().trim());
+            if (u.getEn().getShortDescription() != null)
+                t.setShortDescription(trimmedOrNull(u.getEn().getShortDescription()));
+            t.setSeoTitle(trimmedOrNull(u.getEn().getSeoTitle()));
+            t.setSeoDescription(trimmedOrNull(u.getEn().getSeoDescription()));
             toolRepository.save(t);
         }
-        if (u.kh() != null) applyTranslation(t, KHMER, u.kh());
+        if (u.getKh() != null) applyTranslation(t, KHMER, u.getKh());
         auditLogService.record(
                 securityUtils.currentEmail(),
                 UPDATE_ACTION,
@@ -317,10 +317,10 @@ public class CatalogEditor {
                                     n.setLocale(locale);
                                     return n;
                                 });
-        tr.setName(trimmedOrNull(d.name()));
-        tr.setShortDescription(trimmedOrNull(d.shortDescription()));
-        tr.setSeoTitle(trimmedOrNull(d.seoTitle()));
-        tr.setSeoDescription(trimmedOrNull(d.seoDescription()));
+        tr.setName(trimmedOrNull(d.getName()));
+        tr.setShortDescription(trimmedOrNull(d.getShortDescription()));
+        tr.setSeoTitle(trimmedOrNull(d.getSeoTitle()));
+        tr.setSeoDescription(trimmedOrNull(d.getSeoDescription()));
         tr.setNeedsReview(false);
         toolTranslationRepository.save(tr);
     }

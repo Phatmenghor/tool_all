@@ -1,5 +1,6 @@
 package com.movie.features.auth;
 
+import com.movie.exception.ApiException;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -7,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.movie.config.SessionProperties;
 import com.movie.features.auth.dto.request.Credentials;
 import com.movie.features.auth.mapper.UserMapper;
 import com.movie.features.auth.mapper.UserResponseAssembler;
@@ -17,6 +17,7 @@ import com.movie.features.auth.repository.AuthSessionRepository.SessionState;
 import com.movie.features.auth.repository.RefreshTokenRepository;
 import com.movie.features.auth.service.impl.AuthServiceImpl;
 import com.movie.security.Security;
+import com.movie.support.Props;
 import com.movie.support.Accounts;
 import com.movie.support.Fake;
 import com.movie.support.Jwt;
@@ -56,7 +57,7 @@ class AuthServiceTest {
                                     tokens.put(t.getTokenHash(), t);
                                     return t;
                                 })
-                        .on("findById", args -> Optional.ofNullable(tokens.get(args[0])))
+                        .on("findByTokenHash", args -> Optional.ofNullable(tokens.get(args[0])))
                         .build();
         // lockRefreshOwner needs the token table, so wrap the accounts fake.
         var owner =
@@ -83,7 +84,7 @@ class AuthServiceTest {
                 Jwt.generator(),
                 new UserResponseAssembler(new ObjectMapper(), Mappers.getMapper(UserMapper.class)),
                 Accounts.ENCODER,
-                new SessionProperties(600_000));
+                Props.session(600_000));
     }
 
     private static Credentials credentials(String email, String password) {
@@ -124,7 +125,6 @@ class AuthServiceTest {
                 new Credentials[] {
                     credentials("admin@movie.local", "wrong-pass"),
                     credentials("nobody@movie.local", "secret1"),
-                    credentials("off@movie.local", "secret1"),
                     credentials("not-an-email", "secret1"),
                     credentials(null, "secret1"),
                     credentials("admin@movie.local", "abc"),
@@ -171,16 +171,19 @@ class AuthServiceTest {
                         .orElseThrow();
         var session = accounts.sessions.values().iterator().next();
         accounts.sessions.put(
-                session.id(), new SessionState(session.id(), session.expiresAt(), Instant.now()));
+                session.getId(),
+                new SessionState(session.getId(), session.getExpiresAt(), Instant.now()));
         assertTrue(service.refresh(issued.getRefreshToken()).isEmpty(), "revoked");
 
         accounts.sessions.put(
-                session.id(), new SessionState(session.id(), Instant.now().minusSeconds(5), null));
+                session.getId(),
+                new SessionState(session.getId(), Instant.now().minusSeconds(5), null));
         assertTrue(service.refresh(issued.getRefreshToken()).isEmpty(), "expired");
 
         accounts.sessions.put(
-                session.id(), new SessionState(session.id(), Instant.now().plusSeconds(60), null));
-        accounts.rows.get(adminId).put("enabled", false);
+                session.getId(),
+                new SessionState(session.getId(), Instant.now().plusSeconds(60), null));
+        accounts.rows.get(adminId).put("status", "INACTIVE");
         assertTrue(service.refresh(issued.getRefreshToken()).isEmpty(), "disabled");
     }
 
@@ -216,28 +219,33 @@ class AuthServiceTest {
     }
 
     @Test
-    void lifetimesBelowOneSecondAreRejected() {
-        assertThrows(
-                IllegalArgumentException.class,
-                () ->
-                        new AuthServiceImpl(
-                                accounts.sessionRepository(),
-                                null,
-                                null,
-                                Jwt.generator(),
-                                null,
-                                Accounts.ENCODER,
-                                new SessionProperties(500)));
-        assertThrows(
-                IllegalArgumentException.class,
-                () ->
-                        new AuthServiceImpl(
-                                accounts.sessionRepository(),
-                                null,
-                                null,
-                                Jwt.generator(Jwt.SECRET, 500),
-                                null,
-                                Accounts.ENCODER,
-                                new SessionProperties(600_000)));
+    void lockedAndInactiveAccountsGetADistinctForbiddenAfterTheCorrectPassword() {
+        long locked = accounts.add("locked@movie.local", "secret1", "EDITOR", true);
+        accounts.rows.get(locked).put("status", "LOCKED");
+
+        var lockedError =
+                assertThrows(
+                        ApiException.class,
+                        () ->
+                                service.login(
+                                        credentials("locked@movie.local", "secret1"),
+                                        Optional.empty()));
+        assertEquals(403, lockedError.getStatusCode().value());
+        assertEquals("ACCOUNT_LOCKED", lockedError.code());
+
+        var inactiveError =
+                assertThrows(
+                        ApiException.class,
+                        () ->
+                                service.login(
+                                        credentials("off@movie.local", "secret1"),
+                                        Optional.empty()));
+        assertEquals("ACCOUNT_INACTIVE", inactiveError.code());
+
+        // A wrong password never reveals the account state.
+        assertTrue(
+                service.login(credentials("locked@movie.local", "wrong-pass"), Optional.empty())
+                        .isEmpty());
+        assertTrue(accounts.sessions.isEmpty());
     }
 }

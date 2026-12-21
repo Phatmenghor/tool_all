@@ -7,7 +7,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -15,7 +14,7 @@ import java.util.UUID;
 public interface AccountRepository extends Repository<User, UUID> {
     String SELECT =
             """
-            SELECT u.id,u.public_id,u.email,u.password_hash,u.role,u.enabled,u.display_name,
+            SELECT u.id,u.public_id,u.email,u.password_hash,u.role,u.status,u.display_name,
             CAST(u.profile AS text) AS profile,u.last_login_at,u.created_at,u.updated_at,u.created_by,u.updated_by,
             r.name AS role_name FROM users u JOIN roles r ON r.code=u.role
             """;
@@ -27,9 +26,6 @@ public interface AccountRepository extends Repository<User, UUID> {
             value = "SELECT id FROM users WHERE public_id=:id AND NOT is_deleted",
             nativeQuery = true)
     Long legacyId(UUID id);
-
-    @Query(value = SELECT + " WHERE u.public_id IN (:ids) AND NOT u.is_deleted", nativeQuery = true)
-    List<Map<String, Object>> byPublicIds(List<UUID> ids);
 
     @Query(
             value = SELECT + " WHERE u.email=:email AND NOT u.is_deleted FOR UPDATE OF u",
@@ -56,7 +52,7 @@ public interface AccountRepository extends Repository<User, UUID> {
             value =
                     """
                     INSERT INTO users(email,password_hash,role) SELECT :email,:password,'ADMIN'
-                    WHERE NOT EXISTS (SELECT 1 FROM users WHERE role='ADMIN' AND enabled AND NOT is_deleted)
+                    WHERE NOT EXISTS (SELECT 1 FROM users WHERE role='ADMIN' AND status='ACTIVE' AND NOT is_deleted)
                     ON CONFLICT(email) WHERE NOT is_deleted DO NOTHING
                     """,
             nativeQuery = true)
@@ -70,8 +66,8 @@ public interface AccountRepository extends Repository<User, UUID> {
     @Query(
             value =
                     """
-                    INSERT INTO users(email,display_name,password_hash,role,enabled,profile,created_by,updated_by)
-                    VALUES (:email,:name,:password,:role,:enabled,CAST(:profile AS jsonb),:actor,:actor) RETURNING id
+                    INSERT INTO users(email,display_name,password_hash,role,status,profile,created_by,updated_by)
+                    VALUES (:email,:name,:password,:role,:status,CAST(:profile AS jsonb),:actor,:actor) RETURNING id
                     """,
             nativeQuery = true)
     long createAccount(
@@ -79,7 +75,7 @@ public interface AccountRepository extends Repository<User, UUID> {
             String name,
             String password,
             String role,
-            boolean enabled,
+            String status,
             String profile,
             String actor);
 
@@ -87,12 +83,12 @@ public interface AccountRepository extends Repository<User, UUID> {
     @Query(
             value =
                     """
-                    UPDATE users SET display_name=:name, role=:role, enabled=:enabled, profile=profile || CAST(:profile AS jsonb),
+                    UPDATE users SET display_name=:name, role=:role, status=:status, profile=profile || CAST(:profile AS jsonb),
                     updated_at=now(), updated_by=:actor, version=version+1 WHERE id=:id
                     """,
             nativeQuery = true)
     void updateAccount(
-            long id, String name, String role, boolean enabled, String profile, String actor);
+            long id, String name, String role, String status, String profile, String actor);
 
     @Modifying
     @Query(
@@ -108,7 +104,7 @@ public interface AccountRepository extends Repository<User, UUID> {
     @Query(
             value =
                     """
-                    UPDATE users SET enabled=false, is_deleted=true, deleted_at=now(), deleted_by=:actor,
+                    UPDATE users SET status='INACTIVE', is_deleted=true, deleted_at=now(), deleted_by=:actor,
                     updated_by=:actor, updated_at=now(), version=version+1 WHERE id=:id
                     """,
             nativeQuery = true)
@@ -128,7 +124,9 @@ public interface AccountRepository extends Repository<User, UUID> {
     long countByRole(String role);
 
     @Query(
-            value = "SELECT count(*) FROM users WHERE role='ADMIN' AND enabled AND NOT is_deleted",
+            value =
+                    "SELECT count(*) FROM users WHERE role='ADMIN' AND status='ACTIVE' AND NOT"
+                        + " is_deleted",
             nativeQuery = true)
     long countActiveAdmins();
 }

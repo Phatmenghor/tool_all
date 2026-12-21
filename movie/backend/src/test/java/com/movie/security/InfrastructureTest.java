@@ -8,14 +8,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.movie.config.ApplicationConfig;
-import com.movie.config.MediaIntegrationProperties;
 import com.movie.config.OpenApiConfig;
-import com.movie.config.PublicCacheProperties;
 import com.movie.features.auth.repository.AccountRepository;
 import com.movie.features.masterdata.models.Category;
 import com.movie.shared.aop.ApiLoggingAspect;
+import com.movie.shared.aop.LogSanitizer;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.ErrorDetails;
+import com.movie.support.Props;
 import com.movie.support.Fake;
 import com.movie.support.Jwt;
 
@@ -25,9 +25,6 @@ import io.jsonwebtoken.security.Keys;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.aop.aspectj.annotation.AspectJProxyFactory;
-import org.springframework.dao.QueryTimeoutException;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.script.RedisScript;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -40,7 +37,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /** Rate limiter, token generator, admin seed, auditing, API docs config and the API log aspect. */
 class InfrastructureTest {
@@ -51,62 +47,19 @@ class InfrastructureTest {
 
     // ----- login limiter -----
 
-    private static final class CountingRedis extends StringRedisTemplate {
-        final AtomicInteger scripts = new AtomicInteger();
-        boolean down;
-        long total = 1;
-
-        @Override
-        public <T> T execute(RedisScript<T> script, List<String> keys, Object... args) {
-            scripts.incrementAndGet();
-            if (down) throw new QueryTimeoutException("redis down");
-            assertEquals(List.of("shadowmovies:login:1.1.1.1"), keys);
-            @SuppressWarnings("unchecked")
-            T value = (T) Long.valueOf(total);
-            return value;
-        }
-    }
-
-    @Test
-    void limiterAllowsTwentyAttemptsPerAddressPerMinute() {
-        var redis = new CountingRedis();
-        var limiter = new LoginLimiter(redis);
-
-        for (int i = 0; i < 20; i++) assertTrue(limiter.allowed("1.1.1.1"), "attempt " + i);
-
-        assertFalse(limiter.allowed("1.1.1.1"));
-        assertEquals(20, redis.scripts.get(), "the local window blocks before Redis");
-    }
-
-    @Test
-    void limiterHonoursTheSharedRedisCounter() {
-        var redis = new CountingRedis();
-        redis.total = 21;
-
-        assertFalse(new LoginLimiter(redis).allowed("1.1.1.1"));
-    }
-
-    @Test
-    void limiterFallsBackToTheLocalWindowWhenRedisIsDown() {
-        var redis = new CountingRedis();
-        redis.down = true;
-        var limiter = new LoginLimiter(redis);
-
-        for (int i = 0; i < 20; i++) assertTrue(limiter.allowed("1.1.1.1"));
-        assertFalse(limiter.allowed("1.1.1.1"));
-        ReflectionTestUtils.invokeMethod(limiter, "clearLocalWindow");
-        assertTrue(limiter.allowed("1.1.1.1"));
-    }
-
     // ----- JWT generator -----
 
     @Test
-    void generatorRefusesMissingShortOrUnresolvedSecrets() {
-        for (String secret : new String[] {null, "short", "${JWT_SECRET}"}) {
-            assertThrows(
-                    IllegalStateException.class,
-                    () -> Jwt.generator(secret, 1000),
-                    String.valueOf(secret));
+    void sessionConfigurationRefusesMissingOrShortSecrets() {
+        try (var factory = jakarta.validation.Validation.buildDefaultValidatorFactory()) {
+            for (String secret : new String[] {null, "", "short"}) {
+                var properties = Props.session(600_000);
+                properties.setSecret(secret);
+                assertFalse(
+                        factory.getValidator().validate(properties).isEmpty(),
+                        String.valueOf(secret));
+            }
+            assertTrue(factory.getValidator().validate(Props.session(600_000)).isEmpty());
         }
     }
 
@@ -135,6 +88,13 @@ class InfrastructureTest {
         assertTrue(generator.parseClaimsQuietly(good + "x").isEmpty());
     }
 
+    private static com.movie.config.AdminProperties admin(String email, String password) {
+        var admin = new com.movie.config.AdminProperties();
+        admin.setEmail(email);
+        admin.setPassword(password);
+        return admin;
+    }
+
     // ----- admin seed -----
 
     @Test
@@ -154,7 +114,10 @@ class InfrastructureTest {
                         .build();
         var security = new Security();
 
-        security.seedAdmin(accounts, security.passwordEncoder(), " Admin@Movie.Local ", "secret1")
+        security.seedAdmin(
+                        accounts,
+                        security.passwordEncoder(Props.security()),
+                        admin(" Admin@Movie.Local ", "secret1"))
                 .run(null);
 
         assertEquals(List.of("admin@movie.local|hashed"), seeded);
@@ -170,14 +133,16 @@ class InfrastructureTest {
                 () ->
                         security.seedAdmin(
                                         accounts,
-                                        security.passwordEncoder(),
-                                        "admin@movie.local",
-                                        "abc")
+                                        security.passwordEncoder(Props.security()),
+                                        admin("admin@movie.local", "abc"))
                                 .run(null));
         assertThrows(
                 IllegalArgumentException.class,
                 () ->
-                        security.seedAdmin(accounts, security.passwordEncoder(), "nope", "secret1")
+                        security.seedAdmin(
+                                        accounts,
+                                        security.passwordEncoder(Props.security()),
+                                        admin("nope", "secret1"))
                                 .run(null));
     }
 
@@ -226,8 +191,7 @@ class InfrastructureTest {
     void propertyDefaults() {
         assertEquals(
                 "http://localhost:8390",
-                new MediaIntegrationProperties("http://localhost:8390", "k").middlewareUrl());
-        assertEquals(90, new PublicCacheProperties(90).ttlSeconds());
+                Props.media("http://localhost:8390", "k").getMiddlewareUrl());
     }
 
     // ----- API log aspect -----
@@ -255,7 +219,7 @@ class InfrastructureTest {
     void aspectPassesResultsAndExceptionsThroughUnchanged() {
         var factory = new AspectJProxyFactory(new Target());
         factory.setProxyTargetClass(true);
-        factory.addAspect(new ApiLoggingAspect());
+        factory.addAspect(new ApiLoggingAspect(new LogSanitizer(Props.logging())));
         var target = (Target) factory.getProxy();
 
         assertEquals("ok", target.ok());

@@ -3,8 +3,11 @@ package com.shadowtools.features.feedback.dto;
 import com.shadowtools.enums.FeedbackStatus;
 import com.shadowtools.shared.dto.BaseFilterRequest;
 import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.Value;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -74,60 +77,86 @@ public final class FeedbackDtos {
     }
 
     /** Staff review: new status and an optional internal note. */
-    public record FeedbackUpdateRequest(
-            @NotNull(message = "Status is required") FeedbackStatus status,
-            @Size(max = 1000, message = "Note is too long") String adminNote) {}
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class FeedbackUpdateRequest {
+        @NotNull(message = "Status is required")
+        private FeedbackStatus status;
+
+        @Size(max = 1000, message = "Note is too long")
+        private String adminNote;
+    }
 
     // ── Responses ──
 
     /** What the public form gets back (no internal fields). */
-    public record FeedbackReceipt(UUID id, LocalDateTime createdAt) {}
+    @Value
+    public static class FeedbackReceipt {
+        UUID id;
+        LocalDateTime createdAt;
+    }
 
     /** Feedback details and moderation state. */
-    public record FeedbackResponse(
-            UUID id,
-            String toolSlug,
-            String toolName,
-            Short rating,
-            String message,
-            String contactName,
-            String contactEmail,
-            UUID userId,
-            String locale,
-            FeedbackStatus status,
-            Boolean isRead,
-            LocalDateTime readAt,
-            String adminNote,
-            LocalDateTime resolvedAt,
-            LocalDateTime createdAt,
-            LocalDateTime updatedAt,
-            String updatedBy) {}
+    @Value
+    public static class FeedbackResponse {
+        UUID id;
+        String toolSlug;
+        String toolName;
+        Short rating;
+        String message;
+        String contactName;
+        String contactEmail;
+        UUID userId;
+        String locale;
+        FeedbackStatus status;
+        Boolean isRead;
+        LocalDateTime readAt;
+        String adminNote;
+        LocalDateTime resolvedAt;
+        LocalDateTime createdAt;
+        LocalDateTime updatedAt;
+        String updatedBy;
+    }
 
     /** One history step; fromStatus is null for "received". */
-    public record FeedbackHistoryResponse(
-            UUID id,
-            FeedbackStatus fromStatus,
-            FeedbackStatus toStatus,
-            String note,
-            String actor,
-            LocalDateTime createdAt) {}
+    @Value
+    public static class FeedbackHistoryResponse {
+        UUID id;
+        FeedbackStatus fromStatus;
+        FeedbackStatus toStatus;
+        String note;
+        String actor;
+        LocalDateTime createdAt;
+    }
 
     /** Feedback submission count for a reporting date. */
-    public record DailyCount(String date, long count) {}
+    @Value
+    public static class DailyCount {
+        String date;
+        long count;
+    }
 
     /** Feedback submission count for a tool. */
-    public record ToolFeedbackCount(
-            String toolSlug, String toolName, long count, Double avgRating) {}
+    @Value
+    public static class ToolFeedbackCount {
+        String toolSlug;
+        String toolName;
+        long count;
+        Double avgRating;
+    }
 
     /** Everything the admin overview needs in one call. */
-    public record FeedbackStatsResponse(
-            long total,
-            long unread,
-            Map<String, Long> byStatus,
-            Double avgRating,
-            long ratingCount,
-            Map<Integer, Long> ratingDistribution,
-            List<DailyCount> daily30d,
-            List<ToolFeedbackCount> topTools,
-            List<FeedbackResponse> recent) {}
+    @Value
+    public static class FeedbackStatsResponse {
+        long total;
+        long unread;
+        Map<String, Long> byStatus;
+        Double avgRating;
+        long ratingCount;
+        Map<Integer, Long> ratingDistribution;
+        List<DailyCount> daily30d;
+        List<ToolFeedbackCount> topTools;
+        List<FeedbackResponse> recent;
+    }
 }

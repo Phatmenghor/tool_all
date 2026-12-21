@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.config.AppProperties;
 import com.shadowtools.exception.BusinessException;
 import java.io.IOException;
+import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpHeaders;
@@ -30,10 +31,20 @@ import java.util.Map;
 public class WorkerClient {
 
     /** A named byte payload sent as a worker multipart upload. */
-    public record UploadPart(String filename, byte[] data) {}
+    @Value
+    public static class UploadPart {
+        String filename;
+        byte[] data;
+    }
 
     /** Worker output bytes and response metadata. */
-    public record WorkerResult(byte[] data, String filename, String contentType, String metaJson) {}
+    @Value
+    public static class WorkerResult {
+        byte[] data;
+        String filename;
+        String contentType;
+        String metaJson;
+    }
 
     private static final int CONNECT_TIMEOUT_MS = 3_000;
     private static final long BATCH_TIMEOUT_MULTIPLIER = 5;
@@ -179,10 +190,10 @@ public class WorkerClient {
     }
 
     private static ByteArrayResource resource(UploadPart p) {
-        return new ByteArrayResource(p.data()) {
+        return new ByteArrayResource(p.getData()) {
             @Override
             public String getFilename() {
-                return p.filename();
+                return p.getFilename();
             }
         };
     }

@@ -60,19 +60,19 @@ public class PublicJobController {
             @PathVariable UUID id, @Valid @ModelAttribute JobTokenQuery query) {
         JobService.Download d = jobService.download(id, query.getToken());
         return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType(d.contentType()))
-                .contentLength(d.size())
+                .contentType(MediaType.parseMediaType(d.getContentType()))
+                .contentLength(d.getSize())
                 .header(
                         HttpHeaders.CONTENT_DISPOSITION,
-                        (isPlainAscii(d.filename())
-                                        ? ContentDisposition.attachment().filename(d.filename())
+                        (isPlainAscii(d.getFilename())
+                                        ? ContentDisposition.attachment().filename(d.getFilename())
                                         : ContentDisposition.attachment()
-                                                .filename(d.filename(), StandardCharsets.UTF_8))
+                                                .filename(d.getFilename(), StandardCharsets.UTF_8))
                                 .build()
                                 .toString())
                 .header("X-Content-Type-Options", "nosniff")
                 .cacheControl(CacheControl.noStore())
-                .body(d.resource());
+                .body(d.getResource());
     }
 
     /** Printable ASCII without quote or backslash: safe to send as a plain filename= parameter. */

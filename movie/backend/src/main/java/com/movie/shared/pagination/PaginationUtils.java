@@ -6,27 +6,34 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
-import java.util.Map;
-
-/** One-based API pagination and allow-listed sort fields, with a default page size. */
+/**
+ * One-based API pagination. Every list is ordered by {@code createdAt} only (newest first unless
+ * the caller asks for ASC), with the id as a stable tie-breaker.
+ */
 public final class PaginationUtils {
+    /** The only sortable property. */
+    public static final String SORT_FIELD = "createdAt";
+
+    private static final String TIE_BREAKER = "id";
+
     private PaginationUtils() {}
 
-    public static Pageable createPageable(
-            Integer pageNo,
-            Integer pageSize,
-            String sortBy,
-            String sortDirection,
-            Map<String, String> allowed,
-            String defaultField,
-            String id) {
-        String field = sortBy == null ? defaultField : allowed.getOrDefault(sortBy, defaultField);
-        var direction =
-                "ASC".equalsIgnoreCase(sortDirection) ? Sort.Direction.ASC : Sort.Direction.DESC;
-        var sort = field.equals(id) ? Sort.by(direction, field) : Sort.by(direction, field, id);
+    /** Page request for a filter: page number, page size and creation-date direction. */
+    public static Pageable createPageable(PageFilter filter) {
+        return createPageable(filter.getPageNo(), filter.getPageSize(), filter.getSortDirection());
+    }
+
+    /** Page request from raw values; null numbers fall back to the first default-sized page. */
+    public static Pageable createPageable(Integer pageNo, Integer pageSize, String direction) {
         return PageRequest.of(
                 pageNo == null ? 0 : pageNo - 1,
                 pageSize == null ? PageFilter.DEFAULT_PAGE_SIZE : pageSize,
-                sort);
+                sort(direction));
+    }
+
+    /** {@code createdAt} in the given direction (anything but ASC means DESC). */
+    public static Sort sort(String direction) {
+        var order = "ASC".equalsIgnoreCase(direction) ? Sort.Direction.ASC : Sort.Direction.DESC;
+        return Sort.by(order, SORT_FIELD, TIE_BREAKER);
     }
 }

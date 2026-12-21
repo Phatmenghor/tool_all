@@ -3,7 +3,6 @@ package com.movie.shared.specification;
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Root;
 
-import org.hibernate.query.criteria.JpaExpression;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.Arrays;
@@ -23,49 +22,26 @@ public class BaseSpecification {
         return (root, query, cb) -> cb.equal(root.get("isDeleted"), false);
     }
 
-    /**
-     * Case-insensitive "contains" over any of the given fields (dotted paths such as {@code
-     * category.name} work). SQL wildcards typed by the user are removed, null columns count as
-     * empty, and a blank term adds no filter.
-     */
-    public static <T> Specification<T> search(String term, String... fields) {
-        String pattern = likePattern(term);
-        if (pattern == null) return (root, query, cb) -> cb.conjunction();
-        return (root, query, cb) ->
-                cb.or(
-                        Arrays.stream(fields)
-                                .map(
-                                        f ->
-                                                cb.like(
-                                                        cb.lower(
-                                                                cb.coalesce(
-                                                                        ((JpaExpression<?>)
-                                                                                        path(
-                                                                                                root,
-                                                                                                f))
-                                                                                .cast(String.class),
-                                                                        "")),
-                                                        pattern))
-                                .toArray(jakarta.persistence.criteria.Predicate[]::new));
-    }
-
-    /** Case-insensitive literal substring match across the given text fields. */
+    /** Case-insensitive literal substring match across text fields, including dotted paths. */
     public static <T> Specification<T> containsText(String term, String... fields) {
-        if (term == null || term.isBlank()) return Specification.unrestricted();
-        String needle = term.strip().toLowerCase(Locale.ROOT);
+        String pattern = likePattern(term);
+        if (pattern == null) return Specification.unrestricted();
         return (root, query, cb) ->
                 cb.or(
                         Arrays.stream(fields)
                                 .map(
                                         field ->
-                                                cb.gt(
-                                                        cb.locate(
-                                                                cb.lower(
-                                                                        path(root, field)
-                                                                                .as(String.class)),
-                                                                needle),
-                                                        0))
+                                                cb.like(
+                                                        cb.lower(
+                                                                path(root, field).as(String.class)),
+                                                        pattern,
+                                                        '!'))
                                 .toArray(jakarta.persistence.criteria.Predicate[]::new));
+    }
+
+    /** Uses the same literal search as the rest of the catalog and account lists. */
+    public static <T> Specification<T> search(String term, String... fields) {
+        return containsText(term, fields);
     }
 
     /** {@code field = value}, skipped when the value is null (or a blank string). */
@@ -82,10 +58,16 @@ public class BaseSpecification {
         return equalIfPresent(field, value == null ? null : value.trim().toUpperCase(Locale.ROOT));
     }
 
-    /** "%term%" in lower case with % and _ removed, or null for a blank term. */
+    /** Builds an escaped LIKE substring pattern, or null for a blank term. */
     public static String likePattern(String term) {
         if (term == null || term.isBlank()) return null;
-        return "%" + term.trim().toLowerCase(Locale.ROOT).replace("%", "").replace("_", "") + "%";
+        return "%"
+                + term.trim()
+                        .toLowerCase(Locale.ROOT)
+                        .replace("!", "!!")
+                        .replace("%", "!%")
+                        .replace("_", "!_")
+                + "%";
     }
 
     private static Path<?> path(Root<?> root, String dotted) {

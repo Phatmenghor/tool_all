@@ -76,14 +76,19 @@ class WebMvcConfigTest {
     static class TestController {
         @GetMapping("/strings")
         String query(@RequestParam("prefix") String prefix, @Valid @ModelAttribute Name input) {
-            return prefix + ":" + input.name();
+            return prefix + ":" + input.getName();
         }
 
         @PostMapping("/strings")
         String json(@Valid @RequestBody Name input) {
-            return input.name();
+            return input.getName();
         }
     }
 
-    record Name(@NotBlank @Size(max = 3) String name) {}
+    @lombok.Data
+    static class Name {
+        @NotBlank
+        @Size(max = 3)
+        private String name;
+    }
 }

@@ -1,5 +1,6 @@
 package com.movie.features.masterdata.mapper;
 
+import com.movie.features.masterdata.dto.request.CatalogRequest;
 import com.movie.features.masterdata.dto.request.MovieRequest;
 import com.movie.features.masterdata.dto.response.CategoryResponse;
 import com.movie.features.masterdata.dto.response.MovieGroupResponse;
@@ -9,11 +10,13 @@ import com.movie.features.masterdata.models.Category;
 import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.models.MovieGroup;
 import com.movie.features.masterdata.models.MovieType;
+import com.movie.features.masterdata.models.NamedCatalogEntry;
 
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.mapstruct.ReportingPolicy;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
@@ -55,6 +58,20 @@ public interface CatalogMapper {
     @Mapping(target = "created_at", source = "createdAt")
     @Mapping(target = "updated_at", source = "updatedAt")
     MovieGroupResponse group(MovieGroup value);
+
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "name", source = "name")
+    @Mapping(target = "nameKm", source = "name_km")
+    @Mapping(target = "description", source = "description")
+    @Mapping(
+            target = "sortOrder",
+            source = "sort_order",
+            nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(
+            target = "status",
+            source = "status",
+            nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    void updateNamedEntry(CatalogRequest request, @MappingTarget NamedCatalogEntry entry);
 
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "title", source = "title")

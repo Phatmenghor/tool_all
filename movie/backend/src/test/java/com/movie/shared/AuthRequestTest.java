@@ -1,12 +1,13 @@
 package com.movie.shared;
 
+import com.movie.shared.enums.EntityStatus;
+import com.movie.support.Props;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.features.auth.dto.request.ProfileUpdate;
 import com.movie.features.auth.dto.request.UserCreate;
 import com.movie.features.auth.dto.request.UserUpdate;
-import com.movie.security.LoginLimiter;
 import com.movie.shared.component.AuthRequestPolicy;
 import com.movie.shared.constant.AuthHttp;
 
@@ -29,12 +30,12 @@ import java.util.stream.Collectors;
 
 class AuthRequestTest {
     private final ObjectMapper json = new ObjectMapper().findAndRegisterModules();
-    private final AuthRequestPolicy policy = new AuthRequestPolicy(new LoginLimiter(null));
+    private final AuthRequestPolicy policy = new AuthRequestPolicy(Props.security(), null);
 
     @ParameterizedTest
-    @ValueSource(strings = {"https://client.example", "http://localhost:5173", "null"})
+    @ValueSource(strings = {"https://client.example", "http://localhost:5173"})
     @NullSource
-    void acceptsAnyOriginWithRequestMarker(String origin) {
+    void acceptsConfiguredOriginsWithRequestMarker(String origin) {
         var request = new MockHttpServletRequest();
         if (origin != null) request.addHeader(HttpHeaders.ORIGIN, origin);
         request.addHeader(AuthHttp.REQUEST_MARKER, AuthHttp.REQUEST_MARKER_VALUE);
@@ -52,7 +53,7 @@ class AuthRequestTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"true,http,true", "false,HTTPS,true", "false,http,false", "false,,false"})
+    @CsvSource({"true,http,true", "false,HTTPS,false", "false,http,false", "false,,false"})
     void detectsSecureRequests(boolean secure, String forwardedProto, boolean expected) {
         var request = new MockHttpServletRequest();
         request.setSecure(secure);
@@ -91,7 +92,8 @@ class AuthRequestTest {
 
         var updateJson = profile.deepCopy().put("role", "ADMIN").put("status", "ACTIVE");
         assertEquals(
-                new UserUpdate("Taylor", "ADMIN", "ACTIVE", "Bio", "+855 12345", birthDate),
+                new UserUpdate(
+                        "Taylor", "ADMIN", EntityStatus.ACTIVE, "Bio", "+855 12345", birthDate),
                 json.treeToValue(updateJson, UserUpdate.class));
 
         var profileJson = profile.deepCopy().put("avatarUrl", "/avatar").put("coverUrl", "/cover");
@@ -115,8 +117,7 @@ class AuthRequestTest {
                                 .put("password", "example-password")
                                 .put("role", "ADMIN"),
                         UserCreate.class);
-        var update =
-                json.treeToValue(profile.deepCopy().put("status", "INVALID"), UserUpdate.class);
+        var update = json.treeToValue(profile.deepCopy().put("status", "LOCKED"), UserUpdate.class);
         var profileUpdate =
                 json.treeToValue(
                         profile.deepCopy().put("avatarUrl", "x".repeat(151)), ProfileUpdate.class);
@@ -127,8 +128,13 @@ class AuthRequestTest {
                     Set.of("description", "phoneNumber", "birthDate", "email"),
                     paths(validator.validate(create)));
             assertEquals(
-                    Set.of("description", "phoneNumber", "birthDate", "status"),
+                    Set.of("description", "phoneNumber", "birthDate"),
                     paths(validator.validate(update)));
+            assertThrows(
+                    com.fasterxml.jackson.databind.exc.InvalidFormatException.class,
+                    () ->
+                            json.treeToValue(
+                                    profile.deepCopy().put("status", "INVALID"), UserUpdate.class));
             assertEquals(
                     Set.of("description", "phoneNumber", "birthDate", "avatarUrl"),
                     paths(validator.validate(profileUpdate)));

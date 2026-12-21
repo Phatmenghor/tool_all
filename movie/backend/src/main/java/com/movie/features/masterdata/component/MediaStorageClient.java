@@ -24,7 +24,6 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.net.http.HttpClient;
 import java.time.Duration;
-import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -33,20 +32,18 @@ import java.util.UUID;
  */
 @Component
 public class MediaStorageClient {
-    private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(2);
-    private static final Duration UPLOAD_READ_TIMEOUT = Duration.ofSeconds(30);
-
     private final RestClient storage;
     private final String key;
 
     /** Builds the client from the configured Resource Storage URL and project key. */
+    @org.springframework.beans.factory.annotation.Autowired
     public MediaStorageClient(MediaIntegrationProperties properties) {
         this(
                 RestClient.builder()
-                        .baseUrl(properties.middlewareUrl())
-                        .requestFactory(requestFactory())
+                        .baseUrl(properties.getMiddlewareUrl())
+                        .requestFactory(requestFactory(properties))
                         .build(),
-                properties.key());
+                properties.getKey());
     }
 
     /** Uses a prepared client; lets tests swap the transport. */
@@ -55,11 +52,14 @@ public class MediaStorageClient {
         this.key = key;
     }
 
-    private static JdkClientHttpRequestFactory requestFactory() {
+    private static JdkClientHttpRequestFactory requestFactory(
+            MediaIntegrationProperties properties) {
         var factory =
                 new JdkClientHttpRequestFactory(
-                        HttpClient.newBuilder().connectTimeout(CONNECT_TIMEOUT).build());
-        factory.setReadTimeout(UPLOAD_READ_TIMEOUT);
+                        HttpClient.newBuilder()
+                                .connectTimeout(Duration.ofMillis(properties.getConnectTimeoutMs()))
+                                .build());
+        factory.setReadTimeout(Duration.ofMillis(properties.getReadTimeoutMs()));
         return factory;
     }
 
@@ -137,14 +137,38 @@ public class MediaStorageClient {
             return unavailable(null);
         }
         var details = failure.getData();
-        if (details.getErrorCode() == null || details.getErrorCode().isBlank()) {
+        var httpStatus = HttpStatus.resolve(status);
+        if (httpStatus == null
+                || !java.util.Set.of(
+                                HttpStatus.BAD_REQUEST,
+                                HttpStatus.NOT_FOUND,
+                                HttpStatus.CONFLICT,
+                                HttpStatus.PAYLOAD_TOO_LARGE,
+                                HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+                                HttpStatus.UNPROCESSABLE_ENTITY,
+                                HttpStatus.TOO_MANY_REQUESTS)
+                        .contains(httpStatus)) {
             return unavailable(null);
         }
-        return new ApiException(
-                HttpStatus.valueOf(status),
-                details.getErrorCode(),
-                failure.getMessage(),
-                details.getFields() == null ? Map.of() : details.getFields());
+
+        var code = HttpErrorCode.of(httpStatus);
+        var supplied = details.getFields();
+        if (!code.name().equals(details.getErrorCode())
+                || (supplied != null
+                        && supplied.entrySet().stream()
+                                .anyMatch(
+                                        entry ->
+                                                entry.getValue() == null
+                                                        || !entry.getKey()
+                                                                .matches("[A-Za-z0-9_.]+")))) {
+            return unavailable(null);
+        }
+
+        // Preserve field names while keeping upstream messages and details private.
+        var fields = new java.util.LinkedHashMap<String, String>();
+        if (supplied != null)
+            supplied.keySet().forEach(field -> fields.put(field, "Invalid value"));
+        return new ApiException(httpStatus, code.name(), code.getMessage(), fields);
     }
 
     private static ApiException unavailable(Throwable cause) {

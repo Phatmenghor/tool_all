@@ -14,7 +14,6 @@ import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -66,7 +65,6 @@ public class AdminUserController {
     public ResponseEntity<ApiResponse<PasswordResetResponse>> resetPassword(
             @PathVariable UUID id, @AuthenticationPrincipal Security.Principal actor) {
         return ResponseEntity.ok()
-                .cacheControl(CacheControl.noStore())
                 .body(
                         ApiResponse.success(
                                 "Password reset successfully", service.resetPassword(id, actor)));
@@ -78,3 +76,5 @@ public class AdminUserController {
         return ApiResponse.success("Sessions revoked", service.revokeSessions(id, actor));
     }
 }
+
+

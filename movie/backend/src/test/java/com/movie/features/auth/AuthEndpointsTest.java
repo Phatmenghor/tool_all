@@ -13,11 +13,10 @@ import com.movie.features.auth.dto.response.IssuedSession;
 import com.movie.features.auth.dto.response.LoginResponse;
 import com.movie.features.auth.service.AdministrationService;
 import com.movie.features.auth.service.AuthService;
-import com.movie.features.auth.service.impl.AuthExchangeServiceImpl;
-import com.movie.security.LoginLimiter;
 import com.movie.shared.component.AuthRequestPolicy;
 import com.movie.shared.component.RefreshCookie;
 import com.movie.shared.constant.AuthHttp;
+import com.movie.support.Props;
 import com.movie.support.Fake;
 import com.movie.support.Mvc;
 import com.movie.support.TestData;
@@ -58,22 +57,24 @@ class AuthEndpointsTest {
                         .on("refresh", args -> refreshResult.get())
                         .on("logout", args -> null);
         var limiter =
-                new LoginLimiter(null) {
+                new com.movie.security.RedisRequestLimits(
+                        null, Props.security(), Props.rateLimits()) {
                     @Override
-                    public boolean allowed(String address) {
-                        return allowed.get();
+                    public void checkLoginAccount(String email) {
+                        if (!allowed.get()) throw com.movie.exception.ApiException.rateLimited(15);
                     }
                 };
-        var policy = new AuthRequestPolicy(limiter);
-        var exchanges =
-                new AuthExchangeServiceImpl(auth.build(), policy, new RefreshCookie(policy));
+        var policy = new AuthRequestPolicy(Props.security(), limiter);
         var profile =
                 Fake.of(AdministrationService.class)
                         .returns("profile", TestData.user())
                         .returns("updateProfile", TestData.user())
                         .returns("changePassword", TestData.user())
                         .build();
-        mvc = Mvc.of(new AuthController(exchanges), new UserController(profile));
+        mvc =
+                Mvc.of(
+                        new AuthController(auth.build(), policy, new RefreshCookie(policy)),
+                        new UserController(profile));
     }
 
     @AfterEach
@@ -144,6 +145,7 @@ class AuthEndpointsTest {
         var response = mvc.perform(marked(Mvc.json(post(LOGIN), BODY))).andReturn().getResponse();
 
         assertEquals(429, response.getStatus());
+        assertEquals("15", response.getHeader(HttpHeaders.RETRY_AFTER));
         assertEquals("RATE_LIMITED", Mvc.body(response).path("data").path("errorCode").asText());
     }
 
@@ -230,7 +232,7 @@ class AuthEndpointsTest {
     }
 
     @Test
-    void khmerMessageIsOnlyUsedOnPublicCatalogPaths() throws Exception {
+    void khmerLoginFailureUsesRequestLanguage() throws Exception {
         var response =
                 mvc.perform(
                                 marked(Mvc.json(post(LOGIN), BODY))
@@ -238,7 +240,8 @@ class AuthEndpointsTest {
                         .andReturn()
                         .getResponse();
 
-        assertEquals("Invalid credentials", Mvc.body(response).path("message").asText());
+        assertEquals(
+                "អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ", Mvc.body(response).path("message").asText());
     }
 
     // ----- profile -----

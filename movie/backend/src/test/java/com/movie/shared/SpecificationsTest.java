@@ -13,6 +13,8 @@ import com.movie.features.auth.specification.UserSpecification;
 import com.movie.features.masterdata.dto.filter.CatalogFilter;
 import com.movie.features.masterdata.dto.filter.MovieFilter;
 import com.movie.features.masterdata.dto.filter.MovieQuery;
+import com.movie.shared.enums.EntityStatus;
+import com.movie.shared.pagination.PaginationUtils;
 import com.movie.features.masterdata.models.Category;
 import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.models.MovieGroup;
@@ -35,9 +37,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Map;
 
 /** Filter specifications compiled by Hibernate's criteria API (no database connection). */
 class SpecificationsTest {
@@ -102,8 +102,8 @@ class SpecificationsTest {
     }
 
     @Test
-    void likePatternDropsWildcards() {
-        assertEquals("%abc%", BaseSpecification.likePattern("  A%b_C "));
+    void likePatternEscapesWildcards() {
+        assertEquals("%a!%b!_c%", BaseSpecification.likePattern("  A%b_C "));
         assertEquals(null, BaseSpecification.likePattern(" "));
         assertEquals(null, BaseSpecification.likePattern(null));
     }
@@ -129,7 +129,7 @@ class SpecificationsTest {
                 render(
                         Movie.class,
                         CatalogSpecification.publicMovies(
-                                new MovieQuery("dune", 1L, 2L, 3L, null, null)));
+                                new MovieQuery("dune", 1L, 2L, 3L, null)));
 
         assertTrue(
                 sql.contains("title") && sql.contains("catalogId") && sql.contains("isDeleted"),
@@ -147,7 +147,6 @@ class SpecificationsTest {
     void namedEntriesFilterAdminAndPublishedLists() {
         var filter = new CatalogFilter();
         filter.setSearch("act");
-        filter.setLocale("km");
         filter.setSortDirection("ASC");
 
         assertTrue(
@@ -159,59 +158,52 @@ class SpecificationsTest {
     }
 
     @Test
-    void orderingFollowsSortFieldAndDirection() {
-        var builder = factory.getCriteriaBuilder();
-        for (var sort : new String[] {"id", "createdAt", "name"}) {
-            var filter = new CatalogFilter();
-            filter.setSortBy(sort);
-            filter.setSortDirection("asc");
-            var query = builder.createQuery(Category.class);
-            var root = query.from(Category.class);
-            CatalogSpecification.<Category>adminNamedEntries(filter)
-                    .toPredicate(root, query, builder);
-            assertEquals(2, query.getOrderList().size(), sort);
-        }
-    }
-
-    @Test
-    void pageRequestsAreOneBasedWithDefaults() {
+    void pageRequestsAreOneBasedAndOrderedByCreationDateOnly() {
         var filter = new CatalogFilter();
         filter.setPageNo(3);
         filter.setPageSize(20);
-        assertEquals(2, CatalogSpecification.page(filter).getPageNumber());
-        assertEquals(20, CatalogSpecification.page(filter).getPageSize());
+        var page = PaginationUtils.createPageable(filter);
+        assertEquals(2, page.getPageNumber());
+        assertEquals(20, page.getPageSize());
+        assertEquals("createdAt: DESC,id: DESC", page.getSort().toString());
+
+        filter.setSortDirection("asc");
+        assertEquals(
+                "createdAt: ASC,id: ASC",
+                PaginationUtils.createPageable(filter).getSort().toString());
+
         filter.setPageNo(null);
         filter.setPageSize(null);
-        assertEquals(0, CatalogSpecification.page(filter).getPageNumber());
-        assertEquals(15, CatalogSpecification.page(new MovieFilter()).getPageSize());
+        assertEquals(0, PaginationUtils.createPageable(filter).getPageNumber());
+        assertEquals(15, PaginationUtils.createPageable(new MovieFilter()).getPageSize());
+    }
+
+    @Test
+    void sortByIsNoLongerPartOfTheFilter() {
+        assertThrows(
+                NoSuchMethodException.class,
+                () -> com.movie.shared.dto.PageFilter.class.getMethod("getSortBy"));
     }
 
     @Test
     void userFilterSupportsStatusRoleAndProvider() {
         var filter = new UserFilterRequest();
-        filter.setStatus("ACTIVE");
+        filter.setStatus(EntityStatus.ACTIVE);
         filter.setRole("editor");
         filter.setSearch("a");
 
         var sql = render(User.class, UserSpecification.filter(filter));
 
-        assertTrue(sql.contains("enabled") && sql.contains("EDITOR") && sql.contains("email"), sql);
-        filter.setStatus("INACTIVE");
-        assertTrue(render(User.class, UserSpecification.filter(filter)).contains("false"));
+        assertTrue(
+                sql.contains("status")
+                        && sql.contains("ACTIVE")
+                        && sql.contains("EDITOR")
+                        && sql.contains("email"),
+                sql);
+        filter.setStatus(EntityStatus.LOCKED);
+        assertTrue(render(User.class, UserSpecification.filter(filter)).contains("LOCKED"));
         filter.setAuthProvider("GOOGLE");
         assertTrue(render(User.class, UserSpecification.filter(filter)).length() > 0);
-    }
-
-    @Test
-    void userFilterRejectsAnUnknownStatus() {
-        var filter = new UserFilterRequest();
-        filter.setStatus("BANNED");
-
-        assertEquals(
-                400,
-                assertThrows(ResponseStatusException.class, () -> UserSpecification.filter(filter))
-                        .getStatusCode()
-                        .value());
     }
 
     @Test
@@ -229,29 +221,21 @@ class SpecificationsTest {
     void videoProviderSpecifications() {
         assertTrue(
                 render(VideoProvider.class, VideoProviderSpecification.enabled())
-                        .contains("enabled"));
+                        .contains("status"));
         assertTrue(
                 render(VideoProvider.class, VideoProviderSpecification.byCode("PEERTUBE"))
                         .contains("PEERTUBE"));
     }
 
     @Test
-    void pageableUsesAllowListedSortFieldsAndStableTieBreaker() {
-        var allowed = Map.of("name", "name", "createdAt", "createdAt");
-
-        var sorted =
-                PaginationUtils.createPageable(2, 10, "name", "ASC", allowed, "createdAt", "id");
+    void pageableAlwaysSortsByCreatedAtWithAStableTieBreaker() {
+        var sorted = PaginationUtils.createPageable(2, 10, "ASC");
         assertEquals(1, sorted.getPageNumber());
-        assertEquals(Sort.by(Sort.Direction.ASC, "name", "id"), sorted.getSort());
+        assertEquals(Sort.by(Sort.Direction.ASC, "createdAt", "id"), sorted.getSort());
 
-        var fallback =
-                PaginationUtils.createPageable(
-                        null, null, "password", "weird", allowed, "createdAt", "id");
+        var fallback = PaginationUtils.createPageable(null, null, "weird");
         assertEquals(0, fallback.getPageNumber());
         assertEquals(15, fallback.getPageSize());
         assertEquals(Sort.by(Sort.Direction.DESC, "createdAt", "id"), fallback.getSort());
-
-        var byId = PaginationUtils.createPageable(1, 5, null, null, allowed, "id", "id");
-        assertEquals(Sort.by(Sort.Direction.DESC, "id"), byId.getSort());
     }
 }

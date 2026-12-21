@@ -104,25 +104,25 @@ public class ToolContentServiceImpl implements ToolContentService {
         ToolDefinition tool = catalogLookup.requireTool(toolId);
         ToolContentSection s =
                 sectionRepository
-                        .findByToolIdAndSectionKeyAndIsDeletedFalse(toolId, input.sectionKey())
+                        .findByToolIdAndSectionKeyAndIsDeletedFalse(toolId, input.getSectionKey())
                         .orElseGet(
                                 () -> {
                                     ToolContentSection created = new ToolContentSection();
                                     created.setTool(tool);
-                                    created.setSectionKey(input.sectionKey());
+                                    created.setSectionKey(input.getSectionKey());
                                     return created;
                                 });
         boolean isNew = s.getId() == null;
         s.setSectionType(
-                input.sectionType() == null || input.sectionType().isBlank()
+                input.getSectionType() == null || input.getSectionType().isBlank()
                         ? "HTML"
-                        : input.sectionType());
-        s.setTitleEn(input.titleEn());
-        s.setTitleKh(input.titleKh());
-        s.setBodyHtmlEn(sanitizer.sanitize(input.bodyHtmlEn()));
-        s.setBodyHtmlKh(sanitizer.sanitize(input.bodyHtmlKh()));
-        s.setSortOrder(input.sortOrder());
-        s.setVisible(input.visible());
+                        : input.getSectionType());
+        s.setTitleEn(input.getTitleEn());
+        s.setTitleKh(input.getTitleKh());
+        s.setBodyHtmlEn(sanitizer.sanitize(input.getBodyHtmlEn()));
+        s.setBodyHtmlKh(sanitizer.sanitize(input.getBodyHtmlKh()));
+        s.setSortOrder(input.getSortOrder());
+        s.setVisible(input.getVisible());
         ToolContentSection saved = sectionRepository.save(s);
         audit(
                 isNew ? "CREATE" : "UPDATE",
@@ -170,9 +170,9 @@ public class ToolContentServiceImpl implements ToolContentService {
     public FaqItemDto saveFaq(UUID toolId, FaqItemDto input) {
         ToolDefinition tool = catalogLookup.requireTool(toolId);
         ToolFaq f =
-                input.id() != null
+                input.getId() != null
                         ? faqRepository
-                                .findById(input.id())
+                                .findById(input.getId())
                                 .filter(
                                         x ->
                                                 !Boolean.TRUE.equals(x.getIsDeleted())
@@ -181,12 +181,12 @@ public class ToolContentServiceImpl implements ToolContentService {
                         : new ToolFaq();
         boolean isNew = f.getId() == null;
         f.setTool(tool);
-        f.setQuestionEn(input.questionEn());
-        f.setQuestionKh(input.questionKh());
-        f.setAnswerHtmlEn(sanitizer.sanitize(input.answerHtmlEn()));
-        f.setAnswerHtmlKh(sanitizer.sanitize(input.answerHtmlKh()));
-        f.setSortOrder(input.sortOrder());
-        f.setActive(input.active());
+        f.setQuestionEn(input.getQuestionEn());
+        f.setQuestionKh(input.getQuestionKh());
+        f.setAnswerHtmlEn(sanitizer.sanitize(input.getAnswerHtmlEn()));
+        f.setAnswerHtmlKh(sanitizer.sanitize(input.getAnswerHtmlKh()));
+        f.setSortOrder(input.getSortOrder());
+        f.setActive(input.getActive());
         ToolFaq saved = faqRepository.save(f);
         audit(isNew ? "CREATE" : "UPDATE", "TOOL_FAQ", saved.getId().toString(), tool.getSlug());
         return toolContentMapper.toDto(saved);
@@ -231,7 +231,7 @@ public class ToolContentServiceImpl implements ToolContentService {
         Set<String> keys = new HashSet<>();
         for (int i = 0; i < desired.size(); i++) {
             SectionDto in = desired.get(i);
-            String key = in.sectionKey() == null ? "" : in.sectionKey().trim();
+            String key = in.getSectionKey() == null ? "" : in.getSectionKey().trim();
             if (key.isEmpty() || key.length() > 60)
                 throw BusinessException.badRequest(
                         "Every section needs a sectionKey (max 60 characters)",
@@ -252,15 +252,15 @@ public class ToolContentServiceImpl implements ToolContentService {
                                     });
             s.setIsDeleted(false);
             s.setSectionType(
-                    in.sectionType() == null || in.sectionType().isBlank()
+                    in.getSectionType() == null || in.getSectionType().isBlank()
                             ? "HTML"
-                            : in.sectionType());
-            s.setTitleEn(in.titleEn());
-            s.setTitleKh(in.titleKh());
-            s.setBodyHtmlEn(sanitizer.sanitize(in.bodyHtmlEn()));
-            s.setBodyHtmlKh(sanitizer.sanitize(in.bodyHtmlKh()));
-            s.setSortOrder(in.sortOrder() <= 0 ? i + 1 : in.sortOrder());
-            s.setVisible(in.visible());
+                            : in.getSectionType());
+            s.setTitleEn(in.getTitleEn());
+            s.setTitleKh(in.getTitleKh());
+            s.setBodyHtmlEn(sanitizer.sanitize(in.getBodyHtmlEn()));
+            s.setBodyHtmlKh(sanitizer.sanitize(in.getBodyHtmlKh()));
+            s.setSortOrder(in.getSortOrder() <= 0 ? i + 1 : in.getSortOrder());
+            s.setVisible(in.getVisible());
             sectionRepository.save(s);
         }
         for (ToolContentSection existing :
@@ -285,24 +285,24 @@ public class ToolContentServiceImpl implements ToolContentService {
         Set<UUID> kept = new HashSet<>();
         for (int i = 0; i < desired.size(); i++) {
             FaqItemDto in = desired.get(i);
-            if (in.questionEn() == null || in.questionEn().isBlank())
+            if (in.getQuestionEn() == null || in.getQuestionEn().isBlank())
                 throw BusinessException.badRequest(
                         "Every FAQ needs an English question", "INVALID_FAQ", null);
             ToolFaq f =
-                    in.id() == null
+                    in.getId() == null
                             ? null
                             : live.stream()
-                                    .filter(x -> x.getId().equals(in.id()))
+                                    .filter(x -> x.getId().equals(in.getId()))
                                     .findFirst()
                                     .orElse(null);
             if (f == null) f = new ToolFaq();
             f.setTool(tool);
-            f.setQuestionEn(in.questionEn());
-            f.setQuestionKh(in.questionKh());
-            f.setAnswerHtmlEn(sanitizer.sanitize(in.answerHtmlEn()));
-            f.setAnswerHtmlKh(sanitizer.sanitize(in.answerHtmlKh()));
-            f.setSortOrder(in.sortOrder() <= 0 ? i + 1 : in.sortOrder());
-            f.setActive(in.active());
+            f.setQuestionEn(in.getQuestionEn());
+            f.setQuestionKh(in.getQuestionKh());
+            f.setAnswerHtmlEn(sanitizer.sanitize(in.getAnswerHtmlEn()));
+            f.setAnswerHtmlKh(sanitizer.sanitize(in.getAnswerHtmlKh()));
+            f.setSortOrder(in.getSortOrder() <= 0 ? i + 1 : in.getSortOrder());
+            f.setActive(in.getActive());
             kept.add(faqRepository.save(f).getId());
         }
         for (ToolFaq existing : live) {

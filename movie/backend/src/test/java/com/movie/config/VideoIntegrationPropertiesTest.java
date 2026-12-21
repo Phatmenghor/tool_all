@@ -1,7 +1,7 @@
 package com.movie.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.WebApplicationType;
@@ -19,21 +19,24 @@ class VideoIntegrationPropertiesTest {
     }
 
     @Test
-    void bindsDefaultsFromApplicationConfiguration() {
+    void bindsEveryValueFromTheYamlProfile() {
         try (var running = context()) {
             var properties = running.getBean(VideoIntegrationProperties.class);
-            assertEquals(
-                    new VideoIntegrationProperties.Dailymotion("", "", "", ""),
-                    properties.dailymotion());
-            assertEquals(
-                    new VideoIntegrationProperties.PeerTube("", "", "", 0), properties.peertube());
-            assertEquals(new VideoIntegrationProperties.Playback(15000, 1), properties.playback());
-            assertEquals(-1L, properties.upload().maxBytes());
+            assertEquals("", properties.getDailymotion().getClientId());
+            assertEquals("https://api.dailymotion.com", properties.getDailymotion().getApiUrl());
+            assertEquals("", properties.getPeertube().getInstanceUrl());
+            assertEquals(0, properties.getPeertube().getUploadChannel());
+            assertEquals(15000, properties.getPlayback().getReadinessTimeoutMs());
+            assertEquals(1, properties.getPlayback().getMaxRetries());
+            assertEquals(-1L, properties.getUpload().getMaxBytes());
+            assertEquals(2, properties.getUpload().getConcurrentUploads());
+            assertEquals(4000, properties.getHttp().getHealthConnectTimeoutMs());
+            assertEquals(3, properties.getSchedule().getProviderFailureThreshold());
         }
     }
 
     @Test
-    void honorsLegacyPropertyNames() {
+    void honorsEnvironmentVariableNames() {
         try (var running =
                 context(
                         "--DAILYMOTION_CLIENT_ID=client",
@@ -48,20 +51,25 @@ class VideoIntegrationPropertiesTest {
                         "--PLAYBACK_MAX_RETRIES=2",
                         "--VIDEO_UPLOAD_MAX_BYTES=4000000")) {
             var properties = running.getBean(VideoIntegrationProperties.class);
+            assertEquals("client", properties.getDailymotion().getClientId());
+            assertEquals("secret", properties.getDailymotion().getClientSecret());
+            assertEquals("player", properties.getDailymotion().getPlayerId());
+            assertEquals("profile", properties.getDailymotion().getProfileId());
+            assertEquals("https://video.example", properties.getPeertube().getInstanceUrl());
             assertEquals(
-                    new VideoIntegrationProperties.Dailymotion(
-                            "client", "secret", "player", "profile"),
-                    properties.dailymotion());
-            assertEquals(
-                    new VideoIntegrationProperties.PeerTube(
-                            "https://video.example",
-                            "https://other.example,https://third.example",
-                            "token",
-                            10),
-                    properties.peertube());
-            assertEquals(new VideoIntegrationProperties.Playback(14000, 2), properties.playback());
-            assertEquals(4000000L, properties.upload().maxBytes());
+                    "https://other.example,https://third.example",
+                    properties.getPeertube().getAllowedOrigins());
+            assertEquals("token", properties.getPeertube().getUploadToken());
+            assertEquals(10, properties.getPeertube().getUploadChannel());
+            assertEquals(14000, properties.getPlayback().getReadinessTimeoutMs());
+            assertEquals(2, properties.getPlayback().getMaxRetries());
+            assertEquals(4000000L, properties.getUpload().getMaxBytes());
         }
+    }
+
+    @Test
+    void anOutOfRangeValueFailsAtStartup() {
+        assertThrows(RuntimeException.class, () -> context("--PLAYBACK_MAX_RETRIES=99").close());
     }
 
     @Configuration(proxyBeanMethods = false)

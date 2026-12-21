@@ -1,6 +1,7 @@
 package com.movie.features.auth.service.impl;
 
 import com.movie.config.SessionProperties;
+import com.movie.exception.ApiException;
 import com.movie.features.auth.dto.request.Credentials;
 import com.movie.features.auth.dto.response.IssuedSession;
 import com.movie.features.auth.dto.response.LoginResponse;
@@ -12,6 +13,10 @@ import com.movie.features.auth.repository.RefreshTokenRepository;
 import com.movie.features.auth.service.AuthService;
 import com.movie.security.Security;
 import com.movie.security.jwt.JWTGenerator;
+import com.movie.shared.constant.AuthConstants;
+import com.movie.shared.constant.AuthHttp;
+import com.movie.shared.constant.HttpErrorCode;
+import com.movie.shared.enums.EntityStatus;
 
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -29,6 +34,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
+/** Issues, rotates and revokes account sessions. */
 @Service
 public class AuthServiceImpl implements AuthService {
     private final AuthSessionRepository sessions;
@@ -37,6 +43,7 @@ public class AuthServiceImpl implements AuthService {
     private final UserResponseAssembler mapper;
     private final JWTGenerator jwt;
     private final BCryptPasswordEncoder password;
+    private final String dummyPasswordHash;
     private final long refreshTtlMillis;
     private final SecureRandom random = new SecureRandom();
 
@@ -54,10 +61,8 @@ public class AuthServiceImpl implements AuthService {
         this.mapper = mapper;
         this.jwt = jwt;
         this.password = password;
-        this.refreshTtlMillis = properties.refreshTokenExpiration();
-        if (refreshTtlMillis < 1000 || jwt.getAccessTokenTtlSeconds() < 1) {
-            throw new IllegalArgumentException("Token lifetimes must be at least one second");
-        }
+        this.dummyPasswordHash = password.encode(UUID.randomUUID().toString());
+        this.refreshTtlMillis = properties.getRefreshTokenExpiration();
     }
 
     @Transactional
@@ -69,11 +74,13 @@ public class AuthServiceImpl implements AuthService {
             return Optional.empty();
         }
         var user = users.lockByEmail(email.toLowerCase(Locale.ROOT));
-        if (user == null
-                || !password.matches(value, (String) user.get("password_hash"))
-                || !Boolean.TRUE.equals(user.get("enabled"))) {
+        String hash = user == null ? dummyPasswordHash : (String) user.get("password_hash");
+        if (!password.matches(value, hash) || user == null) {
             return Optional.empty();
         }
+
+        // Only a correct password reveals why the account cannot sign in.
+        checkSignInAllowed(user);
         long id = ((Number) user.get("id")).longValue();
         UUID sessionId = UUID.randomUUID();
         var expiry = Instant.now().plusMillis(refreshTtlMillis);
@@ -90,17 +97,17 @@ public class AuthServiceImpl implements AuthService {
         // Lock in user -> session order, matching account changes and session creation.
         var account = users.lockRefreshOwner(hash);
         if (account.isEmpty()) return Optional.empty();
-        var credential = tokens.findById(hash).orElse(null);
+        var credential = tokens.findByTokenHash(hash).orElse(null);
         if (credential == null) return Optional.empty();
         var session = sessions.lockSession(credential.getSessionId()).orElse(null);
         if (session == null) return Optional.empty();
-        var id = session.id();
-        var expiry = session.expiresAt();
+        var id = session.getId();
+        var expiry = session.getExpiresAt();
         var user = users.get(account.get());
         if (user == null
-                || session.revokedAt() != null
+                || session.getRevokedAt() != null
                 || !expiry.isAfter(Instant.now())
-                || !Boolean.TRUE.equals(user.get("enabled"))) return Optional.empty();
+                || !EntityStatus.ACTIVE.name().equals(user.get("status"))) return Optional.empty();
         if (credential.getConsumedAt() != null) {
             revoke(id);
             return Optional.empty();
@@ -119,9 +126,24 @@ public class AuthServiceImpl implements AuthService {
         sessions.revokeOther(userId, keep);
     }
 
-    @Scheduled(fixedDelay = 3600000)
+    @Scheduled(fixedDelayString = "${jwt.prune-interval-ms}")
     public void pruneExpiredSessions() {
         sessions.prune(Instant.now());
+    }
+
+    private static void checkSignInAllowed(Map<String, Object> user) {
+        var status = EntityStatus.valueOf((String) user.get("status"));
+        switch (status) {
+            case LOCKED ->
+                    throw ApiException.forbidden(
+                            HttpErrorCode.ACCOUNT_LOCKED.name(),
+                            HttpErrorCode.ACCOUNT_LOCKED.getMessage());
+            case INACTIVE ->
+                    throw ApiException.forbidden(
+                            HttpErrorCode.ACCOUNT_INACTIVE.name(),
+                            HttpErrorCode.ACCOUNT_INACTIVE.getMessage());
+            case ACTIVE -> {}
+        }
     }
 
     private void revokeByToken(String token) {
@@ -134,7 +156,7 @@ public class AuthServiceImpl implements AuthService {
 
     private IssuedSession issue(Map<String, Object> user, UUID session, Instant expiry) {
         String token = randomToken();
-        tokens.save(new RefreshToken(hash(token), session, null));
+        tokens.save(new RefreshToken(hash(token), session));
         var access =
                 jwt.generateAccessToken(
                         user.get("id").toString(),
@@ -143,19 +165,22 @@ public class AuthServiceImpl implements AuthService {
                         session.toString());
         return new IssuedSession(
                 new LoginResponse(
-                        access, "Bearer", jwt.getAccessTokenTtlSeconds(), mapper.toResponse(user)),
+                        access,
+                        AuthHttp.BEARER,
+                        jwt.getAccessTokenTtlSeconds(),
+                        mapper.toResponse(user)),
                 token,
                 Math.max(1L, java.time.Duration.between(Instant.now(), expiry).toSeconds()));
     }
 
     public String randomToken() {
-        byte[] bytes = new byte[32];
+        byte[] bytes = new byte[AuthConstants.TOKEN_BYTES];
         random.nextBytes(bytes);
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
     private static boolean validToken(String token) {
-        return token != null && token.matches("[A-Za-z0-9_-]{43}");
+        return token != null && AuthConstants.TOKEN_FORMAT.matcher(token).matches();
     }
 
     private static String hash(String token) {

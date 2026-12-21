@@ -1,5 +1,10 @@
 package com.movie.features.video.dto.request;
 
+import static com.movie.shared.constant.VideoConstants.MAX_PRIORITY;
+import static com.movie.shared.constant.VideoConstants.MAX_SOURCE_NAME;
+import static com.movie.shared.constant.VideoConstants.MAX_VIDEO_URL_LENGTH;
+import static com.movie.shared.constant.VideoConstants.MIN_PRIORITY;
+
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -14,14 +19,14 @@ public class SourceInput {
     String provider;
 
     @NotBlank
-    @Size(max = 2048)
+    @Size(max = MAX_VIDEO_URL_LENGTH)
     String url;
 
-    @Size(max = 80)
+    @Size(max = MAX_SOURCE_NAME)
     String display_name;
 
-    @Min(1)
-    @Max(1000)
+    @Min(MIN_PRIORITY)
+    @Max(MAX_PRIORITY)
     Integer priority;
 
     Boolean enabled;

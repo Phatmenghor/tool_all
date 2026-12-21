@@ -14,8 +14,7 @@ import com.movie.features.masterdata.dto.request.MediaMultiUploadRequest;
 import com.movie.features.masterdata.dto.request.MediaUploadRequest;
 import com.movie.features.masterdata.dto.response.UploadResponse;
 import com.movie.features.masterdata.service.MediaUploads;
-import com.movie.features.masterdata.service.impl.MediaReferencesImpl;
-import com.movie.features.masterdata.service.impl.MediaUploadsImpl;
+import com.movie.features.masterdata.service.impl.MediaServiceImpl;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.enums.VariantMode;
 import com.movie.support.Fake;
@@ -32,6 +31,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -118,7 +118,7 @@ class MediaTest {
 
         assertEquals(400, error.getStatusCode().value());
         assertEquals("VALIDATION_FAILED", error.code());
-        assertEquals(Map.of("file", "required"), error.fields());
+        assertEquals(Map.of("file", "Invalid value"), error.fields());
     }
 
     @Test
@@ -155,7 +155,7 @@ class MediaTest {
 
     @Test
     void assetAcceptsStoragePathsAndUrlsAndRejectsEverythingElse() {
-        var references = new MediaReferencesImpl(client);
+        var references = new MediaServiceImpl(null, cleanup);
 
         assertEquals(PATH, references.asset(PATH));
         assertEquals(PATH, references.asset("https://cdn.example.com" + PATH));
@@ -177,41 +177,46 @@ class MediaTest {
     }
 
     @Test
-    void replacedImagesAreDeletedOnceAndOnlyWhenChanged() {
-        var references = new MediaReferencesImpl(client);
-        transport.respondWith(
-                HttpStatus.OK,
-                "{\"success\":true,\"message\":\"x\",\"data\":{\"id\":\""
-                        + TestData.ID
-                        + "\",\"bytes\":1}}");
-
+    void replacementQueuesOnlyChangedStorageImagesWithoutDeletingRemotely() {
+        var references = new MediaServiceImpl(null, cleanup);
         references.deleteReplacedPath(PATH, PATH);
         references.deleteReplacedPath(null, PATH);
         references.deleteReplacedPath("https://external.example/a.png", null);
         references.deleteReplacedPath("/media/movie/2026-12/not-an-id", null);
-        assertEquals(0, transport.sent().size());
+        assertEquals(List.of(), queued);
         references.deleteReplacedPath(PATH, "/media/movie/2026-12/" + UUID.randomUUID());
-
-        assertEquals(1, transport.sent().size());
-        assertEquals(HttpMethod.DELETE, only().method());
+        assertEquals(List.of(TestData.ID), queued);
+        assertEquals(0, transport.sent().size());
     }
 
-    @Test
-    void cleanupFailuresDoNotFailTheCaller() {
-        var references = new MediaReferencesImpl(client);
-        transport.respondWith(HttpStatus.INTERNAL_SERVER_ERROR, "");
+    private final List<UUID> queued = new java.util.ArrayList<>();
+    private final List<UUID> registered = new java.util.ArrayList<>();
+    private final com.movie.features.masterdata.repository.MediaCleanupRepository cleanup =
+            new com.movie.features.masterdata.repository.MediaCleanupRepository(null) {
+                @Override
+                public void lock(UUID id) {}
 
-        references.deleteReplaced(
-                Map.of("avatarUrl", PATH, "coverUrl", 5), Map.of(), "avatarUrl", "coverUrl");
+                @Override
+                public boolean deleted(UUID id) {
+                    return false;
+                }
 
-        assertEquals(1, transport.sent().size());
-    }
+                @Override
+                public void register(UUID id) {
+                    registered.add(id);
+                }
+
+                @Override
+                public void enqueue(UUID id) {
+                    queued.add(id);
+                }
+            };
 
     // ----- service and gateway -----
 
     @Test
     void uploadsDelegateToTheClient() {
-        var uploads = new MediaUploadsImpl(client);
+        var uploads = new MediaServiceImpl(client, cleanup);
 
         assertEquals(
                 PATH,
@@ -220,6 +225,34 @@ class MediaTest {
                 PATH, uploads.uploadMulti(new MediaMultiUploadRequest(FILE)).getData().getUrl());
         assertEquals(2, transport.sent().size());
         assertTrue(transport.sent().get(1).uri().getPath().endsWith("/upload/multi"));
+    }
+
+    @Test
+    void registersEachAssetOnceAndRejectsMalformedResultsBeforeRegistering() {
+        var uploads = new MediaServiceImpl(client, cleanup);
+        var request = new MediaMultiUploadRequest(FILE);
+        transport.respondWith(
+                HttpStatus.OK,
+                """
+                {"success":true,"data":{"urls":{"sm":"%s","md":"not-an-asset"}}}
+                """
+                        .formatted(PATH));
+
+        assertEquals(
+                503,
+                assertThrows(ApiException.class, () -> uploads.uploadMulti(request))
+                        .getStatusCode()
+                        .value());
+        assertTrue(registered.isEmpty());
+
+        transport.respondWith(
+                HttpStatus.OK,
+                """
+                {"success":true,"data":{"url":"%s","urls":{"sm":"%s","md":"%s"}}}
+                """
+                        .formatted(PATH, PATH, PATH));
+        uploads.uploadMulti(request);
+        assertEquals(List.of(TestData.ID), registered);
     }
 
     private static MediaUploads fakeUploads() {

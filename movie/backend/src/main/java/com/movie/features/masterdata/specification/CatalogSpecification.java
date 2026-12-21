@@ -5,19 +5,18 @@ import com.movie.features.masterdata.dto.filter.MovieFilter;
 import com.movie.features.masterdata.dto.filter.MovieQuery;
 import com.movie.features.masterdata.models.Movie;
 import com.movie.shared.domain.BaseUUIDEntity;
-import com.movie.shared.dto.PageFilter;
+import com.movie.shared.enums.EntityStatus;
 import com.movie.shared.specification.BaseSpecification;
 
-import jakarta.persistence.criteria.Expression;
-
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.Locale;
 
+/** Filters for movies and the named catalog entries; ordering is done by the pageable. */
 public final class CatalogSpecification extends BaseSpecification {
     private CatalogSpecification() {}
 
+    /** Public movie list: not deleted, title search and association filters. */
     public static Specification<Movie> publicMovies(MovieQuery query) {
         return CatalogSpecification.<Movie>active()
                 .and(containsText(query.getQ(), "title"))
@@ -26,6 +25,7 @@ public final class CatalogSpecification extends BaseSpecification {
                                 query.getCategory(), query.getMovieType(), query.getGroup()));
     }
 
+    /** Admin movie list: not deleted, title search and association filters. */
     public static Specification<Movie> adminMovies(MovieFilter filter) {
         return CatalogSpecification.<Movie>active()
                 .and(containsText(filter.getSearch(), "title"))
@@ -33,17 +33,10 @@ public final class CatalogSpecification extends BaseSpecification {
                         movieAssociations(
                                 filter.getCategoryId(),
                                 filter.getMovieTypeId(),
-                                filter.getGroupId()))
-                .and(
-                        ordered(
-                                filter.getSortBy(),
-                                filter.getSortDirection(),
-                                filter.getLocale(),
-                                "title",
-                                "catalogId",
-                                false));
+                                filter.getGroupId()));
     }
 
+    /** Optional category, movie type and group filters by numeric catalog id. */
     public static Specification<Movie> movieAssociations(
             Long category, Long movieType, Long group) {
         return CatalogSpecification.<Movie>equalIfPresent("category.catalogId", category)
@@ -51,71 +44,26 @@ public final class CatalogSpecification extends BaseSpecification {
                 .and(equalIfPresent("group.catalogId", group));
     }
 
+    /** Movies in the active, not-deleted group with the given name. */
     public static Specification<Movie> homeGroup(String groupName) {
         return (root, query, cb) -> {
             var group = root.join("group");
             return cb.and(
                     cb.equal(cb.lower(group.get("name")), groupName.toLowerCase(Locale.ROOT)),
-                    cb.equal(group.get("status"), "ACTIVE"),
+                    cb.equal(group.get("status"), EntityStatus.ACTIVE),
                     cb.isFalse(group.get("isDeleted")));
         };
     }
 
+    /** Admin list of categories, movie types or groups: not deleted, name search. */
     public static <T extends BaseUUIDEntity> Specification<T> adminNamedEntries(
             CatalogFilter filter) {
         return CatalogSpecification.<T>active()
-                .and(containsText(filter.getSearch(), "name", "nameKm"))
-                .and(
-                        ordered(
-                                filter.getSortBy(),
-                                filter.getSortDirection(),
-                                filter.getLocale(),
-                                "name",
-                                "catalogId",
-                                true));
+                .and(containsText(filter.getSearch(), "name", "nameKm"));
     }
 
+    /** Public list of categories, movie types or groups: not deleted and ACTIVE. */
     public static <T extends BaseUUIDEntity> Specification<T> publishedNamedEntries() {
-        return CatalogSpecification.<T>active().and(equalIfPresent("status", "ACTIVE"));
-    }
-
-    public static PageRequest page(CatalogFilter filter) {
-        return page(filter.getPageNo(), filter.getPageSize());
-    }
-
-    public static PageRequest page(MovieFilter filter) {
-        return page(filter.getPageNo(), filter.getPageSize());
-    }
-
-    private static PageRequest page(Integer pageNo, Integer pageSize) {
-        return PageRequest.of(
-                pageNo == null ? 0 : pageNo - 1,
-                pageSize == null ? PageFilter.DEFAULT_PAGE_SIZE : pageSize);
-    }
-
-    private static <T> Specification<T> ordered(
-            String sortBy,
-            String sortDirection,
-            String locale,
-            String name,
-            String id,
-            boolean localized) {
-        return (root, query, cb) -> {
-            if (query != null && query.getResultType() != Long.class) {
-                boolean ascending = "ASC".equalsIgnoreCase(sortDirection);
-                Expression<?> field;
-                if ("id".equals(sortBy)) field = root.get(id);
-                else if ("createdAt".equals(sortBy)) field = root.get("createdAt");
-                else if (localized && "km".equals(locale))
-                    field =
-                            cb.coalesce(
-                                    cb.nullif(root.<String>get(name + "Km"), ""), root.get(name));
-                else field = root.get(name);
-                query.orderBy(
-                        ascending ? cb.asc(field) : cb.desc(field),
-                        ascending ? cb.asc(root.get(id)) : cb.desc(root.get(id)));
-            }
-            return cb.conjunction();
-        };
+        return CatalogSpecification.<T>active().and(equalIfPresent("status", EntityStatus.ACTIVE));
     }
 }

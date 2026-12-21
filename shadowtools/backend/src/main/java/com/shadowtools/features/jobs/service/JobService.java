@@ -2,6 +2,7 @@ package com.shadowtools.features.jobs.service;
 
 import com.shadowtools.features.jobs.dto.JobDtos.*;
 import com.shadowtools.shared.dto.PaginationResponse;
+import lombok.Value;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.core.io.Resource;
 import java.util.List;
@@ -11,7 +12,13 @@ import java.util.*;
 /** Defines job submission, result access, processing history and cleanup. */
 public interface JobService {
 
-    record Download(Resource resource, String filename, String contentType, long size) {}
+    @Value
+    static class Download {
+        Resource resource;
+        String filename;
+        String contentType;
+        long size;
+    }
 
     // ───────────────────────── submit ─────────────────────────
 

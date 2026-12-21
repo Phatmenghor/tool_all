@@ -1,0 +1,101 @@
+# Adjust requests and seconds on the endpoint row you want to change.
+# Each method and route has its own Redis counter. HEAD shares GET’s counter.
+# Unlisted API requests share the fallback counter per client. CORS preflights bypass it.
+app:
+  rate-limits:
+    fallback: {requests: 120, seconds: 60}
+    login-account: {requests: "${LOGIN_ACCOUNT_LIMIT:20}", seconds: "${LOGIN_WINDOW_SECONDS:60}"}
+    routes:
+      # movies
+      "[GET /api/v1/movies]": {requests: 240, seconds: 60}
+      "[GET /api/v1/movies/home]": {requests: 240, seconds: 60}
+      "[GET /api/v1/movies/{id}]": {requests: 240, seconds: 60}
+      "[GET /api/v1/movies/{id}/sources]": {requests: 240, seconds: 60}
+
+      # categories
+      "[GET /api/v1/categories]": {requests: 240, seconds: 60}
+
+      # movie-types
+      "[GET /api/v1/movie-types]": {requests: 240, seconds: 60}
+
+      # groups
+      "[GET /api/v1/groups]": {requests: 240, seconds: 60}
+
+      # users
+      "[GET /api/v1/users/profile]": {requests: 240, seconds: 60}
+      "[PUT /api/v1/users/profile]": {requests: 90, seconds: 60}
+      "[POST /api/v1/users/change-password]": {requests: 90, seconds: 60}
+
+      # admin/users
+      "[GET /api/v1/admin/users/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/users/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/users]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/users/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/users/{id}]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/users/{id}/reset-password]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/users/{id}/revoke-sessions]": {requests: 90, seconds: 60}
+
+      # admin/roles
+      "[GET /api/v1/admin/roles]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/roles/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/roles/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/roles]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/roles/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/roles/{id}]": {requests: 90, seconds: 60}
+
+      # admin/movies
+      "[GET /api/v1/admin/movies/{id}]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/movies/{id}/sources]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/movies/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/movies]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/movies/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/movies/{id}]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/movies/{id}/sources]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/movies/{id}/sources/{sourceId}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/movies/{id}/sources/{sourceId}]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/movies/{id}/sources/{sourceId}/verify]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/movies/{id}/sources/upload]": {requests: 20, seconds: 60}
+
+      # admin/categories
+      "[GET /api/v1/admin/categories/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/categories/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/categories]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/categories/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/categories/{id}]": {requests: 90, seconds: 60}
+
+      # admin/movie-types
+      "[GET /api/v1/admin/movie-types/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/movie-types/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/movie-types]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/movie-types/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/movie-types/{id}]": {requests: 90, seconds: 60}
+
+      # admin/groups
+      "[GET /api/v1/admin/groups/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/groups/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/groups]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/groups/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/groups/{id}]": {requests: 90, seconds: 60}
+
+      # admin/providers
+      "[GET /api/v1/admin/providers]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/providers/{id}]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/providers/health]": {requests: 240, seconds: 60}
+      "[PUT /api/v1/admin/providers/{id}]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/providers/{id}/test]": {requests: 90, seconds: 60}
+
+      # admin/sources
+      "[POST /api/v1/admin/sources/validate]": {requests: 90, seconds: 60}
+
+      # media
+      "[DELETE /api/v1/media/{id}]": {requests: 90, seconds: 60}
+      "[POST /api/v1/media/upload]": {requests: 20, seconds: 60}
+      "[POST /api/v1/media/upload/multi]": {requests: 20, seconds: 60}
+
+      # auth
+      "[POST /api/v1/auth/login]": {requests: "${LOGIN_LIMIT:20}", seconds: "${LOGIN_WINDOW_SECONDS:60}"}
+      "[POST /api/v1/auth/refresh]": {requests: 60, seconds: 60}
+      "[POST /api/v1/auth/logout]": {requests: 60, seconds: 60}
+
+      # playback
+      "[POST /api/v1/playback/events]": {requests: "${PLAYBACK_EVENT_RATE_LIMIT:120}", seconds: 60}

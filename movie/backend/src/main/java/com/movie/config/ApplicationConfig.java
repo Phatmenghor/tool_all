@@ -12,9 +12,13 @@ import java.util.Optional;
 @Configuration
 @EnableJpaAuditing
 @EnableConfigurationProperties({
+    AdminProperties.class,
+    CatalogProperties.class,
+    LoggingProperties.class,
+    SecurityProperties.class,
     VideoIntegrationProperties.class,
     MediaIntegrationProperties.class,
-    PublicCacheProperties.class,
+    RateLimitProperties.class,
     SessionProperties.class
 })
 public class ApplicationConfig {

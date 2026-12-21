@@ -125,8 +125,8 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                                 "<p>Kh</p><svg/onload=alert(3)>",
                                 1,
                                 true));
-        assertThat(saved.bodyHtmlEn()).doesNotContain("onerror", "javascript:");
-        assertThat(saved.bodyHtmlKh()).doesNotContain("onload", "<svg");
+        assertThat(saved.getBodyHtmlEn()).doesNotContain("onerror", "javascript:");
+        assertThat(saved.getBodyHtmlKh()).doesNotContain("onload", "<svg");
 
         // Even if raw DB row is mutated directly, render path re-sanitizes
         ToolContentSection row =
@@ -137,9 +137,10 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         sectionRepository.save(row);
 
         ToolContentDtos.ToolContentResponse rendered = contentService.getPublicContent("merge-pdf");
-        assertThat(rendered.sections()).hasSize(1);
-        assertThat(rendered.sections().get(0).bodyHtmlEn()).doesNotContain("<script>", "alert(9)");
-        contentService.deleteSection(merge.getId(), saved.id());
+        assertThat(rendered.getSections()).hasSize(1);
+        assertThat(rendered.getSections().get(0).getBodyHtmlEn())
+                .doesNotContain("<script>", "alert(9)");
+        contentService.deleteSection(merge.getId(), saved.getId());
     }
 
     @Test
@@ -153,7 +154,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
             mvc.perform(get("/api/v1/public/tools/merge-pdf")).andExpect(status().isNotFound());
             assertThat(
                             catalogService.getSitemapEntries().stream()
-                                    .anyMatch(e -> e.path().equals("/merge-pdf")))
+                                    .anyMatch(e -> e.getPath().equals("/merge-pdf")))
                     .isFalse();
             mvc.perform(
                             multipart("/api/v1/public/jobs")
@@ -238,13 +239,13 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                         new ToolContentDtos.SectionDto(
                                 null, "sec-b", "HTML", "B", null, "<p>B</p>", null, 2, true));
 
-        contentService.reorderSections(merge.getId(), List.of(s2.id(), s1.id()));
+        contentService.reorderSections(merge.getId(), List.of(s2.getId(), s1.getId()));
         List<ToolContentDtos.SectionDto> afterReorder =
-                contentService.getPublicContent("merge-pdf").sections();
-        assertThat(afterReorder.get(0).sectionKey()).isEqualTo("sec-b");
+                contentService.getPublicContent("merge-pdf").getSections();
+        assertThat(afterReorder.get(0).getSectionKey()).isEqualTo("sec-b");
 
-        contentService.deleteSection(merge.getId(), s1.id());
-        contentService.deleteSection(merge.getId(), s2.id());
-        assertThat(contentService.getPublicContent("merge-pdf").sections()).isEmpty();
+        contentService.deleteSection(merge.getId(), s1.getId());
+        contentService.deleteSection(merge.getId(), s2.getId());
+        assertThat(contentService.getPublicContent("merge-pdf").getSections()).isEmpty();
     }
 }

@@ -121,25 +121,29 @@ public class FeedbackServiceImpl implements FeedbackService {
         ToolFeedback f = find(id);
         FeedbackStatus before = f.getStatus();
         String noteBefore = f.getAdminNote();
-        f.setStatus(r.status());
-        f.setAdminNote(strippedOrNull(r.adminNote()));
+        f.setStatus(r.getStatus());
+        f.setAdminNote(strippedOrNull(r.getAdminNote()));
         // every saved review (status or note change) is one history step
-        if (before != r.status() || !java.util.Objects.equals(noteBefore, f.getAdminNote())) {
+        if (before != r.getStatus() || !java.util.Objects.equals(noteBefore, f.getAdminNote())) {
             addHistory(
-                    f.getId(), before, r.status(), f.getAdminNote(), securityUtils.currentEmail());
+                    f.getId(),
+                    before,
+                    r.getStatus(),
+                    f.getAdminNote(),
+                    securityUtils.currentEmail());
         }
         if (!Boolean.TRUE.equals(f.getIsRead())) {
             f.setIsRead(true);
             f.setReadAt(LocalDateTime.now());
         }
-        if (before != r.status()) {
-            f.setResolvedAt(r.status() == FeedbackStatus.PENDING ? null : LocalDateTime.now());
+        if (before != r.getStatus()) {
+            f.setResolvedAt(r.getStatus() == FeedbackStatus.PENDING ? null : LocalDateTime.now());
             auditLogService.record(
                     securityUtils.currentEmail(),
                     "UPDATE",
                     "FEEDBACK",
                     f.getId().toString(),
-                    "status " + before + " -> " + r.status() + " tool=" + f.getToolSlug());
+                    "status " + before + " -> " + r.getStatus() + " tool=" + f.getToolSlug());
         }
         return feedbackMapper.toResponse(feedbackRepository.save(f));
     }
@@ -156,7 +160,7 @@ public class FeedbackServiceImpl implements FeedbackService {
                                 .map(feedbackMapper::toHistory)
                                 .toList());
         // messages sent before history existed still show when they were received
-        if (rows.stream().noneMatch(h -> h.fromStatus() == null)) {
+        if (rows.stream().noneMatch(h -> h.getFromStatus() == null)) {
             rows.add(
                     new FeedbackHistoryResponse(
                             null, null, FeedbackStatus.PENDING, null, "visitor", f.getCreatedAt()));

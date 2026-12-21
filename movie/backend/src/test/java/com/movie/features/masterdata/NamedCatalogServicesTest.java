@@ -1,5 +1,6 @@
 package com.movie.features.masterdata;
 
+import com.movie.shared.enums.EntityStatus;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -99,17 +100,17 @@ class NamedCatalogServicesTest {
         request.setName("Action");
         request.setName_km("សកម្មភាព");
         request.setSort_order(4);
-        request.setStatus("INACTIVE");
+        request.setStatus(EntityStatus.INACTIVE);
         request.setImage_url(IMAGE);
 
         var created = categoryService().create(request);
 
-        assertEquals(1L, created.id());
-        assertEquals("Action", created.name());
-        assertEquals("សកម្មភាព", created.name_km());
-        assertEquals(4, created.sort_order());
-        assertEquals("INACTIVE", created.status());
-        assertEquals(IMAGE, created.image_url());
+        assertEquals(1L, created.getId());
+        assertEquals("Action", created.getName());
+        assertEquals("សកម្មភាព", created.getName_km());
+        assertEquals(4, created.getSort_order());
+        assertEquals("INACTIVE", created.getStatus());
+        assertEquals(IMAGE, created.getImage_url());
     }
 
     @Test
@@ -119,9 +120,9 @@ class NamedCatalogServicesTest {
 
         var created = categoryService().create(request);
 
-        assertEquals("ACTIVE", created.status());
-        assertEquals(0, created.sort_order());
-        assertNull(created.image_url());
+        assertEquals("ACTIVE", created.getStatus());
+        assertEquals(0, created.getSort_order());
+        assertNull(created.getImage_url());
     }
 
     @Test
@@ -133,7 +134,7 @@ class NamedCatalogServicesTest {
 
         var updated = categoryService().update(1L, request);
 
-        assertEquals("Action 2", updated.name());
+        assertEquals("Action 2", updated.getName());
         assertEquals(
                 List.of(IMAGE + "->/media/movie/2026-12/33333333-3333-3333-3333-333333333333"),
                 deletedImages);
@@ -145,7 +146,7 @@ class NamedCatalogServicesTest {
         var request = new CategoryRequest();
         request.setName("Renamed");
 
-        assertEquals(IMAGE, categoryService().update(1L, request).image_url());
+        assertEquals(IMAGE, categoryService().update(1L, request).getImage_url());
         assertTrue(deletedImages.isEmpty());
     }
 
@@ -181,7 +182,7 @@ class NamedCatalogServicesTest {
 
         var deleted = categoryService().delete(1L);
 
-        assertEquals(1L, deleted.id());
+        assertEquals(1L, deleted.getId());
         assertTrue(category.get().getIsDeleted());
         assertEquals(List.of(IMAGE + "->null"), deletedImages);
     }
@@ -194,7 +195,7 @@ class NamedCatalogServicesTest {
         assertEquals(1, page.getContent().size());
         assertEquals(1L, page.getTotalElements());
         assertEquals(1, page.getPageNo());
-        assertEquals("Action", published.getFirst().name());
+        assertEquals("Action", published.getFirst().getName());
     }
 
     // ----- movie types -----
@@ -225,18 +226,18 @@ class NamedCatalogServicesTest {
         var service = new MovieTypeService(types, MAPPER, new PaginationMapper());
         var request = new MovieTypeRequest();
         request.setName("Film");
-        request.setStatus("INACTIVE");
+        request.setStatus(EntityStatus.INACTIVE);
 
         var created = service.create(request);
-        assertEquals("Film", created.name());
-        assertEquals("INACTIVE", created.status());
+        assertEquals("Film", created.getName());
+        assertEquals("INACTIVE", created.getStatus());
 
         request.setName("Series");
-        assertEquals("Series", service.update(2L, request).name());
-        assertEquals("Series", service.get(2L).name());
+        assertEquals("Series", service.update(2L, request).getName());
+        assertEquals("Series", service.get(2L).getName());
         assertEquals(1, service.search(new CatalogFilter()).getContent().size());
         assertEquals(1, service.published().size());
-        assertEquals(2L, service.delete(2L).id());
+        assertEquals(2L, service.delete(2L).getId());
         assertNotNull(type.get().getDeletedAt());
     }
 
@@ -301,12 +302,12 @@ class NamedCatalogServicesTest {
         request.setName("Featured");
         request.setSort_order(2);
 
-        assertEquals("Featured", service.create(request).name());
-        assertEquals(2, service.get(3L).sort_order());
-        assertEquals("Featured", service.update(3L, request).name());
+        assertEquals("Featured", service.create(request).getName());
+        assertEquals(2, service.get(3L).getSort_order());
+        assertEquals("Featured", service.update(3L, request).getName());
         assertEquals(1, service.search(new CatalogFilter()).getContent().size());
         assertEquals(1, service.published().size());
-        assertEquals(3L, service.delete(3L).id());
+        assertEquals(3L, service.delete(3L).getId());
         assertTrue(group.get().getIsDeleted());
     }
 

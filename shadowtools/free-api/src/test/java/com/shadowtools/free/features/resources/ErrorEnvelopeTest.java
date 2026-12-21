@@ -28,7 +28,7 @@ class ErrorEnvelopeTest extends ApiTestSupport {
 
     @Test
     void malformedJsonAndBadIdsAreBadRequests() throws Exception {
-        var key = newKey().secret();
+        var key = newKey().getSecret();
         mvc.perform(
                         MockMvcRequestBuilders.post("/api/v1/ecommerce/products")
                                 .header("X-API-Key", key)
@@ -44,7 +44,7 @@ class ErrorEnvelopeTest extends ApiTestSupport {
 
     @Test
     void wrongContentTypeIsUnsupported() throws Exception {
-        var key = newKey().secret();
+        var key = newKey().getSecret();
         mvc.perform(
                         MockMvcRequestBuilders.post("/api/v1/ecommerce/products")
                                 .header("X-API-Key", key)
@@ -56,7 +56,7 @@ class ErrorEnvelopeTest extends ApiTestSupport {
 
     @Test
     void missingUploadPartIsBadRequest() throws Exception {
-        var key = newKey().secret();
+        var key = newKey().getSecret();
         mvc.perform(
                         MockMvcRequestBuilders.multipart("/api/v1/files/upload")
                                 .header("X-API-Key", key))
@@ -66,7 +66,7 @@ class ErrorEnvelopeTest extends ApiTestSupport {
 
     @Test
     void invalidBodiesNeverProduceServerErrors() throws Exception {
-        var key = newKey().secret();
+        var key = newKey().getSecret();
         for (Object body :
                 new Object[] {Map.of("name", 5), Map.of("nope", 1), java.util.List.of(1)})
             mvc.perform(

@@ -14,21 +14,21 @@ public final class WorkerStubs {
 
     public static Function<Req, Res> rendererUnavailable() {
         return req ->
-                req.uri().startsWith("/health")
+                req.getUri().startsWith("/health")
                         ? new Res(200, HEALTH.replace("images\":true", "images\":false"))
                         : new Res(503, "{}");
     }
 
     public static Function<Req, Res> ok() {
         return req ->
-                req.uri().startsWith("/health")
+                req.getUri().startsWith("/health")
                         ? new Res(200, HEALTH)
                         : new Res(200, "STUB SLIDE ARCHIVE");
     }
 
     public static Function<Req, Res> error(int status, String code, String message) {
         return req ->
-                req.uri().startsWith("/health")
+                req.getUri().startsWith("/health")
                         ? new Res(200, HEALTH)
                         : new Res(
                                 status,

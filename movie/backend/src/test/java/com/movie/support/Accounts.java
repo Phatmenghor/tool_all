@@ -36,7 +36,7 @@ public final class Accounts {
         row.put("password_hash", ENCODER.encode(password));
         row.put("role", role);
         row.put("role_name", role);
-        row.put("enabled", enabled);
+        row.put("status", enabled ? "ACTIVE" : "INACTIVE");
         row.put("profile", "{}");
         row.put("last_login_at", null);
         row.put("created_at", Timestamp.from(Instant.EPOCH));
@@ -92,7 +92,7 @@ public final class Accounts {
                                             (String) args[0],
                                             "placeholder",
                                             (String) args[3],
-                                            (Boolean) args[4]);
+                                            "ACTIVE".equals(args[4]));
                             rows.get(id).put("display_name", args[1]);
                             rows.get(id).put("password_hash", args[2]);
                             rows.get(id).put("profile", args[5]);
@@ -105,7 +105,7 @@ public final class Accounts {
                             var row = rows.get(args[0]);
                             row.put("display_name", args[1]);
                             row.put("role", args[2]);
-                            row.put("enabled", args[3]);
+                            row.put("status", args[3]);
                             row.put("profile", args[4]);
                             events.add("update:" + args[0]);
                             return null;
@@ -146,8 +146,7 @@ public final class Accounts {
                                         .filter(
                                                 r ->
                                                         "ADMIN".equals(r.get("role"))
-                                                                && Boolean.TRUE.equals(
-                                                                        r.get("enabled")))
+                                                                && "ACTIVE".equals(r.get("status")))
                                         .count())
                 .build();
     }
@@ -178,7 +177,7 @@ public final class Accounts {
             @Override
             public void revoke(UUID id, Instant now) {
                 var state = sessions.get(id);
-                sessions.put(id, new SessionState(id, state.expiresAt(), now));
+                sessions.put(id, new SessionState(id, state.getExpiresAt(), now));
                 events.add("revoke:" + id);
             }
 

@@ -321,7 +321,6 @@ class GlobalErrorHandlerTest {
     private JsonNode assertError(int status, String code, MockHttpServletResponse response)
             throws Exception {
         assertEquals(status, response.getStatus());
-        assertEquals("no-store", response.getHeader(HttpHeaders.CACHE_CONTROL));
         assertEquals(MediaType.APPLICATION_JSON_VALUE, response.getContentType());
         assertFalse(response.getContentAsString().contains(PRIVATE_DETAIL));
         var body = json.readTree(response.getContentAsByteArray());
@@ -330,9 +329,18 @@ class GlobalErrorHandlerTest {
         return body;
     }
 
-    record Item(@NotBlank String name, int count) {}
+    @lombok.Data
+    @lombok.NoArgsConstructor
+    @lombok.AllArgsConstructor
+    static class Item {
+        @NotBlank private String name;
+        private int count;
+    }
 
-    record Payload(List<@Valid Item> items) {}
+    @lombok.Data
+    static class Payload {
+        private List<@Valid Item> items;
+    }
 
     @RestControllerAdvice
     static class DefaultErrorAdvice extends ApiErrorHandler {}

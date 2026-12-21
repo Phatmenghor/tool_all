@@ -2,17 +2,18 @@ package com.movie.features.video.service.impl;
 
 import static com.movie.shared.constant.VideoConstants.*;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.config.VideoIntegrationProperties;
-import com.movie.features.masterdata.service.PublicCache;
+import com.movie.exception.ApiException;
+import com.movie.features.video.component.ApprovedOrigins;
+import com.movie.features.video.component.PlaybackEvents;
+import com.movie.features.video.component.ProviderHealthMonitor;
+import com.movie.features.video.component.SourceVerifier;
 import com.movie.features.video.dto.Parsed;
 import com.movie.features.video.dto.request.PlaybackEvent;
 import com.movie.features.video.dto.request.ProviderUpdate;
 import com.movie.features.video.dto.request.SourceInput;
 import com.movie.features.video.dto.request.SourceUpdate;
 import com.movie.features.video.dto.request.Validate;
-import com.movie.features.video.dto.response.Capabilities;
 import com.movie.features.video.dto.response.PlaybackConfig;
 import com.movie.features.video.dto.response.PlaybackResponse;
 import com.movie.features.video.dto.response.ProviderHealthResponse;
@@ -21,444 +22,159 @@ import com.movie.features.video.dto.response.ProviderTestResponse;
 import com.movie.features.video.dto.response.SourceResponse;
 import com.movie.features.video.dto.response.SourceVerificationResponse;
 import com.movie.features.video.dto.response.ValidationResponse;
-import com.movie.features.video.mapper.VideoMapper;
-import com.movie.features.video.repository.VideoQueries;
+import com.movie.features.video.mapper.VideoResponseAssembler;
 import com.movie.features.video.repository.VideoRepository;
-import com.movie.features.video.service.ProviderUploadService;
 import com.movie.features.video.service.VideoService;
-import com.movie.shared.component.VideoProviderHttp;
 import com.movie.shared.component.VideoUrls;
+import com.movie.shared.constant.HttpErrorCode;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.io.IOException;
-import java.net.URI;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.IntPredicate;
 
 /**
- * Dailymotion, Rumble and PeerTube: provider configuration, per-movie sources, health and playback
- * events.
+ * Provider configuration and per-movie sources for Dailymotion, Rumble and PeerTube. Probing,
+ * verification and playback events live in their own components.
  */
 @Service
 public class VideoServiceImpl implements VideoService {
-    private final PublicCache cache;
-    private final VideoQueries queries;
     private final VideoRepository repository;
-    private final ProviderUploadService uploads;
-    private final ObjectMapper mapper;
-    private final VideoMapper videoMapper;
-    private final String envOrigins;
-    private final String dailymotionClientId;
-    private final String dailymotionClientSecret;
-    private final String dailymotionPlayerId;
+    private final VideoResponseAssembler responses;
+    private final ProviderHealthMonitor monitor;
+    private final SourceVerifier verifier;
+    private final PlaybackEvents events;
+    private final ApprovedOrigins origins;
     private final int readinessTimeoutMs;
     private final int maxRetries;
-    private final VideoProviderHttp http;
-    private final Map<String, Integer> eventRate = new ConcurrentHashMap<>();
 
+    /** Wires data access, helpers and the configured player behaviour. */
     public VideoServiceImpl(
-            VideoQueries queries,
             VideoRepository repository,
-            ProviderUploadService uploads,
-            ObjectMapper mapper,
-            VideoMapper videoMapper,
-            PublicCache cache,
+            VideoResponseAssembler responses,
             VideoIntegrationProperties properties,
-            VideoProviderHttp http) {
-        this.queries = queries;
+            ProviderHealthMonitor monitor,
+            SourceVerifier verifier,
+            PlaybackEvents events,
+            ApprovedOrigins origins) {
         this.repository = repository;
-        this.uploads = uploads;
-        this.cache = cache;
-        this.mapper = mapper;
-        this.videoMapper = videoMapper;
-        this.http = http;
-        var peertube = properties.peertube();
-        var dailymotion = properties.dailymotion();
-        var playback = properties.playback();
-        this.envOrigins = peertube.instanceUrl() + "," + peertube.allowedOrigins();
-        this.dailymotionClientId = dailymotion.clientId();
-        this.dailymotionClientSecret = dailymotion.clientSecret();
-        this.dailymotionPlayerId =
-                DAILYMOTION_PLAYER_ID.matcher(dailymotion.playerId()).matches()
-                        ? dailymotion.playerId()
-                        : "";
-        this.readinessTimeoutMs = Math.max(2000, Math.min(120000, playback.readinessTimeoutMs()));
-        this.maxRetries = Math.max(0, Math.min(5, playback.maxRetries()));
-    }
-
-    @lombok.Value
-    static class Probe {
-        boolean up;
-        String code;
+        this.responses = responses;
+        this.monitor = monitor;
+        this.verifier = verifier;
+        this.events = events;
+        this.origins = origins;
+        this.readinessTimeoutMs = properties.getPlayback().getReadinessTimeoutMs();
+        this.maxRetries = properties.getPlayback().getMaxRetries();
     }
 
     // ---------- providers ----------
 
-    private Set<String> approvedOrigins() {
-        var origins = new LinkedHashSet<String>();
-        for (String value : (envOrigins + "," + queries.approvedOrigins()).split(",")) {
-            if (value.isBlank()) continue;
-            try {
-                origins.add(VideoUrls.normalizeOrigin(value));
-            } catch (ResponseStatusException ignored) {
-                /* skip invalid configured value */
-            }
-        }
-        return origins;
-    }
-
-    private Map<String, Object> present(Map<String, Object> row) {
-        var out = new LinkedHashMap<String, Object>(row);
-        String code = (String) row.get("provider_code");
-        try {
-            JsonNode config = mapper.readTree((String) row.get("configuration"));
-            out.remove("configuration");
-            if (code.equals(PEERTUBE)) {
-                var origins = new ArrayList<>(approvedOrigins());
-                out.put("allowed_origins", origins);
-            }
-            out.put("config_keys", config.size());
-        } catch (IOException exception) {
-            out.remove("configuration");
-        }
-        boolean account =
-                code.equals(DAILYMOTION)
-                        && !dailymotionClientId.isBlank()
-                        && !dailymotionClientSecret.isBlank();
-        out.put("account_configured", account);
-        out.put("upload_quota", null);
-        boolean apiUpload = uploads.configured(code);
-        out.put("auto_upload_available", apiUpload);
-        if (code.equals(PEERTUBE)) out.put("account_configured", apiUpload);
-        String playerEvents =
-                switch (code) {
-                    case PEERTUBE -> "embed_api";
-                    case DAILYMOTION -> "iframe_postmessage_unverified";
-                    default -> "none";
-                };
-        out.put(
-                "capabilities",
-                new Capabilities(
-                        true, true, true, apiUpload, true, playerEvents, code.equals(PEERTUBE)));
-        return out;
-    }
-
-    private ProviderResponse providerResponse(Map<String, Object> row) {
-        return videoMapper.provider(present(row));
-    }
-
     @Override
     public List<ProviderResponse> providers() {
-        return repository.providers().stream().map(this::providerResponse).toList();
+        return repository.providers().stream().map(responses::provider).toList();
     }
 
     @Override
     public ProviderResponse getProvider(long id) {
-        return providerResponse(repository.provider(id));
+        return responses.provider(repository.provider(id));
     }
 
     @Override
     public List<ProviderHealthResponse> health() {
-        return queries.health().stream().map(videoMapper::health).toList();
+        return repository.health().stream().map(responses::health).toList();
     }
 
     @Transactional
     @Override
     public ProviderResponse updateProvider(long id, ProviderUpdate update) {
-        var current = repository.provider(id);
-        String code = (String) current.get("provider_code");
-        if (update.getPriority() != null) checkPriority(update.getPriority());
+        String code = repository.providerCode(id);
+
+        // Validate every provided field before writing anything.
+        if (update.getPriority() != null)
+            checkPriority(update.getPriority(), HttpErrorCode.VALIDATION_FAILED.name());
         String name = update.getDisplay_name();
-        if (name != null && (name.isEmpty() || name.length() > 50))
-            throw bad("Display name must be 1 to 50 characters");
-        if (update.getAllowed_origins() != null && !code.equals(PEERTUBE))
-            throw bad("Only PeerTube has approved origins");
-        String config = null;
-        if (update.getAllowed_origins() != null) {
-            if (update.getAllowed_origins().size() > 20) throw bad("At most 20 approved origins");
-            var normalized = new LinkedHashSet<String>();
-            for (String origin : update.getAllowed_origins())
-                normalized.add(VideoUrls.normalizeOrigin(origin));
-            try {
-                config = mapper.writeValueAsString(Map.of("allowed_origins", normalized));
-            } catch (IOException exception) {
-                throw bad("Invalid origins");
-            }
+        if (name != null && (name.isEmpty() || name.length() > MAX_PROVIDER_NAME)) {
+            throw ApiException.badRequest(
+                    "Display name must be 1 to %d characters".formatted(MAX_PROVIDER_NAME));
         }
-        queries.updateProvider(
-                id,
-                update.getEnabled(),
-                update.getPriority(),
-                name,
-                update.getManual_upload_enabled(),
-                config);
-        return providerResponse(repository.provider(id));
+        if (update.getAllowed_origins() != null && !code.equals(PEERTUBE)) {
+            throw ApiException.badRequest("Only PeerTube has approved origins");
+        }
+
+        return responses.provider(
+                repository.updateProvider(
+                        id, update, origins.configuration(update.getAllowed_origins())));
     }
 
     @Override
     public ProviderTestResponse testProvider(long id) {
-        var row = repository.provider(id);
-        Probe probe = probe((String) row.get("provider_code"));
-        recordHealth(id, probe);
-        queries.updateConnection(id, probe.isUp() ? "OK" : "FAILED");
+        var probe = monitor.probe(repository.providerCode(id));
         return new ProviderTestResponse(
-                probe.isUp(), probe.getCode(), providerResponse(repository.provider(id)));
-    }
-
-    private Probe probe(String code) {
-        try {
-            return switch (code) {
-                case DAILYMOTION ->
-                        probeEndpoint(
-                                DAILYMOTION_API + "/videos?limit=1",
-                                false,
-                                status -> status == 200);
-                case RUMBLE -> probeEndpoint("https://rumble.com/", false, status -> status < 500);
-                default -> probePeerTube();
-            };
-        } catch (ResponseStatusException exception) {
-            return new Probe(false, "blocked_address");
-        } catch (IOException exception) {
-            return new Probe(false, "unreachable");
-        } catch (InterruptedException exception) {
-            Thread.currentThread().interrupt();
-            return new Probe(false, "interrupted");
-        }
-    }
-
-    private Probe probeEndpoint(String url, boolean checkAddress, IntPredicate isUp)
-            throws IOException, InterruptedException {
-        int status = http.get(URI.create(url), checkAddress).statusCode();
-        return new Probe(isUp.test(status), "http_" + status);
-    }
-
-    private Probe probePeerTube() throws IOException, InterruptedException {
-        var origins = approvedOrigins();
-        if (origins.isEmpty()) return new Probe(false, NO_INSTANCE_CONFIGURED);
-        Probe last = new Probe(false, "unreachable");
-        for (String origin : origins) {
-            last = probeEndpoint(origin + "/api/v1/config", true, status -> status == 200);
-            if (last.isUp()) return last;
-        }
-        return last;
-    }
-
-    private void recordHealth(long providerId, Probe probe) {
-        if (NO_INSTANCE_CONFIGURED.equals(probe.getCode())) {
-            // Nothing to monitor yet: not an outage.
-            queries.saveHealth(providerId, "UNKNOWN", 0, probe.getCode());
-            return;
-        }
-        int failures = probe.isUp() ? 0 : queries.failureCount(providerId) + 1;
-        String status = probe.isUp() ? "UP" : failures >= 3 ? "DOWN" : "DEGRADED";
-        queries.saveHealth(providerId, status, failures, probe.isUp() ? null : probe.getCode());
-    }
-
-    /**
-     * Scheduled provider-level monitoring: one lightweight request per enabled provider per
-     * interval.
-     */
-    @Scheduled(fixedDelayString = "${PROVIDER_HEALTH_INTERVAL_MS:300000}", initialDelay = 20000)
-    void checkHealth() {
-        for (var provider : repository.enabledProviders()) {
-            recordHealth(provider.getId(), probe(provider.getProviderCode()));
-        }
-    }
-
-    @Scheduled(fixedRate = 60000)
-    void clearEventRate() {
-        eventRate.clear();
+                probe.isUp(), probe.getCode(), responses.provider(monitor.recordManual(id, probe)));
     }
 
     // ---------- source validation and CRUD ----------
 
     @Override
     public ValidationResponse validate(Validate request) {
-        Parsed parsed = VideoUrls.parse(request.getProvider(), request.getUrl(), approvedOrigins());
-        Verification check =
+        Parsed parsed = VideoUrls.parse(request.getProvider(), request.getUrl(), origins.all());
+        var check =
                 Boolean.TRUE.equals(request.getCheck())
-                        ? remoteCheck(parsed)
-                        : new Verification(null, null);
-        return new ValidationResponse(
-                true,
-                parsed.getProvider(),
-                parsed.getExternalId(),
-                embed(parsed.getProvider(), parsed.getEmbedUrl(), parsed.getExternalId()),
-                parsed.getSourceUrl(),
-                check.verified(),
-                check.message(),
-                check.durationSeconds(),
-                check.title());
-    }
-
-    private record Verification(
-            Boolean verified, String message, Integer durationSeconds, String title) {
-        Verification(Boolean verified, String message) {
-            this(verified, message, null, null);
-        }
-
-        static Verification fromMetadata(
-                Boolean verified, String message, JsonNode metadata, String titleField) {
-            return new Verification(
-                    verified,
-                    message,
-                    metadata.hasNonNull("duration") ? metadata.get("duration").asInt() : null,
-                    metadata.hasNonNull(titleField) ? metadata.get(titleField).asText() : null);
-        }
-    }
-
-    /** Best-effort check against the provider's public metadata. */
-    private Verification remoteCheck(Parsed parsed) {
-        try {
-            return switch (parsed.getProvider()) {
-                case DAILYMOTION -> checkDailymotion(parsed.getExternalId());
-                case PEERTUBE -> checkPeerTube(parsed);
-                default ->
-                        new Verification(
-                                null,
-                                "Rumble has no verified public metadata API; check the preview"
-                                        + " manually");
-            };
-        } catch (IOException | ResponseStatusException exception) {
-            return new Verification(null, "Provider could not be reached for verification");
-        } catch (InterruptedException exception) {
-            Thread.currentThread().interrupt();
-            return new Verification(null, "Verification interrupted");
-        }
-    }
-
-    private Verification checkDailymotion(String id) throws IOException, InterruptedException {
-        var response =
-                http.get(
-                        URI.create(
-                                DAILYMOTION_API
-                                        + "/video/"
-                                        + id
-                                        + "?fields=id,title,duration,allow_embed,status"),
-                        false);
-        int status = response.statusCode();
-        if (status != 200) {
-            return new Verification(
-                    false,
-                    status == 404
-                            ? "Dailymotion reports this video does not exist"
-                            : "Dailymotion returned HTTP " + status);
-        }
-        JsonNode metadata = mapper.readTree(response.body());
-        boolean embeddable =
-                metadata.path("allow_embed").asBoolean(false)
-                        && "published".equals(metadata.path("status").asText());
-        return Verification.fromMetadata(
-                embeddable,
-                embeddable
-                        ? "Video found on Dailymotion"
-                        : "Video exists but is not published or embedding is disabled",
-                metadata,
-                "title");
-    }
-
-    private Verification checkPeerTube(Parsed parsed) throws IOException, InterruptedException {
-        String embed = parsed.getEmbedUrl();
-        String origin = embed.substring(0, embed.indexOf(PEERTUBE_EMBED_PATH));
-        var response =
-                http.get(URI.create(origin + PEERTUBE_VIDEO_API + parsed.getExternalId()), true);
-        if (response.statusCode() != 200)
-            return new Verification(
-                    false, "PeerTube instance returned HTTP " + response.statusCode());
-        return Verification.fromMetadata(
-                true,
-                "Video found on the PeerTube instance",
-                mapper.readTree(response.body()),
-                "name");
-    }
-
-    /**
-     * Dailymotion's current embeds need a Player ID created in the owner's Dailymotion account;
-     * without one the legacy embed URL (which Dailymotion redirects to its player endpoint) is used
-     * and may be refused.
-     */
-    private String embed(String provider, String stored, String externalId) {
-        if (DAILYMOTION.equals(provider) && !dailymotionPlayerId.isEmpty()) {
-            return "https://geo.dailymotion.com/player/"
-                    + dailymotionPlayerId
-                    + ".html?video="
-                    + externalId;
-        }
-        return stored;
-    }
-
-    private List<Map<String, Object>> withEmbeds(List<Map<String, Object>> rows) {
-        var out = new ArrayList<Map<String, Object>>();
-        for (var row : rows) {
-            var copy = new LinkedHashMap<>(row);
-            copy.put(
-                    "embed_url",
-                    embed(
-                            (String) row.get("provider"),
-                            (String) row.get("embed_url"),
-                            (String) row.get("external_video_id")));
-            out.add(copy);
-        }
-        return out;
+                        ? verifier.check(parsed)
+                        : SourceVerifier.Verification.of(null, null);
+        return responses.validation(parsed, check);
     }
 
     @Override
     public List<SourceResponse> adminSources(long id) {
-        if (!repository.movieExists(id)) throw missing();
-        return withEmbeds(repository.movieSources(id)).stream().map(videoMapper::source).toList();
+        return repository.movieSources(id).stream().map(responses::source).toList();
     }
 
     @Transactional
     @Override
     public SourceResponse addSource(long id, SourceInput input) {
-        if (!repository.movieExists(id)) throw missing();
-        Parsed parsed = VideoUrls.parse(input.getProvider(), input.getUrl(), approvedOrigins());
+        repository.requireMovie(id);
+        Parsed parsed = VideoUrls.parse(input.getProvider(), input.getUrl(), origins.all());
         var provider = repository.findProvider(parsed.getProvider());
-        if (queries.sourceExists(id, parsed.getEmbedUrl())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "This video source is already added to the movie");
+        if (repository.sourceExists(id, parsed.getEmbedUrl())) {
+            throw ApiException.conflict("This video source is already added to the movie");
         }
+
+        // Priority and name default to the provider's own.
         int priority = input.getPriority() == null ? provider.getPriority() : input.getPriority();
-        checkPriority(priority);
+        checkPriority(priority, HttpErrorCode.INVALID_VIDEO_SOURCE.name());
         String name =
                 input.getDisplay_name() == null || input.getDisplay_name().isBlank()
                         ? provider.getDisplayName()
                         : input.getDisplay_name();
-        if (name.length() > 80) throw bad("Display name is too long");
-        long created =
-                queries.createSource(
+        if (name.length() > MAX_SOURCE_NAME) {
+            throw ApiException.badRequest(
+                    HttpErrorCode.INVALID_VIDEO_SOURCE.name(), "Display name is too long");
+        }
+
+        return responses.source(
+                repository.addSource(
                         id,
-                        provider.getId(),
-                        parsed.getExternalId(),
-                        parsed.getSourceUrl(),
-                        parsed.getEmbedUrl(),
+                        provider.getProviderId(),
+                        parsed,
                         name,
                         priority,
-                        input.getEnabled() == null || input.getEnabled());
-        return videoMapper.source(repository.source(created));
+                        input.getEnabled() == null || input.getEnabled()));
     }
 
     @Transactional
     @Override
     public SourceResponse updateSource(long id, long sourceId, SourceUpdate input) {
         repository.source(id, sourceId);
-        if (input.getPriority() != null) checkPriority(input.getPriority());
+        if (input.getPriority() != null)
+            checkPriority(input.getPriority(), HttpErrorCode.INVALID_VIDEO_SOURCE.name());
         String name = input.getDisplay_name();
-        if (name != null && (name.isEmpty() || name.length() > 80))
-            throw bad("Display name must be 1 to 80 characters");
-        queries.updateSource(sourceId, name, input.getPriority(), input.getEnabled());
-        return videoMapper.source(repository.source(sourceId));
+        if (name != null && (name.isEmpty() || name.length() > MAX_SOURCE_NAME)) {
+            throw ApiException.badRequest(
+                    HttpErrorCode.INVALID_VIDEO_SOURCE.name(),
+                    "Display name must be 1 to %d characters".formatted(MAX_SOURCE_NAME));
+        }
+        return responses.source(repository.updateSource(sourceId, input));
     }
 
     @Override
@@ -468,81 +184,38 @@ public class VideoServiceImpl implements VideoService {
                 VideoUrls.parse(
                         (String) source.get("provider"),
                         (String) source.get("source_url"),
-                        approvedOrigins());
-        var check = remoteCheck(parsed);
-        queries.verifySource(sourceId, String.valueOf(check.verified()), check.durationSeconds());
-        return new SourceVerificationResponse(
-                check.verified(),
-                check.message(),
-                check.durationSeconds(),
-                check.title(),
-                videoMapper.source(repository.source(sourceId)));
+                        origins.all());
+        var check = verifier.check(parsed);
+        var updated =
+                repository.saveVerification(
+                        sourceId, check.getVerified(), check.getDurationSeconds());
+        return responses.verification(updated, check);
     }
 
     @Transactional
     @Override
     public SourceResponse deleteSource(long id, long sourceId) {
-        var deleted = queries.deleteSource(sourceId, id);
-        if (deleted == null) throw missing();
-        return videoMapper.source(deleted);
+        return responses.source(repository.deleteSource(id, sourceId));
     }
 
     // ---------- public ----------
 
     @Override
     public PlaybackResponse publicSources(long id) {
-        return cache.read(
-                "providers:" + id,
-                new com.fasterxml.jackson.core.type.TypeReference<>() {},
-                () -> availableSources(id));
-    }
-
-    private PlaybackResponse availableSources(long id) {
-        var sources =
-                withEmbeds(repository.publicSources(id)).stream()
-                        .map(videoMapper::playbackSource)
-                        .toList();
+        var sources = repository.publicSources(id).stream().map(responses::playbackSource).toList();
         return new PlaybackResponse(new PlaybackConfig(readinessTimeoutMs, maxRetries), sources);
     }
 
     @Override
-    public void playbackEvent(PlaybackEvent event, String clientAddress) {
-        if (eventRate.merge(clientAddress, 1, Integer::sum) > 120)
-            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Slow down");
-        if (event.getMovie_id() == null
-                || event.getEvent_type() == null
-                || !PLAYBACK_EVENTS.contains(event.getEvent_type())
-                || (event.getError_code() != null
-                        && !PLAYBACK_ERROR_CODE.matcher(event.getError_code()).matches()))
-            throw bad("Invalid playback event");
-        int stored =
-                queries.storePlayback(
-                        event.getMovie_id(),
-                        event.getSource_id(),
-                        event.getEvent_type(),
-                        event.getError_code());
-        if (stored == 0) throw missing();
-        if (event.getSource_id() != null
-                && (event.getEvent_type().equals("ready")
-                        || event.getEvent_type().equals("playing"))) {
-            queries.markPlayed(event.getSource_id(), event.getMovie_id());
+    public void playbackEvent(PlaybackEvent event) {
+        events.record(event);
+    }
+
+    private static void checkPriority(int priority, String code) {
+        if (priority < MIN_PRIORITY || priority > MAX_PRIORITY) {
+            throw ApiException.badRequest(
+                    code,
+                    "Priority must be between %d and %d".formatted(MIN_PRIORITY, MAX_PRIORITY));
         }
-    }
-
-    @Scheduled(cron = "0 17 3 * * *")
-    void prunePlaybackEvents() {
-        queries.prunePlaybackEvents();
-    }
-
-    private static void checkPriority(int priority) {
-        if (priority < 1 || priority > 1000) throw bad("Priority must be between 1 and 1000");
-    }
-
-    private static ResponseStatusException missing() {
-        return new ResponseStatusException(HttpStatus.NOT_FOUND, "Record not found");
-    }
-
-    private static ResponseStatusException bad(String message) {
-        return new ResponseStatusException(HttpStatus.BAD_REQUEST, message);
     }
 }

@@ -3,6 +3,9 @@ package com.shadowtools.free.support;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.free.config.WebIntegrationProperties;
+import java.beans.ConstructorProperties;
+import lombok.AllArgsConstructor;
+import lombok.Value;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -80,7 +83,7 @@ public abstract class ApiTestSupport {
             if (key != null) req.header("X-API-Key", key);
             if (token != null) req.header("Authorization", "Bearer " + token);
             if (owner != null)
-                req.header("X-Account", owner).header("X-Service-Token", web.bridge());
+                req.header("X-Account", owner).header("X-Service-Token", web.getBridge());
             if (body != null)
                 req.contentType(MediaType.APPLICATION_JSON).content(JSON.writeValueAsString(body));
             var response = mvc.perform(req).andReturn().getResponse();
@@ -122,7 +125,13 @@ public abstract class ApiTestSupport {
     }
 
     /** A created key together with the owner that manages it. */
-    public record TestKey(String owner, long id, String secret) {
+    @Value
+    @AllArgsConstructor(onConstructor_ = @ConstructorProperties({"owner", "id", "secret"}))
+    public static class TestKey {
+        String owner;
+        long id;
+        String secret;
+
         public String path() {
             return "api-keys/" + id;
         }

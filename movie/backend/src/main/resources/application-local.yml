@@ -42,6 +42,8 @@ jwt:
   expiration: "${ACCESS_TOKEN_TTL_MS:300000}"
   refresh-token-expiration: "${REFRESH_TOKEN_TTL_MS:604800000}"
   secret: "${JWT_SECRET:shadowmovies-local-development-jwt-signing-only}"
+  issuer: "${JWT_ISSUER:shadowmovies}"
+  prune-interval-ms: "${SESSION_PRUNE_INTERVAL_MS:3600000}"
 springdoc:
   api-docs:
     enabled: "${SWAGGER_ENABLED:${deployment.swagger-default:false}}"
@@ -51,6 +53,9 @@ springdoc:
 app:
   video:
     dailymotion:
+      api-url: "${DAILYMOTION_API_URL:https://api.dailymotion.com}"
+      oauth-url: "${DAILYMOTION_OAUTH_URL:https://oauth2.dailymotion.com/v2/token}"
+      player-url: "${DAILYMOTION_PLAYER_URL:https://geo.dailymotion.com/player}"
       client-id: "${DAILYMOTION_CLIENT_ID:}"
       client-secret: "${DAILYMOTION_CLIENT_SECRET:}"
       player-id: "${DAILYMOTION_PLAYER_ID:}"
@@ -60,18 +65,63 @@ app:
       allowed-origins: "${PEERTUBE_ALLOWED_ORIGINS:}"
       upload-token: "${PEERTUBE_UPLOAD_TOKEN:}"
       upload-channel: "${PEERTUBE_UPLOAD_CHANNEL:0}"
+    rumble:
+      home-url: "${RUMBLE_HOME_URL:https://rumble.com/}"
     playback:
       readiness-timeout-ms: "${PLAYBACK_READINESS_TIMEOUT_MS:15000}"
       max-retries: "${PLAYBACK_MAX_RETRIES:1}"
+      event-retention-days: "${PLAYBACK_EVENT_RETENTION_DAYS:30}"
     upload:
       max-bytes: "${VIDEO_UPLOAD_MAX_BYTES:-1}"
+      concurrent-uploads: "${VIDEO_UPLOAD_CONCURRENT:2}"
+      max-title-length: "${VIDEO_UPLOAD_MAX_TITLE_LENGTH:120}"
+    http:
+      # The CONNECT proxy must enforce public destinations when opening each connection.
+      egress-proxy-host: "${VIDEO_EGRESS_PROXY_HOST:}"
+      egress-proxy-port: "${VIDEO_EGRESS_PROXY_PORT:3128}"
+      health-connect-timeout-ms: "${VIDEO_HTTP_HEALTH_CONNECT_TIMEOUT_MS:4000}"
+      upload-connect-timeout-ms: "${VIDEO_HTTP_UPLOAD_CONNECT_TIMEOUT_MS:5000}"
+      probe-timeout-ms: "${VIDEO_HTTP_PROBE_TIMEOUT_MS:6000}"
+      request-timeout-ms: "${VIDEO_HTTP_REQUEST_TIMEOUT_MS:20000}"
+      multipart-timeout-minutes: "${VIDEO_HTTP_MULTIPART_TIMEOUT_MINUTES:8}"
+      response-limit-bytes: "${VIDEO_HTTP_RESPONSE_LIMIT_BYTES:262144}"
+      user-agent: "${VIDEO_HTTP_USER_AGENT:ShadowMovies-health/1.0}"
+    schedule:
+      health-interval-ms: "${PROVIDER_HEALTH_INTERVAL_MS:300000}"
+      health-initial-delay-ms: "${PROVIDER_HEALTH_INITIAL_DELAY_MS:20000}"
+      prune-cron: "${PLAYBACK_EVENT_PRUNE_CRON:0 17 3 * * *}"
+      provider-failure-threshold: "${PROVIDER_FAILURE_THRESHOLD:3}"
   media:
+    cleanup-interval-ms: "${MEDIA_CLEANUP_INTERVAL_MS:5000}"
     middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
+    connect-timeout-ms: "${MEDIA_CONNECT_TIMEOUT_MS:2000}"
+    read-timeout-ms: "${MEDIA_READ_TIMEOUT_MS:30000}"
     key: "${MEDIA_KEY:shadowmovies-local-project-key-development-only}"
-  public-cache:
-    ttl-seconds: "${CACHE_TTL_SECONDS:90}"
+  catalog:
+    public-page-size: "${CATALOG_PUBLIC_PAGE_SIZE:24}"
+    featured-size: "${CATALOG_FEATURED_SIZE:6}"
+    trending-size: "${CATALOG_TRENDING_SIZE:8}"
+    row-size: "${CATALOG_ROW_SIZE:8}"
+    featured-group: "${CATALOG_FEATURED_GROUP:Featured}"
+    trending-group: "${CATALOG_TRENDING_GROUP:Trending}"
+  logging:
+    max-body-length: "${LOG_MAX_BODY_LENGTH:500}"
+    mask: "${LOG_MASK:***}"
+  security:
+    secure-cookies: "${SESSION_SECURE_COOKIES:false}"
+    trusted-proxies: "${AUTH_TRUSTED_PROXIES:}"
+    allowed-origins: "${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}"
+    bcrypt-strength: "${BCRYPT_STRENGTH:12}"
   admin:
     email: "${APP_ADMIN_EMAIL:phatmenghor19@gmail.com}"
     password: "${APP_ADMIN_PASSWORD:88889999}"
+logging:
+  level:
+    root: "${LOG_LEVEL_ROOT:INFO}"
+    com.movie: "${LOG_LEVEL_APP:INFO}"
+    org.springframework: "${LOG_LEVEL_SPRING:WARN}"
+    org.hibernate: "${LOG_LEVEL_HIBERNATE:WARN}"
+    org.apache.catalina: "${LOG_LEVEL_TOMCAT:WARN}"
+    org.apache.tomcat: "${LOG_LEVEL_TOMCAT:WARN}"
 deployment:
   swagger-default: "${DEPLOYMENT_SWAGGER_DEFAULT:true}"

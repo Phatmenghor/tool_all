@@ -1,5 +1,6 @@
 package com.movie.shared;
 
+import com.movie.shared.enums.EntityStatus;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -53,7 +54,7 @@ class MappersTest {
         row.put("display_name", displayName);
         row.put("role", role);
         row.put("role_name", "Role name");
-        row.put("enabled", enabled);
+        row.put("status", enabled ? "ACTIVE" : "INACTIVE");
         row.put("profile", profile);
         row.put("last_login_at", Timestamp.from(Instant.EPOCH));
         row.put("created_at", Timestamp.from(Instant.EPOCH));
@@ -74,8 +75,8 @@ class MappersTest {
         var user = assembler.toResponse(userRow("Jane", "EDITOR", true, json));
 
         assertEquals("Jane", user.getDisplayName());
-        assertEquals("ACTIVE", user.getStatus());
-        assertTrue(user.isEnabled() && user.isAdminAccess() && user.isHasPassword());
+        assertEquals(EntityStatus.ACTIVE, user.getStatus());
+        assertTrue(user.isAdminAccess() && user.isHasPassword());
         assertEquals("LOCAL", user.getAuthProvider());
         assertEquals("Role name", user.getRoleName());
         assertEquals(Instant.EPOCH, user.getLastLoginAt());
@@ -89,7 +90,7 @@ class MappersTest {
     void userAssemblerDerivesNameStatusAndAdminAccess() {
         var disabled = assembler.toResponse(userRow(null, "ADMIN", false, "{}"));
         assertEquals("jane.doe", disabled.getDisplayName());
-        assertEquals("INACTIVE", disabled.getStatus());
+        assertEquals(EntityStatus.INACTIVE, disabled.getStatus());
         assertFalse(disabled.isAdminAccess());
         assertNull(disabled.getAvatarUrl());
 
@@ -183,18 +184,18 @@ class MappersTest {
         category.setSortOrder(3);
         category.setImageUrl("/media/x");
         var response = CATALOG.category(category);
-        assertEquals(4L, response.id());
-        assertEquals("ល្ខោន", response.name_km());
-        assertEquals(3, response.sort_order());
-        assertEquals("/media/x", response.image_url());
+        assertEquals(4L, response.getId());
+        assertEquals("ល្ខោន", response.getName_km());
+        assertEquals(3, response.getSort_order());
+        assertEquals("/media/x", response.getImage_url());
 
         var type = new MovieType();
         type.setCatalogId(5L);
-        type.setStatus("INACTIVE");
-        assertEquals("INACTIVE", CATALOG.movieType(type).status());
+        type.setStatus(EntityStatus.INACTIVE);
+        assertEquals("INACTIVE", CATALOG.movieType(type).getStatus());
         var group = new MovieGroup();
         group.setCatalogId(6L);
-        assertEquals(6L, CATALOG.group(group).id());
+        assertEquals(6L, CATALOG.group(group).getId());
     }
 
     @Test

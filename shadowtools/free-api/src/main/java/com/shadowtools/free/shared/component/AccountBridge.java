@@ -12,7 +12,7 @@ public class AccountBridge {
     private final String bridge;
 
     public AccountBridge(WebIntegrationProperties properties) {
-        this.bridge = properties.bridge();
+        this.bridge = properties.getBridge();
     }
 
     public String owner(HttpServletRequest r) {

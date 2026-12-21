@@ -1,8 +1,26 @@
 package com.movie.config;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.context.properties.bind.DefaultValue;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
+import lombok.Getter;
+import lombok.Setter;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
+
+/** Resource Storage connection ({@code app.media}); every value comes from the YAML profile. */
+@Getter
+@Setter
+@Validated
 @ConfigurationProperties("app.media")
-public record MediaIntegrationProperties(
-        @DefaultValue("http://localhost:8390") String middlewareUrl, String key) {}
+public class MediaIntegrationProperties {
+    @NotBlank private String middlewareUrl;
+    @NotBlank private String key;
+
+    @Min(1)
+    private int connectTimeoutMs;
+
+    @Min(1)
+    private int readTimeoutMs;
+}

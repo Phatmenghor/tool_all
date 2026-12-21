@@ -17,7 +17,15 @@ import java.util.function.Function;
 /** In-memory HTTP transport for {@code RestClient} tests; records every request. */
 public final class StubTransport implements ClientHttpRequestFactory {
     /** A recorded request. */
-    public record Sent(HttpMethod method, URI uri, HttpHeaders headers, String body) {}
+    /** Captured request sent to the stub transport. */
+    @lombok.Value
+    @lombok.experimental.Accessors(fluent = true)
+    public static class Sent {
+        HttpMethod method;
+        URI uri;
+        HttpHeaders headers;
+        String body;
+    }
 
     private final List<Sent> sent = new ArrayList<>();
     private Function<Sent, MockClientHttpResponse> responder = request -> json(HttpStatus.OK, "{}");

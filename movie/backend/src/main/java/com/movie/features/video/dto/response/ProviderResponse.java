@@ -2,6 +2,8 @@ package com.movie.features.video.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import com.movie.shared.enums.EntityStatus;
+
 import lombok.Value;
 
 import java.time.Instant;
@@ -13,7 +15,7 @@ public class ProviderResponse {
     long id;
     String provider_code;
     String display_name;
-    boolean enabled;
+    EntityStatus status;
     int priority;
     boolean manual_upload_enabled;
     boolean auto_upload_available;

@@ -83,10 +83,10 @@ class GoogleTokenVerifierTest {
                                         CLIENT,
                                         true,
                                         600_000));
-        assertEquals("1234567890", id.sub());
-        assertEquals("Person@Gmail.com", id.email());
-        assertEquals("Person", id.name());
-        assertEquals("https://img/p.png", id.picture());
+        assertEquals("1234567890", id.getSub());
+        assertEquals("Person@Gmail.com", id.getEmail());
+        assertEquals("Person", id.getName());
+        assertEquals("https://img/p.png", id.getPicture());
         // the short issuer form is accepted too, and a string "true" for email_verified
         assertNotNull(
                 verifier(CLIENT)

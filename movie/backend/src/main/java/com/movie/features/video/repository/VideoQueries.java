@@ -15,8 +15,8 @@ public interface VideoQueries
         extends Repository<VideoProvider, Long>, JpaSpecificationExecutor<VideoProvider> {
     String PROVIDERS =
             """
-            SELECT p.id, p.provider_code, p.display_name, p.enabled, p.priority, CAST(p.configuration AS text) AS configuration,
-            p.manual_upload_enabled, p.auto_upload_available, p.connection_status, p.last_verified_at,
+            SELECT p.id, p.provider_code, p.display_name, p.status, p.priority, CAST(p.configuration AS text) AS configuration,
+            p.manual_upload_enabled, p.connection_status, p.last_verified_at,
             COALESCE(h.health_status,'UNKNOWN') AS health_status, COALESCE(h.failure_count,0) AS failure_count,
             h.last_error_code, h.last_checked_at
             FROM video_providers p LEFT JOIN video_provider_health h ON h.provider_id=p.id\
@@ -59,7 +59,7 @@ public interface VideoQueries
                     COALESCE(h.health_status,'UNKNOWN') AS health
                     FROM movie_video_sources s JOIN video_providers p ON p.id=s.provider_id
                     LEFT JOIN video_provider_health h ON h.provider_id=p.id
-                    WHERE s.movie_id=:id AND s.enabled AND p.enabled AND s.status<>'BROKEN'
+                    WHERE s.movie_id=:id AND s.enabled AND p.status='ACTIVE' AND s.status<>'BROKEN'
                     ORDER BY (COALESCE(h.health_status,'UNKNOWN')='DOWN'), s.priority, p.priority, s.id
                     """,
             nativeQuery = true)
@@ -77,7 +77,7 @@ public interface VideoQueries
     @Query(
             value =
                     """
-                    SELECT p.id AS provider_id, p.provider_code, p.enabled, COALESCE(h.health_status,'UNKNOWN') AS health_status,
+                    SELECT p.id AS provider_id, p.provider_code, p.status, COALESCE(h.health_status,'UNKNOWN') AS health_status,
                     COALESCE(h.failure_count,0) AS failure_count, h.last_error_code, h.last_checked_at,
                     (SELECT count(*) FROM movie_video_sources s WHERE s.provider_id=p.id) AS sources,
                     (SELECT count(*) FROM movie_video_sources s WHERE s.provider_id=p.id AND s.status='BROKEN') AS broken_sources
@@ -91,14 +91,14 @@ public interface VideoQueries
     @Query(
             value =
                     """
-                    UPDATE video_providers SET enabled=COALESCE(:enabled,enabled), priority=COALESCE(:priority,priority),
+                    UPDATE video_providers SET status=COALESCE(:status,status), priority=COALESCE(:priority,priority),
                     display_name=COALESCE(:name,display_name), manual_upload_enabled=COALESCE(:manual,manual_upload_enabled),
-                    configuration=COALESCE(CAST(:configuration AS jsonb),configuration), updated_at=now() WHERE id=:id
+                    configuration=COALESCE(CAST(:configuration AS jsonb),configuration), updated_at=now(), version=version+1 WHERE id=:id
                     """,
             nativeQuery = true)
     void updateProvider(
             long id,
-            Boolean enabled,
+            String status,
             Integer priority,
             String name,
             Boolean manual,
@@ -119,19 +119,21 @@ public interface VideoQueries
             value =
                     """
                     INSERT INTO video_provider_health(provider_id,health_status,failure_count,last_error_code,last_checked_at,updated_at)
-                    VALUES (:id,:status,:failures,:reason,now(),now()) ON CONFLICT(provider_id)
-                    DO UPDATE SET health_status=EXCLUDED.health_status, failure_count=EXCLUDED.failure_count,
+                    VALUES (:id,CASE WHEN :outcome='FAILED' THEN
+                        CASE WHEN :threshold=1 THEN 'DOWN' ELSE 'DEGRADED' END
+                        ELSE :outcome END, CASE WHEN :outcome='FAILED' THEN 1 ELSE 0 END,
+                        :reason,now(),now()) ON CONFLICT(provider_id)
+                    DO UPDATE SET health_status=CASE WHEN :outcome='FAILED' THEN
+                        CASE WHEN video_provider_health.failure_count >= :threshold - 1
+                            THEN 'DOWN' ELSE 'DEGRADED' END
+                        ELSE :outcome END,
+                    failure_count=CASE WHEN :outcome='FAILED' THEN
+                        LEAST(CAST(video_provider_health.failure_count AS bigint) + 1, 2147483647)
+                        ELSE 0 END,
                     last_error_code=EXCLUDED.last_error_code, last_checked_at=now(), updated_at=now()
                     """,
             nativeQuery = true)
-    void saveHealth(long id, String status, int failures, String reason);
-
-    @Query(
-            value =
-                    "SELECT COALESCE((SELECT failure_count FROM video_provider_health WHERE"
-                            + " provider_id=:id),0)",
-            nativeQuery = true)
-    int failureCount(long id);
+    void saveHealth(long id, String outcome, int threshold, String reason);
 
     @Query(
             value =
@@ -211,20 +213,7 @@ public interface VideoQueries
     @Transactional
     @Modifying
     @Query(
-            value =
-                    """
-                    UPDATE movie_video_sources SET last_success_at=now(), status=CASE WHEN status='BROKEN' THEN 'UNVERIFIED' ELSE status END
-                    WHERE id=:id AND movie_id=:movie
-                    """,
+            value = "DELETE FROM video_playback_events WHERE created_at < :cutoff",
             nativeQuery = true)
-    void markPlayed(long id, long movie);
-
-    @Transactional
-    @Modifying
-    @Query(
-            value =
-                    "DELETE FROM video_playback_events WHERE created_at < now() - interval '30"
-                            + " days'",
-            nativeQuery = true)
-    void prunePlaybackEvents();
+    void prunePlaybackEvents(java.time.Instant cutoff);
 }
