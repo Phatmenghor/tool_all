@@ -2,7 +2,7 @@ package com.movie.features.video;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.movie.shared.component.VideoUrls;
+import com.movie.features.middleware.providers.component.VideoUrls;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.web.server.ResponseStatusException;

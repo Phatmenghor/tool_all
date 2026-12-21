@@ -6,8 +6,8 @@ import static com.movie.shared.constant.VideoConstants.MAX_ORIGINS;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.config.VideoIntegrationProperties;
 import com.movie.exception.ApiException;
+import com.movie.features.middleware.providers.component.VideoUrls;
 import com.movie.features.video.repository.VideoQueries;
-import com.movie.shared.component.VideoUrls;
 
 import lombok.extern.slf4j.Slf4j;
 

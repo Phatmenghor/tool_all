@@ -48,6 +48,7 @@ export type PlaybackSource = {
   priority: number;
   duration_seconds: number | null;
   health: "UNKNOWN" | "UP" | "DEGRADED" | "DOWN";
+  image_url?: string | null;
 };
 export type PlaybackConfig = { readinessTimeoutMs: number; maxRetries: number };
 export const mediaMiddleware = () =>

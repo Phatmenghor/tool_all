@@ -1,6 +1,5 @@
-package com.movie.shared.component;
+package com.movie.features.middleware.providers.component;
 
-import com.movie.exception.ApiException;
 import static com.movie.shared.constant.VideoConstants.VIDEO_EXTENSIONS;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -8,11 +7,12 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.config.VideoIntegrationProperties;
+import com.movie.exception.ApiException;
 
-import org.springframework.http.MediaType;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 

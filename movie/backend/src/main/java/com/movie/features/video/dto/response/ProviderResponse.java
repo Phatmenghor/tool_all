@@ -1,7 +1,6 @@
 package com.movie.features.video.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
 import com.movie.shared.enums.EntityStatus;
 
 import lombok.Value;

@@ -1,5 +1,6 @@
 "use client";
 import { AppButton } from "@/components/custom";
+import { AppImage } from "@/components/custom/app-image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/context/i18n-provider";
 import type { PlaybackConfig, PlaybackSource } from "@/catalog";
@@ -298,6 +299,14 @@ export function Player({ movieId, title, sources, config }: Props) {
               }
               onClick={() => choose(source)}
             >
+              {source.image_url && (
+                <AppImage
+                  alt=""
+                  src={source.image_url}
+                  size="sm"
+                  className="h-6 w-10 rounded object-cover"
+                />
+              )}
               {t("player.server", {
                 number: formatNumber(index + 1),
                 name: source.display_name,

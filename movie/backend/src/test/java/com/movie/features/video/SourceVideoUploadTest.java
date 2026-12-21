@@ -7,15 +7,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.movie.config.VideoIntegrationProperties;
 import com.movie.config.VideoIntegrationProperties.Dailymotion;
 import com.movie.config.VideoIntegrationProperties.PeerTube;
 import com.movie.features.masterdata.repository.MovieRepository;
-import com.movie.features.video.component.ProviderUploadClient;
+import com.movie.features.middleware.providers.component.DailymotionClient;
+import com.movie.features.middleware.providers.component.PeerTubeClient;
+import com.movie.features.middleware.providers.component.VideoProviderHttp;
+import com.movie.features.middleware.providers.service.impl.VideoProviderIntegrationImpl;
+import com.movie.features.video.component.SourceVideoUpload;
 import com.movie.features.video.dto.request.UploadRequest;
 import com.movie.features.video.repository.VideoQueries;
 import com.movie.features.video.repository.VideoRepository;
-import com.movie.features.video.service.impl.ProviderUploadServiceImpl;
-import com.movie.shared.component.VideoProviderHttp;
 import com.movie.support.Fake;
 import com.movie.support.Props;
 
@@ -34,7 +37,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Provider upload rules: configuration, validation and the Dailymotion and PeerTube flows. */
-class ProviderUploadServiceTest {
+class SourceVideoUploadTest {
     private static final String PEERTUBE_UUID = "123e4567-e89b-12d3-a456-426614174000";
     private static final MockMultipartFile VIDEO =
             new MockMultipartFile("file", "a.mp4", "video/mp4", new byte[] {1, 2, 3});
@@ -95,8 +98,7 @@ class ProviderUploadServiceTest {
                 }
             };
 
-    private ProviderUploadServiceImpl service(
-            Dailymotion dailymotion, PeerTube peertube, long maxBytes) {
+    private SourceVideoUpload service(Dailymotion dailymotion, PeerTube peertube, long maxBytes) {
         var queries = Fake.of(VideoQueries.class).on("exists", args -> uploadEnabled).build();
         var movies =
                 Fake.of(MovieRepository.class)
@@ -107,14 +109,30 @@ class ProviderUploadServiceTest {
         var properties =
                 Props.video(
                         dailymotion, peertube, Props.playback(15000, 1), Props.upload(maxBytes));
-        return new ProviderUploadServiceImpl(
+        return new SourceVideoUpload(
                 new VideoRepository(queries, movies),
                 multipart,
                 properties,
-                new ProviderUploadClient(properties, http));
+                integration(properties, http));
     }
 
-    private ProviderUploadServiceImpl configured() {
+    private static VideoProviderIntegrationImpl integration(
+            VideoIntegrationProperties properties, VideoProviderHttp http) {
+        var json = new ObjectMapper();
+        return new VideoProviderIntegrationImpl(
+                new DailymotionClient(http, json, properties),
+                new PeerTubeClient(http, json, properties),
+                http,
+                properties);
+    }
+
+    private VideoProviderIntegrationImpl integration(Dailymotion dailymotion, PeerTube peerTube) {
+        return integration(
+                Props.video(dailymotion, peerTube, Props.playback(15000, 1), Props.upload(-1)),
+                http);
+    }
+
+    private SourceVideoUpload configured() {
         return service(
                 Props.dailymotion("id", "secret", "", "profile1"),
                 Props.peertube("https://tube.example.org", "", "token", 2),
@@ -132,26 +150,25 @@ class ProviderUploadServiceTest {
 
     @Test
     void configurationIsPerProvider() {
-        var service = configured();
-
-        assertTrue(service.configured("DAILYMOTION"));
-        assertTrue(service.configured("PEERTUBE"));
-        assertFalse(service.configured("RUMBLE"));
+        var service =
+                integration(
+                        Props.dailymotion("id", "secret", "", "profile1"),
+                        Props.peertube("https://tube.example.org", "", "token", 2));
+        assertTrue(service.uploadConfigured("DAILYMOTION"));
+        assertTrue(service.uploadConfigured("PEERTUBE"));
+        assertFalse(service.uploadConfigured("RUMBLE"));
+        var unconfigured = Props.peertube("", "", "", 0);
         assertFalse(
-                service(Props.dailymotion("", "", "", ""), Props.peertube("", "", "", 0), -1)
-                        .configured("DAILYMOTION"));
+                integration(Props.dailymotion("", "", "", ""), unconfigured)
+                        .uploadConfigured("DAILYMOTION"));
         assertFalse(
-                service(
-                                Props.dailymotion("id", "secret", "", "bad profile!"),
-                                Props.peertube("", "", "", 0),
-                                -1)
-                        .configured("DAILYMOTION"));
+                integration(Props.dailymotion("id", "secret", "", "bad profile!"), unconfigured)
+                        .uploadConfigured("DAILYMOTION"));
         assertFalse(
-                service(
+                integration(
                                 Props.dailymotion("", "", "", ""),
-                                Props.peertube("https://t.example.org", "", "token", 0),
-                                -1)
-                        .configured("PEERTUBE"));
+                                Props.peertube("https://t.example.org", "", "token", 0))
+                        .uploadConfigured("PEERTUBE"));
     }
 
     @Test
@@ -258,11 +275,11 @@ class ProviderUploadServiceTest {
                         Props.playback(15000, 1),
                         Props.upload(-1));
         var service =
-                new ProviderUploadServiceImpl(
+                new SourceVideoUpload(
                         new VideoRepository(queries, movies),
                         new MultipartProperties(),
                         properties,
-                        new ProviderUploadClient(properties, failing));
+                        integration(properties, failing));
 
         assertStatus(502, () -> service.upload(7, request("DAILYMOTION", "T", VIDEO)));
     }

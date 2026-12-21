@@ -6,11 +6,10 @@ import static com.movie.shared.constant.VideoConstants.PEERTUBE;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.movie.config.VideoIntegrationProperties;
+import com.movie.features.middleware.providers.dto.Parsed;
+import com.movie.features.middleware.providers.dto.Verification;
+import com.movie.features.middleware.providers.service.VideoProviderIntegration;
 import com.movie.features.video.component.ApprovedOrigins;
-import com.movie.features.video.component.SourceVerifier;
-import com.movie.features.video.component.SourceVerifier.Verification;
-import com.movie.features.video.dto.Parsed;
 import com.movie.features.video.dto.response.Capabilities;
 import com.movie.features.video.dto.response.PlaybackSource;
 import com.movie.features.video.dto.response.ProviderHealthResponse;
@@ -18,7 +17,6 @@ import com.movie.features.video.dto.response.ProviderResponse;
 import com.movie.features.video.dto.response.SourceResponse;
 import com.movie.features.video.dto.response.SourceVerificationResponse;
 import com.movie.features.video.dto.response.ValidationResponse;
-import com.movie.features.video.service.ProviderUploadService;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,9 +36,7 @@ public class VideoResponseAssembler {
     private final VideoMapper mapper;
     private final ObjectMapper json;
     private final ApprovedOrigins origins;
-    private final SourceVerifier verifier;
-    private final ProviderUploadService uploads;
-    private final VideoIntegrationProperties properties;
+    private final VideoProviderIntegration integration;
 
     public SourceResponse source(Map<String, Object> row) {
         return mapper.source(withEmbed(row));
@@ -68,17 +64,9 @@ public class VideoResponseAssembler {
             log.warn("Unreadable configuration for provider {}", code);
         }
 
-        var dailymotion = properties.getDailymotion();
-        boolean account =
-                code.equals(DAILYMOTION)
-                        && !dailymotion.getClientId().isBlank()
-                        && !dailymotion.getClientSecret().isBlank();
-        out.put("account_configured", account);
-        out.put("upload_quota", null);
-
-        boolean apiUpload = uploads.configured(code);
+        boolean apiUpload = integration.uploadConfigured(code);
         out.put("auto_upload_available", apiUpload);
-        if (code.equals(PEERTUBE)) out.put("account_configured", apiUpload);
+        out.put("account_configured", integration.accountConfigured(code));
 
         String playerEvents =
                 switch (code) {
@@ -98,7 +86,8 @@ public class VideoResponseAssembler {
                 true,
                 parsed.getProvider(),
                 parsed.getExternalId(),
-                verifier.embed(parsed.getProvider(), parsed.getEmbedUrl(), parsed.getExternalId()),
+                integration.embed(
+                        parsed.getProvider(), parsed.getEmbedUrl(), parsed.getExternalId()),
                 parsed.getSourceUrl(),
                 check.getVerified(),
                 check.getMessage(),
@@ -120,7 +109,7 @@ public class VideoResponseAssembler {
         var copy = new LinkedHashMap<>(row);
         copy.put(
                 "embed_url",
-                verifier.embed(
+                integration.embed(
                         (String) row.get("provider"),
                         (String) row.get("embed_url"),
                         (String) row.get("external_video_id")));

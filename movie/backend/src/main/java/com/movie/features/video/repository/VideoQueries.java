@@ -8,11 +8,14 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 
 public interface VideoQueries
-        extends Repository<VideoProvider, Long>, JpaSpecificationExecutor<VideoProvider> {
+        extends Repository<VideoProvider, UUID>, JpaSpecificationExecutor<VideoProvider> {
     String PROVIDERS =
             """
             SELECT p.id, p.provider_code, p.display_name, p.status, p.priority, CAST(p.configuration AS text) AS configuration,
@@ -24,13 +27,13 @@ public interface VideoQueries
     String SOURCE_COLUMNS =
             """
             SELECT s.id, s.movie_id, p.provider_code AS provider, s.provider_id, s.external_video_id, s.source_url, s.embed_url,
-            s.display_name, s.priority, s.enabled, s.status, s.duration_seconds, s.last_checked_at, s.last_success_at
+            s.display_name, s.priority, s.enabled, s.status, s.duration_seconds, s.last_checked_at, s.last_success_at, s.image_url
             """;
     String SOURCES =
             SOURCE_COLUMNS
                     + "FROM movie_video_sources s JOIN video_providers p ON p.id=s.provider_id";
 
-    java.util.Optional<VideoProvider> findByProviderCode(String code);
+    Optional<VideoProvider> findByProviderCode(String code);
 
     @Query(value = PROVIDERS + " ORDER BY p.priority, p.id", nativeQuery = true)
     List<Map<String, Object>> providers();
@@ -54,8 +57,24 @@ public interface VideoQueries
 
     @Query(
             value =
+                    SOURCES
+                            + " JOIN movies m ON m.id=s.movie_id WHERE s.id=:id AND"
+                            + " s.movie_id=:movieId AND NOT m.is_deleted FOR UPDATE OF s",
+            nativeQuery = true)
+    Map<String, Object> lockMovieSource(long movieId, long id);
+
+    @Modifying
+    @Query(
+            value =
+                    "UPDATE movie_video_sources SET image_url=:imageUrl, updated_at=now() WHERE"
+                            + " id=:id",
+            nativeQuery = true)
+    void updateArtwork(long id, String imageUrl);
+
+    @Query(
+            value =
                     """
-                    SELECT s.id, p.provider_code AS provider, s.display_name, s.embed_url, s.external_video_id, s.priority, s.duration_seconds,
+                    SELECT s.id, p.provider_code AS provider, s.display_name, s.embed_url, s.external_video_id, s.priority, s.duration_seconds, s.image_url,
                     COALESCE(h.health_status,'UNKNOWN') AS health
                     FROM movie_video_sources s JOIN video_providers p ON p.id=s.provider_id
                     LEFT JOIN video_provider_health h ON h.provider_id=p.id
@@ -215,5 +234,5 @@ public interface VideoQueries
     @Query(
             value = "DELETE FROM video_playback_events WHERE created_at < :cutoff",
             nativeQuery = true)
-    void prunePlaybackEvents(java.time.Instant cutoff);
+    void prunePlaybackEvents(Instant cutoff);
 }

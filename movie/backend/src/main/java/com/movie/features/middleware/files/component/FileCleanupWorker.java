@@ -37,11 +37,11 @@ public class FileCleanupWorker {
 
         try {
             storage.delete(asset.getId());
-            asset.markDeleted(Instant.now());
+            asset.markDeleted();
         } catch (ApiException | RestClientException error) {
             if (error instanceof ApiException api
                     && api.getStatusCode().value() == HttpStatus.NOT_FOUND.value()) {
-                asset.markDeleted(Instant.now());
+                asset.markDeleted();
             } else {
                 asset.recordCleanupAttempt(Instant.now());
                 log.warn("Image cleanup retry scheduled ({})", error.getClass().getSimpleName());

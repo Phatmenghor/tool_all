@@ -41,7 +41,7 @@ public interface FileAssetRepository extends JpaRepository<FileAsset, UUID> {
             value =
                     """
                     INSERT INTO movie_media_assets(asset_id, pending) VALUES (:id, TRUE)
-                    ON CONFLICT (asset_id) DO UPDATE SET pending = NOT movie_media_assets.deleted
+                    ON CONFLICT (asset_id) DO UPDATE SET pending = NOT movie_media_assets.is_deleted
                     """,
             nativeQuery = true)
     void queueCleanup(UUID id);
@@ -50,7 +50,7 @@ public interface FileAssetRepository extends JpaRepository<FileAsset, UUID> {
             value =
                     """
                     SELECT * FROM movie_media_assets
-                    WHERE pending AND NOT deleted
+                    WHERE pending AND NOT is_deleted
                     ORDER BY attempted_at NULLS FIRST, asset_id
                     LIMIT 1 FOR UPDATE SKIP LOCKED
                     """,
@@ -65,6 +65,8 @@ public interface FileAssetRepository extends JpaRepository<FileAsset, UUID> {
                         UNION ALL
                         SELECT 1 FROM users WHERE NOT is_deleted AND (
                             lower(avatar_url) LIKE concat('%/', CAST(:id AS text)) OR lower(cover_url) LIKE concat('%/', CAST(:id AS text)))
+                        UNION ALL
+                        SELECT 1 FROM movie_video_sources WHERE lower(image_url) LIKE concat('%/', CAST(:id AS text))
                     )
                     """,
             nativeQuery = true)

@@ -1,9 +1,9 @@
-package com.movie.shared.component;
+package com.movie.features.middleware.providers.component;
 
 import static com.movie.shared.constant.VideoConstants.*;
 
 import com.movie.exception.ApiException;
-import com.movie.features.video.dto.Parsed;
+import com.movie.features.middleware.providers.dto.Parsed;
 import com.movie.shared.constant.HttpErrorCode;
 
 import java.net.InetAddress;
@@ -124,7 +124,7 @@ public final class VideoUrls {
     public static URI https(String value) {
         try {
             var uri = URI.create(value);
-            if (value.length() <= 2048
+            if (value.length() <= MAX_VIDEO_URL_LENGTH
                     && "https".equalsIgnoreCase(uri.getScheme())
                     && uri.getHost() != null
                     && uri.getUserInfo() == null

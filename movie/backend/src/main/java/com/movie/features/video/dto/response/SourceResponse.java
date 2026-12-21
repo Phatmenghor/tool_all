@@ -23,4 +23,5 @@ public class SourceResponse {
     Integer duration_seconds;
     Instant last_checked_at;
     Instant last_success_at;
+    String image_url;
 }

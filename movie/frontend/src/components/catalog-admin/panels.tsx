@@ -15,6 +15,7 @@ import {
   AppSelect,
   AppTextarea,
 } from "@/components/custom";
+import { AppImage } from "@/components/custom/app-image";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
@@ -29,6 +30,7 @@ import { apiDelete, apiGet, apiPost, apiPut } from "@/utils/axios/api";
 import type { ApiResponse } from "@/lib/api-contract";
 import { axiosClientWithAuth } from "@/utils/axios";
 import { getErrorMessage } from "@/lib/errors";
+import { uploadMulti } from "@/lib/media-client";
 
 type Source = {
   id: number;
@@ -41,6 +43,7 @@ type Source = {
   status: string;
   duration_seconds: number | null;
   last_checked_at: string | null;
+  image_url: string | null;
 };
 type Validation = {
   valid: boolean;
@@ -443,6 +446,15 @@ export function SourceManager({
       await apiPut<Source, typeof body>(base + "/" + source.id, body);
       showToast.success(t("notifications.saved"));
     });
+  const updateArtwork = (source: Source, file?: File) =>
+    run(async () => {
+      const image_url = file ? (await uploadMulti(file)).md : "";
+      await apiPut<Source, { image_url: string }>(
+        base + "/" + source.id + "/image",
+        { image_url },
+      );
+      showToast.success(t("notifications.saved"));
+    });
   const verify = (source: Source) =>
     run(async () => {
       const result = await apiPost<{ verified: boolean | null }>(
@@ -500,6 +512,49 @@ export function SourceManager({
                 <div className="text-xs text-muted-foreground">
                   {source.provider}
                 </div>
+              </div>
+            ),
+          },
+          {
+            key: "artwork",
+            label: t("media.thumbnail"),
+            render: (source) => (
+              <div className="grid gap-1">
+                {source.image_url && (
+                  <AppImage
+                    alt=""
+                    src={source.image_url}
+                    size="sm"
+                    className="h-10 w-16 rounded object-cover"
+                  />
+                )}
+                {canManageSources && (
+                  <>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      aria-label={t("media.thumbnail") + " · " + source.display_name}
+                      className="max-w-40 text-xs"
+                      disabled={busy}
+                      onChange={(event) => {
+                        const file = event.currentTarget.files?.[0];
+                        event.currentTarget.value = "";
+                        if (file) void updateArtwork(source, file);
+                      }}
+                    />
+                    {source.image_url && (
+                      <AppButton
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        disabled={busy}
+                        onClick={() => void updateArtwork(source)}
+                      >
+                        {t("common.remove")}
+                      </AppButton>
+                    )}
+                  </>
+                )}
               </div>
             ),
           },

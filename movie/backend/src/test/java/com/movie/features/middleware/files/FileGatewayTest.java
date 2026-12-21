@@ -261,7 +261,7 @@ class FileGatewayTest {
                         .getStatusCode()
                         .value());
         assertEquals(0, transport.sent().size());
-        assertFalse(stored.get(TestData.ID).isDeleted());
+        assertFalse(stored.get(TestData.ID).getIsDeleted());
 
         referenced.clear();
         transport.respondWith(
@@ -271,7 +271,7 @@ class FileGatewayTest {
                 assertThrows(ApiException.class, () -> service.delete(TestData.ID))
                         .getStatusCode()
                         .value());
-        assertTrue(stored.get(TestData.ID).isDeleted());
+        assertTrue(stored.get(TestData.ID).getIsDeleted());
         assertNotNull(stored.get(TestData.ID).getDeletedAt());
     }
 
@@ -284,18 +284,18 @@ class FileGatewayTest {
         referenced.add(TestData.ID);
         worker.process();
         assertEquals(0, transport.sent().size());
-        assertFalse(asset.isDeleted());
+        assertFalse(asset.getIsDeleted());
 
         referenced.clear();
         transport.respondWith(HttpStatus.SERVICE_UNAVAILABLE, "{}");
         worker.process();
         assertNotNull(asset.getAttemptedAt());
-        assertFalse(asset.isDeleted());
+        assertFalse(asset.getIsDeleted());
 
         transport.respondWith(
                 HttpStatus.NOT_FOUND, "{\"success\":false,\"data\":{\"errorCode\":\"NOT_FOUND\"}}");
         worker.process();
-        assertTrue(asset.isDeleted());
+        assertTrue(asset.getIsDeleted());
     }
 
     private static FileService fakeUploads() {

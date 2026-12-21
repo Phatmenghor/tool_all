@@ -1,12 +1,12 @@
 package com.movie.features.video;
 
-import com.movie.support.Props;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.movie.shared.component.VideoProviderHttp;
+import com.movie.features.middleware.providers.component.VideoProviderHttp;
+import com.movie.support.Props;
 import com.sun.net.httpserver.HttpServer;
 
 import org.junit.jupiter.api.AfterEach;

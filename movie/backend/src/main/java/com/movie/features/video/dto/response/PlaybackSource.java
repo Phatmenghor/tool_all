@@ -12,4 +12,5 @@ public class PlaybackSource {
     int priority;
     Integer duration_seconds;
     String health;
+    String image_url;
 }

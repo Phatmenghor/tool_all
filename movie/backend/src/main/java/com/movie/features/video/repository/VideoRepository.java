@@ -2,7 +2,7 @@ package com.movie.features.video.repository;
 
 import com.movie.exception.ApiException;
 import com.movie.features.masterdata.repository.MovieRepository;
-import com.movie.features.video.dto.Parsed;
+import com.movie.features.middleware.providers.dto.Parsed;
 import com.movie.features.video.dto.request.ProviderUpdate;
 import com.movie.features.video.dto.request.SourceUpdate;
 import com.movie.features.video.models.VideoProvider;
@@ -14,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
@@ -123,6 +124,15 @@ public class VideoRepository {
         return source(id);
     }
 
+    public Map<String, Object> lockMovieSource(long movieId, long id) {
+        return record(queries.lockMovieSource(movieId, id), HttpErrorCode.MOVIE_NOT_FOUND.name());
+    }
+
+    public Map<String, Object> updateArtwork(long id, String imageUrl) {
+        queries.updateArtwork(id, imageUrl);
+        return source(id);
+    }
+
     public Map<String, Object> saveVerification(long id, Boolean verified, Integer duration) {
         queries.verifySource(id, String.valueOf(verified), duration);
         return source(id);
@@ -130,6 +140,14 @@ public class VideoRepository {
 
     public Map<String, Object> deleteSource(long movieId, long id) {
         return record(queries.deleteSource(id, movieId), HttpErrorCode.MOVIE_NOT_FOUND.name());
+    }
+
+    public int storePlayback(long movieId, Long sourceId, String eventType, String errorCode) {
+        return queries.storePlayback(movieId, sourceId, eventType, errorCode);
+    }
+
+    public void prunePlaybackEvents(Instant cutoff) {
+        queries.prunePlaybackEvents(cutoff);
     }
 
     private static Map<String, Object> record(Map<String, Object> value) {

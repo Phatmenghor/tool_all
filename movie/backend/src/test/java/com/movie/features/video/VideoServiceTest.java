@@ -8,12 +8,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.features.masterdata.repository.MovieRepository;
+import com.movie.features.middleware.files.service.FileService;
+import com.movie.features.middleware.providers.component.DailymotionClient;
+import com.movie.features.middleware.providers.component.PeerTubeClient;
+import com.movie.features.middleware.providers.component.VideoProviderHttp;
+import com.movie.features.middleware.providers.service.impl.VideoProviderIntegrationImpl;
 import com.movie.features.video.component.ApprovedOrigins;
-import com.movie.features.video.component.PlaybackEvents;
 import com.movie.features.video.component.ProviderHealthMonitor;
-import com.movie.features.video.component.SourceVerifier;
 import com.movie.features.video.dto.request.PlaybackEvent;
 import com.movie.features.video.dto.request.ProviderUpdate;
+import com.movie.features.video.dto.request.SourceArtwork;
 import com.movie.features.video.dto.request.SourceInput;
 import com.movie.features.video.dto.request.SourceUpdate;
 import com.movie.features.video.dto.request.Validate;
@@ -22,9 +26,9 @@ import com.movie.features.video.mapper.VideoResponseAssembler;
 import com.movie.features.video.models.VideoProvider;
 import com.movie.features.video.repository.VideoQueries;
 import com.movie.features.video.repository.VideoRepository;
-import com.movie.features.video.service.ProviderUploadService;
-import com.movie.features.video.service.impl.VideoServiceImpl;
-import com.movie.shared.component.VideoProviderHttp;
+import com.movie.features.video.service.impl.VideoPlaybackServiceImpl;
+import com.movie.features.video.service.impl.VideoProviderServiceImpl;
+import com.movie.features.video.service.impl.VideoSourceServiceImpl;
 import com.movie.shared.enums.EntityStatus;
 import com.movie.support.Fake;
 import com.movie.support.Props;
@@ -60,7 +64,11 @@ class VideoServiceTest {
     private Exception httpFailure;
     private final List<URI> requested = new ArrayList<>();
 
-    private VideoServiceImpl service;
+    private VideoProviderServiceImpl providerService;
+    private VideoSourceServiceImpl sourceService;
+    private VideoPlaybackServiceImpl playbackService;
+    private final List<String> retiredArtwork = new ArrayList<>();
+    private String sourceArtwork;
 
     private final VideoProviderHttp http =
             new VideoProviderHttp(new ObjectMapper(), Props.video()) {
@@ -89,10 +97,10 @@ class VideoServiceTest {
                         2, "PEERTUBE", "{\"allowed_origins\":[\"https://tube.example.org\"]}"));
         providers.put(3L, VideoFixtures.provider(3, "RUMBLE", "{}"));
         sources.put(5L, VideoFixtures.source(5, 7, "DAILYMOTION"));
-        service = newService("", "");
+        configureServices("", "");
     }
 
-    private VideoServiceImpl newService(String playerId, String instanceUrl) {
+    private void configureServices(String playerId, String instanceUrl) {
         var queries =
                 Fake.of(VideoQueries.class)
                         .on("providers", args -> new ArrayList<>(providers.values()))
@@ -123,6 +131,21 @@ class VideoServiceTest {
                                 })
                         .on("sourceExists", args -> sourceExists)
                         .on(
+                                "lockMovieSource",
+                                args -> {
+                                    if (!Long.valueOf(7).equals(args[0])
+                                            || !Long.valueOf(5).equals(args[1])) return null;
+                                    var row = new HashMap<>(sources.get(5L));
+                                    row.put("image_url", sourceArtwork);
+                                    return row;
+                                })
+                        .on(
+                                "updateArtwork",
+                                args -> {
+                                    sourceArtwork = (String) args[1];
+                                    return null;
+                                })
+                        .on(
                                 "createSource",
                                 args -> {
                                     calls.add("create:" + java.util.Arrays.toString(args));
@@ -132,7 +155,15 @@ class VideoServiceTest {
                         .on("verifySource", args -> calls.add("verify:" + args[1] + ":" + args[2]))
                         .on("deleteSource", args -> sources.get(args[0]))
                         .on("movieSources", args -> new ArrayList<>(sources.values()))
-                        .on("source", args -> sources.get(args[0]))
+                        .on(
+                                "source",
+                                args -> {
+                                    var row = sources.get(args[0]);
+                                    if (row == null) return null;
+                                    var response = new HashMap<>(row);
+                                    response.put("image_url", sourceArtwork);
+                                    return response;
+                                })
                         .on("movieSource", args -> sources.get(args[1]))
                         .on("publicSources", args -> List.of(publicRow()))
                         .on(
@@ -146,10 +177,6 @@ class VideoServiceTest {
                 Fake.of(MovieRepository.class)
                         .on("existsByMovieIdAndIsDeletedFalse", args -> movies.contains(args[0]))
                         .build();
-        ProviderUploadService uploads =
-                Fake.of(ProviderUploadService.class)
-                        .on("configured", args -> uploadConfigured)
-                        .build();
         var properties =
                 Props.video(
                         Props.dailymotion("id", "secret", playerId, "profile"),
@@ -158,21 +185,39 @@ class VideoServiceTest {
                         Props.upload(-1));
         var repository = new VideoRepository(queries, movieRepository);
         var origins = new ApprovedOrigins(queries, properties, new ObjectMapper());
-        var verifier = new SourceVerifier(http, new ObjectMapper(), properties);
-        return new VideoServiceImpl(
-                repository,
+        var json = new ObjectMapper();
+        var integration =
+                new VideoProviderIntegrationImpl(
+                        new DailymotionClient(http, json, properties),
+                        new PeerTubeClient(http, json, properties),
+                        http,
+                        properties) {
+                    @Override
+                    public boolean uploadConfigured(String provider) {
+                        return uploadConfigured;
+                    }
+                };
+        var responses =
                 new VideoResponseAssembler(
-                        Mappers.getMapper(VideoMapper.class),
-                        new ObjectMapper(),
-                        origins,
-                        verifier,
-                        uploads,
-                        properties),
-                properties,
-                new ProviderHealthMonitor(queries, repository, http, origins, properties),
-                verifier,
-                new PlaybackEvents(queries, properties),
-                origins);
+                        Mappers.getMapper(VideoMapper.class), json, origins, integration);
+        providerService =
+                new VideoProviderServiceImpl(
+                        repository,
+                        responses,
+                        new ProviderHealthMonitor(
+                                queries, repository, integration, origins, properties),
+                        origins);
+        var files =
+                Fake.of(FileService.class)
+                        .on("asset", args -> ((String) args[0]).isBlank() ? null : args[0])
+                        .on(
+                                "deleteReplacedPath",
+                                args -> retiredArtwork.add(args[0] + "->" + args[1]))
+                        .build();
+        sourceService =
+                new VideoSourceServiceImpl(
+                        repository, responses, integration, origins, files, null);
+        playbackService = new VideoPlaybackServiceImpl(repository, responses, properties);
     }
 
     private static VideoProvider providerEntity(String code) {
@@ -227,7 +272,7 @@ class VideoServiceTest {
         peertubeOrigins = "https://other.example.org";
         uploadConfigured = true;
 
-        var list = service.providers();
+        var list = providerService.providers();
 
         assertEquals(3, list.size());
         var peertube =
@@ -254,14 +299,14 @@ class VideoServiceTest {
 
     @Test
     void getProviderOrNotFound() {
-        assertEquals("RUMBLE", service.getProvider(3).getProvider_code());
-        assertEquals("none", service.getProvider(3).getCapabilities().getPlayer_events());
-        assertStatus(404, () -> service.getProvider(99));
+        assertEquals("RUMBLE", providerService.getProvider(3).getProvider_code());
+        assertEquals("none", providerService.getProvider(3).getCapabilities().getPlayer_events());
+        assertStatus(404, () -> providerService.getProvider(99));
     }
 
     @Test
     void healthMapsRows() {
-        var health = service.health();
+        var health = providerService.health();
 
         assertEquals(1, health.size());
         assertEquals(3, health.getFirst().getSources());
@@ -278,7 +323,7 @@ class VideoServiceTest {
                         true,
                         List.of("HTTPS://Tube.Example.org/", "https://tube.example.org"));
 
-        var result = service.updateProvider(2, update);
+        var result = providerService.updateProvider(2, update);
 
         assertEquals("PEERTUBE", result.getProvider_code());
         var saved = calls.getFirst();
@@ -290,29 +335,35 @@ class VideoServiceTest {
     void updateProviderRejectsInvalidChanges() {
         assertStatus(
                 400,
-                () -> service.updateProvider(2, new ProviderUpdate(null, 0, null, null, null)));
-        assertStatus(
-                400,
-                () -> service.updateProvider(2, new ProviderUpdate(null, 1001, null, null, null)));
-        assertStatus(
-                400,
-                () -> service.updateProvider(2, new ProviderUpdate(null, null, "", null, null)));
+                () ->
+                        providerService.updateProvider(
+                                2, new ProviderUpdate(null, 0, null, null, null)));
         assertStatus(
                 400,
                 () ->
-                        service.updateProvider(
+                        providerService.updateProvider(
+                                2, new ProviderUpdate(null, 1001, null, null, null)));
+        assertStatus(
+                400,
+                () ->
+                        providerService.updateProvider(
+                                2, new ProviderUpdate(null, null, "", null, null)));
+        assertStatus(
+                400,
+                () ->
+                        providerService.updateProvider(
                                 2, new ProviderUpdate(null, null, "n".repeat(51), null, null)));
         assertStatus(
                 400,
                 () ->
-                        service.updateProvider(
+                        providerService.updateProvider(
                                 1,
                                 new ProviderUpdate(
                                         null, null, null, null, List.of("https://a.example.org"))));
         assertStatus(
                 400,
                 () ->
-                        service.updateProvider(
+                        providerService.updateProvider(
                                 2,
                                 new ProviderUpdate(
                                         null,
@@ -325,7 +376,7 @@ class VideoServiceTest {
         assertStatus(
                 400,
                 () ->
-                        service.updateProvider(
+                        providerService.updateProvider(
                                 2,
                                 new ProviderUpdate(
                                         null,
@@ -336,14 +387,14 @@ class VideoServiceTest {
         assertStatus(
                 400,
                 () ->
-                        service.updateProvider(
+                        providerService.updateProvider(
                                 2,
                                 new ProviderUpdate(
                                         null, null, null, null, List.of("https://127.0.0.1"))));
         assertStatus(
                 404,
                 () ->
-                        service.updateProvider(
+                        providerService.updateProvider(
                                 99,
                                 new ProviderUpdate(EntityStatus.ACTIVE, null, null, null, null)));
         assertTrue(calls.isEmpty());
@@ -353,7 +404,7 @@ class VideoServiceTest {
 
     @Test
     void testProviderRecordsAnUpProvider() {
-        var result = service.testProvider(1);
+        var result = providerService.testProvider(1);
 
         assertTrue(result.isOk());
         assertEquals("http_200", result.getCode());
@@ -366,9 +417,9 @@ class VideoServiceTest {
     void failedProbesDegradeThenMarkTheProviderDown() {
         httpResponse = new VideoProviderHttp.Response(503, "");
 
-        service.testProvider(1);
+        providerService.testProvider(1);
         failureCount = 2;
-        service.testProvider(1);
+        providerService.testProvider(1);
 
         assertTrue(calls.contains("health:DEGRADED:1:http_503"));
         assertTrue(calls.contains("health:DOWN:3:http_503"));
@@ -378,38 +429,38 @@ class VideoServiceTest {
     @Test
     void probeFailuresAreClassified() {
         httpFailure = new IOException("boom");
-        assertEquals("unreachable", service.testProvider(1).getCode());
+        assertEquals("unreachable", providerService.testProvider(1).getCode());
 
         httpFailure = com.movie.exception.ApiException.badRequest("Blocked address");
-        assertEquals("blocked_address", service.testProvider(1).getCode());
+        assertEquals("blocked_address", providerService.testProvider(1).getCode());
     }
 
     @Test
     void rumbleIsUpForAnythingBelow500() {
         httpResponse = new VideoProviderHttp.Response(403, "");
 
-        assertTrue(service.testProvider(3).isOk());
+        assertTrue(providerService.testProvider(3).isOk());
         assertEquals("https://rumble.com/", requested.getFirst().toString());
     }
 
     @Test
     void peertubeProbeUsesApprovedOriginsAndHandlesNone() {
         peertubeOrigins = "https://tube.example.org";
-        var result = service.testProvider(2);
+        var result = providerService.testProvider(2);
         assertTrue(result.isOk());
         assertEquals("https://tube.example.org/api/v1/config", requested.getFirst().toString());
 
         peertubeOrigins = "";
-        var empty = newService("", "");
-        assertEquals("no_instance_configured", empty.testProvider(2).getCode());
+        configureServices("", "");
+        assertEquals("no_instance_configured", providerService.testProvider(2).getCode());
         assertTrue(calls.contains("health:UNKNOWN:0:no_instance_configured"));
     }
 
     @Test
     void peertubeInstanceUrlFromConfigurationIsApproved() {
-        var configured = newService("", "https://env.example.org");
+        configureServices("", "https://env.example.org");
 
-        configured.testProvider(2);
+        providerService.testProvider(2);
 
         assertEquals("https://env.example.org/api/v1/config", requested.getFirst().toString());
     }
@@ -418,7 +469,8 @@ class VideoServiceTest {
 
     @Test
     void validateNormalisesTheUrlWithoutARemoteCheck() {
-        var result = service.validate(new Validate("DAILYMOTION", "https://dai.ly/x8abcde", null));
+        var result =
+                sourceService.validate(new Validate("DAILYMOTION", "https://dai.ly/x8abcde", null));
 
         assertTrue(result.isValid());
         assertEquals("x8abcde", result.getExternal_video_id());
@@ -429,9 +481,9 @@ class VideoServiceTest {
 
     @Test
     void validateUsesThePlayerIdWhenConfigured() {
-        var withPlayer = newService("p123", "");
+        configureServices("p123", "");
 
-        var result = withPlayer.validate(new Validate("DAILYMOTION", "x8abcde", false));
+        var result = sourceService.validate(new Validate("DAILYMOTION", "x8abcde", false));
 
         assertEquals(
                 "https://geo.dailymotion.com/player/p123.html?video=x8abcde",
@@ -443,12 +495,12 @@ class VideoServiceTest {
         assertStatus(
                 400,
                 () ->
-                        service.validate(
+                        sourceService.validate(
                                 new Validate(
                                         "DAILYMOTION",
                                         "https://evil.example/video/x8abcde",
                                         null)));
-        assertStatus(400, () -> service.validate(new Validate("VIMEO", "abc", null)));
+        assertStatus(400, () -> sourceService.validate(new Validate("VIMEO", "abc", null)));
     }
 
     @Test
@@ -458,7 +510,7 @@ class VideoServiceTest {
                         200,
                         "{\"title\":\"Trailer\",\"duration\":90,\"allow_embed\":true,\"status\":\"published\"}");
 
-        var result = service.validate(new Validate("DAILYMOTION", "x8abcde", true));
+        var result = sourceService.validate(new Validate("DAILYMOTION", "x8abcde", true));
 
         assertTrue(result.getVerified());
         assertEquals(90, result.getDuration_seconds());
@@ -471,15 +523,16 @@ class VideoServiceTest {
         httpResponse =
                 new VideoProviderHttp.Response(
                         200, "{\"allow_embed\":false,\"status\":\"published\"}");
-        assertFalse(service.validate(new Validate("DAILYMOTION", "x8abcde", true)).getVerified());
+        assertFalse(
+                sourceService.validate(new Validate("DAILYMOTION", "x8abcde", true)).getVerified());
 
         httpResponse = new VideoProviderHttp.Response(404, "");
         assertEquals(
                 "Dailymotion reports this video does not exist",
-                service.validate(new Validate("DAILYMOTION", "x8abcde", true)).getMessage());
+                sourceService.validate(new Validate("DAILYMOTION", "x8abcde", true)).getMessage());
 
         httpFailure = new IOException("down");
-        var unreachable = service.validate(new Validate("DAILYMOTION", "x8abcde", true));
+        var unreachable = sourceService.validate(new Validate("DAILYMOTION", "x8abcde", true));
         assertNull(unreachable.getVerified());
         assertEquals("Provider could not be reached for verification", unreachable.getMessage());
     }
@@ -491,7 +544,7 @@ class VideoServiceTest {
                 new VideoProviderHttp.Response(
                         200, "{\"shortUUID\":\"abcdefgh1234\",\"name\":\"Clip\",\"duration\":12}");
         var peertube =
-                service.validate(
+                sourceService.validate(
                         new Validate("PEERTUBE", "https://tube.example.org/w/abcdefgh1234", true));
         assertTrue(peertube.getVerified());
         assertEquals("Clip", peertube.getTitle());
@@ -499,7 +552,7 @@ class VideoServiceTest {
                 "https://tube.example.org/api/v1/videos/abcdefgh1234",
                 requested.getLast().toString());
 
-        var rumble = service.validate(new Validate("RUMBLE", "v5abc12", true));
+        var rumble = sourceService.validate(new Validate("RUMBLE", "v5abc12", true));
         assertNull(rumble.getVerified());
         assertTrue(rumble.getMessage().startsWith("Rumble has no verified"));
     }
@@ -508,14 +561,14 @@ class VideoServiceTest {
 
     @Test
     void adminSourcesRequireAnExistingMovie() {
-        assertEquals(1, service.adminSources(7).size());
-        assertStatus(404, () -> service.adminSources(8));
+        assertEquals(1, sourceService.adminSources(7).size());
+        assertStatus(404, () -> sourceService.adminSources(8));
     }
 
     @Test
     void addSourceStoresTheParsedVideoWithProviderDefaults() {
         var created =
-                service.addSource(
+                sourceService.addSource(
                         7,
                         new SourceInput("DAILYMOTION", "https://dai.ly/x8abcde", null, null, null));
 
@@ -531,7 +584,7 @@ class VideoServiceTest {
 
     @Test
     void addSourceHonoursExplicitValues() {
-        service.addSource(7, new SourceInput("DAILYMOTION", "x8abcde", "Backup", 3, false));
+        sourceService.addSource(7, new SourceInput("DAILYMOTION", "x8abcde", "Backup", 3, false));
 
         assertTrue(calls.getFirst().contains("Backup, 3, false]"), calls.getFirst());
     }
@@ -541,22 +594,22 @@ class VideoServiceTest {
         assertStatus(
                 404,
                 () ->
-                        service.addSource(
+                        sourceService.addSource(
                                 8, new SourceInput("DAILYMOTION", "x8abcde", null, null, null)));
         assertStatus(
                 400,
                 () ->
-                        service.addSource(
+                        sourceService.addSource(
                                 7, new SourceInput("DAILYMOTION", "nonsense!", null, null, null)));
         assertStatus(
                 400,
                 () ->
-                        service.addSource(
+                        sourceService.addSource(
                                 7, new SourceInput("DAILYMOTION", "x8abcde", null, 2000, null)));
         assertStatus(
                 400,
                 () ->
-                        service.addSource(
+                        sourceService.addSource(
                                 7,
                                 new SourceInput(
                                         "DAILYMOTION", "x8abcde", "n".repeat(81), null, null)));
@@ -564,21 +617,24 @@ class VideoServiceTest {
         assertStatus(
                 409,
                 () ->
-                        service.addSource(
+                        sourceService.addSource(
                                 7, new SourceInput("DAILYMOTION", "x8abcde", null, null, null)));
         assertTrue(calls.isEmpty());
     }
 
     @Test
     void updateSourceValidatesAndSaves() {
-        assertEquals(5, service.updateSource(7, 5, new SourceUpdate("New", 2, false)).getId());
+        assertEquals(
+                5, sourceService.updateSource(7, 5, new SourceUpdate("New", 2, false)).getId());
         assertTrue(calls.contains("updateSource"));
-        assertStatus(400, () -> service.updateSource(7, 5, new SourceUpdate("", null, null)));
+        assertStatus(400, () -> sourceService.updateSource(7, 5, new SourceUpdate("", null, null)));
         assertStatus(
                 400,
-                () -> service.updateSource(7, 5, new SourceUpdate("n".repeat(81), null, null)));
-        assertStatus(400, () -> service.updateSource(7, 5, new SourceUpdate(null, 0, null)));
-        assertStatus(404, () -> service.updateSource(7, 99, new SourceUpdate(null, 1, null)));
+                () ->
+                        sourceService.updateSource(
+                                7, 5, new SourceUpdate("n".repeat(81), null, null)));
+        assertStatus(400, () -> sourceService.updateSource(7, 5, new SourceUpdate(null, 0, null)));
+        assertStatus(404, () -> sourceService.updateSource(7, 99, new SourceUpdate(null, 1, null)));
     }
 
     @Test
@@ -588,20 +644,20 @@ class VideoServiceTest {
                         200,
                         "{\"title\":\"T\",\"duration\":61,\"allow_embed\":true,\"status\":\"published\"}");
 
-        var result = service.verifySource(7, 5);
+        var result = sourceService.verifySource(7, 5);
 
         assertTrue(result.getVerified());
         assertEquals(61, result.getDuration_seconds());
         assertEquals(5, result.getSource().getId());
         assertTrue(calls.contains("verify:true:61"));
-        assertStatus(404, () -> service.verifySource(7, 99));
+        assertStatus(404, () -> sourceService.verifySource(7, 99));
     }
 
     @Test
     void verifySourceMarksMissingVideosBroken() {
         httpResponse = new VideoProviderHttp.Response(404, "");
 
-        var result = service.verifySource(7, 5);
+        var result = sourceService.verifySource(7, 5);
 
         assertFalse(result.getVerified());
         assertTrue(calls.contains("verify:false:null"));
@@ -609,15 +665,25 @@ class VideoServiceTest {
 
     @Test
     void deleteSourceReturnsTheDeletedRowOrNotFound() {
-        assertEquals(5, service.deleteSource(7, 5).getId());
-        assertStatus(404, () -> service.deleteSource(7, 99));
+        assertEquals(5, sourceService.deleteSource(7, 5).getId());
+        assertStatus(404, () -> sourceService.deleteSource(7, 99));
     }
 
     // ----- public playback -----
 
     @Test
+    void updatesAndClearsArtworkThroughTheFileService() {
+        String link = "/media/movie/2026-12/00000000-0000-0000-0000-000000000001";
+        assertStatus(404, () -> sourceService.updateArtwork(8, 5, new SourceArtwork(link)));
+        assertEquals(
+                link, sourceService.updateArtwork(7, 5, new SourceArtwork(link)).getImage_url());
+        assertNull(sourceService.updateArtwork(7, 5, new SourceArtwork("")).getImage_url());
+        assertTrue(retiredArtwork.contains(link + "->null"));
+    }
+
+    @Test
     void publicSourcesAreCachedAndCarryTheConfiguredPlaybackSettings() {
-        var playback = service.publicSources(7);
+        var playback = playbackService.publicSources(7);
 
         assertEquals(500, playback.getConfig().getReadinessTimeoutMs());
         assertEquals(9, playback.getConfig().getMaxRetries());
@@ -627,30 +693,31 @@ class VideoServiceTest {
 
     @Test
     void publicSourcesForAMissingMovieAreNotFound() {
-        assertStatus(404, () -> service.publicSources(8));
+        assertStatus(404, () -> playbackService.publicSources(8));
     }
 
     @Test
     void playbackEventsAreStoredWithoutMutatingSources() {
-        service.playbackEvent(event(7L, 5L, "playing", null));
-        service.playbackEvent(event(7L, null, "ready", null));
-        service.playbackEvent(event(7L, 5L, "error", "timeout"));
+        playbackService.playbackEvent(event(7L, 5L, "playing", null));
+        playbackService.playbackEvent(event(7L, null, "ready", null));
+        playbackService.playbackEvent(event(7L, 5L, "error", "timeout"));
 
         assertTrue(calls.isEmpty());
     }
 
     @Test
     void invalidPlaybackEventsAreRejected() {
-        assertStatus(400, () -> service.playbackEvent(event(null, null, "ready", null)));
-        assertStatus(400, () -> service.playbackEvent(event(7L, null, null, null)));
-        assertStatus(400, () -> service.playbackEvent(event(7L, null, "exploded", null)));
-        assertStatus(400, () -> service.playbackEvent(event(7L, null, "error", "Bad Code")));
+        assertStatus(400, () -> playbackService.playbackEvent(event(null, null, "ready", null)));
+        assertStatus(400, () -> playbackService.playbackEvent(event(7L, null, null, null)));
+        assertStatus(400, () -> playbackService.playbackEvent(event(7L, null, "exploded", null)));
+        assertStatus(
+                400, () -> playbackService.playbackEvent(event(7L, null, "error", "Bad Code")));
     }
 
     @Test
     void anEventForAnUnknownMovieIsNotFound() {
         stored = 0;
 
-        assertStatus(404, () -> service.playbackEvent(event(8L, null, "ready", null)));
+        assertStatus(404, () -> playbackService.playbackEvent(event(8L, null, "ready", null)));
     }
 }

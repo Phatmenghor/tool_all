@@ -51,6 +51,7 @@ app:
       "[DELETE /api/v1/admin/movies/{id}]": {requests: 90, seconds: 60}
       "[POST /api/v1/admin/movies/{id}/sources]": {requests: 90, seconds: 60}
       "[PUT /api/v1/admin/movies/{id}/sources/{sourceId}]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/movies/{id}/sources/{sourceId}/image]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/admin/movies/{id}/sources/{sourceId}]": {requests: 90, seconds: 60}
       "[POST /api/v1/admin/movies/{id}/sources/{sourceId}/verify]": {requests: 90, seconds: 60}
       "[POST /api/v1/admin/movies/{id}/sources/upload]": {requests: 20, seconds: 60}

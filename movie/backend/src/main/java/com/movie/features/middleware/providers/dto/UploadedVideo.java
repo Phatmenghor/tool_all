@@ -1,4 +1,4 @@
-package com.movie.features.video.dto.response;
+package com.movie.features.middleware.providers.dto;
 
 import lombok.Value;
 
