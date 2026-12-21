@@ -1,10 +1,4 @@
-# Your machine: database on localhost, images on disk, Swagger on.
-spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/movie
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD}
-
+# Your machine: images on disk, Swagger on, development keys.
 app:
   media:
     storage: FILE

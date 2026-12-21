@@ -1,10 +1,4 @@
-# Dev server: database on the shared network, images in the database, Swagger on.
-spring:
-  datasource:
-    url: jdbc:postgresql://postgres:5432/movie
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD}
-
+# Dev server: images in the database, Swagger on, development keys.
 app:
   media:
     storage: DATABASE

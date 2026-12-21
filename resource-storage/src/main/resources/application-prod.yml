@@ -1,10 +1,4 @@
-# Production: everything secret or host-specific comes from the environment, Swagger off.
-spring:
-  datasource:
-    url: ${DB_URL}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
-
+# Production: images on disk, Swagger off, keys come from the environment.
 app:
   media:
     storage: FILE

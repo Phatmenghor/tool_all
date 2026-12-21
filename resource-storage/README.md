@@ -4,7 +4,7 @@ Independent Spring Boot service for uploading, processing and delivering images.
 
 Run it from the repo root with `scripts/deploy/up.sh movie` (shared postgres and redis; port 8390). If Swagger is enabled, visit [Swagger UI](http://localhost:8490/swagger-ui/index.html).
 
-Pick the profile with `SPRING_PROFILES_ACTIVE` (`local` by default, `dev` or `prod`). `application.yml` holds what never changes between environments (port, limits, project). Each profile file holds only what differs: `local` uses the database on localhost, stores images on disk and enables Swagger; `dev` stores image bytes in PostgreSQL and enables Swagger; `prod` stores images on disk, turns Swagger off and reads `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `STORAGE_ADMIN_KEY` and optionally `STORAGE_BOOTSTRAP_PROJECT_KEY` from the environment.
+Pick the profile with `SPRING_PROFILES_ACTIVE` (`local` by default, `dev` or `prod`). `application.yml` holds what never changes between environments (port, limits, project). Each profile file holds only what differs: `local` uses the database on localhost, stores images on disk and enables Swagger; `dev` stores image bytes in PostgreSQL and enables Swagger; `prod` stores images on disk, turns Swagger off and reads `STORAGE_ADMIN_KEY` and optionally `STORAGE_BOOTSTRAP_PROJECT_KEY` from the environment. The database connection uses the same `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` in every profile (set in `application.yml`).
 
 ## Feature boundaries
 
