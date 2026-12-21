@@ -19,6 +19,7 @@ const CATEGORY_ENGINES: Record<ClientCategory, () => Promise<Record<string, Repo
   "video-tools": () => import("./video").then((m) => m.VIDEO_ENGINES),
   "audio-tools": () => import("./audio").then((m) => m.AUDIO_ENGINES),
   "document-office-tools": () => import("./office").then((m) => m.OFFICE_ENGINES),
+  "json-tools": () => import("./json").then((m) => m.JSON_ENGINES),
 };
 
 /** A form-driven tool: options in, JSON report out (rendered by the same KeyValueReport as server results). */

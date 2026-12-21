@@ -181,7 +181,7 @@ class JobApiTest extends AbstractApiTest {
         JsonNode d = body(mvc.perform(admin(get("/api/v1/admin/dashboard"))).andExpect(status().isOk()).andReturn()).path("data");
         assertThat(d.path("workerReachable").asBoolean()).isTrue();
         assertThat(d.path("jobsLast24h").asInt()).isGreaterThanOrEqualTo(1);
-        assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(147);
+        assertThat(d.path("toolsByStatus").path("READY").asInt()).isEqualTo(291);
         assertThat(d.path("topTools7d")).isNotEmpty();
     }
 

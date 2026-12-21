@@ -24,17 +24,17 @@ class CatalogApiTest extends AbstractApiTest {
     @Test
     void registryHoldsCuratedCategoriesAndToolsAllUsableOnPublic() throws Exception {
         JsonNode adminCats = body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn()).path("data");
-        assertThat(adminCats).hasSize(15);
+        assertThat(adminCats).hasSize(16);
         MvcResult allAdmin = mvc.perform(admin(post("/api/v1/admin/tools/all")).contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":100}")).andReturn();
-        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(147);
-        // the public site lists the 15 curated categories and 147 ready tools
+        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(291);
+        // the public site lists the 16 curated categories and 291 ready tools
         JsonNode cats = categories();
-        assertThat(cats).hasSize(15);
+        assertThat(cats).hasSize(16);
         int totalImpl = 0;
         for (JsonNode c : cats) totalImpl += c.path("implementedTools").asInt();
-        assertThat(totalImpl).isEqualTo(147);
+        assertThat(totalImpl).isEqualTo(291);
         MvcResult all = mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":100}")).andReturn();
-        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(147);
+        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(291);
     }
 
     @Test
@@ -117,7 +117,7 @@ class CatalogApiTest extends AbstractApiTest {
         assertThat(page.path("totalElements").asInt()).isEqualTo(22);
         JsonNode usableOnly = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"usableOnly\":true,\"pageSize\":100}")).andReturn()).path("data");
-        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(147);
+        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(291);
         mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":5000}")).andExpect(status().isBadRequest());
     }
 
@@ -241,7 +241,8 @@ class CatalogApiTest extends AbstractApiTest {
             Map.entry("data-csv-tools", new int[]{6, 0}), Map.entry("qr-barcode-tools", new int[]{6, 0}),
             Map.entry("calculator-tools", new int[]{10, 0}), Map.entry("unit-conversion-tools", new int[]{8, 0}),
             Map.entry("date-time-tools", new int[]{5, 0}), Map.entry("color-tools", new int[]{5, 0}),
-            Map.entry("security-privacy-tools", new int[]{5, 0}));
+            Map.entry("security-privacy-tools", new int[]{5, 0}),
+            Map.entry("json-tools", new int[]{144, 0}));
 
     @Test
     void everyCategoryHasTheExpectedClientAndServerSplit() throws Exception {
@@ -261,10 +262,10 @@ class CatalogApiTest extends AbstractApiTest {
                 seen++;
             }
         }
-        assertThat(seen).isEqualTo(147);
+        assertThat(seen).isEqualTo(291);
         assertThat(actual.keySet()).containsExactlyInAnyOrderElementsOf(STRATEGY_BY_CATEGORY.keySet());
         STRATEGY_BY_CATEGORY.forEach((cat, want) -> assertThat(actual.get(cat)).as(cat).containsExactly(want));
-        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(146);
+        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(290);
         assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(1);
     }
 
@@ -287,7 +288,7 @@ class CatalogApiTest extends AbstractApiTest {
                 "/loan-emi-calculator", "/timezone-converter", "/working-days-calculator", "/length-distance-converter",
                 "/temperature-converter", "/color-harmony-generator", "/aes-gcm-text-encryptor");
         assertThat(paths).doesNotContain("/summarize-pdf", "/optimize-pdf", "/blur-image");
-        assertThat(paths.stream().filter(p -> p.length() > 1).count()).isEqualTo(147);
+        assertThat(paths.stream().filter(p -> p.length() > 1).count()).isEqualTo(291);
     }
 
     @Test
@@ -321,7 +322,7 @@ class CatalogApiTest extends AbstractApiTest {
     @Test
     void localeParameterReturnsRealKhmerTranslationsWhenRequested() throws Exception {
         JsonNode khCats = body(mvc.perform(get("/api/v1/public/categories?lang=kh")).andExpect(status().isOk()).andReturn()).path("data");
-        assertThat(khCats).hasSize(15);
+        assertThat(khCats).hasSize(16);
         assertThat(khCats.get(0).path("name").asText()).isEqualTo("ឧបករណ៍ PDF");
         assertThat(khCats.get(1).path("name").asText()).isEqualTo("ឧបករណ៍រូបភាព");
         assertThat(khCats.get(2).path("name").asText()).isEqualTo("ឧបករណ៍អ្នកអភិវឌ្ឍន៍");

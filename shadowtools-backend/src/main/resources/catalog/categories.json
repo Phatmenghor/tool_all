@@ -168,5 +168,18 @@
     "description": "Security & Privacy Tools — Passwords, Hashes & Encryption \\",
     "seoDescription": "Security & Privacy Tools on ShadowTools: planned tools, coming soon.",
     "introContent": null
+  },
+  {
+    "id": "cat_json",
+    "order": 16,
+    "name": "JSON Tools",
+    "slug": "json-tools",
+    "icon": "Braces",
+    "status": "ACTIVE",
+    "plannedTools": 144,
+    "seoTitle": "Free JSON Tools - Formatter, Validator, Converter, Schema & Code Generator",
+    "description": "Free online JSON tools to format, validate, repair, compare, query and convert JSON, and to generate code, schemas and SQL from it.",
+    "seoDescription": "Format, validate, repair, compare and convert JSON, and generate code, schemas and SQL. 144 free JSON tools that run in your browser.",
+    "introContent": null
   }
 ]

@@ -13,6 +13,20 @@ const unique = (name: string, seen: Set<string>) => {
   return out;
 };
 
+/** The trim tools can carry a different part for each file: options.ranges is JSON {"name|size": {start, end, length}}. */
+export const rangeKey = (f: { name: string; size: number }) => `${f.name}|${f.size}`;
+function perFile(options: Record<string, unknown>, f: File): Record<string, unknown> {
+  if (typeof options.ranges !== "string" || !options.ranges) return options;
+  let all: Record<string, Record<string, unknown>> = {};
+  try {
+    all = JSON.parse(options.ranges);
+  } catch {
+    return options;
+  }
+  const { start: _s, end: _e, length: _l, ranges: _r, ...rest } = options; // a file nobody touched keeps the tool's defaults
+  return { ...rest, ...(all[rangeKey(f)] ?? {}) };
+}
+
 export function withBatch(engine: ReportEngine, zipName = "videos.zip"): ReportEngine {
   return async (input) => {
     const files = input.files ?? [];
@@ -27,6 +41,7 @@ export function withBatch(engine: ReportEngine, zipName = "videos.zip"): ReportE
         const out = await engine({
           ...input,
           files: [f],
+          options: perFile(input.options, f),
           onProgress: (pct, detail) => input.onProgress?.(Math.round(((i + pct / 100) / files.length) * 98), `${i + 1} / ${files.length} · ${detail ?? f.name}`),
         });
         if (!(out instanceof FileOut)) throw new ClientToolError("NO_FILE", `${f.name} produced no file.`);

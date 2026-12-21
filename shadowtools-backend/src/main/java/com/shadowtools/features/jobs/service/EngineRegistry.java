@@ -18,7 +18,7 @@ public class EngineRegistry {
 
     public enum Family {
         CONVERSION, MERGE_SPLIT, COMPRESSION, EDITING, SECURITY, SIGNATURE,
-        IMAGE, DEV, AUDIO, VIDEO, TEXT, OFFICE, FILE, DATA, QR, CALC, UNIT, TIME, COLOR, PRIVACY
+        IMAGE, DEV, AUDIO, VIDEO, TEXT, OFFICE, FILE, DATA, QR, CALC, UNIT, TIME, COLOR, PRIVACY, JSON
     }
 
     public record EngineSpec(String code, Family family, String workerSlug, boolean requiresLibreOffice) {}
@@ -137,6 +137,39 @@ public class EngineRegistry {
                 "aes-gcm-text-encryptor", "encrypted-file-vault", "ssh-keypair-generator",
                 "totp-2fa-authenticator-helper", "password-entropy-crack-time-calculator"
         )) reg(m, c, Family.PRIVACY, false);
+
+        // JSON Tools (144, all in the browser)
+        for (String c : List.of(
+                "json-to-typescript", "json-to-javascript", "json-to-java", "json-to-python", "json-to-go", "json-to-kotlin",
+                "json-to-dart", "json-to-csharp", "json-to-cpp", "json-to-php", "json-to-swift", "json-to-rust",
+                "json-to-ruby", "json-to-scala", "json-to-objective-c", "json-to-groovy", "json-to-lua", "json-to-perl",
+                "json-to-r", "json-to-elixir", "json-to-haskell", "json-to-visual-basic", "json-to-xml", "xml-to-json",
+                "json-to-excel", "excel-to-json", "json-to-html-table", "html-table-to-json", "json-to-markdown",
+                "markdown-table-to-json", "json-to-toml", "toml-to-json", "json-to-bson", "bson-to-json", "json-to-jsonl",
+                "jsonl-to-json", "json-to-base64", "base64-to-json", "json-to-url-parameters", "url-parameters-to-json",
+                "json-to-properties", "properties-to-json", "json-to-env", "env-to-json", "json-to-sql",
+                "sql-results-to-json", "json-to-pdf", "json-to-text", "text-to-json", "json-to-tsv", "tsv-to-json",
+                "json-to-json5", "json5-to-json", "json-to-messagepack", "messagepack-to-json", "json-beautifier",
+                "json-editor", "json-validator", "json-viewer", "json-tree-viewer", "json-table-viewer", "json-graph-viewer",
+                "json-compare", "json-diff", "json-repair", "json-escape", "json-unescape", "json-stringify", "json-parse",
+                "json-sort-keys", "json-sort-array", "json-remove-duplicates", "json-remove-null-values",
+                "json-remove-empty-fields", "json-merge", "json-split", "json-flatten", "json-unflatten",
+                "json-search-replace", "json-key-renamer", "json-case-converter", "json-size-calculator",
+                "json-mask-sensitive-data", "json-random-data-generator", "json-filter", "json-key-extractor",
+                "json-value-extractor", "json-array-to-object", "json-object-to-array", "json-structure-analyzer",
+                "json-statistics", "json-key-counter", "json-array-counter", "json-depth-calculator", "json-to-json-schema",
+                "json-schema-generator", "json-schema-to-json", "json-schema-validator", "json-schema-faker",
+                "json-schema-editor", "json-schema-viewer", "json-schema-compare", "json-to-zod", "json-to-yup",
+                "json-to-joi", "json-to-openapi", "json-to-graphql", "json-to-protobuf", "json-to-avro-schema",
+                "json-to-mongoose-schema", "json-to-prisma-schema", "json-to-spring-boot-dto", "json-to-jpa-entity",
+                "json-to-java-lombok", "json-to-java-record", "json-to-react-props", "json-to-angular-interface",
+                "json-to-python-pydantic", "json-to-python-dataclass", "json-to-sql-create-table", "json-to-sql-insert",
+                "json-to-sql-update", "json-to-mongodb-document", "json-to-mock-api-response", "json-to-curl",
+                "json-to-form-data", "json-to-html-form", "json-schema-to-typescript", "jsonpath-tester", "jmespath-tester",
+                "json-pointer-tester", "json-patch-generator", "json-patch-apply", "json-merge-patch", "json-query-editor",
+                "json-expression-evaluator", "json-data-generator", "json-redactor", "json-anonymizer", "json-canonicalizer",
+                "json-array-pagination", "json-array-group-by", "json-array-filter", "json-array-aggregator"
+        )) reg(m, c, Family.JSON, false);
 
         ENGINES = Collections.unmodifiableMap(m);
     }

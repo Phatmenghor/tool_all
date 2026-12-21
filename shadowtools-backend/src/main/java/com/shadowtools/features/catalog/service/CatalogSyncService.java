@@ -112,10 +112,14 @@ public class CatalogSyncService implements ApplicationRunner {
                     "ឧបករណ៍ពណ៌អនឡាញឥតគិតថ្លៃ សម្រាប់ជ្រើសពណ៌ បង្កើតក្រុមពណ៌ ពណ៌ស្រាលងងឹត CSS gradient និងពិនិត្យកម្រិត WCAG។", 14, 5),
             new CategorySeed("cat_security", "security-privacy-tools", "Security & Privacy Tools", "ឧបករណ៍សុវត្ថិភាព និងឯកជនភាព", "ShieldCheck",
                     "Free online security and privacy tools for AES-GCM encryption, encrypted file vaults, SSH keys, TOTP 2FA codes and password strength.",
-                    "ឧបករណ៍សុវត្ថិភាព និងឯកជនភាពឥតគិតថ្លៃ សម្រាប់អ៊ិនគ្រីប AES-GCM សោ SSH កូដ TOTP 2FA និងពិនិត្យកម្លាំងពាក្យសម្ងាត់។", 15, 5)
+                    "ឧបករណ៍សុវត្ថិភាព និងឯកជនភាពឥតគិតថ្លៃ សម្រាប់អ៊ិនគ្រីប AES-GCM សោ SSH កូដ TOTP 2FA និងពិនិត្យកម្លាំងពាក្យសម្ងាត់។", 15, 5),
+            new CategorySeed("cat_json", "json-tools", "JSON Tools", "ឧបករណ៍ JSON", "Braces",
+                    "Free online JSON tools to format, validate, repair, compare, query and convert JSON, and to generate code, schemas and SQL from it. Everything runs in your browser.",
+                    "ឧបករណ៍ JSON អនឡាញឥតគិតថ្លៃ សម្រាប់រៀបចំ ផ្ទៀងផ្ទាត់ ជួសជុល ប្រៀបធៀប សួរ និងបម្លែង JSON ព្រមទាំងបង្កើតកូដ schema និង SQL ពីវា។ ដំណើរការទាំងអស់ក្នុងកម្មវិធីរុករករបស់អ្នក។", 16, 144)
     );
 
     private static final Map<String, String> XK_SEO_TITLES = Map.of(
+            "cat_json", "Free JSON Tools - Formatter, Validator, Converter, Schema & Code Generator | ShadowTools",
             "cat_security", "Free Security & Privacy Tools - AES Encrypt, SSH Keys, TOTP, Password Entropy | ShadowTools",
             "cat_audio", "Free Audio Tools - Format Converter, Trimmer, Merger, Compressor, Volume Normalizer | ShadowTools",
             "cat_video", "Free Video Tools - Video Converter, Compressor, Trimmer, Merger, GIF Maker, Rotate & Crop | ShadowTools"
@@ -283,6 +287,7 @@ public class CatalogSyncService implements ApplicationRunner {
         newTools += syncRegistryTools(cats.get("cat_color"), "catalog/color-tools.json", "Color Tool", bySlug);
         newTools += syncRegistryTools(cats.get("cat_security"), "catalog/security-privacy-tools.json", "Security Tool", bySlug);
         newTools += syncRegistryTools(cats.get("cat_audio"), "catalog/audio-tools.json", "Audio Tool", bySlug);
+        newTools += syncRegistryTools(cats.get("cat_json"), "catalog/json-tools.json", "JSON Tool", bySlug);
         newTools += syncRegistryTools(cats.get("cat_video"), "catalog/video-tools.json", "Video Tool", bySlug);
 
         toolRepository.flush();
@@ -376,8 +381,11 @@ public class CatalogSyncService implements ApplicationRunner {
             td.setPublished(st.isUsable());
             td.setArchived(false);
             td.setMergedInto(null);
-            td.setSeoTitle(e.path("name").asText() + " Online - Free " + label + " | ShadowTools");
-            td.setSeoDescription(e.path("shortDescription").asText(null));
+            td.setSeoTitle(e.hasNonNull("seoTitle") ? e.path("seoTitle").asText() + " | ShadowTools"
+                    : e.path("name").asText() + " Online - Free " + label + " | ShadowTools");
+            td.setSeoDescription(e.hasNonNull("seoDescription") ? e.path("seoDescription").asText() : e.path("shortDescription").asText(null));
+            if (e.path("keywords").isArray()) td.setKeywords(String.join(",", StreamSupport.stream(e.path("keywords").spliterator(), false).map(JsonNode::asText).toList()));
+            if (e.path("related").isArray()) td.setRelatedSlugs(String.join(",", StreamSupport.stream(e.path("related").spliterator(), false).map(JsonNode::asText).toList()));
             td.setDefinitionJson(mapper.writeValueAsString(e.path("definition")));
             ToolDefinition saved = persist(td);
             bySlug.put(saved.getSlug(), saved);

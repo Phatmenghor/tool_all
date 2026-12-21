@@ -6,6 +6,7 @@
 import { Clock, Eye, Flag, FlagTriangleRight, Loader2, Regex, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppButton, AppCombobox, type ComboboxOption } from "@/components/custom";
+import { AudioWaveAssist } from "@/components/tools/audio-wave";
 import { PreviewModal } from "@/components/tools/preview-modal";
 import { ImageResizeAssist } from "@/components/tools/image-resize-assist";
 import { ImageWatermarkAssist } from "@/components/tools/image-watermark-assist";
@@ -14,6 +15,7 @@ import { decodeImageEx } from "@/tools/client/image/common";
 import { applyExifOrientation, applyImageEditorPipeline, scalePreviewRgba } from "@/tools/client/image/editor";
 import { exifOrientation } from "@/tools/client/shared/exif";
 import type { RgbaImage } from "@/tools/client/shared/img-canvas";
+import { AUDIO_TOOL_SLUGS } from "@/lib/audio-tools";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -26,16 +28,15 @@ interface Props {
   fieldNames?: string[];
 }
 
-const TRIM: Record<string, { kind: "video" | "audio"; end: "end" | "length" | "duration" }> = {
+/** Video tools that pick a part of the video in a window (the audio tools draw their own wave, see audio-wave.tsx). */
+const TRIM: Record<string, { kind: "video"; end: "end" | "duration" }> = {
   "video-trimmer-cutter": { kind: "video", end: "end" },
-  "audio-trimmer-cutter": { kind: "audio", end: "end" },
-  "audio-ringtone-maker": { kind: "audio", end: "length" },
   "video-to-gif-converter": { kind: "video", end: "duration" },
 };
 
 const CSV_TOOLS = new Set(["filter-csv-rows", "sort-csv-rows", "deduplicate-csv-rows", "split-csv-file"]);
 
-export const hasToolAssist = (slug: string) => slug in TRIM || slug === "crop-image" || slug === "resize-image" || slug === "image-editor" || slug === "watermark-image" || slug === "cron-expression-parser" || slug === "regex-tester" || CSV_TOOLS.has(slug);
+export const hasToolAssist = (slug: string) => slug in TRIM || AUDIO_TOOL_SLUGS.has(slug) || slug === "crop-image" || slug === "resize-image" || slug === "image-editor" || slug === "watermark-image" || slug === "cron-expression-parser" || slug === "regex-tester" || CSV_TOOLS.has(slug);
 
 /** 75.4 -> "1:15", 3725 -> "1:02:05" */
 export function formatClock(sec: number): string {
@@ -93,7 +94,7 @@ function TrimPlayer({ slug, file, values, onChange, disabled }: { slug: string; 
 
   return (
     <div className="space-y-3" data-testid="trim-assist">
-      {cfg.kind === "video" ? <video {...common} className="max-h-64 w-full rounded-xl bg-black" /> : <audio {...common} className="w-full" />}
+      <video {...common} className="max-h-64 w-full rounded-xl bg-black" />
       <div role="presentation" onClick={seekTrack} className="relative h-3 cursor-pointer rounded-full bg-muted" data-testid="trim-track">
         {dur > 0 && <div className="absolute inset-y-0 rounded-full bg-primary/60" style={{ left: `${pct(startS)}%`, width: `${Math.max(0.5, pct(endS) - pct(startS))}%` }} />}
         {dur > 0 && <div className="absolute -top-1 h-5 w-0.5 bg-foreground" style={{ left: `${pct(now)}%` }} />}
@@ -667,6 +668,7 @@ export function ToolAssist({ slug, files, values, onChange, disabled, fieldNames
   if (slug === "regex-tester") return <RegexAssist values={values} onChange={onChange} disabled={disabled} />;
   const file = files[0];
   if (!file) return null;
+  if (AUDIO_TOOL_SLUGS.has(slug)) return <AudioWaveAssist slug={slug} files={files} values={values} onChange={onChange} disabled={disabled} />;
   if (slug in TRIM) return <TrimAssist slug={slug} file={file} values={values} onChange={onChange} disabled={disabled} />;
   if (CSV_TOOLS.has(slug)) return <CsvAssist file={file} values={values} onChange={onChange} disabled={disabled} fieldNames={fieldNames} />;
   if (slug === "image-editor") return <EditorAssist files={files} values={values} onChange={onChange} disabled={disabled} />;
