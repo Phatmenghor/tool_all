@@ -1,4 +1,10 @@
-# Production: images on disk, Swagger off, keys come from the environment.
+# Production: the only profile that keeps images on disk (FILE). Swagger off, keys from the environment.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+
 app:
   media:
     storage: FILE

@@ -17,11 +17,10 @@ class FilePropertiesTest {
     private static final String TEST_KEY = "bootstrap-project-key-for-configuration-test";
 
     @Test
-    void localProfileStoresImagesOnDisk() {
+    void localProfileStoresImagesInTheDatabase() {
         try (var context = context("--spring.profiles.active=local")) {
             var properties = context.getBean(FileProperties.class);
-            assertEquals(StorageMode.FILE, properties.getStorage());
-            assertEquals(StorageMode.FILESYSTEM, properties.getStorageMode());
+            assertEquals(StorageMode.DATABASE, properties.getStorage());
             assertEquals("movie", properties.getProject());
         }
     }
@@ -47,6 +46,7 @@ class FilePropertiesTest {
             var properties = context.getBean(FileProperties.class);
             assertEquals(TEST_KEY, properties.getBootstrapProjectKey());
             assertEquals(StorageMode.FILE, properties.getStorage());
+            assertEquals(StorageMode.FILESYSTEM, properties.getStorageMode());
             assertFalse(properties.toString().contains(TEST_KEY));
         }
     }

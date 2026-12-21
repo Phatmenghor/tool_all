@@ -1,7 +1,13 @@
-# Your machine: images on disk, Swagger on, development keys.
+# Your machine: images in the database, Swagger on, development keys.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/movie}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+
 app:
   media:
-    storage: FILE
+    storage: DATABASE
     bootstrap-project-key: shadowmovies-local-project-key-development-only
   storage:
     admin-key: shadowmovies-local-storage-admin-development-only
