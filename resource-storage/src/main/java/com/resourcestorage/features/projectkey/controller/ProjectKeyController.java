@@ -5,6 +5,7 @@ import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateRequest;
 import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
 import com.resourcestorage.features.projectkey.service.ProjectKeyService;
+import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
 import com.resourcestorage.shared.dto.ApiResponse;
 import com.resourcestorage.shared.dto.PaginationResponse;
 
@@ -64,6 +65,11 @@ public class ProjectKeyController {
     @DeleteMapping("/{id}")
     public ApiResponse<ProjectKeyResponse> delete(@PathVariable UUID id) {
         return ApiResponse.success("Project deleted", projects.delete(id));
+    }
+
+    @DeleteMapping("/{id}/images")
+    public ApiResponse<DeletedAssetsResponse> deleteImages(@PathVariable UUID id) {
+        return ApiResponse.success("Project images deleted", projects.deleteImages(id));
     }
 
     /** Responses can carry a project key, so they must never be cached. */

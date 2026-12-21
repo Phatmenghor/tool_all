@@ -4,6 +4,7 @@ import com.resourcestorage.features.projectkey.dto.filter.ProjectKeyFilterReques
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateRequest;
 import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
+import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
 import com.resourcestorage.shared.dto.PaginationResponse;
 
 import java.util.UUID;
@@ -18,4 +19,6 @@ public interface ProjectKeyService {
     ProjectKeyResponse update(UUID id, ProjectKeyUpdateRequest request);
 
     ProjectKeyResponse delete(UUID id);
+
+    DeletedAssetsResponse deleteImages(UUID id);
 }

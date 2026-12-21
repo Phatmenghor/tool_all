@@ -89,7 +89,7 @@ class ProjectKeyTest {
                                     ReflectionTestUtils.invokeMethod(project, "prePersist");
                                     return project;
                                 });
-        var service = new ProjectKeyServiceImpl(repository, mapper, keyGenerator, new com.resourcestorage.shared.mapper.PaginationMapper());
+        var service = new ProjectKeyServiceImpl(repository, mapper, keyGenerator, new com.resourcestorage.shared.mapper.PaginationMapper(), null);
         var mvc =
                 MockMvcBuilders.standaloneSetup(new ProjectKeyController(service))
                         .setControllerAdvice(new GlobalExceptionHandler())
@@ -330,7 +330,7 @@ class ProjectKeyTest {
                                             ? Optional.of(project)
                                             : Optional.empty();
                                 });
-        return new ProjectKeyServiceImpl(repository, mapper, new ProjectKeyGenerator(), new com.resourcestorage.shared.mapper.PaginationMapper());
+        return new ProjectKeyServiceImpl(repository, mapper, new ProjectKeyGenerator(), new com.resourcestorage.shared.mapper.PaginationMapper(), null);
     }
 
     private ProjectKeyEntity testProject() {

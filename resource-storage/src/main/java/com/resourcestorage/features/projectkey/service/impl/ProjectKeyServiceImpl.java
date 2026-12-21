@@ -11,6 +11,8 @@ import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.projectkey.service.ProjectKeyService;
 import com.resourcestorage.features.projectkey.specification.ProjectKeySpecification;
+import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
+import com.resourcestorage.features.storage.service.StorageService;
 import com.resourcestorage.shared.dto.PaginationResponse;
 import com.resourcestorage.shared.mapper.PaginationMapper;
 import com.resourcestorage.shared.pagination.PaginationUtils;
@@ -33,6 +35,7 @@ public class ProjectKeyServiceImpl implements ProjectKeyService {
     private final ProjectKeyMapper mapper;
     private final ProjectKeyGenerator keyGenerator;
     private final PaginationMapper pagination;
+    private final StorageService storage;
 
     @Override
     @Transactional(readOnly = true)
@@ -95,6 +98,15 @@ public class ProjectKeyServiceImpl implements ProjectKeyService {
         project.setIsDeleted(true);
 
         return mapper.toResponse(project);
+    }
+
+    @Override
+    @Transactional
+    public DeletedAssetsResponse deleteImages(UUID id) {
+        // Clears every image of this project; the project itself stays
+        var project = findActive(id);
+
+        return storage.deleteAll(project.getCode());
     }
 
     private ProjectKeyEntity findActive(UUID id) {

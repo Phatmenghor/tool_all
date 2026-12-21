@@ -23,7 +23,6 @@ import com.resourcestorage.shared.domain.StringTrimEntityListener;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.StorageMode;
 import com.resourcestorage.shared.enums.VariantMode;
-import com.resourcestorage.shared.mapper.PaginationMapper;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -154,12 +153,6 @@ class StorageServiceTest {
             assertEquals(
                     HttpStatus.NOT_FOUND,
                     assertThrows(ResponseStatusException.class, () -> media.read(request))
-                            .getStatusCode());
-            assertEquals(
-                    HttpStatus.NOT_FOUND,
-                    assertThrows(
-                                    ResponseStatusException.class,
-                                    () -> media.getById(PROJECT, first.getId()))
                             .getStatusCode());
             assertFalse(second.getIsDeleted());
 
@@ -294,8 +287,7 @@ class StorageServiceTest {
                 files,
                 writer,
                 new ImageProcessor(config),
-                mapper,
-                new PaginationMapper());
+                mapper);
     }
 
     private static Optional<MediaAssetDataRepository.VariantPayload> variant(

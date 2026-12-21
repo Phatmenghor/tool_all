@@ -3,14 +3,12 @@ package com.resourcestorage.features.storage.repository;
 import com.resourcestorage.features.storage.models.MediaAsset;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface MediaAssetRepository
-        extends JpaRepository<MediaAsset, UUID>, JpaSpecificationExecutor<MediaAsset> {
+public interface MediaAssetRepository extends JpaRepository<MediaAsset, UUID> {
 
     Optional<MediaAsset> findByPathAndIsDeletedFalse(String path);
 

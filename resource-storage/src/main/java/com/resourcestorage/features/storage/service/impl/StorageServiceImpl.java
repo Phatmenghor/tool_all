@@ -7,7 +7,6 @@ import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
 import com.resourcestorage.features.storage.component.ImageProcessor;
 import com.resourcestorage.features.storage.component.MediaFiles;
 import com.resourcestorage.features.storage.component.MediaAssetWriter;
-import com.resourcestorage.features.storage.dto.filter.AssetFilterRequest;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
@@ -20,12 +19,8 @@ import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
 import com.resourcestorage.features.storage.repository.MediaAssetRepository;
 import com.resourcestorage.features.storage.service.StorageService;
-import com.resourcestorage.features.storage.specification.StorageSpecification;
-import com.resourcestorage.shared.dto.PaginationResponse;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.VariantMode;
-import com.resourcestorage.shared.mapper.PaginationMapper;
-import com.resourcestorage.shared.pagination.PaginationUtils;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -55,7 +50,6 @@ public class StorageServiceImpl implements StorageService {
     private final MediaAssetWriter writer;
     private final ImageProcessor processor;
     private final StorageMapper mapper;
-    private final PaginationMapper pagination;
 
     @Override
     @Transactional
@@ -143,26 +137,6 @@ public class StorageServiceImpl implements StorageService {
         } catch (IOException error) {
             throw MediaFiles.storageError(error);
         }
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public PaginationResponse<AssetResponse> getAll(String project, AssetFilterRequest filter) {
-        // Newest first (default sort in PaginationUtils)
-        var page =
-                assets.findAll(
-                        StorageSpecification.filter(project, filter),
-                        PaginationUtils.createPageable(filter));
-
-        return pagination.toPaginationResponse(page.map(mapper::toResponse));
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public AssetResponse getById(String project, UUID id) {
-        return assets.findByIdAndProjectAndIsDeletedFalse(id, project)
-                .map(mapper::toResponse)
-                .orElseThrow(() -> ApiException.notFound("Image not found"));
     }
 
     @Override
