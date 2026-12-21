@@ -33,10 +33,6 @@ public class FileProperties {
     int maxUploadMb;
 
     @Min(1)
-    @Max(12)
-    int maxBatch;
-
-    @Min(1)
     @Max(50_000_000)
     long maxPixels;
 

@@ -18,7 +18,7 @@ Open the Resource Storage home page, enter the deployment's operator key, and se
 
 
 - Provision a project with `POST /api/v1/admin/media/projects`, header `X-Storage-Admin-Key`, and JSON such as `{"name":"My App"}`. The response contains the generated code, such as `my-app`, and the project key. Store the key securely on that app's server.
-- Send `X-Project-Key` to `/api/v1/media/...` for uploads and deletion. Upload a supported image in the multipart `file` field, or use repeated `files` at `/upload-multiple`. Resolve the returned `/media/{project}/{YYYY-MM}/{id}` path against the storage origin.
+- Send `X-Project-Key` to `/api/v1/media/...` for uploads and deletion. Upload a supported image in the multipart `file` field, or send one image to `/upload/multi` to get the three sizes sm, md and o. Resolve the returned `/media/{project}/{YYYY-MM}/{id}` path against the storage origin.
 - A key grants management of its own project. Treat public image URLs as public content. Rotate or revoke a project key through the operator API.
 - File storage writes one folder per image, `{project}/{YYYY-MM}/{id}/`, below the mounted directory (one file per size: `small.jpg`, `medium.jpg`, `original`). Database mode stores the JPEG as Base64 in `file_asset_data`. Back up the database and mount together.
 
@@ -50,7 +50,7 @@ Send `X-Project-Key` for project-scoped management. Resource Storage selects the
 | Operation | Endpoint |
 | --- | --- |
 | Upload one compressed image | `POST /api/v1/media/upload` |
-| Upload a batch with three sizes per image | `POST /api/v1/media/upload-multiple` |
+| Upload one image in three sizes (sm, md, o) | `POST /api/v1/media/upload/multi` |
 | Get a paginated project list | `GET /api/v1/media` |
 | Get metadata for one image | `GET /api/v1/media/{id}` |
 | Delete one image | `DELETE /api/v1/media/{id}` |

@@ -4,7 +4,7 @@ import com.resourcestorage.features.storage.component.ImageDelivery;
 import com.resourcestorage.features.storage.dto.request.ImageQueryRequest;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
-import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
+import com.resourcestorage.features.storage.dto.request.UploadMultiRequest;
 import com.resourcestorage.features.storage.dto.response.AssetResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.service.StorageService;
@@ -25,7 +25,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.WebRequest;
 
-import java.util.List;
 import java.util.UUID;
 
 /** Image API: key-protected upload and delete, plus public image files by URL. */
@@ -49,14 +48,15 @@ public class StorageController {
 
     @SecurityRequirement(name = "projectKey")
     @PostMapping(
-            value = "/api/v1/media/upload-multiple",
+            value = "/api/v1/media/upload/multi",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
-    public ApiResponse<List<UploadResponse>> uploadMultiple(
+    public ApiResponse<UploadResponse> uploadMulti(
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key,
-            @Valid @ModelAttribute UploadImagesRequest body) {
+            @Valid @ModelAttribute UploadMultiRequest body) {
         return ApiResponse.success(
-                "Images uploaded successfully", media.uploadAll(projectKeys.authorize(key), body));
+                "Multi-size image uploaded successfully",
+                media.uploadMulti(projectKeys.authorize(key), body));
     }
 
     @SecurityRequirement(name = "projectKey")

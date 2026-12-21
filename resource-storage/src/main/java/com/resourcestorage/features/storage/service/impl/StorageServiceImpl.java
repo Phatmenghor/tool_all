@@ -2,14 +2,13 @@ package com.resourcestorage.features.storage.service.impl;
 
 import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.exception.ApiException;
-import com.resourcestorage.exception.HttpErrorCode;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
 import com.resourcestorage.features.storage.component.ImageProcessor;
 import com.resourcestorage.features.storage.component.FileStore;
 import com.resourcestorage.features.storage.component.FileWriter;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
-import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
+import com.resourcestorage.features.storage.dto.request.UploadMultiRequest;
 import com.resourcestorage.features.storage.dto.response.AssetResponse;
 import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
 import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsResponse;
@@ -27,15 +26,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.core.io.ByteArrayResource;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.nio.file.NoSuchFileException;
 import java.util.Base64;
-import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -69,25 +65,14 @@ public class StorageServiceImpl implements StorageService {
 
     @Override
     @Transactional
-    public List<UploadResponse> uploadAll(String project, UploadImagesRequest request) {
-        var incoming = request.getFiles();
-
-        // Reject oversize batches before any work is done
-        if (incoming.size() > config.getMaxBatch()) {
-            String message = "Upload at most " + config.getMaxBatch() + " images at a time";
-            throw new ApiException(
-                    HttpStatus.BAD_REQUEST,
-                    HttpErrorCode.VALIDATION_FAILED,
-                    message,
-                    Map.of("files", message));
-        }
-
+    public UploadResponse uploadMulti(String project, UploadMultiRequest request) {
         // Lock the project so it cannot be disabled mid-upload
         projectKeys.lockActive(project);
 
-        return incoming.stream()
-                .map(file -> writer.store(project, file, processor.encodeBatch(file), true, false))
-                .toList();
+        var file = request.getFile();
+
+        // One image, three sizes: sm, md and o
+        return writer.store(project, file, processor.encodeBatch(file), true, false);
     }
 
     @Override

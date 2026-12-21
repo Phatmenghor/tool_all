@@ -38,7 +38,7 @@ Compose runs PostgreSQL 16, Redis 7, the Spring Boot Movie backend, the Spring B
 
 ### Image storage
 
-Resource Storage validates JPEG, PNG, and WebP uploads and stores compressed JPEGs. Set its upload, batch, and image dimension limits with `IMAGE_MAX_SIZE_MB`, `IMAGE_MAX_BATCH`, and `IMAGE_MAX_PIXELS`. An upload produces one JPEG with a maximum edge of 1600 pixels, or 320 pixels with `variants=SMALL`, without upscaling. Transparent pixels use a white background. Batch uploads use repeated `files` parts and save three versions of each image. The Small JPEG fits within 320 pixels, the Large JPEG fits within 1600 pixels, and Original preserves the uploaded bytes and format. The Media assets table shows stored bytes and dimensions for each version.
+Resource Storage validates JPEG, PNG, and WebP uploads and stores compressed JPEGs. Set its upload and image dimension limits with `IMAGE_MAX_SIZE_MB` and `IMAGE_MAX_PIXELS`. An upload produces one JPEG with a maximum edge of 1600 pixels, or 320 pixels with `variants=SMALL`, without upscaling. Transparent pixels use a white background. Batch uploads use repeated `files` parts and save three versions of each image. The Small JPEG fits within 320 pixels, the Large JPEG fits within 1600 pixels, and Original preserves the uploaded bytes and format. The Media assets table shows stored bytes and dimensions for each version.
 
 New uploads are indexed in PostgreSQL. File mode writes one folder `{project}/{YYYY-MM}/{id}/` with a file per size under the configured Resource Storage root. The project comes from the server-side key, and the month uses UTC. Database mode stores Base64 JPEGs in PostgreSQL in `file_asset_data` and is the default for the Spring `dev` profile. Backups should include PostgreSQL and the media directory when using file storage.
 
@@ -48,7 +48,7 @@ New uploads are indexed in PostgreSQL. File mode writes one folder `{project}/{Y
 | `POST /api/v1/admin/media/projects/{project}/key` | Administrator issues a replacement key |
 | `DELETE /api/v1/admin/media/projects/{project}/key` | Administrator revokes the key |
 | `POST /api/v1/media/upload` | Upload one image using multipart `file` and optional `variants` |
-| `POST /api/v1/media/upload-multiple` | Upload several images using multipart `files` and optional `variants` |
+| `POST /api/v1/media/upload/multi` | Upload one image in three sizes (sm, md, o) using multipart `file` |
 | `POST /api/v1/media/all` | List metadata with pagination, sorting, and search |
 | `POST /api/v1/media/references` | Validate that a stored path belongs to the caller’s project |
 | `GET /api/v1/media/storage` | Read project storage metrics |

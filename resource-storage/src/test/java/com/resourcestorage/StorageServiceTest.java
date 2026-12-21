@@ -7,7 +7,7 @@ import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
-import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
+import com.resourcestorage.features.storage.dto.request.UploadMultiRequest;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.models.FileAsset;
 import com.resourcestorage.features.storage.models.FileAssetData;
@@ -110,16 +110,19 @@ class StorageServiceTest {
         TransactionSynchronizationManager.initSynchronization();
         try {
             var input = png(2000, 320);
-            var uploaded = media.uploadAll(PROJECT, new UploadImagesRequest(List.of(input, input)));
-            assertEquals(1, projectChecks);
-            assertEquals(2, uploaded.size());
-            var first = saved(uploaded.getFirst().getUrl());
-            var second = saved(uploaded.getLast().getUrl());
+            var multi = media.uploadMulti(PROJECT, new UploadMultiRequest(input));
+            var other = media.uploadMulti(PROJECT, new UploadMultiRequest(input));
+            assertEquals(2, projectChecks);
+            var first = saved(multi.getUrls().get("md").split("\\?")[0]);
+            var second = saved(other.getUrls().get("md").split("\\?")[0]);
             var month = YearMonth.from(first.getCreatedAt().atZone(ZoneOffset.UTC));
             String key = PROJECT + "/" + month + "/" + first.getId() + "/md.jpg";
             assertEquals(key, first.variant(ImageSize.MEDIUM).orElseThrow().getFileKey());
             assertEquals(3, first.getVariants().size());
-            assertEquals(first.getPath(), uploaded.getFirst().getUrl());
+            assertEquals(first.getPath() + "?size=sm", multi.getUrls().get("sm"));
+            assertEquals(first.getPath() + "?size=md", multi.getUrls().get("md"));
+            assertEquals(first.getPath() + "?size=o", multi.getUrls().get("o"));
+            assertNull(multi.getUrl());
             assertEquals("/media/" + key.substring(0, key.length() - "/md.jpg".length()), first.getPath());
             assertEquals(0, payloads.size()); // file mode keeps no base64 rows
 
@@ -173,7 +176,7 @@ class StorageServiceTest {
     }
 
     private StorageServiceImpl service(StorageMode mode) {
-        var config = new FileProperties(PROJECT, null, mode, root, 10, 8, 1_000_000);
+        var config = new FileProperties(PROJECT, null, mode, root, 10, 1_000_000);
         var projects =
                 repository(
                         ProjectKeyRepository.class,

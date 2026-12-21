@@ -7,7 +7,7 @@ import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.models.FileAsset;
 import com.resourcestorage.features.storage.models.FileAssetData;
-import com.resourcestorage.features.storage.models.FileVariant;
+import com.resourcestorage.features.storage.models.FileAsset.Variant;
 import com.resourcestorage.features.storage.repository.FileAssetDataRepository;
 import com.resourcestorage.features.storage.repository.FileAssetRepository;
 import com.resourcestorage.shared.enums.ImageSize;
@@ -69,7 +69,7 @@ public class FileWriter {
         boolean database = config.getStorageMode() == StorageMode.DATABASE;
 
         // Every stored size goes into one JSON column
-        var variants = new LinkedHashMap<String, FileVariant>();
+        var variants = new LinkedHashMap<String, Variant>();
         ImageSize mainSize = smallOnly ? ImageSize.SMALL : ImageSize.MEDIUM;
         variants.put(mainSize.code(), variant(primary, database ? null : writeFile(prefix + "/" + mainSize.code() + ".jpg", primary.getBytes())));
 
@@ -108,11 +108,11 @@ public class FileWriter {
             assetData.save(data);
         }
 
-        return mapper.toUpload(saved);
+        return mapper.toUpload(saved, batch);
     }
 
-    private static FileVariant variant(EncodedImageResponse image, String fileKey) {
-        return new FileVariant(image.getBytes().length, image.getContentType(), fileKey);
+    private static Variant variant(EncodedImageResponse image, String fileKey) {
+        return new Variant(image.getBytes().length, image.getContentType(), fileKey);
     }
 
     private String writeFile(String fileKey, byte[] bytes) {

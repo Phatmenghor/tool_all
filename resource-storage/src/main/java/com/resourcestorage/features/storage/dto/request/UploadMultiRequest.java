@@ -1,17 +1,13 @@
 package com.resourcestorage.features.storage.dto.request;
 
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
 import lombok.Value;
 
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.List;
-
+/** One image that is stored in all three sizes: sm, md and o. */
 @Value
-public class UploadImagesRequest {
-    @NotNull
-    @Size(min = 1)
-    List<@NotNull MultipartFile> files;
+public class UploadMultiRequest {
+    @NotNull MultipartFile file;
 }
