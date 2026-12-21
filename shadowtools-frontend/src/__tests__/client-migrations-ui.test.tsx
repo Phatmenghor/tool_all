@@ -9,7 +9,7 @@ import type { ToolDetail } from "@/types/catalog";
 
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
 
-const DIR = path.resolve(__dirname, "../../../test-pdfs");
+const DIR = path.resolve(__dirname, "../../../testing/pdfs");
 const fx = (n: string, type = "application/pdf") => new File([fs.readFileSync(path.join(DIR, n))], n, { type });
 const detail = (slug: string): ToolDetail => ({
   tool: { id: slug, code: slug, name: slug, slug, categorySlug: "pdf-tools", categoryName: "PDF", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: slug },

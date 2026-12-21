@@ -26,15 +26,15 @@ class CatalogApiTest extends AbstractApiTest {
         JsonNode adminCats = body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn()).path("data");
         assertThat(adminCats).hasSize(16);
         MvcResult allAdmin = mvc.perform(admin(post("/api/v1/admin/tools/all")).contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":100}")).andReturn();
-        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(291);
-        // the public site lists the 16 curated categories and 291 ready tools
+        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(292);
+        // the public site lists the 16 curated categories and 292 ready tools
         JsonNode cats = categories();
         assertThat(cats).hasSize(16);
         int totalImpl = 0;
         for (JsonNode c : cats) totalImpl += c.path("implementedTools").asInt();
-        assertThat(totalImpl).isEqualTo(291);
+        assertThat(totalImpl).isEqualTo(292);
         MvcResult all = mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":100}")).andReturn();
-        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(291);
+        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(292);
     }
 
     @Test
@@ -117,7 +117,7 @@ class CatalogApiTest extends AbstractApiTest {
         assertThat(page.path("totalElements").asInt()).isEqualTo(22);
         JsonNode usableOnly = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"usableOnly\":true,\"pageSize\":100}")).andReturn()).path("data");
-        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(291);
+        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(292);
         mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON).content("{\"pageSize\":5000}")).andExpect(status().isBadRequest());
     }
 
@@ -128,14 +128,14 @@ class CatalogApiTest extends AbstractApiTest {
         for (JsonNode c : cats) if (c.path("slug").asText().equals("developer-tools")) dev = c;
         assertThat(dev).isNotNull();
         assertThat(dev.path("name").asText()).isEqualTo("Developer Tools");
-        assertThat(dev.path("implementedTools").asInt()).isEqualTo(23);
+        assertThat(dev.path("implementedTools").asInt()).isEqualTo(24);
 
         JsonNode list = body(mvc.perform(post("/api/v1/public/tools/all").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"categorySlug\":\"developer-tools\",\"pageSize\":100}")).andReturn()).path("data");
-        assertThat(list.path("totalElements").asInt()).isEqualTo(23);
+        assertThat(list.path("totalElements").asInt()).isEqualTo(24);
         Set<String> slugs = new HashSet<>();
         list.path("content").forEach(n -> slugs.add(n.path("slug").asText()));
-        assertThat(slugs).contains("json-formatter", "yaml-to-json", "base64-encoder", "jwt-decoder", "hash-generator", "uuid-generator",
+        assertThat(slugs).contains("free-api", "jwt-generator", "json-formatter", "yaml-to-json", "base64-encoder", "jwt-decoder", "hash-generator", "uuid-generator",
                 "regex-tester", "cron-expression-parser");
         assertThat(slugs).doesNotContain("merge-pdf", "jpg-to-png");
 
@@ -235,7 +235,7 @@ class CatalogApiTest extends AbstractApiTest {
     /** category slug -> {CLIENT_SIDE, SERVER_PYTHON} after flagship catalog curation (V45 + V46). */
     private static final Map<String, int[]> STRATEGY_BY_CATEGORY = Map.ofEntries(
             Map.entry("pdf-tools", new int[]{22, 0}), Map.entry("image-tools", new int[]{16, 0}),
-            Map.entry("developer-tools", new int[]{23, 0}), Map.entry("video-tools", new int[]{10, 0}),
+            Map.entry("developer-tools", new int[]{23, 1}), Map.entry("video-tools", new int[]{10, 0}),
             Map.entry("audio-tools", new int[]{8, 0}), Map.entry("text-tools", new int[]{8, 0}),
             Map.entry("document-office-tools", new int[]{7, 1}), Map.entry("file-archive-tools", new int[]{7, 0}),
             Map.entry("data-csv-tools", new int[]{6, 0}), Map.entry("qr-barcode-tools", new int[]{6, 0}),
@@ -257,16 +257,17 @@ class CatalogApiTest extends AbstractApiTest {
                 int[] c = actual.computeIfAbsent(n.path("categorySlug").asText(), k -> new int[2]);
                 String strategy = n.path("strategy").asText();
                 if ("CLIENT_SIDE".equals(strategy)) c[0]++;
+                else if ("SERVER_API".equals(strategy)) { assertThat(n.path("slug").asText()).isEqualTo("free-api"); c[1]++; }
                 else if ("SERVER_PYTHON".equals(strategy)) c[1]++;
                 else throw new AssertionError(n.path("slug").asText() + " has unexpected strategy " + strategy);
                 seen++;
             }
         }
-        assertThat(seen).isEqualTo(291);
+        assertThat(seen).isEqualTo(292);
         assertThat(actual.keySet()).containsExactlyInAnyOrderElementsOf(STRATEGY_BY_CATEGORY.keySet());
         STRATEGY_BY_CATEGORY.forEach((cat, want) -> assertThat(actual.get(cat)).as(cat).containsExactly(want));
         assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(290);
-        assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(1);
+        assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(2);
     }
 
     @Test
@@ -288,7 +289,7 @@ class CatalogApiTest extends AbstractApiTest {
                 "/loan-emi-calculator", "/timezone-converter", "/working-days-calculator", "/length-distance-converter",
                 "/temperature-converter", "/color-harmony-generator", "/aes-gcm-text-encryptor");
         assertThat(paths).doesNotContain("/summarize-pdf", "/optimize-pdf", "/blur-image");
-        assertThat(paths.stream().filter(p -> p.length() > 1).count()).isEqualTo(291);
+        assertThat(paths.stream().filter(p -> p.length() > 1).count()).isEqualTo(292);
     }
 
     @Test

@@ -78,7 +78,6 @@ export default function DashboardPage() {
       building: count(BUILDING),
       planned: d.toolsByStatus.PLANNED ?? 0,
       blocked: d.toolsByStatus.BLOCKED ?? 0,
-      workerOn: Object.values(d.workerTools).filter(Boolean).length,
       jobs14: sum(d.jobsDaily14d.map((x) => x.completed + x.failed + x.other)),
       signups30: sum(d.signupsDaily30d.map((x) => x.count)),
       feedback30: sum(d.feedbackDaily30d.map((x) => x.count)),
@@ -138,7 +137,7 @@ export default function DashboardPage() {
           icon={d.workerReachable ? Activity : ServerCrash}
           label="Processing service"
           value={d.workerReachable ? "Online" : "Offline"}
-          hint={`${m.workerOn} engines available`}
+          hint={d.workerTools["powerpoint-to-images"] ? "Slide renderer available" : "Slide renderer unavailable"}
           iconClassName={d.workerReachable ? "bg-green-500/10 text-green-700 dark:text-green-400" : "bg-red-500/10 text-red-700 dark:text-red-400"}
         />
       </div>

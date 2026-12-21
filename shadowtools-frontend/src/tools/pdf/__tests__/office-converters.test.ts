@@ -8,7 +8,7 @@ import JSZip from "jszip";
 import { excelToPdf, pptxToPdf, wordToPdf } from "../office-to-pdf";
 import { joinLines, pdfToWord } from "../pdf-to-word";
 
-const dir = path.resolve(__dirname, "../../../../../test-pdfs");
+const dir = path.resolve(__dirname, "../../../../../testing/pdfs");
 const read = (n: string) => new File([fs.readFileSync(path.join(dir, n))], n);
 
 describe("Office converters in the browser", () => {

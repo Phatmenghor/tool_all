@@ -22,7 +22,7 @@ vi.mock("@/components/shared/common/show-toast", () => ({
   showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
 }));
 
-const TEST_PDFS_DIR = path.resolve(__dirname, "../../../test-pdfs");
+const TEST_PDFS_DIR = path.resolve(__dirname, "../../../testing/pdfs");
 
 function loadFixture(filename: string, mime = "application/pdf"): File {
   const bytes = fs.readFileSync(path.join(TEST_PDFS_DIR, filename));

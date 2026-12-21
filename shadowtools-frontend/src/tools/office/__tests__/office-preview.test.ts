@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { isPreviewableFile } from "@/components/tools/file-preview-modal";
 import { readDocxHtml, readPptxSlides, readXlsxSheets } from "@/tools/office/office-preview";
 
-const fixture = (name: string) => new Blob([readFileSync(resolve(process.cwd(), "../test-pdfs", name))]);
+const fixture = (name: string) => new Blob([readFileSync(resolve(process.cwd(), "../testing/pdfs", name))]);
 
 // 1×1 transparent PNG
 const PNG = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="), (c) => c.charCodeAt(0));

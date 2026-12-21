@@ -59,6 +59,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     icon: Wrench,
     items: [
       { title: "Categories", href: ROUTES.DASHBOARD.CATEGORIES, icon: FolderTree },
+      { title: "Free API Management", href: "/admin/free-api", icon: Wrench },
       { title: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS, icon: Wrench },
     ],
   },

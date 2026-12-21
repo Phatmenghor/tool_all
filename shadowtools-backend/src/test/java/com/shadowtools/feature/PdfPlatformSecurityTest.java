@@ -59,20 +59,11 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         while (m.find()) {
             workerCodes.add(m.group(1));
         }
-        Matcher xkBlock = Pattern.compile("KEEP_SERVER_XK\\s*=\\s*frozenset\\(\\{([\\s\\S]*?)\\}\\)").matcher(content);
-        assertThat(xkBlock.find()).isTrue();
-        Matcher xkSlug = Pattern.compile("\"([a-z0-9-]+)\"").matcher(xkBlock.group(1));
-        while (xkSlug.find()) {
-            workerCodes.add(xkSlug.group(1));
-        }
-        assertThat(workerCodes).hasSize(25);
-        assertThat(engineRegistry.registeredCodes()).containsAll(workerCodes);
-        assertThat(engineRegistry.registeredCodes()).hasSize(291);
-        var activeSlugs = toolRepository.findAllActive().stream().map(ToolDefinition::getSlug).toList();
-        assertThat(engineRegistry.registeredCodes()).containsExactlyInAnyOrderElementsOf(activeSlugs);
-
+        assertThat(workerCodes).containsExactly("powerpoint-to-images");
+        assertThat(engineRegistry.requireWorkerSlug("powerpoint-to-images")).isEqualTo("powerpoint-to-images");
+        assertThatThrownBy(() -> engineRegistry.requireWorkerSlug("free-api")).isInstanceOf(BusinessException.class);
         assertThat(engineRegistry.isRegistered("rm -rf /")).isFalse();
-        assertThatThrownBy(() -> engineRegistry.requireRegistered("not-a-real-engine"))
+        assertThatThrownBy(() -> engineRegistry.requireWorkerSlug("not-a-real-engine"))
                 .isInstanceOf(BusinessException.class)
                 .hasMessageContaining("Unknown or unregistered engine code");
     }
@@ -169,16 +160,16 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                 .count();
         assertThat(topCategories).isEqualTo(16);
         var activeTools = toolRepository.findAllActive();
-        assertThat(activeTools).hasSize(291);
+        assertThat(activeTools).hasSize(292);
         var activeIds = activeTools.stream().map(ToolDefinition::getId).collect(java.util.stream.Collectors.toSet());
         long realKh = translationRepository.findAll().stream()
                 .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && !Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() != null && !t.getName().isBlank())
                 .count();
-        assertThat(realKh).isGreaterThanOrEqualTo(291);
+        assertThat(realKh).isGreaterThanOrEqualTo(292);
         long placeholderKh = translationRepository.findAll().stream()
                 .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() == null)
                 .count();
-        assertThat(realKh + placeholderKh).isEqualTo(291);
+        assertThat(realKh + placeholderKh).isEqualTo(292);
     }
 
     @Test

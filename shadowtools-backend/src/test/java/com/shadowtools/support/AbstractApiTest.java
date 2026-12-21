@@ -59,7 +59,7 @@ public abstract class AbstractApiTest {
     @BeforeEach
     void resetWorker() throws Exception {
         WORKER.requests.clear();
-        WORKER.respond(WorkerStubs.ok());
+        WORKER.respond(WorkerStubs.rendererUnavailable());
         if (adminToken == null) adminToken = login(ADMIN_EMAIL, ADMIN_PASSWORD);
     }
 
@@ -93,6 +93,11 @@ public abstract class AbstractApiTest {
     protected JsonNode body(MvcResult r) throws Exception { return json.readTree(r.getResponse().getContentAsString()); }
 
     protected String uid() { return UUID.randomUUID().toString().substring(0, 8); }
+
+    protected MockMultipartFile presentation() throws Exception {
+        byte[] data = java.nio.file.Files.readAllBytes(java.nio.file.Path.of("../testing/fixtures/office/sample.pptx"));
+        return new MockMultipartFile("files", "slides.pptx", "application/octet-stream", data);
+    }
 
     protected MockMultipartFile pdf(String name) {
         return new MockMultipartFile("files", name, "application/pdf", "%PDF-1.4 fake".getBytes());

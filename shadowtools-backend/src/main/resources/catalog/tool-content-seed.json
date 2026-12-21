@@ -1,4 +1,40 @@
 {
+  "free-api": {
+  "sections": [
+    {
+      "sectionKey": "how_to_use",
+      "sectionType": "STEPS",
+      "sortOrder": 1,
+      "titleEn": "Try your first request",
+      "titleKh": "សាកល្បងសំណើដំបូង",
+      "bodyHtmlEn": "<ol><li>Open documentation and choose Products.</li><li>Choose Try API.</li><li>Press Send and inspect the returned prices.</li></ol>",
+      "bodyHtmlKh": "<ol><li>បើកឯកសារ ហើយជ្រើសផលិតផល។</li><li>ជ្រើសសាកល្បង API។</li><li>ចុច ផ្ញើ ហើយមើលតម្លៃ។</li></ol>"
+    }
+  ],
+  "faqs": [
+    {
+      "questionEn": "Is it free?",
+      "questionKh": "តើឥតគិតថ្លៃទេ?",
+      "answerHtmlEn": "<p>Yes. Guests can read public samples.</p>",
+      "answerHtmlKh": "<p>បាទ អ្នកអាចអានទិន្នន័យគំរូ។</p>",
+      "sortOrder": 1
+    },
+    {
+      "questionEn": "How long do changes last?",
+      "questionKh": "ទិន្នន័យរក្សាទុកប៉ុន្មានថ្ងៃ?",
+      "answerHtmlEn": "<p>Seven days by default. Extend your key before expiry.</p>",
+      "answerHtmlKh": "<p>ប្រាំពីរថ្ងៃ។ អ្នកអាចបន្តមុនផុតកំណត់។</p>",
+      "sortOrder": 2
+    },
+    {
+      "questionEn": "Can I use real personal data?",
+      "questionKh": "តើអាចប្រើទិន្នន័យពិតទេ?",
+      "answerHtmlEn": "<p>Use fictional records only. Keep your key on your server.</p>",
+      "answerHtmlKh": "<p>សូមប្រើទិន្នន័យប្រឌិតប៉ុណ្ណោះ។</p>",
+      "sortOrder": 3
+    }
+  ]
+},
   "merge-pdf": {
     "sections": [
       {

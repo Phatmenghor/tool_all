@@ -133,7 +133,11 @@ public class JobServiceImpl implements JobService {
 
     private JobResponse executeJob(ToolDefinition tool, List<MultipartFile> files, String optionsJson, String extraName, MultipartFile extra, String clientIp, boolean countUsage) {
         String engineCode = toolUsability.effectiveEngineCode(tool);
-        engineRegistry.requireRegistered(engineCode);
+        String strategy = toolUsability.effectiveStrategy(tool);
+        if (!"SERVER_PYTHON".equals(strategy) && !"PYTHON_WORKER".equals(strategy) && !"HYBRID".equals(strategy)) {
+            throw BusinessException.unprocessable("This tool does not run on the Python worker.");
+        }
+        String workerSlug = engineRegistry.requireWorkerSlug(engineCode);
         Optional<User> user = securityUtils.getCurrentUserOptional();
         ProcessingLimitService.Limits limits = limitService.limits(user);
 
@@ -160,7 +164,7 @@ public class JobServiceImpl implements JobService {
             String workerLimits = mapper.writeValueAsString(Map.of(
                     "maxFileBytes", limits.maxFileMb() * 1024L * 1024L, "maxPages", limits.maxPages(), "maxDpi", limitService.maxDpi(),
                     "maxOutputBytes", outputMb * 1024L * 1024L, "maxBatchBytes", limits.maxBatchMb() * 1024L * 1024L));
-            WorkerClient.WorkerResult result = workerClient.process(tool.getSlug(), parts, mapper.writeValueAsString(options), workerLimits, extraName, extraPart);
+            WorkerClient.WorkerResult result = workerClient.process(workerSlug, parts, mapper.writeValueAsString(options), workerLimits, extraName, extraPart);
 
             String storageName = UUID.randomUUID().toString().replace("-", "");
             Files.write(resolve(storageName), result.data());

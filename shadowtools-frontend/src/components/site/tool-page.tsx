@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import FreeApi from "@/components/free-api";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { JsonLd } from "@/components/site/json-ld";
 import { ToolCard } from "@/components/site/tool-card";
@@ -106,7 +107,7 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
         <FavoriteToolButton tool={tool} compact />
       </header>
 
-      <ToolWorkspace detail={d} />
+      {tool.slug === "free-api" ? <FreeApi tab="" kh={locale === "kh"} /> : <ToolWorkspace detail={d} />}
 
       <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.sidebar"]} placement="inline" />
 

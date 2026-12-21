@@ -6,7 +6,7 @@ import { compressPdf } from "../compress-engine";
 import { MIGRATED_PDF_TOOLS } from "../catalog";
 
 const fixture = (name: string) => {
-  const p = path.resolve(process.cwd(), "..", "test-pdfs", name);
+  const p = path.resolve(process.cwd(), "..", "testing", "pdfs", name);
   return new File([fs.readFileSync(p)], name, { type: "application/pdf" });
 };
 

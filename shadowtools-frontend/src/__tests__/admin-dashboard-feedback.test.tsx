@@ -13,7 +13,7 @@ const state = vi.hoisted(() => {
         jobsByStatus7d: { QUEUED: 1, PROCESSING: 0, COMPLETED: 15, FAILED: 5, EXPIRED: 80 },
         topTools7d: [{ tool: "merge-pdf", jobs: 40 }, { tool: "compress-pdf", jobs: 22 }],
         toolsByStatus: { READY: 100, IN_PROGRESS: 4, PLANNED: 20, BLOCKED: 1 },
-        workerTools: { a: true, b: true, c: false }, workerReachable: true,
+        workerTools: { "powerpoint-to-images": true }, workerReachable: true,
         jobsDaily14d: Array.from({ length: 14 }, (_, i) => ({ date: day(i), completed: i, failed: i % 3, other: 1 })),
         signupsDaily30d: Array.from({ length: 30 }, (_, i) => ({ date: day(i % 28), count: i % 4 })),
         feedbackDaily30d: Array.from({ length: 30 }, (_, i) => ({ date: day(i % 28), count: i % 2 })),
@@ -65,6 +65,7 @@ describe("Admin dashboard", () => {
     expect(screen.getByText("95.0%")).toBeInTheDocument(); // (15 completed + 80 expired) / (95 + 5 failed)
     expect(screen.getByText("1.5 s")).toBeInTheDocument();
     expect(screen.getByText("321 files · 5.0 MB")).toBeInTheDocument();
+    expect(screen.getByText("Slide renderer available")).toBeInTheDocument();
     expect(screen.getByText("Online")).toBeInTheDocument();
     expect(screen.getByText("4 pending review")).toBeInTheDocument();
   });

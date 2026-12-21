@@ -8,6 +8,8 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # NEXT_PUBLIC_* values are inlined into the browser bundle at build time.
+ARG NEXT_PUBLIC_FREE_API_URL=http://localhost:8082
+ENV NEXT_PUBLIC_FREE_API_URL=$NEXT_PUBLIC_FREE_API_URL
 ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:8081
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ARG NEXT_PUBLIC_SITE_NAME=ShadowTools

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { decodeTiffFrames, markdownToPdf, pdfToDocxResult, pdfToHtmlResult, pdfToPptxResult, pdfToXlsxResult, tiffToPdf } from "@/tools/pdf/convert-extra-engines";
 import { encodePng } from "@/tools/pdf/extract-images-engine";
 
-const FIX = path.resolve(__dirname, "../../../../../test-pdfs");
+const FIX = path.resolve(__dirname, "../../../../../testing/pdfs");
 const file = (n: string, type = "") => new File([fs.readFileSync(path.join(FIX, n))], n, { type });
 const bytesOf = async (b: Blob) => new Uint8Array(await b.arrayBuffer());
 const ascii = (u: Uint8Array, n: number) => String.fromCharCode(...u.subarray(0, n));

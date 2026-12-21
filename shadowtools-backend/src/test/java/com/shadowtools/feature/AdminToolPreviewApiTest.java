@@ -40,28 +40,29 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
 
     @Test
     void plannedToolIsPreviewableByAdminButStillHiddenAndRejectedPublicly() throws Exception {
-        setStatus("merge-pdf", "PLANNED");
+        WORKER.respond(com.shadowtools.support.WorkerStubs.ok());
+        setStatus("powerpoint-to-images", "PLANNED");
         try {
-            mvc.perform(admin(get("/api/v1/admin/tools/preview/merge-pdf"))).andExpect(status().isOk())
-                    .andExpect(jsonPath("$.data.detail.tool.slug").value("merge-pdf"))
+            mvc.perform(admin(get("/api/v1/admin/tools/preview/powerpoint-to-images"))).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.data.detail.tool.slug").value("powerpoint-to-images"))
                     .andExpect(jsonPath("$.data.detail.tool.status").value("PLANNED"))
                     .andExpect(jsonPath("$.data.detail.tool.usable").value(false))
                     .andExpect(jsonPath("$.data.publiclyVisible").value(false))
                     .andExpect(jsonPath("$.data.engineAvailable").value(true))
-                    .andExpect(jsonPath("$.data.effectiveEngineCode").value("merge-pdf"))
+                    .andExpect(jsonPath("$.data.effectiveEngineCode").value("powerpoint-to-images"))
                     .andExpect(jsonPath("$.data.content").exists());
 
             // the public surface is untouched
-            mvc.perform(get("/api/v1/public/tools/merge-pdf")).andExpect(status().isNotFound());
-            mvc.perform(job("merge-pdf", "{}", "10.9.9.9", pdf("a.pdf"), pdf("b.pdf"))).andExpect(status().is4xxClientError());
+            mvc.perform(get("/api/v1/public/tools/powerpoint-to-images")).andExpect(status().isNotFound());
+            mvc.perform(job("powerpoint-to-images", "{}", "10.9.9.9", presentation())).andExpect(status().is4xxClientError());
 
-            long before = toolRepository.findBySlug("merge-pdf").get(0).getUseCount();
-            mvc.perform(admin(previewJob("merge-pdf", pdf("a.pdf"), pdf("b.pdf")))).andExpect(status().isCreated())
+            long before = toolRepository.findBySlug("powerpoint-to-images").get(0).getUseCount();
+            mvc.perform(admin(previewJob("powerpoint-to-images", presentation()))).andExpect(status().isCreated())
                     .andExpect(jsonPath("$.data.status").value("COMPLETED"))
                     .andExpect(jsonPath("$.data.downloadUrl").exists());
-            assertThat(toolRepository.findBySlug("merge-pdf").get(0).getUseCount()).isEqualTo(before);   // admin test runs are not public usage
+            assertThat(toolRepository.findBySlug("powerpoint-to-images").get(0).getUseCount()).isEqualTo(before);   // admin test runs are not public usage
         } finally {
-            setStatus("merge-pdf", "READY");
+            setStatus("powerpoint-to-images", "READY");
         }
     }
 
@@ -123,12 +124,8 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
     }
 
     @Test
-    void previewJobAcceptsAMultiFileBatchExactlyLikeThePublicEndpoint() throws Exception {
-        mvc.perform(admin(previewJob("compress-pdf", pdf("a.pdf"), pdf("b.pdf"), pdf("c.pdf")))).andExpect(status().isCreated());
-        var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process") && q.body().contains("compress-pdf")).findFirst().orElseThrow();
-        assertThat(call.body()).contains("a.pdf").contains("b.pdf").contains("c.pdf").contains("maxBatchBytes");
-        // the same limits apply: a non-PDF in the batch is refused
-        mvc.perform(admin(previewJob("compress-pdf", pdf("a.pdf"), new MockMultipartFile("files", "x.txt", "text/plain", "hi".getBytes()))))
-                .andExpect(status().isBadRequest());
+    void previewRejectsBrowserProcessing() throws Exception {
+        mvc.perform(admin(previewJob("compress-pdf", pdf("a.pdf")))).andExpect(status().isUnprocessableEntity());
+        assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process"))).isEmpty();
     }
 }

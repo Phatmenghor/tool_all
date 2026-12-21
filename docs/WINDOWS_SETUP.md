@@ -84,33 +84,16 @@ python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8090
 
 ---
 
-## 4. Restore Database Backup (`backups\shadowtools_latest.sql`)
+## 4. Database
 
-Wait until PostgreSQL is healthy, then restore the latest full backup (includes all Flyway migrations up to `V34`, all `957` tools, `62` PDF tools with `54 CLIENT_SIDE` / `8 SERVER_PYTHON`, bilingual English/Khmer content, FAQs, and settings):
-
-### If PostgreSQL is running in Docker Compose:
-```powershell
-# From the repository root (tool_all)
-Get-Content .\backups\shadowtools_latest.sql -Raw | docker compose -f docker-compose.yml -f docker-compose.windows.yml exec -T postgres psql -U shadowtools -d shadowtools
-```
-
-### If PostgreSQL is installed natively on Windows (or via standalone container):
-```powershell
-# Create database first if it doesn't exist
-createdb -U postgres shadowtools
-
-# Restore backup
-psql -U postgres -d shadowtools -f .\backups\shadowtools_latest.sql
-```
-
-> **Note:** `backups\shadowtools_latest.sql` was exported with `--no-owner --no-privileges --clean --if-exists`, so it restores cleanly under either `postgres` or `shadowtools`.
+Flyway creates the schema and the backend seeds the catalog from `shadowtools-backend/src/main/resources/catalog/` on first start, so no manual restore is needed. Back up (users, job history, settings, catalog) with `scripts/db/backup.sh` (writes `data/backups/`, keeps the newest 14) and restore with `scripts/db/restore.sh <file>`.
 
 ---
 
 ## 5. Start Spring Boot Backend (`8081`) & Next.js Frontend (`4000`)
 
 ### Terminal 1 — Backend (`http://localhost:8081`)
-You can run `scripts\run-backend.cmd` (edit `DB_USERNAME=postgres` if using default `postgres` user instead of `shadowtools`), or run directly in PowerShell:
+You can run `scripts\dev\run-backend.cmd` (edit `DB_USERNAME=postgres` if using default `postgres` user instead of `shadowtools`), or run directly in PowerShell:
 
 ```powershell
 cd shadowtools-backend
@@ -138,7 +121,7 @@ npm run dev
 ```
 
 > **Quick launcher scripts included in repo:**
-> `scripts\run-backend.cmd` and `scripts\run-frontend.cmd` automate both terminals on Windows CMD.
+> `scripts\dev\run-backend.cmd` and `scripts\dev\run-frontend.cmd` automate both terminals on Windows CMD.
 
 ---
 
@@ -162,8 +145,7 @@ Open in browser:
 
 ## 7. Helpful File & Limit Summary
 
-- **Latest database dump:** `backups\shadowtools_latest.sql`
-- **Test PDFs (65 fixtures):** `test-pdfs\`
+- **Test PDFs (65 fixtures):** `testing\pdfs\`
 - **File size limits:**
   - Server-processed tools (`SERVER_PYTHON`): **100 MB** per file, **400 MB** batch total, **200** pages max (configured in `shadowtools-backend/src/main/resources/application.yaml` under `app.limits.*` and shared via `/api/v1/public/limits`)
   - Client-side browser tools (`CLIENT_SIDE`): **No file size limit**

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { decodeImageEx, detectImageFmt } from "../common";
 import { CONVERT_HANDLERS } from "../convert";
 
-const sample = path.resolve(__dirname, "../../../../../../test-images/image-tools/heic-to-jpg.heic");
+const sample = path.resolve(__dirname, "../../../../../../testing/images/image-tools/heic-to-jpg.heic");
 
 describe("HEIC in the browser", () => {
   it("recognises a HEIC file by its header", () => {

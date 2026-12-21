@@ -58,6 +58,7 @@ public class ToolUsabilityImpl implements ToolUsability {
             case "CLIENT_SIDE" -> clientManifest.isAvailable(code);
             case "SERVER_PYTHON", "PYTHON_WORKER" -> isWorkerAvailable(t, code, workerAvail);
             case "HYBRID" -> clientManifest.isAvailable(code) || isWorkerAvailable(t, code, workerAvail);
+            case "SERVER_API" -> "free-api".equals(code) && engineRegistry.isRegistered(code);
             case "JAVA_BACKEND" -> engineRegistry.isRegistered(code);
             default -> isWorkerAvailable(t, code, workerAvail);
         };

@@ -1,0 +1,25 @@
+﻿# Include inside the dedicated TLS server only. Set upstream addresses in the deployment.
+# These locations do not belong in the existing website server.
+location = /v3/api-docs {
+    proxy_pass http://free-api:8082;
+    proxy_read_timeout 15s;
+}
+location ~ ^/api/v1/api-keys(?:/|$) {
+    return 404;
+}
+location /api/v1/ {
+    client_max_body_size 51m;
+    proxy_set_header X-Service-Token "";
+    proxy_set_header X-Account "";
+    proxy_set_header Cookie "";
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Host $host;
+    proxy_connect_timeout 3s;
+    proxy_send_timeout 30s;
+    proxy_read_timeout 30s;
+    proxy_pass http://free-api:8082;
+}
+location / {
+    return 404;
+}

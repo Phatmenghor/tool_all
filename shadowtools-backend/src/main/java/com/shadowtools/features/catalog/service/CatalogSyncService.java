@@ -276,6 +276,12 @@ public class CatalogSyncService implements ApplicationRunner {
 
         newTools += syncImageTools(cats.get("cat_image"), bySlug);
         newTools += syncRegistryTools(cats.get("cat_dev"), "catalog/developer-tools.json", "Developer Tool", bySlug);
+        // Seed only once so subsequent admin visibility, order and content edits survive startup.
+        if (!toolsBySlug.containsKey("free-api")) {
+            newTools += syncRegistryTools(cats.get("cat_dev"), "catalog/free-api.json", "Developer Tool", bySlug);
+        } else {
+            bySlug.put("free-api", toolsBySlug.get("free-api"));
+        }
         newTools += syncRegistryTools(cats.get("cat_text"), "catalog/text-tools.json", "Text Tool", bySlug);
         newTools += syncRegistryTools(cats.get("cat_file"), "catalog/file-archive-tools.json", "File Tool", bySlug);
         newTools += syncRegistryTools(cats.get("cat_office"), "catalog/document-office-tools.json", "Office Tool", bySlug);

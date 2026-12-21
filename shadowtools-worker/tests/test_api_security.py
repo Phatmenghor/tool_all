@@ -1,81 +1,42 @@
 import io
-from pypdf import PdfWriter
+import zipfile
 
-from conftest import KEY, make_image, make_pdf
-
-
-def _make_encrypted_pdf(pw="secret1") -> bytes:
-    from pypdf import PdfReader
-    w = PdfWriter()
-    w.append(PdfReader(io.BytesIO(make_pdf(2))))
-    w.encrypt(pw)
-    buf = io.BytesIO()
-    w.write(buf)
-    return buf.getvalue()
+import pytest
+from conftest import KEY, make_deck
+from app.tools.office import soffice_path
 
 
 def test_health_reports_tools_and_needs_no_key(client):
     r = client.get("/health")
     assert r.status_code == 200
     body = r.json()["data"]
-    assert body["status"] == "UP" and body["tools"]["compress-pdf"] is True and len(body["tools"]) == 25
+    assert body["status"] == "UP" and set(body["tools"]) == {"powerpoint-to-images"}
 
 
 def test_requires_worker_key(call):
-    assert call("compress-pdf", key=None).status_code == 401
-    assert call("compress-pdf", key="wrong" * 10).status_code == 401
+    assert call("powerpoint-to-images", key=None).status_code == 401
+    assert call("powerpoint-to-images", key="wrong" * 10).status_code == 401
 
 
-def test_unknown_tool_and_bad_json(call, client):
+def test_unknown_tool_and_bad_json(call, client, monkeypatch):
+    monkeypatch.setattr("app.main.availability", lambda: {"powerpoint-to-images": True})
     assert call("no-such-tool").status_code == 404
-    r = client.post("/v1/process", data={"tool": "compress-pdf", "options": "[1,2]"}, headers={"X-Worker-Key": KEY})
+    r = client.post("/v1/process", data={"tool": "powerpoint-to-images", "options": "[1,2]"}, headers={"X-Worker-Key": KEY})
     assert r.status_code == 422 and r.json()["data"]["errorCode"] == "VALIDATION_ERROR"
 
 
-def test_extension_and_content_must_match(call):
-    r = call("compress-pdf", [("a.pdf", make_image())])  # JPEG bytes named .pdf
-    assert r.status_code == 415 and r.json()["data"]["errorCode"] == "CONTENT_MISMATCH"
-    r = call("compress-pdf", [("a.exe", make_pdf())])
-    assert r.status_code == 415 and r.json()["data"]["errorCode"] == "UNSUPPORTED_TYPE"
+def test_file_size_limit_is_enforced_server_side(call, monkeypatch):
+    monkeypatch.setattr("app.main.availability", lambda: {"powerpoint-to-images": True})
+    response = call("powerpoint-to-images", [("a.pptx", b"123")], limits={"maxFileBytes": 2})
+    assert response.status_code == 413
+    assert response.json()["data"]["errorCode"] == "FILE_TOO_LARGE"
 
 
-def test_malformed_empty_and_truncated_pdfs(call):
-    assert call("compress-pdf", [("a.pdf", b"")]).json()["data"]["errorCode"] == "EMPTY_FILE"
-    junk = b"%PDF-1.7\n" + b"\x00garbage" * 50
-    r = call("compress-pdf", [("a.pdf", junk)])
-    assert r.status_code == 400 and r.json()["data"]["errorCode"] == "PDF_INVALID"
-    assert call("compress-pdf", [("a.pdf", make_pdf()[:300])]).status_code in (400, 422)
-
-
-def test_file_size_limit_is_enforced_server_side(call):
-    r = call("compress-pdf", [("a.pdf", make_pdf(1))], limits={"maxFileBytes": 200, "maxPages": 10})
-    assert r.status_code == 413 and r.json()["data"]["errorCode"] == "FILE_TOO_LARGE"
-
-
-def test_page_limit_is_enforced(call):
-    r = call("compress-pdf", [("a.pdf", make_pdf(6))], limits={"maxPages": 5, "maxFileBytes": 10_000_000})
-    assert r.status_code == 413 and r.json()["data"]["errorCode"] == "TOO_MANY_PAGES"
-
-
-def test_errors_never_leak_paths_or_tracebacks(call):
-    r = call("compress-pdf", [("a.pdf", b"%PDF-1.4 broken")])
-    text = r.text
-    assert "Traceback" not in text and "/Users/" not in text and ".py" not in text
-
-
-def test_encrypted_pdf_is_rejected_by_other_tools(call):
-    r = call("compress-pdf", [("a.pdf", _make_encrypted_pdf("secret1"))])
-    assert r.json()["data"]["errorCode"] == "PDF_ENCRYPTED"
-
-
-def test_hard_limits_cap_what_the_backend_may_ask_for(call):
-    # a caller cannot raise limits above the worker's absolute ceiling
-    r = call("compress-pdf", [("a.pdf", make_pdf(2))], limits={"maxPages": 10**9, "maxFileBytes": 10**12})
-    assert r.status_code == 200
-
-
-def test_result_filename_is_sanitised(call):
-    r = call("compress-pdf", [("../../etc/pa ss<wd>.pdf", make_pdf(1))])
-    assert r.status_code == 200
-    name = r.headers["x-result-filename"]
-    assert "/" not in name and "<" not in name
+@pytest.mark.skipif(not soffice_path(), reason="requires LibreOffice Impress")
+def test_powerpoint_to_images(call):
+    response = call("powerpoint-to-images", [("../slide deck.pptx", make_deck())])
+    assert response.status_code == 200
+    assert response.headers["x-result-filename"] == "slide_deck-slides.zip"
+    with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+        assert archive.namelist() == ["slide-001.png"]
+        assert archive.read("slide-001.png").startswith(b"\x89PNG")

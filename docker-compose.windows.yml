@@ -1,7 +1,7 @@
 # Windows override:
 # - Maps all persistent data volumes to Drive D (D:\Development\tool_all\data)
 # - Exposes postgres (5432), redis (6379), and worker (8090) on localhost so backend/frontend can run directly on cmd
-# - Moves backend & frontend to the "full" profile (run them via scripts\run-backend.cmd & scripts\run-frontend.cmd)
+# - Moves backend & frontend to the "full" profile (run them via scripts\dev\run-backend.cmd & scripts\dev\run-frontend.cmd)
 # Note: docker-compose.yml remains unchanged for macOS/Linux.
 services:
   postgres:

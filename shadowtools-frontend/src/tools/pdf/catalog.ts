@@ -19,35 +19,21 @@ export interface PdfToolOptionField {
 import { compressPdf, type CompressLevel } from "./compress-engine";
 import { COMMON_WATERMARK_STYLE_OPTIONS, PAGE_NUMBER_FORMATS, WATERMARK_FONT_OPTIONS, type WatermarkFont } from "./watermark-styles";
 import {
-  addHeadersAndFootersToPdf,
-  HEADER_FOOTER_SLOTS,
-  addImageOverlayToPdf,
   addPageNumbersToPdf,
-  addTextOverlayToPdf,
   addWatermarkToPdf,
-  removePdfMetadata,
-  signPdfDocument, signPdfWithStamps,
+  signPdfWithStamps,
 } from "./annotate-engines";
 import {
   compareTwoPdfs,
-  extractPdfTextResult,
   imagesToPdf,
-  pdfToCsvTablesResult,
   pdfToImagesResult,
-  pdfToJsonResult,
-  pdfToMarkdownResult,
-  textToPdf,
-  viewPdfMetadataReport,
 } from "./extract-convert-engines";
-import { markdownToPdf, pdfToDocxResult, pdfToHtmlResult, pdfToPptxResult, pdfToXlsxResult, tiffToPdf } from "./convert-extra-engines";
+import { pdfToDocxResult, pdfToPptxResult, pdfToXlsxResult } from "./convert-extra-engines";
 import {
-  cropPdfPages,
   deletePdfPages,
   extractPdfPages,
   mergePdfs,
   rearrangePdfPages,
-  resizePdfPages,
-  reversePdfPages,
   rotatePdfPages,
   splitPdf,
   splitPdfByFileSize,
@@ -57,18 +43,13 @@ import {
 } from "./organize-engines";
 import {
   IMAGE_ORIENTATION_OPTIONS,
-  ORIENTATION_OPTIONS,
   PAGE_SIZE_OPTIONS,
   buildZipArchive,
-  inspectPdfSummary,
-  roundImageCorners,
   stemOf,
   type PaperSizePreset,
   type RenderedPageImage,
 } from "./pdf-shared";
 import {
-  fillPdfAcroForms,
-  flattenPdfAcroForms,
   protectPdfWithPassword,
   unlockProtectedPdf,
 } from "./security-forms-engines";

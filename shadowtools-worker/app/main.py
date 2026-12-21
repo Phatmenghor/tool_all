@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse, Response
 from .config import Settings, load_settings
 from .errors import ToolError
 from .runner import run_isolated
-from .tools import NO_FILE_TOOLS, REGISTRY, availability
+from .tools import REGISTRY, availability
 from .validation import Limits
 
 log = logging.getLogger("shadowtools.worker")
@@ -98,8 +98,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if batch_total > lim.max_batch_bytes:
                 raise ToolError("BATCH_TOO_LARGE", f"The files together are larger than the {lim.max_batch_bytes // (1024 * 1024)} MB batch limit.", 413)
             loaded.append(item)
-        if tool in NO_FILE_TOOLS and loaded:
-            raise ToolError("WRONG_FILE_COUNT", "This tool does not take files.")
         extras = {extra_name: await read(extra)} if extra is not None and extra_name else {}
         result = await asyncio.get_running_loop().run_in_executor(
             None, partial(run_limited, tool, loaded, extras, opts, lim, cfg.timeout_seconds * min(max(len(loaded), 1), 5), cfg.memory_limit_mb))

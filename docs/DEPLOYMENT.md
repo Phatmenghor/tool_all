@@ -6,7 +6,7 @@
 |---|---|---|---|
 | frontend | Next.js 14 (standalone) | 3000 | yes |
 | backend | Spring Boot (Java 25) | 8081 | yes (public API) |
-| worker | FastAPI + PDF libraries (Python 3.14) | 8090 | **no** – internal network only |
+| worker | FastAPI + LibreOffice Impress (Python 3.14) | 8090 | **no** – internal network only |
 | postgres | PostgreSQL 16 | 5432 | no |
 
 The browser calls the backend directly (`NEXT_PUBLIC_API_BASE_URL`); server-side rendering calls it over the
@@ -33,8 +33,7 @@ on first start. The production profile refuses to start without `JWT_SECRET`, `W
 - Results are stored in the `shadowtools-results` volume and deleted automatically after
   `RESULT_TTL_MINUTES` (default 30). Uploads are never persisted by the backend.
 - The worker runs with a read-only root filesystem, `tmpfs` for `/tmp`, no capabilities and a memory cap.
-- Office → PDF tools (Word/Excel/PowerPoint) stay BLOCKED unless the worker image is built with
-  `INSTALL_LIBREOFFICE=1`; the app reports them unavailable otherwise.
+- The worker includes LibreOffice Impress and runs one slide conversion at a time under a 2 GiB container limit.
 - Payments are **not** connected: checkout returns 501 and plan prices are placeholders. Plans are granted
   manually in the admin dashboard.
 - Using the shared Postgres in `../infra/postgres` instead of the bundled one: remove the `postgres` service,

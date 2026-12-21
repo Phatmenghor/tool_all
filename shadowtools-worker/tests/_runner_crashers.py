@@ -21,3 +21,8 @@ def ok_then_exit_child(q, *args):
 
 def env_child(q, *args):
     q.put(("ok", (os.environ.get("MALLOC_ARENA_MAX", "").encode(), "env.txt", "text/plain", {})))
+
+
+def slow_child(q, *args):
+    import time
+    time.sleep(30)

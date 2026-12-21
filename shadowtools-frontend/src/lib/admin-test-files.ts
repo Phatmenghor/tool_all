@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 
-/** Per-tool test inputs live in test-images/<category-slug>. PDF tools use the larger test-pdfs set. */
+/** Per-tool test inputs live in testing/images/<category-slug>. PDF tools use the larger testing/pdfs set. */
 export const TEST_CATEGORY_FOLDERS = new Set([
   "pdf-tools", "image-tools", "video-tools", "audio-tools", "text-tools",
   "document-office-tools", "file-archive-tools", "data-csv-tools", "qr-barcode-tools", "developer-tools",
   "calculator-tools", "unit-conversion-tools", "date-time-tools", "color-tools", "security-privacy-tools",
 ]);
-/** Shared default samples (test-suite/fixtures) offered to any tool whose accept list fits. */
+/** Shared default samples (testing/fixtures) offered to any tool whose accept list fits. */
 const SAMPLE_FOLDERS: Record<string, string> = {
   "sample-root": "",
   "sample-archive": "archive",
@@ -84,9 +84,9 @@ export function isTestFilesEnabled(): boolean {
 }
 
 export function getTestImagesRoot(cwd = process.cwd()): string {
-  const parentCandidate = path.resolve(cwd, "..", "test-images");
+  const parentCandidate = path.resolve(cwd, "..", "testing", "images");
   if (fs.existsSync(parentCandidate)) return parentCandidate;
-  const localCandidate = path.resolve(cwd, "test-images");
+  const localCandidate = path.resolve(cwd, "testing", "images");
   if (fs.existsSync(localCandidate)) return localCandidate;
   return parentCandidate;
 }
@@ -96,10 +96,10 @@ export function folderDir(root: string, folder: string): string {
   if (folder === "pdf-tools") {
     const curated = path.join(root, "pdf-tools");
     if (fs.existsSync(curated)) return curated;
-    const pdfs = path.resolve(root, "..", "test-pdfs");
+    const pdfs = path.resolve(root, "..", "pdfs");
     if (fs.existsSync(pdfs)) return pdfs;
   }
-  if (folder in SAMPLE_FOLDERS) return path.resolve(root, "..", "test-suite", "fixtures", SAMPLE_FOLDERS[folder]);
+  if (folder in SAMPLE_FOLDERS) return path.resolve(root, "..", "fixtures", SAMPLE_FOLDERS[folder]);
   return path.join(root, folder);
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 export interface AdSlotProps {
@@ -14,6 +15,8 @@ export interface AdSlotProps {
  * (the platform is free for everyone, so there is no per-visitor ad switch).
  */
 export function AdSlot({ enabled, slotId, placement, className }: AdSlotProps) {
+  const path = usePathname();
+  if (path?.startsWith("/free-api") && (placement === "header" || ["/free-api/playground", "/free-api/my-keys", "/free-api/dashboard"].includes(path))) return null;
   const trimmed = slotId?.trim();
   if (!enabled || !trimmed) return null;
 

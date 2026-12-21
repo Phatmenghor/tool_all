@@ -302,7 +302,7 @@ describe("curated image-tools & unified image-editor", () => {
     expect(rotDec.frames[0].width).toBe(20);
     expect(rotDec.frames[0].height).toBe(32);
 
-    const fixturePath = path.resolve("D:/Development/tool_all/test-images/image-tools/strip-image-metadata.jpg");
+    const fixturePath = path.resolve("D:/Development/tool_all/testing/images/image-tools/strip-image-metadata.jpg");
     if (fs.existsSync(fixturePath)) {
       const realBytes = new Uint8Array(fs.readFileSync(fixturePath));
       const realOut = (await IMAGE_ENGINES["strip-image-metadata"]({
@@ -358,7 +358,7 @@ describe("curated image-tools & unified image-editor", () => {
   });
 
   it("webp-to-png converts single-frame WebP with dimension summary and extracts all animated frames via ImageDecoder", async () => {
-    const webpFixturePath = path.resolve("D:/Development/tool_all/test-images/image-tools/webp-to-png.webp");
+    const webpFixturePath = path.resolve("D:/Development/tool_all/testing/images/image-tools/webp-to-png.webp");
     if (fs.existsSync(webpFixturePath)) {
       const wBytes = new Uint8Array(fs.readFileSync(webpFixturePath));
       const wFile = new File([wBytes.slice().buffer], "sample.webp", { type: "image/webp" });

@@ -1,0 +1,22 @@
+[
+  {
+    "code": "devt_050",
+    "slug": "free-api",
+    "categoryCode": "cat_dev",
+    "name": "Free REST API Playground",
+    "khName": "កន្លែងសាកល្បង REST API ឥតគិតថ្លៃ",
+    "shortDescription": "Practice REST with sample products and movies. Explore requests, filter responses and try changes in your own free sandbox.",
+    "khShortDesc": "សាកល្បង REST API ជាមួយទិន្នន័យផលិតផល និងភាពយន្តដោយឥតគិតថ្លៃ។",
+    "limitations": "Requests are processed by the practice API. Use fictional information only.",
+    "group": "data",
+    "strategy": "SERVER_API",
+    "engineCode": "free-api",
+    "status": "READY",
+    "sortOrder": 49,
+    "definition": {
+      "files": null,
+      "options": [],
+      "output": "json"
+    }
+  }
+]

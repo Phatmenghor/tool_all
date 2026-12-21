@@ -275,7 +275,7 @@ describe("AdminTestFilesModal integration via FileDropzone", () => {
     expect(inputClickSpy).toHaveBeenCalledTimes(1);
   });
 
-  it("opens native OS file picker directly on public pages (previewMode=false) without opening test-images modal", () => {
+  it("opens native OS file picker directly on public pages (previewMode=false) without opening testing/images modal", () => {
     const inputClickSpy = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
     renderWorkspace(makeDetail("image-editor", [".jpg", ".jpeg"], 1, 20), false);
 
@@ -306,7 +306,7 @@ describe("default test files exist for every category", () => {
     expect(res.available).toBe(true);
     expect(res.matched.length + res.compatible.length).toBeGreaterThan(0);
   });
-  it("matches merge-pdf-1.pdf and merge-pdf-2.pdf from test-images/pdf-tools", () => {
+  it("matches merge-pdf-1.pdf and merge-pdf-2.pdf from testing/images/pdf-tools", () => {
     const res = listTestFilesForTool({ category: "pdf-tools", slug: "merge-pdf", accept: [".pdf"], rootDir });
     expect(res.available).toBe(true);
     expect(res.matched.map((f) => f.name)).toEqual(["merge-pdf-1.pdf", "merge-pdf-2.pdf"]);

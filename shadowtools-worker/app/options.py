@@ -40,18 +40,3 @@ class Opts:
     def int(self, name: str, default: int | None = None, lo: int | None = None, hi: int | None = None, required: bool = False) -> int | None:
         n = self.num(name, default, lo, hi, required)
         return None if n is None else int(n)
-
-    def bool(self, name: str, default: bool = False) -> bool:
-        v = self.raw.get(name, default)
-        if isinstance(v, str):
-            return v.lower() in ("1", "true", "yes", "on")
-        return bool(v)
-
-    def color(self, name: str, default: str = "#000000") -> tuple[float, float, float]:
-        v = (self.str(name, default) or default).lstrip("#")
-        if len(v) != 6:
-            raise ToolError("INVALID_OPTION", f"'{name}' must be a hex colour like #336699.")
-        try:
-            return tuple(int(v[i:i + 2], 16) / 255 for i in (0, 2, 4))  # type: ignore[return-value]
-        except ValueError:
-            raise ToolError("INVALID_OPTION", f"'{name}' must be a hex colour like #336699.") from None

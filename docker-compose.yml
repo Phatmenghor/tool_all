@@ -31,12 +31,10 @@ services:
       REDIS_PASSWORD: ${REDIS_PASSWORD}
 
   worker:
-    build:
-      context: ./shadowtools-worker
-      args:
-        INSTALL_LIBREOFFICE: ${INSTALL_LIBREOFFICE:-0}
+    build: ./shadowtools-worker
     restart: unless-stopped
     environment:
+      WORKER_MAX_CONCURRENT_JOBS: "1"
       WORKER_API_KEY: ${WORKER_API_KEY:?set WORKER_API_KEY (32+ chars) in .env}
     # Untrusted uploads are processed here: keep it locked down.
     read_only: true
@@ -46,7 +44,30 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
-    mem_limit: 3g
+    mem_limit: 2g
+
+  free-api:
+    build: ./shadowtools-free-api
+    profiles: ["free-api"]
+    mem_limit: 768m
+    cpus: 1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      FREE_DB_URL: jdbc:postgresql://postgres:5432/shadowtools_free
+      FREE_DB_USER: shadowtools_free
+      FREE_DB_PASSWORD: ${FREE_DB_PASSWORD:-}
+      FREE_BRIDGE: ${FREE_BRIDGE:-}
+      FREE_ORIGIN: ${FREE_ORIGIN:-http://localhost:3000}
+    ports:
+      - "127.0.0.1:8082:8082"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 40s
 
   backend:
     build: ./shadowtools-backend
@@ -59,6 +80,8 @@ services:
       redis:
         condition: service_healthy
     environment:
+      FREE_BRIDGE: ${FREE_BRIDGE:-}
+      FREE_INTERNAL_URL: http://free-api:8082
       SPRING_PROFILES_ACTIVE: prod
       REDIS_HOST: redis
       REDIS_PASSWORD: ${REDIS_PASSWORD}
@@ -94,6 +117,7 @@ services:
       context: ./shadowtools-frontend
       args:
         # Browser-side URL of the API (what visitors' browsers call), not the docker-internal name.
+        NEXT_PUBLIC_FREE_API_URL: ${NEXT_PUBLIC_FREE_API_URL:-http://localhost:8082}
         NEXT_PUBLIC_API_BASE_URL: ${PUBLIC_API_URL:-http://localhost:8081}
         NEXT_PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:3000}
         NEXT_PUBLIC_SITE_NAME: ${SITE_NAME:-ShadowTools}
