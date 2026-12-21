@@ -18,6 +18,7 @@ import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
 import com.resourcestorage.features.storage.repository.MediaAssetRepository;
+import com.resourcestorage.features.storage.models.MediaAsset;
 import com.resourcestorage.features.storage.service.StorageService;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.VariantMode;
@@ -96,47 +97,44 @@ public class StorageServiceImpl implements StorageService {
                 assets.findByPathAndIsDeletedFalse(request.getPath())
                         .orElseThrow(() -> ApiException.notFound("Image not found"));
 
+        // Original is only served when it was stored; other sizes fall back to the main image
+        ImageSize size = request.getSize();
+        if (size == ImageSize.ORIGINAL && asset.variant(size).isEmpty()) {
+            throw ApiException.notFound("Original image not found");
+        }
+        if (asset.variant(size).isEmpty()) {
+            size = asset.mainSize();
+        }
+
+        var variant = asset.variant(size).orElseThrow(() -> ApiException.notFound("Image not found"));
+
         try {
-            // Small/original variants live in their own payload row
-            var payload =
-                    switch (request.getSize()) {
-                        case SMALL -> assetData.small(asset.getId());
-                        case ORIGINAL -> assetData.original(asset.getId());
-                        case MEDIUM ->
-                                java.util.Optional.<MediaAssetDataRepository.VariantPayload>empty();
-                    };
-
-            if (payload.isPresent()) {
-                var variant = payload.get();
-                return image(
-                        asset.getId(),
-                        variant.getContentType(),
-                        readBytes(variant.getFileKey(), variant.getBase64()));
-            }
-
-            if (request.getSize() == ImageSize.ORIGINAL) {
-                throw ApiException.notFound("Original image not found");
-            }
-
-            // Main image: file first, then database bytes
             byte[] bytes =
-                    asset.getFileKey() != null
-                            ? files.read(asset.getFileKey())
-                            : readBytes(
-                                    null,
-                                    assetData
-                                            .mainBytes(asset.getId())
-                                            .orElseThrow(
-                                                    () ->
-                                                            ApiException.notFound(
-                                                                    "Image not found")));
+                    variant.getFileKey() != null
+                            ? files.read(variant.getFileKey())
+                            : Base64.getDecoder().decode(base64(asset, size));
 
-            return image(asset.getId(), asset.getContentType(), bytes);
+            return image(asset.getId(), variant.getContentType(), bytes);
         } catch (NoSuchFileException error) {
             throw ApiException.notFound("Image not found");
         } catch (IOException error) {
             throw MediaFiles.storageError(error);
         }
+    }
+
+    /** Base64 text of one size: original and small have their own column, the main image uses base64_data. */
+    private String base64(MediaAsset asset, ImageSize size) {
+        var text =
+                switch (size) {
+                    case ORIGINAL -> assetData.originalBytes(asset.getId());
+                    case SMALL ->
+                            asset.mainSize() == ImageSize.SMALL
+                                    ? assetData.mainBytes(asset.getId())
+                                    : assetData.smallBytes(asset.getId());
+                    case MEDIUM -> assetData.mainBytes(asset.getId());
+                };
+
+        return text.orElseThrow(() -> ApiException.notFound("Image not found"));
     }
 
     @Override
@@ -164,9 +162,4 @@ public class StorageServiceImpl implements StorageService {
     private StoredImageResponse image(UUID id, String type, byte[] bytes) {
         return new StoredImageResponse(type, bytes.length, id, new ByteArrayResource(bytes));
     }
-
-    private byte[] readBytes(String key, String encoded) throws IOException {
-        return key != null ? files.read(key) : Base64.getDecoder().decode(encoded);
-    }
-
 }

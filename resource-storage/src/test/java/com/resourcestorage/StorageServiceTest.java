@@ -67,7 +67,7 @@ class StorageServiceTest {
         var uploaded = media.upload(PROJECT, new UploadImageRequest(png(), VariantMode.SMALL));
         var asset = saved.get(uploaded.getId());
         assertEquals(1, projectChecks);
-        assertNull(asset.getFileKey());
+        assertNull(asset.variant(ImageSize.SMALL).orElseThrow().getFileKey());
         assertEquals(uploaded.getPath(), uploaded.getSmallUrl());
         assertEquals(uploaded.getPath(), uploaded.getLargeUrl());
 
@@ -84,10 +84,10 @@ class StorageServiceTest {
         var image = ImageIO.read(new ByteArrayInputStream(bytes));
         assertEquals(320, image.getWidth());
         assertEquals(160, image.getHeight());
-        assertEquals(320, uploaded.getSmallWidth());
-        assertEquals(160, uploaded.getSmallHeight());
-        assertNull(uploaded.getMediumWidth());
-        assertNull(uploaded.getOriginalWidth());
+        assertEquals(bytes.length, uploaded.getSmallBytes());
+        assertNull(uploaded.getMediumBytes());
+        assertNull(uploaded.getOriginalBytes());
+        assertEquals(1, asset.getVariants().size());
         try (var files = Files.list(root)) {
             assertEquals(0, files.count());
         }
@@ -119,10 +119,11 @@ class StorageServiceTest {
             var first = saved.get(uploaded.getFirst().getId());
             var second = saved.get(uploaded.getLast().getId());
             var month = YearMonth.from(first.getCreatedAt().atZone(ZoneOffset.UTC));
-            String key = PROJECT + "/" + month + "/" + first.getId() + ".jpg";
-            assertEquals(key, first.getFileKey());
-            assertEquals("/media/" + key.substring(0, key.length() - 4), first.getPath());
-            assertEquals(2, payloads.size());
+            String key = PROJECT + "/" + month + "/" + first.getId() + "/medium.jpg";
+            assertEquals(key, first.variant(ImageSize.MEDIUM).orElseThrow().getFileKey());
+            assertEquals(3, first.getVariants().size());
+            assertEquals("/media/" + key.substring(0, key.length() - "/medium.jpg".length()), first.getPath());
+            assertEquals(0, payloads.size()); // file mode keeps no base64 rows
 
             Path file = root.resolve(key);
             var request = new ImageReadRequest(first.getPath(), ImageSize.SMALL);
@@ -134,17 +135,11 @@ class StorageServiceTest {
             var largeImage = ImageIO.read(medium.getResource().getInputStream());
             assertEquals(1600, largeImage.getWidth());
             assertEquals(256, largeImage.getHeight());
-            assertEquals(320, first.getSmallWidth());
-            assertEquals(51, first.getSmallHeight());
-            assertEquals(1600, first.getMediumWidth());
-            assertEquals(256, first.getMediumHeight());
-            assertEquals(2000, first.getOriginalWidth());
-            assertEquals(320, first.getOriginalHeight());
             var original = media.read(new ImageReadRequest(first.getPath(), ImageSize.ORIGINAL));
             assertEquals("image/png", original.getContentType());
-            assertEquals(small.getLength(), first.getSmallBytes());
-            assertEquals(medium.getLength(), first.getMediumBytes());
-            assertEquals(original.getLength(), first.getOriginalBytes());
+            assertEquals(small.getLength(), first.variant(ImageSize.SMALL).orElseThrow().getBytes());
+            assertEquals(medium.getLength(), first.variant(ImageSize.MEDIUM).orElseThrow().getBytes());
+            assertEquals(original.getLength(), first.variant(ImageSize.ORIGINAL).orElseThrow().getBytes());
             assertArrayEquals(input.getBytes(), original.getResource().getContentAsByteArray());
 
             assertEquals(first.getId(), media.delete(PROJECT, first.getId()).getId());
@@ -160,7 +155,7 @@ class StorageServiceTest {
             assertEquals(1, deleted.getQueued());
             assertEquals(second.getId(), deleted.getItems().getFirst().getId());
             assertTrue(second.getIsDeleted());
-            assertTrue(Files.isRegularFile(root.resolve(second.getFileKey())));
+            assertTrue(Files.isRegularFile(root.resolve(second.variant(ImageSize.MEDIUM).orElseThrow().getFileKey())));
             assertEquals(0, media.deleteAll(PROJECT).getQueued());
         } finally {
             TransactionSynchronizationManager.getSynchronizations()
@@ -251,26 +246,12 @@ class StorageServiceTest {
                                 case "mainBytes" ->
                                         Optional.ofNullable(payloads.get(args[0]))
                                                 .map(MediaAssetData::getBase64Data);
-                                case "small" ->
+                                case "smallBytes" ->
                                         Optional.ofNullable(payloads.get(args[0]))
-                                                .flatMap(
-                                                        payload ->
-                                                                variant(
-                                                                        payload.getSmallFileKey(),
-                                                                        payload
-                                                                                .getSmallBase64Data(),
-                                                                        "image/jpeg"));
-                                case "original" ->
+                                                .map(MediaAssetData::getSmallBase64Data);
+                                case "originalBytes" ->
                                         Optional.ofNullable(payloads.get(args[0]))
-                                                .flatMap(
-                                                        payload ->
-                                                                variant(
-                                                                        payload
-                                                                                .getOriginalFileKey(),
-                                                                        payload
-                                                                                .getOriginalBase64Data(),
-                                                                        payload
-                                                                                .getOriginalContentType()));
+                                                .map(MediaAssetData::getOriginalBase64Data);
                                 default ->
                                         throw new AssertionError(
                                                 "Unexpected payload operation " + method.getName());
@@ -290,24 +271,6 @@ class StorageServiceTest {
                 mapper);
     }
 
-    private static Optional<MediaAssetDataRepository.VariantPayload> variant(
-            String fileKey, String base64, String type) {
-        if (fileKey == null && base64 == null) return Optional.empty();
-        return Optional.of(
-                new MediaAssetDataRepository.VariantPayload() {
-                    public String getFileKey() {
-                        return fileKey;
-                    }
-
-                    public String getBase64() {
-                        return base64;
-                    }
-
-                    public String getContentType() {
-                        return type;
-                    }
-                });
-    }
 
     private static <T> T repository(Class<T> type, InvocationHandler handler) {
         return type.cast(

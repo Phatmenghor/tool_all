@@ -3,6 +3,7 @@ package com.resourcestorage.features.storage.mapper;
 import com.resourcestorage.features.storage.dto.response.AssetResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.models.MediaAsset;
+import com.resourcestorage.features.storage.models.MediaVariant;
 import com.resourcestorage.shared.enums.ImageSize;
 
 import org.mapstruct.Mapper;
@@ -14,6 +15,7 @@ import org.mapstruct.ReportingPolicy;
         imports = ImageSize.class,
         unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface StorageMapper {
+
     @Mapping(target = "modified", source = "createdAt")
     AssetResponse toResponse(MediaAsset asset);
 
@@ -25,9 +27,17 @@ public interface StorageMapper {
     @Mapping(
             target = "originalUrl",
             expression = "java(variants ? url(asset, ImageSize.ORIGINAL, true) : null)")
+    @Mapping(target = "smallBytes", expression = "java(bytes(asset, ImageSize.SMALL))")
+    @Mapping(target = "mediumBytes", expression = "java(bytes(asset, ImageSize.MEDIUM))")
+    @Mapping(target = "originalBytes", expression = "java(bytes(asset, ImageSize.ORIGINAL))")
     UploadResponse toUpload(MediaAsset asset, boolean variants);
 
     default String url(MediaAsset asset, ImageSize size, boolean variants) {
         return variants ? asset.getPath() + "?size=" + size.queryValue() : asset.getPath();
+    }
+
+    /** Stored size of one version, or null when that version was not saved. */
+    default Long bytes(MediaAsset asset, ImageSize size) {
+        return asset.variant(size).map(MediaVariant::getBytes).orElse(null);
     }
 }

@@ -14,13 +14,4 @@ public class AssetResponse {
     Instant createdAt;
     Instant modified;
     long bytes;
-    Long smallBytes;
-    Integer smallWidth;
-    Integer smallHeight;
-    Long mediumBytes;
-    Integer mediumWidth;
-    Integer mediumHeight;
-    Long originalBytes;
-    Integer originalWidth;
-    Integer originalHeight;
 }

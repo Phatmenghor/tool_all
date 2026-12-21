@@ -13,6 +13,8 @@ FROM ${PACKAGE_STAGE} AS packaged
 FROM eclipse-temurin:25-jre
 WORKDIR /app
 COPY --chmod=0444 --from=packaged /app/target/resource-storage.jar app.jar
+# Storage folder must be writable by the non-root app user (volumes copy this owner on first use)
+RUN mkdir -p /app/storage && chown 1000:1000 /app/storage
 USER 1000:1000
 EXPOSE 8081
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=5 \

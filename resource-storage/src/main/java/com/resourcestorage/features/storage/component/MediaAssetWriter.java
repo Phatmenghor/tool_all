@@ -7,6 +7,7 @@ import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.models.MediaAsset;
 import com.resourcestorage.features.storage.models.MediaAssetData;
+import com.resourcestorage.features.storage.models.MediaVariant;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
 import com.resourcestorage.features.storage.repository.MediaAssetRepository;
 import com.resourcestorage.shared.enums.ImageSize;
@@ -25,6 +26,7 @@ import java.time.Instant;
 import java.time.YearMonth;
 import java.time.ZoneOffset;
 import java.util.Base64;
+import java.util.LinkedHashMap;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -47,11 +49,11 @@ public class MediaAssetWriter {
             boolean batch,
             boolean smallOnly) {
         var primary = images.getPrimary();
-        byte[] bytes = primary.getBytes();
         UUID id = UUID.randomUUID();
         Instant created = Instant.now();
 
         // Public path: /media/{project}/{yyyy-MM}/{id}
+        // File mode: that same path is one folder holding one file per size
         String month = YearMonth.from(created.atZone(ZoneOffset.UTC)).toString();
         String prefix = project + "/" + month + "/" + id;
 
@@ -63,6 +65,22 @@ public class MediaAssetWriter {
             filename = filename.substring(0, 200);
         }
 
+        // File mode writes files; database mode keeps base64 in media_asset_data
+        boolean database = config.getStorageMode() == StorageMode.DATABASE;
+
+        // Every stored size goes into one JSON column
+        var variants = new LinkedHashMap<String, MediaVariant>();
+        ImageSize mainSize = smallOnly ? ImageSize.SMALL : ImageSize.MEDIUM;
+        variants.put(mainSize.queryValue(), variant(primary, database ? null : writeFile(prefix + "/" + mainSize.queryValue() + ".jpg", primary.getBytes())));
+
+        // Batch uploads keep three sizes: small, medium and original
+        if (batch) {
+            var small = images.getSmall();
+            var original = images.getOriginal();
+            variants.put(ImageSize.SMALL.queryValue(), variant(small, database ? null : writeFile(prefix + "/small.jpg", small.getBytes())));
+            variants.put(ImageSize.ORIGINAL.queryValue(), variant(original, database ? null : writeFile(prefix + "/original", original.getBytes())));
+        }
+
         // Asset row
         var asset = new MediaAsset();
         asset.setId(id);
@@ -70,64 +88,31 @@ public class MediaAssetWriter {
         asset.setProject(project);
         asset.setFilename(filename);
         asset.setPath("/media/" + prefix);
-        asset.setContentType(primary.getContentType());
-        asset.setBytes(bytes.length);
-        storeDimensions(asset, smallOnly ? ImageSize.SMALL : ImageSize.MEDIUM, primary);
+        asset.setBytes(primary.getBytes().length);
+        asset.setVariants(variants);
 
-        // Batch uploads keep three versions: small, large and original
-        if (batch) {
-            storeDimensions(asset, ImageSize.SMALL, images.getSmall());
-            storeDimensions(asset, ImageSize.ORIGINAL, images.getOriginal());
-        }
+        var saved = assets.saveAndFlush(asset);
 
-        // File mode writes a file; database mode keeps the bytes in media_asset_data
-        boolean database = config.getStorageMode() == StorageMode.DATABASE;
-        if (!database) asset.setFileKey(writeFile(prefix + ".jpg", bytes));
-
-        var saved = database || batch ? assets.saveAndFlush(asset) : assets.save(asset);
-
-        // Extra payload row: database bytes and/or batch variants
-        if (database || batch) {
+        // Base64 text row, only for database storage
+        if (database) {
             var data = new MediaAssetData();
             data.setId(saved.getId());
             data.setCreatedAt(created);
-            if (database) data.setBase64Data(base64(bytes));
+            data.setBase64Data(base64(primary.getBytes()));
 
             if (batch) {
-                data.setOriginalContentType(images.getOriginal().getContentType());
-                if (database) {
-                    data.setSmallBase64Data(base64(images.getSmall().getBytes()));
-                    data.setOriginalBase64Data(base64(images.getOriginal().getBytes()));
-                } else {
-                    data.setSmallFileKey(writeFile(prefix + "-small.jpg", images.getSmall().getBytes()));
-                    data.setOriginalFileKey(writeFile(prefix + "-original", images.getOriginal().getBytes()));
-                }
+                data.setSmallBase64Data(base64(images.getSmall().getBytes()));
+                data.setOriginalBase64Data(base64(images.getOriginal().getBytes()));
             }
+
             assetData.save(data);
         }
 
         return mapper.toUpload(saved, batch);
     }
 
-    private static void storeDimensions(MediaAsset asset, ImageSize size, EncodedImageResponse image) {
-        long bytes = image.getBytes().length;
-        switch (size) {
-            case SMALL -> {
-                asset.setSmallBytes(bytes);
-                asset.setSmallWidth(image.getWidth());
-                asset.setSmallHeight(image.getHeight());
-            }
-            case MEDIUM -> {
-                asset.setMediumBytes(bytes);
-                asset.setMediumWidth(image.getWidth());
-                asset.setMediumHeight(image.getHeight());
-            }
-            case ORIGINAL -> {
-                asset.setOriginalBytes(bytes);
-                asset.setOriginalWidth(image.getWidth());
-                asset.setOriginalHeight(image.getHeight());
-            }
-        }
+    private static MediaVariant variant(EncodedImageResponse image, String fileKey) {
+        return new MediaVariant(image.getBytes().length, image.getContentType(), fileKey);
     }
 
     private String writeFile(String fileKey, byte[] bytes) {
