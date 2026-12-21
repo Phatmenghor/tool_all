@@ -1,6 +1,6 @@
 package com.resourcestorage.shared.component;
 
-import com.resourcestorage.exception.ApiException;
+import com.resourcestorage.shared.exception.ApiException;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 
 import lombok.RequiredArgsConstructor;

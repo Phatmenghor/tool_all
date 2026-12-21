@@ -2,7 +2,7 @@
 
 Independent Spring Boot service for uploading, processing and delivering images. It builds its own JAR and Docker image. Standalone mode has its own PostgreSQL database and Flyway history. It can run without any Movie services, accounts, or JWT secrets.
 
-From this folder, run `docker compose up --build -d --wait`. The Compose YAML supplies a development database password and a separate operator key. An environment file is optional. The default local port is 8490. If Swagger is enabled, visit [Swagger UI](http://localhost:8490/swagger-ui/index.html).
+Run it from the repo root with `scripts/deploy/up.sh movie` (shared postgres and redis; port 8390). If Swagger is enabled, visit [Swagger UI](http://localhost:8490/swagger-ui/index.html).
 
 Use `SPRING_PROFILES_ACTIVE=local`, `dev`, or `prod` in the service environment. The standalone Compose setup defaults to `local`. The `dev` profile stores new image bytes in PostgreSQL. Local and production use the mounted file directory by default. The production profile requires `STORAGE_DB_URL`, which standalone Compose already sets, and defaults Swagger to off. Each profile file lists its database connection, image storage mode, and multipart limits. The 10 MB per-image limit and 82 MB request limit allow batches of up to eight full-size images. `application.yml` selects the default profile and contains shared Spring behavior. See the [profile matrix](../deploy/README.md#spring-profiles) for overrides.
 
@@ -68,6 +68,6 @@ API failures include `success: false`, a readable `message`, and `data.errorCode
 
 ## Reusing the API error handler
 
-Copy `shared/error`, `shared/constant/HttpErrorCode.java`, `shared/dto/ApiResponse.java`, and `shared/dto/ErrorDetails.java` into another Spring Boot service and update the packages. Keep a single `@RestControllerAdvice` subclass of `ApiErrorHandler`. Override `errorCode` and `errorMessage` to customize codes or localize messages. Movie does this for public English and Khmer responses.
+Copy `shared/exception`, `shared/constant/HttpErrorCode.java`, `shared/dto/ApiResponse.java`, and `shared/dto/ErrorDetails.java` into another Spring Boot service and update the packages. Keep a single `@RestControllerAdvice` subclass of `GlobalExceptionHandler`. Override `errorCode` and `errorMessage` to customize codes or localize messages. Movie does this for public English and Khmer responses.
 
 Throw `ApiException` when a feature needs an explicit error code or field details. For example, the batch size check returns HTTP 400 with `VALIDATION_FAILED` and a `files` field message. The handler also covers Spring binding, malformed JSON and multipart requests, data conflicts, and unexpected errors. Use its `write` method for Spring Security responses. `ApiErrorController` applies the same JSON format to servlet error dispatches.

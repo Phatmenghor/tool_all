@@ -3,14 +3,14 @@ package com.resourcestorage;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.resourcestorage.config.MediaProperties;
-import com.resourcestorage.features.projectkey.model.ProjectKeyEntity;
+import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImage;
 import com.resourcestorage.features.storage.dto.request.UploadImages;
 import com.resourcestorage.features.storage.mapper.MediaMapper;
-import com.resourcestorage.features.storage.model.MediaAsset;
-import com.resourcestorage.features.storage.model.MediaAssetData;
+import com.resourcestorage.features.storage.models.MediaAsset;
+import com.resourcestorage.features.storage.models.MediaAssetData;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
 import com.resourcestorage.features.storage.repository.MediaAssetRepository;
 import com.resourcestorage.features.storage.service.impl.ImageProcessor;

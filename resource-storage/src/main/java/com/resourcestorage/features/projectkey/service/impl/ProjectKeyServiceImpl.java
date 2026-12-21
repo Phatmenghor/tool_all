@@ -1,6 +1,6 @@
 package com.resourcestorage.features.projectkey.service.impl;
 
-import com.resourcestorage.exception.ApiException;
+import com.resourcestorage.shared.exception.ApiException;
 import com.resourcestorage.features.projectkey.dto.filter.ProjectKeyFilterRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateRequest;

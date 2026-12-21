@@ -32,7 +32,11 @@ public final class MediaNames {
         }
     }
 
-    public record ModernPath(String project, UUID id) {}
+    @lombok.Value
+    public static class ModernPath {
+        String project;
+        UUID id;
+    }
 
     private MediaNames() {}
 }

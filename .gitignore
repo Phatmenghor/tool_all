@@ -34,13 +34,11 @@ backups/
 
 # Local database exports (keep maintained SQL sources visible)
 *.sql
-!/database/**/*.sql
-!/shadowtools-backend/src/main/resources/db/migration/*.sql
+!**/src/main/resources/db/migration/*.sql
 testing/**/outputs/
 tmp/
 *.tmp
-!/test-suite/fixtures/**/*.sql
-!/testing/**/fixtures/**/*.sql
+!/shadowtools/testing/fixtures/**/*.sql
 
 # Movie / shared storage
 movie/backend/storage/

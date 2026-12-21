@@ -1,7 +1,7 @@
 package com.resourcestorage.features.storage.service.impl;
 
 import com.resourcestorage.config.MediaProperties;
-import com.resourcestorage.exception.ApiException;
+import com.resourcestorage.shared.exception.ApiException;
 import com.resourcestorage.features.storage.dto.filter.AssetFilter;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImage;
@@ -13,8 +13,8 @@ import com.resourcestorage.features.storage.dto.response.EncodedImageVariants;
 import com.resourcestorage.features.storage.dto.response.StoredImageResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.MediaMapper;
-import com.resourcestorage.features.storage.model.MediaAsset;
-import com.resourcestorage.features.storage.model.MediaAssetData;
+import com.resourcestorage.features.storage.models.MediaAsset;
+import com.resourcestorage.features.storage.models.MediaAssetData;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
 import com.resourcestorage.features.storage.repository.MediaAssetRepository;
 import com.resourcestorage.features.storage.service.MediaService;

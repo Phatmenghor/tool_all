@@ -3,7 +3,7 @@ package com.resourcestorage.features.projectkey.mapper;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateRequest;
 import com.resourcestorage.features.projectkey.dto.response.ProjectKey;
-import com.resourcestorage.features.projectkey.model.ProjectKeyEntity;
+import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;

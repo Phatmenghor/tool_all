@@ -2,7 +2,7 @@ package com.resourcestorage.features.storage.mapper;
 
 import com.resourcestorage.features.storage.dto.response.AssetResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
-import com.resourcestorage.features.storage.model.MediaAsset;
+import com.resourcestorage.features.storage.models.MediaAsset;
 import com.resourcestorage.shared.enums.ImageSize;
 
 import org.mapstruct.Mapper;

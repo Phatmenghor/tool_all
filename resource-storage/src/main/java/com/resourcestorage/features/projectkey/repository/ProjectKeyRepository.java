@@ -1,6 +1,6 @@
 package com.resourcestorage.features.projectkey.repository;
 
-import com.resourcestorage.features.projectkey.model.ProjectKeyEntity;
+import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 
 import jakarta.persistence.LockModeType;
 

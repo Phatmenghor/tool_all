@@ -1,6 +1,6 @@
 package com.resourcestorage.features.storage.repository;
 
-import com.resourcestorage.features.storage.model.MediaAssetData;
+import com.resourcestorage.features.storage.models.MediaAssetData;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

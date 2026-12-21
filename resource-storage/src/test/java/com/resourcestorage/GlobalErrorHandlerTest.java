@@ -7,10 +7,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.resourcestorage.exception.ApiErrorController;
-import com.resourcestorage.exception.ApiErrorHandler;
-import com.resourcestorage.exception.ApiErrors;
-import com.resourcestorage.exception.ApiException;
+import com.resourcestorage.shared.exception.ErrorPathController;
+import com.resourcestorage.shared.exception.GlobalExceptionHandler;
+import com.resourcestorage.shared.exception.ApiErrors;
+import com.resourcestorage.shared.exception.ApiException;
 import com.resourcestorage.shared.constant.HttpErrorCode;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -278,8 +278,8 @@ class GlobalErrorHandlerTest {
                 code.getMessage(), new CustomCodeAdvice().errorMessage(code.name(), null, null));
     }
 
-    private MockMvc mvcWith(ApiErrorHandler advice) {
-        return MockMvcBuilders.standaloneSetup(new TestEndpoints(), new ApiErrorController(advice))
+    private MockMvc mvcWith(GlobalExceptionHandler advice) {
+        return MockMvcBuilders.standaloneSetup(new TestEndpoints(), new ErrorPathController(advice))
                 .setControllerAdvice(advice)
                 .setMessageConverters(new MappingJackson2HttpMessageConverter(json))
                 .build();
@@ -314,7 +314,7 @@ class GlobalErrorHandlerTest {
     record Payload(List<@Valid Item> items) {}
 
     @RestControllerAdvice
-    static class CustomCodeAdvice extends ApiErrorHandler {
+    static class CustomCodeAdvice extends GlobalExceptionHandler {
         @Override
         protected String errorCode(HttpStatusCode status, Exception error, WebRequest request) {
             return "CUSTOM_CODE";

@@ -1,7 +1,7 @@
 package com.resourcestorage.features.projectkey.specification;
 
 import com.resourcestorage.features.projectkey.dto.filter.ProjectKeyFilterRequest;
-import com.resourcestorage.features.projectkey.model.ProjectKeyEntity;
+import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 
 import org.springframework.data.jpa.domain.Specification;
 

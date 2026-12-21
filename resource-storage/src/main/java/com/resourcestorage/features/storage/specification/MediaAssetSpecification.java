@@ -1,7 +1,7 @@
 package com.resourcestorage.features.storage.specification;
 
 import com.resourcestorage.features.storage.dto.filter.AssetFilter;
-import com.resourcestorage.features.storage.model.MediaAsset;
+import com.resourcestorage.features.storage.models.MediaAsset;
 import com.resourcestorage.shared.specification.BaseSpecification;
 
 import org.springframework.data.jpa.domain.Specification;
