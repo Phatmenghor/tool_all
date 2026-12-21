@@ -1,6 +1,6 @@
-package com.movie.features.middleware.media.repository;
+package com.movie.features.middleware.files.repository;
 
-import com.movie.features.middleware.media.model.MediaAsset;
+import com.movie.features.middleware.files.model.FileAsset;
 
 import jakarta.persistence.LockModeType;
 
@@ -12,8 +12,8 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Stores upload details and serializes asset changes with a row lock. */
-public interface MediaAssetRepository extends JpaRepository<MediaAsset, UUID> {
+/** Stores cleanup state and serializes reference changes with a row lock. */
+public interface FileAssetRepository extends JpaRepository<FileAsset, UUID> {
     @Modifying
     @Query(
             value =
@@ -25,11 +25,11 @@ public interface MediaAssetRepository extends JpaRepository<MediaAsset, UUID> {
     int insertIfMissing(UUID id);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select asset from MediaAsset asset where asset.id = :id")
-    Optional<MediaAsset> findForUpdate(UUID id);
+    @Query("select asset from FileAsset asset where asset.id = :id")
+    Optional<FileAsset> findForUpdate(UUID id);
 
     /** Locks a known or legacy asset until the surrounding reference update commits. */
-    default MediaAsset lockReference(UUID id) {
+    default FileAsset lockReference(UUID id) {
         var existing = findForUpdate(id);
         if (existing.isPresent()) return existing.get();
         insertIfMissing(id);
@@ -55,7 +55,7 @@ public interface MediaAssetRepository extends JpaRepository<MediaAsset, UUID> {
                     LIMIT 1 FOR UPDATE SKIP LOCKED
                     """,
             nativeQuery = true)
-    Optional<MediaAsset> findPendingForUpdate();
+    Optional<FileAsset> findPendingForUpdate();
 
     @Query(
             value =

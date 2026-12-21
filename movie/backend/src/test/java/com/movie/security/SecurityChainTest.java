@@ -221,8 +221,8 @@ class SecurityChainTest {
                     "/api/v1/admin/users",
                     "/api/v1/admin/providers",
                     "/api/v1/users/profile",
-                    "/api/v1/media/upload",
-                    "/api/v1/media/" + UUID.randomUUID()
+                    "/api/v1/files/upload",
+                    "/api/v1/files/" + UUID.randomUUID()
                 }) {
             var response = mvc.perform(get(path)).andReturn().getResponse();
             assertEquals(401, response.getStatus(), path);
@@ -236,7 +236,7 @@ class SecurityChainTest {
     void aValidAccessTokenOpensProtectedAreas() throws Exception {
         for (String path :
                 new String[] {
-                    "/api/v1/admin/users", "/api/v1/users/profile", "/api/v1/media/upload"
+                    "/api/v1/admin/users", "/api/v1/users/profile", "/api/v1/files/upload"
                 }) {
             assertEquals(200, status(get(path).header("Authorization", bearer())), path);
         }
@@ -256,7 +256,7 @@ class SecurityChainTest {
     void signedInViewersCanUploadProfileImages() throws Exception {
         ROLE.set(Optional.of("VIEWER"));
         for (String path :
-                java.util.List.of("/api/v1/media/upload", "/api/v1/media/upload/multi")) {
+                java.util.List.of("/api/v1/files/upload", "/api/v1/files/upload/multi")) {
             assertEquals(401, status(post(path)));
             assertEquals(200, status(post(path).header("Authorization", bearer())));
         }
@@ -265,7 +265,7 @@ class SecurityChainTest {
     @Test
     void regularAccountsCannotManageUsersOrMedia() throws Exception {
         ROLE.set(Optional.of("VIEWER"));
-        for (String path : java.util.List.of("/api/v1/admin/users", "/api/v1/media/upload")) {
+        for (String path : java.util.List.of("/api/v1/admin/users", "/api/v1/files/upload")) {
             var response =
                     mvc.perform(get(path).header("Authorization", bearer()))
                             .andReturn()

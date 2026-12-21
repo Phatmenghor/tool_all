@@ -2,6 +2,7 @@ package com.movie.config;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -14,9 +15,13 @@ import org.springframework.validation.annotation.Validated;
 @Setter
 @Validated
 @ConfigurationProperties("app.media")
-public class MediaIntegrationProperties {
+public class FileStorageProperties {
     @NotBlank private String middlewareUrl;
     @NotBlank private String key;
+
+    @NotBlank
+    @Pattern(regexp = "[A-Za-z0-9_-]+")
+    private String project;
 
     @Min(1)
     private long cleanupIntervalMs;

@@ -17,7 +17,7 @@ import java.util.Optional;
     LoggingProperties.class,
     SecurityProperties.class,
     VideoIntegrationProperties.class,
-    MediaIntegrationProperties.class,
+    FileStorageProperties.class,
     RateLimitProperties.class,
     SessionProperties.class
 })

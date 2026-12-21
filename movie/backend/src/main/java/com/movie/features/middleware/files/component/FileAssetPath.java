@@ -1,7 +1,7 @@
-package com.movie.features.middleware.media.component;
+package com.movie.features.middleware.files.component;
 
 import com.movie.exception.ApiException;
-import com.movie.features.middleware.media.constant.MediaHttp;
+import com.movie.features.middleware.files.constant.FileHttp;
 
 import lombok.Value;
 
@@ -10,8 +10,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /** Reads the asset id at the end of a Resource Storage path. */
-public final class MediaAssetPath {
-    private MediaAssetPath() {}
+public final class FileAssetPath {
+    private FileAssetPath() {}
 
     /** A validated image reference and its storage id. */
     @Value
@@ -20,10 +20,12 @@ public final class MediaAssetPath {
         UUID id;
     }
 
-    public static Reference reference(String value) {
+    public static Reference reference(String value, String project) {
         try {
             String path = URI.create(value).getPath();
-            if (path != null && MediaHttp.IMAGE_PATH.matcher(path).matches()) {
+            if (path != null
+                    && path.startsWith(FileHttp.IMAGE_PREFIX + project + "/")
+                    && FileHttp.IMAGE_PATH.matcher(path).matches()) {
                 return new Reference(path, assetId(path));
             }
         } catch (IllegalArgumentException invalid) {
@@ -32,8 +34,9 @@ public final class MediaAssetPath {
         throw ApiException.badRequest("Image path is not valid");
     }
 
-    public static Optional<UUID> savedAssetId(String path) {
-        if (path == null || !path.startsWith(MediaHttp.IMAGE_PREFIX)) return Optional.empty();
+    public static Optional<UUID> savedAssetId(String path, String project) {
+        if (path == null || !path.startsWith(FileHttp.IMAGE_PREFIX + project + "/"))
+            return Optional.empty();
         try {
             return Optional.of(assetId(path));
         } catch (IllegalArgumentException invalid) {
@@ -41,7 +44,7 @@ public final class MediaAssetPath {
         }
     }
 
-    public static UUID assetId(String path) {
+    private static UUID assetId(String path) {
         return UUID.fromString(path.substring(path.lastIndexOf('/') + 1));
     }
 }

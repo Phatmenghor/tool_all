@@ -1,6 +1,6 @@
 package com.movie.features.auth.dto.request;
 
-import static com.movie.features.middleware.media.constant.MediaHttp.MAX_IMAGE_PATH_LENGTH;
+import static com.movie.features.middleware.files.constant.FileHttp.MAX_IMAGE_PATH_LENGTH;
 
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;

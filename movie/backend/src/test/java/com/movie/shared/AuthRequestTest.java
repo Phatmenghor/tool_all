@@ -1,6 +1,6 @@
 package com.movie.shared;
 
-import static com.movie.features.middleware.media.constant.MediaHttp.MAX_IMAGE_PATH_LENGTH;
+import static com.movie.features.middleware.files.constant.FileHttp.MAX_IMAGE_PATH_LENGTH;
 
 import static org.junit.jupiter.api.Assertions.*;
 

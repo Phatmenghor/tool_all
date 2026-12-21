@@ -30,7 +30,7 @@ import java.util.Optional;
 
 /** Handles authentication requests and sets or clears the refresh cookie. */
 @RestController
-@RequestMapping(AuthHttp.PATH)
+@RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 public class AuthController {
     private final AuthService auth;

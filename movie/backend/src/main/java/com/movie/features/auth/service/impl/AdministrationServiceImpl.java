@@ -170,7 +170,7 @@ public class AdministrationServiceImpl implements AdministrationService {
 
         var changes =
                 profiles.read(body.getDescription(), body.getPhoneNumber(), body.getBirthDate());
-        var images = profiles.updateImages(body, account, actor.getUserId());
+        var images = profiles.updateImages(body, account);
         accounts.updateProfile(
                 actor.getUserId(),
                 name,

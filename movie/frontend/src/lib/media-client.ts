@@ -32,7 +32,7 @@ export async function upload(
   variants: "SMALL" | "BOTH" = "BOTH",
 ): Promise<string> {
   const response = await send<{ url: string }>(
-    "/api/v1/media/upload",
+    "/api/v1/files/upload",
     file,
     progress,
     variants,
@@ -46,7 +46,7 @@ export async function uploadMulti(
   progress?: (value: number) => void,
 ): Promise<UploadedVariants> {
   const response = await send<{ urls: UploadedVariants }>(
-    "/api/v1/media/upload/multi",
+    "/api/v1/files/upload/multi",
     file,
     progress,
   );

@@ -16,9 +16,9 @@ import com.movie.features.auth.service.AuthService;
 import com.movie.shared.component.AuthRequestPolicy;
 import com.movie.shared.component.RefreshCookie;
 import com.movie.shared.constant.AuthHttp;
-import com.movie.support.Props;
 import com.movie.support.Fake;
 import com.movie.support.Mvc;
+import com.movie.support.Props;
 import com.movie.support.TestData;
 
 import jakarta.servlet.http.Cookie;
@@ -37,7 +37,7 @@ import java.util.concurrent.atomic.AtomicReference;
 /** Login, refresh, logout and the signed-in user's own profile endpoints. */
 class AuthEndpointsTest {
     private static final String TOKEN = "A".repeat(43);
-    private static final String LOGIN = AuthHttp.PATH + "/login";
+    private static final String LOGIN = "/api/v1/auth/login";
     private static final String BODY = "{\"email\":\"admin@movie.local\",\"password\":\"secret1\"}";
 
     private final AtomicBoolean allowed = new AtomicBoolean(true);
@@ -165,7 +165,7 @@ class AuthEndpointsTest {
 
         var response =
                 mvc.perform(
-                                marked(post(AuthHttp.PATH + "/refresh"))
+                                marked(post("/api/v1/auth/refresh"))
                                         .cookie(new Cookie(AuthHttp.REFRESH_COOKIE, TOKEN)))
                         .andReturn()
                         .getResponse();
@@ -177,8 +177,7 @@ class AuthEndpointsTest {
 
     @Test
     void refreshWithoutACookieExpiresTheSession() throws Exception {
-        var response =
-                mvc.perform(marked(post(AuthHttp.PATH + "/refresh"))).andReturn().getResponse();
+        var response = mvc.perform(marked(post("/api/v1/auth/refresh"))).andReturn().getResponse();
 
         assertEquals(401, response.getStatus());
         assertEquals("SESSION_EXPIRED", Mvc.body(response).path("data").path("errorCode").asText());
@@ -189,7 +188,7 @@ class AuthEndpointsTest {
     void refreshWithARevokedTokenClearsTheCookie() throws Exception {
         var response =
                 mvc.perform(
-                                marked(post(AuthHttp.PATH + "/refresh"))
+                                marked(post("/api/v1/auth/refresh"))
                                         .cookie(new Cookie(AuthHttp.REFRESH_COOKIE, TOKEN)))
                         .andReturn()
                         .getResponse();
@@ -202,7 +201,7 @@ class AuthEndpointsTest {
 
     @Test
     void refreshWithoutTheRequestMarkerIsForbidden() throws Exception {
-        var response = mvc.perform(post(AuthHttp.PATH + "/refresh")).andReturn().getResponse();
+        var response = mvc.perform(post("/api/v1/auth/refresh")).andReturn().getResponse();
 
         assertEquals(403, response.getStatus());
     }
@@ -211,7 +210,7 @@ class AuthEndpointsTest {
     void logoutRevokesTheSessionAndClearsTheCookie() throws Exception {
         var response =
                 mvc.perform(
-                                marked(post(AuthHttp.PATH + "/logout"))
+                                marked(post("/api/v1/auth/logout"))
                                         .cookie(new Cookie(AuthHttp.REFRESH_COOKIE, TOKEN)))
                         .andReturn()
                         .getResponse();
@@ -225,7 +224,7 @@ class AuthEndpointsTest {
 
     @Test
     void logoutWithoutTheRequestMarkerIsForbidden() throws Exception {
-        var response = mvc.perform(post(AuthHttp.PATH + "/logout")).andReturn().getResponse();
+        var response = mvc.perform(post("/api/v1/auth/logout")).andReturn().getResponse();
 
         assertEquals(403, response.getStatus());
         assertFalse(auth.calls().contains("logout"));

@@ -1,4 +1,4 @@
-package com.movie.features.middleware.media;
+package com.movie.features.middleware.files;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -10,20 +10,20 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 
 import com.movie.exception.ApiException;
-import com.movie.features.middleware.media.component.MediaCleanupWorker;
-import com.movie.features.middleware.media.component.MediaStorageClient;
-import com.movie.features.middleware.media.component.MediaUploadRegistry;
-import com.movie.features.middleware.media.controller.MediaGateway;
-import com.movie.features.middleware.media.dto.request.MediaMultiUploadRequest;
-import com.movie.features.middleware.media.dto.request.MediaUploadRequest;
-import com.movie.features.middleware.media.dto.response.UploadResponse;
-import com.movie.features.middleware.media.model.MediaAsset;
-import com.movie.features.middleware.media.repository.MediaAssetRepository;
-import com.movie.features.middleware.media.service.MediaService;
-import com.movie.features.middleware.media.service.impl.MediaServiceImpl;
+import com.movie.features.middleware.files.component.FileCleanupWorker;
+import com.movie.features.middleware.files.component.FileStorageClient;
+import com.movie.features.middleware.files.controller.FileGateway;
+import com.movie.features.middleware.files.dto.request.FileMultiUploadRequest;
+import com.movie.features.middleware.files.dto.request.FileUploadRequest;
+import com.movie.features.middleware.files.dto.response.UploadResponse;
+import com.movie.features.middleware.files.model.FileAsset;
+import com.movie.features.middleware.files.repository.FileAssetRepository;
+import com.movie.features.middleware.files.service.FileService;
+import com.movie.features.middleware.files.service.impl.FileServiceImpl;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.support.Fake;
 import com.movie.support.Mvc;
+import com.movie.support.Props;
 import com.movie.support.StubTransport;
 import com.movie.support.TestData;
 
@@ -44,7 +44,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /** Resource Storage integration: gateway endpoints, HTTP client contract and path rules. */
-class MediaTest {
+class FileGatewayTest {
     private static final String BASE = "http://storage.test";
     private static final String KEY = "project-key";
     private static final String PATH = "/media/movie/2026-12/" + TestData.ID;
@@ -54,13 +54,13 @@ class MediaTest {
             new MockMultipartFile("file", "a.png", "image/png", new byte[] {1, 2, 3});
 
     private StubTransport transport;
-    private MediaStorageClient client;
+    private FileStorageClient client;
 
     @BeforeEach
     void setUp() {
         transport = new StubTransport().respondWith(HttpStatus.OK, OK_UPLOAD);
         client =
-                new MediaStorageClient(
+                new FileStorageClient(
                         RestClient.builder().baseUrl(BASE).requestFactory(transport).build(), KEY);
     }
 
@@ -163,7 +163,7 @@ class MediaTest {
 
     @Test
     void assetAcceptsStoragePathsAndUrlsAndRejectsEverythingElse() {
-        var references = new MediaServiceImpl(null, assets, null);
+        var references = new FileServiceImpl(null, assets, Props.media(BASE, KEY));
 
         assertEquals(PATH, references.asset(PATH));
         assertEquals(PATH, references.asset("https://cdn.example.com" + PATH));
@@ -173,6 +173,7 @@ class MediaTest {
                 new String[] {
                     "/media/x",
                     "/other/movie/2026-12/" + TestData.ID,
+                    "/media/other-project/2026-12/" + TestData.ID,
                     "/media/movie/2026-12/not-a-uuid-not-a-uuid-not-a-uuid-1234",
                     "http://[bad",
                     PATH + "/extra",
@@ -186,7 +187,7 @@ class MediaTest {
 
     @Test
     void replacementQueuesOnlyChangedStorageImagesWithoutDeletingRemotely() {
-        var references = new MediaServiceImpl(null, assets, null);
+        var references = new FileServiceImpl(null, assets, Props.media(BASE, KEY));
         references.deleteReplacedPath(PATH, PATH);
         references.deleteReplacedPath(null, PATH);
         references.deleteReplacedPath("https://external.example/a.png", null);
@@ -198,19 +199,19 @@ class MediaTest {
     }
 
     private final List<UUID> queued = new java.util.ArrayList<>();
-    private final HashMap<UUID, MediaAsset> stored = new HashMap<>();
+    private final HashMap<UUID, FileAsset> stored = new HashMap<>();
     private final HashSet<UUID> referenced = new HashSet<>();
-    private final MediaAssetRepository assets =
-            Fake.of(MediaAssetRepository.class)
+    private final FileAssetRepository assets =
+            Fake.of(FileAssetRepository.class)
                     .on(
                             "insertIfMissing",
                             args -> {
                                 UUID id = (UUID) args[0];
-                                return stored.putIfAbsent(id, new MediaAsset(id)) == null ? 1 : 0;
+                                return stored.putIfAbsent(id, new FileAsset(id)) == null ? 1 : 0;
                             })
                     .on(
                             "lockReference",
-                            args -> stored.computeIfAbsent((UUID) args[0], MediaAsset::new))
+                            args -> stored.computeIfAbsent((UUID) args[0], FileAsset::new))
                     .on("findForUpdate", args -> Optional.ofNullable(stored.get(args[0])))
                     .on("hasReference", args -> referenced.contains(args[0]))
                     .on(
@@ -223,64 +224,35 @@ class MediaTest {
 
     @Test
     void uploadsDelegateToTheClient() {
-        var uploads = new MediaServiceImpl(client, assets, new MediaUploadRegistry(assets));
+        var uploads = new FileServiceImpl(client, assets, Props.media(BASE, KEY));
 
+        assertEquals(PATH, uploads.upload(new FileUploadRequest(FILE, "BOTH")).getData().getUrl());
         assertEquals(
-                PATH, uploads.upload(new MediaUploadRequest(FILE, "BOTH"), 1L).getData().getUrl());
-        assertEquals(
-                PATH,
-                uploads.uploadMulti(new MediaMultiUploadRequest(FILE), 1L).getData().getUrl());
+                PATH, uploads.uploadMulti(new FileMultiUploadRequest(FILE)).getData().getUrl());
         assertEquals(2, transport.sent().size());
         assertTrue(transport.sent().get(1).uri().getPath().endsWith("/upload/multi"));
     }
 
     @Test
-    void registersEachAssetOnceAndRejectsMalformedResultsBeforeRegistering() {
-        var uploads = new MediaServiceImpl(client, assets, new MediaUploadRegistry(assets));
-        var request = new MediaMultiUploadRequest(FILE);
+    void uploadsReturnStorageLinksWithoutCatalogWrites() {
+        var service = new FileServiceImpl(client, null, Props.media(BASE, KEY));
         transport.respondWith(
-                HttpStatus.OK,
+                HttpStatus.CREATED,
                 """
-                {"success":true,"data":{"urls":{"sm":"%s","md":"not-an-asset"}}}
+                {"success":true,"data":{"urls":{"sm":"%s?size=sm","md":"%s?size=md"}}}
                 """
-                        .formatted(PATH));
+                        .formatted(PATH, PATH));
+
+        var result = service.uploadMulti(new FileMultiUploadRequest(FILE));
 
         assertEquals(
-                503,
-                assertThrows(ApiException.class, () -> uploads.uploadMulti(request, 1L))
-                        .getStatusCode()
-                        .value());
-        assertTrue(stored.isEmpty());
-
-        transport.respondWith(
-                HttpStatus.OK,
-                """
-                {"success":true,"data":{"url":"%s","urls":{"sm":"%s","md":"%s"}}}
-                """
-                        .formatted(PATH, PATH, PATH));
-        uploads.uploadMulti(request, 1L);
-        assertEquals(java.util.Set.of(TestData.ID), stored.keySet());
-        var saved = stored.get(TestData.ID);
-        assertEquals(1L, saved.getUploaderId());
-        assertEquals(FILE.getOriginalFilename(), saved.getOriginalFilename());
-        assertEquals(FILE.getContentType(), saved.getContentType());
-        assertEquals(FILE.getSize(), saved.getSourceBytes());
-        assertEquals(java.util.Map.of("url", PATH, "sm", PATH, "md", PATH), saved.getUrls());
-        assertNotNull(saved.getUploadedAt());
-        uploads.uploadMulti(request, 2L);
-        assertEquals(1L, saved.getUploaderId());
-        assertEquals(PATH, uploads.profileAsset(PATH, 1L, null));
-        assertEquals(
-                403,
-                assertThrows(ApiException.class, () -> uploads.profileAsset(PATH, 2L, null))
-                        .getStatusCode()
-                        .value());
+                Map.of("sm", PATH + "?size=sm", "md", PATH + "?size=md"),
+                result.getData().getUrls());
     }
 
     @Test
     void deleteKeepsReferencedAssetsAndReconcilesAnUpstreamNotFound() {
-        var service = new MediaServiceImpl(client, assets, new MediaUploadRegistry(assets));
-        service.upload(new MediaUploadRequest(FILE, "BOTH"), 1L);
+        var service = new FileServiceImpl(client, assets, Props.media(BASE, KEY));
         referenced.add(TestData.ID);
 
         assertEquals(
@@ -288,7 +260,7 @@ class MediaTest {
                 assertThrows(ApiException.class, () -> service.delete(TestData.ID))
                         .getStatusCode()
                         .value());
-        assertEquals(1, transport.sent().size());
+        assertEquals(0, transport.sent().size());
         assertFalse(stored.get(TestData.ID).isDeleted());
 
         referenced.clear();
@@ -305,14 +277,13 @@ class MediaTest {
 
     @Test
     void cleanupPreservesReferencesAndRecordsRetryableFailures() {
-        var service = new MediaServiceImpl(client, assets, new MediaUploadRegistry(assets));
-        service.upload(new MediaUploadRequest(FILE, "BOTH"), 1L);
-        var worker = new MediaCleanupWorker(assets, client);
+        assets.lockReference(TestData.ID);
+        var worker = new FileCleanupWorker(assets, client);
         var asset = stored.get(TestData.ID);
 
         referenced.add(TestData.ID);
         worker.process();
-        assertEquals(1, transport.sent().size());
+        assertEquals(0, transport.sent().size());
         assertFalse(asset.isDeleted());
 
         referenced.clear();
@@ -327,9 +298,9 @@ class MediaTest {
         assertTrue(asset.isDeleted());
     }
 
-    private static MediaService fakeUploads() {
+    private static FileService fakeUploads() {
         var uploaded = ApiResponse.success("Image uploaded", new UploadResponse(PATH, null));
-        return Fake.of(MediaService.class)
+        return Fake.of(FileService.class)
                 .returns("upload", uploaded)
                 .returns("uploadMulti", uploaded)
                 .on(
@@ -343,12 +314,12 @@ class MediaTest {
 
     @Test
     void gatewayUploadsReturnCreated() throws Exception {
-        var mvc = Mvc.of(new MediaGateway(fakeUploads()));
+        var mvc = Mvc.of(new FileGateway(fakeUploads()));
 
         Mvc.signIn();
         try {
             for (String path :
-                    new String[] {"/api/v1/media/upload", "/api/v1/media/upload/multi"}) {
+                    new String[] {"/api/v1/files/upload", "/api/v1/files/upload/multi"}) {
                 var response = mvc.perform(multipart(path).file(FILE)).andReturn().getResponse();
                 assertEquals(201, response.getStatus(), path);
                 assertEquals(PATH, Mvc.body(response).path("data").path("url").asText());
@@ -361,8 +332,8 @@ class MediaTest {
 
     @Test
     void gatewayForwardsUploadInputsAndReturnsResourceStorageValidation() throws Exception {
-        var service = new MediaServiceImpl(client, assets, new MediaUploadRegistry(assets));
-        var mvc = Mvc.of(new MediaGateway(service));
+        var service = new FileServiceImpl(client, assets, Props.media(BASE, KEY));
+        var mvc = Mvc.of(new FileGateway(service));
         transport.respondWith(
                 HttpStatus.BAD_REQUEST,
                 """
@@ -371,7 +342,7 @@ class MediaTest {
 
         Mvc.signIn();
         try {
-            for (String path : List.of("/api/v1/media/upload", "/api/v1/media/upload/multi")) {
+            for (String path : List.of("/api/v1/files/upload", "/api/v1/files/upload/multi")) {
                 var response = mvc.perform(multipart(path)).andReturn().getResponse();
                 assertEquals(400, response.getStatus());
                 assertEquals(
@@ -380,7 +351,7 @@ class MediaTest {
             }
             var response =
                     mvc.perform(
-                                    multipart("/api/v1/media/upload")
+                                    multipart("/api/v1/files/upload")
                                             .file(FILE)
                                             .param("variants", "HUGE"))
                             .andReturn()
@@ -395,17 +366,38 @@ class MediaTest {
     }
 
     @Test
+    void globalHandlerMapsUnparseableStorageResponses() throws Exception {
+        var mvc =
+                Mvc.of(new FileGateway(new FileServiceImpl(client, null, Props.media(BASE, KEY))));
+        transport.respondWith(HttpStatus.OK, "{invalid json");
+        Mvc.signIn();
+        try {
+            var response =
+                    mvc.perform(multipart("/api/v1/files/upload").file(FILE))
+                            .andReturn()
+                            .getResponse();
+            assertEquals(503, response.getStatus());
+            assertEquals(
+                    "SERVICE_UNAVAILABLE",
+                    Mvc.body(response).path("data").path("errorCode").asText());
+            assertFalse(response.getContentAsString().contains("invalid json"));
+        } finally {
+            Mvc.signOut();
+        }
+    }
+
+    @Test
     void gatewayDeleteMapsErrors() throws Exception {
-        var mvc = Mvc.of(new MediaGateway(fakeUploads()));
+        var mvc = Mvc.of(new FileGateway(fakeUploads()));
 
         assertEquals(
                 404,
-                mvc.perform(delete("/api/v1/media/" + TestData.ID))
+                mvc.perform(delete("/api/v1/files/" + TestData.ID))
                         .andReturn()
                         .getResponse()
                         .getStatus());
         assertEquals(
                 400,
-                mvc.perform(delete("/api/v1/media/abc")).andReturn().getResponse().getStatus());
+                mvc.perform(delete("/api/v1/files/abc")).andReturn().getResponse().getStatus());
     }
 }

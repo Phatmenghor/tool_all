@@ -86,10 +86,10 @@ app:
       # admin/sources
       "[POST /api/v1/admin/sources/validate]": {requests: 90, seconds: 60}
 
-      # media
-      "[DELETE /api/v1/media/{id}]": {requests: 90, seconds: 60}
-      "[POST /api/v1/media/upload]": {requests: 20, seconds: 60}
-      "[POST /api/v1/media/upload/multi]": {requests: 20, seconds: 60}
+      # files
+      "[DELETE /api/v1/files/{id}]": {requests: 90, seconds: 60}
+      "[POST /api/v1/files/upload]": {requests: 20, seconds: 60}
+      "[POST /api/v1/files/upload/multi]": {requests: 20, seconds: 60}
 
       # auth
       "[POST /api/v1/auth/login]": {requests: "${LOGIN_LIMIT:20}", seconds: "${LOGIN_WINDOW_SECONDS:60}"}

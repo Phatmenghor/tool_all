@@ -17,11 +17,9 @@ public final class VideoConstants {
     public static final String RUMBLE = "RUMBLE";
     public static final String PEERTUBE = "PEERTUBE";
     public static final String DAILYMOTION_VIDEO_URL = "https://www.dailymotion.com/video/";
-    public static final String PEERTUBE_VIDEO_API = "/api/v1/videos/";
     public static final String PEERTUBE_EMBED_PATH = "/videos/embed/";
     public static final String PEERTUBE_WATCH_PATH = "/w/";
     public static final String NO_INSTANCE_CONFIGURED = "no_instance_configured";
-    public static final String DAILYMOTION_API = "https://api.dailymotion.com";
     public static final Pattern DAILYMOTION_ID = Pattern.compile("[A-Za-z0-9]{5,12}");
     public static final Pattern DAILYMOTION_PROFILE_ID = Pattern.compile("[A-Za-z0-9_-]{2,64}");
     public static final Pattern DAILYMOTION_PLAYER_ID = Pattern.compile("[A-Za-z0-9]{3,40}");

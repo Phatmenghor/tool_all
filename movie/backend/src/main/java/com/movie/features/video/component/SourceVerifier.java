@@ -5,6 +5,7 @@ import static com.movie.shared.constant.VideoConstants.*;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.config.VideoIntegrationProperties;
+import com.movie.exception.ApiException;
 import com.movie.features.video.dto.Parsed;
 import com.movie.shared.component.VideoProviderHttp;
 
@@ -12,7 +13,6 @@ import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.stereotype.Component;
-import com.movie.exception.ApiException;
 
 import java.io.IOException;
 import java.net.URI;
@@ -138,7 +138,7 @@ public class SourceVerifier {
         String embed = parsed.getEmbedUrl();
         String origin = embed.substring(0, embed.indexOf(PEERTUBE_EMBED_PATH));
         var response =
-                http.get(URI.create(origin + PEERTUBE_VIDEO_API + parsed.getExternalId()), true);
+                http.get(URI.create(origin + "/api/v1/videos/" + parsed.getExternalId()), true);
         if (response.getStatusCode() != HTTP_OK) {
             return Verification.of(
                     response.getStatusCode() == HTTP_NOT_FOUND ? Boolean.FALSE : null,

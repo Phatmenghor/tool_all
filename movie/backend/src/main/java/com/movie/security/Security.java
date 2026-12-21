@@ -9,7 +9,6 @@ import com.movie.config.SecurityProperties;
 import com.movie.exception.Errors;
 import com.movie.features.auth.repository.AccountRepository;
 import com.movie.features.auth.repository.AuthSessionRepository;
-import com.movie.features.middleware.media.constant.MediaHttp;
 import com.movie.security.jwt.JWTGenerator;
 
 import jakarta.servlet.DispatcherType;
@@ -169,14 +168,14 @@ public class Security {
                                                 "/swagger-ui/**",
                                                 "/swagger-ui.html")
                                         .permitAll()
-                                        .requestMatchers(HttpMethod.DELETE, "/api/v1/media/**")
+                                        .requestMatchers(HttpMethod.DELETE, "/api/v1/files/**")
                                         .hasRole("ADMIN")
                                         .requestMatchers(
                                                 HttpMethod.POST,
-                                                MediaHttp.API_PATH + MediaHttp.UPLOAD,
-                                                MediaHttp.API_PATH + MediaHttp.UPLOAD_MULTI)
+                                                "/api/v1/files/upload",
+                                                "/api/v1/files/upload/multi")
                                         .authenticated()
-                                        .requestMatchers("/api/v1/media/**")
+                                        .requestMatchers("/api/v1/files/**")
                                         .hasAnyRole("ADMIN", "EDITOR")
                                         .requestMatchers(
                                                 HttpMethod.POST,

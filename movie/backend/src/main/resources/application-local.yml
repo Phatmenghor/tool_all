@@ -97,6 +97,7 @@ app:
     connect-timeout-ms: "${MEDIA_CONNECT_TIMEOUT_MS:2000}"
     read-timeout-ms: "${MEDIA_READ_TIMEOUT_MS:30000}"
     key: "${MEDIA_KEY:}"
+    project: "${MEDIA_PROJECT:movie}"
   catalog:
     public-page-size: "${CATALOG_PUBLIC_PAGE_SIZE:24}"
     featured-size: "${CATALOG_FEATURED_SIZE:6}"

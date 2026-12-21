@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.movie.exception.ApiException;
 import com.movie.features.auth.component.AccountGuard;
 import com.movie.features.auth.component.ProfileJson;
 import com.movie.features.auth.dto.filter.RoleFilterRequest;
@@ -28,7 +27,7 @@ import com.movie.features.auth.service.AuthService;
 import com.movie.features.auth.service.RoleAdministrationService;
 import com.movie.features.auth.service.impl.AdministrationServiceImpl;
 import com.movie.features.auth.service.impl.RoleAdministrationServiceImpl;
-import com.movie.features.middleware.media.service.MediaService;
+import com.movie.features.middleware.files.service.FileService;
 import com.movie.security.Security;
 import com.movie.shared.enums.EntityStatus;
 import com.movie.shared.mapper.PaginationMapper;
@@ -150,20 +149,13 @@ class AdministrationServiceTest {
                         .on("randomToken", args -> "temporary-password")
                         .build();
         var media =
-                Fake.of(MediaService.class)
+                Fake.of(FileService.class)
                         .on(
                                 "asset",
                                 args ->
                                         args[0] == null || ((String) args[0]).isBlank()
                                                 ? null
                                                 : args[0])
-                        .on(
-                                "profileAsset",
-                                args -> {
-                                    if (IMAGE.equals(args[0]))
-                                        throw ApiException.forbidden("Access denied");
-                                    return args[0];
-                                })
                         .on(
                                 "deleteReplacedPath",
                                 args ->
@@ -430,31 +422,25 @@ class AdministrationServiceTest {
     }
 
     @Test
-    void staffCanSetImagesAndOtherUsersNeedTheirOwnUploads() {
+    void signedInUsersCanSetAndClearProjectImages() {
         var updated =
                 service.updateProfile(
                         new ProfileUpdate(null, IMAGE, null, null, null, null), editor);
         assertEquals(IMAGE, updated.getAvatarUrl());
 
         long viewer = accounts.add("viewer@movie.local", "secret1", "VIEWER", true);
-        assertStatus(
-                403,
-                () ->
-                        service.updateProfile(
-                                new ProfileUpdate(null, IMAGE, null, null, null, null),
-                                new Security.Principal(viewer, UUID.randomUUID())));
         var viewerActor = new Security.Principal(viewer, UUID.randomUUID());
-        String ownImage = "/media/movie/2026-12/" + UUID.randomUUID();
         var viewerProfile =
                 service.updateProfile(
-                        new ProfileUpdate(null, ownImage, ownImage, null, null, null), viewerActor);
-        assertEquals(ownImage, viewerProfile.getAvatarUrl());
-        assertEquals(ownImage, viewerProfile.getCoverUrl());
+                        new ProfileUpdate(null, IMAGE, IMAGE, null, null, null), viewerActor);
+        assertEquals(IMAGE, viewerProfile.getAvatarUrl());
+        assertEquals(IMAGE, viewerProfile.getCoverUrl());
         var cleared =
                 service.updateProfile(
                         new ProfileUpdate(null, "", null, null, null, null), viewerActor);
         assertNull(cleared.getAvatarUrl());
-        assertEquals(ownImage, cleared.getCoverUrl());
+        assertEquals(IMAGE, cleared.getCoverUrl());
+        assertTrue(replacedImages.isEmpty());
     }
 
     @Test

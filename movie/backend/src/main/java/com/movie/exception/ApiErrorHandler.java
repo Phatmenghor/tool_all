@@ -28,6 +28,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.validation.BindException;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.method.ParameterErrors;
@@ -37,12 +38,12 @@ import org.springframework.web.bind.MissingRequestCookieException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
-import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.io.IOException;
@@ -146,7 +147,9 @@ public abstract class ApiErrorHandler extends ResponseEntityExceptionHandler {
                     case CannotCreateTransactionException failure
                             when databaseUnavailable(failure) ->
                             HttpStatus.SERVICE_UNAVAILABLE;
-                    case DataAccessResourceFailureException _, QueryTimeoutException _ ->
+                    case DataAccessResourceFailureException _,
+                            QueryTimeoutException _,
+                            RestClientException _ ->
                             HttpStatus.SERVICE_UNAVAILABLE;
                     case EntityNotFoundException _, NoSuchElementException _ ->
                             HttpStatus.NOT_FOUND;

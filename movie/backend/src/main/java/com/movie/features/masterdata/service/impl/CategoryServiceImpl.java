@@ -1,6 +1,6 @@
 package com.movie.features.masterdata.service.impl;
 
-import static com.movie.features.middleware.media.constant.MediaHttp.MAX_IMAGE_PATH_LENGTH;
+import static com.movie.features.middleware.files.constant.FileHttp.MAX_IMAGE_PATH_LENGTH;
 
 import com.movie.exception.ApiException;
 import com.movie.features.masterdata.dto.filter.CatalogFilter;
@@ -11,7 +11,7 @@ import com.movie.features.masterdata.models.Category;
 import com.movie.features.masterdata.repository.CategoryRepository;
 import com.movie.features.masterdata.service.CategoryService;
 import com.movie.features.masterdata.specification.CatalogSpecification;
-import com.movie.features.middleware.media.service.MediaService;
+import com.movie.features.middleware.files.service.FileService;
 import com.movie.shared.dto.PageCriteria;
 import com.movie.shared.dto.PaginationResponse;
 import com.movie.shared.mapper.PaginationMapper;
@@ -31,7 +31,7 @@ public class CategoryServiceImpl implements CategoryService {
     private final CategoryRepository repository;
     private final CatalogMapper mapper;
     private final PaginationMapper pagination;
-    private final MediaService media;
+    private final FileService media;
 
     @Override
     public PaginationResponse<CategoryResponse> search(CatalogFilter filter) {

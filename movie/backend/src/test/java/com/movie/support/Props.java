@@ -1,8 +1,8 @@
 package com.movie.support;
 
 import com.movie.config.CatalogProperties;
+import com.movie.config.FileStorageProperties;
 import com.movie.config.LoggingProperties;
-import com.movie.config.MediaIntegrationProperties;
 import com.movie.config.SecurityProperties;
 import com.movie.config.SessionProperties;
 import com.movie.config.VideoIntegrationProperties;
@@ -113,9 +113,10 @@ public final class Props {
     }
 
     /** Resource Storage connection. */
-    public static MediaIntegrationProperties media(String url, String key) {
-        var value = new MediaIntegrationProperties();
+    public static FileStorageProperties media(String url, String key) {
+        var value = new FileStorageProperties();
         value.setMiddlewareUrl(url);
+        value.setProject("movie");
         value.setCleanupIntervalMs(5000);
         value.setKey(key);
         value.setConnectTimeoutMs(2000);

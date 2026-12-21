@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.movie.exception.ApiException;
 import com.movie.features.auth.dto.request.ProfileUpdate;
-import com.movie.features.middleware.media.service.MediaService;
+import com.movie.features.middleware.files.service.FileService;
 import com.movie.shared.constant.StaffRoles;
 
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 public class ProfileJson {
     private static final Pattern PHONE = Pattern.compile("[+0-9 ()-]{5,30}");
     private final ObjectMapper json;
-    private final MediaService media;
+    private final FileService media;
 
     /** Builds the changed text fields; a missing value is left out so it keeps its stored value. */
     public ObjectNode read(String description, String phoneNumber, LocalDate birthDate) {
@@ -54,22 +54,23 @@ public class ProfileJson {
         media.deleteReplacedPath((String) account.get("cover_url"), null);
     }
 
-    public Images updateImages(ProfileUpdate body, Map<String, Object> account, long userId) {
+    public Images updateImages(ProfileUpdate body, Map<String, Object> account) {
         String oldAvatar = (String) account.get("avatar_url");
         String oldCover = (String) account.get("cover_url");
-        boolean staff = StaffRoles.isStaff((String) account.get("role"));
-        String avatar = image(body.getAvatarUrl(), oldAvatar, userId, staff);
-        String cover = image(body.getCoverUrl(), oldCover, userId, staff);
+        String avatar = image(body.getAvatarUrl(), oldAvatar);
+        String cover = image(body.getCoverUrl(), oldCover);
 
-        media.deleteReplacedPath(oldAvatar, avatar);
-        media.deleteReplacedPath(oldCover, cover);
+        // A viewer may use a shared project image, so clearing it only updates the profile.
+        if (StaffRoles.isStaff((String) account.get("role"))) {
+            media.deleteReplacedPath(oldAvatar, avatar);
+            media.deleteReplacedPath(oldCover, cover);
+        }
         return new Images(avatar, cover);
     }
 
-    private String image(String requested, String existing, long userId, boolean staff) {
+    private String image(String requested, String existing) {
         if (requested == null || Objects.equals(requested, existing)) return existing;
-        if (requested.isBlank()) return null;
-        return staff ? media.asset(requested) : media.profileAsset(requested, userId, existing);
+        return media.asset(requested);
     }
 
     private static void put(ObjectNode profile, String field, String value) {

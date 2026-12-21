@@ -117,7 +117,7 @@ public class ProviderUploadClient {
         } catch (ApiException invalidConfiguration) {
             throw ApiException.unavailable(invalidConfiguration);
         }
-        URI uri = URI.create(origin + PEERTUBE_VIDEO_API + "upload");
+        URI uri = URI.create(origin + "/api/v1/videos/upload");
         var upload =
                 http.multipart(
                         uri,

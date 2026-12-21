@@ -28,7 +28,7 @@ public class RefreshCookie {
 
     private ResponseCookie make(HttpServletRequest request, String value, Duration age) {
         return ResponseCookie.from(AuthHttp.REFRESH_COOKIE, value)
-                .path(AuthHttp.PATH)
+                .path("/api/v1/auth")
                 .httpOnly(true)
                 .secure(policy.secureCookie(request))
                 .sameSite("Strict")

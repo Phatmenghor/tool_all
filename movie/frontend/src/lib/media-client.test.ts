@@ -15,7 +15,7 @@ describe("upload", () => {
     expect(path).toBe("/media/p/2026-01/id");
 
     const [url, form, config] = post.mock.calls[0];
-    expect(url).toBe("/api/v1/media/upload");
+    expect(url).toBe("/api/v1/files/upload");
     expect((form as FormData).get("variants")).toBe("SMALL");
     expect((form as FormData).get("file")).toBeInstanceOf(File);
 
@@ -35,7 +35,7 @@ describe("upload", () => {
     const urls = { sm: "/media/p/m/i?size=sm", md: "/media/p/m/i?size=md", o: "/media/p/m/i" };
     post.mockResolvedValue({ data: { data: { urls } } });
     expect(await uploadMulti(new File(["x"], "a.png"))).toEqual(urls);
-    expect(post.mock.calls[0][0]).toBe("/api/v1/media/upload/multi");
+    expect(post.mock.calls[0][0]).toBe("/api/v1/files/upload/multi");
     expect((post.mock.calls[0][1] as FormData).has("variants")).toBe(false);
   });
 });
