@@ -10,6 +10,8 @@ import java.util.UUID;
 
 public interface FileAssetBase64Repository extends JpaRepository<FileAssetBase64, UUID> {
 
-    @Query("select d.base64 from FileAssetBase64 d where d.assetId = :assetId and d.sizeCode = :sizeCode")
+    @Query(
+            "select d.base64 from FileAssetBase64 d where d.assetId = :assetId and d.sizeCode ="
+                + " :sizeCode")
     Optional<String> base64(UUID assetId, String sizeCode);
 }

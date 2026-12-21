@@ -1,7 +1,5 @@
 package com.resourcestorage.exception;
 
-import com.resourcestorage.exception.HttpErrorCode;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -46,6 +44,44 @@ public final class ApiException extends ResponseStatusException {
 
     public static ApiException conflict(String message) {
         return new ApiException(HttpStatus.CONFLICT, HttpErrorCode.CONFLICT, message, Map.of());
+    }
+
+    public static ApiException payloadTooLarge(String message) {
+        return new ApiException(
+                HttpStatus.PAYLOAD_TOO_LARGE, HttpErrorCode.UPLOAD_TOO_LARGE, message, Map.of());
+    }
+
+    public static ApiException unsupportedMediaType(String message) {
+        return new ApiException(
+                HttpStatus.UNSUPPORTED_MEDIA_TYPE,
+                HttpErrorCode.UNSUPPORTED_MEDIA_TYPE,
+                message,
+                Map.of());
+    }
+
+    public static ApiException tooManyRequests(String message) {
+        return new ApiException(
+                HttpStatus.TOO_MANY_REQUESTS, HttpErrorCode.RATE_LIMITED, message, Map.of());
+    }
+
+    /** The upload is well formed, but the image bytes cannot be decoded. */
+    public static ApiException unprocessable(String message, Throwable cause) {
+        return new ApiException(
+                HttpStatus.UNPROCESSABLE_ENTITY,
+                HttpErrorCode.VALIDATION_FAILED,
+                message,
+                Map.of(),
+                cause);
+    }
+
+    /** A disk failure, reported as 503 so callers never see a stack trace. */
+    public static ApiException storageUnavailable(Throwable cause) {
+        return new ApiException(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                HttpErrorCode.SERVICE_UNAVAILABLE,
+                "Image storage unavailable",
+                Map.of(),
+                cause);
     }
 
     public HttpErrorCode code() {

@@ -14,7 +14,8 @@ public final class ProjectKeySpecification extends BaseSpecification {
     private ProjectKeySpecification() {}
 
     public static Specification<ProjectKeyEntity> filter(ProjectKeyFilterRequest filter) {
-        Specification<ProjectKeyEntity> notDeleted = (root, query, cb) -> cb.isFalse(root.get("isDeleted"));
+        Specification<ProjectKeyEntity> notDeleted =
+                (root, query, cb) -> cb.isFalse(root.get("isDeleted"));
 
         return notDeleted
                 .and(containsText(filter.getSearch(), "code", "name"))

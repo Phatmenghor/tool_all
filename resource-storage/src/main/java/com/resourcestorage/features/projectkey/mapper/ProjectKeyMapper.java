@@ -19,7 +19,6 @@ import java.util.Locale;
 public interface ProjectKeyMapper {
     ProjectKeyResponse toResponse(ProjectKeyEntity project);
 
-
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "isDeleted", ignore = true)

@@ -39,7 +39,8 @@ public class FileAsset extends BaseUUIDEntity {
     private String path;
 
     /**
-     * Every stored size as JSON, keyed by short size name: {"sm": {...}, "md": {...}, "o": {...}}. A single-size upload has one entry; a batch upload has all three.
+     * Every stored size as JSON, keyed by short size name: {"sm": {...}, "md": {...}, "o": {...}}.
+     * A single-size upload has one entry; a batch upload has all three.
      */
     @Convert(converter = FileAsset.VariantsConverter.class)
     @Column(name = "variants", columnDefinition = "text", nullable = false)
@@ -73,7 +74,9 @@ public class FileAsset extends BaseUUIDEntity {
         private long bytes;
         private String contentType;
 
-        /** Disk location. Null when the image bytes are kept in the database (file_asset_base64). */
+        /**
+         * Disk location. Null when the image bytes are kept in the database (file_asset_base64).
+         */
         private String fileKey;
     }
 

@@ -1,13 +1,14 @@
 package com.resourcestorage.features.storage.component;
 
 import com.resourcestorage.config.FileProperties;
+import com.resourcestorage.exception.ApiException;
 import com.resourcestorage.features.storage.dto.response.EncodedImageResponse;
 import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.models.FileAsset;
-import com.resourcestorage.features.storage.models.FileAssetBase64;
 import com.resourcestorage.features.storage.models.FileAsset.Variant;
+import com.resourcestorage.features.storage.models.FileAssetBase64;
 import com.resourcestorage.features.storage.repository.FileAssetBase64Repository;
 import com.resourcestorage.features.storage.repository.FileAssetRepository;
 import com.resourcestorage.shared.enums.ImageSize;
@@ -36,6 +37,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 public class FileWriter {
+    private static final int MAX_FILENAME_LENGTH = 200;
 
     private final FileAssetRepository assets;
     private final FileAssetBase64Repository assetBase64;
@@ -73,9 +75,12 @@ public class FileWriter {
         var variants = new LinkedHashMap<String, Variant>();
         sizes.forEach(
                 (size, image) -> {
+                    byte[] bytes = image.getBytes();
                     String fileKey =
-                            database ? null : writeFile(prefix + "/" + fileName(size), image.getBytes());
-                    variants.put(size.code(), new Variant(image.getBytes().length, image.getContentType(), fileKey));
+                            database ? null : writeFile(prefix + "/" + fileName(size), bytes);
+                    variants.put(
+                            size.code(),
+                            new Variant(bytes.length, image.getContentType(), fileKey));
                 });
 
         // Asset row: one record per image
@@ -97,14 +102,14 @@ public class FileWriter {
         return mapper.toUpload(saved, multiSize);
     }
 
-    private static FileAssetBase64 base64Row(UUID assetId, Instant created, ImageSize size, EncodedImageResponse image) {
+    private static FileAssetBase64 base64Row(
+            UUID assetId, Instant created, ImageSize size, EncodedImageResponse image) {
         var data = new FileAssetBase64();
         data.setId(UUID.randomUUID());
         data.setCreatedAt(created);
         data.setAssetId(assetId);
         data.setSizeCode(size.code());
-        data.setBase64(base64(image.getBytes()));
-
+        data.setBase64(Base64.getEncoder().encodeToString(image.getBytes()));
         return data;
     }
 
@@ -117,7 +122,7 @@ public class FileWriter {
     private static String cleanFilename(String original) {
         String name = Objects.toString(original, "image").replaceAll("[^\\p{L}\\p{N}. _-]", "_");
 
-        return name.length() > 200 ? name.substring(0, 200) : name;
+        return name.length() > MAX_FILENAME_LENGTH ? name.substring(0, MAX_FILENAME_LENGTH) : name;
     }
 
     private String writeFile(String fileKey, byte[] bytes) {
@@ -126,12 +131,8 @@ public class FileWriter {
             removeOnRollback(fileKey);
             return fileKey;
         } catch (IOException error) {
-            throw FileStore.storageError(error);
+            throw ApiException.storageUnavailable(error);
         }
-    }
-
-    private static String base64(byte[] bytes) {
-        return Base64.getEncoder().encodeToString(bytes);
     }
 
     private void removeOnRollback(String key) {
@@ -143,7 +144,7 @@ public class FileWriter {
                             try {
                                 files.remove(key);
                             } catch (IOException error) {
-                                log.warn("Media rollback cleanup failed");
+                                log.warn("Media rollback cleanup failed for {}", key, error);
                             }
                         }
                     }

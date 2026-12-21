@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Commit everything with an auto-generated message and push.   Optional: scripts/git/git-push.sh "my own message"
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 b=$(git rev-parse --abbrev-ref HEAD)
 git add -A
 git reset -q -- .env 2>/dev/null || true   # secrets never go to git

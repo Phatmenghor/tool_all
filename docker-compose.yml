@@ -1,4 +1,4 @@
-# Applications. PostgreSQL, Redis and Resource Storage are global: services/docker-compose.yml (network "shadow-net").
+# Applications. PostgreSQL, Redis and Resource Storage are global: services/*.yml, one file each (network "shadow-net").
 #   scripts/deploy/up.sh services|tools|free-api|movie|all|down
 # Profiles: (none) = ShadowTools tools stack, free-api = Free API, movie = ShadowMovies.
 # Every app uses the same database user (DB_USERNAME / DB_PASSWORD in .env) on its own database.

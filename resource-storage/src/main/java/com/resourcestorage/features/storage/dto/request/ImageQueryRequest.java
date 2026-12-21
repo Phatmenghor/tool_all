@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Pattern;
 
 import lombok.Value;
 
-
+/** Optional {@code ?size=} of a public image link; missing means medium. */
 @Value
 public class ImageQueryRequest {
     @Pattern(regexp = "small|sm|medium|md|large|original|o")

@@ -12,8 +12,8 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
 /**
- * Search and paging input shared by every list filter.
- * Sorting is not client-controlled: every list is ordered by createdAt (newest first).
+ * Search and paging input shared by every list filter. Sorting is not client-controlled: every list
+ * is ordered by createdAt (newest first).
  */
 @Data
 @SuperBuilder

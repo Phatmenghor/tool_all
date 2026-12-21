@@ -12,9 +12,14 @@ import java.util.Locale;
 @Component
 public class ProjectKeyGenerator {
     private static final int MAX_CODE_LENGTH = 32;
+    private static final int KEY_BYTES = 32;
+    private static final int MIN_KEY_LENGTH = 32;
+    private static final int MAX_KEY_LENGTH = 256;
+    private static final String KEY_PREFIX = "sm_pk_";
 
     private final SecureRandom random = new SecureRandom();
 
+    /** Turns a project name into a safe folder code: lower-case ASCII letters, digits, dashes. */
     public String generateCode(String name) {
         String code =
                 Normalizer.normalize(name, Normalizer.Form.NFKD)
@@ -38,16 +43,18 @@ public class ProjectKeyGenerator {
         return code;
     }
 
+    /** A new random secret key (256 bits, URL-safe). */
     public String generate() {
-        byte[] bytes = new byte[32];
+        byte[] bytes = new byte[KEY_BYTES];
         random.nextBytes(bytes);
-        return "sm_pk_" + Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+        return KEY_PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
+    /** Cheap length check before any database lookup. */
     public boolean isValidLength(String key) {
         return key != null
-                && key.length() >= 32
-                && key.length() <= 256
+                && key.length() >= MIN_KEY_LENGTH
+                && key.length() <= MAX_KEY_LENGTH
                 && key.codePointCount(0, key.length()) <= 255;
     }
 }

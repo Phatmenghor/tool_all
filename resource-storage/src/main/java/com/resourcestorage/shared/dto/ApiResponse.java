@@ -26,32 +26,24 @@ public class ApiResponse<T> {
     private String message;
     private T data;
 
+    private static final ZoneId ZONE = ZoneId.of("Asia/Phnom_Penh");
+
     @Builder.Default
     @JsonFormat(
             shape = JsonFormat.Shape.STRING,
             pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
             timezone = "Asia/Phnom_Penh")
-    private ZonedDateTime timestamp = ZonedDateTime.now(ZoneId.of("Asia/Phnom_Penh"));
-
-    // ─── Success factories ───────────────────────────────────────────────────
+    private ZonedDateTime timestamp = ZonedDateTime.now(ZONE);
 
     public static <T> ApiResponse<T> success(String message, T data) {
-        return ApiResponse.<T>builder()
-                .success(true)
-                .message(message)
-                .data(data)
-                .timestamp(ZonedDateTime.now(ZoneId.of("Asia/Phnom_Penh")))
-                .build();
+        return of(true, message, data);
     }
 
-    // ─── Failure factories ───────────────────────────────────────────────────
-
     public static <T> ApiResponse<T> failure(String message, T details) {
-        return ApiResponse.<T>builder()
-                .success(false)
-                .message(message)
-                .data(details)
-                .timestamp(ZonedDateTime.now(ZoneId.of("Asia/Phnom_Penh")))
-                .build();
+        return of(false, message, details);
+    }
+
+    private static <T> ApiResponse<T> of(boolean success, String message, T data) {
+        return new ApiResponse<>(success, message, data, ZonedDateTime.now(ZONE));
     }
 }

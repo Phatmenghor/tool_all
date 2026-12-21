@@ -6,6 +6,8 @@ import java.util.List;
 
 @Value
 public class DeletedAssetsResponse {
-    int queued; // Existing response field for the number of deleted assets.
+    /** Number of images marked deleted. */
+    int queued;
+
     List<AssetResponse> items;
 }

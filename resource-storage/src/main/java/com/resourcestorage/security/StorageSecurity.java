@@ -14,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -66,7 +67,11 @@ class StorageSecurity {
             PasswordEncoder encoder,
             @Value("${app.storage.username}") String username,
             @Value("${app.storage.password}") String password) {
-        var admin = User.withUsername(username).password(encoder.encode(password)).roles("ADMIN").build();
+        var admin =
+                User.withUsername(username)
+                        .password(encoder.encode(password))
+                        .roles("ADMIN")
+                        .build();
 
         return new InMemoryUserDetailsManager(admin);
     }
@@ -75,7 +80,7 @@ class StorageSecurity {
     SecurityFilterChain storageRoutes(
             HttpSecurity http, ObjectMapper mapper, GlobalExceptionHandler apiErrors)
             throws Exception {
-        return http.csrf(config -> config.disable())
+        return http.csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
                 .sessionManagement(
                         config -> config.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -84,7 +89,8 @@ class StorageSecurity {
                                 basic.realmName(REALM)
                                         .authenticationEntryPoint(
                                                 (request, response, error) -> {
-                                                    // 401 + header makes browsers and Swagger ask for the login
+                                                    // 401 + header makes browsers and Swagger ask
+                                                    // for the login
                                                     response.setHeader(
                                                             HttpHeaders.WWW_AUTHENTICATE,
                                                             "Basic realm=\"" + REALM + "\"");

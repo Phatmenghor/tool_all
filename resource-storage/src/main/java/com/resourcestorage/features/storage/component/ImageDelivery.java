@@ -25,8 +25,7 @@ public class ImageDelivery {
 
     public ResponseEntity<Resource> deliver(ImageReadRequest imageRequest, WebRequest request) {
         var image = media.read(imageRequest);
-        String etag =
-                "W/\"" + image.getAssetId() + "-" + imageRequest.getSize().code() + "\"";
+        String etag = "W/\"" + image.getAssetId() + "-" + imageRequest.getSize().code() + "\"";
         if (request.checkNotModified(etag)) {
             return ResponseEntity.status(HttpStatus.NOT_MODIFIED).build();
         }

@@ -275,13 +275,11 @@ class StorageServiceTest {
                 new ProjectKeyGuard(projects, new ProjectKeyGenerator()),
                 assets,
                 data,
-                config,
                 files,
                 writer,
                 new ImageProcessor(config),
                 mapper);
     }
-
 
     private static <T> T repository(Class<T> type, InvocationHandler handler) {
         return type.cast(

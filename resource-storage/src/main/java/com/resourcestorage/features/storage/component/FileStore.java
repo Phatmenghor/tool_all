@@ -2,9 +2,7 @@ package com.resourcestorage.features.storage.component;
 
 import com.resourcestorage.config.FileProperties;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -13,6 +11,7 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
+/** Reads and writes image files under the media root; rejects paths that escape it. */
 @Component
 public class FileStore {
     private final Path root;
@@ -28,6 +27,7 @@ public class FileStore {
         return Files.readAllBytes(path);
     }
 
+    /** Writes through a temp file and an atomic move, so readers never see a partial image. */
     public void write(String key, byte[] data) throws IOException {
         Path path = resolve(key);
         Files.createDirectories(path.getParent());
@@ -44,6 +44,7 @@ public class FileStore {
         Files.deleteIfExists(resolve(key));
     }
 
+    /** Resolves {@code key} under the root, refusing traversal and symbolic links. */
     private Path resolve(String key) throws IOException {
         Path path = root.resolve(key).normalize();
         if (path.equals(root) || !path.startsWith(root))
@@ -54,11 +55,5 @@ public class FileStore {
             if (Files.isSymbolicLink(current)) throw new IOException("Invalid media path");
         }
         return path;
-    }
-
-    /** Maps a disk failure to a 503 so callers see "storage unavailable", not a stack trace. */
-    public static ResponseStatusException storageError(IOException error) {
-        return new ResponseStatusException(
-                HttpStatus.SERVICE_UNAVAILABLE, "Image storage unavailable", error);
     }
 }

@@ -2,7 +2,7 @@
 
 Independent Spring Boot service for uploading, processing and delivering images. It builds its own JAR and Docker image. Standalone mode has its own PostgreSQL database and Flyway history. It can run without any Movie services, accounts, or JWT secrets.
 
-Run it from the repo root with `scripts/deploy/up.sh movie` (shared postgres and redis; port 8390). If Swagger is enabled, visit [Swagger UI](http://localhost:8490/swagger-ui/index.html).
+Run it from the repo root with `scripts/services/all.sh start` (or `scripts/services/resource-storage.sh start` when postgres is already up; or `scripts/deploy/up.sh movie` for the movie stack too) (shared postgres and redis; port 8390). If Swagger is enabled, visit [Swagger UI](http://localhost:8490/swagger-ui/index.html).
 
 Pick the profile with `SPRING_PROFILES_ACTIVE` (`local` by default, `dev` or `prod`). `application.yml` holds what never changes between environments (port, limits, project). Each profile file holds its own database connection (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, the same variables everywhere), storage mode and Swagger setting: `local` and `dev` store image bytes in PostgreSQL and enable Swagger; `prod` is the only profile that stores images as files, turns Swagger off, and reads `STORAGE_ADMIN_KEY` and optionally `STORAGE_BOOTSTRAP_PROJECT_KEY` from the environment.
 

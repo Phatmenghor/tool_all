@@ -1,0 +1,34 @@
+# Resource Storage (image API). Needs PostgreSQL: start it first (scripts/services/all.sh does).
+#   scripts/services/resource-storage.sh start
+name: shadow-services
+
+services:
+  resource-storage:
+    build: ../resource-storage
+    image: shadow/resource-storage
+    restart: unless-stopped
+    # Every setting comes from .env; the names on the left are what the Spring profile YAML reads.
+    environment:
+      SPRING_PROFILES_ACTIVE: ${STORAGE_PROFILE:-prod}
+      DB_URL: ${STORAGE_DB_URL:-jdbc:postgresql://postgres:5432/movie}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      ADMIN_USERNAME: ${STORAGE_ADMIN_USERNAME:?set STORAGE_ADMIN_USERNAME in .env}
+      ADMIN_PASSWORD: ${STORAGE_ADMIN_PASSWORD:?set STORAGE_ADMIN_PASSWORD in .env}
+      MEDIA_STORAGE_MODE: ${STORAGE_MODE:-FILE}
+      MEDIA_MAX_UPLOAD_MB: ${STORAGE_MAX_UPLOAD_MB:-10}
+      SWAGGER_ENABLED: ${STORAGE_SWAGGER_ENABLED:-false}
+      STORAGE_BOOTSTRAP_PROJECT_KEY: ${MEDIA_KEY:-}
+    volumes:
+      - storage-data:/app/storage
+    ports:
+      - "127.0.0.1:${STORAGE_PORT:-8390}:8081"
+
+volumes:
+  storage-data:
+    external: true
+    name: tool_all_movie-storage
+
+networks:
+  default:
+    name: shadow-net
