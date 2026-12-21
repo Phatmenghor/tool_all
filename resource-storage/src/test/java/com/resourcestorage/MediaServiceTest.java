@@ -14,10 +14,11 @@ import com.resourcestorage.features.storage.models.MediaAssetData;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
 import com.resourcestorage.features.storage.repository.MediaAssetRepository;
 import com.resourcestorage.features.storage.service.impl.ImageProcessor;
+import com.resourcestorage.features.storage.service.impl.MediaAssetWriter;
 import com.resourcestorage.features.storage.service.impl.MediaFiles;
 import com.resourcestorage.features.storage.service.impl.MediaServiceImpl;
-import com.resourcestorage.shared.component.ProjectKeyGenerator;
-import com.resourcestorage.shared.component.ProjectKeyGuard;
+import com.resourcestorage.features.projectkey.component.ProjectKeyGenerator;
+import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
 import com.resourcestorage.shared.domain.StringTrimEntityListener;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.StorageMode;
@@ -282,14 +283,18 @@ class MediaServiceTest {
                                                 "Unexpected payload operation " + method.getName());
                             };
                         });
+        var files = new MediaFiles(config);
+        var mapper = Mappers.getMapper(MediaMapper.class);
+        var writer = new MediaAssetWriter(assets, data, config, files, mapper);
         return new MediaServiceImpl(
                 new ProjectKeyGuard(projects, new ProjectKeyGenerator()),
                 assets,
                 data,
                 config,
-                new MediaFiles(config),
+                files,
+                writer,
                 new ImageProcessor(config),
-                Mappers.getMapper(MediaMapper.class),
+                mapper,
                 new PaginationMapper());
     }
 

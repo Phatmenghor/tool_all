@@ -1,18 +1,19 @@
 package com.resourcestorage.features.projectkey.service.impl;
 
 import com.resourcestorage.exception.ApiException;
+import com.resourcestorage.features.projectkey.component.ProjectKeyGenerator;
 import com.resourcestorage.features.projectkey.dto.filter.ProjectKeyFilterRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateRequest;
 import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
 import com.resourcestorage.features.projectkey.mapper.ProjectKeyMapper;
+import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.projectkey.service.ProjectKeyService;
 import com.resourcestorage.features.projectkey.specification.ProjectKeySpecification;
 import com.resourcestorage.shared.dto.PaginationResponse;
 import com.resourcestorage.shared.mapper.PaginationMapper;
 import com.resourcestorage.shared.pagination.PaginationUtils;
-import com.resourcestorage.shared.component.ProjectKeyGenerator;
 
 import lombok.RequiredArgsConstructor;
 
@@ -26,6 +27,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ProjectKeyServiceImpl implements ProjectKeyService {
 
+    private static final String NOT_FOUND = "Media project not found";
+
     private final ProjectKeyRepository projects;
     private final ProjectKeyMapper mapper;
     private final ProjectKeyGenerator keyGenerator;
@@ -34,7 +37,7 @@ public class ProjectKeyServiceImpl implements ProjectKeyService {
     @Override
     @Transactional(readOnly = true)
     public PaginationResponse<ProjectKeyResponse> getAll(ProjectKeyFilterRequest filter) {
-        // Newest first; the repository query owns the ordering
+        // Newest first (default sort in PaginationUtils)
         var page =
                 projects.findAll(
                         ProjectKeySpecification.filter(filter),
@@ -46,56 +49,57 @@ public class ProjectKeyServiceImpl implements ProjectKeyService {
     @Override
     @Transactional(readOnly = true)
     public ProjectKeyResponse getById(UUID id) {
-        var record =
-                projects.findById(id)
-                        .filter(project -> !project.getIsDeleted())
-                        .orElseThrow(() -> ApiException.notFound("Media project not found"));
-
-        return mapper.toResponse(record);
+        return mapper.toResponse(findActive(id));
     }
 
     @Override
     @Transactional
     public ProjectKeyResponse create(ProjectKeyRequest request) {
+        // Code comes from the name; the secret key is generated and shown to the caller
         String code = keyGenerator.generateCode(request.getName());
-        var record = mapper.toEntity(request, code, keyGenerator.generate());
+        var project = mapper.toEntity(request, code, keyGenerator.generate());
 
         try {
-            projects.saveAndFlush(record);
+            projects.saveAndFlush(project);
         } catch (DataIntegrityViolationException error) {
             throw ApiException.conflict("Project code is already in use");
         }
 
-        return mapper.toResponse(record);
+        return mapper.toResponse(project);
     }
 
     @Override
     @Transactional
     public ProjectKeyResponse update(UUID id, ProjectKeyUpdateRequest request) {
-        var record =
+        // Row lock so two updates cannot rotate the key at the same time
+        var project =
                 projects.findForUpdate(id)
-                        .filter(project -> !project.getIsDeleted())
-                        .orElseThrow(() -> ApiException.notFound("Media project not found"));
+                        .filter(found -> !found.getIsDeleted())
+                        .orElseThrow(() -> ApiException.notFound(NOT_FOUND));
 
+        // Rotating the key invalidates the old one at once
         if (Boolean.TRUE.equals(request.getRegenerateKey())) {
-            record.setProjectKey(keyGenerator.generate());
+            project.setProjectKey(keyGenerator.generate());
         }
 
-        mapper.updateEntity(request, record);
+        mapper.updateEntity(request, project);
 
-        return mapper.toResponse(record);
+        return mapper.toResponse(project);
     }
 
     @Override
     @Transactional
     public ProjectKeyResponse delete(UUID id) {
-        var record =
-                projects.findById(id)
-                        .filter(project -> !project.getIsDeleted())
-                        .orElseThrow(() -> ApiException.notFound("Media project not found"));
+        // Soft delete: the code stays reserved
+        var project = findActive(id);
+        project.setIsDeleted(true);
 
-        record.setIsDeleted(true);
+        return mapper.toResponse(project);
+    }
 
-        return mapper.toResponse(record);
+    private ProjectKeyEntity findActive(UUID id) {
+        return projects.findById(id)
+                .filter(found -> !found.getIsDeleted())
+                .orElseThrow(() -> ApiException.notFound(NOT_FOUND));
     }
 }

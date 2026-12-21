@@ -29,6 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
 
+/** Operator API for project credentials (needs the storage admin key). */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/admin/media/projects")
@@ -40,46 +41,36 @@ public class ProjectKeyController {
     @GetMapping
     public ResponseEntity<ApiResponse<PaginationResponse<ProjectKeyResponse>>> getAll(
             @Valid @ModelAttribute ProjectKeyFilterRequest filter) {
-        var result = projects.getAll(filter);
-
-        return ResponseEntity.ok()
-                .cacheControl(CacheControl.noStore())
-                .body(ApiResponse.success("Projects retrieved", result));
+        return noStore(HttpStatus.OK, "Projects retrieved", projects.getAll(filter));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<ProjectKeyResponse>> getById(@PathVariable UUID id) {
-        var project = projects.getById(id);
-
-        return ResponseEntity.ok()
-                .cacheControl(CacheControl.noStore())
-                .body(ApiResponse.success("Project retrieved", project));
+        return noStore(HttpStatus.OK, "Project retrieved", projects.getById(id));
     }
 
     @PostMapping
     public ResponseEntity<ApiResponse<ProjectKeyResponse>> create(
             @Valid @RequestBody ProjectKeyRequest request) {
-        var project = projects.create(request);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .cacheControl(CacheControl.noStore())
-                .body(ApiResponse.success("Project created", project));
+        return noStore(HttpStatus.CREATED, "Project created", projects.create(request));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<ProjectKeyResponse>> update(
             @PathVariable UUID id, @Valid @RequestBody ProjectKeyUpdateRequest request) {
-        var project = projects.update(id, request);
-
-        return ResponseEntity.ok()
-                .cacheControl(CacheControl.noStore())
-                .body(ApiResponse.success("Project updated", project));
+        return noStore(HttpStatus.OK, "Project updated", projects.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<ProjectKeyResponse> remove(@PathVariable UUID id) {
-        var project = projects.delete(id);
+    public ApiResponse<ProjectKeyResponse> delete(@PathVariable UUID id) {
+        return ApiResponse.success("Project deleted", projects.delete(id));
+    }
 
-        return ApiResponse.success("Project deleted", project);
+    /** Responses can carry a project key, so they must never be cached. */
+    private static <T> ResponseEntity<ApiResponse<T>> noStore(
+            HttpStatus status, String message, T data) {
+        return ResponseEntity.status(status)
+                .cacheControl(CacheControl.noStore())
+                .body(ApiResponse.success(message, data));
     }
 }

@@ -22,7 +22,7 @@ import com.resourcestorage.features.projectkey.mapper.ProjectKeyMapper;
 import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.projectkey.service.impl.ProjectKeyServiceImpl;
-import com.resourcestorage.shared.component.ProjectKeyGenerator;
+import com.resourcestorage.features.projectkey.component.ProjectKeyGenerator;
 import com.resourcestorage.shared.constant.MediaNames;
 import com.resourcestorage.shared.domain.StringTrimEntityListener;
 

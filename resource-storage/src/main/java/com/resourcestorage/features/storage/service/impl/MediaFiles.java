@@ -2,7 +2,9 @@ package com.resourcestorage.features.storage.service.impl;
 
 import com.resourcestorage.config.MediaProperties;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -56,5 +58,11 @@ public class MediaFiles {
             if (Files.isSymbolicLink(current)) throw new IOException("Invalid media path");
         }
         return path;
+    }
+
+    /** Maps a disk failure to a 503 so callers see "storage unavailable", not a stack trace. */
+    public static ResponseStatusException storageError(IOException error) {
+        return new ResponseStatusException(
+                HttpStatus.SERVICE_UNAVAILABLE, "Image storage unavailable", error);
     }
 }

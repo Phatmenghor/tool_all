@@ -1,4 +1,4 @@
-package com.resourcestorage.shared.component;
+package com.resourcestorage.features.projectkey.component;
 
 import com.resourcestorage.config.MediaProperties;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;

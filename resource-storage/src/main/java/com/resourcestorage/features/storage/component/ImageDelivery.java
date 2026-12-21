@@ -1,4 +1,4 @@
-package com.resourcestorage.shared.component;
+package com.resourcestorage.features.storage.component;
 
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.service.MediaService;
