@@ -21,6 +21,8 @@ public interface UserMapper {
     @Mapping(target = "updatedAt", source = "updated_at")
     @Mapping(target = "createdBy", source = "created_by")
     @Mapping(target = "updatedBy", source = "updated_by")
+    @Mapping(target = "avatarUrl", source = "avatar_url")
+    @Mapping(target = "coverUrl", source = "cover_url")
     @Mapping(target = "hasPassword", constant = "true")
     @Mapping(target = "authProvider", constant = "LOCAL")
     UserResponse toResponse(Map<String, Object> row);

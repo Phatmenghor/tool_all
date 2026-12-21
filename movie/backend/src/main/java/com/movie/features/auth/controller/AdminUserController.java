@@ -69,12 +69,4 @@ public class AdminUserController {
                         ApiResponse.success(
                                 "Password reset successfully", service.resetPassword(id, actor)));
     }
-
-    @PostMapping("/{id}/revoke-sessions")
-    public ApiResponse<UserResponse> revokeSessions(
-            @PathVariable UUID id, @AuthenticationPrincipal Security.Principal actor) {
-        return ApiResponse.success("Sessions revoked", service.revokeSessions(id, actor));
-    }
 }
-
-

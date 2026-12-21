@@ -1,7 +1,7 @@
-package com.movie.features.masterdata.component;
+package com.movie.features.middleware.media.component;
 
 import com.movie.exception.ApiException;
-import com.movie.features.masterdata.repository.MediaCleanupRepository;
+import com.movie.features.middleware.media.repository.MediaCleanupRepository;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

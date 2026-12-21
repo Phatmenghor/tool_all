@@ -26,8 +26,6 @@ public interface AdministrationService {
 
     PasswordResetResponse resetPassword(UUID id, Security.Principal actor);
 
-    UserResponse revokeSessions(UUID id, Security.Principal actor);
-
     UserResponse profile(Security.Principal actor);
 
     UserResponse updateProfile(ProfileUpdate body, Security.Principal actor);

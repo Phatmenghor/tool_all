@@ -27,7 +27,7 @@ import java.math.BigDecimal;
 public class Movie extends BaseUUIDEntity {
     @Generated
     @Column(name = "id", nullable = false, insertable = false, updatable = false)
-    private Long catalogId;
+    private Long movieId;
 
     private String title;
 

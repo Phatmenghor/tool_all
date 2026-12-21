@@ -5,21 +5,18 @@ import static com.movie.shared.constant.CatalogConstants.MAX_MOVIE_TITLE_LENGTH;
 import com.movie.config.CatalogProperties;
 import com.movie.exception.ApiException;
 import com.movie.features.masterdata.dto.filter.MovieFilter;
-import com.movie.features.masterdata.dto.filter.MovieQuery;
+import com.movie.features.masterdata.dto.filter.MovieHomeFilter;
+import com.movie.features.masterdata.dto.filter.PublicMovieFilter;
 import com.movie.features.masterdata.dto.request.MovieRequest;
-import com.movie.features.masterdata.dto.response.CategoryResponse;
 import com.movie.features.masterdata.dto.response.HomeResponse;
-import com.movie.features.masterdata.dto.response.MovieGroupResponse;
 import com.movie.features.masterdata.dto.response.MovieResponse;
-import com.movie.features.masterdata.dto.response.MovieTypeResponse;
 import com.movie.features.masterdata.mapper.CatalogMapper;
 import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.repository.CatalogRepository;
-import com.movie.features.masterdata.service.CatalogService;
 import com.movie.features.masterdata.service.CategoryService;
 import com.movie.features.masterdata.service.MovieGroupService;
+import com.movie.features.masterdata.service.MovieService;
 import com.movie.features.masterdata.service.MovieTypeService;
-import com.movie.features.masterdata.service.PublicCatalogService;
 import com.movie.features.masterdata.specification.CatalogSpecification;
 import com.movie.shared.dto.PaginationResponse;
 import com.movie.shared.mapper.PaginationMapper;
@@ -30,12 +27,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 /** Handles movie writes and public and administrative catalog reads. */
 @Service
 @RequiredArgsConstructor
-public class CatalogServiceImpl implements CatalogService, PublicCatalogService {
+public class MovieServiceImpl implements MovieService {
     private final CategoryService categories;
     private final MovieTypeService movieTypes;
     private final MovieGroupService groups;
@@ -81,14 +77,9 @@ public class CatalogServiceImpl implements CatalogService, PublicCatalogService 
         mapper.updateMovie(
                 request,
                 title,
-                categories.association(
-                        request.getCategory_id(), record.getCategory(), "Category does not exist"),
-                movieTypes.association(
-                        request.getMovie_type_id(),
-                        record.getMovieType(),
-                        "Movie type does not exist"),
-                groups.association(
-                        request.getGroup_id(), record.getGroup(), "Group does not exist"),
+                categories.association(request.getCategory_id(), record.getCategory()),
+                movieTypes.association(request.getMovie_type_id(), record.getMovieType()),
+                groups.association(request.getGroup_id(), record.getGroup()),
                 record);
         return repository.save(record);
     }
@@ -102,13 +93,15 @@ public class CatalogServiceImpl implements CatalogService, PublicCatalogService 
     }
 
     @Override
-    public List<MovieResponse> movies(MovieQuery query) {
-        return repository.movies(query);
+    public PaginationResponse<MovieResponse> movies(PublicMovieFilter query) {
+        return pagination.toPaginationResponse(repository.movies(query));
     }
 
     @Override
-    public HomeResponse home(Long category, Long movieType, Long group) {
-        var filters = CatalogSpecification.movieAssociations(category, movieType, group);
+    public HomeResponse home(MovieHomeFilter filter) {
+        var filters =
+                CatalogSpecification.movieAssociations(
+                        filter.getCategoryId(), filter.getMovieTypeId(), filter.getGroupId());
         return new HomeResponse(
                 repository.row(
                         filters.and(CatalogSpecification.homeGroup(properties.getFeaturedGroup())),
@@ -120,20 +113,5 @@ public class CatalogServiceImpl implements CatalogService, PublicCatalogService 
                         false),
                 repository.row(filters, properties.getRowSize(), false),
                 repository.row(filters, properties.getRowSize(), true));
-    }
-
-    @Override
-    public List<CategoryResponse> categories() {
-        return categories.published();
-    }
-
-    @Override
-    public List<MovieTypeResponse> movieTypes() {
-        return movieTypes.published();
-    }
-
-    @Override
-    public List<MovieGroupResponse> groups() {
-        return groups.published();
     }
 }

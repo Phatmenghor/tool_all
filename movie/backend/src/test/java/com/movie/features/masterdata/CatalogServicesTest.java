@@ -5,7 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.features.masterdata.dto.filter.MovieFilter;
-import com.movie.features.masterdata.dto.filter.MovieQuery;
+import com.movie.features.masterdata.dto.filter.MovieHomeFilter;
+import com.movie.features.masterdata.dto.filter.PublicMovieFilter;
 import com.movie.features.masterdata.dto.request.MovieRequest;
 import com.movie.features.masterdata.mapper.CatalogMapper;
 import com.movie.features.masterdata.models.Category;
@@ -17,10 +18,12 @@ import com.movie.features.masterdata.repository.CategoryRepository;
 import com.movie.features.masterdata.repository.MovieGroupRepository;
 import com.movie.features.masterdata.repository.MovieRepository;
 import com.movie.features.masterdata.repository.MovieTypeRepository;
-import com.movie.features.masterdata.service.CategoryService;
-import com.movie.features.masterdata.service.MovieGroupService;
-import com.movie.features.masterdata.service.MovieTypeService;
-import com.movie.features.masterdata.service.impl.CatalogServiceImpl;
+import com.movie.features.masterdata.service.MovieService;
+import com.movie.features.masterdata.service.impl.CategoryServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieGroupServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieTypeServiceImpl;
+import com.movie.shared.dto.PageCriteria;
 import com.movie.shared.mapper.PaginationMapper;
 import com.movie.support.Fake;
 import com.movie.support.Props;
@@ -40,7 +43,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Movie service rules, the catalog read repository, the public service and its Redis cache. */
+/** Movie service rules, the catalog read repository, and the public catalog. */
 class CatalogServicesTest {
     private static final CatalogMapper MAPPER = Mappers.getMapper(CatalogMapper.class);
 
@@ -49,7 +52,7 @@ class CatalogServicesTest {
     private final MovieRepository movies =
             Fake.of(MovieRepository.class)
                     .on(
-                            "findByCatalogIdAndIsDeletedFalse",
+                            "findByMovieIdAndIsDeletedFalse",
                             args ->
                                     Optional.ofNullable(stored.get(args[0]))
                                             .filter(m -> !m.getIsDeleted()))
@@ -57,10 +60,10 @@ class CatalogServicesTest {
                             "saveAndFlush",
                             args -> {
                                 var movie = (Movie) args[0];
-                                if (movie.getCatalogId() == null)
-                                    movie.setCatalogId(stored.size() + 1L);
+                                if (movie.getMovieId() == null)
+                                    movie.setMovieId(stored.size() + 1L);
                                 movie.setId(UUID.randomUUID());
-                                stored.put(movie.getCatalogId(), movie);
+                                stored.put(movie.getMovieId(), movie);
                                 return movie;
                             })
                     .on(
@@ -108,16 +111,16 @@ class CatalogServicesTest {
 
     private static Category category(long id) {
         var category = new Category();
-        category.setCatalogId(id);
+        category.setCategoryId(id);
         category.setName("Cat" + id);
         return category;
     }
 
-    private CatalogServiceImpl service(boolean withAssociations) {
+    private MovieService service(boolean withAssociations) {
         var categories =
                 Fake.of(CategoryRepository.class)
                         .on(
-                                "findByCatalogIdAndIsDeletedFalse",
+                                "findByCategoryIdAndIsDeletedFalse",
                                 args ->
                                         withAssociations && (Long) args[0] == 10L
                                                 ? Optional.of(category(10))
@@ -126,31 +129,31 @@ class CatalogServicesTest {
         var types =
                 Fake.of(MovieTypeRepository.class)
                         .on(
-                                "findByCatalogIdAndIsDeletedFalse",
+                                "findByMovieTypeIdAndIsDeletedFalse",
                                 args -> {
                                     if (!withAssociations || (Long) args[0] != 20L)
                                         return Optional.empty();
                                     var type = new MovieType();
-                                    type.setCatalogId(20L);
+                                    type.setMovieTypeId(20L);
                                     return Optional.of(type);
                                 })
                         .build();
         var groups =
                 Fake.of(MovieGroupRepository.class)
                         .on(
-                                "findByCatalogIdAndIsDeletedFalse",
+                                "findByMovieGroupIdAndIsDeletedFalse",
                                 args -> {
                                     if (!withAssociations || (Long) args[0] != 30L)
                                         return Optional.empty();
                                     var group = new MovieGroup();
-                                    group.setCatalogId(30L);
+                                    group.setMovieGroupId(30L);
                                     return Optional.of(group);
                                 })
                         .build();
-        return new CatalogServiceImpl(
-                new CategoryService(categories, MAPPER, null, null),
-                new MovieTypeService(types, MAPPER, null),
-                new MovieGroupService(groups, MAPPER, null),
+        return new MovieServiceImpl(
+                new CategoryServiceImpl(categories, MAPPER, null, null),
+                new MovieTypeServiceImpl(types, MAPPER, null),
+                new MovieGroupServiceImpl(groups, MAPPER, null),
                 new CatalogRepository(movies, MAPPER, Props.catalog()),
                 MAPPER,
                 new PaginationMapper(),
@@ -272,21 +275,28 @@ class CatalogServicesTest {
     // ----- read repository -----
 
     @Test
-    void publicMoviePagesAreAlways24LongAndNewestFirst() {
+    void publicMoviePagesUseConfiguredDefaultAndRequestedSize() {
         var repository = new CatalogRepository(movies, MAPPER, Props.catalog());
 
-        repository.movies(new MovieQuery(null, null, null, null, 2));
-        repository.movies(new MovieQuery("dune", 1L, null, null, 0));
+        var defaultSize = new PublicMovieFilter();
+        defaultSize.setPageNo(3);
+        repository.movies(defaultSize);
+        var requestedSize = new PublicMovieFilter();
+        requestedSize.setSearch("dune");
+        requestedSize.setCategoryId(1L);
+        requestedSize.setPageSize(10);
+        repository.movies(requestedSize);
 
         assertEquals(24, pages.get(0).getPageSize());
         assertEquals(2, pages.get(0).getPageNumber());
+        assertEquals(10, pages.get(1).getPageSize());
         assertEquals("createdAt: DESC,id: DESC", pages.get(0).getSort().toString());
         assertEquals("createdAt: DESC,id: DESC", pages.get(1).getSort().toString());
     }
 
     @Test
     void homeBuildsFourSections() {
-        var home = service(false).home(null, null, null);
+        var home = service(false).home(new MovieHomeFilter());
 
         assertEquals(List.of(6, 8, 8, 8), pages.stream().map(Pageable::getPageSize).toList());
         assertEquals(0, home.getFeatured().size());
@@ -296,42 +306,35 @@ class CatalogServicesTest {
 
     @Test
     void publicReadsUseTheRepositories() {
-        var repository = new CatalogRepository(movies, MAPPER, Props.catalog());
         var categories =
-                new CategoryService(
+                new CategoryServiceImpl(
                         Fake.of(CategoryRepository.class)
-                                .returns("findAll", List.of(category(1)))
+                                .returns("findAll", new PageImpl<>(List.of(category(1))))
                                 .build(),
                         MAPPER,
-                        null,
+                        new PaginationMapper(),
                         null);
         var types =
-                new MovieTypeService(
-                        Fake.of(MovieTypeRepository.class).returns("findAll", List.of()).build(),
+                new MovieTypeServiceImpl(
+                        Fake.of(MovieTypeRepository.class).returns("findAll", Page.empty()).build(),
                         MAPPER,
-                        null);
+                        new PaginationMapper());
         var groups =
-                new MovieGroupService(
-                        Fake.of(MovieGroupRepository.class).returns("findAll", List.of()).build(),
+                new MovieGroupServiceImpl(
+                        Fake.of(MovieGroupRepository.class)
+                                .returns("findAll", Page.empty())
+                                .build(),
                         MAPPER,
-                        null);
-        var service =
-                new CatalogServiceImpl(
-                        categories,
-                        types,
-                        groups,
-                        repository,
-                        MAPPER,
-                        new PaginationMapper(),
-                        Props.catalog());
+                        new PaginationMapper());
+        var service = service(false);
 
-        service.movies(new MovieQuery(null, null, null, null, null));
-        service.movies(new MovieQuery("x", null, null, null, null));
-        service.home(null, null, null);
-        service.home(1L, null, null);
-        assertEquals(1, service.categories().size());
-        service.movieTypes();
-        service.groups();
+        service.movies(new PublicMovieFilter());
+        var filter = new MovieHomeFilter();
+        filter.setCategoryId(1L);
+        service.home(filter);
+        assertEquals(1, categories.published(new PageCriteria()).getContent().size());
+        assertEquals(List.of(), types.published(new PageCriteria()).getContent());
+        assertEquals(List.of(), groups.published(new PageCriteria()).getContent());
     }
 
     @Test

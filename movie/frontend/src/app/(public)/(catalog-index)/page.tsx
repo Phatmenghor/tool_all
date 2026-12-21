@@ -4,7 +4,7 @@ import { localizedMetadata } from "@/i18n/metadata";
 import { classificationText } from "@/lib/localized-catalog";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { get, type Movie, type Category } from "@/catalog";
+import { getClassifications, post, type Movie, type Category } from "@/catalog";
 import { MovieGrid } from "@/components/movie-ui";
 import { FeaturedBanner } from "@/components/featured-banner";
 
@@ -13,10 +13,11 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   const { t, locale } = await getT();
   const [home, categories] = await Promise.all([
-    get<Record<"featured" | "trending" | "latest" | "top", Movie[]>>(
+    post<Record<"featured" | "trending" | "latest" | "top", Movie[]>>(
       "/movies/home",
+      {},
     ),
-    get<Category[]>("/categories"),
+    getClassifications<Category>("categories"),
   ]);
   const trendingGroup = home.trending[0]?.group_id;
   const sections = [

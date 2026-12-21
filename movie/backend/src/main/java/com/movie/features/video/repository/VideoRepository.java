@@ -35,7 +35,7 @@ public class VideoRepository {
     }
 
     public boolean movieExists(long id) {
-        return movies.existsByCatalogIdAndIsDeletedFalse(id);
+        return movies.existsByMovieIdAndIsDeletedFalse(id);
     }
 
     public List<Map<String, Object>> providers() {

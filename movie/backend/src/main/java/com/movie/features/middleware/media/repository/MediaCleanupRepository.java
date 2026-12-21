@@ -1,4 +1,4 @@
-package com.movie.features.masterdata.repository;
+package com.movie.features.middleware.media.repository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -22,13 +22,24 @@ public class MediaCleanupRepository {
                 "movie-image:" + id);
     }
 
-    public void register(UUID id) {
+    public void register(UUID id, long uploaderId) {
         jdbc.update(
                 """
-                INSERT INTO movie_image_cleanup(asset_id, managed) VALUES (?, TRUE)
+                INSERT INTO movie_image_cleanup(asset_id, uploader_id, managed) VALUES (?, ?, TRUE)
                 ON CONFLICT (asset_id) DO UPDATE SET managed = TRUE
                 """,
-                id);
+                id,
+                uploaderId);
+    }
+
+    public boolean ownedBy(UUID id, long uploaderId) {
+        return Boolean.TRUE.equals(
+                jdbc.queryForObject(
+                        "SELECT EXISTS (SELECT 1 FROM movie_image_cleanup WHERE asset_id = ? AND"
+                                + " uploader_id = ? AND managed AND NOT deleted)",
+                        Boolean.class,
+                        id,
+                        uploaderId));
     }
 
     public void enqueue(UUID id) {
@@ -86,7 +97,7 @@ public class MediaCleanupRepository {
                             SELECT 1 FROM categories WHERE NOT is_deleted AND lower(image_url) LIKE ?
                             UNION ALL
                             SELECT 1 FROM users WHERE NOT is_deleted AND (
-                                lower(profile->>'avatarUrl') LIKE ? OR lower(profile->>'coverUrl') LIKE ?)
+                                lower(avatar_url) LIKE ? OR lower(cover_url) LIKE ?)
                         )
                         """,
                         Boolean.class,

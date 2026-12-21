@@ -9,6 +9,7 @@ import com.movie.config.SecurityProperties;
 import com.movie.exception.Errors;
 import com.movie.features.auth.repository.AccountRepository;
 import com.movie.features.auth.repository.AuthSessionRepository;
+import com.movie.features.middleware.media.constant.MediaHttp;
 import com.movie.security.jwt.JWTGenerator;
 
 import jakarta.servlet.DispatcherType;
@@ -109,15 +110,7 @@ public class Security {
             RedisRequestLimits limits,
             CorsConfigurationSource corsConfigurationSource)
             throws Exception {
-        String[] publicReads = {
-            "/api/v1/movies",
-            "/api/v1/movies/*",
-            "/api/v1/movies/*/sources",
-            "/api/v1/categories",
-            "/api/v1/movie-types",
-            "/api/v1/groups",
-            "/media/**"
-        };
+        String[] publicReads = {"/api/v1/movies/*", "/api/v1/movies/*/sources", "/media/**"};
         var cors = new org.springframework.web.filter.CorsFilter(corsConfigurationSource);
         cors.setCorsProcessor(
                 new org.springframework.web.cors.DefaultCorsProcessor() {
@@ -178,6 +171,11 @@ public class Security {
                                         .permitAll()
                                         .requestMatchers(HttpMethod.DELETE, "/api/v1/media/**")
                                         .hasRole("ADMIN")
+                                        .requestMatchers(
+                                                HttpMethod.POST,
+                                                MediaHttp.API_PATH + MediaHttp.UPLOAD,
+                                                MediaHttp.API_PATH + MediaHttp.UPLOAD_MULTI)
+                                        .authenticated()
                                         .requestMatchers("/api/v1/media/**")
                                         .hasAnyRole("ADMIN", "EDITOR")
                                         .requestMatchers(
@@ -185,7 +183,12 @@ public class Security {
                                                 "/api/v1/auth/login",
                                                 "/api/v1/auth/refresh",
                                                 "/api/v1/auth/logout",
-                                                "/api/v1/playback/events")
+                                                "/api/v1/playback/events",
+                                                "/api/v1/movies/all",
+                                                "/api/v1/movies/home",
+                                                "/api/v1/categories/all",
+                                                "/api/v1/movie-types/all",
+                                                "/api/v1/groups/all")
                                         .permitAll()
                                         .requestMatchers(HttpMethod.GET, publicReads)
                                         .permitAll()

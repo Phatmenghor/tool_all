@@ -1,4 +1,4 @@
-package com.movie.features.masterdata.service;
+package com.movie.features.middleware.media.service;
 
 import java.util.Map;
 
@@ -9,6 +9,9 @@ public interface MediaReferences {
      * A blank value returns {@code null}.
      */
     String asset(String path);
+
+    /** Validates that the image belongs to the signed-in user or is their existing image. */
+    String profileAsset(String path, long userId, String existing);
 
     /** Deletes {@code previous} in Resource Storage when it is replaced by another path. */
     void deleteReplacedPath(String previous, String current);

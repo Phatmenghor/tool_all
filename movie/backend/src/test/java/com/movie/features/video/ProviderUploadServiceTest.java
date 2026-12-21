@@ -100,7 +100,7 @@ class ProviderUploadServiceTest {
         var queries = Fake.of(VideoQueries.class).on("exists", args -> uploadEnabled).build();
         var movies =
                 Fake.of(MovieRepository.class)
-                        .on("existsByCatalogIdAndIsDeletedFalse", args -> movieExists)
+                        .on("existsByMovieIdAndIsDeletedFalse", args -> movieExists)
                         .build();
         var multipart = new MultipartProperties();
         multipart.setMaxFileSize(DataSize.ofMegabytes(10));
@@ -249,7 +249,7 @@ class ProviderUploadServiceTest {
         var queries = Fake.of(VideoQueries.class).returns("exists", true).build();
         var movies =
                 Fake.of(MovieRepository.class)
-                        .returns("existsByCatalogIdAndIsDeletedFalse", true)
+                        .returns("existsByMovieIdAndIsDeletedFalse", true)
                         .build();
         var properties =
                 Props.video(

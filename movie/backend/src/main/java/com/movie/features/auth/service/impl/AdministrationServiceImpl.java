@@ -157,15 +157,6 @@ public class AdministrationServiceImpl implements AdministrationService {
         return new PasswordResetResponse(temporary);
     }
 
-    @Transactional
-    @Override
-    public UserResponse revokeSessions(UUID publicId, Security.Principal actor) {
-        long id = guard.resolve(publicId);
-        var user = guard.requireLockedUser(id);
-        auth.revokeOther(id, null);
-        return userMapper.toResponse(user);
-    }
-
     @Override
     public UserResponse profile(Security.Principal actor) {
         return userMapper.toResponse(guard.requireUser(actor.getUserId()));
@@ -179,8 +170,14 @@ public class AdministrationServiceImpl implements AdministrationService {
 
         var changes =
                 profiles.read(body.getDescription(), body.getPhoneNumber(), body.getBirthDate());
-        profiles.applyImages(body, account, changes);
-        accounts.updateProfile(actor.getUserId(), name, changes.toString(), actor.getName());
+        var images = profiles.updateImages(body, account, actor.getUserId());
+        accounts.updateProfile(
+                actor.getUserId(),
+                name,
+                changes.toString(),
+                images.getAvatar(),
+                images.getCover(),
+                actor.getName());
         return profile(actor);
     }
 

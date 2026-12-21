@@ -96,7 +96,7 @@ app:
     middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
     connect-timeout-ms: "${MEDIA_CONNECT_TIMEOUT_MS:2000}"
     read-timeout-ms: "${MEDIA_READ_TIMEOUT_MS:30000}"
-    key: "${MEDIA_KEY:shadowmovies-local-project-key-development-only}"
+    key: "${MEDIA_KEY:}"
   catalog:
     public-page-size: "${CATALOG_PUBLIC_PAGE_SIZE:24}"
     featured-size: "${CATALOG_FEATURED_SIZE:6}"

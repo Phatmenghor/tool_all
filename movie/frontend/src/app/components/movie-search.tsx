@@ -2,7 +2,7 @@
 
 import { Film, Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import type { Movie } from "@/catalog";
+import { CATALOG_SEARCH_MAX_LENGTH, type Movie } from "@/catalog";
 import { AppButton } from "@/components/custom/app-button";
 import { AppInput } from "@/components/custom/app-input";
 import {
@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { useI18n } from "@/context/i18n-provider";
 import { useRouter } from "@/hooks/use-router";
-import type { ApiResponse } from "@/lib/api-contract";
+import type { ApiResponse, PaginationResponse } from "@/lib/api-contract";
 import { useDebounce } from "@/utils/debounce/debounce";
 
 type Suggestion = Pick<Movie, "id" | "title">;
@@ -41,14 +41,17 @@ export function MovieSearch({ variant }: { variant: "desktop" | "mobile" }) {
   useEffect(() => {
     if (!open || !term || term !== debounced) return;
     const controller = new AbortController();
-    fetch("/api/v1/movies?" + new URLSearchParams({ q: term }), {
+    fetch("/api/v1/movies/all", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ search: term, pageSize: 6 }),
       signal: controller.signal,
     })
       .then(async (response) => {
         if (!response.ok) throw new Error("Movie search failed");
-        const { data } = (await response.json()) as ApiResponse<Suggestion[]>;
+        const { data } = (await response.json()) as ApiResponse<PaginationResponse<Suggestion>>;
         if (!controller.signal.aborted)
-          setLookup({ term, movies: data.slice(0, 6) });
+          setLookup({ term, movies: data.content });
       })
       .catch(() => {
         if (!controller.signal.aborted)
@@ -163,7 +166,7 @@ export function MovieSearch({ variant }: { variant: "desktop" | "mobile" }) {
         <AppInput
           ref={input}
           value={query}
-          maxLength={200}
+          maxLength={CATALOG_SEARCH_MAX_LENGTH}
           autoComplete="off"
           role="combobox"
           aria-label={t("search.byTitle")}

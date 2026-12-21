@@ -5,16 +5,15 @@ import com.movie.shared.enums.EntityStatus;
 
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-
-import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-
-import org.hibernate.annotations.Generated;
 
 import lombok.Getter;
 import lombok.Setter;
+
+import org.hibernate.annotations.Generated;
 
 /** Curated row on the home page, for example Featured or Trending. */
 @Getter
@@ -24,10 +23,10 @@ import lombok.Setter;
 @AttributeOverride(
         name = "id",
         column = @Column(name = "public_id", nullable = false, updatable = false))
-public class MovieGroup extends BaseUUIDEntity implements NamedCatalogEntry {
+public class MovieGroup extends BaseUUIDEntity {
     @Generated
     @Column(name = "id", nullable = false, insertable = false, updatable = false)
-    private Long catalogId;
+    private Long movieGroupId;
 
     private String name;
     private String nameKm;

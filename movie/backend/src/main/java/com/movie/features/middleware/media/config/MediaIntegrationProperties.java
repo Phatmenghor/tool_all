@@ -1,4 +1,4 @@
-package com.movie.config;
+package com.movie.features.middleware.media.config;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

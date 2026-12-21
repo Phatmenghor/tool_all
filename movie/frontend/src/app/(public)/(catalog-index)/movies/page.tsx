@@ -5,15 +5,18 @@ import Link from "next/link";
 import { AppButton } from "@/components/custom/app-button";
 import { BrowseFilters } from "@/components/browse-filters";
 import {
+  CATALOG_SEARCH_MAX_LENGTH,
   classificationFields,
   classificationKeys,
-  get,
+  getClassifications,
+  post,
   type Category,
   type Group,
   type Movie,
   type MovieType,
 } from "@/catalog";
 import { MovieGrid } from "@/components/movie-ui";
+import type { PaginationResponse } from "@/lib/api-contract";
 
 export const generateMetadata = () =>
   localizedMetadata("/movies", "home.browse");
@@ -25,7 +28,7 @@ export default async function Browse({
   const { t, locale } = await getT();
   const search = await searchParams;
   const params = new URLSearchParams();
-  if (typeof search.q === "string") params.set("q", search.q.slice(0, 200));
+  if (typeof search.q === "string") params.set("q", search.q.slice(0, CATALOG_SEARCH_MAX_LENGTH));
   for (const key of classificationKeys) {
     const value = search[key];
     if (typeof value === "string" && /^\d{1,15}$/.test(value) && Number(value) > 0)
@@ -41,14 +44,24 @@ export default async function Browse({
       ? Number(search.page)
       : 0;
   params.set("page", String(page));
-  const [movies, categories, movieTypes, groups] = await Promise.all([
-    get<Movie[]>("/movies?" + params),
-    get<Category[]>("/categories"),
-    get<MovieType[]>("/movie-types"),
-    get<Group[]>("/groups"),
+  const filters = Object.fromEntries(
+    classificationKeys.flatMap((key) => {
+      const value = params.get(key);
+      return value ? [[classificationFields[key].adminFilter, Number(value)]] : [];
+    }),
+  );
+  const [moviePage, categories, movieTypes, groups] = await Promise.all([
+    post<PaginationResponse<Movie>>("/movies/all", {
+      ...filters,
+      search: params.get("q") ?? "",
+      pageNo: page + 1,
+    }),
+    getClassifications<Category>("categories"),
+    getClassifications<MovieType>("movie-types"),
+    getClassifications<Group>("groups"),
   ]);
   const classifications = { categories, "movie-types": movieTypes, groups };
-  const hasNext = movies.length === 24 && page < 99999;
+  const hasNext = moviePage.hasNext && page < 99999;
   const pageLink = (value: number) =>
     "/movies?" +
     new URLSearchParams({ ...Object.fromEntries(params), page: String(value) });
@@ -72,7 +85,7 @@ export default async function Browse({
           })),
         }))}
       />
-      <MovieGrid movies={movies} />
+      <MovieGrid movies={moviePage.content} />
       {(page > 0 || hasNext) && (
         <nav className="actions pagination" aria-label={t("pagination.pages")}>
           {page > 0 && (

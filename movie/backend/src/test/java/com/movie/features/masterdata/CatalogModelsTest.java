@@ -6,7 +6,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.features.masterdata.controller.PublicCatalog;
-import com.movie.features.masterdata.dto.filter.MovieQuery;
 import com.movie.features.masterdata.dto.request.CategoryRequest;
 import com.movie.features.masterdata.dto.request.MovieRequest;
 import com.movie.features.masterdata.dto.response.HomeResponse;
@@ -18,10 +17,10 @@ import com.movie.features.masterdata.models.MovieGroup;
 import com.movie.features.masterdata.models.MovieType;
 import com.movie.features.masterdata.repository.CatalogRepository;
 import com.movie.features.masterdata.repository.MovieRepository;
-import com.movie.features.masterdata.service.CategoryService;
-import com.movie.features.masterdata.service.MovieGroupService;
-import com.movie.features.masterdata.service.MovieTypeService;
-import com.movie.features.masterdata.service.impl.CatalogServiceImpl;
+import com.movie.features.masterdata.service.impl.CategoryServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieGroupServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieTypeServiceImpl;
 import com.movie.support.Props;
 
 import jakarta.validation.Validation;
@@ -48,7 +47,8 @@ class CatalogModelsTest {
 
     @Test
     void publicAdRoutesHaveNoHandlers() throws Exception {
-        var mvc = MockMvcBuilders.standaloneSetup(new PublicCatalog(null)).build();
+        var mvc =
+                MockMvcBuilders.standaloneSetup(new PublicCatalog(null, null, null, null)).build();
 
         assertEquals(404, mvc.perform(get("/api/v1/ads")).andReturn().getResponse().getStatus());
         for (String event : List.of("impression", "click")) {
@@ -66,15 +66,6 @@ class CatalogModelsTest {
 
         assertEquals(Set.of("featured", "trending", "latest", "top"), fields);
         payload.forEach(section -> assertTrue(section.isArray()));
-    }
-
-    @Test
-    void movieAssociationFiltersBypassTheUnfilteredMovieCache() {
-        for (var query :
-                List.of(
-                        new MovieQuery(null, 1L, null, null, null),
-                        new MovieQuery(null, null, 1L, null, null),
-                        new MovieQuery(null, null, null, 1L, null))) {}
     }
 
     @Test
@@ -110,20 +101,30 @@ class CatalogModelsTest {
                                     Movie.class, Category.class, MovieType.class, MovieGroup.class)
                             .buildMetadata();
             try (var factory = metadata.buildSessionFactory()) {
-                for (var type :
-                        List.of(Movie.class, Category.class, MovieType.class, MovieGroup.class)) {
-                    var mapping = metadata.getEntityBinding(type.getName());
+                var numericIdFields =
+                        java.util.Map.of(
+                                Movie.class, "movieId",
+                                Category.class, "categoryId",
+                                MovieType.class, "movieTypeId",
+                                MovieGroup.class, "movieGroupId");
+                for (var entry : numericIdFields.entrySet()) {
+                    var mapping = metadata.getEntityBinding(entry.getKey().getName());
                     assertEquals(
                             "public_id", mapping.getIdentifier().getColumns().getFirst().getName());
                     assertEquals(
                             "id",
-                            mapping.getProperty("catalogId").getColumns().getFirst().getName());
+                            mapping.getProperty(entry.getValue())
+                                    .getColumns()
+                                    .getFirst()
+                                    .getName());
                 }
                 var movie = metadata.getEntityBinding(Movie.class.getName());
                 for (String name : List.of("category", "movieType", "group")) {
                     var property = movie.getProperty(name);
                     var association = (org.hibernate.mapping.ToOne) property.getValue();
-                    assertEquals("catalogId", association.getReferencedPropertyName());
+                    assertEquals(
+                            name.equals("group") ? "movieGroupId" : name + "Id",
+                            association.getReferencedPropertyName());
                     assertTrue(property.isOptional(), name);
                     assertTrue(property.getColumns().getFirst().isNullable(), name);
                 }
@@ -160,17 +161,17 @@ class CatalogModelsTest {
                         MovieRepository.class,
                         (proxy, method, args) ->
                                 switch (method.getName()) {
-                                    case "findByCatalogIdAndIsDeletedFalse" ->
+                                    case "findByMovieIdAndIsDeletedFalse" ->
                                             Optional.ofNullable(saved.get())
                                                     .filter(
                                                             movie ->
-                                                                    movie.getCatalogId()
+                                                                    movie.getMovieId()
                                                                             .equals(args[0]))
                                                     .filter(movie -> !movie.getIsDeleted());
                                     case "saveAndFlush" -> {
                                         Movie movie = (Movie) args[0];
                                         movie.setId(publicId);
-                                        movie.setCatalogId(1L);
+                                        movie.setMovieId(1L);
                                         saved.set(movie);
                                         yield movie;
                                     }
@@ -178,10 +179,10 @@ class CatalogModelsTest {
                                 });
         var mapper = Mappers.getMapper(CatalogMapper.class);
         var service =
-                new CatalogServiceImpl(
-                        new CategoryService(null, mapper, null, null),
-                        new MovieTypeService(null, mapper, null),
-                        new MovieGroupService(null, mapper, null),
+                new MovieServiceImpl(
+                        new CategoryServiceImpl(null, mapper, null, null),
+                        new MovieTypeServiceImpl(null, mapper, null),
+                        new MovieGroupServiceImpl(null, mapper, null),
                         new CatalogRepository(movies, mapper, Props.catalog()),
                         mapper,
                         null,
@@ -214,11 +215,11 @@ class CatalogModelsTest {
         assertNoMovieAssociations(created, saved.get());
 
         var category = new Category();
-        category.setCatalogId(10L);
+        category.setCategoryId(10L);
         var movieType = new MovieType();
-        movieType.setCatalogId(20L);
+        movieType.setMovieTypeId(20L);
         var group = new MovieGroup();
-        group.setCatalogId(30L);
+        group.setMovieGroupId(30L);
         saved.get().setCategory(category);
         saved.get().setMovieType(movieType);
         saved.get().setGroup(group);

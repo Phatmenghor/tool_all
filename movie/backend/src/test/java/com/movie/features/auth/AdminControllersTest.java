@@ -41,7 +41,6 @@ class AdminControllersTest {
                         .returns("createUser", TestData.user())
                         .returns("updateUser", TestData.user())
                         .returns("deleteUser", TestData.user())
-                        .returns("revokeSessions", TestData.user())
                         .returns("resetPassword", new PasswordResetResponse("temp-secret"))
                         .returns("searchUsers", page(TestData.user()));
         var roleService =
@@ -240,14 +239,13 @@ class AdminControllersTest {
     }
 
     @Test
-    void revokeSessionsReturnsTheUser() throws Exception {
+    void revokeSessionsRouteIsRemoved() throws Exception {
         var response =
                 mvc.perform(post(USERS + "/" + TestData.ID + "/revoke-sessions"))
                         .andReturn()
                         .getResponse();
 
-        assertEquals(200, response.getStatus());
-        assertEquals("Sessions revoked", Mvc.body(response).path("message").asText());
+        assertEquals(404, response.getStatus());
     }
 
     // ----- roles -----

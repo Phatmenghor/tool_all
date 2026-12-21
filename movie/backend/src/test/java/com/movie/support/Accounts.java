@@ -116,6 +116,8 @@ public final class Accounts {
                             var row = rows.get(args[0]);
                             row.put("display_name", args[1]);
                             row.put("profile", args[2]);
+                            row.put("avatar_url", args[3]);
+                            row.put("cover_url", args[4]);
                             events.add("profile:" + args[0]);
                             return null;
                         })

@@ -13,21 +13,25 @@ import com.movie.features.masterdata.controller.AdminMovieController;
 import com.movie.features.masterdata.controller.AdminMovieTypeController;
 import com.movie.features.masterdata.controller.PublicCatalog;
 import com.movie.features.masterdata.dto.filter.CatalogFilter;
-import com.movie.features.masterdata.dto.filter.MovieQuery;
+import com.movie.features.masterdata.dto.filter.MovieFilter;
+import com.movie.features.masterdata.dto.filter.MovieHomeFilter;
+import com.movie.features.masterdata.dto.filter.PublicMovieFilter;
 import com.movie.features.masterdata.dto.request.CategoryRequest;
 import com.movie.features.masterdata.dto.request.MovieGroupRequest;
+import com.movie.features.masterdata.dto.request.MovieRequest;
 import com.movie.features.masterdata.dto.request.MovieTypeRequest;
 import com.movie.features.masterdata.dto.response.CategoryResponse;
 import com.movie.features.masterdata.dto.response.HomeResponse;
 import com.movie.features.masterdata.dto.response.MovieGroupResponse;
+import com.movie.features.masterdata.dto.response.MovieResponse;
 import com.movie.features.masterdata.dto.response.MovieTypeResponse;
-import com.movie.features.masterdata.service.CatalogService;
 import com.movie.features.masterdata.service.CategoryService;
-import com.movie.features.masterdata.service.MovieGroupService;
-import com.movie.features.masterdata.service.MovieTypeService;
-import com.movie.features.masterdata.service.PublicCatalogService;
+import com.movie.features.masterdata.service.MovieService;
+import com.movie.features.masterdata.service.impl.CategoryServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieGroupServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieTypeServiceImpl;
+import com.movie.shared.dto.PageCriteria;
 import com.movie.shared.dto.PaginationResponse;
-import com.movie.support.Fake;
 import com.movie.support.Mvc;
 import com.movie.support.TestData;
 
@@ -84,7 +88,7 @@ class CatalogControllersTest {
     // ----- categories -----
 
     private static CategoryService categories(boolean missing) {
-        return new CategoryService(null, null, null, null) {
+        return new CategoryServiceImpl(null, null, null, null) {
             @Override
             public CategoryResponse get(long id) {
                 if (missing) throw notFound();
@@ -186,7 +190,7 @@ class CatalogControllersTest {
     @Test
     void movieTypeEndpoints() throws Exception {
         var service =
-                new MovieTypeService(null, null, null) {
+                new MovieTypeServiceImpl(null, null, null) {
                     @Override
                     public MovieTypeResponse get(long id) {
                         return TYPE;
@@ -244,7 +248,7 @@ class CatalogControllersTest {
     @Test
     void groupEndpoints() throws Exception {
         var service =
-                new MovieGroupService(null, null, null) {
+                new MovieGroupServiceImpl(null, null, null) {
                     @Override
                     public MovieGroupResponse get(long id) {
                         return GROUP;
@@ -305,19 +309,7 @@ class CatalogControllersTest {
 
     @Test
     void adminMovieEndpoints() throws Exception {
-        var service =
-                Fake.of(CatalogService.class)
-                        .returns("getMovie", TestData.movie())
-                        .returns("searchMovies", page(TestData.movie()))
-                        .returns("createMovie", TestData.movie())
-                        .returns("updateMovie", TestData.movie())
-                        .on(
-                                "deleteMovie",
-                                args -> {
-                                    throw notFound();
-                                })
-                        .build();
-        var mvc = Mvc.of(new AdminMovieController(service));
+        var mvc = Mvc.of(new AdminMovieController(new MovieServiceStub()));
         var base = "/api/v1/admin/movies";
         var movie = "{\"title\":\"Example\",\"rating\":7.5,\"category_id\":null}";
 
@@ -339,7 +331,7 @@ class CatalogControllersTest {
 
     @Test
     void adminMovieValidation() throws Exception {
-        var mvc = Mvc.of(new AdminMovieController(Fake.of(CatalogService.class).build()));
+        var mvc = Mvc.of(new AdminMovieController(new MovieServiceStub()));
         var base = "/api/v1/admin/movies";
 
         var response =
@@ -365,31 +357,108 @@ class CatalogControllersTest {
 
     // ----- public catalog -----
 
-    private static MockMvc publicMvc(Fake<PublicCatalogService> fake) {
-        return Mvc.of(new PublicCatalog(fake.build()));
+    private static class MovieServiceStub implements MovieService {
+        private PublicMovieFilter query;
+        private Long homeCategory;
+
+        @Override
+        public MovieResponse getMovie(long id) {
+            if (id == 99)
+                throw com.movie.exception.ApiException.notFound(
+                        "MOVIE_NOT_FOUND", "Record not found");
+            return TestData.movie();
+        }
+
+        @Override
+        public PaginationResponse<MovieResponse> searchMovies(MovieFilter filter) {
+            return page(TestData.movie());
+        }
+
+        @Override
+        public MovieResponse createMovie(MovieRequest request) {
+            return TestData.movie();
+        }
+
+        @Override
+        public MovieResponse updateMovie(long id, MovieRequest request) {
+            return TestData.movie();
+        }
+
+        @Override
+        public MovieResponse deleteMovie(long id) {
+            throw notFound();
+        }
+
+        @Override
+        public PaginationResponse<MovieResponse> movies(PublicMovieFilter query) {
+            this.query = query;
+            return page(TestData.movie());
+        }
+
+        @Override
+        public HomeResponse home(MovieHomeFilter filter) {
+            homeCategory = filter.getCategoryId();
+            return new HomeResponse(List.of(), List.of(), List.of(), List.of());
+        }
+    }
+
+    private static MockMvc publicMvc(MovieService movies) {
+        return Mvc.of(
+                new PublicCatalog(
+                        movies,
+                        new CategoryServiceImpl(null, null, null, null) {
+                            @Override
+                            public PaginationResponse<CategoryResponse> published(
+                                    PageCriteria filter) {
+                                return page(CATEGORY);
+                            }
+                        },
+                        new MovieTypeServiceImpl(null, null, null) {
+                            @Override
+                            public PaginationResponse<MovieTypeResponse> published(
+                                    PageCriteria filter) {
+                                return page(TYPE);
+                            }
+                        },
+                        new MovieGroupServiceImpl(null, null, null) {
+                            @Override
+                            public PaginationResponse<MovieGroupResponse> published(
+                                    PageCriteria filter) {
+                                return page(GROUP);
+                            }
+                        }));
     }
 
     @Test
     void publicMoviesUseDefaultsAndFilters() throws Exception {
-        var fake = Fake.of(PublicCatalogService.class).returns("movies", List.of(TestData.movie()));
-        var mvc = publicMvc(fake);
+        var service = new MovieServiceStub();
+        var mvc = publicMvc(service);
 
-        var response = mvc.perform(get("/api/v1/movies")).andReturn().getResponse();
+        var response =
+                mvc.perform(Mvc.json(post("/api/v1/movies/all"), "{}")).andReturn().getResponse();
         assertEquals(200, response.getStatus());
-        assertEquals("Example", Mvc.body(response).path("data").path(0).path("title").asText());
-        mvc.perform(get("/api/v1/movies?q=ex&category=1&page=2"));
-        var query = (MovieQuery) fake.argsOf(1)[0];
-        assertEquals("ex", query.getQ());
-        assertEquals(1L, query.getCategory());
-        assertEquals(2, query.getPage());
+        assertEquals(
+                "Example",
+                Mvc.body(response).path("data").path("content").path(0).path("title").asText());
+        mvc.perform(
+                Mvc.json(
+                        post("/api/v1/movies/all"),
+                        "{\"search\":\"ex\",\"categoryId\":1,\"pageNo\":2}"));
+        var query = service.query;
+        assertEquals("ex", query.getSearch());
+        assertEquals(1L, query.getCategoryId());
+        assertEquals(2, query.getPageNo());
     }
 
     @Test
-    void publicMoviesRejectInvalidParameters() throws Exception {
-        var mvc = publicMvc(Fake.of(PublicCatalogService.class));
+    void publicMoviesRejectInvalidBodyFilters() throws Exception {
+        var mvc = publicMvc(new MovieServiceStub());
 
-        for (String query : List.of("page=-1", "category=0", "page=abc")) {
-            var response = mvc.perform(get("/api/v1/movies?" + query)).andReturn().getResponse();
+        for (String query : List.of("{\"pageNo\":0}", "{\"categoryId\":0}", "{\"pageSize\":101}")) {
+            var response =
+                    mvc.perform(Mvc.json(post("/api/v1/movies/all"), query))
+                            .andReturn()
+                            .getResponse();
             assertEquals(400, response.getStatus(), query);
             assertEquals(
                     "VALIDATION_FAILED",
@@ -400,20 +469,19 @@ class CatalogControllersTest {
 
     @Test
     void publicHomeAcceptsOptionalFilters() throws Exception {
-        var home = new HomeResponse(List.of(), List.of(), List.of(), List.of());
-        var fake = Fake.of(PublicCatalogService.class).returns("home", home);
-        var mvc = publicMvc(fake);
+        var service = new MovieServiceStub();
+        var mvc = publicMvc(service);
 
         assertEquals(
                 200,
-                mvc.perform(get("/api/v1/movies/home?category=3"))
+                mvc.perform(Mvc.json(post("/api/v1/movies/home"), "{\"categoryId\":3}"))
                         .andReturn()
                         .getResponse()
                         .getStatus());
-        assertEquals(3L, fake.argsOf(0)[0]);
+        assertEquals(3L, service.homeCategory);
         assertEquals(
                 400,
-                mvc.perform(get("/api/v1/movies/home?group=0"))
+                mvc.perform(Mvc.json(post("/api/v1/movies/home"), "{\"groupId\":0}"))
                         .andReturn()
                         .getResponse()
                         .getStatus());
@@ -421,39 +489,30 @@ class CatalogControllersTest {
 
     @Test
     void publicMovieAndMissingMovie() throws Exception {
-        var found =
-                publicMvc(
-                        Fake.of(PublicCatalogService.class).returns("getMovie", TestData.movie()));
+        var mvc = publicMvc(new MovieServiceStub());
         assertEquals(
-                200, found.perform(get("/api/v1/movies/7")).andReturn().getResponse().getStatus());
+                200, mvc.perform(get("/api/v1/movies/7")).andReturn().getResponse().getStatus());
 
-        var missing =
-                publicMvc(
-                        Fake.of(PublicCatalogService.class)
-                                .on(
-                                        "getMovie",
-                                        args -> {
-                                            throw com.movie.exception.ApiException.notFound(
-                                                    "MOVIE_NOT_FOUND", "Record not found");
-                                        }));
-        var response = missing.perform(get("/api/v1/movies/99")).andReturn().getResponse();
+        var response = mvc.perform(get("/api/v1/movies/99")).andReturn().getResponse();
         assertEquals(404, response.getStatus());
         assertEquals("MOVIE_NOT_FOUND", Mvc.body(response).path("data").path("errorCode").asText());
     }
 
     @Test
     void publicLists() throws Exception {
-        var mvc =
-                publicMvc(
-                        Fake.of(PublicCatalogService.class)
-                                .returns("categories", List.of(CATEGORY))
-                                .returns("movieTypes", List.of(TYPE))
-                                .returns("groups", List.of(GROUP)));
+        var mvc = publicMvc(new MovieServiceStub());
 
-        for (String path : List.of("/api/v1/categories", "/api/v1/movie-types", "/api/v1/groups")) {
-            var response = mvc.perform(get(path)).andReturn().getResponse();
+        for (String path :
+                List.of(
+                        "/api/v1/categories/all",
+                        "/api/v1/movie-types/all",
+                        "/api/v1/groups/all")) {
+            var response =
+                    mvc.perform(Mvc.json(post(path), "{\"pageNo\":1,\"pageSize\":1}"))
+                            .andReturn()
+                            .getResponse();
             assertEquals(200, response.getStatus(), path);
-            assertEquals(1, Mvc.body(response).path("data").size(), path);
+            assertEquals(1, Mvc.body(response).path("data").path("content").size(), path);
         }
     }
 }

@@ -1,6 +1,5 @@
 package com.movie.features.masterdata;
 
-import com.movie.shared.enums.EntityStatus;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -19,9 +18,12 @@ import com.movie.features.masterdata.repository.CategoryRepository;
 import com.movie.features.masterdata.repository.MovieGroupRepository;
 import com.movie.features.masterdata.repository.MovieTypeRepository;
 import com.movie.features.masterdata.service.CategoryService;
-import com.movie.features.masterdata.service.MediaReferences;
-import com.movie.features.masterdata.service.MovieGroupService;
-import com.movie.features.masterdata.service.MovieTypeService;
+import com.movie.features.masterdata.service.impl.CategoryServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieGroupServiceImpl;
+import com.movie.features.masterdata.service.impl.MovieTypeServiceImpl;
+import com.movie.features.middleware.media.service.MediaReferences;
+import com.movie.shared.dto.PageCriteria;
+import com.movie.shared.enums.EntityStatus;
 import com.movie.shared.mapper.PaginationMapper;
 import com.movie.support.Fake;
 
@@ -59,15 +61,15 @@ class NamedCatalogServicesTest {
     private final CategoryRepository categories =
             Fake.of(CategoryRepository.class)
                     .on(
-                            "findByCatalogIdAndIsDeletedFalse",
+                            "findByCategoryIdAndIsDeletedFalse",
                             args ->
                                     Optional.ofNullable(category.get())
-                                            .filter(c -> c.getCatalogId().equals(args[0])))
+                                            .filter(c -> c.getCategoryId().equals(args[0])))
                     .on(
                             "saveAndFlush",
                             args -> {
                                 var saved = (Category) args[0];
-                                if (saved.getCatalogId() == null) saved.setCatalogId(1L);
+                                if (saved.getCategoryId() == null) saved.setCategoryId(1L);
                                 category.set(saved);
                                 return saved;
                             })
@@ -84,14 +86,14 @@ class NamedCatalogServicesTest {
 
     private static Category existingCategory() {
         var record = new Category();
-        record.setCatalogId(1L);
+        record.setCategoryId(1L);
         record.setName("Action");
         record.setImageUrl(IMAGE);
         return record;
     }
 
     private CategoryService categoryService() {
-        return new CategoryService(categories, MAPPER, new PaginationMapper(), media);
+        return new CategoryServiceImpl(categories, MAPPER, new PaginationMapper(), media);
     }
 
     @Test
@@ -190,7 +192,7 @@ class NamedCatalogServicesTest {
     @Test
     void categorySearchAndPublishedListMapRecords() {
         var page = categoryService().search(new CatalogFilter());
-        var published = categoryService().published();
+        var published = categoryService().published(new PageCriteria()).getContent();
 
         assertEquals(1, page.getContent().size());
         assertEquals(1L, page.getTotalElements());
@@ -203,12 +205,14 @@ class NamedCatalogServicesTest {
     private final AtomicReference<MovieType> type = new AtomicReference<>();
     private final MovieTypeRepository types =
             Fake.of(MovieTypeRepository.class)
-                    .on("findByCatalogIdAndIsDeletedFalse", args -> Optional.ofNullable(type.get()))
+                    .on(
+                            "findByMovieTypeIdAndIsDeletedFalse",
+                            args -> Optional.ofNullable(type.get()))
                     .on(
                             "saveAndFlush",
                             args -> {
                                 var saved = (MovieType) args[0];
-                                saved.setCatalogId(2L);
+                                saved.setMovieTypeId(2L);
                                 type.set(saved);
                                 return saved;
                             })
@@ -223,7 +227,7 @@ class NamedCatalogServicesTest {
 
     @Test
     void movieTypeLifecycle() {
-        var service = new MovieTypeService(types, MAPPER, new PaginationMapper());
+        var service = new MovieTypeServiceImpl(types, MAPPER, new PaginationMapper());
         var request = new MovieTypeRequest();
         request.setName("Film");
         request.setStatus(EntityStatus.INACTIVE);
@@ -236,7 +240,7 @@ class NamedCatalogServicesTest {
         assertEquals("Series", service.update(2L, request).getName());
         assertEquals("Series", service.get(2L).getName());
         assertEquals(1, service.search(new CatalogFilter()).getContent().size());
-        assertEquals(1, service.published().size());
+        assertEquals(1, service.published(new PageCriteria()).getContent().size());
         assertEquals(2L, service.delete(2L).getId());
         assertNotNull(type.get().getDeletedAt());
     }
@@ -245,9 +249,9 @@ class NamedCatalogServicesTest {
     void missingMovieTypeIsNotFound() {
         var empty =
                 Fake.of(MovieTypeRepository.class)
-                        .returns("findByCatalogIdAndIsDeletedFalse", Optional.empty())
+                        .returns("findByMovieTypeIdAndIsDeletedFalse", Optional.empty())
                         .build();
-        var service = new MovieTypeService(empty, MAPPER, new PaginationMapper());
+        var service = new MovieTypeServiceImpl(empty, MAPPER, new PaginationMapper());
 
         assertEquals(
                 404,
@@ -274,13 +278,13 @@ class NamedCatalogServicesTest {
     private final MovieGroupRepository groups =
             Fake.of(MovieGroupRepository.class)
                     .on(
-                            "findByCatalogIdAndIsDeletedFalse",
+                            "findByMovieGroupIdAndIsDeletedFalse",
                             args -> Optional.ofNullable(group.get()))
                     .on(
                             "saveAndFlush",
                             args -> {
                                 var saved = (MovieGroup) args[0];
-                                saved.setCatalogId(3L);
+                                saved.setMovieGroupId(3L);
                                 group.set(saved);
                                 return saved;
                             })
@@ -297,7 +301,7 @@ class NamedCatalogServicesTest {
 
     @Test
     void movieGroupLifecycle() {
-        var service = new MovieGroupService(groups, MAPPER, new PaginationMapper());
+        var service = new MovieGroupServiceImpl(groups, MAPPER, new PaginationMapper());
         var request = new MovieGroupRequest();
         request.setName("Featured");
         request.setSort_order(2);
@@ -306,7 +310,7 @@ class NamedCatalogServicesTest {
         assertEquals(2, service.get(3L).getSort_order());
         assertEquals("Featured", service.update(3L, request).getName());
         assertEquals(1, service.search(new CatalogFilter()).getContent().size());
-        assertEquals(1, service.published().size());
+        assertEquals(1, service.published(new PageCriteria()).getContent().size());
         assertEquals(3L, service.delete(3L).getId());
         assertTrue(group.get().getIsDeleted());
     }
@@ -315,9 +319,9 @@ class NamedCatalogServicesTest {
     void missingMovieGroupIsNotFound() {
         var empty =
                 Fake.of(MovieGroupRepository.class)
-                        .returns("findByCatalogIdAndIsDeletedFalse", Optional.empty())
+                        .returns("findByMovieGroupIdAndIsDeletedFalse", Optional.empty())
                         .build();
-        var service = new MovieGroupService(empty, MAPPER, new PaginationMapper());
+        var service = new MovieGroupServiceImpl(empty, MAPPER, new PaginationMapper());
 
         assertEquals(
                 404,

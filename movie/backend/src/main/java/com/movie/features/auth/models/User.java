@@ -32,7 +32,11 @@ public class User extends BaseUUIDEntity {
     private String displayName;
     private String role;
     private Instant lastLoginAt;
+
+    @Column(columnDefinition = "text")
     private String avatarUrl;
+
+    @Column(columnDefinition = "text")
     private String coverUrl;
 
     @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)

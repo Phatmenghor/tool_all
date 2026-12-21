@@ -12,9 +12,7 @@ import com.movie.features.auth.specification.RoleSpecification;
 import com.movie.features.auth.specification.UserSpecification;
 import com.movie.features.masterdata.dto.filter.CatalogFilter;
 import com.movie.features.masterdata.dto.filter.MovieFilter;
-import com.movie.features.masterdata.dto.filter.MovieQuery;
-import com.movie.shared.enums.EntityStatus;
-import com.movie.shared.pagination.PaginationUtils;
+import com.movie.features.masterdata.dto.filter.PublicMovieFilter;
 import com.movie.features.masterdata.models.Category;
 import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.models.MovieGroup;
@@ -22,6 +20,8 @@ import com.movie.features.masterdata.models.MovieType;
 import com.movie.features.masterdata.specification.CatalogSpecification;
 import com.movie.features.video.models.VideoProvider;
 import com.movie.features.video.specification.VideoProviderSpecification;
+import com.movie.shared.dto.PageCriteria;
+import com.movie.shared.enums.EntityStatus;
 import com.movie.shared.pagination.PaginationUtils;
 import com.movie.shared.specification.BaseSpecification;
 
@@ -37,7 +37,6 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-
 
 /** Filter specifications compiled by Hibernate's criteria API (no database connection). */
 class SpecificationsTest {
@@ -115,24 +114,29 @@ class SpecificationsTest {
         filter.setCategoryId(3L);
         filter.setGroupId(5L);
 
-        var sql = render(Movie.class, CatalogSpecification.adminMovies(filter));
+        var sql = render(Movie.class, CatalogSpecification.movies(filter));
 
         assertTrue(sql.contains("isDeleted"), sql);
         assertTrue(sql.contains("title"), sql);
-        assertTrue(sql.contains("catalogId"), sql);
+        assertTrue(sql.contains("categoryId") && sql.contains("movieGroupId"), sql);
         assertTrue(sql.contains("dune"), sql);
     }
 
     @Test
     void publicMovieQueryFiltersByTitleAndAssociations() {
-        var sql =
-                render(
-                        Movie.class,
-                        CatalogSpecification.publicMovies(
-                                new MovieQuery("dune", 1L, 2L, 3L, null)));
+        var filter = new PublicMovieFilter();
+        filter.setSearch("dune");
+        filter.setCategoryId(1L);
+        filter.setMovieTypeId(2L);
+        filter.setGroupId(3L);
+        var sql = render(Movie.class, CatalogSpecification.movies(filter));
 
         assertTrue(
-                sql.contains("title") && sql.contains("catalogId") && sql.contains("isDeleted"),
+                sql.contains("title")
+                        && sql.contains("categoryId")
+                        && sql.contains("movieTypeId")
+                        && sql.contains("movieGroupId")
+                        && sql.contains("isDeleted"),
                 sql);
     }
 
@@ -150,10 +154,12 @@ class SpecificationsTest {
         filter.setSortDirection("ASC");
 
         assertTrue(
-                render(Category.class, CatalogSpecification.adminNamedEntries(filter))
+                render(Category.class, CatalogSpecification.namedEntries(filter))
                         .contains("nameKm"));
         assertTrue(
-                render(Category.class, CatalogSpecification.publishedNamedEntries())
+                render(
+                                Category.class,
+                                CatalogSpecification.publishedNamedEntries(new PageCriteria()))
                         .contains("ACTIVE"));
     }
 

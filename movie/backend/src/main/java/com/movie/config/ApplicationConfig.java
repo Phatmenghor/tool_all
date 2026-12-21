@@ -1,5 +1,7 @@
 package com.movie.config;
 
+import com.movie.features.middleware.media.config.MediaIntegrationProperties;
+
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

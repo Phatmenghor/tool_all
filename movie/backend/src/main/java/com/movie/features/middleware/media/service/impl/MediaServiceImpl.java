@@ -1,15 +1,15 @@
-package com.movie.features.masterdata.service.impl;
+package com.movie.features.middleware.media.service.impl;
 
 import com.movie.exception.ApiException;
-import com.movie.features.masterdata.component.MediaAssetPath;
-import com.movie.features.masterdata.component.MediaStorageClient;
-import com.movie.features.masterdata.dto.request.MediaMultiUploadRequest;
-import com.movie.features.masterdata.dto.request.MediaUploadRequest;
-import com.movie.features.masterdata.dto.response.AssetResponse;
-import com.movie.features.masterdata.dto.response.UploadResponse;
-import com.movie.features.masterdata.repository.MediaCleanupRepository;
-import com.movie.features.masterdata.service.MediaReferences;
-import com.movie.features.masterdata.service.MediaUploads;
+import com.movie.features.middleware.media.component.MediaAssetPath;
+import com.movie.features.middleware.media.component.MediaStorageClient;
+import com.movie.features.middleware.media.dto.request.MediaMultiUploadRequest;
+import com.movie.features.middleware.media.dto.request.MediaUploadRequest;
+import com.movie.features.middleware.media.dto.response.AssetResponse;
+import com.movie.features.middleware.media.dto.response.UploadResponse;
+import com.movie.features.middleware.media.repository.MediaCleanupRepository;
+import com.movie.features.middleware.media.service.MediaReferences;
+import com.movie.features.middleware.media.service.MediaUploads;
 import com.movie.shared.dto.ApiResponse;
 
 import lombok.RequiredArgsConstructor;
@@ -32,13 +32,14 @@ public class MediaServiceImpl implements MediaUploads, MediaReferences {
     private final MediaCleanupRepository cleanup;
 
     @Override
-    public ApiResponse<UploadResponse> upload(MediaUploadRequest request) {
-        return register(storage.upload(request.getFile(), request.getVariants()));
+    public ApiResponse<UploadResponse> upload(MediaUploadRequest request, long uploaderId) {
+        return register(storage.upload(request.getFile(), request.getVariants()), uploaderId);
     }
 
     @Override
-    public ApiResponse<UploadResponse> uploadMulti(MediaMultiUploadRequest request) {
-        return register(storage.uploadMulti(request.getFile()));
+    public ApiResponse<UploadResponse> uploadMulti(
+            MediaMultiUploadRequest request, long uploaderId) {
+        return register(storage.uploadMulti(request.getFile()), uploaderId);
     }
 
     @Override
@@ -67,6 +68,18 @@ public class MediaServiceImpl implements MediaUploads, MediaReferences {
     }
 
     @Override
+    public String profileAsset(String path, long userId, String existing) {
+        var reference = MediaAssetPath.reference(path);
+        cleanup.lock(reference.getId());
+        if (!reference.getPath().equals(existing) && !cleanup.ownedBy(reference.getId(), userId)) {
+            throw ApiException.forbidden("Access denied");
+        }
+        if (cleanup.deleted(reference.getId()))
+            throw ApiException.badRequest("Image path is not valid");
+        return reference.getPath();
+    }
+
+    @Override
     public void deleteReplacedPath(String previous, String current) {
         if (Objects.equals(previous, current)) return;
         MediaAssetPath.savedAssetId(previous).ifPresent(cleanup::enqueue);
@@ -82,7 +95,8 @@ public class MediaServiceImpl implements MediaUploads, MediaReferences {
         }
     }
 
-    private ApiResponse<UploadResponse> register(ApiResponse<UploadResponse> response) {
+    private ApiResponse<UploadResponse> register(
+            ApiResponse<UploadResponse> response, long uploaderId) {
         var data = response.getData();
         var urls = new ArrayList<String>();
         if (data.getUrl() != null) urls.add(data.getUrl());
@@ -95,7 +109,7 @@ public class MediaServiceImpl implements MediaUploads, MediaReferences {
         } catch (IllegalArgumentException | NullPointerException invalid) {
             throw ApiException.unavailable(invalid);
         }
-        ids.forEach(cleanup::register);
+        ids.forEach(id -> cleanup.register(id, uploaderId));
         return response;
     }
 }

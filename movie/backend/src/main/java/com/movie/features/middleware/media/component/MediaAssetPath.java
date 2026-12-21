@@ -1,7 +1,7 @@
-package com.movie.features.masterdata.component;
+package com.movie.features.middleware.media.component;
 
 import com.movie.exception.ApiException;
-import com.movie.shared.constant.MediaHttp;
+import com.movie.features.middleware.media.constant.MediaHttp;
 
 import lombok.Value;
 

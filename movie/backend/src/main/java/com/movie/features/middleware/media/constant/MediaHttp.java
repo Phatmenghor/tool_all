@@ -1,4 +1,4 @@
-package com.movie.shared.constant;
+package com.movie.features.middleware.media.constant;
 
 import java.util.regex.Pattern;
 

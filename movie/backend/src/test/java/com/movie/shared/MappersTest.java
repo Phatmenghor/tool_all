@@ -1,6 +1,5 @@
 package com.movie.shared;
 
-import com.movie.shared.enums.EntityStatus;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -20,6 +19,7 @@ import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.models.MovieGroup;
 import com.movie.features.masterdata.models.MovieType;
 import com.movie.features.video.mapper.VideoMapper;
+import com.movie.shared.enums.EntityStatus;
 import com.movie.shared.mapper.PaginationMapper;
 import com.movie.shared.mapper.SqlValueMapper;
 import com.movie.support.VideoFixtures;
@@ -70,9 +70,12 @@ class MappersTest {
     void userAssemblerCombinesRowAndProfileJson() {
         var json =
                 "{\"description\":\"Hi\",\"phoneNumber\":\"+855"
-                    + " 1\",\"birthDate\":\"1990-01-02\",\"avatarUrl\":\"/a\",\"coverUrl\":\"/c\"}";
+                        + " 1\",\"birthDate\":\"1990-01-02\"}";
 
-        var user = assembler.toResponse(userRow("Jane", "EDITOR", true, json));
+        var row = userRow("Jane", "EDITOR", true, json);
+        row.put("avatar_url", "/a");
+        row.put("cover_url", "/c");
+        var user = assembler.toResponse(row);
 
         assertEquals("Jane", user.getDisplayName());
         assertEquals(EntityStatus.ACTIVE, user.getStatus());
@@ -147,17 +150,17 @@ class MappersTest {
     @Test
     void movieMapsAssociationsToFlatFields() {
         var category = new Category();
-        category.setCatalogId(1L);
+        category.setCategoryId(1L);
         category.setName("Action");
         category.setNameKm("សកម្មភាព");
         var type = new MovieType();
-        type.setCatalogId(2L);
+        type.setMovieTypeId(2L);
         type.setName("Film");
         var group = new MovieGroup();
-        group.setCatalogId(3L);
+        group.setMovieGroupId(3L);
         group.setName("Featured");
         var movie = new Movie();
-        movie.setCatalogId(9L);
+        movie.setMovieId(9L);
         movie.setId(UUID.randomUUID());
         movie.setTitle("Dune");
         movie.setRating(new BigDecimal("8.5"));
@@ -178,7 +181,7 @@ class MappersTest {
     @Test
     void namedRecordsMapToSnakeCaseResponses() {
         var category = new Category();
-        category.setCatalogId(4L);
+        category.setCategoryId(4L);
         category.setName("Drama");
         category.setNameKm("ល្ខោន");
         category.setSortOrder(3);
@@ -190,18 +193,18 @@ class MappersTest {
         assertEquals("/media/x", response.getImage_url());
 
         var type = new MovieType();
-        type.setCatalogId(5L);
+        type.setMovieTypeId(5L);
         type.setStatus(EntityStatus.INACTIVE);
         assertEquals("INACTIVE", CATALOG.movieType(type).getStatus());
         var group = new MovieGroup();
-        group.setCatalogId(6L);
+        group.setMovieGroupId(6L);
         assertEquals(6L, CATALOG.group(group).getId());
     }
 
     @Test
     void updateMovieTouchesOnlyMappedFields() throws Exception {
         var movie = new Movie();
-        movie.setCatalogId(9L);
+        movie.setMovieId(9L);
         var request =
                 new ObjectMapper().readValue("{\"title\":\"x\",\"rating\":3}", MovieRequest.class);
 
@@ -209,7 +212,7 @@ class MappersTest {
 
         assertEquals("Title", movie.getTitle());
         assertEquals(new BigDecimal("3"), movie.getRating());
-        assertEquals(9L, movie.getCatalogId());
+        assertEquals(9L, movie.getMovieId());
         assertNull(movie.getCategory());
     }
 

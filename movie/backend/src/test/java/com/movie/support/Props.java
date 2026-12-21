@@ -2,10 +2,10 @@ package com.movie.support;
 
 import com.movie.config.CatalogProperties;
 import com.movie.config.LoggingProperties;
-import com.movie.config.MediaIntegrationProperties;
 import com.movie.config.SecurityProperties;
 import com.movie.config.SessionProperties;
 import com.movie.config.VideoIntegrationProperties;
+import com.movie.features.middleware.media.config.MediaIntegrationProperties;
 
 import java.util.List;
 

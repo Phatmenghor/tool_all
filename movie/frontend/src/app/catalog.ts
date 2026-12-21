@@ -1,4 +1,4 @@
-import type { ApiResponse } from "@/lib/api-contract";
+import type { ApiResponse, PaginationResponse } from "@/lib/api-contract";
 
 export type ProviderCode = "DAILYMOTION" | "RUMBLE" | "PEERTUBE";
 export type Classification = {
@@ -55,11 +55,43 @@ export const mediaMiddleware = () =>
 export const backend = () =>
   process.env.BACKEND_API_URL || "http://127.0.0.1:8081";
 
-export async function get<T>(path: string): Promise<T> {
+export const CATALOG_SEARCH_MAX_LENGTH = 100;
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(backend() + "/api/v1" + path, {
+    ...init,
     cache: "no-store",
     signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error("Catalog request failed (" + res.status + ")");
   return ((await res.json()) as ApiResponse<T>).data;
+}
+
+
+export function get<T>(path: string): Promise<T> {
+  return request<T>(path);
+}
+
+export function post<T>(path: string, body: object): Promise<T> {
+  return request<T>(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+export async function getClassifications<T extends Classification>(
+  endpoint: "categories" | "movie-types" | "groups",
+): Promise<T[]> {
+  const items: T[] = [];
+  let pageNo = 1;
+  while (true) {
+    const page = await post<PaginationResponse<T>>(`/${endpoint}/all`, {
+      pageNo,
+      pageSize: 100,
+    });
+    items.push(...page.content);
+    if (!page.hasNext) return items;
+    pageNo++;
+  }
 }

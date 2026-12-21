@@ -73,6 +73,7 @@ class RedisRequestLimitsTest {
         limits.checkClient(request, PathContainer.parsePath(request.getRequestURI()));
         request.setMethod("HEAD");
         limits.checkClient(request, PathContainer.parsePath("/api/v1/movies/23"));
+        request.setMethod("POST");
         limits.checkClient(request, PathContainer.parsePath("/api/v1/movies/home"));
         limits.checkLoginAccount(" Staff@Example.com ");
         limits.checkLoginAccount("staff@example.com");
@@ -115,7 +116,7 @@ class RedisRequestLimitsTest {
             var redis = new StringRedisTemplate(factory);
             var settings = Props.rateLimits();
             settings.getLoginAccount().setRequests(1);
-            var home = settings.getRoutes().get("GET /api/v1/movies/home");
+            var home = settings.getRoutes().get("POST /api/v1/movies/home");
             home.setRequests(1);
             home.setSeconds(5);
             var first = new RedisRequestLimits(redis, Props.security(), settings);
@@ -127,17 +128,16 @@ class RedisRequestLimitsTest {
             long ttl = Long.parseLong(limit.getHeaders().getFirst("Retry-After"));
             assertTrue(ttl > 0 && ttl <= settings.getLoginAccount().getSeconds());
 
-            var request = new MockHttpServletRequest("GET", "/api/v1/movies/home");
+            var request = new MockHttpServletRequest("POST", "/api/v1/movies/home");
             request.setRemoteAddr(UUID.randomUUID().toString());
             var path = PathContainer.parsePath(request.getRequestURI());
             first.checkClient(request, path);
-            request.setMethod("HEAD");
             var endpointLimit =
                     assertThrows(ApiException.class, () -> second.checkClient(request, path));
             assertEquals(429, endpointLimit.getStatusCode().value());
             long endpointTtl = Long.parseLong(endpointLimit.getHeaders().getFirst("Retry-After"));
             assertTrue(endpointTtl > 0 && endpointTtl <= home.getSeconds());
-            second.checkClient(request, PathContainer.parsePath("/api/v1/movies"));
+            second.checkClient(request, PathContainer.parsePath("/api/v1/movies/all"));
         } finally {
             factory.destroy();
         }

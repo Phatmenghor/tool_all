@@ -19,7 +19,7 @@ public interface MovieRepository
     Page<Movie> findAll(Specification<Movie> specification, Pageable page);
 
     @EntityGraph(attributePaths = {"category", "movieType", "group"})
-    Optional<Movie> findByCatalogIdAndIsDeletedFalse(long catalogId);
+    Optional<Movie> findByMovieIdAndIsDeletedFalse(long movieId);
 
-    boolean existsByCatalogIdAndIsDeletedFalse(long catalogId);
+    boolean existsByMovieIdAndIsDeletedFalse(long movieId);
 }

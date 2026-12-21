@@ -33,9 +33,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
@@ -188,18 +188,10 @@ class SecurityChainTest {
     @Test
     void publicReadsNeedNoToken() throws Exception {
         for (String path :
-                new String[] {
-                    "/api/v1/movies",
-                    "/api/v1/movies/7",
-                    "/api/v1/movies/7/sources",
-                    "/api/v1/categories",
-                    "/api/v1/movie-types",
-                    "/api/v1/groups",
-                    "/actuator/health"
-                }) {
+                new String[] {"/api/v1/movies/7", "/api/v1/movies/7/sources", "/actuator/health"}) {
             assertEquals(200, status(get(path)), path);
         }
-        assertEquals(200, status(head("/api/v1/movies")));
+        assertEquals(200, status(head("/api/v1/movies/7")));
     }
 
     @Test
@@ -209,7 +201,12 @@ class SecurityChainTest {
                     "/api/v1/auth/login",
                     "/api/v1/auth/refresh",
                     "/api/v1/auth/logout",
-                    "/api/v1/playback/events"
+                    "/api/v1/playback/events",
+                    "/api/v1/movies/all",
+                    "/api/v1/movies/home",
+                    "/api/v1/categories/all",
+                    "/api/v1/movie-types/all",
+                    "/api/v1/groups/all"
                 }) {
             assertEquals(200, status(post(path)), path);
         }
@@ -248,11 +245,21 @@ class SecurityChainTest {
     @Test
     void redisRejectionUsesTheApiEnvelopeAndRetryAfter() throws Exception {
         RETRY.set(17);
-        var response = mvc.perform(get("/api/v1/movies")).andReturn().getResponse();
+        var response = mvc.perform(post("/api/v1/movies/all")).andReturn().getResponse();
         assertEquals(429, response.getStatus());
         assertEquals("17", response.getHeader("Retry-After"));
         assertEquals("no-store", response.getHeader("Cache-Control"));
         assertEquals("RATE_LIMITED", Mvc.body(response).path("data").path("errorCode").asText());
+    }
+
+    @Test
+    void signedInViewersCanUploadProfileImages() throws Exception {
+        ROLE.set(Optional.of("VIEWER"));
+        for (String path :
+                java.util.List.of("/api/v1/media/upload", "/api/v1/media/upload/multi")) {
+            assertEquals(401, status(post(path)));
+            assertEquals(200, status(post(path).header("Authorization", bearer())));
+        }
     }
 
     @Test
@@ -273,7 +280,9 @@ class SecurityChainTest {
     @Test
     void rejectedBrowserOriginsGetTheJsonEnvelope() throws Exception {
         var response =
-                mvc.perform(get("/api/v1/movies").header("Origin", "https://untrusted.example"))
+                mvc.perform(
+                                post("/api/v1/movies/all")
+                                        .header("Origin", "https://untrusted.example"))
                         .andReturn()
                         .getResponse();
         assertEquals(403, response.getStatus());

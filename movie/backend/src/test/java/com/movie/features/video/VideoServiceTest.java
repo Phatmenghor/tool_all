@@ -144,7 +144,7 @@ class VideoServiceTest {
                         .build();
         var movieRepository =
                 Fake.of(MovieRepository.class)
-                        .on("existsByCatalogIdAndIsDeletedFalse", args -> movies.contains(args[0]))
+                        .on("existsByMovieIdAndIsDeletedFalse", args -> movies.contains(args[0]))
                         .build();
         ProviderUploadService uploads =
                 Fake.of(ProviderUploadService.class)

@@ -3,7 +3,7 @@ package com.movie.features.masterdata.controller;
 import com.movie.features.masterdata.dto.filter.MovieFilter;
 import com.movie.features.masterdata.dto.request.MovieRequest;
 import com.movie.features.masterdata.dto.response.MovieResponse;
-import com.movie.features.masterdata.service.CatalogService;
+import com.movie.features.masterdata.service.MovieService;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.PaginationResponse;
 
@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/admin/movies")
 @RequiredArgsConstructor
 public class AdminMovieController {
-    private final CatalogService service;
+    private final MovieService service;
 
     @GetMapping("/{id}")
     public ApiResponse<MovieResponse> getMovie(@PathVariable long id) {

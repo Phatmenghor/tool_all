@@ -15,7 +15,7 @@ public interface AccountRepository extends Repository<User, UUID> {
     String SELECT =
             """
             SELECT u.id,u.public_id,u.email,u.password_hash,u.role,u.status,u.display_name,
-            CAST(u.profile AS text) AS profile,u.last_login_at,u.created_at,u.updated_at,u.created_by,u.updated_by,
+            CAST(u.profile AS text) AS profile,u.avatar_url,u.cover_url,u.last_login_at,u.created_at,u.updated_at,u.created_by,u.updated_by,
             r.name AS role_name FROM users u JOIN roles r ON r.code=u.role
             """;
 
@@ -94,11 +94,13 @@ public interface AccountRepository extends Repository<User, UUID> {
     @Query(
             value =
                     """
-                    UPDATE users SET display_name=:name, profile=profile || CAST(:profile AS jsonb), updated_at=now(),
+                    UPDATE users SET display_name=:name, profile=profile || CAST(:profile AS jsonb),
+                    avatar_url=:avatarUrl, cover_url=:coverUrl, updated_at=now(),
                     updated_by=:actor, version=version+1 WHERE id=:id
                     """,
             nativeQuery = true)
-    void updateProfile(long id, String name, String profile, String actor);
+    void updateProfile(
+            long id, String name, String profile, String avatarUrl, String coverUrl, String actor);
 
     @Modifying
     @Query(
@@ -126,7 +128,7 @@ public interface AccountRepository extends Repository<User, UUID> {
     @Query(
             value =
                     "SELECT count(*) FROM users WHERE role='ADMIN' AND status='ACTIVE' AND NOT"
-                        + " is_deleted",
+                            + " is_deleted",
             nativeQuery = true)
     long countActiveAdmins();
 }

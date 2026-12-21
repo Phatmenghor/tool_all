@@ -1,14 +1,14 @@
-package com.movie.features.masterdata.component;
+package com.movie.features.middleware.media.component;
 
-import com.movie.config.MediaIntegrationProperties;
 import com.movie.exception.ApiException;
-import com.movie.features.masterdata.dto.response.AssetResponse;
-import com.movie.features.masterdata.dto.response.UploadResponse;
+import com.movie.features.middleware.media.config.MediaIntegrationProperties;
+import com.movie.features.middleware.media.constant.MediaHttp;
+import com.movie.features.middleware.media.dto.request.VariantMode;
+import com.movie.features.middleware.media.dto.response.AssetResponse;
+import com.movie.features.middleware.media.dto.response.UploadResponse;
 import com.movie.shared.constant.HttpErrorCode;
-import com.movie.shared.constant.MediaHttp;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.ErrorDetails;
-import com.movie.shared.enums.VariantMode;
 
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatus;

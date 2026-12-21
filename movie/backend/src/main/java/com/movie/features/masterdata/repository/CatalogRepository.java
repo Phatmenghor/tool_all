@@ -3,7 +3,7 @@ package com.movie.features.masterdata.repository;
 import com.movie.config.CatalogProperties;
 import com.movie.exception.ApiException;
 import com.movie.features.masterdata.dto.filter.MovieFilter;
-import com.movie.features.masterdata.dto.filter.MovieQuery;
+import com.movie.features.masterdata.dto.filter.PublicMovieFilter;
 import com.movie.features.masterdata.dto.response.MovieResponse;
 import com.movie.features.masterdata.mapper.CatalogMapper;
 import com.movie.features.masterdata.models.Movie;
@@ -34,11 +34,15 @@ public class CatalogRepository {
     private final CatalogMapper mapper;
     private final CatalogProperties properties;
 
-    /** One page of public movies, newest first. */
-    public List<MovieResponse> movies(MovieQuery query) {
-        return read(
-                CatalogSpecification.publicMovies(query),
-                PageRequest.of(query.getPage(), properties.getPublicPageSize(), NEWEST));
+    /** A public page, using the configured default size when omitted. */
+    public Page<MovieResponse> movies(PublicMovieFilter query) {
+        int pageSize =
+                query.getPageSize() == null ? properties.getPublicPageSize() : query.getPageSize();
+        return movies.findAll(
+                        CatalogSpecification.movies(query),
+                        PaginationUtils.createPageable(
+                                query.getPageNo(), pageSize, query.getSortDirection()))
+                .map(mapper::movie);
     }
 
     /** Bounded catalog read for a public homepage section. */
@@ -55,7 +59,7 @@ public class CatalogRepository {
 
     /** Loads the movie entity for a caller that needs to make changes. */
     public Movie requireMovie(long id) {
-        return movies.findByCatalogIdAndIsDeletedFalse(id)
+        return movies.findByMovieIdAndIsDeletedFalse(id)
                 .orElseThrow(
                         () ->
                                 ApiException.notFound(
@@ -72,8 +76,7 @@ public class CatalogRepository {
     /** Admin page of movies, in createdAt order. */
     public Page<MovieResponse> searchMovies(MovieFilter filter) {
         return movies.findAll(
-                        CatalogSpecification.adminMovies(filter),
-                        PaginationUtils.createPageable(filter))
+                        CatalogSpecification.movies(filter), PaginationUtils.createPageable(filter))
                 .map(mapper::movie);
     }
 

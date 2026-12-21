@@ -1,49 +1,24 @@
 package com.movie.features.masterdata.service;
 
-import static com.movie.shared.constant.MediaHttp.MAX_IMAGE_PATH_LENGTH;
-
-import com.movie.exception.ApiException;
+import com.movie.features.masterdata.dto.filter.CatalogFilter;
 import com.movie.features.masterdata.dto.request.CategoryRequest;
 import com.movie.features.masterdata.dto.response.CategoryResponse;
-import com.movie.features.masterdata.mapper.CatalogMapper;
 import com.movie.features.masterdata.models.Category;
-import com.movie.features.masterdata.repository.CategoryRepository;
-import com.movie.shared.mapper.PaginationMapper;
+import com.movie.shared.dto.PageCriteria;
+import com.movie.shared.dto.PaginationResponse;
 
-import org.springframework.stereotype.Service;
+public interface CategoryService {
+    PaginationResponse<CategoryResponse> search(CatalogFilter filter);
 
-/** Categories: the shared catalog behaviour plus image handling. */
-@Service
-public class CategoryService
-        extends NamedCatalogService<Category, CategoryRequest, CategoryResponse> {
-    private final MediaReferences media;
+    PaginationResponse<CategoryResponse> published(PageCriteria filter);
 
-    /** Wires the repository, mapper, pagination and image rules. */
-    public CategoryService(
-            CategoryRepository repository,
-            CatalogMapper mapper,
-            PaginationMapper pagination,
-            MediaReferences media) {
-        super(repository, pagination, mapper, value -> mapper.category(value), Category::new);
-        this.media = media;
-    }
+    CategoryResponse get(long categoryId);
 
-    @Override
-    protected void beforeSave(Category record, CategoryRequest request) {
-        if (request.getImage_url() == null) return;
+    CategoryResponse create(CategoryRequest request);
 
-        // Validate the new path, then remove the image it replaces.
-        String image = media.asset(request.getImage_url());
-        if (image != null && image.length() > MAX_IMAGE_PATH_LENGTH) {
-            throw ApiException.badRequest(
-                    "Image URL exceeds " + MAX_IMAGE_PATH_LENGTH + " characters");
-        }
-        media.deleteReplacedPath(record.getImageUrl(), image);
-        record.setImageUrl(image);
-    }
+    CategoryResponse update(long categoryId, CategoryRequest request);
 
-    @Override
-    protected void beforeDelete(Category record) {
-        media.deleteReplacedPath(record.getImageUrl(), null);
-    }
+    CategoryResponse delete(long categoryId);
+
+    Category association(Long categoryId, Category current);
 }

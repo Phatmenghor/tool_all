@@ -1,7 +1,7 @@
 package com.movie.shared;
 
-import com.movie.shared.enums.EntityStatus;
-import com.movie.support.Props;
+import static com.movie.features.middleware.media.constant.MediaHttp.MAX_IMAGE_PATH_LENGTH;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,6 +10,8 @@ import com.movie.features.auth.dto.request.UserCreate;
 import com.movie.features.auth.dto.request.UserUpdate;
 import com.movie.shared.component.AuthRequestPolicy;
 import com.movie.shared.constant.AuthHttp;
+import com.movie.shared.enums.EntityStatus;
+import com.movie.support.Props;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
@@ -120,7 +122,8 @@ class AuthRequestTest {
         var update = json.treeToValue(profile.deepCopy().put("status", "LOCKED"), UserUpdate.class);
         var profileUpdate =
                 json.treeToValue(
-                        profile.deepCopy().put("avatarUrl", "x".repeat(151)), ProfileUpdate.class);
+                        profile.deepCopy().put("avatarUrl", "x".repeat(MAX_IMAGE_PATH_LENGTH + 1)),
+                        ProfileUpdate.class);
 
         try (var factory = Validation.buildDefaultValidatorFactory()) {
             var validator = factory.getValidator();

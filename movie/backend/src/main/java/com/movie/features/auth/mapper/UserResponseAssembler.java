@@ -20,7 +20,7 @@ import java.util.Map;
 public class UserResponseAssembler {
     private static final String EMAIL_SEPARATOR = "@";
     private static final List<String> PROFILE_FIELDS =
-            List.of("description", "phoneNumber", "birthDate", "avatarUrl", "coverUrl");
+            List.of("description", "phoneNumber", "birthDate");
 
     private final ObjectMapper json;
     private final UserMapper mapper;
@@ -40,6 +40,8 @@ public class UserResponseAssembler {
         values.put("created_by", user.getCreatedBy());
         values.put("updated_by", user.getUpdatedBy());
         values.put("profile", user.getProfile());
+        values.put("avatar_url", user.getAvatarUrl());
+        values.put("cover_url", user.getCoverUrl());
         return toResponse(values);
     }
 

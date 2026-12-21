@@ -1,4 +1,4 @@
-package com.movie.features.masterdata;
+package com.movie.features.middleware.media;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -8,15 +8,15 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 
 import com.movie.exception.ApiException;
-import com.movie.features.masterdata.component.MediaStorageClient;
-import com.movie.features.masterdata.controller.MediaGateway;
-import com.movie.features.masterdata.dto.request.MediaMultiUploadRequest;
-import com.movie.features.masterdata.dto.request.MediaUploadRequest;
-import com.movie.features.masterdata.dto.response.UploadResponse;
-import com.movie.features.masterdata.service.MediaUploads;
-import com.movie.features.masterdata.service.impl.MediaServiceImpl;
+import com.movie.features.middleware.media.component.MediaStorageClient;
+import com.movie.features.middleware.media.controller.MediaGateway;
+import com.movie.features.middleware.media.dto.request.MediaMultiUploadRequest;
+import com.movie.features.middleware.media.dto.request.MediaUploadRequest;
+import com.movie.features.middleware.media.dto.request.VariantMode;
+import com.movie.features.middleware.media.dto.response.UploadResponse;
+import com.movie.features.middleware.media.service.MediaUploads;
+import com.movie.features.middleware.media.service.impl.MediaServiceImpl;
 import com.movie.shared.dto.ApiResponse;
-import com.movie.shared.enums.VariantMode;
 import com.movie.support.Fake;
 import com.movie.support.Mvc;
 import com.movie.support.StubTransport;
@@ -191,8 +191,8 @@ class MediaTest {
 
     private final List<UUID> queued = new java.util.ArrayList<>();
     private final List<UUID> registered = new java.util.ArrayList<>();
-    private final com.movie.features.masterdata.repository.MediaCleanupRepository cleanup =
-            new com.movie.features.masterdata.repository.MediaCleanupRepository(null) {
+    private final com.movie.features.middleware.media.repository.MediaCleanupRepository cleanup =
+            new com.movie.features.middleware.media.repository.MediaCleanupRepository(null) {
                 @Override
                 public void lock(UUID id) {}
 
@@ -202,8 +202,13 @@ class MediaTest {
                 }
 
                 @Override
-                public void register(UUID id) {
+                public void register(UUID id, long uploaderId) {
                     registered.add(id);
+                }
+
+                @Override
+                public boolean ownedBy(UUID id, long uploaderId) {
+                    return uploaderId == 1L && registered.contains(id);
                 }
 
                 @Override
@@ -220,9 +225,12 @@ class MediaTest {
 
         assertEquals(
                 PATH,
-                uploads.upload(new MediaUploadRequest(FILE, VariantMode.BOTH)).getData().getUrl());
+                uploads.upload(new MediaUploadRequest(FILE, VariantMode.BOTH), 1L)
+                        .getData()
+                        .getUrl());
         assertEquals(
-                PATH, uploads.uploadMulti(new MediaMultiUploadRequest(FILE)).getData().getUrl());
+                PATH,
+                uploads.uploadMulti(new MediaMultiUploadRequest(FILE), 1L).getData().getUrl());
         assertEquals(2, transport.sent().size());
         assertTrue(transport.sent().get(1).uri().getPath().endsWith("/upload/multi"));
     }
@@ -240,7 +248,7 @@ class MediaTest {
 
         assertEquals(
                 503,
-                assertThrows(ApiException.class, () -> uploads.uploadMulti(request))
+                assertThrows(ApiException.class, () -> uploads.uploadMulti(request, 1L))
                         .getStatusCode()
                         .value());
         assertTrue(registered.isEmpty());
@@ -251,8 +259,14 @@ class MediaTest {
                 {"success":true,"data":{"url":"%s","urls":{"sm":"%s","md":"%s"}}}
                 """
                         .formatted(PATH, PATH, PATH));
-        uploads.uploadMulti(request);
+        uploads.uploadMulti(request, 1L);
         assertEquals(List.of(TestData.ID), registered);
+        assertEquals(PATH, uploads.profileAsset(PATH, 1L, null));
+        assertEquals(
+                403,
+                assertThrows(ApiException.class, () -> uploads.profileAsset(PATH, 2L, null))
+                        .getStatusCode()
+                        .value());
     }
 
     private static MediaUploads fakeUploads() {
@@ -273,11 +287,17 @@ class MediaTest {
     void gatewayUploadsReturnCreated() throws Exception {
         var mvc = Mvc.of(new MediaGateway(fakeUploads()));
 
-        for (String path : new String[] {"/api/v1/media/upload", "/api/v1/media/upload/multi"}) {
-            var response = mvc.perform(multipart(path).file(FILE)).andReturn().getResponse();
-            assertEquals(201, response.getStatus(), path);
-            assertEquals(PATH, Mvc.body(response).path("data").path("url").asText());
-            assertTrue(!Mvc.body(response).path("data").has("urls"));
+        Mvc.signIn();
+        try {
+            for (String path :
+                    new String[] {"/api/v1/media/upload", "/api/v1/media/upload/multi"}) {
+                var response = mvc.perform(multipart(path).file(FILE)).andReturn().getResponse();
+                assertEquals(201, response.getStatus(), path);
+                assertEquals(PATH, Mvc.body(response).path("data").path("url").asText());
+                assertTrue(!Mvc.body(response).path("data").has("urls"));
+            }
+        } finally {
+            Mvc.signOut();
         }
     }
 

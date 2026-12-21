@@ -7,19 +7,19 @@ app:
     login-account: {requests: "${LOGIN_ACCOUNT_LIMIT:20}", seconds: "${LOGIN_WINDOW_SECONDS:60}"}
     routes:
       # movies
-      "[GET /api/v1/movies]": {requests: 240, seconds: 60}
-      "[GET /api/v1/movies/home]": {requests: 240, seconds: 60}
+      "[POST /api/v1/movies/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/movies/home]": {requests: 240, seconds: 60}
       "[GET /api/v1/movies/{id}]": {requests: 240, seconds: 60}
       "[GET /api/v1/movies/{id}/sources]": {requests: 240, seconds: 60}
 
       # categories
-      "[GET /api/v1/categories]": {requests: 240, seconds: 60}
+      "[POST /api/v1/categories/all]": {requests: 240, seconds: 60}
 
       # movie-types
-      "[GET /api/v1/movie-types]": {requests: 240, seconds: 60}
+      "[POST /api/v1/movie-types/all]": {requests: 240, seconds: 60}
 
       # groups
-      "[GET /api/v1/groups]": {requests: 240, seconds: 60}
+      "[POST /api/v1/groups/all]": {requests: 240, seconds: 60}
 
       # users
       "[GET /api/v1/users/profile]": {requests: 240, seconds: 60}
@@ -33,7 +33,6 @@ app:
       "[PUT /api/v1/admin/users/{id}]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/admin/users/{id}]": {requests: 90, seconds: 60}
       "[POST /api/v1/admin/users/{id}/reset-password]": {requests: 90, seconds: 60}
-      "[POST /api/v1/admin/users/{id}/revoke-sessions]": {requests: 90, seconds: 60}
 
       # admin/roles
       "[GET /api/v1/admin/roles]": {requests: 240, seconds: 60}

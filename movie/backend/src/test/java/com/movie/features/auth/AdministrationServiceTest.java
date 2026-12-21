@@ -1,11 +1,14 @@
 package com.movie.features.auth;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.movie.exception.ApiException;
+import com.movie.features.auth.component.AccountGuard;
+import com.movie.features.auth.component.ProfileJson;
 import com.movie.features.auth.dto.filter.RoleFilterRequest;
 import com.movie.features.auth.dto.filter.UserFilterRequest;
 import com.movie.features.auth.dto.request.PasswordChange;
@@ -22,14 +25,12 @@ import com.movie.features.auth.repository.RoleRepository;
 import com.movie.features.auth.repository.UserRepository;
 import com.movie.features.auth.service.AdministrationService;
 import com.movie.features.auth.service.AuthService;
-import com.movie.features.auth.component.AccountGuard;
-import com.movie.features.auth.component.ProfileJson;
 import com.movie.features.auth.service.RoleAdministrationService;
 import com.movie.features.auth.service.impl.AdministrationServiceImpl;
 import com.movie.features.auth.service.impl.RoleAdministrationServiceImpl;
-import com.movie.shared.enums.EntityStatus;
-import com.movie.features.masterdata.service.MediaReferences;
+import com.movie.features.middleware.media.service.MediaReferences;
 import com.movie.security.Security;
+import com.movie.shared.enums.EntityStatus;
 import com.movie.shared.mapper.PaginationMapper;
 import com.movie.support.Accounts;
 import com.movie.support.Fake;
@@ -134,6 +135,8 @@ class AdministrationServiceTest {
                                         user.setStatus(
                                                 EntityStatus.valueOf((String) row.get("status")));
                                         user.setProfile(new ObjectMapper().createObjectNode());
+                                        user.setAvatarUrl((String) row.get("avatar_url"));
+                                        user.setCoverUrl((String) row.get("cover_url"));
                                         users.add(user);
                                     }
                                     return new PageImpl<>(users, (Pageable) args[1], users.size());
@@ -154,7 +157,19 @@ class AdministrationServiceTest {
                                         args[0] == null || ((String) args[0]).isBlank()
                                                 ? null
                                                 : args[0])
-                        .on("deleteReplaced", args -> replacedImages.add("replaced"))
+                        .on(
+                                "profileAsset",
+                                args -> {
+                                    if (IMAGE.equals(args[0]))
+                                        throw ApiException.forbidden("Access denied");
+                                    return args[0];
+                                })
+                        .on(
+                                "deleteReplacedPath",
+                                args ->
+                                        args[0] != null
+                                                && !args[0].equals(args[1])
+                                                && replacedImages.add("replaced"))
                         .build();
         var guard = new AccountGuard(accounts.repository(), roleRepository);
         service =
@@ -335,6 +350,7 @@ class AdministrationServiceTest {
 
     @Test
     void deleteUserRemovesTheAccountItsImagesAndSessions() {
+        accounts.rows.get(editorId).put("avatar_url", IMAGE);
         var deleted = service.deleteUser(accounts.publicId(editorId), admin);
 
         assertEquals("editor@movie.local", deleted.getEmail());
@@ -372,16 +388,6 @@ class AdministrationServiceTest {
     void resetPasswordRejectsYourselfAndUnknownUsers() {
         assertStatus(400, () -> service.resetPassword(accounts.publicId(adminId), admin));
         assertStatus(404, () -> service.resetPassword(UUID.randomUUID(), admin));
-    }
-
-    @Test
-    void revokeSessions() {
-        var user = service.revokeSessions(accounts.publicId(editorId), admin);
-
-        assertEquals(editorId, accounts.rows.get(editorId).get("id"));
-        assertNotNull(user);
-        assertEquals(List.of("revokeOther:" + editorId + ":null"), sessionEvents);
-        assertStatus(404, () -> service.revokeSessions(UUID.randomUUID(), admin));
     }
 
     // ----- profile -----
@@ -424,7 +430,7 @@ class AdministrationServiceTest {
     }
 
     @Test
-    void staffCanSetProfileImagesAndOthersCannot() {
+    void staffCanSetImagesAndOtherUsersNeedTheirOwnUploads() {
         var updated =
                 service.updateProfile(
                         new ProfileUpdate(null, IMAGE, null, null, null, null), editor);
@@ -437,10 +443,18 @@ class AdministrationServiceTest {
                         service.updateProfile(
                                 new ProfileUpdate(null, IMAGE, null, null, null, null),
                                 new Security.Principal(viewer, UUID.randomUUID())));
-        assertNotNull(
+        var viewerActor = new Security.Principal(viewer, UUID.randomUUID());
+        String ownImage = "/media/movie/2026-12/" + UUID.randomUUID();
+        var viewerProfile =
                 service.updateProfile(
-                        new ProfileUpdate(null, "", null, null, null, null),
-                        new Security.Principal(viewer, UUID.randomUUID())));
+                        new ProfileUpdate(null, ownImage, ownImage, null, null, null), viewerActor);
+        assertEquals(ownImage, viewerProfile.getAvatarUrl());
+        assertEquals(ownImage, viewerProfile.getCoverUrl());
+        var cleared =
+                service.updateProfile(
+                        new ProfileUpdate(null, "", null, null, null, null), viewerActor);
+        assertNull(cleared.getAvatarUrl());
+        assertEquals(ownImage, cleared.getCoverUrl());
     }
 
     @Test
