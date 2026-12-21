@@ -8,7 +8,7 @@ import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
-import com.resourcestorage.features.storage.mapper.MediaMapper;
+import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.models.MediaAsset;
 import com.resourcestorage.features.storage.models.MediaAssetData;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
@@ -16,7 +16,7 @@ import com.resourcestorage.features.storage.repository.MediaAssetRepository;
 import com.resourcestorage.features.storage.component.ImageProcessor;
 import com.resourcestorage.features.storage.component.MediaAssetWriter;
 import com.resourcestorage.features.storage.component.MediaFiles;
-import com.resourcestorage.features.storage.service.impl.MediaServiceImpl;
+import com.resourcestorage.features.storage.service.impl.StorageServiceImpl;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGenerator;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
 import com.resourcestorage.shared.domain.StringTrimEntityListener;
@@ -53,7 +53,7 @@ import java.util.UUID;
 
 import javax.imageio.ImageIO;
 
-class MediaServiceTest {
+class StorageServiceTest {
     private static final String PROJECT = "movie";
 
     @TempDir Path root;
@@ -179,7 +179,7 @@ class MediaServiceTest {
         }
     }
 
-    private MediaServiceImpl service(StorageMode mode) {
+    private StorageServiceImpl service(StorageMode mode) {
         var config = new MediaProperties(PROJECT, null, mode, root, 10, 8, 1_000_000);
         var projects =
                 repository(
@@ -284,9 +284,9 @@ class MediaServiceTest {
                             };
                         });
         var files = new MediaFiles(config);
-        var mapper = Mappers.getMapper(MediaMapper.class);
+        var mapper = Mappers.getMapper(StorageMapper.class);
         var writer = new MediaAssetWriter(assets, data, config, files, mapper);
-        return new MediaServiceImpl(
+        return new StorageServiceImpl(
                 new ProjectKeyGuard(projects, new ProjectKeyGenerator()),
                 assets,
                 data,

@@ -13,7 +13,7 @@ import org.mapstruct.ReportingPolicy;
         componentModel = "spring",
         imports = ImageSize.class,
         unmappedTargetPolicy = ReportingPolicy.ERROR)
-public interface MediaMapper {
+public interface StorageMapper {
     @Mapping(target = "modified", source = "createdAt")
     AssetResponse toResponse(MediaAsset asset);
 

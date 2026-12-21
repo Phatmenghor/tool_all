@@ -1,7 +1,7 @@
 package com.resourcestorage.features.storage.component;
 
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
-import com.resourcestorage.features.storage.service.MediaService;
+import com.resourcestorage.features.storage.service.StorageService;
 import com.resourcestorage.shared.constant.StorageHeaders;
 
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ import java.time.Duration;
 public class ImageDelivery {
     private static final CacheControl IMAGE_CACHE =
             CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable();
-    private final MediaService media;
+    private final StorageService media;
 
     public ResponseEntity<Resource> deliver(ImageReadRequest imageRequest, WebRequest request) {
         var image = media.read(imageRequest);

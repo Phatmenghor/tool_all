@@ -4,7 +4,7 @@ import com.resourcestorage.config.MediaProperties;
 import com.resourcestorage.features.storage.dto.response.EncodedImageResponse;
 import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
-import com.resourcestorage.features.storage.mapper.MediaMapper;
+import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.models.MediaAsset;
 import com.resourcestorage.features.storage.models.MediaAssetData;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
@@ -38,7 +38,7 @@ public class MediaAssetWriter {
     private final MediaAssetDataRepository assetData;
     private final MediaProperties config;
     private final MediaFiles files;
-    private final MediaMapper mapper;
+    private final StorageMapper mapper;
 
     public UploadResponse store(
             String project,

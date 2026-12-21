@@ -6,8 +6,8 @@ import com.resourcestorage.shared.specification.BaseSpecification;
 
 import org.springframework.data.jpa.domain.Specification;
 
-public final class MediaAssetSpecification extends BaseSpecification {
-    private MediaAssetSpecification() {}
+public final class StorageSpecification extends BaseSpecification {
+    private StorageSpecification() {}
 
     public static Specification<MediaAsset> filter(String project, AssetFilterRequest filter) {
         Specification<MediaAsset> ownedByProject =

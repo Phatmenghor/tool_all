@@ -16,11 +16,11 @@ import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
 import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsResponse;
 import com.resourcestorage.features.storage.dto.response.StoredImageResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
-import com.resourcestorage.features.storage.mapper.MediaMapper;
+import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
 import com.resourcestorage.features.storage.repository.MediaAssetRepository;
-import com.resourcestorage.features.storage.service.MediaService;
-import com.resourcestorage.features.storage.specification.MediaAssetSpecification;
+import com.resourcestorage.features.storage.service.StorageService;
+import com.resourcestorage.features.storage.specification.StorageSpecification;
 import com.resourcestorage.shared.dto.PaginationResponse;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.VariantMode;
@@ -45,7 +45,7 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 @Slf4j
-public class MediaServiceImpl implements MediaService {
+public class StorageServiceImpl implements StorageService {
 
     private final ProjectKeyGuard projectKeys;
     private final MediaAssetRepository assets;
@@ -54,7 +54,7 @@ public class MediaServiceImpl implements MediaService {
     private final MediaFiles files;
     private final MediaAssetWriter writer;
     private final ImageProcessor processor;
-    private final MediaMapper mapper;
+    private final StorageMapper mapper;
     private final PaginationMapper pagination;
 
     @Override
@@ -151,7 +151,7 @@ public class MediaServiceImpl implements MediaService {
         // Newest first (default sort in PaginationUtils)
         var page =
                 assets.findAll(
-                        MediaAssetSpecification.filter(project, filter),
+                        StorageSpecification.filter(project, filter),
                         PaginationUtils.createPageable(filter));
 
         return pagination.toPaginationResponse(page.map(mapper::toResponse));

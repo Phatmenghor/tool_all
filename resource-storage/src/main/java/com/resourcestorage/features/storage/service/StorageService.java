@@ -13,7 +13,7 @@ import com.resourcestorage.shared.dto.PaginationResponse;
 import java.util.List;
 import java.util.UUID;
 
-public interface MediaService {
+public interface StorageService {
     UploadResponse upload(String project, UploadImageRequest request);
 
     List<UploadResponse> uploadAll(String project, UploadImagesRequest request);
