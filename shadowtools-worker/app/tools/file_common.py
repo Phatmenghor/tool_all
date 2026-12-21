@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from ..errors import ToolError
 from ..runner import Result
 from ..validation import Limits
+
+
 MAX_ENTRIES = 1000                         # archive members
 MAX_UNCOMPRESSED = 100 * 1024 * 1024       # total bytes an archive may expand to
 MAX_RATIO = 250                            # expansion factor treated as a bomb ...
@@ -19,6 +21,8 @@ MAX_PATH_LEN = 1024
 MAX_SEGMENT_LEN = 200
 ANY = ["*"]                                # catalog `accept` wildcard: any extension (content is still checked by the engine)
 ZIP_MAGIC = (b"PK\x03\x04", b"PK\x05\x06")
+
+
 def ascii_name(name: str | None, default: str = "file", max_len: int = 100) -> str:
     """A file name that is safe for a header, a path and a ZIP: ASCII letters, digits and `. _ -` only; never empty, never hidden."""
     base = os.path.basename((name or "").replace("\\", "/"))
@@ -166,6 +170,8 @@ def check_zip_headers(zf: zipfile.ZipFile, compressed_len: int, max_uncompressed
 
 
 _ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)  # fixed timestamps: the same input always gives the same archive
+
+
 def build_zip(members: list[Member], level: int = 6) -> bytes:
     buf = io.BytesIO()
     ctype = zipfile.ZIP_DEFLATED if level > 0 else zipfile.ZIP_STORED

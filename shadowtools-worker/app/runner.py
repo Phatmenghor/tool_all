@@ -57,19 +57,8 @@ def run_isolated(slug, files, extra, options, limits, timeout, memory_limit_mb, 
     structured error instead of being mistaken for a 120 s TIMEOUT."""
     from .errors import ToolError
     if sys.platform.startswith("linux"):
-        # glibc gives every thread its own malloc arena and reserves up to 64 MB of *address space* for each. Thread
-        # pools in native libs (onnxruntime under PyMuPDF 2.x's table/layout model) then blow through the RLIMIT_AS
-        # cap set in the child, and onnxruntime deadlocks creating its session instead of failing (seen as a 120 s
-        # TIMEOUT on pdf-to-excel / pdf-to-markdown). Few arenas keep virtual size close to real use, so the memory
-        # cap stays as strict as before. glibc reads this at start-up, so it has to be in the spawned child's env.
+        # Bound the virtual address space reserved by glibc arenas in each spawned child.
         os.environ.setdefault("MALLOC_ARENA_MAX", "2")
-        # Native thread pools (onnxruntime, OpenMP/BLAS) size themselves by CPU count, and every pool thread reserves
-        # its own stack + arena address space. On an 8-CPU host that alone pushed pdf-to-markdown / pdf-to-excel past
-        # the 2 GB RLIMIT_AS (onnxruntime std::bad_alloc -> 422), while a 4-CPU host passed. One job = one process,
-        # and many jobs run side by side, so each child uses a single native thread: same result, a memory need that
-        # no longer depends on the host's core count, and the cap stays strict.
-        for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
-            os.environ.setdefault(var, "1")
     ctx = mp.get_context("spawn")
     q = ctx.Queue(maxsize=1)
     p = ctx.Process(target=_target or _child, args=(q, slug, files, extra, options, limits, memory_limit_mb), daemon=True)

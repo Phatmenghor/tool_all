@@ -90,17 +90,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 raise ToolError("FILE_TOO_LARGE", f"File is larger than the {lim.max_file_bytes // (1024 * 1024)} MB limit.", 413)
             return up.filename or "file", data
 
-        loaded = []
-        batch_total = 0
-        for f in files:
-            item = await read(f)
-            batch_total += len(item[1])
-            if batch_total > lim.max_batch_bytes:
-                raise ToolError("BATCH_TOO_LARGE", f"The files together are larger than the {lim.max_batch_bytes // (1024 * 1024)} MB batch limit.", 413)
-            loaded.append(item)
+        if len(files) != 1:
+            raise ToolError("WRONG_FILE_COUNT", "Upload 1 PowerPoint presentation(s).")
+        item = await read(files[0])
+        if len(item[1]) > lim.max_batch_bytes:
+            raise ToolError("BATCH_TOO_LARGE", "The file exceeds the batch limit.", 413)
+        loaded = [item]
         extras = {extra_name: await read(extra)} if extra is not None and extra_name else {}
         result = await asyncio.get_running_loop().run_in_executor(
-            None, partial(run_limited, tool, loaded, extras, opts, lim, cfg.timeout_seconds * min(max(len(loaded), 1), 5), cfg.memory_limit_mb))
+            None, partial(run_limited, tool, loaded, extras, opts, lim, cfg.timeout_seconds, cfg.memory_limit_mb))
         safe_name = "".join(c for c in result.filename if c.isalnum() or c in "._- ")[:120] or "result"
         return Response(result.data, media_type=result.mime, headers={
             "X-Result-Filename": safe_name, "X-Result-Meta": json.dumps(result.meta, separators=(",", ":"))})

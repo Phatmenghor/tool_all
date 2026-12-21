@@ -54,38 +54,9 @@ public class JobServiceImpl implements JobService {
 
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final Tika TIKA = new Tika();
-    private static final Map<String, Set<String>> EXT_MIME_ALLOWLIST = Map.ofEntries(
-            Map.entry(".pdf", Set.of("application/pdf")),
-            Map.entry(".jpg", Set.of("image/jpeg")),
-            Map.entry(".jpeg", Set.of("image/jpeg")),
-            Map.entry(".png", Set.of("image/png")),
-            Map.entry(".webp", Set.of("image/webp")),
-            Map.entry(".tiff", Set.of("image/tiff")),
-            Map.entry(".tif", Set.of("image/tiff")),
-            Map.entry(".bmp", Set.of("image/bmp", "image/x-ms-bmp")),
-            Map.entry(".gif", Set.of("image/gif")),
-            Map.entry(".ico", Set.of("image/vnd.microsoft.icon", "image/x-icon", "image/x-ico")),
-            Map.entry(".heic", Set.of("image/heic", "image/heif", "application/octet-stream")),
-            Map.entry(".heif", Set.of("image/heif", "image/heic", "application/octet-stream")),
-            Map.entry(".svg", Set.of("image/svg+xml", "text/plain", "application/xml", "text/xml")),
-            Map.entry(".txt", Set.of("text/plain", "text/csv", "text/tab-separated-values")),
-            Map.entry(".csv", Set.of("text/csv", "text/plain", "text/tab-separated-values")),
-            Map.entry(".md", Set.of("text/markdown", "text/plain")),
-            Map.entry(".markdown", Set.of("text/markdown", "text/plain")),
-            Map.entry(".html", Set.of("text/html", "text/plain", "application/xhtml+xml")),
-            Map.entry(".htm", Set.of("text/html", "text/plain", "application/xhtml+xml")),
-            Map.entry(".rtf", Set.of("application/rtf", "text/rtf", "text/plain")),
-            Map.entry(".epub", Set.of("application/epub+zip", "application/zip")),
-            Map.entry(".odt", Set.of("application/vnd.oasis.opendocument.text", "application/zip")),
-            Map.entry(".ods", Set.of("application/vnd.oasis.opendocument.spreadsheet", "application/zip")),
-            Map.entry(".odp", Set.of("application/vnd.oasis.opendocument.presentation", "application/zip")),
-            Map.entry(".docx", Set.of("application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/zip", "application/x-tika-ooxml")),
-            Map.entry(".doc", Set.of("application/msword", "application/x-tika-msoffice")),
-            Map.entry(".xlsx", Set.of("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/zip", "application/x-tika-ooxml")),
-            Map.entry(".xls", Set.of("application/vnd.ms-excel", "application/x-tika-msoffice")),
-            Map.entry(".pptx", Set.of("application/vnd.openxmlformats-officedocument.presentationml.presentation", "application/zip", "application/x-tika-ooxml")),
-            Map.entry(".ppt", Set.of("application/vnd.ms-powerpoint", "application/x-tika-msoffice"))
-    );
+    private static final Set<String> PPTX_MIME_TYPES = Set.of(
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "application/zip", "application/x-tika-ooxml");
 
     private final ProcessingJobRepository jobRepository;
     private final JobStateService jobState;
@@ -159,8 +130,7 @@ public class JobServiceImpl implements JobService {
             List<WorkerClient.UploadPart> parts = new ArrayList<>();
             for (MultipartFile f : files) parts.add(new WorkerClient.UploadPart(safeName(f.getOriginalFilename()), f.getBytes()));
             WorkerClient.UploadPart extraPart = (extra != null && !extra.isEmpty()) ? new WorkerClient.UploadPart(safeName(extra.getOriginalFilename()), extra.getBytes()) : null;
-            // Single file: result may be up to 4x the per-file limit. Multi-file: the combined result (zip) may use the batch output ceiling.
-            long outputMb = files.size() > 1 ? limits.maxBatchOutputMb() : limits.maxFileMb() * 4L;
+            long outputMb = limits.maxFileMb() * 4L;
             String workerLimits = mapper.writeValueAsString(Map.of(
                     "maxFileBytes", limits.maxFileMb() * 1024L * 1024L, "maxPages", limits.maxPages(), "maxDpi", limitService.maxDpi(),
                     "maxOutputBytes", outputMb * 1024L * 1024L, "maxBatchBytes", limits.maxBatchMb() * 1024L * 1024L));
@@ -270,21 +240,15 @@ public class JobServiceImpl implements JobService {
     }
 
     private void validateSignature(MultipartFile file, Set<String> acceptedExts) {
-        if (acceptedExts.isEmpty()) return;
-        // "*" = any file type (File & Archive Tools). The engine checks the real content itself (magic bytes, safe archive reading),
-        // and PDF / image tools never use the wildcard, so their extension and signature checks below are unchanged.
-        if (acceptedExts.contains("*")) return;
         String name = safeName(file.getOriginalFilename()).toLowerCase(Locale.ROOT);
         int dot = name.lastIndexOf('.');
         String ext = dot >= 0 ? name.substring(dot) : "";
-        if (!acceptedExts.contains(ext)) {
+        if (!".pptx".equals(ext) || !acceptedExts.contains(ext)) {
             throw BusinessException.badRequest("Unsupported file type '" + ext + "'.", "UNSUPPORTED_FILE_TYPE", null);
         }
-        Set<String> allowedMimes = EXT_MIME_ALLOWLIST.get(ext);
-        if (allowedMimes == null) return;
         try (var in = file.getInputStream()) {
             String detected = TIKA.detect(in, name);
-            if (detected == null || !allowedMimes.contains(detected.toLowerCase(Locale.ROOT))) {
+            if (detected == null || !PPTX_MIME_TYPES.contains(detected.toLowerCase(Locale.ROOT))) {
                 throw BusinessException.badRequest("File content does not match '" + ext + "' (" + detected + ").", "INVALID_FILE_SIGNATURE", null);
             }
         } catch (IOException e) {

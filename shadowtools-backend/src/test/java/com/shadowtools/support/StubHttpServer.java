@@ -34,9 +34,9 @@ public class StubHttpServer implements AutoCloseable {
             Res res = handler.apply(req);
             byte[] bytes = res.body().getBytes(StandardCharsets.UTF_8);
             boolean isJson = res.body().startsWith("{");
-            ex.getResponseHeaders().add("Content-Type", isJson ? "application/json" : "application/pdf");
+            ex.getResponseHeaders().add("Content-Type", isJson ? "application/json" : "application/zip");
             if (res.status() == 200 && !isJson) {
-                ex.getResponseHeaders().add("X-Result-Filename", "result.pdf");
+                ex.getResponseHeaders().add("X-Result-Filename", "slides.zip");
                 ex.getResponseHeaders().add("X-Result-Meta", res.meta());
             }
             ex.sendResponseHeaders(res.status(), bytes.length);

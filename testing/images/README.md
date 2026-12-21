@@ -1,12 +1,8 @@
 # Image test files
 
 Ready-made inputs for testing every **Image Tools** tool (60) and every **GIF & Animation** tool
-(20) by hand in the browser. All pictures are drawn by
-`test-suite/lib/make_test_images.py`, so they are free to share. Rebuild the folder with:
+(20) by hand in the browser. All pictures are generated, so they are free to share.
 
-```bash
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/w -w /w --entrypoint python shadowtools-worker:latest test-suite/lib/make_test_images.py
-```
 
 ## How to test
 

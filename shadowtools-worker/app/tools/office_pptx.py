@@ -8,12 +8,14 @@ from . import file_common as fc
 from . import office_common as oc
 MAX_SLIDES = 500
 MAX_RENDER_PIXELS = 40_000_000
+
+
 def _one(files, limits):
     return fc.need_inputs(files, 1, 1, [".pptx"], limits, label="PowerPoint presentation")[0]
 
 
 def _open(data: bytes) -> Presentation:
-    oc.check_office(data, "pptx")
+    oc.check_office(data)
     try:
         prs = Presentation(io.BytesIO(data))
     except Exception:
@@ -38,8 +40,8 @@ def powerpoint_to_images(files, extra, options, limits):
         raise ToolError("BAD_RANGE", f"This presentation has {total} slides; the first slide must not come after the last.", 422)
     if last - first + 1 > 100:
         raise ToolError("TOO_MANY_SLIDES", "Convert at most 100 slides at a time. Use the first / last slide options for the rest.", 413)
-    clean = oc.strip_external_refs(data, "pptx")
-    pdf = oc.run_soffice(clean, ".pptx", "pdf", limits=limits)
+    clean = oc.strip_external_refs(data)
+    pdf = oc.run_soffice(clean)
     members, used = [], set()
     try:
         doc = pymupdf.open(stream=pdf, filetype="pdf")

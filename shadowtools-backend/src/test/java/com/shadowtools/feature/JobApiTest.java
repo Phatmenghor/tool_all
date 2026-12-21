@@ -32,7 +32,7 @@ class JobApiTest extends AbstractApiTest {
     @Test
     void rendererEndToEndWithTokenProtectedDownload() throws Exception {
         MvcResult r = mvc.perform(job("powerpoint-to-images", "{}", ip(), presentation())).andExpect(status().isCreated())
-                .andExpect(jsonPath("$.data.status").value("COMPLETED")).andExpect(jsonPath("$.data.filename").value("result.pdf")).andReturn();
+                .andExpect(jsonPath("$.data.status").value("COMPLETED")).andExpect(jsonPath("$.data.filename").value("slides.zip")).andReturn();
         JsonNode j = body(r).path("data");
         String url = j.path("downloadUrl").asText();
         assertThat(url).startsWith("/api/v1/public/jobs/" + j.path("id").asText() + "/download?token=");
@@ -40,7 +40,7 @@ class JobApiTest extends AbstractApiTest {
         MvcResult dl = mvc.perform(get(url)).andExpect(status().isOk())
                 .andExpect(header().string("X-Content-Type-Options", "nosniff")).andExpect(header().string("Cache-Control", org.hamcrest.Matchers.containsString("no-store")))
                 .andExpect(header().string("Content-Disposition", org.hamcrest.Matchers.containsString("attachment"))).andReturn();
-        assertThat(dl.getResponse().getContentAsString()).isEqualTo("%PDF-1.4 RESULT");
+        assertThat(dl.getResponse().getContentAsString()).isEqualTo("STUB SLIDE ARCHIVE");
 
         // the worker received: the shared key, the tool, the presentation, and the configured limits
         var call = WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process")).findFirst().orElseThrow();
@@ -50,7 +50,7 @@ class JobApiTest extends AbstractApiTest {
 
     @Test
     void browserJobsNeverReachWorker() throws Exception {
-        mvc.perform(job("merge-pdf", "{}", ip(), presentation(), pdf("b.pdf"))).andExpect(status().isUnprocessableEntity());
+        mvc.perform(job("merge-pdf", "{}", ip(), pdf("a.pdf"), pdf("b.pdf"))).andExpect(status().isUnprocessableEntity());
         assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process"))).isEmpty();
     }
 
