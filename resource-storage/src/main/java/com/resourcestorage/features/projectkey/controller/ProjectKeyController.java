@@ -30,11 +30,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
 
-/** Operator API for project credentials (needs the storage admin key). */
+/** Operator API for project credentials (needs the admin login). */
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/admin/media/projects")
-@SecurityRequirement(name = "storageAdminKey")
+@SecurityRequirement(name = "adminLogin")
 public class ProjectKeyController {
 
     private final ProjectKeyService projects;

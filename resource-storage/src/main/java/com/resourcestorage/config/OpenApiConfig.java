@@ -25,10 +25,9 @@ class OpenApiConfig {
                                                 .in(SecurityScheme.In.HEADER)
                                                 .name(StorageHeaders.PROJECT_KEY))
                                 .addSecuritySchemes(
-                                        "storageAdminKey",
+                                        "adminLogin",
                                         new SecurityScheme()
-                                                .type(SecurityScheme.Type.APIKEY)
-                                                .in(SecurityScheme.In.HEADER)
-                                                .name(StorageHeaders.ADMIN_KEY)));
+                                                .type(SecurityScheme.Type.HTTP)
+                                                .scheme("basic")));
     }
 }

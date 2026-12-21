@@ -1,20 +1,19 @@
-# Settings shared by every profile. Port, connection, multipart limits, Swagger and storage mode
-# live in application-local.yml, application-dev.yml and application-prod.yml.
+# Shared by every profile. Every value is "${VARIABLE:default}": set the variable to override it,
+# otherwise the default is used. Connection, login, storage mode and Swagger are set per profile in
+# application-local.yml, application-dev.yml and application-prod.yml.
 spring:
   profiles:
-    active: ${SPRING_PROFILES_ACTIVE:local}
+    active: "${SPRING_PROFILES_ACTIVE:local}"
   autoconfigure:
-    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+    exclude: "${SPRING_AUTOCONFIGURE_EXCLUDE:org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration}"
   jpa:
-    open-in-view: false
-    hibernate:
-      ddl-auto: validate
+    open-in-view: "${JPA_OPEN_IN_VIEW:false}"
   flyway:
-    enabled: false # the tables are created by the movie backend migrations
+    enabled: "${FLYWAY_ENABLED:false}" # the tables are created by the movie backend migrations
 
 app:
   media:
-    project: movie
-    root: storage
-    max-upload-mb: 10
-    max-pixels: 40000000
+    project: "${MEDIA_PROJECT:movie}"
+    root: "${MEDIA_ROOT:storage}"
+    max-upload-mb: "${MEDIA_MAX_UPLOAD_MB:10}"
+    max-pixels: "${MEDIA_MAX_PIXELS:40000000}"

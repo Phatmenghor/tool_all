@@ -111,7 +111,7 @@ services:
       REDIS_PASSWORD: ${REDIS_PASSWORD}
       CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-90}
       JWT_SECRET: ${MOVIE_JWT_SECRET:-shadowmovies-local-development-jwt-signing-only}
-      MEDIA_KEY: ${MEDIA_KEY:-shadowmovies-local-project-key-development-only}
+      MEDIA_KEY: ${MEDIA_KEY:?set MEDIA_KEY in .env}
       MEDIA_MIDDLEWARE_URL: http://resource-storage:8081
       MEDIA_PROJECT: movie
       APP_ADMIN_EMAIL: ${MOVIE_ADMIN_EMAIL:-admin@movie.local}

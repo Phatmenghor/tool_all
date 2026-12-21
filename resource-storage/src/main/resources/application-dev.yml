@@ -1,28 +1,33 @@
-# Dev server: images in the database, Swagger on, development keys.
+# Dev server: images in the database, Swagger on.
+# Every value is "${VARIABLE:default}": set the variable to override it, otherwise the default is used.
 server:
-  port: 8081
+  port: "${SERVER_PORT:8081}"
 
 spring:
   datasource:
-    url: ${DB_URL:jdbc:postgresql://postgres:5432/movie}
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:}
+    url: "${DB_URL:jdbc:postgresql://postgres:5432/movie}"
+    username: "${DB_USERNAME:postgres}"
+    password: "${DB_PASSWORD:No1Access#}"
+  jpa:
+    hibernate:
+      ddl-auto: "${JPA_DDL_AUTO:validate}"
   servlet:
     multipart:
-      file-size-threshold: 1MB
-      max-file-size: ${app.media.max-upload-mb}MB
-      max-request-size: 20MB
+      file-size-threshold: "${UPLOAD_FILE_SIZE_THRESHOLD:1MB}"
+      max-file-size: "${UPLOAD_MAX_FILE_SIZE:10MB}"
+      max-request-size: "${UPLOAD_MAX_REQUEST_SIZE:20MB}"
 
 app:
   media:
-    storage: DATABASE
-    bootstrap-project-key: shadowmovies-local-project-key-development-only
+    storage: "${MEDIA_STORAGE_MODE:DATABASE}"
+    bootstrap-project-key: "${STORAGE_BOOTSTRAP_PROJECT_KEY:}"
   storage:
-    admin-key: shadowmovies-local-storage-admin-development-only
+    username: "${ADMIN_USERNAME:phatmenghor}"
+    password: "${ADMIN_PASSWORD:88889999}"
 
 springdoc:
   api-docs:
-    enabled: true
+    enabled: "${SWAGGER_ENABLED:true}"
   swagger-ui:
-    enabled: ${springdoc.api-docs.enabled}
-    persist-authorization: false
+    enabled: "${SWAGGER_ENABLED:true}"
+    persist-authorization: "${SWAGGER_PERSIST_AUTHORIZATION:false}"

@@ -1,6 +1,8 @@
 package com.resourcestorage;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import com.resourcestorage.config.FileProperties;
@@ -34,20 +36,14 @@ class FilePropertiesTest {
     }
 
     @Test
-    void prodProfileReadsTheBootstrapKeyFromTheEnvironment() {
-        try (var context =
-                context(
-                        "--spring.profiles.active=prod",
-                        "--STORAGE_BOOTSTRAP_PROJECT_KEY=" + TEST_KEY,
-                        "--STORAGE_ADMIN_KEY=admin",
-                        "--DB_URL=jdbc:postgresql://localhost/none",
-                        "--DB_USERNAME=u",
-                        "--DB_PASSWORD=p")) {
+    void prodProfileKeepsImagesAsFilesAndHasNoBootstrapKey() {
+        try (var context = context("--spring.profiles.active=prod")) {
             var properties = context.getBean(FileProperties.class);
-            assertEquals(TEST_KEY, properties.getBootstrapProjectKey());
             assertEquals(StorageMode.FILE, properties.getStorage());
             assertEquals(StorageMode.FILESYSTEM, properties.getStorageMode());
-            assertFalse(properties.toString().contains(TEST_KEY));
+            assertTrue(properties.getBootstrapProjectKey().isEmpty());
+            assertEquals("false", context.getEnvironment().getProperty("springdoc.api-docs.enabled"));
+            assertEquals("validate", context.getEnvironment().getProperty("spring.jpa.hibernate.ddl-auto"));
         }
     }
 

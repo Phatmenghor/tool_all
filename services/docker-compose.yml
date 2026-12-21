@@ -43,12 +43,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      SPRING_PROFILES_ACTIVE: ${STORAGE_PROFILE:-prod}
-      DB_URL: jdbc:postgresql://postgres:5432/movie
-      DB_USERNAME: ${DB_USERNAME:-postgres}
-      DB_PASSWORD: ${DB_PASSWORD}
-      STORAGE_ADMIN_KEY: ${STORAGE_ADMIN_KEY:-shadowmovies-local-storage-admin-development-only}
-      STORAGE_BOOTSTRAP_PROJECT_KEY: ${MEDIA_KEY:-shadowmovies-local-project-key-development-only}
+      SPRING_PROFILES_ACTIVE: ${STORAGE_PROFILE:-prod} # database, login and storage mode are set in the profile YAML
     volumes:
       - storage-data:/app/storage
     ports:
