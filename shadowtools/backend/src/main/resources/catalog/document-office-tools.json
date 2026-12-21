@@ -317,7 +317,7 @@
     "khShortDesc": "បំលែងស្លាយនីមួយៗទៅជារូបភាព PNG ឬ JPG ក្នុង ZIP។",
     "limitations": "Conversion is done by LibreOffice on the server, in a private temporary profile with a time limit. Complex layouts may look slightly different. Password-protected and macro files are refused. Up to 100 slides at a time.",
     "group": "convert",
-    "strategy": "SERVER_PYTHON",
+    "strategy": "SERVER_WORKER",
     "engineCode": "powerpoint-to-images",
     "status": "READY",
     "sortOrder": 7,

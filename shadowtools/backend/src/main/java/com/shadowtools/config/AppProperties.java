@@ -1,121 +1,179 @@
 package com.shadowtools.config;
 
-import lombok.Data;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
 
 /** Typed binding of the {@code app.*} configuration tree. */
-@Data
+@Getter
+@Setter
+@Validated
 @ConfigurationProperties(prefix = "app")
 public class AppProperties {
 
-    private static final String DEFAULT_FRONTEND_URL = "http://localhost:3000";
-
-    private Init init = new Init();
-    private Worker worker = new Worker();
-    private Storage storage = new Storage();
-    private Media media = new Media();
-    private RateLimit rateLimit = new RateLimit();
-    private Site site = new Site();
-    private Limits limits = new Limits();
-    private List<String> corsAllowedOrigins = List.of(DEFAULT_FRONTEND_URL);
+    @Valid @NotNull private Init init;
+    @Valid @NotNull private Worker worker;
+    @Valid @NotNull private Storage storage;
+    @Valid @NotNull private Media media;
+    @Valid @NotNull private RateLimit rateLimit;
+    @Valid @NotNull private Site site;
+    @Valid @NotNull private Limits limits;
+    @NotEmpty private List<@NotBlank String> corsAllowedOrigins;
 
     /** Configures the optional initial administrator account. */
-    @Data
+    @Getter
+    @Setter
     public static class Init {
-        private boolean createAdmin = true;
-        private String adminEmail = "admin@shadowtools.local";
-        private String adminPassword = "ChangeMe123!";
+        @NotNull private Boolean createAdmin;
+        @NotBlank @Email private String adminEmail;
+        @NotBlank private String adminPassword;
     }
 
     /** Configures connections to the processing worker and its health cache. */
-    @Data
+    @Getter
+    @Setter
     public static class Worker {
         /** Base URL of the Python worker (internal network only). */
-        private String baseUrl = "http://localhost:8090";
+        @NotBlank private String baseUrl;
 
         /**
          * Shared secret sent as X-Worker-Key. Required (>= 32 chars) - the app refuses to start
          * without it.
          */
-        private String apiKey = "";
+        @NotBlank
+        @Size(min = 32, message = "WORKER_API_KEY must be at least 32 characters")
+        private String apiKey;
 
-        private int timeoutSeconds = 150;
-        private int healthCacheSeconds = 20;
+        @NotNull
+        @Min(1)
+        private Integer timeoutSeconds;
+
+        @NotNull
+        @Min(0)
+        private Integer healthCacheSeconds;
     }
 
     /** Configures private job-result storage and retention. */
-    @Data
+    @Getter
+    @Setter
     public static class Storage {
         /**
          * Private directory for result files. Never served statically; downloads go through a token
          * check.
          */
-        private String dir = "./data/results";
+        @NotBlank private String dir;
 
-        private int ttlMinutes = 30;
+        @NotNull
+        @Min(1)
+        private Integer ttlMinutes;
     }
 
     /**
      * Resource Storage (image middleware) connection; the key is sent as {@code X-Project-Key} and
      * never logged.
      */
-    @Data
+    @Getter
+    @Setter
     public static class Media {
         /** Internal base URL used by the backend for uploads and deletes. */
-        private String middlewareUrl = "http://localhost:8390";
+        @NotBlank private String middlewareUrl;
 
         /** Project slug that prefixes every stored path ({@code /media/<project>/...}). */
-        private String project = "shadowtools";
+        @NotBlank private String project;
 
-        private String key = "";
+        @NotNull private String key;
 
         /**
          * Base URL browsers use to read images; prepended to stored relative paths in API
          * responses.
          */
-        private String publicUrl = "http://localhost:8390";
+        @NotBlank private String publicUrl;
 
-        private int connectTimeoutMs = 2000;
-        private int readTimeoutMs = 10000;
-        private int maxFileMb = 5;
-        private int maxFiles = 10;
+        @NotNull
+        @Min(1)
+        private Integer connectTimeoutMs;
+
+        @NotNull
+        @Min(1)
+        private Integer readTimeoutMs;
+
+        @NotNull
+        @Min(1)
+        private Integer maxFileMb;
+
+        @NotNull
+        @Min(1)
+        private Integer maxFiles;
     }
 
     /** Configures request budgets by endpoint group. */
-    @Data
+    @Getter
+    @Setter
     public static class RateLimit {
-        private boolean enabled = true;
-        private int requestsPerMinute = 240;
-        private int authRequestsPerMinute = 20;
-        private int jobsPerMinute = 20;
+        @NotNull private Boolean enabled;
+
+        @NotNull
+        @Min(1)
+        private Integer requestsPerMinute;
+
+        @NotNull
+        @Min(1)
+        private Integer authRequestsPerMinute;
+
+        @NotNull
+        @Min(1)
+        private Integer jobsPerMinute;
     }
 
     /** Global technical limits for uploads (there are no plans: every visitor gets the same). */
-    @Data
+    @Getter
+    @Setter
     public static class Limits {
-        private int maxFileMb = 100;
-        private int maxPages = 200;
-        private int maxDpi = 300;
-        private boolean batchEnabled = true;
+        @NotNull
+        @Min(1)
+        private Integer maxFileMb;
+
+        @NotNull
+        @Min(1)
+        private Integer maxPages;
+
+        @NotNull
+        @Min(1)
+        private Integer maxDpi;
+
+        @NotNull private Boolean batchEnabled;
 
         /**
          * Ceiling for the combined size of all files in one multi-file job (each file is still
          * bound by maxFileMb).
          */
-        private int maxBatchMb = 400;
+        @NotNull
+        @Min(1)
+        private Integer maxBatchMb;
 
         /** Ceiling for one multi-file job's total result (zip) size. */
-        private int maxBatchOutputMb = 600;
+        @NotNull
+        @Min(1)
+        private Integer maxBatchOutputMb;
     }
 
     /** Configures the public frontend URL and anonymous visitor identifier salt. */
-    @Data
+    @Getter
+    @Setter
     public static class Site {
-        private String publicUrl = DEFAULT_FRONTEND_URL;
+        @NotBlank private String publicUrl;
 
         /** Anonymous visitors are identified by a salted hash of their IP; this is the salt. */
-        private String ipHashSalt = "";
+        @NotBlank private String ipHashSalt;
     }
 }

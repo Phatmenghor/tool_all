@@ -1,4 +1,4 @@
-/* Curated Document & Office Tools (7 CLIENT_SIDE; powerpoint-to-images remains SERVER_PYTHON). */
+/* Curated Document & Office Tools (7 CLIENT_SIDE; powerpoint-to-images remains SERVER_WORKER). */
 import catalog from "../specs/document-office-tools.json";
 import { pickSlugs } from "../shared/report";
 import { xkitEngine } from "../shared/xkit";

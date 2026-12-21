@@ -45,8 +45,8 @@ public class FreeApiProxyController {
 
     public FreeApiProxyController(
             SecurityUtils security,
-            @Value("${FREE_INTERNAL_URL:http://localhost:8082}") String origin,
-            @Value("${FREE_BRIDGE:}") String token) {
+            @Value("${app.free-api.internal-url}") String origin,
+            @Value("${app.free-api.bridge}") String token) {
         this.security = security;
         this.origin = origin;
         this.token = token;

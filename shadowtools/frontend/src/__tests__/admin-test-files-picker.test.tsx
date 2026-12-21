@@ -23,7 +23,7 @@ function makeDetail(
   min = 1,
   max = 20,
   categorySlug = "image-tools",
-  strategy: "CLIENT_SIDE" | "SERVER_PYTHON" = "CLIENT_SIDE",
+  strategy: "CLIENT_SIDE" | "SERVER_WORKER" = "CLIENT_SIDE",
 ): ToolDetail {
   return {
     tool: {
@@ -265,7 +265,7 @@ describe("AdminTestFilesModal integration via FileDropzone", () => {
     );
     const inputClickSpy = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
 
-    renderWorkspace(makeDetail("audio-format-converter", [".mp3", ".wav"], 1, 1, "audio-tools", "SERVER_PYTHON"), true);
+    renderWorkspace(makeDetail("audio-format-converter", [".mp3", ".wav"], 1, 1, "audio-tools", "SERVER_WORKER"), true);
     fireEvent.click(screen.getByRole("button", { name: /Images: choose a file or drop here/i }));
 
     expect(await screen.findByTestId("admin-test-files-modal")).toBeInTheDocument();

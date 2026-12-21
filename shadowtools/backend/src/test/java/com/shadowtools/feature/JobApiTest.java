@@ -175,7 +175,7 @@ class JobApiTest extends AbstractApiTest {
                 .andExpect(status().isNotFound()); // archived
         mvc.perform(job("powerpoint-to-images", "{}", ip(), presentation()))
                 .andExpect(
-                        status().isServiceUnavailable()) // implemented SERVER_PYTHON tool, but stub
+                        status().isServiceUnavailable()) // implemented SERVER_WORKER tool, but stub
                 // worker does not report it
                 .andExpect(jsonPath("$.data.errorCode").value("TOOL_UNAVAILABLE"));
         assertThat(WORKER.requests.stream().filter(q -> q.uri().startsWith("/v1/process")))

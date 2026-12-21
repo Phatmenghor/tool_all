@@ -1,39 +1,73 @@
 spring:
+  mail: { host: localhost, port: 25, username: test, password: test }
   cache:
-    type: simple
+    type: "${TEST_CACHE_TYPE:simple}"
   datasource:
-    url: "jdbc:h2:mem:shadowtools;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1"
-    username: sa
-    password: ""
-    driver-class-name: org.h2.Driver
-  jpa:
-    hibernate:
-      ddl-auto: validate
+    url: "${TEST_DB_URL:jdbc:h2:mem:shadowtools;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1}"
+    username: "${TEST_DB_USERNAME:sa}"
+    password: "${TEST_DB_PASSWORD:}"
+    driver-class-name: "${TEST_DB_DRIVER_CLASS_NAME:org.h2.Driver}"
+
 jwt:
-  secret: "test-secret-test-secret-test-secret-test-secret-test-secret-0123456789abcd"
-  expiration: 3600000
-  refresh-token-expiration: 604800000
+  secret: "${TEST_JWT_SECRET:test-secret-test-secret-test-secret-test-secret-test-secret-0123456789abcd}"
+  expiration: "${TEST_JWT_EXPIRATION:3600000}"
+  refresh-token-expiration: "${TEST_JWT_REFRESH_EXPIRATION:604800000}"
+
+springdoc:
+  swagger-ui:
+    enabled: "${TEST_SWAGGER_ENABLED:true}"
+  api-docs:
+    enabled: "${TEST_SWAGGER_ENABLED:true}"
+
 app:
-  limits: { max-file-mb: 15, max-pages: 50, max-dpi: 150, batch-enabled: true, max-batch-mb: 20, max-batch-output-mb: 80 }
-  otp: { expose-test-endpoints: true }
-  cors-allowed-origins: "http://localhost:3000"
-  rate-limit: { enabled: false }
-  init: { create-admin: true, admin-email: admin@test.local, admin-password: AdminPass123! }
+  name: ShadowTools SaaS Platform
+  version: 1.0.0
+  description: ShadowTools test
+  default-password: "88889999"
+  logging: { http: { enabled: true, max-body-chars: 1000 } }
+  free-api: { internal-url: "http://127.0.0.1:1", bridge: test-bridge }
+  mail: { from: "ShadowTools <noreply@shadowtools.local>" }
+  oauth: { google: { client-id: "" } }
+  init: { create-admin: true, admin-email: phatmenghor19@gmail.com, admin-password: "88889999" }
+  limits:
+    batch-enabled: true
+    max-file-mb: "${TEST_APP_MAX_FILE_MB:15}"
+    max-pages: "${TEST_APP_MAX_PAGES:50}"
+    max-dpi: "${TEST_APP_MAX_DPI:150}"
+    max-batch-mb: "${TEST_APP_MAX_BATCH_MB:20}"
+    max-batch-output-mb: "${TEST_APP_MAX_BATCH_OUTPUT_MB:80}"
+  otp:
+    expose-test-endpoints: "${TEST_OTP_TEST_ENDPOINTS_ENABLED:true}"
+  cors-allowed-origins: "${TEST_CORS_ALLOWED_ORIGINS:http://localhost:3000}"
+  rate-limit:
+    requests-per-minute: 240
+    auth-requests-per-minute: 20
+    jobs-per-minute: 20
+    enabled: "${TEST_RATE_LIMIT_ENABLED:false}"
   worker:
-    base-url: "http://127.0.0.1:1"        # replaced per test class by the stub server
-    api-key: "test-worker-key-0123456789abcdef-0123456789"
-    health-cache-seconds: 0
+    base-url: "${TEST_WORKER_URL:http://127.0.0.1:1}"
+    api-key: "${TEST_WORKER_API_KEY:test-worker-key-0123456789abcdef-0123456789}"
+    timeout-seconds: 150
+    health-cache-seconds: "${TEST_WORKER_HEALTH_CACHE_SECONDS:0}"
   storage:
     ttl-minutes: 30
+    dir: "${TEST_RESULT_DIR:${java.io.tmpdir}/shadowtools-test-results}"
   media:
-    middleware-url: "http://127.0.0.1:1"
     project: shadowtools
-    key: test-media-key
-    public-url: "https://img.example.test"
+    connect-timeout-ms: 2000
+    read-timeout-ms: 10000
+    max-file-mb: 5
+    max-files: 10
+    middleware-url: "${TEST_MEDIA_MIDDLEWARE_URL:http://127.0.0.1:1}"
+    key: "${TEST_MEDIA_KEY:test-media-key}"
+    public-url: "${TEST_MEDIA_PUBLIC_URL:https://img.example.test}"
   site:
-    public-url: "https://example.test"
-    ip-hash-salt: "test-salt"
+    public-url: "${TEST_PUBLIC_SITE_URL:https://example.test}"
+    ip-hash-salt: "${TEST_IP_HASH_SALT:test-salt}"
+
 management:
   health:
-    redis:
+    mail:
       enabled: false
+    redis:
+      enabled: "${TEST_MANAGEMENT_HEALTH_REDIS_ENABLED:false}"

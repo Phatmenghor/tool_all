@@ -4,11 +4,16 @@ server:
   port: "${SERVER_PORT:8081}"
 
 spring:
+  autoconfigure:
+    exclude: "${SPRING_AUTOCONFIGURE_EXCLUDE:org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration}"
+  flyway:
+    enabled: "${FLYWAY_ENABLED:false}" # the tables are created by the movie backend migrations
   datasource:
-    url: "${DB_URL:jdbc:postgresql://postgres:5432/movie}"
+    url: "${DB_URL:jdbc:postgresql://localhost:5432/movie}"
     username: "${DB_USERNAME:postgres}"
     password: "${DB_PASSWORD:No1Access#}"
   jpa:
+    open-in-view: "${JPA_OPEN_IN_VIEW:false}"
     hibernate:
       ddl-auto: "${JPA_DDL_AUTO:validate}"
   servlet:
@@ -19,6 +24,10 @@ spring:
 
 app:
   media:
+    project: "${MEDIA_PROJECT:movie}"
+    root: "${MEDIA_ROOT:storage}"
+    max-upload-mb: "${MEDIA_MAX_UPLOAD_MB:10}"
+    max-pixels: "${MEDIA_MAX_PIXELS:40000000}"
     storage: "${MEDIA_STORAGE_MODE:FILE}"
     bootstrap-project-key: "${STORAGE_BOOTSTRAP_PROJECT_KEY:}"
   storage:

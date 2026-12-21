@@ -173,7 +173,7 @@ public class CatalogSyncService implements ApplicationRunner {
                 td.setCode(code);
                 td.setName(p.path(NAME_FIELD).asText());
                 td.setSlug(slug);
-                td.setStrategy(strategy != null ? strategy : ToolStrategies.SERVER_PYTHON);
+                td.setStrategy(strategy != null ? strategy : ToolStrategies.SERVER_WORKER);
                 td.setSortOrder(p.path("sortOrder").asInt());
                 td.setStatus(st);
                 td.setEnabled(!archived);
@@ -266,7 +266,7 @@ public class CatalogSyncService implements ApplicationRunner {
             String code = e.path(CODE_FIELD).asText();
             ToolStatus st =
                     ToolStatus.valueOf(e.path(STATUS_FIELD).asText(ToolStatus.READY.name()));
-            String strategy = e.path(STRATEGY_FIELD).asText(ToolStrategies.SERVER_PYTHON);
+            String strategy = e.path(STRATEGY_FIELD).asText(ToolStrategies.SERVER_WORKER);
             String engineCode = e.path(ENGINE_FIELD).asText(slug);
 
             ToolDefinition td = toolsBySlug.get(slug);
@@ -373,7 +373,7 @@ public class CatalogSyncService implements ApplicationRunner {
     }
 
     /**
-     * Loads a self-contained tool registry file (READY, enabled, published SERVER_PYTHON tools)
+     * Loads a self-contained tool registry file (READY, enabled, published SERVER_WORKER tools)
      * into one category. Idempotent.
      */
     private int syncRegistryTools(
@@ -402,7 +402,7 @@ public class CatalogSyncService implements ApplicationRunner {
             td.setName(e.path(NAME_FIELD).asText());
             td.setShortDescription(e.path(SHORT_DESCRIPTION_FIELD).asText(null));
             td.setLimitations(e.path("limitations").asText(null));
-            td.setStrategy(e.path(STRATEGY_FIELD).asText(ToolStrategies.SERVER_PYTHON));
+            td.setStrategy(e.path(STRATEGY_FIELD).asText(ToolStrategies.SERVER_WORKER));
             td.setEngineCode(e.path(ENGINE_FIELD).asText(slug));
             td.setStatus(st);
             td.setSortOrder(e.path("sortOrder").asInt());

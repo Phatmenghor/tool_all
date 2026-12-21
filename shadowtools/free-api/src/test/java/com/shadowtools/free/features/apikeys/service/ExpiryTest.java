@@ -5,16 +5,13 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import static org.assertj.core.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
-@SpringBootTest(
-        properties = {
-            "spring.datasource.url=jdbc:h2:mem:expiry;MODE=PostgreSQL",
-            "spring.datasource.username=sa",
-            "spring.datasource.password="
-        })
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:expiry;MODE=PostgreSQL")
+@ActiveProfiles("test")
 class ExpiryTest {
     @Autowired ApiKeyService keys;
     @Autowired JdbcTemplate db;

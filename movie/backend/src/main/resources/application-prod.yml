@@ -1,27 +1,77 @@
+server:
+  port: "${SERVER_PORT:8081}"
+  error:
+    include-message: "${SERVER_ERROR_INCLUDE_MESSAGE:never}"
 spring:
-  datasource:
-    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME:movie}
-    username: ${DB_USER:movie}
-    password: ${DB_PASSWORD}
-  data:
-    redis:
-      host: ${REDIS_HOST}
-      port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD:}
+  autoconfigure:
+    exclude: "${SPRING_AUTOCONFIGURE_EXCLUDE:org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration}"
   servlet:
     multipart:
-      max-file-size: ${VIDEO_UPLOAD_MAX_SIZE:10MB}
-      max-request-size: ${VIDEO_UPLOAD_MAX_REQUEST:82MB}
-
-deployment:
-  swagger-default: false
-
-app:
-  admin:
-    email: ${APP_ADMIN_EMAIL}
-    password: ${APP_ADMIN_PASSWORD}
-  media:
-    key: ${MEDIA_KEY}
-
+      file-size-threshold: "${SPRING_SERVLET_MULTIPART_FILE_SIZE_THRESHOLD:1MB}"
+      max-file-size: "${VIDEO_UPLOAD_MAX_SIZE:10MB}"
+      max-request-size: "${VIDEO_UPLOAD_MAX_REQUEST:82MB}"
+  datasource:
+    hikari:
+      maximum-pool-size: "${DB_POOL_MAX_SIZE:10}"
+      minimum-idle: "${DB_POOL_MIN_IDLE:2}"
+    url: "jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:movie}"
+    username: "${DB_USER:postgres}"
+    password: "${DB_PASSWORD:No1Access#}"
+  data:
+    redis:
+      connect-timeout: "${REDIS_CONNECT_TIMEOUT:300ms}"
+      timeout: "${REDIS_TIMEOUT:400ms}"
+      host: "${REDIS_HOST:localhost}"
+      port: "${REDIS_PORT:6379}"
+      password: "${REDIS_PASSWORD:No1Access#}"
+  jpa:
+    open-in-view: "${SPRING_JPA_OPEN_IN_VIEW:false}"
+    hibernate:
+      ddl-auto: "${SPRING_JPA_HIBERNATE_DDL_AUTO:none}"
+    properties:
+      '[hibernate.jdbc.time_zone]': "${SPRING_JPA_PROPERTIES_HIBERNATE_JDBC_TIME_ZONE:UTC}"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "${MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE:health}"
+  health:
+    redis:
+      enabled: "${MANAGEMENT_HEALTH_REDIS_ENABLED:false}"
 jwt:
-  secret: ${JWT_SECRET}
+  expiration: "${ACCESS_TOKEN_TTL_MS:300000}"
+  refresh-token-expiration: "${REFRESH_TOKEN_TTL_MS:604800000}"
+  secret: "${JWT_SECRET:}"
+springdoc:
+  api-docs:
+    enabled: "${SWAGGER_ENABLED:${deployment.swagger-default:false}}"
+  swagger-ui:
+    enabled: "${springdoc.api-docs.enabled}"
+    persist-authorization: "${SPRINGDOC_SWAGGER_UI_PERSIST_AUTHORIZATION:false}"
+app:
+  video:
+    dailymotion:
+      client-id: "${DAILYMOTION_CLIENT_ID:}"
+      client-secret: "${DAILYMOTION_CLIENT_SECRET:}"
+      player-id: "${DAILYMOTION_PLAYER_ID:}"
+      profile-id: "${DAILYMOTION_PROFILE_ID:}"
+    peertube:
+      instance-url: "${PEERTUBE_INSTANCE_URL:}"
+      allowed-origins: "${PEERTUBE_ALLOWED_ORIGINS:}"
+      upload-token: "${PEERTUBE_UPLOAD_TOKEN:}"
+      upload-channel: "${PEERTUBE_UPLOAD_CHANNEL:0}"
+    playback:
+      readiness-timeout-ms: "${PLAYBACK_READINESS_TIMEOUT_MS:15000}"
+      max-retries: "${PLAYBACK_MAX_RETRIES:1}"
+    upload:
+      max-bytes: "${VIDEO_UPLOAD_MAX_BYTES:-1}"
+  media:
+    middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
+    key: "${MEDIA_KEY:}"
+  public-cache:
+    ttl-seconds: "${CACHE_TTL_SECONDS:90}"
+  admin:
+    email: "${APP_ADMIN_EMAIL:phatmenghor19@gmail.com}"
+    password: "${APP_ADMIN_PASSWORD:88889999}"
+deployment:
+  swagger-default: "${DEPLOYMENT_SWAGGER_DEFAULT:false}"

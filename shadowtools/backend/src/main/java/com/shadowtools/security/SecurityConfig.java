@@ -47,7 +47,7 @@ public class SecurityConfig {
      * The standalone OTP test endpoints are public only while this flag is on (local / test); off
      * in production.
      */
-    @org.springframework.beans.factory.annotation.Value("${app.otp.expose-test-endpoints:false}")
+    @org.springframework.beans.factory.annotation.Value("${app.otp.expose-test-endpoints}")
     private boolean exposeOtpTestEndpoints;
 
     /** Applies stateless JWT authentication and endpoint authorization. */

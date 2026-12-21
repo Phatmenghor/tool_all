@@ -141,7 +141,7 @@ class ToolUsabilityTest extends AbstractApiTest {
                             .getResponse()
                             .getContentAsString();
             var data = mapper.readTree(bodyStr).path("data").path("tool");
-            assertThat(data.path("strategy").asText()).isEqualTo("SERVER_PYTHON");
+            assertThat(data.path("strategy").asText()).isEqualTo("SERVER_WORKER");
         }
     }
 }

@@ -4,7 +4,7 @@
  *
  * - adds/refreshes the category's slug list in src/tools/client/slugs.ts (every catalog slug minus --keep)
  * - adds the lazy loader `import("./<folder>").then((m) => m.<ENGINES_EXPORT>)` to src/tools/client/index.ts
- * - sets "strategy": "CLIENT_SIDE" for those slugs in shadowtools-backend/.../catalog/<category>.json (kept slugs stay SERVER_PYTHON)
+ * - sets "strategy": "CLIENT_SIDE" for those slugs in shadowtools-backend/.../catalog/<category>.json (kept slugs stay SERVER_WORKER)
  * Then run scripts/generate-client-manifest.mjs and the worker's export_client_golden.py. */
 import fs from "node:fs";
 import path from "node:path";
@@ -55,7 +55,7 @@ write(indexPath, indexSrc, indexFile.eol);
 // 3. catalog strategy (textual edit keeps the file's formatting)
 let catSrc = catalogSrc;
 for (const t of tools) {
-  const want = keep.has(t.slug) ? "SERVER_PYTHON" : "CLIENT_SIDE";
+  const want = keep.has(t.slug) ? "SERVER_WORKER" : "CLIENT_SIDE";
   const re = new RegExp(`("slug": "${t.slug}"[\\s\\S]*?"strategy": )"[A-Z_]+"`);
   catSrc = catSrc.replace(re, `$1"${want}"`);
 }

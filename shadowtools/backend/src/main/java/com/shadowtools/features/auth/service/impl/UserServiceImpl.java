@@ -112,7 +112,7 @@ public class UserServiceImpl implements UserService {
         return userMapper.toResponse(saved);
     }
 
-    @org.springframework.beans.factory.annotation.Value("${app.default-password:88889999}")
+    @org.springframework.beans.factory.annotation.Value("${app.default-password}")
     private String defaultPassword;
 
     @Override

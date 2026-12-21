@@ -28,10 +28,13 @@ class MediaServiceImplTest {
 
     @BeforeEach
     void setUp() {
+        AppProperties.Media media = new AppProperties.Media();
         AppProperties props = new AppProperties();
-        props.getMedia().setPublicUrl("https://img.example.test");
-        props.getMedia().setMaxFiles(2);
-        props.getMedia().setMaxFileMb(1);
+        props.setMedia(media);
+        media.setProject("shadowtools");
+        media.setPublicUrl("https://img.example.test");
+        media.setMaxFiles(2);
+        media.setMaxFileMb(1);
         MediaStorageClient fake =
                 new MediaStorageClient() {
                     @Override

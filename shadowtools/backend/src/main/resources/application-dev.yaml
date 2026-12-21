@@ -1,0 +1,142 @@
+# Development with services on the internal network.
+# Every value is "${VARIABLE:default}": set the variable to override it, otherwise the default is used.
+spring:
+  application:
+    name: "${SPRING_APPLICATION_NAME:shadowtools-backend}"
+  datasource:
+    url: "${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:shadowtools}}"
+    username: "${DB_USERNAME:postgres}"
+    password: "${DB_PASSWORD:No1Access#}"
+    driver-class-name: "${DB_DRIVER_CLASS_NAME:org.postgresql.Driver}"
+    hikari:
+      maximum-pool-size: "${DB_POOL_MAX_SIZE:10}"
+      minimum-idle: "${DB_POOL_MIN_IDLE:2}"
+  data:
+    redis:
+      host: "${REDIS_HOST:localhost}"
+      port: "${REDIS_PORT:6379}"
+      password: "${REDIS_PASSWORD:No1Access#}"
+      timeout: "${REDIS_TIMEOUT:2s}"
+  cache:
+    type: "${CACHE_TYPE:redis}"
+  mail:
+    host: "${MAIL_HOST:smtp.gmail.com}"
+    port: "${MAIL_PORT:587}"
+    username: "${MAIL_USERNAME:}"
+    password: "${MAIL_PASSWORD:}"
+    properties:
+      mail.smtp.auth: "${MAIL_SMTP_AUTH:true}"
+      mail.smtp.starttls.enable: "${MAIL_SMTP_STARTTLS_ENABLE:true}"
+      mail.smtp.connectiontimeout: "${MAIL_SMTP_CONNECTION_TIMEOUT:5000}"
+      mail.smtp.timeout: "${MAIL_SMTP_TIMEOUT:5000}"
+      mail.smtp.writetimeout: "${MAIL_SMTP_WRITE_TIMEOUT:5000}"
+  jpa:
+    open-in-view: "${JPA_OPEN_IN_VIEW:false}"
+    hibernate:
+      ddl-auto: "${JPA_DDL_AUTO:validate}" # Flyway owns the schema.
+    properties:
+      hibernate:
+        jdbc.batch_size: "${JPA_JDBC_BATCH_SIZE:50}"
+        jdbc.fetch_size: "${JPA_JDBC_FETCH_SIZE:50}"
+        order_inserts: "${JPA_ORDER_INSERTS:true}"
+        order_updates: "${JPA_ORDER_UPDATES:true}"
+        default_batch_fetch_size: "${JPA_DEFAULT_BATCH_FETCH_SIZE:25}"
+  flyway:
+    enabled: "${FLYWAY_ENABLED:true}"
+    locations: "${FLYWAY_LOCATIONS:classpath:db/migration}"
+  servlet:
+    multipart:
+      max-file-size: "${UPLOAD_MAX_FILE_SIZE:260MB}"
+      max-request-size: "${UPLOAD_MAX_REQUEST_SIZE:1200MB}"
+      file-size-threshold: "${UPLOAD_FILE_SIZE_THRESHOLD:2MB}"
+
+server:
+  port: "${SERVER_PORT:8081}"
+  forward-headers-strategy: "${SERVER_FORWARD_HEADERS_STRATEGY:native}"
+  compression:
+    enabled: "${SERVER_COMPRESSION_ENABLED:true}"
+    mime-types: "${SERVER_COMPRESSION_MIME_TYPES:application/json}"
+    min-response-size: "${SERVER_COMPRESSION_MIN_RESPONSE_SIZE:2048}"
+
+management:
+  health.mail.enabled: "${MANAGEMENT_HEALTH_MAIL_ENABLED:false}"
+  endpoints.web:
+    exposure.include: "${MANAGEMENT_ENDPOINTS_INCLUDE:health,info,metrics,prometheus}"
+    base-path: "${MANAGEMENT_ENDPOINTS_BASE_PATH:/actuator}"
+  endpoint.health.show-details: "${MANAGEMENT_HEALTH_SHOW_DETAILS:when-authorized}"
+  metrics.tags.application: "${MANAGEMENT_METRICS_APPLICATION:shadowtools-backend}"
+
+springdoc:
+  swagger-ui:
+    enabled: "${SWAGGER_ENABLED:true}"
+    path: "${SWAGGER_UI_PATH:/swagger-ui.html}"
+  api-docs:
+    enabled: "${SWAGGER_ENABLED:true}"
+    path: "${SWAGGER_API_DOCS_PATH:/v3/api-docs}"
+
+jwt:
+  secret: "${JWT_SECRET:internal-development-only-secret-do-not-use-in-production-0123456789abcdef}"
+  expiration: "${JWT_EXPIRATION:86400000}"
+  refresh-token-expiration: "${JWT_REFRESH_EXPIRATION:604800000}"
+
+logging:
+  level:
+    root: "${LOG_LEVEL_ROOT:INFO}"
+    org.hibernate: "${LOG_LEVEL_HIBERNATE:WARN}"
+
+app:
+  name: "${APP_NAME:ShadowTools SaaS Platform}"
+  version: "${APP_VERSION:1.0.0}"
+  description: "${APP_DESCRIPTION:ShadowTools - movie streaming platform API}"
+  default-password: "${APP_DEFAULT_PASSWORD:88889999}"
+  cors-allowed-origins: "${CORS_ALLOWED_ORIGINS:http://localhost:4000,http://localhost:3000}"
+  otp:
+    expose-test-endpoints: "${OTP_TEST_ENDPOINTS_ENABLED:true}"
+  init:
+    create-admin: "${APP_CREATE_ADMIN:true}"
+    admin-email: "${APP_ADMIN_EMAIL:phatmenghor19@gmail.com}"
+    admin-password: "${APP_ADMIN_PASSWORD:88889999}"
+  logging:
+    http:
+      enabled: "${APP_LOGGING_HTTP_ENABLED:true}"
+      max-body-chars: "${APP_LOGGING_HTTP_MAX_BODY_CHARS:1000}"
+  free-api:
+    internal-url: "${FREE_INTERNAL_URL:http://localhost:8082}"
+    bridge: "${FREE_BRIDGE:}"
+  worker:
+    base-url: "${WORKER_URL:http://localhost:8090}"
+    api-key: "${WORKER_API_KEY:internal-dev-worker-key-0123456789abcdef-not-for-production}"
+    timeout-seconds: "${WORKER_TIMEOUT_SECONDS:150}"
+    health-cache-seconds: "${WORKER_HEALTH_CACHE_SECONDS:20}"
+  storage:
+    dir: "${RESULT_DIR:./data/results}"
+    ttl-minutes: "${RESULT_TTL_MINUTES:30}"
+  media:
+    middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
+    project: "${MEDIA_PROJECT:shadowtools}"
+    key: "${MEDIA_KEY:}"
+    public-url: "${MEDIA_PUBLIC_URL:http://localhost:8390}"
+    connect-timeout-ms: "${MEDIA_CONNECT_TIMEOUT_MS:2000}"
+    read-timeout-ms: "${MEDIA_READ_TIMEOUT_MS:10000}"
+    max-file-mb: "${MEDIA_MAX_FILE_MB:5}"
+    max-files: "${MEDIA_MAX_FILES:10}"
+  limits:
+    max-file-mb: "${APP_MAX_FILE_MB:100}"
+    max-pages: "${APP_MAX_PAGES:200}"
+    max-dpi: "${APP_MAX_DPI:300}"
+    batch-enabled: "${APP_BATCH_ENABLED:true}"
+    max-batch-mb: "${APP_MAX_BATCH_MB:400}"
+    max-batch-output-mb: "${APP_MAX_BATCH_OUTPUT_MB:600}"
+  rate-limit:
+    enabled: "${RATE_LIMIT_ENABLED:false}"
+    requests-per-minute: "${RATE_LIMIT_RPM:240}"
+    auth-requests-per-minute: "${RATE_LIMIT_AUTH_RPM:20}"
+    jobs-per-minute: "${RATE_LIMIT_JOBS_RPM:20}"
+  mail:
+    from: "${MAIL_FROM:ShadowTools <noreply@shadowtools.local>}"
+  oauth:
+    google:
+      client-id: "${GOOGLE_CLIENT_ID:}" # Empty disables Google sign-in.
+  site:
+    public-url: "${PUBLIC_SITE_URL:http://localhost:4000}"
+    ip-hash-salt: "${IP_HASH_SALT:internal-dev-salt}"

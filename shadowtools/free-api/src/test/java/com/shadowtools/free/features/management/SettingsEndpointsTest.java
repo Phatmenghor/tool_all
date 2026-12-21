@@ -20,7 +20,7 @@ class SettingsEndpointsTest extends ApiTestSupport {
                 mvc.perform(
                                 get("/internal/settings")
                                         .header("X-Account", "admin")
-                                        .header("X-Service-Token", BRIDGE))
+                                        .header("X-Service-Token", web.bridge()))
                         .andExpect(status().isOk())
                         .andReturn()
                         .getResponse()
@@ -61,20 +61,20 @@ class SettingsEndpointsTest extends ApiTestSupport {
     void saveUpdatesPolicyAndRejectsInvalidBodies() throws Exception {
         ObjectNode policy = (ObjectNode) read().path("policy").deepCopy();
         policy.put("max_keys", 7);
-        save(policy, BRIDGE)
+        save(policy, web.bridge())
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.policy.max_keys").value(7));
         policy.put("max_keys", 5);
-        save(policy, BRIDGE).andExpect(status().isOk());
+        save(policy, web.bridge()).andExpect(status().isOk());
 
-        save(Map.of("max_keys", 1), BRIDGE)
+        save(Map.of("max_keys", 1), web.bridge())
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errorCode").value("INVALID_SETTINGS"));
         policy.put("max_days", 91);
-        save(policy, BRIDGE).andExpect(status().isBadRequest());
+        save(policy, web.bridge()).andExpect(status().isBadRequest());
         policy.put("max_days", 90);
         policy.put("movie", "yes");
-        save(policy, BRIDGE).andExpect(status().isBadRequest());
+        save(policy, web.bridge()).andExpect(status().isBadRequest());
         policy.put("movie", true);
         save(policy, "wrong").andExpect(status().isUnauthorized());
     }

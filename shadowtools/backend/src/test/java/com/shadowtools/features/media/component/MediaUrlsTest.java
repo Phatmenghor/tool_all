@@ -14,9 +14,11 @@ class MediaUrlsTest {
     private final MediaUrls urls = create();
 
     private static MediaUrls create() {
+        AppProperties.Media media = new AppProperties.Media();
         AppProperties props = new AppProperties();
-        props.getMedia().setPublicUrl("https://img.example.test/");
-        props.getMedia().setProject("shadowtools");
+        props.setMedia(media);
+        media.setPublicUrl("https://img.example.test/");
+        media.setProject("shadowtools");
         return new MediaUrls(props);
     }
 

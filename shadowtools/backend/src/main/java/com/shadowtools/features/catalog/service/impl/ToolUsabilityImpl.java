@@ -58,7 +58,7 @@ public class ToolUsabilityImpl implements ToolUsability {
         String strategy = effectiveStrategy(t);
         return switch (strategy) {
             case ToolStrategies.CLIENT_SIDE -> clientManifest.isAvailable(code);
-            case ToolStrategies.SERVER_PYTHON, ToolStrategies.PYTHON_WORKER ->
+            case ToolStrategies.SERVER_WORKER ->
                     isWorkerAvailable(t, code, workerAvail);
             case ToolStrategies.HYBRID ->
                     clientManifest.isAvailable(code) || isWorkerAvailable(t, code, workerAvail);
@@ -87,7 +87,7 @@ public class ToolUsabilityImpl implements ToolUsability {
                 t.getPresetOf() != null && t.getPresetOf().getStrategy() != null
                         ? t.getPresetOf().getStrategy()
                         : t.getStrategy();
-        return s == null ? ToolStrategies.SERVER_PYTHON : s;
+        return s == null ? ToolStrategies.SERVER_WORKER : s;
     }
 
     private boolean isWorkerAvailable(

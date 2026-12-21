@@ -2,6 +2,7 @@ package com.shadowtools.feature;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.shadowtools.support.AbstractApiTest;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 
@@ -90,7 +91,12 @@ class AccountContentApiTest extends AbstractApiTest {
                         post("/api/v1/auth/login")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(
-                                        "{\"email\":\"admin@test.local\",\"password\":\"bad-password\"}"))
+                                        json.writeValueAsString(
+                                                Map.of(
+                                                        "email",
+                                                        ADMIN_EMAIL,
+                                                        "password",
+                                                        "bad-password"))))
                 .andExpect(status().isUnauthorized());
         mvc.perform(admin(get("/actuator/health"))).andExpect(status().isOk());
     }

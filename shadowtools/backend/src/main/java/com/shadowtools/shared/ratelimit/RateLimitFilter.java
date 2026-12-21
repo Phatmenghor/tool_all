@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 @Order(2)
 @Slf4j
-@ConditionalOnProperty(name = "app.rate-limit.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "app.rate-limit.enabled", havingValue = "true")
 public class RateLimitFilter extends OncePerRequestFilter {
 
     private static final Duration WINDOW = Duration.ofMinutes(1);

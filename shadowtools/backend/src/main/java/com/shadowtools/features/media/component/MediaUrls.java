@@ -72,6 +72,6 @@ public class MediaUrls {
     }
 
     private static String trimTrailingSlash(String url) {
-        return url != null && url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
+        return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
     }
 }

@@ -62,8 +62,8 @@ public class HttpLoggingAspect {
 
     public HttpLoggingAspect(
             ObjectMapper mapper,
-            @Value("${app.logging.http.enabled:true}") boolean enabled,
-            @Value("${app.logging.http.max-body-chars:1000}") int maxBodyChars) {
+            @Value("${app.logging.http.enabled}") boolean enabled,
+            @Value("${app.logging.http.max-body-chars}") int maxBodyChars) {
         this.mapper = mapper;
         this.enabled = enabled;
         this.maxBodyChars = Math.max(100, maxBodyChars);

@@ -100,7 +100,7 @@ describe("admin routes and table links", () => {
     expect(runtimeCol?.label).toBe("Runtime");
 
     const base = { ...detail().tool, createdAt: "2026-01-01T00:00:00Z" } as ToolDetail["tool"];
-    const { rerender, getByTestId } = render(<div>{runtimeCol!.render!({ ...base, strategy: "SERVER_PYTHON" }, 0)}</div>);
+    const { rerender, getByTestId } = render(<div>{runtimeCol!.render!({ ...base, strategy: "SERVER_WORKER" }, 0)}</div>);
     expect(getByTestId("runtime-python")).toHaveTextContent("Python");
 
     rerender(<div>{runtimeCol!.render!({ ...base, strategy: "JAVA_BACKEND" }, 0)}</div>);

@@ -1,6 +1,6 @@
 /* Browser port of shadowtools-worker/app/tools/calc_common.py.
  * Exact decimal maths (decimal.js, 40 significant digits like the worker's `@cc.hp`), the same input checks and
- * the same error messages, so a CLIENT_SIDE calculator answers exactly like the old SERVER_PYTHON one. */
+ * the same error messages, so a CLIENT_SIDE calculator answers exactly like the old SERVER_WORKER one. */
 import DecimalBase from "decimal.js";
 import { ClientToolError, type Options } from "./report";
 

@@ -450,12 +450,12 @@ class CatalogApiTest extends AbstractApiTest {
                                     .andReturn())
                             .path("data")
                             .path("tool");
-            assertThat(t.path("strategy").asText()).as(serverSlug).isEqualTo("SERVER_PYTHON");
+            assertThat(t.path("strategy").asText()).as(serverSlug).isEqualTo("SERVER_WORKER");
         }
     }
 
     /**
-     * category slug -> {CLIENT_SIDE, SERVER_PYTHON} after flagship catalog curation (V45 + V46).
+     * category slug -> {CLIENT_SIDE, SERVER_WORKER} after flagship catalog curation (V45 + V46).
      */
     private static final Map<String, int[]> STRATEGY_BY_CATEGORY =
             Map.ofEntries(
@@ -500,7 +500,7 @@ class CatalogApiTest extends AbstractApiTest {
                 else if ("SERVER_API".equals(strategy)) {
                     assertThat(n.path("slug").asText()).isEqualTo("free-api");
                     c[1]++;
-                } else if ("SERVER_PYTHON".equals(strategy)) c[1]++;
+                } else if ("SERVER_WORKER".equals(strategy)) c[1]++;
                 else
                     throw new AssertionError(
                             n.path("slug").asText() + " has unexpected strategy " + strategy);
@@ -782,6 +782,6 @@ class CatalogApiTest extends AbstractApiTest {
         assertThat(limits.path("maxPages").asInt())
                 .isEqualTo(appProperties.getLimits().getMaxPages());
         assertThat(limits.path("batchEnabled").asBoolean())
-                .isEqualTo(appProperties.getLimits().isBatchEnabled());
+                .isEqualTo(appProperties.getLimits().getBatchEnabled());
     }
 }

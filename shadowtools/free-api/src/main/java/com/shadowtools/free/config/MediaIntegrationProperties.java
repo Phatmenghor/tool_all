@@ -1,8 +1,10 @@
 package com.shadowtools.free.config;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.context.properties.bind.DefaultValue;
+import org.springframework.validation.annotation.Validated;
 
 /**
  * Resource Storage connection settings.
@@ -13,13 +15,14 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param publicUrl base URL browsers use to read stored files
  */
 @ConfigurationProperties("app.media")
+@Validated
 public record MediaIntegrationProperties(
-        @DefaultValue("http://localhost:8390") String middlewareUrl,
-        @DefaultValue("shadowtools") String project,
-        @DefaultValue("") String key,
-        @DefaultValue("http://localhost:8390") String publicUrl,
-        @DefaultValue("2s") Duration connectTimeout,
-        @DefaultValue("10s") Duration readTimeout) {
+        @NotBlank String middlewareUrl,
+        @NotBlank String project,
+        @NotNull String key,
+        @NotBlank String publicUrl,
+        @NotNull Duration connectTimeout,
+        @NotNull Duration readTimeout) {
 
     /** Whether a project key is configured. */
     public boolean configured() {

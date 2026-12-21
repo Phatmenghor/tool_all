@@ -50,9 +50,9 @@ public class GoogleTokenVerifierImpl implements GoogleTokenVerifier {
     private volatile long lastFetchAt = 0;
 
     public GoogleTokenVerifierImpl(
-            ObjectMapper mapper, @Value("${app.oauth.google.client-id:}") String clientId) {
+            ObjectMapper mapper, @Value("${app.oauth.google.client-id}") String clientId) {
         this.mapper = mapper;
-        this.clientId = clientId == null ? "" : clientId.trim();
+        this.clientId = clientId.trim();
     }
 
     @Override

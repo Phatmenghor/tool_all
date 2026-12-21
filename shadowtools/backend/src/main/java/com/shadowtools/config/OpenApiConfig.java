@@ -17,13 +17,13 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
 
-    @Value("${app.name:ShadowTools SaaS Platform}")
+    @Value("${app.name}")
     private String appName;
 
-    @Value("${app.version:1.0.0}")
+    @Value("${app.version}")
     private String appVersion;
 
-    @Value("${app.description:ShadowTools - movie streaming platform API}")
+    @Value("${app.description}")
     private String appDescription;
 
     /** Defines the OpenAPI metadata and authentication scheme. */

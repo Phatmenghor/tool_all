@@ -13,6 +13,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -28,12 +29,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /** Media endpoints against H2 with Resource Storage replaced by a mock. */
-@SpringBootTest(
-        properties = {
-            "spring.datasource.url=jdbc:h2:mem:media;MODE=PostgreSQL",
-            "spring.datasource.username=sa",
-            "spring.datasource.password="
-        })
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:media;MODE=PostgreSQL")
+@ActiveProfiles("test")
 @AutoConfigureMockMvc
 class MediaEndpointsTest {
     static final String STORED = "/media/shadowtools/2026-12/abc";

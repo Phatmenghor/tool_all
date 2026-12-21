@@ -1,5 +1,7 @@
 package com.shadowtools.feature;
 
+import static com.shadowtools.support.AbstractApiTest.ADMIN_EMAIL;
+import static com.shadowtools.support.AbstractApiTest.ADMIN_PASSWORD;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -53,7 +55,7 @@ class AdminCatalogDeleteApiTest {
 
     @BeforeEach
     void signInAdmin() throws Exception {
-        adminToken = login("admin@test.local", "AdminPass123!");
+        adminToken = login(ADMIN_EMAIL, ADMIN_PASSWORD);
     }
 
     @Test

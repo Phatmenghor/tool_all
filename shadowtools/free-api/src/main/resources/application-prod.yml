@@ -1,0 +1,37 @@
+server:
+  port: "${SERVER_PORT:8082}"
+  address: "${SERVER_ADDRESS:0.0.0.0}"
+  error:
+    include-message: "${SERVER_ERROR_INCLUDE_MESSAGE:never}"
+spring:
+  datasource:
+    password: "${SPRING_DATASOURCE_PASSWORD:${FREE_DB_PASSWORD:No1Access#}}"
+    hikari:
+      maximum-pool-size: "${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:5}"
+    url: "${FREE_DB_URL:jdbc:postgresql://localhost:5432/shadowtools_free}"
+    username: "${FREE_DB_USER:postgres}"
+  servlet:
+    multipart:
+      max-file-size: "${SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE:5MB}"
+      max-request-size: "${SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE:51MB}"
+  mvc:
+    log-request-details: "${SPRING_MVC_LOG_REQUEST_DETAILS:false}"
+    problemdetails:
+      enabled: "${SPRING_MVC_PROBLEMDETAILS_ENABLED:false}"
+  jackson:
+    time-zone: "${SPRING_JACKSON_TIME_ZONE:UTC}"
+springdoc:
+  paths-to-match: "${SPRINGDOC_PATHS_TO_MATCH:/api/v1/**}"
+  api-docs:
+    enabled: "${SWAGGER_ENABLED:false}"
+app:
+  web:
+    origin: "${FREE_ORIGIN:http://localhost:4000}"
+    bridge: "${FREE_BRIDGE:}"
+  media:
+    middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
+    project: "${MEDIA_PROJECT:shadowtools}"
+    key: "${MEDIA_KEY:}"
+    public-url: "${MEDIA_PUBLIC_URL:http://localhost:8390}"
+    connect-timeout: "${MEDIA_CONNECT_TIMEOUT:2s}"
+    read-timeout: "${MEDIA_READ_TIMEOUT:10s}"

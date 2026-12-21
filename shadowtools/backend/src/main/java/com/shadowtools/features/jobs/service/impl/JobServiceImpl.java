@@ -55,7 +55,6 @@ import org.springframework.web.multipart.MultipartFile;
 @Slf4j
 public class JobServiceImpl implements JobService {
 
-    private static final int MIN_WORKER_KEY_LENGTH = 32;
     private static final int RESULT_TOKEN_BYTES = 32;
     private static final int MAX_OPTIONS_LENGTH = 2_100_000;
     private static final long OUTPUT_LIMIT_MULTIPLIER = 4;
@@ -87,12 +86,6 @@ public class JobServiceImpl implements JobService {
     void init() throws IOException {
         storageDir = Path.of(props.getStorage().getDir()).toAbsolutePath().normalize();
         Files.createDirectories(storageDir);
-        if (props.getWorker().getApiKey() == null
-                || props.getWorker().getApiKey().length() < MIN_WORKER_KEY_LENGTH) {
-            throw new IllegalStateException(
-                    "app.worker.api-key must be set to a random value of at least 32 characters"
-                            + " (WORKER_API_KEY)");
-        }
     }
 
     @Override
@@ -138,10 +131,9 @@ public class JobServiceImpl implements JobService {
             boolean countUsage) {
         String engineCode = toolUsability.effectiveEngineCode(tool);
         String strategy = toolUsability.effectiveStrategy(tool);
-        if (!ToolStrategies.SERVER_PYTHON.equals(strategy)
-                && !ToolStrategies.PYTHON_WORKER.equals(strategy)
+        if (!ToolStrategies.SERVER_WORKER.equals(strategy)
                 && !ToolStrategies.HYBRID.equals(strategy)) {
-            throw BusinessException.unprocessable("This tool does not run on the Python worker.");
+            throw BusinessException.unprocessable("This tool does not run on the worker.");
         }
         String workerSlug = engineRegistry.requireWorkerSlug(engineCode);
         Optional<User> user = securityUtils.getCurrentUserOptional();

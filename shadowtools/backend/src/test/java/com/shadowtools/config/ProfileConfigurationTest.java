@@ -1,0 +1,93 @@
+package com.shadowtools.config;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.shadowtools.security.jwt.JWTGenerator;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.springframework.boot.autoconfigure.AutoConfigurations;
+import org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.test.context.ConfigDataApplicationContextInitializer;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import org.springframework.context.annotation.Configuration;
+
+class ProfileConfigurationTest {
+
+    private final ApplicationContextRunner context =
+            new ApplicationContextRunner()
+                    .withInitializer(new ConfigDataApplicationContextInitializer())
+                    .withConfiguration(
+                            AutoConfigurations.of(PropertyPlaceholderAutoConfiguration.class))
+                    .withUserConfiguration(
+                            PropertyBinding.class,
+                            JWTGenerator.class,
+                            ProductionSecretsConfig.class);
+
+    @ParameterizedTest
+    @CsvSource({"local, localhost", "dev, localhost", "prod, localhost"})
+    void profilesBindSharedSettingsAndResolveDatabaseUrl(String profile, String databaseHost) {
+        ApplicationContextRunner profileContext = profile.equals("prod") ? production() : context;
+        profileContext
+                .withPropertyValues("spring.profiles.active=" + profile)
+                .run(
+                        result -> {
+                            assertThat(result).hasNotFailed();
+                            AppProperties app = result.getBean(AppProperties.class);
+                            assertThat(app.getInit().getCreateAdmin()).isTrue();
+                            assertThat(app.getInit().getAdminEmail())
+                                    .isEqualTo("phatmenghor19@gmail.com");
+                            assertThat(app.getInit().getAdminPassword()).isEqualTo("88889999");
+                            assertThat(app.getRateLimit().getEnabled())
+                                    .isEqualTo(profile.equals("prod"));
+                            assertThat(result.getEnvironment().getProperty("spring.datasource.url"))
+                                    .isEqualTo(
+                                            "jdbc:postgresql://"
+                                                    + databaseHost
+                                                    + ":5432/shadowtools");
+                        });
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "spring.datasource.password, DB_PASSWORD",
+        "app.media.key, MEDIA_KEY",
+        "app.site.ip-hash-salt, site.ipHashSalt",
+        "app.worker.api-key, WORKER_API_KEY",
+        "jwt.secret, JWT_SECRET"
+    })
+    void prodRefusesBlankSecrets(String property, String diagnostic) {
+        production()
+                .withPropertyValues(property + "=")
+                .run(
+                        result ->
+                                assertThat(result.getStartupFailure())
+                                        .hasStackTraceContaining(diagnostic));
+    }
+
+    @Test
+    void aMissingNestedSettingFailsBinding() {
+        new ApplicationContextRunner()
+                .withUserConfiguration(PropertyBinding.class)
+                .withPropertyValues("app.worker.base-url=http://localhost:8090")
+                .run(
+                        result ->
+                                assertThat(result.getStartupFailure())
+                                        .hasStackTraceContaining("worker.timeoutSeconds"));
+    }
+
+    private ApplicationContextRunner production() {
+        return context.withPropertyValues(
+                "spring.profiles.active=prod",
+                "spring.datasource.password=test-db-password",
+                "app.media.key=test-media-key",
+                "app.site.ip-hash-salt=test-salt",
+                "app.worker.api-key=" + "w".repeat(32),
+                "jwt.secret=" + "j".repeat(64));
+    }
+
+    @Configuration(proxyBeanMethods = false)
+    @EnableConfigurationProperties(AppProperties.class)
+    static class PropertyBinding {}
+}

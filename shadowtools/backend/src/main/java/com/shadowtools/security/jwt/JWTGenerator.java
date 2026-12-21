@@ -34,10 +34,13 @@ public class JWTGenerator {
 
     @PostConstruct
     void init() {
-        if (jwtSecret == null || jwtSecret.startsWith("${") || jwtSecret.length() < 64) {
+        if (jwtSecret.isBlank() || jwtSecret.length() < 64) {
             throw new IllegalStateException(
                     "JWT_SECRET is not configured or is too short (minimum 64 characters). "
                             + "Set the JWT_SECRET environment variable before starting.");
+        }
+        if (jwtExpiration <= 0 || refreshTokenExpiration <= 0) {
+            throw new IllegalStateException("JWT token expiration values must be positive.");
         }
         this.signingKey = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }

@@ -32,7 +32,7 @@ public class AdminInitializer implements ApplicationRunner {
     @Transactional
     public void run(ApplicationArguments args) {
         AppProperties.Init init = props.getInit();
-        if (!init.isCreateAdmin()) return;
+        if (!init.getCreateAdmin()) return;
         if (userRepository.existsByEmailIgnoreCase(init.getAdminEmail())) return;
         User admin = new User();
         admin.setEmail(init.getAdminEmail().toLowerCase());

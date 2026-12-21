@@ -79,7 +79,12 @@ class AuthSessionApiTest extends AbstractApiTest {
                                         post("/api/v1/auth/login")
                                                 .contentType(MediaType.APPLICATION_JSON)
                                                 .content(
-                                                        "{\"email\":\"admin@test.local\",\"password\":\"bad\"}"))
+                                                        json.writeValueAsString(
+                                                                Map.of(
+                                                                        "email",
+                                                                        ADMIN_EMAIL,
+                                                                        "password",
+                                                                        "bad"))))
                                 .andExpect(status().isUnauthorized())
                                 .andReturn());
         assertThat(wrong.path("success").asBoolean()).isFalse();

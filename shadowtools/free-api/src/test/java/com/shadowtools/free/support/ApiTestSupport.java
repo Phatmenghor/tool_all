@@ -2,6 +2,7 @@ package com.shadowtools.free.support;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.shadowtools.free.config.WebIntegrationProperties;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -9,6 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -16,17 +18,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 /** Shared H2 context, key creation and envelope-checking helpers for endpoint tests. */
 @SpringBootTest(
-        properties = {
-            "spring.datasource.url=jdbc:h2:mem:endpoints;MODE=PostgreSQL;DB_CLOSE_DELAY=-1",
-            "spring.datasource.username=sa",
-            "spring.datasource.password=",
-            "FREE_BRIDGE=test-bridge-token-0123456789-abcdefghij"
-        })
+        properties =
+                "spring.datasource.url=jdbc:h2:mem:endpoints;MODE=PostgreSQL;DB_CLOSE_DELAY=-1")
+@ActiveProfiles("test")
 @AutoConfigureMockMvc
 public abstract class ApiTestSupport {
-    public static final String BRIDGE = "test-bridge-token-0123456789-abcdefghij";
     protected static final ObjectMapper JSON = new ObjectMapper();
 
+    @Autowired protected WebIntegrationProperties web;
     @Autowired protected MockMvc mvc;
     @Autowired protected JdbcTemplate db;
 
@@ -80,7 +79,8 @@ public abstract class ApiTestSupport {
                     request(HttpMethod.valueOf(method), "/api/v1/" + path);
             if (key != null) req.header("X-API-Key", key);
             if (token != null) req.header("Authorization", "Bearer " + token);
-            if (owner != null) req.header("X-Account", owner).header("X-Service-Token", BRIDGE);
+            if (owner != null)
+                req.header("X-Account", owner).header("X-Service-Token", web.bridge());
             if (body != null)
                 req.contentType(MediaType.APPLICATION_JSON).content(JSON.writeValueAsString(body));
             var response = mvc.perform(req).andReturn().getResponse();

@@ -8,7 +8,7 @@ import { getStatusColor } from "@/utils/styles/enum-style";
 import type { ToolSummary } from "@/types/catalog";
 
 export function ToolRuntimePill({ strategy }: { strategy?: string | null }) {
-  const key = (strategy ?? "SERVER_PYTHON").toUpperCase();
+  const key = (strategy ?? "SERVER_WORKER").toUpperCase();
   if (key === "CLIENT_SIDE") {
     return (
       <span
@@ -60,7 +60,7 @@ export function ToolRuntimePill({ strategy }: { strategy?: string | null }) {
   return (
     <span
       data-testid="runtime-python"
-      title={strategy ?? "SERVER_PYTHON"}
+      title={strategy ?? "SERVER_WORKER"}
       className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300"
     >
       <Terminal className="h-3.5 w-3.5" aria-hidden="true" />

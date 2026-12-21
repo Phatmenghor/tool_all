@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: "${TEST_DB_URL:jdbc:h2:mem:free-api;MODE=PostgreSQL}"
+    username: "${TEST_DB_USER:sa}"
+    password: "${TEST_DB_PASSWORD:}"
+
+springdoc:
+  api-docs:
+    enabled: "${TEST_SWAGGER_ENABLED:true}"
+
+app:
+  web:
+    origin: "${TEST_FREE_ORIGIN:http://localhost:4000}"
+    bridge: "${TEST_FREE_BRIDGE:test-bridge-token-0123456789-abcdefghij}"
+  media:
+    middleware-url: "${TEST_MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
+    project: "${TEST_MEDIA_PROJECT:shadowtools}"
+    key: "${TEST_MEDIA_KEY:}"
+    public-url: "${TEST_MEDIA_PUBLIC_URL:http://localhost:8390}"
+    connect-timeout: "${TEST_MEDIA_CONNECT_TIMEOUT:2s}"
+    read-timeout: "${TEST_MEDIA_READ_TIMEOUT:10s}"

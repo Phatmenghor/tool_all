@@ -158,7 +158,7 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
     );
   }
 
-  const isExplicitServer = tool.strategy === "SERVER_PYTHON" || tool.strategy === "PYTHON_WORKER";
+  const isExplicitServer = tool.strategy === "SERVER_WORKER";
   const CustomUi = !isExplicitServer ? (getCustomToolUi(tool.engineCode || tool.slug) ?? getCustomToolUi(tool.slug)) : null;
   if (CustomUi) {
     return <CustomUi detail={detail} previewMode={previewMode} />;

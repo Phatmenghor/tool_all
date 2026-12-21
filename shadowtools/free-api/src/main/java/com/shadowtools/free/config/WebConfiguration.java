@@ -1,7 +1,6 @@
 package com.shadowtools.free.config;
 
 import java.time.Clock;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
@@ -15,12 +14,12 @@ public class WebConfiguration {
     }
 
     @Bean
-    WebMvcConfigurer cors(@Value("${FREE_ORIGIN:http://localhost:4000}") String origin) {
+    WebMvcConfigurer cors(WebIntegrationProperties properties) {
         return new WebMvcConfigurer() {
             public void addCorsMappings(CorsRegistry r) {
                 for (String path : new String[] {"/api/v1/**", "/v3/api-docs"})
                     r.addMapping(path)
-                            .allowedOrigins(origin)
+                            .allowedOrigins(properties.origin())
                             .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE")
                             .allowedHeaders("Authorization", "Content-Type", "X-API-Key")
                             .exposedHeaders("X-RateLimit-Remaining");

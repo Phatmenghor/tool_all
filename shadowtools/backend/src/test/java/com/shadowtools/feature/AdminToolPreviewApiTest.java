@@ -85,7 +85,7 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
     @Test
     void previewJobReportsToolUnavailableWhenTheEngineIsMissingOnTheWorker() throws Exception {
         WORKER.respond(com.shadowtools.support.WorkerStubs.rendererUnavailable());
-        // the worker reports powerpoint-to-images (SERVER_PYTHON) as unavailable
+        // the worker reports powerpoint-to-images (SERVER_WORKER) as unavailable
         mvc.perform(admin(get("/api/v1/admin/tools/preview/powerpoint-to-images")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.engineAvailable").value(false))

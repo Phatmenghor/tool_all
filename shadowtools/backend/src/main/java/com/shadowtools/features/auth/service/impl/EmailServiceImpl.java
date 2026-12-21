@@ -24,12 +24,12 @@ public class EmailServiceImpl implements EmailService {
 
     public EmailServiceImpl(
             ObjectProvider<JavaMailSender> mailSender,
-            @Value("${spring.mail.username:}") String username,
-            @Value("${spring.mail.password:}") String password,
-            @Value("${app.mail.from:ShadowTools <noreply@shadowtools.local>}") String from) {
+            @Value("${spring.mail.username}") String username,
+            @Value("${spring.mail.password}") String password,
+            @Value("${app.mail.from}") String from) {
         this.mailSender = mailSender;
-        this.username = username == null ? "" : username.trim();
-        this.password = password == null ? "" : password.trim();
+        this.username = username.trim();
+        this.password = password.trim();
         this.from = from;
     }
 
@@ -51,7 +51,7 @@ public class EmailServiceImpl implements EmailService {
         try {
             MimeMessage msg = sender.createMimeMessage();
             MimeMessageHelper h = new MimeMessageHelper(msg, true, StandardCharsets.UTF_8.name());
-            h.setFrom(new InternetAddress(from.isBlank() ? username : from));
+            h.setFrom(new InternetAddress(from));
             h.setTo(toEmail);
             h.setSubject(subject);
             h.setText(text, html(code, action, expiryMinutes));

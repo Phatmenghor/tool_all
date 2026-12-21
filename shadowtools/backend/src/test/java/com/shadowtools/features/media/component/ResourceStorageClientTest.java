@@ -22,12 +22,6 @@ import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
 class ResourceStorageClientTest {
-    private static final class AppPropertiesWith extends AppProperties {
-        AppPropertiesWith(AppProperties.Media media) {
-            setMedia(media);
-        }
-    }
-
     private static final String BASE = "http://storage.internal";
     private static final String OK_BODY =
             """
@@ -113,7 +107,11 @@ class ResourceStorageClientTest {
         AppProperties.Media media = new AppProperties.Media();
         media.setMiddlewareUrl("http://127.0.0.1:1");
         media.setConnectTimeoutMs(200);
-        ResourceStorageClient down = new ResourceStorageClient(new AppPropertiesWith(media));
+        media.setReadTimeoutMs(200);
+        media.setKey("secret-key");
+        AppProperties props = new AppProperties();
+        props.setMedia(media);
+        ResourceStorageClient down = new ResourceStorageClient(props);
 
         assertThatThrownBy(() -> down.uploadMulti("a.png", "image/png", new byte[] {1}))
                 .isInstanceOfSatisfying(

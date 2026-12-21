@@ -34,8 +34,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 @ActiveProfiles("test")
 public abstract class AbstractApiTest {
 
-    public static final String ADMIN_EMAIL = "admin@test.local";
-    public static final String ADMIN_PASSWORD = "AdminPass123!";
+    public static final String ADMIN_EMAIL = "phatmenghor19@gmail.com";
+    public static final String ADMIN_PASSWORD = "88889999";
     public static final String WORKER_KEY = "test-worker-key-0123456789abcdef-0123456789";
 
     protected static final StubHttpServer WORKER = new StubHttpServer();

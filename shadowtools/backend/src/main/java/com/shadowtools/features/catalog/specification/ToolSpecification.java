@@ -56,12 +56,7 @@ public final class ToolSpecification extends BaseSpecification {
                                                 cb.or(
                                                         cb.isNull(r.get("strategy")),
                                                         r.get("strategy")
-                                                                .in(
-                                                                        List.of(
-                                                                                ToolStrategies
-                                                                                        .SERVER_PYTHON,
-                                                                                ToolStrategies
-                                                                                        .PYTHON_WORKER))));
+                                                                .in(List.of(ToolStrategies.SERVER_WORKER))));
                         case "SPRING" ->
                                 s.and(
                                         (r, q, cb) ->

@@ -1,9 +1,9 @@
 package com.shadowtools.free.shared.component;
 
+import com.shadowtools.free.config.WebIntegrationProperties;
 import jakarta.servlet.http.HttpServletRequest;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import static com.shadowtools.free.exception.ApiException.require;
 
@@ -11,8 +11,8 @@ import static com.shadowtools.free.exception.ApiException.require;
 public class AccountBridge {
     private final String bridge;
 
-    public AccountBridge(@Value("${FREE_BRIDGE:}") String bridge) {
-        this.bridge = bridge;
+    public AccountBridge(WebIntegrationProperties properties) {
+        this.bridge = properties.bridge();
     }
 
     public String owner(HttpServletRequest r) {

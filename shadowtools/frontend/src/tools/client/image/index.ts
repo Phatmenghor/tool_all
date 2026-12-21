@@ -1,4 +1,4 @@
-/* 15 Client Image Tools (HEIC remains SERVER_PYTHON). */
+/* 15 Client Image Tools (HEIC remains SERVER_WORKER). */
 import catalog from "../specs/image-tools.json";
 import { xkitEngine } from "../shared/xkit";
 import { runWithImageProgress } from "./common";

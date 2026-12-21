@@ -23,7 +23,7 @@ public class ProcessingLimitServiceImpl implements ProcessingLimitService {
         return new Limits(
                 l.getMaxFileMb(),
                 l.getMaxPages(),
-                l.isBatchEnabled(),
+                l.getBatchEnabled(),
                 user.isPresent(),
                 Math.max(l.getMaxBatchMb(), l.getMaxFileMb()),
                 Math.max(l.getMaxBatchOutputMb(), l.getMaxFileMb() * 4));
