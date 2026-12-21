@@ -15,6 +15,7 @@ import com.resourcestorage.features.storage.repository.FileAssetDataRepository;
 import com.resourcestorage.features.storage.repository.FileAssetRepository;
 import com.resourcestorage.features.storage.component.ImageProcessor;
 import com.resourcestorage.features.storage.component.FileWriter;
+import com.resourcestorage.features.storage.component.PublicUrl;
 import com.resourcestorage.features.storage.component.FileStore;
 import com.resourcestorage.features.storage.service.impl.StorageServiceImpl;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGenerator;
@@ -68,7 +69,9 @@ class StorageServiceTest {
         var asset = saved.get(uploaded.getId());
         assertEquals(1, projectChecks);
         assertNull(asset.variant(ImageSize.SMALL).orElseThrow().getFileKey());
-        assertEquals(uploaded.getPath(), uploaded.getUrl());
+        assertEquals(uploaded.getRelativePath(), "/media/" + uploaded.getKey());
+        assertEquals("http://files.test", uploaded.getBaseUrl());
+        assertEquals("http://files.test" + uploaded.getRelativePath(), uploaded.getUrl());
         assertNull(uploaded.getUrls());
 
         var data = payloads.get(asset.getId());
@@ -121,9 +124,9 @@ class StorageServiceTest {
             assertEquals(key, first.variant(ImageSize.MEDIUM).orElseThrow().getFileKey());
             assertEquals(3, first.getVariants().size());
             var links = uploaded.getFirst().getUrls();
-            assertEquals(first.getPath() + "?size=sm", links.get("sm"));
-            assertEquals(first.getPath() + "?size=md", links.get("md"));
-            assertEquals(first.getPath() + "?size=o", links.get("o"));
+            assertEquals("http://files.test" + first.getPath() + "?size=sm", links.get("sm"));
+            assertEquals("http://files.test" + first.getPath() + "?size=md", links.get("md"));
+            assertEquals("http://files.test" + first.getPath() + "?size=o", links.get("o"));
             assertNull(uploaded.getFirst().getUrl());
             assertEquals("/media/" + key.substring(0, key.length() - "/md.jpg".length()), first.getPath());
             assertEquals(0, payloads.size()); // file mode keeps no base64 rows
@@ -261,7 +264,7 @@ class StorageServiceTest {
                         });
         var files = new FileStore(config);
         var mapper = Mappers.getMapper(StorageMapper.class);
-        var writer = new FileWriter(assets, data, config, files, mapper);
+        var writer = new FileWriter(assets, data, config, files, mapper, new PublicUrl("http://files.test/"));
         return new StorageServiceImpl(
                 new ProjectKeyGuard(projects, new ProjectKeyGenerator()),
                 assets,

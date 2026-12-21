@@ -41,6 +41,7 @@ public class FileWriter {
     private final FileProperties config;
     private final FileStore files;
     private final StorageMapper mapper;
+    private final PublicUrl publicUrl;
 
     public UploadResponse store(
             String project,
@@ -108,7 +109,7 @@ public class FileWriter {
             assetData.save(data);
         }
 
-        return mapper.toUpload(saved, batch);
+        return mapper.toUpload(saved, batch, publicUrl.base());
     }
 
     private static FileVariant variant(EncodedImageResponse image, String fileKey) {

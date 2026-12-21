@@ -8,13 +8,15 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Single-size upload: {@code url}. Multi-size upload: {@code urls} with the links sm, md and o.
+ * Upload result. One image: {@code url}. Several sizes: {@code urls} with the links sm, md and o.
  */
 @Value
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class UploadResponse {
     UUID id;
-    String path;
+    String key;
+    String baseUrl;
+    String relativePath;
     String url;
     Map<String, String> urls;
 }

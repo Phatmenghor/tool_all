@@ -18,16 +18,23 @@ public interface StorageMapper {
     @Mapping(target = "modified", source = "createdAt")
     AssetResponse toResponse(FileAsset asset);
 
-    /** Single size gets one url; multi size gets the links sm, md and o. */
-    @Mapping(target = "url", expression = "java(multiSize ? null : asset.getPath())")
-    @Mapping(target = "urls", expression = "java(multiSize ? urls(asset) : null)")
-    UploadResponse toUpload(FileAsset asset, boolean multiSize);
+    /** One size gets {@code url}; several sizes get {@code urls} (sm, md, o). */
+    @Mapping(target = "key", expression = "java(key(asset))")
+    @Mapping(target = "relativePath", source = "asset.path")
+    @Mapping(target = "url", expression = "java(multiSize ? null : baseUrl + asset.getPath())")
+    @Mapping(target = "urls", expression = "java(multiSize ? urls(asset, baseUrl) : null)")
+    UploadResponse toUpload(FileAsset asset, boolean multiSize, String baseUrl);
 
-    default Map<String, String> urls(FileAsset asset) {
+    /** Storage key: the public path without the /media/ prefix. */
+    default String key(FileAsset asset) {
+        return asset.getPath().substring("/media/".length());
+    }
+
+    default Map<String, String> urls(FileAsset asset, String baseUrl) {
         var urls = new LinkedHashMap<String, String>();
 
         for (ImageSize size : ImageSize.values()) {
-            urls.put(size.code(), asset.getPath() + "?size=" + size.code());
+            urls.put(size.code(), baseUrl + asset.getPath() + "?size=" + size.code());
         }
 
         return urls;
