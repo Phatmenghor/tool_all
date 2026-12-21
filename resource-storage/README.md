@@ -4,7 +4,7 @@ Independent Spring Boot service for uploading, processing and delivering images.
 
 Run it from the repo root with `scripts/deploy/up.sh movie` (shared postgres and redis; port 8390). If Swagger is enabled, visit [Swagger UI](http://localhost:8490/swagger-ui/index.html).
 
-Use `SPRING_PROFILES_ACTIVE=local`, `dev`, or `prod` in the service environment. The standalone Compose setup defaults to `local`. The `dev` profile stores new image bytes in PostgreSQL. Local and production use the mounted file directory by default. The production profile requires `STORAGE_DB_URL`, which standalone Compose already sets, and defaults Swagger to off. Each profile file lists its database connection, image storage mode, and multipart limits. The 10 MB per-image limit and 82 MB request limit allow batches of up to eight full-size images. `application.yml` selects the default profile and contains shared Spring behavior. See the [profile matrix](../deploy/README.md#spring-profiles) for overrides.
+Pick the profile with `SPRING_PROFILES_ACTIVE` (`local` by default, `dev` or `prod`). `application.yml` holds what never changes between environments (port, limits, project). Each profile file holds only what differs: `local` uses the database on localhost, stores images on disk and enables Swagger; `dev` stores image bytes in PostgreSQL and enables Swagger; `prod` stores images on disk, turns Swagger off and reads `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `STORAGE_ADMIN_KEY` and optionally `STORAGE_BOOTSTRAP_PROJECT_KEY` from the environment.
 
 ## Feature boundaries
 

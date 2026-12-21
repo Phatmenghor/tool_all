@@ -43,14 +43,12 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      SPRING_PROFILES_ACTIVE: ${STORAGE_PROFILE:-prod}   # containers log to stdout only
-      STORAGE_DB_URL: jdbc:postgresql://postgres:5432/movie
-      STORAGE_DB_USER: ${DB_USERNAME:-postgres}
-      STORAGE_DB_PASSWORD: ${DB_PASSWORD}
-      STORAGE_MANAGE_SCHEMA: "false"
+      SPRING_PROFILES_ACTIVE: ${STORAGE_PROFILE:-prod}
+      DB_URL: jdbc:postgresql://postgres:5432/movie
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
       STORAGE_ADMIN_KEY: ${STORAGE_ADMIN_KEY:-shadowmovies-local-storage-admin-development-only}
       STORAGE_BOOTSTRAP_PROJECT_KEY: ${MEDIA_KEY:-shadowmovies-local-project-key-development-only}
-      MEDIA_STORAGE_ROOT: /app/storage
     volumes:
       - storage-data:/app/storage
     ports:

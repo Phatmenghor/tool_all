@@ -10,8 +10,8 @@ import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
 import com.resourcestorage.features.storage.dto.request.UploadMultiRequest;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.models.FileAsset;
-import com.resourcestorage.features.storage.models.FileAssetData;
-import com.resourcestorage.features.storage.repository.FileAssetDataRepository;
+import com.resourcestorage.features.storage.models.FileAssetBase64;
+import com.resourcestorage.features.storage.repository.FileAssetBase64Repository;
 import com.resourcestorage.features.storage.repository.FileAssetRepository;
 import com.resourcestorage.features.storage.component.ImageProcessor;
 import com.resourcestorage.features.storage.component.FileWriter;
@@ -43,6 +43,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.YearMonth;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -58,7 +59,7 @@ class StorageServiceTest {
     @TempDir Path root;
 
     private final Map<UUID, FileAsset> saved = new LinkedHashMap<>();
-    private final Map<UUID, FileAssetData> payloads = new LinkedHashMap<>();
+    private final List<FileAssetBase64> payloads = new ArrayList<>();
     private int projectChecks;
 
     @Test
@@ -70,8 +71,10 @@ class StorageServiceTest {
         assertNull(asset.variant(ImageSize.SMALL).orElseThrow().getFileKey());
         assertEquals(asset.getPath(), uploaded.getUrl());
 
-        var data = payloads.get(asset.getId());
-        String base64 = data.getBase64Data();
+        var data = payloads.getFirst();
+        assertEquals(ImageSize.SMALL.code(), data.getSizeCode());
+        assertEquals(asset.getId(), data.getAssetId());
+        String base64 = data.getBase64();
         assertFalse(base64.contains("\n"));
         var stored = media.read(new ImageReadRequest(asset.getPath(), ImageSize.MEDIUM));
         byte[] bytes = stored.getResource().getContentAsByteArray();
@@ -79,7 +82,8 @@ class StorageServiceTest {
         assertEquals("image/jpeg", stored.getContentType());
         assertEquals(asset.getId(), stored.getAssetId());
         assertEquals(bytes.length, stored.getLength());
-        assertEquals(bytes.length, asset.getBytes());
+        assertEquals(bytes.length, asset.mainBytes());
+        assertFalse(asset.multiSize());
         var image = ImageIO.read(new ByteArrayInputStream(bytes));
         assertEquals(320, image.getWidth());
         assertEquals(160, image.getHeight());
@@ -89,10 +93,10 @@ class StorageServiceTest {
             assertEquals(0, files.count());
         }
 
-        data.setBase64Data(" " + base64 + " ");
+        data.setBase64(" " + base64 + " ");
         new StringTrimEntityListener().trimStringFields(data);
-        assertEquals(" " + base64 + " ", data.getBase64Data());
-        payloads.remove(asset.getId());
+        assertEquals(" " + base64 + " ", data.getBase64());
+        payloads.clear();
         assertEquals(
                 HttpStatus.NOT_FOUND,
                 assertThrows(
@@ -119,6 +123,7 @@ class StorageServiceTest {
             String key = PROJECT + "/" + month + "/" + first.getId() + "/md.jpg";
             assertEquals(key, first.variant(ImageSize.MEDIUM).orElseThrow().getFileKey());
             assertEquals(3, first.getVariants().size());
+            assertTrue(first.multiSize());
             assertEquals(first.getPath() + "?size=sm", multi.getUrls().get("sm"));
             assertEquals(first.getPath() + "?size=md", multi.getUrls().get("md"));
             assertEquals(first.getPath() + "?size=o", multi.getUrls().get("o"));
@@ -241,24 +246,23 @@ class StorageServiceTest {
                         });
         var data =
                 repository(
-                        FileAssetDataRepository.class,
+                        FileAssetBase64Repository.class,
                         (proxy, method, args) -> {
                             return switch (method.getName()) {
                                 case "save" -> {
-                                    var payload = (FileAssetData) args[0];
-                                    assertTrue(saved.containsKey(payload.getId()));
-                                    payloads.put(payload.getId(), payload);
+                                    var payload = (FileAssetBase64) args[0];
+                                    assertTrue(saved.values().stream().anyMatch(asset -> asset.getId().equals(payload.getAssetId())));
+                                    payloads.add(payload);
                                     yield payload;
                                 }
-                                case "mainBytes" ->
-                                        Optional.ofNullable(payloads.get(args[0]))
-                                                .map(FileAssetData::getBase64Data);
-                                case "smallBytes" ->
-                                        Optional.ofNullable(payloads.get(args[0]))
-                                                .map(FileAssetData::getSmallBase64Data);
-                                case "originalBytes" ->
-                                        Optional.ofNullable(payloads.get(args[0]))
-                                                .map(FileAssetData::getOriginalBase64Data);
+                                case "base64" ->
+                                        payloads.stream()
+                                                .filter(
+                                                        payload ->
+                                                                payload.getAssetId().equals(args[0])
+                                                                        && payload.getSizeCode().equals(args[1]))
+                                                .findFirst()
+                                                .map(FileAssetBase64::getBase64);
                                 default ->
                                         throw new AssertionError(
                                                 "Unexpected payload operation " + method.getName());

@@ -1,3 +1,5 @@
+# Settings shared by every profile. Only what differs per environment lives in
+# application-local.yml, application-dev.yml and application-prod.yml.
 server:
   port: 8081
 
@@ -11,21 +13,21 @@ spring:
     hibernate:
       ddl-auto: validate
   flyway:
-    enabled: ${STORAGE_MANAGE_SCHEMA:true}
+    enabled: false # the tables are created by the movie backend migrations
   servlet:
     multipart:
       file-size-threshold: 1MB
+      max-file-size: ${app.media.max-upload-mb}MB
+      max-request-size: 20MB
 
 app:
   media:
-    project: ${MEDIA_PROJECT:movie}
-    bootstrap-project-key: ${app.storage.bootstrap-project-key:${STORAGE_BOOTSTRAP_PROJECT_KEY:}}
-    root: ${MEDIA_STORAGE_ROOT:storage}
-    max-pixels: ${IMAGE_MAX_PIXELS:40000000}
+    project: movie
+    root: storage
+    max-upload-mb: 10
+    max-pixels: 40000000
 
 springdoc:
-  api-docs:
-    enabled: ${SWAGGER_ENABLED:${deployment.swagger-default:false}}
   swagger-ui:
     enabled: ${springdoc.api-docs.enabled}
     persist-authorization: false

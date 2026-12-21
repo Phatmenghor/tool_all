@@ -15,7 +15,7 @@ import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsRes
 import com.resourcestorage.features.storage.dto.response.StoredImageResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
-import com.resourcestorage.features.storage.repository.FileAssetDataRepository;
+import com.resourcestorage.features.storage.repository.FileAssetBase64Repository;
 import com.resourcestorage.features.storage.repository.FileAssetRepository;
 import com.resourcestorage.features.storage.models.FileAsset;
 import com.resourcestorage.features.storage.service.StorageService;
@@ -41,7 +41,7 @@ public class StorageServiceImpl implements StorageService {
 
     private final ProjectKeyGuard projectKeys;
     private final FileAssetRepository assets;
-    private final FileAssetDataRepository assetData;
+    private final FileAssetBase64Repository assetBase64;
     private final FileProperties config;
     private final FileStore files;
     private final FileWriter writer;
@@ -107,19 +107,11 @@ public class StorageServiceImpl implements StorageService {
         }
     }
 
-    /** Base64 text of one size: original and small have their own column, the main image uses base64_data. */
+    /** Base64 text of one size, stored as one file_asset_base64 row per size. */
     private String base64(FileAsset asset, ImageSize size) {
-        var text =
-                switch (size) {
-                    case ORIGINAL -> assetData.originalBytes(asset.getId());
-                    case SMALL ->
-                            asset.mainSize() == ImageSize.SMALL
-                                    ? assetData.mainBytes(asset.getId())
-                                    : assetData.smallBytes(asset.getId());
-                    case MEDIUM -> assetData.mainBytes(asset.getId());
-                };
-
-        return text.orElseThrow(() -> ApiException.notFound("Image not found"));
+        return assetBase64
+                .base64(asset.getId(), size.code())
+                .orElseThrow(() -> ApiException.notFound("Image not found"));
     }
 
     @Override

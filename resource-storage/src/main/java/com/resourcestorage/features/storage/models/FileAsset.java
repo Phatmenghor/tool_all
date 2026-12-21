@@ -38,10 +38,6 @@ public class FileAsset extends BaseUUIDEntity {
     private String filename;
     private String path;
 
-    /** Size in bytes of the main image (the one served by default). */
-    @Column(name = "decoded_bytes")
-    private long bytes;
-
     /**
      * Every stored size as JSON, keyed by short size name: {"sm": {...}, "md": {...}, "o": {...}}. A single-size upload has one entry; a batch upload has all three.
      */
@@ -53,9 +49,19 @@ public class FileAsset extends BaseUUIDEntity {
         return Optional.ofNullable(variants.get(size.code()));
     }
 
+    /** True when the image was stored in several sizes (sm, md, o). */
+    public boolean multiSize() {
+        return variants.size() > 1;
+    }
+
     /** The default image: medium, or small when that is the only size. */
     public ImageSize mainSize() {
         return variants.containsKey(ImageSize.MEDIUM.code()) ? ImageSize.MEDIUM : ImageSize.SMALL;
+    }
+
+    /** Size in bytes of the default image. */
+    public long mainBytes() {
+        return variant(mainSize()).map(Variant::getBytes).orElse(0L);
     }
 
     /** One stored size of an image. Saved inside {@code variants} as JSON. */
@@ -67,7 +73,7 @@ public class FileAsset extends BaseUUIDEntity {
         private long bytes;
         private String contentType;
 
-        /** Disk location. Null when the image bytes are kept in the database (file_asset_data). */
+        /** Disk location. Null when the image bytes are kept in the database (file_asset_base64). */
         private String fileKey;
     }
 

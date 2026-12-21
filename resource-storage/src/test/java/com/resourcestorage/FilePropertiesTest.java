@@ -17,30 +17,37 @@ class FilePropertiesTest {
     private static final String TEST_KEY = "bootstrap-project-key-for-configuration-test";
 
     @Test
-    void bindsBootstrapKeyAndDatabaseModeThroughExistingDeploymentSettings() {
-        try (var context =
-                context(
-                        "--spring.profiles.active=local",
-                        "--STORAGE_BOOTSTRAP_PROJECT_KEY=" + TEST_KEY,
-                        "--MEDIA_STORAGE_MODE=DATABASE")) {
+    void localProfileStoresImagesOnDisk() {
+        try (var context = context("--spring.profiles.active=local")) {
             var properties = context.getBean(FileProperties.class);
-            assertEquals(TEST_KEY, properties.getBootstrapProjectKey());
-            assertEquals(StorageMode.DATABASE, properties.getStorage());
-            assertFalse(properties.toString().contains(TEST_KEY));
+            assertEquals(StorageMode.FILE, properties.getStorage());
+            assertEquals(StorageMode.FILESYSTEM, properties.getStorageMode());
+            assertEquals("movie", properties.getProject());
         }
     }
 
     @Test
-    void honorsExistingSpringPropertyAndFileMode() {
+    void devProfileStoresImagesInTheDatabase() {
+        try (var context = context("--spring.profiles.active=dev")) {
+            var properties = context.getBean(FileProperties.class);
+            assertEquals(StorageMode.DATABASE, properties.getStorage());
+        }
+    }
+
+    @Test
+    void prodProfileReadsTheBootstrapKeyFromTheEnvironment() {
         try (var context =
                 context(
-                        "--spring.profiles.active=dev",
-                        "--app.storage.bootstrap-project-key=" + TEST_KEY,
-                        "--MEDIA_STORAGE_MODE=FILE")) {
+                        "--spring.profiles.active=prod",
+                        "--STORAGE_BOOTSTRAP_PROJECT_KEY=" + TEST_KEY,
+                        "--STORAGE_ADMIN_KEY=admin",
+                        "--DB_URL=jdbc:postgresql://localhost/none",
+                        "--DB_USERNAME=u",
+                        "--DB_PASSWORD=p")) {
             var properties = context.getBean(FileProperties.class);
             assertEquals(TEST_KEY, properties.getBootstrapProjectKey());
             assertEquals(StorageMode.FILE, properties.getStorage());
-            assertEquals(StorageMode.FILESYSTEM, properties.getStorageMode());
+            assertFalse(properties.toString().contains(TEST_KEY));
         }
     }
 

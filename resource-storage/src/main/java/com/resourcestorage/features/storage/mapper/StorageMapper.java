@@ -16,6 +16,7 @@ import java.util.Map;
 public interface StorageMapper {
 
     @Mapping(target = "modified", source = "createdAt")
+    @Mapping(target = "bytes", expression = "java(asset.mainBytes())")
     AssetResponse toResponse(FileAsset asset);
 
     /** One size gets {@code url}; multi size gets {@code urls} (sm, md, o). */

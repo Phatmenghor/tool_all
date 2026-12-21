@@ -6,9 +6,9 @@ import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsRes
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.models.FileAsset;
-import com.resourcestorage.features.storage.models.FileAssetData;
+import com.resourcestorage.features.storage.models.FileAssetBase64;
 import com.resourcestorage.features.storage.models.FileAsset.Variant;
-import com.resourcestorage.features.storage.repository.FileAssetDataRepository;
+import com.resourcestorage.features.storage.repository.FileAssetBase64Repository;
 import com.resourcestorage.features.storage.repository.FileAssetRepository;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.StorageMode;
@@ -26,6 +26,7 @@ import java.time.Instant;
 import java.time.YearMonth;
 import java.time.ZoneOffset;
 import java.util.Base64;
+import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.Objects;
 import java.util.UUID;
@@ -37,18 +38,18 @@ import java.util.UUID;
 public class FileWriter {
 
     private final FileAssetRepository assets;
-    private final FileAssetDataRepository assetData;
+    private final FileAssetBase64Repository assetBase64;
     private final FileProperties config;
     private final FileStore files;
     private final StorageMapper mapper;
 
+    /** Saves one image: a single size, or all sizes (sm, md, o) when {@code multiSize} is true. */
     public UploadResponse store(
             String project,
             MultipartFile file,
             EncodedImageVariantsResponse images,
-            boolean batch,
+            boolean multiSize,
             boolean smallOnly) {
-        var primary = images.getPrimary();
         UUID id = UUID.randomUUID();
         Instant created = Instant.now();
 
@@ -57,62 +58,66 @@ public class FileWriter {
         String month = YearMonth.from(created.atZone(ZoneOffset.UTC)).toString();
         String prefix = project + "/" + month + "/" + id;
 
-        // Keep the original name readable but safe
-        String filename =
-                Objects.toString(file.getOriginalFilename(), "image")
-                        .replaceAll("[^\\p{L}\\p{N}. _-]", "_");
-        if (filename.length() > 200) {
-            filename = filename.substring(0, 200);
-        }
-
-        // File mode writes files; database mode keeps base64 in file_asset_data
+        // File mode writes files; database mode keeps base64 in file_asset_base64
         boolean database = config.getStorageMode() == StorageMode.DATABASE;
 
-        // Every stored size goes into one JSON column
-        var variants = new LinkedHashMap<String, Variant>();
-        ImageSize mainSize = smallOnly ? ImageSize.SMALL : ImageSize.MEDIUM;
-        variants.put(mainSize.code(), variant(primary, database ? null : writeFile(prefix + "/" + mainSize.code() + ".jpg", primary.getBytes())));
-
-        // Batch uploads keep three sizes: small, medium and original
-        if (batch) {
-            var small = images.getSmall();
-            var original = images.getOriginal();
-            variants.put(ImageSize.SMALL.code(), variant(small, database ? null : writeFile(prefix + "/sm.jpg", small.getBytes())));
-            variants.put(ImageSize.ORIGINAL.code(), variant(original, database ? null : writeFile(prefix + "/original", original.getBytes())));
+        // Every size to store, in order
+        var sizes = new EnumMap<ImageSize, EncodedImageResponse>(ImageSize.class);
+        sizes.put(smallOnly ? ImageSize.SMALL : ImageSize.MEDIUM, images.getPrimary());
+        if (multiSize) {
+            sizes.put(ImageSize.SMALL, images.getSmall());
+            sizes.put(ImageSize.ORIGINAL, images.getOriginal());
         }
 
-        // Asset row
+        // One JSON entry per size (file mode adds where the file is)
+        var variants = new LinkedHashMap<String, Variant>();
+        sizes.forEach(
+                (size, image) -> {
+                    String fileKey =
+                            database ? null : writeFile(prefix + "/" + fileName(size), image.getBytes());
+                    variants.put(size.code(), new Variant(image.getBytes().length, image.getContentType(), fileKey));
+                });
+
+        // Asset row: one record per image
         var asset = new FileAsset();
         asset.setId(id);
         asset.setCreatedAt(created);
         asset.setProject(project);
-        asset.setFilename(filename);
+        asset.setFilename(cleanFilename(file.getOriginalFilename()));
         asset.setPath("/media/" + prefix);
-        asset.setBytes(primary.getBytes().length);
         asset.setVariants(variants);
 
         var saved = assets.saveAndFlush(asset);
 
-        // Base64 text row, only for database storage
+        // Database mode: one base64 row per size
         if (database) {
-            var data = new FileAssetData();
-            data.setId(saved.getId());
-            data.setCreatedAt(created);
-            data.setBase64Data(base64(primary.getBytes()));
-
-            if (batch) {
-                data.setSmallBase64Data(base64(images.getSmall().getBytes()));
-                data.setOriginalBase64Data(base64(images.getOriginal().getBytes()));
-            }
-
-            assetData.save(data);
+            sizes.forEach((size, image) -> assetBase64.save(base64Row(id, created, size, image)));
         }
 
-        return mapper.toUpload(saved, batch);
+        return mapper.toUpload(saved, multiSize);
     }
 
-    private static Variant variant(EncodedImageResponse image, String fileKey) {
-        return new Variant(image.getBytes().length, image.getContentType(), fileKey);
+    private static FileAssetBase64 base64Row(UUID assetId, Instant created, ImageSize size, EncodedImageResponse image) {
+        var data = new FileAssetBase64();
+        data.setId(UUID.randomUUID());
+        data.setCreatedAt(created);
+        data.setAssetId(assetId);
+        data.setSizeCode(size.code());
+        data.setBase64(base64(image.getBytes()));
+
+        return data;
+    }
+
+    /** sm.jpg, md.jpg and o (the original keeps its own format). */
+    private static String fileName(ImageSize size) {
+        return size == ImageSize.ORIGINAL ? size.code() : size.code() + ".jpg";
+    }
+
+    /** Keep the original name readable but safe. */
+    private static String cleanFilename(String original) {
+        String name = Objects.toString(original, "image").replaceAll("[^\\p{L}\\p{N}. _-]", "_");
+
+        return name.length() > 200 ? name.substring(0, 200) : name;
     }
 
     private String writeFile(String fileKey, byte[] bytes) {
