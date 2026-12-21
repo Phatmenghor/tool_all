@@ -14,5 +14,5 @@ set REDIS_HOST=localhost
 set WORKER_URL=http://localhost:8090
 set DB_USERNAME=shadowtools
 set RESULT_DIR=%ROOT%\data\results
-cd /d "%ROOT%\shadowtools-backend"
+cd /d "%ROOT%\shadowtools\backend"
 mvn spring-boot:run -Dspring-boot.run.profiles=local

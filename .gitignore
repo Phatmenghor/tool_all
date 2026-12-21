@@ -41,3 +41,8 @@ tmp/
 *.tmp
 !/test-suite/fixtures/**/*.sql
 !/testing/**/fixtures/**/*.sql
+
+# Movie / shared storage
+movie/backend/storage/
+resource-storage/storage/
+movie/docs/evidence/target/

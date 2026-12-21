@@ -1,1 +1,0 @@
-ALTER TABLE users ADD COLUMN description VARCHAR(500);

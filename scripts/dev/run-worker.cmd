@@ -9,5 +9,5 @@ if exist "%ROOT%\.env" (
     )
   )
 )
-cd /d "%ROOT%\shadowtools-worker"
-"%ROOT%\shadowtools-worker\.venv\Scripts\python.exe" -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8090
+cd /d "%ROOT%\shadowtools\worker"
+"%ROOT%\shadowtools\worker\.venv\Scripts\python.exe" -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8090
