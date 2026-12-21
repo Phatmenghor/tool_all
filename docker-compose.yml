@@ -1,37 +1,8 @@
-# Profiles: (none) = ShadowTools tools stack, free-api = Free API, movie = ShadowMovies. All share ONE postgres + ONE redis.
-#   scripts/deploy/up.sh infra|tools|movie|free-api|all
-# Full stack: PostgreSQL + Redis (cache/rate limits only, no persistence) + Spring Boot backend + Python PDF worker + Next.js frontend.
-#   cp .env.example .env   # then set the secrets
-#   docker compose up -d --build
-# Only the frontend (3000) and backend API (8081) are published; the worker stays on the internal network.
+# Applications. PostgreSQL, Redis and Resource Storage are global: services/docker-compose.yml (network "shadow-net").
+#   scripts/deploy/up.sh services|tools|free-api|movie|all|down
+# Profiles: (none) = ShadowTools tools stack, free-api = Free API, movie = ShadowMovies.
+# Every app uses the same database user (DB_USERNAME / DB_PASSWORD in .env) on its own database.
 services:
-  postgres:
-    image: postgres:16-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: shadowtools
-      POSTGRES_USER: shadowtools
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
-    volumes:
-      - shadowtools-pg:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U shadowtools -d shadowtools"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  redis:
-    image: redis:7-alpine
-    restart: unless-stopped
-    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}", "--save", "", "--appendonly", "no"]
-    healthcheck:
-      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    environment:
-      REDIS_PASSWORD: ${REDIS_PASSWORD}
-
   worker:
     build: ./shadowtools/worker
     restart: unless-stopped
@@ -53,13 +24,10 @@ services:
     profiles: ["free-api"]
     mem_limit: 768m
     cpus: 1.0
-    depends_on:
-      postgres:
-        condition: service_healthy
     environment:
       FREE_DB_URL: jdbc:postgresql://postgres:5432/shadowtools_free
-      FREE_DB_USER: shadowtools_free
-      FREE_DB_PASSWORD: ${FREE_DB_PASSWORD:-}
+      FREE_DB_USER: ${DB_USERNAME:-postgres}
+      FREE_DB_PASSWORD: ${DB_PASSWORD}
       FREE_BRIDGE: ${FREE_BRIDGE:-}
       FREE_ORIGIN: ${FREE_ORIGIN:-http://localhost:3000}
     ports:
@@ -75,11 +43,7 @@ services:
     build: ./shadowtools/backend
     restart: unless-stopped
     depends_on:
-      postgres:
-        condition: service_healthy
       worker:
-        condition: service_healthy
-      redis:
         condition: service_healthy
     environment:
       FREE_BRIDGE: ${FREE_BRIDGE:-}
@@ -89,7 +53,7 @@ services:
       REDIS_PASSWORD: ${REDIS_PASSWORD}
       DB_HOST: postgres
       DB_NAME: shadowtools
-      DB_USERNAME: shadowtools
+      DB_USERNAME: ${DB_USERNAME:-postgres}
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (64+ chars) in .env}
       WORKER_URL: http://worker:8090
@@ -132,53 +96,30 @@ services:
     ports:
       - "${FRONTEND_PORT:-3000}:3000"
 
-  # ---- ShadowMovies (profile "movie"): shares the postgres + redis above (own database "movie", own Redis key prefix) ----
+  # ---- ShadowMovies (profile "movie"): own database "movie", own Redis key prefix ----
   movie-backend:
     build: ./movie/backend
     profiles: ["movie"]
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: ${MOVIE_PROFILE:-prod}
       DB_HOST: postgres
       DB_NAME: movie
-      DB_USER: movie
-      DB_PASSWORD: ${MOVIE_DB_PASSWORD:-movie-local-db-password}
+      DB_USER: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
       REDIS_HOST: redis
       REDIS_PASSWORD: ${REDIS_PASSWORD}
       CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-90}
       JWT_SECRET: ${MOVIE_JWT_SECRET:-shadowmovies-local-development-jwt-signing-only}
       MEDIA_KEY: ${MEDIA_KEY:-shadowmovies-local-project-key-development-only}
-      MEDIA_MIDDLEWARE_URL: http://movie-media:8081
+      MEDIA_MIDDLEWARE_URL: http://resource-storage:8081
       MEDIA_PROJECT: movie
       APP_ADMIN_EMAIL: ${MOVIE_ADMIN_EMAIL:-admin@movie.local}
       APP_ADMIN_PASSWORD: ${MOVIE_ADMIN_PASSWORD:-change-me-local}
     ports:
       - "127.0.0.1:${MOVIE_BACKEND_PORT:-8381}:8081"
-
-  movie-media:
-    build: ./resource-storage
-    profiles: ["movie"]
-    restart: unless-stopped
-    depends_on:
-      movie-backend:
-        condition: service_healthy
-    environment:
-      STORAGE_DB_URL: jdbc:postgresql://postgres:5432/movie
-      STORAGE_DB_USER: movie
-      STORAGE_DB_PASSWORD: ${MOVIE_DB_PASSWORD:-movie-local-db-password}
-      STORAGE_MANAGE_SCHEMA: "false"
-      STORAGE_ADMIN_KEY: ${STORAGE_ADMIN_KEY:-shadowmovies-local-storage-admin-development-only}
-      STORAGE_BOOTSTRAP_PROJECT_KEY: ${MEDIA_KEY:-shadowmovies-local-project-key-development-only}
-      MEDIA_STORAGE_ROOT: /app/storage
-    volumes:
-      - movie-storage:/app/storage
-    ports:
-      - "127.0.0.1:${MOVIE_MEDIA_PORT:-8390}:8081"
+    healthcheck:
+      interval: 5s
 
   movie-frontend:
     build: ./movie/frontend
@@ -190,11 +131,14 @@ services:
     environment:
       PUBLIC_SITE_URL: ${MOVIE_SITE_URL:-http://localhost:3300}
       BACKEND_API_URL: http://movie-backend:8081
-      MEDIA_MIDDLEWARE_URL: http://movie-media:8081
+      MEDIA_MIDDLEWARE_URL: http://resource-storage:8081
     ports:
       - "127.0.0.1:${MOVIE_FRONTEND_PORT:-3300}:3000"
 
 volumes:
-  movie-storage:
-  shadowtools-pg:
   shadowtools-results:
+
+networks:
+  default:
+    name: shadow-net
+    external: true

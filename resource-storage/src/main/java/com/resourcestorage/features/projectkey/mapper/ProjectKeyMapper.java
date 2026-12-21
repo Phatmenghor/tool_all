@@ -13,14 +13,12 @@ import org.mapstruct.Named;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 import org.mapstruct.ReportingPolicy;
 
-import java.util.List;
 import java.util.Locale;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface ProjectKeyMapper {
     ProjectKeyResponse toResponse(ProjectKeyEntity project);
 
-    List<ProjectKeyResponse> toResponses(List<ProjectKeyEntity> projects);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)

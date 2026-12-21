@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
-# Idempotent: create the extra databases/roles on the shared postgres (shadowtools stays untouched).
+# Idempotent: create each project's database on the global postgres (all use the one DB_USERNAME user).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 [ -f .env ] && set -a && . ./.env && set +a
-psql_() { docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U shadowtools -d postgres "$@"; }
-make_db() { # name user password
-  psql_ -tAc "SELECT 1 FROM pg_roles WHERE rolname='$2'" | grep -q 1 || psql_ -c "CREATE ROLE $2 LOGIN PASSWORD '$3'"
-  psql_ -tAc "SELECT 1 FROM pg_database WHERE datname='$1'" | grep -q 1 || psql_ -c "CREATE DATABASE $1 OWNER $2"
-  echo "==> database $1 ready"
-}
-make_db movie movie "${MOVIE_DB_PASSWORD:-movie-local-db-password}"
-make_db shadowtools_free shadowtools_free "${FREE_DB_PASSWORD:-free-local-db-password}"
+SVC=(docker compose -f services/docker-compose.yml --env-file .env)
+for db in shadowtools movie shadowtools_free; do
+  "${SVC[@]}" exec -T postgres psql -U "${DB_USERNAME:-postgres}" -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$db'" | grep -q 1 \
+    || "${SVC[@]}" exec -T postgres psql -U "${DB_USERNAME:-postgres}" -d postgres -c "CREATE DATABASE $db"
+  echo "==> database $db ready"
+done

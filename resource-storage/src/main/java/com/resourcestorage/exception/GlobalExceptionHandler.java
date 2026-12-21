@@ -4,9 +4,7 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.exc.MismatchedInputException;
 import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
-import com.resourcestorage.shared.constant.HttpErrorCode;
 import com.resourcestorage.shared.dto.ApiResponse;
-import com.resourcestorage.shared.dto.ErrorDetails;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletResponse;
@@ -38,6 +36,7 @@ import org.springframework.web.bind.MissingRequestCookieException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -53,7 +52,8 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 
 @Slf4j
-public abstract class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
+@RestControllerAdvice
+public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     protected String errorCode(HttpStatusCode status, Exception error, WebRequest request) {
         if (error instanceof ApiException explicit) return explicit.code().name();
         return HttpErrorCode.of(status).name();

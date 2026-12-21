@@ -9,9 +9,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.resourcestorage.exception.ErrorPathController;
 import com.resourcestorage.exception.GlobalExceptionHandler;
-import com.resourcestorage.exception.ApiErrors;
+import com.resourcestorage.exception.GlobalExceptionHandler;
 import com.resourcestorage.exception.ApiException;
-import com.resourcestorage.shared.constant.HttpErrorCode;
+import com.resourcestorage.exception.HttpErrorCode;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.RequestDispatcher;
@@ -68,7 +68,7 @@ class GlobalErrorHandlerTest {
 
     @BeforeEach
     void setUp() {
-        mvc = mvcWith(new ApiErrors());
+        mvc = mvcWith(new GlobalExceptionHandler());
     }
 
     @Test

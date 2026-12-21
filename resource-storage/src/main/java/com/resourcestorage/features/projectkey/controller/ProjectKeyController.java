@@ -6,6 +6,7 @@ import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateReque
 import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
 import com.resourcestorage.features.projectkey.service.ProjectKeyService;
 import com.resourcestorage.shared.dto.ApiResponse;
+import com.resourcestorage.shared.dto.PaginationResponse;
 
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
@@ -26,7 +27,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -38,9 +38,9 @@ public class ProjectKeyController {
     private final ProjectKeyService projects;
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<ProjectKeyResponse>>> list(
+    public ResponseEntity<ApiResponse<PaginationResponse<ProjectKeyResponse>>> getAll(
             @Valid @ModelAttribute ProjectKeyFilterRequest filter) {
-        var result = projects.list(filter);
+        var result = projects.getAll(filter);
 
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.noStore())

@@ -63,7 +63,7 @@ public class MediaController {
 
     @SecurityRequirement(name = "projectKey")
     @GetMapping(API_PATH)
-    public ApiResponse<PaginationResponse<AssetResponse>> list(
+    public ApiResponse<PaginationResponse<AssetResponse>> getAll(
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key,
             @Valid @ModelAttribute AssetFilterRequest filter) {
         return ApiResponse.success(

@@ -1,7 +1,7 @@
 package com.resourcestorage.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.resourcestorage.exception.ApiErrors;
+import com.resourcestorage.exception.GlobalExceptionHandler;
 import com.resourcestorage.shared.constant.StorageHeaders;
 
 import jakarta.servlet.DispatcherType;
@@ -46,7 +46,7 @@ class StorageSecurity {
     SecurityFilterChain storageRoutes(
             HttpSecurity http,
             ObjectMapper mapper,
-            ApiErrors apiErrors,
+            GlobalExceptionHandler apiErrors,
             @Value("${app.storage.admin-key}") String adminKey)
             throws Exception {
         byte[] secret = adminKey.getBytes(StandardCharsets.UTF_8);

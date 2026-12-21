@@ -12,7 +12,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.resourcestorage.exception.ApiErrors;
+import com.resourcestorage.exception.GlobalExceptionHandler;
 import com.resourcestorage.exception.ApiException;
 import com.resourcestorage.features.projectkey.controller.ProjectKeyController;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
@@ -89,10 +89,10 @@ class ProjectKeyTest {
                                     ReflectionTestUtils.invokeMethod(project, "prePersist");
                                     return project;
                                 });
-        var service = new ProjectKeyServiceImpl(repository, mapper, keyGenerator);
+        var service = new ProjectKeyServiceImpl(repository, mapper, keyGenerator, new com.resourcestorage.shared.mapper.PaginationMapper());
         var mvc =
                 MockMvcBuilders.standaloneSetup(new ProjectKeyController(service))
-                        .setControllerAdvice(new ApiErrors())
+                        .setControllerAdvice(new GlobalExceptionHandler())
                         .build();
 
         var response =
@@ -163,7 +163,6 @@ class ProjectKeyTest {
         assertEquals(json.valueToTree(project.getCreatedAt()), body.get("createdAt"));
         assertFalse(response.toString().contains(key));
         assertEquals(response, json.treeToValue(body, ProjectKeyResponse.class));
-        assertEquals(List.of(response), mapper.toResponses(List.of(project)));
     }
 
     @Test
@@ -331,7 +330,7 @@ class ProjectKeyTest {
                                             ? Optional.of(project)
                                             : Optional.empty();
                                 });
-        return new ProjectKeyServiceImpl(repository, mapper, new ProjectKeyGenerator());
+        return new ProjectKeyServiceImpl(repository, mapper, new ProjectKeyGenerator(), new com.resourcestorage.shared.mapper.PaginationMapper());
     }
 
     private ProjectKeyEntity testProject() {

@@ -1,6 +1,6 @@
 package com.resourcestorage.exception;
 
-import com.resourcestorage.shared.constant.HttpErrorCode;
+import com.resourcestorage.exception.HttpErrorCode;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;

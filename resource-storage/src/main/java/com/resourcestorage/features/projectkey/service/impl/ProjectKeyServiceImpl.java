@@ -8,8 +8,10 @@ import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
 import com.resourcestorage.features.projectkey.mapper.ProjectKeyMapper;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.projectkey.service.ProjectKeyService;
-import com.resourcestorage.shared.pagination.PaginationUtils;
 import com.resourcestorage.features.projectkey.specification.ProjectKeySpecification;
+import com.resourcestorage.shared.dto.PaginationResponse;
+import com.resourcestorage.shared.mapper.PaginationMapper;
+import com.resourcestorage.shared.pagination.PaginationUtils;
 import com.resourcestorage.shared.component.ProjectKeyGenerator;
 
 import lombok.RequiredArgsConstructor;
@@ -18,30 +20,27 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class ProjectKeyServiceImpl implements ProjectKeyService {
 
-    private static final Map<String, String> SORT =
-            Map.of("createdAt", "createdAt", "name", "name", "code", "code");
-
     private final ProjectKeyRepository projects;
     private final ProjectKeyMapper mapper;
     private final ProjectKeyGenerator keyGenerator;
+    private final PaginationMapper pagination;
 
     @Override
     @Transactional(readOnly = true)
-    public List<ProjectKeyResponse> list(ProjectKeyFilterRequest filter) {
-        var records =
+    public PaginationResponse<ProjectKeyResponse> getAll(ProjectKeyFilterRequest filter) {
+        // Newest first; the repository query owns the ordering
+        var page =
                 projects.findAll(
                         ProjectKeySpecification.filter(filter),
-                        PaginationUtils.createSort(filter, SORT, "createdAt", "id"));
+                        PaginationUtils.createPageable(filter));
 
-        return mapper.toResponses(records);
+        return pagination.toPaginationResponse(page.map(mapper::toResponse));
     }
 
     @Override

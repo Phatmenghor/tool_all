@@ -1,0 +1,69 @@
+# Global shared services for every project: one PostgreSQL, one Redis, one Resource Storage.
+#   docker compose -f services/docker-compose.yml --env-file .env up -d --build --wait
+# Apps (shadowtools, movie) join the shared network "shadow-net" and reach these by service name.
+name: shadow-services
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: postgres
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  resource-storage:
+    build: ../resource-storage
+    image: shadow/resource-storage
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${STORAGE_PROFILE:-prod}   # containers log to stdout only
+      STORAGE_DB_URL: jdbc:postgresql://postgres:5432/movie
+      STORAGE_DB_USER: ${DB_USERNAME:-postgres}
+      STORAGE_DB_PASSWORD: ${DB_PASSWORD}
+      STORAGE_MANAGE_SCHEMA: "false"
+      STORAGE_ADMIN_KEY: ${STORAGE_ADMIN_KEY:-shadowmovies-local-storage-admin-development-only}
+      STORAGE_BOOTSTRAP_PROJECT_KEY: ${MEDIA_KEY:-shadowmovies-local-project-key-development-only}
+      MEDIA_STORAGE_ROOT: /app/storage
+    volumes:
+      - storage-data:/app/storage
+    ports:
+      - "127.0.0.1:${STORAGE_PORT:-8390}:8081"
+
+volumes:
+  pg-data:
+    external: true
+    name: tool_all_shadowtools-pg
+  storage-data:
+    external: true
+    name: tool_all_movie-storage
+
+networks:
+  default:
+    name: shadow-net

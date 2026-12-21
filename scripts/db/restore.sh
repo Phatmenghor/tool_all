@@ -4,5 +4,5 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 f="${1:?usage: restore.sh <dump.sql>}"; [ -f "$f" ] || { echo "!! $f not found" >&2; exit 1; }
 read -r -p "This REPLACES the current database with $f. Type yes: " a; [ "$a" = yes ] || exit 1
-docker compose exec -T postgres psql -U "${DB_USERNAME:-shadowtools}" -d "${DB_NAME:-shadowtools}" < "$f"
+docker compose -f services/docker-compose.yml --env-file .env exec -T postgres psql -U "${DB_USERNAME:-postgres}" -d "${DB_NAME:-shadowtools}" < "$f"
 echo "==> Restored"

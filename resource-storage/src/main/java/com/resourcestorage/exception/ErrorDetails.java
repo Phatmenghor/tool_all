@@ -1,4 +1,4 @@
-package com.resourcestorage.shared.dto;
+package com.resourcestorage.exception;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 

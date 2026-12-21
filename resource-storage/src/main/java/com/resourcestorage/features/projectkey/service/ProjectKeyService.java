@@ -4,12 +4,12 @@ import com.resourcestorage.features.projectkey.dto.filter.ProjectKeyFilterReques
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateRequest;
 import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
+import com.resourcestorage.shared.dto.PaginationResponse;
 
-import java.util.List;
 import java.util.UUID;
 
 public interface ProjectKeyService {
-    List<ProjectKeyResponse> list(ProjectKeyFilterRequest filter);
+    PaginationResponse<ProjectKeyResponse> getAll(ProjectKeyFilterRequest filter);
 
     ProjectKeyResponse getById(UUID id);
 

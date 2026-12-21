@@ -13,14 +13,14 @@ import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsRes
 import com.resourcestorage.features.storage.dto.response.StoredImageResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.MediaMapper;
+import com.resourcestorage.features.storage.specification.MediaAssetSpecification;
 import com.resourcestorage.features.storage.models.MediaAsset;
 import com.resourcestorage.features.storage.models.MediaAssetData;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
 import com.resourcestorage.features.storage.repository.MediaAssetRepository;
 import com.resourcestorage.features.storage.service.MediaService;
-import com.resourcestorage.features.storage.specification.MediaAssetSpecification;
 import com.resourcestorage.shared.component.ProjectKeyGuard;
-import com.resourcestorage.shared.constant.HttpErrorCode;
+import com.resourcestorage.exception.HttpErrorCode;
 import com.resourcestorage.shared.dto.PaginationResponse;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.StorageMode;
@@ -55,9 +55,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Slf4j
 public class MediaServiceImpl implements MediaService {
-
-    private static final Map<String, String> SORT =
-            Map.of("path", "path", "size", "bytes", "bytes", "bytes", "modified", "createdAt");
 
     private final ProjectKeyGuard projectKeys;
     private final MediaAssetRepository assets;
@@ -113,9 +110,12 @@ public class MediaServiceImpl implements MediaService {
         byte[] bytes = primary.getBytes();
         UUID id = UUID.randomUUID();
         Instant created = Instant.now();
+
+        // Public path: /media/{project}/{yyyy-MM}/{id}
         String month = YearMonth.from(created.atZone(ZoneOffset.UTC)).toString();
         String prefix = project + "/" + month + "/" + id;
 
+        // Keep the original name readable but safe
         String filename =
                 Objects.toString(file.getOriginalFilename(), "image")
                         .replaceAll("[^\\p{L}\\p{N}. _-]", "_");
@@ -123,6 +123,7 @@ public class MediaServiceImpl implements MediaService {
             filename = filename.substring(0, 200);
         }
 
+        // Asset row
         var asset = new MediaAsset();
         asset.setId(id);
         asset.setCreatedAt(created);
@@ -132,20 +133,26 @@ public class MediaServiceImpl implements MediaService {
         asset.setContentType(primary.getContentType());
         asset.setBytes(bytes.length);
         storeDimensions(asset, smallOnly ? ImageSize.SMALL : ImageSize.MEDIUM, primary);
+
+        // Batch uploads keep three versions: small, large and original
         if (batch) {
             storeDimensions(asset, ImageSize.SMALL, images.getSmall());
             storeDimensions(asset, ImageSize.ORIGINAL, images.getOriginal());
         }
 
+        // File mode writes a file; database mode keeps the bytes in media_asset_data
         boolean database = config.getStorageMode() == StorageMode.DATABASE;
         if (!database) asset.setFileKey(writeFile(prefix + ".jpg", bytes));
 
         var saved = database || batch ? assets.saveAndFlush(asset) : assets.save(asset);
+
+        // Extra payload row: database bytes and/or batch variants
         if (database || batch) {
             var data = new MediaAssetData();
             data.setId(saved.getId());
             data.setCreatedAt(created);
             if (database) data.setBase64Data(base64(bytes));
+
             if (batch) {
                 data.setOriginalContentType(images.getOriginal().getContentType());
                 if (database) {
@@ -158,6 +165,7 @@ public class MediaServiceImpl implements MediaService {
             }
             assetData.save(data);
         }
+
         return mapper.toUpload(saved, batch);
     }
 
@@ -220,6 +228,7 @@ public class MediaServiceImpl implements MediaService {
                         .orElseThrow(() -> ApiException.notFound("Image not found"));
 
         try {
+            // Small/original variants live in their own payload row
             var payload =
                     switch (request.getSize()) {
                         case SMALL -> assetData.small(asset.getId());
@@ -227,6 +236,7 @@ public class MediaServiceImpl implements MediaService {
                         case MEDIUM ->
                                 java.util.Optional.<MediaAssetDataRepository.VariantPayload>empty();
                     };
+
             if (payload.isPresent()) {
                 var variant = payload.get();
                 return image(
@@ -234,8 +244,12 @@ public class MediaServiceImpl implements MediaService {
                         variant.getContentType(),
                         readBytes(variant.getFileKey(), variant.getBase64()));
             }
-            if (request.getSize() == ImageSize.ORIGINAL)
+
+            if (request.getSize() == ImageSize.ORIGINAL) {
                 throw ApiException.notFound("Original image not found");
+            }
+
+            // Main image: file first, then database bytes
             byte[] bytes =
                     asset.getFileKey() != null
                             ? files.read(asset.getFileKey())
@@ -247,6 +261,7 @@ public class MediaServiceImpl implements MediaService {
                                                     () ->
                                                             ApiException.notFound(
                                                                     "Image not found")));
+
             return image(asset.getId(), asset.getContentType(), bytes);
         } catch (NoSuchFileException error) {
             throw ApiException.notFound("Image not found");
@@ -258,10 +273,11 @@ public class MediaServiceImpl implements MediaService {
     @Override
     @Transactional(readOnly = true)
     public PaginationResponse<AssetResponse> mediaAssets(String project, AssetFilterRequest filter) {
+        // Newest first (default sort in PaginationUtils)
         var page =
                 assets.findAll(
                         MediaAssetSpecification.filter(project, filter),
-                        PaginationUtils.createPageable(filter, SORT, "createdAt", "id"));
+                        PaginationUtils.createPageable(filter));
 
         return pagination.toPaginationResponse(page.map(mapper::toResponse));
     }

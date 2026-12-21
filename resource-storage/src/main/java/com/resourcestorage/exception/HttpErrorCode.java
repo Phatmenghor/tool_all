@@ -1,4 +1,4 @@
-package com.resourcestorage.shared.constant;
+package com.resourcestorage.exception;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
