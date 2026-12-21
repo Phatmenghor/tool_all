@@ -14,6 +14,6 @@ public interface StorageMapper {
     @Mapping(target = "modified", source = "createdAt")
     AssetResponse toResponse(FileAsset asset);
 
-    @Mapping(target = "relativePath", source = "path")
+    @Mapping(target = "url", source = "path")
     UploadResponse toUpload(FileAsset asset);
 }

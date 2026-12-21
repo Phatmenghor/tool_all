@@ -65,10 +65,10 @@ class StorageServiceTest {
     void storesAndReadsOneBase64Jpeg() throws IOException {
         var media = service(StorageMode.DATABASE);
         var uploaded = media.upload(PROJECT, new UploadImageRequest(png(), VariantMode.SMALL));
-        var asset = saved(uploaded.getRelativePath());
+        var asset = saved(uploaded.getUrl());
         assertEquals(1, projectChecks);
         assertNull(asset.variant(ImageSize.SMALL).orElseThrow().getFileKey());
-        assertEquals(asset.getPath(), uploaded.getRelativePath());
+        assertEquals(asset.getPath(), uploaded.getUrl());
 
         var data = payloads.get(asset.getId());
         String base64 = data.getBase64Data();
@@ -113,13 +113,13 @@ class StorageServiceTest {
             var uploaded = media.uploadAll(PROJECT, new UploadImagesRequest(List.of(input, input)));
             assertEquals(1, projectChecks);
             assertEquals(2, uploaded.size());
-            var first = saved(uploaded.getFirst().getRelativePath());
-            var second = saved(uploaded.getLast().getRelativePath());
+            var first = saved(uploaded.getFirst().getUrl());
+            var second = saved(uploaded.getLast().getUrl());
             var month = YearMonth.from(first.getCreatedAt().atZone(ZoneOffset.UTC));
             String key = PROJECT + "/" + month + "/" + first.getId() + "/md.jpg";
             assertEquals(key, first.variant(ImageSize.MEDIUM).orElseThrow().getFileKey());
             assertEquals(3, first.getVariants().size());
-            assertEquals(first.getPath(), uploaded.getFirst().getRelativePath());
+            assertEquals(first.getPath(), uploaded.getFirst().getUrl());
             assertEquals("/media/" + key.substring(0, key.length() - "/md.jpg".length()), first.getPath());
             assertEquals(0, payloads.size()); // file mode keeps no base64 rows
 
