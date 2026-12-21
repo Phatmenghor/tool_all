@@ -8,7 +8,7 @@ import { styleTableSheet } from "@/lib/excel-style";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "@cantoo/pdf-lib";
 import { encodePng, extractImagesFromPdf } from "./extract-images-engine";
 import { extractTablesFromPdf, DEFAULT_EXTRACT_TABLES_OPTIONS, type ExtractedPdfTable } from "@/tools/engines/extract-pdf-tables";
-import { orientationFor, paperSize, PAPER_SIZES, extractPdfPagesText, pdfBlob, renderPdfPagesToImages, stemOf, type PaperSizePreset, type RenderedPageImage } from "./pdf-shared";
+import { orientationFor, paperSize, extractPdfPagesText, pdfBlob, renderPdfPagesToImages, stemOf, type PaperSizePreset, type RenderedPageImage } from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
 
 const readBytes = async (b: Blob): Promise<Uint8Array> => {

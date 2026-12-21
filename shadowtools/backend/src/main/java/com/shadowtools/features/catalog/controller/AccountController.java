@@ -28,12 +28,14 @@ public class AccountController {
 
     @GetMapping("/favorites")
     public ResponseEntity<ApiResponse<List<ToolSummary>>> favorites() {
-        return ResponseEntity.ok(ApiResponse.success("Favorites retrieved successfully", favoriteService.list()));
+        return ResponseEntity.ok(
+                ApiResponse.success("Favorites retrieved successfully", favoriteService.list()));
     }
 
     @PutMapping("/favorites/{toolId}")
     public ResponseEntity<ApiResponse<ToolSummary>> addFavorite(@PathVariable UUID toolId) {
-        return ResponseEntity.ok(ApiResponse.success("Added to favorites", favoriteService.add(toolId)));
+        return ResponseEntity.ok(
+                ApiResponse.success("Added to favorites", favoriteService.add(toolId)));
     }
 
     @DeleteMapping("/favorites/{toolId}")
@@ -42,9 +44,14 @@ public class AccountController {
         return ResponseEntity.ok(ApiResponse.success("Removed from favorites"));
     }
 
-    /** Processing history (metadata only: result files are deleted after a short retention window). */
+    /**
+     * Processing history (metadata only: result files are deleted after a short retention window).
+     */
     @PostMapping("/jobs/all")
-    public ResponseEntity<ApiResponse<PaginationResponse<JobResponse>>> jobs(@Valid @RequestBody JobFilterRequest filter) {
-        return ResponseEntity.ok(ApiResponse.success("Processing history retrieved successfully", jobService.myJobs(filter)));
+    public ResponseEntity<ApiResponse<PaginationResponse<JobResponse>>> jobs(
+            @Valid @RequestBody JobFilterRequest filter) {
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Processing history retrieved successfully", jobService.myJobs(filter)));
     }
 }

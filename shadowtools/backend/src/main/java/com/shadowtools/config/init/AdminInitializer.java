@@ -13,7 +13,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Creates the first ADMIN account from configuration when none exists. Never overwrites an existing user. */
+/**
+ * Creates the first ADMIN account from configuration when none exists. Never overwrites an existing
+ * user.
+ */
 @Component
 @Order(1)
 @RequiredArgsConstructor
@@ -36,7 +39,11 @@ public class AdminInitializer implements ApplicationRunner {
         admin.setDisplayName("Administrator");
         admin.setPassword(passwordEncoder.encode(init.getAdminPassword()));
         // the seeded system role with admin access
-        admin.setRole(roleRepository.findByCodeIgnoreCaseAndIsDeletedFalse("ADMIN").orElseThrow().getCode());
+        admin.setRole(
+                roleRepository
+                        .findByCodeIgnoreCaseAndIsDeletedFalse("ADMIN")
+                        .orElseThrow()
+                        .getCode());
         admin.setStatus(Status.ACTIVE);
         userRepository.save(admin);
         log.info("Created initial admin account: {}", init.getAdminEmail());

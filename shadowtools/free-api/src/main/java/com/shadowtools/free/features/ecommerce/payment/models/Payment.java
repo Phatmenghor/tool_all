@@ -9,9 +9,12 @@ import static com.shadowtools.free.shared.enums.ResourceConstraint.*;
 
 @Getter
 @Setter
-@Resource(value = "ecommerce/payments", constraints = {TOTAL})
+@Resource(
+        value = "ecommerce/payments",
+        constraints = {TOTAL})
 public class Payment extends BaseEntity {
     private Number total;
+
     @Relation("ecommerce/orders")
     private Long orderId;
 }

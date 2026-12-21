@@ -12,6 +12,7 @@ public class EngineRegistry {
         return SLIDE_RENDERER.equals(code) || "free-api".equals(code);
     }
 
+    /** Resolves a registered engine to the worker route or raises a public error. */
     public String requireWorkerSlug(String code) {
         if (!SLIDE_RENDERER.equals(code)) {
             throw BusinessException.unprocessable("Unknown or unregistered engine code: " + code);

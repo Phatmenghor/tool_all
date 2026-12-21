@@ -19,8 +19,9 @@ public class CheckoutController {
     private final CheckoutService service;
 
     @PostMapping
-    @Operation(operationId="post_api_v1_ecommerce_checkout")
-    public ResponseEntity<? extends ApiResponse<?>> create(@RequestBody(required=false) ObjectNode body, HttpServletRequest request) {
+    @Operation(operationId = "post_api_v1_ecommerce_checkout")
+    public ResponseEntity<? extends ApiResponse<?>> create(
+            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
         return service.execute(body, request);
     }
 }

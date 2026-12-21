@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Exposes search and pagination over the audit trail. */
 @RestController
 @RequestMapping("/api/v1/admin/audit-logs")
 @RequiredArgsConstructor
@@ -24,7 +25,10 @@ public class AuditLogController {
     private final AuditLogService auditLogService;
 
     @PostMapping("/all")
-    public ResponseEntity<ApiResponse<PaginationResponse<AuditLogResponse>>> getAll(@Valid @RequestBody AuditLogFilterRequest filter) {
-        return ResponseEntity.ok(ApiResponse.success("Audit logs retrieved successfully", auditLogService.getAll(filter)));
+    public ResponseEntity<ApiResponse<PaginationResponse<AuditLogResponse>>> getAll(
+            @Valid @RequestBody AuditLogFilterRequest filter) {
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Audit logs retrieved successfully", auditLogService.getAll(filter)));
     }
 }

@@ -313,7 +313,7 @@ describe("default test files exist for every category", () => {
   });
 
   it("serves shared sample folders safely", () => {
-    expect(resolveSafeTestFilePath("sample-data", "sample.csv", rootDir)).toBeTruthy();
+    expect(resolveSafeTestFilePath("sample-root", "sample.csv", rootDir)).toBeTruthy();
     expect(resolveSafeTestFilePath("sample-data", "../sample.pdf", rootDir)).toBeNull();
   });
 });

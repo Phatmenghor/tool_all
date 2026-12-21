@@ -3,12 +3,6 @@ export interface LoginCredentialsRequest {
   password: string;
 }
 
-export interface RegisterRequest {
-  email: string;
-  displayName: string;
-  password: string;
-}
-
 export interface UpdateProfileRequest {
   displayName?: string;
   avatarUrl?: string;

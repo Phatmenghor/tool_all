@@ -2,9 +2,12 @@ package com.resourcestorage.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.resourcestorage.exception.GlobalExceptionHandler;
+import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
+import com.resourcestorage.features.storage.controller.ProjectKeyFilter;
 
 import jakarta.servlet.DispatcherType;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,10 +25,12 @@ import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.servlet.HandlerExceptionResolver;
 
 import java.util.List;
 
@@ -78,7 +83,11 @@ class StorageSecurity {
 
     @Bean
     SecurityFilterChain storageRoutes(
-            HttpSecurity http, ObjectMapper mapper, GlobalExceptionHandler apiErrors)
+            HttpSecurity http,
+            ObjectMapper mapper,
+            GlobalExceptionHandler apiErrors,
+            ProjectKeyGuard projectKeys,
+            @Qualifier("handlerExceptionResolver") HandlerExceptionResolver exceptionResolver)
             throws Exception {
         return http.csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
@@ -129,6 +138,9 @@ class StorageSecurity {
                                         .permitAll()
                                         .anyRequest()
                                         .denyAll())
+                .addFilterAfter(
+                        new ProjectKeyFilter(projectKeys, exceptionResolver),
+                        AuthorizationFilter.class)
                 .build();
     }
 }

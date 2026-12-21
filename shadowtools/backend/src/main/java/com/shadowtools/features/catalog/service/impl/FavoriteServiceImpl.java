@@ -8,7 +8,6 @@ import com.shadowtools.features.catalog.models.ToolDefinition;
 import com.shadowtools.features.catalog.repository.FavoriteToolRepository;
 import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
 import com.shadowtools.features.catalog.service.FavoriteService;
-import com.shadowtools.features.catalog.service.ToolUsability;
 import com.shadowtools.features.jobs.service.WorkerClient;
 import com.shadowtools.security.SecurityUtils;
 import java.util.List;
@@ -18,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Manages saved tools for the signed-in account. */
 @Service
 @RequiredArgsConstructor
 @Transactional
@@ -33,7 +33,9 @@ public class FavoriteServiceImpl implements FavoriteService {
     @Transactional(readOnly = true)
     public List<ToolSummary> list() {
         Map<String, Boolean> avail = workerClient.availableTools();
-        return favoriteRepository.findByUserIdOrderByCreatedAtDesc(securityUtils.currentUserId()).stream()
+        return favoriteRepository
+                .findByUserIdOrderByCreatedAtDesc(securityUtils.currentUserId())
+                .stream()
                 .map(f -> catalogMapper.toSummary(f.getTool(), avail, false, null, null))
                 .toList();
     }
@@ -41,7 +43,10 @@ public class FavoriteServiceImpl implements FavoriteService {
     @Override
     public ToolSummary add(UUID toolId) {
         UUID uid = securityUtils.currentUserId();
-        ToolDefinition tool = toolRepository.findByIdAndIsDeletedFalse(toolId).orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        ToolDefinition tool =
+                toolRepository
+                        .findByIdAndIsDeletedFalse(toolId)
+                        .orElseThrow(() -> BusinessException.notFound("Tool not found"));
         if (!favoriteRepository.existsByUserIdAndToolId(uid, toolId)) {
             FavoriteTool f = new FavoriteTool();
             f.setUserId(uid);
@@ -53,9 +58,8 @@ public class FavoriteServiceImpl implements FavoriteService {
 
     @Override
     public void remove(UUID toolId) {
-        favoriteRepository.findByUserIdAndToolId(securityUtils.currentUserId(), toolId).ifPresent(favoriteRepository::delete);
+        favoriteRepository
+                .findByUserIdAndToolId(securityUtils.currentUserId(), toolId)
+                .ifPresent(favoriteRepository::delete);
     }
-
-
-
 }

@@ -30,6 +30,10 @@ services:
       FREE_DB_PASSWORD: ${DB_PASSWORD}
       FREE_BRIDGE: ${FREE_BRIDGE:-}
       FREE_ORIGIN: ${FREE_ORIGIN:-http://localhost:3000}
+      MEDIA_MIDDLEWARE_URL: ${MEDIA_MIDDLEWARE_URL:-http://resource-storage:8081}
+      MEDIA_PROJECT: ${SHADOWTOOLS_MEDIA_PROJECT:-shadowtools}
+      MEDIA_KEY: ${SHADOWTOOLS_MEDIA_KEY:?set SHADOWTOOLS_MEDIA_KEY in .env}
+      MEDIA_PUBLIC_URL: ${MEDIA_PUBLIC_URL:-http://localhost:8390}
     ports:
       - "127.0.0.1:8082:8082"
     healthcheck:
@@ -48,6 +52,10 @@ services:
     environment:
       FREE_BRIDGE: ${FREE_BRIDGE:-}
       FREE_INTERNAL_URL: http://free-api:8082
+      MEDIA_MIDDLEWARE_URL: ${MEDIA_MIDDLEWARE_URL:-http://resource-storage:8081}
+      MEDIA_PROJECT: ${SHADOWTOOLS_MEDIA_PROJECT:-shadowtools}
+      MEDIA_KEY: ${SHADOWTOOLS_MEDIA_KEY:?set SHADOWTOOLS_MEDIA_KEY in .env}
+      MEDIA_PUBLIC_URL: ${MEDIA_PUBLIC_URL:-http://localhost:8390}
       SPRING_PROFILES_ACTIVE: prod
       REDIS_HOST: redis
       REDIS_PASSWORD: ${REDIS_PASSWORD}
@@ -87,6 +95,7 @@ services:
         NEXT_PUBLIC_API_BASE_URL: ${PUBLIC_API_URL:-http://localhost:8081}
         NEXT_PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:3000}
         NEXT_PUBLIC_SITE_NAME: ${SITE_NAME:-ShadowTools}
+        NEXT_PUBLIC_MEDIA_URL: ${MEDIA_PUBLIC_URL:-http://localhost:8390}
         NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
     restart: unless-stopped
     depends_on:

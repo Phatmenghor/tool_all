@@ -1,5 +1,6 @@
 package com.shadowtools.features.catalog.service.impl;
 
+import com.shadowtools.features.catalog.component.CatalogLookup;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.admin.service.AuditLogService;
 import com.shadowtools.features.catalog.dto.ToolContentDtos.FaqItemDto;
@@ -13,7 +14,6 @@ import com.shadowtools.features.catalog.models.ToolDefinition;
 import com.shadowtools.features.catalog.models.ToolFaq;
 import com.shadowtools.features.catalog.repository.ToolCategoryRepository;
 import com.shadowtools.features.catalog.repository.ToolContentSectionRepository;
-import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
 import com.shadowtools.features.catalog.repository.ToolFaqRepository;
 import com.shadowtools.features.catalog.service.ToolContentService;
 import com.shadowtools.security.SecurityUtils;
@@ -26,12 +26,13 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Reads, sanitizes and maintains localized guides and FAQs. */
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class ToolContentServiceImpl implements ToolContentService {
 
-    private final ToolDefinitionRepository toolRepository;
+    private final CatalogLookup catalogLookup;
     private final ToolCategoryRepository categoryRepository;
     private final ToolContentSectionRepository sectionRepository;
     private final ToolFaqRepository faqRepository;
@@ -42,7 +43,8 @@ public class ToolContentServiceImpl implements ToolContentService {
 
     @Override
     public List<GroupResponse> getGroups(String categorySlug) {
-        ToolCategory parent = categoryRepository.findBySlugAndIsDeletedFalse(categorySlug).orElse(null);
+        ToolCategory parent =
+                categoryRepository.findBySlugAndIsDeletedFalse(categorySlug).orElse(null);
         if (parent == null) return List.of();
         return categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
                 .filter(c -> c.getParent() != null && c.getParent().getId().equals(parent.getId()))
@@ -52,43 +54,46 @@ public class ToolContentServiceImpl implements ToolContentService {
 
     @Override
     public ToolContentResponse getPublicContent(String slug) {
-        ToolDefinition t = toolRepository.findBySlug(slug).stream().findFirst()
-                .filter(x -> Boolean.TRUE.equals(x.getActive())
-                        && Boolean.TRUE.equals(x.getEnabled())
-                        && Boolean.TRUE.equals(x.getPublished())
-                        && !Boolean.TRUE.equals(x.getArchived())
-                        && x.getStatus().isUsable())
-                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        ToolDefinition t =
+                catalogLookup
+                        .firstBySlug(slug)
+                        .filter(
+                                x ->
+                                        Boolean.TRUE.equals(x.getActive())
+                                                && Boolean.TRUE.equals(x.getEnabled())
+                                                && Boolean.TRUE.equals(x.getPublished())
+                                                && !Boolean.TRUE.equals(x.getArchived())
+                                                && x.getStatus().isUsable())
+                        .orElseThrow(CatalogLookup::toolNotFound);
         return contentOf(t, false);
     }
 
     @Override
     public ToolContentResponse getAdminContent(UUID toolId) {
-        ToolDefinition t = toolRepository.findByIdAndIsDeletedFalse(toolId).orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        ToolDefinition t = catalogLookup.requireTool(toolId);
         return contentOf(t, true);
     }
 
     @Override
     public ToolContentResponse getPreviewContent(String slug) {
-        ToolDefinition t = toolRepository.findBySlug(slug).stream()
-                .filter(x -> !Boolean.TRUE.equals(x.getIsDeleted()))
-                .findFirst()
-                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        ToolDefinition t = catalogLookup.requirePreviewTool(slug);
         return contentOf(t, true);
     }
 
     private ToolContentResponse contentOf(ToolDefinition t, boolean includeHidden) {
-        List<SectionDto> sections = sectionRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(t.getId())
-                .stream()
-                .filter(s -> includeHidden || Boolean.TRUE.equals(s.getVisible()))
-                .map(toolContentMapper::toDto)
-                .toList();
+        List<SectionDto> sections =
+                sectionRepository
+                        .findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(t.getId())
+                        .stream()
+                        .filter(s -> includeHidden || Boolean.TRUE.equals(s.getVisible()))
+                        .map(toolContentMapper::toDto)
+                        .toList();
 
-        List<FaqItemDto> faqs = faqRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(t.getId())
-                .stream()
-                .filter(f -> includeHidden || Boolean.TRUE.equals(f.getActive()))
-                .map(toolContentMapper::toDto)
-                .toList();
+        List<FaqItemDto> faqs =
+                faqRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(t.getId()).stream()
+                        .filter(f -> includeHidden || Boolean.TRUE.equals(f.getActive()))
+                        .map(toolContentMapper::toDto)
+                        .toList();
 
         return new ToolContentResponse(sections, faqs);
     }
@@ -96,17 +101,22 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     @Transactional
     public SectionDto saveSection(UUID toolId, SectionDto input) {
-        ToolDefinition tool = toolRepository.findByIdAndIsDeletedFalse(toolId)
-                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
-        ToolContentSection s = sectionRepository.findByToolIdAndSectionKeyAndIsDeletedFalse(toolId, input.sectionKey())
-                .orElseGet(() -> {
-                    ToolContentSection created = new ToolContentSection();
-                    created.setTool(tool);
-                    created.setSectionKey(input.sectionKey());
-                    return created;
-                });
+        ToolDefinition tool = catalogLookup.requireTool(toolId);
+        ToolContentSection s =
+                sectionRepository
+                        .findByToolIdAndSectionKeyAndIsDeletedFalse(toolId, input.sectionKey())
+                        .orElseGet(
+                                () -> {
+                                    ToolContentSection created = new ToolContentSection();
+                                    created.setTool(tool);
+                                    created.setSectionKey(input.sectionKey());
+                                    return created;
+                                });
         boolean isNew = s.getId() == null;
-        s.setSectionType(input.sectionType() == null || input.sectionType().isBlank() ? "HTML" : input.sectionType());
+        s.setSectionType(
+                input.sectionType() == null || input.sectionType().isBlank()
+                        ? "HTML"
+                        : input.sectionType());
         s.setTitleEn(input.titleEn());
         s.setTitleKh(input.titleKh());
         s.setBodyHtmlEn(sanitizer.sanitize(input.bodyHtmlEn()));
@@ -114,16 +124,25 @@ public class ToolContentServiceImpl implements ToolContentService {
         s.setSortOrder(input.sortOrder());
         s.setVisible(input.visible());
         ToolContentSection saved = sectionRepository.save(s);
-        audit(isNew ? "CREATE" : "UPDATE", "TOOL_SECTION", saved.getId().toString(), tool.getSlug() + ":" + saved.getSectionKey());
+        audit(
+                isNew ? "CREATE" : "UPDATE",
+                "TOOL_SECTION",
+                saved.getId().toString(),
+                tool.getSlug() + ":" + saved.getSectionKey());
         return toolContentMapper.toDto(saved);
     }
 
     @Override
     @Transactional
     public void deleteSection(UUID toolId, UUID sectionId) {
-        ToolContentSection s = sectionRepository.findById(sectionId)
-                .filter(x -> !Boolean.TRUE.equals(x.getIsDeleted()) && x.getTool().getId().equals(toolId))
-                .orElseThrow(() -> BusinessException.notFound("Section not found"));
+        ToolContentSection s =
+                sectionRepository
+                        .findById(sectionId)
+                        .filter(
+                                x ->
+                                        !Boolean.TRUE.equals(x.getIsDeleted())
+                                                && x.getTool().getId().equals(toolId))
+                        .orElseThrow(() -> BusinessException.notFound("Section not found"));
         s.setIsDeleted(true);
         sectionRepository.save(s);
         audit("DELETE", "TOOL_SECTION", sectionId.toString(), "toolId=" + toolId);
@@ -132,7 +151,8 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     @Transactional
     public void reorderSections(UUID toolId, List<UUID> orderedIds) {
-        List<ToolContentSection> list = sectionRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(toolId);
+        List<ToolContentSection> list =
+                sectionRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(toolId);
         for (int i = 0; i < orderedIds.size(); i++) {
             UUID id = orderedIds.get(i);
             for (ToolContentSection s : list) {
@@ -148,12 +168,17 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     @Transactional
     public FaqItemDto saveFaq(UUID toolId, FaqItemDto input) {
-        ToolDefinition tool = toolRepository.findByIdAndIsDeletedFalse(toolId)
-                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
-        ToolFaq f = input.id() != null
-                ? faqRepository.findById(input.id()).filter(x -> !Boolean.TRUE.equals(x.getIsDeleted()) && x.getTool().getId().equals(toolId))
-                        .orElseThrow(() -> BusinessException.notFound("FAQ not found"))
-                : new ToolFaq();
+        ToolDefinition tool = catalogLookup.requireTool(toolId);
+        ToolFaq f =
+                input.id() != null
+                        ? faqRepository
+                                .findById(input.id())
+                                .filter(
+                                        x ->
+                                                !Boolean.TRUE.equals(x.getIsDeleted())
+                                                        && x.getTool().getId().equals(toolId))
+                                .orElseThrow(() -> BusinessException.notFound("FAQ not found"))
+                        : new ToolFaq();
         boolean isNew = f.getId() == null;
         f.setTool(tool);
         f.setQuestionEn(input.questionEn());
@@ -170,9 +195,14 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     @Transactional
     public void deleteFaq(UUID toolId, UUID faqId) {
-        ToolFaq f = faqRepository.findById(faqId)
-                .filter(x -> !Boolean.TRUE.equals(x.getIsDeleted()) && x.getTool().getId().equals(toolId))
-                .orElseThrow(() -> BusinessException.notFound("FAQ not found"));
+        ToolFaq f =
+                faqRepository
+                        .findById(faqId)
+                        .filter(
+                                x ->
+                                        !Boolean.TRUE.equals(x.getIsDeleted())
+                                                && x.getTool().getId().equals(toolId))
+                        .orElseThrow(() -> BusinessException.notFound("FAQ not found"));
         f.setIsDeleted(true);
         faqRepository.save(f);
         audit("DELETE", "TOOL_FAQ", faqId.toString(), "toolId=" + toolId);
@@ -197,22 +227,34 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     @Transactional
     public void syncSections(UUID toolId, List<SectionDto> desired) {
-        ToolDefinition tool = toolRepository.findByIdAndIsDeletedFalse(toolId)
-                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        ToolDefinition tool = catalogLookup.requireTool(toolId);
         Set<String> keys = new HashSet<>();
         for (int i = 0; i < desired.size(); i++) {
             SectionDto in = desired.get(i);
             String key = in.sectionKey() == null ? "" : in.sectionKey().trim();
-            if (key.isEmpty() || key.length() > 60) throw BusinessException.badRequest("Every section needs a sectionKey (max 60 characters)", "INVALID_SECTION", null);
-            if (!keys.add(key)) throw BusinessException.badRequest("Duplicate sectionKey: " + key, "INVALID_SECTION", null);
-            ToolContentSection s = sectionRepository.findByToolIdAndSectionKey(toolId, key).orElseGet(() -> {
-                ToolContentSection created = new ToolContentSection();
-                created.setTool(tool);
-                created.setSectionKey(key);
-                return created;
-            });
+            if (key.isEmpty() || key.length() > 60)
+                throw BusinessException.badRequest(
+                        "Every section needs a sectionKey (max 60 characters)",
+                        "INVALID_SECTION",
+                        null);
+            if (!keys.add(key))
+                throw BusinessException.badRequest(
+                        "Duplicate sectionKey: " + key, "INVALID_SECTION", null);
+            ToolContentSection s =
+                    sectionRepository
+                            .findByToolIdAndSectionKey(toolId, key)
+                            .orElseGet(
+                                    () -> {
+                                        ToolContentSection created = new ToolContentSection();
+                                        created.setTool(tool);
+                                        created.setSectionKey(key);
+                                        return created;
+                                    });
             s.setIsDeleted(false);
-            s.setSectionType(in.sectionType() == null || in.sectionType().isBlank() ? "HTML" : in.sectionType());
+            s.setSectionType(
+                    in.sectionType() == null || in.sectionType().isBlank()
+                            ? "HTML"
+                            : in.sectionType());
             s.setTitleEn(in.titleEn());
             s.setTitleKh(in.titleKh());
             s.setBodyHtmlEn(sanitizer.sanitize(in.bodyHtmlEn()));
@@ -221,26 +263,38 @@ public class ToolContentServiceImpl implements ToolContentService {
             s.setVisible(in.visible());
             sectionRepository.save(s);
         }
-        for (ToolContentSection existing : sectionRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(toolId)) {
+        for (ToolContentSection existing :
+                sectionRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(toolId)) {
             if (!keys.contains(existing.getSectionKey())) {
                 existing.setIsDeleted(true);
                 sectionRepository.save(existing);
             }
         }
-        audit("SYNC", "TOOL_SECTION", toolId.toString(), tool.getSlug() + " count=" + desired.size());
+        audit(
+                "SYNC",
+                "TOOL_SECTION",
+                toolId.toString(),
+                tool.getSlug() + " count=" + desired.size());
     }
 
     @Override
     @Transactional
     public void syncFaqs(UUID toolId, List<FaqItemDto> desired) {
-        ToolDefinition tool = toolRepository.findByIdAndIsDeletedFalse(toolId)
-                .orElseThrow(() -> BusinessException.notFound("Tool not found"));
+        ToolDefinition tool = catalogLookup.requireTool(toolId);
         List<ToolFaq> live = faqRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(toolId);
         Set<UUID> kept = new HashSet<>();
         for (int i = 0; i < desired.size(); i++) {
             FaqItemDto in = desired.get(i);
-            if (in.questionEn() == null || in.questionEn().isBlank()) throw BusinessException.badRequest("Every FAQ needs an English question", "INVALID_FAQ", null);
-            ToolFaq f = in.id() == null ? null : live.stream().filter(x -> x.getId().equals(in.id())).findFirst().orElse(null);
+            if (in.questionEn() == null || in.questionEn().isBlank())
+                throw BusinessException.badRequest(
+                        "Every FAQ needs an English question", "INVALID_FAQ", null);
+            ToolFaq f =
+                    in.id() == null
+                            ? null
+                            : live.stream()
+                                    .filter(x -> x.getId().equals(in.id()))
+                                    .findFirst()
+                                    .orElse(null);
             if (f == null) f = new ToolFaq();
             f.setTool(tool);
             f.setQuestionEn(in.questionEn());
@@ -264,5 +318,4 @@ public class ToolContentServiceImpl implements ToolContentService {
         String actor = securityUtils.currentActor();
         auditLogService.record(actor, action, entity, entityId, details);
     }
-
 }

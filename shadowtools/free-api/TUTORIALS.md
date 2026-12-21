@@ -30,7 +30,7 @@ Start at /free-api/docs and type the resource name into Search endpoints. Choose
 
 ## Uploads and transactions
 
-13. **Upload an image.** Choose POST /files/upload and select a PNG or JPEG up to 5 MB. GET /files/{id}/download uses the same key. Uploads are re-encoded as PNG.
+13. **Upload an image.** Choose POST /files/upload and select a PNG or JPEG up to 5 MB. GET /files/{id}/download uses the same key and redirects to the stored image. Uploads are re-encoded as PNG.
 14. **Create a cart.** POST /ecommerce/carts with `{"name":"Workshop","userId":2}`. POST /ecommerce/cart-items with the new cartId, productId 1 and quantity 1.
 15. **Create an order.** POST /ecommerce/checkout with the new cartId. Use GET /ecommerce/orders/{id}/items to verify the order. No real payment occurs.
 16. **Create a movie.** POST /movie/movies with the following example. The service assigns a poster and video.

@@ -5,17 +5,28 @@ import com.shadowtools.features.feedback.models.ToolFeedback;
 import com.shadowtools.shared.specification.BaseSpecification;
 import org.springframework.data.jpa.domain.Specification;
 
-/** Feedback list: not deleted, optional status / tool / read / rating, search on message, tool and sender. */
+/**
+ * Feedback list: not deleted, optional status / tool / read / rating, search on message, tool and
+ * sender.
+ */
 public final class FeedbackSpecification extends BaseSpecification {
     private FeedbackSpecification() {}
 
     public static Specification<ToolFeedback> filter(FeedbackFilterRequest f) {
-        Specification<ToolFeedback> rating = f.getRating() == null ? null : equalIfPresent("rating", f.getRating().shortValue());
+        Specification<ToolFeedback> rating =
+                f.getRating() == null ? null : equalIfPresent("rating", f.getRating().shortValue());
         return Specification.<ToolFeedback>where(active())
                 .and(equalIfPresent("status", f.getStatus()))
                 .and(equalIfPresent("toolSlug", f.getToolSlug()))
                 .and(equalIfPresent("isRead", f.getRead()))
                 .and(rating)
-                .and(search(f.getSearch(), "message", "toolName", "toolSlug", "contactName", "contactEmail"));
+                .and(
+                        search(
+                                f.getSearch(),
+                                "message",
+                                "toolName",
+                                "toolSlug",
+                                "contactName",
+                                "contactEmail"));
     }
 }

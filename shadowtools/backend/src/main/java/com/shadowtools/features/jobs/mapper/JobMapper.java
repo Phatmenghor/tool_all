@@ -6,10 +6,14 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
 
+/** Maps job state and result metadata to API responses. */
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface JobMapper {
 
-    /** {@code token} is the plain download token: only known right after submit; history entries pass null (no link). */
+    /**
+     * {@code token} is the plain download token: only known right after submit; history entries
+     * pass null (no link).
+     */
     @Mapping(target = "id", source = "job.id")
     @Mapping(target = "tool", source = "job.toolSlug")
     @Mapping(target = "status", source = "job.status")
@@ -17,7 +21,11 @@ public interface JobMapper {
     @Mapping(target = "contentType", source = "job.resultMime")
     @Mapping(target = "sizeBytes", source = "job.outputBytes")
     @Mapping(target = "metaJson", source = "job.metaJson")
-    @Mapping(target = "downloadUrl", expression = "java(token == null ? null : \"/api/v1/public/jobs/\" + job.getId() + \"/download?token=\" + token)")
+    @Mapping(
+            target = "downloadUrl",
+            expression =
+                    "java(token == null ? null : \"/api/v1/public/jobs/\" + job.getId() +"
+                            + " \"/download?token=\" + token)")
     @Mapping(target = "expiresAt", source = "job.expiresAt")
     @Mapping(target = "errorCode", source = "job.errorCode")
     @Mapping(target = "errorMessage", source = "job.errorMessage")

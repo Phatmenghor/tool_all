@@ -1,0 +1,281 @@
+package com.movie.security;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.movie.exception.Errors;
+import com.movie.features.auth.repository.AccountRepository;
+import com.movie.features.auth.repository.AuthSessionRepository;
+import com.movie.security.jwt.JWTGenerator;
+import com.movie.support.Fake;
+import com.movie.support.Jwt;
+import com.movie.support.Mvc;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+
+import jakarta.servlet.Filter;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
+import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
+import org.springframework.core.env.MapPropertySource;
+import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.mock.web.MockServletContext;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.context.support.AnnotationConfigWebApplicationContext;
+
+import java.nio.charset.StandardCharsets;
+import java.util.Date;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
+
+/** The real filter chain: public reads, authenticated routes and the token checks. */
+class SecurityChainTest {
+    private static final UUID SESSION = UUID.randomUUID();
+    private static final AtomicReference<Optional<String>> ROLE = new AtomicReference<>();
+    private static final AtomicReference<RuntimeException> FAILURE = new AtomicReference<>();
+
+    private final JWTGenerator jwt = Jwt.generator();
+    private AnnotationConfigWebApplicationContext context;
+    private MockMvc mvc;
+
+    @RestController
+    static class Probe {
+        @RequestMapping("/**")
+        String any() {
+            return "ok";
+        }
+    }
+
+    @Configuration
+    @EnableWebSecurity
+    @EnableWebMvc
+    @Import({Security.class, Probe.class})
+    static class Config {
+        @Bean
+        static PropertySourcesPlaceholderConfigurer placeholders() {
+            return new PropertySourcesPlaceholderConfigurer();
+        }
+
+        @Bean
+        AccountRepository accounts() {
+            return Fake.of(AccountRepository.class).build();
+        }
+
+        @Bean
+        AuthSessionRepository sessions() {
+            return new AuthSessionRepository(null) {
+                @Override
+                public Optional<String> activeRole(UUID session, long id) {
+                    if (FAILURE.get() != null) throw FAILURE.get();
+                    return ROLE.get();
+                }
+            };
+        }
+
+        @Bean
+        JWTGenerator jwt() {
+            return new JWTGenerator();
+        }
+
+        @Bean
+        ObjectMapper mapper() {
+            return new ObjectMapper().findAndRegisterModules();
+        }
+
+        @Bean
+        Errors errors() {
+            return new Errors();
+        }
+    }
+
+    @BeforeEach
+    void setUp() {
+        ROLE.set(Optional.of("ADMIN"));
+        FAILURE.set(null);
+        context = new AnnotationConfigWebApplicationContext();
+        context.setServletContext(new MockServletContext());
+        context.getEnvironment()
+                .getPropertySources()
+                .addFirst(
+                        new MapPropertySource(
+                                "test",
+                                Map.of(
+                                        "app.admin.email",
+                                        "a@b.co",
+                                        "app.admin.password",
+                                        "secret1",
+                                        "jwt.secret",
+                                        Jwt.SECRET,
+                                        "jwt.expiration",
+                                        "300000")));
+        context.register(Config.class);
+        context.refresh();
+        mvc =
+                MockMvcBuilders.webAppContextSetup(context)
+                        .addFilters(context.getBean("springSecurityFilterChain", Filter.class))
+                        .build();
+    }
+
+    @AfterEach
+    void tearDown() {
+        context.close();
+        Mvc.signOut();
+    }
+
+    private String bearer() {
+        return "Bearer " + jwt.generateAccessToken("1", "a@b.co", "ADMIN", SESSION.toString());
+    }
+
+    private int status(
+            org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder request)
+            throws Exception {
+        return mvc.perform(request).andReturn().getResponse().getStatus();
+    }
+
+    @Test
+    void publicReadsNeedNoToken() throws Exception {
+        for (String path :
+                new String[] {
+                    "/api/v1/movies",
+                    "/api/v1/movies/7",
+                    "/api/v1/movies/7/sources",
+                    "/api/v1/categories",
+                    "/api/v1/movie-types",
+                    "/api/v1/groups",
+                    "/actuator/health"
+                }) {
+            assertEquals(200, status(get(path)), path);
+        }
+        assertEquals(200, status(head("/api/v1/movies")));
+    }
+
+    @Test
+    void publicWritesAreLimitedToAuthAndPlaybackEvents() throws Exception {
+        for (String path :
+                new String[] {
+                    "/api/v1/auth/login",
+                    "/api/v1/auth/refresh",
+                    "/api/v1/auth/logout",
+                    "/api/v1/playback/events"
+                }) {
+            assertEquals(200, status(post(path)), path);
+        }
+        assertEquals(401, status(post("/api/v1/movies")));
+        assertEquals(401, status(get("/api/v1/auth/login")));
+    }
+
+    @Test
+    void protectedAreasRejectAnonymousCallersWithTheErrorEnvelope() throws Exception {
+        for (String path :
+                new String[] {
+                    "/api/v1/admin/users",
+                    "/api/v1/admin/providers",
+                    "/api/v1/users/profile",
+                    "/api/v1/media/upload",
+                    "/api/v1/media/" + UUID.randomUUID()
+                }) {
+            var response = mvc.perform(get(path)).andReturn().getResponse();
+            assertEquals(401, response.getStatus(), path);
+            assertEquals(
+                    "AUTHENTICATION_REQUIRED",
+                    Mvc.body(response).path("data").path("errorCode").asText());
+        }
+    }
+
+    @Test
+    void aValidAccessTokenOpensProtectedAreas() throws Exception {
+        for (String path :
+                new String[] {
+                    "/api/v1/admin/users", "/api/v1/users/profile", "/api/v1/media/upload"
+                }) {
+            assertEquals(200, status(get(path).header("Authorization", bearer())), path);
+        }
+    }
+
+    @Test
+    void unknownRoutesAreDenied() throws Exception {
+        assertEquals(401, status(get("/api/v1/other")));
+        assertEquals(401, status(get("/api/v1/other").header("Authorization", "Bearer bad")));
+    }
+
+    @Test
+    void invalidTokensAreTreatedAsAnonymous() throws Exception {
+        var key = Keys.hmacShaKeyFor("z".repeat(64).getBytes(StandardCharsets.UTF_8));
+        String wrongKey =
+                Jwts.builder()
+                        .issuer("shadowmovies")
+                        .claim("type", "access")
+                        .claim("userId", "1")
+                        .claim("sid", SESSION.toString())
+                        .signWith(key)
+                        .compact();
+        String expired =
+                Jwt.generator(Jwt.SECRET, -10_000L)
+                        .generateAccessToken("1", "a@b.co", "ADMIN", SESSION.toString());
+        String refreshType =
+                Jwts.builder()
+                        .issuer("shadowmovies")
+                        .claim("type", "refresh")
+                        .claim("userId", "1")
+                        .claim("sid", SESSION.toString())
+                        .expiration(new Date(System.currentTimeMillis() + 60000))
+                        .signWith(Keys.hmacShaKeyFor(Jwt.SECRET.getBytes(StandardCharsets.UTF_8)))
+                        .compact();
+        String badIds =
+                Jwts.builder()
+                        .issuer("shadowmovies")
+                        .claim("type", "access")
+                        .claim("userId", "abc")
+                        .claim("sid", "nope")
+                        .expiration(new Date(System.currentTimeMillis() + 60000))
+                        .signWith(Keys.hmacShaKeyFor(Jwt.SECRET.getBytes(StandardCharsets.UTF_8)))
+                        .compact();
+
+        for (String token : new String[] {"garbage", wrongKey, expired, refreshType, badIds}) {
+            assertEquals(
+                    401,
+                    status(get("/api/v1/admin/users").header("Authorization", "Bearer " + token)),
+                    token);
+        }
+        assertEquals(
+                401,
+                status(get("/api/v1/admin/users").header("Authorization", bearer().substring(7))));
+    }
+
+    @Test
+    void aRevokedSessionLosesAccess() throws Exception {
+        ROLE.set(Optional.empty());
+
+        assertEquals(401, status(get("/api/v1/admin/users").header("Authorization", bearer())));
+    }
+
+    @Test
+    void aDatabaseFailureReturnsServiceUnavailable() throws Exception {
+        FAILURE.set(new DataAccessResourceFailureException("down"));
+
+        var response =
+                mvc.perform(get("/api/v1/admin/users").header("Authorization", bearer()))
+                        .andReturn()
+                        .getResponse();
+
+        assertEquals(503, response.getStatus());
+        assertEquals(
+                "SERVICE_UNAVAILABLE", Mvc.body(response).path("data").path("errorCode").asText());
+    }
+}

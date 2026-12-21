@@ -1,25 +1,18 @@
 package com.movie.features.masterdata.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import lombok.Value;
 
-import java.util.UUID;
+import java.util.Map;
 
+/**
+ * Upload result from Resource Storage. One size: {@code url}. Multi size: {@code urls} with the
+ * links sm, md and o. Links are relative and are saved as they are.
+ */
 @Value
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class UploadResponse {
-    UUID id;
-    String path;
-    String project;
-    String smallUrl;
-    String mediumUrl;
-    Long smallBytes;
-    Integer smallWidth;
-    Integer smallHeight;
-    Long mediumBytes;
-    Integer mediumWidth;
-    Integer mediumHeight;
-    Long originalBytes;
-    Integer originalWidth;
-    Integer originalHeight;
-    String largeUrl;
-    String originalUrl;
+    String url;
+    Map<String, String> urls;
 }

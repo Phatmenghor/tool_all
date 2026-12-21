@@ -19,7 +19,6 @@ import {
   RotateCcw,
   Sparkles,
   Trash2,
-  UploadCloud,
 } from "lucide-react";
 import { FieldShell, FormSection, SelectInput, TextArea, TextInput } from "@/components/admin/entity-fields";
 import { AppAlert, AppAlertTitle, AppButton, AppCard, AppCardContent, AppCheckboxField, AppColorInput, AppMarginInput } from "@/components/custom";
@@ -181,7 +180,6 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
   const [downloadPercent, setDownloadPercent] = useState(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [viewFile, setViewFile] = useState<FilePreviewTarget | null>(null);
-  const [previewLoadingKey, setPreviewLoadingKey] = useState<string | null>(null);
   const [modalPreview, setModalPreview] = useState<ModalPreviewState | null>(null);
 
   const smoothRef = useRef<ReturnType<typeof createSmoothProgress> | null>(null);
@@ -213,11 +211,9 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
     };
   }, []);
 
-  if (!config) return null;
-
-  const isPdfInput = config.inputKind === "pdf" || config.inputKind === "compare";
-  const maxFiles = config.maxFiles ?? 100;
-  const minFiles = config.minFiles ?? 1;
+  const isPdfInput = config?.inputKind === "pdf" || config?.inputKind === "compare";
+  const maxFiles = config?.maxFiles ?? 100;
+  const minFiles = config?.minFiles ?? 1;
   const inspecting = queue.some((q) => q.status === "inspecting");
   const busy = inspecting || running || zipping;
   const validItems = useMemo(() => queue.filter((q) => q.status === "ready"), [queue]);
@@ -240,6 +236,9 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
       return next;
     });
   }, [primaryFormFields]);
+
+  // every hook above must run on each render, so this guard comes last
+  if (!config) return null;
 
   const closeModal = () => {
     revokeModalUrls(modalPreview);
@@ -458,17 +457,15 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
     }
   };
 
-  const openPdfModal = (key: string, title: string, subtitle: string, blob: Blob, filename?: string) => {
-    setPreviewLoadingKey(key);
+  const openPdfModal = (title: string, subtitle: string, blob: Blob, filename?: string) => {
     revokeModalUrls(modalPreviewRef.current);
     const url = URL.createObjectURL(blob);
     setModalPreview({ kind: "pdf", title, subtitle, url, blob: filename ? blob : undefined, filename });
-    setPreviewLoadingKey(null);
   };
 
   const openResultPreview = (res: BatchResultItem) => {
     if (res.kind === "pdf") {
-      openPdfModal(`res-${res.id}`, res.outputName, `${formatBytes(res.sizeBytes)} · ${pagesLabel(res.pageCount)}`, res.blob, res.outputName);
+      openPdfModal(res.outputName, `${formatBytes(res.sizeBytes)} · ${pagesLabel(res.pageCount)}`, res.blob, res.outputName);
     } else if (res.kind === "images") {
       revokeModalUrls(modalPreviewRef.current);
       setModalPreview({

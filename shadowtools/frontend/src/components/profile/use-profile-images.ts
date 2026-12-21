@@ -22,7 +22,7 @@ export function useProfileImages() {
     setProgress(1);
     try {
       const uploaded = await uploadImage(file, (pct) => setProgress(Math.min(95, pct)));
-      await dispatch(updateProfileService({ [kind]: uploaded.url })).unwrap();
+      await dispatch(updateProfileService({ [kind]: uploaded.path })).unwrap();
       setProgress(100);
       showToast.success(kind === "avatarUrl" ? "Profile photo updated" : "Cover photo updated");
     } catch (e) {

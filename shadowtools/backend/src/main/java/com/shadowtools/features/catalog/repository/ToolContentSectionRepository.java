@@ -7,9 +7,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/** Queries localized guide sections and stable section keys. */
 public interface ToolContentSectionRepository extends JpaRepository<ToolContentSection, UUID> {
     List<ToolContentSection> findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(UUID toolId);
-    Optional<ToolContentSection> findByToolIdAndSectionKeyAndIsDeletedFalse(UUID toolId, String sectionKey);
+
+    Optional<ToolContentSection> findByToolIdAndSectionKeyAndIsDeletedFalse(
+            UUID toolId, String sectionKey);
+
     /** Any row for the key, soft-deleted or not (the unique constraint covers deleted rows too). */
     Optional<ToolContentSection> findByToolIdAndSectionKey(UUID toolId, String sectionKey);
 }

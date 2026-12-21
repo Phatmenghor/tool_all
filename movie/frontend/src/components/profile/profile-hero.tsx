@@ -139,7 +139,7 @@ export function ProfileHero({
           <ProfileAvatar
             name={name}
             src={currentUser.avatarUrl}
-            size="medium"
+            size="md"
             className="h-28 w-28 ring-4 ring-background sm:h-40 sm:w-40 [&_span]:text-4xl sm:[&_span]:text-6xl"
           />
           <AppButton

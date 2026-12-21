@@ -28,20 +28,3 @@ export type Provider = {
     api_upload: boolean;
   };
 };
-export type Media = {
-  id: string;
-  path: string;
-  project: string;
-  filename: string | null;
-  modified: string;
-  bytes: number;
-  smallBytes?: number | null;
-  smallWidth?: number | null;
-  smallHeight?: number | null;
-  mediumBytes?: number | null;
-  mediumWidth?: number | null;
-  mediumHeight?: number | null;
-  originalBytes?: number | null;
-  originalWidth?: number | null;
-  originalHeight?: number | null;
-};

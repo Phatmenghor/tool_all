@@ -8,11 +8,13 @@ import lombok.Setter;
 
 /** Immutable record of an administrative action. */
 @Entity
-@Table(name = "audit_logs", indexes = {
-        @Index(name = "idx_audit_actor", columnList = "actor_email"),
-        @Index(name = "idx_audit_entity", columnList = "entity_type, entity_id"),
-        @Index(name = "idx_audit_created", columnList = "created_at")
-})
+@Table(
+        name = "audit_logs",
+        indexes = {
+            @Index(name = "idx_audit_actor", columnList = "actor_email"),
+            @Index(name = "idx_audit_entity", columnList = "entity_type, entity_id"),
+            @Index(name = "idx_audit_created", columnList = "created_at")
+        })
 @Getter
 @Setter
 @NoArgsConstructor

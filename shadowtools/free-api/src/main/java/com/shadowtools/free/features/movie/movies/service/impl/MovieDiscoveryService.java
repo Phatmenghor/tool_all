@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import static com.shadowtools.free.shared.dto.ApiResponse.ok;
 
+/** Serves movie discovery lists from sandbox-visible records. */
 @Service
 @RequiredArgsConstructor
 public class MovieDiscoveryService {
@@ -25,17 +26,27 @@ public class MovieDiscoveryService {
         var policy = access.policy(false);
         long box = access.authorize(request, policy, module, base);
         var rows = repository.visible(box, base);
-        String sort = switch (tail) {
-            case "/latest" -> "releaseDate";
-            case "/top-rated" -> "rating";
-            default -> "views";
-        };
-        var order = Comparator.comparing((ObjectNode row) -> sort.equals("releaseDate")
-                ? row.path(sort).asText() : String.format("%010d", row.path(sort).asInt()));
-        return ok(rows.values().stream()
-                .filter(row -> !tail.equals("/featured") || row.path("featured").asBoolean())
-                .sorted(order.reversed())
-                .limit(20)
-                .toList(), 200);
+        String sort =
+                switch (tail) {
+                    case "/latest" -> "releaseDate";
+                    case "/top-rated" -> "rating";
+                    default -> "views";
+                };
+        var order =
+                Comparator.comparing(
+                        (ObjectNode row) ->
+                                sort.equals("releaseDate")
+                                        ? row.path(sort).asText()
+                                        : String.format("%010d", row.path(sort).asInt()));
+        return ok(
+                rows.values().stream()
+                        .filter(
+                                row ->
+                                        !tail.equals("/featured")
+                                                || row.path("featured").asBoolean())
+                        .sorted(order.reversed())
+                        .limit(20)
+                        .toList(),
+                200);
     }
 }

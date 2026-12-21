@@ -7,6 +7,7 @@ import { ActionButton } from "@/components/button/action-button";
 import { AppImage } from "@/components/custom/app-image";
 import { AuditSection, DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
 import type { AppModalSize } from "@/components/custom/app-modal";
+import { isMediaPath } from "@/lib/media";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 
 const HIDDEN_KEYS = new Set(["password", "version", "isDeleted", "deletedAt", "deletedBy", "passwordHash", "tokenHash", "authority"]);
@@ -79,8 +80,8 @@ export function formatValue(key: string, value: unknown): { node: ReactNode; wid
   if (typeof value === "string") {
     if (CONDITION_KEYS.has(key)) return { node: <ConditionText tone={TEXT_TONE[value.toUpperCase()]}>{value}</ConditionText>, wide: false };
     if (ISO_DATE.test(value)) return { node: dateTimeFormat(value), wide: false };
-    if (/(avatar|cover|image|photo|icon).*url$/i.test(key) || value.startsWith("/api/v1/public/files/")) {
-      return { node: <AppImage src={value} alt={humanize(key)} size="medium" frameClassName="h-28 w-48" />, wide: false };
+    if (/(avatar|cover|image|photo|icon).*url$/i.test(key) || isMediaPath(value)) {
+      return { node: <AppImage src={value} alt={humanize(key)} size="md" frameClassName="h-28 w-48" />, wide: false };
     }
     if (URL_RE.test(value)) return { node: <a href={value} target="_blank" rel="noopener noreferrer" className="break-all text-primary hover:underline">{value}</a>, wide: value.length > 60 };
     const json = tryJson(value);

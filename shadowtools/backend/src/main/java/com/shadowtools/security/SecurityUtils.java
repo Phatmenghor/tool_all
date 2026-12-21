@@ -13,7 +13,9 @@ import java.util.UUID;
 @Component
 public class SecurityUtils {
 
-    /** Authenticated user or a 401 {@link BusinessException}. No DB access: user is the principal. */
+    /**
+     * Authenticated user or a 401 {@link BusinessException}. No DB access: user is the principal.
+     */
     public User getCurrentUser() {
         return getCurrentUserOptional()
                 .orElseThrow(() -> BusinessException.unauthorized("User not authenticated"));
@@ -22,7 +24,9 @@ public class SecurityUtils {
     /** Empty for anonymous callers - used by public endpoints that personalise when logged in. */
     public Optional<User> getCurrentUserOptional() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.isAuthenticated() && auth.getPrincipal() instanceof CustomUserDetails d) {
+        if (auth != null
+                && auth.isAuthenticated()
+                && auth.getPrincipal() instanceof CustomUserDetails d) {
             return Optional.of(d.getUser());
         }
         return Optional.empty();
@@ -33,7 +37,9 @@ public class SecurityUtils {
         return getCurrentUser().getId();
     }
 
-    /** Email of the signed-in user, or a 401 - used as the actor in audit records and soft deletes. */
+    /**
+     * Email of the signed-in user, or a 401 - used as the actor in audit records and soft deletes.
+     */
     public String currentEmail() {
         return getCurrentUser().getEmail();
     }

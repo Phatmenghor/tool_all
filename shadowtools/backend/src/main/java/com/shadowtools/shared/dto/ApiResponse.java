@@ -12,8 +12,8 @@ import java.time.ZoneId;
 /**
  * Standard API response envelope used by all endpoints.
  *
- * Success shape:  { "success": true,  "message": "...", "data": {...}, "timestamp": "..." }
- * Failure shape:  { "success": false, "message": "...", "data": {...}, "timestamp": "..." }
+ * <p>Success shape: { "success": true, "message": "...", "data": {...}, "timestamp": "..." }
+ * Failure shape: { "success": false, "message": "...", "data": {...}, "timestamp": "..." }
  */
 @Data
 @Builder
@@ -26,7 +26,10 @@ public class ApiResponse<T> {
     private T data;
 
     @Builder.Default
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX", timezone = "Asia/Phnom_Penh")
+    @JsonFormat(
+            shape = JsonFormat.Shape.STRING,
+            pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+            timezone = "Asia/Phnom_Penh")
     private ZonedDateTime timestamp = ZonedDateTime.now(ZoneId.of("Asia/Phnom_Penh"));
 
     // ─── Success factories ───────────────────────────────────────────────────

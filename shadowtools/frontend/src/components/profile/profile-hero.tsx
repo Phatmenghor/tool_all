@@ -59,7 +59,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
       {/* avatar + name */}
       <header className="-mt-12 flex flex-col items-center gap-3 px-4 text-center sm:-mt-16 sm:flex-row sm:items-end sm:gap-5 sm:text-left">
         <div className="relative shrink-0">
-          <ProfileAvatar name={name} src={currentUser.avatarUrl} size="medium" className="h-28 w-28 ring-4 ring-background sm:h-40 sm:w-40 [&_span]:text-4xl sm:[&_span]:text-6xl" />
+          <ProfileAvatar name={name} src={currentUser.avatarUrl} size="md" className="h-28 w-28 ring-4 ring-background sm:h-40 sm:w-40 [&_span]:text-4xl sm:[&_span]:text-6xl" />
           <button
             type="button"
             aria-label="Change profile photo"

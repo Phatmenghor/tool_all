@@ -1,3 +1,8 @@
 package com.shadowtools.enums;
 
-public enum CategoryStatus { PLANNED, ACTIVE, DISABLED }
+/** Describes a category's publication state. */
+public enum CategoryStatus {
+    PLANNED,
+    ACTIVE,
+    DISABLED
+}

@@ -8,13 +8,13 @@ import { ConfirmModal } from "@/components/shared/modal/confirm-modal";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { useTheme, type ThemeMode } from "@/context/theme-provider";
 import { getInitials } from "@/lib/access";
-import { resolveImageUrl, type ImageSize } from "@/lib/files";
+import { mediaUrl, type ImageSize } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
-export function ProfileAvatar({ name, src, className, size = "thumb" }: { name?: string | null; src?: string | null; className?: string; size?: ImageSize }) {
+export function ProfileAvatar({ name, src, className, size = "sm" }: { name?: string | null; src?: string | null; className?: string; size?: ImageSize }) {
   return (
     <Avatar className={cn("h-9 w-9 ring-2 ring-primary/20", className)}>
-      {src ? <AvatarImage src={resolveImageUrl(src, size)} alt={name ?? ""} /> : null}
+      {src ? <AvatarImage src={mediaUrl(src, size)} alt={name ?? ""} /> : null}
       <AvatarFallback className="bg-primary/10 text-sm font-bold text-primary">{getInitials(name)}</AvatarFallback>
     </Avatar>
   );

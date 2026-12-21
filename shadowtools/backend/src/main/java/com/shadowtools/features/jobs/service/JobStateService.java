@@ -1,25 +1,36 @@
 package com.shadowtools.features.jobs.service;
 
-import com.shadowtools.enums.JobStatus;
 import com.shadowtools.features.jobs.models.ProcessingJob;
-import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-/** Short transactions for job state changes: each loads the row fresh, so no detached entity is ever merged back. */
+/**
+ * Short transactions for job state changes: each loads the row fresh, so no detached entity is ever
+ * merged back.
+ */
 public interface JobStateService {
 
+    /** Creates the initial persistent job record before contacting the worker. */
     UUID start(String toolSlug, UUID userId, String subjectKey, int files, long bytes);
 
-    ProcessingJob complete(UUID id, String storageName, String tokenHash, String filename, String mime, long outputBytes, String metaJson,
-                                  long durationMs, LocalDateTime expiresAt);
+    /** Records a successful job and its downloadable result. */
+    ProcessingJob complete(
+            UUID id,
+            String storageName,
+            String tokenHash,
+            String filename,
+            String mime,
+            long outputBytes,
+            String metaJson,
+            long durationMs,
+            LocalDateTime expiresAt);
 
+    /** Records the public failure reason and processing time. */
     void fail(UUID id, String code, String message, long durationMs);
 
+    /** Updates the catalog usage counter for a completed public job. */
     void bumpToolUse(String slug);
 
+    /** Marks an expired job result as unavailable. */
     void expire(UUID id);
 }

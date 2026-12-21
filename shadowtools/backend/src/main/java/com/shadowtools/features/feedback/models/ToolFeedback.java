@@ -12,11 +12,13 @@ import java.util.UUID;
 
 /** A visitor's message about one tool, with its staff review state. */
 @Entity
-@Table(name = "tool_feedback", indexes = {
-        @Index(name = "idx_feedback_status", columnList = "status"),
-        @Index(name = "idx_feedback_tool", columnList = "tool_slug"),
-        @Index(name = "idx_feedback_created", columnList = "created_at")
-})
+@Table(
+        name = "tool_feedback",
+        indexes = {
+            @Index(name = "idx_feedback_status", columnList = "status"),
+            @Index(name = "idx_feedback_tool", columnList = "tool_slug"),
+            @Index(name = "idx_feedback_created", columnList = "created_at")
+        })
 @Getter
 @Setter
 @NoArgsConstructor

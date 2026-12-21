@@ -12,9 +12,13 @@ import java.util.function.Function;
 /** Tiny real HTTP server standing in for YouTube / Anthropic in integration tests. */
 public class StubHttpServer implements AutoCloseable {
 
-    public record Req(String method, String uri, String body, com.sun.net.httpserver.Headers headers) {}
+    public record Req(
+            String method, String uri, String body, com.sun.net.httpserver.Headers headers) {}
+
     public record Res(int status, String body, String meta) {
-        public Res(int status, String body) { this(status, body, "{\"pages\":2}"); }
+        public Res(int status, String body) {
+            this(status, body, "{\"pages\":2}");
+        }
     }
 
     private final HttpServer server;
@@ -27,22 +31,31 @@ public class StubHttpServer implements AutoCloseable {
         } catch (IOException e) {
             throw new IllegalStateException(e);
         }
-        server.createContext("/", ex -> {
-            String body = new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
-            Req req = new Req(ex.getRequestMethod(), ex.getRequestURI().toString(), body, ex.getRequestHeaders());
-            requests.add(req);
-            Res res = handler.apply(req);
-            byte[] bytes = res.body().getBytes(StandardCharsets.UTF_8);
-            boolean isJson = res.body().startsWith("{");
-            ex.getResponseHeaders().add("Content-Type", isJson ? "application/json" : "application/zip");
-            if (res.status() == 200 && !isJson) {
-                ex.getResponseHeaders().add("X-Result-Filename", "slides.zip");
-                ex.getResponseHeaders().add("X-Result-Meta", res.meta());
-            }
-            ex.sendResponseHeaders(res.status(), bytes.length);
-            ex.getResponseBody().write(bytes);
-            ex.close();
-        });
+        server.createContext(
+                "/",
+                ex -> {
+                    String body =
+                            new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+                    Req req =
+                            new Req(
+                                    ex.getRequestMethod(),
+                                    ex.getRequestURI().toString(),
+                                    body,
+                                    ex.getRequestHeaders());
+                    requests.add(req);
+                    Res res = handler.apply(req);
+                    byte[] bytes = res.body().getBytes(StandardCharsets.UTF_8);
+                    boolean isJson = res.body().startsWith("{");
+                    ex.getResponseHeaders()
+                            .add("Content-Type", isJson ? "application/json" : "application/zip");
+                    if (res.status() == 200 && !isJson) {
+                        ex.getResponseHeaders().add("X-Result-Filename", "slides.zip");
+                        ex.getResponseHeaders().add("X-Result-Meta", res.meta());
+                    }
+                    ex.sendResponseHeaders(res.status(), bytes.length);
+                    ex.getResponseBody().write(bytes);
+                    ex.close();
+                });
         server.start();
     }
 

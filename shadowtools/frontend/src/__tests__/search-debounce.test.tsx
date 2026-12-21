@@ -18,7 +18,10 @@ import { listCacheActions } from "@/redux/store/list-cache-slice";
 
 /** Each test gets its own Redux store, so the table cache never leaks between tests. */
 const makeStore = () => configureStore({ reducer: reducers, middleware: (g) => g({ serializableCheck: false, immutableCheck: false }) });
-const withStore = (store: ReturnType<typeof makeStore>) => ({ children }: { children: ReactNode }) => <Provider store={store}>{children}</Provider>;
+const withStore = (store: ReturnType<typeof makeStore>) => {
+  const Wrapper = ({ children }: { children: ReactNode }) => <Provider store={store}>{children}</Provider>;
+  return Wrapper;
+};
 import { SEARCH_DEBOUNCE_MS } from "@/utils/debounce/debounce";
 
 const ok = { data: { data: { content: [], pageNo: 1, pageSize: 15, totalElements: 0, totalPages: 1 } } };

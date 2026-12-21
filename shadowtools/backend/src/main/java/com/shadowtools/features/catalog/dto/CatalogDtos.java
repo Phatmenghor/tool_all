@@ -20,69 +20,162 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** Request/response shapes of the catalog feature (records keep the many small DTOs in one place). */
+/**
+ * Request/response shapes of the catalog feature (records keep the many small DTOs in one place).
+ */
 public final class CatalogDtos {
+
+    public static final int MIN_HIGHLIGHTED_TOOLS = 1;
+    public static final int MAX_HIGHLIGHTED_TOOLS = 50;
+    private static final int DEFAULT_HIGHLIGHTED_TOOLS = 8;
+    private static final int MIN_NAME_LENGTH = 2;
+    private static final int MAX_TOOL_NAME_LENGTH = 160;
+    private static final int MAX_CATEGORY_NAME_LENGTH = 120;
+    private static final int MAX_TOOL_SLUG_LENGTH = 100;
+    private static final int MAX_CATEGORY_SLUG_LENGTH = 80;
+    private static final int MAX_ICON_LENGTH = 40;
+    private static final int MAX_STRATEGY_LENGTH = 40;
+    private static final int MAX_SHORT_DESCRIPTION_LENGTH = 500;
+    private static final int MAX_CATEGORY_DESCRIPTION_LENGTH = 1000;
+    private static final int MAX_SEO_TITLE_LENGTH = 255;
+    private static final int MAX_SEO_DESCRIPTION_LENGTH = 400;
+    private static final int MAX_INTRO_LENGTH = 4000;
+    private static final String EDITABLE_SLUG_PATTERN = "^[a-z0-9]+(-[a-z0-9]+)*$";
+    private static final String EDITABLE_SLUG_MESSAGE =
+            "Slug: lowercase letters, digits and dashes";
+    private static final String SLUG_FILTER_PATTERN = "^[a-z0-9-]*$";
+    private static final String INVALID_SLUG = "Invalid slug";
+
     private CatalogDtos() {}
 
     // ── Requests ──
 
     /** PUT /admin/tools/{id}/translations body. */
-    public record ToolTranslationsUpdateRequest(@jakarta.validation.Valid ToolTranslationDto en, @jakarta.validation.Valid ToolTranslationDto kh) {}
+    public record ToolTranslationsUpdateRequest(
+            @jakarta.validation.Valid ToolTranslationDto en,
+            @jakarta.validation.Valid ToolTranslationDto kh) {}
 
+    /** Editable catalog fields for an existing tool. */
     @Data
     public static class ToolUpdateRequest {
         private UUID categoryId;
-        @Size(min = 2, max = 160) private String name;
-        @Size(max = 100) @Pattern(regexp = "^[a-z0-9]+(-[a-z0-9]+)*$", message = "Slug: lowercase letters, digits and dashes") private String slug;
-        @Size(max = 500) private String shortDescription;
+
+        @Size(min = MIN_NAME_LENGTH, max = MAX_TOOL_NAME_LENGTH)
+        private String name;
+
+        @Size(max = MAX_TOOL_SLUG_LENGTH)
+        @Pattern(regexp = EDITABLE_SLUG_PATTERN, message = EDITABLE_SLUG_MESSAGE)
+        private String slug;
+
+        @Size(max = MAX_SHORT_DESCRIPTION_LENGTH)
+        private String shortDescription;
+
         private ToolStatus status;
     }
 
+    /** Editable catalog fields for an existing category. */
     @Data
     public static class CategoryUpdateRequest {
         private CategoryStatus status;
-        @Size(min = 2, max = 120) private String name;
-        @Size(max = 80) @Pattern(regexp = "^[a-z0-9]+(-[a-z0-9]+)*$", message = "Slug: lowercase letters, digits and dashes") private String slug;
-        @Size(max = 40) private String icon;
-        @Size(max = 1000) private String description;
-        @Size(max = 255) private String seoTitle;
-        @Size(max = 400) private String seoDescription;
-        @Size(max = 4000) private String introContent;
+
+        @Size(min = MIN_NAME_LENGTH, max = MAX_CATEGORY_NAME_LENGTH)
+        private String name;
+
+        @Size(max = MAX_CATEGORY_SLUG_LENGTH)
+        @Pattern(regexp = EDITABLE_SLUG_PATTERN, message = EDITABLE_SLUG_MESSAGE)
+        private String slug;
+
+        @Size(max = MAX_ICON_LENGTH)
+        private String icon;
+
+        @Size(max = MAX_CATEGORY_DESCRIPTION_LENGTH)
+        private String description;
+
+        @Size(max = MAX_SEO_TITLE_LENGTH)
+        private String seoTitle;
+
+        @Size(max = MAX_SEO_DESCRIPTION_LENGTH)
+        private String seoDescription;
+
+        @Size(max = MAX_INTRO_LENGTH)
+        private String introContent;
     }
 
+    /** Metadata required to create a catalog category. */
     @Data
     public static class CategoryCreateRequest {
-        @NotBlank @Size(min = 2, max = 120) private String name;
-        @NotBlank @Size(max = 80) @Pattern(regexp = "^[a-z0-9]+(-[a-z0-9]+)*$", message = "Slug: lowercase letters, digits and dashes") private String slug;
-        @Size(max = 40) private String icon;
-        @Size(max = 1000) private String description;
+        @NotBlank
+        @Size(min = MIN_NAME_LENGTH, max = MAX_CATEGORY_NAME_LENGTH)
+        private String name;
+
+        @NotBlank
+        @Size(max = MAX_CATEGORY_SLUG_LENGTH)
+        @Pattern(regexp = EDITABLE_SLUG_PATTERN, message = EDITABLE_SLUG_MESSAGE)
+        private String slug;
+
+        @Size(max = MAX_ICON_LENGTH)
+        private String icon;
+
+        @Size(max = MAX_CATEGORY_DESCRIPTION_LENGTH)
+        private String description;
+
         private CategoryStatus status = CategoryStatus.PLANNED;
-        @Size(max = 255) private String seoTitle;
-        @Size(max = 400) private String seoDescription;
-        @Size(max = 4000) private String introContent;
+
+        @Size(max = MAX_SEO_TITLE_LENGTH)
+        private String seoTitle;
+
+        @Size(max = MAX_SEO_DESCRIPTION_LENGTH)
+        private String seoDescription;
+
+        @Size(max = MAX_INTRO_LENGTH)
+        private String introContent;
     }
 
+    /** Metadata required to create a planned tool in a category. */
     @Data
     public static class ToolCreateRequest {
         @NotNull private UUID categoryId;
-        @NotBlank @Size(min = 2, max = 160) private String name;
-        @NotBlank @Size(max = 100) @Pattern(regexp = "^[a-z0-9]+(-[a-z0-9]+)*$", message = "Slug: lowercase letters, digits and dashes") private String slug;
-        @Size(max = 500) private String shortDescription;
+
+        @NotBlank
+        @Size(min = MIN_NAME_LENGTH, max = MAX_TOOL_NAME_LENGTH)
+        private String name;
+
+        @NotBlank
+        @Size(max = MAX_TOOL_SLUG_LENGTH)
+        @Pattern(regexp = EDITABLE_SLUG_PATTERN, message = EDITABLE_SLUG_MESSAGE)
+        private String slug;
+
+        @Size(max = MAX_SHORT_DESCRIPTION_LENGTH)
+        private String shortDescription;
     }
 
     // ── Filters (list / search / query) ──
 
-    @Data @EqualsAndHashCode(callSuper = true)
+    /** Filters and pagination for tool listings. */
+    @Data
+    @EqualsAndHashCode(callSuper = true)
     public static class ToolFilterRequest extends BaseFilterRequest {
-        @Size(max = 100) @Pattern(regexp = "^[a-z0-9-]*$", message = "Invalid slug") private String categorySlug;
-        @Size(max = 100) @Pattern(regexp = "^[a-z0-9-]*$", message = "Invalid slug") private String groupSlug;
+        @Size(max = MAX_TOOL_SLUG_LENGTH)
+        @Pattern(regexp = SLUG_FILTER_PATTERN, message = INVALID_SLUG)
+        private String categorySlug;
+
+        @Size(max = MAX_TOOL_SLUG_LENGTH)
+        @Pattern(regexp = SLUG_FILTER_PATTERN, message = INVALID_SLUG)
+        private String groupSlug;
+
         private ToolStatus status;
-        @Size(max = 40) @Pattern(regexp = "^[A-Za-z_]*$", message = "Invalid code") private String strategy;
+
+        @Size(max = MAX_STRATEGY_LENGTH)
+        @Pattern(regexp = "^[A-Za-z_]*$", message = "Invalid code")
+        private String strategy;
+
         /** Public endpoints ignore this and only show active tools. */
         private Boolean active;
+
         private Boolean usableOnly;
     }
 
+    /** Filters and pagination for category listings. */
     @EqualsAndHashCode(callSuper = true)
     @Data
     public static class CategoryFilterRequest extends BaseFilterRequest {
@@ -93,48 +186,97 @@ public final class CatalogDtos {
     @EqualsAndHashCode(callSuper = true)
     @Data
     public static class CategoryQuery extends LocaleQuery {
-        @Size(max = 60) private String search;
+        @Size(max = 60)
+        private String search;
     }
 
     /** GET /public/tools/popular and /recent query. */
     @EqualsAndHashCode(callSuper = true)
     @Data
     public static class TopToolsQuery extends LocaleQuery {
-        @Min(1) @Max(50) private int limit = 8;
+        @Min(MIN_HIGHLIGHTED_TOOLS)
+        @Max(MAX_HIGHLIGHTED_TOOLS)
+        private int limit = DEFAULT_HIGHLIGHTED_TOOLS;
     }
 
     // ── Responses ──
 
     /** Audit fields are only filled for admin responses (they are omitted from public JSON). */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public record CategorySummary(UUID id, String code, String name, String slug, String icon, String description, CategoryStatus status,
-                                  int plannedTools, int implementedTools, String seoTitle, String seoDescription, String introContent,
-                                  LocalDateTime createdAt, LocalDateTime updatedAt, String createdBy, String updatedBy) {}
+    public record CategorySummary(
+            UUID id,
+            String code,
+            String name,
+            String slug,
+            String icon,
+            String description,
+            CategoryStatus status,
+            int plannedTools,
+            int implementedTools,
+            String seoTitle,
+            String seoDescription,
+            String introContent,
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt,
+            String createdBy,
+            String updatedBy) {}
 
+    /** Tool metadata returned in listings. */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public record ToolSummary(UUID id, String code, String name, String slug, String categorySlug, String categoryName, String categoryIcon,
-                              String shortDescription, String strategy, String engineCode,
-                              ToolStatus status, boolean usable,
-                              LocalDateTime createdAt, LocalDateTime updatedAt, String createdBy, String updatedBy) {}
+    public record ToolSummary(
+            UUID id,
+            String code,
+            String name,
+            String slug,
+            String categorySlug,
+            String categoryName,
+            String categoryIcon,
+            String shortDescription,
+            String strategy,
+            String engineCode,
+            ToolStatus status,
+            boolean usable,
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt,
+            String createdBy,
+            String updatedBy) {}
 
-    public record ToolDetail(ToolSummary tool, JsonNode definition, String limitations, String seoTitle, String seoDescription, String keywords,
-                             String canonicalUrl, String version, String presetOfSlug, JsonNode presetOptions, List<ToolSummary> related) {}
+    /** Full tool metadata, options and related tools. */
+    public record ToolDetail(
+            ToolSummary tool,
+            JsonNode definition,
+            String limitations,
+            String seoTitle,
+            String seoDescription,
+            String keywords,
+            String canonicalUrl,
+            String version,
+            String presetOfSlug,
+            JsonNode presetOptions,
+            List<ToolSummary> related) {}
 
-    /** Staff preview: the customer detail + ALL content (hidden items too), both locales' header texts and honest availability flags. */
-    public record AdminToolPreviewResponse(ToolDetail detail, boolean engineAvailable, boolean publiclyVisible,
-                                           String effectiveEngineCode, String effectiveStrategy,
-                                           com.shadowtools.features.catalog.dto.ToolContentDtos.ToolContentResponse content,
-                                           Map<String, ToolTranslationDto> translations) {}
+    /**
+     * Staff preview: the customer detail + ALL content (hidden items too), both locales' header
+     * texts and honest availability flags.
+     */
+    public record AdminToolPreviewResponse(
+            ToolDetail detail,
+            boolean engineAvailable,
+            boolean publiclyVisible,
+            String effectiveEngineCode,
+            String effectiveStrategy,
+            com.shadowtools.features.catalog.dto.ToolContentDtos.ToolContentResponse content,
+            Map<String, ToolTranslationDto> translations) {}
 
+    /** Public tool path and its last modification date. */
     public record SitemapEntryResponse(String path, String lastModified) {}
 
     // ── Shared (request and response) ──
 
     /** One locale's editable header + SEO texts (tool_translations). */
     public record ToolTranslationDto(
-            @Size(max = 160) String name,
-            @Size(max = 500) String shortDescription,
-            @Size(max = 255) String seoTitle,
-            @Size(max = 400) String seoDescription
-    ) {}
+            @Size(max = MAX_TOOL_NAME_LENGTH) String name,
+            @Size(max = MAX_SHORT_DESCRIPTION_LENGTH) String shortDescription,
+            @Size(max = MAX_SEO_TITLE_LENGTH) String seoTitle,
+            @Size(max = MAX_SEO_DESCRIPTION_LENGTH) String seoDescription) {}
 }

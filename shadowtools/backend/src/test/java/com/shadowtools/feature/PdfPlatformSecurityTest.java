@@ -60,8 +60,10 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
             workerCodes.add(m.group(1));
         }
         assertThat(workerCodes).containsExactly("powerpoint-to-images");
-        assertThat(engineRegistry.requireWorkerSlug("powerpoint-to-images")).isEqualTo("powerpoint-to-images");
-        assertThatThrownBy(() -> engineRegistry.requireWorkerSlug("free-api")).isInstanceOf(BusinessException.class);
+        assertThat(engineRegistry.requireWorkerSlug("powerpoint-to-images"))
+                .isEqualTo("powerpoint-to-images");
+        assertThatThrownBy(() -> engineRegistry.requireWorkerSlug("free-api"))
+                .isInstanceOf(BusinessException.class);
         assertThat(engineRegistry.isRegistered("rm -rf /")).isFalse();
         assertThatThrownBy(() -> engineRegistry.requireWorkerSlug("not-a-real-engine"))
                 .isInstanceOf(BusinessException.class)
@@ -70,26 +72,38 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
 
     @Test
     void htmlSanitizerNeutralizesAllXssBypassPayloads() {
-        List<String> payloads = List.of(
-                "<img/src=x/onerror=alert(1)>",
-                "<svg/onload=alert(1)>",
-                "<a href=javascript:alert(1)>click</a>",
-                "<a href=\"&#106;avascript:alert(1)\">click</a>",
-                "<script >alert(1)</script >",
-                "<scr<script>ipt>alert(1)</scr</script>ipt>",
-                "<p style=\"background:url(javascript:alert(1))\">styled</p>",
-                "<img src=\"data:text/html,<script>alert(1)</script>\">",
-                "<a href=\"data:text/html,hi\">data-link</a>",
-                "<iframe src=\"https://evil.example/embed\"></iframe>"
-        );
+        List<String> payloads =
+                List.of(
+                        "<img/src=x/onerror=alert(1)>",
+                        "<svg/onload=alert(1)>",
+                        "<a href=javascript:alert(1)>click</a>",
+                        "<a href=\"&#106;avascript:alert(1)\">click</a>",
+                        "<script >alert(1)</script >",
+                        "<scr<script>ipt>alert(1)</scr</script>ipt>",
+                        "<p style=\"background:url(javascript:alert(1))\">styled</p>",
+                        "<img src=\"data:text/html,<script>alert(1)</script>\">",
+                        "<a href=\"data:text/html,hi\">data-link</a>",
+                        "<iframe src=\"https://evil.example/embed\"></iframe>");
 
         for (String payload : payloads) {
             String clean = sanitizer.sanitize("<p>Safe</p>" + payload);
             assertThat(clean).contains("<p>Safe</p>");
-            assertThat(clean.toLowerCase()).doesNotContain("onerror", "onload", "javascript:", "<script", "<svg", "evil.example", "style=", "data:text/html");
+            assertThat(clean.toLowerCase())
+                    .doesNotContain(
+                            "onerror",
+                            "onload",
+                            "javascript:",
+                            "<script",
+                            "<svg",
+                            "evil.example",
+                            "style=",
+                            "data:text/html");
         }
 
-        String good = sanitizer.sanitize("<a href=\"https://example.com\">ok</a><iframe src=\"https://www.youtube.com/embed/dQw4w9WgXcQ\"></iframe>");
+        String good =
+                sanitizer.sanitize(
+                        "<a href=\"https://example.com\">ok</a><iframe"
+                                + " src=\"https://www.youtube.com/embed/dQw4w9WgXcQ\"></iframe>");
         assertThat(good).contains("rel=\"noopener noreferrer\"");
         assertThat(good).contains("https://www.youtube.com/embed/dQw4w9WgXcQ");
     }
@@ -97,16 +111,28 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
     @Test
     void toolContentSanitizesOnSaveAndOnRender() {
         ToolDefinition merge = toolRepository.findBySlug("merge-pdf").get(0);
-        ToolContentDtos.SectionDto saved = contentService.saveSection(
-                merge.getId(),
-                new ToolContentDtos.SectionDto(null, "guide", "HTML", "Guide", "Guide KH",
-                        "<p>Good</p><img/src=x/onerror=alert(1)><a href=javascript:alert(2)>bad</a>",
-                        "<p>Kh</p><svg/onload=alert(3)>", 1, true));
+        ToolContentDtos.SectionDto saved =
+                contentService.saveSection(
+                        merge.getId(),
+                        new ToolContentDtos.SectionDto(
+                                null,
+                                "guide",
+                                "HTML",
+                                "Guide",
+                                "Guide KH",
+                                "<p>Good</p><img/src=x/onerror=alert(1)><a"
+                                        + " href=javascript:alert(2)>bad</a>",
+                                "<p>Kh</p><svg/onload=alert(3)>",
+                                1,
+                                true));
         assertThat(saved.bodyHtmlEn()).doesNotContain("onerror", "javascript:");
         assertThat(saved.bodyHtmlKh()).doesNotContain("onload", "<svg");
 
         // Even if raw DB row is mutated directly, render path re-sanitizes
-        ToolContentSection row = sectionRepository.findByToolIdAndSectionKeyAndIsDeletedFalse(merge.getId(), "guide").orElseThrow();
+        ToolContentSection row =
+                sectionRepository
+                        .findByToolIdAndSectionKeyAndIsDeletedFalse(merge.getId(), "guide")
+                        .orElseThrow();
         row.setBodyHtmlEn("<p>Bypassed</p><script>alert(9)</script>");
         sectionRepository.save(row);
 
@@ -125,10 +151,19 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
             merge = toolRepository.save(merge);
             clearToolCache();
             mvc.perform(get("/api/v1/public/tools/merge-pdf")).andExpect(status().isNotFound());
-            assertThat(catalogService.getSitemapEntries().stream().anyMatch(e -> e.path().equals("/merge-pdf"))).isFalse();
-            mvc.perform(multipart("/api/v1/public/jobs")
-                            .file(new MockMultipartFile("files", "a.pdf", MediaType.APPLICATION_PDF_VALUE, "%PDF-1.4\n".getBytes()))
-                            .param("tool", "merge-pdf"))
+            assertThat(
+                            catalogService.getSitemapEntries().stream()
+                                    .anyMatch(e -> e.path().equals("/merge-pdf")))
+                    .isFalse();
+            mvc.perform(
+                            multipart("/api/v1/public/jobs")
+                                    .file(
+                                            new MockMultipartFile(
+                                                    "files",
+                                                    "a.pdf",
+                                                    MediaType.APPLICATION_PDF_VALUE,
+                                                    "%PDF-1.4\n".getBytes()))
+                                    .param("tool", "merge-pdf"))
                     .andExpect(status().isNotFound());
 
             // 2. unpublished (published = false)
@@ -155,35 +190,57 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
 
     @Test
     void sixteenPdfGroupsAndRealKhmerTranslationsAreSeeded() throws Exception {
-        long topCategories = categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
-                .filter(c -> Integer.valueOf(0).equals(c.getLevel()))
-                .count();
+        long topCategories =
+                categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
+                        .filter(c -> Integer.valueOf(0).equals(c.getLevel()))
+                        .count();
         assertThat(topCategories).isEqualTo(16);
         var activeTools = toolRepository.findAllActive();
         assertThat(activeTools).hasSize(292);
-        var activeIds = activeTools.stream().map(ToolDefinition::getId).collect(java.util.stream.Collectors.toSet());
-        long realKh = translationRepository.findAll().stream()
-                .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && !Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() != null && !t.getName().isBlank())
-                .count();
+        var activeIds =
+                activeTools.stream()
+                        .map(ToolDefinition::getId)
+                        .collect(java.util.stream.Collectors.toSet());
+        long realKh =
+                translationRepository.findAll().stream()
+                        .filter(
+                                t ->
+                                        activeIds.contains(t.getTool().getId())
+                                                && "kh".equals(t.getLocale())
+                                                && !Boolean.TRUE.equals(t.getNeedsReview())
+                                                && t.getName() != null
+                                                && !t.getName().isBlank())
+                        .count();
         assertThat(realKh).isGreaterThanOrEqualTo(292);
-        long placeholderKh = translationRepository.findAll().stream()
-                .filter(t -> activeIds.contains(t.getTool().getId()) && "kh".equals(t.getLocale()) && Boolean.TRUE.equals(t.getNeedsReview()) && t.getName() == null)
-                .count();
+        long placeholderKh =
+                translationRepository.findAll().stream()
+                        .filter(
+                                t ->
+                                        activeIds.contains(t.getTool().getId())
+                                                && "kh".equals(t.getLocale())
+                                                && Boolean.TRUE.equals(t.getNeedsReview())
+                                                && t.getName() == null)
+                        .count();
         assertThat(realKh + placeholderKh).isEqualTo(292);
     }
 
     @Test
     void adminContentSupportsDeleteAndReorderWithSanitization() {
         ToolDefinition merge = toolRepository.findBySlug("merge-pdf").get(0);
-        ToolContentDtos.SectionDto s1 = contentService.saveSection(
-                merge.getId(),
-                new ToolContentDtos.SectionDto(null, "sec-a", "HTML", "A", null, "<p>A</p>", null, 1, true));
-        ToolContentDtos.SectionDto s2 = contentService.saveSection(
-                merge.getId(),
-                new ToolContentDtos.SectionDto(null, "sec-b", "HTML", "B", null, "<p>B</p>", null, 2, true));
+        ToolContentDtos.SectionDto s1 =
+                contentService.saveSection(
+                        merge.getId(),
+                        new ToolContentDtos.SectionDto(
+                                null, "sec-a", "HTML", "A", null, "<p>A</p>", null, 1, true));
+        ToolContentDtos.SectionDto s2 =
+                contentService.saveSection(
+                        merge.getId(),
+                        new ToolContentDtos.SectionDto(
+                                null, "sec-b", "HTML", "B", null, "<p>B</p>", null, 2, true));
 
         contentService.reorderSections(merge.getId(), List.of(s2.id(), s1.id()));
-        List<ToolContentDtos.SectionDto> afterReorder = contentService.getPublicContent("merge-pdf").sections();
+        List<ToolContentDtos.SectionDto> afterReorder =
+                contentService.getPublicContent("merge-pdf").sections();
         assertThat(afterReorder.get(0).sectionKey()).isEqualTo("sec-b");
 
         contentService.deleteSection(merge.getId(), s1.id());

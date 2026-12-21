@@ -3,10 +3,13 @@ from __future__ import annotations
 import io
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 import zipfile
+from pathlib import Path
+
+from lxml import etree
+
 from ..errors import ToolError
 from . import file_common as fc
 from .office import soffice_path
@@ -14,6 +17,7 @@ from .office import soffice_path
 
 SOFFICE_TIMEOUT_S = 90
 MAX_SOFFICE_OUT = 200 * 1024 * 1024
+IMPRESS_PDF_FILTER = 'pdf:impress_pdf_Export:{"ExportHiddenSlides":{"type":"boolean","value":"true"}}'
 OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 _DOCTYPE = re.compile(rb"<!\s*(DOCTYPE|ENTITY)", re.I)
 _XMLISH = (".xml", ".rels")
@@ -52,11 +56,8 @@ def open_office_zip(data: bytes) -> zipfile.ZipFile:
 
 
 def check_office(data: bytes) -> None:
+    """Validate an Office container, discarding the opened archive."""
     open_office_zip(data).close()
-
-
-def stem_of(name: str, default: str = "document") -> str:
-    return fc.ascii_stem(name, default)
 
 
 def run_soffice(data: bytes) -> bytes:
@@ -70,10 +71,23 @@ def run_soffice(data: bytes) -> bytes:
             fh.write(data)
         out_dir = os.path.join(tmp, "out")
         os.mkdir(out_dir)
-        profile = os.path.join(tmp, "profile")  # dedicated, throw-away user profile: nothing is shared between jobs or users
-        cmd = [exe, f"-env:UserInstallation=file://{profile}", "--headless", "--norestore", "--nolockcheck", "--nodefault", "--nologo", "--convert-to", "pdf", "--outdir", out_dir, src]
+        profile = (Path(tmp) / "profile").as_uri()
+        cmd = [
+            exe, f"-env:UserInstallation={profile}", "--headless",
+            "--norestore", "--nolockcheck", "--nodefault", "--nologo",
+            "--convert-to", IMPRESS_PDF_FILTER, "--outdir", out_dir, src,
+        ]
+        env = {
+            "HOME": tmp,
+            "TMPDIR": tmp,
+            "PATH": os.environ.get("PATH", ""),
+            "LANG": "C.UTF-8",
+        }
         try:
-            subprocess.run(cmd, cwd=tmp, timeout=SOFFICE_TIMEOUT_S, check=True, capture_output=True, env={"HOME": tmp, "PATH": os.environ.get("PATH", ""), "LANG": "C.UTF-8"})
+            subprocess.run(
+                cmd, cwd=tmp, timeout=SOFFICE_TIMEOUT_S, check=True,
+                capture_output=True, env=env,
+            )
         except subprocess.TimeoutExpired:
             raise ToolError("TIMEOUT", "The conversion took too long and was stopped.", 504) from None
         except (subprocess.CalledProcessError, OSError):
@@ -84,8 +98,7 @@ def run_soffice(data: bytes) -> bytes:
         if os.path.getsize(out) > MAX_SOFFICE_OUT:
             raise ToolError("RESULT_TOO_LARGE", "The converted document is larger than allowed.", 413)
         with open(out, "rb") as fh:
-            result = fh.read()
-        shutil.rmtree(profile, ignore_errors=True)
+            result = fh.read()  # read inside the with-block: the temp dir (profile included) is removed on exit
     if not result:
         raise ToolError("CONVERSION_FAILED", "The document could not be converted.", 422)
     return result
@@ -94,7 +107,6 @@ def run_soffice(data: bytes) -> bytes:
 def strip_external_refs(data: bytes) -> bytes:
     """Before LibreOffice opens a document: drop references that would make it read something outside the file (linked pictures, linked
     objects, external workbooks, templates on a network share). Hyperlinks are kept: they are never fetched during a conversion."""
-    from lxml import etree
     parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, huge_tree=False)
     zf = open_office_zip(data)
     out = io.BytesIO()

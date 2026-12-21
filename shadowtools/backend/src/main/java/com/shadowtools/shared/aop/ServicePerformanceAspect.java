@@ -33,6 +33,7 @@ public class ServicePerformanceAspect {
     @Pointcut("execution(* com.shadowtools.features..service..*(..))")
     public void serviceLayer() {}
 
+    /** Measures controller and service execution time. */
     @Around("controllerLayer() || serviceLayer()")
     public Object measureExecution(ProceedingJoinPoint pjp) throws Throwable {
         long startNs = System.nanoTime();
@@ -51,8 +52,13 @@ public class ServicePerformanceAspect {
                     .register(meterRegistry)
                     .record(elapsedNs, TimeUnit.NANOSECONDS);
             if (elapsedMs >= SLOW_THRESHOLD_MS) {
-                log.warn("Slow {} call: {}.{} took {}ms requestId={}",
-                        layer, className, methodName, elapsedMs, MDC.get("requestId"));
+                log.warn(
+                        "Slow {} call: {}.{} took {}ms requestId={}",
+                        layer,
+                        className,
+                        methodName,
+                        elapsedMs,
+                        MDC.get("requestId"));
             }
         }
     }

@@ -33,46 +33,63 @@ import java.util.regex.Pattern;
 
 /**
  * One place that logs every REST call, so controllers never log by hand:
+ *
  * <pre>
  * → POST /api/v1/auth/register ip=203.0.113.7 user=- handler=AuthController.register body={"request":{"email":"a@b.c","password":"***"}}
  * ← 201 POST /api/v1/auth/register 84ms body={"success":true,"message":"…","data":{…}}
  * ✗ 400 POST /api/v1/auth/register 12ms VALIDATION … (BusinessException)
  * </pre>
- * The IP is the real client address: behind a reverse proxy, Tomcat resolves X-Forwarded-For from trusted proxies only
- * ({@code server.forward-headers-strategy}), so a client cannot fake it. Secrets (passwords, tokens, codes, credentials)
- * are masked, uploads are logged as name + size, query strings are never logged (job download tokens live there), and
- * bodies are cut at {@code app.logging.http.max-body-chars}.
+ *
+ * The IP is the real client address: behind a reverse proxy, Tomcat resolves X-Forwarded-For from
+ * trusted proxies only ({@code server.forward-headers-strategy}), so a client cannot fake it.
+ * Secrets (passwords, tokens, codes, credentials) are masked, uploads are logged as name + size,
+ * query strings are never logged (job download tokens live there), and bodies are cut at {@code
+ * app.logging.http.max-body-chars}.
  */
 @Aspect
 @Component
 @Slf4j
 public class HttpLoggingAspect {
 
-    private static final Pattern SECRET = Pattern.compile(
-            "(?i)(.*(password|passwd|secret|token|credential|authorization|apikey|api_key|otp)|code|otpcode)");
+    private static final Pattern SECRET =
+            Pattern.compile(
+                    "(?i)(.*(password|passwd|secret|token|credential|authorization|apikey|api_key|otp)|code|otpcode)");
     private static final String MASK = "***";
 
     private final ObjectMapper mapper;
     private final boolean enabled;
     private final int maxBodyChars;
 
-    public HttpLoggingAspect(ObjectMapper mapper,
-                             @Value("${app.logging.http.enabled:true}") boolean enabled,
-                             @Value("${app.logging.http.max-body-chars:1000}") int maxBodyChars) {
+    public HttpLoggingAspect(
+            ObjectMapper mapper,
+            @Value("${app.logging.http.enabled:true}") boolean enabled,
+            @Value("${app.logging.http.max-body-chars:1000}") int maxBodyChars) {
         this.mapper = mapper;
         this.enabled = enabled;
         this.maxBodyChars = Math.max(100, maxBodyChars);
     }
 
-    @Around("within(@org.springframework.web.bind.annotation.RestController *) && execution(public * com.shadowtools.features..*(..))")
+    /** Logs request handling and timing around a controller call. */
+    @Around(
+            "within(@org.springframework.web.bind.annotation.RestController *) && execution(public"
+                    + " * com.shadowtools.features..*(..))")
     public Object logCall(ProceedingJoinPoint pjp) throws Throwable {
         if (!enabled || !log.isInfoEnabled()) return pjp.proceed();
         HttpServletRequest request = currentRequest();
         String method = request == null ? "-" : request.getMethod();
-        String path = request == null ? "-" : request.getRequestURI();           // never the query string
-        String handler = pjp.getSignature().getDeclaringType().getSimpleName() + "." + pjp.getSignature().getName();
-        log.info("→ {} {} ip={} user={} handler={} body={}", method, path,
-                request == null ? "-" : ClientIpUtils.getClientIp(request), user(), handler, requestBody(pjp));
+        String path = request == null ? "-" : request.getRequestURI(); // never the query string
+        String handler =
+                pjp.getSignature().getDeclaringType().getSimpleName()
+                        + "."
+                        + pjp.getSignature().getName();
+        log.info(
+                "→ {} {} ip={} user={} handler={} body={}",
+                method,
+                path,
+                request == null ? "-" : ClientIpUtils.getClientIp(request),
+                user(),
+                handler,
+                requestBody(pjp));
         long start = System.nanoTime();
         try {
             Object result = pjp.proceed();
@@ -83,9 +100,22 @@ public class HttpLoggingAspect {
         } catch (Throwable ex) {
             long ms = (System.nanoTime() - start) / 1_000_000;
             if (ex instanceof BusinessException be) {
-                log.warn("✗ {} {} {} {}ms {} ({})", be.getStatus().value(), method, path, ms, be.getMessage(), ex.getClass().getSimpleName());
+                log.warn(
+                        "✗ {} {} {} {}ms {} ({})",
+                        be.getStatus().value(),
+                        method,
+                        path,
+                        ms,
+                        be.getMessage(),
+                        ex.getClass().getSimpleName());
             } else {
-                log.warn("✗ {} {} {}ms {}: {}", method, path, ms, ex.getClass().getSimpleName(), ex.getMessage());
+                log.warn(
+                        "✗ {} {} {}ms {}: {}",
+                        method,
+                        path,
+                        ms,
+                        ex.getClass().getSimpleName(),
+                        ex.getMessage());
             }
             throw ex;
         }
@@ -99,7 +129,10 @@ public class HttpLoggingAspect {
         Map<String, Object> shown = new LinkedHashMap<>();
         for (int i = 0; i < args.length; i++) {
             Object a = args[i];
-            if (a == null || a instanceof ServletRequest || a instanceof ServletResponse || a instanceof BindingResult) continue;
+            if (a == null
+                    || a instanceof ServletRequest
+                    || a instanceof ServletResponse
+                    || a instanceof BindingResult) continue;
             String name = names != null && i < names.length ? names[i] : "arg" + i;
             shown.put(name, SECRET.matcher(name).matches() ? MASK : describeUploads(a));
         }
@@ -116,27 +149,42 @@ public class HttpLoggingAspect {
 
     /** Uploads become {name, size, type}; everything else is passed through to JSON rendering. */
     private Object describeUploads(Object a) {
-        if (a instanceof MultipartFile f) return Map.of("file", String.valueOf(f.getOriginalFilename()), "bytes", f.getSize());
-        if (a instanceof Collection<?> c && !c.isEmpty() && c.iterator().next() instanceof MultipartFile)
+        if (a instanceof MultipartFile f)
+            return Map.of("file", String.valueOf(f.getOriginalFilename()), "bytes", f.getSize());
+        if (a instanceof Collection<?> c
+                && !c.isEmpty()
+                && c.iterator().next() instanceof MultipartFile)
             return c.stream().map(this::describeUploads).toList();
         return a;
     }
 
     private String render(Object value) {
         try {
-            JsonNode tree = mapper.valueToTree(value instanceof Map<?, ?> m ? uploadsInFields(m) : value);
+            JsonNode tree =
+                    mapper.valueToTree(value instanceof Map<?, ?> m ? uploadsInFields(m) : value);
             mask(tree);
             String json = mapper.writeValueAsString(tree);
-            return json.length() > maxBodyChars ? json.substring(0, maxBodyChars) + "…(" + json.length() + " chars)" : json;
+            return json.length() > maxBodyChars
+                    ? json.substring(0, maxBodyChars) + "…(" + json.length() + " chars)"
+                    : json;
         } catch (Exception | StackOverflowError e) {
             return "<" + value.getClass().getSimpleName() + ">";
         }
     }
 
-    /** DTOs that carry uploads (multipart forms): replace MultipartFile fields before Jackson sees them. */
+    /**
+     * DTOs that carry uploads (multipart forms): replace MultipartFile fields before Jackson sees
+     * them.
+     */
     private Map<?, ?> uploadsInFields(Map<?, ?> m) {
         Map<Object, Object> out = new LinkedHashMap<>();
-        m.forEach((k, v) -> out.put(k, v == null || v instanceof Map || v instanceof Collection ? describeUploads(v) : withoutUploads(v)));
+        m.forEach(
+                (k, v) ->
+                        out.put(
+                                k,
+                                v == null || v instanceof Map || v instanceof Collection
+                                        ? describeUploads(v)
+                                        : withoutUploads(v)));
         return out;
     }
 
@@ -144,7 +192,11 @@ public class HttpLoggingAspect {
         if (dto instanceof MultipartFile) return describeUploads(dto);
         boolean hasUpload = false;
         for (var f : dto.getClass().getDeclaredFields()) {
-            if (MultipartFile.class.isAssignableFrom(f.getType()) || Collection.class.isAssignableFrom(f.getType())) { hasUpload = true; break; }
+            if (MultipartFile.class.isAssignableFrom(f.getType())
+                    || Collection.class.isAssignableFrom(f.getType())) {
+                hasUpload = true;
+                break;
+            }
         }
         if (!hasUpload) return dto;
         Map<String, Object> fields = new LinkedHashMap<>();
@@ -153,7 +205,7 @@ public class HttpLoggingAspect {
             try {
                 f.setAccessible(true);
                 fields.put(f.getName(), describeUploads(f.get(dto)));
-            } catch (Exception ignored) {
+            } catch (IllegalAccessException | RuntimeException e) {
                 fields.put(f.getName(), "?");
             }
         }
@@ -169,7 +221,11 @@ public class HttpLoggingAspect {
                 if (SECRET.matcher(key).matches() && !e.getValue().isNull()) {
                     e.setValue(TextNode.valueOf(MASK));
                 } else if ("downloadUrl".equals(key) && e.getValue().isTextual()) {
-                    e.setValue(TextNode.valueOf(e.getValue().asText().replaceAll("token=[^&]+", "token=" + MASK)));
+                    e.setValue(
+                            TextNode.valueOf(
+                                    e.getValue()
+                                            .asText()
+                                            .replaceAll("token=[^&]+", "token=" + MASK)));
                 } else {
                     mask(e.getValue());
                 }
@@ -185,6 +241,8 @@ public class HttpLoggingAspect {
     }
 
     private static HttpServletRequest currentRequest() {
-        return RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes a ? a.getRequest() : null;
+        return RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes a
+                ? a.getRequest()
+                : null;
     }
 }

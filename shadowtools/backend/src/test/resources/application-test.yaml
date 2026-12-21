@@ -25,6 +25,11 @@ app:
     health-cache-seconds: 0
   storage:
     ttl-minutes: 30
+  media:
+    middleware-url: "http://127.0.0.1:1"
+    project: shadowtools
+    key: test-media-key
+    public-url: "https://img.example.test"
   site:
     public-url: "https://example.test"
     ip-hash-salt: "test-salt"

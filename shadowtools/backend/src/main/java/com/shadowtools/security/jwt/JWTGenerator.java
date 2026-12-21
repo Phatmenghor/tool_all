@@ -13,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Optional;
 
+/** Issues and validates application access and refresh tokens. */
 @Component
 @Slf4j
 public class JWTGenerator {
@@ -35,21 +36,25 @@ public class JWTGenerator {
     void init() {
         if (jwtSecret == null || jwtSecret.startsWith("${") || jwtSecret.length() < 64) {
             throw new IllegalStateException(
-                    "JWT_SECRET is not configured or is too short (minimum 64 characters). " +
-                    "Set the JWT_SECRET environment variable before starting.");
+                    "JWT_SECRET is not configured or is too short (minimum 64 characters). "
+                            + "Set the JWT_SECRET environment variable before starting.");
         }
         this.signingKey = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }
 
+    /** Issues a token for authenticating API requests. */
     public String generateAccessToken(String userId, String email, String role) {
         return build(userId, email, role, TYPE_ACCESS, jwtExpiration);
     }
 
+    /** Issues a token for renewing an authenticated session. */
     public String generateRefreshToken(String userId, String email, String role) {
         return build(userId, email, role, TYPE_REFRESH, refreshTokenExpiration);
     }
 
-    public long getAccessTokenTtlSeconds() { return jwtExpiration / 1000; }
+    public long getAccessTokenTtlSeconds() {
+        return jwtExpiration / 1000;
+    }
 
     private String build(String userId, String email, String role, String type, long ttl) {
         Date now = new Date();
@@ -64,9 +69,15 @@ public class JWTGenerator {
                 .compact();
     }
 
+    /** Returns validated claims or an empty result when the token cannot be used. */
     public Optional<Claims> parseClaimsQuietly(String token) {
         try {
-            return Optional.of(Jwts.parser().verifyWith(signingKey).build().parseSignedClaims(token).getPayload());
+            return Optional.of(
+                    Jwts.parser()
+                            .verifyWith(signingKey)
+                            .build()
+                            .parseSignedClaims(token)
+                            .getPayload());
         } catch (Exception e) {
             log.debug("JWT parsing failed: {}", e.getMessage());
             return Optional.empty();

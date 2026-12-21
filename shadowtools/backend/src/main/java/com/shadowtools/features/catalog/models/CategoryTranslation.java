@@ -6,11 +6,18 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Localized listing and search metadata for a category. */
 @Entity
-@Table(name = "category_translations", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_cat_trans_locale", columnNames = {"category_id", "locale"})
-})
-@Getter @Setter @NoArgsConstructor
+@Table(
+        name = "category_translations",
+        uniqueConstraints = {
+            @UniqueConstraint(
+                    name = "uk_cat_trans_locale",
+                    columnNames = {"category_id", "locale"})
+        })
+@Getter
+@Setter
+@NoArgsConstructor
 public class CategoryTranslation extends BaseUUIDEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

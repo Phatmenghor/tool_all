@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import static com.shadowtools.free.shared.dto.ApiResponse.ok;
 
+/** Returns the caller's sandbox watch history for playback resumption. */
 @Service
 @RequiredArgsConstructor
 public class WatchHistoryService {

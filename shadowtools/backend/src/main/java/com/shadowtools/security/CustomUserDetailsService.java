@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
+/** Loads application users for Spring Security authentication. */
 @Service
 @RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
@@ -19,14 +20,17 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     @Transactional(readOnly = true)
     public CustomUserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        return userRepository.findByEmailIgnoreCaseAndIsDeletedFalse(email)
+        return userRepository
+                .findByEmailIgnoreCaseAndIsDeletedFalse(email)
                 .map(u -> new CustomUserDetails(u, roleCatalog.authoritiesOf(u.getRole())))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
     }
 
+    /** Loads a non-deleted account for JWT authentication. */
     @Transactional(readOnly = true)
     public CustomUserDetails loadUserById(UUID id) throws UsernameNotFoundException {
-        return userRepository.findByIdAndIsDeletedFalse(id)
+        return userRepository
+                .findByIdAndIsDeletedFalse(id)
                 .map(u -> new CustomUserDetails(u, roleCatalog.authoritiesOf(u.getRole())))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + id));
     }

@@ -10,12 +10,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Persists processing job state transitions in dedicated transactions. */
 @Service
 @RequiredArgsConstructor
 public class JobStateServiceImpl implements JobStateService {
 
     private final ProcessingJobRepository jobRepository;
-    private final com.shadowtools.features.catalog.repository.ToolDefinitionRepository toolRepository;
+    private final com.shadowtools.features.catalog.repository.ToolDefinitionRepository
+            toolRepository;
 
     @Override
     @Transactional
@@ -32,8 +34,16 @@ public class JobStateServiceImpl implements JobStateService {
 
     @Override
     @Transactional
-    public ProcessingJob complete(UUID id, String storageName, String tokenHash, String filename, String mime, long outputBytes, String metaJson,
-                                  long durationMs, LocalDateTime expiresAt) {
+    public ProcessingJob complete(
+            UUID id,
+            String storageName,
+            String tokenHash,
+            String filename,
+            String mime,
+            long outputBytes,
+            String metaJson,
+            long durationMs,
+            LocalDateTime expiresAt) {
         ProcessingJob job = jobRepository.findById(id).orElseThrow();
         job.setStatus(JobStatus.COMPLETED);
         job.setStorageName(storageName);
@@ -51,14 +61,21 @@ public class JobStateServiceImpl implements JobStateService {
     @Override
     @Transactional
     public void fail(UUID id, String code, String message, long durationMs) {
-        jobRepository.findById(id).ifPresent(job -> {
-            job.setStatus(JobStatus.FAILED);
-            job.setErrorCode(code);
-            job.setErrorMessage(message == null ? null : message.substring(0, Math.min(message.length(), 500)));
-            job.setDurationMs(durationMs);
-            job.setCompletedAt(LocalDateTime.now());
-            jobRepository.save(job);
-        });
+        jobRepository
+                .findById(id)
+                .ifPresent(
+                        job -> {
+                            job.setStatus(JobStatus.FAILED);
+                            job.setErrorCode(code);
+                            job.setErrorMessage(
+                                    message == null
+                                            ? null
+                                            : message.substring(
+                                                    0, Math.min(message.length(), 500)));
+                            job.setDurationMs(durationMs);
+                            job.setCompletedAt(LocalDateTime.now());
+                            jobRepository.save(job);
+                        });
     }
 
     @Override
@@ -70,12 +87,14 @@ public class JobStateServiceImpl implements JobStateService {
     @Override
     @Transactional
     public void expire(UUID id) {
-        jobRepository.findById(id).ifPresent(job -> {
-            job.setStatus(JobStatus.EXPIRED);
-            job.setStorageName(null);
-            job.setTokenHash(null);
-            jobRepository.save(job);
-        });
+        jobRepository
+                .findById(id)
+                .ifPresent(
+                        job -> {
+                            job.setStatus(JobStatus.EXPIRED);
+                            job.setStorageName(null);
+                            job.setTokenHash(null);
+                            jobRepository.save(job);
+                        });
     }
-
 }

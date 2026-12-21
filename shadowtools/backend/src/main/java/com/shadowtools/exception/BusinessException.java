@@ -4,8 +4,8 @@ import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
 /**
- * Single unified exception for all business-layer errors.
- * Use factory methods instead of constructing directly.
+ * Single unified exception for all business-layer errors. Use factory methods instead of
+ * constructing directly.
  */
 @Getter
 public class BusinessException extends RuntimeException {
@@ -78,16 +78,60 @@ public class BusinessException extends RuntimeException {
     // ─── 422 Unprocessable ──────────────────────────────────────────────────────
 
     public static BusinessException unprocessable(String message) {
-        return new BusinessException(message, HttpStatus.UNPROCESSABLE_ENTITY, "UNPROCESSABLE", null);
+        return new BusinessException(
+                message, HttpStatus.UNPROCESSABLE_ENTITY, "UNPROCESSABLE", null);
+    }
+
+    // ─── 410 / 415 / 429 / 500 ──────────────────────────────────────────────────
+
+    public static BusinessException gone(String message, String errorCode) {
+        return new BusinessException(message, HttpStatus.GONE, errorCode, null);
+    }
+
+    public static BusinessException unsupportedMediaType(String message, String errorCode) {
+        return new BusinessException(message, HttpStatus.UNSUPPORTED_MEDIA_TYPE, errorCode, null);
+    }
+
+    public static BusinessException tooManyRequests(String message, String errorCode) {
+        return new BusinessException(message, HttpStatus.TOO_MANY_REQUESTS, errorCode, null);
+    }
+
+    public static BusinessException tooManyRequests(
+            String message, String errorCode, Object details) {
+        return new BusinessException(message, HttpStatus.TOO_MANY_REQUESTS, errorCode, details);
+    }
+
+    /** Creates a server error with a deliberately public message and code. */
+    public static BusinessException internal(String message, String errorCode) {
+        return new BusinessException(message, HttpStatus.INTERNAL_SERVER_ERROR, errorCode, null);
+    }
+
+    // ─── 413 / 502 / 503 ────────────────────────────────────────────────────────
+
+    public static BusinessException payloadTooLarge(String message, String errorCode) {
+        return new BusinessException(message, HttpStatus.PAYLOAD_TOO_LARGE, errorCode, null);
+    }
+
+    /** An upstream service answered with something we cannot use. */
+    public static BusinessException badGateway(String message, String errorCode) {
+        return new BusinessException(message, HttpStatus.BAD_GATEWAY, errorCode, null);
+    }
+
+    /** An upstream service is unreachable or timed out. */
+    public static BusinessException serviceUnavailable(String message, String errorCode) {
+        return new BusinessException(message, HttpStatus.SERVICE_UNAVAILABLE, errorCode, null);
     }
 
     // ─── Generic factory ────────────────────────────────────────────────────────
 
+    /** Creates a domain error from deliberately public response fields. */
     public static BusinessException of(String message, HttpStatus status, String errorCode) {
         return new BusinessException(message, status, errorCode, null);
     }
 
-    public static BusinessException of(String message, HttpStatus status, String errorCode, Object details) {
+    /** Creates a domain error from deliberately public response fields. */
+    public static BusinessException of(
+            String message, HttpStatus status, String errorCode, Object details) {
         return new BusinessException(message, status, errorCode, details);
     }
 }

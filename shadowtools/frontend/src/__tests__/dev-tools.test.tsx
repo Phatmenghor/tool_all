@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
@@ -65,7 +66,7 @@ describe("Developer Tools options form", () => {
   ];
 
   function Harness() {
-    const [v, setV] = (require("react") as typeof import("react")).useState(defaultsFor(fields));
+    const [v, setV] = useState(defaultsFor(fields));
     return <OptionsForm fields={fields} values={v} onChange={setV} />;
   }
 

@@ -52,7 +52,7 @@ function asciiName(name: string, fallback = "image"): string {
 }
 
 function cleanLine(s: unknown, label = "value", maxLen = 500, required = false): string {
-  let out = String(s ?? "").normalize("NFC").replace(/[\r\n\u2028\u2029]+/g, " ").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "").trim();
+  const out = String(s ?? "").normalize("NFC").replace(/[\r\n\u2028\u2029]+/g, " ").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "").trim();
   if (required && !out) throw xErr("MISSING_OPTION", `Please fill in ${label}.`);
   if (out.length > maxLen) throw xErr("INVALID_OPTION", `${label.slice(0, 1).toUpperCase() + label.slice(1)} is too long (at most ${maxLen} characters).`);
   return out;
@@ -579,7 +579,7 @@ function decodeRgbaZxing(img: RgbaImage, qr: boolean, barcodes: boolean, hard = 
 }
 
 function scanRgba(img: RgbaImage, qr: boolean, barcodes: boolean, hard: boolean): Array<Record<string, unknown>> {
-  let found = decodeRgbaZxing(img, qr, barcodes, hard);
+  const found = decodeRgbaZxing(img, qr, barcodes, hard);
   if (found.length || Math.max(img.width, img.height) >= 1600) return found;
   const big = resizeBilinear(img, img.width * 2, img.height * 2);
   return decodeRgbaZxing(big, qr, barcodes, hard);

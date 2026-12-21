@@ -14,10 +14,15 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.util.Optional;
 
+/** Configures shared Jackson serialization and request binding. */
 @Configuration
 @EnableJpaAuditing(auditorAwareRef = "auditorAware")
 public class ApplicationConfig {
 
+    private static final String ANONYMOUS_PRINCIPAL = "anonymousUser";
+    private static final String SYSTEM_ACTOR = "system";
+
+    /** Configures the application mapper for Java time and client JSON. */
     @Bean
     @Primary
     public ObjectMapper objectMapper(Jackson2ObjectMapperBuilder builder) {
@@ -32,8 +37,10 @@ public class ApplicationConfig {
     public AuditorAware<String> auditorAware() {
         return () -> {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-            if (auth == null || !auth.isAuthenticated() || "anonymousUser".equals(auth.getPrincipal())) {
-                return Optional.of("system");
+            if (auth == null
+                    || !auth.isAuthenticated()
+                    || ANONYMOUS_PRINCIPAL.equals(auth.getPrincipal())) {
+                return Optional.of(SYSTEM_ACTOR);
             }
             return Optional.ofNullable(auth.getName());
         };

@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+/** Exposes public configuration and administrator setting edits. */
 @RestController
 @RequiredArgsConstructor
 @Validated
@@ -33,36 +34,56 @@ public class SettingController {
     // ── public ──
     @GetMapping("/api/v1/public/settings")
     public ResponseEntity<ApiResponse<Map<String, String>>> publicSettings() {
-        return ResponseEntity.ok(ApiResponse.success("Settings retrieved successfully", settingService.getPublicSettings()));
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Settings retrieved successfully", settingService.getPublicSettings()));
     }
 
     // ── admin: settings ──
     @PostMapping("/api/v1/admin/settings/all")
     @PreAuthorize(Access.ADMIN)
-    public ResponseEntity<ApiResponse<PaginationResponse<SettingResponse>>> searchSettings(@Valid @RequestBody SettingFilterRequest filter) {
-        return ResponseEntity.ok(ApiResponse.success("Settings retrieved successfully", settingService.search(filter)));
+    public ResponseEntity<ApiResponse<PaginationResponse<SettingResponse>>> searchSettings(
+            @Valid @RequestBody SettingFilterRequest filter) {
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Settings retrieved successfully", settingService.search(filter)));
     }
 
     @PostMapping("/api/v1/admin/settings")
     @PreAuthorize(Access.ADMIN)
     @Audited(action = "CREATE", entityType = "SETTING", details = "created")
-    public ResponseEntity<ApiResponse<SettingResponse>> createSetting(@Valid @RequestBody SettingCreateRequest body) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Setting created successfully", settingService.create(body)));
+    public ResponseEntity<ApiResponse<SettingResponse>> createSetting(
+            @Valid @RequestBody SettingCreateRequest body) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(
+                        ApiResponse.success(
+                                "Setting created successfully", settingService.create(body)));
     }
 
     @PutMapping("/api/v1/admin/settings/{key}")
     @PreAuthorize(Access.ADMIN)
     @Audited(action = "UPDATE", entityType = "SETTING", details = "changed")
     public ResponseEntity<ApiResponse<SettingResponse>> updateSetting(
-            @PathVariable @NotBlank @Size(max = 100) @Pattern(regexp = SettingDtos.KEY_PATTERN) String key,
+            @PathVariable
+                    @NotBlank
+                    @Size(max = SettingDtos.MAX_KEY_LENGTH)
+                    @Pattern(regexp = SettingDtos.KEY_PATTERN)
+                    String key,
             @Valid @RequestBody SettingUpdateRequest body) {
-        return ResponseEntity.ok(ApiResponse.success("Setting updated successfully", settingService.update(key, body)));
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Setting updated successfully", settingService.update(key, body)));
     }
 
     @DeleteMapping("/api/v1/admin/settings/{key}")
     @PreAuthorize(Access.ADMIN)
     @Audited(action = "DELETE", entityType = "SETTING", details = "deleted")
-    public ResponseEntity<ApiResponse<Void>> deleteSetting(@PathVariable @NotBlank @Size(max = 100) @Pattern(regexp = SettingDtos.KEY_PATTERN) String key) {
+    public ResponseEntity<ApiResponse<Void>> deleteSetting(
+            @PathVariable
+                    @NotBlank
+                    @Size(max = SettingDtos.MAX_KEY_LENGTH)
+                    @Pattern(regexp = SettingDtos.KEY_PATTERN)
+                    String key) {
         settingService.delete(key);
         return ResponseEntity.ok(ApiResponse.success("Setting deleted successfully"));
     }

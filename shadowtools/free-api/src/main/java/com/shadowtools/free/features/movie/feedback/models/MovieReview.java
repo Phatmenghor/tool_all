@@ -9,11 +9,15 @@ import static com.shadowtools.free.shared.enums.ResourceConstraint.*;
 
 @Getter
 @Setter
-@Resource(value = "movie/reviews", constraints = {RATING})
+@Resource(
+        value = "movie/reviews",
+        constraints = {RATING})
 public class MovieReview extends BaseEntity {
     private Number rating;
+
     @Relation("users")
     private Long userId;
+
     @Relation("movie/movies")
     private Long movieId;
 }

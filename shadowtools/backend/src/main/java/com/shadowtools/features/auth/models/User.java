@@ -11,12 +11,14 @@ import lombok.ToString;
 
 import java.time.LocalDateTime;
 
+/** Persistent account identity, credentials and profile. */
 @Entity
-@Table(name = "users",
+@Table(
+        name = "users",
         uniqueConstraints = @UniqueConstraint(name = "uk_users_email", columnNames = "email"),
         indexes = {
-                @Index(name = "idx_users_role", columnList = "role"),
-                @Index(name = "idx_users_status", columnList = "status")
+            @Index(name = "idx_users_role", columnList = "role"),
+            @Index(name = "idx_users_status", columnList = "status")
         })
 @Getter
 @Setter
@@ -79,12 +81,18 @@ public class User extends BaseUUIDEntity {
     @Column(name = "email_verified", nullable = false)
     private boolean emailVerified = false;
 
-    /** False for accounts created through Google that never set a password (the stored hash is random and unguessable). */
+    /**
+     * False for accounts created through Google that never set a password (the stored hash is
+     * random and unguessable).
+     */
     @Column(name = "has_password", nullable = false)
     private boolean hasPassword = true;
 
     /** Recomputes authProvider from googleSub / hasPassword. */
     public void refreshAuthProvider() {
-        this.authProvider = googleSub != null ? (hasPassword ? AuthProvider.BOTH : AuthProvider.GOOGLE) : AuthProvider.LOCAL;
+        this.authProvider =
+                googleSub != null
+                        ? (hasPassword ? AuthProvider.BOTH : AuthProvider.GOOGLE)
+                        : AuthProvider.LOCAL;
     }
 }

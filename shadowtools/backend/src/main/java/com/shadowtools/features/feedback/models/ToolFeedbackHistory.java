@@ -9,9 +9,17 @@ import lombok.Setter;
 
 import java.util.UUID;
 
-/** One step in a feedback message's life: received (from = null) or a status change by staff, with the note at that time. */
+/**
+ * One step in a feedback message's life: received (from = null) or a status change by staff, with
+ * the note at that time.
+ */
 @Entity
-@Table(name = "tool_feedback_history", indexes = @Index(name = "idx_feedback_history_feedback", columnList = "feedback_id, created_at"))
+@Table(
+        name = "tool_feedback_history",
+        indexes =
+                @Index(
+                        name = "idx_feedback_history_feedback",
+                        columnList = "feedback_id, created_at"))
 @Getter
 @Setter
 @NoArgsConstructor

@@ -47,7 +47,7 @@ export function naiveFromEpoch(epoch: number, us = 0): Naive {
 /** Add seconds (and microseconds) to a naive datetime. */
 export function addSeconds(n: Naive, s: number, us = 0): Naive {
   let totalUs = n.us + us;
-  let carry = Math.floor(totalUs / 1e6);
+  const carry = Math.floor(totalUs / 1e6);
   totalUs -= carry * 1e6;
   return naiveFromEpoch(epochOfNaive(n) + s + carry, totalUs);
 }

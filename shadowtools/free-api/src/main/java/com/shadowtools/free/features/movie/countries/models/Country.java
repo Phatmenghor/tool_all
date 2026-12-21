@@ -4,5 +4,4 @@ import com.shadowtools.free.shared.domain.BaseEntity;
 import com.shadowtools.free.shared.domain.Resource;
 
 @Resource("movie/countries")
-public class Country extends BaseEntity {
-}
+public class Country extends BaseEntity {}

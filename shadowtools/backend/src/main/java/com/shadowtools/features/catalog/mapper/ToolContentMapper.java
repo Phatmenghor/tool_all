@@ -15,12 +15,14 @@ import org.mapstruct.Named;
 import org.mapstruct.ReportingPolicy;
 import org.springframework.beans.factory.annotation.Autowired;
 
-/** Guide content and category groups. HTML bodies are sanitized on every read (only the fields marked "safeHtml"). */
+/**
+ * Guide content and category groups. HTML bodies are sanitized on every read (only the fields
+ * marked "safeHtml").
+ */
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public abstract class ToolContentMapper {
 
-    @Autowired
-    protected HtmlSanitizerService sanitizer;
+    @Autowired protected HtmlSanitizerService sanitizer;
 
     @Named("safeHtml")
     protected String safeHtml(String html) {

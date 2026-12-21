@@ -140,7 +140,7 @@ public class FileWriter {
                 new TransactionSynchronization() {
                     @Override
                     public void afterCompletion(int status) {
-                        if (status != STATUS_COMMITTED) {
+                        if (status == STATUS_ROLLED_BACK) {
                             try {
                                 files.remove(key);
                             } catch (IOException error) {

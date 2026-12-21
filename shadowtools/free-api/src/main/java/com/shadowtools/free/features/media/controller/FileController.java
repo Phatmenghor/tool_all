@@ -20,28 +20,30 @@ import org.springframework.web.multipart.MultipartFile;
 public class FileController {
     private final MediaService service;
 
-    @PostMapping(value="/files/upload",consumes="multipart/form-data")
-    public ResponseEntity<?> upload(@RequestPart MultipartFile file,HttpServletRequest r)throws IOException{
+    @PostMapping(value = "/files/upload", consumes = "multipart/form-data")
+    public ResponseEntity<?> upload(@RequestPart MultipartFile file, HttpServletRequest r)
+            throws IOException {
         return service.upload(file, r);
     }
 
-    @PostMapping(value="/files/upload-multiple",consumes="multipart/form-data")
-    public ResponseEntity<?> multiple(@RequestPart MultipartFile[] files,HttpServletRequest r)throws IOException{
+    @PostMapping(value = "/files/upload-multiple", consumes = "multipart/form-data")
+    public ResponseEntity<?> multiple(@RequestPart MultipartFile[] files, HttpServletRequest r)
+            throws IOException {
         return service.multiple(files, r);
     }
 
-    @GetMapping({"/files","/files/all","/files/{id}"})
-    public ResponseEntity<?> files(@PathVariable(required=false) Long id,HttpServletRequest r){
+    @GetMapping({"/files", "/files/all", "/files/{id}"})
+    public ResponseEntity<?> files(@PathVariable(required = false) Long id, HttpServletRequest r) {
         return service.files(id, r);
     }
 
     @GetMapping("/files/{id}/download")
-    public ResponseEntity<?> download(@PathVariable long id,HttpServletRequest r){
+    public ResponseEntity<?> download(@PathVariable long id, HttpServletRequest r) {
         return service.download(id, r);
     }
 
     @DeleteMapping("/files/{id}")
-    public ResponseEntity<?> delete(@PathVariable long id,HttpServletRequest r){
+    public ResponseEntity<?> delete(@PathVariable long id, HttpServletRequest r) {
         return service.delete(id, r);
     }
 }

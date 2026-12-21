@@ -1,7 +1,7 @@
 package com.movie.features.masterdata.service.impl;
 
 import com.movie.features.masterdata.dto.filter.MovieFilter;
-import com.movie.features.masterdata.dto.request.Movie;
+import com.movie.features.masterdata.dto.request.MovieRequest;
 import com.movie.features.masterdata.dto.response.MovieResponse;
 import com.movie.features.masterdata.mapper.CatalogMapper;
 import com.movie.features.masterdata.models.Category;
@@ -47,17 +47,17 @@ public class CatalogServiceImpl implements CatalogService {
 
     @Transactional
     @Override
-    public MovieResponse createMovie(Movie movie) {
+    public MovieResponse createMovie(MovieRequest movie) {
         return mapper.movie(saveMovie(null, movie));
     }
 
     @Transactional
     @Override
-    public MovieResponse updateMovie(long id, Movie movie) {
+    public MovieResponse updateMovie(long id, MovieRequest movie) {
         return mapper.movie(saveMovie(id, movie));
     }
 
-    private com.movie.features.masterdata.models.Movie saveMovie(Long id, Movie request) {
+    private com.movie.features.masterdata.models.Movie saveMovie(Long id, MovieRequest request) {
         var record =
                 id == null
                         ? new com.movie.features.masterdata.models.Movie()
@@ -74,7 +74,7 @@ public class CatalogServiceImpl implements CatalogService {
         return movies.saveAndFlush(record);
     }
 
-    private void validateRating(Movie request) {
+    private void validateRating(MovieRequest request) {
         if (request.getRating() == null
                 || request.getRating().compareTo(BigDecimal.ZERO) < 0
                 || request.getRating().compareTo(BigDecimal.TEN) > 0)

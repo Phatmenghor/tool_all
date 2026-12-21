@@ -3,6 +3,7 @@ package com.shadowtools.features.admin.dto;
 import java.util.List;
 import java.util.Map;
 
+/** Response types for the administrator dashboard and tool previews. */
 public final class AdminDtos {
     private AdminDtos() {}
 
@@ -17,7 +18,10 @@ public final class AdminDtos {
     /** Feedback summary shown on the dashboard. */
     public record FeedbackSummary(long total, long unread, long pending, Double avgRating) {}
 
-    /** GET /admin/dashboard: totals, 14/30-day series, 7-day breakdowns, tool statuses and live worker availability. */
+    /**
+     * GET /admin/dashboard: totals, 14/30-day series, 7-day breakdowns, tool statuses and live
+     * worker availability.
+     */
     public record DashboardResponse(
             long users,
             long usersLast30d,
@@ -33,6 +37,5 @@ public final class AdminDtos {
             Long avgDurationMs7d,
             long inputBytes7d,
             long inputFiles7d,
-            FeedbackSummary feedback
-    ) {}
+            FeedbackSummary feedback) {}
 }

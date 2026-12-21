@@ -29,7 +29,7 @@ public class ProjectKeyGuard {
                 .orElseThrow(() -> ApiException.forbidden(ACCESS_DENIED));
     }
 
-    /** Locks the project row so it cannot be disabled while an upload is in progress. */
+    /** Locks the project row so it cannot be disabled during an upload or deletion. */
     @Transactional(propagation = Propagation.MANDATORY)
     public void lockActive(String code) {
         projects.findByCodeAndIsDeletedFalseAndStatus(code, ACTIVE)

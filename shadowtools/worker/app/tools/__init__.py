@@ -1,3 +1,6 @@
+"""Tool registry: slug -> implementation. Add a tool here and its availability check in one place."""
+from __future__ import annotations
+
 from dataclasses import dataclass
 from typing import Callable
 
@@ -8,10 +11,14 @@ from .office_pptx import powerpoint_to_images
 @dataclass(frozen=True)
 class Tool:
     fn: Callable
+    available: Callable[[], bool]
 
 
-REGISTRY = {"powerpoint-to-images": Tool(powerpoint_to_images)}
+REGISTRY: dict[str, Tool] = {
+    "powerpoint-to-images": Tool(powerpoint_to_images, lambda: soffice_path() is not None),
+}
 
 
 def availability() -> dict[str, bool]:
-    return {"powerpoint-to-images": soffice_path() is not None}
+    """Which registered tools can run on this server right now (LibreOffice present, ...)."""
+    return {slug: tool.available() for slug, tool in REGISTRY.items()}

@@ -36,7 +36,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
-import java.net.InetAddress;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -104,18 +103,6 @@ public class VideoServiceImpl implements VideoService {
         String code;
     }
 
-    public static Parsed parse(String provider, String input, Set<String> peertubeOrigins) {
-        return VideoUrls.parse(provider, input, peertubeOrigins);
-    }
-
-    public static String normalizeOrigin(String value) {
-        return VideoUrls.normalizeOrigin(value);
-    }
-
-    public static boolean privateAddress(InetAddress address) {
-        return VideoUrls.privateAddress(address);
-    }
-
     // ---------- providers ----------
 
     private Set<String> approvedOrigins() {
@@ -123,7 +110,7 @@ public class VideoServiceImpl implements VideoService {
         for (String value : (envOrigins + "," + queries.approvedOrigins()).split(",")) {
             if (value.isBlank()) continue;
             try {
-                origins.add(normalizeOrigin(value));
+                origins.add(VideoUrls.normalizeOrigin(value));
             } catch (ResponseStatusException ignored) {
                 /* skip invalid configured value */
             }
@@ -202,7 +189,7 @@ public class VideoServiceImpl implements VideoService {
             if (update.getAllowed_origins().size() > 20) throw bad("At most 20 approved origins");
             var normalized = new LinkedHashSet<String>();
             for (String origin : update.getAllowed_origins())
-                normalized.add(normalizeOrigin(origin));
+                normalized.add(VideoUrls.normalizeOrigin(origin));
             try {
                 config = mapper.writeValueAsString(Map.of("allowed_origins", normalized));
             } catch (IOException exception) {
@@ -298,7 +285,7 @@ public class VideoServiceImpl implements VideoService {
 
     @Override
     public ValidationResponse validate(Validate request) {
-        Parsed parsed = parse(request.getProvider(), request.getUrl(), approvedOrigins());
+        Parsed parsed = VideoUrls.parse(request.getProvider(), request.getUrl(), approvedOrigins());
         Verification check =
                 Boolean.TRUE.equals(request.getCheck())
                         ? remoteCheck(parsed)
@@ -436,7 +423,7 @@ public class VideoServiceImpl implements VideoService {
     @Override
     public SourceResponse addSource(long id, SourceInput input) {
         if (!repository.movieExists(id)) throw missing();
-        Parsed parsed = parse(input.getProvider(), input.getUrl(), approvedOrigins());
+        Parsed parsed = VideoUrls.parse(input.getProvider(), input.getUrl(), approvedOrigins());
         var provider = repository.findProvider(parsed.getProvider());
         if (queries.sourceExists(id, parsed.getEmbedUrl())) {
             throw new ResponseStatusException(
@@ -478,7 +465,7 @@ public class VideoServiceImpl implements VideoService {
     public SourceVerificationResponse verifySource(long id, long sourceId) {
         var source = repository.source(id, sourceId);
         Parsed parsed =
-                parse(
+                VideoUrls.parse(
                         (String) source.get("provider"),
                         (String) source.get("source_url"),
                         approvedOrigins());

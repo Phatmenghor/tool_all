@@ -1,5 +1,6 @@
 package com.movie.features.masterdata.mapper;
 
+import com.movie.features.masterdata.dto.request.MovieRequest;
 import com.movie.features.masterdata.dto.response.CategoryResponse;
 import com.movie.features.masterdata.dto.response.MovieGroupResponse;
 import com.movie.features.masterdata.dto.response.MovieResponse;
@@ -62,7 +63,7 @@ public interface CatalogMapper {
     @Mapping(target = "movieType", source = "movieType")
     @Mapping(target = "group", source = "group")
     void updateMovie(
-            com.movie.features.masterdata.dto.request.Movie request,
+            MovieRequest request,
             String title,
             Category category,
             MovieType movieType,

@@ -1,3 +1,10 @@
 package com.shadowtools.enums;
 
-public enum JobStatus { QUEUED, PROCESSING, COMPLETED, FAILED, EXPIRED }
+/** Describes the lifecycle of a processing job. */
+public enum JobStatus {
+    QUEUED,
+    PROCESSING,
+    COMPLETED,
+    FAILED,
+    EXPIRED
+}

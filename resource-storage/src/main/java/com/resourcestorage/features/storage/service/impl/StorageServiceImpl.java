@@ -16,12 +16,12 @@ import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.StorageMapper;
 import com.resourcestorage.features.storage.repository.FileAssetBase64Repository;
 import com.resourcestorage.features.storage.repository.FileAssetRepository;
-import com.resourcestorage.features.storage.models.FileAsset;
 import com.resourcestorage.features.storage.service.StorageService;
 import com.resourcestorage.shared.enums.ImageSize;
 import com.resourcestorage.shared.enums.VariantMode;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.stereotype.Service;
@@ -34,6 +34,7 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class StorageServiceImpl implements StorageService {
 
     private static final String IMAGE_NOT_FOUND = "Image not found";
@@ -95,7 +96,7 @@ public class StorageServiceImpl implements StorageService {
             byte[] bytes =
                     variant.getFileKey() != null
                             ? files.read(variant.getFileKey())
-                            : Base64.getDecoder().decode(base64(asset, size));
+                            : readBase64(asset.getId(), size.code());
 
             return image(asset.getId(), variant.getContentType(), bytes);
         } catch (NoSuchFileException error) {
@@ -105,16 +106,24 @@ public class StorageServiceImpl implements StorageService {
         }
     }
 
-    /** Base64 text of one size, stored as one file_asset_base64 row per size. */
-    private String base64(FileAsset asset, ImageSize size) {
-        return assetBase64
-                .base64(asset.getId(), size.code())
-                .orElseThrow(() -> ApiException.notFound(IMAGE_NOT_FOUND));
+    private byte[] readBase64(UUID assetId, String sizeCode) {
+        String encoded =
+                assetBase64
+                        .base64(assetId, sizeCode)
+                        .orElseThrow(() -> ApiException.notFound(IMAGE_NOT_FOUND));
+        try {
+            return Base64.getDecoder().decode(encoded);
+        } catch (IllegalArgumentException error) {
+            log.error("Invalid stored Base64 for asset {} size {}", assetId, sizeCode);
+            throw ApiException.storageUnavailable(null);
+        }
     }
 
     @Override
     @Transactional
     public AssetResponse delete(String project, UUID id) {
+        projectKeys.lockActive(project);
+
         var asset =
                 assets.findByIdAndProjectAndIsDeletedFalse(id, project)
                         .orElseThrow(() -> ApiException.notFound(IMAGE_NOT_FOUND));

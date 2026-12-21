@@ -9,23 +9,7 @@ export const loginSchema = z.object({
   password: z.string().min(1, "validation.passwordRequired"),
 });
 
-export const registerSchema = z
-  .object({
-    email: z
-      .string()
-      .min(1, "validation.emailRequired")
-      .email("validation.emailInvalid"),
-    displayName: z.string().min(1, "validation.nameRequired").max(120),
-    password: passwordSchema,
-    confirmPassword: z.string().min(1, "Please confirm your password"),
-  })
-  .refine((v) => v.password === v.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "validation.noMatch",
-  });
-
 export type LoginFormData = z.infer<typeof loginSchema>;
-export type RegisterFormData = z.infer<typeof registerSchema>;
 
 export const profileSchema = z.object({
   displayName: z.string().min(1, "validation.nameRequired").max(120),
@@ -50,17 +34,6 @@ export const changePasswordSchema = z
   .refine((v) => v.newPassword !== v.currentPassword, {
     path: ["newPassword"],
     message: "validation.differentPassword",
-  });
-
-/** Google-only accounts set their first password without a current one. */
-export const setPasswordSchema = z
-  .object({
-    newPassword: passwordSchema,
-    confirmPassword: z.string().min(1, "validation.confirmPassword"),
-  })
-  .refine((v) => v.newPassword === v.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "validation.noMatch",
   });
 
 export type ProfileFormData = z.infer<typeof profileSchema>;

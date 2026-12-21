@@ -2,7 +2,12 @@ package com.resourcestorage;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import com.resourcestorage.config.FileProperties;
+import com.resourcestorage.exception.ApiException;
+import com.resourcestorage.exception.HttpErrorCode;
 import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
@@ -26,7 +31,10 @@ import com.resourcestorage.shared.enums.VariantMode;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mapstruct.factory.Mappers;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -61,6 +69,7 @@ class StorageServiceTest {
     private final Map<UUID, FileAsset> saved = new LinkedHashMap<>();
     private final List<FileAssetBase64> payloads = new ArrayList<>();
     private int projectChecks;
+    private boolean projectActive = true;
 
     @Test
     void storesAndReadsOneBase64Jpeg() throws IOException {
@@ -109,6 +118,78 @@ class StorageServiceTest {
     }
 
     @Test
+    void reportsCorruptBase64AsUnavailableAndLogsOnlyAssetAndStoredSize() throws IOException {
+        var media = service(StorageMode.DATABASE);
+        var uploaded = media.upload(PROJECT, new UploadImageRequest(png(), VariantMode.SMALL));
+        var asset = saved(uploaded.getUrl());
+        payloads.getFirst().setBase64("!corrupt-payload!");
+
+        var logger = (Logger) LoggerFactory.getLogger(StorageServiceImpl.class);
+        var events = new ListAppender<ILoggingEvent>();
+        events.start();
+        logger.addAppender(events);
+        try {
+            var request = new ImageReadRequest(asset.getPath(), ImageSize.MEDIUM);
+            var error = assertThrows(ApiException.class, () -> media.read(request));
+
+            assertEquals(HttpStatus.SERVICE_UNAVAILABLE, error.getStatusCode());
+            assertEquals(HttpErrorCode.SERVICE_UNAVAILABLE, error.code());
+            assertNull(error.getCause());
+            assertEquals(1, events.list.size());
+            var event = events.list.getFirst();
+            assertEquals(
+                    "Invalid stored Base64 for asset " + asset.getId() + " size sm",
+                    event.getFormattedMessage());
+            assertNull(event.getThrowableProxy());
+        } finally {
+            logger.detachAppender(events);
+            events.stop();
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+            ints = {
+                TransactionSynchronization.STATUS_COMMITTED,
+                TransactionSynchronization.STATUS_ROLLED_BACK,
+                TransactionSynchronization.STATUS_UNKNOWN
+            })
+    void removesWrittenFileOnlyAfterConfirmedRollback(int status) throws IOException {
+        var media = service(StorageMode.FILESYSTEM);
+        TransactionSynchronizationManager.initSynchronization();
+        try {
+            var uploaded = media.upload(PROJECT, new UploadImageRequest(png(), VariantMode.SMALL));
+            var variant = saved(uploaded.getUrl()).variant(ImageSize.SMALL).orElseThrow();
+            Path file = root.resolve(variant.getFileKey());
+            assertTrue(Files.isRegularFile(file));
+
+            var synchronizations = TransactionSynchronizationManager.getSynchronizations();
+            assertEquals(1, synchronizations.size());
+            synchronizations.getFirst().afterCompletion(status);
+
+            assertEquals(
+                    status != TransactionSynchronization.STATUS_ROLLED_BACK,
+                    Files.isRegularFile(file));
+        } finally {
+            TransactionSynchronizationManager.clearSynchronization();
+        }
+    }
+
+    @Test
+    void deleteRechecksActiveProjectBeforeChangingAsset() throws IOException {
+        var media = service(StorageMode.DATABASE);
+        var uploaded = media.upload(PROJECT, new UploadImageRequest(png(), VariantMode.SMALL));
+        var asset = saved(uploaded.getUrl());
+
+        projectActive = false;
+        var error = assertThrows(ApiException.class, () -> media.delete(PROJECT, asset.getId()));
+        assertEquals(HttpStatus.NOT_FOUND, error.getStatusCode());
+        assertEquals("Media project not found", error.getReason());
+        assertFalse(asset.getIsDeleted());
+        assertEquals(2, projectChecks);
+    }
+
+    @Test
     void storesBatchInProjectFoldersAndSoftDeletesAssets() throws IOException {
         var media = service(StorageMode.FILESYSTEM);
         TransactionSynchronizationManager.initSynchronization();
@@ -128,7 +209,9 @@ class StorageServiceTest {
             assertEquals(first.getPath() + "?size=md", multi.getUrls().get("md"));
             assertEquals(first.getPath() + "?size=o", multi.getUrls().get("o"));
             assertNull(multi.getUrl());
-            assertEquals("/media/" + key.substring(0, key.length() - "/md.jpg".length()), first.getPath());
+            assertEquals(
+                    "/media/" + key.substring(0, key.length() - "/md.jpg".length()),
+                    first.getPath());
             assertEquals(0, payloads.size()); // file mode keeps no base64 rows
 
             Path file = root.resolve(key);
@@ -143,13 +226,18 @@ class StorageServiceTest {
             assertEquals(256, largeImage.getHeight());
             var original = media.read(new ImageReadRequest(first.getPath(), ImageSize.ORIGINAL));
             assertEquals("image/png", original.getContentType());
-            assertEquals(small.getLength(), first.variant(ImageSize.SMALL).orElseThrow().getBytes());
-            assertEquals(medium.getLength(), first.variant(ImageSize.MEDIUM).orElseThrow().getBytes());
-            assertEquals(original.getLength(), first.variant(ImageSize.ORIGINAL).orElseThrow().getBytes());
+            assertEquals(
+                    small.getLength(), first.variant(ImageSize.SMALL).orElseThrow().getBytes());
+            assertEquals(
+                    medium.getLength(), first.variant(ImageSize.MEDIUM).orElseThrow().getBytes());
+            assertEquals(
+                    original.getLength(),
+                    first.variant(ImageSize.ORIGINAL).orElseThrow().getBytes());
             assertArrayEquals(input.getBytes(), original.getResource().getContentAsByteArray());
 
             assertEquals(first.getId(), media.delete(PROJECT, first.getId()).getId());
             assertTrue(first.getIsDeleted());
+            assertEquals(3, projectChecks);
             assertTrue(Files.isRegularFile(file));
             assertEquals(
                     HttpStatus.NOT_FOUND,
@@ -161,7 +249,10 @@ class StorageServiceTest {
             assertEquals(1, deleted.getQueued());
             assertEquals(second.getId(), deleted.getItems().getFirst().getId());
             assertTrue(second.getIsDeleted());
-            assertTrue(Files.isRegularFile(root.resolve(second.variant(ImageSize.MEDIUM).orElseThrow().getFileKey())));
+            assertTrue(
+                    Files.isRegularFile(
+                            root.resolve(
+                                    second.variant(ImageSize.MEDIUM).orElseThrow().getFileKey())));
             assertEquals(0, media.deleteAll(PROJECT).getQueued());
         } finally {
             TransactionSynchronizationManager.getSynchronizations()
@@ -190,7 +281,9 @@ class StorageServiceTest {
                             return switch (method.getName()) {
                                 case "findByCodeAndIsDeletedFalseAndStatus" -> {
                                     projectChecks++;
-                                    yield Optional.of(new ProjectKeyEntity());
+                                    yield projectActive
+                                            ? Optional.of(new ProjectKeyEntity())
+                                            : Optional.empty();
                                 }
                                 default ->
                                         throw new AssertionError(
@@ -251,7 +344,14 @@ class StorageServiceTest {
                             return switch (method.getName()) {
                                 case "save" -> {
                                     var payload = (FileAssetBase64) args[0];
-                                    assertTrue(saved.values().stream().anyMatch(asset -> asset.getId().equals(payload.getAssetId())));
+                                    assertTrue(
+                                            saved.values().stream()
+                                                    .anyMatch(
+                                                            asset ->
+                                                                    asset.getId()
+                                                                            .equals(
+                                                                                    payload
+                                                                                            .getAssetId())));
                                     payloads.add(payload);
                                     yield payload;
                                 }
@@ -260,7 +360,8 @@ class StorageServiceTest {
                                                 .filter(
                                                         payload ->
                                                                 payload.getAssetId().equals(args[0])
-                                                                        && payload.getSizeCode().equals(args[1]))
+                                                                        && payload.getSizeCode()
+                                                                                .equals(args[1]))
                                                 .findFirst()
                                                 .map(FileAssetBase64::getBase64);
                                 default ->

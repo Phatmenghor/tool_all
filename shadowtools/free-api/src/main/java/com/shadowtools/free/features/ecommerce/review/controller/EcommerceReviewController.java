@@ -26,44 +26,53 @@ public class EcommerceReviewController {
     private final SandboxResourceService service;
 
     @GetMapping
-    @Operation(operationId="get_api_v1_ecommerce_reviews")
+    @Operation(operationId = "get_api_v1_ecommerce_reviews")
     public ResponseEntity<? extends ApiResponse<?>> list(HttpServletRequest request) {
         return service.list(RESOURCE, false, request);
     }
 
     @GetMapping("/all")
-    @Operation(operationId="get_api_v1_ecommerce_reviews_all")
+    @Operation(operationId = "get_api_v1_ecommerce_reviews_all")
     public ResponseEntity<? extends ApiResponse<?>> listAll(HttpServletRequest request) {
         return service.list(RESOURCE, true, request);
     }
 
     @GetMapping("/{id}")
-    @Operation(operationId="get_api_v1_ecommerce_reviews_id")
-    public ResponseEntity<? extends ApiResponse<?>> get(@PathVariable long id, HttpServletRequest request) {
+    @Operation(operationId = "get_api_v1_ecommerce_reviews_id")
+    public ResponseEntity<? extends ApiResponse<?>> get(
+            @PathVariable long id, HttpServletRequest request) {
         return service.get(RESOURCE, id, request);
     }
 
     @PostMapping
-    @Operation(operationId="post_api_v1_ecommerce_reviews")
-    public ResponseEntity<? extends ApiResponse<?>> create(@RequestBody(required=false) ResourceRequest body, HttpServletRequest request) {
+    @Operation(operationId = "post_api_v1_ecommerce_reviews")
+    public ResponseEntity<? extends ApiResponse<?>> create(
+            @RequestBody(required = false) ResourceRequest body, HttpServletRequest request) {
         return service.save(RESOURCE, 0, body, request);
     }
 
     @PutMapping("/{id}")
-    @Operation(operationId="put_api_v1_ecommerce_reviews_id")
-    public ResponseEntity<? extends ApiResponse<?>> put(@PathVariable long id, @RequestBody(required=false) ResourceRequest body, HttpServletRequest request) {
+    @Operation(operationId = "put_api_v1_ecommerce_reviews_id")
+    public ResponseEntity<? extends ApiResponse<?>> put(
+            @PathVariable long id,
+            @RequestBody(required = false) ResourceRequest body,
+            HttpServletRequest request) {
         return service.save(RESOURCE, id, body, request);
     }
 
     @PatchMapping("/{id}")
-    @Operation(operationId="patch_api_v1_ecommerce_reviews_id")
-    public ResponseEntity<? extends ApiResponse<?>> patch(@PathVariable long id, @RequestBody(required=false) ResourceRequest body, HttpServletRequest request) {
+    @Operation(operationId = "patch_api_v1_ecommerce_reviews_id")
+    public ResponseEntity<? extends ApiResponse<?>> patch(
+            @PathVariable long id,
+            @RequestBody(required = false) ResourceRequest body,
+            HttpServletRequest request) {
         return service.save(RESOURCE, id, body, request);
     }
 
     @DeleteMapping("/{id}")
-    @Operation(operationId="delete_api_v1_ecommerce_reviews_id")
-    public ResponseEntity<? extends ApiResponse<?>> delete(@PathVariable long id, HttpServletRequest request) {
+    @Operation(operationId = "delete_api_v1_ecommerce_reviews_id")
+    public ResponseEntity<? extends ApiResponse<?>> delete(
+            @PathVariable long id, HttpServletRequest request) {
         return service.delete(RESOURCE, id, request);
     }
 }

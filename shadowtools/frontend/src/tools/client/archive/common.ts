@@ -122,7 +122,7 @@ export function isJunkPath(path: string): boolean {
 }
 
 export function cleanMemberPath(raw: string): string {
-  let s = raw.replace(/\\/g, "/").replace(/\x00/g, "");
+  const s = raw.replace(/\\/g, "/").replace(/\x00/g, "");
   if (s.startsWith("/") || /^[A-Za-z]:/.test(s)) {
     throw xErr("UNSAFE_ARCHIVE", "The archive contains an unsafe absolute file path, which is not allowed.");
   }

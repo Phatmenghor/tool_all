@@ -1,0 +1,80 @@
+package com.shadowtools.feature;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.shadowtools.support.AbstractApiTest;
+import java.util.Map;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
+
+/** Avatar URLs are stored as relative /media paths and exposed as full public URLs. */
+class MediaApiTest extends AbstractApiTest {
+    private static final String PATH =
+            "/media/shadowtools/2026-12/0b0e5f0e-7d3f-4c61-9b52-5f1d4f0a9c11";
+
+    @Test
+    void profileStoresRelativeAvatarAndReturnsPublicUrl() throws Exception {
+        Map<String, String> u = newUser();
+        JsonNode data =
+                body(mvc.perform(
+                                        bearer(put("/api/v1/users/profile"), u.get("token"))
+                                                .contentType(MediaType.APPLICATION_JSON)
+                                                .content(
+                                                        "{\"avatarUrl\":\"https://img.example.test"
+                                                                + PATH
+                                                                + "?size=sm\"}"))
+                                .andExpect(status().isOk())
+                                .andReturn())
+                        .path("data");
+        assertThat(data.path("avatarUrl").asText()).isEqualTo("https://img.example.test" + PATH);
+    }
+
+    @Test
+    void profileRejectsForeignImagePaths() throws Exception {
+        Map<String, String> u = newUser();
+        mvc.perform(
+                        bearer(put("/api/v1/users/profile"), u.get("token"))
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"avatarUrl\":\"/api/v1/public/files/abc\"}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void uploadNeedsLoginAndRejectsNonImages() throws Exception {
+        mvc.perform(
+                        multipart("/api/v1/files/upload")
+                                .file(
+                                        new MockMultipartFile(
+                                                "file", "a.png", "image/png", new byte[] {1})))
+                .andExpect(status().isUnauthorized());
+        Map<String, String> u = newUser();
+        mvc.perform(
+                        bearer(multipart("/api/v1/files/upload"), u.get("token"))
+                                .file(
+                                        new MockMultipartFile(
+                                                "file",
+                                                "a.pdf",
+                                                "application/pdf",
+                                                new byte[] {1})))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void uploadMultipleNeedsLoginAndReportsStorageOutageAs503() throws Exception {
+        MockMultipartFile png =
+                new MockMultipartFile("files", "a.png", "image/png", new byte[] {1});
+        mvc.perform(multipart("/api/v1/files/upload-multiple").file(png))
+                .andExpect(status().isUnauthorized());
+        Map<String, String> u = newUser();
+        mvc.perform(bearer(multipart("/api/v1/files/upload-multiple"), u.get("token")))
+                .andExpect(status().isBadRequest());
+        // the test profile points the storage at a closed port
+        mvc.perform(bearer(multipart("/api/v1/files/upload-multiple"), u.get("token")).file(png))
+                .andExpect(status().isServiceUnavailable());
+    }
+}

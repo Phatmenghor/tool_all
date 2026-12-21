@@ -64,7 +64,7 @@ export function useCrudListPage<
   });
   const [isDeleting, setIsDeleting] = useState(false);
   const [reloadTick, setReloadTick] = useState(0);
-  const [commitTick, setCommitTick] = useState(0);
+  const [, setCommitTick] = useState(0);
 
   const defaults = useMemo(
     () => ({ ...o.defaults, ...ROUTE_UI_DEFAULTS }) as RouteShape<F>,

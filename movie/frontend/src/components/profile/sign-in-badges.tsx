@@ -1,6 +1,5 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
 export type AuthProvider = "LOCAL" | "GOOGLE" | "BOTH";
@@ -59,22 +58,6 @@ export function SignInPill({ user }: { user: AuthInfo }) {
     <Pill tone="email" testId="signin-email">
       {t("signIn.email")}
     </Pill>
-  );
-}
-
-/** Subtle verified checkmark next to an email. */
-export function VerifiedMark({ verified }: { verified?: boolean }) {
-  const { t } = useOptionalI18n();
-  if (!verified) return null;
-  return (
-    <span
-      data-testid="email-verified-mark"
-      title={t("signIn.verified")}
-      aria-label={t("signIn.verified")}
-      className="inline-flex text-emerald-700 dark:text-emerald-400"
-    >
-      <Check className="h-3.5 w-3.5" />
-    </span>
   );
 }
 

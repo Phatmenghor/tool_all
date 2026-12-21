@@ -10,7 +10,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-/** Anyone (signed in or not) can send feedback about a tool. Protected by the global per-IP rate limit and a honeypot field. */
+/**
+ * Anyone (signed in or not) can send feedback about a tool. Protected by the global per-IP rate
+ * limit and a honeypot field.
+ */
 @RestController
 @RequestMapping("/api/v1/public/feedback")
 @RequiredArgsConstructor
@@ -19,7 +22,11 @@ public class PublicFeedbackController {
     private final FeedbackService feedbackService;
 
     @PostMapping
-    public ResponseEntity<ApiResponse<FeedbackReceipt>> submit(@Valid @RequestBody FeedbackCreateRequest body) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Thanks! Your feedback was sent", feedbackService.submit(body)));
+    public ResponseEntity<ApiResponse<FeedbackReceipt>> submit(
+            @Valid @RequestBody FeedbackCreateRequest body) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(
+                        ApiResponse.success(
+                                "Thanks! Your feedback was sent", feedbackService.submit(body)));
     }
 }

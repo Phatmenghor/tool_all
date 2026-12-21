@@ -21,9 +21,9 @@ import java.io.IOException;
 import java.util.UUID;
 
 /**
- * Bearer-token filter. Differences from the E_MENU reference (which its own analysis flags):
- * the resolved user lives in the SecurityContext principal (no per-call DB lookups in
- * SecurityUtils) and MDC keys are always cleared in {@code finally}; no ThreadLocal is used.
+ * Bearer-token filter. Differences from the E_MENU reference (which its own analysis flags): the
+ * resolved user lives in the SecurityContext principal (no per-call DB lookups in SecurityUtils)
+ * and MDC keys are always cleared in {@code finally}; no ThreadLocal is used.
  */
 @Component
 @RequiredArgsConstructor
@@ -35,8 +35,9 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
     private final TokenBlacklistService tokenBlacklistService;
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
-                                    FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(
+            HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
         try {
             String token = extractBearerToken(request);
             if (StringUtils.hasText(token)) {
@@ -74,6 +75,8 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
 
     private String extractBearerToken(HttpServletRequest request) {
         String header = request.getHeader("Authorization");
-        return (StringUtils.hasText(header) && header.startsWith("Bearer ")) ? header.substring(7) : null;
+        return (StringUtils.hasText(header) && header.startsWith("Bearer "))
+                ? header.substring(7)
+                : null;
     }
 }

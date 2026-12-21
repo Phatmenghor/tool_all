@@ -17,12 +17,13 @@ public class SettingsController {
     private final SettingsService service;
 
     @GetMapping
-    public Map<String,Object> read(HttpServletRequest request) {
+    public Map<String, Object> read(HttpServletRequest request) {
         return service.read(request);
     }
 
     @PutMapping
-    public Map<String,Object> save(@RequestBody Map<String,Object> body, HttpServletRequest request) {
+    public Map<String, Object> save(
+            @RequestBody Map<String, Object> body, HttpServletRequest request) {
         return service.save(body, request);
     }
 }

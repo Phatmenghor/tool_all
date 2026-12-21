@@ -7,6 +7,7 @@ import org.springframework.data.domain.Sort;
 
 import java.util.Set;
 
+/** Builds and validates Spring Data pagination requests. */
 public final class PaginationUtils {
 
     private PaginationUtils() {}
@@ -27,29 +28,54 @@ public final class PaginationUtils {
         }
     }
 
-    public static Pageable createPageable(Integer pageNo, Integer pageSize, String sortBy, String sortDirection) {
+    /** Validates page bounds and builds the requested sort and page. */
+    public static Pageable createPageable(
+            Integer pageNo, Integer pageSize, String sortBy, String sortDirection) {
         int normalizedPageNo = (pageNo == null || pageNo <= 0) ? DEFAULT_PAGE_NUMBER : pageNo - 1;
         int normalizedPageSize = (pageSize == null) ? DEFAULT_PAGE_SIZE : pageSize;
         sortBy = (sortBy == null || sortBy.isEmpty()) ? "createdAt" : sortBy;
 
         validatePagination(normalizedPageNo, normalizedPageSize);
 
-        Sort.Direction direction = "ASC".equalsIgnoreCase(sortDirection) ? Sort.Direction.ASC : Sort.Direction.DESC;
+        Sort.Direction direction =
+                "ASC".equalsIgnoreCase(sortDirection) ? Sort.Direction.ASC : Sort.Direction.DESC;
         return PageRequest.of(normalizedPageNo, normalizedPageSize, Sort.by(direction, sortBy));
     }
 
     /**
-     * Pageable whose sort field is checked against a whitelist. An unknown / blank sortBy (or one that is not a real column)
-     * silently falls back to the endpoint's safe default instead of failing the request.
+     * Pageable whose sort field is checked against a whitelist. An unknown / blank sortBy (or one
+     * that is not a real column) silently falls back to the endpoint's safe default instead of
+     * failing the request.
      */
-    public static Pageable createPageable(Integer pageNo, Integer pageSize, String sortBy, String sortDirection,
-                                          Set<String> allowed, String defaultSort, String defaultDirection) {
+    public static Pageable createPageable(
+            Integer pageNo,
+            Integer pageSize,
+            String sortBy,
+            String sortDirection,
+            Set<String> allowed,
+            String defaultSort,
+            String defaultDirection) {
         boolean ok = sortBy != null && allowed.contains(sortBy);
-        return createPageable(pageNo, pageSize, ok ? sortBy : defaultSort, ok ? sortDirection : defaultDirection);
+        return createPageable(
+                pageNo, pageSize, ok ? sortBy : defaultSort, ok ? sortDirection : defaultDirection);
     }
 
-    /** Pageable straight from a filter DTO: page / size / sort taken from it, sort limited to {@code allowed}. */
-    public static Pageable createPageable(com.shadowtools.shared.dto.BaseFilterRequest f, Set<String> allowed, String defaultSort, String defaultDirection) {
-        return createPageable(f.getPageNo(), f.getPageSize(), f.getSortBy(), f.getSortDirection(), allowed, defaultSort, defaultDirection);
+    /**
+     * Pageable straight from a filter DTO: page / size / sort taken from it, sort limited to {@code
+     * allowed}.
+     */
+    public static Pageable createPageable(
+            com.shadowtools.shared.dto.BaseFilterRequest f,
+            Set<String> allowed,
+            String defaultSort,
+            String defaultDirection) {
+        return createPageable(
+                f.getPageNo(),
+                f.getPageSize(),
+                f.getSortBy(),
+                f.getSortDirection(),
+                allowed,
+                defaultSort,
+                defaultDirection);
     }
 }

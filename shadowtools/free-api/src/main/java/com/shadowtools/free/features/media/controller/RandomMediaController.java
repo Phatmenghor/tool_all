@@ -16,14 +16,26 @@ import org.springframework.web.bind.annotation.RestController;
 public class RandomMediaController {
     private final MediaService service;
 
-    @GetMapping({"/random/video","/random/trailer"})
-    public ResponseEntity<?> video(HttpServletRequest r){
+    @GetMapping({"/random/video", "/random/trailer"})
+    public ResponseEntity<?> video(HttpServletRequest r) {
         return service.video(null, r);
     }
 
-    @GetMapping({"/random/avatar","/random/image","/random/product-image","/random/movie-poster","/random/movie-cover","/random/banner"})
-    public ResponseEntity<?> image(@RequestParam(required=false) Integer width,@RequestParam(required=false) Integer height,
-        @RequestParam(defaultValue="1") int count,@RequestParam(required=false) Integer seed,HttpServletRequest r) throws IOException{
+    @GetMapping({
+        "/random/avatar",
+        "/random/image",
+        "/random/product-image",
+        "/random/movie-poster",
+        "/random/movie-cover",
+        "/random/banner"
+    })
+    public ResponseEntity<?> image(
+            @RequestParam(required = false) Integer width,
+            @RequestParam(required = false) Integer height,
+            @RequestParam(defaultValue = "1") int count,
+            @RequestParam(required = false) Integer seed,
+            HttpServletRequest r)
+            throws IOException {
         return service.image(width, height, count, seed, r);
     }
 }

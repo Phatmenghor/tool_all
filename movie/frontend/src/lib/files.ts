@@ -1,30 +1,36 @@
-/* Responsive URL helpers for the shared image and profile components. */
-export type ImageSize = "thumb" | "medium" | "large";
+/* The ONE place that builds image URLs. Stored images live in Resource Storage and are served through the
+ * same-origin /media proxy as /media/<project>/<month>/<id>?size=sm|md|o. The project key never reaches the browser. */
+export const IMAGE_SIZES = ["sm", "md", "o"] as const;
+export type ImageSize = (typeof IMAGE_SIZES)[number];
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "").replace(
-  /\/$/,
-  "",
-);
+/** Pixel widths of the stored variants, used for srcset. The original ("o") is capped at the widest. */
+export const IMAGE_WIDTHS: Record<ImageSize, number> = {
+  sm: 160,
+  md: 640,
+  o: 1600,
+};
 
-/** Absolute URL for a stored image (or any http URL) in the requested size. */
+export const MEDIA_PATH_PREFIX = "/media/";
+export const NO_IMAGE_SRC = "/images/no-image.svg";
+
+/** True for a path served by Resource Storage (as opposed to an external http URL or a local /images asset). */
+export const isStoredImage = (url?: string | null): boolean =>
+  !!url && url.startsWith(MEDIA_PATH_PREFIX);
+
+/** URL for `url` in the requested size; external URLs and local assets pass through unchanged. */
 export function resolveImageUrl(
   url?: string | null,
-  size: ImageSize = "large",
+  size: ImageSize = "o",
 ): string | undefined {
   if (!url) return undefined;
-  if (url.startsWith("/media/"))
-    return (
-      url.split("?")[0] + "?size=" + (size === "large" ? "large" : "small")
-    );
-  if (url.startsWith("/api/"))
-    return `${API_BASE}${url.split("?")[0]}?size=${size}`;
-  return url;
+  if (!isStoredImage(url)) return url;
+  return `${url.split("?")[0]}?size=${size}`;
 }
 
-/** srcset so the browser picks 160w / 640w / 1600w by screen size. */
+/** srcset so the browser picks the smallest stored variant that fits; only for stored images. */
 export function imageSrcSet(url?: string | null): string | undefined {
-  if (!url?.startsWith("/api/")) return undefined;
-  return (["thumb", "medium", "large"] as const)
-    .map((s, i) => `${resolveImageUrl(url, s)} ${[160, 640, 1600][i]}w`)
-    .join(", ");
+  if (!isStoredImage(url)) return undefined;
+  return IMAGE_SIZES.map(
+    (size) => `${resolveImageUrl(url, size)} ${IMAGE_WIDTHS[size]}w`,
+  ).join(", ");
 }

@@ -15,8 +15,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ResourceRequest {
-    @JsonValue
-    private ObjectNode fields;
+    @JsonValue private ObjectNode fields;
 
     @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
     public static ResourceRequest from(ObjectNode fields) {

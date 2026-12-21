@@ -1,3 +1,6 @@
+"""The single error type that is allowed to reach clients."""
+
+
 class ToolError(Exception):
     """A user-facing failure. `code` is stable for clients, `message` is safe to show (never a path or stack trace)."""
 

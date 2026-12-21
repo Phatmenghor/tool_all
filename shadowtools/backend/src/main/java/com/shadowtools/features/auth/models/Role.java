@@ -8,7 +8,9 @@ import lombok.Setter;
 
 /** Dynamic role (a named label). Customers use the USER role; every other role is a staff role. */
 @Entity
-@Table(name = "roles", uniqueConstraints = @UniqueConstraint(name = "uk_roles_code", columnNames = "code"))
+@Table(
+        name = "roles",
+        uniqueConstraints = @UniqueConstraint(name = "uk_roles_code", columnNames = "code"))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -22,5 +24,4 @@ public class Role extends BaseUUIDEntity {
 
     @Column(name = "description", length = 500)
     private String description;
-
 }

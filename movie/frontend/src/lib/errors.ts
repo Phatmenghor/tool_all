@@ -33,11 +33,6 @@ export const GENERIC_MESSAGE = "Something went wrong. Please try again.";
 const TECHNICAL =
   /(exception|stack|null pointer|sql|hibernate|jdbc|undefined|nullpointer|status code \d+|axioserror|unexpected token|cannot read)/i;
 
-export function getErrorCode(error: unknown): string | undefined {
-  const code = (error as ErrorLike | null)?.response?.data?.data?.errorCode;
-  return typeof code === "string" ? code : undefined;
-}
-
 export function getErrorMessage(error: unknown, fallback?: string): string {
   const e = (error ?? {}) as ErrorLike;
   if (typeof error === "string" && error && !TECHNICAL.test(error))

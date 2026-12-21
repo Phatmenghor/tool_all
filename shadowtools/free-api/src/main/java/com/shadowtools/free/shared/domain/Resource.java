@@ -10,6 +10,8 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 public @interface Resource {
     String value();
+
     int protectedIdsThrough() default 0;
+
     ResourceConstraint[] constraints() default {};
 }

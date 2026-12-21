@@ -74,7 +74,7 @@ public final class ApiException extends ResponseStatusException {
                 cause);
     }
 
-    /** A disk failure, reported as 503 so callers never see a stack trace. */
+    /** An image storage failure reported as HTTP 503. */
     public static ApiException storageUnavailable(Throwable cause) {
         return new ApiException(
                 HttpStatus.SERVICE_UNAVAILABLE,

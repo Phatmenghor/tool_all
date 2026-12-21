@@ -10,14 +10,15 @@ import java.util.Map;
 import java.util.Set;
 import lombok.Getter;
 
+/** Defines resource fields, relationships, and write constraints. */
 @Getter
 public class ResourceSchema {
     private final ResourceConstraint[] constraints;
     private final int protectedIdsThrough;
     private final String path;
-    private final Map<String,Class<?>> fieldTypes = new LinkedHashMap<>();
+    private final Map<String, Class<?>> fieldTypes = new LinkedHashMap<>();
     private final Set<String> fields = new LinkedHashSet<>();
-    private final Map<String,String> relations = new LinkedHashMap<>();
+    private final Map<String, String> relations = new LinkedHashMap<>();
 
     public ResourceSchema(Class<? extends BaseEntity> model) {
         protectedIdsThrough = model.getAnnotation(Resource.class).protectedIdsThrough();

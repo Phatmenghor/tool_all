@@ -1,5 +1,9 @@
+import fcntl
+import json
+import os
 import sys
 import time
+from pathlib import Path
 
 import pytest
 
@@ -8,18 +12,29 @@ from app.runner import run_isolated
 from app.validation import Limits
 
 
-def test_timeout_kills_runaway_job(monkeypatch):
-    from app import tools
-    from app.tools import Tool
-
-    def slow(files, extra, options, limits):
-        time.sleep(30)
-
-    monkeypatch.setitem(tools.REGISTRY, "slow", Tool(slow))
-    # spawn re-imports the registry in the child, so patch via an importable module instead
+def test_unknown_tool_in_child_is_a_structured_failure(caplog):
     with pytest.raises(ToolError) as e:
-        run_isolated("sleepy-not-registered", [], {}, {}, Limits(1000, 10), timeout=3, memory_limit_mb=0)
-    assert e.value.code in ("PROCESSING_FAILED", "TIMEOUT")
+        run_isolated("not-registered", [], {}, {}, Limits(1000, 10), timeout=30, memory_limit_mb=0)
+    assert e.value.code == "PROCESSING_FAILED" and e.value.status == 422
+    assert "job not-registered: unexpected exception during run tool" in caplog.text
+    assert "Traceback (most recent call last)" in caplog.text
+    assert "KeyError" in caplog.text
+
+
+def test_unexpected_error_traceback_excludes_exception_message(caplog) -> None:
+    from _runner_crashers import unexpected_child
+
+    with pytest.raises(ToolError) as error:
+        run_isolated(
+            "powerpoint-to-images", [], {}, {}, Limits(1000, 10),
+            timeout=5, memory_limit_mb=0, _target=unexpected_child,
+        )
+    assert error.value.code == "PROCESSING_FAILED"
+    assert "Traceback (most recent call last)" in caplog.text
+    assert "unexpected_child" in caplog.text
+    assert "RuntimeError" in caplog.text
+    assert "private upload filename" not in caplog.text
+    assert "private upload filename" not in error.value.message
 
 
 def test_runner_timeout_with_real_blocking_tool():
@@ -27,6 +42,34 @@ def test_runner_timeout_with_real_blocking_tool():
     with pytest.raises(ToolError) as e:
         run_isolated("powerpoint-to-images", [], {}, {}, Limits(1000, 10), timeout=0.2, memory_limit_mb=0, _target=slow_child)
     assert e.value.code == "TIMEOUT" and e.value.status == 504
+
+
+def test_timeout_kills_descendant_reaps_child_and_removes_workspace(tmp_path) -> None:
+    from _runner_crashers import descendant_child
+
+    marker = tmp_path / "job.json"
+    with pytest.raises(ToolError) as error:
+        run_isolated(
+            "powerpoint-to-images", [], {}, {"marker": str(marker)},
+            Limits(1000, 10), timeout=2, memory_limit_mb=0,
+            _target=descendant_child,
+        )
+    assert (error.value.code, error.value.status) == ("TIMEOUT", 504)
+    state = json.loads(marker.read_text())
+    assert state["pid"] == state["group"] == state["session"]
+    assert not Path(state["workspace"]).exists()
+    with pytest.raises(ChildProcessError):
+        os.waitpid(state["pid"], os.WNOHANG)
+    with marker.with_suffix(".lock").open("rb") as lock:
+        deadline = time.monotonic() + 1
+        while True:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    pytest.fail("The descendant still holds the lock after timeout.")
+                time.sleep(0.01)
 
 
 def test_settings_refuse_weak_worker_key(monkeypatch):

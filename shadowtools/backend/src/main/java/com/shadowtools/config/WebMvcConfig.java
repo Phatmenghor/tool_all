@@ -9,16 +9,16 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.beans.PropertyEditorSupport;
 
 /**
- * Global Spring MVC configuration that trims whitespace from all
- * {@code @RequestParam}, {@code @PathVariable}, and form-field {@code String} values.
+ * Global Spring MVC configuration that trims whitespace from all {@code @RequestParam},
+ * {@code @PathVariable}, and form-field {@code String} values.
  *
  * <p>Behaviour:
+ *
  * <ul>
- *   <li>{@code ?name=+%20hello%20+} → {@code "hello"}</li>
- *   <li>{@code ?name=+++} (blank) → {@code null}</li>
- *   <li>Missing param ({@code null}) → {@code null}</li>
+ *   <li>{@code ?name=+%20hello%20+} → {@code "hello"}
+ *   <li>{@code ?name=+++} (blank) → {@code null}
+ *   <li>Missing param ({@code null}) → {@code null}
  * </ul>
- * </p>
  */
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
@@ -30,6 +30,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @RestControllerAdvice
     static class GlobalInitBinder {
 
+        /** Registers the string editor used by Spring MVC data binding. */
         @InitBinder
         public void initBinder(WebDataBinder binder) {
             // emptyAsNull=true: blank/whitespace-only strings become null
@@ -38,8 +39,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
     }
 
     /**
-     * Lightweight property editor that trims a String and optionally converts
-     * blank strings to {@code null}.
+     * Lightweight property editor that trims a String and optionally converts blank strings to
+     * {@code null}.
      */
     private static class StringTrimmerEditor extends PropertyEditorSupport {
 

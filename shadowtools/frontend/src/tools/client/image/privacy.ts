@@ -1,11 +1,9 @@
 /* 5 Watermark, Text Overlay, Region Blur & Metadata tools (port of image_privacy.py). */
-import { cropImage, compositeOver, tryCanvas2d, type RgbaImage } from "../shared/img-canvas";
-import { asciiName } from "../shared/tabular";
+import { compositeOver, tryCanvas2d, type RgbaImage } from "../shared/img-canvas";
 import { xErr } from "../shared/xkit";
 import { exifOrientation, exifReport } from "../shared/exif";
-import { pyDumps } from "../shared/py";
 import { layoutWatermark, watermarkStyleById, type OverlayOp, type WatermarkFont } from "../../pdf/watermark-styles";
-import { RASTER_EXT, decodeImageEx, encodeImageEx, flipRgba, gaussianBlurRgba, hexRgba, rotateArbitrary, runImageBatch, runImageTextBatch, stemName, type ImgHandler } from "./common";
+import { RASTER_EXT, decodeImageEx, encodeImageEx, flipRgba, hexRgba, rotateArbitrary, runImageBatch, stemName, type ImgHandler } from "./common";
 
 interface TextLayerOpts {
   opacity?: number;

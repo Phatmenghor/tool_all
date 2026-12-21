@@ -124,7 +124,7 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({
               <AppImage
                 src={imageUrl}
                 alt={name || "User"}
-                size="large"
+                size="o"
                 objectFit="contain"
                 className="max-h-[70vh] w-auto max-w-[70vw] rounded-lg"
                 onLoad={() => setImageLoading(false)}

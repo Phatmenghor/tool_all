@@ -35,19 +35,28 @@ class ToolUsabilityTest extends AbstractApiTest {
     void clientManifestMatchesFrontendBuildManifestExactly() throws Exception {
         Path frontendManifest = Path.of("../frontend/src/tools/client-manifest.json").normalize();
         assertThat(Files.exists(frontendManifest)).isTrue();
-        List<String> expected = mapper.readValue(Files.readString(frontendManifest), new TypeReference<>() {});
-        assertThat(clientManifest.registeredCodes()).containsExactlyInAnyOrderElementsOf(new LinkedHashSet<>(expected));
+        List<String> expected =
+                mapper.readValue(Files.readString(frontendManifest), new TypeReference<>() {});
+        assertThat(clientManifest.registeredCodes())
+                .containsExactlyInAnyOrderElementsOf(new LinkedHashSet<>(expected));
     }
 
     @Test
     void everyReadyClientToolExistsInClientManifest() {
-        List<ToolDefinition> readyClientTools = toolRepository.findAllActive().stream()
-                .filter(t -> "CLIENT_SIDE".equals(toolUsability.effectiveStrategy(t)) && t.getStatus().isUsable())
-                .toList();
+        List<ToolDefinition> readyClientTools =
+                toolRepository.findAllActive().stream()
+                        .filter(
+                                t ->
+                                        "CLIENT_SIDE".equals(toolUsability.effectiveStrategy(t))
+                                                && t.getStatus().isUsable())
+                        .toList();
         for (ToolDefinition t : readyClientTools) {
             String code = toolUsability.effectiveEngineCode(t);
             assertThat(clientManifest.isAvailable(code))
-                    .as("READY CLIENT_SIDE tool '%s' (engine '%s') must be in client-manifest.json", t.getSlug(), code)
+                    .as(
+                            "READY CLIENT_SIDE tool '%s' (engine '%s') must be in"
+                                    + " client-manifest.json",
+                            t.getSlug(), code)
                     .isTrue();
         }
     }
@@ -104,18 +113,33 @@ class ToolUsabilityTest extends AbstractApiTest {
 
     @Test
     void corePdfToolsAreServedWithStrategyAndEngineCode() throws Exception {
-        for (String slug : Set.of("merge-pdf", "pdf-to-word", "word-to-pdf", "compress-pdf", "pdf-to-png", "rotate-pdf", "powerpoint-to-pdf", "heic-to-jpg")) {
-            String bodyStr = mvc.perform(get("/api/v1/public/tools/" + slug))
-                    .andExpect(status().isOk())
-                    .andReturn().getResponse().getContentAsString();
+        for (String slug :
+                Set.of(
+                        "merge-pdf",
+                        "pdf-to-word",
+                        "word-to-pdf",
+                        "compress-pdf",
+                        "pdf-to-png",
+                        "rotate-pdf",
+                        "powerpoint-to-pdf",
+                        "heic-to-jpg")) {
+            String bodyStr =
+                    mvc.perform(get("/api/v1/public/tools/" + slug))
+                            .andExpect(status().isOk())
+                            .andReturn()
+                            .getResponse()
+                            .getContentAsString();
             var data = mapper.readTree(bodyStr).path("data").path("tool");
             assertThat(data.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
             assertThat(data.path("engineCode").asText()).isEqualTo(slug);
         }
         for (String slug : Set.of("powerpoint-to-images")) {
-            String bodyStr = mvc.perform(get("/api/v1/public/tools/" + slug))
-                    .andExpect(status().isOk())
-                    .andReturn().getResponse().getContentAsString();
+            String bodyStr =
+                    mvc.perform(get("/api/v1/public/tools/" + slug))
+                            .andExpect(status().isOk())
+                            .andReturn()
+                            .getResponse()
+                            .getContentAsString();
             var data = mapper.readTree(bodyStr).path("data").path("tool");
             assertThat(data.path("strategy").asText()).isEqualTo("SERVER_PYTHON");
         }

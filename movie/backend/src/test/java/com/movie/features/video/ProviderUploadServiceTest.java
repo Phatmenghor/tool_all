@@ -1,0 +1,268 @@
+package com.movie.features.video;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.movie.config.VideoIntegrationProperties;
+import com.movie.config.VideoIntegrationProperties.Dailymotion;
+import com.movie.config.VideoIntegrationProperties.PeerTube;
+import com.movie.config.VideoIntegrationProperties.Playback;
+import com.movie.config.VideoIntegrationProperties.Upload;
+import com.movie.features.masterdata.repository.MovieRepository;
+import com.movie.features.video.dto.request.UploadRequest;
+import com.movie.features.video.repository.VideoQueries;
+import com.movie.features.video.repository.VideoRepository;
+import com.movie.features.video.service.impl.ProviderUploadServiceImpl;
+import com.movie.shared.component.VideoProviderHttp;
+import com.movie.support.Fake;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+import org.springframework.boot.autoconfigure.web.servlet.MultipartProperties;
+import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.util.unit.DataSize;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpRequest;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/** Provider upload rules: configuration, validation and the Dailymotion and PeerTube flows. */
+class ProviderUploadServiceTest {
+    private static final String PEERTUBE_UUID = "123e4567-e89b-12d3-a456-426614174000";
+    private static final MockMultipartFile VIDEO =
+            new MockMultipartFile("file", "a.mp4", "video/mp4", new byte[] {1, 2, 3});
+
+    private final List<String> steps = new ArrayList<>();
+    private boolean uploadEnabled = true;
+    private boolean movieExists = true;
+
+    private final VideoProviderHttp http =
+            new VideoProviderHttp(new ObjectMapper()) {
+                private final ObjectMapper json = new ObjectMapper();
+
+                private JsonNode node(String text) throws IOException {
+                    return json.readTree(text);
+                }
+
+                @Override
+                public JsonNode postForm(URI uri, String body) throws IOException {
+                    steps.add("token");
+                    return node("{\"access_token\":\"tok\"}");
+                }
+
+                @Override
+                public JsonNode post(URI uri, String token) throws IOException {
+                    steps.add("session");
+                    return node("{\"upload_url\":\"https://upload.dailymotion.com/x\"}");
+                }
+
+                @Override
+                public URI dailymotionUploadUri(String value) {
+                    return URI.create(value);
+                }
+
+                @Override
+                public HttpRequest multipart(
+                        URI uri,
+                        Map<String, String> fields,
+                        String part,
+                        org.springframework.web.multipart.MultipartFile file,
+                        String token) {
+                    steps.add("multipart:" + part);
+                    return HttpRequest.newBuilder(uri).build();
+                }
+
+                @Override
+                public JsonNode sendUpload(HttpRequest request) throws IOException {
+                    steps.add("send");
+                    return request.uri().getHost().equals("upload.dailymotion.com")
+                            ? node("{\"url\":\"https://upload.dailymotion.com/file.mp4\"}")
+                            : node("{\"video\":{\"uuid\":\"" + PEERTUBE_UUID + "\"}}");
+                }
+
+                @Override
+                public JsonNode postJson(URI uri, String token, Map<String, ?> body)
+                        throws IOException {
+                    steps.add("create");
+                    return node("{\"video_id\":\"x9zzzzz\"}");
+                }
+
+                @Override
+                public void checkPublicHost(URI uri) {
+                    steps.add("host");
+                }
+            };
+
+    private ProviderUploadServiceImpl service(
+            Dailymotion dailymotion, PeerTube peertube, long maxBytes) {
+        var queries = Fake.of(VideoQueries.class).on("exists", args -> uploadEnabled).build();
+        var movies =
+                Fake.of(MovieRepository.class)
+                        .on("existsByCatalogIdAndIsDeletedFalse", args -> movieExists)
+                        .build();
+        var multipart = new MultipartProperties();
+        multipart.setMaxFileSize(DataSize.ofMegabytes(10));
+        return new ProviderUploadServiceImpl(
+                new VideoRepository(queries, movies),
+                multipart,
+                new VideoIntegrationProperties(
+                        dailymotion, peertube, new Playback(15000, 1), new Upload(maxBytes)),
+                http);
+    }
+
+    private ProviderUploadServiceImpl configured() {
+        return service(
+                new Dailymotion("id", "secret", "", "profile1"),
+                new PeerTube("https://tube.example.org", "", "token", 2),
+                -1);
+    }
+
+    private static UploadRequest request(String provider, String title, MockMultipartFile file) {
+        return new UploadRequest(provider, title, true, false, file);
+    }
+
+    private static void assertStatus(int status, Executable call) {
+        assertEquals(
+                status, assertThrows(ResponseStatusException.class, call).getStatusCode().value());
+    }
+
+    @Test
+    void configurationIsPerProvider() {
+        var service = configured();
+
+        assertTrue(service.configured("DAILYMOTION"));
+        assertTrue(service.configured("PEERTUBE"));
+        assertFalse(service.configured("RUMBLE"));
+        assertFalse(
+                service(new Dailymotion("", "", "", ""), new PeerTube("", "", "", 0), -1)
+                        .configured("DAILYMOTION"));
+        assertFalse(
+                service(
+                                new Dailymotion("id", "secret", "", "bad profile!"),
+                                new PeerTube("", "", "", 0),
+                                -1)
+                        .configured("DAILYMOTION"));
+        assertFalse(
+                service(
+                                new Dailymotion("", "", "", ""),
+                                new PeerTube("https://t.example.org", "", "token", 0),
+                                -1)
+                        .configured("PEERTUBE"));
+    }
+
+    @Test
+    void uploadToDailymotionRunsTheFullFlow() {
+        var uploaded = configured().upload(7, request("DAILYMOTION", "Trailer", VIDEO));
+
+        assertEquals("DAILYMOTION", uploaded.getProvider());
+        assertEquals("https://www.dailymotion.com/video/x9zzzzz", uploaded.getUrl());
+        assertEquals(List.of("token", "session", "multipart:file", "send", "create"), steps);
+    }
+
+    @Test
+    void uploadToPeerTubeReturnsTheWatchUrl() {
+        var uploaded = configured().upload(7, request("PEERTUBE", "Trailer", VIDEO));
+
+        assertEquals("PEERTUBE", uploaded.getProvider());
+        assertEquals("https://tube.example.org/w/" + PEERTUBE_UUID, uploaded.getUrl());
+        assertEquals(List.of("host", "multipart:videofile", "send"), steps);
+    }
+
+    @Test
+    void uploadIsUnavailableWhenUnconfiguredOrDisabled() {
+        assertStatus(409, () -> configured().upload(7, request("RUMBLE", "T", VIDEO)));
+        assertStatus(
+                409,
+                () ->
+                        service(new Dailymotion("", "", "", ""), new PeerTube("", "", "", 0), -1)
+                                .upload(7, request("DAILYMOTION", "T", VIDEO)));
+        uploadEnabled = false;
+        assertStatus(409, () -> configured().upload(7, request("DAILYMOTION", "T", VIDEO)));
+        assertTrue(steps.isEmpty());
+    }
+
+    @Test
+    void uploadRequiresAnExistingMovie() {
+        movieExists = false;
+
+        assertStatus(404, () -> configured().upload(7, request("DAILYMOTION", "T", VIDEO)));
+    }
+
+    @Test
+    void uploadChecksTitleFormatAndSize() {
+        assertStatus(400, () -> configured().upload(7, request("DAILYMOTION", " ", VIDEO)));
+        assertStatus(
+                400, () -> configured().upload(7, request("DAILYMOTION", "t".repeat(121), VIDEO)));
+        assertStatus(
+                400,
+                () ->
+                        configured()
+                                .upload(
+                                        7,
+                                        request(
+                                                "DAILYMOTION",
+                                                "T",
+                                                new MockMultipartFile(
+                                                        "file",
+                                                        "a.txt",
+                                                        "text/plain",
+                                                        new byte[] {1}))));
+        assertStatus(
+                400,
+                () ->
+                        configured()
+                                .upload(
+                                        7,
+                                        request(
+                                                "DAILYMOTION",
+                                                "T",
+                                                new MockMultipartFile(
+                                                        "file",
+                                                        "a.mp4",
+                                                        "video/mp4",
+                                                        new byte[0]))));
+        var small =
+                service(
+                        new Dailymotion("id", "secret", "", "profile1"),
+                        new PeerTube("", "", "", 0),
+                        2);
+        assertStatus(400, () -> small.upload(7, request("DAILYMOTION", "T", VIDEO)));
+        assertTrue(steps.isEmpty());
+    }
+
+    @Test
+    void remoteFailuresBecomeBadGateway() {
+        var failing =
+                new VideoProviderHttp(new ObjectMapper()) {
+                    @Override
+                    public JsonNode postForm(URI uri, String body) throws IOException {
+                        throw new IOException("network down");
+                    }
+                };
+        var queries = Fake.of(VideoQueries.class).returns("exists", true).build();
+        var movies =
+                Fake.of(MovieRepository.class)
+                        .returns("existsByCatalogIdAndIsDeletedFalse", true)
+                        .build();
+        var service =
+                new ProviderUploadServiceImpl(
+                        new VideoRepository(queries, movies),
+                        new MultipartProperties(),
+                        new VideoIntegrationProperties(
+                                new Dailymotion("id", "secret", "", "profile1"),
+                                new PeerTube("", "", "", 0),
+                                new Playback(15000, 1),
+                                new Upload(-1)),
+                        failing);
+
+        assertStatus(502, () -> service.upload(7, request("DAILYMOTION", "T", VIDEO)));
+    }
+}

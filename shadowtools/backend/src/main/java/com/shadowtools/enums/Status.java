@@ -2,6 +2,7 @@ package com.shadowtools.enums;
 
 import lombok.Getter;
 
+/** Represents the active or inactive state of an account record. */
 @Getter
 public enum Status {
     ACTIVE("Active"),

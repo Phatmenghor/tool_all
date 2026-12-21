@@ -1,63 +1,36 @@
 package com.movie.features.masterdata.service.impl;
 
-import com.movie.features.masterdata.dto.request.MediaBatchUploadRequest;
+import com.movie.features.masterdata.component.MediaStorageClient;
+import com.movie.features.masterdata.dto.request.MediaMultiUploadRequest;
 import com.movie.features.masterdata.dto.request.MediaUploadRequest;
+import com.movie.features.masterdata.dto.response.AssetResponse;
 import com.movie.features.masterdata.dto.response.UploadResponse;
-import com.movie.features.masterdata.service.MediaReferences;
 import com.movie.features.masterdata.service.MediaUploads;
-import com.movie.shared.constant.MediaHttp;
 import com.movie.shared.dto.ApiResponse;
-import com.movie.shared.enums.VariantMode;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.http.client.MultipartBodyBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.util.MultiValueMap;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class MediaUploadsImpl implements MediaUploads {
-    private final MediaReferences media;
+    private final MediaStorageClient storage;
 
     @Override
-    public ResponseEntity<ApiResponse<UploadResponse>> upload(MediaUploadRequest request) {
-        return media.forward(
-                HttpMethod.POST,
-                MediaHttp.UPLOAD,
-                multipart(
-                        MediaHttp.FILE,
-                        List.of(request.getFile()),
-                        Optional.ofNullable(request.getVariants())),
-                MediaType.MULTIPART_FORM_DATA,
-                new ParameterizedTypeReference<>() {});
+    public ApiResponse<UploadResponse> upload(MediaUploadRequest request) {
+        return storage.upload(request.getFile(), request.getVariants());
     }
 
     @Override
-    public ResponseEntity<ApiResponse<List<UploadResponse>>> uploadMultiple(
-            MediaBatchUploadRequest request) {
-        return media.forward(
-                HttpMethod.POST,
-                MediaHttp.UPLOAD_MULTIPLE,
-                multipart(MediaHttp.FILES, request.getFiles(), Optional.empty()),
-                MediaType.MULTIPART_FORM_DATA,
-                new ParameterizedTypeReference<>() {});
+    public ApiResponse<UploadResponse> uploadMulti(MediaMultiUploadRequest request) {
+        return storage.uploadMulti(request.getFile());
     }
 
-    private static MultiValueMap<String, HttpEntity<?>> multipart(
-            String part, List<MultipartFile> files, Optional<VariantMode> variants) {
-        var body = new MultipartBodyBuilder();
-        variants.ifPresent(value -> body.part(MediaHttp.VARIANTS, value.name()));
-        files.forEach(file -> body.part(part, file.getResource()));
-        return body.build();
+    @Override
+    public ApiResponse<AssetResponse> delete(UUID id) {
+        return storage.delete(id);
     }
 }

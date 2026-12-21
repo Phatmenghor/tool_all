@@ -19,13 +19,18 @@ public class SandboxAccess {
     private final ResourceRepository repository;
     private final JdbcTemplate db;
 
-    public Map<String,Object> policy(boolean lock) {
-        var policy = db.queryForMap("select * from policy where id=1" + (lock ? " for update" : ""));
+    public Map<String, Object> policy(boolean lock) {
+        var policy =
+                db.queryForMap("select * from policy where id=1" + (lock ? " for update" : ""));
         require(!Boolean.TRUE.equals(policy.get("maintenance")), 503, "MAINTENANCE");
         return policy;
     }
 
-    public long authorize(HttpServletRequest request, Map<String,Object> policy, String module, String resource) {
+    public long authorize(
+            HttpServletRequest request,
+            Map<String, Object> policy,
+            String module,
+            String resource) {
         require(!Boolean.FALSE.equals(policy.get(module)), 503, "MODULE_DISABLED");
         boolean publicRead = request.getMethod().equals("GET") && GUEST_READABLE.contains(resource);
         long box = keys.authenticate(request.getHeader("X-API-Key"), publicRead);

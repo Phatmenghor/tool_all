@@ -7,7 +7,6 @@ import {
   type ExtractedPdfTable,
 } from "@/tools/engines/extract-pdf-tables";
 import { orientationFor, paperSize,
-  PAPER_SIZES,
   embedRasterImage,
   extractPdfPagesText,
   inspectPdfSummary,

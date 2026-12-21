@@ -12,6 +12,7 @@ public enum ToolStatus {
     TESTED,
     BLOCKED;
 
+    /** Checks whether the catalog status permits a tool to be offered. */
     public boolean isUsable() {
         return this == READY || this == IMPLEMENTED || this == TESTED;
     }

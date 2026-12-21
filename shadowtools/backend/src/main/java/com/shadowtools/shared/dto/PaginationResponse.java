@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+/** Page content and navigation metadata returned by list endpoints. */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

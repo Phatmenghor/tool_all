@@ -4,5 +4,4 @@ import com.shadowtools.free.shared.domain.BaseEntity;
 import com.shadowtools.free.shared.domain.Resource;
 
 @Resource("ecommerce/banners")
-public class EcommerceBanner extends BaseEntity {
-}
+public class EcommerceBanner extends BaseEntity {}

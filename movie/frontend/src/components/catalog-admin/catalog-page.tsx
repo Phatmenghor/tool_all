@@ -48,7 +48,7 @@ import {
   useGetMovieByIdQuery,
   useGetMovieTypeByIdQuery,
 } from "@/redux/features/resource-details-api";
-import { resolveImageUrl } from "@/lib/files";
+import { AppImage } from "@/components/custom/app-image";
 import { upload } from "@/lib/media-client";
 import { apiDelete, apiPost, apiPut } from "@/utils/axios/api";
 import { useServerList } from "@/hooks/use-server-list";
@@ -408,12 +408,12 @@ function CatalogEditor({
       )}
       {image && (
         <div className="flex items-center gap-3">
-          {/* A direct URL serves decoded image bytes from the storage service. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={resolveImageUrl(image, "thumb")}
+          <AppImage
+            src={image}
             alt={t("media.image")}
-            className="max-h-24 max-w-40 rounded-md object-contain"
+            size="sm"
+            objectFit="contain"
+            className="max-h-24 max-w-40 rounded-md"
           />
           <AppButton
             type="button"

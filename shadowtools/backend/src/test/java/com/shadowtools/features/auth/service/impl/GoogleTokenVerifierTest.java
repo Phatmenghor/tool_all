@@ -17,7 +17,10 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Real RS256 signatures with a throw-away key pair: the verifier's checks run without any network call. */
+/**
+ * Real RS256 signatures with a throw-away key pair: the verifier's checks run without any network
+ * call.
+ */
 class GoogleTokenVerifierTest {
 
     private static final String CLIENT = "client-123.apps.googleusercontent.com";
@@ -37,12 +40,30 @@ class GoogleTokenVerifierTest {
         return v;
     }
 
-    private String token(KeyPair signer, String kid, String iss, String aud, Object emailVerified, long expiresInMs) {
-        return Jwts.builder().header().keyId(kid).and()
-                .issuer(iss).audience().add(aud).and().subject("1234567890")
-                .claim("email", "Person@Gmail.com").claim("email_verified", emailVerified).claim("name", "Person").claim("picture", "https://img/p.png")
-                .issuedAt(new Date()).expiration(new Date(System.currentTimeMillis() + expiresInMs))
-                .signWith(signer.getPrivate(), Jwts.SIG.RS256).compact();
+    private String token(
+            KeyPair signer,
+            String kid,
+            String iss,
+            String aud,
+            Object emailVerified,
+            long expiresInMs) {
+        return Jwts.builder()
+                .header()
+                .keyId(kid)
+                .and()
+                .issuer(iss)
+                .audience()
+                .add(aud)
+                .and()
+                .subject("1234567890")
+                .claim("email", "Person@Gmail.com")
+                .claim("email_verified", emailVerified)
+                .claim("name", "Person")
+                .claim("picture", "https://img/p.png")
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + expiresInMs))
+                .signWith(signer.getPrivate(), Jwts.SIG.RS256)
+                .compact();
     }
 
     private void rejected(GoogleTokenVerifierImpl v, String token, int status) {
@@ -52,40 +73,84 @@ class GoogleTokenVerifierTest {
 
     @Test
     void acceptsValidToken() {
-        GoogleIdentity id = verifier(CLIENT).verify(token(pair, "kid-1", "https://accounts.google.com", CLIENT, true, 600_000));
+        GoogleIdentity id =
+                verifier(CLIENT)
+                        .verify(
+                                token(
+                                        pair,
+                                        "kid-1",
+                                        "https://accounts.google.com",
+                                        CLIENT,
+                                        true,
+                                        600_000));
         assertEquals("1234567890", id.sub());
         assertEquals("Person@Gmail.com", id.email());
         assertEquals("Person", id.name());
         assertEquals("https://img/p.png", id.picture());
         // the short issuer form is accepted too, and a string "true" for email_verified
-        assertNotNull(verifier(CLIENT).verify(token(pair, "kid-1", "accounts.google.com", CLIENT, "true", 600_000)));
+        assertNotNull(
+                verifier(CLIENT)
+                        .verify(
+                                token(
+                                        pair,
+                                        "kid-1",
+                                        "accounts.google.com",
+                                        CLIENT,
+                                        "true",
+                                        600_000)));
     }
 
     @Test
     void rejectsBadTokens() {
         GoogleTokenVerifierImpl v = verifier(CLIENT);
-        rejected(v, token(pair, "kid-1", "https://accounts.google.com", CLIENT, true, -600_000), 401);          // expired
-        rejected(v, token(pair, "kid-1", "https://evil.example", CLIENT, true, 600_000), 401);                   // wrong issuer
-        rejected(v, token(pair, "kid-1", "https://accounts.google.com", "other-client", true, 600_000), 401);   // wrong audience
-        rejected(v, token(other, "kid-1", "https://accounts.google.com", CLIENT, true, 600_000), 401);          // signed by someone else
-        rejected(v, token(pair, "kid-unknown", "https://accounts.google.com", CLIENT, true, 600_000), 401);     // unknown key id
-        rejected(v, token(pair, "kid-1", "https://accounts.google.com", CLIENT, false, 600_000), 401);          // email not verified
+        rejected(
+                v,
+                token(pair, "kid-1", "https://accounts.google.com", CLIENT, true, -600_000),
+                401); // expired
+        rejected(
+                v,
+                token(pair, "kid-1", "https://evil.example", CLIENT, true, 600_000),
+                401); // wrong issuer
+        rejected(
+                v,
+                token(pair, "kid-1", "https://accounts.google.com", "other-client", true, 600_000),
+                401); // wrong audience
+        rejected(
+                v,
+                token(other, "kid-1", "https://accounts.google.com", CLIENT, true, 600_000),
+                401); // signed by someone else
+        rejected(
+                v,
+                token(pair, "kid-unknown", "https://accounts.google.com", CLIENT, true, 600_000),
+                401); // unknown key id
+        rejected(
+                v,
+                token(pair, "kid-1", "https://accounts.google.com", CLIENT, false, 600_000),
+                401); // email not verified
         rejected(v, "not-a-jwt", 401);
         rejected(v, "", 401);
     }
 
     @Test
     void notConfiguredIs503() {
-        rejected(verifier(""), token(pair, "kid-1", "https://accounts.google.com", CLIENT, true, 600_000), 503);
+        rejected(
+                verifier(""),
+                token(pair, "kid-1", "https://accounts.google.com", CLIENT, true, 600_000),
+                503);
     }
 
     @Test
     void parsesJwks() throws Exception {
         RSAPublicKey pub = (RSAPublicKey) pair.getPublic();
         Base64.Encoder enc = Base64.getUrlEncoder().withoutPadding();
-        String jwks = "{\"keys\":[{\"kty\":\"RSA\",\"kid\":\"abc\",\"alg\":\"RS256\",\"use\":\"sig\",\"n\":\"" + enc.encodeToString(unsigned(pub.getModulus()))
-                + "\",\"e\":\"" + enc.encodeToString(unsigned(pub.getPublicExponent())) + "\"},{\"kty\":\"EC\",\"kid\":\"skip\"}]}";
-        Map<String, java.security.PublicKey> m = new GoogleTokenVerifierImpl(new ObjectMapper(), CLIENT).parseJwks(jwks);
+        String jwks =
+                "{\"keys\":[{\"kty\":\"RSA\",\"kid\":\"abc\",\"alg\":\"RS256\",\"use\":\"sig\",\"n\":\""
+                        + enc.encodeToString(unsigned(pub.getModulus()))
+                        + "\",\"e\":\""
+                        + enc.encodeToString(unsigned(pub.getPublicExponent()))
+                        + "\"},{\"kty\":\"EC\",\"kid\":\"skip\"}]}";
+        Map<String, java.security.PublicKey> m =
+                new GoogleTokenVerifierImpl(new ObjectMapper(), CLIENT).parseJwks(jwks);
         assertEquals(1, m.size());
         assertEquals(pub, m.get("abc"));
     }

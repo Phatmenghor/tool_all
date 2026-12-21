@@ -19,10 +19,25 @@ class OtpServiceTest {
     /** A clock the test can move forward. */
     static final class MutableClock extends Clock {
         private Instant now = Instant.parse("2026-12-05T08:00:00Z");
-        void advance(Duration d) { now = now.plus(d); }
-        @Override public ZoneId getZone() { return ZoneOffset.UTC; }
-        @Override public Clock withZone(ZoneId zone) { return this; }
-        @Override public Instant instant() { return now; }
+
+        void advance(Duration d) {
+            now = now.plus(d);
+        }
+
+        @Override
+        public ZoneId getZone() {
+            return ZoneOffset.UTC;
+        }
+
+        @Override
+        public Clock withZone(ZoneId zone) {
+            return this;
+        }
+
+        @Override
+        public Instant instant() {
+            return now;
+        }
     }
 
     private MutableClock clock;
@@ -50,15 +65,24 @@ class OtpServiceTest {
         String stored = otp.storedCode("person@example.com", "REGISTER");
         assertNotNull(stored);
         assertFalse(stored.contains(issued.code()), "plaintext code must never be stored");
-        assertTrue(stored.matches("[A-Za-z0-9+/=]+:[0-9a-f]{64}"), stored);   // salt : sha-256
-        otp.verify("  person@EXAMPLE.com ", issued.code(), "register");           // email + purpose are normalised
-        fails(() -> otp.verify(EMAIL, issued.code(), "REGISTER"), 400, "OTP_EXPIRED_OR_INVALID"); // single use
+        assertTrue(stored.matches("[A-Za-z0-9+/=]+:[0-9a-f]{64}"), stored); // salt : sha-256
+        otp.verify(
+                "  person@EXAMPLE.com ",
+                issued.code(),
+                "register"); // email + purpose are normalised
+        fails(
+                () -> otp.verify(EMAIL, issued.code(), "REGISTER"),
+                400,
+                "OTP_EXPIRED_OR_INVALID"); // single use
     }
 
     @Test
     void codeIsBoundToItsPurpose() {
         IssuedOtp issued = otp.issue(EMAIL, "REGISTER");
-        fails(() -> otp.verify(EMAIL, issued.code(), "FORGOT_PASSWORD"), 400, "OTP_EXPIRED_OR_INVALID");
+        fails(
+                () -> otp.verify(EMAIL, issued.code(), "FORGOT_PASSWORD"),
+                400,
+                "OTP_EXPIRED_OR_INVALID");
     }
 
     @Test
@@ -68,7 +92,10 @@ class OtpServiceTest {
         otp.verify(EMAIL, issued.code(), "REGISTER"); // still valid just before 5 minutes
         IssuedOtp second = otp.issue("other@example.com", "REGISTER");
         clock.advance(Duration.ofMinutes(5).plusSeconds(1));
-        fails(() -> otp.verify("other@example.com", second.code(), "REGISTER"), 400, "OTP_EXPIRED_OR_INVALID");
+        fails(
+                () -> otp.verify("other@example.com", second.code(), "REGISTER"),
+                400,
+                "OTP_EXPIRED_OR_INVALID");
     }
 
     @Test
@@ -79,11 +106,17 @@ class OtpServiceTest {
         assertTrue(one.getMessage().contains("2 attempts remaining"), one.getMessage());
         BusinessException two = fails(() -> otp.verify(EMAIL, bad, "REGISTER"), 400, "OTP_INVALID");
         assertTrue(two.getMessage().contains("1 attempt remaining"), two.getMessage());
-        otp.verify(EMAIL, issued.code(), "REGISTER"); // the right code still works after 2 misses, and clears the counter
+        otp.verify(
+                EMAIL,
+                issued.code(),
+                "REGISTER"); // the right code still works after 2 misses, and clears the counter
         IssuedOtp again = (clockAdvanceThenIssue());
         String bad2 = again.code().equals("000000") ? "111111" : "000000";
-        BusinessException fresh = fails(() -> otp.verify(EMAIL, bad2, "REGISTER"), 400, "OTP_INVALID");
-        assertTrue(fresh.getMessage().contains("2 attempts remaining"), "counter was cleared by the success");
+        BusinessException fresh =
+                fails(() -> otp.verify(EMAIL, bad2, "REGISTER"), 400, "OTP_INVALID");
+        assertTrue(
+                fresh.getMessage().contains("2 attempts remaining"),
+                "counter was cleared by the success");
     }
 
     private IssuedOtp clockAdvanceThenIssue() {
@@ -97,15 +130,23 @@ class OtpServiceTest {
         String bad = issued.code().equals("000000") ? "111111" : "000000";
         fails(() -> otp.verify(EMAIL, bad, "REGISTER"), 400, "OTP_INVALID");
         fails(() -> otp.verify(EMAIL, bad, "REGISTER"), 400, "OTP_INVALID");
-        BusinessException ban = fails(() -> otp.verify(EMAIL, bad, "REGISTER"), 429, "OTP_EMAIL_BANNED");
+        BusinessException ban =
+                fails(() -> otp.verify(EMAIL, bad, "REGISTER"), 429, "OTP_EMAIL_BANNED");
         assertTrue(ban.getMessage().contains("24 hours"), ban.getMessage());
         // the active code was deleted and even the right one is refused, as is sending a new one
         fails(() -> otp.verify(EMAIL, issued.code(), "REGISTER"), 429, "OTP_EMAIL_BANNED");
         clock.advance(Duration.ofSeconds(61)); // cooldown over, ban still on
         fails(() -> otp.issue(EMAIL, "REGISTER"), 429, "OTP_EMAIL_BANNED");
-        fails(() -> otp.issue(EMAIL.toUpperCase(), "FORGOT_PASSWORD"), 429, "OTP_EMAIL_BANNED"); // per email, every purpose
-        clock.advance(Duration.ofHours(22)); // 22 h 1 min after the ban: still banned, with the remaining time in the message
-        BusinessException still = fails(() -> otp.issue(EMAIL, "REGISTER"), 429, "OTP_EMAIL_BANNED");
+        fails(
+                () -> otp.issue(EMAIL.toUpperCase(), "FORGOT_PASSWORD"),
+                429,
+                "OTP_EMAIL_BANNED"); // per email, every purpose
+        clock.advance(
+                Duration.ofHours(
+                        22)); // 22 h 1 min after the ban: still banned, with the remaining time in
+        // the message
+        BusinessException still =
+                fails(() -> otp.issue(EMAIL, "REGISTER"), 429, "OTP_EMAIL_BANNED");
         assertTrue(still.getMessage().contains("hour"), still.getMessage());
         clock.advance(Duration.ofHours(2)); // more than 24 h after the ban
         IssuedOtp back = otp.issue(EMAIL, "REGISTER");
@@ -125,7 +166,9 @@ class OtpServiceTest {
     void resendCooldownIs60Seconds() {
         otp.issue(EMAIL, "REGISTER");
         BusinessException e = fails(() -> otp.issue(EMAIL, "REGISTER"), 429, "OTP_COOLDOWN");
-        assertTrue(e.getMessage().contains("60 seconds") || e.getMessage().contains("seconds"), e.getMessage());
+        assertTrue(
+                e.getMessage().contains("60 seconds") || e.getMessage().contains("seconds"),
+                e.getMessage());
         clock.advance(Duration.ofSeconds(59));
         fails(() -> otp.issue(EMAIL, "REGISTER"), 429, "OTP_COOLDOWN");
         clock.advance(Duration.ofSeconds(2));
@@ -140,7 +183,8 @@ class OtpServiceTest {
         clock.advance(Duration.ofSeconds(61));
         IssuedOtp second = otp.issue(EMAIL, "REGISTER");
         if (!first.code().equals(second.code())) {
-            assertThrows(BusinessException.class, () -> otp.verify(EMAIL, first.code(), "REGISTER"));
+            assertThrows(
+                    BusinessException.class, () -> otp.verify(EMAIL, first.code(), "REGISTER"));
         }
         otp.verify(EMAIL, second.code(), "REGISTER");
     }

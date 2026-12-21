@@ -6,6 +6,7 @@ import { useI18n, useOptionalI18n } from "@/context/i18n-provider";
 import { useState, type ReactNode } from "react";
 import { Eye } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
+import { isStoredImage } from "@/lib/files";
 import { AppImage } from "@/components/custom/app-image";
 import {
   AuditSection,
@@ -33,7 +34,6 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 const URL_RE = /^https?:\/\/\S+$/i;
 const IMAGE_FIELD = /^(poster|image|thumbnail|cover|backdrop|banner|avatar|photo|icon)(?:_?url)?$/i;
 const IMAGE_PATH = /\.(avif|gif|jpe?g|png|svg|webp|bmp|ico)(?:[?#]|$)/i;
-const STORED_IMAGE_PATH = /^(?:\/media\/files\/|\/api\/v1\/public\/files\/)/;
 /** Fields that are long-form content: always full width. */
 const WIDE_KEYS = new Set([
   "description",
@@ -162,14 +162,14 @@ export function formatValue(
     if (ISO_DATE.test(value))
       return { node: dateTimeFormat(value), wide: false };
     if (
-      IMAGE_FIELD.test(key) || STORED_IMAGE_PATH.test(value)
+      IMAGE_FIELD.test(key) || isStoredImage(value)
     ) {
       return {
         node: (
           <AppImage
             src={value}
             alt={humanize(key)}
-            size="medium"
+            size="md"
             frameClassName="h-28 w-48"
           />
         ),
@@ -293,7 +293,7 @@ export function RecordDetailModal({
       }
       return (
         IMAGE_FIELD.test(key) ||
-        STORED_IMAGE_PATH.test(value) ||
+        isStoredImage(value) ||
         (/^(?:media_?url|url|path|src)$/i.test(key) &&
           (IMAGE_PATH.test(value) ||
             [record.mimeType, record.contentType].some(

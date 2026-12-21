@@ -6,11 +6,18 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Localized listing and search metadata for a tool. */
 @Entity
-@Table(name = "tool_translations", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_tool_trans_locale", columnNames = {"tool_id", "locale"})
-})
-@Getter @Setter @NoArgsConstructor
+@Table(
+        name = "tool_translations",
+        uniqueConstraints = {
+            @UniqueConstraint(
+                    name = "uk_tool_trans_locale",
+                    columnNames = {"tool_id", "locale"})
+        })
+@Getter
+@Setter
+@NoArgsConstructor
 public class ToolTranslation extends BaseUUIDEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

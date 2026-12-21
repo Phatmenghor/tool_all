@@ -2,7 +2,6 @@ import { Edit, KeyRound, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { TableColumn } from "@/components/shared/common/data-table";
 import { CustomAvatar } from "@/components/shared/avator/custom-avator";
-import { resolveImageUrl } from "@/lib/files";
 import { SignInPill } from "@/components/profile/sign-in-badges";
 import { indexDisplay } from "@/utils/common/common";
 import { getRoleColor, getStatusColor } from "@/utils/styles/enum-style";
@@ -49,7 +48,7 @@ export const usersTableColumns = ({
         <CustomAvatar
           size="sm"
           name={u.displayName}
-          imageUrl={resolveImageUrl(u.avatarUrl, "thumb")}
+          imageUrl={u.avatarUrl ?? undefined}
         />
         <div className="min-w-0">
           <div className="truncate text-sm font-medium">{u.displayName}</div>

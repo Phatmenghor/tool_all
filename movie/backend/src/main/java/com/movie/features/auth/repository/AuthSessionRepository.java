@@ -23,7 +23,7 @@ public class AuthSessionRepository {
     public void create(UUID id, long userId, Instant expiresAt) {
         jdbc.update(
                 "INSERT INTO auth_sessions (id, user_id, expires_at, revoked_at) VALUES (?, ?, ?,"
-                    + " NULL)",
+                        + " NULL)",
                 id,
                 userId,
                 Timestamp.from(expiresAt));
@@ -33,7 +33,7 @@ public class AuthSessionRepository {
         return DataAccessUtils.optionalResult(
                 jdbc.query(
                         "SELECT id, expires_at, revoked_at FROM auth_sessions WHERE id = ? FOR"
-                            + " UPDATE",
+                                + " UPDATE",
                         (rs, rowNum) -> {
                             var revokedAt = rs.getTimestamp("revoked_at");
                             return new SessionState(

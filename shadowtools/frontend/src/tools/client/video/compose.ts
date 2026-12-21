@@ -176,8 +176,8 @@ async function compose(mb: Mb, clips: ClipPlan[], o: ComposeOpts): Promise<Blob>
         if (at && (await at.canDecode())) {
           const asink = new mb.AudioBufferSink(at);
           const stretch = c.speed === 1 ? null : new StreamStretcher(2, c.speed);
-          let l: Float32Array[] = [];
-          let r: Float32Array[] = [];
+          const l: Float32Array[] = [];
+          const r: Float32Array[] = [];
           let have = 0;
           const flush = async (all: boolean) => {
             while (have >= (all ? 1 : CHUNK_S * RATE)) {

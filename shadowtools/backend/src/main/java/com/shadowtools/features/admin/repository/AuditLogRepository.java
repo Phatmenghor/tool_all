@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.UUID;
 
+/** Queries persisted audit events. */
 @Repository
-public interface AuditLogRepository extends JpaRepository<AuditLog, UUID>, JpaSpecificationExecutor<AuditLog> {
-}
+public interface AuditLogRepository
+        extends JpaRepository<AuditLog, UUID>, JpaSpecificationExecutor<AuditLog> {}

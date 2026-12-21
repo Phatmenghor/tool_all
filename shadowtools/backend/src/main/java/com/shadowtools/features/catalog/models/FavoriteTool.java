@@ -8,10 +8,22 @@ import lombok.Setter;
 
 import java.util.UUID;
 
+/** Association between an account and a saved tool. */
 @Entity
-@Table(name = "favorite_tools", uniqueConstraints = @UniqueConstraint(name = "uk_fav_user_tool", columnNames = {"user_id", "tool_id"}))
-@Getter @Setter @NoArgsConstructor
+@Table(
+        name = "favorite_tools",
+        uniqueConstraints =
+                @UniqueConstraint(
+                        name = "uk_fav_user_tool",
+                        columnNames = {"user_id", "tool_id"}))
+@Getter
+@Setter
+@NoArgsConstructor
 public class FavoriteTool extends BaseUUIDEntity {
-    @Column(name = "user_id", nullable = false) private UUID userId;
-    @ManyToOne(fetch = FetchType.LAZY, optional = false) @JoinColumn(name = "tool_id", nullable = false) private ToolDefinition tool;
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "tool_id", nullable = false)
+    private ToolDefinition tool;
 }

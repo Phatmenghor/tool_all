@@ -17,7 +17,7 @@ public class ContinueWatchingController {
     private final WatchHistoryService service;
 
     @GetMapping
-    @Operation(operationId="get_api_v1_movie_continue_watching")
+    @Operation(operationId = "get_api_v1_movie_continue_watching")
     public ResponseEntity<? extends ApiResponse<?>> list(HttpServletRequest request) {
         return service.execute(request);
     }

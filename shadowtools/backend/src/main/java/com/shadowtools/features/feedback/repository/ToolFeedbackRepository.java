@@ -12,7 +12,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface ToolFeedbackRepository extends JpaRepository<ToolFeedback, UUID>, JpaSpecificationExecutor<ToolFeedback> {
+/** Queries feedback records and moderation aggregates. */
+public interface ToolFeedbackRepository
+        extends JpaRepository<ToolFeedback, UUID>, JpaSpecificationExecutor<ToolFeedback> {
 
     Optional<ToolFeedback> findByIdAndIsDeletedFalse(UUID id);
 
@@ -20,20 +22,33 @@ public interface ToolFeedbackRepository extends JpaRepository<ToolFeedback, UUID
 
     long countByIsDeletedFalseAndIsReadFalse();
 
-    @Query("select f.status, count(f) from ToolFeedback f where f.isDeleted = false group by f.status")
+    @Query(
+            "select f.status, count(f) from ToolFeedback f where f.isDeleted = false group by"
+                    + " f.status")
     List<Object[]> statusCounts();
 
-    @Query("select avg(f.rating), count(f.rating) from ToolFeedback f where f.isDeleted = false and f.rating is not null")
+    @Query(
+            "select avg(f.rating), count(f.rating) from ToolFeedback f where f.isDeleted = false"
+                    + " and f.rating is not null")
     List<Object[]> ratingSummary();
 
-    @Query("select f.rating, count(f) from ToolFeedback f where f.isDeleted = false and f.rating is not null group by f.rating")
+    @Query(
+            "select f.rating, count(f) from ToolFeedback f where f.isDeleted = false and f.rating"
+                    + " is not null group by f.rating")
     List<Object[]> ratingCounts();
 
-    @Query("select f.toolSlug, max(f.toolName), count(f), avg(f.rating) from ToolFeedback f where f.isDeleted = false group by f.toolSlug order by count(f) desc")
+    @Query(
+            "select f.toolSlug, max(f.toolName), count(f), avg(f.rating) from ToolFeedback f where"
+                    + " f.isDeleted = false group by f.toolSlug order by count(f) desc")
     List<Object[]> topTools(Pageable pageable);
 
     /** Rows of [day, count] since the given time. */
-    @Query(value = "select cast(created_at as date) as d, count(*) from tool_feedback where is_deleted = false and created_at >= :since group by cast(created_at as date) order by d", nativeQuery = true)
+    @Query(
+            value =
+                    "select cast(created_at as date) as d, count(*) from tool_feedback where"
+                        + " is_deleted = false and created_at >= :since group by cast(created_at as"
+                        + " date) order by d",
+            nativeQuery = true)
     List<Object[]> dailyCounts(@Param("since") LocalDateTime since);
 
     List<ToolFeedback> findTop5ByIsDeletedFalseOrderByCreatedAtDesc();

@@ -20,16 +20,21 @@ public class UserController {
 
     @GetMapping("/profile")
     public ResponseEntity<ApiResponse<UserResponse>> getProfile() {
-        return ResponseEntity.ok(ApiResponse.success("Profile retrieved successfully", userService.getProfile()));
+        return ResponseEntity.ok(
+                ApiResponse.success("Profile retrieved successfully", userService.getProfile()));
     }
 
     @PutMapping("/profile")
-    public ResponseEntity<ApiResponse<UserResponse>> updateProfile(@Valid @RequestBody ProfileUpdateRequest request) {
-        return ResponseEntity.ok(ApiResponse.success("Profile updated successfully", userService.updateProfile(request)));
+    public ResponseEntity<ApiResponse<UserResponse>> updateProfile(
+            @Valid @RequestBody ProfileUpdateRequest request) {
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Profile updated successfully", userService.updateProfile(request)));
     }
 
     @PostMapping("/change-password")
-    public ResponseEntity<ApiResponse<Void>> changePassword(@Valid @RequestBody PasswordChangeRequest request) {
+    public ResponseEntity<ApiResponse<Void>> changePassword(
+            @Valid @RequestBody PasswordChangeRequest request) {
         userService.changePassword(request);
         return ResponseEntity.ok(ApiResponse.success("Password changed successfully"));
     }

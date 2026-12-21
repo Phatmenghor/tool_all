@@ -8,6 +8,7 @@ import com.shadowtools.features.feedback.models.ToolFeedbackHistory;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
+/** Maps feedback and moderation records to API responses. */
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface FeedbackMapper {
     FeedbackResponse toResponse(ToolFeedback feedback);

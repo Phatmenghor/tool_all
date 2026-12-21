@@ -1,7 +1,6 @@
 package com.shadowtools.free.shared.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.shadowtools.free.shared.pagination.PaginationResponse;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -22,10 +21,14 @@ public class ApiResponse<T> {
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private Integer total;
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private PaginationResponse pagination;
 
     public static <T> ResponseEntity<ApiResponse<T>> ok(T data, int code) {
-        return ResponseEntity.status(code).body(new ApiResponse<>(true, code, code == 201 ? "Created" : "Success", data, null, null));
+        return ResponseEntity.status(code)
+                .body(
+                        new ApiResponse<>(
+                                true, code, code == 201 ? "Created" : "Success", data, null, null));
     }
 }

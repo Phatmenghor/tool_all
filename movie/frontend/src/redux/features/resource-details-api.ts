@@ -4,7 +4,7 @@ import type { Category, Group, Movie, MovieType } from "@/catalog";
 import { getErrorMessage } from "@/lib/errors";
 import { apiGet } from "@/utils/axios/api";
 
-import type { Media, Provider } from "./resource-details-models";
+import type { Provider } from "./resource-details-models";
 import type { RoleModel } from "./users/hooks/use-roles";
 
 const getDetail: BaseQueryFn<string, unknown, { message: string }> = async (
@@ -47,10 +47,6 @@ export const resourceDetailsApi = createApi({
       query: (id) => `/api/v1/admin/providers/${id}`,
       providesTags: ["ResourceDetail"],
     }),
-    getMediaById: builder.query<Media, string>({
-      query: (id) => `/api/v1/media/${encodeURIComponent(id)}`,
-      providesTags: ["ResourceDetail"],
-    }),
   }),
 });
 
@@ -61,5 +57,4 @@ export const {
   useGetMovieTypeByIdQuery,
   useGetGroupByIdQuery,
   useGetProviderByIdQuery,
-  useGetMediaByIdQuery,
 } = resourceDetailsApi;

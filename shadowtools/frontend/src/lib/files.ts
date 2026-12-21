@@ -1,39 +1,35 @@
-/* Image helpers: upload (single / multiple) and responsive URLs. Images live in the database; one GET endpoint serves any size. */
+/* Image upload helpers. Files go through the backend, which stores them in Resource Storage; URLs are built in lib/media.ts. */
 import { clampPercent } from "@/lib/progress";
+import { mediaUrl } from "@/lib/media";
 import { axiosClientWithAuth } from "@/utils/axios";
 
-export type ImageSize = "thumb" | "medium" | "large";
-
+/** What the backend upload endpoints return per file. */
 export interface UploadedImage {
-  id: string;
   filename: string;
-  contentType: string;
-  width: number;
-  height: number;
-  /** Relative path, e.g. /api/v1/public/files/{id}. Store this on the entity. */
+  /** Relative storage path (/media/<project>/<yyyy-MM>/<uuid>): save this on the entity, render it with mediaUrl(). */
+  path: string;
+  /** Full public URLs on the media host: original, small and medium variants. */
   url: string;
   thumbUrl: string;
   mediumUrl: string;
   largeUrl: string;
 }
 
-const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "").replace(/\/$/, "");
+/** Keeps only the documented upload fields so callers never depend on extra backend data. */
+export function toUploadedImage(raw: Partial<UploadedImage>): UploadedImage {
+  const path = raw.path ?? "";
+  const url = raw.url ?? mediaUrl(path, "o") ?? "";
+  return {
+    filename: raw.filename ?? "",
+    path,
+    url,
+    thumbUrl: raw.thumbUrl ?? mediaUrl(path, "sm") ?? url,
+    mediumUrl: raw.mediumUrl ?? mediaUrl(path, "md") ?? url,
+    largeUrl: raw.largeUrl ?? url,
+  };
+}
+
 export const MAX_IMAGE_MB = 5;
-
-/** Absolute URL for a stored image (or any http URL) in the requested size. */
-export function resolveImageUrl(url?: string | null, size: ImageSize = "large"): string | undefined {
-  if (!url) return undefined;
-  if (url.startsWith("/api/")) return `${API_BASE}${url.split("?")[0]}?size=${size}`;
-  return url;
-}
-
-/** srcset so the browser picks 160w / 640w / 1600w by screen size. */
-export function imageSrcSet(url?: string | null): string | undefined {
-  if (!url?.startsWith("/api/")) return undefined;
-  return (["thumb", "medium", "large"] as const)
-    .map((s, i) => `${resolveImageUrl(url, s)} ${[160, 640, 1600][i]}w`)
-    .join(", ");
-}
 
 export function validateImage(file: File): string | null {
   if (!file.type.startsWith("image/")) return "Please choose an image file";
@@ -53,11 +49,12 @@ export async function uploadImage(file: File, onProgress?: (pct: number) => void
     },
   });
   onProgress?.(100);
-  return res.data.data;
+  return toUploadedImage(res.data.data);
 }
 
 export async function uploadImages(files: File[]): Promise<UploadedImage[]> {
   const body = new FormData();
   files.forEach((f) => body.append("files", f));
-  return (await axiosClientWithAuth.post("/api/v1/files/upload-multiple", body)).data.data;
+  const res = await axiosClientWithAuth.post("/api/v1/files/upload-multiple", body);
+  return (res.data.data as Partial<UploadedImage>[]).map(toUploadedImage);
 }

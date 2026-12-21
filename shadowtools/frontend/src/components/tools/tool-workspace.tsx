@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Eye, RotateCcw, Sparkles } from "lucide-react";
+import { AlertTriangle, RotateCcw, Sparkles } from "lucide-react";
 import { AppAlert, AppAlertTitle, AppButton, AppCard, ToolResultSkeleton } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { FileDropzone } from "@/components/tools/file-dropzone";
-import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
+import { FilePreviewModal, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { ToolAssist } from "@/components/tools/tool-assist";
 import { OptionsForm, OptionValues, defaultsFor, serializeOptions, validateOptions } from "@/components/tools/options-form";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { ResultPanel } from "@/components/tools/result-panel";
 import { clampPercent, createSmoothProgress, type SmoothProgressController } from "@/lib/progress";
-import { cn } from "@/lib/utils";
 import { getCustomToolUi } from "@/tools/ui-registry";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage, NETWORK_MESSAGE } from "@/lib/errors";

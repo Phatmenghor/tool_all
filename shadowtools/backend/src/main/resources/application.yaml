@@ -60,6 +60,11 @@ springdoc:
 
 # Continue with Google: the OAuth Web client id (public value). Leave empty to disable; never put the client secret here.
 app:
+  media:
+    middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
+    project: "${MEDIA_PROJECT:shadowtools}"
+    key: "${MEDIA_KEY:}"
+    public-url: "${MEDIA_PUBLIC_URL:http://localhost:8390}"
   limits:
     max-file-mb: ${APP_MAX_FILE_MB:100}
     max-pages: ${APP_MAX_PAGES:200}

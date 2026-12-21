@@ -9,13 +9,18 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/** Queries role records and their assignments. */
 @Repository
-public interface RoleRepository extends JpaRepository<Role, UUID>, org.springframework.data.jpa.repository.JpaSpecificationExecutor<Role> {
+public interface RoleRepository
+        extends JpaRepository<Role, UUID>,
+                org.springframework.data.jpa.repository.JpaSpecificationExecutor<Role> {
     List<Role> findAllByIsDeletedFalseOrderByCreatedAtAsc();
-    Optional<Role> findByCodeIgnoreCaseAndIsDeletedFalse(String code);
-    Optional<Role> findByIdAndIsDeletedFalse(UUID id);
-    boolean existsByCodeIgnoreCase(String code);
 
+    Optional<Role> findByCodeIgnoreCaseAndIsDeletedFalse(String code);
+
+    Optional<Role> findByIdAndIsDeletedFalse(UUID id);
+
+    boolean existsByCodeIgnoreCase(String code);
 
     @Query("select count(u) from User u where u.role = :code and u.isDeleted = false")
     long countUsers(String code);

@@ -10,6 +10,7 @@ public final class SettingSpecification extends BaseSpecification {
     private SettingSpecification() {}
 
     public static Specification<SiteSetting> filter(SettingFilterRequest f) {
-        return Specification.<SiteSetting>where(active()).and(search(f.getSearch(), "key", "description", "value"));
+        return Specification.<SiteSetting>where(active())
+                .and(search(f.getSearch(), "key", "description", "value"));
     }
 }

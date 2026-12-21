@@ -19,7 +19,17 @@ public class UploadRequest {
     @Size(max = 120)
     String title;
 
-    boolean publicAccess;
-    boolean forKids;
+    Boolean publicAccess;
+    Boolean forKids;
     @NotNull MultipartFile file;
+
+    /** Whether the video is public; a missing value means private. */
+    public boolean isPublicAccess() {
+        return Boolean.TRUE.equals(publicAccess);
+    }
+
+    /** Whether the video is made for kids; a missing value means no. */
+    public boolean isForKids() {
+        return Boolean.TRUE.equals(forKids);
+    }
 }

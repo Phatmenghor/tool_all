@@ -21,7 +21,9 @@ import org.springframework.web.bind.annotation.*;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
-/** Anonymous-friendly processing endpoints. Results are protected by an unguessable per-job token. */
+/**
+ * Anonymous-friendly processing endpoints. Results are protected by an unguessable per-job token.
+ */
 @RestController
 @RequestMapping("/api/v1/public/jobs")
 @RequiredArgsConstructor
@@ -31,24 +33,43 @@ public class PublicJobController {
     private final JobService jobService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ApiResponse<JobResponse>> submit(@Valid @ModelAttribute JobSubmitRequest body, HttpServletRequest request) {
-        JobResponse job = jobService.submit(body.getTool(), body.filesOrEmpty(), body.getOptions(), body.getExtraName(), body.getExtra(), ClientIpUtils.getClientIp(request));
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Processing completed", job));
+    public ResponseEntity<ApiResponse<JobResponse>> submit(
+            @Valid @ModelAttribute JobSubmitRequest body, HttpServletRequest request) {
+        JobResponse job =
+                jobService.submit(
+                        body.getTool(),
+                        body.filesOrEmpty(),
+                        body.getOptions(),
+                        body.getExtraName(),
+                        body.getExtra(),
+                        ClientIpUtils.getClientIp(request));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Processing completed", job));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<JobResponse>> status(@PathVariable UUID id, @Valid @ModelAttribute JobTokenQuery query) {
-        return ResponseEntity.ok(ApiResponse.success("Job retrieved successfully", jobService.status(id, query.getToken())));
+    public ResponseEntity<ApiResponse<JobResponse>> status(
+            @PathVariable UUID id, @Valid @ModelAttribute JobTokenQuery query) {
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Job retrieved successfully", jobService.status(id, query.getToken())));
     }
 
     @GetMapping("/{id}/download")
-    public ResponseEntity<org.springframework.core.io.Resource> download(@PathVariable UUID id, @Valid @ModelAttribute JobTokenQuery query) {
+    public ResponseEntity<org.springframework.core.io.Resource> download(
+            @PathVariable UUID id, @Valid @ModelAttribute JobTokenQuery query) {
         JobService.Download d = jobService.download(id, query.getToken());
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType(d.contentType()))
                 .contentLength(d.size())
-                .header(HttpHeaders.CONTENT_DISPOSITION, (isPlainAscii(d.filename())
-                        ? ContentDisposition.attachment().filename(d.filename()) : ContentDisposition.attachment().filename(d.filename(), StandardCharsets.UTF_8)).build().toString())
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        (isPlainAscii(d.filename())
+                                        ? ContentDisposition.attachment().filename(d.filename())
+                                        : ContentDisposition.attachment()
+                                                .filename(d.filename(), StandardCharsets.UTF_8))
+                                .build()
+                                .toString())
                 .header("X-Content-Type-Options", "nosniff")
                 .cacheControl(CacheControl.noStore())
                 .body(d.resource());

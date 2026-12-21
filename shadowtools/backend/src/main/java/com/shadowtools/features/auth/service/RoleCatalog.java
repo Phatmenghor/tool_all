@@ -1,7 +1,6 @@
 package com.shadowtools.features.auth.service;
 
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.auth.models.Role;
 import com.shadowtools.features.auth.repository.RoleRepository;
 import com.shadowtools.shared.constants.Access;
 import lombok.RequiredArgsConstructor;
@@ -26,25 +25,39 @@ public class RoleCatalog {
 
     private Snapshot snapshot(String code) {
         if (code == null) return null;
-        return cache.computeIfAbsent(code.toUpperCase(), c -> roleRepository.findByCodeIgnoreCaseAndIsDeletedFalse(c)
-                .map(r -> new Snapshot(r.getCode(), r.getName()))
-                .orElse(null));
+        return cache.computeIfAbsent(
+                code.toUpperCase(),
+                c ->
+                        roleRepository
+                                .findByCodeIgnoreCaseAndIsDeletedFalse(c)
+                                .map(r -> new Snapshot(r.getCode(), r.getName()))
+                                .orElse(null));
     }
 
-    public void evict() { cache.clear(); }
+    /** Clears cached role information after role changes. */
+    public void evict() {
+        cache.clear();
+    }
 
-    /** Validates a role code and returns its canonical (stored) form. (@Named so MapStruct never auto-applies it.) */
+    /**
+     * Validates a role code and returns its canonical (stored) form. (@Named so MapStruct never
+     * auto-applies it.)
+     */
     @Named("requireRole")
     @Transactional(readOnly = true)
     public String require(String code) {
         Snapshot s = snapshot(code);
-        if (s == null) throw BusinessException.badRequest("Unknown role: " + code, "ROLE_NOT_FOUND", null);
+        if (s == null)
+            throw BusinessException.badRequest("Unknown role: " + code, "ROLE_NOT_FOUND", null);
         return s.code();
     }
 
     /** Role given to new public registrations. */
-    public String defaultRoleCode() { return Access.CUSTOMER_ROLE; }
+    public String defaultRoleCode() {
+        return Access.CUSTOMER_ROLE;
+    }
 
+    /** Resolves whether the assigned role grants administrator access. */
     @Named("adminAccessOf")
     @Transactional(readOnly = true)
     public boolean adminAccessOf(String code) {
@@ -52,6 +65,7 @@ public class RoleCatalog {
         return s != null && !Access.CUSTOMER_ROLE.equalsIgnoreCase(s.code());
     }
 
+    /** Resolves the display name of the assigned role. */
     @Named("roleNameOf")
     @Transactional(readOnly = true)
     public String roleNameOf(String code) {
@@ -59,6 +73,7 @@ public class RoleCatalog {
         return s == null ? code : s.name();
     }
 
+    /** Translates the assigned role into Spring Security authorities. */
     @Transactional(readOnly = true)
     public Collection<GrantedAuthority> authoritiesOf(String code) {
         List<GrantedAuthority> list = new ArrayList<>();
@@ -66,5 +81,4 @@ public class RoleCatalog {
         if (adminAccessOf(code)) list.add(new SimpleGrantedAuthority(Access.ADMIN_AUTHORITY));
         return list;
     }
-
 }

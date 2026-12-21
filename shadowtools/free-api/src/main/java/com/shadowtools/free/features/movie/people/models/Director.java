@@ -4,5 +4,4 @@ import com.shadowtools.free.shared.domain.BaseEntity;
 import com.shadowtools.free.shared.domain.Resource;
 
 @Resource("movie/directors")
-public class Director extends BaseEntity {
-}
+public class Director extends BaseEntity {}

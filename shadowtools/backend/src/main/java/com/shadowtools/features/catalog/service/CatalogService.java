@@ -1,77 +1,59 @@
 package com.shadowtools.features.catalog.service;
 
-import com.shadowtools.features.catalog.mapper.ToolContentMapper;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.shadowtools.config.AppProperties;
-import com.shadowtools.enums.CategoryStatus;
-import com.shadowtools.enums.ToolStatus;
-import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.admin.service.AuditLogService;
 import com.shadowtools.features.catalog.dto.CatalogDtos.*;
-import com.shadowtools.features.catalog.models.CategoryTranslation;
-import com.shadowtools.features.catalog.models.ToolCategory;
-import com.shadowtools.features.catalog.models.ToolDefinition;
-import com.shadowtools.features.catalog.models.ToolTranslation;
-import com.shadowtools.features.catalog.repository.CategoryTranslationRepository;
-import com.shadowtools.features.catalog.repository.ToolCategoryRepository;
-import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
-import com.shadowtools.features.catalog.repository.ToolTranslationRepository;
-import com.shadowtools.features.jobs.service.WorkerClient;
-import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.PaginationResponse;
-import com.shadowtools.shared.mapper.PaginationMapper;
-import com.shadowtools.shared.pagination.PaginationUtils;
-import com.shadowtools.features.catalog.specification.CategorySpecification;
-import com.shadowtools.features.catalog.specification.ToolSpecification;
-import lombok.RequiredArgsConstructor;
-import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.Cacheable;
-import org.springframework.cache.annotation.Caching;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.jpa.domain.Specification;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.UUID;
 import java.util.*;
-import java.util.stream.Collectors;
 
+/** Defines public catalog reads and administrator catalog operations. */
 public interface CatalogService {
 
+    /** Lists public categories with at least one publicly configured tool. */
     List<CategorySummary> getCategories();
 
+    /** Lists public categories with at least one publicly configured tool. */
     List<CategorySummary> getCategories(String locale);
 
+    /** Lists top-level categories regardless of public visibility. */
     List<CategorySummary> getAllCategoriesForAdmin();
 
+    /** Searches catalog tools, with broader visibility for administrators. */
     PaginationResponse<ToolSummary> searchTools(ToolFilterRequest f, boolean admin);
 
+    /** Searches catalog tools, with broader visibility for administrators. */
     PaginationResponse<ToolSummary> searchTools(ToolFilterRequest f, boolean admin, String locale);
 
+    /** Returns localized public detail for a configured tool. */
     ToolDetail getTool(String slug);
 
+    /** Returns localized public detail for a configured tool. */
     ToolDetail getTool(String slug, String locale);
 
+    /** Returns localized preview detail for a non-deleted tool. */
     ToolDetail getToolForAdmin(String slug, String locale);
 
+    /** Lists popular tools using persisted usage and the requested locale. */
     List<ToolSummary> getPopular(int limit);
 
+    /** Lists popular tools using persisted usage and the requested locale. */
     List<ToolSummary> getPopular(int limit, String locale);
 
+    /** Lists recently created tools in the requested locale. */
     List<ToolSummary> getRecent(int limit);
 
+    /** Lists recently created tools in the requested locale. */
     List<ToolSummary> getRecent(int limit, String locale);
 
+    /** Returns indexable public tool routes and modification dates. */
     List<SitemapEntryResponse> getSitemapEntries();
 
     PaginationResponse<CategorySummary> searchCategories(CategoryFilterRequest f);
 
+    /** Loads editable English and Khmer metadata. */
     Map<String, ToolTranslationDto> getToolTranslations(UUID toolId);
 
+    /** Lists public categories with at least one publicly configured tool. */
     List<CategorySummary> getCategories(String locale, String search);
 
     ToolSummary updateTool(UUID id, ToolUpdateRequest u);
@@ -80,11 +62,14 @@ public interface CatalogService {
 
     CategorySummary createCategory(CategoryCreateRequest r);
 
+    /** Soft-deletes an existing category after checking that it is empty. */
     void deleteCategory(UUID id);
 
     ToolSummary createTool(ToolCreateRequest r);
 
+    /** Soft-deletes an existing tool and invalidates affected catalog caches. */
     void deleteTool(UUID id);
 
+    /** Updates editable locales and refreshes the catalog caches. */
     void updateToolTranslations(UUID toolId, ToolTranslationsUpdateRequest u);
 }

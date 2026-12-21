@@ -6,11 +6,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Persistent localized question and answer for a tool. */
 @Entity
-@Table(name = "tool_faqs", indexes = {
-        @Index(name = "idx_tool_faqs_tool", columnList = "tool_id, sort_order")
-})
-@Getter @Setter @NoArgsConstructor
+@Table(
+        name = "tool_faqs",
+        indexes = {@Index(name = "idx_tool_faqs_tool", columnList = "tool_id, sort_order")})
+@Getter
+@Setter
+@NoArgsConstructor
 public class ToolFaq extends BaseUUIDEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

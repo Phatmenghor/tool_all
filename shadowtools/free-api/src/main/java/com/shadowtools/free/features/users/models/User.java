@@ -9,7 +9,10 @@ import static com.shadowtools.free.shared.enums.ResourceConstraint.*;
 
 @Getter
 @Setter
-@Resource(value = "users", protectedIdsThrough = 1, constraints = {ADMIN})
+@Resource(
+        value = "users",
+        protectedIdsThrough = 1,
+        constraints = {ADMIN})
 public class User extends BaseEntity {
     private String username;
     private String email;
@@ -20,6 +23,7 @@ public class User extends BaseEntity {
     private String dateOfBirth;
     private String address;
     private String avatar;
+
     @Relation("roles")
     private Long roleId;
 }

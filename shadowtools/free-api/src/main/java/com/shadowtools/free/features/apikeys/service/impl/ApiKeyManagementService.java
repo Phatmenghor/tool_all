@@ -22,11 +22,20 @@ public class ApiKeyManagementService {
     private final ObjectMapper json;
 
     @Transactional
-    public ResponseEntity<? extends ApiResponse<?>> execute(String path, long id, ObjectNode input, HttpServletRequest request) {
+    public ResponseEntity<? extends ApiResponse<?>> execute(
+            String path, long id, ObjectNode input, HttpServletRequest request) {
         require(!path.contains("{id}") || id > 0, 400, "INVALID_ID");
         String method = request.getMethod();
         var policy = access.policy(path.equals("api-keys") && method.equals("POST"));
         var body = input == null ? json.createObjectNode() : input;
-        return keys.manage(bridge.owner(request), path, id, method, body, request, (int) policy.get("max_days"), (int) policy.get("max_keys"));
+        return keys.manage(
+                bridge.owner(request),
+                path,
+                id,
+                method,
+                body,
+                request,
+                (int) policy.get("max_days"),
+                (int) policy.get("max_keys"));
     }
 }

@@ -4,5 +4,4 @@ import com.shadowtools.free.shared.domain.BaseEntity;
 import com.shadowtools.free.shared.domain.Resource;
 
 @Resource("ecommerce/brands")
-public class Brand extends BaseEntity {
-}
+public class Brand extends BaseEntity {}

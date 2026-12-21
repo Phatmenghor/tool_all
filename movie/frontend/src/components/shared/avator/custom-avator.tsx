@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { resolveImageUrl } from "@/lib/files";
 import { AppImage } from "@/components/custom/app-image";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 
@@ -92,7 +93,7 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({
               imageUrl ? "cursor-pointer hover:scale-110" : ""
             } ${className}`}
           >
-            <AvatarImage src={imageUrl || ""} alt={name || "User"} />
+            <AvatarImage src={resolveImageUrl(imageUrl, "sm")} alt={name || "User"} />
             <AvatarFallback className="bg-primary/10 dark:bg-primary/20 text-primary font-semibold">
               {fallbackText}
             </AvatarFallback>
@@ -124,7 +125,7 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({
               <AppImage
                 src={imageUrl}
                 alt={name || "User"}
-                size="large"
+                size="o"
                 objectFit="contain"
                 className="max-h-[70vh] w-auto max-w-[70vw] rounded-lg"
                 onLoad={() => setImageLoading(false)}

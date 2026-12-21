@@ -1,12 +1,12 @@
 /* AppImage: the ONE image component for the whole app.
- * - accepts stored images (/api/v1/public/files/{id}), http(s) URLs and local /images paths
- * - picks the right stored size (thumb / medium / large) and a responsive srcSet
+ * - accepts stored images (/media/... paths or Resource Storage URLs), http(s) URLs and local /images paths
+ * - picks the right stored size (sm / md / o) and a responsive srcSet
  * - falls back to /images/no-image.svg when there is no src or it fails to load
  * - fades in once loaded and shows a soft skeleton while loading */
 "use client";
 
 import { useEffect, useState, type ImgHTMLAttributes } from "react";
-import { imageSrcSet, resolveImageUrl, type ImageSize } from "@/lib/files";
+import { mediaSrcSet, mediaUrl, type ImageSize } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
 export const NO_IMAGE_SRC = "/images/no-image.svg";
@@ -29,7 +29,7 @@ export interface AppImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
 export function AppImage({
   src,
   alt,
-  size = "large",
+  size = "o",
   responsive = false,
   fallbackSrc = NO_IMAGE_SRC,
   frameClassName,
@@ -49,8 +49,8 @@ export function AppImage({
   }, [src]);
 
   const useFallback = !src || failed;
-  const resolved = useFallback ? fallbackSrc : resolveImageUrl(src, size);
-  const srcSet = !useFallback && responsive ? imageSrcSet(src) : undefined;
+  const resolved = useFallback ? fallbackSrc : mediaUrl(src, size);
+  const srcSet = !useFallback && responsive ? mediaSrcSet(src) : undefined;
 
   const img = (
     // eslint-disable-next-line @next/next/no-img-element

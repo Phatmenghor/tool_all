@@ -1,73 +1,53 @@
 # Resource Storage
 
-Independent Spring Boot service for uploading, processing and delivering images. It builds its own JAR and Docker image. Standalone mode has its own PostgreSQL database and Flyway history. It can run without any Movie services, accounts, or JWT secrets.
+Resource Storage is a Spring Boot service for uploading, processing, and delivering images. It builds its own JAR and Docker image and uses the PostgreSQL schema created by the Movie backend migrations. Flyway is disabled by default in Resource Storage. Provision that schema before running the service against a fresh database.
 
-Run it from the repo root with `scripts/services/all.sh start` (or `scripts/services/resource-storage.sh start` when postgres is already up; or `scripts/deploy/up.sh movie` for the movie stack too) (shared postgres and redis; port 8390). If Swagger is enabled, visit [Swagger UI](http://localhost:8490/swagger-ui/index.html).
+From the repository root, run `scripts/services/all.sh start` to start the shared services, or `scripts/services/resource-storage.sh start` if PostgreSQL is already running. `scripts/deploy/up.sh movie` also starts the Movie backend. The Resource Storage Compose service publishes port 8390 by default (`STORAGE_PORT`), and the Spring application listens on port 8081 by default (`SERVER_PORT`). When enabled, [Swagger UI](http://localhost:8390/swagger-ui/index.html) requires the admin login.
 
-Pick the profile with `SPRING_PROFILES_ACTIVE` (`local` by default, `dev` or `prod`). `application.yml` holds what never changes between environments (port, limits, project). Each profile file holds its own database connection (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, the same variables everywhere), storage mode and Swagger setting: `local` and `dev` store image bytes in PostgreSQL and enable Swagger; `prod` is the only profile that stores images as files, turns Swagger off, and reads `STORAGE_ADMIN_KEY` and optionally `STORAGE_BOOTSTRAP_PROJECT_KEY` from the environment.
+For a direct run, select `local` (the default), `dev`, or `prod` with `SPRING_PROFILES_ACTIVE`. The Compose service selects `prod` by default via `STORAGE_PROFILE`. All profiles read `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD`. The local and dev defaults use database storage and enable Swagger. The prod defaults use file storage and disable Swagger. Set `MEDIA_STORAGE_MODE` or `SWAGGER_ENABLED` to override the profile defaults for a direct run.
 
-## Feature boundaries
+## Project administration
 
-- `features/projectkey` handles project identity, credentials, credential rotation and project retirement.
-- `features/storage` handles image uploads, delivery, and soft deletion.
-- `shared/domain/BaseUUIDEntity` supplies the UUID, creation timestamp, and deletion flag for projects and image assets. PostgreSQL stores them in `media_projects` and `file_assets`.
-
-## Project access
-
-Open the Resource Storage home page, enter the deployment's operator key, and select **Show projects**. Use **Create project** to issue a key and copy it to the other app's server. The console keeps the operator key in memory until you lock or reload the page.
-
-
-- Provision a project with `POST /api/v1/admin/media/projects`, header `X-Storage-Admin-Key`, and JSON such as `{"name":"My App"}`. The response contains the generated code, such as `my-app`, and the project key. Store the key securely on that app's server.
-- Send `X-Project-Key` to `/api/v1/media/...` for uploads and deletion. Upload a supported image in the multipart `file` field, or send one image to `/upload/multi` to get the three sizes sm, md and o. Resolve the returned `/media/{project}/{YYYY-MM}/{id}` path against the storage origin.
-- A key grants management of its own project. Treat public image URLs as public content. Rotate or revoke a project key through the operator API.
-- File storage writes one folder per image, `{project}/{YYYY-MM}/{id}/`, below the mounted directory (one file per size: `small.jpg`, `medium.jpg`, `original`). Database mode stores the JPEG as Base64 in `file_asset_data`. Back up the database and mount together.
-
-## ShadowMovies integration
-
-The Movie backend authenticates its users and checks permissions before calling Resource Storage with its own project key. The Movie browser receives image URLs. For remote storage, set `MEDIA_MIDDLEWARE_URL` to the service URL and `MEDIA_KEY` to the provisioned project key on the Movie backend. The frontend needs the storage URL for public reads.
-
-The bundled Movie Compose setup runs the same independent Resource Storage binary with a compatibility database connection. The migration keeps the preferred stored variant for each asset, using the large version when available. For an external instance, provision a fresh project and transfer existing assets and references before cutover.
-
-Start Movie against an already running external instance from the Movie repository root after configuring the URL and project credentials in its .env file.
-
-```sh
-docker compose --env-file .env -f deploy/docker-compose.yml \
-  -f deploy/docker-compose.external-storage.yml up --build -d --wait
-```
-
-The storage URL must be reachable from both Movie containers. An address on the host can use host.docker.internal on compatible Docker Desktop installations. Use a service network or HTTPS ingress for a remote deployment.
-
-### Project keys and removing a project
-
-Project responses include `id`, `code`, `name`, `createdAt`, and the current `projectKey` when one is assigned. Operators can fetch a project or update its name at `/api/v1/admin/media/projects/{id}`. The migration discards hashed credentials. The bootstrap key is restored from deployment configuration at startup. Rotate keys for other existing projects to provision replacement credentials.
-
-The project UUID is the primary key. The project code is the first directory segment and the unique ownership field referenced by stored assets. Projects share the service database and have isolated rows. The codes images, metadata, photos, and videos are reserved for legacy storage. Use `DELETE /api/v1/admin/media/projects/{id}` with the project UUID to soft-delete a project. The endpoint returns HTTP 200 with the project record. The project key stops authorizing requests immediately, and the project disappears from the active list. The project record, its code, and its stored assets are retained.
-
-## Key-only API and errors
-
-Send `X-Project-Key` for project-scoped management. Resource Storage selects the project from the active key.
+The admin API and Swagger use HTTP Basic authentication with the configured admin username and password. Send `POST /api/v1/admin/media/projects` with JSON such as `{"name":"My App"}` to create a project. The response includes its generated code (for example, `my-app`) and `data.projectKey`. Store the key on the calling application's server.
 
 | Operation | Endpoint |
 | --- | --- |
-| Upload one compressed image | `POST /api/v1/media/upload` |
-| Upload one image in three sizes (sm, md, o) | `POST /api/v1/media/upload/multi` |
-| Get a paginated project list | `GET /api/v1/media` |
-| Get metadata for one image | `GET /api/v1/media/{id}` |
-| Delete one image | `DELETE /api/v1/media/{id}` |
-| Delete the images under the current key | `DELETE /api/v1/media` |
+| List projects with pagination | `GET /api/v1/admin/media/projects` |
+| Get a project | `GET /api/v1/admin/media/projects/{id}` |
+| Create a project | `POST /api/v1/admin/media/projects` |
+| Update a project | `PUT /api/v1/admin/media/projects/{id}` |
+| Soft-delete a project | `DELETE /api/v1/admin/media/projects/{id}` |
+| Soft-delete all images for a project | `DELETE /api/v1/admin/media/projects/{id}/images` |
 
-Fetch image bytes from the returned public path. Batch responses include `smallUrl` for the 320 px JPEG, `largeUrl` for the 1600 px JPEG, and `originalUrl` for the original upload. These limits apply to the longest side. `mediumUrl` and `?size=medium` remain aliases for Large. Short query aliases `sm` and `md` select Small and Large. Existing images keep their stored resolution. Upload and metadata responses include the stored byte counts as `smallBytes`, `mediumBytes`, and `originalBytes`. For new images, the corresponding Width and Height fields give the stored pixel dimensions. Each derivative preserves aspect ratio and avoids upscaling. A single upload stores a compressed JPEG. Single uploads can still select `SMALL` for an avatar. Existing one-size images remain readable, and their original URL returns 404 if an original was never retained.
+Project responses include `id`, `code`, `name`, `status`, `createdAt`, and the current `projectKey` when assigned. Updates accept `name`, `status` (`ACTIVE` or `INACTIVE`), and `regenerateKey`. Setting `regenerateKey` to true replaces the current key. A project must be active for its key to authorize writes. Soft-deleting a project retains its code, assets, and stored image bytes. Use the project UUID in admin routes.
 
-Upload success means the files and metadata were written. Console logs use a bounded asynchronous queue, and project and media operations continue to run transactionally.
+For deployment bootstrap, set `STORAGE_BOOTSTRAP_PROJECT_KEY` and `MEDIA_PROJECT` (defaults to `movie`). The service upserts the configured project and key at startup. The bundled Compose service passes `MEDIA_KEY` as the bootstrap key.
 
-Both image deletion endpoints return HTTP 200 and hide the affected assets from reads and listings. Single-image deletion returns the asset metadata. Bulk deletion returns the number deleted in `data.queued` and their metadata in `data.items`. Stored payloads are retained. Project endpoints return the same project fields, including the project UUID in `id`. Only project creation and key rotation include the issued credential in `data.key`.
+## Media API
 
-The project console also manages rotation, revocation, and retirement. Deployment-managed keys, including the bundled Movie key, use the deployment configuration. To provision that key automatically in a standalone Resource Storage deployment, supply the same secret in `STORAGE_BOOTSTRAP_PROJECT_KEY` as Movie uses in `MEDIA_KEY` and keep `MEDIA_PROJECT=movie`.
+Send `X-Project-Key` on the three write routes. The service resolves the project before multipart parsing. Missing or invalid keys receive HTTP 403.
 
-API failures include `success: false`, a readable `message`, and `data.errorCode`. Validation failures can also include `data.fields` for forms. The persistence layer uses Spring Data JPA. Project bootstrap uses a PostgreSQL upsert.
+| Operation | Endpoint |
+| --- | --- |
+| Upload one size | `POST /api/v1/media/upload` |
+| Upload one image in three sizes | `POST /api/v1/media/upload/multi` |
+| Soft-delete one image under the current key | `DELETE /api/v1/media/{id}` |
+| Read public image bytes | `GET /media/{project}/{YYYY-MM}/{id}` |
 
-## Reusing the API error handler
+Both uploads accept one JPEG, PNG, or WebP image in the multipart `file` field and return HTTP 201. A single upload returns `data.url` for a JPEG that fits within 1600 px on its longest side. Set `variants=SMALL` for a 320 px version. A multi-size upload returns `data.urls` with `sm` (320 px JPEG), `md` (1600 px JPEG), and `o` (original bytes). JPEG derivatives preserve aspect ratio and avoid upscaling.
 
-Copy `exception`, `shared/constant/HttpErrorCode.java`, `shared/dto/ApiResponse.java`, and `shared/dto/ErrorDetails.java` into another Spring Boot service and update the packages. Keep a single `@RestControllerAdvice` subclass of `GlobalExceptionHandler`. Override `errorCode` and `errorMessage` to customize codes or localize messages. Movie does this for public English and Khmer responses.
+Resolve the returned relative URLs against the storage origin. Public reads default to medium. The `size` query accepts `small` or `sm`, `medium`, `md` or `large`, and `original` or `o`. A missing small or medium variant falls back to the main image. A missing original returns HTTP 404.
 
-Throw `ApiException` when a feature needs an explicit error code or field details. For example, the batch size check returns HTTP 400 with `VALIDATION_FAILED` and a `files` field message. The handler also covers Spring binding, malformed JSON and multipart requests, data conflicts, and unexpected errors. Use its `write` method for Spring Security responses. `ApiErrorController` applies the same JSON format to servlet error dispatches.
+Single-image deletion returns HTTP 200 with the asset metadata, including its main variant byte count in `data.bytes`. Admin bulk deletion returns HTTP 200 with the number deleted in `data.queued` and their metadata in `data.items`. Both hide the affected assets from subsequent origin reads and retain their payloads.
+
+In file mode, a stored asset has a folder at `{project}/{YYYY-MM}/{id}/` under `MEDIA_ROOT` with the available files `sm.jpg`, `md.jpg`, and `o`. Database mode stores one Base64 row per variant in `file_asset_base64`. PostgreSQL stores project identity in `media_projects` and asset metadata and variants in `file_assets` in both modes. In file mode, back up the database and storage volume together.
+
+## ShadowMovies integration
+
+The Movie backend authenticates its users and forwards approved media requests with its server-side project key. Set `MEDIA_MIDDLEWARE_URL` to the service URL and `MEDIA_KEY` to the key for Movie's project. The bundled Movie Compose backend uses `http://resource-storage:8081` on the shared network. Browsers need a reachable public URL for image reads. For a separate deployment, provision the schema and project and transfer existing assets and references before cutover.
+
+## API errors
+
+Failures include `success: false`, a readable `message`, and `data.errorCode`. Validation failures can also include `data.fields`. An image with corrupt stored Base64 returns HTTP 503 with `SERVICE_UNAVAILABLE`.
+
+To reuse the error handler in another Spring Boot service, adapt the `exception` package and `shared/dto/ApiResponse.java`. Keep a single `@RestControllerAdvice` and override `errorCode` and `errorMessage` to customize codes or localize messages. Use `ApiException` for explicit codes or field details and the handler's `write` method for Spring Security responses. `ErrorPathController` applies the same JSON format to servlet error dispatches.

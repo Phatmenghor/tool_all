@@ -5,7 +5,9 @@ import com.shadowtools.features.auth.models.User;
 import com.shadowtools.shared.specification.BaseSpecification;
 import org.springframework.data.jpa.domain.Specification;
 
-/** Admin user list: not deleted, optional role / sign-in method / status, search on email and name. */
+/**
+ * Admin user list: not deleted, optional role / sign-in method / status, search on email and name.
+ */
 public final class UserSpecification extends BaseSpecification {
     private UserSpecification() {}
 

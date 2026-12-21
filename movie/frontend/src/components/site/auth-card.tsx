@@ -8,7 +8,6 @@ import {
   AppCardContent,
   AppCardHeader,
 } from "@/components/custom/app-card";
-import { FadeIn } from "@/components/site/motion-primitives";
 
 export interface AuthCardProps {
   title: string;
@@ -25,7 +24,7 @@ export function AuthCard({
   footer,
 }: AuthCardProps) {
   return (
-    <FadeIn className="w-full max-w-md">
+    <div className="w-full max-w-md">
       <AppCard className="w-full rounded-2xl border-border bg-card shadow-xl">
         <AppCardHeader className="space-y-2.5 text-center">
           <Link
@@ -49,6 +48,6 @@ export function AuthCard({
           )}
         </AppCardContent>
       </AppCard>
-    </FadeIn>
+    </div>
   );
 }

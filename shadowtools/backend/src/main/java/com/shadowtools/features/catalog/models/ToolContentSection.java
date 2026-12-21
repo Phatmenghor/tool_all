@@ -6,11 +6,18 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Persistent localized guide section for a tool. */
 @Entity
-@Table(name = "tool_content_sections", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_tool_section_key", columnNames = {"tool_id", "section_key"})
-})
-@Getter @Setter @NoArgsConstructor
+@Table(
+        name = "tool_content_sections",
+        uniqueConstraints = {
+            @UniqueConstraint(
+                    name = "uk_tool_section_key",
+                    columnNames = {"tool_id", "section_key"})
+        })
+@Getter
+@Setter
+@NoArgsConstructor
 public class ToolContentSection extends BaseUUIDEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

@@ -5,6 +5,7 @@ import com.shadowtools.features.auth.models.Role;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
+/** Maps role entities to API responses. */
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface RoleMapper {
     /** {@code userCount} is computed by the caller (one count query per role). */

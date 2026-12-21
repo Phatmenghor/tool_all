@@ -9,20 +9,28 @@ import lombok.EqualsAndHashCode;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+/** Request and response types for querying audit events. */
 public final class AuditDtos {
     private AuditDtos() {}
 
     // ── Filters (list / search / query) ──
 
+    /** Filters and pagination for the audit trail. */
     @EqualsAndHashCode(callSuper = true)
     @Data
     public static class AuditLogFilterRequest extends BaseFilterRequest {
-        @Size(max = 40) @Pattern(regexp = "^[A-Za-z_]*$", message = "Invalid code") private String action;
-        @Size(max = 40) @Pattern(regexp = "^[A-Za-z_]*$", message = "Invalid code") private String entityType;
+        @Size(max = 40)
+        @Pattern(regexp = "^[A-Za-z_]*$", message = "Invalid code")
+        private String action;
+
+        @Size(max = 40)
+        @Pattern(regexp = "^[A-Za-z_]*$", message = "Invalid code")
+        private String entityType;
     }
 
     // ── Responses ──
 
+    /** Actor, target and details of an audit event. */
     public record AuditLogResponse(
             UUID id,
             String actorEmail,
@@ -30,6 +38,5 @@ public final class AuditDtos {
             String entityType,
             String entityId,
             String details,
-            LocalDateTime createdAt
-    ) {}
+            LocalDateTime createdAt) {}
 }

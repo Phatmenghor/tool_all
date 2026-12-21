@@ -15,10 +15,18 @@ public class AccountBridge {
         this.bridge = bridge;
     }
 
-    public String owner(HttpServletRequest r){
-        String token=r.getHeader("X-Service-Token"),owner=r.getHeader("X-Account");
-        require(bridge.length()>=32&&token!=null&&MessageDigest.isEqual(bridge.getBytes(StandardCharsets.UTF_8),token.getBytes(StandardCharsets.UTF_8))
-            &&owner!=null&&!owner.isBlank(),401,"ACCOUNT_REQUIRED");
+    public String owner(HttpServletRequest r) {
+        String token = r.getHeader("X-Service-Token"), owner = r.getHeader("X-Account");
+        require(
+                bridge.length() >= 32
+                        && token != null
+                        && MessageDigest.isEqual(
+                                bridge.getBytes(StandardCharsets.UTF_8),
+                                token.getBytes(StandardCharsets.UTF_8))
+                        && owner != null
+                        && !owner.isBlank(),
+                401,
+                "ACCOUNT_REQUIRED");
         return owner;
     }
 }

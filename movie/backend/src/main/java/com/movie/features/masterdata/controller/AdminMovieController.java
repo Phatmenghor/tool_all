@@ -1,7 +1,7 @@
 package com.movie.features.masterdata.controller;
 
 import com.movie.features.masterdata.dto.filter.MovieFilter;
-import com.movie.features.masterdata.dto.request.Movie;
+import com.movie.features.masterdata.dto.request.MovieRequest;
 import com.movie.features.masterdata.dto.response.MovieResponse;
 import com.movie.features.masterdata.service.CatalogService;
 import com.movie.shared.dto.ApiResponse;
@@ -33,13 +33,13 @@ public class AdminMovieController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ApiResponse<MovieResponse> create(@Valid @RequestBody Movie request) {
+    public ApiResponse<MovieResponse> create(@Valid @RequestBody MovieRequest request) {
         return ApiResponse.success("Record created successfully", service.createMovie(request));
     }
 
     @PutMapping("/{id}")
     public ApiResponse<MovieResponse> update(
-            @PathVariable long id, @Valid @RequestBody Movie request) {
+            @PathVariable long id, @Valid @RequestBody MovieRequest request) {
         return ApiResponse.success("Record updated successfully", service.updateMovie(id, request));
     }
 

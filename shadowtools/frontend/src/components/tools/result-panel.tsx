@@ -8,7 +8,7 @@ import { colorGroupOf } from "@/lib/color-tools";
 import { fontGroupOf } from "@/lib/font-tools";
 import { extraToolOf } from "@/lib/extra-tools";
 import { useEffect, useState } from "react";
-import { AlertTriangle, Check, CheckCircle2, ChevronDown, Copy, Download, Eye, FileArchive, ListChecks, Loader2, Maximize2, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Check, CheckCircle2, ChevronDown, Copy, Download, ListChecks, Loader2, Maximize2 } from "lucide-react";
 import { fileKind } from "@/components/tools/file-kind";
 import { AppButton, AppDownloadMenu } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";

@@ -5,6 +5,7 @@ import com.movie.features.masterdata.dto.filter.MovieFilter;
 import com.movie.features.masterdata.dto.filter.MovieQuery;
 import com.movie.features.masterdata.models.Movie;
 import com.movie.shared.domain.BaseUUIDEntity;
+import com.movie.shared.dto.PageFilter;
 import com.movie.shared.specification.BaseSpecification;
 
 import jakarta.persistence.criteria.Expression;
@@ -87,7 +88,9 @@ public final class CatalogSpecification extends BaseSpecification {
     }
 
     private static PageRequest page(Integer pageNo, Integer pageSize) {
-        return PageRequest.of(pageNo == null ? 0 : pageNo - 1, pageSize == null ? 15 : pageSize);
+        return PageRequest.of(
+                pageNo == null ? 0 : pageNo - 1,
+                pageSize == null ? PageFilter.DEFAULT_PAGE_SIZE : pageSize);
     }
 
     private static <T> Specification<T> ordered(

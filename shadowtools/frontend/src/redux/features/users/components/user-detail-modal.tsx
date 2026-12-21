@@ -49,7 +49,7 @@ export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResp
         {user.coverUrl && <AppImage src={user.coverUrl} alt="Cover photo" responsive sizes="900px" className="h-full w-full" />}
       </div>
       <div className="flex flex-col gap-4 px-6 sm:flex-row sm:items-end">
-        <ProfileAvatar name={user.displayName} src={user.avatarUrl} size="medium" className="-mt-12 h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl" />
+        <ProfileAvatar name={user.displayName} src={user.avatarUrl} size="md" className="-mt-12 h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl" />
         <div className="min-w-0 pb-1">
           <p className="truncate text-2xl font-bold">{user.displayName}</p>
           <p className={`truncate text-sm ${getRoleColor(user.adminAccess)}`}>{user.roleName ?? user.role}</p>

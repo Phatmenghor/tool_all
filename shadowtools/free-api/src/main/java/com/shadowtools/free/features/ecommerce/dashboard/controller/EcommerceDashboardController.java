@@ -17,37 +17,37 @@ public class EcommerceDashboardController {
     private final DashboardService service;
 
     @GetMapping("/summary")
-    @Operation(operationId="get_api_v1_ecommerce_dashboard_summary")
+    @Operation(operationId = "get_api_v1_ecommerce_dashboard_summary")
     public ResponseEntity<? extends ApiResponse<?>> summary(HttpServletRequest request) {
         return service.execute("ecommerce", "summary", request);
     }
 
     @GetMapping("/sales")
-    @Operation(operationId="get_api_v1_ecommerce_dashboard_sales")
+    @Operation(operationId = "get_api_v1_ecommerce_dashboard_sales")
     public ResponseEntity<? extends ApiResponse<?>> sales(HttpServletRequest request) {
         return service.execute("ecommerce", "sales", request);
     }
 
     @GetMapping("/revenue")
-    @Operation(operationId="get_api_v1_ecommerce_dashboard_revenue")
+    @Operation(operationId = "get_api_v1_ecommerce_dashboard_revenue")
     public ResponseEntity<? extends ApiResponse<?>> revenue(HttpServletRequest request) {
         return service.execute("ecommerce", "revenue", request);
     }
 
     @GetMapping("/top-products")
-    @Operation(operationId="get_api_v1_ecommerce_dashboard_top_products")
+    @Operation(operationId = "get_api_v1_ecommerce_dashboard_top_products")
     public ResponseEntity<? extends ApiResponse<?>> topProducts(HttpServletRequest request) {
         return service.execute("ecommerce", "top-products", request);
     }
 
     @GetMapping("/recent-orders")
-    @Operation(operationId="get_api_v1_ecommerce_dashboard_recent_orders")
+    @Operation(operationId = "get_api_v1_ecommerce_dashboard_recent_orders")
     public ResponseEntity<? extends ApiResponse<?>> recentOrders(HttpServletRequest request) {
         return service.execute("ecommerce", "recent-orders", request);
     }
 
     @GetMapping("/low-stock")
-    @Operation(operationId="get_api_v1_ecommerce_dashboard_low_stock")
+    @Operation(operationId = "get_api_v1_ecommerce_dashboard_low_stock")
     public ResponseEntity<? extends ApiResponse<?>> lowStock(HttpServletRequest request) {
         return service.execute("ecommerce", "low-stock", request);
     }

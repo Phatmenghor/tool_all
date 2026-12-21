@@ -169,8 +169,16 @@ public class VideoProviderHttp {
                 .header("Accept", MediaType.APPLICATION_JSON_VALUE);
     }
 
+    /**
+     * Accepts only an official Dailymotion HTTPS upload address; anything else is a bad gateway.
+     */
     public URI dailymotionUploadUri(String value) throws IOException {
-        URI uri = VideoUrls.https(value);
+        URI uri;
+        try {
+            uri = VideoUrls.https(value);
+        } catch (ResponseStatusException invalid) {
+            throw remoteFailure();
+        }
         if (!uri.getHost().toLowerCase(Locale.ROOT).endsWith(".dailymotion.com")
                 || uri.getPort() != -1 && uri.getPort() != 443) {
             throw remoteFailure();

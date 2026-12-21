@@ -120,7 +120,7 @@ export function UserDetailModal({
         <ProfileAvatar
           name={user.displayName}
           src={user.avatarUrl}
-          size="medium"
+          size="md"
           className="-mt-12 h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl"
         />
         <div className="min-w-0 pb-1">

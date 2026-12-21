@@ -14,6 +14,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+/** Shared UUID identity, audit timestamps and soft-delete state for persisted records. */
 @MappedSuperclass
 @Getter
 @Setter
@@ -71,18 +72,21 @@ public abstract class BaseUUIDEntity {
         }
     }
 
+    /** Marks the entity as deleted while retaining the persisted row. */
     public void softDelete(String deletedByUser) {
         this.isDeleted = true;
         this.deletedAt = LocalDateTime.now();
         this.deletedBy = deletedByUser;
     }
 
+    /** Marks the entity as deleted while retaining the persisted row. */
     public void softDelete() {
         this.isDeleted = true;
         this.deletedAt = LocalDateTime.now();
         this.deletedBy = resolveCurrentUser();
     }
 
+    /** Clears soft-delete metadata so the record can be used again. */
     public void restore() {
         this.isDeleted = false;
         this.deletedAt = null;
@@ -91,7 +95,9 @@ public abstract class BaseUUIDEntity {
 
     private String resolveCurrentUser() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth == null || !auth.isAuthenticated() || "anonymousUser".equals(auth.getPrincipal())) {
+        if (auth == null
+                || !auth.isAuthenticated()
+                || "anonymousUser".equals(auth.getPrincipal())) {
             return null;
         }
         return auth.getName();

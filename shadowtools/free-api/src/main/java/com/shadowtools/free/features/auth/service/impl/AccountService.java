@@ -21,10 +21,17 @@ public class AccountService {
     private final ObjectMapper json;
 
     @Transactional
-    public ResponseEntity<? extends ApiResponse<?>> execute(String path, ObjectNode input, HttpServletRequest request) {
+    public ResponseEntity<? extends ApiResponse<?>> execute(
+            String path, ObjectNode input, HttpServletRequest request) {
         var policy = access.policy(false);
         long box = access.authorize(request, policy, "auth", "");
         var body = input == null ? json.createObjectNode() : input;
-        return practice.handle(repository, box, path, request.getHeader("Authorization"), body, (int) policy.get("max_records"));
+        return practice.handle(
+                repository,
+                box,
+                path,
+                request.getHeader("Authorization"),
+                body,
+                (int) policy.get("max_records"));
     }
 }

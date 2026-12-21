@@ -1,63 +1,51 @@
 package com.movie.features.masterdata.controller;
 
-import com.movie.features.masterdata.dto.filter.MediaAssetFilterRequest;
-import com.movie.features.masterdata.dto.request.MediaBatchUploadRequest;
+import com.movie.features.masterdata.dto.request.MediaMultiUploadRequest;
 import com.movie.features.masterdata.dto.request.MediaUploadRequest;
 import com.movie.features.masterdata.dto.response.AssetResponse;
 import com.movie.features.masterdata.dto.response.UploadResponse;
-import com.movie.features.masterdata.service.MediaReferences;
 import com.movie.features.masterdata.service.MediaUploads;
 import com.movie.shared.constant.MediaHttp;
 import com.movie.shared.dto.ApiResponse;
-import com.movie.shared.dto.PaginationResponse;
 
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
 import java.util.UUID;
 
+/** Authenticated gateway to Resource Storage; the project key stays on the server. */
 @RestController
-@RequestMapping("/api/v1/media")
+@RequestMapping(MediaHttp.API_PATH)
 @RequiredArgsConstructor
 public class MediaGateway {
-    private final MediaReferences media;
     private final MediaUploads uploads;
 
     @PostMapping(value = MediaHttp.UPLOAD, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ApiResponse<UploadResponse>> upload(
-            @Valid @ModelAttribute MediaUploadRequest request) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<UploadResponse> upload(@Valid @ModelAttribute MediaUploadRequest request) {
         return uploads.upload(request);
     }
 
-    @PostMapping(value = MediaHttp.UPLOAD_MULTIPLE, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ApiResponse<List<UploadResponse>>> uploadMultiple(
-            @Valid @ModelAttribute MediaBatchUploadRequest request) {
-        return uploads.uploadMultiple(request);
-    }
-
-    @PostMapping("/all")
-    public ResponseEntity<ApiResponse<PaginationResponse<AssetResponse>>> list(
-            @Valid @RequestBody MediaAssetFilterRequest filter) {
-        return media.list(filter);
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<AssetResponse>> getById(@PathVariable UUID id) {
-        return media.forward(
-                HttpMethod.GET, "/" + id, null, null, new ParameterizedTypeReference<>() {});
+    @PostMapping(value = MediaHttp.UPLOAD_MULTI, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    public ApiResponse<UploadResponse> uploadMulti(
+            @Valid @ModelAttribute MediaMultiUploadRequest request) {
+        return uploads.uploadMulti(request);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<AssetResponse>> delete(@PathVariable UUID id) {
-        return media.forward(
-                HttpMethod.DELETE, "/" + id, null, null, new ParameterizedTypeReference<>() {});
+    public ApiResponse<AssetResponse> delete(@PathVariable UUID id) {
+        return uploads.delete(id);
     }
 }

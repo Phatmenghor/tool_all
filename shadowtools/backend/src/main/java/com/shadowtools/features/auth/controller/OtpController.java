@@ -19,8 +19,9 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 
 /**
- * Standalone OTP endpoints for testing real email delivery. NOT used by register / forgot-password yet, and only mapped while
- * app.otp.expose-test-endpoints=true (local / test). The code itself is never returned: it only travels by email (or the log when SMTP is unset).
+ * Standalone OTP endpoints for testing real email delivery. NOT used by register / forgot-password
+ * yet, and only mapped while app.otp.expose-test-endpoints=true (local / test). The code itself is
+ * never returned: it only travels by email (or the log when SMTP is unset).
  */
 @RestController
 @RequestMapping("/api/v1/auth/otp")
@@ -33,21 +34,38 @@ public class OtpController {
     private final EmailService emailService;
 
     @PostMapping("/send")
-    public ResponseEntity<ApiResponse<Map<String, Object>>> send(@Valid @RequestBody OtpSendRequest request) {
+    public ResponseEntity<ApiResponse<Map<String, Object>>> send(
+            @Valid @RequestBody OtpSendRequest request) {
         IssuedOtp otp = otpService.issue(request.getEmail(), request.getPurpose());
         String delivery;
         try {
-            delivery = emailService.sendOtpEmail(request.getEmail().trim().toLowerCase(), otp.code(), request.getPurpose(), otp.expiresInSeconds() / 60);
+            delivery =
+                    emailService.sendOtpEmail(
+                            request.getEmail().trim().toLowerCase(),
+                            otp.code(),
+                            request.getPurpose(),
+                            otp.expiresInSeconds() / 60);
         } catch (RuntimeException e) {
-            otpService.discard(request.getEmail(), request.getPurpose()); // nothing was delivered: let the user retry at once
+            otpService.discard(
+                    request.getEmail(),
+                    request.getPurpose()); // nothing was delivered: let the user retry at once
             throw e;
         }
-        return ResponseEntity.ok(ApiResponse.success("Verification code sent",
-                Map.of("sent", true, "expiresInSeconds", otp.expiresInSeconds(), "delivery", delivery)));
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Verification code sent",
+                        Map.of(
+                                "sent",
+                                true,
+                                "expiresInSeconds",
+                                otp.expiresInSeconds(),
+                                "delivery",
+                                delivery)));
     }
 
     @PostMapping("/verify")
-    public ResponseEntity<ApiResponse<Map<String, Object>>> verify(@Valid @RequestBody OtpVerifyRequest request) {
+    public ResponseEntity<ApiResponse<Map<String, Object>>> verify(
+            @Valid @RequestBody OtpVerifyRequest request) {
         otpService.verify(request.getEmail(), request.getCode(), request.getPurpose());
         return ResponseEntity.ok(ApiResponse.success("Code verified", Map.of("verified", true)));
     }

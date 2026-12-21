@@ -12,6 +12,7 @@ import lombok.Setter;
 public class Comment extends BaseEntity {
     @Relation("users")
     private Long userId;
+
     @Relation("movie/movies")
     private Long movieId;
 }

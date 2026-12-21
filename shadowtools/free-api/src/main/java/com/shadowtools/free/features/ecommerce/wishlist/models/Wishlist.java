@@ -12,6 +12,7 @@ import lombok.Setter;
 public class Wishlist extends BaseEntity {
     @Relation("users")
     private Long userId;
+
     @Relation("ecommerce/products")
     private Long productId;
 }

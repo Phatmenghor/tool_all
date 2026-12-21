@@ -5,6 +5,7 @@ import com.shadowtools.shared.dto.PaginationResponse;
 
 import java.util.UUID;
 
+/** Defines submission, moderation and reporting operations. */
 public interface FeedbackService {
     /** Public: stores a visitor's feedback about a tool. */
     FeedbackReceipt submit(FeedbackCreateRequest request);
@@ -14,6 +15,7 @@ public interface FeedbackService {
     /** Opening a message marks it read. */
     FeedbackResponse getById(UUID id);
 
+    /** Applies moderation changes and records transitions in feedback history. */
     FeedbackResponse update(UUID id, FeedbackUpdateRequest request);
 
     /** Status history, newest first (ends with "received"). */
@@ -21,6 +23,7 @@ public interface FeedbackService {
 
     FeedbackResponse delete(UUID id);
 
+    /** Aggregates moderation totals, ratings and recent submission activity. */
     FeedbackStatsResponse stats();
 
     /** Unread messages, for the admin sidebar badge. */

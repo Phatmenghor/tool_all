@@ -23,7 +23,7 @@ import {
   Space, AlignJustify, WrapText, Languages, Replace, IndentIncrease, ArrowLeftRight, ListPlus, ListFilter, Columns3, Merge, Mail, Phone, AtSign, BarChart3, Repeat, FlipVertical2, Radio, Mic,
   FileStack, ShieldOff, BrushCleaning, ListX, Sigma, FileCode,
   FolderArchive, Archive, PackageOpen, FileSearch, Split, ScanSearch, FileDown, FileUp, Scale, FileCheck2,
-  Store, ChartPie, BedDouble, LayoutList, Gem, SunMoon, Earth, Users, Hourglass, CalendarCheck, CalendarRange, CalendarSync, Wallet, Sprout, MoonStar, Sunrise, Sunset, History, CalendarSearch, ClockArrowUp, Watch, Briefcase,
+  Store, ChartPie, BedDouble, LayoutList, Gem, SunMoon, Earth, Users, Hourglass, CalendarCheck, CalendarRange, CalendarSync, Wallet, Sprout, MoonStar, Sunrise, History, CalendarSearch, ClockArrowUp, Watch, Briefcase,
   type LucideIcon,
 Filter, ArrowDownUp, Rows3, UserX, Copy, Table,
 Barcode, ScanBarcode, ScanQrCode, Wifi, ContactRound, MessageSquare, MapPin, CalendarPlus, MessageCircle, Printer, Boxes,

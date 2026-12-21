@@ -52,7 +52,8 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   const [del, setDel] = useState<{ isOpen: boolean; item: T | null }>({ isOpen: false, item: null });
   const [isDeleting, setIsDeleting] = useState(false);
   const [reloadTick, setReloadTick] = useState(0);
-  const [commitTick, setCommitTick] = useState(0);
+  // only the re-render matters: committing a new search must re-run the fetch effect
+  const [, setCommitTick] = useState(0);
 
   const defaults = useMemo(() => ({ ...o.defaults, ...ROUTE_UI_DEFAULTS }) as RouteShape<F>, []); // eslint-disable-line react-hooks/exhaustive-deps
   const committedSearch = useRef<string | null>(null);
