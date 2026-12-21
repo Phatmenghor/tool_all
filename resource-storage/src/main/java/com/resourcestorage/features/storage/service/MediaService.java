@@ -22,9 +22,9 @@ public interface MediaService {
 
     AssetResponse delete(String project, UUID id);
 
-    DeletedAssetsResponse deleteProject(String project);
+    DeletedAssetsResponse deleteAll(String project);
 
-    PaginationResponse<AssetResponse> mediaAssets(String project, AssetFilterRequest filter);
+    PaginationResponse<AssetResponse> getAll(String project, AssetFilterRequest filter);
 
     AssetResponse getById(String project, UUID id);
 }

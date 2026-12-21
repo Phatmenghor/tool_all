@@ -13,9 +13,9 @@ import com.resourcestorage.features.storage.models.MediaAsset;
 import com.resourcestorage.features.storage.models.MediaAssetData;
 import com.resourcestorage.features.storage.repository.MediaAssetDataRepository;
 import com.resourcestorage.features.storage.repository.MediaAssetRepository;
-import com.resourcestorage.features.storage.service.impl.ImageProcessor;
-import com.resourcestorage.features.storage.service.impl.MediaAssetWriter;
-import com.resourcestorage.features.storage.service.impl.MediaFiles;
+import com.resourcestorage.features.storage.component.ImageProcessor;
+import com.resourcestorage.features.storage.component.MediaAssetWriter;
+import com.resourcestorage.features.storage.component.MediaFiles;
 import com.resourcestorage.features.storage.service.impl.MediaServiceImpl;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGenerator;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
@@ -163,12 +163,12 @@ class MediaServiceTest {
                             .getStatusCode());
             assertFalse(second.getIsDeleted());
 
-            var deleted = media.deleteProject(PROJECT);
+            var deleted = media.deleteAll(PROJECT);
             assertEquals(1, deleted.getQueued());
             assertEquals(second.getId(), deleted.getItems().getFirst().getId());
             assertTrue(second.getIsDeleted());
             assertTrue(Files.isRegularFile(root.resolve(second.getFileKey())));
-            assertEquals(0, media.deleteProject(PROJECT).getQueued());
+            assertEquals(0, media.deleteAll(PROJECT).getQueued());
         } finally {
             TransactionSynchronizationManager.getSynchronizations()
                     .forEach(

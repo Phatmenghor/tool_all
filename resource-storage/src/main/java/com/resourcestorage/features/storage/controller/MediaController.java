@@ -1,15 +1,12 @@
 package com.resourcestorage.features.storage.controller;
 
 import com.resourcestorage.features.storage.dto.filter.AssetFilterRequest;
-import com.resourcestorage.features.storage.dto.request.ImageQueryRequest;
-import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
 import com.resourcestorage.features.storage.dto.response.AssetResponse;
 import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.service.MediaService;
-import com.resourcestorage.features.storage.component.ImageDelivery;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
 import com.resourcestorage.shared.constant.StorageHeaders;
 import com.resourcestorage.shared.dto.ApiResponse;
@@ -21,26 +18,24 @@ import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.context.request.WebRequest;
 
 import java.util.List;
 import java.util.UUID;
 
+/** Project-key protected API: upload, list and delete a project's images. */
 @RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/v1/media")
 public class MediaController {
-    private static final String API_PATH = "/api/v1/media";
+
     private final MediaService media;
     private final ProjectKeyGuard projectKeys;
-    private final ImageDelivery images;
 
     @SecurityRequirement(name = "projectKey")
-    @PostMapping(value = API_PATH + "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<UploadResponse> upload(
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key,
@@ -51,7 +46,7 @@ public class MediaController {
 
     @SecurityRequirement(name = "projectKey")
     @PostMapping(
-            value = API_PATH + "/upload-multiple",
+            value = "/upload-multiple",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<List<UploadResponse>> uploadMultiple(
@@ -62,17 +57,17 @@ public class MediaController {
     }
 
     @SecurityRequirement(name = "projectKey")
-    @GetMapping(API_PATH)
+    @GetMapping
     public ApiResponse<PaginationResponse<AssetResponse>> getAll(
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key,
             @Valid @ModelAttribute AssetFilterRequest filter) {
         return ApiResponse.success(
                 "Images retrieved successfully",
-                media.mediaAssets(projectKeys.authorize(key), filter));
+                media.getAll(projectKeys.authorize(key), filter));
     }
 
     @SecurityRequirement(name = "projectKey")
-    @GetMapping(API_PATH + "/{id}")
+    @GetMapping("/{id}")
     public ApiResponse<AssetResponse> getById(
             @PathVariable UUID id,
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key) {
@@ -81,7 +76,7 @@ public class MediaController {
     }
 
     @SecurityRequirement(name = "projectKey")
-    @DeleteMapping(API_PATH + "/{id}")
+    @DeleteMapping("/{id}")
     public ApiResponse<AssetResponse> delete(
             @PathVariable UUID id,
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key) {
@@ -89,23 +84,10 @@ public class MediaController {
     }
 
     @SecurityRequirement(name = "projectKey")
-    @DeleteMapping(API_PATH)
+    @DeleteMapping
     public ApiResponse<DeletedAssetsResponse> deleteAll(
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key) {
         return ApiResponse.success(
-                "Images deleted", media.deleteProject(projectKeys.authorize(key)));
-    }
-
-    @GetMapping("/media/{project}/{month}/{id}")
-    public ResponseEntity<Resource> image(
-            @PathVariable String project,
-            @PathVariable String month,
-            @PathVariable UUID id,
-            @Valid @ModelAttribute ImageQueryRequest query,
-            WebRequest request) {
-        return images.deliver(
-                new ImageReadRequest(
-                        "/media/" + project + "/" + month + "/" + id, query.requestedSize()),
-                request);
+                "Images deleted", media.deleteAll(projectKeys.authorize(key)));
     }
 }

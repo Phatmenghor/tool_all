@@ -1,4 +1,4 @@
-package com.resourcestorage.features.storage.service.impl;
+package com.resourcestorage.features.storage.component;
 
 import com.drew.imaging.ImageMetadataReader;
 import com.drew.metadata.exif.ExifIFD0Directory;

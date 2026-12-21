@@ -1,4 +1,4 @@
-package com.resourcestorage.features.storage.service.impl;
+package com.resourcestorage.features.storage.component;
 
 import com.resourcestorage.config.MediaProperties;
 import com.resourcestorage.features.storage.dto.response.EncodedImageResponse;

@@ -4,6 +4,9 @@ import com.resourcestorage.config.MediaProperties;
 import com.resourcestorage.exception.ApiException;
 import com.resourcestorage.exception.HttpErrorCode;
 import com.resourcestorage.features.projectkey.component.ProjectKeyGuard;
+import com.resourcestorage.features.storage.component.ImageProcessor;
+import com.resourcestorage.features.storage.component.MediaFiles;
+import com.resourcestorage.features.storage.component.MediaAssetWriter;
 import com.resourcestorage.features.storage.dto.filter.AssetFilterRequest;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
 import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
@@ -144,7 +147,7 @@ public class MediaServiceImpl implements MediaService {
 
     @Override
     @Transactional(readOnly = true)
-    public PaginationResponse<AssetResponse> mediaAssets(String project, AssetFilterRequest filter) {
+    public PaginationResponse<AssetResponse> getAll(String project, AssetFilterRequest filter) {
         // Newest first (default sort in PaginationUtils)
         var page =
                 assets.findAll(
@@ -176,7 +179,7 @@ public class MediaServiceImpl implements MediaService {
 
     @Override
     @Transactional
-    public DeletedAssetsResponse deleteProject(String project) {
+    public DeletedAssetsResponse deleteAll(String project) {
         var activeAssets = assets.findAllByProjectAndIsDeletedFalseOrderByPath(project);
         activeAssets.forEach(asset -> asset.setIsDeleted(true));
 
