@@ -28,7 +28,7 @@ import com.movie.features.auth.service.AuthService;
 import com.movie.features.auth.service.RoleAdministrationService;
 import com.movie.features.auth.service.impl.AdministrationServiceImpl;
 import com.movie.features.auth.service.impl.RoleAdministrationServiceImpl;
-import com.movie.features.middleware.media.service.MediaReferences;
+import com.movie.features.middleware.media.service.MediaService;
 import com.movie.security.Security;
 import com.movie.shared.enums.EntityStatus;
 import com.movie.shared.mapper.PaginationMapper;
@@ -150,7 +150,7 @@ class AdministrationServiceTest {
                         .on("randomToken", args -> "temporary-password")
                         .build();
         var media =
-                Fake.of(MediaReferences.class)
+                Fake.of(MediaService.class)
                         .on(
                                 "asset",
                                 args ->

@@ -1,7 +1,8 @@
 package com.movie.features.middleware.media.component;
 
 import com.movie.exception.ApiException;
-import com.movie.features.middleware.media.repository.MediaCleanupRepository;
+import com.movie.features.middleware.media.model.MediaAsset;
+import com.movie.features.middleware.media.repository.MediaAssetRepository;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -11,39 +12,36 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.UUID;
+import java.time.Instant;
 
-/** Deletes replaced images after the transaction that released their references commits. */
+/** Deletes queued images only after their final reference has been removed. */
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class MediaCleanupWorker {
-    private final MediaCleanupRepository repository;
+    private final MediaAssetRepository assets;
     private final MediaStorageClient storage;
 
     @Scheduled(fixedDelayString = "${app.media.cleanup-interval-ms}")
     @Transactional
     public void process() {
-        repository.next().ifPresent(this::deleteIfUnused);
+        assets.findPendingForUpdate().ifPresent(this::deleteIfUnused);
     }
 
-    private void deleteIfUnused(UUID id) {
-        // Recheck after locking so a second worker or an assignment can finish first.
-        repository.lock(id);
-        if (!repository.pending(id)) return;
-        if (repository.referenced(id)) {
-            repository.complete(id, false);
+    private void deleteIfUnused(MediaAsset asset) {
+        if (assets.hasReference(asset.getId())) {
+            asset.retain();
             return;
         }
 
         try {
-            storage.delete(id);
-            repository.complete(id, true);
+            storage.delete(asset.getId());
+            asset.markDeleted(Instant.now());
         } catch (ApiException error) {
             if (error.getStatusCode().value() == HttpStatus.NOT_FOUND.value()) {
-                repository.complete(id, true);
+                asset.markDeleted(Instant.now());
             } else {
-                repository.attempted(id);
+                asset.recordCleanupAttempt(Instant.now());
                 log.warn("Image cleanup retry scheduled ({})", error.code());
             }
         }

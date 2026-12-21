@@ -3,113 +3,98 @@ package com.movie.features.middleware.media.service.impl;
 import com.movie.exception.ApiException;
 import com.movie.features.middleware.media.component.MediaAssetPath;
 import com.movie.features.middleware.media.component.MediaStorageClient;
+import com.movie.features.middleware.media.component.MediaUploadRegistry;
 import com.movie.features.middleware.media.dto.request.MediaMultiUploadRequest;
 import com.movie.features.middleware.media.dto.request.MediaUploadRequest;
 import com.movie.features.middleware.media.dto.response.AssetResponse;
 import com.movie.features.middleware.media.dto.response.UploadResponse;
-import com.movie.features.middleware.media.repository.MediaCleanupRepository;
-import com.movie.features.middleware.media.service.MediaReferences;
-import com.movie.features.middleware.media.service.MediaUploads;
+import com.movie.features.middleware.media.repository.MediaAssetRepository;
+import com.movie.features.middleware.media.service.MediaService;
 import com.movie.shared.dto.ApiResponse;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.net.URI;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.Map;
+import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-/** Manages uploaded images, stored references and cleanup through Resource Storage. */
+/** Manages uploaded images and their references in the Movie database. */
 @Service
 @RequiredArgsConstructor
-public class MediaServiceImpl implements MediaUploads, MediaReferences {
+public class MediaServiceImpl implements MediaService {
     private final MediaStorageClient storage;
-    private final MediaCleanupRepository cleanup;
+    private final MediaAssetRepository assets;
+    private final MediaUploadRegistry uploads;
 
     @Override
     public ApiResponse<UploadResponse> upload(MediaUploadRequest request, long uploaderId) {
-        return register(storage.upload(request.getFile(), request.getVariants()), uploaderId);
+        var file = request.getFile();
+        var response = storage.upload(file, request.getVariants());
+        uploads.record(response.getData(), file, uploaderId);
+        return response;
     }
 
     @Override
     public ApiResponse<UploadResponse> uploadMulti(
             MediaMultiUploadRequest request, long uploaderId) {
-        return register(storage.uploadMulti(request.getFile()), uploaderId);
+        var file = request.getFile();
+        var response = storage.uploadMulti(file);
+        uploads.record(response.getData(), file, uploaderId);
+        return response;
+    }
+
+    @Override
+    @Transactional(noRollbackFor = ApiException.class)
+    public ApiResponse<AssetResponse> delete(UUID id) {
+        var asset = assets.findForUpdate(id);
+        if (assets.hasReference(id)) throw ApiException.conflict("The image is still in use");
+        var managed =
+                asset.filter(value -> value.isManaged() && !value.isDeleted())
+                        .orElseThrow(() -> ApiException.notFound("Record not found"));
+
+        try {
+            var response = storage.delete(id);
+            managed.markDeleted(Instant.now());
+            return response;
+        } catch (ApiException error) {
+            // Storage may have accepted an earlier delete before Movie could persist it.
+            if (error.getStatusCode().value() == HttpStatus.NOT_FOUND.value()) {
+                managed.markDeleted(Instant.now());
+            }
+            throw error;
+        }
     }
 
     @Override
     @Transactional
-    public ApiResponse<AssetResponse> delete(UUID id) {
-        cleanup.lock(id);
-        if (cleanup.referenced(id)) {
-            throw ApiException.conflict("The image is still in use");
-        }
-        if (!cleanup.managed(id) || cleanup.deleted(id)) {
-            throw ApiException.notFound("Record not found");
-        }
-        var response = storage.delete(id);
-        cleanup.complete(id, true);
-        return response;
-    }
-
-    @Override
     public String asset(String path) {
         if (path == null || path.isBlank()) return null;
         var reference = MediaAssetPath.reference(path);
-        cleanup.lock(reference.getId());
-        if (cleanup.deleted(reference.getId()))
-            throw ApiException.badRequest("Image path is not valid");
+        var asset = assets.lockReference(reference.getId());
+        if (asset.isDeleted()) throw ApiException.badRequest("Image path is not valid");
         return reference.getPath();
     }
 
     @Override
+    @Transactional
     public String profileAsset(String path, long userId, String existing) {
         var reference = MediaAssetPath.reference(path);
-        cleanup.lock(reference.getId());
-        if (!reference.getPath().equals(existing) && !cleanup.ownedBy(reference.getId(), userId)) {
+        var asset = assets.lockReference(reference.getId());
+        if (!reference.getPath().equals(existing) && !asset.ownedBy(userId)) {
             throw ApiException.forbidden("Access denied");
         }
-        if (cleanup.deleted(reference.getId()))
-            throw ApiException.badRequest("Image path is not valid");
+        if (asset.isDeleted()) throw ApiException.badRequest("Image path is not valid");
         return reference.getPath();
     }
 
     @Override
+    @Transactional
     public void deleteReplacedPath(String previous, String current) {
         if (Objects.equals(previous, current)) return;
-        MediaAssetPath.savedAssetId(previous).ifPresent(cleanup::enqueue);
-    }
-
-    @Override
-    public void deleteReplaced(
-            Map<String, Object> previous, Map<String, Object> current, String... fields) {
-        for (String field : fields) {
-            if (previous.get(field) instanceof String old) {
-                deleteReplacedPath(old, (String) current.get(field));
-            }
-        }
-    }
-
-    private ApiResponse<UploadResponse> register(
-            ApiResponse<UploadResponse> response, long uploaderId) {
-        var data = response.getData();
-        var urls = new ArrayList<String>();
-        if (data.getUrl() != null) urls.add(data.getUrl());
-        if (data.getUrls() != null) urls.addAll(data.getUrls().values());
-
-        // Parse every returned URL before registering any assets.
-        var ids = new LinkedHashSet<UUID>();
-        try {
-            for (String url : urls) ids.add(MediaAssetPath.assetId(URI.create(url).getPath()));
-        } catch (IllegalArgumentException | NullPointerException invalid) {
-            throw ApiException.unavailable(invalid);
-        }
-        ids.forEach(id -> cleanup.register(id, uploaderId));
-        return response;
+        MediaAssetPath.savedAssetId(previous).ifPresent(assets::queueCleanup);
     }
 }

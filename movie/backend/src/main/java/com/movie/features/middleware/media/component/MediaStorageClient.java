@@ -1,15 +1,15 @@
 package com.movie.features.middleware.media.component;
 
+import com.movie.config.MediaIntegrationProperties;
 import com.movie.exception.ApiException;
-import com.movie.features.middleware.media.config.MediaIntegrationProperties;
 import com.movie.features.middleware.media.constant.MediaHttp;
-import com.movie.features.middleware.media.dto.request.VariantMode;
 import com.movie.features.middleware.media.dto.response.AssetResponse;
 import com.movie.features.middleware.media.dto.response.UploadResponse;
 import com.movie.shared.constant.HttpErrorCode;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.ErrorDetails;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -36,7 +36,7 @@ public class MediaStorageClient {
     private final String key;
 
     /** Builds the client from the configured Resource Storage URL and project key. */
-    @org.springframework.beans.factory.annotation.Autowired
+    @Autowired
     public MediaStorageClient(MediaIntegrationProperties properties) {
         this(
                 RestClient.builder()
@@ -64,18 +64,13 @@ public class MediaStorageClient {
     }
 
     /** Stores one image in the requested size (default: both small and medium). */
-    public ApiResponse<UploadResponse> upload(MultipartFile file, VariantMode variants) {
-        var body = new MultipartBodyBuilder();
-        if (variants != null) body.part(MediaHttp.VARIANTS, variants.name());
-        body.part(MediaHttp.FILE, file.getResource());
-        return post(MediaHttp.UPLOAD, body, new ParameterizedTypeReference<>() {});
+    public ApiResponse<UploadResponse> upload(MultipartFile file, String variants) {
+        return upload(MediaHttp.UPLOAD, file, variants);
     }
 
     /** Stores one image in all three sizes: sm, md and o. */
     public ApiResponse<UploadResponse> uploadMulti(MultipartFile file) {
-        var body = new MultipartBodyBuilder();
-        body.part(MediaHttp.FILE, file.getResource());
-        return post(MediaHttp.UPLOAD_MULTI, body, new ParameterizedTypeReference<>() {});
+        return upload(MediaHttp.UPLOAD_MULTI, file, null);
     }
 
     /** Marks an image deleted in Resource Storage. */
@@ -93,10 +88,10 @@ public class MediaStorageClient {
         }
     }
 
-    private <T> ApiResponse<T> post(
-            String path,
-            MultipartBodyBuilder body,
-            ParameterizedTypeReference<ApiResponse<T>> type) {
+    private ApiResponse<UploadResponse> upload(String path, MultipartFile file, String variants) {
+        var body = new MultipartBodyBuilder();
+        if (variants != null) body.part(MediaHttp.VARIANTS, variants);
+        if (file != null) body.part(MediaHttp.FILE, file.getResource());
         try {
             return storage.post()
                     .uri(MediaHttp.API_PATH + path)
@@ -104,7 +99,9 @@ public class MediaStorageClient {
                     .accept(MediaType.APPLICATION_JSON)
                     .contentType(MediaType.MULTIPART_FORM_DATA)
                     .body(body.build())
-                    .exchange((request, response) -> read(response, type));
+                    .exchange(
+                            (request, response) ->
+                                    read(response, new ParameterizedTypeReference<>() {}));
         } catch (RestClientException error) {
             throw unavailable(error);
         }

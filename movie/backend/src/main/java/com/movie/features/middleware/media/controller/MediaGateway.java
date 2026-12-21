@@ -5,11 +5,9 @@ import com.movie.features.middleware.media.dto.request.MediaMultiUploadRequest;
 import com.movie.features.middleware.media.dto.request.MediaUploadRequest;
 import com.movie.features.middleware.media.dto.response.AssetResponse;
 import com.movie.features.middleware.media.dto.response.UploadResponse;
-import com.movie.features.middleware.media.service.MediaUploads;
+import com.movie.features.middleware.media.service.MediaService;
 import com.movie.security.Security;
 import com.movie.shared.dto.ApiResponse;
-
-import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
 
@@ -31,12 +29,12 @@ import java.util.UUID;
 @RequestMapping(MediaHttp.API_PATH)
 @RequiredArgsConstructor
 public class MediaGateway {
-    private final MediaUploads uploads;
+    private final MediaService uploads;
 
     @PostMapping(value = MediaHttp.UPLOAD, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<UploadResponse> upload(
-            @Valid @ModelAttribute MediaUploadRequest request,
+            @ModelAttribute MediaUploadRequest request,
             @AuthenticationPrincipal Security.Principal actor) {
         return uploads.upload(request, actor.getUserId());
     }
@@ -44,7 +42,7 @@ public class MediaGateway {
     @PostMapping(value = MediaHttp.UPLOAD_MULTI, consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<UploadResponse> uploadMulti(
-            @Valid @ModelAttribute MediaMultiUploadRequest request,
+            @ModelAttribute MediaMultiUploadRequest request,
             @AuthenticationPrincipal Security.Principal actor) {
         return uploads.uploadMulti(request, actor.getUserId());
     }

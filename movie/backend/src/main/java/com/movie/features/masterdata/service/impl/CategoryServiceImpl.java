@@ -11,7 +11,7 @@ import com.movie.features.masterdata.models.Category;
 import com.movie.features.masterdata.repository.CategoryRepository;
 import com.movie.features.masterdata.service.CategoryService;
 import com.movie.features.masterdata.specification.CatalogSpecification;
-import com.movie.features.middleware.media.service.MediaReferences;
+import com.movie.features.middleware.media.service.MediaService;
 import com.movie.shared.dto.PageCriteria;
 import com.movie.shared.dto.PaginationResponse;
 import com.movie.shared.mapper.PaginationMapper;
@@ -31,7 +31,7 @@ public class CategoryServiceImpl implements CategoryService {
     private final CategoryRepository repository;
     private final CatalogMapper mapper;
     private final PaginationMapper pagination;
-    private final MediaReferences media;
+    private final MediaService media;
 
     @Override
     public PaginationResponse<CategoryResponse> search(CatalogFilter filter) {

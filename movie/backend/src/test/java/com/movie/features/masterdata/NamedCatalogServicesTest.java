@@ -21,7 +21,7 @@ import com.movie.features.masterdata.service.CategoryService;
 import com.movie.features.masterdata.service.impl.CategoryServiceImpl;
 import com.movie.features.masterdata.service.impl.MovieGroupServiceImpl;
 import com.movie.features.masterdata.service.impl.MovieTypeServiceImpl;
-import com.movie.features.middleware.media.service.MediaReferences;
+import com.movie.features.middleware.media.service.MediaService;
 import com.movie.shared.dto.PageCriteria;
 import com.movie.shared.enums.EntityStatus;
 import com.movie.shared.mapper.PaginationMapper;
@@ -44,8 +44,8 @@ class NamedCatalogServicesTest {
     private static final CatalogMapper MAPPER = Mappers.getMapper(CatalogMapper.class);
 
     private final List<String> deletedImages = new ArrayList<>();
-    private final MediaReferences media =
-            Fake.of(MediaReferences.class)
+    private final MediaService media =
+            Fake.of(MediaService.class)
                     .on(
                             "asset",
                             args ->

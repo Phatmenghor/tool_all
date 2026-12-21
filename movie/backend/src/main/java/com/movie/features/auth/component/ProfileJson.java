@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.movie.exception.ApiException;
 import com.movie.features.auth.dto.request.ProfileUpdate;
-import com.movie.features.middleware.media.service.MediaReferences;
+import com.movie.features.middleware.media.service.MediaService;
 import com.movie.shared.constant.StaffRoles;
 
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 public class ProfileJson {
     private static final Pattern PHONE = Pattern.compile("[+0-9 ()-]{5,30}");
     private final ObjectMapper json;
-    private final MediaReferences media;
+    private final MediaService media;
 
     /** Builds the changed text fields; a missing value is left out so it keeps its stored value. */
     public ObjectNode read(String description, String phoneNumber, LocalDate birthDate) {
