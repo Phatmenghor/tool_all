@@ -3,41 +3,33 @@ package com.resourcestorage.features.storage.mapper;
 import com.resourcestorage.features.storage.dto.response.AssetResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.models.FileAsset;
-import com.resourcestorage.features.storage.models.FileVariant;
 import com.resourcestorage.shared.enums.ImageSize;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
 
-@Mapper(
-        componentModel = "spring",
-        imports = ImageSize.class,
-        unmappedTargetPolicy = ReportingPolicy.ERROR)
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface StorageMapper {
 
     @Mapping(target = "modified", source = "createdAt")
     AssetResponse toResponse(FileAsset asset);
 
-    @Mapping(target = "smallUrl", expression = "java(url(asset, ImageSize.SMALL, variants))")
-    @Mapping(target = "mediumUrl", expression = "java(url(asset, ImageSize.MEDIUM, variants))")
-    @Mapping(
-            target = "largeUrl",
-            expression = "java(variants ? asset.getPath() + \"?size=large\" : asset.getPath())")
-    @Mapping(
-            target = "originalUrl",
-            expression = "java(variants ? url(asset, ImageSize.ORIGINAL, true) : null)")
-    @Mapping(target = "smallBytes", expression = "java(bytes(asset, ImageSize.SMALL))")
-    @Mapping(target = "mediumBytes", expression = "java(bytes(asset, ImageSize.MEDIUM))")
-    @Mapping(target = "originalBytes", expression = "java(bytes(asset, ImageSize.ORIGINAL))")
-    UploadResponse toUpload(FileAsset asset, boolean variants);
+    /** Single size gets one url; multi size gets the links sm, md and o. */
+    @Mapping(target = "url", expression = "java(multiSize ? null : asset.getPath())")
+    @Mapping(target = "urls", expression = "java(multiSize ? urls(asset) : null)")
+    UploadResponse toUpload(FileAsset asset, boolean multiSize);
 
-    default String url(FileAsset asset, ImageSize size, boolean variants) {
-        return variants ? asset.getPath() + "?size=" + size.queryValue() : asset.getPath();
-    }
+    default Map<String, String> urls(FileAsset asset) {
+        var urls = new LinkedHashMap<String, String>();
 
-    /** Stored size of one version, or null when that version was not saved. */
-    default Long bytes(FileAsset asset, ImageSize size) {
-        return asset.variant(size).map(FileVariant::getBytes).orElse(null);
+        for (ImageSize size : ImageSize.values()) {
+            urls.put(size.code(), asset.getPath() + "?size=" + size.code());
+        }
+
+        return urls;
     }
 }

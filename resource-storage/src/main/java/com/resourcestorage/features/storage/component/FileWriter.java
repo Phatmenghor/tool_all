@@ -71,14 +71,14 @@ public class FileWriter {
         // Every stored size goes into one JSON column
         var variants = new LinkedHashMap<String, FileVariant>();
         ImageSize mainSize = smallOnly ? ImageSize.SMALL : ImageSize.MEDIUM;
-        variants.put(mainSize.queryValue(), variant(primary, database ? null : writeFile(prefix + "/" + mainSize.queryValue() + ".jpg", primary.getBytes())));
+        variants.put(mainSize.code(), variant(primary, database ? null : writeFile(prefix + "/" + mainSize.code() + ".jpg", primary.getBytes())));
 
         // Batch uploads keep three sizes: small, medium and original
         if (batch) {
             var small = images.getSmall();
             var original = images.getOriginal();
-            variants.put(ImageSize.SMALL.queryValue(), variant(small, database ? null : writeFile(prefix + "/small.jpg", small.getBytes())));
-            variants.put(ImageSize.ORIGINAL.queryValue(), variant(original, database ? null : writeFile(prefix + "/original", original.getBytes())));
+            variants.put(ImageSize.SMALL.code(), variant(small, database ? null : writeFile(prefix + "/sm.jpg", small.getBytes())));
+            variants.put(ImageSize.ORIGINAL.code(), variant(original, database ? null : writeFile(prefix + "/original", original.getBytes())));
         }
 
         // Asset row

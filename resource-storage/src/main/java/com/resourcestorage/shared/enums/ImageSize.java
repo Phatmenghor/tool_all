@@ -1,13 +1,18 @@
 package com.resourcestorage.shared.enums;
 
-import java.util.Locale;
-
 public enum ImageSize {
-    SMALL,
-    MEDIUM,
-    ORIGINAL;
+    SMALL("sm"),
+    MEDIUM("md"),
+    ORIGINAL("o");
 
-    public String queryValue() {
-        return name().toLowerCase(Locale.ROOT);
+    private final String code;
+
+    ImageSize(String code) {
+        this.code = code;
+    }
+
+    /** Short name used as the JSON key and in image links: sm, md, o. */
+    public String code() {
+        return code;
     }
 }

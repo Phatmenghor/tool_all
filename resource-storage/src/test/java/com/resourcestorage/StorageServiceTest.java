@@ -68,8 +68,8 @@ class StorageServiceTest {
         var asset = saved.get(uploaded.getId());
         assertEquals(1, projectChecks);
         assertNull(asset.variant(ImageSize.SMALL).orElseThrow().getFileKey());
-        assertEquals(uploaded.getPath(), uploaded.getSmallUrl());
-        assertEquals(uploaded.getPath(), uploaded.getLargeUrl());
+        assertEquals(uploaded.getPath(), uploaded.getUrl());
+        assertNull(uploaded.getUrls());
 
         var data = payloads.get(asset.getId());
         String base64 = data.getBase64Data();
@@ -84,9 +84,7 @@ class StorageServiceTest {
         var image = ImageIO.read(new ByteArrayInputStream(bytes));
         assertEquals(320, image.getWidth());
         assertEquals(160, image.getHeight());
-        assertEquals(bytes.length, uploaded.getSmallBytes());
-        assertNull(uploaded.getMediumBytes());
-        assertNull(uploaded.getOriginalBytes());
+        assertEquals(bytes.length, asset.variant(ImageSize.SMALL).orElseThrow().getBytes());
         assertEquals(1, asset.getVariants().size());
         try (var files = Files.list(root)) {
             assertEquals(0, files.count());
@@ -119,10 +117,15 @@ class StorageServiceTest {
             var first = saved.get(uploaded.getFirst().getId());
             var second = saved.get(uploaded.getLast().getId());
             var month = YearMonth.from(first.getCreatedAt().atZone(ZoneOffset.UTC));
-            String key = PROJECT + "/" + month + "/" + first.getId() + "/medium.jpg";
+            String key = PROJECT + "/" + month + "/" + first.getId() + "/md.jpg";
             assertEquals(key, first.variant(ImageSize.MEDIUM).orElseThrow().getFileKey());
             assertEquals(3, first.getVariants().size());
-            assertEquals("/media/" + key.substring(0, key.length() - "/medium.jpg".length()), first.getPath());
+            var links = uploaded.getFirst().getUrls();
+            assertEquals(first.getPath() + "?size=sm", links.get("sm"));
+            assertEquals(first.getPath() + "?size=md", links.get("md"));
+            assertEquals(first.getPath() + "?size=o", links.get("o"));
+            assertNull(uploaded.getFirst().getUrl());
+            assertEquals("/media/" + key.substring(0, key.length() - "/md.jpg".length()), first.getPath());
             assertEquals(0, payloads.size()); // file mode keeps no base64 rows
 
             Path file = root.resolve(key);
