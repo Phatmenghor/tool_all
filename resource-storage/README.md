@@ -68,6 +68,6 @@ API failures include `success: false`, a readable `message`, and `data.errorCode
 
 ## Reusing the API error handler
 
-Copy `shared/exception`, `shared/constant/HttpErrorCode.java`, `shared/dto/ApiResponse.java`, and `shared/dto/ErrorDetails.java` into another Spring Boot service and update the packages. Keep a single `@RestControllerAdvice` subclass of `GlobalExceptionHandler`. Override `errorCode` and `errorMessage` to customize codes or localize messages. Movie does this for public English and Khmer responses.
+Copy `exception`, `shared/constant/HttpErrorCode.java`, `shared/dto/ApiResponse.java`, and `shared/dto/ErrorDetails.java` into another Spring Boot service and update the packages. Keep a single `@RestControllerAdvice` subclass of `GlobalExceptionHandler`. Override `errorCode` and `errorMessage` to customize codes or localize messages. Movie does this for public English and Khmer responses.
 
 Throw `ApiException` when a feature needs an explicit error code or field details. For example, the batch size check returns HTTP 400 with `VALIDATION_FAILED` and a `files` field message. The handler also covers Spring binding, malformed JSON and multipart requests, data conflicts, and unexpected errors. Use its `write` method for Spring Security responses. `ApiErrorController` applies the same JSON format to servlet error dispatches.

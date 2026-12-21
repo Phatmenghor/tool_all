@@ -5,7 +5,7 @@ import lombok.Value;
 
 @Value
 @ToString(onlyExplicitlyIncluded = true)
-public class EncodedImage {
+public class EncodedImageResponse {
     byte[] bytes;
     @ToString.Include int width;
     @ToString.Include int height;

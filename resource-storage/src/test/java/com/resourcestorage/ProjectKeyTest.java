@@ -12,12 +12,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.resourcestorage.shared.exception.ApiErrors;
-import com.resourcestorage.shared.exception.ApiException;
+import com.resourcestorage.exception.ApiErrors;
+import com.resourcestorage.exception.ApiException;
 import com.resourcestorage.features.projectkey.controller.ProjectKeyController;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateRequest;
-import com.resourcestorage.features.projectkey.dto.response.ProjectKey;
+import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
 import com.resourcestorage.features.projectkey.mapper.ProjectKeyMapper;
 import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
@@ -162,7 +162,7 @@ class ProjectKeyTest {
         assertEquals(key, body.get("projectKey").asText());
         assertEquals(json.valueToTree(project.getCreatedAt()), body.get("createdAt"));
         assertFalse(response.toString().contains(key));
-        assertEquals(response, json.treeToValue(body, ProjectKey.class));
+        assertEquals(response, json.treeToValue(body, ProjectKeyResponse.class));
         assertEquals(List.of(response), mapper.toResponses(List.of(project)));
     }
 

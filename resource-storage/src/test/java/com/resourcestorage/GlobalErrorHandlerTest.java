@@ -7,10 +7,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.resourcestorage.shared.exception.ErrorPathController;
-import com.resourcestorage.shared.exception.GlobalExceptionHandler;
-import com.resourcestorage.shared.exception.ApiErrors;
-import com.resourcestorage.shared.exception.ApiException;
+import com.resourcestorage.exception.ErrorPathController;
+import com.resourcestorage.exception.GlobalExceptionHandler;
+import com.resourcestorage.exception.ApiErrors;
+import com.resourcestorage.exception.ApiException;
 import com.resourcestorage.shared.constant.HttpErrorCode;
 
 import jakarta.persistence.EntityNotFoundException;

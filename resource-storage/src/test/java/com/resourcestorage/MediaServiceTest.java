@@ -6,8 +6,8 @@ import com.resourcestorage.config.MediaProperties;
 import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 import com.resourcestorage.features.projectkey.repository.ProjectKeyRepository;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
-import com.resourcestorage.features.storage.dto.request.UploadImage;
-import com.resourcestorage.features.storage.dto.request.UploadImages;
+import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
+import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
 import com.resourcestorage.features.storage.mapper.MediaMapper;
 import com.resourcestorage.features.storage.models.MediaAsset;
 import com.resourcestorage.features.storage.models.MediaAssetData;
@@ -64,7 +64,7 @@ class MediaServiceTest {
     @Test
     void storesAndReadsOneBase64Jpeg() throws IOException {
         var media = service(StorageMode.DATABASE);
-        var uploaded = media.upload(PROJECT, new UploadImage(png(), VariantMode.SMALL));
+        var uploaded = media.upload(PROJECT, new UploadImageRequest(png(), VariantMode.SMALL));
         var asset = saved.get(uploaded.getId());
         assertEquals(1, projectChecks);
         assertNull(asset.getFileKey());
@@ -113,7 +113,7 @@ class MediaServiceTest {
         TransactionSynchronizationManager.initSynchronization();
         try {
             var input = png(2000, 320);
-            var uploaded = media.uploadAll(PROJECT, new UploadImages(List.of(input, input)));
+            var uploaded = media.uploadAll(PROJECT, new UploadImagesRequest(List.of(input, input)));
             assertEquals(1, projectChecks);
             assertEquals(2, uploaded.size());
             var first = saved.get(uploaded.getFirst().getId());

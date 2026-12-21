@@ -5,7 +5,7 @@ import lombok.Value;
 import java.util.List;
 
 @Value
-public class DeletedAssets {
+public class DeletedAssetsResponse {
     int queued; // Existing response field for the number of deleted assets.
     List<AssetResponse> items;
 }

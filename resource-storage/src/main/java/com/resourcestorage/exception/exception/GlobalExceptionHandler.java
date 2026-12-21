@@ -1,4 +1,4 @@
-package com.resourcestorage.shared.exception;
+package com.resourcestorage.exception;
 
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;

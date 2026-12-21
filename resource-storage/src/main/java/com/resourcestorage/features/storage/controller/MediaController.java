@@ -1,12 +1,12 @@
 package com.resourcestorage.features.storage.controller;
 
-import com.resourcestorage.features.storage.dto.filter.AssetFilter;
-import com.resourcestorage.features.storage.dto.request.ImageQuery;
+import com.resourcestorage.features.storage.dto.filter.AssetFilterRequest;
+import com.resourcestorage.features.storage.dto.request.ImageQueryRequest;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
-import com.resourcestorage.features.storage.dto.request.UploadImage;
-import com.resourcestorage.features.storage.dto.request.UploadImages;
+import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
+import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
 import com.resourcestorage.features.storage.dto.response.AssetResponse;
-import com.resourcestorage.features.storage.dto.response.DeletedAssets;
+import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.service.MediaService;
 import com.resourcestorage.shared.component.ImageDelivery;
@@ -44,7 +44,7 @@ public class MediaController {
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<UploadResponse> upload(
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key,
-            @Valid @ModelAttribute UploadImage body) {
+            @Valid @ModelAttribute UploadImageRequest body) {
         return ApiResponse.success(
                 "Image uploaded successfully", media.upload(projectKeys.authorize(key), body));
     }
@@ -56,7 +56,7 @@ public class MediaController {
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<List<UploadResponse>> uploadMultiple(
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key,
-            @Valid @ModelAttribute UploadImages body) {
+            @Valid @ModelAttribute UploadImagesRequest body) {
         return ApiResponse.success(
                 "Images uploaded successfully", media.uploadAll(projectKeys.authorize(key), body));
     }
@@ -65,7 +65,7 @@ public class MediaController {
     @GetMapping(API_PATH)
     public ApiResponse<PaginationResponse<AssetResponse>> list(
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key,
-            @Valid @ModelAttribute AssetFilter filter) {
+            @Valid @ModelAttribute AssetFilterRequest filter) {
         return ApiResponse.success(
                 "Images retrieved successfully",
                 media.mediaAssets(projectKeys.authorize(key), filter));
@@ -90,7 +90,7 @@ public class MediaController {
 
     @SecurityRequirement(name = "projectKey")
     @DeleteMapping(API_PATH)
-    public ApiResponse<DeletedAssets> deleteAll(
+    public ApiResponse<DeletedAssetsResponse> deleteAll(
             @RequestHeader(value = StorageHeaders.PROJECT_KEY, required = false) String key) {
         return ApiResponse.success(
                 "Images deleted", media.deleteProject(projectKeys.authorize(key)));
@@ -101,7 +101,7 @@ public class MediaController {
             @PathVariable String project,
             @PathVariable String month,
             @PathVariable UUID id,
-            @Valid @ModelAttribute ImageQuery query,
+            @Valid @ModelAttribute ImageQueryRequest query,
             WebRequest request) {
         return images.deliver(
                 new ImageReadRequest(

@@ -1,16 +1,17 @@
 package com.resourcestorage.features.storage.dto.request;
 
-import com.resourcestorage.shared.enums.VariantMode;
-
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import lombok.Value;
 
 import org.springframework.web.multipart.MultipartFile;
 
-@Value
-public class UploadImage {
-    @NotNull MultipartFile file;
+import java.util.List;
 
-    VariantMode variants;
+@Value
+public class UploadImagesRequest {
+    @NotNull
+    @Size(min = 1)
+    List<@NotNull MultipartFile> files;
 }

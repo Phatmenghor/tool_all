@@ -2,7 +2,7 @@ package com.resourcestorage.features.projectkey.mapper;
 
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateRequest;
-import com.resourcestorage.features.projectkey.dto.response.ProjectKey;
+import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
 import com.resourcestorage.features.projectkey.models.ProjectKeyEntity;
 
 import org.mapstruct.BeanMapping;
@@ -18,9 +18,9 @@ import java.util.Locale;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface ProjectKeyMapper {
-    ProjectKey toResponse(ProjectKeyEntity project);
+    ProjectKeyResponse toResponse(ProjectKeyEntity project);
 
-    List<ProjectKey> toResponses(List<ProjectKeyEntity> projects);
+    List<ProjectKeyResponse> toResponses(List<ProjectKeyEntity> projects);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)

@@ -1,4 +1,4 @@
-package com.resourcestorage.shared.aop;
+package com.resourcestorage.config;
 
 import lombok.extern.slf4j.Slf4j;
 

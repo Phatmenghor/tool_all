@@ -1,4 +1,4 @@
-package com.resourcestorage.shared.exception;
+package com.resourcestorage.exception;
 
 import com.resourcestorage.shared.constant.HttpErrorCode;
 

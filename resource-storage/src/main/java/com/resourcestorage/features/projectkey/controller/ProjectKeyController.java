@@ -3,7 +3,7 @@ package com.resourcestorage.features.projectkey.controller;
 import com.resourcestorage.features.projectkey.dto.filter.ProjectKeyFilterRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyRequest;
 import com.resourcestorage.features.projectkey.dto.request.ProjectKeyUpdateRequest;
-import com.resourcestorage.features.projectkey.dto.response.ProjectKey;
+import com.resourcestorage.features.projectkey.dto.response.ProjectKeyResponse;
 import com.resourcestorage.features.projectkey.service.ProjectKeyService;
 import com.resourcestorage.shared.dto.ApiResponse;
 
@@ -38,7 +38,7 @@ public class ProjectKeyController {
     private final ProjectKeyService projects;
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<ProjectKey>>> list(
+    public ResponseEntity<ApiResponse<List<ProjectKeyResponse>>> list(
             @Valid @ModelAttribute ProjectKeyFilterRequest filter) {
         var result = projects.list(filter);
 
@@ -48,7 +48,7 @@ public class ProjectKeyController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<ProjectKey>> getById(@PathVariable UUID id) {
+    public ResponseEntity<ApiResponse<ProjectKeyResponse>> getById(@PathVariable UUID id) {
         var project = projects.getById(id);
 
         return ResponseEntity.ok()
@@ -57,7 +57,7 @@ public class ProjectKeyController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<ProjectKey>> create(
+    public ResponseEntity<ApiResponse<ProjectKeyResponse>> create(
             @Valid @RequestBody ProjectKeyRequest request) {
         var project = projects.create(request);
 
@@ -67,7 +67,7 @@ public class ProjectKeyController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<ProjectKey>> update(
+    public ResponseEntity<ApiResponse<ProjectKeyResponse>> update(
             @PathVariable UUID id, @Valid @RequestBody ProjectKeyUpdateRequest request) {
         var project = projects.update(id, request);
 
@@ -77,7 +77,7 @@ public class ProjectKeyController {
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<ProjectKey> remove(@PathVariable UUID id) {
+    public ApiResponse<ProjectKeyResponse> remove(@PathVariable UUID id) {
         var project = projects.delete(id);
 
         return ApiResponse.success("Project deleted", project);

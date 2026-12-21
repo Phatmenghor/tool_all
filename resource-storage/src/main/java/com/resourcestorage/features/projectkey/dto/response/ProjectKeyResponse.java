@@ -9,7 +9,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Value
-public class ProjectKey {
+public class ProjectKeyResponse {
     UUID id;
     String code;
     String name;

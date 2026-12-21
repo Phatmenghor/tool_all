@@ -1,4 +1,4 @@
-package com.resourcestorage.shared.exception;
+package com.resourcestorage.exception;
 
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;

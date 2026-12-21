@@ -1,15 +1,14 @@
 package com.resourcestorage.features.projectkey.dto.filter;
 
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import com.resourcestorage.shared.pagination.BasePaginationFilterRequest;
 
-import lombok.Value;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
 
-@Value
-public class ProjectKeyFilterRequest {
-    @Size(max = 32)
-    String search;
-
-    @Pattern(regexp = "(?i)ACTIVE|INACTIVE", message = "must be ACTIVE or INACTIVE")
-    String status;
-}
+@Data
+@SuperBuilder
+@NoArgsConstructor
+@EqualsAndHashCode(callSuper = true)
+public class ProjectKeyFilterRequest extends BasePaginationFilterRequest {}

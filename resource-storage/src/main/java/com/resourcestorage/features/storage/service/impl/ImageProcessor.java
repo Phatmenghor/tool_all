@@ -3,8 +3,8 @@ package com.resourcestorage.features.storage.service.impl;
 import com.drew.imaging.ImageMetadataReader;
 import com.drew.metadata.exif.ExifIFD0Directory;
 import com.resourcestorage.config.MediaProperties;
-import com.resourcestorage.features.storage.dto.response.EncodedImage;
-import com.resourcestorage.features.storage.dto.response.EncodedImageVariants;
+import com.resourcestorage.features.storage.dto.response.EncodedImageResponse;
+import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsResponse;
 import com.resourcestorage.shared.enums.VariantMode;
 
 import lombok.RequiredArgsConstructor;
@@ -39,15 +39,15 @@ public class ImageProcessor {
     private final Semaphore slots = new Semaphore(2);
     private final MediaProperties config;
 
-    public EncodedImage encode(MultipartFile file, VariantMode mode) {
+    public EncodedImageResponse encode(MultipartFile file, VariantMode mode) {
         return encode(file, mode, false).getPrimary();
     }
 
-    public EncodedImageVariants encodeBatch(MultipartFile file) {
+    public EncodedImageVariantsResponse encodeBatch(MultipartFile file) {
         return encode(file, VariantMode.BOTH, true);
     }
 
-    private EncodedImageVariants encode(MultipartFile file, VariantMode mode, boolean batch) {
+    private EncodedImageVariantsResponse encode(MultipartFile file, VariantMode mode, boolean batch) {
         if (file.isEmpty())
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Image is empty");
         if (file.getSize() > config.getMaxUploadMb() * 1024L * 1024L) {
@@ -82,11 +82,11 @@ public class ImageProcessor {
                     int orientation = orientation(file);
                     float quality = mode == VariantMode.SMALL ? .72f : .83f;
                     var compressed = jpeg(image, orientation, target, quality);
-                    if (!batch) return new EncodedImageVariants(compressed, null, null);
+                    if (!batch) return new EncodedImageVariantsResponse(compressed, null, null);
                     var small = jpeg(image, orientation, SMALL_EDGE, .72f);
                     String contentType = format.equals("jpg") ? "image/jpeg" : "image/" + format;
-                    return new EncodedImageVariants(
-                            compressed, small, new EncodedImage(file.getBytes(), width, height, contentType));
+                    return new EncodedImageVariantsResponse(
+                            compressed, small, new EncodedImageResponse(file.getBytes(), width, height, contentType));
                 } finally {
                     image.flush();
                 }
@@ -116,7 +116,7 @@ public class ImageProcessor {
         }
     }
 
-    private static EncodedImage jpeg(BufferedImage source, int orientation, int edge, float quality)
+    private static EncodedImageResponse jpeg(BufferedImage source, int orientation, int edge, float quality)
             throws IOException {
         int w = source.getWidth();
         int h = source.getHeight();
@@ -159,7 +159,7 @@ public class ImageProcessor {
             writer.dispose();
             image.flush();
         }
-        return new EncodedImage(buffer.toByteArray(), width, height, "image/jpeg");
+        return new EncodedImageResponse(buffer.toByteArray(), width, height, "image/jpeg");
     }
 
     private static ResponseStatusException unsupported() {

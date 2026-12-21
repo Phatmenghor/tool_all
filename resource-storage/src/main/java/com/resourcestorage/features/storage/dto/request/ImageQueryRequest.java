@@ -8,7 +8,7 @@ import lombok.Value;
 
 
 @Value
-public class ImageQuery {
+public class ImageQueryRequest {
     @Pattern(regexp = "small|sm|medium|md|large|original")
     String size;
 

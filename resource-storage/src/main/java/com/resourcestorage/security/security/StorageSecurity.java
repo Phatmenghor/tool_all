@@ -1,7 +1,7 @@
-package com.resourcestorage.shared.security;
+package com.resourcestorage.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.resourcestorage.shared.exception.ApiErrors;
+import com.resourcestorage.exception.ApiErrors;
 import com.resourcestorage.shared.constant.StorageHeaders;
 
 import jakarta.servlet.DispatcherType;

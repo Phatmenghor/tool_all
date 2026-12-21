@@ -1,15 +1,15 @@
 package com.resourcestorage.features.storage.service.impl;
 
 import com.resourcestorage.config.MediaProperties;
-import com.resourcestorage.shared.exception.ApiException;
-import com.resourcestorage.features.storage.dto.filter.AssetFilter;
+import com.resourcestorage.exception.ApiException;
+import com.resourcestorage.features.storage.dto.filter.AssetFilterRequest;
 import com.resourcestorage.features.storage.dto.request.ImageReadRequest;
-import com.resourcestorage.features.storage.dto.request.UploadImage;
-import com.resourcestorage.features.storage.dto.request.UploadImages;
+import com.resourcestorage.features.storage.dto.request.UploadImageRequest;
+import com.resourcestorage.features.storage.dto.request.UploadImagesRequest;
 import com.resourcestorage.features.storage.dto.response.AssetResponse;
-import com.resourcestorage.features.storage.dto.response.DeletedAssets;
-import com.resourcestorage.features.storage.dto.response.EncodedImage;
-import com.resourcestorage.features.storage.dto.response.EncodedImageVariants;
+import com.resourcestorage.features.storage.dto.response.DeletedAssetsResponse;
+import com.resourcestorage.features.storage.dto.response.EncodedImageResponse;
+import com.resourcestorage.features.storage.dto.response.EncodedImageVariantsResponse;
 import com.resourcestorage.features.storage.dto.response.StoredImageResponse;
 import com.resourcestorage.features.storage.dto.response.UploadResponse;
 import com.resourcestorage.features.storage.mapper.MediaMapper;
@@ -70,21 +70,21 @@ public class MediaServiceImpl implements MediaService {
 
     @Override
     @Transactional
-    public UploadResponse upload(String project, UploadImage request) {
+    public UploadResponse upload(String project, UploadImageRequest request) {
         projectKeys.lockActive(project);
 
         var compressed = processor.encode(request.getFile(), request.getVariants());
         return store(
                 project,
                 request.getFile(),
-                new EncodedImageVariants(compressed, null, null),
+                new EncodedImageVariantsResponse(compressed, null, null),
                 false,
                 request.getVariants() == VariantMode.SMALL);
     }
 
     @Override
     @Transactional
-    public List<UploadResponse> uploadAll(String project, UploadImages request) {
+    public List<UploadResponse> uploadAll(String project, UploadImagesRequest request) {
         var incoming = request.getFiles();
 
         if (incoming.size() > config.getMaxBatch()) {
@@ -106,7 +106,7 @@ public class MediaServiceImpl implements MediaService {
     private UploadResponse store(
             String project,
             MultipartFile file,
-            EncodedImageVariants images,
+            EncodedImageVariantsResponse images,
             boolean batch,
             boolean smallOnly) {
         var primary = images.getPrimary();
@@ -161,7 +161,7 @@ public class MediaServiceImpl implements MediaService {
         return mapper.toUpload(saved, batch);
     }
 
-    private static void storeDimensions(MediaAsset asset, ImageSize size, EncodedImage image) {
+    private static void storeDimensions(MediaAsset asset, ImageSize size, EncodedImageResponse image) {
         long bytes = image.getBytes().length;
         switch (size) {
             case SMALL -> {
@@ -257,18 +257,11 @@ public class MediaServiceImpl implements MediaService {
 
     @Override
     @Transactional(readOnly = true)
-    public PaginationResponse<AssetResponse> mediaAssets(String project, AssetFilter filter) {
+    public PaginationResponse<AssetResponse> mediaAssets(String project, AssetFilterRequest filter) {
         var page =
                 assets.findAll(
                         MediaAssetSpecification.filter(project, filter),
-                        PaginationUtils.createPageable(
-                                filter.getPageNo(),
-                                filter.getPageSize(),
-                                filter.getSortBy(),
-                                filter.getSortDirection(),
-                                SORT,
-                                "createdAt",
-                                "id"));
+                        PaginationUtils.createPageable(filter, SORT, "createdAt", "id"));
 
         return pagination.toPaginationResponse(page.map(mapper::toResponse));
     }
@@ -295,11 +288,11 @@ public class MediaServiceImpl implements MediaService {
 
     @Override
     @Transactional
-    public DeletedAssets deleteProject(String project) {
+    public DeletedAssetsResponse deleteProject(String project) {
         var activeAssets = assets.findAllByProjectAndIsDeletedFalseOrderByPath(project);
         activeAssets.forEach(asset -> asset.setIsDeleted(true));
 
-        return new DeletedAssets(
+        return new DeletedAssetsResponse(
                 activeAssets.size(), activeAssets.stream().map(mapper::toResponse).toList());
     }
 
