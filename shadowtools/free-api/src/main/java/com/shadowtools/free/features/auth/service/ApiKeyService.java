@@ -1,40 +1,64 @@
 package com.shadowtools.free.features.auth.service;
 
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.shadowtools.free.shared.dto.ApiResponse;
-import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.ResponseEntity;
-import com.shadowtools.free.features.auth.service.impl.ApiKeyServiceImpl;
+import com.shadowtools.free.features.auth.dto.filter.ApiKeyFilterRequest;
+import com.shadowtools.free.features.auth.dto.request.CreateApiKeyRequest;
+import com.shadowtools.free.features.auth.dto.request.ExtendApiKeyRequest;
+import com.shadowtools.free.features.auth.dto.request.UpdateApiKeyRequest;
+import com.shadowtools.free.features.auth.dto.response.ApiKeyResponse;
+import com.shadowtools.free.features.auth.dto.response.ApiKeyStatisticsResponse;
+import com.shadowtools.free.features.auth.dto.response.ApiKeyUsageResponse;
+import com.shadowtools.free.features.auth.models.ApiKeyState;
+import java.util.List;
 
-/** Contract of ApiKeyService; see ApiKeyServiceImpl. */
+/** Creates and manages personal API keys and answers which sandbox a key opens. */
 public interface ApiKeyService {
 
-    /** Storage and retention figures of one sandbox. */
-    ObjectNode usage(long id);
+    // ----- owner-facing: every call is limited to the signed-in owner's own keys
 
-    /** Request statistics of one sandbox: totals, status split, daily counts, top routes. */
-    ObjectNode statistics(long id);
+    List<ApiKeyResponse> list(String owner, ApiKeyFilterRequest filter);
 
-    /** Milliseconds in one day. */
-    long DAY = 86400000;
+    ApiKeyResponse get(String owner, long id);
 
-    /** One-way hash used to store and look up API keys and rate-limit counters. */
-    static String hash(String raw) {
-        return ApiKeyServiceImpl.hash(raw);
-    }
+    /** Creates a key; the answer carries the secret, which is never shown again. */
+    ApiKeyResponse create(String owner, CreateApiKeyRequest request);
 
-    String secret();
+    /** PUT (replace = true, a name is required) and PATCH (replace = false). */
+    ApiKeyResponse update(String owner, long id, UpdateApiKeyRequest request, boolean replace);
 
+    ApiKeyResponse extend(String owner, long id, ExtendApiKeyRequest request);
+
+    /** Replaces the secret; the old one stops working at once and the sandbox data is kept. */
+    ApiKeyResponse regenerate(String owner, long id);
+
+    /** Enables, disables or revokes the key. */
+    ApiKeyResponse changeState(String owner, long id, ApiKeyState state);
+
+    /** Clears the sandbox's personal data but keeps the key. */
+    ApiKeyResponse reset(String owner, long id);
+
+    void delete(String owner, long id);
+
+    ApiKeyUsageResponse usage(String owner, long id);
+
+    ApiKeyStatisticsResponse statistics(String owner, long id);
+
+    // ----- sandbox-level: used once a request already carries a key
+
+    /** Checks a presented key and returns its sandbox id; guests (no key) get 0 when allowed. */
     long authenticate(String key, boolean guest);
 
-    ObjectNode details(long id);
+    ApiKeyResponse describe(long id);
 
-    void reset(long id);
+    ApiKeyUsageResponse usageOf(long id);
 
-    long expiry(ObjectNode b, long start, int max);
+    ApiKeyStatisticsResponse statisticsOf(long id);
 
-    /** Handles every owner-facing api-keys route; {@code path} is the OpenAPI route template. */
-    ResponseEntity<? extends ApiResponse<?>> manage(String owner, String path, long id, String method, ObjectNode b, HttpServletRequest r, int maxDays, int maxKeys);
+    /** Moves the sandbox expiry later (POST /sandbox/extend). */
+    ApiKeyResponse extendBox(long id, ExtendApiKeyRequest request);
 
+    /** Clears the sandbox's personal data (POST /sandbox/reset). */
+    void wipe(long id);
+
+    /** Removes the data of every sandbox whose retention has run out. */
     void cleanup();
 }

@@ -1,6 +1,9 @@
 package com.shadowtools.free.features.movie.controller;
 
-import com.shadowtools.free.features.media.service.MediaService;
+import java.util.List;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.shadowtools.free.features.media.service.RandomMediaService;
+import com.shadowtools.free.features.movie.models.MovieListing;
 import com.shadowtools.free.features.movie.service.MovieDiscoveryService;
 import com.shadowtools.free.features.sandbox.controller.ResourceController;
 import com.shadowtools.free.features.sandbox.service.ResourceRelationService;
@@ -20,9 +23,9 @@ public class MovieController extends ResourceController {
     private static final String RESOURCE = "movie/movies";
     private final ResourceRelationService relationsService;
     private final MovieDiscoveryService moviesService;
-    private final MediaService mediaService;
+    private final RandomMediaService mediaService;
 
-    public MovieController(SandboxResourceService service, ResourceRelationService relationsService, MovieDiscoveryService moviesService, MediaService mediaService) {
+    public MovieController(SandboxResourceService service, ResourceRelationService relationsService, MovieDiscoveryService moviesService, RandomMediaService mediaService) {
         super(RESOURCE, service);
         this.relationsService = relationsService;
         this.moviesService = moviesService;
@@ -30,28 +33,28 @@ public class MovieController extends ResourceController {
     }
 
     @GetMapping("/trending")
-    public ResponseEntity<? extends ApiResponse<?>> trending(HttpServletRequest request) {
-        return moviesService.list("/trending", request);
+    public ResponseEntity<ApiResponse<List<ObjectNode>>> trending(HttpServletRequest request) {
+        return ApiResponse.ok(moviesService.list(request, MovieListing.TRENDING), 200, "Movies retrieved successfully");
     }
 
     @GetMapping("/popular")
-    public ResponseEntity<? extends ApiResponse<?>> popular(HttpServletRequest request) {
-        return moviesService.list("/popular", request);
+    public ResponseEntity<ApiResponse<List<ObjectNode>>> popular(HttpServletRequest request) {
+        return ApiResponse.ok(moviesService.list(request, MovieListing.POPULAR), 200, "Movies retrieved successfully");
     }
 
     @GetMapping("/latest")
-    public ResponseEntity<? extends ApiResponse<?>> latest(HttpServletRequest request) {
-        return moviesService.list("/latest", request);
+    public ResponseEntity<ApiResponse<List<ObjectNode>>> latest(HttpServletRequest request) {
+        return ApiResponse.ok(moviesService.list(request, MovieListing.LATEST), 200, "Movies retrieved successfully");
     }
 
     @GetMapping("/featured")
-    public ResponseEntity<? extends ApiResponse<?>> featured(HttpServletRequest request) {
-        return moviesService.list("/featured", request);
+    public ResponseEntity<ApiResponse<List<ObjectNode>>> featured(HttpServletRequest request) {
+        return ApiResponse.ok(moviesService.list(request, MovieListing.FEATURED), 200, "Movies retrieved successfully");
     }
 
     @GetMapping("/top-rated")
-    public ResponseEntity<? extends ApiResponse<?>> topRated(HttpServletRequest request) {
-        return moviesService.list("/top-rated", request);
+    public ResponseEntity<ApiResponse<List<ObjectNode>>> topRated(HttpServletRequest request) {
+        return ApiResponse.ok(moviesService.list(request, MovieListing.TOP_RATED), 200, "Movies retrieved successfully");
     }
 
     @GetMapping("/{id}/related")
@@ -80,6 +83,6 @@ public class MovieController extends ResourceController {
 
     @GetMapping({"/{id}/stream", "/{id}/trailer"})
     public ResponseEntity<?> video(@PathVariable long id, HttpServletRequest request) {
-        return mediaService.video(id, request);
+        return mediaService.video(request, id);
     }
 }

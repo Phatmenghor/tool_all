@@ -24,6 +24,8 @@ export const apiKeySchema = z.object({
   lastUsed: z.string().nullish(),
   expiresAt: z.string(),
   remainingHours: z.number(),
+  /** IN_3_DAYS, IN_1_DAY or IN_1_HOUR when the key is about to expire. */
+  expiryWarning: z.enum(["IN_3_DAYS", "IN_1_DAY", "IN_1_HOUR"]).nullish(),
   totalRequests: z.number(),
   records: z.number(),
   /** Only present right after create or regenerate. */

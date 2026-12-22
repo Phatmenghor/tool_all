@@ -2,7 +2,8 @@ package com.shadowtools.free.features.media;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.free.exception.ApiException;
-import com.shadowtools.free.features.auth.service.ApiKeyService;
+import com.shadowtools.free.shared.component.DigestHasher;
+import com.shadowtools.free.shared.constant.TimeConstants;
 import com.shadowtools.free.features.media.component.ResourceStorageClient;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
@@ -56,13 +57,13 @@ class MediaEndpointsTest {
                     + " boxes(owner_id,digest,suffix,label,description,state,created_at,expires)"
                     + " values(?,?,?,?,?,?,?,?)",
                 "owner",
-                ApiKeyService.hash(key),
+                DigestHasher.hash(key),
                 "tail",
                 "box",
                 "",
                 "ACTIVE",
                 now,
-                now + 30 * ApiKeyService.DAY);
+                now + 30 * TimeConstants.DAY);
         when(storage.upload(any(), anyString())).thenReturn(STORED);
         when(storage.publicUrl(STORED, "o")).thenReturn(PUBLIC);
     }
@@ -101,7 +102,7 @@ class MediaEndpointsTest {
                                 "select count(*) from uploads where media_url is not null"
                                         + " and box_id=(select id from boxes where digest=?)",
                                 Integer.class,
-                                ApiKeyService.hash(key)))
+                                DigestHasher.hash(key)))
                 .isEqualTo(1);
     }
 
@@ -189,7 +190,8 @@ class MediaEndpointsTest {
                 .andExpect(content().contentType("image/png"));
         mvc.perform(get("/api/v1/random/image").param("width", "5"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errorCode").value("INVALID_DIMENSIONS"));
+                .andExpect(jsonPath("$.errorCode").value("VALIDATION_FAILED"))
+                .andExpect(jsonPath("$.errors[0].field").value("width"));
     }
 
     @Test

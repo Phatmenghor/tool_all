@@ -1,10 +1,19 @@
 package com.shadowtools.free.features.auth.controller;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.shadowtools.free.features.auth.dto.request.ChangePasswordRequest;
+import com.shadowtools.free.features.auth.dto.request.ForgotPasswordRequest;
+import com.shadowtools.free.features.auth.dto.request.LoginRequest;
+import com.shadowtools.free.features.auth.dto.request.ProfileRequest;
+import com.shadowtools.free.features.auth.dto.request.RefreshRequest;
+import com.shadowtools.free.features.auth.dto.request.RegisterRequest;
+import com.shadowtools.free.features.auth.dto.request.ResetPasswordRequest;
+import com.shadowtools.free.features.auth.dto.response.PasswordResetResponse;
+import com.shadowtools.free.features.auth.dto.response.TokenResponse;
 import com.shadowtools.free.features.auth.service.AccountService;
 import com.shadowtools.free.shared.dto.ApiResponse;
-import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,78 +24,67 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Practice sign-in for the users inside a sandbox; every route needs the sandbox's API key. */
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 public class AuthController {
+
     private final AccountService service;
 
     @PostMapping("/register")
-    @Operation(operationId = "post_api_v1_auth_register")
-    public ResponseEntity<? extends ApiResponse<?>> register(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("auth/register", body, request);
+    public ResponseEntity<ApiResponse<ObjectNode>> register(@Valid @RequestBody RegisterRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.register(request, body), 201, "User registered successfully");
     }
 
     @PostMapping("/login")
-    @Operation(operationId = "post_api_v1_auth_login")
-    public ResponseEntity<? extends ApiResponse<?>> login(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("auth/login", body, request);
+    public ResponseEntity<ApiResponse<TokenResponse>> login(@RequestBody LoginRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.login(request, body), 200, "Login successful");
     }
 
     @PostMapping("/logout")
-    @Operation(operationId = "post_api_v1_auth_logout")
-    public ResponseEntity<? extends ApiResponse<?>> logout(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("auth/logout", body, request);
+    public ResponseEntity<ApiResponse<Void>> logout(HttpServletRequest request) {
+        service.logout(request);
+
+        return ApiResponse.ok(null, 200, "Logout successful");
     }
 
     @PostMapping("/refresh")
-    @Operation(operationId = "post_api_v1_auth_refresh")
-    public ResponseEntity<? extends ApiResponse<?>> refresh(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("auth/refresh", body, request);
+    public ResponseEntity<ApiResponse<TokenResponse>> refresh(@RequestBody RefreshRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.refresh(request, body), 200, "Token refreshed successfully");
     }
 
     @GetMapping("/me")
-    @Operation(operationId = "get_api_v1_auth_me")
-    public ResponseEntity<? extends ApiResponse<?>> me(HttpServletRequest request) {
-        return service.execute("auth/me", null, request);
+    public ResponseEntity<ApiResponse<ObjectNode>> me(HttpServletRequest request) {
+        return ApiResponse.ok(service.me(request), 200, "Profile retrieved successfully");
     }
 
     @PutMapping("/profile")
-    @Operation(operationId = "put_api_v1_auth_profile")
-    public ResponseEntity<? extends ApiResponse<?>> putProfile(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("auth/profile", body, request);
+    public ResponseEntity<ApiResponse<ObjectNode>> putProfile(@Valid @RequestBody ProfileRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.updateProfile(request, body), 200, "Profile updated successfully");
     }
 
     @PatchMapping("/profile")
-    @Operation(operationId = "patch_api_v1_auth_profile")
-    public ResponseEntity<? extends ApiResponse<?>> patchProfile(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("auth/profile", body, request);
+    public ResponseEntity<ApiResponse<ObjectNode>> patchProfile(@Valid @RequestBody ProfileRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.updateProfile(request, body), 200, "Profile updated successfully");
     }
 
     @PostMapping("/change-password")
-    @Operation(operationId = "post_api_v1_auth_change_password")
-    public ResponseEntity<? extends ApiResponse<?>> changePassword(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("auth/change-password", body, request);
+    public ResponseEntity<ApiResponse<Void>> changePassword(@RequestBody ChangePasswordRequest body, HttpServletRequest request) {
+        service.changePassword(request, body);
+
+        return ApiResponse.ok(null, 200, "Password changed successfully");
     }
 
     @PostMapping("/forgot-password")
-    @Operation(operationId = "post_api_v1_auth_forgot_password")
-    public ResponseEntity<? extends ApiResponse<?>> forgotPassword(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("auth/forgot-password", body, request);
+    public ResponseEntity<ApiResponse<PasswordResetResponse>> forgotPassword(@RequestBody ForgotPasswordRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.forgotPassword(request, body), 200, "Reset token issued successfully");
     }
 
     @PostMapping("/reset-password")
-    @Operation(operationId = "post_api_v1_auth_reset_password")
-    public ResponseEntity<? extends ApiResponse<?>> resetPassword(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("auth/reset-password", body, request);
+    public ResponseEntity<ApiResponse<Void>> resetPassword(@RequestBody ResetPasswordRequest body, HttpServletRequest request) {
+        service.resetPassword(request, body);
+
+        return ApiResponse.ok(null, 200, "Password reset successfully");
     }
 }

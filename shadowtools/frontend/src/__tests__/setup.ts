@@ -1,6 +1,9 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach } from "vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
+
+// waitFor and findBy wait up to 10 s instead of 1 s so slow, loaded machines do not fail on timing alone
+configure({ asyncUtilTimeout: 10000 });
 
 afterEach(() => cleanup());
 

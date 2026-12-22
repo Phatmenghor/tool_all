@@ -12,7 +12,7 @@ import { useAppDispatch } from "@/redux/store";
 import { Operation } from "../store/models/free-api-models";
 import { addHistory } from "../store/slice/free-api-slice";
 import { PlaygroundResult, freeApiOrigin, platformOrigin, sendPlaygroundRequest } from "../services/free-api.service";
-import { Translate, button, downloadText, formatJson, input, methodColors, panel, primary } from "./ui";
+import { Translate, button, downloadText, formatJson, input, methodColors, panel, primary, sampleFrom } from "./ui";
 import DocsSnippets from "./docs-snippets";
 
 interface Props {
@@ -89,6 +89,43 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
     }
   }
 
+  /** Fills the body with new sample values shaped like the example. */
+  function generate() {
+    setBody(formatJson(sampleFrom(op.example)));
+  }
+
+  /** Fetches the real record from the API (GET) and puts it in the body to edit. */
+  async function loadExisting() {
+    if (busy) return;
+    setBusy(true);
+    setMessage("…");
+    try {
+      if (!/^[1-9]\d*$/.test(id)) throw Error("Invalid ID");
+      const answer = await sendPlaygroundRequest({ op: { ...op, method: "GET" }, url, apiKey, practiceToken: token });
+      const record = JSON.parse(answer.text)?.data;
+      if (answer.status !== 200 || !record) throw Error(`${answer.status}`);
+      const { id: ignoredId, createdAt, updatedAt, ...editable } = record;
+      void ignoredId; void createdAt; void updatedAt;
+      setBody(formatJson(editable));
+      setMessage(t("Record loaded", "បានទាញកំណត់ត្រា"));
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Unavailable");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Ctrl or Cmd + Enter sends the request; Escape cancels it
+  useEffect(() => {
+    if (docs) return;
+    function onKey(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") { event.preventDefault(); void send(); }
+      if (event.key === "Escape") abort.current?.abort();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   function reset() {
     setParams({}); setBody(formatJson(op.example)); setId("1"); setResult(null); setMessage(""); setToken("");
   }
@@ -121,7 +158,15 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
           {sendsJson && (
             <>
               <textarea aria-label="Request JSON" className={`${input} min-h-56 font-mono text-sm`} readOnly={docs} value={body} onChange={(e) => setBody(e.target.value)} />
-              {!docs && <button className={button} onClick={() => setBody(formatJson(op.example))}>{t("Reset example", "ឧទាហរណ៍ដើម")}</button>}
+              {!docs && (
+                <div className="flex flex-wrap gap-2">
+                  <button className={button} onClick={generate}>{t("Generate sample data", "បង្កើតទិន្នន័យគំរូ")}</button>
+                  {op.path.includes("{id}") && ["PUT", "PATCH"].includes(op.method) && (
+                    <button className={button} disabled={busy} onClick={loadExisting}>{t("Load existing record", "ទាញកំណត់ត្រាដែលមាន")}</button>
+                  )}
+                  <button className={button} onClick={() => setBody(formatJson(op.example))}>{t("Reset example", "ឧទាហរណ៍ដើម")}</button>
+                </div>
+              )}
             </>
           )}
           {op.upload && <input type="file" accept="image/png,image/jpeg" multiple={path.endsWith("multiple")} onChange={(e) => setFiles(e.target.files)} />}
@@ -132,6 +177,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
               <button disabled={busy} className={primary} onClick={send}>{t("Send", "ផ្ញើ")}</button>
               {busy && <button className={button} onClick={() => abort.current?.abort()}>{t("Cancel", "បោះបង់")}</button>}
               <button className={button} onClick={reset}>{t("Reset", "កំណត់ឡើងវិញ")}</button>
+              <span className="self-center text-xs">{t("Ctrl+Enter to send, Esc to cancel", "Ctrl+Enter ដើម្បីផ្ញើ, Esc ដើម្បីបោះបង់")}</span>
             </div>
           )}
         </div>
@@ -140,7 +186,10 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
         ) : (
           <div className={`${panel} resize overflow-auto`}>
             <p role="status">{message || t("Ready to send", "រួចរាល់")}</p>
-            {result?.mediaUrl && (mediaIsVideo ? <video src={result.mediaUrl} controls /> : <img src={result.mediaUrl} alt="API response" />)}
+            {result?.mediaUrl && mediaIsVideo && <video src={result.mediaUrl} controls />}
+            {/* a blob: URL cannot go through next/image */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {result?.mediaUrl && !mediaIsVideo && <img src={result.mediaUrl} alt="API response" />}
             {result && !result.mediaUrl && (
               <>
                 <select className={input} aria-label="View" value={view} onChange={(e) => setView(e.target.value as (typeof VIEWS)[number])}>

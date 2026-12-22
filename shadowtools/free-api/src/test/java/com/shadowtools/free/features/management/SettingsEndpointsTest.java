@@ -69,7 +69,7 @@ class SettingsEndpointsTest extends ApiTestSupport {
 
         save(Map.of("max_keys", 1), web.getBridge())
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errorCode").value("INVALID_SETTINGS"));
+                .andExpect(jsonPath("$.errorCode").value("VALIDATION_FAILED"));
         policy.put("max_days", 91);
         save(policy, web.getBridge()).andExpect(status().isBadRequest());
         policy.put("max_days", 90);

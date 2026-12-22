@@ -7,6 +7,9 @@ import { freeApiClient } from "@/features/free-api/services/free-api.service";
 import type { ReactElement } from "react";
 import { FreeApiScreen as FreeApi } from "@/features/free-api";
 import operations from "@/features/free-api/free-api-contract.json";
+import { expiryNotice, sampleFrom } from "@/features/free-api/components/ui";
+
+vi.mock("next/navigation",()=>({useRouter:()=>({push:vi.fn()})}));
 
 afterEach(()=>{vi.restoreAllMocks();window.history.replaceState(null,"","/")});
 
@@ -14,9 +17,9 @@ afterEach(()=>{vi.restoreAllMocks();window.history.replaceState(null,"","/")});
 const show=(ui:ReactElement)=>render(<Provider store={store}>{ui}</Provider>);
 
 it("retains a unique deep link per method and route",()=>{
-  expect(operations.length).toBe(273);
-  expect(new Set(operations.map(o=>o.id)).size).toBe(273);
-  expect(new Set(operations.map(o=>o.method+o.path)).size).toBe(273);
+  expect(operations.length).toBe(275);
+  expect(new Set(operations.map(o=>o.id)).size).toBe(275);
+  expect(new Set(operations.map(o=>o.method+o.path)).size).toBe(275);
 });
 it("opens the selected write without submitting it",async()=>{
   const probe=vi.spyOn(axios,"get").mockResolvedValue({status:200});
@@ -81,4 +84,22 @@ it("creates a key with the 7 day default and shows the secret once",async()=>{
   fireEvent.click(screen.getByRole("button",{name:"Dismiss"}));
   expect(screen.queryByText(/top-secret-value/)).toBeNull();
   expect(JSON.stringify(store.getState().freeApi.keys)).not.toContain("top-secret-value");
+});
+
+it("generates new sample values but keeps ids, status and links",()=>{
+  const sample=sampleFrom({id:1,name:"Phone",price:9.5,stock:4,status:"ACTIVE",brandId:3,active:true}) as Record<string,unknown>;
+  expect(sample.id).toBe(1);
+  expect(sample.status).toBe("ACTIVE");
+  expect(sample.brandId).toBe(3);
+  expect(typeof sample.price).toBe("number");
+  expect(Number.isInteger(sample.stock)).toBe(true);
+  expect(String(sample.name)).toMatch(/^Phone \d+$/);
+});
+
+it("words the expiry warnings",()=>{
+  const t=(en:string)=>en;
+  expect(expiryNotice("IN_1_HOUR",t)).toContain("1 hour");
+  expect(expiryNotice("IN_1_DAY",t)).toContain("1 day");
+  expect(expiryNotice("IN_3_DAYS",t)).toContain("3 days");
+  expect(expiryNotice(null,t)).toBe("");
 });

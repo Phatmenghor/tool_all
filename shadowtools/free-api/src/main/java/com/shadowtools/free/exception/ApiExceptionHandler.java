@@ -2,7 +2,6 @@ package com.shadowtools.free.exception;
 
 import java.time.DateTimeException;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,6 +9,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.validation.BindException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -42,6 +43,17 @@ public class ApiExceptionHandler {
                                 "Validation failed",
                                 "errors",
                                 List.of(Map.of("field", e.getField(), "message", e.getDetail()))));
+    }
+
+    /** Bean Validation failures on request bodies and filters: one entry per wrong field. */
+    @ExceptionHandler({MethodArgumentNotValidException.class, BindException.class})
+    ResponseEntity<?> validation(BindException e) {
+        List<Map<String, String>> errors = e.getFieldErrors().stream()
+                .map(f -> Map.of("field", f.getField(), "message", String.valueOf(f.getDefaultMessage())))
+                .toList();
+
+        return ResponseEntity.status(400)
+                .body(Map.of("success", false, "code", 400, "errorCode", "VALIDATION_FAILED", "message", "Validation failed", "errors", errors));
     }
 
     @ExceptionHandler({
@@ -93,6 +105,6 @@ public class ApiExceptionHandler {
                                 "errorCode",
                                 code,
                                 "message",
-                                code.replace('_', ' ').toLowerCase(Locale.ROOT)));
+                                ErrorMessages.of(code)));
     }
 }

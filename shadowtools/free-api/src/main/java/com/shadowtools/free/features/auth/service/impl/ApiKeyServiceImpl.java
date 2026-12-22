@@ -1,377 +1,325 @@
 package com.shadowtools.free.features.auth.service.impl;
 
+import static com.shadowtools.free.exception.ApiException.require;
+
+import com.shadowtools.free.exception.ApiException;
+import com.shadowtools.free.features.auth.dto.filter.ApiKeyFilterRequest;
+import com.shadowtools.free.features.auth.dto.request.CreateApiKeyRequest;
+import com.shadowtools.free.features.auth.dto.request.ExtendApiKeyRequest;
+import com.shadowtools.free.features.auth.dto.request.UpdateApiKeyRequest;
+import com.shadowtools.free.features.auth.dto.response.ApiKeyResponse;
+import com.shadowtools.free.features.auth.dto.response.ApiKeyStatisticsResponse;
+import com.shadowtools.free.features.auth.dto.response.ApiKeyUsageResponse;
+import com.shadowtools.free.features.auth.mapper.ApiKeyMapper;
+import com.shadowtools.free.features.auth.models.ApiKey;
+import com.shadowtools.free.features.auth.models.ApiKeyState;
+import com.shadowtools.free.features.auth.repository.ApiKeyRepository;
 import com.shadowtools.free.features.auth.service.ApiKeyService;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.shadowtools.free.features.media.component.ResourceStorageClient;
-import com.shadowtools.free.shared.dto.ApiResponse;
-import jakarta.servlet.http.HttpServletRequest;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
+import com.shadowtools.free.features.auth.specification.ApiKeySpecification;
+import com.shadowtools.free.features.quotas.repository.PolicyRepository;
+import com.shadowtools.free.features.quotas.repository.RequestStatsRepository;
+import com.shadowtools.free.features.sandbox.component.SandboxWiper;
+import com.shadowtools.free.features.sandbox.repository.SandboxDataRepository;
+import com.shadowtools.free.shared.component.DigestHasher;
+import com.shadowtools.free.shared.component.SecretGenerator;
+import com.shadowtools.free.shared.constant.LimitConstants;
+import com.shadowtools.free.shared.constant.TimeConstants;
 import java.time.Clock;
 import java.time.Instant;
-import java.util.Base64;
-import java.util.HexFormat;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import static com.shadowtools.free.exception.ApiException.require;
-import static com.shadowtools.free.shared.dto.ApiResponse.ok;
-import static com.shadowtools.free.shared.specification.ResourceSpecification.list;
 
-@Component
+/** Business rules of API keys: ownership, limits, retention, state changes and statistics. */
+@Service
 @RequiredArgsConstructor
 public class ApiKeyServiceImpl implements ApiKeyService {
-    private final JdbcTemplate db;
+
+    private final ApiKeyRepository keys;
+    private final ApiKeyMapper mapper;
+    private final SandboxDataRepository data;
+    private final SandboxWiper wiper;
+    private final RequestStatsRepository stats;
+    private final PolicyRepository policy;
+    private final SecretGenerator secrets;
     private final Clock clock;
-    private final ObjectMapper json;
-    private final ResourceStorageClient storage;
-    private final SecureRandom random = new SecureRandom();
-    private static final int MAX_NAME = 100;
-    private static final long MAX_UPLOAD_BYTES = 50L * 1024 * 1024;
-    private static final int MAX_DESCRIPTION = 500;
 
-    /** Secrets are 43 chars; the last 6 are shown masked in listings. */
-    private static final int SUFFIX_START = 37;
+    @Override
+    @Transactional(readOnly = true)
+    public List<ApiKeyResponse> list(String owner, ApiKeyFilterRequest filter) {
+        requireOpen();
 
-    private static final Set<String> LIST_FIELDS =
-            Set.of("id", "name", "status", "createdAt", "expiresAt");
-    private static final Set<String> INACTIVE = Set.of("EXPIRED", "REVOKED");
+        // Filter in the database, then add each key's record count
+        return keys.findAll(ApiKeySpecification.forOwner(owner, filter, clock.millis())).stream().map(this::toResponse).toList();
+    }
 
-    public static String hash(String s) {
-        try {
-            return HexFormat.of()
-                    .formatHex(
-                            MessageDigest.getInstance("SHA-256")
-                                    .digest(s.getBytes(StandardCharsets.UTF_8)));
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(e);
+    @Override
+    @Transactional(readOnly = true)
+    public ApiKeyResponse get(String owner, long id) {
+        requireOpen();
+
+        return toResponse(owned(owner, id));
+    }
+
+    @Override
+    @Transactional
+    public ApiKeyResponse create(String owner, CreateApiKeyRequest request) {
+        // Serialise creates, then enforce the per-owner limit
+        requireOpen();
+        policy.lock();
+        long now = clock.millis();
+        long active = keys.countByOwnerIdAndExpiresGreaterThanAndStateNot(owner, now, ApiKeyState.REVOKED);
+        require(active < policy.maxKeys(), 429, "KEY_LIMIT");
+
+        // Build the key; only the hash of the secret is stored
+        ApiKey key = mapper.toEntity(request);
+        String secret = newSecret(key);
+        key.setOwnerId(owner);
+        key.setCreatedAt(now);
+        key.setState("DISABLED".equals(request.getStatus()) ? ApiKeyState.DISABLED : ApiKeyState.ACTIVE);
+        key.setExpires(expiry(request.getRetentionDays(), request.getExpiresAt(), now));
+
+        return withSecret(keys.save(key), secret);
+    }
+
+    @Override
+    @Transactional
+    public ApiKeyResponse update(String owner, long id, UpdateApiKeyRequest request, boolean replace) {
+        requireOpen();
+        ApiKey key = mutable(owner, id);
+
+        // A full update must keep a name; a partial one only checks a name it was given
+        boolean nameSent = request.getName() != null;
+        require(!(replace || nameSent) || (nameSent && !request.getName().isBlank()), 400, "NAME_REQUIRED");
+        mapper.updateEntity(request, key);
+
+        // Move the expiry only when one was asked for, and ask for confirmation to shorten it
+        boolean expiryAsked = request.getExpiresAt() != null || request.getRetentionDays() != null;
+        if (expiryAsked) {
+            long end = expiry(request.getRetentionDays(), request.getExpiresAt(), clock.millis());
+            require(end >= key.getExpires() || request.isConfirmShorten(), 409, "CONFIRM_SHORTEN");
+            key.setExpires(end);
         }
+
+        return toResponse(key);
     }
 
     @Override
-    public String secret() {
-        byte[] bytes = new byte[32];
-        random.nextBytes(bytes);
-        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    @Transactional
+    public ApiKeyResponse extend(String owner, long id, ExtendApiKeyRequest request) {
+        requireOpen();
+
+        return extendKey(mutable(owner, id), request);
     }
 
     @Override
+    @Transactional
+    public ApiKeyResponse regenerate(String owner, long id) {
+        requireOpen();
+        ApiKey key = mutable(owner, id);
+        String secret = newSecret(key);
+
+        return withSecret(key, secret);
+    }
+
+    @Override
+    @Transactional
+    public ApiKeyResponse changeState(String owner, long id, ApiKeyState state) {
+        requireOpen();
+        ApiKey key = mutable(owner, id);
+        key.setState(state);
+
+        return toResponse(key);
+    }
+
+    @Override
+    @Transactional
+    public ApiKeyResponse reset(String owner, long id) {
+        requireOpen();
+        ApiKey key = mutable(owner, id);
+        wiper.wipe(key.getId());
+
+        return toResponse(key);
+    }
+
+    @Override
+    @Transactional
+    public void delete(String owner, long id) {
+        requireOpen();
+        keys.delete(owned(owner, id));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ApiKeyUsageResponse usage(String owner, long id) {
+        requireOpen();
+
+        return usageOf(owned(owner, id).getId());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ApiKeyStatisticsResponse statistics(String owner, long id) {
+        requireOpen();
+
+        return statisticsOf(owned(owner, id).getId());
+    }
+
+    @Override
+    @Transactional
     public long authenticate(String key, boolean guest) {
+        // A guest may read without a key; anything else needs one
         if (key == null) {
             require(guest, 401, "API_KEY_REQUIRED");
+
             return 0;
         }
-        var ids =
-                db.queryForList(
-                        "select id from boxes where digest=? for update", Long.class, hash(key));
-        require(!ids.isEmpty(), 401, "INVALID_API_KEY");
-        long id = ids.getFirst();
-        var box = details(id);
-        require(!box.path("status").asText().equals("EXPIRED"), 401, "API_KEY_EXPIRED");
-        require(
-                Set.of("ACTIVE", "EXPIRING_SOON").contains(box.path("status").asText()),
-                401,
-                "API_KEY_INACTIVE");
-        db.update("update boxes set hits=hits+1,last_used=? where id=?", clock.millis(), id);
-        return id;
+
+        // The key must exist, be unexpired and be switched on
+        ApiKey found = keys.findByDigest(DigestHasher.hash(key)).orElse(null);
+        require(found != null, 401, "INVALID_API_KEY");
+        String status = mapper.statusOf(found);
+        require(!"EXPIRED".equals(status), 401, "API_KEY_EXPIRED");
+        require("ACTIVE".equals(status) || "EXPIRING_SOON".equals(status), 401, "API_KEY_INACTIVE");
+        keys.recordHit(found.getId(), clock.millis());
+
+        return found.getId();
     }
 
     @Override
-    public ObjectNode details(long id) {
-        return db.queryForObject(
-                "select * from boxes where id=?",
-                (rs, n) -> {
-                    long remaining = rs.getLong("expires") - clock.millis();
-                    String state = rs.getString("state");
-                    if (remaining <= 0) state = "EXPIRED";
-                    else if (state.equals("ACTIVE") && remaining <= 3 * DAY)
-                        state = "EXPIRING_SOON";
-                    return json.createObjectNode()
-                            .put("id", id)
-                            .put("name", rs.getString("label"))
-                            .put("description", rs.getString("description"))
-                            .put("status", state)
-                            .put("maskedKey", "****" + rs.getString("suffix"))
-                            .put("totalRequests", rs.getLong("hits"))
-                            .put(
-                                    "createdAt",
-                                    Instant.ofEpochMilli(rs.getLong("created_at")).toString())
-                            .put(
-                                    "lastUsed",
-                                    rs.getObject("last_used") == null
-                                            ? null
-                                            : Instant.ofEpochMilli(rs.getLong("last_used"))
-                                                    .toString())
-                            .put(
-                                    "expiresAt",
-                                    Instant.ofEpochMilli(rs.getLong("expires")).toString())
-                            .put("remainingHours", Math.max(0, remaining / 3600000))
-                            .put(
-                                    "records",
-                                    db.queryForObject(
-                                                    "select count(*) from edits where box_id=?",
-                                                    Integer.class,
-                                                    id)
-                                            .intValue());
-                },
-                id);
+    @Transactional(readOnly = true)
+    public ApiKeyResponse describe(long id) {
+        return toResponse(keys.findById(id).orElseThrow());
     }
 
     @Override
-    public ObjectNode usage(long id) {
-        ObjectNode box = details(id);
-        long uploads =
-                db.queryForObject(
-                        "select coalesce(sum(size_bytes),0) from uploads where box_id=?",
-                        Long.class,
-                        id);
-        int maxRecords = db.queryForObject("select max_records from policy where id=1", Integer.class);
-        return json.createObjectNode()
-                .put("status", box.path("status").asText())
-                .put("expiresAt", box.path("expiresAt").asText())
-                .put("remainingHours", box.path("remainingHours").asLong())
-                .put("records", box.path("records").asInt())
-                .put("maxRecords", maxRecords)
-                .put("remainingRecords", Math.max(0, maxRecords - box.path("records").asInt()))
-                .put("uploadBytes", uploads)
-                .put("maxUploadBytes", MAX_UPLOAD_BYTES)
-                .put("totalRequests", box.path("totalRequests").asLong());
+    @Transactional(readOnly = true)
+    public ApiKeyUsageResponse usageOf(long id) {
+        ApiKey key = keys.findById(id).orElseThrow();
+        int records = data.countEdits(id);
+        int maxRecords = policy.maxRecords();
+
+        ApiKeyUsageResponse usage = new ApiKeyUsageResponse();
+        usage.setStatus(mapper.statusOf(key));
+        usage.setExpiresAt(Instant.ofEpochMilli(key.getExpires()).toString());
+        usage.setRemainingHours(mapper.remainingHours(key));
+        usage.setRecords(records);
+        usage.setMaxRecords(maxRecords);
+        usage.setRemainingRecords(Math.max(0, maxRecords - records));
+        usage.setUploadBytes(data.uploadBytes(id));
+        usage.setMaxUploadBytes(LimitConstants.MAX_STORAGE_BYTES);
+        usage.setTotalRequests(key.getHits());
+
+        return usage;
     }
 
     @Override
-    public ObjectNode statistics(long id) {
-        String today = Instant.ofEpochMilli(clock.millis()).toString().substring(0, 10);
-        ObjectNode result = json.createObjectNode();
-        var totals =
-                db.queryForMap(
-                        "select coalesce(sum(hits),0) total, coalesce(sum(millis),0) millis,"
-                                + " coalesce(sum(case when status<400 then hits else 0 end),0) ok,"
-                                + " coalesce(sum(case when stat_day=? then hits else 0 end),0) today"
-                                + " from request_stats where box_id=?",
-                        today,
-                        id);
-        long total = ((Number) totals.get("total")).longValue();
-        result.put("totalRequests", total)
-                .put("requestsToday", ((Number) totals.get("today")).longValue())
-                .put("successful", ((Number) totals.get("ok")).longValue())
-                .put("failed", total - ((Number) totals.get("ok")).longValue())
-                .put(
-                        "averageResponseMs",
-                        total == 0 ? 0 : ((Number) totals.get("millis")).longValue() / total);
-        ObjectNode methods = result.putObject("methods");
-        db.query(
-                "select method, sum(hits) n from request_stats where box_id=? group by method",
-                rs -> {
-                    methods.put(rs.getString(1), rs.getLong(2));
-                },
-                id);
-        ObjectNode statuses = result.putObject("statuses");
-        db.query(
-                "select status, sum(hits) n from request_stats where box_id=? group by status"
-                        + " order by status",
-                rs -> {
-                    statuses.put(String.valueOf(rs.getInt(1)), rs.getLong(2));
-                },
-                id);
-        var daily = result.putArray("daily");
-        db.query(
-                "select stat_day, sum(hits) n from request_stats where box_id=? group by stat_day"
-                        + " order by stat_day desc limit 14",
-                rs -> {
-                    daily.insert(0, json.createObjectNode().put("date", rs.getString(1)).put("count", rs.getLong(2)));
-                },
-                id);
-        var top = result.putArray("topEndpoints");
-        db.query(
-                "select method, endpoint, sum(hits) n from request_stats where box_id=?"
-                        + " group by method, endpoint order by n desc, endpoint limit 5",
-                rs -> {
-                    top.add(
-                            json.createObjectNode()
-                                    .put("endpoint", rs.getString(1) + " " + rs.getString(2))
-                                    .put("count", rs.getLong(3)));
-                },
-                id);
-        return result;
+    @Transactional(readOnly = true)
+    public ApiKeyStatisticsResponse statisticsOf(long id) {
+        String today = LocalDate.ofInstant(Instant.ofEpochMilli(clock.millis()), ZoneOffset.UTC).toString();
+        RequestStatsRepository.Totals totals = stats.totals(id, today);
+
+        ApiKeyStatisticsResponse response = new ApiKeyStatisticsResponse();
+        response.setTotalRequests(totals.getRequests());
+        response.setRequestsToday(totals.getToday());
+        response.setSuccessful(totals.getSuccessful());
+        response.setFailed(totals.getRequests() - totals.getSuccessful());
+        response.setAverageResponseMs(totals.getRequests() == 0 ? 0 : totals.getMillis() / totals.getRequests());
+        response.setMethods(stats.byMethod(id));
+        response.setStatuses(stats.byStatus(id));
+
+        // The newest 14 days, shown oldest first
+        List<ApiKeyStatisticsResponse.DailyCount> days = new ArrayList<>(stats.latestDays(id, 14));
+        Collections.reverse(days);
+        response.setDaily(days);
+        response.setTopEndpoints(stats.topEndpoints(id, 5));
+
+        return response;
     }
 
     @Override
-    public void reset(long id) {
-        db.queryForList(
-                        "select media_url from uploads where box_id=? and media_url is not null",
-                        String.class,
-                        id)
-                .forEach(storage::deleteQuietly);
-        for (String table : List.of("credentials", "sessions", "uploads", "edits"))
-            db.update("delete from " + table + " where box_id=?", id);
+    @Transactional
+    public ApiKeyResponse extendBox(long id, ExtendApiKeyRequest request) {
+        return extendKey(keys.findById(id).orElseThrow(), request);
     }
 
     @Override
-    public long expiry(ObjectNode b, long start, int max) {
-        long now = clock.millis();
-        int days = b.path("extendDays").asInt(b.path("retentionDays").asInt(7));
-        long end =
-                b.has("expiresAt")
-                        ? Instant.parse(b.path("expiresAt").asText()).toEpochMilli()
-                        : start + days * DAY;
-        require(end > now && end <= now + max * DAY && days > 0, 400, "INVALID_EXPIRY");
-        return end;
+    @Transactional
+    public void wipe(long id) {
+        wiper.wipe(id);
     }
 
-    /** Handles every owner-facing api-keys route; {@code path} is the OpenAPI route template. */
     @Override
-    public ResponseEntity<? extends ApiResponse<?>> manage(
-            String owner,
-            String path,
-            long id,
-            String method,
-            ObjectNode b,
-            HttpServletRequest r,
-            int maxDays,
-            int maxKeys) {
-        var ids =
-                db.queryForList(
-                        "select id from boxes where owner_id=? order by id for update",
-                        Long.class,
-                        owner);
-        boolean create = method.equals("POST") && path.equals("api-keys");
-        if (!path.contains("{id}") && !create)
-            return list(
-                    "API keys",
-                    ids.stream().map(this::details).toList(),
-                    LIST_FIELDS,
-                    r.getParameterMap(),
-                    path.endsWith("/all"));
-        String name = b.path("name").asText("").strip();
-        require(
-                name.length() <= MAX_NAME
-                        && b.path("description").asText("").length() <= MAX_DESCRIPTION,
-                400,
-                "INVALID_KEY_DETAILS");
-        if (create) return create(owner, name, b, maxDays, maxKeys);
-        require(ids.contains(id), 404, "KEY_NOT_FOUND");
-        if (method.equals("GET")) {
-            String tail = path.substring(path.lastIndexOf('/') + 1);
-            return ok(
-                    switch (tail) {
-                        case "usage" -> usage(id);
-                        case "statistics" -> statistics(id);
-                        default -> details(id);
-                    },
-                    200);
-        }
-        if (method.equals("DELETE")) {
-            db.update("delete from boxes where id=? and owner_id=?", id, owner);
-            return ok(null, 200);
-        }
-        ObjectNode box = details(id);
-        require(!INACTIVE.contains(box.path("status").asText()), 409, "KEY_INACTIVE");
-        return switch (path.substring(path.lastIndexOf('/') + 1)) {
-            case "enable", "disable", "revoke" -> changeState(id, path);
-            case "regenerate" -> regenerate(id);
-            case "reset" -> {
-                reset(id);
-                yield ok(details(id), 200);
-            }
-            default -> update(id, box, b, name, method, path.endsWith("extend"), maxDays);
-        };
-    }
-
-    /** Creates a key, enforcing the per-owner limit; the secret is only returned here. */
-    private ResponseEntity<? extends ApiResponse<?>> create(
-            String owner, String name, ObjectNode b, int maxDays, int maxKeys) {
-        long now = clock.millis();
-        require(!name.isEmpty(), 400, "NAME_REQUIRED");
-        require(
-                db.queryForObject(
-                                "select count(*) from boxes where owner_id=? and expires>? and"
-                                        + " state<>'REVOKED'",
-                                Integer.class,
-                                owner,
-                                now)
-                        < maxKeys,
-                429,
-                "KEY_LIMIT");
-        String secret = secret();
-        db.update(
-                "insert into"
-                    + " boxes(owner_id,digest,suffix,label,description,state,created_at,expires)"
-                    + " values(?,?,?,?,?,?,?,?)",
-                owner,
-                hash(secret),
-                secret.substring(SUFFIX_START),
-                name,
-                b.path("description").asText(""),
-                b.path("status").asText().equals("DISABLED") ? "DISABLED" : "ACTIVE",
-                now,
-                expiry(b, now, maxDays));
-        long id =
-                db.queryForObject("select id from boxes where digest=?", Long.class, hash(secret));
-        return ok(details(id).put("secret", secret), 201);
-    }
-
-    /** enable, disable and revoke only differ in the stored state. */
-    private ResponseEntity<? extends ApiResponse<?>> changeState(long id, String path) {
-        String state =
-                path.endsWith("enable")
-                        ? "ACTIVE"
-                        : path.endsWith("disable") ? "DISABLED" : "REVOKED";
-        db.update("update boxes set state=? where id=?", state, id);
-        return ok(details(id), 200);
-    }
-
-    /** Replaces the secret; the old one stops working immediately. */
-    private ResponseEntity<? extends ApiResponse<?>> regenerate(long id) {
-        String secret = secret();
-        db.update(
-                "update boxes set digest=?,suffix=? where id=?",
-                hash(secret),
-                secret.substring(SUFFIX_START),
-                id);
-        return ok(details(id).put("secret", secret), 200);
-    }
-
-    /** PUT, PATCH and extend: rename, change the description and move the expiry. */
-    private ResponseEntity<? extends ApiResponse<?>> update(
-            long id,
-            ObjectNode box,
-            ObjectNode b,
-            String name,
-            String method,
-            boolean extend,
-            int maxDays) {
-        if (b.has("name") || method.equals("PUT")) require(!name.isEmpty(), 400, "NAME_REQUIRED");
-        long now = clock.millis();
-        long old = Instant.parse(box.path("expiresAt").asText()).toEpochMilli();
-        long end = old;
-        if (extend) end = expiry(b, old, maxDays);
-        else if (b.has("expiresAt") || b.has("retentionDays")) end = expiry(b, now, maxDays);
-        require(end >= old || b.path("confirmShorten").asBoolean(), 409, "CONFIRM_SHORTEN");
-        db.update(
-                "update boxes set label=?,description=?,expires=? where id=?",
-                b.path("name").asText(box.path("name").asText()),
-                b.path("description").asText(box.path("description").asText()),
-                end,
-                id);
-        return ok(details(id), 200);
-    }
-
     @Scheduled(fixedDelay = 60000)
     @Transactional
-    @Override
     public void cleanup() {
-        for (long id :
-                db.queryForList(
-                        "select id from boxes where expires<=? for update",
-                        Long.class,
-                        clock.millis())) reset(id);
+        keys.findExpiredIds(clock.millis()).forEach(wiper::wipe);
+    }
+
+    // ----- helpers
+
+    private void requireOpen() {
+        require(!policy.isMaintenance(), 503, "MAINTENANCE");
+    }
+
+    /** The owner's key, or 404 for a missing key or one that belongs to someone else. */
+    private ApiKey owned(String owner, long id) {
+        return keys.findByIdAndOwnerId(id, owner).orElseThrow(() -> new ApiException(404, "KEY_NOT_FOUND"));
+    }
+
+    /** The owner's key, refused with 409 when it is expired or revoked. */
+    private ApiKey mutable(String owner, long id) {
+        ApiKey key = owned(owner, id);
+        String status = mapper.statusOf(key);
+        require(!"EXPIRED".equals(status) && key.getState() != ApiKeyState.REVOKED, 409, "KEY_INACTIVE");
+
+        return key;
+    }
+
+    /** Gives the key a new secret and returns it; only the hash and the last characters are stored. */
+    private String newSecret(ApiKey key) {
+        String secret = secrets.randomUrlSafeSecret(32);
+        key.setDigest(DigestHasher.hash(secret));
+        key.setSuffix(secret.substring(secret.length() - 6));
+
+        return secret;
+    }
+
+    private ApiKeyResponse withSecret(ApiKey key, String secret) {
+        ApiKeyResponse response = toResponse(key);
+        response.setSecret(secret);
+
+        return response;
+    }
+
+    private ApiKeyResponse toResponse(ApiKey key) {
+        return mapper.toResponse(key, data.countEdits(key.getId()));
+    }
+
+    private ApiKeyResponse extendKey(ApiKey key, ExtendApiKeyRequest request) {
+        // Count from the current expiry unless an exact date is given
+        long end = expiry(request.getExtendDays(), request.getExpiresAt(), key.getExpires());
+        key.setExpires(end);
+
+        return toResponse(key);
+    }
+
+    /**
+     * The expiry that results from a number of days (counted from {@code start}) or an exact date.
+     * It must lie in the future and within the platform's longest retention.
+     */
+    private long expiry(Integer days, Instant exactly, long start) {
+        long now = clock.millis();
+        int chosen = days == null ? TimeConstants.DEFAULT_RETENTION_DAYS : days;
+        long end = exactly != null ? exactly.toEpochMilli() : start + chosen * TimeConstants.DAY;
+        require(chosen > 0 && end > now && end <= now + policy.maxDays() * TimeConstants.DAY, 400, "INVALID_EXPIRY");
+
+        return end;
     }
 }

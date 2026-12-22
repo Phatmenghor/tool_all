@@ -1,14 +1,25 @@
 package com.shadowtools.free.features.auth.controller;
 
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.shadowtools.free.features.auth.service.ApiKeyManagementService;
+import com.shadowtools.free.features.auth.dto.filter.ApiKeyFilterRequest;
+import com.shadowtools.free.features.auth.dto.request.CreateApiKeyRequest;
+import com.shadowtools.free.features.auth.dto.request.ExtendApiKeyRequest;
+import com.shadowtools.free.features.auth.dto.request.UpdateApiKeyRequest;
+import com.shadowtools.free.features.auth.dto.response.ApiKeyResponse;
+import com.shadowtools.free.features.auth.dto.response.ApiKeyStatisticsResponse;
+import com.shadowtools.free.features.auth.dto.response.ApiKeyUsageResponse;
+import com.shadowtools.free.features.auth.models.ApiKeyState;
+import com.shadowtools.free.features.auth.service.ApiKeyService;
+import com.shadowtools.free.shared.component.AccountBridge;
+import com.shadowtools.free.shared.component.ListResponder;
 import com.shadowtools.free.shared.dto.ApiResponse;
-import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,128 +28,101 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Personal API key management; every route needs the signed-in owner's account. */
 @RestController
 @RequestMapping("/api/v1/api-keys")
 @RequiredArgsConstructor
 public class ApiKeyController {
-    private final ApiKeyManagementService service;
+
+    /** Fields a list can be sorted, searched and selected by. */
+    private static final Set<String> LIST_FIELDS = Set.of("id", "name", "status", "createdAt", "expiresAt");
+
+    private final ApiKeyService service;
+    private final AccountBridge account;
+    private final ListResponder responder;
 
     @GetMapping
-    @Operation(operationId = "get_api_v1_api_keys")
-    public ResponseEntity<? extends ApiResponse<?>> list(HttpServletRequest request) {
-        return service.execute("api-keys", 0, null, request);
+    public ResponseEntity<? extends ApiResponse<?>> list(
+            @Valid @ModelAttribute ApiKeyFilterRequest filter, HttpServletRequest request) {
+        return responder.respond("API keys", service.list(account.owner(request), filter), LIST_FIELDS, request.getParameterMap(), false);
     }
 
     @GetMapping("/all")
-    @Operation(operationId = "get_api_v1_api_keys_all")
-    public ResponseEntity<? extends ApiResponse<?>> listAll(HttpServletRequest request) {
-        return service.execute("api-keys/all", 0, null, request);
+    public ResponseEntity<? extends ApiResponse<?>> listAll(
+            @Valid @ModelAttribute ApiKeyFilterRequest filter, HttpServletRequest request) {
+        return responder.respond("API keys", service.list(account.owner(request), filter), LIST_FIELDS, request.getParameterMap(), true);
     }
 
     @GetMapping("/{id}")
-    @Operation(operationId = "get_api_v1_api_keys_id")
-    public ResponseEntity<? extends ApiResponse<?>> get(
-            @PathVariable long id, HttpServletRequest request) {
-        return service.execute("api-keys/{id}", id, null, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> get(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(service.get(account.owner(request), id), 200, "API key retrieved successfully");
     }
 
     @PostMapping
-    @Operation(operationId = "post_api_v1_api_keys")
-    public ResponseEntity<? extends ApiResponse<?>> create(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute("api-keys", 0, body, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> create(
+            @Valid @RequestBody CreateApiKeyRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.create(account.owner(request), body), 201, "API key created successfully");
     }
 
     @PutMapping("/{id}")
-    @Operation(operationId = "put_api_v1_api_keys_id")
-    public ResponseEntity<? extends ApiResponse<?>> put(
-            @PathVariable long id,
-            @RequestBody(required = false) ObjectNode body,
-            HttpServletRequest request) {
-        return service.execute("api-keys/{id}", id, body, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> put(
+            @PathVariable long id, @Valid @RequestBody UpdateApiKeyRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.update(account.owner(request), id, body, true), 200, "API key updated successfully");
     }
 
     @PatchMapping("/{id}")
-    @Operation(operationId = "patch_api_v1_api_keys_id")
-    public ResponseEntity<? extends ApiResponse<?>> patch(
-            @PathVariable long id,
-            @RequestBody(required = false) ObjectNode body,
-            HttpServletRequest request) {
-        return service.execute("api-keys/{id}", id, body, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> patch(
+            @PathVariable long id, @Valid @RequestBody UpdateApiKeyRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.update(account.owner(request), id, body, false), 200, "API key updated successfully");
     }
 
     @DeleteMapping("/{id}")
-    @Operation(operationId = "delete_api_v1_api_keys_id")
-    public ResponseEntity<? extends ApiResponse<?>> delete(
-            @PathVariable long id, HttpServletRequest request) {
-        return service.execute("api-keys/{id}", id, null, request);
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable long id, HttpServletRequest request) {
+        service.delete(account.owner(request), id);
+
+        return ApiResponse.ok(null, 200, "API key deleted successfully");
     }
 
     @PostMapping("/{id}/regenerate")
-    @Operation(operationId = "post_api_v1_api_keys_id_regenerate")
-    public ResponseEntity<? extends ApiResponse<?>> regenerate(
-            @PathVariable long id,
-            @RequestBody(required = false) ObjectNode body,
-            HttpServletRequest request) {
-        return service.execute("api-keys/{id}/regenerate", id, body, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> regenerate(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(service.regenerate(account.owner(request), id), 200, "API key regenerated successfully");
     }
 
     @PostMapping("/{id}/extend")
-    @Operation(operationId = "post_api_v1_api_keys_id_extend")
-    public ResponseEntity<? extends ApiResponse<?>> extend(
-            @PathVariable long id,
-            @RequestBody(required = false) ObjectNode body,
-            HttpServletRequest request) {
-        return service.execute("api-keys/{id}/extend", id, body, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> extend(
+            @PathVariable long id, @Valid @RequestBody(required = false) ExtendApiKeyRequest body, HttpServletRequest request) {
+        ExtendApiKeyRequest extend = body == null ? new ExtendApiKeyRequest() : body;
+
+        return ApiResponse.ok(service.extend(account.owner(request), id, extend), 200, "API key extended successfully");
     }
 
     @PostMapping("/{id}/enable")
-    @Operation(operationId = "post_api_v1_api_keys_id_enable")
-    public ResponseEntity<? extends ApiResponse<?>> enable(
-            @PathVariable long id,
-            @RequestBody(required = false) ObjectNode body,
-            HttpServletRequest request) {
-        return service.execute("api-keys/{id}/enable", id, body, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> enable(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(service.changeState(account.owner(request), id, ApiKeyState.ACTIVE), 200, "API key enabled successfully");
     }
 
     @PostMapping("/{id}/disable")
-    @Operation(operationId = "post_api_v1_api_keys_id_disable")
-    public ResponseEntity<? extends ApiResponse<?>> disable(
-            @PathVariable long id,
-            @RequestBody(required = false) ObjectNode body,
-            HttpServletRequest request) {
-        return service.execute("api-keys/{id}/disable", id, body, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> disable(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(service.changeState(account.owner(request), id, ApiKeyState.DISABLED), 200, "API key disabled successfully");
     }
 
     @PostMapping("/{id}/revoke")
-    @Operation(operationId = "post_api_v1_api_keys_id_revoke")
-    public ResponseEntity<? extends ApiResponse<?>> revoke(
-            @PathVariable long id,
-            @RequestBody(required = false) ObjectNode body,
-            HttpServletRequest request) {
-        return service.execute("api-keys/{id}/revoke", id, body, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> revoke(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(service.changeState(account.owner(request), id, ApiKeyState.REVOKED), 200, "API key revoked successfully");
     }
 
     @PostMapping("/{id}/reset")
-    @Operation(operationId = "post_api_v1_api_keys_id_reset")
-    public ResponseEntity<? extends ApiResponse<?>> reset(
-            @PathVariable long id,
-            @RequestBody(required = false) ObjectNode body,
-            HttpServletRequest request) {
-        return service.execute("api-keys/{id}/reset", id, body, request);
+    public ResponseEntity<ApiResponse<ApiKeyResponse>> reset(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(service.reset(account.owner(request), id), 200, "API key data reset successfully");
     }
 
     @GetMapping("/{id}/usage")
-    @Operation(operationId = "get_api_v1_api_keys_id_usage")
-    public ResponseEntity<? extends ApiResponse<?>> usage(
-            @PathVariable long id, HttpServletRequest request) {
-        return service.execute("api-keys/{id}/usage", id, null, request);
+    public ResponseEntity<ApiResponse<ApiKeyUsageResponse>> usage(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(service.usage(account.owner(request), id), 200, "API key usage retrieved successfully");
     }
 
     @GetMapping("/{id}/statistics")
-    @Operation(operationId = "get_api_v1_api_keys_id_statistics")
-    public ResponseEntity<? extends ApiResponse<?>> statistics(
-            @PathVariable long id, HttpServletRequest request) {
-        return service.execute("api-keys/{id}/statistics", id, null, request);
+    public ResponseEntity<ApiResponse<ApiKeyStatisticsResponse>> statistics(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(service.statistics(account.owner(request), id), 200, "API key statistics retrieved successfully");
     }
 }

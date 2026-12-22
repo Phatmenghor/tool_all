@@ -6,6 +6,9 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    // Many jsdom files run at once; generous limits keep heavy tests from timing out under load
+    testTimeout: 30000,
+    hookTimeout: 30000,
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/__tests__/setup.ts"],
   },

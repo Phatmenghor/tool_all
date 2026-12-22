@@ -1,5 +1,7 @@
 package com.shadowtools.free.features.auth.service;
 
+import com.shadowtools.free.shared.component.DigestHasher;
+import com.shadowtools.free.shared.constant.TimeConstants;
 import java.time.Clock;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,17 +29,17 @@ class ExpiryTest {
                         + " boxes(owner_id,digest,suffix,label,description,state,created_at,expires)"
                         + " values(?,?,?,?,?,?,?,?)",
                     "owner",
-                    ApiKeyService.hash("fixture" + i),
+                    DigestHasher.hash("fixture" + i),
                     "tail",
                     "box",
                     "",
                     "ACTIVE",
                     now,
-                    now + i * ApiKeyService.DAY);
+                    now + i * TimeConstants.DAY);
             db.update("insert into edits values(?,?,?,?)", i, "movie/movies", 1, null);
         }
         assertThat(keys.authenticate("fixture1", false)).isEqualTo(1);
-        when(clock.millis()).thenReturn(now + ApiKeyService.DAY);
+        when(clock.millis()).thenReturn(now + TimeConstants.DAY);
         assertThatThrownBy(() -> keys.authenticate("fixture1", false))
                 .hasMessage("API_KEY_EXPIRED");
         assertThat(db.queryForObject("select count(*) from edits", Integer.class)).isEqualTo(2);

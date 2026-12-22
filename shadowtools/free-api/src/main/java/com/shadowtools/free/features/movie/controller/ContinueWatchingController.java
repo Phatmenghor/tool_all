@@ -1,8 +1,9 @@
 package com.shadowtools.free.features.movie.controller;
 
+import java.util.List;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.shadowtools.free.features.movie.service.WatchHistoryService;
 import com.shadowtools.free.shared.dto.ApiResponse;
-import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +18,7 @@ public class ContinueWatchingController {
     private final WatchHistoryService service;
 
     @GetMapping
-    @Operation(operationId = "get_api_v1_movie_continue_watching")
-    public ResponseEntity<? extends ApiResponse<?>> list(HttpServletRequest request) {
-        return service.execute(request);
+    public ResponseEntity<ApiResponse<List<ObjectNode>>> list(HttpServletRequest request) {
+        return ApiResponse.ok(service.continueWatching(request), 200, "Watch history retrieved successfully");
     }
 }

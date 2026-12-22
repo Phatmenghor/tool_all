@@ -1,11 +1,13 @@
 package com.shadowtools.free.features.movie.service;
 
-import com.shadowtools.free.shared.dto.ApiResponse;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.shadowtools.free.features.movie.models.MovieListing;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.ResponseEntity;
+import java.util.List;
 
-/** Contract of MovieDiscoveryService; see MovieDiscoveryServiceImpl. */
+/** Ready-made movie lists. */
 public interface MovieDiscoveryService {
 
-    ResponseEntity<? extends ApiResponse<?>> list(String tail, HttpServletRequest request);
+    /** The 20 movies of a list, best first. */
+    List<ObjectNode> list(HttpServletRequest request, MovieListing listing);
 }

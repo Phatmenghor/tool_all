@@ -1,8 +1,8 @@
 package com.shadowtools.free.features.ecommerce.controller;
 
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.shadowtools.free.features.ecommerce.service.OrderCancellationService;
 import com.shadowtools.free.features.sandbox.controller.ResourceController;
-import com.shadowtools.free.features.sandbox.dto.request.ResourceRequest;
 import com.shadowtools.free.features.sandbox.service.ResourceRelationService;
 import com.shadowtools.free.features.sandbox.service.SandboxResourceService;
 import com.shadowtools.free.shared.dto.ApiResponse;
@@ -11,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -30,11 +29,8 @@ public class OrderController extends ResourceController {
     }
 
     @PostMapping("/{id}/cancel")
-    public ResponseEntity<? extends ApiResponse<?>> cancel(
-            @PathVariable long id,
-            @RequestBody(required = false) ResourceRequest body,
-            HttpServletRequest request) {
-        return cancelService.cancel(id, request);
+    public ResponseEntity<ApiResponse<ObjectNode>> cancel(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(cancelService.cancel(request, id), 200, "Order cancelled successfully");
     }
 
     @GetMapping("/{id}/items")

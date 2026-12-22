@@ -1,8 +1,12 @@
 package com.shadowtools.free.features.media.controller;
 
-import com.shadowtools.free.features.media.service.MediaService;
+import com.shadowtools.free.features.media.dto.response.FileResponse;
+import com.shadowtools.free.features.media.service.FileService;
+import com.shadowtools.free.shared.component.ListResponder;
+import com.shadowtools.free.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
-import java.io.IOException;
+import java.util.List;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -14,36 +18,52 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+/** Image upload, listing, download and delete inside the caller's own sandbox. */
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/files")
 @RequiredArgsConstructor
 public class FileController {
-    private final MediaService service;
 
-    @PostMapping(value = "/files/upload", consumes = "multipart/form-data")
-    public ResponseEntity<?> upload(@RequestPart MultipartFile file, HttpServletRequest r)
-            throws IOException {
-        return service.upload(file, r);
+    /** Fields a file list can be sorted, searched and selected by. */
+    private static final Set<String> LIST_FIELDS = Set.of("id", "size", "type", "url");
+
+    private final FileService service;
+    private final ListResponder responder;
+
+    @PostMapping(value = "/upload", consumes = "multipart/form-data")
+    public ResponseEntity<ApiResponse<FileResponse>> upload(@RequestPart MultipartFile file, HttpServletRequest request) {
+        return ApiResponse.ok(service.upload(request, file), 201, "File uploaded successfully");
     }
 
-    @PostMapping(value = "/files/upload-multiple", consumes = "multipart/form-data")
-    public ResponseEntity<?> multiple(@RequestPart MultipartFile[] files, HttpServletRequest r)
-            throws IOException {
-        return service.multiple(files, r);
+    @PostMapping(value = "/upload-multiple", consumes = "multipart/form-data")
+    public ResponseEntity<ApiResponse<List<FileResponse>>> uploadMultiple(@RequestPart MultipartFile[] files, HttpServletRequest request) {
+        return ApiResponse.ok(service.uploadMultiple(request, files), 201, "Files uploaded successfully");
     }
 
-    @GetMapping({"/files", "/files/all", "/files/{id}"})
-    public ResponseEntity<?> files(@PathVariable(required = false) Long id, HttpServletRequest r) {
-        return service.files(id, r);
+    @GetMapping
+    public ResponseEntity<? extends ApiResponse<?>> list(HttpServletRequest request) {
+        return responder.respond("Files", service.list(request), LIST_FIELDS, request.getParameterMap(), false);
     }
 
-    @GetMapping("/files/{id}/download")
-    public ResponseEntity<?> download(@PathVariable long id, HttpServletRequest r) {
-        return service.download(id, r);
+    @GetMapping("/all")
+    public ResponseEntity<? extends ApiResponse<?>> listAll(HttpServletRequest request) {
+        return responder.respond("Files", service.list(request), LIST_FIELDS, request.getParameterMap(), true);
     }
 
-    @DeleteMapping("/files/{id}")
-    public ResponseEntity<?> delete(@PathVariable long id, HttpServletRequest r) {
-        return service.delete(id, r);
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<FileResponse>> get(@PathVariable long id, HttpServletRequest request) {
+        return ApiResponse.ok(service.get(request, id), 200, "File retrieved successfully");
+    }
+
+    @GetMapping("/{id}/download")
+    public ResponseEntity<?> download(@PathVariable long id, HttpServletRequest request) {
+        return service.download(request, id);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable long id, HttpServletRequest request) {
+        service.delete(request, id);
+
+        return ApiResponse.ok(null, 200, "File deleted successfully");
     }
 }

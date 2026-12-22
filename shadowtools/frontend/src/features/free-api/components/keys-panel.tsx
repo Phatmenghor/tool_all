@@ -15,7 +15,7 @@ import {
   renameApiKeyService,
   runApiKeyActionService,
 } from "../store/thunks/free-api-thunks";
-import { Translate, button, input, panel, primary, remaining } from "./ui";
+import { Translate, button, expiryNotice, input, panel, primary, remaining } from "./ui";
 
 /** Actions shown per key; confirmation is required for the destructive ones. */
 const DESTRUCTIVE = new Set(["regenerate", "reset", "revoke", "delete"]);
@@ -34,6 +34,7 @@ export default function KeysPanel({ t, onUseKey }: Props) {
   const [days, setDays] = useState<number>(DEFAULT_RETENTION_DAYS);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [now] = useState(() => Date.now());
 
   useEffect(() => {
     dispatch(fetchApiKeysService()).unwrap().catch((e: string) => setMessage(String(e)));
@@ -79,7 +80,7 @@ export default function KeysPanel({ t, onUseKey }: Props) {
     expiring: keys.filter((k) => k.status === "EXPIRING_SOON").length,
     expired: keys.filter((k) => k.status === "EXPIRED").length,
   };
-  const expiry = new Date(Date.now() + days * 86400000).toLocaleDateString();
+  const expiry = new Date(now + days * 86400000).toLocaleDateString();
 
   return (
     <section className={panel}>
@@ -111,6 +112,7 @@ export default function KeysPanel({ t, onUseKey }: Props) {
       {keys.map((k) => (
         <article className={panel} key={k.id}>
           <h3>{k.name} · {k.maskedKey} · {k.status}</h3>
+          {k.expiryWarning && <p role="alert" className="font-semibold text-orange-600">{expiryNotice(k.expiryWarning, t)}</p>}
           <p>
             {new Date(k.expiresAt).toLocaleString()} · {remaining(k.remainingHours)} · {k.totalRequests} {t("requests", "សំណើ")} · {k.records} {t("records", "កំណត់ត្រា")}
             {k.lastUsed ? ` · ${t("last used", "ប្រើចុងក្រោយ")} ${new Date(k.lastUsed).toLocaleString()}` : ""}

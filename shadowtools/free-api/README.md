@@ -45,3 +45,12 @@ so a new resource is one small model class plus a controller with its extra rout
 
 Per-key request statistics (`GET /api/v1/api-keys/{id}/statistics`, `GET /api/v1/sandbox/statistics`) count each request by day,
 method, route and status in `request_stats`; the API key itself is never stored.
+
+## API keys: the reference feature
+
+`features/auth` shows the full layering the other features are moving towards:
+`controller` (typed, `@Valid`, no try/catch) -> `service` + `service/impl` (rules only) -> `repository` (Spring Data JPA on the `boxes` table)
+with `specification` (list filters), `mapper` (MapStruct), `dto/{request,response,filter}` (validation lives on the DTOs) and shared
+components (`SecretGenerator`, `DigestHasher`, `ListResponder`, `TimeConstants`).
+Errors go through `ApiException` and `ApiExceptionHandler`; validation failures answer `errors[{field,message}]`.
+`shared/aop` times every service call and logs every controller call (method, path, status, duration), never arguments, headers or query strings.

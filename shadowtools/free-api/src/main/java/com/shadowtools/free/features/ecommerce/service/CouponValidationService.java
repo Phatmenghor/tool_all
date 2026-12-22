@@ -1,12 +1,12 @@
 package com.shadowtools.free.features.ecommerce.service;
 
-import com.shadowtools.free.features.sandbox.dto.request.ResourceRequest;
-import com.shadowtools.free.shared.dto.ApiResponse;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.shadowtools.free.features.ecommerce.dto.request.ValidateCouponRequest;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.ResponseEntity;
 
-/** Contract of CouponValidationService; see CouponValidationServiceImpl. */
+/** Checks coupon codes against the caller's sandbox. */
 public interface CouponValidationService {
 
-    ResponseEntity<? extends ApiResponse<?>> validate(ResourceRequest input, HttpServletRequest request);
+    /** The active coupon with this code; 404 when there is none. */
+    ObjectNode validate(HttpServletRequest request, ValidateCouponRequest body);
 }

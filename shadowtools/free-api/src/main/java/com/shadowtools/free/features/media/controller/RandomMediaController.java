@@ -1,9 +1,10 @@
 package com.shadowtools.free.features.media.controller;
 
 import com.shadowtools.free.features.media.dto.request.RandomMediaQuery;
-import com.shadowtools.free.features.media.service.MediaService;
+import com.shadowtools.free.features.media.models.RandomMediaKind;
+import com.shadowtools.free.features.media.service.RandomMediaService;
 import jakarta.servlet.http.HttpServletRequest;
-import java.io.IOException;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.propertyeditors.CustomNumberEditor;
 import org.springframework.http.ResponseEntity;
@@ -14,12 +15,15 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** Random sample pictures and video, open to guests. */
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/random")
 @RequiredArgsConstructor
 public class RandomMediaController {
-    private final MediaService service;
 
+    private final RandomMediaService service;
+
+    /** An empty count in the query string means 1. */
     @InitBinder("randomMediaQuery")
     void bindQuery(WebDataBinder binder) {
         binder.registerCustomEditor(int.class, "count", new CustomNumberEditor(Integer.class, false) {
@@ -30,21 +34,38 @@ public class RandomMediaController {
         });
     }
 
-    @GetMapping({"/random/video", "/random/trailer"})
-    public ResponseEntity<?> video(HttpServletRequest r) {
-        return service.video(null, r);
+    @GetMapping({"/video", "/trailer"})
+    public ResponseEntity<?> video(HttpServletRequest request) {
+        return service.video(request, null);
     }
 
-    @GetMapping({
-        "/random/avatar",
-        "/random/image",
-        "/random/product-image",
-        "/random/movie-poster",
-        "/random/movie-cover",
-        "/random/banner"
-    })
-    public ResponseEntity<?> image(@ModelAttribute RandomMediaQuery query, HttpServletRequest r)
-            throws IOException {
-        return service.image(query.getWidth(), query.getHeight(), query.getCount(), query.getSeed(), r);
+    @GetMapping("/avatar")
+    public ResponseEntity<?> avatar(@Valid @ModelAttribute RandomMediaQuery query, HttpServletRequest request) {
+        return service.image(request, RandomMediaKind.AVATAR, query);
+    }
+
+    @GetMapping("/image")
+    public ResponseEntity<?> image(@Valid @ModelAttribute RandomMediaQuery query, HttpServletRequest request) {
+        return service.image(request, RandomMediaKind.IMAGE, query);
+    }
+
+    @GetMapping("/product-image")
+    public ResponseEntity<?> productImage(@Valid @ModelAttribute RandomMediaQuery query, HttpServletRequest request) {
+        return service.image(request, RandomMediaKind.PRODUCT_IMAGE, query);
+    }
+
+    @GetMapping("/movie-poster")
+    public ResponseEntity<?> moviePoster(@Valid @ModelAttribute RandomMediaQuery query, HttpServletRequest request) {
+        return service.image(request, RandomMediaKind.MOVIE_POSTER, query);
+    }
+
+    @GetMapping("/movie-cover")
+    public ResponseEntity<?> movieCover(@Valid @ModelAttribute RandomMediaQuery query, HttpServletRequest request) {
+        return service.image(request, RandomMediaKind.MOVIE_COVER, query);
+    }
+
+    @GetMapping("/banner")
+    public ResponseEntity<?> banner(@Valid @ModelAttribute RandomMediaQuery query, HttpServletRequest request) {
+        return service.image(request, RandomMediaKind.BANNER, query);
     }
 }

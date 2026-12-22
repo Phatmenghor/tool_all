@@ -5,6 +5,7 @@
  * The tab comes from the route (/free-api/[tab]); the selected endpoint from ?op=.
  */
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import contract from "../free-api-contract.json";
@@ -26,6 +27,7 @@ interface Props {
 export default function FreeApiScreen({ tab, kh }: Props) {
   const t: Translate = (en, km) => (kh ? km : en);
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const history = useAppSelector((s) => s.freeApi.history);
   const [selected, setSelected] = useState(DEFAULT_OPERATION);
   const [live, setLive] = useState<boolean | null>(null);
@@ -79,8 +81,8 @@ export default function FreeApiScreen({ tab, kh }: Props) {
           <Tutorials t={t} />
         </div>
       )}
-      {tab === "my-keys" && <KeysPanel t={t} onUseKey={(secret) => { setApiKey(secret); window.location.assign(`/free-api/playground?op=${op.id}`); }} />}
-      {tab === "dashboard" && <DashboardPanel t={t} />}
+      {tab === "my-keys" && <KeysPanel t={t} onUseKey={(secret) => { setApiKey(secret); router.push(`/free-api/playground?op=${op.id}`); }} />}
+      {tab === "dashboard" && <DashboardPanel t={t} apiKey={apiKey} />}
       {(tab === "docs" || tab === "playground") && (
         <div className="grid items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
           <EndpointSidebar selected={op} search={search} onSearch={setSearch} onSelect={select} t={t} />

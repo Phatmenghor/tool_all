@@ -6,15 +6,18 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { fetchApiKeyStatisticsService, fetchApiKeyUsageService, fetchApiKeysService, runApiKeyActionService } from "../store/thunks/free-api-thunks";
-import { Translate, button, input, panel, remaining } from "./ui";
+import { PlaygroundResult, freeApiOrigin, sendPlaygroundRequest } from "../services/free-api.service";
+import { Translate, button, downloadText, expiryNotice, input, panel, remaining } from "./ui";
 
 const megabytes = (bytes: number) => `${(bytes / 1048576).toFixed(1)} MB`;
 
-export default function DashboardPanel({ t }: { t: Translate }) {
+export default function DashboardPanel({ t, apiKey }: { t: Translate; apiKey: string }) {
   const dispatch = useAppDispatch();
   const { keys, usage, statistics } = useAppSelector((s) => s.freeApi);
   const [keyId, setKeyId] = useState<number | null>(null);
   const [message, setMessage] = useState("");
+  const [resource, setResource] = useState("ecommerce/products");
+  const [recordId, setRecordId] = useState("1");
 
   useEffect(() => {
     dispatch(fetchApiKeysService()).unwrap().catch((e: string) => setMessage(String(e)));
@@ -36,6 +39,28 @@ export default function DashboardPanel({ t }: { t: Translate }) {
     } catch (e) {
       setMessage(String(e));
     }
+  }
+
+  /** Runs a sandbox call with the key typed in the playground (the key list never holds secrets). */
+  async function sandboxCall(method: "GET" | "POST", path: string, body?: unknown): Promise<PlaygroundResult | null> {
+    if (!apiKey) {
+      setMessage(t("Enter your API key in the playground first.", "សូមបញ្ចូលសោ API ក្នុងកន្លែងសាកល្បងជាមុន។"));
+      return null;
+    }
+    const op = { id: path, method, path, description: "", security: [], query: [], example: {}, upload: false };
+    return sendPlaygroundRequest({ op, url: freeApiOrigin + path, apiKey, practiceToken: "", body: body === undefined ? undefined : JSON.stringify(body) });
+  }
+
+  async function restore() {
+    if (!/^[1-9]\d*$/.test(recordId)) return setMessage("Invalid ID");
+    const answer = await sandboxCall("POST", "/api/v1/sandbox/restore", { resource, id: Number(recordId) });
+    if (answer) setMessage(answer.status === 200 ? t("Default record restored", "បានស្តារកំណត់ត្រាដើម") : `${answer.status}`);
+  }
+
+  async function exportData() {
+    const answer = await sandboxCall("GET", "/api/v1/sandbox/export");
+    if (answer?.status === 200) downloadText("sandbox-export.json", answer.text);
+    else if (answer) setMessage(`${answer.status}`);
   }
 
   const max = Math.max(1, ...(statistics?.daily.map((d) => d.count) ?? [1]));
@@ -88,6 +113,18 @@ export default function DashboardPanel({ t }: { t: Translate }) {
               </div>
             </div>
           )}
+          {keys.find((k) => k.id === selected)?.expiryWarning && (
+            <p role="alert" className="font-semibold text-orange-600">{expiryNotice(keys.find((k) => k.id === selected)?.expiryWarning, t)}</p>
+          )}
+          <div className={panel}>
+            <h3>{t("Restore a default record", "ស្តារកំណត់ត្រាដើម")}</h3>
+            <div className="flex flex-wrap gap-2">
+              <input className={input} aria-label="Resource" value={resource} onChange={(e) => setResource(e.target.value)} />
+              <input className={input} aria-label="Record ID" value={recordId} onChange={(e) => setRecordId(e.target.value)} />
+              <button className={button} onClick={restore}>{t("Restore", "ស្តារ")}</button>
+              <button className={button} onClick={exportData}>{t("Export my data", "នាំចេញទិន្នន័យ")}</button>
+            </div>
+          </div>
           <button className={button} onClick={resetData}>{t("Reset all sandbox data", "កំណត់ទិន្នន័យឡើងវិញ")}</button>
         </>
       )}

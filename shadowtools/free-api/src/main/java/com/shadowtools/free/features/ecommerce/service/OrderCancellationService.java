@@ -1,11 +1,11 @@
 package com.shadowtools.free.features.ecommerce.service;
 
-import com.shadowtools.free.shared.dto.ApiResponse;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.ResponseEntity;
 
-/** Contract of OrderCancellationService; see OrderCancellationServiceImpl. */
+/** Cancels orders of the caller's sandbox. */
 public interface OrderCancellationService {
 
-    ResponseEntity<? extends ApiResponse<?>> cancel(long id, HttpServletRequest request);
+    /** Marks the order cancelled; 404 when unknown and 409 when it is already cancelled. */
+    ObjectNode cancel(HttpServletRequest request, long id);
 }

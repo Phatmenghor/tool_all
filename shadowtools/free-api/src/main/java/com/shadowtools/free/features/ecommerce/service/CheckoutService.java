@@ -1,14 +1,12 @@
 package com.shadowtools.free.features.ecommerce.service;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.shadowtools.free.shared.dto.ApiResponse;
+import com.shadowtools.free.features.ecommerce.dto.request.CheckoutRequest;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.ResponseEntity;
 
-/** Contract of CheckoutService; see CheckoutServiceImpl. */
+/** Turns a sandbox cart into an order. */
 public interface CheckoutService {
 
-    ResponseEntity<? extends ApiResponse<?>> checkout(long box, ObjectNode b, int limit);
-
-    ResponseEntity<? extends ApiResponse<?>> execute(ObjectNode input, HttpServletRequest request);
+    /** Moves the cart's items into a new order, takes the stock and returns the order. */
+    ObjectNode checkout(HttpServletRequest request, CheckoutRequest body);
 }

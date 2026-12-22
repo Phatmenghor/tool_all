@@ -2968,6 +2968,20 @@
     "upload": false
   },
   {
+    "id": "get_api_v1_sandbox_export",
+    "method": "GET",
+    "path": "/api/v1/sandbox/export",
+    "description": "Exports every personal change of your sandbox. Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
     "id": "get_api_v1_sandbox_statistics",
     "method": "GET",
     "path": "/api/v1/sandbox/statistics",
@@ -4461,6 +4475,23 @@
     ],
     "query": [],
     "example": {},
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_sandbox_restore",
+    "method": "POST",
+    "path": "/api/v1/sandbox/restore",
+    "description": "Brings one default record back to how it was. Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "resource": "ecommerce/products",
+      "id": 1
+    },
     "upload": false
   },
   {

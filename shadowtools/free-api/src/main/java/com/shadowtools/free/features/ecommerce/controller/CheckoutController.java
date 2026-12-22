@@ -1,9 +1,9 @@
 package com.shadowtools.free.features.ecommerce.controller;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.shadowtools.free.features.ecommerce.dto.request.CheckoutRequest;
 import com.shadowtools.free.features.ecommerce.service.CheckoutService;
 import com.shadowtools.free.shared.dto.ApiResponse;
-import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,9 +19,7 @@ public class CheckoutController {
     private final CheckoutService service;
 
     @PostMapping
-    @Operation(operationId = "post_api_v1_ecommerce_checkout")
-    public ResponseEntity<? extends ApiResponse<?>> create(
-            @RequestBody(required = false) ObjectNode body, HttpServletRequest request) {
-        return service.execute(body, request);
+    public ResponseEntity<ApiResponse<ObjectNode>> create(@RequestBody(required = false) CheckoutRequest body, HttpServletRequest request) {
+        return ApiResponse.ok(service.checkout(request, body), 201, "Order created successfully");
     }
 }
