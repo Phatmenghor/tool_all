@@ -1,10 +1,11 @@
-/* Curated Document & Office Tools (7 CLIENT_SIDE; powerpoint-to-images remains SERVER_WORKER). */
+/* Curated Document & Office Tools (all 8 CLIENT_SIDE). */
 import catalog from "../specs/document-office-tools.json";
 import { pickSlugs } from "../shared/report";
 import { xkitEngine } from "../shared/xkit";
 import { CLIENT_CATALOG_SLUGS } from "../slugs";
 import { CONVERT_HANDLERS } from "./convert";
 import { EXCEL_HANDLERS } from "./excel";
+import { PPTX_HANDLERS } from "./pptx";
 import { WORD_HANDLERS } from "./word";
 
 export const OFFICE_ENGINES = pickSlugs(
@@ -12,6 +13,7 @@ export const OFFICE_ENGINES = pickSlugs(
     ...WORD_HANDLERS,
     ...EXCEL_HANDLERS,
     ...CONVERT_HANDLERS,
+    ...PPTX_HANDLERS,
   }),
   CLIENT_CATALOG_SLUGS["document-office-tools"],
 );

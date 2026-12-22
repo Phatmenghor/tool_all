@@ -122,7 +122,8 @@ class ToolUsabilityTest extends AbstractApiTest {
                         "pdf-to-png",
                         "rotate-pdf",
                         "powerpoint-to-pdf",
-                        "heic-to-jpg")) {
+                        "heic-to-jpg",
+                        "powerpoint-to-images")) {
             String bodyStr =
                     mvc.perform(get("/api/v1/public/tools/" + slug))
                             .andExpect(status().isOk())
@@ -132,16 +133,6 @@ class ToolUsabilityTest extends AbstractApiTest {
             var data = mapper.readTree(bodyStr).path("data").path("tool");
             assertThat(data.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
             assertThat(data.path("engineCode").asText()).isEqualTo(slug);
-        }
-        for (String slug : Set.of("powerpoint-to-images")) {
-            String bodyStr =
-                    mvc.perform(get("/api/v1/public/tools/" + slug))
-                            .andExpect(status().isOk())
-                            .andReturn()
-                            .getResponse()
-                            .getContentAsString();
-            var data = mapper.readTree(bodyStr).path("data").path("tool");
-            assertThat(data.path("strategy").asText()).isEqualTo("SERVER_WORKER");
         }
     }
 }

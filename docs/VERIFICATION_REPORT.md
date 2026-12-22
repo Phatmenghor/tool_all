@@ -9,10 +9,10 @@ Only counts from commands run in this session are given. Anything not run is mar
 |---|---|---|
 | free-api | `mvn test` in `shadowtools/free-api` | 245 tests, 0 failures, 0 errors, 0 skipped |
 | free-api endpoint coverage | `EndpointCoverageTest` | 275 public operations answered, no 5xx and no unrouted paths |
-| frontend | `npx vitest run`, run twice in a row | both runs: 109 files, 1,136 tests passed; no timeouts (`heic-preview`, `office-preview` stable) |
+| frontend | `npx vitest run` | two clean runs in a row (109 files, 1,136 tests); after the PowerPoint change one more run: 110 files, 1,142 tests passed |
 | frontend type check | `tsc --noEmit` | no errors in `src` (the only errors are in the stale, git-ignored `.next/types`) |
 | frontend lint | `eslint src` | 0 errors, 190 warnings (193 before 3 safe auto-fixes) |
-| shadowtools backend | `mvn test` | **not verified** (not run this session) |
+| shadowtools backend | `mvn test` | 0 failures, 0 errors (run after the PowerPoint change) |
 | worker | tests | **not verified** |
 
 `/internal/settings` (GET and PUT, 2 operations) is the service-bridge route, guarded by the service token, so it stays out of the public docs. That is why 277 operations are exposed and 275 are public.
@@ -40,6 +40,14 @@ free-api generates its sample images locally and serves a bundled video, so it h
 2. `docker-compose.yml`: the `free-api` service did not set `SPRING_PROFILES_ACTIVE=prod`, so it used the `local` profile and connected to `localhost:5432` inside the container. Fixed. Also added an optional `SWAGGER_ENABLED` passthrough (default `false`). With it off, the UI correctly falls back to the saved contract and shows "API unavailable".
 3. `.env` (local, git-ignored): added `FREE_BRIDGE` (required in prod, was missing) and `SWAGGER_ENABLED=true`.
 4. Three lint warnings auto-fixed.
+
+## PowerPoint to Images moved to the browser (requested)
+
+`powerpoint-to-images` is now `CLIENT_SIDE` (291 client tools, 1 `SERVER_API` free-api, 0 `SERVER_WORKER`). The free-api playground was left unchanged.
+- Frontend: `pptxToImages` in `office-to-pdf.ts` (pptx-preview + html2canvas), handler in `client/office/pptx.ts`, PNG or JPG, DPI 50-200, slide range, ZIP of `slide-NNN.png|jpg`.
+- Backend: migration V52 sets the strategy, V53 rewrites the page copy that said LibreOffice on the server. The worker and its `powerpoint_to_images` code were kept; the job-pipeline tests switch the tool to the worker strategy for the test and restore it.
+- Checked in the browser with `testing/images/document-office-tools/powerpoint-to-images.pptx`: 2 slides came out as `slide-001.png` and `slide-002.png` in about 1 s, title and shapes drawn.
+- Limits: browser drawing is not LibreOffice, so fonts, charts and effects can differ. A deck generated with pptxgenjs showed "This presentation has no slides." in this tool and in the existing PowerPoint to PDF tool (cause not found, so not fixed). JPG output, a custom DPI and the slide range were not run in the browser; unit tests only cover input validation.
 
 ## Still open
 

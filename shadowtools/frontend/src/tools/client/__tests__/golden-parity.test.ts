@@ -22,8 +22,8 @@ type Case = {
   error?: { code: string; message: string };
   volatile?: boolean;
 };
-/** Tools checked by their own test with a real sample (a 1 MB photo is too big to keep inside a golden file). */
-const OWN_TEST = new Set(["heic-to-jpg", "jwt-generator"]);
+/** Tools checked by their own test: a 1 MB photo is too big for a golden file, and slide drawing needs a real browser (no Python worker twin). */
+const OWN_TEST = new Set(["heic-to-jpg", "jwt-generator", "powerpoint-to-images"]);
 type Golden = { catalog: ClientCatalog; generatedAt: string; cases: Case[] };
 
 const FILES = import.meta.glob<Golden>("../*/__tests__/golden.json", { eager: true, import: "default" });

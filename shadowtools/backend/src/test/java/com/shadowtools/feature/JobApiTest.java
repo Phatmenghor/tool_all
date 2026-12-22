@@ -13,6 +13,7 @@ import com.shadowtools.features.jobs.service.JobService;
 import com.shadowtools.support.AbstractApiTest;
 import com.shadowtools.support.WorkerStubs;
 import org.hamcrest.Matchers;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +42,13 @@ class JobApiTest extends AbstractApiTest {
     @BeforeEach
     void enableRenderer() {
         WORKER.respond(WorkerStubs.ok());
+        // powerpoint-to-images runs in the browser now; the worker pipeline is tested through it
+        useWorkerStrategy("powerpoint-to-images");
+    }
+
+    @AfterEach
+    void restoreBrowserStrategy() {
+        useBrowserStrategy("powerpoint-to-images");
     }
 
     @Test

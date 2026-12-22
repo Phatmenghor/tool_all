@@ -59,6 +59,7 @@ public abstract class AbstractApiTest {
 
     @Autowired protected MockMvc mvc;
     @Autowired protected ObjectMapper json;
+    @Autowired protected org.springframework.jdbc.core.JdbcTemplate jdbc;
     protected String adminToken;
 
     @BeforeEach
@@ -66,6 +67,18 @@ public abstract class AbstractApiTest {
         WORKER.requests.clear();
         WORKER.respond(WorkerStubs.rendererUnavailable());
         if (adminToken == null) adminToken = login(ADMIN_EMAIL, ADMIN_PASSWORD);
+    }
+
+    /**
+     * The catalog now serves every tool in the browser, but the worker job pipeline still has to be tested.
+     * This runs one tool through the worker for a test; undo it with {@link #useBrowserStrategy(String)}.
+     */
+    protected void useWorkerStrategy(String slug) {
+        jdbc.update("UPDATE tool_definitions SET strategy = 'SERVER_WORKER' WHERE slug = ?", slug);
+    }
+
+    protected void useBrowserStrategy(String slug) {
+        jdbc.update("UPDATE tool_definitions SET strategy = 'CLIENT_SIDE' WHERE slug = ?", slug);
     }
 
     protected String login(String email, String password) throws Exception {

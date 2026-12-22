@@ -438,6 +438,7 @@ class CatalogApiTest extends AbstractApiTest {
                     "jpg-to-png",
                     "image-editor",
                     "word-to-txt",
+                    "powerpoint-to-images",
                     "clean-csv-data",
                     "create-zip-archive",
                     "color-picker-inspector",
@@ -452,20 +453,10 @@ class CatalogApiTest extends AbstractApiTest {
             assertThat(t.path("strategy").asText()).as(clientSlug).isEqualTo("CLIENT_SIDE");
             assertThat(t.path("usable").asBoolean()).as(clientSlug).isTrue();
         }
-        // the one tool that still needs the server
-        for (String serverSlug : new String[] {"powerpoint-to-images"}) {
-            JsonNode t =
-                    body(mvc.perform(get("/api/v1/public/tools/" + serverSlug))
-                                    .andExpect(status().isOk())
-                                    .andReturn())
-                            .path("data")
-                            .path("tool");
-            assertThat(t.path("strategy").asText()).as(serverSlug).isEqualTo("SERVER_WORKER");
-        }
     }
 
     /**
-     * catalog slug -> {CLIENT_SIDE, SERVER_WORKER} after flagship catalog curation (V45 + V46).
+     * catalog slug -> {CLIENT_SIDE, SERVER_WORKER} after flagship catalog curation (V45, V46, V52).
      */
     private static final Map<String, int[]> STRATEGY_BY_CATALOG =
             Map.ofEntries(
@@ -475,7 +466,7 @@ class CatalogApiTest extends AbstractApiTest {
                     Map.entry("video-tools", new int[] {10, 0}),
                     Map.entry("audio-tools", new int[] {8, 0}),
                     Map.entry("text-tools", new int[] {8, 0}),
-                    Map.entry("document-office-tools", new int[] {7, 1}),
+                    Map.entry("document-office-tools", new int[] {8, 0}),
                     Map.entry("file-archive-tools", new int[] {7, 0}),
                     Map.entry("data-csv-tools", new int[] {6, 0}),
                     Map.entry("qr-barcode-tools", new int[] {6, 0}),
@@ -522,8 +513,8 @@ class CatalogApiTest extends AbstractApiTest {
                 .containsExactlyInAnyOrderElementsOf(STRATEGY_BY_CATALOG.keySet());
         STRATEGY_BY_CATALOG.forEach(
                 (cat, want) -> assertThat(actual.get(cat)).as(cat).containsExactly(want));
-        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(290);
-        assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(2);
+        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(291);
+        assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(1);
     }
 
     @Test

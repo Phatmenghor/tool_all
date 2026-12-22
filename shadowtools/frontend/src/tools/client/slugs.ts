@@ -151,6 +151,7 @@ export const CLIENT_CATALOG_SLUGS = {
     "merge-excel-workbooks",
     "split-excel-sheets",
     "remove-office-metadata",
+    "powerpoint-to-images",
   ],
   "json-tools": [
     "json-to-typescript",

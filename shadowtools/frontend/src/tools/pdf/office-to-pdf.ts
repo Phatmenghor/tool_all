@@ -106,6 +106,90 @@ export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfO
   }
 }
 
+export interface PptxImageOptions {
+  format: "png" | "jpg";
+  dpi: number;
+  firstSlide: number;
+  lastSlide: number; // 0 = to the end
+}
+
+export interface PptxSlideImage {
+  /** 1-based slide number in the presentation */
+  number: number;
+  blob: Blob;
+}
+
+const PPTX_MAX_SLIDES = 500;
+const PPTX_MAX_PER_JOB = 100;
+const PPTX_MAX_EDGE_PX = 6000;
+
+/** Draw the chosen slides of a .pptx in the browser and return one picture per slide. */
+export async function pptxToImages(buf: ArrayBuffer, opt: PptxImageOptions): Promise<{ total: number; images: PptxSlideImage[] }> {
+  const [{ init }, { default: html2canvas }] = await Promise.all([import("pptx-preview"), import("html2canvas")]);
+
+  const host = document.createElement("div");
+  host.setAttribute("aria-hidden", "true");
+  host.style.cssText = `position:fixed;left:-20000px;top:0;width:${SLIDE_PX}px;background:#fff;pointer-events:none;`;
+  document.body.appendChild(host);
+  try {
+    // the deck's own slide shape decides the height (16:9 unless the file says otherwise)
+    const size = await slideSize(buf);
+    const viewer = init(host, { width: SLIDE_PX, height: Math.round(SLIDE_PX * size.ratio), mode: "list" });
+    try {
+      await viewer.preview(buf);
+    } catch {
+      throw new Error("This PowerPoint file could not be read. It may be damaged or password protected.");
+    }
+    host.querySelectorAll<HTMLElement>("*").forEach((el) => { if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`; });
+    await loadFontsFor(host.textContent ?? "");
+    if (document.fonts?.ready) await document.fonts.ready;
+
+    const slides = Array.from(host.querySelectorAll<HTMLElement>(".pptx-preview-slide-wrapper"));
+    const total = slides.length;
+    if (!total) throw new Error("This presentation has no slides.");
+    if (total > PPTX_MAX_SLIDES) throw new Error(`This presentation has more than ${PPTX_MAX_SLIDES} slides.`);
+
+    // the slide range, checked against the per-run cap
+    const first = Math.max(1, opt.firstSlide);
+    const last = Math.min(opt.lastSlide || total, total);
+    if (first > last) throw new Error(`This presentation has ${total} slides; the first slide must not come after the last.`);
+    if (last - first + 1 > PPTX_MAX_PER_JOB) throw new Error(`Convert at most ${PPTX_MAX_PER_JOB} slides at a time. Use the first / last slide options for the rest.`);
+
+    // dpi is pixels per inch of the real slide; the slide is drawn SLIDE_PX wide
+    const widthPx = size.inches * opt.dpi;
+    if (widthPx > PPTX_MAX_EDGE_PX || widthPx * size.ratio > PPTX_MAX_EDGE_PX) throw new Error("These slides are too large to draw at this resolution. Lower the DPI.");
+    const scale = widthPx / SLIDE_PX;
+
+    // charts draw after the first frame
+    await new Promise((r) => setTimeout(r, 400));
+
+    const mime = opt.format === "jpg" ? "image/jpeg" : "image/png";
+    const images: PptxSlideImage[] = [];
+    for (let n = first; n <= last; n++) {
+      const canvas = await html2canvas(slides[n - 1], { scale, backgroundColor: "#ffffff", logging: false });
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, 0.88));
+      canvas.width = canvas.height = 0; // release the bitmap
+      if (!blob) throw new Error("A slide could not be turned into a picture.");
+      images.push({ number: n, blob });
+    }
+    return { total, images };
+  } finally {
+    host.remove();
+  }
+}
+
+/** Slide width in inches and height / width, read from the file (defaults to 13.33 in, 16:9). */
+async function slideSize(buf: ArrayBuffer): Promise<{ inches: number; ratio: number }> {
+  try {
+    const { default: JSZip } = await import("jszip");
+    const zip = await JSZip.loadAsync(buf);
+    const xml = await zip.file("ppt/presentation.xml")?.async("string");
+    const m = xml?.match(/<p:sldSz[^>]*\bcx="(\d+)"[^>]*\bcy="(\d+)"/);
+    if (m && Number(m[1]) > 0) return { inches: Number(m[1]) / 914400, ratio: Number(m[2]) / Number(m[1]) };
+  } catch { /* fall through */ }
+  return { inches: 13.333, ratio: 9 / 16 };
+}
+
 /** height / width of the slides, read from the file (defaults to 16:9). */
 async function slideRatio(buf: ArrayBuffer): Promise<number> {
   try {

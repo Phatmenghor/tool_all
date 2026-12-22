@@ -12,6 +12,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.support.AbstractApiTest;
 import com.shadowtools.support.WorkerStubs;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -25,6 +27,17 @@ import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequ
 class AdminToolPreviewApiTest extends AbstractApiTest {
 
     @Autowired ToolDefinitionRepository toolRepository;
+
+    @BeforeEach
+    void runThroughTheWorker() {
+        // powerpoint-to-images runs in the browser now; the worker preview path is tested through it
+        useWorkerStrategy("powerpoint-to-images");
+    }
+
+    @AfterEach
+    void restoreBrowserStrategy() {
+        useBrowserStrategy("powerpoint-to-images");
+    }
 
     private MockMultipartHttpServletRequestBuilder previewJob(
             String tool, MockMultipartFile... files) {
