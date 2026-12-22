@@ -9,6 +9,7 @@ const loaders = {
   groups: fetchAllAdminGroups,
 };
 
+/** Loads every page of the requested classification for a locale. */
 export function loadAllClassifications(kind: keyof typeof loaders, locale: Locale, signal: AbortSignal) {
   return loaders[kind](locale, signal);
 }

@@ -1,6 +1,6 @@
 package com.shadowtools.features.auth.specification;
 
-import com.shadowtools.features.auth.dto.RoleDtos.RoleFilterRequest;
+import com.shadowtools.features.auth.dto.filter.RoleFilterRequest;
 import com.shadowtools.features.auth.models.Role;
 import com.shadowtools.shared.specification.BaseSpecification;
 import org.springframework.data.jpa.domain.Specification;

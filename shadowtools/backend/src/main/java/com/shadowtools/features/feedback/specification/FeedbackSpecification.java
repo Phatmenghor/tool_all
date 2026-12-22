@@ -1,6 +1,6 @@
 package com.shadowtools.features.feedback.specification;
 
-import com.shadowtools.features.feedback.dto.FeedbackDtos.FeedbackFilterRequest;
+import com.shadowtools.features.feedback.dto.filter.FeedbackFilterRequest;
 import com.shadowtools.features.feedback.models.ToolFeedback;
 import com.shadowtools.shared.specification.BaseSpecification;
 import org.springframework.data.jpa.domain.Specification;

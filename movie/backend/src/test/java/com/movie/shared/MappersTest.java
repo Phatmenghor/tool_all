@@ -47,11 +47,11 @@ class MappersTest {
             new UserResponseAssembler(new ObjectMapper(), Mappers.getMapper(UserMapper.class));
 
     private static Map<String, Object> userRow(
-            String displayName, String role, boolean enabled, String profile) {
+            String fullName, String role, boolean enabled, String profile) {
         var row = new HashMap<String, Object>();
         row.put("public_id", UUID.randomUUID());
         row.put("email", "jane.doe@movie.local");
-        row.put("display_name", displayName);
+        row.put("full_name", fullName);
         row.put("role", role);
         row.put("role_name", "Role name");
         row.put("status", enabled ? "ACTIVE" : "INACTIVE");
@@ -77,7 +77,7 @@ class MappersTest {
         row.put("cover_url", "/c");
         var user = assembler.toResponse(row);
 
-        assertEquals("Jane", user.getDisplayName());
+        assertEquals("Jane", user.getFullName());
         assertEquals(EntityStatus.ACTIVE, user.getStatus());
         assertTrue(user.isAdminAccess() && user.isHasPassword());
         assertEquals("LOCAL", user.getAuthProvider());
@@ -92,7 +92,7 @@ class MappersTest {
     @Test
     void userAssemblerDerivesNameStatusAndAdminAccess() {
         var disabled = assembler.toResponse(userRow(null, "ADMIN", false, "{}"));
-        assertEquals("jane.doe", disabled.getDisplayName());
+        assertEquals("jane.doe", disabled.getFullName());
         assertEquals(EntityStatus.INACTIVE, disabled.getStatus());
         assertFalse(disabled.isAdminAccess());
         assertNull(disabled.getAvatarUrl());

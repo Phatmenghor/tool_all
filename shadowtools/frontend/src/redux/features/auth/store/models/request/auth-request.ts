@@ -5,12 +5,12 @@ export interface LoginCredentialsRequest {
 
 export interface RegisterRequest {
   email: string;
-  displayName: string;
+  fullName: string;
   password: string;
 }
 
 export interface UpdateProfileRequest {
-  displayName?: string;
+  fullName?: string;
   avatarUrl?: string;
   coverUrl?: string;
   description?: string;

@@ -1,6 +1,6 @@
 package com.shadowtools.features.jobs.mapper;
 
-import com.shadowtools.features.jobs.dto.JobDtos.JobResponse;
+import com.shadowtools.features.jobs.dto.response.JobResponse;
 import com.shadowtools.features.jobs.models.ProcessingJob;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

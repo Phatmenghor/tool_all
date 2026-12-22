@@ -22,12 +22,18 @@ class ProfileConfigurationTest {
                             AutoConfigurations.of(PropertyPlaceholderAutoConfiguration.class))
                     .withUserConfiguration(
                             PropertyBinding.class,
+                            RateLimitBinding.class,
                             JWTGenerator.class,
                             ProductionSecretsConfig.class);
 
     @ParameterizedTest
-    @CsvSource({"local, localhost", "dev, localhost", "prod, localhost"})
-    void profilesBindSharedSettingsAndResolveDatabaseUrl(String profile, String databaseHost) {
+    @CsvSource({
+        "local, localhost, local-shadowtools-media-key",
+        "dev, localhost, local-shadowtools-media-key",
+        "prod, prod-db, test-media-key"
+    })
+    void profilesBindSharedSettingsAndResolveDatabaseUrl(
+            String profile, String databaseHost, String mediaKey) {
         ApplicationContextRunner profileContext = profile.equals("prod") ? production() : context;
         profileContext
                 .withPropertyValues("spring.profiles.active=" + profile)
@@ -35,12 +41,15 @@ class ProfileConfigurationTest {
                         result -> {
                             assertThat(result).hasNotFailed();
                             AppProperties app = result.getBean(AppProperties.class);
+                            assertThat(app.getMedia().getKey()).isEqualTo(mediaKey);
                             assertThat(app.getInit().getCreateAdmin()).isTrue();
                             assertThat(app.getInit().getAdminEmail())
                                     .isEqualTo("phatmenghor19@gmail.com");
                             assertThat(app.getInit().getAdminPassword()).isEqualTo("88889999");
-                            assertThat(app.getRateLimit().getEnabled())
-                                    .isEqualTo(profile.equals("prod"));
+                            RateLimitProperties limits = result.getBean(RateLimitProperties.class);
+                            assertThat(limits.isEnabled()).isTrue();
+                            assertThat(limits.getRoutes()).containsKey("POST /api/v1/auth/login");
+                            assertThat(limits.getFallback().getRequests()).isEqualTo(120);
                             assertThat(result.getEnvironment().getProperty("spring.datasource.url"))
                                     .isEqualTo(
                                             "jdbc:postgresql://"
@@ -81,11 +90,16 @@ class ProfileConfigurationTest {
         return context.withPropertyValues(
                 "spring.profiles.active=prod",
                 "spring.datasource.password=test-db-password",
-                "app.media.key=test-media-key",
+                "DB_HOST=prod-db",
+                "MEDIA_KEY=test-media-key",
                 "app.site.ip-hash-salt=test-salt",
                 "app.worker.api-key=" + "w".repeat(32),
                 "jwt.secret=" + "j".repeat(64));
     }
+
+    @Configuration(proxyBeanMethods = false)
+    @EnableConfigurationProperties(RateLimitProperties.class)
+    static class RateLimitBinding {}
 
     @Configuration(proxyBeanMethods = false)
     @EnableConfigurationProperties(AppProperties.class)

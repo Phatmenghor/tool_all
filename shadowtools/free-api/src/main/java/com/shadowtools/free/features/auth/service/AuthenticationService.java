@@ -7,6 +7,7 @@ import com.shadowtools.free.features.auth.dto.response.PasswordResetResponse;
 import com.shadowtools.free.features.auth.dto.response.TokenResponse;
 import com.shadowtools.free.features.sandbox.repository.ResourceRepository;
 import com.shadowtools.free.shared.dto.ApiResponse;
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.util.Locale;
 import java.util.Map;
@@ -41,7 +42,7 @@ public class AuthenticationService {
     public void password(long box, long user, String value) {
         require(
                 value.length() >= 8
-                        && value.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= 72,
+                        && value.getBytes(StandardCharsets.UTF_8).length <= 72,
                 400,
                 "PASSWORD_LENGTH");
         clear(box, user);

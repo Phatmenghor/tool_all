@@ -1,16 +1,22 @@
 package com.shadowtools.feature;
 
-import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.support.AbstractApiTest;
+import com.shadowtools.support.WorkerStubs;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
  * Admin preview & live test must reach tools that are NOT public, without ever loosening the public
@@ -51,7 +57,7 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
 
     @Test
     void plannedToolIsPreviewableByAdminButStillHiddenAndRejectedPublicly() throws Exception {
-        WORKER.respond(com.shadowtools.support.WorkerStubs.ok());
+        WORKER.respond(WorkerStubs.ok());
         setStatus("powerpoint-to-images", "PLANNED");
         try {
             mvc.perform(admin(get("/api/v1/admin/tools/preview/powerpoint-to-images")))
@@ -84,7 +90,7 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
 
     @Test
     void previewJobReportsToolUnavailableWhenTheEngineIsMissingOnTheWorker() throws Exception {
-        WORKER.respond(com.shadowtools.support.WorkerStubs.rendererUnavailable());
+        WORKER.respond(WorkerStubs.rendererUnavailable());
         // the worker reports powerpoint-to-images (SERVER_WORKER) as unavailable
         mvc.perform(admin(get("/api/v1/admin/tools/preview/powerpoint-to-images")))
                 .andExpect(status().isOk())

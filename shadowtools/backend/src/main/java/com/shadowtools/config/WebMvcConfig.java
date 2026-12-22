@@ -1,69 +1,63 @@
 package com.shadowtools.config;
 
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.deser.std.StdScalarDeserializer;
+import com.fasterxml.jackson.databind.deser.std.StringDeserializer;
+import com.fasterxml.jackson.databind.module.SimpleModule;
+import java.beans.PropertyEditorSupport;
+import java.io.IOException;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.beans.PropertyEditorSupport;
-
-/**
- * Global Spring MVC configuration that trims whitespace from all {@code @RequestParam},
- * {@code @PathVariable}, and form-field {@code String} values.
- *
- * <p>Behaviour:
- *
- * <ul>
- *   <li>{@code ?name=+%20hello%20+} → {@code "hello"}
- *   <li>{@code ?name=+++} (blank) → {@code null}
- *   <li>Missing param ({@code null}) → {@code null}
- * </ul>
- */
+/** Global Spring MVC and Jackson configuration that trims incoming request strings. */
 @Configuration
 public class WebMvcConfig implements WebMvcConfigurer {
 
-    /**
-     * Applies a global {@link StringTrimmerEditor} to every controller via
-     * {@code @RestControllerAdvice}, so no per-controller {@code @InitBinder} is needed.
-     */
+    /** Trims query, path and form strings globally via {@code @InitBinder}. */
     @RestControllerAdvice
     static class GlobalInitBinder {
 
-        /** Registers the string editor used by Spring MVC data binding. */
         @InitBinder
         public void initBinder(WebDataBinder binder) {
-            // emptyAsNull=true: blank/whitespace-only strings become null
-            binder.registerCustomEditor(String.class, new StringTrimmerEditor(true));
+            binder.registerCustomEditor(
+                    String.class,
+                    new PropertyEditorSupport() {
+                        @Override
+                        public void setAsText(String text) {
+                            if (text == null) {
+                                setValue(null);
+                                return;
+                            }
+                            String trimmed = text.strip();
+                            setValue(trimmed.isEmpty() ? null : trimmed);
+                        }
+                    });
         }
     }
 
-    /**
-     * Lightweight property editor that trims a String and optionally converts blank strings to
-     * {@code null}.
-     */
-    private static class StringTrimmerEditor extends PropertyEditorSupport {
+    /** Trims JSON request-body string fields globally via Jackson. */
+    @Bean
+    SimpleModule stringTrimmingModule() {
+        var module = new SimpleModule();
+        module.addDeserializer(String.class, new TrimmingStringDeserializer());
+        return module;
+    }
 
-        private final boolean emptyAsNull;
-
-        StringTrimmerEditor(boolean emptyAsNull) {
-            this.emptyAsNull = emptyAsNull;
+    private static final class TrimmingStringDeserializer extends StdScalarDeserializer<String> {
+        private TrimmingStringDeserializer() {
+            super(String.class);
         }
 
         @Override
-        public void setAsText(String text) {
-            if (text == null) {
-                setValue(null);
-                return;
-            }
-            String trimmed = text.trim();
-            setValue((emptyAsNull && trimmed.isEmpty()) ? null : trimmed);
-        }
-
-        @Override
-        public String getAsText() {
-            Object value = getValue();
-            return value != null ? value.toString() : "";
+        public String deserialize(JsonParser parser, DeserializationContext context)
+                throws IOException {
+            String value = StringDeserializer.instance.deserialize(parser, context);
+            return value == null ? null : value.strip();
         }
     }
 }

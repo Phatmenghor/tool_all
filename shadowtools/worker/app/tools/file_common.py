@@ -1,5 +1,7 @@
 """Bound ZIP inputs and create safe slide-image archives."""
+
 from __future__ import annotations
+
 import io
 import os
 import re

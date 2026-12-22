@@ -1,5 +1,6 @@
 package com.shadowtools.support;
 
+import com.sun.net.httpserver.Headers;
 import com.sun.net.httpserver.HttpServer;
 import lombok.AllArgsConstructor;
 import lombok.Value;
@@ -19,7 +20,7 @@ public class StubHttpServer implements AutoCloseable {
         String method;
         String uri;
         String body;
-        com.sun.net.httpserver.Headers headers;
+        Headers headers;
     }
 
     @Value

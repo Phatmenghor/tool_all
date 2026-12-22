@@ -41,7 +41,7 @@ function LoginForm() {
 
   function finishLogin(user: UserResponseModel) {
     showToast.success(
-      t("authentication.welcomeUser", { name: user.displayName }),
+      t("authentication.welcomeUser", { name: user.fullName }),
     );
     router.replace(
       resolvePostLoginRedirect(searchParams.get("next"), canAccessAdmin(user)),

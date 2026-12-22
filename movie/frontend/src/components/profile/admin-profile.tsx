@@ -23,7 +23,7 @@ export function AdminProfile() {
   const router = useRouter();
   const { currentUser, dispatch } = useAuthState();
   const [confirm, setConfirm] = useState(false);
-  const name = currentUser?.displayName || t("roles.builtin.ADMIN");
+  const name = currentUser?.fullName || t("roles.builtin.ADMIN");
 
   const logout = async () => {
     setConfirm(false);

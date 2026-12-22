@@ -36,8 +36,8 @@ describe("users thunks", () => {
     expect(api.get).toHaveBeenCalledWith("/api/v1/admin/users/9", { signal: undefined });
     await run(createUserService as never, { email: "a@b.co" });
     expect(api.post).toHaveBeenCalledWith("/api/v1/admin/users", { email: "a@b.co" });
-    await run(updateUserService as never, { userId: "3", userData: { displayName: "x" } });
-    expect(api.put).toHaveBeenCalledWith("/api/v1/admin/users/3", { displayName: "x" });
+    await run(updateUserService as never, { userId: "3", userData: { fullName: "x" } });
+    expect(api.put).toHaveBeenCalledWith("/api/v1/admin/users/3", { fullName: "x" });
     await run(deleteUserService as never, "4");
     expect(api.delete).toHaveBeenCalledWith("/api/v1/admin/users/4");
   });

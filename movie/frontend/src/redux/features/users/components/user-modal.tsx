@@ -43,7 +43,7 @@ type Props = {
 
 const EMPTY: UserFormData = {
   email: "",
-  displayName: "",
+  fullName: "",
   password: "",
   role: "",
   phoneNumber: "",
@@ -106,7 +106,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
         reset({
           id: u.id,
           email: u.email,
-          displayName: u.displayName,
+          fullName: u.fullName,
           role: u.role,
           status: u.status,
           phoneNumber: u.phoneNumber ?? "",
@@ -135,7 +135,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
         await dispatch(
           createUserService({
             email: data.email,
-            displayName: data.displayName,
+            fullName: data.fullName,
             password: data.password ?? "",
             role: data.role,
             ...profile,
@@ -147,7 +147,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
           updateUserService({
             userId: data.id!,
             userData: {
-              displayName: data.displayName,
+              fullName: data.fullName,
               role: data.role,
               status: data.status,
               ...profile,
@@ -192,11 +192,11 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
           />
           <TextField
             control={control}
-            name="displayName"
+            name="fullName"
             label={t("common.name")}
             disabled={busy}
             required
-            error={err("displayName")}
+            error={err("fullName")}
           />
           {isCreate && (
             <PasswordField

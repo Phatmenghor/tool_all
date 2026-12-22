@@ -28,7 +28,7 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
     setBusy(true);
     try {
       setNewPassword(await dispatch(resetUserPasswordService(user.id)).unwrap());
-      showToast.success(`Password reset for ${user.displayName}`);
+      showToast.success(`Password reset for ${user.fullName}`);
     } catch (e) {
       showToast.error((e as string) || "Could not reset the password");
     } finally {
@@ -70,10 +70,10 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
         ) : (
           <div className="space-y-4">
             <p className="text-sm">
-              This sets <span className="font-semibold">{user.displayName}</span>&apos;s password to the <span className="font-semibold">default password</span>. Their current password will stop working immediately.
+              This sets <span className="font-semibold">{user.fullName}</span>&apos;s password to the <span className="font-semibold">default password</span>. Their current password will stop working immediately.
             </p>
             <DetailSection title="User">
-              <DetailItem label="Name" value={user.displayName} />
+              <DetailItem label="Name" value={user.fullName} />
               <DetailItem label="Email" value={user.email} />
             </DetailSection>
           </div>

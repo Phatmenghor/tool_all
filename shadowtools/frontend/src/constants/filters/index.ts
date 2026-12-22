@@ -34,16 +34,6 @@ export const TOOL_STRATEGY_OPTIONS: FilterOption[] = [
 ];
 export const TOOL_STRATEGY_FILTER = withAll("All runtimes", TOOL_STRATEGY_OPTIONS);
 
-/* ── audit logs ── */
-export const AUDIT_ACTION_FILTER = withAll("All actions", opts(["CREATE", "UPDATE", "DELETE", "LOGIN", "RESET_PASSWORD"]));
-export const AUDIT_ENTITY_FILTER = withAll("All entities", [
-  { value: "USER", label: "User" },
-  { value: "ROLE", label: "Role" },
-  { value: "TOOL", label: "Tool" },
-  { value: "TOOL_CATEGORY", label: "Category" },
-  { value: "SETTING", label: "Setting" },
-]);
-
 /** Drops the "ALL" placeholder so a filter is only sent to the API when it is really selected. */
 export const filterParam = (value?: string | null): string | undefined => (!value || value === ALL ? undefined : value);
 

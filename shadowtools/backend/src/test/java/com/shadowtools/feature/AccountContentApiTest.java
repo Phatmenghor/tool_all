@@ -1,14 +1,19 @@
 package com.shadowtools.feature;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.shadowtools.support.AbstractApiTest;
-import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import java.util.Map;
+import java.util.UUID;
 
 class AccountContentApiTest extends AbstractApiTest {
 
@@ -49,7 +54,7 @@ class AccountContentApiTest extends AbstractApiTest {
         mvc.perform(get("/api/v1/account/favorites")).andExpect(status().isUnauthorized());
         mvc.perform(
                         bearer(
-                                put("/api/v1/account/favorites/" + java.util.UUID.randomUUID()),
+                                put("/api/v1/account/favorites/" + UUID.randomUUID()),
                                 u.get("token")))
                 .andExpect(status().isNotFound());
     }

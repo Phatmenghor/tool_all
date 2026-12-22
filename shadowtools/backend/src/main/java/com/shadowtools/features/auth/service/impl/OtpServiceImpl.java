@@ -1,11 +1,17 @@
 package com.shadowtools.features.auth.service.impl;
 
 import com.shadowtools.exception.BusinessException;
+import com.shadowtools.features.auth.dto.request.OtpSendRequest;
+import com.shadowtools.features.auth.dto.request.OtpVerifyRequest;
+import com.shadowtools.features.auth.dto.response.OtpSendResponse;
+import com.shadowtools.features.auth.dto.response.OtpVerifyResponse;
+import com.shadowtools.features.middleware.mail.service.EmailService;
 import com.shadowtools.features.auth.service.OtpService;
+import com.shadowtools.shared.component.SecretGenerator;
+import com.shadowtools.shared.constants.AuthConstants;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Base64;
@@ -26,23 +32,64 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class OtpServiceImpl implements OtpService {
     private static final String P = "shadowtools:otp:";
-    private static final SecureRandom RANDOM = new SecureRandom();
 
     private final StringRedisTemplate redis; // null when Redis is not available
+    private final EmailService emailService;
+    private final SecretGenerator secretGenerator;
     private final Clock clock;
     private final MemoryStore memory;
     private volatile long redisRetryAt = 0;
 
     @Autowired
-    public OtpServiceImpl(ObjectProvider<StringRedisTemplate> redis) {
-        this(redis.getIfAvailable(), Clock.systemUTC());
+    public OtpServiceImpl(
+            ObjectProvider<StringRedisTemplate> redis,
+            ObjectProvider<EmailService> emailService,
+            SecretGenerator secretGenerator) {
+        this(
+                redis.getIfAvailable(),
+                emailService.getIfAvailable(),
+                secretGenerator,
+                Clock.systemUTC());
     }
 
     /** For tests: no Redis (or a given one) and a controllable clock. */
     OtpServiceImpl(StringRedisTemplate redis, Clock clock) {
+        this(redis, null, new SecretGenerator(), clock);
+    }
+
+    private OtpServiceImpl(
+            StringRedisTemplate redis,
+            EmailService emailService,
+            SecretGenerator secretGenerator,
+            Clock clock) {
         this.redis = redis;
+        this.emailService = emailService;
+        this.secretGenerator = secretGenerator;
         this.clock = clock;
         this.memory = new MemoryStore(clock);
+    }
+
+    @Override
+    public OtpSendResponse send(OtpSendRequest request) {
+        IssuedOtp otp = issue(request.getEmail(), request.getPurpose());
+        try {
+            String delivery =
+                    emailService.sendOtpEmail(
+                            request.getEmail().trim().toLowerCase(),
+                            otp.getCode(),
+                            request.getPurpose(),
+                            otp.getExpiresInSeconds() / 60);
+            return new OtpSendResponse(true, otp.getExpiresInSeconds(), delivery);
+        } catch (RuntimeException e) {
+            discard(request.getEmail(), request.getPurpose());
+            throw e;
+        }
+    }
+
+    @Override
+    public OtpVerifyResponse verify(OtpVerifyRequest request) {
+        verify(request.getEmail(), request.getCode(), request.getPurpose());
+        return new OtpVerifyResponse(true);
     }
 
     @Override
@@ -57,8 +104,11 @@ public class OtpServiceImpl implements OtpService {
                     "Please wait " + wait + " seconds before requesting another code.",
                     "OTP_COOLDOWN");
         }
-        String code = String.format("%06d", RANDOM.nextInt(1_000_000));
-        set(P + "code:" + e + ":" + pur, hash(code, e, pur, newSalt()), OTP_TTL);
+        String code = secretGenerator.randomNumericCode(AuthConstants.OTP_CODE_DIGITS);
+        set(
+                P + "code:" + e + ":" + pur,
+                hash(code, e, pur, secretGenerator.randomBytes(AuthConstants.OTP_SALT_BYTES)),
+                OTP_TTL);
         return new IssuedOtp(code, (int) OTP_TTL.toSeconds());
     }
 
@@ -142,12 +192,6 @@ public class OtpServiceImpl implements OtpService {
     }
 
     // ───────────────────────────── hashing ─────────────────────────────
-
-    private static byte[] newSalt() {
-        byte[] s = new byte[16];
-        RANDOM.nextBytes(s);
-        return s;
-    }
 
     /**
      * "base64(salt):hex(sha256(salt | email | purpose | code))" - the plaintext code is never

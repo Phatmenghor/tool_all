@@ -44,7 +44,7 @@ vi.mock("@/redux/features/auth/store/state/auth-state", () => ({
     currentUser: {
       id: "u1",
       email: "admin@shadowtools.local",
-      displayName: "Admin QA",
+      fullName: "Admin QA",
       role: "ROLE_ADMIN",
       roleName: "Admin",
       adminAccess: true,

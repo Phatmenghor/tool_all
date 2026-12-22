@@ -12,6 +12,7 @@ import com.shadowtools.free.shared.dto.ApiResponse;
 import com.shadowtools.free.shared.specification.ResourceSpecification;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Clock;
+import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -38,7 +39,7 @@ public class SandboxResourceService extends AbstractCrudService {
     }
 
     private long authorize(
-            String resource, HttpServletRequest request, java.util.Map<String, Object> policy) {
+            String resource, HttpServletRequest request, Map<String, Object> policy) {
         return access.authorize(request, policy, resource.split("/")[0], resource);
     }
 

@@ -24,7 +24,7 @@ import { selectError, selectIsFetchingDetail, selectOperations } from "../store/
 type Props = { mode: ModalMode; userId?: string; onClose: () => void; isOpen: boolean };
 
 const EMPTY: UserFormData = {
-  email: "", displayName: "", password: "", role: "",
+  email: "", fullName: "", password: "", role: "",
   jobTitle: "", location: "", phoneNumber: "", birthDate: "", website: "", description: "",
 };
 
@@ -69,7 +69,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
       .unwrap()
       .then((u) =>
         reset({
-          id: u.id, email: u.email, displayName: u.displayName, role: u.role, status: u.status,
+          id: u.id, email: u.email, fullName: u.fullName, role: u.role, status: u.status,
           jobTitle: u.jobTitle ?? "", location: u.location ?? "", phoneNumber: u.phoneNumber ?? "",
           birthDate: u.birthDate ?? "", website: u.website ?? "", description: u.description ?? "",
         })
@@ -96,14 +96,14 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
     try {
       if (isCreate) {
         const result = await dispatch(
-          createUserService({ email: data.email, displayName: data.displayName, password: data.password ?? "", role: data.role, ...profile })
+          createUserService({ email: data.email, fullName: data.fullName, password: data.password ?? "", role: data.role, ...profile })
         ).unwrap();
-        showToast.success(`User "${result.displayName}" created successfully`);
+        showToast.success(`User "${result.fullName}" created successfully`);
       } else {
         const result = await dispatch(
-          updateUserService({ userId: data.id!, userData: { displayName: data.displayName, role: data.role, status: data.status, ...profile } })
+          updateUserService({ userId: data.id!, userData: { fullName: data.fullName, role: data.role, status: data.status, ...profile } })
         ).unwrap();
-        showToast.success(`User "${result.displayName}" updated successfully`);
+        showToast.success(`User "${result.fullName}" updated successfully`);
       }
       handleClose();
     } catch (error) {
@@ -130,7 +130,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
       <div className="space-y-6">
         <Section title="Account">
           <TextField control={control} name="email" label="Email" type="email" disabled={busy || !isCreate} required error={err("email")} />
-          <TextField control={control} name="displayName" label="Name" disabled={busy} required error={err("displayName")} />
+          <TextField control={control} name="fullName" label="Name" disabled={busy} required error={err("fullName")} />
           {isCreate && <PasswordField control={control} name="password" label="Password" disabled={busy} required error={err("password")} />}
           <SelectField control={control} name="role" label="Role" placeholder="Select role" options={roleOptions} disabled={busy} required error={err("role")} />
           {!isCreate && <SelectField control={control} name="status" label="Status" placeholder="Select status" options={STATUS_OPTIONS} disabled={busy} error={err("status")} />}

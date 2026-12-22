@@ -51,7 +51,7 @@ describe("UserDetailModal", () => {
     const user = {
       id: "u1",
       email: "admin@shadowtools.local",
-      displayName: "Admin User",
+      fullName: "Admin User",
       role: "ADMIN",
       status: "ACTIVE" as const,
       authProvider: "BOTH" as const,

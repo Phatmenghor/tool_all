@@ -1,5 +1,7 @@
 """Locate LibreOffice for conversion and health checks."""
+
 from __future__ import annotations
+
 import os
 import shutil
 

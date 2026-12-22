@@ -45,13 +45,13 @@ export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResp
       editLabel="Edit user"
     >
       {/* hero: cover + avatar + headline */}
-      <div className="relative h-32 w-full bg-muted sm:h-40" style={user.coverUrl ? undefined : coverFallback(user.displayName)}>
+      <div className="relative h-32 w-full bg-muted sm:h-40" style={user.coverUrl ? undefined : coverFallback(user.fullName)}>
         {user.coverUrl && <AppImage src={user.coverUrl} alt="Cover photo" responsive sizes="900px" className="h-full w-full" />}
       </div>
       <div className="flex flex-col gap-4 px-6 sm:flex-row sm:items-end">
-        <ProfileAvatar name={user.displayName} src={user.avatarUrl} size="md" className="-mt-12 h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl" />
+        <ProfileAvatar name={user.fullName} src={user.avatarUrl} size="md" className="-mt-12 h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl" />
         <div className="min-w-0 pb-1">
-          <p className="truncate text-2xl font-bold">{user.displayName}</p>
+          <p className="truncate text-2xl font-bold">{user.fullName}</p>
           <p className={`truncate text-sm ${getRoleColor(user.adminAccess)}`}>{user.roleName ?? user.role}</p>
         </div>
       </div>
@@ -60,7 +60,7 @@ export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResp
       <div className="space-y-4 p-6">
         <DetailSection title="Account" columns={2}>
           <DetailItem label="Email" value={user.email} />
-          <DetailItem label="Name" value={user.displayName} />
+          <DetailItem label="Name" value={user.fullName} />
           <DetailItem label="Role" value={<span className={getRoleColor(user.adminAccess)}>{user.roleName ?? user.role}</span>} />
           <DetailItem label="Status" value={<span className={getStatusColor(user.status)}>{user.status}</span>} />
         </DetailSection>

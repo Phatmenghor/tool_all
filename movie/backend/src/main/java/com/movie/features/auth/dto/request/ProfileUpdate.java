@@ -12,7 +12,7 @@ import java.time.LocalDate;
 @Value
 public class ProfileUpdate {
     @Size(max = 120)
-    String displayName;
+    String fullName;
 
     @Size(max = MAX_IMAGE_PATH_LENGTH)
     String avatarUrl;

@@ -1,6 +1,5 @@
 package com.shadowtools.free.config;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.beans.ConstructorProperties;
 import lombok.AllArgsConstructor;
@@ -11,13 +10,12 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties("app.web")
 @Validated
 @Value
-@AllArgsConstructor(onConstructor_ = @ConstructorProperties({"origin", "bridge"}))
+@AllArgsConstructor(onConstructor_ = @ConstructorProperties({"bridge"}))
 public class WebIntegrationProperties {
-    @NotBlank String origin;
     @NotNull String bridge;
 
     @Override
     public String toString() {
-        return "WebIntegrationProperties[origin=" + origin + "]";
+        return "WebIntegrationProperties[]";
     }
 }

@@ -41,7 +41,7 @@ class CommentServiceTest {
     @BeforeEach
     void setup() {
         author.setId(UUID.randomUUID());
-        author.setDisplayName("Ada");
+        author.setFullName("Ada");
         author.setAvatarUrl("/ada.jpg");
         movie.setId(UUID.randomUUID());
         movie.setTitle("Arrival");

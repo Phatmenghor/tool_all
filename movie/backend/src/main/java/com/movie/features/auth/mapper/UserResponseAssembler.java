@@ -31,7 +31,7 @@ public class UserResponseAssembler {
         var values = new LinkedHashMap<String, Object>();
         values.put("public_id", user.getId());
         values.put("email", user.getEmail());
-        values.put("display_name", user.getDisplayName());
+        values.put("full_name", user.getFullName());
         values.put("role", user.getRole());
         values.put("role_name", user.getRoleName());
         values.put("status", user.getStatus().name());
@@ -54,10 +54,10 @@ public class UserResponseAssembler {
 
         // The name falls back to the part of the email before the @.
         values.put(
-                "displayName",
-                row.get("display_name") == null
+                "fullName",
+                row.get("full_name") == null
                         ? email.split(EMAIL_SEPARATOR, 2)[0]
-                        : row.get("display_name"));
+                        : row.get("full_name"));
         values.put("adminAccess", active && StaffRoles.isStaff((String) row.get("role")));
 
         // Profile fields live in one JSON column.

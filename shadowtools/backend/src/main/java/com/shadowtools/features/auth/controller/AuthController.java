@@ -1,26 +1,28 @@
 package com.shadowtools.features.auth.controller;
 
-import com.shadowtools.features.auth.dto.AuthDtos.GoogleLoginRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.LoginRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.RefreshTokenRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.RegisterRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.LoginResponse;
-import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
+import com.shadowtools.features.auth.dto.request.GoogleLoginRequest;
+import com.shadowtools.features.auth.dto.request.LoginRequest;
+import com.shadowtools.features.auth.dto.response.LoginResponse;
+import com.shadowtools.features.auth.dto.request.RefreshTokenRequest;
+import com.shadowtools.features.auth.dto.request.RegisterRequest;
+import com.shadowtools.features.auth.dto.response.UserResponse;
 import com.shadowtools.features.auth.service.AuthService;
+import com.shadowtools.shared.constants.AuthConstants;
 import com.shadowtools.shared.dto.ApiResponse;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /** Exposes registration, sign-in and session renewal and termination. */
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
-@Slf4j
 public class AuthController {
 
     private final AuthService authService;
@@ -58,10 +60,10 @@ public class AuthController {
 
     /** Revokes the available session credentials. */
     @PostMapping("/logout")
-    public ResponseEntity<ApiResponse<Void>> logout(HttpServletRequest request) {
-        String header = request.getHeader("Authorization");
-        authService.logout(
-                header != null && header.startsWith("Bearer ") ? header.substring(7) : null);
+    public ResponseEntity<ApiResponse<Void>> logout(
+            @RequestHeader(value = AuthConstants.AUTHORIZATION_HEADER, required = false)
+                    String authorization) {
+        authService.logout(authorization);
         return ResponseEntity.ok(ApiResponse.success("Logged out successfully"));
     }
 }

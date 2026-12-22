@@ -1,7 +1,11 @@
 package com.shadowtools.features.auth.service;
 
-import lombok.Value;
+import com.shadowtools.features.auth.dto.request.OtpSendRequest;
+import com.shadowtools.features.auth.dto.request.OtpVerifyRequest;
+import com.shadowtools.features.auth.dto.response.OtpSendResponse;
+import com.shadowtools.features.auth.dto.response.OtpVerifyResponse;
 import java.time.Duration;
+import lombok.Value;
 
 /**
  * Redis-backed (shadowtools:otp:* keys) with a thread-safe in-memory fallback when Redis is not
@@ -33,8 +37,14 @@ public interface OtpService {
 
     // ───────────────────────────── API ─────────────────────────────
 
+    /** Issues and emails a verification code, rolling back the code if delivery fails. */
+    OtpSendResponse send(OtpSendRequest request);
+
+    /** Verifies a submitted code and returns the confirmation payload. */
+    OtpVerifyResponse verify(OtpVerifyRequest request);
+
     /** Creates a verification code and records its expiry and resend cooldown. */
-    public IssuedOtp issue(String email, String purpose);
+    IssuedOtp issue(String email, String purpose);
 
     /** Checks and consumes the code, applying failure and lockout limits. */
     void verify(String email, String code, String purpose);

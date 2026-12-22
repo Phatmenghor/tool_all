@@ -1,6 +1,7 @@
 package com.shadowtools.security;
 
 import com.shadowtools.features.auth.repository.UserRepository;
+import com.shadowtools.features.auth.component.RoleCatalog;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -15,7 +16,7 @@ import java.util.UUID;
 public class CustomUserDetailsService implements UserDetailsService {
 
     private final UserRepository userRepository;
-    private final com.shadowtools.features.auth.service.RoleCatalog roleCatalog;
+    private final RoleCatalog roleCatalog;
 
     @Override
     @Transactional(readOnly = true)

@@ -10,7 +10,6 @@ springdoc:
 
 app:
   web:
-    origin: "${TEST_FREE_ORIGIN:http://localhost:4000}"
     bridge: "${TEST_FREE_BRIDGE:test-bridge-token-0123456789-abcdefghij}"
   media:
     middleware-url: "${TEST_MEDIA_MIDDLEWARE_URL:http://localhost:8390}"

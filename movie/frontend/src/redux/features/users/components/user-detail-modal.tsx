@@ -104,7 +104,7 @@ export function UserDetailModal({
       {/* hero: cover + avatar + headline */}
       <div
         className="relative h-32 w-full bg-muted sm:h-40"
-        style={user.coverUrl ? undefined : coverFallback(user.displayName)}
+        style={user.coverUrl ? undefined : coverFallback(user.fullName)}
       >
         {user.coverUrl && (
           <AppImage
@@ -118,13 +118,13 @@ export function UserDetailModal({
       </div>
       <div className="relative flex flex-col gap-2 px-4 sm:flex-row sm:items-end sm:gap-4 sm:px-6">
         <ProfileAvatar
-          name={user.displayName}
+          name={user.fullName}
           src={user.avatarUrl}
           size="md"
           className="-mt-12 h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl"
         />
         <div className="min-w-0 pb-1">
-          <p className="truncate text-2xl font-bold">{user.displayName}</p>
+          <p className="truncate text-2xl font-bold">{user.fullName}</p>
           <p className={`truncate text-sm ${getRoleColor(user.adminAccess)}`}>
             {role}
           </p>
@@ -135,7 +135,7 @@ export function UserDetailModal({
       <div className="space-y-4 p-4 sm:p-6">
         <DetailSection title={t("common.account")} columns={2}>
           <DetailItem label={t("authentication.email")} value={user.email} />
-          <DetailItem label={t("common.name")} value={user.displayName} />
+          <DetailItem label={t("common.name")} value={user.fullName} />
           <DetailItem
             label={t("roles.role")}
             value={

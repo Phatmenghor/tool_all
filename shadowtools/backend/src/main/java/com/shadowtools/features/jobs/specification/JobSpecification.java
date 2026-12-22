@@ -1,6 +1,6 @@
 package com.shadowtools.features.jobs.specification;
 
-import com.shadowtools.features.jobs.dto.JobDtos.JobFilterRequest;
+import com.shadowtools.features.jobs.dto.filter.JobFilterRequest;
 import com.shadowtools.features.jobs.models.ProcessingJob;
 import com.shadowtools.shared.specification.BaseSpecification;
 import org.springframework.data.jpa.domain.Specification;

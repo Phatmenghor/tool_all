@@ -18,7 +18,7 @@ public final class UserSpecification extends BaseSpecification {
                 BaseSpecification.<User>active()
                         .and(codeIfPresent("role", filter.getRole()))
                         .and(equalIfPresent("status", filter.getStatus()))
-                        .and(search(filter.getSearch(), "email", "displayName"));
+                        .and(search(filter.getSearch(), "email", "fullName"));
 
         // Only local accounts exist: any other provider matches nothing.
         if (filter.getAuthProvider() != null && !LOCAL_PROVIDER.equals(filter.getAuthProvider())) {

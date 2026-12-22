@@ -25,7 +25,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
   const avatarInput = useRef<HTMLInputElement>(null);
   if (!currentUser) return null;
 
-  const name = currentUser.displayName;
+  const name = currentUser.fullName;
   const handle = currentUser.email ? `@${currentUser.email.split("@")[0]}` : "";
 
   return (

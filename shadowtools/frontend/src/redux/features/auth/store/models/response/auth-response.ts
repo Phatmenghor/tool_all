@@ -1,7 +1,7 @@
 export interface UserResponseModel {
   id: string;
   email: string;
-  displayName: string;
+  fullName: string;
   avatarUrl?: string | null;
   coverUrl?: string | null;
   description?: string | null;

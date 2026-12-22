@@ -1,12 +1,16 @@
 package com.shadowtools.config;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.enums.ToolStatus;
-import com.shadowtools.features.catalog.dto.CatalogDtos.CategorySummary;
-import com.shadowtools.features.catalog.dto.CatalogDtos.ToolDetail;
-import com.shadowtools.features.catalog.dto.CatalogDtos.ToolSummary;
+import com.shadowtools.features.masterdata.dto.response.CategorySummary;
+import com.shadowtools.features.masterdata.dto.response.ToolDetail;
+import com.shadowtools.features.masterdata.dto.response.ToolSummary;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
@@ -15,8 +19,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 /** Fast, Spring-free round-trip checks of the exact Jackson serializers the Redis caches use. */
 class RedisCacheConfigTest {

@@ -12,7 +12,4 @@ public final class Access {
 
     /** Authority granted to every user whose role is a staff role. */
     public static final String ADMIN_AUTHORITY = "ADMIN_ACCESS";
-
-    /** SpEL for @PreAuthorize on admin endpoints. */
-    public static final String ADMIN = "hasAuthority('ADMIN_ACCESS')";
 }

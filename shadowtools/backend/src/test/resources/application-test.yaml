@@ -38,11 +38,7 @@ app:
     max-batch-output-mb: "${TEST_APP_MAX_BATCH_OUTPUT_MB:80}"
   otp:
     expose-test-endpoints: "${TEST_OTP_TEST_ENDPOINTS_ENABLED:true}"
-  cors-allowed-origins: "${TEST_CORS_ALLOWED_ORIGINS:http://localhost:3000}"
-  rate-limit:
-    requests-per-minute: 240
-    auth-requests-per-minute: 20
-    jobs-per-minute: 20
+  rate-limits:
     enabled: "${TEST_RATE_LIMIT_ENABLED:false}"
   worker:
     base-url: "${TEST_WORKER_URL:http://127.0.0.1:1}"

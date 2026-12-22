@@ -1,8 +1,9 @@
+import { getBackendApiUrl } from "@/config/env";
 import "server-only";
 import { notFound } from "next/navigation";
 import { getLocale } from "@/i18n/server";
 
-const BASE = (process.env.BACKEND_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8081").replace(/\/$/, "");
+const BASE = getBackendApiUrl();
 
 export interface ApiEnvelope<T> {
   success: boolean;

@@ -1,5 +1,6 @@
 "use client";
 
+import { getApiBaseUrl } from "@/config/env";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, RotateCcw, Sparkles } from "lucide-react";
 import { AppAlert, AppAlertTitle, AppButton, AppCard, ToolResultSkeleton } from "@/components/custom";
@@ -20,7 +21,7 @@ import { selectPlanLimits } from "@/redux/features/account/store/selectors/accou
 import { getToken } from "@/utils/local-storage/token";
 import { JobResponse, ToolDetail } from "@/types/catalog";
 
-const API = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
+const API = getApiBaseUrl();
 
 type Phase = "idle" | "uploading" | "processing" | "done" | "error";
 

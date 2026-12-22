@@ -1,5 +1,6 @@
-export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "ShadowTools";
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+import { getSiteUrl, getSiteName } from "@/config/env";
+export const SITE_NAME = getSiteName();
+export const SITE_URL = getSiteUrl();
 export const absoluteUrl = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
 export function clip(text: string | null | undefined, max: number): string {

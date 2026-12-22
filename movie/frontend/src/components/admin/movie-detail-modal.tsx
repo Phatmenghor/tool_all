@@ -6,11 +6,19 @@ import { useI18n } from "@/context/i18n-provider";
 import { movieClassifications } from "@/lib/localized-catalog";
 import { useGetMovieByIdQuery } from "@/redux/features/resource-details-api";
 
-export function MovieDetailModal({ id, onClose }: { id: string; onClose: () => void }) {
+/** Displays details for the selected movie. */
+export function MovieDetailModal({
+  id,
+  onClose,
+}: {
+  id: string;
+  onClose: () => void;
+}) {
   const { t, locale } = useI18n();
   const query = useGetMovieByIdQuery(id, { refetchOnMountOrArgChange: true });
   const data = query.currentData;
   const title = t("common.details");
+
   if (!data) {
     return (
       <DetailModal isOpen title={title} onClose={onClose}>

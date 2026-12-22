@@ -1,37 +1,36 @@
 server:
-  port: "${SERVER_PORT:8082}"
-  address: "${SERVER_ADDRESS:0.0.0.0}"
+  port: 8082
+  address: 0.0.0.0
   error:
-    include-message: "${SERVER_ERROR_INCLUDE_MESSAGE:never}"
+    include-message: never
 spring:
   datasource:
-    password: "${SPRING_DATASOURCE_PASSWORD:${FREE_DB_PASSWORD:No1Access#}}"
+    password: No1Access#
     hikari:
-      maximum-pool-size: "${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:5}"
-    url: "${FREE_DB_URL:jdbc:postgresql://localhost:5432/shadowtools_free}"
-    username: "${FREE_DB_USER:postgres}"
+      maximum-pool-size: 5
+    url: jdbc:postgresql://localhost:5432/shadowtools_free
+    username: postgres
   servlet:
     multipart:
-      max-file-size: "${SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE:5MB}"
-      max-request-size: "${SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE:51MB}"
+      max-file-size: 5MB
+      max-request-size: 51MB
   mvc:
-    log-request-details: "${SPRING_MVC_LOG_REQUEST_DETAILS:false}"
+    log-request-details: false
     problemdetails:
-      enabled: "${SPRING_MVC_PROBLEMDETAILS_ENABLED:false}"
+      enabled: false
   jackson:
-    time-zone: "${SPRING_JACKSON_TIME_ZONE:UTC}"
+    time-zone: UTC
 springdoc:
-  paths-to-match: "${SPRINGDOC_PATHS_TO_MATCH:/api/v1/**}"
+  paths-to-match: /api/v1/**
   api-docs:
-    enabled: "${SWAGGER_ENABLED:true}"
+    enabled: true
 app:
   web:
-    origin: "${FREE_ORIGIN:http://localhost:4000}"
-    bridge: "${FREE_BRIDGE:}"
+    bridge: ""
   media:
-    middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
-    project: "${MEDIA_PROJECT:shadowtools}"
-    key: "${MEDIA_KEY:}"
-    public-url: "${MEDIA_PUBLIC_URL:http://localhost:8390}"
-    connect-timeout: "${MEDIA_CONNECT_TIMEOUT:2s}"
-    read-timeout: "${MEDIA_READ_TIMEOUT:10s}"
+    middleware-url: http://localhost:8390
+    project: shadowtools
+    key: local-shadowtools-media-key
+    public-url: http://localhost:8390
+    connect-timeout: 2s
+    read-timeout: 10s

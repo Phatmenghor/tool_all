@@ -4,7 +4,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -12,7 +11,6 @@ import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
-import java.util.List;
 
 /** Typed binding of the {@code app.*} configuration tree. */
 @Getter
@@ -25,10 +23,8 @@ public class AppProperties {
     @Valid @NotNull private Worker worker;
     @Valid @NotNull private Storage storage;
     @Valid @NotNull private Media media;
-    @Valid @NotNull private RateLimit rateLimit;
     @Valid @NotNull private Site site;
     @Valid @NotNull private Limits limits;
-    @NotEmpty private List<@NotBlank String> corsAllowedOrigins;
 
     /** Configures the optional initial administrator account. */
     @Getter
@@ -114,25 +110,6 @@ public class AppProperties {
         @NotNull
         @Min(1)
         private Integer maxFiles;
-    }
-
-    /** Configures request budgets by endpoint group. */
-    @Getter
-    @Setter
-    public static class RateLimit {
-        @NotNull private Boolean enabled;
-
-        @NotNull
-        @Min(1)
-        private Integer requestsPerMinute;
-
-        @NotNull
-        @Min(1)
-        private Integer authRequestsPerMinute;
-
-        @NotNull
-        @Min(1)
-        private Integer jobsPerMinute;
     }
 
     /** Global technical limits for uploads (there are no plans: every visitor gets the same). */

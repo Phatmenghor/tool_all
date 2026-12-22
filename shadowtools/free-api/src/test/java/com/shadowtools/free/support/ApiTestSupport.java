@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.free.config.WebIntegrationProperties;
 import java.beans.ConstructorProperties;
+import java.util.Map;
 import lombok.AllArgsConstructor;
 import lombok.Value;
 import org.junit.jupiter.api.BeforeEach;
@@ -118,7 +119,7 @@ public abstract class ApiTestSupport {
         JsonNode data =
                 call("POST", "api-keys")
                         .owner(owner)
-                        .body(java.util.Map.of("name", "test"))
+                        .body(Map.of("name", "test"))
                         .expect(201)
                         .path("data");
         return new TestKey(owner, data.path("id").asLong(), data.path("secret").asText());

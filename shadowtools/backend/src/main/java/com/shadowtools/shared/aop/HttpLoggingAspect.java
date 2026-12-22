@@ -5,8 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
-import com.shadowtools.exception.BusinessException;
-import com.shadowtools.shared.utils.ClientIpUtils;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,9 +13,7 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
-import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.BindingResult;
@@ -25,27 +21,15 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.lang.reflect.Modifier;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
-/**
- * One place that logs every REST call, so controllers never log by hand:
- *
- * <pre>
- * → POST /api/v1/auth/register ip=203.0.113.7 user=- handler=AuthController.register body={"request":{"email":"a@b.c","password":"***"}}
- * ← 201 POST /api/v1/auth/register 84ms body={"success":true,"message":"…","data":{…}}
- * ✗ 400 POST /api/v1/auth/register 12ms VALIDATION … (BusinessException)
- * </pre>
- *
- * The IP is the real client address: behind a reverse proxy, Tomcat resolves X-Forwarded-For from
- * trusted proxies only ({@code server.forward-headers-strategy}), so a client cannot fake it.
- * Secrets (passwords, tokens, codes, credentials) are masked, uploads are logged as name + size,
- * query strings are never logged (job download tokens live there), and bodies are cut at {@code
- * app.logging.http.max-body-chars}.
- */
+/** Logs controller outcomes and durations, with masked request arguments at debug level. */
 @Aspect
 @Component
 @Slf4j
@@ -70,58 +54,32 @@ public class HttpLoggingAspect {
     }
 
     /** Logs request handling and timing around a controller call. */
-    @Around(
-            "within(@org.springframework.web.bind.annotation.RestController *) && execution(public"
-                    + " * com.shadowtools.features..*(..))")
+    @Around("execution(public * com.shadowtools.features..controller..*(..))")
     public Object logCall(ProceedingJoinPoint pjp) throws Throwable {
         if (!enabled || !log.isInfoEnabled()) return pjp.proceed();
         HttpServletRequest request = currentRequest();
         String method = request == null ? "-" : request.getMethod();
         String path = request == null ? "-" : request.getRequestURI(); // never the query string
-        String handler =
-                pjp.getSignature().getDeclaringType().getSimpleName()
-                        + "."
-                        + pjp.getSignature().getName();
-        log.info(
-                "→ {} {} ip={} user={} handler={} body={}",
-                method,
-                path,
-                request == null ? "-" : ClientIpUtils.getClientIp(request),
-                user(),
-                handler,
-                requestBody(pjp));
+        if (log.isDebugEnabled()) {
+            log.debug("API request {} {} args={}", method, path, requestBody(pjp));
+        }
         long start = System.nanoTime();
         try {
             Object result = pjp.proceed();
-            long ms = (System.nanoTime() - start) / 1_000_000;
-            int status = result instanceof ResponseEntity<?> re ? re.getStatusCode().value() : 200;
-            log.info("← {} {} {} {}ms body={}", status, method, path, ms, responseBody(result));
+            Object outcome = result instanceof ResponseEntity<?> response
+                    ? response.getStatusCode().value() : "success";
+            log.info("API {} {} outcome={} durationMs={}", method, path, outcome, elapsed(start));
             return result;
-        } catch (Throwable ex) {
-            long ms = (System.nanoTime() - start) / 1_000_000;
-            if (ex instanceof BusinessException be) {
-                log.warn(
-                        "✗ {} {} {} {}ms {} ({})",
-                        be.getStatus().value(),
-                        method,
-                        path,
-                        ms,
-                        be.getMessage(),
-                        ex.getClass().getSimpleName());
-            } else {
-                log.warn(
-                        "✗ {} {} {}ms {}: {}",
-                        method,
-                        path,
-                        ms,
-                        ex.getClass().getSimpleName(),
-                        ex.getMessage());
-            }
-            throw ex;
+        } catch (Throwable error) {
+            log.info("API {} {} failureType={} durationMs={}", method, path,
+                    error.getClass().getSimpleName(), elapsed(start));
+            throw error;
         }
     }
 
-    // ── request / response rendering ──
+    private static long elapsed(long start) {
+        return TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
+    }
 
     private String requestBody(ProceedingJoinPoint pjp) {
         String[] names = ((MethodSignature) pjp.getSignature()).getParameterNames();
@@ -137,14 +95,6 @@ public class HttpLoggingAspect {
             shown.put(name, SECRET.matcher(name).matches() ? MASK : describeUploads(a));
         }
         return shown.isEmpty() ? "-" : render(shown);
-    }
-
-    private String responseBody(Object result) {
-        Object body = result instanceof ResponseEntity<?> re ? re.getBody() : result;
-        if (body == null) return "-";
-        if (body instanceof Resource r) return "<file " + r.getFilename() + ">";
-        if (body instanceof byte[] b) return "<" + b.length + " bytes>";
-        return render(body);
     }
 
     /** Uploads become {name, size, type}; everything else is passed through to JSON rendering. */
@@ -201,7 +151,7 @@ public class HttpLoggingAspect {
         if (!hasUpload) return dto;
         Map<String, Object> fields = new LinkedHashMap<>();
         for (var f : dto.getClass().getDeclaredFields()) {
-            if (java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+            if (Modifier.isStatic(f.getModifiers())) continue;
             try {
                 f.setAccessible(true);
                 fields.put(f.getName(), describeUploads(f.get(dto)));
@@ -233,11 +183,6 @@ public class HttpLoggingAspect {
         } else if (node instanceof ArrayNode a) {
             a.forEach(HttpLoggingAspect::mask);
         }
-    }
-
-    private static String user() {
-        String id = MDC.get("userId");
-        return id == null || id.isBlank() ? "-" : id;
     }
 
     private static HttpServletRequest currentRequest() {

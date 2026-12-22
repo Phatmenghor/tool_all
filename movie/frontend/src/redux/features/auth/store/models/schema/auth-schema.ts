@@ -12,7 +12,7 @@ export const loginSchema = z.object({
 export type LoginFormData = z.infer<typeof loginSchema>;
 
 export const profileSchema = z.object({
-  displayName: z.string().min(1, "validation.nameRequired").max(120),
+  fullName: z.string().min(1, "validation.nameRequired").max(120),
   description: z.string().max(500, "validation.correctFields").optional(),
   phoneNumber: z
     .string()

@@ -23,10 +23,14 @@ export const classificationFields = {
   movieType: { endpoint: "movie-types", labels: "movieTypes", id: "movie_type_id", adminFilter: "movieTypeId" },
   group: { endpoint: "groups", labels: "groups", id: "group_id", adminFilter: "groupId" },
 } as const;
+
 export type ClassificationKey = keyof typeof classificationFields;
+
 export const classificationKeys = Object.keys(classificationFields) as ClassificationKey[];
+
 export type ClassificationOptions = Record<ClassificationKey, Classification[]>;
 
+/** Validates classification names, display order, and status. */
 export const classificationSchema = z.object({
   name: z.string().trim().min(1, "validation.nameRequired").max(120),
   name_km: z.string().max(120),
@@ -46,6 +50,7 @@ export interface ClassificationTableOptions<T extends Classification> {
   onDelete: (row: T) => void;
 }
 
+/** Builds columns and row actions for the classification table. */
 export const classificationTableColumns = <T extends Classification>({
   t, locale, allowed, onEdit, onDelete,
 }: ClassificationTableOptions<T>): TableColumn<T>[] => [

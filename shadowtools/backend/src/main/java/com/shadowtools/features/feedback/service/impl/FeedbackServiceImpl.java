@@ -1,22 +1,25 @@
 package com.shadowtools.features.feedback.service.impl;
 
-import static com.shadowtools.features.feedback.dto.FeedbackDtos.MAX_RATING;
-import static com.shadowtools.features.feedback.dto.FeedbackDtos.MIN_RATING;
-
+import static com.shadowtools.shared.constants.FeedbackConstants.MAX_RATING;
+import static com.shadowtools.shared.constants.FeedbackConstants.MIN_RATING;
 import static com.shadowtools.shared.utils.ReportingValues.countOrZero;
 import static com.shadowtools.shared.utils.ReportingValues.toDate;
 
-import static com.shadowtools.shared.utils.OptionalText.strippedOrNull;
-
-import com.shadowtools.features.catalog.component.CatalogLookup;
 import com.shadowtools.enums.FeedbackStatus;
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.admin.service.AuditLogService;
-import com.shadowtools.features.catalog.models.ToolDefinition;
-import com.shadowtools.features.feedback.dto.FeedbackDtos.*;
+import com.shadowtools.features.masterdata.component.CatalogLookup;
+import com.shadowtools.features.masterdata.models.ToolDefinition;
+import com.shadowtools.features.feedback.dto.response.DailyCount;
+import com.shadowtools.features.feedback.dto.request.FeedbackCreateRequest;
+import com.shadowtools.features.feedback.dto.filter.FeedbackFilterRequest;
+import com.shadowtools.features.feedback.dto.response.FeedbackHistoryResponse;
+import com.shadowtools.features.feedback.dto.response.FeedbackReceipt;
+import com.shadowtools.features.feedback.dto.response.FeedbackResponse;
+import com.shadowtools.features.feedback.dto.response.FeedbackStatsResponse;
+import com.shadowtools.features.feedback.dto.request.FeedbackUpdateRequest;
+import com.shadowtools.features.feedback.dto.response.ToolFeedbackCount;
 import com.shadowtools.features.feedback.mapper.FeedbackMapper;
 import com.shadowtools.features.feedback.models.ToolFeedback;
-import com.shadowtools.features.feedback.models.ToolFeedbackHistory;
 import com.shadowtools.features.feedback.repository.ToolFeedbackHistoryRepository;
 import com.shadowtools.features.feedback.repository.ToolFeedbackRepository;
 import com.shadowtools.features.feedback.service.FeedbackService;
@@ -34,7 +37,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
 
 /** Handles feedback submission, moderation and reporting. */
 @Service
@@ -42,19 +52,12 @@ import java.util.*;
 @Slf4j
 public class FeedbackServiceImpl implements FeedbackService {
 
-    private static final int FEEDBACK_TREND_DAYS = 30;
-    private static final int TOP_TOOLS_LIMIT = 8;
-    private static final double RATING_PRECISION = 100.0;
-    private static final Set<String> SORTABLE =
-            Set.of("createdAt", "status", "rating", "toolSlug", "updatedAt");
-
     private final ToolFeedbackRepository feedbackRepository;
     private final ToolFeedbackHistoryRepository historyRepository;
     private final CatalogLookup catalogLookup;
     private final FeedbackMapper feedbackMapper;
     private final PaginationMapper paginationMapper;
     private final SecurityUtils securityUtils;
-    private final AuditLogService auditLogService;
 
     @Override
     @Transactional
@@ -66,14 +69,9 @@ public class FeedbackServiceImpl implements FeedbackService {
         }
         ToolDefinition tool =
                 catalogLookup.firstBySlug(r.getToolSlug()).orElseThrow(CatalogLookup::toolNotFound);
-        ToolFeedback f = new ToolFeedback();
+        ToolFeedback f = feedbackMapper.toEntity(r);
         f.setToolSlug(tool.getSlug());
         f.setToolName(tool.getName());
-        f.setRating(r.getRating() == null ? null : r.getRating().shortValue());
-        f.setMessage(r.getMessage().strip());
-        f.setContactName(strippedOrNull(r.getContactName()));
-        f.setContactEmail(strippedOrNull(r.getContactEmail()));
-        f.setLocale(strippedOrNull(r.getLocale()));
         securityUtils
                 .getCurrentUserOptional()
                 .ifPresent(
@@ -92,14 +90,7 @@ public class FeedbackServiceImpl implements FeedbackService {
         Page<ToolFeedback> page =
                 feedbackRepository.findAll(
                         FeedbackSpecification.filter(filter),
-                        PaginationUtils.createPageable(
-                                filter.getPageNo(),
-                                filter.getPageSize(),
-                                filter.getSortBy(),
-                                filter.getSortDirection(),
-                                SORTABLE,
-                                "createdAt",
-                                "DESC"));
+                        PaginationUtils.createPageable(filter));
         return paginationMapper.toPaginationResponse(
                 page, list -> list.stream().map(feedbackMapper::toResponse).toList());
     }
@@ -121,16 +112,16 @@ public class FeedbackServiceImpl implements FeedbackService {
         ToolFeedback f = find(id);
         FeedbackStatus before = f.getStatus();
         String noteBefore = f.getAdminNote();
-        f.setStatus(r.getStatus());
-        f.setAdminNote(strippedOrNull(r.getAdminNote()));
+        feedbackMapper.updateEntity(r, f);
         // every saved review (status or note change) is one history step
-        if (before != r.getStatus() || !java.util.Objects.equals(noteBefore, f.getAdminNote())) {
-            addHistory(
-                    f.getId(),
-                    before,
-                    r.getStatus(),
-                    f.getAdminNote(),
-                    securityUtils.currentEmail());
+        if (before != r.getStatus() || !Objects.equals(noteBefore, f.getAdminNote())) {
+            historyRepository.save(
+                    feedbackMapper.toHistoryEntity(
+                            f.getId(),
+                            before,
+                            r.getStatus(),
+                            f.getAdminNote(),
+                            securityUtils.currentEmail()));
         }
         if (!Boolean.TRUE.equals(f.getIsRead())) {
             f.setIsRead(true);
@@ -138,12 +129,6 @@ public class FeedbackServiceImpl implements FeedbackService {
         }
         if (before != r.getStatus()) {
             f.setResolvedAt(r.getStatus() == FeedbackStatus.PENDING ? null : LocalDateTime.now());
-            auditLogService.record(
-                    securityUtils.currentEmail(),
-                    "UPDATE",
-                    "FEEDBACK",
-                    f.getId().toString(),
-                    "status " + before + " -> " + r.getStatus() + " tool=" + f.getToolSlug());
         }
         return feedbackMapper.toResponse(feedbackRepository.save(f));
     }
@@ -168,28 +153,11 @@ public class FeedbackServiceImpl implements FeedbackService {
         return rows;
     }
 
-    private void addHistory(
-            UUID feedbackId, FeedbackStatus from, FeedbackStatus to, String note, String actor) {
-        ToolFeedbackHistory h = new ToolFeedbackHistory();
-        h.setFeedbackId(feedbackId);
-        h.setFromStatus(from);
-        h.setToStatus(to);
-        h.setNote(note);
-        h.setActor(actor);
-        historyRepository.save(h);
-    }
-
     @Override
     @Transactional
     public FeedbackResponse delete(UUID id) {
         ToolFeedback f = find(id);
         f.softDelete(securityUtils.currentEmail());
-        auditLogService.record(
-                securityUtils.currentEmail(),
-                "DELETE",
-                "FEEDBACK",
-                f.getId().toString(),
-                "tool=" + f.getToolSlug());
         return feedbackMapper.toResponse(feedbackRepository.save(f));
     }
 
@@ -206,9 +174,7 @@ public class FeedbackServiceImpl implements FeedbackService {
         long ratingCount = 0;
         List<Object[]> summary = feedbackRepository.ratingSummary();
         if (!summary.isEmpty() && summary.get(0)[0] != null) {
-            avg =
-                    Math.round(((Number) summary.get(0)[0]).doubleValue() * RATING_PRECISION)
-                            / RATING_PRECISION;
+            avg = Math.round(((Number) summary.get(0)[0]).doubleValue() * 100.0) / 100.0;
             ratingCount = countOrZero(summary.get(0)[1]);
         }
         Map<Integer, Long> ratings = new LinkedHashMap<>();
@@ -224,8 +190,8 @@ public class FeedbackServiceImpl implements FeedbackService {
                 avg,
                 ratingCount,
                 ratings,
-                daily(FEEDBACK_TREND_DAYS),
-                feedbackRepository.topTools(PageRequest.of(0, TOP_TOOLS_LIMIT)).stream()
+                daily(30),
+                feedbackRepository.topTools(PageRequest.of(0, 8)).stream()
                         .map(
                                 row ->
                                         new ToolFeedbackCount(

@@ -10,6 +10,7 @@ import com.shadowtools.free.features.sandbox.repository.SeedRepository;
 import com.shadowtools.free.features.sandbox.specification.ResourceSchema;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import java.time.Clock;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -160,7 +161,7 @@ public abstract class AbstractCrudService {
     private void requireUnique(
             ObjectNode row,
             long id,
-            java.util.Collection<ObjectNode> existing,
+            Collection<ObjectNode> existing,
             Set<String> fields) {
         for (String field : UNIQUE_FIELDS)
             if (fields.contains(field)) {

@@ -1,9 +1,19 @@
 package com.shadowtools.feature;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 import com.fasterxml.jackson.databind.JsonNode;
+import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
 import com.shadowtools.features.jobs.service.JobService;
 import com.shadowtools.support.AbstractApiTest;
 import com.shadowtools.support.WorkerStubs;
+import org.hamcrest.Matchers;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -11,16 +21,13 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MvcResult;
 
 import java.nio.file.Files;
+import java.time.LocalDateTime;
 import java.util.UUID;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 class JobApiTest extends AbstractApiTest {
 
     @Autowired JobService jobService;
-    @Autowired com.shadowtools.features.jobs.repository.ProcessingJobRepository jobRepository;
+    @Autowired ProcessingJobRepository jobRepository;
 
     private String ip() {
         return "10."
@@ -31,7 +38,7 @@ class JobApiTest extends AbstractApiTest {
                 + (int) (Math.random() * 250);
     }
 
-    @org.junit.jupiter.api.BeforeEach
+    @BeforeEach
     void enableRenderer() {
         WORKER.respond(WorkerStubs.ok());
     }
@@ -56,11 +63,11 @@ class JobApiTest extends AbstractApiTest {
                         .andExpect(
                                 header().string(
                                                 "Cache-Control",
-                                                org.hamcrest.Matchers.containsString("no-store")))
+                                                Matchers.containsString("no-store")))
                         .andExpect(
                                 header().string(
                                                 "Content-Disposition",
-                                                org.hamcrest.Matchers.containsString("attachment")))
+                                                Matchers.containsString("attachment")))
                         .andReturn();
         assertThat(dl.getResponse().getContentAsString()).isEqualTo("STUB SLIDE ARCHIVE");
 
@@ -120,7 +127,7 @@ class JobApiTest extends AbstractApiTest {
         long before = Files.list(RESULT_DIR).count();
         assertThat(before).isGreaterThan(0);
         var job = jobRepository.findById(UUID.fromString(j.path("id").asText())).orElseThrow();
-        job.setExpiresAt(java.time.LocalDateTime.now().minusMinutes(1));
+        job.setExpiresAt(LocalDateTime.now().minusMinutes(1));
         jobRepository.save(job);
         assertThat(jobService.cleanupExpired()).isGreaterThanOrEqualTo(1);
         assertThat(Files.list(RESULT_DIR).count()).isLessThan(before);

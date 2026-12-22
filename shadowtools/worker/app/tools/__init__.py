@@ -1,16 +1,19 @@
 """Tool registry: slug -> implementation. Add a tool here and its availability check in one place."""
+
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
+from ..runner import Extras, Options, Result, Uploads
+from ..validation import Limits
 from .office import soffice_path
 from .office_pptx import powerpoint_to_images
 
 
 @dataclass(frozen=True)
 class Tool:
-    fn: Callable
+    fn: Callable[[Uploads, Extras, Options, Limits], Result]
     available: Callable[[], bool]
 
 

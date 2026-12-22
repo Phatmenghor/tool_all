@@ -1,14 +1,15 @@
 package com.shadowtools.features.jobs.controller;
 
-import com.shadowtools.features.jobs.dto.JobDtos.JobResponse;
-import com.shadowtools.features.jobs.dto.JobDtos.JobSubmitRequest;
-import com.shadowtools.features.jobs.dto.JobDtos.JobTokenQuery;
+import com.shadowtools.features.jobs.dto.response.JobResponse;
+import com.shadowtools.features.jobs.dto.request.JobSubmitRequest;
+import com.shadowtools.features.jobs.dto.filter.JobTokenQuery;
 import com.shadowtools.features.jobs.service.JobService;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.utils.ClientIpUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -16,7 +17,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
@@ -56,7 +62,7 @@ public class PublicJobController {
     }
 
     @GetMapping("/{id}/download")
-    public ResponseEntity<org.springframework.core.io.Resource> download(
+    public ResponseEntity<Resource> download(
             @PathVariable UUID id, @Valid @ModelAttribute JobTokenQuery query) {
         JobService.Download d = jobService.download(id, query.getToken());
         return ResponseEntity.ok()

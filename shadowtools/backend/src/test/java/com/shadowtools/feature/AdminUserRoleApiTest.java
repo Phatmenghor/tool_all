@@ -79,7 +79,7 @@ class AdminUserRoleApiTest extends AbstractApiTest {
                         Map.of(
                                 "email",
                                 email,
-                                "displayName",
+                                "fullName",
                                 "Managed",
                                 "password",
                                 "UserPass123!",
@@ -114,7 +114,7 @@ class AdminUserRoleApiTest extends AbstractApiTest {
         mvc.perform(
                         admin(put("/api/v1/admin/users/" + id))
                                 .contentType(MediaType.APPLICATION_JSON)
-                                .content("{\"displayName\":\"Changed\"}"))
+                                .content("{\"fullName\":\"Changed\"}"))
                 .andExpect(status().isOk());
         mvc.perform(admin(post("/api/v1/admin/users/" + id + "/reset-password")))
                 .andExpect(status().isOk());

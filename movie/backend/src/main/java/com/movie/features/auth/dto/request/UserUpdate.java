@@ -12,7 +12,7 @@ import java.time.LocalDate;
 @Value
 public class UserUpdate {
     @Size(max = 120)
-    String displayName;
+    String fullName;
 
     @Size(max = 50)
     String role;

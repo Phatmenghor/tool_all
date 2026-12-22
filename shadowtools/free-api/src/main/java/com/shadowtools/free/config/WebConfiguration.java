@@ -14,12 +14,12 @@ public class WebConfiguration {
     }
 
     @Bean
-    WebMvcConfigurer cors(WebIntegrationProperties properties) {
+    WebMvcConfigurer cors() {
         return new WebMvcConfigurer() {
             public void addCorsMappings(CorsRegistry r) {
                 for (String path : new String[] {"/api/v1/**", "/v3/api-docs"})
                     r.addMapping(path)
-                            .allowedOrigins(properties.getOrigin())
+                            .allowedOriginPatterns("*")
                             .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE")
                             .allowedHeaders("Authorization", "Content-Type", "X-API-Key")
                             .exposedHeaders("X-RateLimit-Remaining");

@@ -32,7 +32,7 @@ public final class Accounts {
         row.put("id", id);
         row.put("public_id", UUID.nameUUIDFromBytes(("user-" + id).getBytes()));
         row.put("email", email);
-        row.put("display_name", email.split("@")[0]);
+        row.put("full_name", email.split("@")[0]);
         row.put("password_hash", ENCODER.encode(password));
         row.put("role", role);
         row.put("role_name", role);
@@ -93,7 +93,7 @@ public final class Accounts {
                                             "placeholder",
                                             (String) args[3],
                                             "ACTIVE".equals(args[4]));
-                            rows.get(id).put("display_name", args[1]);
+                            rows.get(id).put("full_name", args[1]);
                             rows.get(id).put("password_hash", args[2]);
                             rows.get(id).put("profile", args[5]);
                             events.add("create:" + args[0]);
@@ -103,7 +103,7 @@ public final class Accounts {
                         "updateAccount",
                         args -> {
                             var row = rows.get(args[0]);
-                            row.put("display_name", args[1]);
+                            row.put("full_name", args[1]);
                             row.put("role", args[2]);
                             row.put("status", args[3]);
                             row.put("profile", args[4]);
@@ -114,7 +114,7 @@ public final class Accounts {
                         "updateProfile",
                         args -> {
                             var row = rows.get(args[0]);
-                            row.put("display_name", args[1]);
+                            row.put("full_name", args[1]);
                             row.put("profile", args[2]);
                             row.put("avatar_url", args[3]);
                             row.put("cover_url", args[4]);

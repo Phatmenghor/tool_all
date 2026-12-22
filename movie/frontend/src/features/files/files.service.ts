@@ -27,7 +27,9 @@ export async function uploadFile(
   form.set("file", file);
   form.set("variants", variants);
   const response = await axiosClientWithAuth.post<ApiResponse<{ url: string }>>(
-    "/api/v1/files/upload", form, uploadOptions(progress),
+    "/api/v1/files/upload",
+    form,
+    uploadOptions(progress),
   );
   return response.data.data;
 }
@@ -40,7 +42,9 @@ export async function uploadFileVariants(
   const form = new FormData();
   form.set("file", file);
   const response = await axiosClientWithAuth.post<ApiResponse<{ urls: UploadedVariants }>>(
-    "/api/v1/files/upload/multi", form, uploadOptions(progress),
+    "/api/v1/files/upload/multi",
+    form,
+    uploadOptions(progress),
   );
   return response.data.data;
 }

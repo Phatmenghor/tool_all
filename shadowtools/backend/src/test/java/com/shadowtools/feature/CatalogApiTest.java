@@ -1,19 +1,29 @@
 package com.shadowtools.feature;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 import com.fasterxml.jackson.databind.JsonNode;
+import com.shadowtools.config.AppProperties;
 import com.shadowtools.support.AbstractApiTest;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import java.util.stream.Collectors;
 
 class CatalogApiTest extends AbstractApiTest {
 
@@ -141,7 +151,7 @@ class CatalogApiTest extends AbstractApiTest {
                                 .andReturn())
                         .path("data")
                         .path("content");
-        Map<String, Boolean> usable = new java.util.HashMap<>();
+        Map<String, Boolean> usable = new HashMap<>();
         for (JsonNode t : tools) usable.put(t.path("slug").asText(), t.path("usable").asBoolean());
         assertThat(usable.get("merge-pdf")).isTrue(); // implemented + worker reports it
         assertThat(usable)
@@ -562,7 +572,7 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @Test
-    void adminCanManageStatusAndAuditLogsRecordChanges() throws Exception {
+    void adminCanManageStatus() throws Exception {
         String merge = toolId("merge-pdf");
         mvc.perform(
                         admin(put("/api/v1/admin/tools/" + merge))
@@ -570,14 +580,6 @@ class CatalogApiTest extends AbstractApiTest {
                                 .content("{\"status\":\"READY\"}"))
                 .andExpect(status().isOk());
         mvc.perform(get("/api/v1/public/tools/merge-pdf")).andExpect(status().isOk());
-        MvcResult audit =
-                mvc.perform(
-                                admin(post("/api/v1/admin/audit-logs/all"))
-                                        .contentType(MediaType.APPLICATION_JSON)
-                                        .content("{\"entityType\":\"tool\",\"pageSize\":5}"))
-                        .andReturn();
-        assertThat(body(audit).path("data").path("totalElements").asInt())
-                .isGreaterThanOrEqualTo(1);
     }
 
     @Test
@@ -658,8 +660,8 @@ class CatalogApiTest extends AbstractApiTest {
                 .andExpect(status().isForbidden());
     }
 
-    private static final java.util.List<String> MULTI_FILE_PDF_TOOLS =
-            java.util.List.of(
+    private static final List<String> MULTI_FILE_PDF_TOOLS =
+            List.of(
                     "compress-pdf",
                     "excel-to-pdf",
                     "pdf-to-excel",
@@ -707,11 +709,11 @@ class CatalogApiTest extends AbstractApiTest {
         assertThat(rotate.path("max").asInt()).isEqualTo(1);
     }
 
-    @org.springframework.beans.factory.annotation.Autowired
-    org.springframework.jdbc.core.JdbcTemplate jdbc;
+    @Autowired
+    JdbcTemplate jdbc;
 
-    @org.springframework.beans.factory.annotation.Autowired
-    com.shadowtools.config.AppProperties appProperties;
+    @Autowired
+    AppProperties appProperties;
 
     /**
      * Runs the real V32 migration statements against rows that still hold the old single-file
@@ -731,17 +733,17 @@ class CatalogApiTest extends AbstractApiTest {
 
         String sql =
                 new String(
-                        new org.springframework.core.io.ClassPathResource(
+                        new ClassPathResource(
                                         "db/migration/V32__pdf_multifile_batch.sql")
                                 .getInputStream()
                                 .readAllBytes(),
-                        java.nio.charset.StandardCharsets.UTF_8);
+                        StandardCharsets.UTF_8);
         int ran = 0;
         for (String block : sql.split(";\\s*\\n")) {
             String stmt =
-                    java.util.Arrays.stream(block.split("\\n"))
+                    Arrays.stream(block.split("\\n"))
                             .filter(l -> !l.trim().startsWith("--"))
-                            .collect(java.util.stream.Collectors.joining("\n"))
+                            .collect(Collectors.joining("\n"))
                             .trim();
             if (stmt.toUpperCase().startsWith("UPDATE")) {
                 jdbc.execute(stmt);

@@ -10,6 +10,7 @@ interface Options {
   onDelete: (row: MovieComment) => void;
 }
 
+/** Builds columns and row actions for the comments table. */
 export const commentsTableColumns = ({
   t, formatDate, allowed, onDelete,
 }: Options): TableColumn<MovieComment>[] => [

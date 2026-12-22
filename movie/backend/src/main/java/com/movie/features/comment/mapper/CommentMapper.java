@@ -15,7 +15,7 @@ public class CommentMapper {
                 movie == null ? null : movie.getId(),
                 movie == null ? null : movie.getTitle(),
                 user == null ? null : user.getId(),
-                user == null ? null : user.getDisplayName(),
+                user == null ? null : user.getFullName(),
                 user == null ? null : user.getAvatarUrl(),
                 comment.getContent(),
                 comment.getCreatedAt(),

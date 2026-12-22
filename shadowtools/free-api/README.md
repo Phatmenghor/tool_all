@@ -4,20 +4,20 @@ This Spring Boot 3.5 module exposes 273 practice API operations. Guest reads exp
 
 ## Local development
 
-From this module directory, use Java 25, Maven 3.9 or later, and Python 3.11 or later. Offline Maven commands require a populated local cache.
+Use Java 25 and Maven 3.9 or later. From this module directory, run the tests against in-memory H2:
 
 ```bash
-mvn -o -q test
-python3 local.py --check
+mvn test
 ```
 
-The tests use in-memory H2. The helper starts the API on `127.0.0.1:18082` with a fresh H2 database, verifies the OpenAPI inventory and frontend snapshot, then stops. Run `python3 local.py` to keep the API running until Ctrl+C.
+For local PostgreSQL, export the database settings from `.env.example` and start the API:
+
+```bash
+mvn spring-boot:run
+```
 
 - Health is at `/actuator/health` and the OpenAPI document is at `/v3/api-docs`.
-- `python3 inventory.py` prints operation and sample-data totals and regenerates `src/main/resources/counts.json`.
-- `python3 snapshot.py --check` verifies the frontend contract against a running local API. Run `python3 snapshot.py` after an intentional contract change to regenerate it.
-- For local website integration, set the same `FREE_BRIDGE` secret in both backends and point the website backend’s `FREE_INTERNAL_URL` to `http://127.0.0.1:18082`. The default website origin is `http://localhost:4000`.
-- For local PostgreSQL, export the database settings from `.env.example` and run `mvn spring-boot:run`. The default port is 8082.
+- For local website integration, set the same `FREE_BRIDGE` secret in both backends and point the website backend’s `FREE_INTERNAL_URL` to `http://127.0.0.1:8082`. CORS allows requests from any origin.
 
 ## Image storage
 

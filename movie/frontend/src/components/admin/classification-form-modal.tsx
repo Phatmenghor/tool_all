@@ -17,6 +17,7 @@ import { createAdminGroup, updateAdminGroup } from "@/features/groups";
 import { getErrorMessage } from "@/lib/errors";
 
 const fieldClass = "grid gap-2 text-sm font-medium";
+/** Creates or edits a catalog classification. */
 export function ClassificationFormModal({
   row: classification,
   kind,
@@ -212,12 +213,20 @@ export function ClassificationFormModal({
         </div>
         {label(
           "common.description",
-          <AppTextarea name="description" maxLength={500} defaultValue={classification?.description ?? ""} />,
+          <AppTextarea
+            name="description"
+            maxLength={500}
+            defaultValue={classification?.description ?? ""}
+          />,
         )}
         <div className="grid gap-4 sm:grid-cols-2">
           {label(
             "classification.sortOrder",
-            <AppInput name="sort_order" type="number" defaultValue={classification?.sort_order ?? 0} />,
+            <AppInput
+              name="sort_order"
+              type="number"
+              defaultValue={classification?.sort_order ?? 0}
+            />,
           )}
           <div className={fieldClass}>
             <Label htmlFor="classification-status">{t("common.status")}</Label>

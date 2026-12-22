@@ -1,5 +1,5 @@
-"""Runs each job in its own short-lived process so a hung or memory-hungry conversion can be killed (hard timeout)
-and can never take the API process down. Inputs/outputs move by value; nothing is shared or written outside a temp dir."""
+"""Run conversions in isolated processes with resource limits and hard timeouts."""
+
 from __future__ import annotations
 
 import logging

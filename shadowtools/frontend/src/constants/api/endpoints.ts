@@ -41,6 +41,5 @@ export const API_ENDPOINTS = {
     USERS_ALL: "/api/v1/users/all",
     SETTINGS: "/api/v1/admin/settings",
     SETTING_BY_KEY: (key: string) => `/api/v1/admin/settings/${key}`,
-    AUDIT_LOGS: "/api/v1/admin/audit-logs/all",
   },
 } as const;

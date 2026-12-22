@@ -112,7 +112,7 @@ class AdminControllersTest {
         var response = mvc.perform(get(USERS + "/" + TestData.ID)).andReturn().getResponse();
 
         assertEquals(200, response.getStatus());
-        assertEquals("Admin", Mvc.body(response).path("data").path("displayName").asText());
+        assertEquals("Admin", Mvc.body(response).path("data").path("fullName").asText());
     }
 
     @Test
@@ -150,7 +150,7 @@ class AdminControllersTest {
     void createUserReturnsCreated() throws Exception {
         var body =
                 """
-                {"email":"new@movie.local","displayName":"New","password":"secret1","role":"EDITOR"}
+                {"email":"new@movie.local","fullName":"New","password":"secret1","role":"EDITOR"}
                 """;
         var response = mvc.perform(Mvc.json(post(USERS), body)).andReturn().getResponse();
 
@@ -169,7 +169,7 @@ class AdminControllersTest {
         var fields = Mvc.body(response).path("data").path("fields");
         assertEquals(400, response.getStatus());
         assertTrue(fields.has("email"));
-        assertTrue(fields.has("displayName"));
+        assertTrue(fields.has("fullName"));
         assertTrue(fields.has("role"));
     }
 
@@ -185,7 +185,7 @@ class AdminControllersTest {
                                 })
                         .build();
         var body =
-                "{\"email\":\"a@b.co\",\"displayName\":\"A\",\"password\":\"secret1\",\"role\":\"X\"}";
+                "{\"email\":\"a@b.co\",\"fullName\":\"A\",\"password\":\"secret1\",\"role\":\"X\"}";
         var response =
                 Mvc.of(new AdminUserController(service))
                         .perform(Mvc.json(post(USERS), body))

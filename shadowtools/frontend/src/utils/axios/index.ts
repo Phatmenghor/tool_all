@@ -1,3 +1,4 @@
+import { getPublicApiUrl } from "@/config/env";
 import axios, {
   AxiosError,
   AxiosInstance,
@@ -48,7 +49,7 @@ export async function refreshAuthSession(): Promise<UserAuthResponseModel | null
 
   activeRefreshPromise = (async () => {
     try {
-      const baseURL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
+      const baseURL = getPublicApiUrl() ?? "";
       const res = await axios.post<{ data?: UserAuthResponseModel }>(
         `${baseURL}/api/v1/auth/refresh`,
         { refreshToken },
@@ -316,7 +317,7 @@ const formatRequestData = (data: unknown): unknown => {
 // Create axios instances with enhanced request body logging
 const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
   const axiosInstance = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
+    baseURL: getPublicApiUrl(),
     timeout: 30000,
     headers: {
       "Content-Type": "application/json",

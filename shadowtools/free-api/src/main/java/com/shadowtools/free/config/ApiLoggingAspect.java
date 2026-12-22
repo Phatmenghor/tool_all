@@ -12,26 +12,24 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 public class ApiLoggingAspect {
-    @Around(
-            "within(@org.springframework.web.bind.annotation.RestController"
-                    + " com.shadowtools.free.features..*)")
+    @Around("execution(public * com.shadowtools.free.features..controller.*Controller.*(..))")
     public Object logOperation(ProceedingJoinPoint operation) throws Throwable {
         long start = System.nanoTime();
         try {
             Object value = operation.proceed();
-            int status =
+            String outcome =
                     value instanceof ResponseEntity<?> response
-                            ? response.getStatusCode().value()
-                            : 200;
-            log.debug(
-                    "{} status={} elapsedMs={}",
+                            ? String.valueOf(response.getStatusCode().value())
+                            : "success";
+            log.info(
+                    "API - {} outcome={} durationMs={}",
                     operation.getSignature().toShortString(),
-                    status,
+                    outcome,
                     elapsed(start));
             return value;
         } catch (Throwable failure) {
-            log.debug(
-                    "{} failure={} elapsedMs={}",
+            log.info(
+                    "API - {} outcome=failure failureType={} durationMs={}",
                     operation.getSignature().toShortString(),
                     failure.getClass().getSimpleName(),
                     elapsed(start));

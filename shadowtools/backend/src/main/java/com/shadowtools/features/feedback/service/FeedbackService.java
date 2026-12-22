@@ -1,8 +1,15 @@
 package com.shadowtools.features.feedback.service;
 
-import com.shadowtools.features.feedback.dto.FeedbackDtos.*;
+import com.shadowtools.features.feedback.dto.request.FeedbackCreateRequest;
+import com.shadowtools.features.feedback.dto.filter.FeedbackFilterRequest;
+import com.shadowtools.features.feedback.dto.response.FeedbackHistoryResponse;
+import com.shadowtools.features.feedback.dto.response.FeedbackReceipt;
+import com.shadowtools.features.feedback.dto.response.FeedbackResponse;
+import com.shadowtools.features.feedback.dto.response.FeedbackStatsResponse;
+import com.shadowtools.features.feedback.dto.request.FeedbackUpdateRequest;
 import com.shadowtools.shared.dto.PaginationResponse;
 
+import java.util.List;
 import java.util.UUID;
 
 /** Defines submission, moderation and reporting operations. */
@@ -19,7 +26,7 @@ public interface FeedbackService {
     FeedbackResponse update(UUID id, FeedbackUpdateRequest request);
 
     /** Status history, newest first (ends with "received"). */
-    java.util.List<FeedbackHistoryResponse> history(UUID id);
+    List<FeedbackHistoryResponse> history(UUID id);
 
     FeedbackResponse delete(UUID id);
 

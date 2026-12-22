@@ -19,7 +19,7 @@ public class UserCreate {
 
     @NotBlank
     @Size(max = 120)
-    String displayName;
+    String fullName;
 
     @NotBlank
     @Size(max = 72)

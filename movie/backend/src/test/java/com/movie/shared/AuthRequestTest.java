@@ -68,7 +68,7 @@ class AuthRequestTest {
     void bindsSharedAndRequestSpecificFields() throws Exception {
         var profile =
                 json.createObjectNode()
-                        .put("displayName", "Taylor")
+                        .put("fullName", "Taylor")
                         .put("description", "Bio")
                         .put("phoneNumber", "+855 12345")
                         .put("birthDate", "1990-05-12");
@@ -115,7 +115,7 @@ class AuthRequestTest {
         var create =
                 json.treeToValue(
                         profile.deepCopy()
-                                .put("displayName", "Taylor")
+                                .put("fullName", "Taylor")
                                 .put("password", "example-password")
                                 .put("role", "ADMIN"),
                         UserCreate.class);

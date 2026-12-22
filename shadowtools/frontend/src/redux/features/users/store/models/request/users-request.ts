@@ -8,7 +8,7 @@ export interface AllUsersRequest extends BaseGetAllRequest {
 
 export interface CreateUserRequest {
   email: string;
-  displayName: string;
+  fullName: string;
   password: string;
   role: string;
   description?: string;
@@ -20,7 +20,7 @@ export interface CreateUserRequest {
 }
 
 export interface UpdateUserRequest {
-  displayName?: string;
+  fullName?: string;
   role?: string;
   status?: string;
   description?: string;

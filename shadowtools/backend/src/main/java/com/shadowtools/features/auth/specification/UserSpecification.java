@@ -1,6 +1,6 @@
 package com.shadowtools.features.auth.specification;
 
-import com.shadowtools.features.auth.dto.UserDtos.UserFilterRequest;
+import com.shadowtools.features.auth.dto.filter.UserFilterRequest;
 import com.shadowtools.features.auth.models.User;
 import com.shadowtools.shared.specification.BaseSpecification;
 import org.springframework.data.jpa.domain.Specification;
@@ -16,6 +16,6 @@ public final class UserSpecification extends BaseSpecification {
                 .and(codeIfPresent("role", f.getRole()))
                 .and(equalIfPresent("authProvider", f.getAuthProvider()))
                 .and(equalIfPresent("status", f.getStatus()))
-                .and(search(f.getSearch(), "email", "displayName"));
+                .and(search(f.getSearch(), "email", "fullName"));
     }
 }

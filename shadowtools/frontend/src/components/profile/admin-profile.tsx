@@ -14,7 +14,7 @@ export function AdminProfile() {
   const router = useRouter();
   const { currentUser, dispatch } = useAuthState();
   const [confirm, setConfirm] = useState(false);
-  const name = currentUser?.displayName || "Administrator";
+  const name = currentUser?.fullName || "Administrator";
 
   const logout = async () => {
     setConfirm(false);

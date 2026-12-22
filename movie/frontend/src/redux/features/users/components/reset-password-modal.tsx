@@ -48,7 +48,7 @@ export function ResetPasswordModal({
         await dispatch(resetUserPasswordService(user.id)).unwrap(),
       );
       showToast.success(
-        t("authentication.resetFor", { name: user.displayName }),
+        t("authentication.resetFor", { name: user.fullName }),
       );
     } catch (e) {
       showToast.error((e as string) || t("errors.requestFailed"));
@@ -111,10 +111,10 @@ export function ResetPasswordModal({
         ) : (
           <div className="space-y-4">
             <p className="text-sm">
-              {t("authentication.resetHint", { name: user.displayName })}
+              {t("authentication.resetHint", { name: user.fullName })}
             </p>
             <DetailSection title={t("common.user")}>
-              <DetailItem label={t("common.name")} value={user.displayName} />
+              <DetailItem label={t("common.name")} value={user.fullName} />
               <DetailItem
                 label={t("authentication.email")}
                 value={user.email}

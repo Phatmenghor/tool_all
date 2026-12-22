@@ -1,15 +1,9 @@
 package com.shadowtools.feature;
 
-import com.shadowtools.features.auth.service.EmailService;
-import com.shadowtools.support.AbstractApiTest;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MvcResult;
-
-import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -18,6 +12,16 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
+import com.shadowtools.exception.BusinessException;
+import com.shadowtools.features.middleware.mail.service.EmailService;
+import com.shadowtools.support.AbstractApiTest;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MvcResult;
+
+import java.util.Map;
 
 /**
  * The standalone OTP endpoints end to end (mail sending mocked; the code only reaches the mailer).
@@ -112,7 +116,7 @@ class OtpApiTest extends AbstractApiTest {
         String to = "fail-" + uid() + "@test.local";
         when(email.sendOtpEmail(anyString(), anyString(), anyString(), anyInt()))
                 .thenThrow(
-                        com.shadowtools.exception.BusinessException.badGateway(
+                        BusinessException.badGateway(
                                 "smtp down", "EMAIL_SEND_FAILED"))
                 .thenReturn("LOGGED");
         assertEquals(502, send(to).getResponse().getStatus());

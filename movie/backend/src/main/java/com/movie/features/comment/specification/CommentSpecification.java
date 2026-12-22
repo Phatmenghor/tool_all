@@ -14,6 +14,6 @@ public final class CommentSpecification extends BaseSpecification {
         return BaseSpecification.<MovieComment>active()
                 .and(equalIfPresent("movie.id", movieId))
                 .and(equalIfPresent("user.id", userId))
-                .and(containsText(term, "content", "movie.title", "user.displayName"));
+                .and(containsText(term, "content", "movie.title", "user.fullName"));
     }
 }

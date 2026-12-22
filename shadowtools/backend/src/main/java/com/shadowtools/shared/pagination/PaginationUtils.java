@@ -1,11 +1,10 @@
 package com.shadowtools.shared.pagination;
 
 import com.shadowtools.exception.BusinessException;
+import com.shadowtools.shared.dto.BaseFilterRequest;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-
-import java.util.Set;
 
 /** Builds and validates Spring Data pagination requests. */
 public final class PaginationUtils {
@@ -28,6 +27,11 @@ public final class PaginationUtils {
         }
     }
 
+    /** Validates page bounds and builds the requested sort and page from a filter DTO. */
+    public static Pageable createPageable(BaseFilterRequest f) {
+        return createPageable(f.getPageNo(), f.getPageSize(), f.getSortBy(), f.getSortDirection());
+    }
+
     /** Validates page bounds and builds the requested sort and page. */
     public static Pageable createPageable(
             Integer pageNo, Integer pageSize, String sortBy, String sortDirection) {
@@ -40,42 +44,5 @@ public final class PaginationUtils {
         Sort.Direction direction =
                 "ASC".equalsIgnoreCase(sortDirection) ? Sort.Direction.ASC : Sort.Direction.DESC;
         return PageRequest.of(normalizedPageNo, normalizedPageSize, Sort.by(direction, sortBy));
-    }
-
-    /**
-     * Pageable whose sort field is checked against a whitelist. An unknown / blank sortBy (or one
-     * that is not a real column) silently falls back to the endpoint's safe default instead of
-     * failing the request.
-     */
-    public static Pageable createPageable(
-            Integer pageNo,
-            Integer pageSize,
-            String sortBy,
-            String sortDirection,
-            Set<String> allowed,
-            String defaultSort,
-            String defaultDirection) {
-        boolean ok = sortBy != null && allowed.contains(sortBy);
-        return createPageable(
-                pageNo, pageSize, ok ? sortBy : defaultSort, ok ? sortDirection : defaultDirection);
-    }
-
-    /**
-     * Pageable straight from a filter DTO: page / size / sort taken from it, sort limited to {@code
-     * allowed}.
-     */
-    public static Pageable createPageable(
-            com.shadowtools.shared.dto.BaseFilterRequest f,
-            Set<String> allowed,
-            String defaultSort,
-            String defaultDirection) {
-        return createPageable(
-                f.getPageNo(),
-                f.getPageSize(),
-                f.getSortBy(),
-                f.getSortDirection(),
-                allowed,
-                defaultSort,
-                defaultDirection);
     }
 }

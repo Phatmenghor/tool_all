@@ -42,16 +42,16 @@ export const usersTableColumns = ({
     key: "user",
     label: t("common.user"),
     sortable: true,
-    sortField: "displayName",
+    sortField: "fullName",
     render: (u) => (
       <div className="flex items-center gap-3">
         <CustomAvatar
           size="sm"
-          name={u.displayName}
+          name={u.fullName}
           imageUrl={u.avatarUrl ?? undefined}
         />
         <div className="min-w-0">
-          <div className="truncate text-sm font-medium">{u.displayName}</div>
+          <div className="truncate text-sm font-medium">{u.fullName}</div>
           <div className="truncate text-xs text-muted-foreground">
             {u.email}
           </div>

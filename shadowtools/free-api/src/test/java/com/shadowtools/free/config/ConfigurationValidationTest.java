@@ -20,17 +20,16 @@ class ConfigurationValidationTest {
                     .withUserConfiguration(PropertiesConfiguration.class);
 
     @Test
-    void localDefaultsAllowUnconfiguredIntegrations() {
-        context.withPropertyValues("FREE_BRIDGE=", "MEDIA_KEY=", "FREE_DB_PASSWORD=")
-                .run(
+    void localDefaultsConfigureMediaAndLeaveBridgeEmpty() {
+        context.run(
                         app -> {
                             assertThat(app.getEnvironment().getDefaultProfiles())
                                     .containsExactly("local");
                             assertThat(app).doesNotHaveBean(ProductionSecrets.class);
                             assertThat(app.getBean(WebIntegrationProperties.class).getBridge())
                                     .isEmpty();
-                            assertThat(app.getBean(MediaIntegrationProperties.class).configured())
-                                    .isFalse();
+                            assertThat(app.getBean(MediaIntegrationProperties.class).getKey())
+                                    .isEqualTo("local-shadowtools-media-key");
                         });
     }
 
@@ -48,15 +47,13 @@ class ConfigurationValidationTest {
                                                 new SystemEnvironmentPropertySource(
                                                         systemEnvironment,
                                                         Map.of(
-                                                                "FREE_DB_URL", databaseUrl,
-                                                                "FREE_DB_USER", "sa",
-                                                                "FREE_DB_PASSWORD",
-                                                                        "compose-password",
+                                                                "SPRING_DATASOURCE_URL", databaseUrl,
+                                                                "SPRING_DATASOURCE_USERNAME", "sa",
                                                                 "SPRING_DATASOURCE_PASSWORD",
                                                                         "helper-password",
                                                                 "SERVER_ADDRESS", "127.0.0.1",
                                                                 "SERVER_PORT", "18082",
-                                                                "FREE_BRIDGE", bridge))))
+                                                                "APP_WEB_BRIDGE", bridge))))
                 .run(
                         app -> {
                             var binder = Binder.get(app.getEnvironment());
@@ -109,7 +106,7 @@ class ConfigurationValidationTest {
                 "spring.profiles.active=prod",
                 "FREE_BRIDGE=test-bridge-token-0123456789-abcdefghij",
                 "MEDIA_KEY=test-media-key",
-                "spring.datasource.password=test-db-password");
+                "FREE_DB_PASSWORD=test-db-password");
     }
 
     @TestConfiguration(proxyBeanMethods = false)

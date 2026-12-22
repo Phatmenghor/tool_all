@@ -1,8 +1,9 @@
 package com.shadowtools.free.features.media;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.free.exception.ApiException;
 import com.shadowtools.free.features.apikeys.service.ApiKeyService;
-import com.shadowtools.free.features.media.component.ResourceStorageClient;
+import com.shadowtools.free.features.middleware.files.component.ResourceStorageClient;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import javax.imageio.ImageIO;
@@ -16,15 +17,19 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -58,7 +63,7 @@ class MediaEndpointsTest {
                 "ACTIVE",
                 now,
                 now + 30 * ApiKeyService.DAY);
-        when(storage.upload(org.mockito.ArgumentMatchers.any(), anyString())).thenReturn(STORED);
+        when(storage.upload(any(), anyString())).thenReturn(STORED);
         when(storage.publicUrl(STORED, "o")).thenReturn(PUBLIC);
     }
 
@@ -68,7 +73,7 @@ class MediaEndpointsTest {
         return out.toByteArray();
     }
 
-    org.springframework.test.web.servlet.ResultActions upload() throws Exception {
+    ResultActions upload() throws Exception {
         return mvc.perform(
                 multipart("/api/v1/files/upload")
                         .file(new MockMultipartFile("file", "a.png", "image/png", png()))
@@ -77,7 +82,7 @@ class MediaEndpointsTest {
 
     long uploadedId() throws Exception {
         var body = upload().andReturn().getResponse().getContentAsString();
-        return new com.fasterxml.jackson.databind.ObjectMapper()
+        return new ObjectMapper()
                 .readTree(body)
                 .path("data")
                 .path("id")
@@ -90,8 +95,8 @@ class MediaEndpointsTest {
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.data.url").value(PUBLIC))
                 .andExpect(jsonPath("$.data.type").value("image/png"));
-        verify(storage).upload(org.mockito.ArgumentMatchers.any(), anyString());
-        org.assertj.core.api.Assertions.assertThat(
+        verify(storage).upload(any(), anyString());
+        assertThat(
                         db.queryForObject(
                                 "select count(*) from uploads where media_url is not null"
                                         + " and box_id=(select id from boxes where digest=?)",
@@ -124,7 +129,7 @@ class MediaEndpointsTest {
 
     @Test
     void storageOutageIsServiceUnavailable() throws Exception {
-        when(storage.upload(org.mockito.ArgumentMatchers.any(), anyString()))
+        when(storage.upload(any(), anyString()))
                 .thenThrow(new ApiException(503, "STORAGE_UNAVAILABLE"));
         upload().andExpect(status().isServiceUnavailable())
                 .andExpect(jsonPath("$.errorCode").value("STORAGE_UNAVAILABLE"));
@@ -168,7 +173,7 @@ class MediaEndpointsTest {
     @Test
     void storageFailureOnDeleteKeepsTheRow() throws Exception {
         long id = uploadedId();
-        org.mockito.Mockito.doThrow(new ApiException(502, "STORAGE_ERROR"))
+        doThrow(new ApiException(502, "STORAGE_ERROR"))
                 .when(storage)
                 .delete(STORED);
         mvc.perform(delete("/api/v1/files/" + id).header(HEADER, key))

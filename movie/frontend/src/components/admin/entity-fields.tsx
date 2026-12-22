@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 const labelCls = "text-xs font-medium text-foreground/80";
 
+/** Groups a form control with its label and optional hint. */
 export function FieldShell({
   id,
   label,
@@ -34,6 +35,7 @@ export function FieldShell({
   );
 }
 
+/** Renders a labeled single-line admin form field. */
 export function TextInput({
   id,
   label,
@@ -95,6 +97,7 @@ export function TextInput({
   );
 }
 
+/** Renders a labeled multiline field with an optional character count. */
 export function TextArea({
   id,
   label,
@@ -123,7 +126,8 @@ export function TextArea({
   showCount?: boolean;
   className?: string;
   readOnly?: boolean;
-  /** Replaces the default "n/max" counter. */ hint?: ReactNode;
+  /** Replaces the default "n/max" counter. */
+  hint?: ReactNode;
   textareaClassName?: string;
 }) {
   const counter = showCount ? (

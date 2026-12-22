@@ -1,5 +1,11 @@
 package com.shadowtools.features.auth.service.impl;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.auth.service.OtpService.IssuedOtp;
 import org.junit.jupiter.api.BeforeEach;
@@ -10,8 +16,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 /** OTP rules on the in-memory store with a controllable clock (no Redis, no sleeping). */
 class OtpServiceTest {

@@ -1,5 +1,7 @@
 """Validate Office containers and convert them with a private LibreOffice profile."""
+
 from __future__ import annotations
+
 import io
 import os
 import re

@@ -8,7 +8,7 @@ export const loginSchema = z.object({
 export const registerSchema = z
   .object({
     email: z.string().min(1, "Email is required").email("Enter a valid email"),
-    displayName: z.string().min(1, "Name is required").max(120),
+    fullName: z.string().min(1, "Name is required").max(120),
     password: z.string().min(8, "Password must be at least 8 characters").max(100),
     confirmPassword: z.string().min(1, "Please confirm your password"),
   })
@@ -21,7 +21,7 @@ export type LoginFormData = z.infer<typeof loginSchema>;
 export type RegisterFormData = z.infer<typeof registerSchema>;
 
 export const profileSchema = z.object({
-  displayName: z.string().min(1, "Name is required").max(120),
+  fullName: z.string().min(1, "Name is required").max(120),
   description: z.string().max(500, "Max 500 characters").optional(),
   jobTitle: z.string().max(120).optional(),
   location: z.string().max(120).optional(),

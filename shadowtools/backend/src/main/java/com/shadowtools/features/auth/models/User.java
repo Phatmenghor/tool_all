@@ -3,12 +3,19 @@ package com.shadowtools.features.auth.models;
 import com.shadowtools.enums.AuthProvider;
 import com.shadowtools.enums.Status;
 import com.shadowtools.shared.domain.BaseUUIDEntity;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /** Persistent account identity, credentials and profile. */
@@ -29,8 +36,8 @@ public class User extends BaseUUIDEntity {
     @Column(name = "email", nullable = false, length = 255)
     private String email;
 
-    @Column(name = "display_name", nullable = false, length = 120)
-    private String displayName;
+    @Column(name = "full_name", nullable = false, length = 120)
+    private String fullName;
 
     @Column(name = "password", nullable = false)
     private String password;
@@ -58,7 +65,7 @@ public class User extends BaseUUIDEntity {
     private String jobTitle;
 
     @Column(name = "birth_date")
-    private java.time.LocalDate birthDate;
+    private LocalDate birthDate;
 
     @Column(name = "description", length = 500)
     private String description;

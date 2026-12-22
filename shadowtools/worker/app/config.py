@@ -1,4 +1,5 @@
 """Environment-driven settings: absolute ceilings the worker never exceeds."""
+
 from __future__ import annotations
 
 import os

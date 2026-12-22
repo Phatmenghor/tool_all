@@ -145,7 +145,7 @@ function ProfileForms() {
   const profileForm = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
     defaultValues: {
-      displayName: "",
+      fullName: "",
       description: "",
       phoneNumber: "",
       birthDate: "",
@@ -165,7 +165,7 @@ function ProfileForms() {
   const resetInfo = () => {
     if (!currentUser) return;
     profileForm.reset({
-      displayName: currentUser.displayName,
+      fullName: currentUser.fullName,
       description: currentUser.description ?? "",
       phoneNumber: currentUser.phoneNumber ?? "",
       birthDate: currentUser.birthDate ?? "",
@@ -181,7 +181,7 @@ function ProfileForms() {
     try {
       await dispatch(
         updateProfileService({
-          displayName: d.displayName,
+          fullName: d.fullName,
           description: d.description ?? "",
           phoneNumber: d.phoneNumber ?? "",
           birthDate: d.birthDate || undefined,
@@ -238,11 +238,11 @@ function ProfileForms() {
           >
             <TextField
               control={profileForm.control}
-              name="displayName"
+              name="fullName"
               label={t("common.name")}
               placeholder={t("profile.enterName")}
               required
-              error={getFieldError(profileForm.formState.errors.displayName)}
+              error={getFieldError(profileForm.formState.errors.fullName)}
             />
             <div className="space-y-1.5">
               <Label>{t("authentication.email")}</Label>
@@ -308,7 +308,7 @@ function ProfileForms() {
           </form>
         ) : (
           <dl>
-            <Row label={t("common.name")} value={currentUser.displayName} />
+            <Row label={t("common.name")} value={currentUser.fullName} />
             <Row label={t("authentication.email")} value={currentUser.email} />
             <Row label={t("profile.phone")} value={currentUser.phoneNumber} />
             <Row

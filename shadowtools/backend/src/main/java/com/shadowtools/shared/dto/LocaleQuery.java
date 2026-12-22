@@ -4,6 +4,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+import java.util.Locale;
+
 /**
  * {@code ?lang=} on public catalog reads. Bound with {@code @ModelAttribute}: GET requests carry no
  * body.
@@ -28,7 +30,7 @@ public class LocaleQuery {
     public static String resolve(String lang, String acceptLanguage) {
         String candidate = (lang != null && !lang.isBlank()) ? lang : acceptLanguage;
         if (candidate != null) {
-            String low = candidate.trim().toLowerCase(java.util.Locale.ROOT);
+            String low = candidate.trim().toLowerCase(Locale.ROOT);
             if (low.startsWith("kh") || low.startsWith("km")) return "kh";
         }
         return "en";

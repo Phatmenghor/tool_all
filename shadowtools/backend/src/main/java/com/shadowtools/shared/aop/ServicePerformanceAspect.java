@@ -30,7 +30,7 @@ public class ServicePerformanceAspect {
     @Pointcut("execution(* com.shadowtools.features..controller..*(..))")
     public void controllerLayer() {}
 
-    @Pointcut("execution(* com.shadowtools.features..service..*(..))")
+    @Pointcut("execution(* com.shadowtools.features..service..*(..)) || bean(workerClient)")
     public void serviceLayer() {}
 
     /** Measures controller and service execution time. */
@@ -53,7 +53,7 @@ public class ServicePerformanceAspect {
                     .record(elapsedNs, TimeUnit.NANOSECONDS);
             if (elapsedMs >= SLOW_THRESHOLD_MS) {
                 log.warn(
-                        "Slow {} call: {}.{} took {}ms requestId={}",
+                        "Slow {} {}.{} durationMs={} requestId={}",
                         layer,
                         className,
                         methodName,

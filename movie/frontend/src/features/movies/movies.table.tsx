@@ -15,6 +15,7 @@ interface Options {
   onDelete: (row: Movie) => void;
 }
 
+/** Builds columns and row actions for the movies table. */
 export const moviesTableColumns = ({
   t, locale, formatNumber, allowed, onEdit, onDelete,
 }: Options): TableColumn<Movie>[] => [
@@ -24,7 +25,12 @@ export const moviesTableColumns = ({
     sortable: true,
     render: (row) => (
       <div className="flex items-center gap-3">
-        <AppImage src={row.thumbnail_url} alt="" size="sm" className="h-10 w-16 rounded object-cover" />
+        <AppImage
+          src={row.thumbnail_url}
+          alt=""
+          size="sm"
+          className="h-10 w-16 rounded object-cover"
+        />
         <span className="text-sm font-medium">{row.title}</span>
       </div>
     ),

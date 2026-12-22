@@ -4,7 +4,7 @@ export interface LoginCredentialsRequest {
 }
 
 export interface UpdateProfileRequest {
-  displayName?: string;
+  fullName?: string;
   avatarUrl?: string;
   coverUrl?: string;
   description?: string;

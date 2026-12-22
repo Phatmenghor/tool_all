@@ -11,7 +11,7 @@ import java.util.UUID;
 public class UserResponse {
     UUID id;
     String email;
-    String displayName;
+    String fullName;
     String role;
     String roleName;
     boolean adminAccess;

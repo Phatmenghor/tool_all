@@ -8,7 +8,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
+import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.support.AbstractApiTest;
 import java.util.List;
 import java.util.UUID;

@@ -76,7 +76,7 @@ describe("persistent token cookies and auto-refresh", () => {
       refreshToken: "ref",
       tokenType: "Bearer",
       expiresIn: 86400,
-      user: { id: "u1", email: "a@b.c", displayName: "Admin", role: "ADMIN", status: "ACTIVE" as const, createdAt: "2026-12-05" },
+      user: { id: "u1", email: "a@b.c", fullName: "Admin", role: "ADMIN", status: "ACTIVE" as const, createdAt: "2026-12-05" },
     };
     storeUserInfo(session);
     expect(getUserInfo()?.user.email).toBe("a@b.c");
@@ -93,7 +93,7 @@ describe("persistent token cookies and auto-refresh", () => {
       refreshToken: "fresh-refresh",
       tokenType: "Bearer",
       expiresIn: 86400,
-      user: { id: "u1", email: "admin@test.local", displayName: "Admin", role: "ADMIN", status: "ACTIVE" as const, createdAt: "2026-12-05" },
+      user: { id: "u1", email: "admin@test.local", fullName: "Admin", role: "ADMIN", status: "ACTIVE" as const, createdAt: "2026-12-05" },
     };
 
     const refreshSpy = vi.spyOn(axios, "post").mockResolvedValue({ data: { data: refreshedSession } });

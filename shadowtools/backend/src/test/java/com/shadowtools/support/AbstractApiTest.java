@@ -1,5 +1,8 @@
 package com.shadowtools.support;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterAll;
@@ -21,9 +24,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.UUID;
-
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 /**
  * Full-stack tests: real Spring context + Flyway schema (H2 PostgreSQL mode) + real JWT security +
@@ -99,7 +99,7 @@ public abstract class AbstractApiTest {
                                         Map.of(
                                                 "email",
                                                 email,
-                                                "displayName",
+                                                "fullName",
                                                 "Test User",
                                                 "password",
                                                 "UserPass123!"))));
@@ -144,8 +144,8 @@ public abstract class AbstractApiTest {
 
     protected MockMultipartFile presentation() throws Exception {
         byte[] data =
-                java.nio.file.Files.readAllBytes(
-                        java.nio.file.Path.of("../testing/fixtures/office/sample.pptx"));
+                Files.readAllBytes(
+                        Path.of("../testing/fixtures/office/sample.pptx"));
         return new MockMultipartFile("files", "slides.pptx", "application/octet-stream", data);
     }
 

@@ -7,7 +7,7 @@ import { usersTableColumns } from "@/components/tables/users-table";
 import { UserDetailModal } from "@/redux/features/users/components/user-detail-modal";
 import { SignInSecuritySummary } from "@/components/profile/profile-forms";
 
-const base = { id: "1", email: "a@b.com", displayName: "Ann", role: "USER", status: "ACTIVE", adminAccess: false } as any;
+const base = { id: "1", email: "a@b.com", fullName: "Ann", role: "USER", status: "ACTIVE", adminAccess: false } as any;
 const google = { ...base, authProvider: "GOOGLE", emailVerified: true, hasPassword: false, googleLinked: true };
 const local = { ...base, authProvider: "LOCAL", emailVerified: false, hasPassword: true, googleLinked: false };
 const both = { ...base, authProvider: "BOTH", emailVerified: true, hasPassword: true, googleLinked: true };

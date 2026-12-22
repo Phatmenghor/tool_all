@@ -1,6 +1,7 @@
 package com.shadowtools.free.features.resources;
 
 import com.shadowtools.free.support.ApiTestSupport;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -68,7 +69,7 @@ class ErrorEnvelopeTest extends ApiTestSupport {
     void invalidBodiesNeverProduceServerErrors() throws Exception {
         var key = newKey().getSecret();
         for (Object body :
-                new Object[] {Map.of("name", 5), Map.of("nope", 1), java.util.List.of(1)})
+                new Object[] {Map.of("name", 5), Map.of("nope", 1), List.of(1)})
             mvc.perform(
                             MockMvcRequestBuilders.post("/api/v1/ecommerce/products")
                                     .header("X-API-Key", key)

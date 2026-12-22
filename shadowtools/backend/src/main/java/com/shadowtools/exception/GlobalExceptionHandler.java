@@ -1,12 +1,17 @@
 package com.shadowtools.exception;
 
+import static com.shadowtools.exception.ErrorResponses.tagResponse;
+
 import com.shadowtools.shared.dto.ApiResponse;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.catalina.connector.ClientAbortException;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.IncorrectResultSizeDataAccessException;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +22,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.LockedException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -24,16 +30,16 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.MultipartException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.NoHandlerFoundException;
-import java.util.concurrent.CancellationException;
-import org.apache.catalina.connector.ClientAbortException;
-
-import static com.shadowtools.exception.ErrorResponses.tagResponse;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CancellationException;
 import java.util.stream.Collectors;
 
 /** Maps MVC exceptions to the public API error envelope. */
@@ -137,7 +143,7 @@ public class GlobalExceptionHandler {
     /** Uses one 404 envelope for missing routes and static resources. */
     @ExceptionHandler({
         NoHandlerFoundException.class,
-        org.springframework.web.servlet.resource.NoResourceFoundException.class
+        NoResourceFoundException.class
     })
     public ResponseEntity<ApiResponse<Object>> handleNoHandler(
             Exception ex, HttpServletRequest request) {
@@ -157,7 +163,7 @@ public class GlobalExceptionHandler {
         List<String> supported =
                 ex.getSupportedHttpMethods() != null
                         ? ex.getSupportedHttpMethods().stream()
-                                .map(org.springframework.http.HttpMethod::name)
+                                .map(HttpMethod::name)
                                 .collect(Collectors.toList())
                         : List.of();
         return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED)
@@ -219,9 +225,9 @@ public class GlobalExceptionHandler {
     // A request sent with the wrong body type (e.g. a plain form to the multipart job endpoint) is
     // a client error, not a 500.
     /** Reports which media types the endpoint accepts. */
-    @ExceptionHandler(org.springframework.web.HttpMediaTypeNotSupportedException.class)
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     public ResponseEntity<ApiResponse<Object>> handleMediaTypeNotSupported(
-            org.springframework.web.HttpMediaTypeNotSupportedException ex) {
+            HttpMediaTypeNotSupportedException ex) {
         List<String> supported =
                 ex.getSupportedMediaTypes().stream()
                         .map(Object::toString)
@@ -244,8 +250,8 @@ public class GlobalExceptionHandler {
     // A multipart request that is malformed or misses a required part.
     /** Maps malformed multipart requests and preserves upload limit errors. */
     @ExceptionHandler({
-        org.springframework.web.multipart.support.MissingServletRequestPartException.class,
-        org.springframework.web.multipart.MultipartException.class
+        MissingServletRequestPartException.class,
+        MultipartException.class
     })
     public ResponseEntity<ApiResponse<Object>> handleBadMultipart(Exception ex) {
         if (ex instanceof MaxUploadSizeExceededException tooLarge) {
@@ -317,9 +323,9 @@ public class GlobalExceptionHandler {
     }
 
     /** Returns a generic error for an unexpected query result count. */
-    @ExceptionHandler(org.springframework.dao.IncorrectResultSizeDataAccessException.class)
+    @ExceptionHandler(IncorrectResultSizeDataAccessException.class)
     public ResponseEntity<ApiResponse<Object>> handleIncorrectResultSize(
-            org.springframework.dao.IncorrectResultSizeDataAccessException ex,
+            IncorrectResultSizeDataAccessException ex,
             HttpServletRequest request) {
         log.error(
                 "Data integrity issue — multiple results for single query: {}",

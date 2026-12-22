@@ -56,7 +56,7 @@ describe("<GoogleSignInButton />", () => {
 
   it("sends the credential to the backend and reports the session", async () => {
     vi.stubEnv("NEXT_PUBLIC_GOOGLE_CLIENT_ID", "abc.apps.googleusercontent.com");
-    const session = { accessToken: "a", refreshToken: "r", tokenType: "Bearer", expiresIn: 3600, user: { id: "1", displayName: "G" } };
+    const session = { accessToken: "a", refreshToken: "r", tokenType: "Bearer", expiresIn: 3600, user: { id: "1", fullName: "G" } };
     dispatch.mockReturnValue({ unwrap: () => Promise.resolve(session) });
     const onSuccess = vi.fn();
     render(<GoogleSignInButton onSuccess={onSuccess} />);
@@ -83,7 +83,7 @@ describe("googleLoginService state", () => {
   it("stores the session exactly like a normal login", async () => {
     const session = {
       accessToken: "access", refreshToken: "refresh", tokenType: "Bearer", expiresIn: 3600,
-      user: { id: "1", email: "g@x.test", displayName: "G", role: "USER", status: "ACTIVE" as const, createdAt: "2026-12-05", hasPassword: false, googleLinked: true, authProvider: "GOOGLE" as const },
+      user: { id: "1", email: "g@x.test", fullName: "G", role: "USER", status: "ACTIVE" as const, createdAt: "2026-12-05", hasPassword: false, googleLinked: true, authProvider: "GOOGLE" as const },
     };
     let state = authReducer(undefined, googleLoginService.pending("req", "tok"));
     expect(state.isLoading).toBe(true);

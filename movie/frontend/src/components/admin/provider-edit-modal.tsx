@@ -11,6 +11,7 @@ import { getErrorMessage } from "@/lib/errors";
 
 const field = "grid gap-2 text-sm font-medium";
 
+/** Displays provider settings and saves permitted edits. */
 export function ProviderEditModal({
   provider,
   canEdit,

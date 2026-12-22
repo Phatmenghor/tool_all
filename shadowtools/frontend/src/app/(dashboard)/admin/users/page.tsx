@@ -58,7 +58,7 @@ export default function UsersPage() {
         })
       ),
     remove: (id) => dispatch(deleteUserService(id)).unwrap(),
-    itemLabel: (u) => u.displayName,
+    itemLabel: (u) => u.fullName,
     entityName: "User",
   });
 

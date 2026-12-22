@@ -3,8 +3,11 @@ package com.shadowtools.features.auth.repository;
 import com.shadowtools.features.auth.models.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -24,15 +27,15 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
     long countByIsDeletedFalse();
 
     /** Rows of [day, count] of sign-ups since the given time. */
-    @org.springframework.data.jpa.repository.Query(
+    @Query(
             value =
                     "select cast(created_at as date) as d, count(*) from users where is_deleted ="
                         + " false and created_at >= :since group by cast(created_at as date) order"
                         + " by d",
             nativeQuery = true)
     List<Object[]> dailySignups(
-            @org.springframework.data.repository.query.Param("since")
-                    java.time.LocalDateTime since);
+            @Param("since")
+                    LocalDateTime since);
 
-    long countByIsDeletedFalseAndCreatedAtAfter(java.time.LocalDateTime time);
+    long countByIsDeletedFalseAndCreatedAtAfter(LocalDateTime time);
 }

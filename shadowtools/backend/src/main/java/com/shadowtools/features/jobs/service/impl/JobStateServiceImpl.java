@@ -1,14 +1,16 @@
 package com.shadowtools.features.jobs.service.impl;
 
 import com.shadowtools.enums.JobStatus;
+import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.jobs.models.ProcessingJob;
 import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
 import com.shadowtools.features.jobs.service.JobStateService;
-import java.time.LocalDateTime;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 /** Persists processing job state transitions in dedicated transactions. */
 @Service
@@ -16,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class JobStateServiceImpl implements JobStateService {
 
     private final ProcessingJobRepository jobRepository;
-    private final com.shadowtools.features.catalog.repository.ToolDefinitionRepository
+    private final ToolDefinitionRepository
             toolRepository;
 
     @Override

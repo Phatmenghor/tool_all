@@ -24,7 +24,7 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
   const { currentUser, dispatch } = useAuthState();
   const favoriteCount = useAppSelector(selectFavorites).length;
   const [confirm, setConfirm] = useState(false);
-  const name = currentUser?.displayName || "Account";
+  const name = currentUser?.fullName || "Account";
   const isAdmin = canAccessAdmin(currentUser);
 
   const logout = async () => {

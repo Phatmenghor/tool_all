@@ -19,6 +19,7 @@ import { isAdministrator } from "@/lib/access";
 import { getErrorMessage } from "@/lib/errors";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 
+/** Displays a movie's discussion and comment controls. */
 export function MovieCommentsSection({ movieId }: { movieId: string }) {
   return <Comments key={movieId} movieId={movieId} />;
 }
@@ -100,9 +101,21 @@ function Comments({ movieId }: { movieId: string }) {
     <section className="my-8 max-w-3xl space-y-4">
       <h2>{t("comments.title")}</h2>
       {isAuthenticated ? (
-        <form className="space-y-2" onSubmit={event => { event.preventDefault(); void mutate("created"); }}>
-          <AppTextarea maxLength={2000} aria-label={t("comments.content")} placeholder={t("comments.placeholder")}
-            value={draft} disabled={saving} onChange={event => setDraft(event.target.value)} />
+        <form
+          className="space-y-2"
+          onSubmit={event => {
+            event.preventDefault();
+            void mutate("created");
+          }}
+        >
+          <AppTextarea
+            maxLength={2000}
+            aria-label={t("comments.content")}
+            placeholder={t("comments.placeholder")}
+            value={draft}
+            disabled={saving}
+            onChange={event => setDraft(event.target.value)}
+          />
           <AppButton type="submit" disabled={busy || !draft.trim()}>{t("comments.submit")}</AppButton>
         </form>
       ) : (
@@ -123,10 +136,20 @@ function Comments({ movieId }: { movieId: string }) {
             </header>
             {canManage && editing?.id === comment.id ? (
               <>
-                <AppTextarea maxLength={2000} aria-label={t("comments.content")} value={editing.content} disabled={saving}
-                  onChange={event => setEditing({ ...editing, content: event.target.value })} />
+                <AppTextarea
+                  maxLength={2000}
+                  aria-label={t("comments.content")}
+                  value={editing.content}
+                  disabled={saving}
+                  onChange={event => setEditing({ ...editing, content: event.target.value })}
+                />
                 <div className="flex gap-2">
-                  <AppButton disabled={busy || !editing.content.trim()} onClick={() => mutate("updated", comment.id)}>{t("comments.save")}</AppButton>
+                  <AppButton
+                    disabled={busy || !editing.content.trim()}
+                    onClick={() => mutate("updated", comment.id)}
+                  >
+                    {t("comments.save")}
+                  </AppButton>
                   <AppButton variant="outline" disabled={saving} onClick={() => setEditing(null)}>{t("comments.cancel")}</AppButton>
                 </div>
               </>
@@ -135,7 +158,13 @@ function Comments({ movieId }: { movieId: string }) {
                 <p className="whitespace-pre-wrap break-words">{comment.content}</p>
                 {canManage && <div className="flex gap-2">
                   <AppButton variant="outline" disabled={busy} onClick={() => setEditing(comment)}>{t("comments.edit")}</AppButton>
-                  <AppButton variant="outline" disabled={busy} onClick={() => mutate("deleted", comment.id)}>{t("comments.delete")}</AppButton>
+                  <AppButton
+                    variant="outline"
+                    disabled={busy}
+                    onClick={() => mutate("deleted", comment.id)}
+                  >
+                    {t("comments.delete")}
+                  </AppButton>
                 </div>}
               </>
             )}

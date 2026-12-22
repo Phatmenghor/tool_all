@@ -1,5 +1,6 @@
 "use client";
 
+import { getApiBaseUrl } from "@/config/env";
 import { calcGroupOf } from "@/lib/calc-tools";
 import { timeGroupOf } from "@/lib/time-tools";
 import { unitGroupOf } from "@/lib/unit-tools";
@@ -26,7 +27,7 @@ import { JobResponse } from "@/types/catalog";
 import { axiosClient } from "@/utils/axios";
 import { getToken } from "@/utils/local-storage/token";
 
-const API = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
+const API = getApiBaseUrl();
 
 const META_LABELS: Record<string, string> = {
   pages: "Pages", rotated: "Pages rotated", removed: "Pages removed", sizeBefore: "Size before", sizeAfter: "Size after", savedPercent: "Saved (%)",

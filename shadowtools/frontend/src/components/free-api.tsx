@@ -1,12 +1,13 @@
 "use client";
 
+import { getFreeApiUrl, getPublicApiUrl } from "@/config/env";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { getToken } from "@/utils/local-storage/token";
 import contract from "./free-api-contract.json";
 
-const origin=process.env.NEXT_PUBLIC_FREE_API_URL || "http://localhost:8082";
-const platform=process.env.NEXT_PUBLIC_API_BASE_URL || "";
+const origin=getFreeApiUrl();
+const platform=getPublicApiUrl() || "";
 const products="get_api_v1_ecommerce_products";
 type Operation=typeof contract[number];
 type Key={id:number; name:string;maskedKey:string;status:string;expiresAt:string;remainingHours:number;totalRequests:number;records:number};

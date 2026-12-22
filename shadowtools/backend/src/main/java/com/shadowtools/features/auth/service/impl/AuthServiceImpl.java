@@ -2,30 +2,33 @@ package com.shadowtools.features.auth.service.impl;
 
 import com.shadowtools.enums.Status;
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.admin.service.AuditLogService;
-import com.shadowtools.features.auth.dto.AuthDtos.*;
-import com.shadowtools.features.auth.dto.AuthDtos.GoogleLoginRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.LoginRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.LoginResponse;
-import com.shadowtools.features.auth.dto.AuthDtos.RefreshTokenRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.RegisterRequest;
-import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
+import com.shadowtools.features.auth.dto.request.GoogleLoginRequest;
+import com.shadowtools.features.auth.dto.request.LoginRequest;
+import com.shadowtools.features.auth.dto.response.LoginResponse;
+import com.shadowtools.features.auth.dto.request.RefreshTokenRequest;
+import com.shadowtools.features.auth.dto.request.RegisterRequest;
+import com.shadowtools.features.auth.dto.response.UserResponse;
 import com.shadowtools.features.auth.mapper.UserMapper;
 import com.shadowtools.features.auth.models.User;
 import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.auth.service.AuthService;
-import com.shadowtools.features.auth.service.GoogleTokenVerifier.GoogleIdentity;
-import com.shadowtools.features.auth.service.GoogleTokenVerifier;
+import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier;
+import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier.GoogleIdentity;
+import com.shadowtools.features.auth.component.RoleCatalog;
+import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.security.jwt.JWTGenerator;
 import com.shadowtools.security.jwt.TokenBlacklistService;
+import com.shadowtools.shared.component.SecretGenerator;
+import com.shadowtools.shared.constants.AuthConstants;
 import io.jsonwebtoken.Claims;
-import java.time.LocalDateTime;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 /** Handles sign-in, registration and token lifecycle operations. */
 @Service
@@ -34,19 +37,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class AuthServiceImpl implements AuthService {
 
-    private static final int MAX_GOOGLE_AVATAR_LENGTH = 1000;
-    private static final int MAX_DISPLAY_NAME_LENGTH = 120;
-    private static final int PLACEHOLDER_PASSWORD_BYTES = 32;
-
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final JWTGenerator jwtGenerator;
     private final TokenBlacklistService tokenBlacklistService;
-    private final AuditLogService auditLogService;
-    private final com.shadowtools.features.auth.service.RoleCatalog roleCatalog;
+    private final RoleCatalog roleCatalog;
     private final GoogleTokenVerifier googleTokenVerifier;
-    private static final java.security.SecureRandom RANDOM = new java.security.SecureRandom();
+    private final SecretGenerator secretGenerator;
+    private final SecurityUtils securityUtils;
 
     @Override
     public LoginResponse login(LoginRequest request) {
@@ -100,9 +99,11 @@ public class AuthServiceImpl implements AuthService {
                 // Case C: brand-new Google user
                 user = new User();
                 user.setEmail(email);
-                user.setDisplayName(googleDisplayName(g, email));
+                user.setFullName(googleFullName(g, email));
                 user.setPassword(
-                        passwordEncoder.encode(randomSecret())); // keeps NOT NULL; nobody knows it
+                        passwordEncoder.encode(
+                                secretGenerator.randomUrlSafeSecret(
+                                        AuthConstants.PLACEHOLDER_PASSWORD_BYTES))); // keeps NOT NULL; nobody knows it
                 user.setHasPassword(false);
                 user.setRole(roleCatalog.defaultRoleCode());
                 user.setStatus(Status.ACTIVE);
@@ -117,7 +118,9 @@ public class AuthServiceImpl implements AuthService {
                 && g.getPicture() != null
                 && !g.getPicture().isBlank()) {
             user.setAvatarUrl(
-                    g.getPicture().length() > MAX_GOOGLE_AVATAR_LENGTH ? null : g.getPicture());
+                    g.getPicture().length() > AuthConstants.MAX_GOOGLE_AVATAR_LENGTH
+                            ? null
+                            : g.getPicture());
         }
         return completeLogin(user);
     }
@@ -129,31 +132,22 @@ public class AuthServiceImpl implements AuthService {
         }
     }
 
-    private static String googleDisplayName(GoogleIdentity g, String email) {
+    private static String googleFullName(GoogleIdentity g, String email) {
         String n =
                 g.getName() == null || g.getName().isBlank()
                         ? email.substring(0, email.indexOf('@'))
                         : g.getName().trim();
-        return n.length() > MAX_DISPLAY_NAME_LENGTH ? n.substring(0, MAX_DISPLAY_NAME_LENGTH) : n;
+        return n.length() > AuthConstants.MAX_FULL_NAME_LENGTH
+                ? n.substring(0, AuthConstants.MAX_FULL_NAME_LENGTH)
+                : n;
     }
 
-    private static String randomSecret() {
-        byte[] b = new byte[PLACEHOLDER_PASSWORD_BYTES];
-        RANDOM.nextBytes(b);
-        return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(b);
-    }
-
-    /** Shared tail of every successful sign-in: status check, last login, staff audit, tokens. */
+    /** Shared tail of every successful sign-in: status check, last login, tokens. */
     private LoginResponse completeLogin(User user) {
         requireActive(user);
-        boolean staff = roleCatalog.adminAccessOf(user.getRole());
         user.setLastLoginAt(LocalDateTime.now());
         user = userRepository.save(user);
         log.info("User logged in: id={}", user.getId());
-        if (staff) {
-            auditLogService.record(
-                    user.getEmail(), "LOGIN", "USER", user.getId().toString(), "Staff login");
-        }
         return buildTokens(user);
     }
 
@@ -171,9 +165,7 @@ public class AuthServiceImpl implements AuthService {
                             : "Email is already registered",
                     "EMAIL_TAKEN");
         }
-        User user = new User();
-        user.setEmail(request.getEmail().toLowerCase());
-        user.setDisplayName(request.getDisplayName());
+        User user = userMapper.toEntity(request);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(
                 roleCatalog.defaultRoleCode()); // self-registration always gets the default role
@@ -186,7 +178,10 @@ public class AuthServiceImpl implements AuthService {
         Claims claims =
                 jwtGenerator
                         .parseClaimsQuietly(request.getRefreshToken())
-                        .filter(c -> JWTGenerator.TYPE_REFRESH.equals(c.get("type", String.class)))
+                        .filter(
+                                c ->
+                                        JWTGenerator.TYPE_REFRESH.equals(
+                                                c.get(AuthConstants.CLAIM_TYPE, String.class)))
                         .orElseThrow(
                                 () ->
                                         BusinessException.unauthorized(
@@ -197,7 +192,7 @@ public class AuthServiceImpl implements AuthService {
         User user =
                 userRepository
                         .findByIdAndIsDeletedFalse(
-                                UUID.fromString(claims.get("userId", String.class)))
+                                UUID.fromString(claims.get(AuthConstants.CLAIM_USER_ID, String.class)))
                         .filter(u -> u.getStatus() == Status.ACTIVE)
                         .orElseThrow(
                                 () ->
@@ -208,17 +203,21 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void logout(String accessToken) {
-        if (accessToken == null) return;
+        String token =
+                accessToken != null && accessToken.startsWith(AuthConstants.BEARER_PREFIX)
+                        ? securityUtils.extractBearerToken(accessToken)
+                        : accessToken;
+        if (token == null || token.isBlank()) return;
         jwtGenerator
-                .parseClaimsQuietly(accessToken)
+                .parseClaimsQuietly(token)
                 .ifPresent(
                         c -> {
                             long ttl =
                                     Math.max(
-                                            1_000,
+                                            AuthConstants.MIN_BLACKLIST_TTL_MS,
                                             c.getExpiration().getTime()
                                                     - System.currentTimeMillis());
-                            tokenBlacklistService.blacklist(accessToken, ttl);
+                            tokenBlacklistService.blacklist(token, ttl);
                         });
     }
 
@@ -228,7 +227,7 @@ public class AuthServiceImpl implements AuthService {
                 .accessToken(jwtGenerator.generateAccessToken(id, user.getEmail(), user.getRole()))
                 .refreshToken(
                         jwtGenerator.generateRefreshToken(id, user.getEmail(), user.getRole()))
-                .tokenType("Bearer")
+                .tokenType(AuthConstants.TOKEN_TYPE_BEARER)
                 .expiresIn(jwtGenerator.getAccessTokenTtlSeconds())
                 .user(userMapper.toResponse(user))
                 .build();

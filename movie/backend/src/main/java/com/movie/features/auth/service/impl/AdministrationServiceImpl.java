@@ -76,7 +76,7 @@ public class AdministrationServiceImpl implements AdministrationService {
         long id =
                 accounts.createAccount(
                         email.toLowerCase(Locale.ROOT),
-                        body.getDisplayName(),
+                        body.getFullName(),
                         encoder.encode(body.getPassword()),
                         body.getRole(),
                         EntityStatus.ACTIVE.name(),
@@ -105,7 +105,7 @@ public class AdministrationServiceImpl implements AdministrationService {
         guard.checkAdminChange(actor, id, user, role, status);
         requireRole(role);
 
-        String name = displayName(body.getDisplayName(), user);
+        String name = fullName(body.getFullName(), user);
 
         accounts.updateAccount(
                 id,
@@ -166,7 +166,7 @@ public class AdministrationServiceImpl implements AdministrationService {
     @Override
     public UserResponse updateProfile(ProfileUpdate body, Security.Principal actor) {
         var account = guard.requireLockedUser(actor.getUserId());
-        String name = displayName(body.getDisplayName(), account);
+        String name = fullName(body.getFullName(), account);
 
         var changes =
                 profiles.read(body.getDescription(), body.getPhoneNumber(), body.getBirthDate());
@@ -208,8 +208,8 @@ public class AdministrationServiceImpl implements AdministrationService {
         }
     }
 
-    private static String displayName(String requested, Map<String, Object> account) {
-        var name = provided(requested, (String) account.get("display_name"));
+    private static String fullName(String requested, Map<String, Object> account) {
+        var name = provided(requested, (String) account.get("full_name"));
         if (name != null && name.isBlank()) throw ApiException.badRequest("Name is required");
         return name;
     }

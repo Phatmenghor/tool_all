@@ -1,3 +1,4 @@
+import { getApiBaseUrl } from "@/config/env";
 /**
  * True-to-look previews of Office files. The browser cannot draw PowerPoint / Word / Excel pages, so the preview sends
  * the file through the same LibreOffice conversion the "… to PDF" tools use and shows the resulting PDF. Results are
@@ -7,7 +8,7 @@
 import type { JobResponse } from "@/models/catalog/catalog.model";
 import { getToken } from "@/utils/local-storage/token";
 
-const API = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
+const API = getApiBaseUrl();
 
 const RENDER_TOOL: [RegExp, string][] = [
   [/\.(pptx|ppt)$/i, "powerpoint-to-pdf"],

@@ -2,7 +2,12 @@ package com.shadowtools.features.jobs.models;
 
 import com.shadowtools.enums.JobStatus;
 import com.shadowtools.shared.domain.BaseUUIDEntity;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -71,14 +76,8 @@ public class ProcessingJob extends BaseUUIDEntity {
     @Column(name = "duration_ms")
     private Long durationMs;
 
-    @Column(name = "progress", nullable = false)
-    private Integer progress = 0;
-
     @Column(name = "completed_at")
     private LocalDateTime completedAt;
-
-    @Column(name = "cancelled_at")
-    private LocalDateTime cancelledAt;
 
     @Column(name = "expires_at")
     private LocalDateTime expiresAt;

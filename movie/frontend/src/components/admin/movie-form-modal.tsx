@@ -15,13 +15,24 @@ import { AppButton, AppInput, AppSelect } from "@/components/custom";
 import { Label } from "@/components/ui/label";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useI18n } from "@/context/i18n-provider";
-import { classificationFields, classificationKeys, type ClassificationOptions } from "@/features/shared/classification";
+import {
+  classificationFields,
+  classificationKeys,
+  type ClassificationOptions,
+} from "@/features/shared/classification";
 import { classificationText, movieClassifications } from "@/lib/localized-catalog";
 import { AppImage } from "@/components/custom/app-image";
 import { upload } from "@/lib/media-client";
 import { getErrorMessage } from "@/lib/errors";
 
-export function MovieFormModal({ row, classifications, entity, onClose, onSaved }: {
+/** Creates or edits a movie and its media details. */
+export function MovieFormModal({
+  row,
+  classifications,
+  entity,
+  onClose,
+  onSaved,
+}: {
   row?: Movie;
   classifications: ClassificationOptions;
   entity: string;
@@ -107,34 +118,86 @@ export function MovieFormModal({ row, classifications, entity, onClose, onSaved 
 
   const names = row && movieClassifications(row, locale);
   return (
-    <EntityFormModal isOpen onClose={onClose} isCreate={!row} entityName={entity}
-      isSubmitting={busy} isDirty={dirty} error={error} onSubmit={save}>
-      <fieldset disabled={busy} onChange={() => setDirty(true)} className="grid gap-4 sm:grid-cols-2">
+    <EntityFormModal
+      isOpen
+      onClose={onClose}
+      isCreate={!row}
+      entityName={entity}
+      isSubmitting={busy}
+      isDirty={dirty}
+      error={error}
+      onSubmit={save}
+    >
+      <fieldset
+        disabled={busy}
+        onChange={() => setDirty(true)}
+        className="grid gap-4 sm:grid-cols-2"
+      >
         <Label className="grid gap-2">
           {t("movies.fieldTitle")}
-          <AppInput value={title} onChange={e => setTitle(e.target.value)} required maxLength={200} />
+          <AppInput
+            value={title}
+            onChange={e => setTitle(e.target.value)}
+            required
+            maxLength={200}
+          />
         </Label>
         <Label className="grid gap-2">
           {t("movies.rating")}
-          <AppInput name="rating" type="number" min={0} max={10} step={0.1} defaultValue={row?.rating ?? 0} required />
+          <AppInput
+            name="rating"
+            type="number"
+            min={0}
+            max={10}
+            step={0.1}
+            defaultValue={row?.rating ?? 0}
+            required
+          />
         </Label>
         <Label className="grid gap-2">
           {t("providers.provider")}
-          <AppSelect value={provider} onValueChange={value => { setPreviewUrl(null); setProvider(value as ProviderCode); setDirty(true); }}
-            options={["DAILYMOTION", "PEERTUBE", "RUMBLE"].map(value => ({ value, label: value }))} />
+          <AppSelect
+            value={provider}
+            onValueChange={value => {
+              setPreviewUrl(null);
+              setProvider(value as ProviderCode);
+              setDirty(true);
+            }}
+            options={["DAILYMOTION", "PEERTUBE", "RUMBLE"].map(value => ({ value, label: value }))}
+          />
         </Label>
         <Label className="grid gap-2">
           {t("player.url")}
-          <AppInput value={url} onChange={e => { setPreviewUrl(null); setUrl(e.target.value); }} maxLength={2048} type="url" />
+          <AppInput
+            value={url}
+            onChange={e => {
+              setPreviewUrl(null);
+              setUrl(e.target.value);
+            }}
+            maxLength={2048}
+            type="url"
+          />
         </Label>
-        <AppButton type="button" variant="outline" disabled={!url.trim() || busy} onClick={() => void run(preview)}>{t("movies.previewVideo")}</AppButton>
+        <AppButton
+          type="button"
+          variant="outline"
+          disabled={!url.trim() || busy}
+          onClick={() => void run(preview)}
+        >
+          {t("movies.previewVideo")}
+        </AppButton>
         <Label className="grid gap-2">
           {t("movies.uploadVideo")}
-          <AppInput type="file" accept="video/*" disabled={!title.trim()} onChange={e => {
-            const file = e.target.files?.[0];
-            e.target.value = "";
-            if (file) void run(() => uploadVideo(file));
-          }} />
+          <AppInput
+            type="file"
+            accept="video/*"
+            disabled={!title.trim()}
+            onChange={e => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (file) void run(() => uploadVideo(file));
+            }}
+          />
         </Label>
         {previewUrl && (
           <iframe
@@ -148,7 +211,13 @@ export function MovieFormModal({ row, classifications, entity, onClose, onSaved 
         )}
         <Label className="grid gap-2">
           {t("movies.durationSeconds")}
-          <AppInput type="number" min={0} step={1} value={duration} onChange={e => setDuration(e.target.value)} />
+          <AppInput
+            type="number"
+            min={0}
+            step={1}
+            value={duration}
+            onChange={e => setDuration(e.target.value)}
+          />
         </Label>
         <Label className="grid gap-2">
           {t("media.thumbnail")}
@@ -156,14 +225,26 @@ export function MovieFormModal({ row, classifications, entity, onClose, onSaved 
         </Label>
         <Label className="grid gap-2">
           {t("media.image")}
-          <AppInput type="file" accept="image/jpeg,image/png,image/webp" onChange={e => {
-            const file = e.target.files?.[0];
-            e.target.value = "";
-            if (file) void run(async () => { setImage(await upload(file, setUploadProgress)); setDirty(true); });
-          }} />
+          <AppInput
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={e => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (file) void run(async () => {
+                setImage(await upload(file, setUploadProgress));
+                setDirty(true);
+              });
+            }}
+          />
         </Label>
         {uploadProgress !== undefined && <progress value={uploadProgress} max={100} aria-label={t("media.uploading")} />}
-        {image && <AppImage src={image} alt={t("media.thumbnail")} size="sm" className="max-h-24 object-contain" />}
+        {image && <AppImage
+          src={image}
+          alt={t("media.thumbnail")}
+          size="sm"
+          className="max-h-24 object-contain"
+        />}
         {classificationKeys.map(key => {
           const { id, labels } = classificationFields[key];
           const current = row?.[id];
@@ -174,8 +255,12 @@ export function MovieFormModal({ row, classifications, entity, onClose, onSaved 
           return (
             <Label className="grid gap-2" key={id}>
               {t(labels + ".entity")}
-              <AppSelect name={id} defaultValue={current ?? "none"} onValueChange={() => setDirty(true)}
-                options={[{ value: "none", label: t("common.none") }, ...options]} />
+              <AppSelect
+                name={id}
+                defaultValue={current ?? "none"}
+                onValueChange={() => setDirty(true)}
+                options={[{ value: "none", label: t("common.none") }, ...options]}
+              />
             </Label>
           );
         })}

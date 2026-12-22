@@ -1,0 +1,131 @@
+# Each route template shares one budget per client IP. HEAD uses GET.
+app:
+  rate-limits:
+    enabled: true
+    fallback: {requests: 120, seconds: 60}
+    routes:
+
+      # AdminDashboardController
+      "[GET /api/v1/admin/dashboard]": {requests: 240, seconds: 60}
+
+      # AdminToolController
+      "[POST /api/v1/admin/tools/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/tools/{id}]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/tools/preview/{slug}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/tools/preview/jobs]": {requests: 20, seconds: 60}
+      "[POST /api/v1/admin/tools]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/tools/{id}]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/tools/{id}/translations]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/tools/{id}]": {requests: 90, seconds: 60}
+
+      # AdminCategoryController
+      "[GET /api/v1/admin/categories]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/categories/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/categories/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/categories]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/categories/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/categories/{id}]": {requests: 90, seconds: 60}
+
+
+      # SettingController
+      "[GET /api/v1/public/settings]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/settings/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/settings/{key}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/settings]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/settings/{key}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/settings/{key}]": {requests: 90, seconds: 60}
+
+      # AdminRoleController
+      "[POST /api/v1/admin/roles/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/roles]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/roles/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/roles]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/roles/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/roles/{id}]": {requests: 90, seconds: 60}
+
+      # AdminUserController
+      "[POST /api/v1/admin/users/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/users/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/users]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/users/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/users/{id}]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/users/{id}/reset-password]": {requests: 90, seconds: 60}
+
+      # AuthController
+      "[POST /api/v1/auth/login]": {requests: 20, seconds: 60}
+      "[POST /api/v1/auth/google]": {requests: 20, seconds: 60}
+      "[POST /api/v1/auth/register]": {requests: 20, seconds: 60}
+      "[POST /api/v1/auth/refresh]": {requests: 20, seconds: 60}
+      "[POST /api/v1/auth/logout]": {requests: 20, seconds: 60}
+
+      # OtpController
+      "[POST /api/v1/auth/otp/send]": {requests: 20, seconds: 60}
+      "[POST /api/v1/auth/otp/verify]": {requests: 20, seconds: 60}
+
+      # UserController
+      "[GET /api/v1/users/profile]": {requests: 240, seconds: 60}
+      "[PUT /api/v1/users/profile]": {requests: 90, seconds: 60}
+      "[POST /api/v1/users/change-password]": {requests: 20, seconds: 60}
+
+      # AccountController
+      "[GET /api/v1/account/favorites]": {requests: 240, seconds: 60}
+      "[PUT /api/v1/account/favorites/{toolId}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/account/favorites/{toolId}]": {requests: 90, seconds: 60}
+      "[POST /api/v1/account/jobs/all]": {requests: 240, seconds: 60}
+
+      # PublicCatalogController
+      "[GET /api/v1/public/categories]": {requests: 240, seconds: 60}
+      "[POST /api/v1/public/tools/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/tools/popular]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/tools/recent]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/tools/{slug}]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/sitemap]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/limits]": {requests: 240, seconds: 60}
+
+      # ToolContentController
+      "[GET /api/v1/public/categories/{slug}/groups]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/tools/{slug}/content]": {requests: 240, seconds: 60}
+      "[PUT /api/v1/admin/tools/{id}/sections]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/tools/{id}/sections/{sectionId}]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/tools/{id}/sections/reorder]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/tools/{id}/faqs]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/tools/{id}/faqs/{faqId}]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/tools/{id}/faqs/reorder]": {requests: 90, seconds: 60}
+
+      # AdminFeedbackController
+      "[POST /api/v1/admin/feedback/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/feedback/stats]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/feedback/unread-count]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/feedback/{id}]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/feedback/{id}/history]": {requests: 240, seconds: 60}
+      "[PUT /api/v1/admin/feedback/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/feedback/{id}]": {requests: 90, seconds: 60}
+
+      # PublicFeedbackController
+      "[POST /api/v1/public/feedback]": {requests: 20, seconds: 60}
+
+      # FreeApiProxyController
+      "[GET /api/v1/api-keys]": {requests: 240, seconds: 60}
+      "[POST /api/v1/api-keys]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/api-keys]": {requests: 90, seconds: 60}
+      "[PATCH /api/v1/api-keys]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/api-keys]": {requests: 90, seconds: 60}
+      "[GET /api/v1/api-keys/**]": {requests: 240, seconds: 60}
+      "[POST /api/v1/api-keys/**]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/api-keys/**]": {requests: 90, seconds: 60}
+      "[PATCH /api/v1/api-keys/**]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/api-keys/**]": {requests: 90, seconds: 60}
+      "[GET /api/v1/admin/free-api]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/free-api]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/free-api]": {requests: 90, seconds: 60}
+      "[PATCH /api/v1/admin/free-api]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/free-api]": {requests: 90, seconds: 60}
+
+      # PublicJobController
+      "[POST /api/v1/public/jobs]": {requests: 20, seconds: 60}
+      "[GET /api/v1/public/jobs/{id}]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/jobs/{id}/download]": {requests: 240, seconds: 60}
+
+      # MediaController
+      "[POST /api/v1/files/upload]": {requests: 20, seconds: 60}
+      "[POST /api/v1/files/upload-multiple]": {requests: 20, seconds: 60}

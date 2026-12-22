@@ -1,20 +1,28 @@
 package com.shadowtools.feature;
 
-import com.shadowtools.features.catalog.dto.ToolContentDtos;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.catalog.models.ToolContentSection;
-import com.shadowtools.features.catalog.models.ToolDefinition;
-import com.shadowtools.features.catalog.repository.ToolCategoryRepository;
-import com.shadowtools.features.catalog.repository.ToolContentSectionRepository;
-import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
-import com.shadowtools.features.catalog.repository.ToolTranslationRepository;
-import com.shadowtools.features.catalog.service.CatalogService;
-import com.shadowtools.features.catalog.service.ToolContentService;
-import com.shadowtools.features.jobs.service.EngineRegistry;
+import com.shadowtools.features.masterdata.dto.response.SectionDto;
+import com.shadowtools.features.masterdata.dto.response.ToolContentResponse;
+import com.shadowtools.features.masterdata.models.ToolContentSection;
+import com.shadowtools.features.masterdata.models.ToolDefinition;
+import com.shadowtools.features.masterdata.repository.ToolCategoryRepository;
+import com.shadowtools.features.masterdata.repository.ToolContentSectionRepository;
+import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
+import com.shadowtools.features.masterdata.repository.ToolTranslationRepository;
+import com.shadowtools.features.masterdata.service.CatalogService;
+import com.shadowtools.features.masterdata.service.ToolContentService;
+import com.shadowtools.features.jobs.component.EngineRegistry;
 import com.shadowtools.shared.security.HtmlSanitizerService;
 import com.shadowtools.support.AbstractApiTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.CacheManager;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 
@@ -25,12 +33,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import java.util.stream.Collectors;
 
 class PdfPlatformSecurityTest extends AbstractApiTest {
 
@@ -42,7 +45,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
     @Autowired private ToolCategoryRepository categoryRepository;
     @Autowired private ToolTranslationRepository translationRepository;
     @Autowired private CatalogService catalogService;
-    @Autowired private org.springframework.cache.CacheManager cacheManager;
+    @Autowired private CacheManager cacheManager;
 
     private void clearToolCache() {
         var c = cacheManager.getCache("toolDetail");
@@ -111,10 +114,10 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
     @Test
     void toolContentSanitizesOnSaveAndOnRender() {
         ToolDefinition merge = toolRepository.findBySlug("merge-pdf").get(0);
-        ToolContentDtos.SectionDto saved =
+        SectionDto saved =
                 contentService.saveSection(
                         merge.getId(),
-                        new ToolContentDtos.SectionDto(
+                        new SectionDto(
                                 null,
                                 "guide",
                                 "HTML",
@@ -136,7 +139,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         row.setBodyHtmlEn("<p>Bypassed</p><script>alert(9)</script>");
         sectionRepository.save(row);
 
-        ToolContentDtos.ToolContentResponse rendered = contentService.getPublicContent("merge-pdf");
+        ToolContentResponse rendered = contentService.getPublicContent("merge-pdf");
         assertThat(rendered.getSections()).hasSize(1);
         assertThat(rendered.getSections().get(0).getBodyHtmlEn())
                 .doesNotContain("<script>", "alert(9)");
@@ -201,7 +204,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         var activeIds =
                 activeTools.stream()
                         .map(ToolDefinition::getId)
-                        .collect(java.util.stream.Collectors.toSet());
+                        .collect(Collectors.toSet());
         long realKh =
                 translationRepository.findAll().stream()
                         .filter(
@@ -228,19 +231,19 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
     @Test
     void adminContentSupportsDeleteAndReorderWithSanitization() {
         ToolDefinition merge = toolRepository.findBySlug("merge-pdf").get(0);
-        ToolContentDtos.SectionDto s1 =
+        SectionDto s1 =
                 contentService.saveSection(
                         merge.getId(),
-                        new ToolContentDtos.SectionDto(
+                        new SectionDto(
                                 null, "sec-a", "HTML", "A", null, "<p>A</p>", null, 1, true));
-        ToolContentDtos.SectionDto s2 =
+        SectionDto s2 =
                 contentService.saveSection(
                         merge.getId(),
-                        new ToolContentDtos.SectionDto(
+                        new SectionDto(
                                 null, "sec-b", "HTML", "B", null, "<p>B</p>", null, 2, true));
 
         contentService.reorderSections(merge.getId(), List.of(s2.getId(), s1.getId()));
-        List<ToolContentDtos.SectionDto> afterReorder =
+        List<SectionDto> afterReorder =
                 contentService.getPublicContent("merge-pdf").getSections();
         assertThat(afterReorder.get(0).getSectionKey()).isEqualTo("sec-b");
 

@@ -37,7 +37,7 @@ public class User extends BaseUUIDEntity {
     private EntityStatus status = EntityStatus.ACTIVE;
 
     private String email;
-    private String displayName;
+    private String fullName;
     private String role;
     private Instant lastLoginAt;
 

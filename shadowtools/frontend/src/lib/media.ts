@@ -1,3 +1,4 @@
+import { getMediaUrl } from "@/config/env";
 /* The ONE place that turns a stored image reference into a URL the browser can load.
  * Images live in Resource Storage and are served from NEXT_PUBLIC_MEDIA_URL as
  * /media/<project>/<yyyy-mm>/<uuid>?size=sm|md|o. The browser never talks to storage with a key:
@@ -9,7 +10,7 @@ export const IMAGE_SIZES: readonly ImageSize[] = ["sm", "md", "o"];
 /** Width in px of each size, used for srcset. "o" (original) is capped by the storage service. */
 const SIZE_WIDTH: Record<ImageSize, number> = { sm: 160, md: 640, o: 1600 };
 
-export const MEDIA_BASE_URL = (process.env.NEXT_PUBLIC_MEDIA_URL ?? "http://localhost:8390").replace(/\/+$/, "");
+export const MEDIA_BASE_URL = getMediaUrl();
 
 const MEDIA_PREFIX = "/media/";
 

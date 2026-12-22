@@ -85,7 +85,7 @@ export function ProfileForms() {
 
   const profileForm = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
-    defaultValues: { displayName: "", description: "", jobTitle: "", location: "", phoneNumber: "", website: "", birthDate: "" },
+    defaultValues: { fullName: "", description: "", jobTitle: "", location: "", phoneNumber: "", website: "", birthDate: "" },
     mode: "onChange",
   });
   const passwordForm = useForm<ChangePasswordFormData>({
@@ -98,7 +98,7 @@ export function ProfileForms() {
   const resetInfo = () => {
     if (!currentUser) return;
     profileForm.reset({
-      displayName: currentUser.displayName,
+      fullName: currentUser.fullName,
       description: currentUser.description ?? "",
       jobTitle: currentUser.jobTitle ?? "",
       location: currentUser.location ?? "",
@@ -117,7 +117,7 @@ export function ProfileForms() {
     try {
       await dispatch(
         updateProfileService({
-          displayName: d.displayName,
+          fullName: d.fullName,
           description: d.description ?? "",
           jobTitle: d.jobTitle ?? "",
           location: d.location ?? "",
@@ -162,7 +162,7 @@ export function ProfileForms() {
       >
         {editInfo ? (
           <form onSubmit={profileForm.handleSubmit(saveProfile)} className="space-y-4" noValidate>
-            <TextField control={profileForm.control} name="displayName" label="Name" placeholder="Enter your name" required error={getFieldError(profileForm.formState.errors.displayName)} />
+            <TextField control={profileForm.control} name="fullName" label="Name" placeholder="Enter your name" required error={getFieldError(profileForm.formState.errors.fullName)} />
             <div className="space-y-1.5">
               <Label>Email</Label>
               <p className="rounded-xl bg-muted/60 px-3 py-2.5 text-sm">{currentUser.email}</p>
@@ -197,7 +197,7 @@ export function ProfileForms() {
           </form>
         ) : (
           <dl>
-            <Row label="Name" value={currentUser.displayName} />
+            <Row label="Name" value={currentUser.fullName} />
             <Row label="Email" value={currentUser.email} />
             <Row label="Job title" value={currentUser.jobTitle} />
             <Row label="Location" value={currentUser.location} />

@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+/** Validates movie metadata and classification IDs. */
 export const movieSchema = z.object({
   title: z.string().trim().min(1).max(200),
   rating: z.number().min(0).max(10).multipleOf(0.1),

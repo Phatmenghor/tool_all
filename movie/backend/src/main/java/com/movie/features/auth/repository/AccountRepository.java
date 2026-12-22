@@ -14,7 +14,7 @@ import java.util.UUID;
 public interface AccountRepository extends Repository<User, UUID> {
     String SELECT =
             """
-            SELECT u.id,u.public_id,u.email,u.password_hash,u.role,u.status,u.display_name,
+            SELECT u.id,u.public_id,u.email,u.password_hash,u.role,u.status,u.full_name,
             CAST(u.profile AS text) AS profile,u.avatar_url,u.cover_url,u.last_login_at,u.created_at,u.updated_at,u.created_by,u.updated_by,
             r.name AS role_name FROM users u JOIN roles r ON r.code=u.role
             """;
@@ -69,7 +69,7 @@ public interface AccountRepository extends Repository<User, UUID> {
     @Query(
             value =
                     """
-                    INSERT INTO users(email,display_name,password_hash,role,status,profile,created_by,updated_by)
+                    INSERT INTO users(email,full_name,password_hash,role,status,profile,created_by,updated_by)
                     VALUES (:email,:name,:password,:role,:status,CAST(:profile AS jsonb),:actor,:actor) RETURNING id
                     """,
             nativeQuery = true)
@@ -86,7 +86,7 @@ public interface AccountRepository extends Repository<User, UUID> {
     @Query(
             value =
                     """
-                    UPDATE users SET display_name=:name, role=:role, status=:status, profile=profile || CAST(:profile AS jsonb),
+                    UPDATE users SET full_name=:name, role=:role, status=:status, profile=profile || CAST(:profile AS jsonb),
                     updated_at=now(), updated_by=:actor, version=version+1 WHERE id=:id
                     """,
             nativeQuery = true)
@@ -97,7 +97,7 @@ public interface AccountRepository extends Repository<User, UUID> {
     @Query(
             value =
                     """
-                    UPDATE users SET display_name=:name, profile=profile || CAST(:profile AS jsonb),
+                    UPDATE users SET full_name=:name, profile=profile || CAST(:profile AS jsonb),
                     avatar_url=:avatarUrl, cover_url=:coverUrl, updated_at=now(),
                     updated_by=:actor, version=version+1 WHERE id=:id
                     """,

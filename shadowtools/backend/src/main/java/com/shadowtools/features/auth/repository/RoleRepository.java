@@ -2,6 +2,7 @@ package com.shadowtools.features.auth.repository;
 
 import com.shadowtools.features.auth.models.Role;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -13,7 +14,7 @@ import java.util.UUID;
 @Repository
 public interface RoleRepository
         extends JpaRepository<Role, UUID>,
-                org.springframework.data.jpa.repository.JpaSpecificationExecutor<Role> {
+                JpaSpecificationExecutor<Role> {
     List<Role> findAllByIsDeletedFalseOrderByCreatedAtAsc();
 
     Optional<Role> findByCodeIgnoreCaseAndIsDeletedFalse(String code);

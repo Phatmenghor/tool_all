@@ -5,10 +5,21 @@ import { DetailModal } from "@/components/shared/modal/detail-modal";
 import { useI18n } from "@/context/i18n-provider";
 import { type Classification } from "@/features/shared/classification";
 
-export function ClassificationDetailModal({ query, onClose }: { query: { currentData?: Classification; isError: boolean }; onClose: () => void }) {
+/** Displays classification details and audit dates. */
+export function ClassificationDetailModal({
+  query,
+  onClose,
+}: {
+  query: {
+    currentData?: Classification;
+    isError: boolean;
+  };
+  onClose: () => void;
+}) {
   const { t } = useI18n();
   const data = query.currentData;
   const title = t("common.details");
+
   if (!data) {
     return (
       <DetailModal isOpen title={title} onClose={onClose}>
@@ -18,8 +29,20 @@ export function ClassificationDetailModal({ query, onClose }: { query: { current
       </DetailModal>
     );
   }
+
   return (
-    <RecordDetailModal data={data} fields={{ labels: { name: t("classification.nameEn"), name_km: t("classification.nameKm"), sort_order: t("classification.sortOrder") } }}
-      title={title} onClose={onClose} auditKeys={["created_at", "updated_at"]} />
+    <RecordDetailModal
+      data={data}
+      fields={{
+        labels: {
+          name: t("classification.nameEn"),
+          name_km: t("classification.nameKm"),
+          sort_order: t("classification.sortOrder"),
+        },
+      }}
+      title={title}
+      onClose={onClose}
+      auditKeys={["created_at", "updated_at"]}
+    />
   );
 }

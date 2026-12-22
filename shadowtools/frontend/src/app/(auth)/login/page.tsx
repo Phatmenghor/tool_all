@@ -33,7 +33,7 @@ function LoginForm() {
 
   /** Shared by email sign-in and "Continue with Google". */
   function finishLogin(user: UserResponseModel) {
-    showToast.success(`Welcome back, ${user.displayName}!`);
+    showToast.success(`Welcome back, ${user.fullName}!`);
     const next = searchParams.get("next");
     const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
     // one sign-in for everyone: staff are pushed to the admin console, customers to the public site

@@ -2,6 +2,7 @@ package com.shadowtools.features.jobs.repository;
 
 import com.shadowtools.enums.JobStatus;
 import com.shadowtools.features.jobs.models.ProcessingJob;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -23,13 +24,17 @@ public interface ProcessingJobRepository
 
     long countByStatus(JobStatus status);
 
+    /** Names of the stored files that still belong to a job. */
+    @Query("select j.storageName from ProcessingJob j where j.storageName is not null")
+    List<String> findStorageNames();
+
     long countByCreatedAtAfter(LocalDateTime time);
 
     @Query(
             "select j.toolSlug, count(j) from ProcessingJob j where j.createdAt >= :since group by"
                     + " j.toolSlug order by count(j) desc")
     List<Object[]> topTools(
-            @Param("since") LocalDateTime since, org.springframework.data.domain.Pageable pageable);
+            @Param("since") LocalDateTime since, Pageable pageable);
 
     @Query(
             "select j.status, count(j) from ProcessingJob j where j.createdAt >= :since group by"
@@ -47,8 +52,8 @@ public interface ProcessingJobRepository
 
     @Query(
             "select avg(j.durationMs), count(j) from ProcessingJob j where j.createdAt >= :since"
-                    + " and j.status in (com.shadowtools.enums.JobStatus.COMPLETED,"
-                    + " com.shadowtools.enums.JobStatus.EXPIRED) and j.durationMs is not null")
+                    + " and j.status in (COMPLETED,"
+                    + " EXPIRED) and j.durationMs is not null")
     List<Object[]> durationSummary(@Param("since") LocalDateTime since);
 
     @Query(

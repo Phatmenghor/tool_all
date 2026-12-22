@@ -3,6 +3,7 @@ import { ActionButton } from "@/components/button/action-button";
 import type { TableColumn } from "@/components/shared/common/data-table";
 import type { RoleModel } from "./roles.model";
 
+/** Builds columns and row actions for the roles table. */
 export const rolesTableColumns = (h: {
   t: (key: string) => string;
   formatDate: (value: string, options?: Intl.DateTimeFormatOptions) => string;

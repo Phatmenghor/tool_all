@@ -1,46 +1,41 @@
 package com.shadowtools.features.jobs.service.impl;
 
-import com.shadowtools.features.catalog.component.ToolStrategies;
-import com.shadowtools.features.catalog.component.CatalogLookup;
+import static com.shadowtools.features.jobs.component.JobUploads.safeName;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.shadowtools.config.AppProperties;
 import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.enums.JobStatus;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.auth.models.User;
-import com.shadowtools.features.catalog.models.ToolDefinition;
-import com.shadowtools.features.catalog.repository.ToolDefinitionRepository;
-import com.shadowtools.features.catalog.service.ToolUsability;
-import static com.shadowtools.features.jobs.component.JobUploads.safeName;
-
+import com.shadowtools.features.masterdata.component.CatalogLookup;
+import com.shadowtools.features.masterdata.component.ToolStrategies;
+import com.shadowtools.features.masterdata.models.ToolDefinition;
+import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
+import com.shadowtools.features.masterdata.component.ToolUsability;
 import com.shadowtools.features.jobs.component.JobUploads;
-import com.shadowtools.features.jobs.dto.JobDtos.*;
+import com.shadowtools.features.jobs.dto.filter.JobFilterRequest;
+import com.shadowtools.features.jobs.dto.response.JobResponse;
 import com.shadowtools.features.jobs.mapper.JobMapper;
 import com.shadowtools.features.jobs.models.ProcessingJob;
 import com.shadowtools.features.jobs.repository.ProcessingJobRepository;
-import com.shadowtools.features.jobs.service.EngineRegistry;
+import com.shadowtools.features.jobs.component.EngineRegistry;
 import com.shadowtools.features.jobs.service.JobService;
 import com.shadowtools.features.jobs.service.JobStateService;
 import com.shadowtools.features.jobs.service.ProcessingLimitService;
-import com.shadowtools.features.jobs.service.ToolOptionValidator;
-import com.shadowtools.features.jobs.service.WorkerClient;
+import com.shadowtools.features.jobs.component.ToolOptionValidator;
+import com.shadowtools.features.middleware.worker.component.WorkerClient;
 import com.shadowtools.features.jobs.specification.JobSpecification;
 import com.shadowtools.security.SecurityUtils;
+import com.shadowtools.shared.component.SecretGenerator;
+import com.shadowtools.shared.constants.AuthConstants;
+import com.shadowtools.shared.constants.JobConstants;
 import com.shadowtools.shared.dto.PaginationResponse;
 import com.shadowtools.shared.mapper.PaginationMapper;
 import com.shadowtools.shared.pagination.PaginationUtils;
 import jakarta.annotation.PostConstruct;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
-import java.time.LocalDateTime;
-import java.util.*;
-import java.util.List;
-import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.FileSystemResource;
@@ -49,23 +44,27 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+
 /** Coordinates worker jobs, state transitions and downloads. */
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class JobServiceImpl implements JobService {
 
-    private static final int RESULT_TOKEN_BYTES = 32;
-    private static final int MAX_OPTIONS_LENGTH = 2_100_000;
-    private static final long OUTPUT_LIMIT_MULTIPLIER = 4;
-    private static final String TOOL_UNAVAILABLE = "TOOL_UNAVAILABLE";
-    private static final String RESULT_EXPIRED = "RESULT_EXPIRED";
-    private static final String IO_ERROR = "IO_ERROR";
-    private static final String UPLOAD_READ_FAILURE = "The upload could not be read.";
-    private static final String INTERNAL_ERROR = "INTERNAL_ERROR";
-    private static final String PROCESSING_FAILURE =
-            "Something went wrong while processing your file.";
-    private static final SecureRandom RANDOM = new SecureRandom();
     private final ProcessingJobRepository jobRepository;
     private final JobStateService jobState;
     private final CatalogLookup catalogLookup;
@@ -75,6 +74,7 @@ public class JobServiceImpl implements JobService {
     private final WorkerClient workerClient;
     private final ProcessingLimitService limitService;
     private final SecurityUtils securityUtils;
+    private final SecretGenerator secretGenerator;
     private final PaginationMapper paginationMapper;
     private final AppProperties props;
     private final ObjectMapper mapper;
@@ -116,7 +116,7 @@ public class JobServiceImpl implements JobService {
                     "Engine '"
                             + toolUsability.effectiveEngineCode(tool)
                             + "' is not available on the processing worker yet.",
-                    TOOL_UNAVAILABLE);
+                    JobConstants.TOOL_UNAVAILABLE);
         }
         return executeJob(tool, files, optionsJson, extraName, extra, clientIp, false);
     }
@@ -161,7 +161,8 @@ public class JobServiceImpl implements JobService {
 
             String storageName = UUID.randomUUID().toString().replace("-", "");
             Files.write(resolve(storageName), result.getData());
-            String token = newToken();
+            String token =
+                    secretGenerator.randomUrlSafeSecret(AuthConstants.RESULT_TOKEN_BYTES);
             ProcessingJob job =
                     jobState.complete(
                             jobId,
@@ -181,16 +182,22 @@ public class JobServiceImpl implements JobService {
             throw e;
         } catch (IOException e) {
             jobState.fail(
-                    jobId, IO_ERROR, UPLOAD_READ_FAILURE, System.currentTimeMillis() - started);
-            throw BusinessException.badRequest(UPLOAD_READ_FAILURE, IO_ERROR, null);
+                    jobId,
+                    JobConstants.IO_ERROR,
+                    "The upload could not be read.",
+                    System.currentTimeMillis() - started);
+            throw BusinessException.badRequest(
+                    "The upload could not be read.", JobConstants.IO_ERROR, null);
         } catch (RuntimeException e) {
             log.error("Job {} failed unexpectedly", jobId, e);
             jobState.fail(
                     jobId,
-                    INTERNAL_ERROR,
-                    PROCESSING_FAILURE,
+                    JobConstants.INTERNAL_ERROR,
+                    "Something went wrong while processing your file.",
                     System.currentTimeMillis() - started);
-            throw BusinessException.internal(PROCESSING_FAILURE, INTERNAL_ERROR);
+            throw BusinessException.internal(
+                    "Something went wrong while processing your file.",
+                    JobConstants.INTERNAL_ERROR);
         }
     }
 
@@ -210,7 +217,7 @@ public class JobServiceImpl implements JobService {
                         ? new WorkerClient.UploadPart(
                                 safeName(extra.getOriginalFilename()), extra.getBytes())
                         : null;
-        long outputMb = limits.getMaxFileMb() * OUTPUT_LIMIT_MULTIPLIER;
+        long outputMb = limits.getMaxFileMb() * JobConstants.OUTPUT_LIMIT_MULTIPLIER;
         String workerLimits =
                 mapper.writeValueAsString(
                         Map.of(
@@ -242,8 +249,8 @@ public class JobServiceImpl implements JobService {
     String fitMeta(String metaJson) {
         if (metaJson == null || metaJson.length() <= META_MAX_CHARS) return metaJson;
         try {
-            com.fasterxml.jackson.databind.node.ObjectNode n =
-                    (com.fasterxml.jackson.databind.node.ObjectNode) mapper.readTree(metaJson);
+            ObjectNode n =
+                    (ObjectNode) mapper.readTree(metaJson);
             JsonNode items = n.path("items");
             if (items.isArray()) {
                 n.putArray("items").addAll(slimItems(mapper, items));
@@ -258,10 +265,10 @@ public class JobServiceImpl implements JobService {
         }
     }
 
-    static java.util.List<JsonNode> slimItems(ObjectMapper mapper, JsonNode items) {
-        java.util.List<JsonNode> out = new ArrayList<>();
+    static List<JsonNode> slimItems(ObjectMapper mapper, JsonNode items) {
+        List<JsonNode> out = new ArrayList<>();
         for (JsonNode i : items) {
-            com.fasterxml.jackson.databind.node.ObjectNode o = mapper.createObjectNode();
+            ObjectNode o = mapper.createObjectNode();
             for (String k :
                     new String[] {"input", "output", "inputBytes", "sizeBytes", "status", "count"})
                 if (i.has(k)) o.set(k, i.get(k));
@@ -271,16 +278,8 @@ public class JobServiceImpl implements JobService {
     }
 
     private ToolDefinition resolveUsableTool(String slug) {
-        List<ToolDefinition> matches = toolRepository.findBySlug(slug);
         ToolDefinition t =
-                matches.stream()
-                        .filter(
-                                x ->
-                                        Boolean.TRUE.equals(x.getActive())
-                                                && Boolean.TRUE.equals(x.getEnabled())
-                                                && !Boolean.TRUE.equals(x.getArchived())
-                                                && x.getCategory().getStatus()
-                                                        != CategoryStatus.DISABLED)
+                toolRepository.findRunnableBySlug(slug).stream()
                         .findFirst()
                         .orElseThrow(CatalogLookup::toolNotFound);
         if (!t.getStatus().isUsable() || !Boolean.TRUE.equals(t.getPublished())) {
@@ -290,7 +289,7 @@ public class JobServiceImpl implements JobService {
         if (!toolUsability.isEngineAvailable(t)) {
             throw BusinessException.serviceUnavailable(
                     "This tool is temporarily unavailable. Please try again later.",
-                    TOOL_UNAVAILABLE);
+                    JobConstants.TOOL_UNAVAILABLE);
         }
         return t;
     }
@@ -307,7 +306,7 @@ public class JobServiceImpl implements JobService {
     private JsonNode parseOptions(String json) {
         try {
             JsonNode n = mapper.readTree(json == null || json.isBlank() ? "{}" : json);
-            if (!n.isObject() || json != null && json.length() > MAX_OPTIONS_LENGTH)
+            if (!n.isObject() || json != null && json.length() > JobConstants.MAX_OPTIONS_LENGTH)
                 throw new IllegalArgumentException();
             return n;
         } catch (Exception e) {
@@ -328,15 +327,17 @@ public class JobServiceImpl implements JobService {
     public Download download(UUID id, String token) {
         ProcessingJob job = authorized(id, token);
         if (job.getStatus() != JobStatus.COMPLETED || job.getStorageName() == null) {
-            throw BusinessException.gone("This result is no longer available.", RESULT_EXPIRED);
+            throw BusinessException.gone(
+                    "This result is no longer available.", JobConstants.RESULT_EXPIRED);
         }
         if (job.getExpiresAt() != null && job.getExpiresAt().isBefore(LocalDateTime.now())) {
             throw BusinessException.gone(
-                    "This result has expired. Run the tool again.", RESULT_EXPIRED);
+                    "This result has expired. Run the tool again.", JobConstants.RESULT_EXPIRED);
         }
         Path file = resolve(job.getStorageName());
         if (!Files.isRegularFile(file))
-            throw BusinessException.gone("This result is no longer available.", RESULT_EXPIRED);
+            throw BusinessException.gone(
+                    "This result is no longer available.", JobConstants.RESULT_EXPIRED);
         return new Download(
                 new FileSystemResource(file),
                 job.getResultFilename(),
@@ -373,11 +374,7 @@ public class JobServiceImpl implements JobService {
     private PaginationResponse<JobResponse> page(
             JobFilterRequest f, Specification<ProcessingJob> base) {
         Specification<ProcessingJob> s = JobSpecification.filter(f, base);
-        Page<ProcessingJob> page =
-                jobRepository.findAll(
-                        s,
-                        PaginationUtils.createPageable(
-                                f.getPageNo(), f.getPageSize(), "createdAt", f.getSortDirection()));
+        Page<ProcessingJob> page = jobRepository.findAll(s, PaginationUtils.createPageable(f));
         return paginationMapper.toPaginationResponse(
                 page, list -> list.stream().map(j -> jobMapper.toResponse(j, null)).toList());
     }
@@ -399,10 +396,7 @@ public class JobServiceImpl implements JobService {
             long cutoff =
                     System.currentTimeMillis()
                             - (props.getStorage().getTtlMinutes() + 15L) * 60_000;
-            Set<String> live = new HashSet<>();
-            jobRepository.findAll().stream()
-                    .filter(j -> j.getStorageName() != null)
-                    .forEach(j -> live.add(j.getStorageName()));
+            Set<String> live = new HashSet<>(jobRepository.findStorageNames());
             stream.filter(Files::isRegularFile)
                     .filter(p -> !live.contains(p.getFileName().toString()))
                     .filter(p -> p.toFile().lastModified() < cutoff)
@@ -431,12 +425,6 @@ public class JobServiceImpl implements JobService {
         Path p = storageDir.resolve(storageName).normalize();
         if (!p.startsWith(storageDir)) throw new IllegalArgumentException("bad storage path");
         return p;
-    }
-
-    private static String newToken() {
-        byte[] b = new byte[RESULT_TOKEN_BYTES];
-        RANDOM.nextBytes(b);
-        return Base64.getUrlEncoder().withoutPadding().encodeToString(b);
     }
 
     static String sha256(String s) {

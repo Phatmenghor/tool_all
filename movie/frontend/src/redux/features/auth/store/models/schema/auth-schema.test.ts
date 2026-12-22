@@ -12,9 +12,9 @@ describe("auth schemas", () => {
   });
 
   it("validates profile phone numbers", () => {
-    expect(profileSchema.safeParse({ displayName: "Ada", phoneNumber: "+855 12 345 678" }).success).toBe(true);
-    expect(profileSchema.safeParse({ displayName: "Ada", phoneNumber: "abc" }).success).toBe(false);
-    expect(profileSchema.safeParse({ displayName: "" }).success).toBe(false);
+    expect(profileSchema.safeParse({ fullName: "Ada", phoneNumber: "+855 12 345 678" }).success).toBe(true);
+    expect(profileSchema.safeParse({ fullName: "Ada", phoneNumber: "abc" }).success).toBe(false);
+    expect(profileSchema.safeParse({ fullName: "" }).success).toBe(false);
   });
 
   it("requires matching, different new passwords", () => {

@@ -1,12 +1,11 @@
 package com.shadowtools.features.auth.service;
 
-import com.shadowtools.features.auth.dto.AuthDtos.GoogleLoginRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.LoginRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.RefreshTokenRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.RegisterRequest;
-import com.shadowtools.features.auth.dto.AuthDtos.LoginResponse;
-import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
-import com.shadowtools.features.auth.dto.AuthDtos.*;
+import com.shadowtools.features.auth.dto.request.GoogleLoginRequest;
+import com.shadowtools.features.auth.dto.request.LoginRequest;
+import com.shadowtools.features.auth.dto.response.LoginResponse;
+import com.shadowtools.features.auth.dto.request.RefreshTokenRequest;
+import com.shadowtools.features.auth.dto.request.RegisterRequest;
+import com.shadowtools.features.auth.dto.response.UserResponse;
 
 /** Defines password and Google sign-in and session lifecycle operations. */
 public interface AuthService {

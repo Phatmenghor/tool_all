@@ -1,12 +1,12 @@
 package com.shadowtools.features.auth.service;
 
-import com.shadowtools.features.auth.dto.UserDtos.ResetPasswordResponse;
-import com.shadowtools.features.auth.dto.UserDtos.UserFilterRequest;
-import com.shadowtools.features.auth.dto.UserDtos.PasswordChangeRequest;
-import com.shadowtools.features.auth.dto.UserDtos.UserCreateRequest;
-import com.shadowtools.features.auth.dto.UserDtos.UserResponse;
-import com.shadowtools.features.auth.dto.UserDtos.ProfileUpdateRequest;
-import com.shadowtools.features.auth.dto.UserDtos.UserUpdateRequest;
+import com.shadowtools.features.auth.dto.response.ResetPasswordResponse;
+import com.shadowtools.features.auth.dto.filter.UserFilterRequest;
+import com.shadowtools.features.auth.dto.request.PasswordChangeRequest;
+import com.shadowtools.features.auth.dto.request.UserCreateRequest;
+import com.shadowtools.features.auth.dto.response.UserResponse;
+import com.shadowtools.features.auth.dto.request.ProfileUpdateRequest;
+import com.shadowtools.features.auth.dto.request.UserUpdateRequest;
 import com.shadowtools.shared.dto.PaginationResponse;
 import java.util.UUID;
 

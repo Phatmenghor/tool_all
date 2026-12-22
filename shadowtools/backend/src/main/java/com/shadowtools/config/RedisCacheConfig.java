@@ -1,15 +1,15 @@
 package com.shadowtools.config;
 
-import com.shadowtools.shared.constants.CacheNames;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.module.paramnames.ParameterNamesModule;
-import com.shadowtools.features.catalog.dto.CatalogDtos.CategorySummary;
-import com.shadowtools.features.catalog.dto.CatalogDtos.ToolDetail;
-import com.shadowtools.features.catalog.dto.CatalogDtos.ToolSummary;
+import com.shadowtools.features.masterdata.dto.response.CategorySummary;
+import com.shadowtools.features.masterdata.dto.response.ToolDetail;
+import com.shadowtools.features.masterdata.dto.response.ToolSummary;
+import com.shadowtools.shared.constants.CacheNames;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.cache.RedisCacheManagerBuilderCustomizer;
 import org.springframework.cache.Cache;
@@ -24,6 +24,7 @@ import org.springframework.data.redis.serializer.RedisSerializationContext;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Configures typed Jackson Redis caching for catalog DTOs with a fail-open error handler so
@@ -60,7 +61,7 @@ public class RedisCacheConfig implements CachingConfigurer {
                 om.getTypeFactory().constructCollectionType(List.class, ToolSummary.class);
         JavaType settingsMapType =
                 om.getTypeFactory()
-                        .constructMapType(java.util.Map.class, String.class, String.class);
+                        .constructMapType(Map.class, String.class, String.class);
 
         return builder ->
                 builder.cacheDefaults(

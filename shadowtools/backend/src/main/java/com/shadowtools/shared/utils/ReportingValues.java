@@ -1,6 +1,9 @@
 package com.shadowtools.shared.utils;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
 
 /** Converts date and count projections returned by reporting queries. */
 public final class ReportingValues {
@@ -11,10 +14,9 @@ public final class ReportingValues {
 
     /** Converts SQL dates, Java dates and ISO date-prefixed strings to a reporting day. */
     public static LocalDate toDate(Object value) {
-        if (value instanceof java.sql.Date date) return date.toLocalDate();
         if (value instanceof LocalDate date) return date;
-        if (value instanceof java.util.Date date)
-            return new java.sql.Date(date.getTime()).toLocalDate();
+        if (value instanceof Date date)
+            return Instant.ofEpochMilli(date.getTime()).atZone(ZoneId.systemDefault()).toLocalDate();
         return LocalDate.parse(value.toString().substring(0, ISO_DATE_LENGTH));
     }
 

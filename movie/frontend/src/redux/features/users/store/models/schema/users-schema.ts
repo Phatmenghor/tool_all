@@ -6,7 +6,7 @@ export const createUserSchema = z.object({
     .string()
     .min(1, "validation.emailRequired")
     .email("validation.emailInvalid"),
-  displayName: z.string().min(1, "validation.nameRequired").max(120),
+  fullName: z.string().min(1, "validation.nameRequired").max(120),
   password: passwordSchema,
   role: z.string().min(1, "validation.chooseRole"),
   description: z.string().max(500, "validation.correctFields").optional(),
@@ -20,7 +20,7 @@ export const createUserSchema = z.object({
 export const updateUserSchema = z.object({
   id: z.string().min(1),
   email: z.string().optional(),
-  displayName: z.string().min(1, "validation.nameRequired").max(120),
+  fullName: z.string().min(1, "validation.nameRequired").max(120),
   role: z.string().min(1, "validation.chooseRole"),
   status: z.enum(["ACTIVE", "INACTIVE"]),
   description: z.string().max(500, "validation.correctFields").optional(),
@@ -34,7 +34,7 @@ export const updateUserSchema = z.object({
 export type UserFormData = {
   id?: string;
   email: string;
-  displayName: string;
+  fullName: string;
   password?: string;
   role: string;
   status?: "ACTIVE" | "INACTIVE";

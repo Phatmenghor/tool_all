@@ -26,9 +26,9 @@ export const usersTableColumns = ({ data, currentUserId, handlers }: Options): T
     label: "User",
     render: (u) => (
       <div className="flex items-center gap-3">
-        <CustomAvatar size="sm" name={u.displayName} imageUrl={mediaUrl(u.avatarUrl, "sm")} />
+        <CustomAvatar size="sm" name={u.fullName} imageUrl={mediaUrl(u.avatarUrl, "sm")} />
         <div className="min-w-0">
-          <div className="truncate text-sm font-medium">{u.displayName}</div>
+          <div className="truncate text-sm font-medium">{u.fullName}</div>
           <div className="truncate text-xs text-muted-foreground">{u.email}</div>
         </div>
       </div>

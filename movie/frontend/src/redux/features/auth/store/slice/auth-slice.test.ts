@@ -17,7 +17,7 @@ import {
 } from "../thunks/auth-thunks";
 import type { UserAuthResponseModel } from "../models/response/auth-response";
 
-const session = { accessToken: "tok", user: { id: "1", displayName: "Ada" } } as unknown as UserAuthResponseModel;
+const session = { accessToken: "tok", user: { id: "1", fullName: "Ada" } } as unknown as UserAuthResponseModel;
 const init = () => reducer(undefined, { type: "init" });
 const signedIn = () => reducer(init(), { type: loginService.fulfilled.type, payload: session });
 
@@ -57,7 +57,7 @@ describe("auth slice", () => {
   });
 
   it("keeps the signed-in user in sync after a profile update", () => {
-    const updated = { id: "1", displayName: "Grace" };
+    const updated = { id: "1", fullName: "Grace" };
     const state = reducer(signedIn(), { type: updateProfileService.fulfilled.type, payload: updated });
     expect(state.profile).toBe(updated);
     expect(state.user?.user).toBe(updated);

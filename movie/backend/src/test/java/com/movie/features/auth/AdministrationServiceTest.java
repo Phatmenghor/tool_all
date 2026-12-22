@@ -268,7 +268,7 @@ class AdministrationServiceTest {
                                 LocalDate.of(1990, 1, 1)),
                         admin);
 
-        assertEquals("Eddie", updated.getDisplayName());
+        assertEquals("Eddie", updated.getFullName());
         assertEquals("VIEWER", updated.getRole());
         assertEquals(EntityStatus.INACTIVE, updated.getStatus());
         assertEquals("bio", updated.getDescription());
@@ -402,7 +402,7 @@ class AdministrationServiceTest {
                                 LocalDate.of(1990, 5, 5)),
                         editor);
 
-        assertEquals("Eddie", updated.getDisplayName());
+        assertEquals("Eddie", updated.getFullName());
         assertEquals("About me", updated.getDescription());
         assertEquals("1990-05-05", updated.getBirthDate());
     }

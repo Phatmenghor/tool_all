@@ -22,6 +22,9 @@ export type AllCommentsRequest = BaseGetAllRequest;
 
 export type PublicCommentsRequest = AllCommentsRequest & { movieId: string };
 
-export type CommentCreateRequest = { movie_id: string; content: string };
+export type CommentCreateRequest = {
+  movie_id: string;
+  content: string;
+};
 
 export type CommentUpdateRequest = { content: string };

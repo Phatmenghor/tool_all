@@ -1,23 +1,25 @@
 package com.shadowtools.feature;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.auth.service.GoogleTokenVerifier;
-import com.shadowtools.features.auth.service.GoogleTokenVerifier.GoogleIdentity;
-import com.shadowtools.support.AbstractApiTest;
-import org.junit.jupiter.api.Test;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MvcResult;
-
-import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.shadowtools.exception.BusinessException;
+import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier;
+import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier.GoogleIdentity;
+import com.shadowtools.support.AbstractApiTest;
+import org.junit.jupiter.api.Test;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MvcResult;
+
+import java.util.Map;
 
 /** "Continue with Google" with the Google token verifier mocked (no network). */
 class GoogleAuthTest extends AbstractApiTest {
@@ -63,7 +65,7 @@ class GoogleAuthTest extends AbstractApiTest {
         assertTrue(u.path("emailVerified").asBoolean());
         assertTrue(u.path("googleLinked").asBoolean());
         assertEquals("https://img.test/" + sub + ".png", u.path("avatarUrl").asText());
-        assertEquals("Google Person", u.path("displayName").asText());
+        assertEquals("Google Person", u.path("fullName").asText());
         // the returned JWT really works
         mvc.perform(bearer(get("/api/v1/users/profile"), d.path("accessToken").asText()))
                 .andExpect(status().isOk());
@@ -104,7 +106,7 @@ class GoogleAuthTest extends AbstractApiTest {
                                                         Map.of(
                                                                 "email",
                                                                 email,
-                                                                "displayName",
+                                                                "fullName",
                                                                 "X",
                                                                 "password",
                                                                 "NewPass1234!"))))

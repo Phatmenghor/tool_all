@@ -1,16 +1,16 @@
 package com.shadowtools.security;
 
-import com.shadowtools.config.AppProperties;
 import com.shadowtools.security.jwt.JWTAuthenticationFilter;
 import com.shadowtools.security.jwt.JwtAccessDeniedHandler;
 import com.shadowtools.security.jwt.JwtAuthEntryPoint;
+import com.shadowtools.shared.constants.Access;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
-import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -29,7 +29,6 @@ import java.util.List;
 /** Configures authentication, route authorization and CORS. */
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity(prePostEnabled = true)
 @RequiredArgsConstructor
 public class SecurityConfig {
 
@@ -41,13 +40,12 @@ public class SecurityConfig {
     private final JwtAuthEntryPoint authEntryPoint;
     private final JwtAccessDeniedHandler accessDeniedHandler;
     private final JWTAuthenticationFilter jwtAuthenticationFilter;
-    private final AppProperties appProperties;
 
     /**
      * The standalone OTP test endpoints are public only while this flag is on (local / test); off
      * in production.
      */
-    @org.springframework.beans.factory.annotation.Value("${app.otp.expose-test-endpoints}")
+    @Value("${app.otp.expose-test-endpoints}")
     private boolean exposeOtpTestEndpoints;
 
     /** Applies stateless JWT authentication and endpoint authorization. */
@@ -103,7 +101,7 @@ public class SecurityConfig {
                                     .permitAll()
                                     .requestMatchers("/api/v1/admin/**")
                                     .hasAuthority(
-                                            com.shadowtools.shared.constants.Access.ADMIN_AUTHORITY)
+                                            Access.ADMIN_AUTHORITY)
                                     .anyRequest()
                                     .authenticated();
                         })
@@ -112,11 +110,11 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /** Builds the CORS rules from the configured frontend origins. */
+    /** Builds the CORS rules for all origins. */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        appProperties.getCorsAllowedOrigins().forEach(config::addAllowedOriginPattern);
+        config.setAllowedOriginPatterns(List.of("*"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(

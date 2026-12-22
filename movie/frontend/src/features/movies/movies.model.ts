@@ -45,7 +45,11 @@ export interface UpdateMovieParams {
   movieData: MovieRequest;
 }
 
-export type VideoPreviewRequest = { provider: ProviderCode; url: string; check: boolean };
+export type VideoPreviewRequest = {
+  provider: ProviderCode;
+  url: string;
+  check: boolean;
+};
 
 export type VideoPreviewResult = Pick<Movie, "duration_seconds" | "thumbnail_url" | "embed_url"> & {
   verified: boolean | null;

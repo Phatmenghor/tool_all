@@ -25,13 +25,13 @@ export default function RegisterPage() {
     formState: { errors },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { email: "", displayName: "", password: "", confirmPassword: "" },
+    defaultValues: { email: "", fullName: "", password: "", confirmPassword: "" },
   });
 
   async function onSubmit(values: RegisterFormData) {
     setSubmitting(true);
     try {
-      await dispatch(registerService({ email: values.email, displayName: values.displayName, password: values.password })).unwrap();
+      await dispatch(registerService({ email: values.email, fullName: values.fullName, password: values.password })).unwrap();
       await dispatch(loginService({ email: values.email, password: values.password })).unwrap();
       showToast.success("Account created. Welcome!");
       router.replace(ROUTES.PUBLIC.HOME);
@@ -58,12 +58,12 @@ export default function RegisterPage() {
       
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <TextField
-          name="displayName"
+          name="fullName"
           label="Display name"
           placeholder="Enter your display name"
           autoComplete="name"
           control={control}
-          error={errors.displayName}
+          error={errors.fullName}
           required
         />
         <TextField

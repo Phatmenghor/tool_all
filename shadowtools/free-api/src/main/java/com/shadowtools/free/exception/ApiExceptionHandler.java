@@ -1,5 +1,6 @@
 package com.shadowtools.free.exception;
 
+import java.time.DateTimeException;
 import java.util.Locale;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -35,7 +36,7 @@ public class ApiExceptionHandler {
         HttpMessageNotReadableException.class,
         MissingServletRequestParameterException.class,
         MissingServletRequestPartException.class,
-        java.time.DateTimeException.class
+        DateTimeException.class
     })
     ResponseEntity<?> invalid() {
         return body(400, "INVALID_INPUT");

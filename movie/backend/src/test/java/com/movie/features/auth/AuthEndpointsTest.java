@@ -261,7 +261,7 @@ class AuthEndpointsTest {
                 mvc.perform(
                                 Mvc.json(
                                         put("/api/v1/users/profile"),
-                                        "{\"displayName\":\"New name\"}"))
+                                        "{\"fullName\":\"New name\"}"))
                         .andReturn()
                         .getResponse();
 

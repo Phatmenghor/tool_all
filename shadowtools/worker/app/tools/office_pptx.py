@@ -1,4 +1,5 @@
 """Render a PowerPoint presentation to a ZIP of slide images."""
+
 from __future__ import annotations
 
 import io

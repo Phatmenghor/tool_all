@@ -1,6 +1,5 @@
-"""ShadowTools worker: one stateless FastAPI service that executes document tools. Internal only: every call must carry the
-shared X-Worker-Key, and the backend (not browsers) is the only caller. Nothing is stored; results stream back to the caller.
-Image/file results are returned to the backend, which alone publishes them (the worker holds no storage credentials)."""
+"""Serve authenticated document conversions and stream results to the backend."""
+
 from __future__ import annotations
 
 import asyncio
@@ -8,6 +7,7 @@ import hmac
 import json
 import logging
 import threading
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from functools import partial
 from typing import Any
@@ -18,7 +18,7 @@ from fastapi.responses import JSONResponse, Response
 
 from .config import MB, Settings, load_settings
 from .errors import ToolError
-from .runner import run_isolated
+from .runner import Result, run_isolated
 from .tools import REGISTRY, availability
 from .tools import file_common as fc
 from .validation import Limits, limits_from_request, parse_json_object
@@ -46,15 +46,15 @@ def register_error_handlers(app: FastAPI) -> None:
     """Map every failure to the envelope; details stay in the log, never in the response."""
 
     @app.exception_handler(RequestValidationError)
-    async def _validation(_: Request, exc: RequestValidationError):
+    async def _validation(_: Request, exc: RequestValidationError) -> JSONResponse:
         return envelope(False, "Invalid request", {"errorCode": "VALIDATION_ERROR"}, 422)
 
     @app.exception_handler(ToolError)
-    async def _tool(_: Request, exc: ToolError):
+    async def _tool(_: Request, exc: ToolError) -> JSONResponse:
         return envelope(False, exc.message, {"errorCode": exc.code}, exc.status)
 
     @app.exception_handler(Exception)
-    async def _unexpected(_: Request, exc: Exception):
+    async def _unexpected(_: Request, exc: Exception) -> JSONResponse:
         log.exception("unhandled error")
         return envelope(False, "Unexpected server error", {"errorCode": "INTERNAL_ERROR"}, 500)
 
@@ -65,12 +65,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # of how many event loops / server workers call in, and never blocks the event loop itself.
     sem = threading.BoundedSemaphore(cfg.max_concurrent_jobs)
 
-    def run_limited(*args):
+    def run_limited(*args: Any) -> Result:
         with sem:
             return run_isolated(*args)
 
     @asynccontextmanager
-    async def lifespan(_: FastAPI):
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         logging.basicConfig(level=logging.INFO, format=LOG_FORMAT)
         yield
 
@@ -84,13 +84,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise ToolError("UNAUTHORIZED", "Unauthorized", 401)
 
     @app.get("/health")
-    async def health():
+    async def health() -> JSONResponse:
         return envelope(True, "ok", {"status": "UP", "tools": availability()})
 
     @app.post("/v1/process", dependencies=[Depends(require_key)])
-    async def process(tool: str = Form(...), options: str = Form("{}"), limits: str = Form("{}"),
-                      files: list[UploadFile] = File(default=[]), extra_name: str | None = Form(None),
-                      extra: UploadFile | None = File(None)):
+    async def process(
+        tool: str = Form(...),
+        options: str = Form("{}"),
+        limits: str = Form("{}"),
+        files: list[UploadFile] = File(default=[]),
+        extra_name: str | None = Form(None),
+        extra: UploadFile | None = File(None),
+    ) -> Response:
         if tool not in REGISTRY:
             raise ToolError("UNKNOWN_TOOL", "Unknown tool.", 404)
         if not availability()[tool]:

@@ -3,6 +3,7 @@ package com.shadowtools.config.init;
 import com.shadowtools.config.AppProperties;
 import com.shadowtools.enums.Status;
 import com.shadowtools.features.auth.models.User;
+import com.shadowtools.features.auth.repository.RoleRepository;
 import com.shadowtools.features.auth.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +27,7 @@ public class AdminInitializer implements ApplicationRunner {
     private final AppProperties props;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final com.shadowtools.features.auth.repository.RoleRepository roleRepository;
+    private final RoleRepository roleRepository;
 
     @Override
     @Transactional
@@ -36,7 +37,7 @@ public class AdminInitializer implements ApplicationRunner {
         if (userRepository.existsByEmailIgnoreCase(init.getAdminEmail())) return;
         User admin = new User();
         admin.setEmail(init.getAdminEmail().toLowerCase());
-        admin.setDisplayName("Administrator");
+        admin.setFullName("Administrator");
         admin.setPassword(passwordEncoder.encode(init.getAdminPassword()));
         // the seeded system role with admin access
         admin.setRole(

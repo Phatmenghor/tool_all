@@ -2,7 +2,7 @@ package com.shadowtools.free.features.apikeys.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.shadowtools.free.features.media.component.ResourceStorageClient;
+import com.shadowtools.free.features.middleware.files.component.ResourceStorageClient;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import java.nio.charset.StandardCharsets;

@@ -1,6 +1,7 @@
 package com.shadowtools.shared.specification;
 
 import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import org.springframework.data.jpa.domain.Specification;
 
@@ -41,7 +42,7 @@ public class BaseSpecification {
                                                                                 .as(String.class),
                                                                         "")),
                                                         pattern))
-                                .toArray(jakarta.persistence.criteria.Predicate[]::new));
+                                .toArray(Predicate[]::new));
     }
 
     /** {@code field = value}, skipped when the value is null (or a blank string). */

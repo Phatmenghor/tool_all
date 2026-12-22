@@ -1,5 +1,7 @@
 package com.shadowtools.free.features.quotas.component;
 
+import com.shadowtools.free.config.RateLimitProperties;
+import com.shadowtools.free.config.RateLimitProperties.Budget;
 import com.shadowtools.free.features.apikeys.service.ApiKeyService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -12,6 +14,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.servlet.HandlerInterceptor;
+import org.springframework.web.servlet.HandlerMapping;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import static com.shadowtools.free.exception.ApiException.require;
@@ -23,9 +26,10 @@ public class RateLimitInterceptor implements WebMvcConfigurer, HandlerIntercepto
     private final JdbcTemplate db;
     private final Clock clock;
     private final TransactionTemplate tx;
+    private final RateLimitProperties limits;
 
     public void addInterceptors(InterceptorRegistry r) {
-        r.addInterceptor(this).addPathPatterns("/api/v1/**");
+        r.addInterceptor(this).addPathPatterns("/api/v1/**", "/internal/settings");
     }
 
     int consume(String scope, long duration, int limit) {
@@ -57,6 +61,13 @@ public class RateLimitInterceptor implements WebMvcConfigurer, HandlerIntercepto
                 tx.execute(
                         status -> {
                             var p = db.queryForMap("select * from policy where id=1 for update");
+                            String pattern =
+                                    (String) r.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE);
+                            String method = "HEAD".equals(r.getMethod()) ? "GET" : r.getMethod();
+                            String route = method + " " + pattern;
+                            if ("/internal/settings".equals(pattern)) {
+                                return consumeRoute(route, "ip" + ApiKeyService.hash(r.getRemoteAddr()));
+                            }
                             String key = r.getHeader("X-API-Key");
                             var found =
                                     key == null
@@ -86,15 +97,30 @@ public class RateLimitInterceptor implements WebMvcConfigurer, HandlerIntercepto
                             if (r.getRequestURI().matches(".*/(video|stream|trailer)"))
                                 consume("media" + scope, 60000, (int) p.get("video_minute"));
                             consume(scope, ApiKeyService.DAY, day);
-                            return consume(scope, 60000, min);
+                            return Math.min(consume(scope, 60000, min), consumeRoute(route, scope));
                         });
         response.setHeader("X-RateLimit-Remaining", String.valueOf(remaining));
         return true;
     }
 
+    private int consumeRoute(String route, String scope) {
+        Budget budget = limits.getRoutes().get(route);
+        if (budget == null) {
+            route = "fallback";
+            budget = limits.getFallback();
+        }
+        String counter = "route" + ApiKeyService.hash(route + ":" + scope);
+        return consume(counter, budget.getSeconds() * 1000L, budget.getRequests());
+    }
+
     @Scheduled(fixedDelay = 3600000)
     public void prune() {
-        db.update("delete from counters where window_start<?", clock.millis() - ApiKeyService.DAY);
+        long longestSeconds = limits.getFallback().getSeconds();
+        for (Budget budget : limits.getRoutes().values()) {
+            longestSeconds = Math.max(longestSeconds, budget.getSeconds());
+        }
+        long retention = Math.max(ApiKeyService.DAY, longestSeconds * 1000L);
+        db.update("delete from counters where window_start<?", clock.millis() - retention);
         db.update("delete from sessions where expires<=?", clock.millis());
     }
 }

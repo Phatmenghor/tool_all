@@ -9,7 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.config.AppProperties;
-import com.shadowtools.features.jobs.service.WorkerClient;
+import com.shadowtools.features.middleware.worker.component.WorkerClient;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.UUID;
@@ -152,7 +152,7 @@ class AdminCatalogDeleteApiTest {
                                                 Map.of(
                                                         "email",
                                                         email,
-                                                        "displayName",
+                                                        "fullName",
                                                         "Delete Test",
                                                         "password",
                                                         PASSWORD))))
