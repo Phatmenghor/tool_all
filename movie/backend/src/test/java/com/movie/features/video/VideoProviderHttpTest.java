@@ -90,6 +90,19 @@ class VideoProviderHttpTest {
         assertThrows(
                 ResponseStatusException.class,
                 () -> http.get(URI.create("https://127.0.0.1/ok"), true));
+        var privateDns =
+                new VideoProviderHttp(new ObjectMapper(), Props.video()) {
+                    @Override
+                    protected java.net.InetAddress[] resolveHost(String host)
+                            throws java.net.UnknownHostException {
+                        return new java.net.InetAddress[] {
+                            java.net.InetAddress.getByName("10.0.0.5")
+                        };
+                    }
+                };
+        assertThrows(
+                ResponseStatusException.class,
+                () -> privateDns.get(URI.create("https://peertube.example.org/api/v1/config"), true));
     }
 
     @Test

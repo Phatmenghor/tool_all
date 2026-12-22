@@ -1,28 +1,24 @@
 package com.movie.features.video.repository;
 
 import com.movie.exception.ApiException;
-import com.movie.features.masterdata.models.Movie;
-import com.movie.features.masterdata.repository.MovieRepository;
 import com.movie.features.video.dto.request.ProviderUpdate;
 import com.movie.features.video.models.VideoProvider;
 import com.movie.features.video.specification.VideoProviderSpecification;
-import com.movie.shared.constant.HttpErrorCode;
 
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
-/** Persistence operations for provider configuration and movie sources. */
+/** Persistence operations for video provider configuration and health. */
 @Repository
 @RequiredArgsConstructor
 public class VideoRepository {
     private final VideoQueries queries;
-    private final MovieRepository movies;
 
     public boolean uploadEnabled(String provider) {
         return queries.exists(
@@ -31,24 +27,21 @@ public class VideoRepository {
     }
 
     public List<VideoProvider> enabledProviders() {
-        return queries.findAll(VideoProviderSpecification.enabled(), Sort.by("providerId"));
-    }
-
-    public boolean movieExists(long id) {
-        return movies.existsByMovieIdAndIsDeletedFalse(id);
+        return queries.findAll(
+                VideoProviderSpecification.enabled(), Sort.by("priority", "id"));
     }
 
     public List<Map<String, Object>> providers() {
         return queries.providers();
     }
 
-    public Map<String, Object> provider(long id) {
+    public Map<String, Object> provider(UUID id) {
         var provider = queries.provider(id);
         if (provider == null) throw missing();
         return provider;
     }
 
-    public String providerCode(long id) {
+    public String providerCode(UUID id) {
         return (String) provider(id).get("provider_code");
     }
 
@@ -56,25 +49,12 @@ public class VideoRepository {
         return queries.findByProviderCode(code).orElseThrow(VideoRepository::missing);
     }
 
-    public Movie movie(long id) {
-        return movies.findByMovieIdAndIsDeletedFalse(id).orElseThrow(VideoRepository::missingMovie);
-    }
-
-    public void requireMovie(long id) {
-        if (!movieExists(id)) throw missingMovie();
-    }
-
-    public List<Map<String, Object>> publicSources(long id) {
-        requireMovie(id);
-        return queries.publicSources(id);
-    }
-
     public List<Map<String, Object>> health() {
         return queries.health();
     }
 
     public Map<String, Object> updateProvider(
-            long id, ProviderUpdate update, String configuration) {
+            UUID id, ProviderUpdate update, String configuration) {
         queries.updateProvider(
                 id,
                 update.getStatus() == null ? null : update.getStatus().name(),
@@ -83,18 +63,6 @@ public class VideoRepository {
                 update.getManual_upload_enabled(),
                 configuration);
         return provider(id);
-    }
-
-    public int storePlayback(long movieId, Long sourceId, String eventType, String errorCode) {
-        return queries.storePlayback(movieId, sourceId, eventType, errorCode);
-    }
-
-    public void prunePlaybackEvents(Instant cutoff) {
-        queries.prunePlaybackEvents(cutoff);
-    }
-
-    private static ApiException missingMovie() {
-        return ApiException.notFound(HttpErrorCode.MOVIE_NOT_FOUND.name(), "Record not found");
     }
 
     private static ApiException missing() {

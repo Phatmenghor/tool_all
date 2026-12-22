@@ -150,61 +150,71 @@ class MappersTest {
     @Test
     void movieMapsAssociationsToFlatFields() {
         var category = new Category();
-        category.setCategoryId(1L);
+        category.setId(UUID.randomUUID());
         category.setName("Action");
         category.setNameKm("សកម្មភាព");
         var type = new MovieType();
-        type.setMovieTypeId(2L);
+        type.setId(UUID.randomUUID());
         type.setName("Film");
         var group = new MovieGroup();
-        group.setMovieGroupId(3L);
+        group.setId(UUID.randomUUID());
         group.setName("Featured");
         var movie = new Movie();
-        movie.setMovieId(9L);
         movie.setId(UUID.randomUUID());
         movie.setTitle("Dune");
         movie.setRating(new BigDecimal("8.5"));
+        movie.setThumbnailUrl("/media/movie/2026-12/00000000-0000-0000-0000-000000000001");
+        movie.setProvider("DAILYMOTION");
+        movie.setVideoUrl("https://www.dailymotion.com/video/x8abcde");
+        movie.setEmbedUrl("https://www.dailymotion.com/embed/video/x8abcde");
+        movie.setExternalVideoId("x8abcde");
+        movie.setDurationSeconds(120);
         movie.setCategory(category);
         movie.setMovieType(type);
         movie.setGroup(group);
 
         var response = CATALOG.movie(movie);
 
-        assertEquals(9L, response.getId());
-        assertEquals(movie.getId(), response.getPublic_id());
-        assertEquals(1L, response.getCategory_id());
+        assertEquals(movie.getId(), response.getId());
+        assertEquals(category.getId(), response.getCategory_id());
         assertEquals("សកម្មភាព", response.getCategory_km());
         assertEquals("Film", response.getMovie_type());
-        assertEquals(3L, response.getGroup_id());
+        assertEquals(group.getId(), response.getGroup_id());
+        assertEquals(movie.getThumbnailUrl(), response.getThumbnail_url());
+        assertEquals("DAILYMOTION", response.getProvider());
+        assertEquals(movie.getEmbedUrl(), response.getEmbed_url());
+        assertEquals("x8abcde", response.getExternal_video_id());
+        assertEquals(120, response.getDuration_seconds());
     }
 
     @Test
     void namedRecordsMapToSnakeCaseResponses() {
         var category = new Category();
-        category.setCategoryId(4L);
+        category.setId(UUID.randomUUID());
         category.setName("Drama");
         category.setNameKm("ល្ខោន");
         category.setSortOrder(3);
         category.setImageUrl("/media/x");
         var response = CATALOG.category(category);
-        assertEquals(4L, response.getId());
+        assertEquals(category.getId(), response.getId());
         assertEquals("ល្ខោន", response.getName_km());
         assertEquals(3, response.getSort_order());
         assertEquals("/media/x", response.getImage_url());
 
         var type = new MovieType();
-        type.setMovieTypeId(5L);
+        type.setId(UUID.randomUUID());
         type.setStatus(EntityStatus.INACTIVE);
         assertEquals("INACTIVE", CATALOG.movieType(type).getStatus());
         var group = new MovieGroup();
-        group.setMovieGroupId(6L);
-        assertEquals(6L, CATALOG.group(group).getId());
+        group.setId(UUID.randomUUID());
+        assertEquals(group.getId(), CATALOG.group(group).getId());
     }
 
     @Test
     void updateMovieTouchesOnlyMappedFields() throws Exception {
         var movie = new Movie();
-        movie.setMovieId(9L);
+        var id = UUID.randomUUID();
+        movie.setId(id);
         var request =
                 new ObjectMapper().readValue("{\"title\":\"x\",\"rating\":3}", MovieRequest.class);
 
@@ -212,32 +222,21 @@ class MappersTest {
 
         assertEquals("Title", movie.getTitle());
         assertEquals(new BigDecimal("3"), movie.getRating());
-        assertEquals(9L, movie.getMovieId());
+        assertEquals(id, movie.getId());
         assertNull(movie.getCategory());
     }
 
     // ----- video -----
 
     @Test
-    void videoMapperUsesTheMovieAndProviderAssociations() {
+    void videoMapperMapsProviders() {
         var mapper = Mappers.getMapper(VideoMapper.class);
-        var entity = VideoFixtures.source(5, 7, "DAILYMOTION");
-        entity.setDurationSeconds(61);
-        entity.setLastCheckedAt(Instant.EPOCH);
+        var id = UUID.randomUUID();
 
-        var source = mapper.source(entity, "https://example.test/player");
+        var provider = mapper.provider(VideoFixtures.provider(id, "DAILYMOTION", "{}"));
 
-        assertEquals(5L, source.getId());
-        assertEquals(7L, source.getMovie_id());
-        assertEquals("DAILYMOTION", source.getProvider());
-        assertEquals("https://example.test/player", source.getEmbed_url());
-        assertEquals(61, source.getDuration_seconds());
-        assertEquals(Instant.EPOCH, source.getLast_checked_at());
-        assertTrue(source.isEnabled());
-        assertEquals(5L, mapper.playbackSource(java.util.Map.of("id", 5L)).getId());
-        assertEquals(
-                "DAILYMOTION",
-                mapper.provider(VideoFixtures.provider(1, "DAILYMOTION", "{}")).getProvider_code());
+        assertEquals(id, provider.getId());
+        assertEquals("DAILYMOTION", provider.getProvider_code());
     }
 
     // ----- SQL values and pagination -----

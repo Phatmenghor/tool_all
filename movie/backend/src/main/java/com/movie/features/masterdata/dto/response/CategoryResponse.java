@@ -8,8 +8,7 @@ import java.util.UUID;
 /** Category as returned by the API. */
 @Value
 public class CategoryResponse {
-    long id;
-    UUID public_id;
+    UUID id;
     String name;
     String name_km;
     String description;

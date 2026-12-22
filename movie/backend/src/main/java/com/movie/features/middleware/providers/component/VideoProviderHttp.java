@@ -18,7 +18,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.net.InetAddress;
 import java.net.URI;
+import java.net.UnknownHostException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublisher;
@@ -93,7 +95,7 @@ public class VideoProviderHttp {
      */
     public Response get(URI uri, boolean checkAddress) throws IOException, InterruptedException {
         var request = probeRequest(uri, checkAddress);
-        var client = checkAddress ? requireProxy(proxyHealthClient) : healthClient;
+        var client = resolveClient(uri, checkAddress, proxyHealthClient, healthClient);
         var response =
                 exchange(
                         client,
@@ -108,7 +110,7 @@ public class VideoProviderHttp {
     /** Health checks use only the headers and immediately close the response stream. */
     public int status(URI uri, boolean checkAddress) throws IOException, InterruptedException {
         var request = probeRequest(uri, checkAddress);
-        var client = checkAddress ? requireProxy(proxyHealthClient) : healthClient;
+        var client = resolveClient(uri, checkAddress, proxyHealthClient, healthClient);
         var response = exchange(client, request, HttpResponse.BodyHandlers.ofInputStream());
         try (var ignored = response.body()) {
             return response.statusCode();
@@ -124,9 +126,34 @@ public class VideoProviderHttp {
                 .build();
     }
 
-    private static HttpClient requireProxy(HttpClient proxy) throws IOException {
-        if (proxy == null) throw new IOException("Provider egress proxy is not configured");
-        return proxy;
+    private HttpClient resolveClient(
+            URI uri, boolean checkAddress, HttpClient proxyClient, HttpClient directClient)
+            throws IOException {
+        if (!checkAddress) return directClient;
+        if (proxyClient != null) return proxyClient;
+        verifyResolvedAddresses(uri);
+        return directClient;
+    }
+
+    private void verifyResolvedAddresses(URI uri) throws IOException {
+        InetAddress[] addresses;
+        try {
+            addresses = resolveHost(uri.getHost());
+        } catch (UnknownHostException unresolved) {
+            throw new IOException("Provider host could not be resolved", unresolved);
+        }
+        if (addresses == null || addresses.length == 0) {
+            throw new IOException("Provider host returned no addresses");
+        }
+        for (InetAddress address : addresses) {
+            if (VideoUrls.privateAddress(address)) {
+                throw ApiException.badRequest("Blocked address");
+            }
+        }
+    }
+
+    protected InetAddress[] resolveHost(String host) throws UnknownHostException {
+        return InetAddress.getAllByName(host);
     }
 
     private HttpResponse.BodyHandler<byte[]> limitedBody() {
@@ -205,11 +232,15 @@ public class VideoProviderHttp {
         return sendUpload(request, uploadClient);
     }
 
-    /** Uses the policy-enforcing CONNECT proxy for runtime-supplied upload destinations. */
+    /**
+     * Sends an upload to a runtime-supplied public HTTPS host, using the CONNECT proxy when
+     * configured or enforcing public DNS resolution directly otherwise.
+     */
     public JsonNode sendExternalUpload(HttpRequest request)
             throws IOException, InterruptedException {
         validatePublicHost(request.uri());
-        return sendUpload(request, requireProxy(proxyUploadClient));
+        return sendUpload(
+                request, resolveClient(request.uri(), true, proxyUploadClient, uploadClient));
     }
 
     private JsonNode sendUpload(HttpRequest request, HttpClient client)

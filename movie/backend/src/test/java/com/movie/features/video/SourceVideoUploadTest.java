@@ -10,7 +10,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.config.VideoIntegrationProperties;
 import com.movie.config.VideoIntegrationProperties.Dailymotion;
 import com.movie.config.VideoIntegrationProperties.PeerTube;
-import com.movie.features.masterdata.repository.MovieRepository;
 import com.movie.features.middleware.providers.component.DailymotionClient;
 import com.movie.features.middleware.providers.component.PeerTubeClient;
 import com.movie.features.middleware.providers.component.VideoProviderHttp;
@@ -44,7 +43,6 @@ class SourceVideoUploadTest {
 
     private final List<String> steps = new ArrayList<>();
     private boolean uploadEnabled = true;
-    private boolean movieExists = true;
 
     private final VideoProviderHttp http =
             new VideoProviderHttp(new ObjectMapper(), Props.video()) {
@@ -100,20 +98,13 @@ class SourceVideoUploadTest {
 
     private SourceVideoUpload service(Dailymotion dailymotion, PeerTube peertube, long maxBytes) {
         var queries = Fake.of(VideoQueries.class).on("exists", args -> uploadEnabled).build();
-        var movies =
-                Fake.of(MovieRepository.class)
-                        .on("existsByMovieIdAndIsDeletedFalse", args -> movieExists)
-                        .build();
         var multipart = new MultipartProperties();
         multipart.setMaxFileSize(DataSize.ofMegabytes(10));
         var properties =
                 Props.video(
                         dailymotion, peertube, Props.playback(15000, 1), Props.upload(maxBytes));
         return new SourceVideoUpload(
-                new VideoRepository(queries, movies),
-                multipart,
-                properties,
-                integration(properties, http));
+                new VideoRepository(queries), multipart, properties, integration(properties, http));
     }
 
     private static VideoProviderIntegrationImpl integration(
@@ -173,25 +164,30 @@ class SourceVideoUploadTest {
 
     @Test
     void uploadToDailymotionRunsTheFullFlow() {
-        var uploaded = configured().upload(7, request("DAILYMOTION", "Trailer", VIDEO));
+        var uploaded = configured().upload(request("DAILYMOTION", "Trailer", VIDEO));
 
         assertEquals("DAILYMOTION", uploaded.getProvider());
         assertEquals("https://www.dailymotion.com/video/x9zzzzz", uploaded.getUrl());
+        assertEquals("https://www.dailymotion.com/embed/video/x9zzzzz", uploaded.getEmbed_url());
+        assertEquals("x9zzzzz", uploaded.getExternal_video_id());
         assertEquals(List.of("token", "session", "multipart:file", "send", "create"), steps);
     }
 
     @Test
-    void uploadToPeerTubeReturnsTheWatchUrl() {
-        var uploaded = configured().upload(7, request("PEERTUBE", "Trailer", VIDEO));
+    void uploadToPeerTubeReturnsTheWatchAndEmbedUrls() {
+        var uploaded = configured().upload(request("PEERTUBE", "Trailer", VIDEO));
 
         assertEquals("PEERTUBE", uploaded.getProvider());
         assertEquals("https://tube.example.org/w/" + PEERTUBE_UUID, uploaded.getUrl());
+        assertEquals(
+                "https://tube.example.org/videos/embed/" + PEERTUBE_UUID, uploaded.getEmbed_url());
+        assertEquals(PEERTUBE_UUID, uploaded.getExternal_video_id());
         assertEquals(List.of("multipart:videofile", "send"), steps);
     }
 
     @Test
     void uploadIsUnavailableWhenUnconfiguredOrDisabled() {
-        assertStatus(409, () -> configured().upload(7, request("RUMBLE", "T", VIDEO)));
+        assertStatus(409, () -> configured().upload(request("RUMBLE", "T", VIDEO)));
         assertStatus(
                 409,
                 () ->
@@ -199,30 +195,21 @@ class SourceVideoUploadTest {
                                         Props.dailymotion("", "", "", ""),
                                         Props.peertube("", "", "", 0),
                                         -1)
-                                .upload(7, request("DAILYMOTION", "T", VIDEO)));
+                                .upload(request("DAILYMOTION", "T", VIDEO)));
         uploadEnabled = false;
-        assertStatus(409, () -> configured().upload(7, request("DAILYMOTION", "T", VIDEO)));
+        assertStatus(409, () -> configured().upload(request("DAILYMOTION", "T", VIDEO)));
         assertTrue(steps.isEmpty());
     }
 
     @Test
-    void uploadRequiresAnExistingMovie() {
-        movieExists = false;
-
-        assertStatus(404, () -> configured().upload(7, request("DAILYMOTION", "T", VIDEO)));
-    }
-
-    @Test
     void uploadChecksTitleFormatAndSize() {
-        assertStatus(400, () -> configured().upload(7, request("DAILYMOTION", " ", VIDEO)));
-        assertStatus(
-                400, () -> configured().upload(7, request("DAILYMOTION", "t".repeat(121), VIDEO)));
+        assertStatus(400, () -> configured().upload(request("DAILYMOTION", " ", VIDEO)));
+        assertStatus(400, () -> configured().upload(request("DAILYMOTION", "t".repeat(121), VIDEO)));
         assertStatus(
                 400,
                 () ->
                         configured()
                                 .upload(
-                                        7,
                                         request(
                                                 "DAILYMOTION",
                                                 "T",
@@ -236,7 +223,6 @@ class SourceVideoUploadTest {
                 () ->
                         configured()
                                 .upload(
-                                        7,
                                         request(
                                                 "DAILYMOTION",
                                                 "T",
@@ -250,7 +236,7 @@ class SourceVideoUploadTest {
                         Props.dailymotion("id", "secret", "", "profile1"),
                         Props.peertube("", "", "", 0),
                         2);
-        assertStatus(400, () -> small.upload(7, request("DAILYMOTION", "T", VIDEO)));
+        assertStatus(400, () -> small.upload(request("DAILYMOTION", "T", VIDEO)));
         assertTrue(steps.isEmpty());
     }
 
@@ -264,10 +250,6 @@ class SourceVideoUploadTest {
                     }
                 };
         var queries = Fake.of(VideoQueries.class).returns("exists", true).build();
-        var movies =
-                Fake.of(MovieRepository.class)
-                        .returns("existsByMovieIdAndIsDeletedFalse", true)
-                        .build();
         var properties =
                 Props.video(
                         Props.dailymotion("id", "secret", "", "profile1"),
@@ -276,11 +258,11 @@ class SourceVideoUploadTest {
                         Props.upload(-1));
         var service =
                 new SourceVideoUpload(
-                        new VideoRepository(queries, movies),
+                        new VideoRepository(queries),
                         new MultipartProperties(),
                         properties,
                         integration(properties, failing));
 
-        assertStatus(502, () -> service.upload(7, request("DAILYMOTION", "T", VIDEO)));
+        assertStatus(502, () -> service.upload(request("DAILYMOTION", "T", VIDEO)));
     }
 }

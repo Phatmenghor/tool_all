@@ -9,6 +9,7 @@ import com.movie.features.masterdata.dto.response.MovieResponse;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 /** Sample response objects. */
@@ -55,10 +56,15 @@ public final class TestData {
 
     public static MovieResponse movie() {
         return new MovieResponse(
-                7L,
                 ID,
                 "Example",
                 new BigDecimal("7.5"),
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
                 null,
                 null,
                 null,
@@ -72,7 +78,6 @@ public final class TestData {
 
     public static CategoryResponse category() {
         return new CategoryResponse(
-                3L,
                 ID,
                 "Action",
                 "សកម្មភាព",

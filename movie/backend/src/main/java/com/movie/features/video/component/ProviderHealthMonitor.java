@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /** Probes the provider hosts and records their health, on demand and on a schedule. */
 @Component
@@ -34,7 +35,7 @@ public class ProviderHealthMonitor {
     }
 
     /** Stores the health row for a provider from a probe result. */
-    private void record(long providerId, ProviderProbe probe) {
+    private void record(UUID providerId, ProviderProbe probe) {
         String outcome =
                 probe.isUp()
                         ? "UP"
@@ -50,7 +51,7 @@ public class ProviderHealthMonitor {
 
     /** Commits both manual test results in a single short transaction after the probe. */
     @Transactional
-    public Map<String, Object> recordManual(long id, ProviderProbe probe) {
+    public Map<String, Object> recordManual(UUID id, ProviderProbe probe) {
         // Acquire the provider row before writing its health row.
         queries.updateConnection(id, probe.isUp() ? "OK" : "FAILED");
         record(id, probe);
@@ -63,7 +64,7 @@ public class ProviderHealthMonitor {
             initialDelayString = "${app.video.schedule.health-initial-delay-ms}")
     void checkHealth() {
         for (var provider : repository.enabledProviders()) {
-            record(provider.getProviderId(), probe(provider.getProviderCode()));
+            record(provider.getId(), probe(provider.getProviderCode()));
         }
     }
 }

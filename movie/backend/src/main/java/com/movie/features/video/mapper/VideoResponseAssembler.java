@@ -11,13 +11,9 @@ import com.movie.features.middleware.providers.dto.Verification;
 import com.movie.features.middleware.providers.service.VideoProviderIntegration;
 import com.movie.features.video.component.ApprovedOrigins;
 import com.movie.features.video.dto.response.Capabilities;
-import com.movie.features.video.dto.response.PlaybackSource;
 import com.movie.features.video.dto.response.ProviderHealthResponse;
 import com.movie.features.video.dto.response.ProviderResponse;
-import com.movie.features.video.dto.response.SourceResponse;
-import com.movie.features.video.dto.response.SourceVerificationResponse;
 import com.movie.features.video.dto.response.ValidationResponse;
-import com.movie.features.video.models.VideoSource;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,7 +25,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Derives playback URLs and provider capabilities before mapping repository results. */
+/** Derives preview embed URLs and provider capabilities before mapping repository results. */
 @Component
 @Slf4j
 @RequiredArgsConstructor
@@ -38,19 +34,6 @@ public class VideoResponseAssembler {
     private final ObjectMapper json;
     private final ApprovedOrigins origins;
     private final VideoProviderIntegration integration;
-
-    public SourceResponse source(VideoSource source) {
-        return mapper.source(
-                source,
-                integration.embed(
-                        source.getProvider().getProviderCode(),
-                        source.getEmbedUrl(),
-                        source.getExternalVideoId()));
-    }
-
-    public PlaybackSource playbackSource(Map<String, Object> row) {
-        return mapper.playbackSource(withEmbed(row));
-    }
 
     public ProviderHealthResponse health(Map<String, Object> row) {
         return mapper.health(row);
@@ -93,20 +76,5 @@ public class VideoResponseAssembler {
                 check,
                 integration.embed(
                         parsed.getProvider(), parsed.getEmbedUrl(), parsed.getExternalId()));
-    }
-
-    public SourceVerificationResponse verification(VideoSource updated, Verification check) {
-        return mapper.verification(check, source(updated));
-    }
-
-    private Map<String, Object> withEmbed(Map<String, Object> row) {
-        var copy = new LinkedHashMap<>(row);
-        copy.put(
-                "embed_url",
-                integration.embed(
-                        (String) row.get("provider"),
-                        (String) row.get("embed_url"),
-                        (String) row.get("external_video_id")));
-        return copy;
     }
 }

@@ -14,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/api/v1/admin/movies")
 @RequiredArgsConstructor
@@ -21,7 +23,7 @@ public class AdminMovieController {
     private final MovieService service;
 
     @GetMapping("/{id}")
-    public ApiResponse<MovieResponse> getMovie(@PathVariable long id) {
+    public ApiResponse<MovieResponse> getMovie(@PathVariable UUID id) {
         return ApiResponse.success("Movie retrieved successfully", service.getMovie(id));
     }
 
@@ -39,12 +41,12 @@ public class AdminMovieController {
 
     @PutMapping("/{id}")
     public ApiResponse<MovieResponse> update(
-            @PathVariable long id, @Valid @RequestBody MovieRequest request) {
+            @PathVariable UUID id, @Valid @RequestBody MovieRequest request) {
         return ApiResponse.success("Record updated successfully", service.updateMovie(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<MovieResponse> delete(@PathVariable long id) {
+    public ApiResponse<MovieResponse> delete(@PathVariable UUID id) {
         return ApiResponse.success("Record deleted successfully", service.deleteMovie(id));
     }
 }

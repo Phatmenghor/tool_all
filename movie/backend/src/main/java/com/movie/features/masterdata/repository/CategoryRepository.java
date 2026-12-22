@@ -11,5 +11,5 @@ import java.util.UUID;
 /** Persistence for {@link Category}. */
 public interface CategoryRepository
         extends JpaRepository<Category, UUID>, JpaSpecificationExecutor<Category> {
-    Optional<Category> findByCategoryIdAndIsDeletedFalse(long categoryId);
+    Optional<Category> findByIdAndIsDeletedFalse(UUID id);
 }

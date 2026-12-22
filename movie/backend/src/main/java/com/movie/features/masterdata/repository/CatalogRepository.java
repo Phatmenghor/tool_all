@@ -4,10 +4,12 @@ import com.movie.config.CatalogProperties;
 import com.movie.exception.ApiException;
 import com.movie.features.masterdata.dto.filter.MovieFilter;
 import com.movie.features.masterdata.dto.filter.PublicMovieFilter;
+import com.movie.features.masterdata.dto.response.HomeResponse;
 import com.movie.features.masterdata.dto.response.MovieResponse;
 import com.movie.features.masterdata.mapper.CatalogMapper;
 import com.movie.features.masterdata.models.Movie;
 import com.movie.features.masterdata.specification.CatalogSpecification;
+import com.movie.features.middleware.providers.service.VideoProviderIntegration;
 import com.movie.shared.constant.HttpErrorCode;
 import com.movie.shared.pagination.PaginationUtils;
 
@@ -21,8 +23,9 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
-/** Movie reads for the public site and the admin list, already mapped to responses. */
+/** Movie reads for the public site and the admin list, mapped with resolved playback URLs. */
 @Repository
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -33,6 +36,7 @@ public class CatalogRepository {
     private final MovieRepository movies;
     private final CatalogMapper mapper;
     private final CatalogProperties properties;
+    private final VideoProviderIntegration integration;
 
     /** A public page, using the configured default size when omitted. */
     public Page<MovieResponse> movies(PublicMovieFilter query) {
@@ -42,24 +46,40 @@ public class CatalogRepository {
                         CatalogSpecification.movies(query),
                         PaginationUtils.createPageable(
                                 query.getPageNo(), pageSize, query.getSortDirection()))
-                .map(mapper::movie);
+                .map(this::toResponse);
     }
 
     /** Bounded catalog read for a public homepage section. */
     public List<MovieResponse> row(Specification<Movie> filter, int size, boolean topRated) {
-        return read(
-                CatalogSpecification.<Movie>active().and(filter),
-                PageRequest.of(0, size, topRated ? TOP_RATED : NEWEST));
+        var page = PageRequest.of(0, size, topRated ? TOP_RATED : NEWEST);
+        return movies.findBy(CatalogSpecification.<Movie>active().and(filter), q -> q.slice(page))
+                .map(this::toResponse)
+                .getContent();
     }
 
-    /** One movie by its numeric catalog id. */
-    public MovieResponse findMovie(long id) {
-        return mapper.movie(requireMovie(id));
+    /** Builds all four curated homepage sections. */
+    public HomeResponse home(Specification<Movie> filters) {
+        return new HomeResponse(
+                row(
+                        filters.and(CatalogSpecification.homeGroup(properties.getFeaturedGroup())),
+                        properties.getFeaturedSize(),
+                        false),
+                row(
+                        filters.and(CatalogSpecification.homeGroup(properties.getTrendingGroup())),
+                        properties.getTrendingSize(),
+                        false),
+                row(filters, properties.getRowSize(), false),
+                row(filters, properties.getRowSize(), true));
+    }
+
+    /** One movie by its UUID. */
+    public MovieResponse findMovie(UUID id) {
+        return toResponse(requireMovie(id));
     }
 
     /** Loads the movie entity for a caller that needs to make changes. */
-    public Movie requireMovie(long id) {
-        return movies.findByMovieIdAndIsDeletedFalse(id)
+    public Movie requireMovie(UUID id) {
+        return movies.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(
                         () ->
                                 ApiException.notFound(
@@ -70,17 +90,26 @@ public class CatalogRepository {
     /** Saves an edited movie and builds its response while associations are available. */
     @Transactional
     public MovieResponse save(Movie movie) {
-        return mapper.movie(movies.saveAndFlush(movie));
+        return toResponse(movies.saveAndFlush(movie));
     }
 
     /** Admin page of movies, in createdAt order. */
     public Page<MovieResponse> searchMovies(MovieFilter filter) {
         return movies.findAll(
                         CatalogSpecification.movies(filter), PaginationUtils.createPageable(filter))
-                .map(mapper::movie);
+                .map(this::toResponse);
     }
 
-    private List<MovieResponse> read(Specification<Movie> filter, PageRequest page) {
-        return movies.findBy(filter, query -> query.slice(page)).map(mapper::movie).getContent();
+    public MovieResponse toResponse(Movie movie) {
+        String embedUrl =
+                integration != null
+                                && movie.getProvider() != null
+                                && movie.getEmbedUrl() != null
+                        ? integration.embed(
+                                movie.getProvider(),
+                                movie.getEmbedUrl(),
+                                movie.getExternalVideoId())
+                        : movie.getEmbedUrl();
+        return mapper.movie(movie, embedUrl);
     }
 }

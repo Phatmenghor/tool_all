@@ -66,7 +66,7 @@ public interface FileAssetRepository extends JpaRepository<FileAsset, UUID> {
                         SELECT 1 FROM users WHERE NOT is_deleted AND (
                             lower(avatar_url) LIKE concat('%/', CAST(:id AS text)) OR lower(cover_url) LIKE concat('%/', CAST(:id AS text)))
                         UNION ALL
-                        SELECT 1 FROM movie_video_sources WHERE lower(image_url) LIKE concat('%/', CAST(:id AS text))
+                        SELECT 1 FROM movies WHERE NOT is_deleted AND lower(thumbnail_url) LIKE concat('%/', CAST(:id AS text))
                     )
                     """,
             nativeQuery = true)

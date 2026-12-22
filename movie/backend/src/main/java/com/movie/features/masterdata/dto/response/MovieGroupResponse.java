@@ -8,8 +8,7 @@ import java.util.UUID;
 /** Movie group as returned by the API. */
 @Value
 public class MovieGroupResponse {
-    long id;
-    UUID public_id;
+    UUID id;
     String name;
     String name_km;
     String description;

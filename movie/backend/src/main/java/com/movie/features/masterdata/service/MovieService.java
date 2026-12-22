@@ -8,16 +8,18 @@ import com.movie.features.masterdata.dto.response.HomeResponse;
 import com.movie.features.masterdata.dto.response.MovieResponse;
 import com.movie.shared.dto.PaginationResponse;
 
+import java.util.UUID;
+
 public interface MovieService {
     PaginationResponse<MovieResponse> searchMovies(MovieFilter filter);
 
-    MovieResponse getMovie(long id);
+    MovieResponse getMovie(UUID id);
 
     MovieResponse createMovie(MovieRequest movie);
 
-    MovieResponse updateMovie(long id, MovieRequest movie);
+    MovieResponse updateMovie(UUID id, MovieRequest movie);
 
-    MovieResponse deleteMovie(long id);
+    MovieResponse deleteMovie(UUID id);
 
     PaginationResponse<MovieResponse> movies(PublicMovieFilter filter);
 

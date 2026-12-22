@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -36,7 +37,7 @@ public class VideoProviderServiceImpl implements VideoProviderService {
     }
 
     @Override
-    public ProviderResponse getProvider(long id) {
+    public ProviderResponse getProvider(UUID id) {
         return responses.provider(repository.provider(id));
     }
 
@@ -47,7 +48,7 @@ public class VideoProviderServiceImpl implements VideoProviderService {
 
     @Transactional
     @Override
-    public ProviderResponse updateProvider(long id, ProviderUpdate update) {
+    public ProviderResponse updateProvider(UUID id, ProviderUpdate update) {
         String code = repository.providerCode(id);
 
         // Validate every provided field before writing anything.
@@ -68,7 +69,7 @@ public class VideoProviderServiceImpl implements VideoProviderService {
     }
 
     @Override
-    public ProviderTestResponse testProvider(long id) {
+    public ProviderTestResponse testProvider(UUID id) {
         var probe = monitor.probe(repository.providerCode(id));
         return new ProviderTestResponse(
                 probe.isUp(), probe.getCode(), responses.provider(monitor.recordManual(id, probe)));

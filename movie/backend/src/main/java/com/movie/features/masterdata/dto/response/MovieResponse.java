@@ -10,17 +10,22 @@ import java.util.UUID;
 @JsonIgnoreProperties(ignoreUnknown = true)
 @Value
 public class MovieResponse {
-    long id;
-    UUID public_id;
+    UUID id;
     String title;
     BigDecimal rating;
-    Long category_id;
+    String thumbnail_url;
+    String provider;
+    String video_url;
+    String embed_url;
+    String external_video_id;
+    Integer duration_seconds;
+    UUID category_id;
     String category;
     String category_km;
-    Long movie_type_id;
+    UUID movie_type_id;
     String movie_type;
     String movie_type_km;
-    Long group_id;
+    UUID group_id;
     String group;
     String group_km;
 }

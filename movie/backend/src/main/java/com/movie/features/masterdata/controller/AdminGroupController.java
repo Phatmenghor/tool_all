@@ -14,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/api/v1/admin/groups")
 @RequiredArgsConstructor
@@ -21,7 +23,7 @@ public class AdminGroupController {
     private final MovieGroupService service;
 
     @GetMapping("/{id}")
-    public ApiResponse<MovieGroupResponse> get(@PathVariable long id) {
+    public ApiResponse<MovieGroupResponse> get(@PathVariable UUID id) {
         return ApiResponse.success("Group retrieved successfully", service.get(id));
     }
 
@@ -39,12 +41,12 @@ public class AdminGroupController {
 
     @PutMapping("/{id}")
     public ApiResponse<MovieGroupResponse> update(
-            @PathVariable long id, @Valid @RequestBody MovieGroupRequest request) {
+            @PathVariable UUID id, @Valid @RequestBody MovieGroupRequest request) {
         return ApiResponse.success("Record updated successfully", service.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<MovieGroupResponse> delete(@PathVariable long id) {
+    public ApiResponse<MovieGroupResponse> delete(@PathVariable UUID id) {
         return ApiResponse.success("Record deleted successfully", service.delete(id));
     }
 }

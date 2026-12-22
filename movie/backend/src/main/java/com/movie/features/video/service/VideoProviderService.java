@@ -6,15 +6,16 @@ import com.movie.features.video.dto.response.ProviderResponse;
 import com.movie.features.video.dto.response.ProviderTestResponse;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface VideoProviderService {
     List<ProviderResponse> providers();
 
-    ProviderResponse getProvider(long id);
+    ProviderResponse getProvider(UUID id);
 
     List<ProviderHealthResponse> health();
 
-    ProviderResponse updateProvider(long id, ProviderUpdate update);
+    ProviderResponse updateProvider(UUID id, ProviderUpdate update);
 
-    ProviderTestResponse testProvider(long id);
+    ProviderTestResponse testProvider(UUID id);
 }

@@ -5,16 +5,16 @@ import com.movie.shared.enums.EntityStatus;
 import lombok.Value;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Value
 public class ProviderHealthResponse {
-    long provider_id;
+    UUID provider_id;
     String provider_code;
     EntityStatus status;
     String health_status;
     long failure_count;
     String last_error_code;
     Instant last_checked_at;
-    long sources;
-    long broken_sources;
+    long movies;
 }

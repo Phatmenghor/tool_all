@@ -1,7 +1,6 @@
 package com.movie.shared.constant;
 
 import java.util.Map;
-import java.util.Set;
 import java.util.regex.Pattern;
 
 /** Video provider contracts and shared input limits. */
@@ -10,7 +9,6 @@ public final class VideoConstants {
     public static final int MIN_PRIORITY = 1;
     public static final int MAX_PRIORITY = 1000;
     public static final int MAX_PROVIDER_NAME = 50;
-    public static final int MAX_SOURCE_NAME = 80;
     public static final int MAX_ORIGINS = 20;
     public static final String ALLOWED_ORIGINS = "allowed_origins";
     public static final String DAILYMOTION = "DAILYMOTION";
@@ -22,6 +20,8 @@ public final class VideoConstants {
     public static final Pattern DAILYMOTION_ID = Pattern.compile("[A-Za-z0-9]{5,12}");
     public static final Pattern DAILYMOTION_PROFILE_ID = Pattern.compile("[A-Za-z0-9_-]{2,64}");
     public static final Pattern DAILYMOTION_PLAYER_ID = Pattern.compile("[A-Za-z0-9]{3,40}");
+    public static final Pattern DAILYMOTION_PLAYER_PATH =
+            Pattern.compile("^/player(?:/" + DAILYMOTION_PLAYER_ID + ")?\\.html$");
     public static final Pattern DAILYMOTION_SHORT_PATH = Pattern.compile("/" + DAILYMOTION_ID);
     public static final Pattern DAILYMOTION_PATH =
             Pattern.compile("^/(?:embed/)?video/(" + DAILYMOTION_ID + ")(?:_[^/]*)?/?$");
@@ -31,9 +31,6 @@ public final class VideoConstants {
     public static final Pattern RUMBLE_PAGE_PATH = Pattern.compile("^/v[a-z0-9]+-.*\\.html$");
     public static final Pattern PEERTUBE_PATH =
             Pattern.compile("^/(?:w|videos/watch|videos/embed)/([A-Za-z0-9-]{8,40})/?$");
-    public static final Pattern PLAYBACK_ERROR_CODE = Pattern.compile("[a-z_]{1,40}");
-    public static final Set<String> PLAYBACK_EVENTS =
-            Set.of("ready", "playing", "error", "failover", "unavailable");
     public static final Map<String, String> VIDEO_EXTENSIONS =
             Map.of(
                     "video/mp4",

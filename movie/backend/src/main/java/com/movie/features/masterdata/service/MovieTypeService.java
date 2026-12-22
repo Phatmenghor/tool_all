@@ -7,18 +7,20 @@ import com.movie.features.masterdata.models.MovieType;
 import com.movie.shared.dto.PageCriteria;
 import com.movie.shared.dto.PaginationResponse;
 
+import java.util.UUID;
+
 public interface MovieTypeService {
     PaginationResponse<MovieTypeResponse> search(CatalogFilter filter);
 
     PaginationResponse<MovieTypeResponse> published(PageCriteria filter);
 
-    MovieTypeResponse get(long movieTypeId);
+    MovieTypeResponse get(UUID id);
 
     MovieTypeResponse create(MovieTypeRequest request);
 
-    MovieTypeResponse update(long movieTypeId, MovieTypeRequest request);
+    MovieTypeResponse update(UUID id, MovieTypeRequest request);
 
-    MovieTypeResponse delete(long movieTypeId);
+    MovieTypeResponse delete(UUID id);
 
-    MovieType association(Long movieTypeId, MovieType current);
+    MovieType association(UUID id, MovieType current);
 }

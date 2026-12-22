@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/admin/providers")
@@ -33,7 +34,7 @@ public class VideoProviderController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<ProviderResponse> getProvider(@PathVariable long id) {
+    public ApiResponse<ProviderResponse> getProvider(@PathVariable UUID id) {
         return ApiResponse.success("Provider retrieved successfully", service.getProvider(id));
     }
 
@@ -44,13 +45,13 @@ public class VideoProviderController {
 
     @PutMapping("/{id}")
     public ApiResponse<ProviderResponse> updateProvider(
-            @PathVariable long id, @Valid @RequestBody ProviderUpdate update) {
+            @PathVariable UUID id, @Valid @RequestBody ProviderUpdate update) {
         return ApiResponse.success(
                 "Provider updated successfully", service.updateProvider(id, update));
     }
 
     @PostMapping("/{id}/test")
-    public ApiResponse<ProviderTestResponse> testProvider(@PathVariable long id) {
+    public ApiResponse<ProviderTestResponse> testProvider(@PathVariable UUID id) {
         return ApiResponse.success("Provider test completed", service.testProvider(id));
     }
 }

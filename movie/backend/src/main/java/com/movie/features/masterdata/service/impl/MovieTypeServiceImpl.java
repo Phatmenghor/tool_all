@@ -20,6 +20,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 /** Catalog reads and writes for {@link MovieType}. */
 @Service
 @RequiredArgsConstructor
@@ -46,13 +48,13 @@ public class MovieTypeServiceImpl implements MovieTypeService {
                         .findAll(
                                 CatalogSpecification.<MovieType>publishedNamedEntries(filter),
                                 PaginationUtils.createPageable(
-                                        filter, Sort.by("sortOrder", "name", "movieTypeId")))
+                                        filter, Sort.by("sortOrder", "name", "id")))
                         .map(mapper::movieType));
     }
 
     @Override
-    public MovieTypeResponse get(long movieTypeId) {
-        return mapper.movieType(require(movieTypeId));
+    public MovieTypeResponse get(UUID id) {
+        return mapper.movieType(require(id));
     }
 
     @Transactional
@@ -63,30 +65,30 @@ public class MovieTypeServiceImpl implements MovieTypeService {
 
     @Transactional
     @Override
-    public MovieTypeResponse update(long movieTypeId, MovieTypeRequest request) {
-        return save(require(movieTypeId), request);
+    public MovieTypeResponse update(UUID id, MovieTypeRequest request) {
+        return save(require(id), request);
     }
 
     @Transactional
     @Override
-    public MovieTypeResponse delete(long movieTypeId) {
-        var entry = require(movieTypeId);
+    public MovieTypeResponse delete(UUID id) {
+        var entry = require(id);
         entry.softDelete();
         return mapper.movieType(repository.saveAndFlush(entry));
     }
 
     @Override
-    public MovieType association(Long movieTypeId, MovieType current) {
-        if (movieTypeId == null) return null;
-        if (current != null && movieTypeId.equals(current.getMovieTypeId())) return current;
+    public MovieType association(UUID id, MovieType current) {
+        if (id == null) return null;
+        if (current != null && id.equals(current.getId())) return current;
         return repository
-                .findByMovieTypeIdAndIsDeletedFalse(movieTypeId)
+                .findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> ApiException.badRequest("Movie type does not exist"));
     }
 
-    private MovieType require(long movieTypeId) {
+    private MovieType require(UUID id) {
         return repository
-                .findByMovieTypeIdAndIsDeletedFalse(movieTypeId)
+                .findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> ApiException.notFound("Record not found"));
     }
 

@@ -10,6 +10,7 @@ import com.movie.shared.specification.BaseSpecification;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.Locale;
+import java.util.UUID;
 
 /** Filters for movies and the named catalog entries; ordering is done by the pageable. */
 public final class CatalogSpecification extends BaseSpecification {
@@ -26,12 +27,12 @@ public final class CatalogSpecification extends BaseSpecification {
                                 filter.getGroupId()));
     }
 
-    /** Optional category, movie type and group filters by numeric catalog id. */
+    /** Optional category, movie type and group filters by UUID. */
     public static Specification<Movie> movieAssociations(
-            Long category, Long movieType, Long group) {
-        return CatalogSpecification.<Movie>equalIfPresent("category.categoryId", category)
-                .and(equalIfPresent("movieType.movieTypeId", movieType))
-                .and(equalIfPresent("group.movieGroupId", group));
+            UUID category, UUID movieType, UUID group) {
+        return CatalogSpecification.<Movie>equalIfPresent("category.id", category)
+                .and(equalIfPresent("movieType.id", movieType))
+                .and(equalIfPresent("group.id", group));
     }
 
     /** Movies in the active, not-deleted group with the given name. */

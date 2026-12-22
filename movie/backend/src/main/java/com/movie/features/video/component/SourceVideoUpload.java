@@ -38,14 +38,13 @@ public class SourceVideoUpload {
                 configuredMaxBytes < 0 ? multipart.getMaxFileSize().toBytes() : configuredMaxBytes;
     }
 
-    public UploadedVideo upload(long movieId, UploadRequest request) {
+    public UploadedVideo upload(UploadRequest request) {
         String provider = request.getProvider();
         String title = request.getTitle();
         MultipartFile file = request.getFile();
         if (!integration.uploadConfigured(provider) || !repository.uploadEnabled(provider)) {
             throw ApiException.conflict("Upload is unavailable for this provider");
         }
-        if (!repository.movieExists(movieId)) throw ApiException.notFound("Movie not found");
         if (title.isBlank()
                 || title.length() > maxTitleLength
                 || file.isEmpty()

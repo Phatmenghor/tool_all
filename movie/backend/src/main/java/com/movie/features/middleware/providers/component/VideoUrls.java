@@ -44,7 +44,8 @@ public final class VideoUrls {
             else if (host.equals("dailymotion.com") || host.equals("www.dailymotion.com")) {
                 Matcher match = DAILYMOTION_PATH.matcher(path);
                 if (match.matches()) id = match.group(1);
-            } else if (host.equals("geo.dailymotion.com") && path.equals("/player.html")) {
+            } else if (host.equals("geo.dailymotion.com")
+                    && DAILYMOTION_PLAYER_PATH.matcher(path).matches()) {
                 String candidate = queryParam(uri, "video");
                 if (candidate != null && DAILYMOTION_ID.matcher(candidate).matches())
                     id = candidate;

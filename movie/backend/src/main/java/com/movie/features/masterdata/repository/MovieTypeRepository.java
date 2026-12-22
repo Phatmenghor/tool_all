@@ -11,5 +11,5 @@ import java.util.UUID;
 /** Persistence for {@link MovieType}. */
 public interface MovieTypeRepository
         extends JpaRepository<MovieType, UUID>, JpaSpecificationExecutor<MovieType> {
-    Optional<MovieType> findByMovieTypeIdAndIsDeletedFalse(long movieTypeId);
+    Optional<MovieType> findByIdAndIsDeletedFalse(UUID id);
 }

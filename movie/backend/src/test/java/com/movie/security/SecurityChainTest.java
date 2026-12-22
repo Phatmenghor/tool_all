@@ -187,21 +187,19 @@ class SecurityChainTest {
 
     @Test
     void publicReadsNeedNoToken() throws Exception {
-        for (String path :
-                new String[] {"/api/v1/movies/7", "/api/v1/movies/7/sources", "/actuator/health"}) {
+        for (String path : new String[] {"/api/v1/movies/" + UUID.randomUUID(), "/actuator/health"}) {
             assertEquals(200, status(get(path)), path);
         }
-        assertEquals(200, status(head("/api/v1/movies/7")));
+        assertEquals(200, status(head("/api/v1/movies/" + UUID.randomUUID())));
     }
 
     @Test
-    void publicWritesAreLimitedToAuthAndPlaybackEvents() throws Exception {
+    void publicWritesAreLimitedToAuthAndCatalogReads() throws Exception {
         for (String path :
                 new String[] {
                     "/api/v1/auth/login",
                     "/api/v1/auth/refresh",
                     "/api/v1/auth/logout",
-                    "/api/v1/playback/events",
                     "/api/v1/movies/all",
                     "/api/v1/movies/home",
                     "/api/v1/categories/all",

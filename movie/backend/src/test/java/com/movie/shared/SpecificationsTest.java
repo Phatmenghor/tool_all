@@ -111,14 +111,14 @@ class SpecificationsTest {
     void movieFiltersCombineSearchAndAssociations() {
         var filter = new MovieFilter();
         filter.setSearch("dune");
-        filter.setCategoryId(3L);
-        filter.setGroupId(5L);
+        filter.setCategoryId(java.util.UUID.randomUUID());
+        filter.setGroupId(java.util.UUID.randomUUID());
 
         var sql = render(Movie.class, CatalogSpecification.movies(filter));
 
         assertTrue(sql.contains("isDeleted"), sql);
         assertTrue(sql.contains("title"), sql);
-        assertTrue(sql.contains("categoryId") && sql.contains("movieGroupId"), sql);
+        assertTrue(sql.contains("category") && sql.contains("group"), sql);
         assertTrue(sql.contains("dune"), sql);
     }
 
@@ -126,16 +126,16 @@ class SpecificationsTest {
     void publicMovieQueryFiltersByTitleAndAssociations() {
         var filter = new PublicMovieFilter();
         filter.setSearch("dune");
-        filter.setCategoryId(1L);
-        filter.setMovieTypeId(2L);
-        filter.setGroupId(3L);
+        filter.setCategoryId(java.util.UUID.randomUUID());
+        filter.setMovieTypeId(java.util.UUID.randomUUID());
+        filter.setGroupId(java.util.UUID.randomUUID());
         var sql = render(Movie.class, CatalogSpecification.movies(filter));
 
         assertTrue(
                 sql.contains("title")
-                        && sql.contains("categoryId")
-                        && sql.contains("movieTypeId")
-                        && sql.contains("movieGroupId")
+                        && sql.contains("category")
+                        && sql.contains("movieType")
+                        && sql.contains("group")
                         && sql.contains("isDeleted"),
                 sql);
     }

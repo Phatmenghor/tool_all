@@ -20,6 +20,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 /** Catalog reads and writes for {@link MovieGroup}. */
 @Service
 @RequiredArgsConstructor
@@ -46,13 +48,13 @@ public class MovieGroupServiceImpl implements MovieGroupService {
                         .findAll(
                                 CatalogSpecification.<MovieGroup>publishedNamedEntries(filter),
                                 PaginationUtils.createPageable(
-                                        filter, Sort.by("sortOrder", "name", "movieGroupId")))
+                                        filter, Sort.by("sortOrder", "name", "id")))
                         .map(mapper::group));
     }
 
     @Override
-    public MovieGroupResponse get(long movieGroupId) {
-        return mapper.group(require(movieGroupId));
+    public MovieGroupResponse get(UUID id) {
+        return mapper.group(require(id));
     }
 
     @Transactional
@@ -63,30 +65,30 @@ public class MovieGroupServiceImpl implements MovieGroupService {
 
     @Transactional
     @Override
-    public MovieGroupResponse update(long movieGroupId, MovieGroupRequest request) {
-        return save(require(movieGroupId), request);
+    public MovieGroupResponse update(UUID id, MovieGroupRequest request) {
+        return save(require(id), request);
     }
 
     @Transactional
     @Override
-    public MovieGroupResponse delete(long movieGroupId) {
-        var entry = require(movieGroupId);
+    public MovieGroupResponse delete(UUID id) {
+        var entry = require(id);
         entry.softDelete();
         return mapper.group(repository.saveAndFlush(entry));
     }
 
     @Override
-    public MovieGroup association(Long movieGroupId, MovieGroup current) {
-        if (movieGroupId == null) return null;
-        if (current != null && movieGroupId.equals(current.getMovieGroupId())) return current;
+    public MovieGroup association(UUID id, MovieGroup current) {
+        if (id == null) return null;
+        if (current != null && id.equals(current.getId())) return current;
         return repository
-                .findByMovieGroupIdAndIsDeletedFalse(movieGroupId)
+                .findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> ApiException.badRequest("Group does not exist"));
     }
 
-    private MovieGroup require(long movieGroupId) {
+    private MovieGroup require(UUID id) {
         return repository
-                .findByMovieGroupIdAndIsDeletedFalse(movieGroupId)
+                .findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> ApiException.notFound("Record not found"));
     }
 

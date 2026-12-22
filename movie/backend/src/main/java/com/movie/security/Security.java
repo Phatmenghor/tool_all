@@ -109,7 +109,7 @@ public class Security {
             RedisRequestLimits limits,
             CorsConfigurationSource corsConfigurationSource)
             throws Exception {
-        String[] publicReads = {"/api/v1/movies/*", "/api/v1/movies/*/sources", "/media/**"};
+        String[] publicReads = {"/api/v1/movies/*", "/media/**"};
         var cors = new org.springframework.web.filter.CorsFilter(corsConfigurationSource);
         cors.setCorsProcessor(
                 new org.springframework.web.cors.DefaultCorsProcessor() {
@@ -182,7 +182,6 @@ public class Security {
                                                 "/api/v1/auth/login",
                                                 "/api/v1/auth/refresh",
                                                 "/api/v1/auth/logout",
-                                                "/api/v1/playback/events",
                                                 "/api/v1/movies/all",
                                                 "/api/v1/movies/home",
                                                 "/api/v1/categories/all",
@@ -203,7 +202,7 @@ public class Security {
                                                 "/api/v1/admin/categories/**",
                                                 "/api/v1/admin/movie-types/**",
                                                 "/api/v1/admin/groups/**",
-                                                "/api/v1/admin/sources/validate")
+                                                "/api/v1/admin/videos/**")
                                         .hasAnyRole("ADMIN", "EDITOR")
                                         .requestMatchers("/api/v1/admin/**")
                                         .denyAll()

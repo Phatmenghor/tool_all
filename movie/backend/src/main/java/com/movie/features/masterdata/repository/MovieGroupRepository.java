@@ -11,5 +11,5 @@ import java.util.UUID;
 /** Persistence for {@link MovieGroup}. */
 public interface MovieGroupRepository
         extends JpaRepository<MovieGroup, UUID>, JpaSpecificationExecutor<MovieGroup> {
-    Optional<MovieGroup> findByMovieGroupIdAndIsDeletedFalse(long movieGroupId);
+    Optional<MovieGroup> findByIdAndIsDeletedFalse(UUID id);
 }

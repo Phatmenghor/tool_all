@@ -13,4 +13,5 @@ public class ValidationResponse {
     String message;
     Integer duration_seconds;
     String title;
+    String thumbnail_url;
 }

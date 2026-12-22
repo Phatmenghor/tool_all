@@ -20,21 +20,27 @@ import org.mapstruct.ReportingPolicy;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface CatalogMapper {
-    @Mapping(target = "id", source = "movieId")
-    @Mapping(target = "public_id", source = "id")
-    @Mapping(target = "category_id", source = "category.categoryId")
-    @Mapping(target = "category", source = "category.name")
-    @Mapping(target = "category_km", source = "category.nameKm")
-    @Mapping(target = "movie_type_id", source = "movieType.movieTypeId")
-    @Mapping(target = "movie_type", source = "movieType.name")
-    @Mapping(target = "movie_type_km", source = "movieType.nameKm")
-    @Mapping(target = "group_id", source = "group.movieGroupId")
-    @Mapping(target = "group", source = "group.name")
-    @Mapping(target = "group_km", source = "group.nameKm")
-    MovieResponse movie(Movie value);
+    @Mapping(target = "id", source = "value.id")
+    @Mapping(target = "thumbnail_url", source = "value.thumbnailUrl")
+    @Mapping(target = "video_url", source = "value.videoUrl")
+    @Mapping(target = "embed_url", source = "embedUrl")
+    @Mapping(target = "external_video_id", source = "value.externalVideoId")
+    @Mapping(target = "duration_seconds", source = "value.durationSeconds")
+    @Mapping(target = "category_id", source = "value.category.id")
+    @Mapping(target = "category", source = "value.category.name")
+    @Mapping(target = "category_km", source = "value.category.nameKm")
+    @Mapping(target = "movie_type_id", source = "value.movieType.id")
+    @Mapping(target = "movie_type", source = "value.movieType.name")
+    @Mapping(target = "movie_type_km", source = "value.movieType.nameKm")
+    @Mapping(target = "group_id", source = "value.group.id")
+    @Mapping(target = "group", source = "value.group.name")
+    @Mapping(target = "group_km", source = "value.group.nameKm")
+    MovieResponse movie(Movie value, String embedUrl);
 
-    @Mapping(target = "id", source = "categoryId")
-    @Mapping(target = "public_id", source = "id")
+    default MovieResponse movie(Movie value) {
+        return movie(value, value == null ? null : value.getEmbedUrl());
+    }
+
     @Mapping(target = "name_km", source = "nameKm")
     @Mapping(target = "sort_order", source = "sortOrder")
     @Mapping(target = "created_at", source = "createdAt")
@@ -42,16 +48,12 @@ public interface CatalogMapper {
     @Mapping(target = "image_url", source = "imageUrl")
     CategoryResponse category(Category value);
 
-    @Mapping(target = "id", source = "movieTypeId")
-    @Mapping(target = "public_id", source = "id")
     @Mapping(target = "name_km", source = "nameKm")
     @Mapping(target = "sort_order", source = "sortOrder")
     @Mapping(target = "created_at", source = "createdAt")
     @Mapping(target = "updated_at", source = "updatedAt")
     MovieTypeResponse movieType(MovieType value);
 
-    @Mapping(target = "id", source = "movieGroupId")
-    @Mapping(target = "public_id", source = "id")
     @Mapping(target = "name_km", source = "nameKm")
     @Mapping(target = "sort_order", source = "sortOrder")
     @Mapping(target = "created_at", source = "createdAt")

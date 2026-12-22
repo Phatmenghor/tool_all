@@ -71,7 +71,7 @@ public class DailymotionClient {
                                 dailymotion.getApiUrl()
                                         + "/video/"
                                         + id
-                                        + "?fields=id,title,duration,allow_embed,status"),
+                                        + "?fields=id,title,duration,allow_embed,status,thumbnail_720_url"),
                         false);
         int status = response.getStatusCode();
         if (status != HttpStatus.OK.value()) {
@@ -92,13 +92,18 @@ public class DailymotionClient {
         boolean embeddable =
                 metadata.path("allow_embed").asBoolean(false)
                         && "published".equals(metadata.path("status").asText());
+        String thumbnail =
+                metadata.hasNonNull("thumbnail_720_url")
+                        ? metadata.get("thumbnail_720_url").asText()
+                        : null;
         return Verification.fromMetadata(
                 embeddable,
                 embeddable
                         ? "Video found on Dailymotion"
                         : "Video exists but is not published or embedding is disabled",
                 metadata,
-                "title");
+                "title",
+                thumbnail);
     }
 
     public UploadedVideo upload(
@@ -125,7 +130,8 @@ public class DailymotionClient {
         JsonNode result = http.postJson(uri, token, data);
         String id = http.required(result, result.has("video_id") ? "video_id" : "id");
         if (!DAILYMOTION_ID.matcher(id).matches()) throw remoteFailure();
-        return new UploadedVideo(DAILYMOTION, DAILYMOTION_VIDEO_URL + id);
+        String embedUrl = embed("https://www.dailymotion.com/embed/video/" + id, id);
+        return new UploadedVideo(DAILYMOTION, DAILYMOTION_VIDEO_URL + id, embedUrl, id);
     }
 
     private String dailymotionToken() throws IOException, InterruptedException {

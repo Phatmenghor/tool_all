@@ -1,7 +1,9 @@
 package com.movie.features.masterdata;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.features.masterdata.dto.filter.MovieFilter;
@@ -23,6 +25,7 @@ import com.movie.features.masterdata.service.impl.CategoryServiceImpl;
 import com.movie.features.masterdata.service.impl.MovieGroupServiceImpl;
 import com.movie.features.masterdata.service.impl.MovieServiceImpl;
 import com.movie.features.masterdata.service.impl.MovieTypeServiceImpl;
+import com.movie.features.middleware.files.service.FileService;
 import com.movie.shared.dto.PageCriteria;
 import com.movie.shared.mapper.PaginationMapper;
 import com.movie.support.Fake;
@@ -43,16 +46,31 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-/** Movie service rules, the catalog read repository, and the public catalog. */
+/** Movie service rules, thumbnail & video mapping, catalog read repository, and public catalog. */
 class CatalogServicesTest {
     private static final CatalogMapper MAPPER = Mappers.getMapper(CatalogMapper.class);
+    private static final UUID CAT_ID = UUID.fromString("10000000-0000-0000-0000-000000000001");
+    private static final UUID TYPE_ID = UUID.fromString("20000000-0000-0000-0000-000000000002");
+    private static final UUID GROUP_ID = UUID.fromString("30000000-0000-0000-0000-000000000003");
+    private static final UUID MISSING_ID = UUID.fromString("99999999-9999-9999-9999-999999999999");
 
-    private final Map<Long, Movie> stored = new HashMap<>();
+    private final Map<UUID, Movie> stored = new HashMap<>();
     private final List<Pageable> pages = new ArrayList<>();
+    private final List<String> retiredImages = new ArrayList<>();
+    private final FileService files =
+            Fake.of(FileService.class)
+                    .on(
+                            "asset",
+                            args ->
+                                    args[0] == null || ((String) args[0]).isBlank()
+                                            ? null
+                                            : args[0])
+                    .on("deleteReplacedPath", args -> retiredImages.add(args[0] + "->" + args[1]))
+                    .build();
     private final MovieRepository movies =
             Fake.of(MovieRepository.class)
                     .on(
-                            "findByMovieIdAndIsDeletedFalse",
+                            "findByIdAndIsDeletedFalse",
                             args ->
                                     Optional.ofNullable(stored.get(args[0]))
                                             .filter(m -> !m.getIsDeleted()))
@@ -60,10 +78,8 @@ class CatalogServicesTest {
                             "saveAndFlush",
                             args -> {
                                 var movie = (Movie) args[0];
-                                if (movie.getMovieId() == null)
-                                    movie.setMovieId(stored.size() + 1L);
-                                movie.setId(UUID.randomUUID());
-                                stored.put(movie.getMovieId(), movie);
+                                if (movie.getId() == null) movie.setId(UUID.randomUUID());
+                                stored.put(movie.getId(), movie);
                                 return movie;
                             })
                     .on(
@@ -109,10 +125,10 @@ class CatalogServicesTest {
                             })
                     .build();
 
-    private static Category category(long id) {
+    private static Category category(UUID id) {
         var category = new Category();
-        category.setCategoryId(id);
-        category.setName("Cat" + id);
+        category.setId(id);
+        category.setName("Action");
         return category;
     }
 
@@ -120,33 +136,33 @@ class CatalogServicesTest {
         var categories =
                 Fake.of(CategoryRepository.class)
                         .on(
-                                "findByCategoryIdAndIsDeletedFalse",
+                                "findByIdAndIsDeletedFalse",
                                 args ->
-                                        withAssociations && (Long) args[0] == 10L
-                                                ? Optional.of(category(10))
+                                        withAssociations && CAT_ID.equals(args[0])
+                                                ? Optional.of(category(CAT_ID))
                                                 : Optional.empty())
                         .build();
         var types =
                 Fake.of(MovieTypeRepository.class)
                         .on(
-                                "findByMovieTypeIdAndIsDeletedFalse",
+                                "findByIdAndIsDeletedFalse",
                                 args -> {
-                                    if (!withAssociations || (Long) args[0] != 20L)
+                                    if (!withAssociations || !TYPE_ID.equals(args[0]))
                                         return Optional.empty();
                                     var type = new MovieType();
-                                    type.setMovieTypeId(20L);
+                                    type.setId(TYPE_ID);
                                     return Optional.of(type);
                                 })
                         .build();
         var groups =
                 Fake.of(MovieGroupRepository.class)
                         .on(
-                                "findByMovieGroupIdAndIsDeletedFalse",
+                                "findByIdAndIsDeletedFalse",
                                 args -> {
-                                    if (!withAssociations || (Long) args[0] != 30L)
+                                    if (!withAssociations || !GROUP_ID.equals(args[0]))
                                         return Optional.empty();
                                     var group = new MovieGroup();
-                                    group.setMovieGroupId(30L);
+                                    group.setId(GROUP_ID);
                                     return Optional.of(group);
                                 })
                         .build();
@@ -154,10 +170,11 @@ class CatalogServicesTest {
                 new CategoryServiceImpl(categories, MAPPER, null, null),
                 new MovieTypeServiceImpl(types, MAPPER, null),
                 new MovieGroupServiceImpl(groups, MAPPER, null),
-                new CatalogRepository(movies, MAPPER, Props.catalog()),
+                new CatalogRepository(movies, MAPPER, Props.catalog(), null),
                 MAPPER,
                 new PaginationMapper(),
-                Props.catalog());
+                files,
+                null);
     }
 
     private static MovieRequest request(String json) throws Exception {
@@ -165,29 +182,50 @@ class CatalogServicesTest {
     }
 
     @Test
-    void movieIsCreatedWithItsAssociations() throws Exception {
+    void movieIsCreatedWithAssociationsThumbnailAndVideoLink() throws Exception {
+        String thumb = "/media/movie/2026-12/00000000-0000-0000-0000-000000000001";
         var created =
                 service(true)
                         .createMovie(
                                 request(
-                                        "{\"title\":\"  Dune"
-                                            + " \",\"rating\":8,\"category_id\":10,\"movie_type_id\":20,\"group_id\":30}"));
+                                        """
+                                        {
+                                          "title": "  Dune ",
+                                          "rating": 8.5,
+                                          "thumbnail_url": "%s",
+                                          "provider": "DAILYMOTION",
+                                          "video_url": "https://dai.ly/x8abcde",
+                                          "duration_seconds": 7200,
+                                          "category_id": "%s",
+                                          "movie_type_id": "%s",
+                                          "group_id": "%s"
+                                        }
+                                        """
+                                                .formatted(thumb, CAT_ID, TYPE_ID, GROUP_ID)));
 
         assertEquals("Dune", created.getTitle().strip());
-        assertEquals(10L, created.getCategory_id());
-        assertEquals("Cat10", created.getCategory());
-        assertEquals(20L, created.getMovie_type_id());
-        assertEquals(30L, created.getGroup_id());
+        assertEquals(CAT_ID, created.getCategory_id());
+        assertEquals("Action", created.getCategory());
+        assertEquals(TYPE_ID, created.getMovie_type_id());
+        assertEquals(GROUP_ID, created.getGroup_id());
+        assertEquals(thumb, created.getThumbnail_url());
+        assertEquals("DAILYMOTION", created.getProvider());
+        assertEquals("https://www.dailymotion.com/video/x8abcde", created.getVideo_url());
+        assertEquals("https://www.dailymotion.com/embed/video/x8abcde", created.getEmbed_url());
+        assertEquals("x8abcde", created.getExternal_video_id());
+        assertEquals(7200, created.getDuration_seconds());
     }
 
     @Test
-    void unknownAssociationsAreBadRequests() throws Exception {
+    void unknownAssociationsAndInvalidVideoLinksAreBadRequests() throws Exception {
         var service = service(false);
         for (String json :
                 List.of(
-                        "{\"title\":\"A\",\"rating\":1,\"category_id\":99}",
-                        "{\"title\":\"A\",\"rating\":1,\"movie_type_id\":99}",
-                        "{\"title\":\"A\",\"rating\":1,\"group_id\":99}")) {
+                        "{\"title\":\"A\",\"rating\":1,\"category_id\":\"" + MISSING_ID + "\"}",
+                        "{\"title\":\"A\",\"rating\":1,\"movie_type_id\":\"" + MISSING_ID + "\"}",
+                        "{\"title\":\"A\",\"rating\":1,\"group_id\":\"" + MISSING_ID + "\"}",
+                        "{\"title\":\"A\",\"rating\":1,\"provider\":\"DAILYMOTION\",\"video_url\":\"not-valid\"}",
+                        "{\"title\":\"A\",\"rating\":1,\"video_url\":\"x8abcde\"}")) {
             var error =
                     assertThrows(
                             ResponseStatusException.class,
@@ -225,35 +263,54 @@ class CatalogServicesTest {
     }
 
     @Test
-    void updateKeepsAnUnchangedAssociationAndMissingMoviesAreNotFound() throws Exception {
+    void updateKeepsUnchangedFieldsClearsVideoAndCleansReplacedThumbnail() throws Exception {
         var service = service(true);
+        String thumb1 = "/media/movie/2026-12/00000000-0000-0000-0000-000000000001";
+        String thumb2 = "/media/movie/2026-12/00000000-0000-0000-0000-000000000002";
         var created =
-                service.createMovie(request("{\"title\":\"A\",\"rating\":1,\"category_id\":10}"));
+                service.createMovie(
+                        request(
+                                "{\"title\":\"A\",\"rating\":1,\"thumbnail_url\":\""
+                                        + thumb1
+                                        + "\",\"provider\":\"DAILYMOTION\",\"video_url\":\"x8abcde\",\"category_id\":\""
+                                        + CAT_ID
+                                        + "\"}"));
 
         var updated =
                 service.updateMovie(
                         created.getId(),
-                        request("{\"title\":\"B\",\"rating\":2,\"category_id\":10}"));
+                        request(
+                                "{\"title\":\"B\",\"rating\":2,\"thumbnail_url\":\""
+                                        + thumb2
+                                        + "\",\"video_url\":\"\",\"category_id\":\""
+                                        + CAT_ID
+                                        + "\"}"));
 
         assertEquals("B", updated.getTitle());
-        assertEquals(10L, updated.getCategory_id());
+        assertEquals(CAT_ID, updated.getCategory_id());
+        assertEquals(thumb2, updated.getThumbnail_url());
+        assertNull(updated.getVideo_url());
+        assertNull(updated.getEmbed_url());
+        assertTrue(retiredImages.contains(thumb1 + "->" + thumb2));
+
         assertEquals(
                 404,
                 assertThrows(
                                 ResponseStatusException.class,
                                 () ->
                                         service.updateMovie(
-                                                99, request("{\"title\":\"B\",\"rating\":2}")))
+                                                MISSING_ID,
+                                                request("{\"title\":\"B\",\"rating\":2}")))
                         .getStatusCode()
                         .value());
         assertEquals(
                 404,
-                assertThrows(ResponseStatusException.class, () -> service.deleteMovie(99))
+                assertThrows(ResponseStatusException.class, () -> service.deleteMovie(MISSING_ID))
                         .getStatusCode()
                         .value());
         assertEquals(
                 404,
-                assertThrows(ResponseStatusException.class, () -> service.getMovie(99))
+                assertThrows(ResponseStatusException.class, () -> service.getMovie(MISSING_ID))
                         .getStatusCode()
                         .value());
     }
@@ -276,14 +333,14 @@ class CatalogServicesTest {
 
     @Test
     void publicMoviePagesUseConfiguredDefaultAndRequestedSize() {
-        var repository = new CatalogRepository(movies, MAPPER, Props.catalog());
+        var repository = new CatalogRepository(movies, MAPPER, Props.catalog(), null);
 
         var defaultSize = new PublicMovieFilter();
         defaultSize.setPageNo(3);
         repository.movies(defaultSize);
         var requestedSize = new PublicMovieFilter();
         requestedSize.setSearch("dune");
-        requestedSize.setCategoryId(1L);
+        requestedSize.setCategoryId(CAT_ID);
         requestedSize.setPageSize(10);
         repository.movies(requestedSize);
 
@@ -302,14 +359,12 @@ class CatalogServicesTest {
         assertEquals(0, home.getFeatured().size());
     }
 
-    // ----- public catalog -----
-
     @Test
     void publicReadsUseTheRepositories() {
         var categories =
                 new CategoryServiceImpl(
                         Fake.of(CategoryRepository.class)
-                                .returns("findAll", new PageImpl<>(List.of(category(1))))
+                                .returns("findAll", new PageImpl<>(List.of(category(CAT_ID))))
                                 .build(),
                         MAPPER,
                         new PaginationMapper(),
@@ -330,7 +385,7 @@ class CatalogServicesTest {
 
         service.movies(new PublicMovieFilter());
         var filter = new MovieHomeFilter();
-        filter.setCategoryId(1L);
+        filter.setCategoryId(CAT_ID);
         service.home(filter);
         assertEquals(1, categories.published(new PageCriteria()).getContent().size());
         assertEquals(List.of(), types.published(new PageCriteria()).getContent());
@@ -343,7 +398,7 @@ class CatalogServicesTest {
 
         assertEquals(
                 404,
-                assertThrows(ResponseStatusException.class, () -> service.getMovie(5))
+                assertThrows(ResponseStatusException.class, () -> service.getMovie(MISSING_ID))
                         .getStatusCode()
                         .value());
     }

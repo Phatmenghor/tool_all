@@ -78,8 +78,20 @@ public class PeerTubeClient {
                         || parsed.getExternalId().equals(metadata.path("shortUUID").asText()))) {
             return Verification.of(null, "PeerTube returned incomplete video metadata");
         }
+        String thumbnail = thumbnailUrl(origin, metadata);
         return Verification.fromMetadata(
-                true, "Video found on the PeerTube instance", metadata, "name");
+                true, "Video found on the PeerTube instance", metadata, "name", thumbnail);
+    }
+
+    private static String thumbnailUrl(String origin, JsonNode metadata) {
+        String path =
+                metadata.hasNonNull("previewPath")
+                        ? metadata.get("previewPath").asText()
+                        : metadata.hasNonNull("thumbnailPath")
+                                ? metadata.get("thumbnailPath").asText()
+                                : null;
+        if (path == null || path.isBlank()) return null;
+        return path.startsWith("/") ? origin + path : null;
     }
 
     public UploadedVideo upload(String title, boolean publicAccess, MultipartFile file)
@@ -113,6 +125,7 @@ public class PeerTubeClient {
         } catch (IllegalArgumentException exception) {
             throw remoteFailure();
         }
-        return new UploadedVideo(PEERTUBE, origin + PEERTUBE_WATCH_PATH + id);
+        return new UploadedVideo(
+                PEERTUBE, origin + PEERTUBE_WATCH_PATH + id, origin + PEERTUBE_EMBED_PATH + id, id);
     }
 }

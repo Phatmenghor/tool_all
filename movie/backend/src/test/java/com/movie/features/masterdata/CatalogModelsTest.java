@@ -87,7 +87,7 @@ class CatalogModelsTest {
     }
 
     @Test
-    void movieAssociationsUseNumericNullableForeignKeys() {
+    void movieAssociationsUseUuidPrimaryAndForeignKeys() {
         var registry =
                 new StandardServiceRegistryBuilder()
                         .applySetting(
@@ -101,30 +101,15 @@ class CatalogModelsTest {
                                     Movie.class, Category.class, MovieType.class, MovieGroup.class)
                             .buildMetadata();
             try (var factory = metadata.buildSessionFactory()) {
-                var numericIdFields =
-                        java.util.Map.of(
-                                Movie.class, "movieId",
-                                Category.class, "categoryId",
-                                MovieType.class, "movieTypeId",
-                                MovieGroup.class, "movieGroupId");
-                for (var entry : numericIdFields.entrySet()) {
-                    var mapping = metadata.getEntityBinding(entry.getKey().getName());
+                for (Class<?> entity :
+                        List.of(Movie.class, Category.class, MovieType.class, MovieGroup.class)) {
+                    var mapping = metadata.getEntityBinding(entity.getName());
                     assertEquals(
-                            "public_id", mapping.getIdentifier().getColumns().getFirst().getName());
-                    assertEquals(
-                            "id",
-                            mapping.getProperty(entry.getValue())
-                                    .getColumns()
-                                    .getFirst()
-                                    .getName());
+                            "id", mapping.getIdentifier().getColumns().getFirst().getName());
                 }
                 var movie = metadata.getEntityBinding(Movie.class.getName());
                 for (String name : List.of("category", "movieType", "group")) {
                     var property = movie.getProperty(name);
-                    var association = (org.hibernate.mapping.ToOne) property.getValue();
-                    assertEquals(
-                            name.equals("group") ? "movieGroupId" : name + "Id",
-                            association.getReferencedPropertyName());
                     assertTrue(property.isOptional(), name);
                     assertTrue(property.getColumns().getFirst().isNullable(), name);
                 }
@@ -155,23 +140,19 @@ class CatalogModelsTest {
         }
 
         var saved = new AtomicReference<Movie>();
-        var publicId = UUID.randomUUID();
+        var movieId = UUID.randomUUID();
         var movies =
                 stub(
                         MovieRepository.class,
                         (proxy, method, args) ->
                                 switch (method.getName()) {
-                                    case "findByMovieIdAndIsDeletedFalse" ->
+                                    case "findByIdAndIsDeletedFalse" ->
                                             Optional.ofNullable(saved.get())
-                                                    .filter(
-                                                            movie ->
-                                                                    movie.getMovieId()
-                                                                            .equals(args[0]))
+                                                    .filter(movie -> movie.getId().equals(args[0]))
                                                     .filter(movie -> !movie.getIsDeleted());
                                     case "saveAndFlush" -> {
                                         Movie movie = (Movie) args[0];
-                                        movie.setId(publicId);
-                                        movie.setMovieId(1L);
+                                        if (movie.getId() == null) movie.setId(movieId);
                                         saved.set(movie);
                                         yield movie;
                                     }
@@ -183,14 +164,14 @@ class CatalogModelsTest {
                         new CategoryServiceImpl(null, mapper, null, null),
                         new MovieTypeServiceImpl(null, mapper, null),
                         new MovieGroupServiceImpl(null, mapper, null),
-                        new CatalogRepository(movies, mapper, Props.catalog()),
+                        new CatalogRepository(movies, mapper, Props.catalog(), null),
                         mapper,
                         null,
-                        Props.catalog());
+                        null,
+                        null);
 
         var created = service.createMovie(request);
-        assertEquals(1L, created.getId());
-        assertEquals(publicId, created.getPublic_id());
+        assertEquals(movieId, created.getId());
         assertEquals("Example Movie", created.getTitle());
         assertEquals(new java.math.BigDecimal("7.5"), created.getRating());
 
@@ -199,9 +180,14 @@ class CatalogModelsTest {
         assertEquals(
                 Set.of(
                         "id",
-                        "public_id",
                         "title",
                         "rating",
+                        "thumbnail_url",
+                        "provider",
+                        "video_url",
+                        "embed_url",
+                        "external_video_id",
+                        "duration_seconds",
                         "category_id",
                         "category",
                         "category_km",
@@ -212,21 +198,22 @@ class CatalogModelsTest {
                         "group",
                         "group_km"),
                 fields);
+        assertNull(created.getThumbnail_url());
+        assertNull(created.getEmbed_url());
         assertNoMovieAssociations(created, saved.get());
 
         var category = new Category();
-        category.setCategoryId(10L);
+        category.setId(UUID.randomUUID());
         var movieType = new MovieType();
-        movieType.setMovieTypeId(20L);
+        movieType.setId(UUID.randomUUID());
         var group = new MovieGroup();
-        group.setMovieGroupId(30L);
+        group.setId(UUID.randomUUID());
         saved.get().setCategory(category);
         saved.get().setMovieType(movieType);
         saved.get().setGroup(group);
 
         var updated = service.updateMovie(created.getId(), request);
         assertEquals(created.getId(), updated.getId());
-        assertEquals(created.getPublic_id(), updated.getPublic_id());
         assertNoMovieAssociations(updated, saved.get());
 
         assertEquals(created.getId(), service.deleteMovie(created.getId()).getId());

@@ -23,6 +23,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 /** Catalog reads and writes for {@link Category}. */
 @Service
 @RequiredArgsConstructor
@@ -50,13 +52,13 @@ public class CategoryServiceImpl implements CategoryService {
                         .findAll(
                                 CatalogSpecification.<Category>publishedNamedEntries(filter),
                                 PaginationUtils.createPageable(
-                                        filter, Sort.by("sortOrder", "name", "categoryId")))
+                                        filter, Sort.by("sortOrder", "name", "id")))
                         .map(mapper::category));
     }
 
     @Override
-    public CategoryResponse get(long categoryId) {
-        return mapper.category(require(categoryId));
+    public CategoryResponse get(UUID id) {
+        return mapper.category(require(id));
     }
 
     @Transactional
@@ -67,31 +69,31 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Transactional
     @Override
-    public CategoryResponse update(long categoryId, CategoryRequest request) {
-        return save(require(categoryId), request);
+    public CategoryResponse update(UUID id, CategoryRequest request) {
+        return save(require(id), request);
     }
 
     @Transactional
     @Override
-    public CategoryResponse delete(long categoryId) {
-        var entry = require(categoryId);
+    public CategoryResponse delete(UUID id) {
+        var entry = require(id);
         media.deleteReplacedPath(entry.getImageUrl(), null);
         entry.softDelete();
         return mapper.category(repository.saveAndFlush(entry));
     }
 
     @Override
-    public Category association(Long categoryId, Category current) {
-        if (categoryId == null) return null;
-        if (current != null && categoryId.equals(current.getCategoryId())) return current;
+    public Category association(UUID id, Category current) {
+        if (id == null) return null;
+        if (current != null && id.equals(current.getId())) return current;
         return repository
-                .findByCategoryIdAndIsDeletedFalse(categoryId)
+                .findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> ApiException.badRequest("Category does not exist"));
     }
 
-    private Category require(long categoryId) {
+    private Category require(UUID id) {
         return repository
-                .findByCategoryIdAndIsDeletedFalse(categoryId)
+                .findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> ApiException.notFound("Record not found"));
     }
 

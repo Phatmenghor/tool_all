@@ -41,14 +41,15 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 /** Admin catalog endpoints (categories, groups, movie types, movies) and the public catalog. */
 class CatalogControllersTest {
-    private static final String ID = "/5";
+    private static final UUID MISSING_ID = UUID.fromString("99999999-9999-9999-9999-999999999999");
+    private static final String ID = "/" + TestData.ID;
     private static final CategoryResponse CATEGORY = TestData.category();
     private static final MovieTypeResponse TYPE =
             new MovieTypeResponse(
-                    2,
                     TestData.ID,
                     "Film",
                     "ភាពយន្ត",
@@ -59,7 +60,6 @@ class CatalogControllersTest {
                     LocalDateTime.MIN);
     private static final MovieGroupResponse GROUP =
             new MovieGroupResponse(
-                    4,
                     TestData.ID,
                     "Featured",
                     null,
@@ -90,7 +90,7 @@ class CatalogControllersTest {
     private static CategoryService categories(boolean missing) {
         return new CategoryServiceImpl(null, null, null, null) {
             @Override
-            public CategoryResponse get(long id) {
+            public CategoryResponse get(UUID id) {
                 if (missing) throw notFound();
                 return CATEGORY;
             }
@@ -106,12 +106,12 @@ class CatalogControllersTest {
             }
 
             @Override
-            public CategoryResponse update(long id, CategoryRequest request) {
+            public CategoryResponse update(UUID id, CategoryRequest request) {
                 return CATEGORY;
             }
 
             @Override
-            public CategoryResponse delete(long id) {
+            public CategoryResponse delete(UUID id) {
                 if (missing) throw notFound();
                 return CATEGORY;
             }
@@ -164,7 +164,6 @@ class CatalogControllersTest {
         assertEquals(400, invalid.getStatus());
         assertTrue(fields.has("name") && fields.has("image_url"));
 
-        // An unknown status is rejected while reading the body.
         var unknownStatus =
                 mvc.perform(Mvc.json(post(base), "{\"name\":\"A\",\"status\":\"HIDDEN\"}"))
                         .andReturn()
@@ -192,7 +191,7 @@ class CatalogControllersTest {
         var service =
                 new MovieTypeServiceImpl(null, null, null) {
                     @Override
-                    public MovieTypeResponse get(long id) {
+                    public MovieTypeResponse get(UUID id) {
                         return TYPE;
                     }
 
@@ -207,12 +206,12 @@ class CatalogControllersTest {
                     }
 
                     @Override
-                    public MovieTypeResponse update(long id, MovieTypeRequest request) {
+                    public MovieTypeResponse update(UUID id, MovieTypeRequest request) {
                         return TYPE;
                     }
 
                     @Override
-                    public MovieTypeResponse delete(long id) {
+                    public MovieTypeResponse delete(UUID id) {
                         throw notFound();
                     }
                 };
@@ -250,7 +249,7 @@ class CatalogControllersTest {
         var service =
                 new MovieGroupServiceImpl(null, null, null) {
                     @Override
-                    public MovieGroupResponse get(long id) {
+                    public MovieGroupResponse get(UUID id) {
                         return GROUP;
                     }
 
@@ -265,12 +264,12 @@ class CatalogControllersTest {
                     }
 
                     @Override
-                    public MovieGroupResponse update(long id, MovieGroupRequest request) {
+                    public MovieGroupResponse update(UUID id, MovieGroupRequest request) {
                         return GROUP;
                     }
 
                     @Override
-                    public MovieGroupResponse delete(long id) {
+                    public MovieGroupResponse delete(UUID id) {
                         return GROUP;
                     }
                 };
@@ -316,7 +315,7 @@ class CatalogControllersTest {
         assertEquals(200, mvc.perform(get(base + ID)).andReturn().getResponse().getStatus());
         assertEquals(
                 200,
-                mvc.perform(Mvc.json(post(base + "/all"), "{\"categoryId\":1}"))
+                mvc.perform(Mvc.json(post(base + "/all"), "{\"categoryId\":\"" + TestData.ID + "\"}"))
                         .andReturn()
                         .getResponse()
                         .getStatus());
@@ -335,15 +334,18 @@ class CatalogControllersTest {
         var base = "/api/v1/admin/movies";
 
         var response =
-                mvc.perform(Mvc.json(post(base), "{\"title\":\" \",\"rating\":11,\"group_id\":0}"))
+                mvc.perform(
+                                Mvc.json(
+                                        post(base),
+                                        "{\"title\":\" \",\"rating\":11,\"duration_seconds\":-1}"))
                         .andReturn()
                         .getResponse();
         var fields = Mvc.body(response).path("data").path("fields");
         assertEquals(400, response.getStatus());
-        assertTrue(fields.has("title") && fields.has("rating") && fields.has("group_id"));
+        assertTrue(fields.has("title") && fields.has("rating") && fields.has("duration_seconds"));
         assertEquals(
                 400,
-                mvc.perform(Mvc.json(post(base + "/all"), "{\"groupId\":-1}"))
+                mvc.perform(Mvc.json(post(base + "/all"), "{\"groupId\":\"not-a-uuid\"}"))
                         .andReturn()
                         .getResponse()
                         .getStatus());
@@ -359,11 +361,11 @@ class CatalogControllersTest {
 
     private static class MovieServiceStub implements MovieService {
         private PublicMovieFilter query;
-        private Long homeCategory;
+        private UUID homeCategory;
 
         @Override
-        public MovieResponse getMovie(long id) {
-            if (id == 99)
+        public MovieResponse getMovie(UUID id) {
+            if (MISSING_ID.equals(id))
                 throw com.movie.exception.ApiException.notFound(
                         "MOVIE_NOT_FOUND", "Record not found");
             return TestData.movie();
@@ -380,12 +382,12 @@ class CatalogControllersTest {
         }
 
         @Override
-        public MovieResponse updateMovie(long id, MovieRequest request) {
+        public MovieResponse updateMovie(UUID id, MovieRequest request) {
             return TestData.movie();
         }
 
         @Override
-        public MovieResponse deleteMovie(long id) {
+        public MovieResponse deleteMovie(UUID id) {
             throw notFound();
         }
 
@@ -443,10 +445,10 @@ class CatalogControllersTest {
         mvc.perform(
                 Mvc.json(
                         post("/api/v1/movies/all"),
-                        "{\"search\":\"ex\",\"categoryId\":1,\"pageNo\":2}"));
+                        "{\"search\":\"ex\",\"categoryId\":\"" + TestData.ID + "\",\"pageNo\":2}"));
         var query = service.query;
         assertEquals("ex", query.getSearch());
-        assertEquals(1L, query.getCategoryId());
+        assertEquals(TestData.ID, query.getCategoryId());
         assertEquals(2, query.getPageNo());
     }
 
@@ -454,7 +456,8 @@ class CatalogControllersTest {
     void publicMoviesRejectInvalidBodyFilters() throws Exception {
         var mvc = publicMvc(new MovieServiceStub());
 
-        for (String query : List.of("{\"pageNo\":0}", "{\"categoryId\":0}", "{\"pageSize\":101}")) {
+        for (String query :
+                List.of("{\"pageNo\":0}", "{\"categoryId\":\"bad\"}", "{\"pageSize\":101}")) {
             var response =
                     mvc.perform(Mvc.json(post("/api/v1/movies/all"), query))
                             .andReturn()
@@ -474,14 +477,17 @@ class CatalogControllersTest {
 
         assertEquals(
                 200,
-                mvc.perform(Mvc.json(post("/api/v1/movies/home"), "{\"categoryId\":3}"))
+                mvc.perform(
+                                Mvc.json(
+                                        post("/api/v1/movies/home"),
+                                        "{\"categoryId\":\"" + TestData.ID + "\"}"))
                         .andReturn()
                         .getResponse()
                         .getStatus());
-        assertEquals(3L, service.homeCategory);
+        assertEquals(TestData.ID, service.homeCategory);
         assertEquals(
                 400,
-                mvc.perform(Mvc.json(post("/api/v1/movies/home"), "{\"groupId\":0}"))
+                mvc.perform(Mvc.json(post("/api/v1/movies/home"), "{\"groupId\":\"bad\"}"))
                         .andReturn()
                         .getResponse()
                         .getStatus());
@@ -491,9 +497,10 @@ class CatalogControllersTest {
     void publicMovieAndMissingMovie() throws Exception {
         var mvc = publicMvc(new MovieServiceStub());
         assertEquals(
-                200, mvc.perform(get("/api/v1/movies/7")).andReturn().getResponse().getStatus());
+                200,
+                mvc.perform(get("/api/v1/movies" + ID)).andReturn().getResponse().getStatus());
 
-        var response = mvc.perform(get("/api/v1/movies/99")).andReturn().getResponse();
+        var response = mvc.perform(get("/api/v1/movies/" + MISSING_ID)).andReturn().getResponse();
         assertEquals(404, response.getStatus());
         assertEquals("MOVIE_NOT_FOUND", Mvc.body(response).path("data").path("errorCode").asText());
     }

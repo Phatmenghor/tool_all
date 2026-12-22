@@ -7,18 +7,20 @@ import com.movie.features.masterdata.models.Category;
 import com.movie.shared.dto.PageCriteria;
 import com.movie.shared.dto.PaginationResponse;
 
+import java.util.UUID;
+
 public interface CategoryService {
     PaginationResponse<CategoryResponse> search(CatalogFilter filter);
 
     PaginationResponse<CategoryResponse> published(PageCriteria filter);
 
-    CategoryResponse get(long categoryId);
+    CategoryResponse get(UUID id);
 
     CategoryResponse create(CategoryRequest request);
 
-    CategoryResponse update(long categoryId, CategoryRequest request);
+    CategoryResponse update(UUID id, CategoryRequest request);
 
-    CategoryResponse delete(long categoryId);
+    CategoryResponse delete(UUID id);
 
-    Category association(Long categoryId, Category current);
+    Category association(UUID id, Category current);
 }

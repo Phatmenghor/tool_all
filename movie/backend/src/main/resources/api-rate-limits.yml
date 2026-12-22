@@ -10,7 +10,6 @@ app:
       "[POST /api/v1/movies/all]": {requests: 240, seconds: 60}
       "[POST /api/v1/movies/home]": {requests: 240, seconds: 60}
       "[GET /api/v1/movies/{id}]": {requests: 240, seconds: 60}
-      "[GET /api/v1/movies/{id}/sources]": {requests: 240, seconds: 60}
 
       # categories
       "[POST /api/v1/categories/all]": {requests: 240, seconds: 60}
@@ -44,17 +43,10 @@ app:
 
       # admin/movies
       "[GET /api/v1/admin/movies/{id}]": {requests: 240, seconds: 60}
-      "[GET /api/v1/admin/movies/{id}/sources]": {requests: 240, seconds: 60}
       "[POST /api/v1/admin/movies/all]": {requests: 240, seconds: 60}
       "[POST /api/v1/admin/movies]": {requests: 90, seconds: 60}
       "[PUT /api/v1/admin/movies/{id}]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/admin/movies/{id}]": {requests: 90, seconds: 60}
-      "[POST /api/v1/admin/movies/{id}/sources]": {requests: 90, seconds: 60}
-      "[PUT /api/v1/admin/movies/{id}/sources/{sourceId}]": {requests: 90, seconds: 60}
-      "[PUT /api/v1/admin/movies/{id}/sources/{sourceId}/image]": {requests: 90, seconds: 60}
-      "[DELETE /api/v1/admin/movies/{id}/sources/{sourceId}]": {requests: 90, seconds: 60}
-      "[POST /api/v1/admin/movies/{id}/sources/{sourceId}/verify]": {requests: 90, seconds: 60}
-      "[POST /api/v1/admin/movies/{id}/sources/upload]": {requests: 20, seconds: 60}
 
       # admin/categories
       "[GET /api/v1/admin/categories/{id}]": {requests: 240, seconds: 60}
@@ -84,8 +76,10 @@ app:
       "[PUT /api/v1/admin/providers/{id}]": {requests: 90, seconds: 60}
       "[POST /api/v1/admin/providers/{id}/test]": {requests: 90, seconds: 60}
 
-      # admin/sources
-      "[POST /api/v1/admin/sources/validate]": {requests: 90, seconds: 60}
+      # admin/videos
+      "[GET /api/v1/admin/videos/preview]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/videos/preview]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/videos/upload]": {requests: 20, seconds: 60}
 
       # files
       "[DELETE /api/v1/files/{id}]": {requests: 90, seconds: 60}
@@ -96,6 +90,3 @@ app:
       "[POST /api/v1/auth/login]": {requests: "${LOGIN_LIMIT:20}", seconds: "${LOGIN_WINDOW_SECONDS:60}"}
       "[POST /api/v1/auth/refresh]": {requests: 60, seconds: 60}
       "[POST /api/v1/auth/logout]": {requests: 60, seconds: 60}
-
-      # playback
-      "[POST /api/v1/playback/events]": {requests: "${PLAYBACK_EVENT_RATE_LIMIT:120}", seconds: 60}

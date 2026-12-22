@@ -21,6 +21,8 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/api/v1")
 @RequiredArgsConstructor
@@ -42,7 +44,7 @@ public class PublicCatalog {
     }
 
     @GetMapping("/movies/{id}")
-    public ApiResponse<MovieResponse> movie(@PathVariable long id) {
+    public ApiResponse<MovieResponse> movie(@PathVariable UUID id) {
         return ApiResponse.success("Movie retrieved successfully", movies.getMovie(id));
     }
 

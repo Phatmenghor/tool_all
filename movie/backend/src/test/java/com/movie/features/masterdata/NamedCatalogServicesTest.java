@@ -36,12 +36,17 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
 /** Category, movie type and movie group services: lookup, save, soft delete, image clean-up. */
 class NamedCatalogServicesTest {
     private static final String IMAGE = "/media/movie/2026-12/22222222-2222-2222-2222-222222222222";
     private static final CatalogMapper MAPPER = Mappers.getMapper(CatalogMapper.class);
+    private static final UUID CAT_ID = UUID.fromString("10000000-0000-0000-0000-000000000001");
+    private static final UUID TYPE_ID = UUID.fromString("20000000-0000-0000-0000-000000000002");
+    private static final UUID GROUP_ID = UUID.fromString("30000000-0000-0000-0000-000000000003");
+    private static final UUID MISSING_ID = UUID.fromString("99999999-9999-9999-9999-999999999999");
 
     private final List<String> deletedImages = new ArrayList<>();
     private final FileService media =
@@ -61,15 +66,15 @@ class NamedCatalogServicesTest {
     private final CategoryRepository categories =
             Fake.of(CategoryRepository.class)
                     .on(
-                            "findByCategoryIdAndIsDeletedFalse",
+                            "findByIdAndIsDeletedFalse",
                             args ->
                                     Optional.ofNullable(category.get())
-                                            .filter(c -> c.getCategoryId().equals(args[0])))
+                                            .filter(c -> c.getId().equals(args[0])))
                     .on(
                             "saveAndFlush",
                             args -> {
                                 var saved = (Category) args[0];
-                                if (saved.getCategoryId() == null) saved.setCategoryId(1L);
+                                if (saved.getId() == null) saved.setId(CAT_ID);
                                 category.set(saved);
                                 return saved;
                             })
@@ -86,7 +91,7 @@ class NamedCatalogServicesTest {
 
     private static Category existingCategory() {
         var record = new Category();
-        record.setCategoryId(1L);
+        record.setId(CAT_ID);
         record.setName("Action");
         record.setImageUrl(IMAGE);
         return record;
@@ -107,7 +112,7 @@ class NamedCatalogServicesTest {
 
         var created = categoryService().create(request);
 
-        assertEquals(1L, created.getId());
+        assertEquals(CAT_ID, created.getId());
         assertEquals("Action", created.getName());
         assertEquals("សកម្មភាព", created.getName_km());
         assertEquals(4, created.getSort_order());
@@ -134,7 +139,7 @@ class NamedCatalogServicesTest {
         request.setName("Action 2");
         request.setImage_url("/media/movie/2026-12/33333333-3333-3333-3333-333333333333");
 
-        var updated = categoryService().update(1L, request);
+        var updated = categoryService().update(CAT_ID, request);
 
         assertEquals("Action 2", updated.getName());
         assertEquals(
@@ -148,7 +153,7 @@ class NamedCatalogServicesTest {
         var request = new CategoryRequest();
         request.setName("Renamed");
 
-        assertEquals(IMAGE, categoryService().update(1L, request).getImage_url());
+        assertEquals(IMAGE, categoryService().update(CAT_ID, request).getImage_url());
         assertTrue(deletedImages.isEmpty());
     }
 
@@ -169,9 +174,9 @@ class NamedCatalogServicesTest {
     void missingCategoriesAreNotFound() {
         for (var call :
                 List.<Runnable>of(
-                        () -> categoryService().get(9),
-                        () -> categoryService().update(9, new CategoryRequest()),
-                        () -> categoryService().delete(9))) {
+                        () -> categoryService().get(MISSING_ID),
+                        () -> categoryService().update(MISSING_ID, new CategoryRequest()),
+                        () -> categoryService().delete(MISSING_ID))) {
             assertEquals(
                     404,
                     assertThrows(ResponseStatusException.class, call::run).getStatusCode().value());
@@ -182,9 +187,9 @@ class NamedCatalogServicesTest {
     void deleteCategorySoftDeletesAndRemovesItsImage() {
         category.set(existingCategory());
 
-        var deleted = categoryService().delete(1L);
+        var deleted = categoryService().delete(CAT_ID);
 
-        assertEquals(1L, deleted.getId());
+        assertEquals(CAT_ID, deleted.getId());
         assertTrue(category.get().getIsDeleted());
         assertEquals(List.of(IMAGE + "->null"), deletedImages);
     }
@@ -205,14 +210,12 @@ class NamedCatalogServicesTest {
     private final AtomicReference<MovieType> type = new AtomicReference<>();
     private final MovieTypeRepository types =
             Fake.of(MovieTypeRepository.class)
-                    .on(
-                            "findByMovieTypeIdAndIsDeletedFalse",
-                            args -> Optional.ofNullable(type.get()))
+                    .on("findByIdAndIsDeletedFalse", args -> Optional.ofNullable(type.get()))
                     .on(
                             "saveAndFlush",
                             args -> {
                                 var saved = (MovieType) args[0];
-                                saved.setMovieTypeId(2L);
+                                saved.setId(TYPE_ID);
                                 type.set(saved);
                                 return saved;
                             })
@@ -237,11 +240,11 @@ class NamedCatalogServicesTest {
         assertEquals("INACTIVE", created.getStatus());
 
         request.setName("Series");
-        assertEquals("Series", service.update(2L, request).getName());
-        assertEquals("Series", service.get(2L).getName());
+        assertEquals("Series", service.update(TYPE_ID, request).getName());
+        assertEquals("Series", service.get(TYPE_ID).getName());
         assertEquals(1, service.search(new CatalogFilter()).getContent().size());
         assertEquals(1, service.published(new PageCriteria()).getContent().size());
-        assertEquals(2L, service.delete(2L).getId());
+        assertEquals(TYPE_ID, service.delete(TYPE_ID).getId());
         assertNotNull(type.get().getDeletedAt());
     }
 
@@ -249,25 +252,25 @@ class NamedCatalogServicesTest {
     void missingMovieTypeIsNotFound() {
         var empty =
                 Fake.of(MovieTypeRepository.class)
-                        .returns("findByMovieTypeIdAndIsDeletedFalse", Optional.empty())
+                        .returns("findByIdAndIsDeletedFalse", Optional.empty())
                         .build();
         var service = new MovieTypeServiceImpl(empty, MAPPER, new PaginationMapper());
 
         assertEquals(
                 404,
-                assertThrows(ResponseStatusException.class, () -> service.get(1))
+                assertThrows(ResponseStatusException.class, () -> service.get(MISSING_ID))
                         .getStatusCode()
                         .value());
         assertEquals(
                 404,
-                assertThrows(ResponseStatusException.class, () -> service.delete(1))
+                assertThrows(ResponseStatusException.class, () -> service.delete(MISSING_ID))
                         .getStatusCode()
                         .value());
         assertEquals(
                 404,
                 assertThrows(
                                 ResponseStatusException.class,
-                                () -> service.update(1, new MovieTypeRequest()))
+                                () -> service.update(MISSING_ID, new MovieTypeRequest()))
                         .getStatusCode()
                         .value());
     }
@@ -277,14 +280,12 @@ class NamedCatalogServicesTest {
     private final AtomicReference<MovieGroup> group = new AtomicReference<>();
     private final MovieGroupRepository groups =
             Fake.of(MovieGroupRepository.class)
-                    .on(
-                            "findByMovieGroupIdAndIsDeletedFalse",
-                            args -> Optional.ofNullable(group.get()))
+                    .on("findByIdAndIsDeletedFalse", args -> Optional.ofNullable(group.get()))
                     .on(
                             "saveAndFlush",
                             args -> {
                                 var saved = (MovieGroup) args[0];
-                                saved.setMovieGroupId(3L);
+                                saved.setId(GROUP_ID);
                                 group.set(saved);
                                 return saved;
                             })
@@ -307,11 +308,11 @@ class NamedCatalogServicesTest {
         request.setSort_order(2);
 
         assertEquals("Featured", service.create(request).getName());
-        assertEquals(2, service.get(3L).getSort_order());
-        assertEquals("Featured", service.update(3L, request).getName());
+        assertEquals(2, service.get(GROUP_ID).getSort_order());
+        assertEquals("Featured", service.update(GROUP_ID, request).getName());
         assertEquals(1, service.search(new CatalogFilter()).getContent().size());
         assertEquals(1, service.published(new PageCriteria()).getContent().size());
-        assertEquals(3L, service.delete(3L).getId());
+        assertEquals(GROUP_ID, service.delete(GROUP_ID).getId());
         assertTrue(group.get().getIsDeleted());
     }
 
@@ -319,13 +320,13 @@ class NamedCatalogServicesTest {
     void missingMovieGroupIsNotFound() {
         var empty =
                 Fake.of(MovieGroupRepository.class)
-                        .returns("findByMovieGroupIdAndIsDeletedFalse", Optional.empty())
+                        .returns("findByIdAndIsDeletedFalse", Optional.empty())
                         .build();
         var service = new MovieGroupServiceImpl(empty, MAPPER, new PaginationMapper());
 
         assertEquals(
                 404,
-                assertThrows(ResponseStatusException.class, () -> service.get(1))
+                assertThrows(ResponseStatusException.class, () -> service.get(MISSING_ID))
                         .getStatusCode()
                         .value());
     }

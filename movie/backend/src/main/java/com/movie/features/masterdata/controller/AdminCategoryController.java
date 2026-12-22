@@ -14,6 +14,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/api/v1/admin/categories")
 @RequiredArgsConstructor
@@ -21,7 +23,7 @@ public class AdminCategoryController {
     private final CategoryService service;
 
     @GetMapping("/{id}")
-    public ApiResponse<CategoryResponse> get(@PathVariable long id) {
+    public ApiResponse<CategoryResponse> get(@PathVariable UUID id) {
         return ApiResponse.success("Category retrieved successfully", service.get(id));
     }
 
@@ -39,12 +41,12 @@ public class AdminCategoryController {
 
     @PutMapping("/{id}")
     public ApiResponse<CategoryResponse> update(
-            @PathVariable long id, @Valid @RequestBody CategoryRequest request) {
+            @PathVariable UUID id, @Valid @RequestBody CategoryRequest request) {
         return ApiResponse.success("Record updated successfully", service.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ApiResponse<CategoryResponse> delete(@PathVariable long id) {
+    public ApiResponse<CategoryResponse> delete(@PathVariable UUID id) {
         return ApiResponse.success("Record deleted successfully", service.delete(id));
     }
 }

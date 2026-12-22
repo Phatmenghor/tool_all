@@ -8,7 +8,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -27,30 +26,19 @@ public interface VideoQueries
 
     Optional<VideoProvider> findByProviderCode(String code);
 
-    @Query(value = PROVIDERS + " ORDER BY p.priority, p.id", nativeQuery = true)
+    @Query(
+            value = PROVIDERS + " WHERE NOT p.is_deleted ORDER BY p.priority, p.id",
+            nativeQuery = true)
     List<Map<String, Object>> providers();
 
-    @Query(value = PROVIDERS + " WHERE p.id=:id", nativeQuery = true)
-    Map<String, Object> provider(long id);
-
-    @Query(
-            value =
-                    """
-                    SELECT s.id, p.provider_code AS provider, s.display_name, s.embed_url, s.external_video_id, s.priority, s.duration_seconds, s.image_url,
-                    COALESCE(h.health_status,'UNKNOWN') AS health
-                    FROM movie_video_sources s JOIN video_providers p ON p.id=s.provider_id
-                    LEFT JOIN video_provider_health h ON h.provider_id=p.id
-                    WHERE s.movie_id=:id AND s.enabled AND p.status='ACTIVE' AND s.status<>'BROKEN'
-                    ORDER BY (COALESCE(h.health_status,'UNKNOWN')='DOWN'), s.priority, p.priority, s.id
-                    """,
-            nativeQuery = true)
-    List<Map<String, Object>> publicSources(long id);
+    @Query(value = PROVIDERS + " WHERE p.id=:id AND NOT p.is_deleted", nativeQuery = true)
+    Map<String, Object> provider(UUID id);
 
     @Query(
             value =
                     """
                     SELECT COALESCE((SELECT string_agg(o, ',') FROM video_providers p,
-                    jsonb_array_elements_text(p.configuration->'allowed_origins') o WHERE p.provider_code='PEERTUBE'),'')
+                    jsonb_array_elements_text(p.configuration->'allowed_origins') o WHERE p.provider_code='PEERTUBE' AND NOT p.is_deleted),'')
                     """,
             nativeQuery = true)
     String approvedOrigins();
@@ -60,9 +48,9 @@ public interface VideoQueries
                     """
                     SELECT p.id AS provider_id, p.provider_code, p.status, COALESCE(h.health_status,'UNKNOWN') AS health_status,
                     COALESCE(h.failure_count,0) AS failure_count, h.last_error_code, h.last_checked_at,
-                    (SELECT count(*) FROM movie_video_sources s WHERE s.provider_id=p.id) AS sources,
-                    (SELECT count(*) FROM movie_video_sources s WHERE s.provider_id=p.id AND s.status='BROKEN') AS broken_sources
-                    FROM video_providers p LEFT JOIN video_provider_health h ON h.provider_id=p.id ORDER BY p.priority, p.id
+                    (SELECT count(*) FROM movies m WHERE m.provider=p.provider_code AND NOT m.is_deleted) AS movies
+                    FROM video_providers p LEFT JOIN video_provider_health h ON h.provider_id=p.id
+                    WHERE NOT p.is_deleted ORDER BY p.priority, p.id
                     """,
             nativeQuery = true)
     List<Map<String, Object>> health();
@@ -78,7 +66,7 @@ public interface VideoQueries
                     """,
             nativeQuery = true)
     void updateProvider(
-            long id,
+            UUID id,
             String status,
             Integer priority,
             String name,
@@ -92,7 +80,7 @@ public interface VideoQueries
                     "UPDATE video_providers SET connection_status=:status, last_verified_at=now()"
                             + " WHERE id=:id",
             nativeQuery = true)
-    void updateConnection(long id, String status);
+    void updateConnection(UUID id, String status);
 
     @Transactional
     @Modifying
@@ -114,24 +102,5 @@ public interface VideoQueries
                     last_error_code=EXCLUDED.last_error_code, last_checked_at=now(), updated_at=now()
                     """,
             nativeQuery = true)
-    void saveHealth(long id, String outcome, int threshold, String reason);
-
-    @Transactional
-    @Modifying
-    @Query(
-            value =
-                    """
-                    INSERT INTO video_playback_events(movie_id,source_id,event_type,error_code)
-                    SELECT m.id, s.id, :event, :error FROM movies m LEFT JOIN movie_video_sources s
-                    ON s.id=:source AND s.movie_id=m.id WHERE m.id=:movie AND NOT m.is_deleted
-                    """,
-            nativeQuery = true)
-    int storePlayback(long movie, Long source, String event, String error);
-
-    @Transactional
-    @Modifying
-    @Query(
-            value = "DELETE FROM video_playback_events WHERE created_at < :cutoff",
-            nativeQuery = true)
-    void prunePlaybackEvents(Instant cutoff);
+    void saveHealth(UUID id, String outcome, int threshold, String reason);
 }

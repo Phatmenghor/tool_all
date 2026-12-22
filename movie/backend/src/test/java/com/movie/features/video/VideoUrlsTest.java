@@ -22,7 +22,8 @@ class VideoUrlsTest {
                         "https://dailymotion.com/video/x8abcde_some-title_news",
                         "https://dai.ly/x8abcde",
                         "https://www.dailymotion.com/embed/video/x8abcde",
-                        "https://geo.dailymotion.com/player.html?video=x8abcde")) {
+                        "https://geo.dailymotion.com/player.html?video=x8abcde",
+                        "https://geo.dailymotion.com/player/x1234.html?video=x8abcde")) {
             var parsed = VideoUrls.parse("DAILYMOTION", input, PEERTUBE);
             assertEquals("x8abcde", parsed.getExternalId(), input);
             assertEquals("https://www.dailymotion.com/embed/video/x8abcde", parsed.getEmbedUrl());

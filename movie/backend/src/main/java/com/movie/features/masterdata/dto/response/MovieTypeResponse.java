@@ -8,8 +8,7 @@ import java.util.UUID;
 /** Movie type as returned by the API. */
 @Value
 public class MovieTypeResponse {
-    long id;
-    UUID public_id;
+    UUID id;
     String name;
     String name_km;
     String description;
