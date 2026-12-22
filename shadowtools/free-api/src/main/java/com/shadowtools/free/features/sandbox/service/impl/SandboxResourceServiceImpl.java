@@ -9,6 +9,7 @@ import com.shadowtools.free.features.sandbox.repository.ResourceRepository;
 import com.shadowtools.free.features.sandbox.repository.SeedRepository;
 import com.shadowtools.free.features.sandbox.service.AbstractCrudService;
 import com.shadowtools.free.security.SandboxAccess;
+import com.shadowtools.free.shared.component.ResourceLabels;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import com.shadowtools.free.shared.specification.ResourceSpecification;
 import jakarta.servlet.http.HttpServletRequest;
@@ -50,6 +51,7 @@ public class SandboxResourceServiceImpl extends AbstractCrudService implements S
         var policy = access.policy(false);
         long box = authorize(resource, request, policy);
         return ResourceSpecification.list(
+                ResourceLabels.plural(resource),
                 repository.visible(box, resource).values(),
                 samples.schema(resource).getFields(),
                 request.getParameterMap(),
@@ -61,7 +63,10 @@ public class SandboxResourceServiceImpl extends AbstractCrudService implements S
             String resource, long id, HttpServletRequest request) {
         require(id > 0, 400, ErrorCode.INVALID_ID);
         long box = authorize(resource, request, access.policy(false));
-        return ok(find(box, resource, id), 200);
+        return ok(
+                find(box, resource, id),
+                200,
+                ResourceLabels.singular(resource) + " retrieved successfully");
     }
 
     @Override

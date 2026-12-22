@@ -2,7 +2,7 @@ package com.shadowtools.free.features.quotas.component;
 
 import com.shadowtools.free.config.RateLimitProperties;
 import com.shadowtools.free.config.RateLimitProperties.Budget;
-import com.shadowtools.free.features.apikeys.service.ApiKeyService;
+import com.shadowtools.free.features.auth.service.ApiKeyService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.time.Clock;

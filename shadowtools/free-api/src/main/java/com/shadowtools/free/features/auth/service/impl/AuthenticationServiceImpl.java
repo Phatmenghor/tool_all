@@ -3,7 +3,7 @@ package com.shadowtools.free.features.auth.service.impl;
 import com.shadowtools.free.features.auth.service.AuthenticationService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.shadowtools.free.features.apikeys.service.ApiKeyService;
+import com.shadowtools.free.features.auth.service.ApiKeyService;
 import com.shadowtools.free.features.auth.dto.response.PasswordResetResponse;
 import com.shadowtools.free.features.auth.dto.response.TokenResponse;
 import com.shadowtools.free.features.sandbox.repository.ResourceRepository;

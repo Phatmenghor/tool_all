@@ -1,33 +1,33 @@
 package com.shadowtools.free.features.sandbox.component;
 
-import com.shadowtools.free.features.ecommerce.address.models.Address;
-import com.shadowtools.free.features.ecommerce.banner.models.EcommerceBanner;
-import com.shadowtools.free.features.ecommerce.cart.models.Cart;
-import com.shadowtools.free.features.ecommerce.cart.models.CartItem;
-import com.shadowtools.free.features.ecommerce.catalog.models.Brand;
-import com.shadowtools.free.features.ecommerce.catalog.models.Catalog;
-import com.shadowtools.free.features.ecommerce.catalog.models.Product;
-import com.shadowtools.free.features.ecommerce.coupon.models.Coupon;
-import com.shadowtools.free.features.ecommerce.order.models.Order;
-import com.shadowtools.free.features.ecommerce.order.models.OrderItem;
-import com.shadowtools.free.features.ecommerce.payment.models.Payment;
-import com.shadowtools.free.features.ecommerce.review.models.EcommerceReview;
-import com.shadowtools.free.features.ecommerce.wishlist.models.Wishlist;
-import com.shadowtools.free.features.movie.banner.models.MovieBanner;
-import com.shadowtools.free.features.movie.countries.models.Country;
-import com.shadowtools.free.features.movie.feedback.models.Comment;
-import com.shadowtools.free.features.movie.feedback.models.MovieReview;
-import com.shadowtools.free.features.movie.feedback.models.Rating;
-import com.shadowtools.free.features.movie.genres.models.Genre;
-import com.shadowtools.free.features.movie.movies.models.Movie;
-import com.shadowtools.free.features.movie.people.models.Actor;
-import com.shadowtools.free.features.movie.people.models.Director;
-import com.shadowtools.free.features.movie.watch.models.Favorite;
-import com.shadowtools.free.features.movie.watch.models.History;
-import com.shadowtools.free.features.movie.watch.models.Watchlist;
-import com.shadowtools.free.features.roles.models.Role;
+import com.shadowtools.free.features.ecommerce.models.Address;
+import com.shadowtools.free.features.ecommerce.models.EcommerceBanner;
+import com.shadowtools.free.features.ecommerce.models.Cart;
+import com.shadowtools.free.features.ecommerce.models.CartItem;
+import com.shadowtools.free.features.ecommerce.models.Brand;
+import com.shadowtools.free.features.ecommerce.models.Category;
+import com.shadowtools.free.features.ecommerce.models.Product;
+import com.shadowtools.free.features.ecommerce.models.Coupon;
+import com.shadowtools.free.features.ecommerce.models.Order;
+import com.shadowtools.free.features.ecommerce.models.OrderItem;
+import com.shadowtools.free.features.ecommerce.models.Payment;
+import com.shadowtools.free.features.ecommerce.models.EcommerceReview;
+import com.shadowtools.free.features.ecommerce.models.Wishlist;
+import com.shadowtools.free.features.movie.models.MovieBanner;
+import com.shadowtools.free.features.movie.models.Country;
+import com.shadowtools.free.features.movie.models.Comment;
+import com.shadowtools.free.features.movie.models.MovieReview;
+import com.shadowtools.free.features.movie.models.Rating;
+import com.shadowtools.free.features.movie.models.Genre;
+import com.shadowtools.free.features.movie.models.Movie;
+import com.shadowtools.free.features.movie.models.Actor;
+import com.shadowtools.free.features.movie.models.Director;
+import com.shadowtools.free.features.movie.models.Favorite;
+import com.shadowtools.free.features.movie.models.History;
+import com.shadowtools.free.features.movie.models.Watchlist;
+import com.shadowtools.free.features.auth.models.Role;
 import com.shadowtools.free.features.sandbox.specification.ResourceSchema;
-import com.shadowtools.free.features.users.models.User;
+import com.shadowtools.free.features.auth.models.User;
 import com.shadowtools.free.shared.domain.BaseEntity;
 import java.util.List;
 import java.util.Map;
@@ -42,7 +42,7 @@ public class ResourceCatalog {
             List.<Class<? extends BaseEntity>>of(
                             User.class,
                             Role.class,
-                            Catalog.class,
+                            Category.class,
                             Brand.class,
                             Product.class,
                             Cart.class,

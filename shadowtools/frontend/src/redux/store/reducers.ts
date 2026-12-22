@@ -7,6 +7,7 @@ import accountReducer from "@/features/auth/account/store/slice/account-slice";
 import adminReducer from "@/features/catalogs/admin/store/slice/admin-slice";
 import feedbackReducer from "@/features/feedback/store/slice/feedback-slice";
 import { adminToolsReducer } from "@/features/catalogs/tooladmin/store/slice/tooladmin-slices";
+import freeApiReducer from "@/features/free-api/store/slice/free-api-slice";
 import listCacheReducer from "./list-cache-slice";
 
 export const reducers = {
@@ -16,5 +17,6 @@ export const reducers = {
   admin: adminReducer,
   feedback: feedbackReducer,
   adminTools: adminToolsReducer,
+  freeApi: freeApiReducer,
   listCache: listCacheReducer,
 };

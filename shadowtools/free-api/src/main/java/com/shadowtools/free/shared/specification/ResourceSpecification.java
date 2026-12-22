@@ -19,6 +19,7 @@ import static com.shadowtools.free.exception.ApiException.require;
 /** Applies query filters, sorting, projections, and pagination to resource lists. */
 public class ResourceSpecification {
     public static ResponseEntity<? extends ApiResponse<?>> list(
+            String label,
             Collection<ObjectNode> values,
             Set<String> fields,
             Map<String, String[]> query,
@@ -28,7 +29,7 @@ public class ResourceSpecification {
         applyQuery(rows, fields, query, filter);
         validateFilter(fields, filter);
         sortRows(rows, filter);
-        return pageResponse(rows, filter, all);
+        return pageResponse(label, rows, filter, all);
     }
 
     private static void applyQuery(
@@ -122,6 +123,7 @@ public class ResourceSpecification {
     }
 
     private static ResponseEntity<? extends ApiResponse<?>> pageResponse(
+            String label,
             List<ObjectNode> rows, ResourceFilter filter, boolean all) {
         int page = filter.getPage();
         int size = filter.getSize();
@@ -135,7 +137,7 @@ public class ResourceSpecification {
                         .map(row -> selected.isEmpty() ? row : row.deepCopy().retain(selected))
                         .toList();
         var result =
-                ApiResponse.builder().success(true).code(200).message("Success").data(pageRows);
+                ApiResponse.builder().success(true).code(200).message(label + " retrieved successfully").data(pageRows);
         if (all) {
             result.total(total);
         } else {

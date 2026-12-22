@@ -1,7 +1,8 @@
 package com.shadowtools.free.security;
 
-import com.shadowtools.free.features.apikeys.service.ApiKeyService;
+import com.shadowtools.free.features.auth.service.ApiKeyService;
 import com.shadowtools.free.features.auth.service.AuthenticationService;
+import com.shadowtools.free.features.quotas.component.RequestStatsFilter;
 import com.shadowtools.free.features.sandbox.repository.ResourceRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
@@ -34,6 +35,7 @@ public class SandboxAccess {
         require(!Boolean.FALSE.equals(policy.get(module)), 503, "MODULE_DISABLED");
         boolean publicRead = request.getMethod().equals("GET") && GUEST_READABLE.contains(resource);
         long box = keys.authenticate(request.getHeader("X-API-Key"), publicRead);
+        request.setAttribute(RequestStatsFilter.BOX_ATTRIBUTE, box);
         String header = request.getHeader("Authorization");
         if (header != null && !module.equals("auth")) {
             var user = practice.current(box, header, repository);

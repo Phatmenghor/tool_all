@@ -34,7 +34,7 @@ public class ResourceRelationServiceImpl implements ResourceRelationService {
         var old = rows.get(id);
         require(old != null, 404, ErrorCode.NOT_FOUND);
         if (child.equals("related")) {
-            String field = module.equals("movie") ? "genreId" : "catalogId";
+            String field = module.equals("movie") ? "genreId" : "categoryId";
             return ok(
                     rows.values().stream()
                             .filter(

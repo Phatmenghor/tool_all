@@ -65,14 +65,14 @@ app:
       "[PATCH /api/v1/ecommerce/brands/{id}]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/ecommerce/brands/{id}]": {requests: 90, seconds: 60}
       "[GET /api/v1/ecommerce/brands/{id}/products]": {requests: 240, seconds: 60}
-      "[GET /api/v1/ecommerce/catalogs]": {requests: 240, seconds: 60}
-      "[GET /api/v1/ecommerce/catalogs/all]": {requests: 240, seconds: 60}
-      "[GET /api/v1/ecommerce/catalogs/{id}]": {requests: 240, seconds: 60}
-      "[POST /api/v1/ecommerce/catalogs]": {requests: 90, seconds: 60}
-      "[PUT /api/v1/ecommerce/catalogs/{id}]": {requests: 90, seconds: 60}
-      "[PATCH /api/v1/ecommerce/catalogs/{id}]": {requests: 90, seconds: 60}
-      "[DELETE /api/v1/ecommerce/catalogs/{id}]": {requests: 90, seconds: 60}
-      "[GET /api/v1/ecommerce/catalogs/{id}/products]": {requests: 240, seconds: 60}
+      "[GET /api/v1/ecommerce/categories]": {requests: 240, seconds: 60}
+      "[GET /api/v1/ecommerce/categories/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/ecommerce/categories/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/ecommerce/categories]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/ecommerce/categories/{id}]": {requests: 90, seconds: 60}
+      "[PATCH /api/v1/ecommerce/categories/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/ecommerce/categories/{id}]": {requests: 90, seconds: 60}
+      "[GET /api/v1/ecommerce/categories/{id}/products]": {requests: 240, seconds: 60}
       "[GET /api/v1/ecommerce/products]": {requests: 240, seconds: 60}
       "[GET /api/v1/ecommerce/products/all]": {requests: 240, seconds: 60}
       "[GET /api/v1/ecommerce/products/{id}]": {requests: 240, seconds: 60}

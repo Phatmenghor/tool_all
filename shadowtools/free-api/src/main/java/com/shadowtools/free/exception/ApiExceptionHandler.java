@@ -1,6 +1,7 @@
 package com.shadowtools.free.exception;
 
 import java.time.DateTimeException;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -27,7 +28,20 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(ApiException.class)
     ResponseEntity<?> error(ApiException e) {
-        return body(e.getStatus(), e.getMessage());
+        if (e.getField() == null) return body(e.getStatus(), e.getMessage());
+        return ResponseEntity.status(e.getStatus())
+                .body(
+                        Map.of(
+                                "success",
+                                false,
+                                "code",
+                                e.getStatus(),
+                                "errorCode",
+                                e.getMessage(),
+                                "message",
+                                "Validation failed",
+                                "errors",
+                                List.of(Map.of("field", e.getField(), "message", e.getDetail()))));
     }
 
     @ExceptionHandler({

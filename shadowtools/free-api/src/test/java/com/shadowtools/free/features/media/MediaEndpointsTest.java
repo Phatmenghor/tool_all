@@ -2,8 +2,8 @@ package com.shadowtools.free.features.media;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.free.exception.ApiException;
-import com.shadowtools.free.features.apikeys.service.ApiKeyService;
-import com.shadowtools.free.features.middleware.files.component.ResourceStorageClient;
+import com.shadowtools.free.features.auth.service.ApiKeyService;
+import com.shadowtools.free.features.media.component.ResourceStorageClient;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import javax.imageio.ImageIO;

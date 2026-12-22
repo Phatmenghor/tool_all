@@ -4,8 +4,8 @@ import com.shadowtools.free.features.media.service.MediaService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.shadowtools.free.exception.ApiException;
-import com.shadowtools.free.features.apikeys.service.ApiKeyService;
-import com.shadowtools.free.features.middleware.files.component.ResourceStorageClient;
+import com.shadowtools.free.features.auth.service.ApiKeyService;
+import com.shadowtools.free.features.media.component.ResourceStorageClient;
 import com.shadowtools.free.features.sandbox.repository.ResourceRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import java.awt.Color;
@@ -214,6 +214,7 @@ public class MediaServiceImpl implements MediaService {
                             .orElseThrow(() -> new ApiException(404, "NOT_FOUND")),
                     200);
         return list(
+                "Files",
                 rows,
                 Set.of("id", "size", "type", "url"),
                 r.getParameterMap(),

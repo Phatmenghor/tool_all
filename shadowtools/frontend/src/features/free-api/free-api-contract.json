@@ -1,0 +1,5029 @@
+[
+  {
+    "id": "delete_api_v1_api_keys_id",
+    "method": "DELETE",
+    "path": "/api/v1/api-keys/{id}",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_addresses_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/addresses/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_banners_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/banners/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_brands_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/brands/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_cart_items_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/cart-items/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_carts_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/carts/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_categories_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/categories/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_coupons_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/coupons/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_order_items_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/order-items/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_orders_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/orders/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_payments_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/payments/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_products_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/products/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_reviews_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/reviews/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_ecommerce_wishlists_id",
+    "method": "DELETE",
+    "path": "/api/v1/ecommerce/wishlists/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_files_id",
+    "method": "DELETE",
+    "path": "/api/v1/files/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_actors_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/actors/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_banners_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/banners/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_comments_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/comments/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_countries_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/countries/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_directors_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/directors/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_favorites_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/favorites/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_genres_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/genres/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_histories_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/histories/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_movies_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/movies/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_ratings_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/ratings/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_reviews_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/reviews/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_movie_watchlists_id",
+    "method": "DELETE",
+    "path": "/api/v1/movie/watchlists/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_roles_id",
+    "method": "DELETE",
+    "path": "/api/v1/roles/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "delete_api_v1_users_id",
+    "method": "DELETE",
+    "path": "/api/v1/users/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_api_keys",
+    "method": "GET",
+    "path": "/api/v1/api-keys",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_api_keys_all",
+    "method": "GET",
+    "path": "/api/v1/api-keys/all",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_api_keys_id",
+    "method": "GET",
+    "path": "/api/v1/api-keys/{id}",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_api_keys_id_statistics",
+    "method": "GET",
+    "path": "/api/v1/api-keys/{id}/statistics",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_api_keys_id_usage",
+    "method": "GET",
+    "path": "/api/v1/api-keys/{id}/usage",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_auth_me",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "description": "Supply your sandbox key and a practice bearer token.",
+    "security": [
+      {
+        "sandbox": [],
+        "practice": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_addresses",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/addresses",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_addresses_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/addresses/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_addresses_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/addresses/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_banners",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/banners",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_banners_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/banners/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_banners_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/banners/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_brands",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/brands",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_brands_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/brands/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_brands_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/brands/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_brands_id_products",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/brands/{id}/products",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_cart_items",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/cart-items",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "quantity",
+      "productId",
+      "cartId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_cart_items_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/cart-items/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "quantity",
+      "productId",
+      "cartId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_cart_items_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/cart-items/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_carts",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/carts",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_carts_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/carts/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_carts_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/carts/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_carts_id_items",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/carts/{id}/items",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_categories",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/categories",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_categories_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/categories/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_categories_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/categories/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_categories_id_products",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/categories/{id}/products",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_coupons",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/coupons",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "code",
+      "discount",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_coupons_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/coupons/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "code",
+      "discount"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_coupons_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/coupons/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_dashboard_low_stock",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/dashboard/low-stock",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_dashboard_recent_orders",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/dashboard/recent-orders",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_dashboard_revenue",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/dashboard/revenue",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_dashboard_sales",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/dashboard/sales",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_dashboard_summary",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/dashboard/summary",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_dashboard_top_products",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/dashboard/top-products",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_order_items",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/order-items",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "quantity",
+      "productId",
+      "orderId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_order_items_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/order-items/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "quantity",
+      "productId",
+      "orderId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_order_items_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/order-items/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_orders",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/orders",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "total",
+      "userId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_orders_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/orders/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "total",
+      "userId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_orders_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/orders/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_orders_id_items",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/orders/{id}/items",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_payments",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/payments",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "total",
+      "orderId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_payments_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/payments/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "total",
+      "orderId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_payments_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/payments/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_products",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/products",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "price",
+      "stock",
+      "categoryId",
+      "brandId",
+      "page",
+      "size",
+      "minPrice",
+      "maxPrice"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_products_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/products/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "price",
+      "stock",
+      "categoryId",
+      "brandId",
+      "minPrice",
+      "maxPrice"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_products_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/products/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_products_id_related",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/products/{id}/related",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_products_id_reviews",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/products/{id}/reviews",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_reviews",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/reviews",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "rating",
+      "userId",
+      "productId",
+      "page",
+      "size",
+      "minRating"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_reviews_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/reviews/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "rating",
+      "userId",
+      "productId",
+      "minRating"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_reviews_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/reviews/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_wishlists",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/wishlists",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "productId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_wishlists_all",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/wishlists/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "productId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_ecommerce_wishlists_id",
+    "method": "GET",
+    "path": "/api/v1/ecommerce/wishlists/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_files",
+    "method": "GET",
+    "path": "/api/v1/files",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_files_all",
+    "method": "GET",
+    "path": "/api/v1/files/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_files_id",
+    "method": "GET",
+    "path": "/api/v1/files/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_files_id_download",
+    "method": "GET",
+    "path": "/api/v1/files/{id}/download",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_actors",
+    "method": "GET",
+    "path": "/api/v1/movie/actors",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_actors_all",
+    "method": "GET",
+    "path": "/api/v1/movie/actors/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_actors_id",
+    "method": "GET",
+    "path": "/api/v1/movie/actors/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_actors_id_movies",
+    "method": "GET",
+    "path": "/api/v1/movie/actors/{id}/movies",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_banners",
+    "method": "GET",
+    "path": "/api/v1/movie/banners",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_banners_all",
+    "method": "GET",
+    "path": "/api/v1/movie/banners/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_banners_id",
+    "method": "GET",
+    "path": "/api/v1/movie/banners/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_comments",
+    "method": "GET",
+    "path": "/api/v1/movie/comments",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "movieId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_comments_all",
+    "method": "GET",
+    "path": "/api/v1/movie/comments/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "movieId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_comments_id",
+    "method": "GET",
+    "path": "/api/v1/movie/comments/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_continue_watching",
+    "method": "GET",
+    "path": "/api/v1/movie/continue-watching",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_countries",
+    "method": "GET",
+    "path": "/api/v1/movie/countries",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_countries_all",
+    "method": "GET",
+    "path": "/api/v1/movie/countries/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_countries_id",
+    "method": "GET",
+    "path": "/api/v1/movie/countries/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_countries_id_movies",
+    "method": "GET",
+    "path": "/api/v1/movie/countries/{id}/movies",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_dashboard_recent_movies",
+    "method": "GET",
+    "path": "/api/v1/movie/dashboard/recent-movies",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_dashboard_summary",
+    "method": "GET",
+    "path": "/api/v1/movie/dashboard/summary",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_dashboard_top_genres",
+    "method": "GET",
+    "path": "/api/v1/movie/dashboard/top-genres",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_dashboard_top_movies",
+    "method": "GET",
+    "path": "/api/v1/movie/dashboard/top-movies",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_dashboard_top_rated",
+    "method": "GET",
+    "path": "/api/v1/movie/dashboard/top-rated",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_dashboard_views",
+    "method": "GET",
+    "path": "/api/v1/movie/dashboard/views",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_directors",
+    "method": "GET",
+    "path": "/api/v1/movie/directors",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_directors_all",
+    "method": "GET",
+    "path": "/api/v1/movie/directors/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_directors_id",
+    "method": "GET",
+    "path": "/api/v1/movie/directors/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_directors_id_movies",
+    "method": "GET",
+    "path": "/api/v1/movie/directors/{id}/movies",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_favorites",
+    "method": "GET",
+    "path": "/api/v1/movie/favorites",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "movieId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_favorites_all",
+    "method": "GET",
+    "path": "/api/v1/movie/favorites/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "movieId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_favorites_id",
+    "method": "GET",
+    "path": "/api/v1/movie/favorites/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_genres",
+    "method": "GET",
+    "path": "/api/v1/movie/genres",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_genres_all",
+    "method": "GET",
+    "path": "/api/v1/movie/genres/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_genres_id",
+    "method": "GET",
+    "path": "/api/v1/movie/genres/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_genres_id_movies",
+    "method": "GET",
+    "path": "/api/v1/movie/genres/{id}/movies",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_histories",
+    "method": "GET",
+    "path": "/api/v1/movie/histories",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "movieId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_histories_all",
+    "method": "GET",
+    "path": "/api/v1/movie/histories/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "movieId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_histories_id",
+    "method": "GET",
+    "path": "/api/v1/movie/histories/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies",
+    "method": "GET",
+    "path": "/api/v1/movie/movies",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "title",
+      "year",
+      "releaseDate",
+      "rating",
+      "featured",
+      "views",
+      "genreId",
+      "countryId",
+      "actorId",
+      "directorId",
+      "page",
+      "size",
+      "minRating"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_all",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "title",
+      "year",
+      "releaseDate",
+      "rating",
+      "featured",
+      "views",
+      "genreId",
+      "countryId",
+      "actorId",
+      "directorId",
+      "minRating"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_featured",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/featured",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_id",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_id_comments",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/{id}/comments",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_id_ratings",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/{id}/ratings",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_id_related",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/{id}/related",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_id_reviews",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/{id}/reviews",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_id_stream",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/{id}/stream",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_id_trailer",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/{id}/trailer",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_latest",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/latest",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_popular",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/popular",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_top_rated",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/top-rated",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_movies_trending",
+    "method": "GET",
+    "path": "/api/v1/movie/movies/trending",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_ratings",
+    "method": "GET",
+    "path": "/api/v1/movie/ratings",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "rating",
+      "userId",
+      "movieId",
+      "page",
+      "size",
+      "minRating"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_ratings_all",
+    "method": "GET",
+    "path": "/api/v1/movie/ratings/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "rating",
+      "userId",
+      "movieId",
+      "minRating"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_ratings_id",
+    "method": "GET",
+    "path": "/api/v1/movie/ratings/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_reviews",
+    "method": "GET",
+    "path": "/api/v1/movie/reviews",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "rating",
+      "userId",
+      "movieId",
+      "page",
+      "size",
+      "minRating"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_reviews_all",
+    "method": "GET",
+    "path": "/api/v1/movie/reviews/all",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "rating",
+      "userId",
+      "movieId",
+      "minRating"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_reviews_id",
+    "method": "GET",
+    "path": "/api/v1/movie/reviews/{id}",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_watchlists",
+    "method": "GET",
+    "path": "/api/v1/movie/watchlists",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "movieId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_watchlists_all",
+    "method": "GET",
+    "path": "/api/v1/movie/watchlists/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "userId",
+      "movieId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_movie_watchlists_id",
+    "method": "GET",
+    "path": "/api/v1/movie/watchlists/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_random_avatar",
+    "method": "GET",
+    "path": "/api/v1/random/avatar",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "width",
+      "height",
+      "count",
+      "seed"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_random_banner",
+    "method": "GET",
+    "path": "/api/v1/random/banner",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "width",
+      "height",
+      "count",
+      "seed"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_random_image",
+    "method": "GET",
+    "path": "/api/v1/random/image",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "width",
+      "height",
+      "count",
+      "seed"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_random_movie_cover",
+    "method": "GET",
+    "path": "/api/v1/random/movie-cover",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "width",
+      "height",
+      "count",
+      "seed"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_random_movie_poster",
+    "method": "GET",
+    "path": "/api/v1/random/movie-poster",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "width",
+      "height",
+      "count",
+      "seed"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_random_product_image",
+    "method": "GET",
+    "path": "/api/v1/random/product-image",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "width",
+      "height",
+      "count",
+      "seed"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_random_trailer",
+    "method": "GET",
+    "path": "/api/v1/random/trailer",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_random_video",
+    "method": "GET",
+    "path": "/api/v1/random/video",
+    "description": "Read public samples or supply a sandbox key.",
+    "security": [
+      {},
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_roles",
+    "method": "GET",
+    "path": "/api/v1/roles",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "code",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_roles_all",
+    "method": "GET",
+    "path": "/api/v1/roles/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "code"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_roles_id",
+    "method": "GET",
+    "path": "/api/v1/roles/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_sandbox",
+    "method": "GET",
+    "path": "/api/v1/sandbox",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_sandbox_statistics",
+    "method": "GET",
+    "path": "/api/v1/sandbox/statistics",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_sandbox_usage",
+    "method": "GET",
+    "path": "/api/v1/sandbox/usage",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_users",
+    "method": "GET",
+    "path": "/api/v1/users",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "username",
+      "email",
+      "roleId",
+      "page",
+      "size"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_users_all",
+    "method": "GET",
+    "path": "/api/v1/users/all",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [
+      "search",
+      "fields",
+      "sort",
+      "order",
+      "startDate",
+      "endDate",
+      "status",
+      "name",
+      "username",
+      "email",
+      "roleId"
+    ],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "get_api_v1_users_id",
+    "method": "GET",
+    "path": "/api/v1/users/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_api_keys_id",
+    "method": "PATCH",
+    "path": "/api/v1/api-keys/{id}",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "name": "Workshop"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_auth_profile",
+    "method": "PATCH",
+    "path": "/api/v1/auth/profile",
+    "description": "Supply your sandbox key and a practice bearer token.",
+    "security": [
+      {
+        "sandbox": [],
+        "practice": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "firstName": "Dara"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_addresses_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/addresses/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap addresses 1",
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_banners_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/banners/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap banners 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_brands_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/brands/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap brands 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_cart_items_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/cart-items/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap cart-items 1",
+      "quantity": 1,
+      "productId": 1,
+      "cartId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_carts_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/carts/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap carts 1",
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_categories_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/categories/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap categories 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_coupons_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/coupons/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap coupons 1",
+      "code": "SAVE1",
+      "discount": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_order_items_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/order-items/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap order-items 1",
+      "quantity": 1,
+      "productId": 1,
+      "orderId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_orders_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/orders/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap orders 1",
+      "total": 300,
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_payments_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/payments/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap payments 1",
+      "total": 300,
+      "orderId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_products_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/products/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Wireless Headphones",
+      "price": 100,
+      "stock": 1,
+      "categoryId": 1,
+      "brandId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_reviews_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/reviews/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap reviews 1",
+      "rating": 2,
+      "userId": 1,
+      "productId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_ecommerce_wishlists_id",
+    "method": "PATCH",
+    "path": "/api/v1/ecommerce/wishlists/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap wishlists 1",
+      "userId": 1,
+      "productId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_actors_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/actors/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Sokha Siem Reap 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_banners_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/banners/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap banners 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_comments_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/comments/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap comments 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_countries_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/countries/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap countries 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_directors_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/directors/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Sokha Siem Reap 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_favorites_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/favorites/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap favorites 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_genres_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/genres/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap genres 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_histories_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/histories/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap histories 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_movies_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/movies/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap movies 1",
+      "title": "Letters from Siem Reap 1",
+      "year": 2001,
+      "releaseDate": "2001-01-02",
+      "rating": 2,
+      "featured": false,
+      "views": 17,
+      "genreId": 1,
+      "countryId": 1,
+      "actorId": 1,
+      "directorId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_ratings_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/ratings/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap ratings 1",
+      "rating": 2,
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_reviews_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/reviews/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap reviews 1",
+      "rating": 2,
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_movie_watchlists_id",
+    "method": "PATCH",
+    "path": "/api/v1/movie/watchlists/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap watchlists 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_roles_id",
+    "method": "PATCH",
+    "path": "/api/v1/roles/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Administrator",
+      "code": "ADMIN"
+    },
+    "upload": false
+  },
+  {
+    "id": "patch_api_v1_users_id",
+    "method": "PATCH",
+    "path": "/api/v1/users/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Sokha 1",
+      "username": "sokha1",
+      "email": "student1@example.com",
+      "roleId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_api_keys",
+    "method": "POST",
+    "path": "/api/v1/api-keys",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "name": "Workshop"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_api_keys_id_disable",
+    "method": "POST",
+    "path": "/api/v1/api-keys/{id}/disable",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "name": "Workshop"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_api_keys_id_enable",
+    "method": "POST",
+    "path": "/api/v1/api-keys/{id}/enable",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "name": "Workshop"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_api_keys_id_extend",
+    "method": "POST",
+    "path": "/api/v1/api-keys/{id}/extend",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "extendDays": 7
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_api_keys_id_regenerate",
+    "method": "POST",
+    "path": "/api/v1/api-keys/{id}/regenerate",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "name": "Workshop"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_api_keys_id_reset",
+    "method": "POST",
+    "path": "/api/v1/api-keys/{id}/reset",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "name": "Workshop"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_api_keys_id_revoke",
+    "method": "POST",
+    "path": "/api/v1/api-keys/{id}/revoke",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "name": "Workshop"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_auth_change_password",
+    "method": "POST",
+    "path": "/api/v1/auth/change-password",
+    "description": "Supply your sandbox key and a practice bearer token.",
+    "security": [
+      {
+        "sandbox": [],
+        "practice": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "currentPassword": "",
+      "newPassword": ""
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_auth_forgot_password",
+    "method": "POST",
+    "path": "/api/v1/auth/forgot-password",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "email": "demo@example.com"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_auth_login",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "username": "student_demo",
+      "email": "demo@example.com",
+      "password": ""
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_auth_logout",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "description": "Supply your sandbox key and a practice bearer token.",
+    "security": [
+      {
+        "sandbox": [],
+        "practice": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_auth_refresh",
+    "method": "POST",
+    "path": "/api/v1/auth/refresh",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "refreshToken": ""
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_auth_register",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "username": "student_demo",
+      "email": "demo@example.com",
+      "password": ""
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_auth_reset_password",
+    "method": "POST",
+    "path": "/api/v1/auth/reset-password",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "resetToken": "",
+      "newPassword": ""
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_addresses",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/addresses",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap addresses 1",
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_banners",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/banners",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap banners 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_brands",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/brands",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap brands 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_cart_items",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/cart-items",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap cart-items 1",
+      "quantity": 1,
+      "productId": 1,
+      "cartId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_carts",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/carts",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap carts 1",
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_categories",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/categories",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap categories 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_checkout",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/checkout",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "cartId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_coupons",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/coupons",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap coupons 1",
+      "code": "SAVE1",
+      "discount": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_coupons_validate",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/coupons/validate",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "code": "SAVE1"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_order_items",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/order-items",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap order-items 1",
+      "quantity": 1,
+      "productId": 1,
+      "orderId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_orders",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/orders",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap orders 1",
+      "total": 300,
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_orders_id_cancel",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/orders/{id}/cancel",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap orders 1",
+      "total": 300,
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_payments",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/payments",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap payments 1",
+      "total": 300,
+      "orderId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_products",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/products",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Wireless Headphones",
+      "price": 100,
+      "stock": 1,
+      "categoryId": 1,
+      "brandId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_reviews",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/reviews",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap reviews 1",
+      "rating": 2,
+      "userId": 1,
+      "productId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_ecommerce_wishlists",
+    "method": "POST",
+    "path": "/api/v1/ecommerce/wishlists",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap wishlists 1",
+      "userId": 1,
+      "productId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_files_upload",
+    "method": "POST",
+    "path": "/api/v1/files/upload",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": true
+  },
+  {
+    "id": "post_api_v1_files_upload_multiple",
+    "method": "POST",
+    "path": "/api/v1/files/upload-multiple",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": true
+  },
+  {
+    "id": "post_api_v1_movie_actors",
+    "method": "POST",
+    "path": "/api/v1/movie/actors",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Sokha Siem Reap 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_banners",
+    "method": "POST",
+    "path": "/api/v1/movie/banners",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap banners 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_comments",
+    "method": "POST",
+    "path": "/api/v1/movie/comments",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap comments 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_countries",
+    "method": "POST",
+    "path": "/api/v1/movie/countries",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap countries 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_directors",
+    "method": "POST",
+    "path": "/api/v1/movie/directors",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Sokha Siem Reap 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_favorites",
+    "method": "POST",
+    "path": "/api/v1/movie/favorites",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap favorites 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_genres",
+    "method": "POST",
+    "path": "/api/v1/movie/genres",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap genres 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_histories",
+    "method": "POST",
+    "path": "/api/v1/movie/histories",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap histories 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_movies",
+    "method": "POST",
+    "path": "/api/v1/movie/movies",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap movies 1",
+      "title": "Letters from Siem Reap 1",
+      "year": 2001,
+      "releaseDate": "2001-01-02",
+      "rating": 2,
+      "featured": false,
+      "views": 17,
+      "genreId": 1,
+      "countryId": 1,
+      "actorId": 1,
+      "directorId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_ratings",
+    "method": "POST",
+    "path": "/api/v1/movie/ratings",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap ratings 1",
+      "rating": 2,
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_reviews",
+    "method": "POST",
+    "path": "/api/v1/movie/reviews",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap reviews 1",
+      "rating": 2,
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_movie_watchlists",
+    "method": "POST",
+    "path": "/api/v1/movie/watchlists",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap watchlists 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_roles",
+    "method": "POST",
+    "path": "/api/v1/roles",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Administrator",
+      "code": "ADMIN"
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_sandbox_extend",
+    "method": "POST",
+    "path": "/api/v1/sandbox/extend",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "extendDays": 7
+    },
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_sandbox_reset",
+    "method": "POST",
+    "path": "/api/v1/sandbox/reset",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_sandbox_reset_ecommerce",
+    "method": "POST",
+    "path": "/api/v1/sandbox/reset/ecommerce",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_sandbox_reset_movie",
+    "method": "POST",
+    "path": "/api/v1/sandbox/reset/movie",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {},
+    "upload": false
+  },
+  {
+    "id": "post_api_v1_users",
+    "method": "POST",
+    "path": "/api/v1/users",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Sokha 1",
+      "username": "sokha1",
+      "email": "student1@example.com",
+      "roleId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_api_keys_id",
+    "method": "PUT",
+    "path": "/api/v1/api-keys/{id}",
+    "description": "Use the signed-in website account bridge.",
+    "security": [
+      {
+        "account": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "name": "Workshop"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_auth_profile",
+    "method": "PUT",
+    "path": "/api/v1/auth/profile",
+    "description": "Supply your sandbox key and a practice bearer token.",
+    "security": [
+      {
+        "sandbox": [],
+        "practice": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "firstName": "Dara"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_addresses_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/addresses/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap addresses 1",
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_banners_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/banners/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap banners 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_brands_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/brands/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap brands 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_cart_items_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/cart-items/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap cart-items 1",
+      "quantity": 1,
+      "productId": 1,
+      "cartId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_carts_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/carts/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap carts 1",
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_categories_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/categories/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap categories 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_coupons_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/coupons/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap coupons 1",
+      "code": "SAVE1",
+      "discount": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_order_items_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/order-items/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap order-items 1",
+      "quantity": 1,
+      "productId": 1,
+      "orderId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_orders_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/orders/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap orders 1",
+      "total": 300,
+      "userId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_payments_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/payments/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap payments 1",
+      "total": 300,
+      "orderId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_products_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/products/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Wireless Headphones",
+      "price": 100,
+      "stock": 1,
+      "categoryId": 1,
+      "brandId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_reviews_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/reviews/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap reviews 1",
+      "rating": 2,
+      "userId": 1,
+      "productId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_ecommerce_wishlists_id",
+    "method": "PUT",
+    "path": "/api/v1/ecommerce/wishlists/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap wishlists 1",
+      "userId": 1,
+      "productId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_actors_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/actors/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Sokha Siem Reap 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_banners_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/banners/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap banners 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_comments_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/comments/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap comments 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_countries_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/countries/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap countries 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_directors_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/directors/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Sokha Siem Reap 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_favorites_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/favorites/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap favorites 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_genres_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/genres/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap genres 1"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_histories_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/histories/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap histories 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_movies_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/movies/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap movies 1",
+      "title": "Letters from Siem Reap 1",
+      "year": 2001,
+      "releaseDate": "2001-01-02",
+      "rating": 2,
+      "featured": false,
+      "views": 17,
+      "genreId": 1,
+      "countryId": 1,
+      "actorId": 1,
+      "directorId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_ratings_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/ratings/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap ratings 1",
+      "rating": 2,
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_reviews_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/reviews/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap reviews 1",
+      "rating": 2,
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_movie_watchlists_id",
+    "method": "PUT",
+    "path": "/api/v1/movie/watchlists/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Siem Reap watchlists 1",
+      "userId": 1,
+      "movieId": 1
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_roles_id",
+    "method": "PUT",
+    "path": "/api/v1/roles/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Administrator",
+      "code": "ADMIN"
+    },
+    "upload": false
+  },
+  {
+    "id": "put_api_v1_users_id",
+    "method": "PUT",
+    "path": "/api/v1/users/{id}",
+    "description": "Requires a personal sandbox key.",
+    "security": [
+      {
+        "sandbox": []
+      }
+    ],
+    "query": [],
+    "example": {
+      "status": "ACTIVE",
+      "name": "Sokha 1",
+      "username": "sokha1",
+      "email": "student1@example.com",
+      "roleId": 1
+    },
+    "upload": false
+  }
+]

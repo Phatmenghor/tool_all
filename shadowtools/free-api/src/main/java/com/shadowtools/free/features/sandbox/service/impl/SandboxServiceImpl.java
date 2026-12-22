@@ -4,7 +4,7 @@ import com.shadowtools.free.features.sandbox.service.SandboxService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.shadowtools.free.exception.ErrorCode;
-import com.shadowtools.free.features.apikeys.service.ApiKeyService;
+import com.shadowtools.free.features.auth.service.ApiKeyService;
 import com.shadowtools.free.security.SandboxAccess;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
@@ -47,6 +47,8 @@ public class SandboxServiceImpl implements SandboxService {
             require(end > old, 400, ErrorCode.INVALID_EXTENSION);
             db.update("update boxes set expires=? where id=?", end, box);
         }
+        if (path.endsWith("/usage")) return ok(keys.usage(box), 200);
+        if (path.endsWith("/statistics")) return ok(keys.statistics(box), 200);
         return ok(keys.details(box), 200);
     }
 }

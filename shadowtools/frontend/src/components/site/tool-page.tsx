@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import FreeApi from "@/components/free-api";
+import { FreeApiScreen as FreeApi } from "@/features/free-api";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { JsonLd } from "@/components/site/json-ld";
 import { ToolCard } from "@/components/site/tool-card";

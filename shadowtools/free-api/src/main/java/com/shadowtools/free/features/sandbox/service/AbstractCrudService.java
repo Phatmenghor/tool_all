@@ -8,6 +8,7 @@ import com.shadowtools.free.features.sandbox.mapper.ResourceMediaMapper;
 import com.shadowtools.free.features.sandbox.repository.ResourceRepository;
 import com.shadowtools.free.features.sandbox.repository.SeedRepository;
 import com.shadowtools.free.features.sandbox.specification.ResourceSchema;
+import com.shadowtools.free.shared.component.ResourceLabels;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import java.time.Clock;
 import java.util.Collection;
@@ -56,7 +57,7 @@ public abstract class AbstractCrudService {
                     box,
                     base,
                     id);
-        return ok(null, 200);
+        return ok(null, 200, ResourceLabels.singular(base) + " deleted successfully");
     }
 
     /** Rejects the delete (409 IN_USE) while any child resource references the record. */
@@ -95,7 +96,10 @@ public abstract class AbstractCrudService {
         ResourceMediaMapper.apply(base, row, key);
         if (password != null && !password.isEmpty()) practice.password(box, key, password);
         repository.save(box, base, key, row, limit);
-        return ok(row, id == 0 ? 201 : 200);
+        return ok(
+                row,
+                id == 0 ? 201 : 200,
+                ResourceLabels.singular(base) + (id == 0 ? " created" : " updated") + " successfully");
     }
 
     private ObjectNode validatedRow(
@@ -114,13 +118,18 @@ public abstract class AbstractCrudService {
     /** Body must be non-empty and only use writable fields. */
     private void requireKnownFields(ObjectNode b, Set<String> fields) {
         require(!b.isEmpty(), 400, ErrorCode.BODY_REQUIRED);
-        require(
-                fields.containsAll(b.properties().stream().map(Map.Entry::getKey).toList())
-                        && !b.has("id")
-                        && !b.has("createdAt")
-                        && !b.has("updatedAt"),
-                400,
-                ErrorCode.INVALID_FIELD);
+        for (var entry : b.properties()) {
+            String name = entry.getKey();
+            require(
+                    fields.contains(name)
+                            && !name.equals("id")
+                            && !name.equals("createdAt")
+                            && !name.equals("updatedAt"),
+                    400,
+                    ErrorCode.INVALID_FIELD,
+                    name,
+                    name + " is not a writable field");
+        }
     }
 
     /** Numbers must be finite, booleans real booleans, text non-blank and short. */
@@ -137,7 +146,12 @@ public abstract class AbstractCrudService {
                         value.isTextual()
                                 && !value.asText().isBlank()
                                 && value.asText().length() <= MAX_TEXT;
-            require(valid, 400, ErrorCode.INVALID_VALUE);
+            require(
+                    valid,
+                    400,
+                    ErrorCode.INVALID_VALUE,
+                    entry.getKey(),
+                    entry.getKey() + " has an invalid value");
         }
     }
 
@@ -150,7 +164,9 @@ public abstract class AbstractCrudService {
                             && ref.canConvertToLong()
                             && repository.visible(box, link.getValue()).containsKey(ref.asLong()),
                     422,
-                    ErrorCode.INVALID_RELATION);
+                    ErrorCode.INVALID_RELATION,
+                    link.getKey(),
+                    link.getKey() + " must point to an existing record");
         }
     }
 
@@ -165,7 +181,12 @@ public abstract class AbstractCrudService {
             Set<String> fields) {
         for (String field : UNIQUE_FIELDS)
             if (fields.contains(field)) {
-                require(row.has(field), 400, ErrorCode.REQUIRED_FIELD);
+                require(
+                        row.has(field),
+                        400,
+                        ErrorCode.REQUIRED_FIELD,
+                        field,
+                        field + " is required");
                 require(
                         existing.stream()
                                 .noneMatch(
@@ -176,7 +197,9 @@ public abstract class AbstractCrudService {
                                                                 .equalsIgnoreCase(
                                                                         row.path(field).asText())),
                         409,
-                        ErrorCode.DUPLICATE);
+                        ErrorCode.DUPLICATE,
+                        field,
+                        field + " already exists");
             }
     }
 }
