@@ -104,6 +104,21 @@ app:
       # PublicFeedbackController
       "[POST /api/v1/public/feedback]": {requests: 20, seconds: 60}
 
+      # AdminToolUsageController (every call is a POST with a JSON body)
+      "[POST /api/v1/admin/tool-usage/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/tool-usage/get]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/tool-usage/stats]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/tool-usage/create]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/tool-usage/update]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/tool-usage/delete]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/tool-usage/delete-all]": {requests: 20, seconds: 60}
+      "[POST /api/v1/admin/tool-usage/export]": {requests: 20, seconds: 60}
+
+      # PublicToolUsageController (track is also limited per visitor inside the service)
+      "[POST /api/v1/public/tool-usage/track]": {requests: 300, seconds: 60}
+      "[POST /api/v1/public/tool-usage/popular]": {requests: 240, seconds: 60}
+      "[POST /api/v1/public/tool-usage/trending]": {requests: 240, seconds: 60}
+
       # FreeApiProxyController
       "[GET /api/v1/api-keys]": {requests: 240, seconds: 60}
       "[POST /api/v1/api-keys]": {requests: 90, seconds: 60}
