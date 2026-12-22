@@ -1,0 +1,30 @@
+package com.shadowtools.features.usage.dto.response;
+
+import com.shadowtools.enums.UsageSource;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+/** One usage record as the admin sees it. */
+@Data
+public class ToolUsageLogResponse {
+
+    private UUID id;
+    private UUID toolId;
+    private String toolSlug;
+    private String toolName;
+    private String catalogSlug;
+    private UUID userId;
+    private String userEmail;
+    private String userName;
+    private boolean guest;
+    /** First characters of the guest hash, enough to tell guests apart. */
+    private String guestKey;
+    private UsageSource source;
+    private String openId;
+    private LocalDateTime occurredAt;
+    private boolean test;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+}
