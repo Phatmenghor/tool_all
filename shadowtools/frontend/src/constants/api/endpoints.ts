@@ -7,8 +7,6 @@ export const API_ENDPOINTS = {
     TOOLS_RECENT: "/api/v1/public/tools/recent",
     TOOL_DETAIL: (slug: string) => `/api/v1/public/tools/${slug}`,
     TOOL_RUN: (slug: string) => `/api/v1/public/tools/${slug}/run`,
-    JOB_STATUS: (id: string) => `/api/v1/public/jobs/${id}`,
-    JOB_DOWNLOAD: (id: string) => `/api/v1/public/jobs/${id}/download`,
     SETTINGS: "/api/v1/public/settings",
     SITEMAP: "/api/v1/public/sitemap",
   },

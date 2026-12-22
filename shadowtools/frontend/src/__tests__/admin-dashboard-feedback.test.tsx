@@ -9,15 +9,10 @@ const state = vi.hoisted(() => {
       isDashboardLoading: false,
       error: null,
       dashboard: {
-        users: 1234, usersLast30d: 56, jobsLast24h: 78,
-        jobsByStatus7d: { QUEUED: 1, PROCESSING: 0, COMPLETED: 15, FAILED: 5, EXPIRED: 80 },
-        topTools7d: [{ tool: "merge-pdf", jobs: 40 }, { tool: "compress-pdf", jobs: 22 }],
+        users: 1234, usersLast30d: 56,
         toolsByStatus: { READY: 100, IN_PROGRESS: 4, PLANNED: 20, BLOCKED: 1 },
-        workerTools: { "powerpoint-to-images": true }, workerReachable: true,
-        jobsDaily14d: Array.from({ length: 14 }, (_, i) => ({ date: day(i), completed: i, failed: i % 3, other: 1 })),
         signupsDaily30d: Array.from({ length: 30 }, (_, i) => ({ date: day(i % 28), count: i % 4 })),
         feedbackDaily30d: Array.from({ length: 30 }, (_, i) => ({ date: day(i % 28), count: i % 2 })),
-        avgDurationMs7d: 1530, inputBytes7d: 5 * 1024 * 1024, inputFiles7d: 321,
         feedback: { total: 9, unread: 3, pending: 4, avgRating: 4.2 },
       },
     },
@@ -62,17 +57,13 @@ describe("Admin dashboard", () => {
     render(<DashboardPage />);
     expect(screen.getByText("1,234")).toBeInTheDocument();
     expect(screen.getByText("+56 in 30 days")).toBeInTheDocument();
-    expect(screen.getByText("95.0%")).toBeInTheDocument(); // (15 completed + 80 expired) / (95 + 5 failed)
-    expect(screen.getByText("1.5 s")).toBeInTheDocument();
-    expect(screen.getByText("321 files · 5.0 MB")).toBeInTheDocument();
-    expect(screen.getByText("Slide renderer available")).toBeInTheDocument();
-    expect(screen.getByText("Online")).toBeInTheDocument();
+    expect(screen.getByText("4 in progress · 20 planned")).toBeInTheDocument(); // live tools tile hint
     expect(screen.getByText("4 pending review")).toBeInTheDocument();
   });
 
   it("has the chart cards, each with a table view, and the latest feedback", () => {
     render(<DashboardPage />);
-    for (const t of ["Jobs per day", "Most used tools", "New users", "Feedback received", "Tool catalog", "Feedback review", "Ratings", "Latest feedback"]) {
+    for (const t of ["New users", "Feedback received", "Tool catalog", "Feedback review", "Ratings", "Latest feedback"]) {
       expect(screen.getByRole("heading", { name: t })).toBeInTheDocument();
     }
     expect(screen.getByText("Slow on big files")).toBeInTheDocument();
