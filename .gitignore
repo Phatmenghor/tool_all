@@ -47,3 +47,6 @@ tmp/
 movie/backend/storage/
 resource-storage/storage/
 movie/docs/evidence/target/
+
+# agent worktrees
+.claude/worktrees/
