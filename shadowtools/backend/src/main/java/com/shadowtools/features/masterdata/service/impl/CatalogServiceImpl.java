@@ -41,7 +41,6 @@ import com.shadowtools.features.masterdata.service.ToolContentService;
 import com.shadowtools.features.masterdata.component.ToolUsability;
 import com.shadowtools.features.masterdata.specification.CatalogSpecification;
 import com.shadowtools.features.masterdata.specification.ToolSpecification;
-import com.shadowtools.features.middleware.worker.component.WorkerClient;
 import com.shadowtools.shared.constants.CacheNames;
 import com.shadowtools.shared.dto.PaginationResponse;
 import com.shadowtools.shared.mapper.PaginationMapper;
@@ -92,7 +91,6 @@ public class CatalogServiceImpl implements CatalogService {
     private final CatalogTranslationRepository catalogTranslationRepository;
     private final ToolTranslationRepository toolTranslationRepository;
     private final PaginationMapper paginationMapper;
-    private final WorkerClient workerClient;
     private final ToolUsability toolUsability;
     private final ObjectMapper mapper;
     private final AppProperties props;
@@ -162,7 +160,6 @@ public class CatalogServiceImpl implements CatalogService {
                         base.getSort().and(Sort.by(Sort.Direction.ASC, "id")));
         Page<ToolDefinition> page =
                 toolRepository.findAll(ToolSpecification.filter(f, admin), pageable);
-        Map<String, Boolean> avail = workerClient.availableTools();
         Map<UUID, ToolTranslation> tt = admin ? Map.of() : toolTranslations(locale);
         Map<UUID, CatalogTranslation> ct = admin ? Map.of() : catTranslations(locale);
         return paginationMapper.toPaginationResponse(
@@ -173,7 +170,6 @@ public class CatalogServiceImpl implements CatalogService {
                                         t ->
                                                 tool(
                                                         t,
-                                                        avail,
                                                         admin,
                                                         tt.get(t.getId()),
                                                         ct.get(t.getCatalog().getId())))
@@ -189,13 +185,12 @@ public class CatalogServiceImpl implements CatalogService {
     @Override
     @Cacheable(cacheNames = CacheNames.TOOL_DETAIL, key = "#slug + ':' + #locale", sync = true)
     public ToolDetail getTool(String slug, String locale) {
-        Map<String, Boolean> avail = workerClient.availableTools();
         ToolDefinition t =
                 catalogLookup
                         .firstBySlug(slug)
                         .filter(x -> toolUsability.isPubliclyConfigured(x))
                         .orElseThrow(CatalogLookup::toolNotFound);
-        return buildToolDetail(t, slug, locale, avail);
+        return buildToolDetail(t, slug, locale);
     }
 
     @Override
@@ -203,17 +198,17 @@ public class CatalogServiceImpl implements CatalogService {
         // deliberately NO active / enabled / published / archived / catalog / status filter: staff
         // may preview anything that is not deleted
         ToolDefinition t = catalogLookup.requirePreviewTool(slug);
-        return buildToolDetail(t, slug, locale, workerClient.availableTools());
+        return buildToolDetail(t, slug, locale);
     }
 
     private ToolDetail buildToolDetail(
-            ToolDefinition t, String slug, String locale, Map<String, Boolean> avail) {
+            ToolDefinition t, String slug, String locale) {
         Map<UUID, ToolTranslation> tt = toolTranslations(locale);
         Map<UUID, CatalogTranslation> ct = catTranslations(locale);
         JsonNode def = readDefinition(t);
         JsonNode presetOptions = readPresetOptions(t);
         String presetOfSlug = t.getPresetOf() != null ? t.getPresetOf().getSlug() : null;
-        List<ToolSummary> related = relatedTools(t, avail, tt, ct);
+        List<ToolSummary> related = relatedTools(t, tt, ct);
         String canonical = props.getSite().getPublicUrl() + "/" + slug;
         ToolTranslation tr = tt.get(t.getId());
         String seoTitle = nonBlank(tr != null ? tr.getSeoTitle() : null, t.getSeoTitle());
@@ -222,7 +217,7 @@ public class CatalogServiceImpl implements CatalogService {
         String kw = nonBlank(tr != null ? tr.getKeywords() : null, t.getKeywords());
         String limitations = nonBlank(tr != null ? tr.getLimitations() : null, t.getLimitations());
         return new ToolDetail(
-                tool(t, avail, false, tr, ct.get(t.getCatalog().getId())),
+                tool(t, false, tr, ct.get(t.getCatalog().getId())),
                 def,
                 limitations,
                 seoTitle,
@@ -258,7 +253,6 @@ public class CatalogServiceImpl implements CatalogService {
 
     private List<ToolSummary> relatedTools(
             ToolDefinition t,
-            Map<String, Boolean> avail,
             Map<UUID, ToolTranslation> tt,
             Map<UUID, CatalogTranslation> ct) {
         List<String> slugs =
@@ -272,12 +266,12 @@ public class CatalogServiceImpl implements CatalogService {
                         .findByCatalogIdAndSlugInAndIsDeletedFalseAndActiveTrue(
                                 t.getCatalog().getId(), slugs)
                         .stream()
-                        .filter(x -> toolUsability.isPubliclyVisibleAndUsable(x, avail))
+                        .filter(x -> toolUsability.isPubliclyVisibleAndUsable(x))
                         .collect(Collectors.toMap(ToolDefinition::getSlug, x -> x, (a, b) -> a));
         return slugs.stream()
                 .map(bySlug::get)
                 .filter(Objects::nonNull)
-                .map(x -> tool(x, avail, false, tt.get(x.getId()), ct.get(x.getCatalog().getId())))
+                .map(x -> tool(x, false, tt.get(x.getId()), ct.get(x.getCatalog().getId())))
                 .toList();
     }
 
@@ -290,11 +284,10 @@ public class CatalogServiceImpl implements CatalogService {
     @Override
     @Cacheable(cacheNames = CacheNames.POPULAR_TOOLS, key = "#limit + ':' + #locale", sync = true)
     public List<ToolSummary> getPopular(int limit, String locale) {
-        Map<String, Boolean> avail = workerClient.availableTools();
         Map<UUID, ToolTranslation> tt = toolTranslations(locale);
         Map<UUID, CatalogTranslation> ct = catTranslations(locale);
         return toolRepository.findPopular(ToolSpecification.USABLE, PageRequest.of(0, clamp(limit))).stream()
-                .map(t -> tool(t, avail, false, tt.get(t.getId()), ct.get(t.getCatalog().getId())))
+                .map(t -> tool(t, false, tt.get(t.getId()), ct.get(t.getCatalog().getId())))
                 .toList();
     }
 
@@ -307,11 +300,10 @@ public class CatalogServiceImpl implements CatalogService {
     @Override
     @Cacheable(cacheNames = CacheNames.RECENT_TOOLS, key = "#limit + ':' + #locale", sync = true)
     public List<ToolSummary> getRecent(int limit, String locale) {
-        Map<String, Boolean> avail = workerClient.availableTools();
         Map<UUID, ToolTranslation> tt = toolTranslations(locale);
         Map<UUID, CatalogTranslation> ct = catTranslations(locale);
         return toolRepository.findRecent(ToolSpecification.USABLE, PageRequest.of(0, clamp(limit))).stream()
-                .map(t -> tool(t, avail, false, tt.get(t.getId()), ct.get(t.getCatalog().getId())))
+                .map(t -> tool(t, false, tt.get(t.getId()), ct.get(t.getCatalog().getId())))
                 .toList();
     }
 
@@ -372,7 +364,7 @@ public class CatalogServiceImpl implements CatalogService {
     @Transactional(readOnly = true)
     public ToolSummary getToolById(UUID id) {
         ToolDefinition t = catalogLookup.requireTool(id);
-        return tool(t, workerClient.availableTools(), true);
+        return tool(t, true);
     }
 
     @Override
@@ -471,17 +463,16 @@ public class CatalogServiceImpl implements CatalogService {
         return catalogMapper.toSummary(c, counts, admin, tr);
     }
 
-    private ToolSummary tool(ToolDefinition t, Map<String, Boolean> avail, boolean admin) {
-        return tool(t, avail, admin, null, null);
+    private ToolSummary tool(ToolDefinition t, boolean admin) {
+        return tool(t, admin, null, null);
     }
 
     private ToolSummary tool(
             ToolDefinition t,
-            Map<String, Boolean> avail,
             boolean admin,
             ToolTranslation tr,
             CatalogTranslation ctr) {
-        return catalogMapper.toSummary(t, avail, admin, tr, ctr);
+        return catalogMapper.toSummary(t, admin, tr, ctr);
     }
 
     private static String iso(LocalDateTime t) {

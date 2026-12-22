@@ -1,8 +1,5 @@
 package com.shadowtools.features.masterdata.controller;
 
-import com.shadowtools.features.jobs.dto.request.JobSubmitRequest;
-import com.shadowtools.features.jobs.dto.response.JobResponse;
-import com.shadowtools.features.jobs.service.JobService;
 import com.shadowtools.features.masterdata.dto.filter.ToolFilterRequest;
 import com.shadowtools.features.masterdata.dto.request.ToolCreateRequest;
 import com.shadowtools.features.masterdata.dto.request.ToolTranslationsUpdateRequest;
@@ -48,7 +45,6 @@ public class AdminToolController {
 
     private final AdminService adminService;
     private final CatalogService catalogService;
-    private final JobService jobService;
 
     @PostMapping("/all")
     public ResponseEntity<ApiResponse<PaginationResponse<ToolSummary>>> tools(
@@ -72,21 +68,6 @@ public class AdminToolController {
                 ApiResponse.success(
                         "Tool preview retrieved successfully",
                         adminService.previewTool(slug, LocaleQuery.resolve(null, acceptLang))));
-    }
-
-    @PostMapping(value = "/preview/jobs", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ApiResponse<JobResponse>> previewJob(
-            @Valid @ModelAttribute JobSubmitRequest body, HttpServletRequest request) {
-        JobResponse job =
-                jobService.submitPreview(
-                        body.getTool(),
-                        body.filesOrEmpty(),
-                        body.getOptions(),
-                        body.getExtraName(),
-                        body.getExtra(),
-                        ClientIpUtils.getClientIp(request));
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Preview processing completed", job));
     }
 
     @PostMapping

@@ -1,34 +1,25 @@
 package com.shadowtools.support;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
-import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
-import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Map;
 import java.util.UUID;
 
 /**
- * Full-stack tests: real Spring context + Flyway schema (H2 PostgreSQL mode) + real JWT security +
- * a stub of the Python worker.
+ * Full-stack tests: real Spring context + Flyway schema (H2 PostgreSQL mode) + real JWT security.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -38,24 +29,6 @@ public abstract class AbstractApiTest {
 
     public static final String ADMIN_EMAIL = "phatmenghor19@gmail.com";
     public static final String ADMIN_PASSWORD = "88889999";
-    public static final String WORKER_KEY = "test-worker-key-0123456789abcdef-0123456789";
-
-    protected static final StubHttpServer WORKER = new StubHttpServer();
-    protected static final Path RESULT_DIR;
-
-    static {
-        try {
-            RESULT_DIR = Files.createTempDirectory("st-results");
-        } catch (Exception e) {
-            throw new IllegalStateException(e);
-        }
-    }
-
-    @DynamicPropertySource
-    static void props(DynamicPropertyRegistry r) {
-        r.add("app.worker.base-url", WORKER::baseUrl);
-        r.add("app.storage.dir", RESULT_DIR::toString);
-    }
 
     @Autowired protected MockMvc mvc;
     @Autowired protected ObjectMapper json;
@@ -63,22 +36,8 @@ public abstract class AbstractApiTest {
     protected String adminToken;
 
     @BeforeEach
-    void resetWorker() throws Exception {
-        WORKER.requests.clear();
-        WORKER.respond(WorkerStubs.rendererUnavailable());
+    void signInAdmin() throws Exception {
         if (adminToken == null) adminToken = login(ADMIN_EMAIL, ADMIN_PASSWORD);
-    }
-
-    /**
-     * The catalog now serves every tool in the browser, but the worker job pipeline still has to be tested.
-     * This runs one tool through the worker for a test; undo it with {@link #useBrowserStrategy(String)}.
-     */
-    protected void useWorkerStrategy(String slug) {
-        jdbc.update("UPDATE tool_definitions SET strategy = 'SERVER_WORKER' WHERE slug = ?", slug);
-    }
-
-    protected void useBrowserStrategy(String slug) {
-        jdbc.update("UPDATE tool_definitions SET strategy = 'CLIENT_SIDE' WHERE slug = ?", slug);
     }
 
     protected String login(String email, String password) throws Exception {
@@ -157,34 +116,6 @@ public abstract class AbstractApiTest {
         return UUID.randomUUID().toString().substring(0, 8);
     }
 
-    protected MockMultipartFile presentation() throws Exception {
-        byte[] data =
-                Files.readAllBytes(
-                        Path.of("../testing/fixtures/office/sample.pptx"));
-        return new MockMultipartFile("files", "slides.pptx", "application/octet-stream", data);
-    }
-
-    protected MockMultipartFile pdf(String name) {
-        return new MockMultipartFile("files", name, "application/pdf", "%PDF-1.4 fake".getBytes());
-    }
-
-    protected MockHttpServletRequestBuilder job(
-            String tool, String options, String ip, MockMultipartFile... files) {
-        MockMultipartHttpServletRequestBuilder b = multipart("/api/v1/public/jobs");
-        b.param("tool", tool);
-        if (options != null) b.param("options", options);
-        for (MockMultipartFile f : files) b.file(f);
-        MockHttpServletRequestBuilder out = b;
-        if (ip != null)
-            out =
-                    b.with(
-                            r -> {
-                                r.setRemoteAddr(ip);
-                                return r;
-                            });
-        return out;
-    }
-
     /** Finds a tool's id through the admin API. */
     protected String toolId(String slug) throws Exception {
         MvcResult r =
@@ -198,10 +129,5 @@ public abstract class AbstractApiTest {
         for (JsonNode n : body(r).path("data").path("content"))
             if (n.path("slug").asText().equals(slug)) return n.path("id").asText();
         throw new IllegalStateException("tool not found: " + slug);
-    }
-
-    @AfterAll
-    static void noop() {
-        /* the stub server lives for the JVM, shared by all test classes */
     }
 }

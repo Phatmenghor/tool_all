@@ -7,7 +7,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.config.AppProperties;
 import com.shadowtools.support.AbstractApiTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -141,7 +140,7 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @Test
-    void usabilityFollowsStatusAndWorkerAvailability() throws Exception {
+    void usabilityFollowsStatusAndEngineAvailability() throws Exception {
         JsonNode tools =
                 body(mvc.perform(
                                         post("/api/v1/public/tools/all")
@@ -153,7 +152,7 @@ class CatalogApiTest extends AbstractApiTest {
                         .path("content");
         Map<String, Boolean> usable = new HashMap<>();
         for (JsonNode t : tools) usable.put(t.path("slug").asText(), t.path("usable").asBoolean());
-        assertThat(usable.get("merge-pdf")).isTrue(); // implemented + worker reports it
+        assertThat(usable.get("merge-pdf")).isTrue(); // implemented + engine listed in the client manifest
         assertThat(usable)
                 .doesNotContainKey("summarize-pdf"); // ENGINE_UNAVAILABLE tools are not listed
     }
@@ -456,7 +455,7 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     /**
-     * catalog slug -> {CLIENT_SIDE, SERVER_WORKER} after flagship catalog curation (V45, V46, V52).
+     * catalog slug -> {CLIENT_SIDE, SERVER_API} after flagship catalog curation (V45, V46, V52).
      */
     private static final Map<String, int[]> STRATEGY_BY_CATALOG =
             Map.ofEntries(
@@ -501,8 +500,7 @@ class CatalogApiTest extends AbstractApiTest {
                 else if ("SERVER_API".equals(strategy)) {
                     assertThat(n.path("slug").asText()).isEqualTo("free-api");
                     c[1]++;
-                } else if ("SERVER_WORKER".equals(strategy)) c[1]++;
-                else
+                } else
                     throw new AssertionError(
                             n.path("slug").asText() + " has unexpected strategy " + strategy);
                 seen++;
@@ -703,9 +701,6 @@ class CatalogApiTest extends AbstractApiTest {
     @Autowired
     JdbcTemplate jdbc;
 
-    @Autowired
-    AppProperties appProperties;
-
     /**
      * Runs the real V32 migration statements against rows that still hold the old single-file
      * definition.
@@ -757,24 +752,5 @@ class CatalogApiTest extends AbstractApiTest {
                                         + " 'rotate-pdf'",
                                 String.class))
                 .isEqualTo(rotateBefore); // not a multi-file tool
-    }
-
-    @Test
-    void publicLimitsEndpointMatchesConfiguredBackendLimits() throws Exception {
-        JsonNode limits =
-                body(mvc.perform(get("/api/v1/public/limits"))
-                                .andExpect(status().isOk())
-                                .andReturn())
-                        .path("data");
-        assertThat(limits.path("maxFileMb").asInt())
-                .isEqualTo(appProperties.getLimits().getMaxFileMb());
-        assertThat(limits.path("maxBatchMb").asInt())
-                .isEqualTo(appProperties.getLimits().getMaxBatchMb());
-        assertThat(limits.path("maxBatchOutputMb").asInt())
-                .isEqualTo(appProperties.getLimits().getMaxBatchOutputMb());
-        assertThat(limits.path("maxPages").asInt())
-                .isEqualTo(appProperties.getLimits().getMaxPages());
-        assertThat(limits.path("batchEnabled").asBoolean())
-                .isEqualTo(appProperties.getLimits().getBatchEnabled());
     }
 }

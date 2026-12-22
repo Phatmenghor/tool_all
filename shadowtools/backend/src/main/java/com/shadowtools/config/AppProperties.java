@@ -5,7 +5,6 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -20,11 +19,8 @@ import org.springframework.validation.annotation.Validated;
 public class AppProperties {
 
     @Valid @NotNull private Init init;
-    @Valid @NotNull private Worker worker;
-    @Valid @NotNull private Storage storage;
     @Valid @NotNull private Media media;
     @Valid @NotNull private Site site;
-    @Valid @NotNull private Limits limits;
 
     /** Configures the optional initial administrator account. */
     @Getter
@@ -33,45 +29,6 @@ public class AppProperties {
         @NotNull private Boolean createAdmin;
         @NotBlank @Email private String adminEmail;
         @NotBlank private String adminPassword;
-    }
-
-    /** Configures connections to the processing worker and its health cache. */
-    @Getter
-    @Setter
-    public static class Worker {
-        /** Base URL of the Python worker (internal network only). */
-        @NotBlank private String baseUrl;
-
-        /**
-         * Shared secret sent as X-Worker-Key. Required (>= 32 chars) - the app refuses to start
-         * without it.
-         */
-        @NotBlank
-        @Size(min = 32, message = "WORKER_API_KEY must be at least 32 characters")
-        private String apiKey;
-
-        @NotNull
-        @Min(1)
-        private Integer timeoutSeconds;
-
-        @NotNull
-        @Min(0)
-        private Integer healthCacheSeconds;
-    }
-
-    /** Configures private job-result storage and retention. */
-    @Getter
-    @Setter
-    public static class Storage {
-        /**
-         * Private directory for result files. Never served statically; downloads go through a token
-         * check.
-         */
-        @NotBlank private String dir;
-
-        @NotNull
-        @Min(1)
-        private Integer ttlMinutes;
     }
 
     /**
@@ -106,38 +63,6 @@ public class AppProperties {
         @NotNull
         @Min(1)
         private Integer maxFileMb;
-    }
-
-    /** Global technical limits for uploads (there are no plans: every visitor gets the same). */
-    @Getter
-    @Setter
-    public static class Limits {
-        @NotNull
-        @Min(1)
-        private Integer maxFileMb;
-
-        @NotNull
-        @Min(1)
-        private Integer maxPages;
-
-        @NotNull
-        @Min(1)
-        private Integer maxDpi;
-
-        @NotNull private Boolean batchEnabled;
-
-        /**
-         * Ceiling for the combined size of all files in one multi-file job (each file is still
-         * bound by maxFileMb).
-         */
-        @NotNull
-        @Min(1)
-        private Integer maxBatchMb;
-
-        /** Ceiling for one multi-file job's total result (zip) size. */
-        @NotNull
-        @Min(1)
-        private Integer maxBatchOutputMb;
     }
 
     /** Configures the public frontend URL and anonymous visitor identifier salt. */

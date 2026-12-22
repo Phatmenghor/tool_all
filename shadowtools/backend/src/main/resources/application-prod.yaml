@@ -1,4 +1,4 @@
-# Production requires DB_PASSWORD, JWT_SECRET, WORKER_API_KEY, IP_HASH_SALT and MEDIA_KEY.
+# Production requires DB_PASSWORD, JWT_SECRET, IP_HASH_SALT and MEDIA_KEY.
 spring:
   application:
     name: shadowtools-backend
@@ -101,14 +101,6 @@ app:
   free-api:
     internal-url: "${FREE_INTERNAL_URL:http://localhost:8082}"
     bridge: "${FREE_BRIDGE:}"
-  worker:
-    base-url: "${WORKER_URL:http://localhost:8090}"
-    api-key: "${WORKER_API_KEY:}"
-    timeout-seconds: 150
-    health-cache-seconds: 20
-  storage:
-    dir: /var/lib/shadowtools/results
-    ttl-minutes: 30
   media:
     middleware-url: "${MEDIA_MIDDLEWARE_URL:http://localhost:8390}"
     project: "${MEDIA_PROJECT:shadowtools}"
@@ -117,13 +109,6 @@ app:
     connect-timeout-ms: 2000
     read-timeout-ms: 10000
     max-file-mb: 5
-  limits:
-    max-file-mb: 100
-    max-pages: 200
-    max-dpi: 300
-    batch-enabled: true
-    max-batch-mb: 400
-    max-batch-output-mb: 600
   mail:
     from: "${MAIL_FROM:ShadowTools <noreply@shadowtools.local>}"
   oauth:

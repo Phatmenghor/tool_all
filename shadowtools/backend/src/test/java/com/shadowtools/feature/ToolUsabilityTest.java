@@ -17,7 +17,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -77,23 +76,22 @@ class ToolUsabilityTest extends AbstractApiTest {
         base.setPublished(true);
         base.setArchived(false);
 
-        Map<String, Boolean> emptyWorker = Map.of();
-        assertThat(toolUsability.isPubliclyVisibleAndUsable(base, emptyWorker)).isTrue();
+        assertThat(toolUsability.isPubliclyVisibleAndUsable(base)).isTrue();
 
         base.setEnabled(false);
-        assertThat(toolUsability.isPubliclyVisibleAndUsable(base, emptyWorker)).isFalse();
+        assertThat(toolUsability.isPubliclyVisibleAndUsable(base)).isFalse();
         base.setEnabled(true);
 
         base.setPublished(false);
-        assertThat(toolUsability.isPubliclyVisibleAndUsable(base, emptyWorker)).isFalse();
+        assertThat(toolUsability.isPubliclyVisibleAndUsable(base)).isFalse();
         base.setPublished(true);
 
         base.setArchived(true);
-        assertThat(toolUsability.isPubliclyVisibleAndUsable(base, emptyWorker)).isFalse();
+        assertThat(toolUsability.isPubliclyVisibleAndUsable(base)).isFalse();
         base.setArchived(false);
 
         cat.setStatus(CatalogStatus.DISABLED);
-        assertThat(toolUsability.isPubliclyVisibleAndUsable(base, emptyWorker)).isFalse();
+        assertThat(toolUsability.isPubliclyVisibleAndUsable(base)).isFalse();
         cat.setStatus(CatalogStatus.ACTIVE);
 
         // Preset inherits parent engine availability
@@ -108,7 +106,7 @@ class ToolUsabilityTest extends AbstractApiTest {
         preset.setPublished(true);
         preset.setArchived(false);
         assertThat(toolUsability.effectiveEngineCode(preset)).isEqualTo("merge-pdf");
-        assertThat(toolUsability.isPubliclyVisibleAndUsable(preset, emptyWorker)).isTrue();
+        assertThat(toolUsability.isPubliclyVisibleAndUsable(preset)).isTrue();
     }
 
     @Test

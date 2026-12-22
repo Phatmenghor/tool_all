@@ -26,8 +26,8 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Tool and catalog list items. They mix entity fields with live context (worker availability,
- * translations, admin-only audit fields), so the mapping is written out here once and shared by
+ * Tool and catalog list items. They mix entity fields with live context (translations,
+ * , admin-only audit fields), so the mapping is written out here once and shared by
  * every catalog service.
  */
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
@@ -36,12 +36,11 @@ public abstract class CatalogMapper {
     @Autowired protected ToolUsability toolUsability;
 
     /**
-     * @param avail live worker availability; @param tr / ctr locale texts (null = base language);
+     * @param tr / ctr locale texts (null = base language);
      *     audit fields only for admins
      */
     public ToolSummary toSummary(
             ToolDefinition t,
-            Map<String, Boolean> avail,
             boolean admin,
             ToolTranslation tr,
             CatalogTranslation ctr) {
@@ -57,7 +56,7 @@ public abstract class CatalogMapper {
                 toolUsability.effectiveStrategy(t),
                 toolUsability.effectiveEngineCode(t),
                 t.getStatus(),
-                toolUsability.isPubliclyVisibleAndUsable(t, avail),
+                toolUsability.isPubliclyVisibleAndUsable(t),
                 admin ? t.getCreatedAt() : null,
                 admin ? t.getUpdatedAt() : null,
                 admin ? t.getCreatedBy() : null,

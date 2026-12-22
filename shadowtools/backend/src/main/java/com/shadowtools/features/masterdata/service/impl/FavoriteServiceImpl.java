@@ -8,7 +8,6 @@ import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.repository.FavoriteToolRepository;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.masterdata.service.FavoriteService;
-import com.shadowtools.features.middleware.worker.component.WorkerClient;
 import com.shadowtools.security.SecurityUtils;
 import java.util.List;
 import java.util.Map;
@@ -26,17 +25,15 @@ public class FavoriteServiceImpl implements FavoriteService {
     private final FavoriteToolRepository favoriteRepository;
     private final ToolDefinitionRepository toolRepository;
     private final SecurityUtils securityUtils;
-    private final WorkerClient workerClient;
     private final CatalogMapper catalogMapper;
 
     @Override
     @Transactional(readOnly = true)
     public List<ToolSummary> list() {
-        Map<String, Boolean> avail = workerClient.availableTools();
         return favoriteRepository
                 .findByUserIdOrderByCreatedAtDesc(securityUtils.currentUserId())
                 .stream()
-                .map(f -> catalogMapper.toSummary(f.getTool(), avail, false, null, null))
+                .map(f -> catalogMapper.toSummary(f.getTool(), false, null, null))
                 .toList();
     }
 
@@ -53,7 +50,7 @@ public class FavoriteServiceImpl implements FavoriteService {
             f.setTool(tool);
             favoriteRepository.save(f);
         }
-        return catalogMapper.toSummary(tool, workerClient.availableTools(), false, null, null);
+        return catalogMapper.toSummary(tool, false, null, null);
     }
 
     @Override

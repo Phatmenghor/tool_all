@@ -5,9 +5,9 @@ public final class ToolStrategies {
 
     private ToolStrategies() {}
 
-    public static final String SERVER_WORKER = "SERVER_WORKER";
-    public static final String HYBRID = "HYBRID";
+    /** Runs in the visitor's browser; the engine is listed in the client manifest. */
     public static final String CLIENT_SIDE = "CLIENT_SIDE";
+
+    /** Runs through the free-api service. */
     public static final String SERVER_API = "SERVER_API";
-    public static final String JAVA_BACKEND = "JAVA_BACKEND";
 }

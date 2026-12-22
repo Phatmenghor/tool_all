@@ -12,7 +12,6 @@ app:
       "[POST /api/v1/admin/tools/all]": {requests: 240, seconds: 60}
       "[GET /api/v1/admin/tools/{id}]": {requests: 240, seconds: 60}
       "[GET /api/v1/admin/tools/preview/{slug}]": {requests: 240, seconds: 60}
-      "[POST /api/v1/admin/tools/preview/jobs]": {requests: 20, seconds: 60}
       "[POST /api/v1/admin/tools]": {requests: 90, seconds: 60}
       "[PUT /api/v1/admin/tools/{id}]": {requests: 90, seconds: 60}
       "[PUT /api/v1/admin/tools/{id}/translations]": {requests: 90, seconds: 60}
@@ -71,7 +70,6 @@ app:
       "[GET /api/v1/account/favorites]": {requests: 240, seconds: 60}
       "[PUT /api/v1/account/favorites/{toolId}]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/account/favorites/{toolId}]": {requests: 90, seconds: 60}
-      "[POST /api/v1/account/jobs/all]": {requests: 240, seconds: 60}
 
       # PublicCatalogController
       "[GET /api/v1/public/catalogs]": {requests: 240, seconds: 60}
@@ -122,9 +120,6 @@ app:
       "[DELETE /api/v1/admin/free-api]": {requests: 90, seconds: 60}
 
       # PublicJobController
-      "[POST /api/v1/public/jobs]": {requests: 20, seconds: 60}
-      "[GET /api/v1/public/jobs/{id}]": {requests: 240, seconds: 60}
-      "[GET /api/v1/public/jobs/{id}/download]": {requests: 240, seconds: 60}
 
       # MediaController
       "[POST /api/v1/files/upload]": {requests: 20, seconds: 60}
