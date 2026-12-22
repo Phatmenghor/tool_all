@@ -1,4 +1,4 @@
-/* One-time export: builds shadowtools-backend/src/main/resources/catalog/tool-content-seed.json from the frontend's built-in guide copy
+/* One-time export: builds shadowtools-backend/seed-history/catalog/tool-content-seed.json from the frontend's built-in guide copy
  * (src/lib/tool-guide.ts + guide.* messages) for EVERY catalog tool in EN and KH, plus the client engines' input label / placeholder / examples.
  * Run BEFORE deleting tool-guide.ts:  npx tsx scripts/export-tool-content-seed.mjs */
 import fs from "node:fs";
@@ -11,7 +11,7 @@ const caseConverter = (await import("../src/tools/engines/case-converter.ts")).d
 const percentageCalculator = (await import("../src/tools/engines/percentage-calculator.ts")).default;
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const CATALOG = process.env.CATALOG_DIR || path.resolve(here, "../../backend/src/main/resources/catalog");
+const CATALOG = process.env.CATALOG_DIR || path.resolve(here, "../../backend/seed-history/catalog");
 const OUT = path.join(CATALOG, "tool-content-seed.json");
 
 const read = (f) => JSON.parse(fs.readFileSync(path.join(CATALOG, f), "utf8"));

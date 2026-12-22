@@ -6,7 +6,7 @@ import { ArrowRight, BookOpen, CircleHelp, Info, ShieldCheck } from "lucide-reac
 import { AppBadge, AppCard } from "@/components/custom";
 import { GuideCollapsible } from "@/components/site/guide-collapsible";
 import { translator, type Locale } from "@/i18n";
-import { ToolDefinitionJson } from "@/types/catalog";
+import { ToolDefinitionJson } from "@/features/catalogs";
 
 export interface ToolSectionItem {
   id: string;

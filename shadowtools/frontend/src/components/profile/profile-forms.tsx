@@ -14,17 +14,17 @@ import { showToast } from "@/components/shared/common/show-toast";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { getFieldError } from "@/utils/common/get-field-error";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { Pill, SignInPill, useSignInRows } from "@/components/profile/sign-in-badges";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { changePasswordService, getProfileService, updateProfileService } from "@/redux/features/auth/store/thunks/auth-thunks";
+import { changePasswordService, getProfileService, updateProfileService } from "@/features/auth/store/thunks/auth-thunks";
 import {
   ChangePasswordFormData,
   ProfileFormData,
   changePasswordSchema,
   setPasswordSchema,
   profileSchema,
-} from "@/redux/features/auth/store/models/schema/auth-schema";
+} from "@/features/auth/store/models/schema/auth-schema";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 
 function Card({ title, hint, action, children }: { title: string; hint?: string; action?: ReactNode; children: ReactNode }) {

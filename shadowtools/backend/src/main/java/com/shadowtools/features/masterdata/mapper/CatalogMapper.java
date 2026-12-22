@@ -2,15 +2,15 @@ package com.shadowtools.features.masterdata.mapper;
 
 import static com.shadowtools.shared.utils.OptionalText.nonBlank;
 
-import com.shadowtools.features.masterdata.dto.response.CategorySummary;
+import com.shadowtools.features.masterdata.dto.response.CatalogSummary;
 import com.shadowtools.features.masterdata.dto.response.ToolSummary;
-import com.shadowtools.features.masterdata.models.CategoryTranslation;
-import com.shadowtools.features.masterdata.models.ToolCategory;
+import com.shadowtools.features.masterdata.models.CatalogTranslation;
+import com.shadowtools.features.masterdata.models.ToolCatalog;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.models.ToolTranslation;
 import com.shadowtools.features.masterdata.component.ToolUsability;
-import com.shadowtools.features.masterdata.dto.request.CategoryCreateRequest;
-import com.shadowtools.features.masterdata.dto.request.CategoryUpdateRequest;
+import com.shadowtools.features.masterdata.dto.request.CatalogCreateRequest;
+import com.shadowtools.features.masterdata.dto.request.CatalogUpdateRequest;
 import com.shadowtools.features.masterdata.dto.request.ToolCreateRequest;
 import com.shadowtools.features.masterdata.dto.request.ToolUpdateRequest;
 import com.shadowtools.features.masterdata.dto.response.ToolTranslationDto;
@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Tool and category list items. They mix entity fields with live context (worker availability,
+ * Tool and catalog list items. They mix entity fields with live context (worker availability,
  * translations, admin-only audit fields), so the mapping is written out here once and shared by
  * every catalog service.
  */
@@ -44,15 +44,15 @@ public abstract class CatalogMapper {
             Map<String, Boolean> avail,
             boolean admin,
             ToolTranslation tr,
-            CategoryTranslation ctr) {
+            CatalogTranslation ctr) {
         return new ToolSummary(
                 t.getId(),
                 t.getCode(),
                 nonBlank(tr != null ? tr.getName() : null, t.getName()),
                 t.getSlug(),
-                t.getCategory().getSlug(),
-                nonBlank(ctr != null ? ctr.getName() : null, t.getCategory().getName()),
-                t.getCategory().getIcon(),
+                t.getCatalog().getSlug(),
+                nonBlank(ctr != null ? ctr.getName() : null, t.getCatalog().getName()),
+                t.getCatalog().getIcon(),
                 nonBlank(tr != null ? tr.getShortDescription() : null, t.getShortDescription()),
                 toolUsability.effectiveStrategy(t),
                 toolUsability.effectiveEngineCode(t),
@@ -65,12 +65,12 @@ public abstract class CatalogMapper {
     }
 
     /**
-     * @param counts per category: {planned, implemented} tool counts
+     * @param counts per catalog: {planned, implemented} tool counts
      */
-    public CategorySummary toSummary(
-            ToolCategory c, Map<UUID, int[]> counts, boolean admin, CategoryTranslation tr) {
+    public CatalogSummary toSummary(
+            ToolCatalog c, Map<UUID, int[]> counts, boolean admin, CatalogTranslation tr) {
         int[] k = counts.getOrDefault(c.getId(), new int[] {0, 0});
-        return new CategorySummary(
+        return new CatalogSummary(
                 c.getId(),
                 c.getCode(),
                 nonBlank(tr != null ? tr.getName() : null, c.getName()),
@@ -89,22 +89,22 @@ public abstract class CatalogMapper {
                 admin ? c.getUpdatedBy() : null);
     }
 
-    /** New category from the request; code, sort order and parent are set by the editor. */
+    /** New catalog from the request; code, sort order and parent are set by the editor. */
     @Mapping(target = "status", defaultValue = "PLANNED")
-    public abstract ToolCategory toEntity(CategoryCreateRequest request);
+    public abstract ToolCatalog toEntity(CatalogCreateRequest request);
 
     /** Applies only the supplied fields (blank text arrives as null thanks to global trimming). */
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     public abstract void updateEntity(
-            CategoryUpdateRequest request, @MappingTarget ToolCategory category);
+            CatalogUpdateRequest request, @MappingTarget ToolCatalog catalog);
 
-    /** New tool from the request; category, code, strategy and status are set by the editor. */
-    @Mapping(target = "category", ignore = true)
+    /** New tool from the request; catalog, code, strategy and status are set by the editor. */
+    @Mapping(target = "catalog", ignore = true)
     public abstract ToolDefinition toEntity(ToolCreateRequest request);
 
-    /** Name and description only; category, slug and status need checks and stay in the editor. */
+    /** Name and description only; catalog, slug and status need checks and stay in the editor. */
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    @Mapping(target = "category", ignore = true)
+    @Mapping(target = "catalog", ignore = true)
     @Mapping(target = "slug", ignore = true)
     @Mapping(target = "status", ignore = true)
     public abstract void updateEntity(ToolUpdateRequest request, @MappingTarget ToolDefinition tool);

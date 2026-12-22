@@ -6,7 +6,7 @@ vi.mock("@/utils/axios", () => ({
   axiosClientWithAuth: { post: (...a: unknown[]) => post(...a), delete: (...a: unknown[]) => del(...a) },
 }));
 
-import { deleteImage, toUploadedImage, uploadImage, validateImage } from "@/lib/files";
+import { deleteImage, toUploadedImage, uploadImage, validateImage } from "@/features/files";
 
 const PATH = "/media/shadowtools/2026-12/u1";
 const multi = { urls: { sm: `${PATH}?size=sm`, md: `${PATH}?size=md`, o: PATH } };

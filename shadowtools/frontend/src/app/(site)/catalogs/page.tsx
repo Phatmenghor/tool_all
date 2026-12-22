@@ -1,0 +1,25 @@
+/** Page for the catalogs route. */
+import type { Metadata } from "next";
+import { CatalogGrid } from "@/components/site/catalog-grid";
+import { getT } from "@/i18n/server";
+import { catalogServerService } from "@/features/catalogs/catalogs.service";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Tool catalogs",
+  description: "Browse every ShadowTools PDF catalog and open the tools inside.",
+  alternates: { canonical: "/catalogs" },
+};
+
+export default async function CatalogsPage() {
+  const [{ t }, catalogs] = await Promise.all([getT(), catalogServerService.getCatalogs(0)]);
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight">{t("nav.catalogs")}</h1>
+        <p className="mt-1 text-muted-foreground">{catalogs.length} {t("nav.catalogs").toLowerCase()}</p>
+      </div>
+      <CatalogGrid catalogs={catalogs} />
+    </div>
+  );
+}

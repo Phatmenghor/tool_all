@@ -1,3 +1,4 @@
+/** Constants: status. */
 export enum Status {
   ALL = "ALL",
   ACTIVE = "ACTIVE",
@@ -10,7 +11,7 @@ export enum ModalMode {
 }
 
 
-export enum CategoryStatus {
+export enum CatalogStatus {
   ALL = "ALL",
   ACTIVE = "ACTIVE",
   PLANNED = "PLANNED",

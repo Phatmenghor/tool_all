@@ -7,7 +7,7 @@ public final class PublicResources {
 
     public static final Set<String> GUEST_READABLE =
             Set.of(
-                    "ecommerce/categories",
+                    "ecommerce/catalogs",
                     "ecommerce/brands",
                     "ecommerce/products",
                     "ecommerce/reviews",

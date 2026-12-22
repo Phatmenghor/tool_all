@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { API_ENDPOINTS } from "@/constants/api/endpoints";
-import type { AdminToolPreview } from "@/models/catalog/catalog.model";
+import type { AdminToolPreview } from "@/features/catalogs/catalogs.model";
 import { axiosClientWithAuth } from "@/utils/axios";
 
 export type LoadState = { kind: "loading" } | { kind: "ok"; data: AdminToolPreview } | { kind: "notFound" } | { kind: "error" };

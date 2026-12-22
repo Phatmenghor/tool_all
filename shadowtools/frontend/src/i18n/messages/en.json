@@ -14,7 +14,7 @@
     "home": "Home",
     "tools": "All tools",
     "favorites": "Favorites",
-    "categories": "Categories",
+    "catalogs": "Catalogs",
     "history": "My History",
     "privacy": "Privacy",
     "terms": "Terms",
@@ -34,7 +34,7 @@
     "titlePrefix": "All-in-One",
     "titleHighlight": "Online Tools",
     "title": "Every online tool you need, in one place",
-    "subtitle": "Merge, split, compress and convert PDFs in seconds. Fast, private and free to start - with more tool categories on the way.",
+    "subtitle": "Merge, split, compress and convert PDFs in seconds. Fast, private and free to start - with more tool catalogs on the way.",
     "searchPlaceholder": "Search tools, e.g. compress PDF",
     "fastSecure": "Fast & Secure",
     "freeToStart": "100% Free",
@@ -43,7 +43,7 @@
   },
   "home": {
     "popular": "Popular tools",
-    "categories": "Browse by category",
+    "catalogs": "Browse by catalog",
     "whyTitle": "Built for speed and privacy",
     "whyPrivateTitle": "Private by design",
     "whyPrivateText": "Files are validated by signature, processed in isolation, and deleted automatically shortly after completion.",
@@ -79,9 +79,9 @@
     "browseTools": "Browse tools",
     "manageInProfile": "Open in profile",
     "searchPlaceholder": "Search favorite tools",
-    "allCategories": "All",
+    "allCatalogs": "All",
     "noMatchTitle": "No matching favorite tools",
-    "noMatchDescription": "Try clearing your search or category filter."
+    "noMatchDescription": "Try clearing your search or catalog filter."
   },
   "errors": {
     "unexpectedTitle": "Oops, something went wrong",
@@ -124,9 +124,9 @@
     "loading": "Loading…",
     "readyCount": "{{count}} tools ready to use",
     "readyCountOne": "1 tool ready to use",
-    "allCategories": "All categories",
-    "searchCategories": "Search categories",
-    "noCategoryFound": "No category found",
+    "allCatalogs": "All catalogs",
+    "searchCatalogs": "Search catalogs",
+    "noCatalogFound": "No catalog found",
     "searchTools": "Search tools",
     "clearSearch": "Clear search",
     "allGroups": "All groups",
@@ -313,7 +313,7 @@
       "notFoundDesc": "No tool exists for this address. It may have been deleted or the slug changed.",
       "backToList": "Back to the tool catalog",
       "errorTitle": "Could not load the tool preview",
-      "categoryLabel": "Category"
+      "catalogLabel": "Catalog"
     },
     "testFiles": {
       "title": "Test images for {{tool}}",
@@ -366,10 +366,10 @@
         "title": "Catalog settings",
         "slug": "Slug",
         "slugPlaceholder": "e.g. jpg-to-png",
-        "category": "Category",
-        "selectCategory": "Select a category",
+        "catalog": "Catalog",
+        "selectCatalog": "Select a catalog",
         "status": "Status",
-        "validation": "Category and a valid slug are required."
+        "validation": "Catalog and a valid slug are required."
       },
       "tabs": {
         "general": "Header",

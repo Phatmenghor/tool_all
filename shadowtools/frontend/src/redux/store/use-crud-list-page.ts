@@ -1,5 +1,6 @@
 "use client";
 
+/** Redux store setup: use crud list page. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 import { ModalMode } from "@/constants/app-resource/status/status";

@@ -38,11 +38,11 @@ public class ToolDefinition extends BaseUUIDEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)
-    private ToolCategory category;
+    private ToolCatalog catalog;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "group_id")
-    private ToolCategory group;
+    private ToolCatalog group;
 
     @Column(name = "name", nullable = false, length = 160)
     private String name;

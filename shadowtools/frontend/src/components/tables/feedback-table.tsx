@@ -1,10 +1,11 @@
+/** Feedback table component (tables area). */
 import { Edit, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { FeedbackStatusBadge, StarRating } from "@/components/admin/feedback-badges";
 import { cn } from "@/lib/utils";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { TableColumn } from "@/components/shared/common/data-table";
-import type { FeedbackResponseModel } from "@/redux/features/feedback/store/models/response/feedback-response";
+import type { FeedbackResponseModel } from "@/features/feedback/store/models/response/feedback-response";
 
 /* The table adds "#" and the eye (view details) itself, like every other admin table. */
 export const feedbackTableColumns = (h: {

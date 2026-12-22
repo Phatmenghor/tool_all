@@ -1,5 +1,6 @@
 "use client";
 
+/** Auth card component (site area). */
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Wrench } from "lucide-react";

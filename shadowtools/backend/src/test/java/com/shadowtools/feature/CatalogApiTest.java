@@ -27,17 +27,17 @@ import java.util.stream.Collectors;
 
 class CatalogApiTest extends AbstractApiTest {
 
-    private JsonNode categories() throws Exception {
-        return body(mvc.perform(get("/api/v1/public/categories"))
+    private JsonNode catalogs() throws Exception {
+        return body(mvc.perform(get("/api/v1/public/catalogs"))
                         .andExpect(status().isOk())
                         .andReturn())
                 .path("data");
     }
 
     @Test
-    void registryHoldsCuratedCategoriesAndToolsAllUsableOnPublic() throws Exception {
+    void registryHoldsCuratedCatalogsAndToolsAllUsableOnPublic() throws Exception {
         JsonNode adminCats =
-                body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn()).path("data");
+                body(mvc.perform(admin(get("/api/v1/admin/catalogs"))).andReturn()).path("data");
         assertThat(adminCats).hasSize(16);
         MvcResult allAdmin =
                 mvc.perform(
@@ -46,8 +46,8 @@ class CatalogApiTest extends AbstractApiTest {
                                         .content("{\"pageSize\":100}"))
                         .andReturn();
         assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(292);
-        // the public site lists the 16 curated categories and 292 ready tools
-        JsonNode cats = categories();
+        // the public site lists the 16 curated catalogs and 292 ready tools
+        JsonNode cats = catalogs();
         assertThat(cats).hasSize(16);
         int totalImpl = 0;
         for (JsonNode c : cats) totalImpl += c.path("implementedTools").asInt();
@@ -62,8 +62,8 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @Test
-    void imageToolsCategoryIsActiveWithCuratedToolsAndKhmerCopy() throws Exception {
-        JsonNode cats = categories();
+    void imageToolsCatalogIsActiveWithCuratedToolsAndKhmerCopy() throws Exception {
+        JsonNode cats = catalogs();
         JsonNode image = null;
         for (JsonNode c : cats) if (c.path("slug").asText().equals("image-tools")) image = c;
         assertThat(image).isNotNull();
@@ -75,7 +75,7 @@ class CatalogApiTest extends AbstractApiTest {
                                         post("/api/v1/public/tools/all")
                                                 .contentType(MediaType.APPLICATION_JSON)
                                                 .content(
-                                                        "{\"categorySlug\":\"image-tools\",\"pageSize\":100}"))
+                                                        "{\"catalogSlug\":\"image-tools\",\"pageSize\":100}"))
                                 .andReturn())
                         .path("data");
         assertThat(list.path("totalElements").asInt()).isEqualTo(16);
@@ -133,7 +133,7 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @Test
-    void plannedToolsAndCategoriesAreHiddenFromThePublic() throws Exception {
+    void plannedToolsAndCatalogsAreHiddenFromThePublic() throws Exception {
         mvc.perform(get("/api/v1/public/tools/optimize-pdf"))
                 .andExpect(status().isNotFound()); // archived/consolidated
         mvc.perform(get("/api/v1/public/tools/summarize-pdf"))
@@ -147,7 +147,7 @@ class CatalogApiTest extends AbstractApiTest {
                                         post("/api/v1/public/tools/all")
                                                 .contentType(MediaType.APPLICATION_JSON)
                                                 .content(
-                                                        "{\"categorySlug\":\"pdf-tools\",\"search\":\"merge\",\"pageSize\":50}"))
+                                                        "{\"catalogSlug\":\"pdf-tools\",\"search\":\"merge\",\"pageSize\":50}"))
                                 .andReturn())
                         .path("data")
                         .path("content");
@@ -195,7 +195,7 @@ class CatalogApiTest extends AbstractApiTest {
                                         post("/api/v1/public/tools/all")
                                                 .contentType(MediaType.APPLICATION_JSON)
                                                 .content(
-                                                        "{\"categorySlug\":\"pdf-tools\",\"pageSize\":10,\"pageNo\":2}"))
+                                                        "{\"catalogSlug\":\"pdf-tools\",\"pageSize\":10,\"pageNo\":2}"))
                                 .andReturn())
                         .path("data");
         assertThat(page.path("content")).hasSize(10);
@@ -216,8 +216,8 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @Test
-    void developerToolsCategoryIsActiveWithCuratedTextToolsAndKhmerCopy() throws Exception {
-        JsonNode cats = categories();
+    void developerToolsCatalogIsActiveWithCuratedTextToolsAndKhmerCopy() throws Exception {
+        JsonNode cats = catalogs();
         JsonNode dev = null;
         for (JsonNode c : cats) if (c.path("slug").asText().equals("developer-tools")) dev = c;
         assertThat(dev).isNotNull();
@@ -229,7 +229,7 @@ class CatalogApiTest extends AbstractApiTest {
                                         post("/api/v1/public/tools/all")
                                                 .contentType(MediaType.APPLICATION_JSON)
                                                 .content(
-                                                        "{\"categorySlug\":\"developer-tools\",\"pageSize\":100}"))
+                                                        "{\"catalogSlug\":\"developer-tools\",\"pageSize\":100}"))
                                 .andReturn())
                         .path("data");
         assertThat(list.path("totalElements").asInt()).isEqualTo(24);
@@ -273,8 +273,8 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @Test
-    void textToolsCategoryIsActiveWithCuratedTextToolsAndKhmerCopy() throws Exception {
-        JsonNode cats = categories();
+    void textToolsCatalogIsActiveWithCuratedTextToolsAndKhmerCopy() throws Exception {
+        JsonNode cats = catalogs();
         JsonNode text = null;
         for (JsonNode c : cats) if (c.path("slug").asText().equals("text-tools")) text = c;
         assertThat(text).isNotNull();
@@ -286,7 +286,7 @@ class CatalogApiTest extends AbstractApiTest {
                                         post("/api/v1/public/tools/all")
                                                 .contentType(MediaType.APPLICATION_JSON)
                                                 .content(
-                                                        "{\"categorySlug\":\"text-tools\",\"pageSize\":100}"))
+                                                        "{\"catalogSlug\":\"text-tools\",\"pageSize\":100}"))
                                 .andReturn())
                         .path("data");
         assertThat(list.path("totalElements").asInt()).isEqualTo(8);
@@ -358,7 +358,7 @@ class CatalogApiTest extends AbstractApiTest {
                                         post("/api/v1/public/tools/all")
                                                 .contentType(MediaType.APPLICATION_JSON)
                                                 .content(
-                                                        "{\"categorySlug\":\"pdf-tools\",\"pageSize\":50,\"pageNo\":1}"))
+                                                        "{\"catalogSlug\":\"pdf-tools\",\"pageSize\":50,\"pageNo\":1}"))
                                 .andReturn())
                         .path("data");
         assertThat(list.path("totalElements").asInt()).isEqualTo(22);
@@ -432,7 +432,7 @@ class CatalogApiTest extends AbstractApiTest {
             assertThat(t.path("engineCode").asText()).as(calcSlug).isEqualTo(calcSlug);
             assertThat(t.path("usable").asBoolean()).as(calcSlug).isTrue();
         }
-        // curated category client tools are CLIENT_SIDE
+        // curated catalog client tools are CLIENT_SIDE
         for (String clientSlug :
                 new String[] {
                     "jpg-to-png",
@@ -465,9 +465,9 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     /**
-     * category slug -> {CLIENT_SIDE, SERVER_WORKER} after flagship catalog curation (V45 + V46).
+     * catalog slug -> {CLIENT_SIDE, SERVER_WORKER} after flagship catalog curation (V45 + V46).
      */
-    private static final Map<String, int[]> STRATEGY_BY_CATEGORY =
+    private static final Map<String, int[]> STRATEGY_BY_CATALOG =
             Map.ofEntries(
                     Map.entry("pdf-tools", new int[] {22, 0}),
                     Map.entry("image-tools", new int[] {16, 0}),
@@ -487,7 +487,7 @@ class CatalogApiTest extends AbstractApiTest {
                     Map.entry("json-tools", new int[] {144, 0}));
 
     @Test
-    void everyCategoryHasTheExpectedClientAndServerSplit() throws Exception {
+    void everyCatalogHasTheExpectedClientAndServerSplit() throws Exception {
         Map<String, int[]> actual = new HashMap<>();
         int seen = 0;
         for (int page = 1; page <= 10; page++) {
@@ -504,7 +504,7 @@ class CatalogApiTest extends AbstractApiTest {
             JsonNode content = list.path("content");
             if (content.isEmpty()) break;
             for (JsonNode n : content) {
-                int[] c = actual.computeIfAbsent(n.path("categorySlug").asText(), k -> new int[2]);
+                int[] c = actual.computeIfAbsent(n.path("catalogSlug").asText(), k -> new int[2]);
                 String strategy = n.path("strategy").asText();
                 if ("CLIENT_SIDE".equals(strategy)) c[0]++;
                 else if ("SERVER_API".equals(strategy)) {
@@ -519,8 +519,8 @@ class CatalogApiTest extends AbstractApiTest {
         }
         assertThat(seen).isEqualTo(292);
         assertThat(actual.keySet())
-                .containsExactlyInAnyOrderElementsOf(STRATEGY_BY_CATEGORY.keySet());
-        STRATEGY_BY_CATEGORY.forEach(
+                .containsExactlyInAnyOrderElementsOf(STRATEGY_BY_CATALOG.keySet());
+        STRATEGY_BY_CATALOG.forEach(
                 (cat, want) -> assertThat(actual.get(cat)).as(cat).containsExactly(want));
         assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(290);
         assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(2);
@@ -583,37 +583,37 @@ class CatalogApiTest extends AbstractApiTest {
     }
 
     @Test
-    void disabledCategoryDisappearsFromPublicApi() throws Exception {
+    void disabledCatalogDisappearsFromPublicApi() throws Exception {
         JsonNode cats =
-                body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn()).path("data");
+                body(mvc.perform(admin(get("/api/v1/admin/catalogs"))).andReturn()).path("data");
         String id = null;
         for (JsonNode c : cats)
             if (c.path("slug").asText().equals("pdf-tools")) id = c.path("id").asText();
         mvc.perform(
-                        admin(put("/api/v1/admin/categories/" + id))
+                        admin(put("/api/v1/admin/catalogs/" + id))
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content("{\"status\":\"DISABLED\"}"))
                 .andExpect(status().isOk());
         try {
             Set<String> disabledSlugs = new HashSet<>();
-            categories().forEach(c -> disabledSlugs.add(c.path("slug").asText()));
+            catalogs().forEach(c -> disabledSlugs.add(c.path("slug").asText()));
             assertThat(disabledSlugs).doesNotContain("pdf-tools");
         } finally {
             mvc.perform(
-                            admin(put("/api/v1/admin/categories/" + id))
+                            admin(put("/api/v1/admin/catalogs/" + id))
                                     .contentType(MediaType.APPLICATION_JSON)
                                     .content("{\"status\":\"ACTIVE\"}"))
                     .andExpect(status().isOk());
         }
         Set<String> restoredSlugs = new HashSet<>();
-        categories().forEach(c -> restoredSlugs.add(c.path("slug").asText()));
+        catalogs().forEach(c -> restoredSlugs.add(c.path("slug").asText()));
         assertThat(restoredSlugs).contains("pdf-tools");
     }
 
     @Test
     void localeParameterReturnsRealKhmerTranslationsWhenRequested() throws Exception {
         JsonNode khCats =
-                body(mvc.perform(get("/api/v1/public/categories?lang=kh"))
+                body(mvc.perform(get("/api/v1/public/catalogs?lang=kh"))
                                 .andExpect(status().isOk())
                                 .andReturn())
                         .path("data");

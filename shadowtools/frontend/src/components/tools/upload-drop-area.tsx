@@ -1,5 +1,6 @@
 "use client";
 
+/** Upload drop area component (tools area). */
 import type { DragEvent, KeyboardEvent, ReactNode } from "react";
 import { Plus, UploadCloud } from "lucide-react";
 

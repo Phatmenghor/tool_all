@@ -1,8 +1,9 @@
+/** Helpers for admin test files. */
 import fs from "node:fs";
 import path from "node:path";
 
-/** Per-tool test inputs live in testing/images/<category-slug>. PDF tools use the larger testing/pdfs set. */
-export const TEST_CATEGORY_FOLDERS = new Set([
+/** Per-tool test inputs live in testing/images/<catalog-slug>. PDF tools use the larger testing/pdfs set. */
+export const TEST_CATALOG_FOLDERS = new Set([
   "pdf-tools", "image-tools", "video-tools", "audio-tools", "text-tools",
   "document-office-tools", "file-archive-tools", "data-csv-tools", "qr-barcode-tools", "developer-tools",
   "calculator-tools", "unit-conversion-tools", "date-time-tools", "color-tools", "security-privacy-tools",
@@ -17,7 +18,7 @@ const SAMPLE_FOLDERS: Record<string, string> = {
   "sample-office": "office",
   "sample-pdf": "pdf",
 };
-export const ALLOWED_TEST_FOLDERS = new Set([...TEST_CATEGORY_FOLDERS, ...Object.keys(SAMPLE_FOLDERS), "negative-tests"]);
+export const ALLOWED_TEST_FOLDERS = new Set([...TEST_CATALOG_FOLDERS, ...Object.keys(SAMPLE_FOLDERS), "negative-tests"]);
 
 export interface TestFileEntry {
   folder: string;
@@ -151,27 +152,27 @@ function readFolderFiles(root: string, folder: string): TestFileEntry[] {
 }
 
 export function listTestFilesForTool({
-  category,
+  catalog,
   slug,
   accept = [],
   rootDir,
 }: {
-  category: string;
+  catalog: string;
   slug: string;
   accept?: string[];
   rootDir?: string;
 }): TestFilesListResponse {
   const root = rootDir ?? getTestImagesRoot();
   const empty = { available: false, folder: "", matched: [], compatible: [], negative: [] };
-  if (!TEST_CATEGORY_FOLDERS.has(category)) return empty;
+  if (!TEST_CATALOG_FOLDERS.has(catalog)) return empty;
 
   const normalizedAccept = accept.map((a) => a.trim().toLowerCase()).filter(Boolean);
   const anyType = normalizedAccept.length === 0 || normalizedAccept.includes("*");
   const isAccepted = (name: string) => anyType || normalizedAccept.includes(extOf(name));
 
-  const allEntries = readFolderFiles(root, category);
+  const allEntries = readFolderFiles(root, catalog);
   const seen = new Set(allEntries.map((e) => e.name));
-  // Shared default samples fill in for categories/tools without a dedicated file.
+  // Shared default samples fill in for catalogs/tools without a dedicated file.
   const samples = Object.keys(SAMPLE_FOLDERS)
     .flatMap((f) => readFolderFiles(root, f))
     .filter((e) => {
@@ -186,7 +187,7 @@ export function listTestFilesForTool({
 
   return {
     available: true,
-    folder: category,
+    folder: catalog,
     matched,
     compatible,
     negative,

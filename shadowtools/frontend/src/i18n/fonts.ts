@@ -1,3 +1,4 @@
+/** Internationalisation: fonts. */
 import localFont from "next/font/local";
 
 export const plusJakartaSans = localFont({

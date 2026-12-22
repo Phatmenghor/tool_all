@@ -1,7 +1,7 @@
 package com.shadowtools.free.features.users.controller;
 
 import com.shadowtools.free.features.sandbox.dto.request.ResourceRequest;
-import com.shadowtools.free.features.sandbox.service.impl.SandboxResourceService;
+import com.shadowtools.free.features.sandbox.service.SandboxResourceService;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;

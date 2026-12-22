@@ -1,3 +1,4 @@
+/** Utility: get field error (common). */
 import { FieldError } from "react-hook-form";
 
 export const getFieldError = (error: unknown): FieldError | undefined => {

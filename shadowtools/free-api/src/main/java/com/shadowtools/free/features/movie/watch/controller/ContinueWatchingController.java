@@ -1,6 +1,6 @@
 package com.shadowtools.free.features.movie.watch.controller;
 
-import com.shadowtools.free.features.movie.watch.service.impl.WatchHistoryService;
+import com.shadowtools.free.features.movie.watch.service.WatchHistoryService;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;

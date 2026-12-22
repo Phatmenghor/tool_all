@@ -1,3 +1,4 @@
+/** Page section component (site area). */
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { AppLink } from "@/components/custom/app-link";

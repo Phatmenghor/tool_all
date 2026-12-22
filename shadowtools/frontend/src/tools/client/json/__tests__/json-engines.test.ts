@@ -1,15 +1,15 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { loadCategoryEngines } from "@/tools/client";
-import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
+import { loadCatalogEngines } from "@/tools/client";
+import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
 
 type Opt = { name: string; type: string; default?: unknown; example?: string; options?: { value: string }[] };
 type Tool = { slug: string; definition: { files: { min: number } | null; options: Opt[] } };
-const catalog: Tool[] = JSON.parse(readFileSync(path.resolve(__dirname, "../../../../../../backend/src/main/resources/catalog/json-tools.json"), "utf8"));
+const catalog: Tool[] = JSON.parse(readFileSync(path.resolve(__dirname, "../../../../../../backend/seed-history/catalog/json-tools.json"), "utf8"));
 
 const SAMPLE = JSON.stringify({ id: 1001, name: "Example User", nameKh: "អ្នកប្រើប្រាស់", active: true, balance: 1250.75, email: "example@example.com", address: { city: "Phnom Penh", country: "Cambodia" }, skills: ["Java", "Spring Boot", "Next.js"], accounts: [{ currency: "USD", amount: 500 }, { currency: "KHR", amount: 2000000 }], note: null });
-const LIST = JSON.stringify([{ id: 1, name: "Sok", city: "Phnom Penh", price: 12.5, category: "book" }, { id: 2, name: "Dara", city: "Siem Reap", price: 7, category: "pen" }]);
+const LIST = JSON.stringify([{ id: 1, name: "Sok", city: "Phnom Penh", price: 12.5, catalog: "book" }, { id: 2, name: "Dara", city: "Siem Reap", price: 7, catalog: "pen" }]);
 
 /** What the page sends when the visitor presses "Try an example" and then Run. */
 function exampleOptions(t: Tool): Record<string, unknown> {
@@ -20,9 +20,9 @@ function exampleOptions(t: Tool): Record<string, unknown> {
 
 describe("JSON tools registry", () => {
   it("has a browser engine for every catalog tool, and nothing else", async () => {
-    const engines = await loadCategoryEngines("json-tools");
+    const engines = await loadCatalogEngines("json-tools");
     expect(Object.keys(engines).sort()).toEqual(catalog.map((t) => t.slug).sort());
-    expect([...CLIENT_CATEGORY_SLUGS["json-tools"]].sort()).toEqual(catalog.map((t) => t.slug).sort());
+    expect([...CLIENT_CATALOG_SLUGS["json-tools"]].sort()).toEqual(catalog.map((t) => t.slug).sort());
   }, 30000);
 
   it("keeps slugs unique and options named", () => {
@@ -35,7 +35,7 @@ describe("every JSON tool runs on its own example", { timeout: 30000 }, () => {
   for (const t of catalog) {
     if (t.definition.files && t.definition.files.min > 0) continue; // needs a real binary file: covered below
     it(t.slug, async () => {
-      const engines = await loadCategoryEngines("json-tools");
+      const engines = await loadCatalogEngines("json-tools");
       const options = exampleOptions(t);
       const res = await engines[t.slug]({ text: String(options.input ?? ""), options, files: [] });
       expect(res).toBeTruthy();
@@ -46,7 +46,7 @@ describe("every JSON tool runs on its own example", { timeout: 30000 }, () => {
 });
 
 async function run(slug: string, options: Record<string, unknown>) {
-  const engines = await loadCategoryEngines("json-tools");
+  const engines = await loadCatalogEngines("json-tools");
   const res = await engines[slug]({ text: String(options.input ?? ""), options, files: [] });
   return (res as { text: string }).text;
 }
@@ -87,7 +87,7 @@ describe("JSON tool behaviour", () => {
 
   it("converts JSON to CSV-like tables and back", async () => {
     const tsv = await run("json-to-tsv", { input: LIST, header: true, safe: true });
-    expect(tsv.split("\n")[0]).toBe("id\tname\tcity\tprice\tcategory");
+    expect(tsv.split("\n")[0]).toBe("id\tname\tcity\tprice\tcatalog");
     const back = await run("tsv-to-json", { input: tsv, header: true, autoTypes: true, nested: false, indent: "2" });
     expect(JSON.parse(back)).toEqual(JSON.parse(LIST));
   });

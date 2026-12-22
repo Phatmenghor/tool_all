@@ -7,7 +7,7 @@ Start at /free-api/docs and type the resource name into Search endpoints. Choose
 1. **Read products.** Choose GET /ecommerce/products. The first item in a fresh sandbox is Wireless Headphones. Look for the array inside data.
 2. **Page through products.** Set page to 2 and size to 5. With default sorting the IDs are 6–10. Inspect pagination.totalElements and hasNext.
 3. **Read every matching row.** Select GET /ecommerce/products/all. The response has total instead of pagination. Use fields=id,name to reduce its size.
-4. **Search.** Enter phone under search. Add categoryId=1, sort=price and order=desc. Remove a filter if you get an empty array.
+4. **Search.** Enter phone under search. Add catalogId=1, sort=price and order=desc. Remove a filter if you get an empty array.
 
 ## Work in a sandbox
 
@@ -15,7 +15,7 @@ Start at /free-api/docs and type the resource name into Search endpoints. Choose
 6. **Create a product.** Select POST /ecommerce/products. Use the JSON below. Save the returned id. A successful creation returns 201.
 
 ```json
-{"name":"Kampot tea","price":12,"stock":25,"categoryId":1,"brandId":1}
+{"name":"Kampot tea","price":12,"stock":25,"catalogId":1,"brandId":1}
 ```
 
 7. **Update a product.** Choose PATCH /ecommerce/products/{id}. Use the new ID and send `{"price":14}`. Read it back by ID. PUT replaces fields and needs the full set of required data.

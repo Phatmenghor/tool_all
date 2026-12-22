@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
 import { ResultPanel } from "@/components/tools/result-panel";
-import { CategoryIcon } from "@/components/site/category-icon";
-import type { JobResponse, ToolDefinitionJson } from "@/types/catalog";
+import { CatalogIcon } from "@/components/site/catalog-icon";
+import type { JobResponse, ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -67,8 +67,8 @@ describe("QR & Barcode Tools icons", () => {
     expect(toolVisual("clean-csv-data").Icon).toBeTruthy();
   });
 
-  it("shows the QR & Barcode category with its own icon", () => {
-    const { container } = render(<CategoryIcon name="QrCode" />);
+  it("shows the QR & Barcode catalog with its own icon", () => {
+    const { container } = render(<CatalogIcon name="QrCode" />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-qr-code");
   });
 });

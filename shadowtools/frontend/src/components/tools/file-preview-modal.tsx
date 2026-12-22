@@ -1,5 +1,6 @@
 "use client";
 
+/** File preview modal component (tools area). */
 import * as React from "react";
 import JSZip from "jszip";
 import { ArrowLeft, Check, Code2, Copy, Download, Eye, FileQuestion, FileText } from "lucide-react";

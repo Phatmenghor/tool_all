@@ -1,3 +1,4 @@
+/** Static page component (site area). */
 import { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 

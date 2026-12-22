@@ -1,3 +1,4 @@
+/** Barrel file: one import point for tools. */
 export { ActivityProgress, type ActivityProgressProps } from "./activity-progress";
 export { AdminTestFilesModal, type AdminTestFilesModalProps } from "./admin-test-files-modal";
 export {

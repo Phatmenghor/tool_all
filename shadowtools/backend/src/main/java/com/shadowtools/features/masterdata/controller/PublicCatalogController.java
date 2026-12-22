@@ -1,7 +1,7 @@
 package com.shadowtools.features.masterdata.controller;
 
-import com.shadowtools.features.masterdata.dto.filter.CategoryQuery;
-import com.shadowtools.features.masterdata.dto.response.CategorySummary;
+import com.shadowtools.features.masterdata.dto.filter.CatalogQuery;
+import com.shadowtools.features.masterdata.dto.response.CatalogSummary;
 import com.shadowtools.features.masterdata.dto.response.SitemapEntryResponse;
 import com.shadowtools.features.masterdata.dto.response.ToolDetail;
 import com.shadowtools.features.masterdata.dto.filter.ToolFilterRequest;
@@ -48,17 +48,17 @@ public class PublicCatalogController {
     private final SecurityUtils securityUtils;
 
     /**
-     * Categories that have usable tools; optional {@code search} narrows them by name or slug (used
-     * by the category combobox).
+     * Catalogs that have usable tools; optional {@code search} narrows them by name or slug (used
+     * by the catalog combobox).
      */
-    @GetMapping("/categories")
-    public ResponseEntity<ApiResponse<List<CategorySummary>>> categories(
-            @Valid @ModelAttribute CategoryQuery query,
+    @GetMapping("/catalogs")
+    public ResponseEntity<ApiResponse<List<CatalogSummary>>> catalogs(
+            @Valid @ModelAttribute CatalogQuery query,
             @RequestHeader(value = ACCEPT_LANGUAGE, required = false) String acceptLang) {
         return ResponseEntity.ok(
                 ApiResponse.success(
-                        "Categories retrieved successfully",
-                        catalogService.getCategories(query.locale(acceptLang), query.getSearch())));
+                        "Catalogs retrieved successfully",
+                        catalogService.getCatalogs(query.locale(acceptLang), query.getSearch())));
     }
 
     @PostMapping("/tools/all")

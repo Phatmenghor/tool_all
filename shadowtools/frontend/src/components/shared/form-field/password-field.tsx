@@ -1,5 +1,6 @@
 "use client";
 
+/** Password field component (form field area). */
 import React from "react";
 import { Controller, FieldValues } from "react-hook-form";
 import { Input } from "@/components/ui/input";

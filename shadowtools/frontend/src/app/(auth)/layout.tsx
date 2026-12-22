@@ -1,3 +1,4 @@
+/** Layout wrapper for the root routes. */
 import type { ReactNode } from "react";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {

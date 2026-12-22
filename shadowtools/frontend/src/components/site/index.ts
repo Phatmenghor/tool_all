@@ -1,10 +1,11 @@
+/** Barrel file: one import point for site. */
 export { AdSlot } from "./ad-slot";
 export { AnnouncementBanner } from "./announcement-banner";
 export { AuthCard } from "./auth-card";
 export { Breadcrumbs } from "./breadcrumbs";
-export { CategoryCard } from "./category-card";
-export { CategoryGrid } from "./category-grid";
-export { CategoryIcon } from "./category-icon";
+export { CatalogCard } from "./catalog-card";
+export { CatalogGrid } from "./catalog-grid";
+export { CatalogIcon } from "./catalog-icon";
 export { EmptyState } from "./empty-state";
 export { ErrorState } from "./error-state";
 export { FavoriteToolButton } from "./favorite-tool-button";

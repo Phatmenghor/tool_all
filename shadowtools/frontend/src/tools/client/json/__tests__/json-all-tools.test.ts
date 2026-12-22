@@ -1,14 +1,14 @@
 import ExcelJS from "exceljs";
 import { describe, expect, it } from "vitest";
-import { loadCategoryEngines } from "@/tools/client";
+import { loadCatalogEngines } from "@/tools/client";
 import { ClientToolError } from "@/tools/client/shared/report";
 
 const SAMPLE = { id: 1001, name: "Example User", nameKh: "អ្នកប្រើប្រាស់", active: true, balance: 1250.75, email: "example@example.com", address: { city: "Phnom Penh", country: "Cambodia" }, skills: ["Java", "Spring Boot", "Next.js"], accounts: [{ currency: "USD", amount: 500 }, { currency: "KHR", amount: 2000000 }], note: null };
 const S = JSON.stringify(SAMPLE);
-const LIST = JSON.stringify([{ id: 1, name: "Sok", city: "Phnom Penh", price: 12.5, category: "book" }, { id: 2, name: "Dara", city: "Siem Reap", price: 7, category: "pen" }, { id: 3, name: "Sophea", city: "Phnom Penh", price: 30, category: "book" }]);
+const LIST = JSON.stringify([{ id: 1, name: "Sok", city: "Phnom Penh", price: 12.5, catalog: "book" }, { id: 2, name: "Dara", city: "Siem Reap", price: 7, catalog: "pen" }, { id: 3, name: "Sophea", city: "Phnom Penh", price: 30, catalog: "book" }]);
 
 async function raw(slug: string, options: Record<string, unknown>, files: File[] = []) {
-  const engines = await loadCategoryEngines("json-tools");
+  const engines = await loadCatalogEngines("json-tools");
   return engines[slug]({ text: String(options.input ?? ""), options, files });
 }
 async function run(slug: string, options: Record<string, unknown>) {
@@ -288,8 +288,8 @@ describe("advanced tools", () => {
   it("array tools", async () => {
     const page = await json("json-array-pagination", { input: LIST, page: 2, pageSize: 2, meta: true, indent: "2" });
     expect(JSON.stringify(page)).toContain("Sophea");
-    expect(await json("json-array-group-by", { input: LIST, key: "category", output: "counts", indent: "2" })).toEqual({ book: 2, pen: 1 });
-    expect((await json("json-array-filter", { input: LIST, condition: 'price > 10 && category == "book"', indent: "2" })).map((x: { id: number }) => x.id)).toEqual([1, 3]);
+    expect(await json("json-array-group-by", { input: LIST, key: "catalog", output: "counts", indent: "2" })).toEqual({ book: 2, pen: 1 });
+    expect((await json("json-array-filter", { input: LIST, condition: 'price > 10 && catalog == "book"', indent: "2" })).map((x: { id: number }) => x.id)).toEqual([1, 3]);
     const agg = await run("json-array-aggregator", { input: LIST, field: "price", groupBy: "", operations: "count,sum,avg,min,max", indent: "2" });
     expect(agg).toMatch(/49\.5/);
     expect(agg).toMatch(/16\.5/);
@@ -298,7 +298,7 @@ describe("advanced tools", () => {
 
 describe("bad input gives a clear message, never a crash", () => {
   it("every tool that reads JSON refuses broken input politely", async () => {
-    const engines = await loadCategoryEngines("json-tools");
+    const engines = await loadCatalogEngines("json-tools");
     const skip = new Set(["json-validator", "json-repair", "tsv-to-json", "url-parameters-to-json", "json-escape", "json-unescape", "json-parse", "json-schema-validator", "xml-to-json", "html-table-to-json", "markdown-table-to-json", "tsv-to-json", "jsonl-to-json", "base64-to-json", "bson-to-json", "messagepack-to-json", "excel-to-json", "toml-to-json", "json5-to-json", "properties-to-json", "env-to-json", "url-parameters-to-json", "text-to-json", "sql-results-to-json", "json-data-generator", "json-schema-to-json", "json-schema-faker", "json-schema-editor", "json-schema-viewer", "json-schema-compare", "json-schema-to-typescript"]);
     const failures: string[] = [];
     for (const slug of Object.keys(engines).filter((s) => !skip.has(s))) {

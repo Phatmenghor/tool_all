@@ -1,3 +1,4 @@
+/** Loading state for the shared/common routes. */
 import { Loader2 } from "lucide-react";
 
 const Loading = () => (

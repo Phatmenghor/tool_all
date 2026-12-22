@@ -2,9 +2,9 @@ package com.shadowtools.feature;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.shadowtools.enums.CategoryStatus;
+import com.shadowtools.enums.CatalogStatus;
 import com.shadowtools.enums.ToolStatus;
-import com.shadowtools.features.masterdata.models.ToolCategory;
+import com.shadowtools.features.masterdata.models.ToolCatalog;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.masterdata.component.ClientManifestService;
@@ -63,15 +63,15 @@ class ToolUsabilityTest extends AbstractApiTest {
 
     @Test
     void usabilityEnforcesAllFlagsAndStrategiesAndPresets() {
-        ToolCategory cat = new ToolCategory();
-        cat.setStatus(CategoryStatus.ACTIVE);
+        ToolCatalog cat = new ToolCatalog();
+        cat.setStatus(CatalogStatus.ACTIVE);
 
         ToolDefinition base = new ToolDefinition();
         base.setSlug("merge-pdf");
         base.setEngineCode("merge-pdf");
         base.setStrategy("CLIENT_SIDE");
         base.setStatus(ToolStatus.READY);
-        base.setCategory(cat);
+        base.setCatalog(cat);
         base.setActive(true);
         base.setEnabled(true);
         base.setPublished(true);
@@ -92,16 +92,16 @@ class ToolUsabilityTest extends AbstractApiTest {
         assertThat(toolUsability.isPubliclyVisibleAndUsable(base, emptyWorker)).isFalse();
         base.setArchived(false);
 
-        cat.setStatus(CategoryStatus.DISABLED);
+        cat.setStatus(CatalogStatus.DISABLED);
         assertThat(toolUsability.isPubliclyVisibleAndUsable(base, emptyWorker)).isFalse();
-        cat.setStatus(CategoryStatus.ACTIVE);
+        cat.setStatus(CatalogStatus.ACTIVE);
 
         // Preset inherits parent engine availability
         ToolDefinition preset = new ToolDefinition();
         preset.setSlug("json-minifier-preset");
         preset.setStrategy("CLIENT_SIDE");
         preset.setStatus(ToolStatus.READY);
-        preset.setCategory(cat);
+        preset.setCatalog(cat);
         preset.setPresetOf(base);
         preset.setActive(true);
         preset.setEnabled(true);

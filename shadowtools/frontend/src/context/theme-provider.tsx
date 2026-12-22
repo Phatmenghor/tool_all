@@ -1,5 +1,6 @@
 "use client";
 
+/** React context: theme provider. */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type ThemeMode = "light" | "dark" | "system";

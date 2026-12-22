@@ -6,8 +6,8 @@ import { configureStore } from "@reduxjs/toolkit";
 import { OptionsForm, defaultsFor } from "@/components/tools/options-form";
 import { ResultPanel } from "@/components/tools/result-panel";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import accountReducer from "@/redux/features/account/store/slice/account-slice";
-import type { JobResponse, OptionField, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/types/catalog";
+import accountReducer from "@/features/auth/account/store/slice/account-slice";
+import type { JobResponse, OptionField, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/features/catalogs";
 import { DEV_GROUPS, DEV_TOOL_SLUGS, devExtraKey, devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { toolVisual } from "@/lib/tool-visual";
@@ -91,7 +91,7 @@ describe("Developer Tools options form", () => {
 describe("Developer Tools in the workspace", () => {
   const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
   const detail = (over: Partial<ToolDetail["definition"]> = {}): ToolDetail => ({
-    tool: { id: "1", code: "devt_001", name: "JSON Formatter", slug: "json-formatter", categorySlug: "developer-tools", categoryName: "Developer Tools", status: "READY", usable: true },
+    tool: { id: "1", code: "devt_001", name: "JSON Formatter", slug: "json-formatter", catalogSlug: "developer-tools", catalogName: "Developer Tools", status: "READY", usable: true },
     definition: textDef(over), canonicalUrl: "https://x.test/json-formatter", version: "1.0.0", related: [],
   });
   const renderTool = (d: ToolDetail) => {

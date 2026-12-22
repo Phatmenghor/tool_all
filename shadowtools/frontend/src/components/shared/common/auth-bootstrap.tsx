@@ -1,15 +1,16 @@
 "use client";
 
+/** Auth bootstrap component (common area). */
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { getRefreshToken, getToken } from "@/utils/local-storage/token";
 import { getUserInfo } from "@/utils/local-storage/userInfo";
 import { AUTH_REFRESHED_EVENT, refreshAuthSession } from "@/utils/axios";
-import type { UserAuthResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
-import { logout, setUser } from "@/redux/features/auth/store/slice/auth-slice";
-import { getProfileService } from "@/redux/features/auth/store/thunks/auth-thunks";
-import { fetchFavoriteIdsService } from "@/redux/features/account/store/thunks/account-thunks";
-import { resetAccount } from "@/redux/features/account/store/slice/account-slice";
+import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
+import { logout, setUser } from "@/features/auth/store/slice/auth-slice";
+import { getProfileService } from "@/features/auth/store/thunks/auth-thunks";
+import { fetchFavoriteIdsService } from "@/features/auth/account/store/thunks/account-thunks";
+import { resetAccount } from "@/features/auth/account/store/slice/account-slice";
 
 /** Restores the session from cookies/storage, silently exchanges refresh tokens when needed, and syncs profile/favourites. */
 export function AuthBootstrap() {

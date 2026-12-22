@@ -1,4 +1,5 @@
-export { CategoryModal } from "./category-modal";
+/** Barrel file: one import point for admin. */
+export { CatalogModal } from "./catalog-modal";
 export {
   CheckInput,
   FieldShell,

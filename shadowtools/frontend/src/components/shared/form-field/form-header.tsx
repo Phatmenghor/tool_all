@@ -1,5 +1,6 @@
 "use client";
 
+/** Form header component (form field area). */
 import React from "react";
 import {
   DialogHeader,

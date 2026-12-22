@@ -1,5 +1,6 @@
 "use client";
 
+/** Search box component (site area). */
 import { FormEvent, useState } from "react";
 import { useRouter } from "@/hooks/use-router";
 import { Search } from "lucide-react";

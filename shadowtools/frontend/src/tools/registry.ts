@@ -1,6 +1,6 @@
 import type { ClientTool } from "@/tools/types";
 import { MIGRATED_PDF_SLUGS } from "@/tools/pdf/catalog";
-import { CLIENT_CATEGORY_SLUGS, type ClientCategory } from "@/tools/client/slugs";
+import { CLIENT_CATALOG_SLUGS, type ClientCatalog } from "@/tools/client/slugs";
 
 export type ClientToolLoader = () => Promise<{ default: ClientTool }>;
 
@@ -11,19 +11,19 @@ const migratedLoaders: Record<string, ClientToolLoader> = Object.fromEntries(
   ]),
 );
 
-/** Category-level migrations (calculators, …): one lazily-loaded engine table per category. */
-const categoryLoaders: Record<string, ClientToolLoader> = Object.fromEntries(
-  (Object.entries(CLIENT_CATEGORY_SLUGS) as [ClientCategory, readonly string[]][]).flatMap(([category, slugs]) =>
+/** Catalog-level migrations (calculators, …): one lazily-loaded engine table per catalog. */
+const catalogLoaders: Record<string, ClientToolLoader> = Object.fromEntries(
+  (Object.entries(CLIENT_CATALOG_SLUGS) as [ClientCatalog, readonly string[]][]).flatMap(([catalog, slugs]) =>
     slugs.map((slug) => [
       slug,
-      () => import("@/tools/client").then(async (m) => ({ default: await m.loadCategoryTool(category, slug) })),
+      () => import("@/tools/client").then(async (m) => ({ default: await m.loadCatalogTool(catalog, slug) })),
     ]),
   ),
 );
 
 export const CLIENT_TOOL_REGISTRY: Record<string, ClientToolLoader> = {
   ...migratedLoaders,
-  ...categoryLoaders,
+  ...catalogLoaders,
 };
 
 export const CLIENT_ENGINE_CODES = Object.keys(CLIENT_TOOL_REGISTRY);

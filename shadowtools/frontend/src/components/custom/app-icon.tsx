@@ -1,3 +1,4 @@
+/** App icon component (custom area). */
 import type { LucideIcon, LucideProps } from "lucide-react";
 import { cn } from "@/lib/utils";
 

@@ -1,27 +1,28 @@
 "use client";
 
+/** Page for the admin/users route. */
 import { useMemo } from "react";
 import { Plus } from "lucide-react";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { STATUS_FILTER } from "@/constants/filters";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { useRoles } from "@/redux/features/users/hooks/use-roles";
+import { useRoles } from "@/features/auth/users/hooks/use-roles";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
-import { USER_DEFAULT_FILTERS } from "@/redux/features/users/store/slice/users-slice";
+import { USER_DEFAULT_FILTERS } from "@/features/auth/users/store/slice/users-slice";
 import { useCrudListPage } from "@/redux/store/use-crud-list-page";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
-import { useUsersState } from "@/redux/features/users/store/state/users-state";
-import { deleteUserService, fetchAllUsersService } from "@/redux/features/users/store/thunks/users-thunks";
-import { hydrateFilters, setFilters, setPageNo, setPageSize, setSearchFilter } from "@/redux/features/users/store/slice/users-slice";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
+import { useUsersState } from "@/features/auth/users/store/state/users-state";
+import { deleteUserService, fetchAllUsersService } from "@/features/auth/users/store/thunks/users-thunks";
+import { hydrateFilters, setFilters, setPageNo, setPageSize, setSearchFilter } from "@/features/auth/users/store/slice/users-slice";
 import { usersTableColumns } from "@/components/tables/users-table";
-import { AdminUserResponseModel } from "@/redux/features/users/store/models/response/users-response";
-import { UserFilters } from "@/redux/features/users/store/models/type/users-type";
-import UserModal from "@/redux/features/users/components/user-modal";
-import { ResetPasswordModal } from "@/redux/features/users/components/reset-password-modal";
-import { UserDetailModal } from "@/redux/features/users/components/user-detail-modal";
+import { AdminUserResponseModel } from "@/features/auth/users/store/models/response/users-response";
+import { UserFilters } from "@/features/auth/users/store/models/type/users-type";
+import UserModal from "@/features/auth/users/components/user-modal";
+import { ResetPasswordModal } from "@/features/auth/users/components/reset-password-modal";
+import { UserDetailModal } from "@/features/auth/users/components/user-detail-modal";
 
 export default function UsersPage() {
   const { data, content, isLoading, filters, operations, pagination, dispatch } = useUsersState();

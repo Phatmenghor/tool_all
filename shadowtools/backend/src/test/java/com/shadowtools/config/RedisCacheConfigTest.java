@@ -6,9 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.shadowtools.enums.CategoryStatus;
+import com.shadowtools.enums.CatalogStatus;
 import com.shadowtools.enums.ToolStatus;
-import com.shadowtools.features.masterdata.dto.response.CategorySummary;
+import com.shadowtools.features.masterdata.dto.response.CatalogSummary;
 import com.shadowtools.features.masterdata.dto.response.ToolDetail;
 import com.shadowtools.features.masterdata.dto.response.ToolSummary;
 import org.junit.jupiter.api.Test;
@@ -54,17 +54,17 @@ class RedisCacheConfigTest {
     }
 
     @Test
-    void categoryListRoundTrips() {
-        List<CategorySummary> in =
+    void catalogListRoundTrips() {
+        List<CatalogSummary> in =
                 List.of(
-                        new CategorySummary(
+                        new CatalogSummary(
                                 UUID.randomUUID(),
                                 "cat_db",
                                 "Database Tools",
                                 "database-tools",
                                 "Table2",
                                 "desc",
-                                CategoryStatus.ACTIVE,
+                                CatalogStatus.ACTIVE,
                                 20,
                                 20,
                                 "seo",
@@ -74,7 +74,7 @@ class RedisCacheConfigTest {
                                 null,
                                 null,
                                 null));
-        JavaType t = om.getTypeFactory().constructCollectionType(List.class, CategorySummary.class);
+        JavaType t = om.getTypeFactory().constructCollectionType(List.class, CatalogSummary.class);
         assertEquals(in, roundTrip(t, in));
     }
 

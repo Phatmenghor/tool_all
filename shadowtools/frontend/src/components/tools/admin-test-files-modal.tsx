@@ -1,5 +1,6 @@
 "use client";
 
+/** Admin test files modal component (tools area). */
 import { useEffect, useMemo, useState } from "react";
 import { AlertCircle, Check, FolderOpen, Layers, Loader2, Search, Sparkles } from "lucide-react";
 import { AppButton } from "@/components/custom";
@@ -17,7 +18,7 @@ const formatSize = (n: number) =>
 export interface AdminTestFilesModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  categorySlug: string;
+  catalogSlug: string;
   toolSlug: string;
   toolName?: string;
   accept: string[];
@@ -40,7 +41,7 @@ async function fetchAsFile(entry: TestFileEntry): Promise<File> {
 export function AdminTestFilesModal({
   open,
   onOpenChange,
-  categorySlug,
+  catalogSlug,
   toolSlug,
   toolName,
   accept,
@@ -73,7 +74,7 @@ export function AdminTestFilesModal({
     setError(null);
 
     const qs = new URLSearchParams({
-      category: categorySlug,
+      catalog: catalogSlug,
       slug: toolSlug,
       accept: acceptKey,
     });
@@ -116,7 +117,7 @@ export function AdminTestFilesModal({
     return () => {
       active = false;
     };
-  }, [open, categorySlug, toolSlug, acceptKey, onOpenChange, onBrowseLocal]);
+  }, [open, catalogSlug, toolSlug, acceptKey, onOpenChange, onBrowseLocal]);
 
   const list = useMemo(() => {
     if (!data) return [];

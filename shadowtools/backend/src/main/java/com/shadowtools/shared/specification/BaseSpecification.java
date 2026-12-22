@@ -24,7 +24,7 @@ public class BaseSpecification {
 
     /**
      * Case-insensitive "contains" over any of the given fields (dotted paths such as {@code
-     * category.slug} work). SQL wildcards typed by the user are removed, null columns count as
+     * catalog.slug} work). SQL wildcards typed by the user are removed, null columns count as
      * empty, and a blank term adds no filter.
      */
     public static <T> Specification<T> search(String term, String... fields) {

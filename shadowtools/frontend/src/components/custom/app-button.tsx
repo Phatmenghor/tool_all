@@ -1,3 +1,4 @@
+/** App button component (custom area). */
 import * as React from "react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

@@ -1,3 +1,4 @@
+/** Utility: pagination (common). */
 export interface Pagination {
   pageNo: number;
   pageSize: number;

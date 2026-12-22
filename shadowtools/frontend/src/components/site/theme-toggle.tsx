@@ -1,5 +1,6 @@
 "use client";
 
+/** Theme toggle component (site area). */
 import { useEffect, useState } from "react";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { AppButton } from "@/components/custom";

@@ -1,4 +1,4 @@
-/* Python text semantics for the browser ports: code-point lengths, unicodedata categories, grapheme splitting, textwrap.wrap,
+/* Python text semantics for the browser ports: code-point lengths, unicodedata catalogs, grapheme splitting, textwrap.wrap,
  * the csv module (excel dialect reader / QUOTE_MINIMAL writer) and Python-regex -> JS RegExp translation with m.expand() templates. */
 import { ClientToolError } from "./report";
 
@@ -13,7 +13,7 @@ export const cpLen = (s: string) => {
 export const cps = (s: string) => Array.from(s);
 
 const CAT: Record<string, RegExp> = {};
-/** `unicodedata.category(ch)` test, e.g. cat(ch, "Mn") or cat(ch, "P") for any punctuation. */
+/** `unicodedata.catalog(ch)` test, e.g. cat(ch, "Mn") or cat(ch, "P") for any punctuation. */
 export function cat(ch: string, c: string): boolean {
   const re = (CAT[c] ??= new RegExp(`^\\p{${c}}$`, "u"));
   return re.test(ch);

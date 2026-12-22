@@ -18,7 +18,7 @@ const URL_RE = /^https?:\/\/\S+$/i;
 /** Fields that are long-form content: always full width. */
 const WIDE_KEYS = new Set(["description", "shortDescription", "seoDescription", "introContent", "details", "value", "definition", "presetOptions", "message", "adminNote"]);
 const CONDITION_KEYS = new Set(["status", "action", "entityType"]);
-const LABELS: Record<string, string> = { lastLoginAt: "Last sign-in", actorEmail: "Actor", engineCode: "Engine", categoryName: "Category", implementedTools: "Live tools", plannedTools: "Planned tools" };
+const LABELS: Record<string, string> = { lastLoginAt: "Last sign-in", actorEmail: "Actor", engineCode: "Engine", catalogName: "Catalog", implementedTools: "Live tools", plannedTools: "Planned tools" };
 
 const humanize = (key: string) =>
   LABELS[key] ??

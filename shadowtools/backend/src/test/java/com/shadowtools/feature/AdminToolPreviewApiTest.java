@@ -119,7 +119,7 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
     void newToolGetsStarterContentAndTranslationsDefinitionAndHiddenSectionsWork()
             throws Exception {
         String catId =
-                body(mvc.perform(admin(get("/api/v1/admin/categories"))).andReturn())
+                body(mvc.perform(admin(get("/api/v1/admin/catalogs"))).andReturn())
                         .path("data")
                         .get(0)
                         .path("id")
@@ -130,7 +130,7 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
                                 admin(post("/api/v1/admin/tools"))
                                         .contentType(MediaType.APPLICATION_JSON)
                                         .content(
-                                                "{\"categoryId\":\""
+                                                "{\"catalogId\":\""
                                                         + catId
                                                         + "\",\"name\":\"Preview Test\",\"slug\":\""
                                                         + slug

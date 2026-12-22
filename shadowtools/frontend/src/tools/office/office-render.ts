@@ -5,7 +5,7 @@ import { getApiBaseUrl } from "@/config/env";
  * cached per File, so reopening a preview does not convert again. Callers fall back to the in-browser content preview
  * (office-preview.ts) when this fails (offline, rate limit, file too large, …).
  */
-import type { JobResponse } from "@/models/catalog/catalog.model";
+import type { JobResponse } from "@/features/catalogs/catalogs.model";
 import { getToken } from "@/utils/local-storage/token";
 
 const API = getApiBaseUrl();

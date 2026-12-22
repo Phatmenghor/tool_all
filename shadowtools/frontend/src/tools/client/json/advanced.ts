@@ -421,7 +421,7 @@ const groupBy: Fn = (o) => {
 const arrayFilter: Fn = (o) => {
   const items = arrayOf(o); const cond = (o.str("condition", "", true) ?? "").trim();
   const keep = items.filter((it) => { const r = evalExpr(cond, it, it); return !(r === null || r === false || r === 0 || r === ""); });
-  return out(dump(keep, indentOf(o)) + "\n", "filtered.json", { kept: keep.length, removed: items.length - keep.length }, undefined, ['In the condition, use field names directly, for example price > 10 && category == "book".']);
+  return out(dump(keep, indentOf(o)) + "\n", "filtered.json", { kept: keep.length, removed: items.length - keep.length }, undefined, ['In the condition, use field names directly, for example price > 10 && catalog == "book".']);
 };
 const aggregator: Fn = (o) => {
   const items = arrayOf(o); const field = (o.str("field", "") ?? "").trim(); const by = (o.str("groupBy", "") ?? "").trim();

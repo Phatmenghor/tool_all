@@ -15,8 +15,8 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { useRouter } from "@/hooks/use-router";
-import { fetchAdminCategoriesService } from "@/redux/features/admin/store/thunks/admin-thunks";
-import { updateAdminToolService } from "@/redux/features/tooladmin/store/thunks/tooladmin-thunks";
+import { fetchAdminCatalogsService } from "@/features/catalogs/admin/store/thunks/admin-thunks";
+import { updateAdminToolService } from "@/features/catalogs/tooladmin/store/thunks/tooladmin-thunks";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 
 type TabKey = "general" | "guide" | "faqs";
@@ -54,7 +54,7 @@ export default function AdminToolEditPage() {
   const { t } = useOptionalI18n();
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const categories = useAppSelector((s) => s.admin.categories);
+  const catalogs = useAppSelector((s) => s.admin.catalogs);
   const { state, load } = useAdminTool(slug);
 
   const [routeState, setRouteState] = useState<EditRouteState>(DEFAULTS);
@@ -70,8 +70,8 @@ export default function AdminToolEditPage() {
   }, [routeState, write]);
 
   useEffect(() => {
-    if (categories.length === 0) void dispatch(fetchAdminCategoriesService());
-  }, [categories.length, dispatch]);
+    if (catalogs.length === 0) void dispatch(fetchAdminCatalogsService());
+  }, [catalogs.length, dispatch]);
 
   // Drop stale edit modal ids from ?q= once preview content finishes loading
   useEffect(() => {
@@ -117,9 +117,9 @@ export default function AdminToolEditPage() {
   const preview = state.data;
   const { detail } = preview;
   const { tool } = detail;
-  const matchedCatId = categories.find((c) => c.slug === tool.categorySlug)?.id ?? "";
+  const matchedCatId = catalogs.find((c) => c.slug === tool.catalogSlug)?.id ?? "";
   const generalDraft: ToolHeaderGeneral = {
-    categoryId: matchedCatId,
+    catalogId: matchedCatId,
     slug: tool.slug,
     status: tool.status,
   };
@@ -177,14 +177,14 @@ export default function AdminToolEditPage() {
             toolId={tool.id}
             translations={preview.translations ?? {}}
             general={generalDraft}
-            categories={categories}
+            catalogs={catalogs}
             onChanged={load}
             onSaveGeneral={async (next) => {
               await dispatch(
                 updateAdminToolService({
                   id: tool.id,
                   update: {
-                    categoryId: next.categoryId,
+                    catalogId: next.catalogId,
                     slug: next.slug.trim(),
                     status: next.status,
                   },

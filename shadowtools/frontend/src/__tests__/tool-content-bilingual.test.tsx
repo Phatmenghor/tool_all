@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { I18nPreviewScope } from "@/context/i18n-provider";
 import { OptionsForm } from "@/components/tools/options-form";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
-import type { OptionField, ToolDetail } from "@/types/catalog";
+import type { OptionField, ToolDetail } from "@/features/catalogs";
 
 vi.mock("@/tools/registry", () => ({
   loadClientTool: vi.fn(async () => ({ run: async () => ({ text: "" }), examples: [{ label: "Engine example", text: "engine" }], inputLabel: "Engine label", inputPlaceholder: "Engine placeholder" })),

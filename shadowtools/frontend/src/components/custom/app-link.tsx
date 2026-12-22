@@ -1,3 +1,4 @@
+/** App link component (custom area). */
 import * as React from "react";
 import Link, { type LinkProps } from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";

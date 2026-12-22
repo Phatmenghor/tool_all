@@ -14,7 +14,7 @@
     "home": "ទំព័រដើម",
     "tools": "ឧបករណ៍ទាំងអស់",
     "favorites": "ឧបករណ៍ពេញចិត្ត",
-    "categories": "ប្រភេទ",
+    "catalogs": "ប្រភេទ",
     "history": "ប្រវត្តិរបស់ខ្ញុំ",
     "privacy": "ឯកជនភាព",
     "terms": "លក្ខខណ្ឌ",
@@ -43,7 +43,7 @@
   },
   "home": {
     "popular": "ឧបករណ៍ពេញនិយម",
-    "categories": "រកមើលតាមប្រភេទ",
+    "catalogs": "រកមើលតាមប្រភេទ",
     "whyTitle": "បង្កើតឡើងសម្រាប់ល្បឿន និងឯកជនភាព",
     "whyPrivateTitle": "ឯកជនភាពជាអាទិភាព",
     "whyPrivateText": "ឯកសារត្រូវបានផ្ទៀងផ្ទាត់ ដំណើរការដោយដាច់ដោយឡែក និងលុបចោលដោយស្វ័យប្រវត្តិបន្ទាប់ពីរួចរាល់។",
@@ -79,7 +79,7 @@
     "browseTools": "មើលឧបករណ៍ទាំងអស់",
     "manageInProfile": "បើកក្នុងប្រវត្តិរូប",
     "searchPlaceholder": "ស្វែងរកឧបករណ៍ពេញចិត្ត",
-    "allCategories": "ទាំងអស់",
+    "allCatalogs": "ទាំងអស់",
     "noMatchTitle": "រកមិនឃើញឧបករណ៍ពេញចិត្តទេ",
     "noMatchDescription": "សាកល្បងសម្អាតពាក្យស្វែងរក ឬតម្រងប្រភេទ។"
   },
@@ -124,9 +124,9 @@
     "loading": "កំពុងផ្ទុក…",
     "readyCount": "ឧបករណ៍ {{count}} រួចរាល់សម្រាប់ប្រើប្រាស់",
     "readyCountOne": "ឧបករណ៍ 1 រួចរាល់សម្រាប់ប្រើប្រាស់",
-    "allCategories": "ប្រភេទទាំងអស់",
-    "searchCategories": "ស្វែងរកប្រភេទ",
-    "noCategoryFound": "រកមិនឃើញប្រភេទទេ",
+    "allCatalogs": "ប្រភេទទាំងអស់",
+    "searchCatalogs": "ស្វែងរកប្រភេទ",
+    "noCatalogFound": "រកមិនឃើញប្រភេទទេ",
     "searchTools": "ស្វែងរកឧបករណ៍",
     "clearSearch": "សម្អាតការស្វែងរក",
     "allGroups": "ក្រុមទាំងអស់",
@@ -313,7 +313,7 @@
       "notFoundDesc": "គ្មានឧបករណ៍សម្រាប់អាសយដ្ឋាននេះទេ។ វាប្រហែលជាត្រូវបានលុប ឬ slug ត្រូវបានប្តូរ។",
       "backToList": "ត្រឡប់ទៅកាតាឡុកឧបករណ៍",
       "errorTitle": "មិនអាចផ្ទុកការមើលឧបករណ៍ជាមុនបានទេ",
-      "categoryLabel": "ប្រភេទ"
+      "catalogLabel": "ប្រភេទ"
     },
     "testFiles": {
       "title": "រូបភាពសាកល្បងសម្រាប់ {{tool}}",
@@ -366,8 +366,8 @@
         "title": "ការកំណត់កាតាឡុក",
         "slug": "Slug",
         "slugPlaceholder": "ឧ. jpg-to-png",
-        "category": "ប្រភេទ",
-        "selectCategory": "ជ្រើសរើសប្រភេទ",
+        "catalog": "ប្រភេទ",
+        "selectCatalog": "ជ្រើសរើសប្រភេទ",
         "status": "ស្ថានភាព",
         "validation": "ត្រូវការប្រភេទ និង slug ត្រឹមត្រូវ។"
       },

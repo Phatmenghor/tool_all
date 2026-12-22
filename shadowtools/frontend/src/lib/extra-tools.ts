@@ -1,4 +1,4 @@
-/* Categories 15-31 (GIF ... Video): one lookup used by the icon, guide and result-panel code. Each category's own lib/<prefix>-tools.ts classifies its slugs. */
+/* Catalogs 15-31 (GIF ... Video): one lookup used by the icon, guide and result-panel code. Each catalog's own lib/<prefix>-tools.ts classifies its slugs. */
 import { gifGroupOf } from "@/lib/gif-tools";
 import { seoGroupOf } from "@/lib/seo-tools";
 import { secGroupOf } from "@/lib/sec-tools";
@@ -25,7 +25,7 @@ import { promptGroupOf } from "@/lib/prompt-tools";
 import { legalGroupOf } from "@/lib/legal-tools";
 
 export interface ExtraTool {
-  /** the category's prefix, also its guide namespace: guide.<ns>.* */
+  /** the catalog's prefix, also its guide namespace: guide.<ns>.* */
   ns: string;
   group: string;
   extraKey: string;

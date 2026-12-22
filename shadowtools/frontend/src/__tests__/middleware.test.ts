@@ -29,7 +29,7 @@ describe("route middleware", () => {
     expect(call(path, "st-refresh-token=ref").headers.get("location")).toBeNull();
   });
 
-  it.each(["/", "/tools", "/merge-pdf", "/categories", "/login"])("keeps %s public", (path) => {
+  it.each(["/", "/tools", "/merge-pdf", "/catalogs", "/login"])("keeps %s public", (path) => {
     expect(call(path).headers.get("location")).toBeNull();
   });
 

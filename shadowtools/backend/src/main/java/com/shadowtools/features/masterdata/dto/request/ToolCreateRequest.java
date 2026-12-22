@@ -7,11 +7,11 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 import lombok.Data;
 
-/** Metadata required to create a planned tool in a category. */
+/** Metadata required to create a planned tool in a catalog. */
 @Data
 public class ToolCreateRequest {
 
-    @NotNull private UUID categoryId;
+    @NotNull private UUID catalogId;
 
     @NotBlank
     @Size(min = 2, max = 160)

@@ -1,11 +1,12 @@
+/** Helpers for favorites sync. */
 import type { UnknownAction } from "@reduxjs/toolkit";
 import {
   optimisticAddFavorite,
   optimisticRemoveFavorite,
   reconcileFavorite,
-} from "@/redux/features/account/store/slice/account-slice";
+} from "@/features/auth/account/store/slice/account-slice";
 import { getErrorMessage } from "@/lib/errors";
-import type { ToolSummary } from "@/types/catalog";
+import type { ToolSummary } from "@/features/catalogs";
 import { axiosClientWithAuth } from "@/utils/axios";
 
 export const FAVORITE_DEBOUNCE_MS = 400;

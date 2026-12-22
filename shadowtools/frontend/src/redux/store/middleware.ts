@@ -1,3 +1,4 @@
+/** Redux store setup: middleware. */
 import { Middleware, UnknownAction } from "@reduxjs/toolkit";
 
 const isProduction = process.env.NODE_ENV === "production";

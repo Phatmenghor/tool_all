@@ -1,3 +1,4 @@
+/** File kind component (tools area). */
 import {
   File as FileIcon, FileArchive, FileAudio, FileCode, FileImage, FileJson, FileSpreadsheet, FileText, FileVideo, Presentation, type LucideIcon,
 } from "lucide-react";

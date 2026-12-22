@@ -7,12 +7,12 @@ import { configureStore } from "@reduxjs/toolkit";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { ResultPanel } from "@/components/tools/result-panel";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import accountReducer from "@/redux/features/account/store/slice/account-slice";
-import type { JobResponse, PlanLimits, ToolDetail } from "@/types/catalog";
+import accountReducer from "@/features/auth/account/store/slice/account-slice";
+import type { JobResponse, PlanLimits, ToolDetail } from "@/features/catalogs";
 import { IMAGE_GROUPS, IMAGE_TOOL_SLUGS, imageExtraKey, imageGroupOf } from "@/lib/image-tools";
 import { IMAGE_ENGINES } from "@/tools/client/image";
 import { toolVisual } from "@/lib/tool-visual";
-import type { ToolDefinitionJson } from "@/types/catalog";
+import type { ToolDefinitionJson } from "@/features/catalogs";
 
 const SLUGS = Object.values(IMAGE_GROUPS).flat();
 const KHMER = /[ក-៿]/;
@@ -78,7 +78,7 @@ describe("Image Tools in the workspace", () => {
 
   function detail(over: Partial<ToolDetail["definition"]>): ToolDetail {
     return {
-      tool: { id: "1", code: "imgt_001", name: "Resize Image", slug: "resize-image", categorySlug: "image-tools", categoryName: "Image Tools", status: "READY", usable: true },
+      tool: { id: "1", code: "imgt_001", name: "Resize Image", slug: "resize-image", catalogSlug: "image-tools", catalogName: "Image Tools", status: "READY", usable: true },
       definition: { files: { label: "Image", accept: [".jpg", ".png"], min: 1, max: 1 }, options: [], output: "png", ...over },
       canonicalUrl: "https://x.test/resize-image", version: "1.0.0", related: [],
     };
@@ -130,7 +130,7 @@ describe("Image Tools in the workspace", () => {
   });
 
   it("keeps strict per-tool image extensions in the catalog and rejects mismatched image formats in engines", async () => {
-    const catalogPath = resolve(__dirname, "../../../backend/src/main/resources/catalog/image-tools.json");
+    const catalogPath = resolve(__dirname, "../../../backend/seed-history/catalog/image-tools.json");
     if (existsSync(catalogPath)) {
       const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as Array<{
         slug: string;

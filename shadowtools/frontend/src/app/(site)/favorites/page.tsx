@@ -1,3 +1,4 @@
+/** Page for the favorites route. */
 import type { Metadata } from "next";
 import { FavoritesView } from "@/components/site/favorites-view";
 

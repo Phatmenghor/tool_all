@@ -1,3 +1,4 @@
+/** Barrel file: one import point for profile. */
 export { AdminProfile } from "./admin-profile";
 export { ProfileForms, SignInSecuritySummary } from "./profile-forms";
 export { ProfileHero } from "./profile-hero";

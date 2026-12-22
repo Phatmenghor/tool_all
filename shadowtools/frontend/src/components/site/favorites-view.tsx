@@ -1,5 +1,6 @@
 "use client";
 
+/** Favorites view component (site area). */
 import { useMemo, useState } from "react";
 import { Heart, Search } from "lucide-react";
 import { AppButton, AppGridSkeleton, AppInput, AppLink, EmptyState } from "@/components/custom";
@@ -8,21 +9,21 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/redux/store";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
-import { selectAccount } from "@/redux/features/account/store/selectors/account-selectors";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
+import { selectAccount } from "@/features/auth/account/store/selectors/account-selectors";
 
 export function FavoritesView({ mode = "public" }: { mode?: "public" | "account" }) {
   const { t } = useOptionalI18n();
   const { isAuthenticated } = useAuthState();
   const { favorites, favoritesLoaded } = useAppSelector(selectAccount);
   const [query, setQuery] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState<string>("ALL");
+  const [catalogFilter, setCatalogFilter] = useState<string>("ALL");
 
-  const categories = useMemo(() => {
+  const catalogs = useMemo(() => {
     const map = new Map<string, string>();
     for (const tool of favorites) {
-      if (tool.categorySlug && tool.categoryName) {
-        map.set(tool.categorySlug, tool.categoryName);
+      if (tool.catalogSlug && tool.catalogName) {
+        map.set(tool.catalogSlug, tool.catalogName);
       }
     }
     return Array.from(map.entries()).map(([slug, name]) => ({ slug, name }));
@@ -31,7 +32,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return favorites.filter((tool) => {
-      if (categoryFilter !== "ALL" && tool.categorySlug !== categoryFilter) return false;
+      if (catalogFilter !== "ALL" && tool.catalogSlug !== catalogFilter) return false;
       if (!q) return true;
       return (
         tool.name.toLowerCase().includes(q) ||
@@ -39,7 +40,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
         (tool.shortDescription ?? "").toLowerCase().includes(q)
       );
     });
-  }, [favorites, query, categoryFilter]);
+  }, [favorites, query, catalogFilter]);
 
   if (mode === "public" && !isAuthenticated) {
     return (
@@ -119,28 +120,28 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
               />
             </div>
 
-            {categories.length > 1 && (
+            {catalogs.length > 1 && (
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => setCategoryFilter("ALL")}
+                  onClick={() => setCatalogFilter("ALL")}
                   className={cn(
                     "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
-                    categoryFilter === "ALL"
+                    catalogFilter === "ALL"
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
-                  {t("favorites.allCategories")}
+                  {t("favorites.allCatalogs")}
                 </button>
-                {categories.map((c) => (
+                {catalogs.map((c) => (
                   <button
                     key={c.slug}
                     type="button"
-                    onClick={() => setCategoryFilter(c.slug)}
+                    onClick={() => setCatalogFilter(c.slug)}
                     className={cn(
                       "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
-                      categoryFilter === c.slug
+                      catalogFilter === c.slug
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
@@ -157,7 +158,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
               title={t("favorites.noMatchTitle")}
               description={t("favorites.noMatchDescription")}
               action={
-                <AppButton variant="outline" size="sm" onClick={() => { setQuery(""); setCategoryFilter("ALL"); }}>
+                <AppButton variant="outline" size="sm" onClick={() => { setQuery(""); setCatalogFilter("ALL"); }}>
                   {t("common.clearFilters")}
                 </AppButton>
               }
@@ -165,7 +166,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} showCategory />
+                <ToolCard key={tool.id} tool={tool} showCatalog />
               ))}
             </div>
           )}

@@ -9,8 +9,8 @@ import { FavoriteToolButton } from "@/components/site/favorite-tool-button";
 import { FavoritesView } from "@/components/site/favorites-view";
 import { clampPercent, createSmoothProgress } from "@/lib/progress";
 import { FAVORITE_DEBOUNCE_MS, resetFavoritesSyncForTests, toggleFavoriteOptimistic } from "@/lib/favorites-sync";
-import accountReducer from "@/redux/features/account/store/slice/account-slice";
-import type { ToolSummary } from "@/types/catalog";
+import accountReducer from "@/features/auth/account/store/slice/account-slice";
+import type { ToolSummary } from "@/features/catalogs";
 import { axiosClientWithAuth } from "@/utils/axios";
 
 const pushMock = vi.fn();
@@ -38,7 +38,7 @@ vi.mock("@/utils/local-storage/token", () => ({
   hasAuthSession: vi.fn(() => true),
 }));
 
-vi.mock("@/redux/features/auth/store/state/auth-state", () => ({
+vi.mock("@/features/auth/store/state/auth-state", () => ({
   useAuthState: () => ({
     isAuthenticated: true,
     currentUser: {
@@ -63,13 +63,13 @@ vi.mock("@/utils/axios", () => ({
   },
 }));
 
-const sampleTool = (id: string, slug: string, name: string, categorySlug = "pdf-tools", categoryName = "PDF Tools"): ToolSummary => ({
+const sampleTool = (id: string, slug: string, name: string, catalogSlug = "pdf-tools", catalogName = "PDF Tools"): ToolSummary => ({
   id,
   code: slug,
   slug,
   name,
-  categorySlug,
-  categoryName,
+  catalogSlug,
+  catalogName,
   shortDescription: `${name} description`,
   status: "READY",
   usable: true,

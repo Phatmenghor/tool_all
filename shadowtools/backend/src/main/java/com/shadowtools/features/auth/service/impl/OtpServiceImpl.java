@@ -12,61 +12,48 @@ import com.shadowtools.shared.constants.AuthConstants;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.time.Clock;
 import java.time.Duration;
 import java.util.Base64;
 import java.util.HexFormat;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
-import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
-/** Manages email verification codes and attempt limits with Redis and a local fallback. */
+/** Manages email verification codes and attempt limits in Redis. */
 @Service
 @Slf4j
 public class OtpServiceImpl implements OtpService {
     private static final String P = "shadowtools:otp:";
 
-    private final StringRedisTemplate redis; // null when Redis is not available
+    private final StringRedisTemplate redis;
     private final EmailService emailService;
     private final SecretGenerator secretGenerator;
-    private final Clock clock;
-    private final MemoryStore memory;
-    private volatile long redisRetryAt = 0;
 
     @Autowired
     public OtpServiceImpl(
-            ObjectProvider<StringRedisTemplate> redis,
+            StringRedisTemplate redis,
             ObjectProvider<EmailService> emailService,
             SecretGenerator secretGenerator) {
-        this(
-                redis.getIfAvailable(),
-                emailService.getIfAvailable(),
-                secretGenerator,
-                Clock.systemUTC());
+        this(redis, emailService.getIfAvailable(), secretGenerator);
     }
 
-    /** For tests: no Redis (or a given one) and a controllable clock. */
-    OtpServiceImpl(StringRedisTemplate redis, Clock clock) {
-        this(redis, null, new SecretGenerator(), clock);
+    /** For tests: a given Redis and no mail sender. */
+    OtpServiceImpl(StringRedisTemplate redis) {
+        this(redis, (EmailService) null, new SecretGenerator());
     }
 
     private OtpServiceImpl(
             StringRedisTemplate redis,
             EmailService emailService,
-            SecretGenerator secretGenerator,
-            Clock clock) {
+            SecretGenerator secretGenerator) {
         this.redis = redis;
         this.emailService = emailService;
         this.secretGenerator = secretGenerator;
-        this.clock = clock;
-        this.memory = new MemoryStore(clock);
     }
 
     @Override
@@ -234,164 +221,37 @@ public class OtpServiceImpl implements OtpService {
                 : purpose.trim().toUpperCase(Locale.ROOT);
     }
 
-    // ───────────────────────────── storage (Redis, else memory) ─────────────────────────────
-
-    private boolean useRedis() {
-        return redis != null && clock.millis() >= redisRetryAt;
-    }
-
-    private void redisDown(RuntimeException ex) {
-        redisRetryAt = clock.millis() + 30_000;
-        log.warn("Redis unavailable for OTP, using in-memory store for 30 s: {}", ex.getMessage());
-    }
+    // ───────────────────────────── storage (Redis) ─────────────────────────────
 
     private String get(String key) {
-        if (useRedis()) {
-            try {
-                return redis.opsForValue().get(key);
-            } catch (RuntimeException ex) {
-                redisDown(ex);
-            }
-        }
-        return memory.get(key);
+        return redis.opsForValue().get(key);
     }
 
     private void set(String key, String value, Duration ttl) {
-        if (useRedis()) {
-            try {
-                redis.opsForValue().set(key, value, ttl);
-                return;
-            } catch (RuntimeException ex) {
-                redisDown(ex);
-            }
-        }
-        memory.set(key, value, ttl);
+        redis.opsForValue().set(key, value, ttl);
     }
 
     private boolean setIfAbsent(String key, String value, Duration ttl) {
-        if (useRedis()) {
-            try {
-                return Boolean.TRUE.equals(redis.opsForValue().setIfAbsent(key, value, ttl));
-            } catch (RuntimeException ex) {
-                redisDown(ex);
-            }
-        }
-        return memory.setIfAbsent(key, value, ttl);
+        return Boolean.TRUE.equals(redis.opsForValue().setIfAbsent(key, value, ttl));
     }
 
     private long increment(String key, Duration ttl) {
-        if (useRedis()) {
-            try {
-                Long n = redis.opsForValue().increment(key);
-                if (n != null && n == 1L) redis.expire(key, ttl);
-                return n == null ? 1 : n;
-            } catch (RuntimeException ex) {
-                redisDown(ex);
-            }
-        }
-        return memory.increment(key, ttl);
+        Long n = redis.opsForValue().increment(key);
+        if (n != null && n == 1L) redis.expire(key, ttl);
+        return n == null ? 1 : n;
     }
 
     private void delete(String key) {
-        if (useRedis()) {
-            try {
-                redis.delete(key);
-                return;
-            } catch (RuntimeException ex) {
-                redisDown(ex);
-            }
-        }
-        memory.delete(key);
+        redis.delete(key);
     }
 
     private long remainingSeconds(String key) {
-        if (useRedis()) {
-            try {
-                Long s = redis.getExpire(key, TimeUnit.SECONDS);
-                return s == null || s < 0 ? 0 : s;
-            } catch (RuntimeException ex) {
-                redisDown(ex);
-            }
-        }
-        return memory.remainingSeconds(key);
+        Long s = redis.getExpire(key, TimeUnit.SECONDS);
+        return s == null || s < 0 ? 0 : s;
     }
 
     /** Test hook: the stored (hashed) value of a code. */
     String storedCode(String email, String purpose) {
         return get(P + "code:" + norm(email) + ":" + purposeOf(purpose));
-    }
-
-    /** Thread-safe TTL map on the given clock. */
-    private static final class MemoryStore {
-        @Value
-        private static class Entry {
-            String value;
-            long expiresAt;
-        }
-
-        private final ConcurrentHashMap<String, Entry> map = new ConcurrentHashMap<>();
-        private final Clock clock;
-
-        MemoryStore(Clock clock) {
-            this.clock = clock;
-        }
-
-        private Entry live(String key) {
-            Entry e = map.get(key);
-            if (e != null && e.expiresAt <= clock.millis()) {
-                map.remove(key, e);
-                return null;
-            }
-            return e;
-        }
-
-        String get(String key) {
-            Entry e = live(key);
-            return e == null ? null : e.value;
-        }
-
-        void set(String key, String value, Duration ttl) {
-            map.put(key, new Entry(value, clock.millis() + ttl.toMillis()));
-        }
-
-        boolean setIfAbsent(String key, String value, Duration ttl) {
-            long now = clock.millis();
-            boolean[] created = {false};
-            map.compute(
-                    key,
-                    (k, old) -> {
-                        if (old != null && old.expiresAt > now) return old;
-                        created[0] = true;
-                        return new Entry(value, now + ttl.toMillis());
-                    });
-            return created[0];
-        }
-
-        long increment(String key, Duration ttl) {
-            long now = clock.millis();
-            long[] out = {0};
-            map.compute(
-                    key,
-                    (k, old) -> {
-                        if (old == null || old.expiresAt <= now) {
-                            out[0] = 1;
-                            return new Entry("1", now + ttl.toMillis());
-                        }
-                        out[0] = Long.parseLong(old.value) + 1;
-                        return new Entry(
-                                String.valueOf(out[0]),
-                                old.expiresAt); // the 24 h window starts at the first failure
-                    });
-            return out[0];
-        }
-
-        void delete(String key) {
-            map.remove(key);
-        }
-
-        long remainingSeconds(String key) {
-            Entry e = live(key);
-            return e == null ? 0 : Math.max(0, (e.expiresAt - clock.millis() + 999) / 1000);
-        }
     }
 }

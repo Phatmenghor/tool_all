@@ -8,7 +8,7 @@ import { isFieldHidden, OptionsForm } from "@/components/tools/options-form";
 import { ToolAssist, hasToolAssist } from "@/components/tools/tool-assist";
 import { exportResultFile } from "@/lib/export-result";
 import { loadClientTool } from "@/tools/registry";
-import type { OptionField, ToolDetail } from "@/types/catalog";
+import type { OptionField, ToolDetail } from "@/features/catalogs";
 
 describe("Developer Tools IDE assists & smart options", () => {
   const writeText = vi.fn(async () => undefined);
@@ -345,8 +345,8 @@ describe("Developer Tools IDE assists & smart options", () => {
         code: "devt_044",
         name: "Lorem Ipsum Generator",
         slug: "lorem-ipsum-generator",
-        categorySlug: "developer-tools",
-        categoryName: "Developer Tools",
+        catalogSlug: "developer-tools",
+        catalogName: "Developer Tools",
         status: "READY",
         usable: true,
         strategy: "CLIENT_SIDE",
@@ -395,8 +395,8 @@ describe("Developer Tools IDE assists & smart options", () => {
         code: "devt_061",
         name: "Unix Timestamp Converter",
         slug: "unix-timestamp-converter",
-        categorySlug: "developer-tools",
-        categoryName: "Developer Tools",
+        catalogSlug: "developer-tools",
+        catalogName: "Developer Tools",
         status: "READY",
         usable: true,
         strategy: "CLIENT_SIDE",
@@ -529,8 +529,8 @@ describe("Developer Tools IDE assists & smart options", () => {
         code: "devt_040",
         name: "Text Diff Checker",
         slug: "text-diff-checker",
-        categorySlug: "developer-tools",
-        categoryName: "Developer Tools",
+        catalogSlug: "developer-tools",
+        catalogName: "Developer Tools",
         status: "READY",
         usable: true,
         strategy: "CLIENT_SIDE",
@@ -789,8 +789,8 @@ describe("Developer Tools IDE assists & smart options", () => {
         code: "devt_039",
         name: "Regex Tester",
         slug: "regex-tester",
-        categorySlug: "developer-tools",
-        categoryName: "Developer Tools",
+        catalogSlug: "developer-tools",
+        catalogName: "Developer Tools",
         status: "READY",
         usable: true,
         strategy: "CLIENT_SIDE",

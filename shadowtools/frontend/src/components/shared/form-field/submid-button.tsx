@@ -1,5 +1,6 @@
 "use client";
 
+/** Submid button component (form field area). */
 import React from "react";
 import { AppButton } from "@/components/custom/app-button";
 import { Loader2 } from "lucide-react";

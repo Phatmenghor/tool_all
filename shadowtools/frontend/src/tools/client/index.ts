@@ -1,10 +1,10 @@
-/* Turns a category's table of report engines into ClientTools for the shared ClientToolWorkspace.
- * Each category's engines are code-split: a calculator page downloads only the calculator bundle. */
+/* Turns a catalog's table of report engines into ClientTools for the shared ClientToolWorkspace.
+ * Each catalog's engines are code-split: a calculator page downloads only the calculator bundle. */
 import type { ClientTool } from "@/tools/types";
 import { toOutput, type ReportEngine } from "./shared/report";
-import { CLIENT_CATEGORY_SLUGS, type ClientCategory } from "./slugs";
+import { CLIENT_CATALOG_SLUGS, type ClientCatalog } from "./slugs";
 
-const CATEGORY_ENGINES: Record<ClientCategory, () => Promise<Record<string, ReportEngine>>> = {
+const CATALOG_ENGINES: Record<ClientCatalog, () => Promise<Record<string, ReportEngine>>> = {
   "calculator-tools": () => import("./calculator").then((m) => m.CALCULATOR_ENGINES),
   "unit-conversion-tools": () => import("./units").then((m) => m.UNIT_ENGINES),
   "date-time-tools": () => import("./datetime").then((m) => m.DATETIME_ENGINES),
@@ -35,17 +35,17 @@ export function buildReportTool(slug: string, engine: ReportEngine): ClientTool 
   };
 }
 
-/** Every engine of one category (used by the tool page and the golden-parity tests). */
-export const loadCategoryEngines = (category: ClientCategory) => CATEGORY_ENGINES[category]();
+/** Every engine of one catalog (used by the tool page and the golden-parity tests). */
+export const loadCatalogEngines = (catalog: ClientCatalog) => CATALOG_ENGINES[catalog]();
 
-export async function loadCategoryTool(category: ClientCategory, slug: string): Promise<ClientTool> {
-  const engines = await CATEGORY_ENGINES[category]();
+export async function loadCatalogTool(catalog: ClientCatalog, slug: string): Promise<ClientTool> {
+  const engines = await CATALOG_ENGINES[catalog]();
   const engine = engines[slug];
   if (!engine) throw new Error(`No client engine for ${slug}`);
   return buildReportTool(slug, engine);
 }
 
-/** slug -> category, for every category-level CLIENT_SIDE tool. */
-export const CLIENT_CATEGORY_OF: Record<string, ClientCategory> = Object.fromEntries(
-  (Object.entries(CLIENT_CATEGORY_SLUGS) as [ClientCategory, readonly string[]][]).flatMap(([cat, slugs]) => slugs.map((s) => [s, cat])),
+/** slug -> catalog, for every catalog-level CLIENT_SIDE tool. */
+export const CLIENT_CATALOG_OF: Record<string, ClientCatalog> = Object.fromEntries(
+  (Object.entries(CLIENT_CATALOG_SLUGS) as [ClientCatalog, readonly string[]][]).flatMap(([cat, slugs]) => slugs.map((s) => [s, cat])),
 );

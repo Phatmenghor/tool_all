@@ -3,7 +3,7 @@ package com.shadowtools.features.masterdata.dto.response;
 import java.util.UUID;
 import lombok.Value;
 
-/** A sub-group of a category (GET /public/categories/{slug}/groups). */
+/** A sub-group of a catalog (GET /public/catalogs/{slug}/groups). */
 @Value
 public class GroupResponse {
 

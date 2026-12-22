@@ -12,7 +12,7 @@ import { decodeImageEx } from "@/tools/client/image/common";
 import { exifOrientation, exifReport } from "@/tools/client/shared/exif";
 import { FileOut } from "@/tools/client/shared/report";
 import imageSpecs from "@/tools/client/specs/image-tools.json";
-import type { OptionField, ToolDetail } from "@/types/catalog";
+import type { OptionField, ToolDetail } from "@/features/catalogs";
 
 vi.mock("@/tools/registry", async () => {
   const actual = await vi.importActual<typeof import("@/tools/registry")>("@/tools/registry");
@@ -322,8 +322,8 @@ describe("curated image-tools & unified image-editor", () => {
         code: "imgt_052",
         name: "Strip Image Metadata",
         slug: "strip-image-metadata",
-        categorySlug: "image-tools",
-        categoryName: "Image Tools",
+        catalogSlug: "image-tools",
+        catalogName: "Image Tools",
         status: "READY",
         usable: true,
         strategy: "CLIENT_SIDE",

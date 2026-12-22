@@ -11,7 +11,7 @@ import { showToast } from "@/components/shared/common/show-toast";
 import { RichTextEditor } from "@/components/shared/editor/rich-text-editor";
 import { ConfirmModal, EntityFormModal } from "@/components/shared/modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { AdminSection } from "@/models/catalog/catalog.model";
+import type { AdminSection } from "@/features/catalogs/catalogs.model";
 import { SECTION_TYPES, errMsg, moved, stripHtml, studioApi, toKey } from "./studio-common";
 
 export type SectionVisibilityFilter = "ALL" | "VISIBLE" | "HIDDEN";

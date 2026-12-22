@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { toolVisual } from "@/lib/tool-visual";
-import { CLIENT_CATEGORY_OF } from "@/tools/client";
+import { CLIENT_CATALOG_OF } from "@/tools/client";
 import { CLIENT_ENGINE_CODES } from "@/tools/registry";
 
 /** The 22 curated flagship PDF tools (all browser-side). */
@@ -26,7 +26,7 @@ describe("curated PDF Tools (22)", () => {
   });
 
   it("registers the 22 frontend PDF tools inside PDF_22", () => {
-    const pdfCodes = CLIENT_ENGINE_CODES.filter((c) => !(c in CLIENT_CATEGORY_OF));
+    const pdfCodes = CLIENT_ENGINE_CODES.filter((c) => !(c in CLIENT_CATALOG_OF));
     expect(pdfCodes).toHaveLength(22);
     for (const code of pdfCodes) {
       expect(PDF_22).toContain(code);
@@ -43,12 +43,12 @@ describe("curated PDF Tools (22)", () => {
     expect(toolVisual("sign-pdf").Icon).not.toBe(toolVisual("merge-pdf").Icon);
   });
 
-  const root = resolve(__dirname, "../../../backend/src/main/resources/catalog");
+  const root = resolve(__dirname, "../../../backend/seed-history/catalog");
   const run = existsSync(resolve(root, "pdf-master-243.json")) ? it : it.skip;
   run("matches the backend catalog files exactly", () => {
     const read = (f: string) => JSON.parse(readFileSync(resolve(root, f), "utf8")) as { slug: string }[];
     const slugs = new Set([...read("pdf-master-243.json"), ...read("pdf-platform-extra.json")].map((e) => e.slug));
     expect([...slugs].sort()).toEqual([...PDF_22].sort());
-    expect(JSON.parse(readFileSync(resolve(root, "client-manifest.json"), "utf8"))).toEqual([...CLIENT_ENGINE_CODES].sort());
+    expect(JSON.parse(readFileSync(resolve(root, "../../src/main/resources/catalog/client-manifest.json"), "utf8"))).toEqual([...CLIENT_ENGINE_CODES].sort());
   });
 });

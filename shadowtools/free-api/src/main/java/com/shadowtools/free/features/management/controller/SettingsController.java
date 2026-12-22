@@ -1,6 +1,6 @@
 package com.shadowtools.free.features.management.controller;
 
-import com.shadowtools.free.features.management.service.impl.SettingsService;
+import com.shadowtools.free.features.management.service.SettingsService;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;

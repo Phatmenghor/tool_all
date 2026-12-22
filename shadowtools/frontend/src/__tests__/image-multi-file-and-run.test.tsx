@@ -6,7 +6,7 @@ import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { IMAGE_ENGINES } from "@/tools/client/image";
 import { FileOut, TextOut } from "@/tools/client/shared/report";
 import { loadClientTool } from "@/tools/registry";
-import type { OptionField, ToolDetail } from "@/types/catalog";
+import type { OptionField, ToolDetail } from "@/features/catalogs";
 import type { ClientTool } from "@/tools/types";
 
 vi.mock("@/tools/registry", async () => {
@@ -32,7 +32,7 @@ function corruptJpg(name = "corrupt.jpg"): File {
 
 function imgDetail(slug: string, options: OptionField[] = [], max = 20): ToolDetail {
   return {
-    tool: { id: slug, code: slug, name: slug, slug, categorySlug: "image-tools", categoryName: "Image Tools", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: slug },
+    tool: { id: slug, code: slug, name: slug, slug, catalogSlug: "image-tools", catalogName: "Image Tools", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: slug },
     definition: {
       files: { label: "Image", accept: [".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif"], min: 1, max },
       options,
@@ -140,7 +140,7 @@ describe("Task 1: ClientToolWorkspace Run lifecycle & stale banner", () => {
       liveRun: true,
       run: liveSpy,
     });
-    render(<ClientToolWorkspace detail={{ tool: { id: "x", code: "x", name: "Live", slug: "live-upper", categorySlug: "text-tools", categoryName: "Text", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: "live-upper" }, definition: { files: null, options: [], output: "text" }, canonicalUrl: "x", version: "1", related: [] } as unknown as ToolDetail} />);
+    render(<ClientToolWorkspace detail={{ tool: { id: "x", code: "x", name: "Live", slug: "live-upper", catalogSlug: "text-tools", catalogName: "Text", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: "live-upper" }, definition: { files: null, options: [], output: "text" }, canonicalUrl: "x", version: "1", related: [] } as unknown as ToolDetail} />);
     const ta = await screen.findByLabelText("Input");
     fireEvent.change(ta, { target: { value: "hello" } });
     await waitFor(() => expect(liveSpy).toHaveBeenCalled(), { timeout: 1000 });

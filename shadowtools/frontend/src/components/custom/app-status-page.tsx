@@ -218,7 +218,7 @@ export function AppStatusPage({
         : [
             { href: ROUTES.PUBLIC.HOME, label: t("nav.home"), icon: Home },
             { href: ROUTES.PUBLIC.TOOLS, label: t("errors.browseTools"), icon: Compass },
-            { href: ROUTES.PUBLIC.CATEGORIES, label: t("nav.categories"), icon: FolderTree },
+            { href: ROUTES.PUBLIC.CATALOGS, label: t("nav.catalogs"), icon: FolderTree },
           ];
 
   const handleCheckAgain = () => {

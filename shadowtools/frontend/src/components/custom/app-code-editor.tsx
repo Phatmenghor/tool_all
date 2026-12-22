@@ -1,5 +1,6 @@
 "use client";
 
+/** App code editor component (custom area). */
 import { Check, Code2, Copy, Loader2, Maximize2, Minimize2, RotateCcw, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";

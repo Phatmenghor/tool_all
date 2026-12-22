@@ -1,9 +1,9 @@
 package com.shadowtools.features.masterdata.service;
 
-import com.shadowtools.features.masterdata.dto.request.CategoryCreateRequest;
-import com.shadowtools.features.masterdata.dto.filter.CategoryFilterRequest;
-import com.shadowtools.features.masterdata.dto.response.CategorySummary;
-import com.shadowtools.features.masterdata.dto.request.CategoryUpdateRequest;
+import com.shadowtools.features.masterdata.dto.request.CatalogCreateRequest;
+import com.shadowtools.features.masterdata.dto.filter.CatalogFilterRequest;
+import com.shadowtools.features.masterdata.dto.response.CatalogSummary;
+import com.shadowtools.features.masterdata.dto.request.CatalogUpdateRequest;
 import com.shadowtools.features.masterdata.dto.response.SitemapEntryResponse;
 import com.shadowtools.features.masterdata.dto.request.ToolCreateRequest;
 import com.shadowtools.features.masterdata.dto.response.ToolDetail;
@@ -21,14 +21,14 @@ import java.util.UUID;
 /** Defines public catalog reads and administrator catalog operations. */
 public interface CatalogService {
 
-    /** Lists public categories with at least one publicly configured tool. */
-    List<CategorySummary> getCategories();
+    /** Lists public catalogs with at least one publicly configured tool. */
+    List<CatalogSummary> getCatalogs();
 
-    /** Lists public categories with at least one publicly configured tool. */
-    List<CategorySummary> getCategories(String locale);
+    /** Lists public catalogs with at least one publicly configured tool. */
+    List<CatalogSummary> getCatalogs(String locale);
 
-    /** Lists top-level categories regardless of public visibility. */
-    List<CategorySummary> getAllCategoriesForAdmin();
+    /** Lists top-level catalogs regardless of public visibility. */
+    List<CatalogSummary> getAllCatalogsForAdmin();
 
     /** Searches catalog tools, with broader visibility for administrators. */
     PaginationResponse<ToolSummary> searchTools(ToolFilterRequest f, boolean admin);
@@ -60,28 +60,28 @@ public interface CatalogService {
     /** Returns indexable public tool routes and modification dates. */
     List<SitemapEntryResponse> getSitemapEntries();
 
-    PaginationResponse<CategorySummary> searchCategories(CategoryFilterRequest f);
+    PaginationResponse<CatalogSummary> searchCatalogs(CatalogFilterRequest f);
 
     /** Returns administrator detail for a single non-deleted tool. */
     ToolSummary getToolById(UUID id);
 
-    /** Returns administrator detail for a single non-deleted category. */
-    CategorySummary getCategoryById(UUID id);
+    /** Returns administrator detail for a single non-deleted catalog. */
+    CatalogSummary getCatalogById(UUID id);
 
     /** Loads editable English and Khmer metadata. */
     Map<String, ToolTranslationDto> getToolTranslations(UUID toolId);
 
-    /** Lists public categories with at least one publicly configured tool. */
-    List<CategorySummary> getCategories(String locale, String search);
+    /** Lists public catalogs with at least one publicly configured tool. */
+    List<CatalogSummary> getCatalogs(String locale, String search);
 
     ToolSummary updateTool(UUID id, ToolUpdateRequest u);
 
-    CategorySummary updateCategory(UUID id, CategoryUpdateRequest u);
+    CatalogSummary updateCatalog(UUID id, CatalogUpdateRequest u);
 
-    CategorySummary createCategory(CategoryCreateRequest r);
+    CatalogSummary createCatalog(CatalogCreateRequest r);
 
-    /** Soft-deletes an existing category after checking that it is empty. */
-    void deleteCategory(UUID id);
+    /** Soft-deletes an existing catalog after checking that it is empty. */
+    void deleteCatalog(UUID id);
 
     ToolSummary createTool(ToolCreateRequest r);
 

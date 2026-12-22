@@ -19,13 +19,13 @@ import { useServerList } from "@/hooks/use-server-list";
 import { getErrorMessage } from "@/lib/errors";
 import { FEEDBACK_STATUS_META } from "@/lib/feedback";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { FEEDBACK_STATUSES, FeedbackResponseModel, FeedbackStatus } from "@/redux/features/feedback/store/models/response/feedback-response";
+import { FEEDBACK_STATUSES, FeedbackResponseModel, FeedbackStatus } from "@/features/feedback/store/models/response/feedback-response";
 import {
   deleteFeedbackService,
   fetchFeedbackStatsService,
   fetchFeedbackByIdService,
   updateFeedbackService,
-} from "@/redux/features/feedback/store/thunks/feedback-thunks";
+} from "@/features/feedback/store/thunks/feedback-thunks";
 
 type Filters = { status: string; read: string; rating: string };
 /** Details: stars for the rating; the latest note (every note is kept in the history table) shows last as "Note". */

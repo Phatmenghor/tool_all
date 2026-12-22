@@ -1,5 +1,6 @@
 "use client";
 
+/** Pdf file switcher component (pdf area). */
 import { FileText } from "lucide-react";
 import { AppSelect } from "@/components/custom";
 import { cn } from "@/lib/utils";

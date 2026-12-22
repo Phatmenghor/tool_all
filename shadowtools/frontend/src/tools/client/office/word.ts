@@ -728,7 +728,7 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
         ["lastModifiedBy", "last_modified_by"],
         ["keywords", "keywords"],
         ["description", "comments"],
-        ["category", "category"],
+        ["catalog", "catalog"],
         ["created", "created"],
         ["modified", "modified"],
         ["revision", "revision"],

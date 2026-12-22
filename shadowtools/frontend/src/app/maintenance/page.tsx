@@ -1,5 +1,6 @@
+/** Page for the maintenance route. */
 import { ErrorState } from "@/components/site/error-state";
-import { catalogServerService } from "@/services/catalog.service";
+import { catalogServerService } from "@/features/catalogs/catalogs.service";
 
 export const dynamic = "force-dynamic";
 

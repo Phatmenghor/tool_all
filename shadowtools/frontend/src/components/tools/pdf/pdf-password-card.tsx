@@ -1,5 +1,6 @@
 "use client";
 
+/** Pdf password card component (pdf area). */
 import { useState } from "react";
 import { AlertTriangle, Eye, EyeOff, Lock, LockOpen } from "lucide-react";
 import { AppButton, AppInput } from "@/components/custom";

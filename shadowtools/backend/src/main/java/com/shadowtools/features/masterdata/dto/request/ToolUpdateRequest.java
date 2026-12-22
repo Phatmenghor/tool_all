@@ -10,7 +10,7 @@ import lombok.Data;
 @Data
 public class ToolUpdateRequest {
 
-    private UUID categoryId;
+    private UUID catalogId;
 
     @Size(min = 2, max = 160)
     private String name;

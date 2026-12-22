@@ -1,5 +1,6 @@
 "use client";
 
+/** Delete confirmation modal component (modal area). */
 import { ConfirmModal } from "./confirm-modal";
 
 interface DeleteConfirmationDialogProps {

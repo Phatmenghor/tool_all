@@ -16,7 +16,7 @@ import {
   PdfPasswordRequiredError,
   inspectPdfSummary,
 } from "@/tools/pdf";
-import type { JobResponse, ToolDetail } from "@/types/catalog";
+import type { JobResponse, ToolDetail } from "@/features/catalogs";
 
 vi.mock("@/components/shared/common/show-toast", () => ({
   showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
@@ -36,8 +36,8 @@ function makeDetail(slug: string): ToolDetail {
       code: `pdf_${slug}`,
       name: slug,
       slug,
-      categorySlug: "pdf-tools",
-      categoryName: "PDF Tools",
+      catalogSlug: "pdf-tools",
+      catalogName: "PDF Tools",
       status: "READY",
       usable: true,
       strategy: "CLIENT_SIDE",

@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { CLIENT_ENGINE_CODES, loadClientTool } from "@/tools/registry";
-import { CLIENT_CATEGORY_OF } from "@/tools/client";
-import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
+import { CLIENT_CATALOG_OF } from "@/tools/client";
+import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
 
 describe("PDF client-side tools & manifest parity", () => {
-  it("registers all 22 curated PDF client-side tools and 104 curated category tools", () => {
-    expect(CLIENT_ENGINE_CODES.filter((c) => !(c in CLIENT_CATEGORY_OF))).toHaveLength(22);
-    expect(CLIENT_ENGINE_CODES).toHaveLength(22 + Object.values(CLIENT_CATEGORY_SLUGS).reduce((n, list) => n + list.length, 0));
+  it("registers all 22 curated PDF client-side tools and 104 curated catalog tools", () => {
+    expect(CLIENT_ENGINE_CODES.filter((c) => !(c in CLIENT_CATALOG_OF))).toHaveLength(22);
+    expect(CLIENT_ENGINE_CODES).toHaveLength(22 + Object.values(CLIENT_CATALOG_SLUGS).reduce((n, list) => n + list.length, 0));
     for (const core of ["merge-pdf", "split-pdf", "pdf-to-word", "pdf-to-excel", "pdf-to-powerpoint", "protect-pdf", "unlock-pdf", "sign-pdf"]) {
       expect(CLIENT_ENGINE_CODES).toContain(core);
     }

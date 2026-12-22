@@ -1,5 +1,6 @@
 "use client";
 
+/** App slider component (custom area). */
 import * as React from "react";
 import { cn } from "@/lib/utils";
 

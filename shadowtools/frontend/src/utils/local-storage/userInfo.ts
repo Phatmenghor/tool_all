@@ -1,4 +1,5 @@
-import { UserAuthResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
+/** Utility: userInfo (local storage). */
+import { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
 import { getCookie, deleteCookie } from "cookies-next";
 
 const USER_INFO_STORAGE_KEY = "st-user-info";

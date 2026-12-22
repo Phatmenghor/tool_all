@@ -39,7 +39,7 @@ export {
   AppGridSkeleton,
   ToolCardSkeleton,
   ToolGridSkeleton,
-  CategoryGridSkeleton,
+  CatalogGridSkeleton,
   HeroSkeleton,
   ToolWorkspaceSkeleton,
   ToolResultSkeleton,

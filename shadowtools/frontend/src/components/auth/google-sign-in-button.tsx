@@ -1,13 +1,14 @@
 "use client";
 
+/** Google sign in button component (auth area). */
 import { getGoogleClientId } from "@/config/env";
 import { useEffect, useRef } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { loadGoogleIdentity, type GoogleCredentialResponse } from "@/lib/google-identity";
 import { showToast } from "@/components/shared/common/show-toast";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
-import { googleLoginService } from "@/redux/features/auth/store/thunks/auth-thunks";
-import type { UserAuthResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
+import { googleLoginService } from "@/features/auth/store/thunks/auth-thunks";
+import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
 
 /** "or" divider + the official Google button. Renders nothing when NEXT_PUBLIC_GOOGLE_CLIENT_ID is not set. */
 export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuthResponseModel) => void }) {

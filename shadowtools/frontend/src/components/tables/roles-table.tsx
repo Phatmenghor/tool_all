@@ -1,9 +1,10 @@
+/** Roles table component (tables area). */
 import { Edit, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { TableColumn } from "@/components/shared/common/data-table";
 import { isStaffRole } from "@/lib/access";
-import type { RoleModel } from "@/redux/features/users/hooks/use-roles";
+import type { RoleModel } from "@/features/auth/users/hooks/use-roles";
 
 export const rolesTableColumns = (h: { onEdit: (r: RoleModel) => void; onDelete: (r: RoleModel) => void }): TableColumn<RoleModel>[] => [
   {

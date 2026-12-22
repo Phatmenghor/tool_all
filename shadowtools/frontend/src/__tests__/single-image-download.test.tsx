@@ -6,7 +6,7 @@ import { FilePreviewModal } from "@/components/tools/file-preview-modal";
 import { ResultPanel } from "@/components/tools/result-panel";
 import { saveBlobAs, mimeForFilename } from "@/lib/download";
 import { downloadUrlWithProgress } from "@/lib/progress";
-import type { JobResponse } from "@/types/catalog";
+import type { JobResponse } from "@/features/catalogs";
 
 const { get } = vi.hoisted(() => ({ get: vi.fn() }));
 vi.mock("@/utils/axios", () => ({ axiosClient: { get } }));

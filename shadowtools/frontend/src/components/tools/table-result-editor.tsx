@@ -1,5 +1,6 @@
 "use client";
 
+/** Table result editor component (tools area). */
 import { useEffect, useMemo, useState } from "react";
 import {
   Check,

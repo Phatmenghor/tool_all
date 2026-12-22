@@ -1,3 +1,4 @@
+/** Announcement banner component (site area). */
 import { Megaphone } from "lucide-react";
 
 export function AnnouncementBanner({ message }: { message?: string | null }) {

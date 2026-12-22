@@ -1,3 +1,4 @@
+/** Utility: debounce (debounce). */
 import { useEffect, useState } from "react";
 
 /**

@@ -32,7 +32,7 @@ public class ToolContentController {
 
     private final ToolContentService contentService;
 
-    @GetMapping("/api/v1/public/categories/{slug}/groups")
+    @GetMapping("/api/v1/public/catalogs/{slug}/groups")
     public ResponseEntity<ApiResponse<List<GroupResponse>>> publicGroups(
             @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 80) String slug) {
         return ResponseEntity.ok(

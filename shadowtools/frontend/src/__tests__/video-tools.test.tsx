@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { CategoryIcon } from "@/components/site/category-icon";
-import type { ToolDefinitionJson } from "@/types/catalog";
+import { CatalogIcon } from "@/components/site/catalog-icon";
+import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -57,13 +57,13 @@ describe("Video Tools icons", () => {
     expect(toolVisual("merge-pdf").Icon).toBe(toolVisual("combine-pdf").Icon);
   });
 
-  it("shows the category icon", () => {
-    const { container } = render(<CategoryIcon name="Video" />);
+  it("shows the catalog icon", () => {
+    const { container } = render(<CatalogIcon name="Video" />);
     expect(container.querySelector("svg")?.getAttribute("class")).not.toContain("lucide-wrench");
   });
 
   it("sets video-speed-changer default speed to 1x with a sound choice, and keeps only the common GIF options", () => {
-    const specPath = resolve(__dirname, "../../../backend/src/main/resources/catalog/video-tools.json");
+    const specPath = resolve(__dirname, "../../../backend/seed-history/catalog/video-tools.json");
     expect(existsSync(specPath)).toBe(true);
     const catalog = JSON.parse(readFileSync(specPath, "utf8")) as { slug: string; definition: { options: { name: string; default?: unknown; min?: number; max?: number }[] } }[];
     const speedTool = catalog.find((t) => t.slug === "video-speed-changer");

@@ -8,10 +8,10 @@ import { useForm } from "react-hook-form";
 import { AppButton, AppLink, AuthCard, PasswordField, TextField } from "@/components/custom";
 import { ROUTES } from "@/constants";
 import { showToast } from "@/components/shared/common/show-toast";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
-import { loginService, registerService } from "@/redux/features/auth/store/thunks/auth-thunks";
-import { RegisterFormData, registerSchema } from "@/redux/features/auth/store/models/schema/auth-schema";
+import { loginService, registerService } from "@/features/auth/store/thunks/auth-thunks";
+import { RegisterFormData, registerSchema } from "@/features/auth/store/models/schema/auth-schema";
 
 export default function RegisterPage() {
   const router = useRouter();

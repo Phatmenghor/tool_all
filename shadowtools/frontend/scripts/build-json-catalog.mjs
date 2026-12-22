@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Builds the JSON Tools catalog from scripts/json-tools-data.mjs:
  *   node scripts/build-json-catalog.mjs
- * writes  shadowtools-backend/src/main/resources/catalog/json-tools.json
+ * writes  shadowtools-backend/seed-history/catalog/json-tools.json
  * and adds/refreshes the guide + FAQ entries of these tools in tool-content-seed.json (other tools are left alone).
  * Then run register-client-category.mjs, generate-client-manifest.mjs and sync-client-option-specs.mjs. */
 import fs from "node:fs";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { GROUP_NAMES, SAMPLE, TOOLS } from "./json-tools-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const catalogDir = path.resolve(root, "../backend/src/main/resources/catalog");
+const catalogDir = path.resolve(root, "../backend/seed-history/catalog");
 const FILE_OUTPUTS = new Set(["xlsx", "pdf", "bson", "msgpack", "svg"]);
 const ORDER = ["lang", "conv", "edit", "schema", "adv"];
 

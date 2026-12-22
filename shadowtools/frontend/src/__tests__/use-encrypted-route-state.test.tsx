@@ -71,11 +71,11 @@ describe("useEncryptedRouteState", () => {
   });
 
   it("drops legacy plain params on the first write", () => {
-    window.history.replaceState(null, "", "/admin/users?category=pdf-tools&keep=1");
-    const { result } = renderHook(() => useEncryptedRouteState(defaults, undefined, { legacyParams: ["category"] }));
+    window.history.replaceState(null, "", "/admin/users?catalog=pdf-tools&keep=1");
+    const { result } = renderHook(() => useEncryptedRouteState(defaults, undefined, { legacyParams: ["catalog"] }));
     result.current.write({ ...defaults, pageNo: 2 });
     const url = replace.mock.calls[0][0] as string;
     expect(url).toContain("keep=1");
-    expect(url).not.toContain("category");
+    expect(url).not.toContain("catalog");
   });
 });

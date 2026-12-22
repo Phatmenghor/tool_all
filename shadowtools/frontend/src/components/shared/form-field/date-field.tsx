@@ -1,5 +1,6 @@
 "use client";
 
+/** Date field component (form field area). */
 import { Control, Controller, FieldError, FieldValues, Path } from "react-hook-form";
 import { AppDatePicker } from "@/components/custom/app-date-picker";
 import { Label } from "@/components/ui/label";

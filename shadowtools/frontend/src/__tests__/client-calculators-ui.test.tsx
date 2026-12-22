@@ -6,27 +6,27 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
-import accountReducer from "@/redux/features/account/store/slice/account-slice";
+import accountReducer from "@/features/auth/account/store/slice/account-slice";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { CLIENT_ENGINE_CODES, loadClientTool } from "@/tools/registry";
-import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
-import type { OptionField, ToolDetail } from "@/types/catalog";
+import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
+import type { OptionField, ToolDetail } from "@/features/catalogs";
 import { axiosClient } from "@/utils/axios";
 
 vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn(), post: vi.fn() } }));
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
 
 const CATALOG = JSON.parse(
-  fs.readFileSync(path.resolve(__dirname, "../../../backend/src/main/resources/catalog/calculator-tools.json"), "utf8"),
+  fs.readFileSync(path.resolve(__dirname, "../../../backend/seed-history/catalog/calculator-tools.json"), "utf8"),
 ) as { slug: string; name: string; strategy: string; engineCode: string; definition: { files: null; options: OptionField[]; output: string } }[];
-const SLUGS = CLIENT_CATEGORY_SLUGS["calculator-tools"];
+const SLUGS = CLIENT_CATALOG_SLUGS["calculator-tools"];
 
 const detail = (slug: string, override: Partial<OptionField>[] = []): ToolDetail => {
   const entry = CATALOG.find((c) => c.slug === slug)!;
   const options = entry.definition.options.map((o) => ({ ...o, ...(override.find((x) => x.name === o.name) ?? {}) }));
   return {
-    tool: { id: slug, code: slug, name: entry.name, slug, categorySlug: "calculator-tools", categoryName: "Calculator", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: slug },
+    tool: { id: slug, code: slug, name: entry.name, slug, catalogSlug: "calculator-tools", catalogName: "Calculator", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: slug },
     definition: { ...entry.definition, options },
     canonicalUrl: `http://x/${slug}`,
     version: "1",

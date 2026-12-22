@@ -1,7 +1,7 @@
 package com.shadowtools.free.features.apikeys.controller;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.shadowtools.free.features.apikeys.service.impl.ApiKeyManagementService;
+import com.shadowtools.free.features.apikeys.service.ApiKeyManagementService;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;

@@ -18,9 +18,9 @@ export const STATUS_OPTIONS: FilterOption[] = [
 ];
 export const STATUS_FILTER: FilterOption[] = withAll("All status", STATUS_OPTIONS);
 
-/* ── categories ── */
-export const CATEGORY_STATUS_OPTIONS = opts(["ACTIVE", "PLANNED", "DISABLED"]);
-export const CATEGORY_STATUS_FILTER = withAll("All status", CATEGORY_STATUS_OPTIONS);
+/* ── catalogs ── */
+export const CATALOG_STATUS_OPTIONS = opts(["ACTIVE", "PLANNED", "DISABLED"]);
+export const CATALOG_STATUS_FILTER = withAll("All status", CATALOG_STATUS_OPTIONS);
 
 /* ── tools ── */
 export const TOOL_STATUS_OPTIONS = opts(["PLANNED", "DESIGNED", "IN_PROGRESS", "IMPLEMENTED", "TESTED", "READY", "BLOCKED"]);

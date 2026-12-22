@@ -1,3 +1,4 @@
+/** Barrel file: one import point for pdf. */
 export { BatchPdfTool } from "./batch-pdf-tool";
 export { CropPlacer, type CropTrim } from "./crop-placer";
 export { HeaderFooterFields } from "./header-footer-fields";

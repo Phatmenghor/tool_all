@@ -1,3 +1,4 @@
+/** Page for the forgot password route. */
 import type { Metadata } from "next";
 import { AppLink, AuthCard } from "@/components/custom";
 import { ROUTES } from "@/constants";

@@ -7,8 +7,8 @@ import { configureStore } from "@reduxjs/toolkit";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { ResultPanel, batchItemsOf, statChips } from "@/components/tools/result-panel";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import accountReducer from "@/redux/features/account/store/slice/account-slice";
-import type { JobResponse, PlanLimits, ToolDetail } from "@/types/catalog";
+import accountReducer from "@/features/auth/account/store/slice/account-slice";
+import type { JobResponse, PlanLimits, ToolDetail } from "@/features/catalogs";
 
 const { get } = vi.hoisted(() => ({ get: vi.fn() }));
 vi.mock("@/utils/axios", () => ({ axiosClient: { get } }));
@@ -187,7 +187,7 @@ describe("ResultPanel inline archive gallery", () => {
 describe("ToolWorkspace multi-file", () => {
   const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: true, authenticated: false };
   const detail = (): ToolDetail => ({
-    tool: { id: "1", code: "c", name: "Compress PDF", slug: "compress-pdf", categorySlug: "pdf-tools", categoryName: "PDF Tools", strategy: "SERVER_WORKER", status: "IMPLEMENTED", usable: true },
+    tool: { id: "1", code: "c", name: "Compress PDF", slug: "compress-pdf", catalogSlug: "pdf-tools", catalogName: "PDF Tools", strategy: "SERVER_WORKER", status: "IMPLEMENTED", usable: true },
     definition: { files: { label: "PDF files", accept: [".pdf"], min: 1, max: 50 }, options: [], output: "pdf" },
     canonicalUrl: "https://x.test/compress-pdf", version: "1.0.0", related: [],
   } as ToolDetail);

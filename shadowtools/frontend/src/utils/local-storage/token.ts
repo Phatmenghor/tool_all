@@ -1,3 +1,4 @@
+/** Utility: token (local storage). */
 import { deleteCookie, getCookie, setCookie } from "cookies-next";
 import { getUserInfo } from "./userInfo";
 

@@ -2,7 +2,7 @@
 import catalog from "../specs/document-office-tools.json";
 import { pickSlugs } from "../shared/report";
 import { xkitEngine } from "../shared/xkit";
-import { CLIENT_CATEGORY_SLUGS } from "../slugs";
+import { CLIENT_CATALOG_SLUGS } from "../slugs";
 import { CONVERT_HANDLERS } from "./convert";
 import { EXCEL_HANDLERS } from "./excel";
 import { WORD_HANDLERS } from "./word";
@@ -13,5 +13,5 @@ export const OFFICE_ENGINES = pickSlugs(
     ...EXCEL_HANDLERS,
     ...CONVERT_HANDLERS,
   }),
-  CLIENT_CATEGORY_SLUGS["document-office-tools"],
+  CLIENT_CATALOG_SLUGS["document-office-tools"],
 );

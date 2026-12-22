@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { ROUTES, SIDEBAR_MENU } from "@/constants/app-routes/routes";
 import { useIsMobile } from "@/redux/store/use-mobile";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { fetchFeedbackUnreadService } from "@/redux/features/feedback/store/thunks/feedback-thunks";
+import { fetchFeedbackUnreadService } from "@/features/feedback/store/thunks/feedback-thunks";
 
 interface DashboardSidebarProps {
   isOpen: boolean;

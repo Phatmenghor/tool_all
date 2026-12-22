@@ -1,5 +1,6 @@
 "use client";
 
+/** Sign in badges component (profile area). */
 import { Check } from "lucide-react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 

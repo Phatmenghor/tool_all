@@ -4,7 +4,7 @@ import { afterEach, beforeEach, vi } from "vitest";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { GuideCollapsible } from "@/components/site/guide-collapsible";
 import { ToolDetailsSection } from "@/components/site/tool-details-section";
-import type { ToolDefinitionJson } from "@/types/catalog";
+import type { ToolDefinitionJson } from "@/features/catalogs";
 
 const pdfToWord: ToolDefinitionJson = {
   files: { label: "PDF file", accept: [".pdf"], min: 1, max: 1 },

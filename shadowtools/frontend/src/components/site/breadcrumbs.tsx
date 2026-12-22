@@ -1,3 +1,4 @@
+/** Breadcrumbs component (site area). */
 import { ChevronRight } from "lucide-react";
 import { AppLink } from "@/components/custom/app-link";
 import { AppIcon } from "@/components/custom/app-icon";

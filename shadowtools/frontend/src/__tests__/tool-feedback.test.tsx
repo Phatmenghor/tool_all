@@ -9,7 +9,7 @@ import { ToolFeedbackSection } from "@/components/site/tool-feedback-section";
 import { FeedbackReviewModal } from "@/components/admin/feedback-review-modal";
 import { FeedbackHistory } from "@/components/admin/feedback-history";
 import { feedbackTableColumns } from "@/components/tables/feedback-table";
-import type { FeedbackResponseModel } from "@/redux/features/feedback/store/models/response/feedback-response";
+import type { FeedbackResponseModel } from "@/features/feedback/store/models/response/feedback-response";
 
 describe("ToolFeedbackSection (public form)", () => {
   beforeEach(() => { post.mockClear(); });

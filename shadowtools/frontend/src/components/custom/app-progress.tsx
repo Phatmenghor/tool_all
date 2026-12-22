@@ -1,3 +1,4 @@
+/** App progress component (custom area). */
 import * as React from "react";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";

@@ -24,7 +24,7 @@ describe("tablesToXlsxBlob: the PDF to CSV Excel download", () => {
     const ExcelJS = (await import("exceljs")).default;
     const { tablesToXlsxBlob } = await import("@/tools/pdf/convert-extra-engines");
     const blob = await tablesToXlsxBlob([
-      { page: 1, table: 1, rows: [["Item", "Category", "Qty", "Unit Price", "Total"], ["Cloud Storage Pro", "SaaS", "2", "$49.00", "$98.00"], ["PDF OCR Engine Pack", "API", "1", "$120.00", "$120.00"]] },
+      { page: 1, table: 1, rows: [["Item", "Catalog", "Qty", "Unit Price", "Total"], ["Cloud Storage Pro", "SaaS", "2", "$49.00", "$98.00"], ["PDF OCR Engine Pack", "API", "1", "$120.00", "$120.00"]] },
       { page: 1, table: 2, rows: [["Department", "Headcount", "Budget", "Actual", "Variance"], ["Engineering", "18", "$240,000", "$231,500", "$8,500"], ["Marketing", "6", "$80,000", "$83,400", "($3,400)"]] },
     ]);
     const wb = new ExcelJS.Workbook();

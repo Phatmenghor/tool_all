@@ -1,3 +1,4 @@
+/** Page for the home route. */
 import type { Metadata } from "next";
 import { Flame, Globe, Lock, ShieldCheck, Zap } from "lucide-react";
 import {
@@ -16,7 +17,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/constants";
 import { getT } from "@/i18n/server";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { catalogServerService } from "@/services/catalog.service";
+import { catalogServerService } from "@/features/catalogs/catalogs.service";
 
 export const dynamic = "force-dynamic";
 

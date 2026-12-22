@@ -1,6 +1,6 @@
 package com.shadowtools.free.features.ecommerce.dashboard.controller;
 
-import com.shadowtools.free.features.sandbox.service.impl.DashboardService;
+import com.shadowtools.free.features.sandbox.service.DashboardService;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;

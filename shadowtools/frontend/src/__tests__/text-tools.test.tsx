@@ -6,9 +6,9 @@ import { useState } from "react";
 import { OptionsForm, defaultsFor } from "@/components/tools/options-form";
 import { ResultPanel } from "@/components/tools/result-panel";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import { CategoryIcon } from "@/components/site/category-icon";
-import accountReducer from "@/redux/features/account/store/slice/account-slice";
-import type { JobResponse, OptionField, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/types/catalog";
+import { CatalogIcon } from "@/components/site/catalog-icon";
+import accountReducer from "@/features/auth/account/store/slice/account-slice";
+import type { JobResponse, OptionField, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/features/catalogs";
 import { DEV_TOOL_SLUGS, devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { TEXT_GROUPS, TEXT_TOOL_SLUGS, textExtraKey, textGroupOf } from "@/lib/text-tools";
@@ -73,8 +73,8 @@ describe("Text Tools icons", () => {
     expect(toolVisual("json-formatter").gradient).not.toBe(toolVisual("reverse-text").gradient);
   });
 
-  it("shows the Text Tools category with its own icon", () => {
-    const { container } = render(<CategoryIcon name="Type" />);
+  it("shows the Text Tools catalog with its own icon", () => {
+    const { container } = render(<CatalogIcon name="Type" />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-type");
   });
 });
@@ -103,7 +103,7 @@ describe("Text Tools options form", () => {
 describe("Text Tools in the workspace", () => {
   const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
   const detail = (over: Partial<ToolDetail["definition"]> = {}): ToolDetail => ({
-    tool: { id: "1", code: "text_001", name: "Remove Extra Spaces", slug: "remove-extra-spaces", categorySlug: "text-tools", categoryName: "Text Tools", status: "READY", usable: true },
+    tool: { id: "1", code: "text_001", name: "Remove Extra Spaces", slug: "remove-extra-spaces", catalogSlug: "text-tools", catalogName: "Text Tools", status: "READY", usable: true },
     definition: textDef(over), canonicalUrl: "https://x.test/remove-extra-spaces", version: "1.0.0", related: [],
   });
   const renderTool = (d: ToolDetail) => {

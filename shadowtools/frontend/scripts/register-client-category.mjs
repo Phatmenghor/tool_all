@@ -19,7 +19,7 @@ if (!category || !folder || !exportName) {
 const keepIdx = rest.indexOf("--keep");
 const keep = new Set(keepIdx >= 0 ? rest[keepIdx + 1].split(",").filter(Boolean) : []);
 
-const catalogPath = path.resolve(root, `../backend/src/main/resources/catalog/${category}.json`);
+const catalogPath = path.resolve(root, `../backend/seed-history/catalog/${category}.json`);
 const catalogSrc = fs.readFileSync(catalogPath, "utf8");
 const tools = JSON.parse(catalogSrc);
 const slugs = tools.map((t) => t.slug).filter((s) => !keep.has(s));

@@ -1,6 +1,7 @@
+/** Constants: endpoints. */
 export const API_ENDPOINTS = {
   PUBLIC: {
-    CATEGORIES: "/api/v1/public/categories",
+    CATALOGS: "/api/v1/public/catalogs",
     TOOLS_ALL: "/api/v1/public/tools/all",
     TOOLS_POPULAR: "/api/v1/public/tools/popular",
     TOOLS_RECENT: "/api/v1/public/tools/recent",
@@ -25,8 +26,8 @@ export const API_ENDPOINTS = {
   },
   ADMIN: {
     OVERVIEW: "/api/v1/admin/overview",
-    CATEGORIES: "/api/v1/admin/categories",
-    CATEGORY_BY_ID: (id: string) => `/api/v1/admin/categories/${id}`,
+    CATALOGS: "/api/v1/admin/catalogs",
+    CATALOG_BY_ID: (id: string) => `/api/v1/admin/catalogs/${id}`,
     TOOLS_ALL: "/api/v1/admin/tools/all",
     TOOL_BY_ID: (id: string) => `/api/v1/admin/tools/${id}`,
     TOOL_PREVIEW: (slug: string) => `/api/v1/admin/tools/preview/${slug}`,

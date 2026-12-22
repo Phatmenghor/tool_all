@@ -1,3 +1,4 @@
+/** Empty state component (site area). */
 import type { ReactNode } from "react";
 import { AlertTriangle, Inbox, RotateCcw, SearchX, WifiOff } from "lucide-react";
 import { AppButton } from "@/components/custom/app-button";

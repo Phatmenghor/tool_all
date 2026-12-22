@@ -1,16 +1,16 @@
 "use client";
 
-/* Admin Tool Studio: Header (EN + KH name & short description) + basic catalog info (category / slug / status). */
+/* Admin Tool Studio: Header (EN + KH name & short description) + basic catalog info (catalog / slug / status). */
 import { useEffect, useState } from "react";
 import { FormSection, SelectInput, TextInput, slugify } from "@/components/admin/entity-fields";
 import { AppButton, AppCard, AppCardContent } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { CategorySummary, ToolTranslation } from "@/models/catalog/catalog.model";
+import type { CatalogSummary, ToolTranslation } from "@/features/catalogs/catalogs.model";
 import { Pair, TOOL_STATUSES, errMsg, studioApi } from "./studio-common";
 
 export interface ToolHeaderGeneral {
-  categoryId: string;
+  catalogId: string;
   slug: string;
   status: string;
 }
@@ -20,7 +20,7 @@ interface Props {
   translations: Record<string, ToolTranslation>;
   onChanged: () => Promise<void> | void;
   general?: ToolHeaderGeneral;
-  categories?: CategorySummary[];
+  catalogs?: CatalogSummary[];
   onSaveGeneral?: (next: ToolHeaderGeneral) => Promise<void>;
 }
 
@@ -31,7 +31,7 @@ const normTr = (x?: ToolTranslation): ToolTranslation => ({
   seoDescription: x?.seoDescription ?? "",
 });
 
-export function TextTab({ toolId, translations, onChanged, general, categories = [], onSaveGeneral }: Props) {
+export function TextTab({ toolId, translations, onChanged, general, catalogs = [], onSaveGeneral }: Props) {
   const { t } = useOptionalI18n();
   const [tr, setTr] = useState<{ en: ToolTranslation; kh: ToolTranslation }>({
     en: normTr(translations.en),
@@ -55,7 +55,7 @@ export function TextTab({ toolId, translations, onChanged, general, categories =
   const generalChanged = !!(
     gen &&
     general &&
-    (gen.categoryId !== general.categoryId || gen.slug.trim() !== general.slug || gen.status !== general.status)
+    (gen.catalogId !== general.catalogId || gen.slug.trim() !== general.slug || gen.status !== general.status)
   );
 
   const save = async () => {
@@ -64,7 +64,7 @@ export function TextTab({ toolId, translations, onChanged, general, categories =
       return;
     }
     if (generalChanged && gen) {
-      if (!gen.categoryId || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(gen.slug.trim())) {
+      if (!gen.catalogId || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(gen.slug.trim())) {
         showToast.error(t("admin.toolStudio.general.validation"));
         return;
       }
@@ -102,11 +102,11 @@ export function TextTab({ toolId, translations, onChanged, general, categories =
           <FormSection title={t("admin.toolStudio.general.title")}>
             <SelectInput
               id="gen-cat"
-              label={t("admin.toolStudio.general.category")}
-              value={gen.categoryId}
-              onChange={(v) => setGen({ ...gen, categoryId: v })}
-              options={categories.map((c) => ({ value: c.id, label: c.name }))}
-              placeholder={t("admin.toolStudio.general.selectCategory")}
+              label={t("admin.toolStudio.general.catalog")}
+              value={gen.catalogId}
+              onChange={(v) => setGen({ ...gen, catalogId: v })}
+              options={catalogs.map((c) => ({ value: c.id, label: c.name }))}
+              placeholder={t("admin.toolStudio.general.selectCatalog")}
             />
             <TextInput
               id="gen-slug"

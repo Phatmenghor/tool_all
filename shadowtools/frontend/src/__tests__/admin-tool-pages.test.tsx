@@ -5,7 +5,7 @@ import EditPage from "@/app/(dashboard)/admin/tools/[slug]/edit/page";
 
 const preview = vi.hoisted(() => ({
   detail: {
-    tool: { id: "t1", code: "x", name: "Retention Builder", slug: "retention-builder", categorySlug: "data", categoryName: "Data", status: "READY", usable: true, strategy: "SERVER_WORKER", engineCode: "retention-builder" },
+    tool: { id: "t1", code: "x", name: "Retention Builder", slug: "retention-builder", catalogSlug: "data", catalogName: "Data", status: "READY", usable: true, strategy: "SERVER_WORKER", engineCode: "retention-builder" },
     definition: { files: null, options: [], output: "text" }, canonicalUrl: "", version: "1.0.0", related: [],
   },
   engineAvailable: true, publiclyVisible: true, effectiveEngineCode: "retention-builder", effectiveStrategy: "SERVER_WORKER",
@@ -20,9 +20,9 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@/hooks/use-router", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }) }));
-vi.mock("@/redux/store", () => ({ useAppDispatch: () => vi.fn(), useAppSelector: (sel: (s: unknown) => unknown) => sel({ admin: { categories: [{ id: "c1", name: "Data", slug: "data" }] } }) }));
-vi.mock("@/redux/features/admin/store/thunks/admin-thunks", () => ({ fetchAdminCategoriesService: () => ({ type: "x" }) }));
-vi.mock("@/redux/features/tooladmin/store/thunks/tooladmin-thunks", () => ({ updateAdminToolService: () => ({ type: "y" }) }));
+vi.mock("@/redux/store", () => ({ useAppDispatch: () => vi.fn(), useAppSelector: (sel: (s: unknown) => unknown) => sel({ admin: { catalogs: [{ id: "c1", name: "Data", slug: "data" }] } }) }));
+vi.mock("@/features/catalogs/admin/store/thunks/admin-thunks", () => ({ fetchAdminCatalogsService: () => ({ type: "x" }) }));
+vi.mock("@/features/catalogs/tooladmin/store/thunks/tooladmin-thunks", () => ({ updateAdminToolService: () => ({ type: "y" }) }));
 vi.mock("@/utils/axios", () => ({ axiosClientWithAuth: { get: vi.fn(async () => ({ data: { data: preview } })), put: vi.fn(), delete: vi.fn() } }));
 vi.mock("@/components/tools/tool-workspace", () => ({ ToolWorkspace: () => <div data-testid="workspace" /> }));
 

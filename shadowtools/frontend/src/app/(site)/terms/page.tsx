@@ -1,3 +1,4 @@
+/** Page for the terms route. */
 import type { Metadata } from "next";
 import { StaticPage } from "@/components/site/static-page";
 

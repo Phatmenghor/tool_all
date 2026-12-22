@@ -20,9 +20,9 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { FEEDBACK_STATUS_META } from "@/lib/feedback";
 import { cn } from "@/lib/utils";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { fetchAdminDashboardService } from "@/redux/features/admin/store/thunks/admin-thunks";
-import { fetchFeedbackStatsService } from "@/redux/features/feedback/store/thunks/feedback-thunks";
-import { FEEDBACK_STATUSES } from "@/redux/features/feedback/store/models/response/feedback-response";
+import { fetchAdminDashboardService } from "@/features/catalogs/admin/store/thunks/admin-thunks";
+import { fetchFeedbackStatsService } from "@/features/feedback/store/thunks/feedback-thunks";
+import { FEEDBACK_STATUSES } from "@/features/feedback/store/models/response/feedback-response";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 
 const LIVE = ["IMPLEMENTED", "TESTED", "READY"];

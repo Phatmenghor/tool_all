@@ -1,5 +1,6 @@
 "use client";
 
+/** Tool workspace component (tools area). */
 import { getApiBaseUrl } from "@/config/env";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, RotateCcw, Sparkles } from "lucide-react";
@@ -17,9 +18,9 @@ import { getCustomToolUi } from "@/tools/ui-registry";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage, NETWORK_MESSAGE } from "@/lib/errors";
 import { useAppSelector } from "@/redux/store";
-import { selectPlanLimits } from "@/redux/features/account/store/selectors/account-selectors";
+import { selectPlanLimits } from "@/features/auth/account/store/selectors/account-selectors";
 import { getToken } from "@/utils/local-storage/token";
-import { JobResponse, ToolDetail } from "@/types/catalog";
+import { JobResponse, ToolDetail } from "@/features/catalogs";
 
 const API = getApiBaseUrl();
 
@@ -186,7 +187,7 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
           onChange={(f) => { setFiles(f); if (phase !== "uploading") reset(); }}
           disabled={busy}
           maxFileMb={maxFileMb}
-          testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
+          testPicker={previewMode ? { catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
         />
       )}
 

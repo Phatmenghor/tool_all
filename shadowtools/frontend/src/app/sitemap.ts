@@ -1,3 +1,4 @@
+/** Sitemap. */
 import type { MetadataRoute } from "next";
 import { serverGet } from "@/lib/api-server";
 import { SITE_URL } from "@/lib/site";
@@ -6,10 +7,10 @@ export const dynamic = "force-dynamic"; // rendered per request; data is cached 
 
 interface Entry { path: string; lastModified?: string }
 
-/** Built from the backend: categories, working tools only (planned tools are not advertised). */
+/** Built from the backend: catalogs, working tools only (planned tools are not advertised). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries = await serverGet<Entry[]>("/api/v1/public/sitemap", 600);
-  const fixed = ["", "/tools", "/categories", "/privacy", "/terms"];
+  const fixed = ["", "/tools", "/catalogs", "/privacy", "/terms"];
   return [
     ...fixed.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.6 })),
     ...entries.map((e) => ({ url: `${SITE_URL}${e.path}`, lastModified: e.lastModified, changeFrequency: "weekly" as const, priority: 0.8 })),

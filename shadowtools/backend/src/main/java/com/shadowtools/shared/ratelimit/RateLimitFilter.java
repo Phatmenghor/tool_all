@@ -1,14 +1,10 @@
 package com.shadowtools.shared.ratelimit;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.github.benmanes.caffeine.cache.Cache;
-import com.github.benmanes.caffeine.cache.Caffeine;
 import com.shadowtools.config.RateLimitProperties;
 import com.shadowtools.config.RateLimitProperties.Rule;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.utils.ClientIpUtils;
-import io.github.bucket4j.Bandwidth;
-import io.github.bucket4j.Bucket;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -31,12 +27,10 @@ import org.springframework.web.util.pattern.PathPattern;
 import org.springframework.web.util.pattern.PathPatternParser;
 
 import java.io.IOException;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 /** Counts requests per route template and client IP. */
 @Component
@@ -53,17 +47,16 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
     private final RateLimitProperties properties;
     private final ObjectMapper objectMapper;
-    private final Optional<StringRedisTemplate> redisTemplate;
+    private final StringRedisTemplate redis;
     private final List<Route> routes;
-    private final Cache<String, Bucket> buckets;
 
     public RateLimitFilter(
             RateLimitProperties properties,
             ObjectMapper objectMapper,
-            Optional<StringRedisTemplate> redisTemplate) {
+            StringRedisTemplate redis) {
         this.properties = properties;
         this.objectMapper = objectMapper;
-        this.redisTemplate = redisTemplate;
+        this.redis = redis;
         List<Route> configured = new ArrayList<>();
         properties.getRoutes().forEach((entry, rule) -> {
             String[] parts = entry.split(" ", 2);
@@ -78,13 +71,6 @@ public class RateLimitFilter extends OncePerRequestFilter {
         });
         configured.sort(Comparator.comparing(Route::getPath, PathPattern.SPECIFICITY_COMPARATOR));
         routes = List.copyOf(configured);
-        int longestWindow = routes.stream().mapToInt(route -> route.getRule().getSeconds())
-                .max().orElse(0);
-        int expirySeconds = Math.max(longestWindow, properties.getFallback().getSeconds());
-        buckets = Caffeine.newBuilder()
-                .expireAfterAccess(Duration.ofSeconds(expirySeconds))
-                .maximumSize(50_000)
-                .build();
     }
 
     @Override
@@ -126,23 +112,19 @@ public class RateLimitFilter extends OncePerRequestFilter {
                         Map.of("errorCode", "RATE_LIMITED")));
     }
 
+    /** Counts the request in Redis so every backend instance shares one limit. */
     private boolean allowRequest(String key, Rule rule) {
-        if (redisTemplate.isPresent()) {
-            try {
-                Long count = redisTemplate.get().execute(COUNT, List.of("shadowtools:rl:" + key),
-                        Integer.toString(rule.getSeconds()));
-                if (count != null) return count <= rule.getRequests();
-            } catch (DataAccessException unavailable) {
-                log.debug("Redis unavailable, using local rate limit");
-            }
+        try {
+            Long count =
+                    redis.execute(
+                            COUNT,
+                            List.of("shadowtools:rl:" + key),
+                            Integer.toString(rule.getSeconds()));
+            return count == null || count <= rule.getRequests();
+        } catch (DataAccessException unavailable) {
+            log.warn("Redis unavailable, request allowed without a limit: {}", unavailable.getMessage());
+            return true;
         }
-        Bucket bucket = buckets.get(key, ignored -> Bucket.builder()
-                .addLimit(Bandwidth.builder()
-                        .capacity(rule.getRequests())
-                        .refillIntervally(rule.getRequests(), Duration.ofSeconds(rule.getSeconds()))
-                        .build())
-                .build());
-        return bucket.tryConsume(1);
     }
 
     @Value

@@ -10,11 +10,11 @@ import { AppButton, AppLink, AuthCard, PasswordField, TextField } from "@/compon
 import { canAccessAdmin } from "@/lib/access";
 import { ROUTES } from "@/constants";
 import { showToast } from "@/components/shared/common/show-toast";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
-import type { UserResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
-import { loginService } from "@/redux/features/auth/store/thunks/auth-thunks";
-import { LoginFormData, loginSchema } from "@/redux/features/auth/store/models/schema/auth-schema";
+import type { UserResponseModel } from "@/features/auth/store/models/response/auth-response";
+import { loginService } from "@/features/auth/store/thunks/auth-thunks";
+import { LoginFormData, loginSchema } from "@/features/auth/store/models/schema/auth-schema";
 
 function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);

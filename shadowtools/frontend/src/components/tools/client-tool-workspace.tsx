@@ -1,5 +1,6 @@
 "use client";
 
+/** Client tool workspace component (tools area). */
 import { saveBlobAs } from "@/lib/download";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -18,7 +19,7 @@ import { createSmoothProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 import { loadClientTool } from "@/tools/registry";
 import type { ClientBatchItem, ClientTool, ClientToolOutput } from "@/tools/types";
-import type { ToolDetail } from "@/types/catalog";
+import type { ToolDetail } from "@/features/catalogs";
 
 /** Largest text a browser-only tool accepts in its main box (it never leaves the device, so this only protects the tab). */
 const MAX_TEXT = 2_000_000;
@@ -148,7 +149,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           return;
         }
         // Generators and all Developer Tools update in real time on input/option changes.
-        const shouldLiveRun = LIVE_RUN_SLUGS.has(engineCode) || tool.categorySlug === "developer-tools";
+        const shouldLiveRun = LIVE_RUN_SLUGS.has(engineCode) || tool.catalogSlug === "developer-tools";
         setEngine(shouldLiveRun && !mod.liveRun ? { ...mod, liveRun: true } : mod);
       })
       .catch(() => {
@@ -157,7 +158,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
     return () => {
       cancelled = true;
     };
-  }, [engineCode, tool.categorySlug]);
+  }, [engineCode, tool.catalogSlug]);
 
   const examples = useMemo(() => {
     const db = (ws?.examples ?? []).filter((e) => e && e.text);
@@ -521,7 +522,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
             onChange={handleFiles}
             disabled={running}
             maxFileMb={MAX_LOCAL_FILE_MB}
-            testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
+            testPicker={previewMode ? { catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
           />
         </div>
       )}
@@ -596,10 +597,10 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
 
           {(() => {
             const showRunButton =
-              !(engine?.liveRun ?? (LIVE_RUN_SLUGS.has(engineCode) || tool.categorySlug === "developer-tools")) ||
+              !(engine?.liveRun ?? (LIVE_RUN_SLUGS.has(engineCode) || tool.catalogSlug === "developer-tools")) ||
               REGENERATE_SLUGS.has(tool.slug);
             const moveClearToDevResult =
-              !showFiles && !showRunButton && tool.categorySlug === "developer-tools" && output?.text !== undefined;
+              !showFiles && !showRunButton && tool.catalogSlug === "developer-tools" && output?.text !== undefined;
             if (moveClearToDevResult && !reason) return null;
             return (
               <div className="flex flex-col-reverse gap-3 border-t border-border/50 pt-5 sm:flex-row sm:items-center sm:justify-between">
@@ -640,7 +641,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           variant={
             showFiles
               ? "files"
-              : tool.categorySlug === "developer-tools" && !STRUCTURED_REPORT_SLUGS.has(tool.slug)
+              : tool.catalogSlug === "developer-tools" && !STRUCTURED_REPORT_SLUGS.has(tool.slug)
                 ? "editor"
                 : "summary"
           }
@@ -874,8 +875,8 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
           </div>
         </div>
       ) : showFiles || !output ? null : (
-        <div ref={outRef} className={cn("relative scroll-mt-20 transition-opacity duration-200", tool.categorySlug !== "developer-tools" && manualRunning && "pointer-events-none opacity-60")}>
-          {tool.categorySlug === "developer-tools" && output.text !== undefined ? (
+        <div ref={outRef} className={cn("relative scroll-mt-20 transition-opacity duration-200", tool.catalogSlug !== "developer-tools" && manualRunning && "pointer-events-none opacity-60")}>
+          {tool.catalogSlug === "developer-tools" && output.text !== undefined ? (
             <DevResultView
               slug={tool.slug}
               text={output.text}
@@ -884,7 +885,7 @@ export function ClientToolWorkspace({ detail, previewMode = false }: { detail: T
               loading={manualRunning}
               sourceInput={typeof values.input === "string" ? values.input : undefined}
               onClear={
-                !(engine?.liveRun ?? (LIVE_RUN_SLUGS.has(engineCode) || tool.categorySlug === "developer-tools")) ||
+                !(engine?.liveRun ?? (LIVE_RUN_SLUGS.has(engineCode) || tool.catalogSlug === "developer-tools")) ||
                 REGENERATE_SLUGS.has(tool.slug)
                   ? undefined
                   : handleReset

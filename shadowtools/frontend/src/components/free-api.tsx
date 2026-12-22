@@ -1,5 +1,6 @@
 "use client";
 
+/** Free api component (components area). */
 import { getFreeApiUrl, getPublicApiUrl } from "@/config/env";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";

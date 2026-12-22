@@ -1,5 +1,6 @@
 "use client";
 
+/** App summary grid component (custom area). */
 import { cn } from "@/lib/utils";
 
 export interface SummaryChip {

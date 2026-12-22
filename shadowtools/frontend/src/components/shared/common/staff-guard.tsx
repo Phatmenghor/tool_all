@@ -1,9 +1,10 @@
 "use client";
 
+/** Staff guard component (common area). */
 import { ReactNode, useEffect } from "react";
 import { useRouter } from "@/hooks/use-router";
 import Loading from "@/components/shared/common/loading";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { canAccessAdmin } from "@/lib/access";
 import { hasAuthSession } from "@/utils/local-storage/token";

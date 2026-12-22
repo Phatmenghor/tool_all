@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ResultPanel } from "@/components/tools/result-panel";
-import { CategoryIcon } from "@/components/site/category-icon";
-import type { JobResponse, ToolDefinitionJson } from "@/types/catalog";
+import { CatalogIcon } from "@/components/site/catalog-icon";
+import type { JobResponse, ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -79,8 +79,8 @@ describe("Date & Time Tools icons", () => {
     expect(toolVisual("unix-timestamp-converter").Icon).toBeTruthy();
   });
 
-  it("shows the Date & Time category with the Clock icon", () => {
-    const { container } = render(<CategoryIcon name="Clock" />);
+  it("shows the Date & Time catalog with the Clock icon", () => {
+    const { container } = render(<CatalogIcon name="Clock" />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-clock");
   });
 });

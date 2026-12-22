@@ -1,5 +1,6 @@
 "use client";
 
+/** Tool live previews component (pdf area). */
 import { File as FileIcon, Files } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AppButton } from "@/components/custom";

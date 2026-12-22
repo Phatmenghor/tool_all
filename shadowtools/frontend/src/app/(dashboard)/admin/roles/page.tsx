@@ -12,8 +12,8 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { useServerList } from "@/hooks/use-server-list";
 import { getErrorMessage } from "@/lib/errors";
 import { axiosClientWithAuth } from "@/utils/axios";
-import type { RoleModel, RolePayload } from "@/redux/features/users/hooks/use-roles";
-import RoleModal from "@/redux/features/users/components/role-modal";
+import type { RoleModel, RolePayload } from "@/features/auth/users/hooks/use-roles";
+import RoleModal from "@/features/auth/users/components/role-modal";
 
 const API = "/api/v1/admin/roles";
 

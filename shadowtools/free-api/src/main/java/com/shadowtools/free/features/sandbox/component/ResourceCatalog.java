@@ -5,7 +5,7 @@ import com.shadowtools.free.features.ecommerce.banner.models.EcommerceBanner;
 import com.shadowtools.free.features.ecommerce.cart.models.Cart;
 import com.shadowtools.free.features.ecommerce.cart.models.CartItem;
 import com.shadowtools.free.features.ecommerce.catalog.models.Brand;
-import com.shadowtools.free.features.ecommerce.catalog.models.Category;
+import com.shadowtools.free.features.ecommerce.catalog.models.Catalog;
 import com.shadowtools.free.features.ecommerce.catalog.models.Product;
 import com.shadowtools.free.features.ecommerce.coupon.models.Coupon;
 import com.shadowtools.free.features.ecommerce.order.models.Order;
@@ -42,7 +42,7 @@ public class ResourceCatalog {
             List.<Class<? extends BaseEntity>>of(
                             User.class,
                             Role.class,
-                            Category.class,
+                            Catalog.class,
                             Brand.class,
                             Product.class,
                             Cart.class,

@@ -1,3 +1,4 @@
+/** Barrel file: one import point for charts. */
 export { ChartCard, ChartLegend, type ChartTable, type LegendItem } from "./chart-card";
 export { StackedBarChart, type StackSeries } from "./stacked-bar-chart";
 export { AreaChart } from "./area-chart";

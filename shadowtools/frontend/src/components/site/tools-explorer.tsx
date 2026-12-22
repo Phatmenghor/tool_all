@@ -1,5 +1,5 @@
-/* ToolsExplorer: category combobox + search box + tool grid with pagination (15 per page).
- * Everything goes through the API: searching, picking a category and changing page each call it. */
+/* ToolsExplorer: catalog combobox + search box + tool grid with pagination (15 per page).
+ * Everything goes through the API: searching, picking a catalog and changing page each call it. */
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -7,16 +7,16 @@ import { useSearchParams } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
 import { AppCombobox } from "@/components/custom/app-combobox";
 import { AppSkeleton, ToolGridSkeleton } from "@/components/custom/app-skeleton";
-import { CategoryIcon } from "@/components/site/category-icon";
+import { CatalogIcon } from "@/components/site/catalog-icon";
 import { ToolGrid } from "@/components/site/tool-grid";
 import { CustomPagination } from "@/components/shared/common/custom-pagination";
 import { useI18n } from "@/context/i18n-provider";
-import { usePublicCategories } from "@/hooks/use-public-categories";
+import { usePublicCatalogs } from "@/hooks/use-public-catalogs";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
-import { categoryGradient } from "@/lib/category-tone";
+import { catalogGradient } from "@/lib/catalog-tone";
 import { axiosClient } from "@/utils/axios";
-import type { Paged, ToolSummary } from "@/types/catalog";
+import type { Paged, ToolSummary } from "@/features/catalogs";
 
 const PAGE_SIZE = 15;
 
@@ -27,36 +27,36 @@ interface GroupChip {
   status: string;
 }
 
-export function ToolsExplorer({ initialCategory = "", initialGroup = "", initialQuery = "" }: { initialCategory?: string; initialGroup?: string; initialQuery?: string }) {
+export function ToolsExplorer({ initialCatalog = "", initialGroup = "", initialQuery = "" }: { initialCatalog?: string; initialGroup?: string; initialQuery?: string }) {
   const { t, locale } = useI18n();
   const searchParams = useSearchParams();
   const hasToken = Boolean(searchParams.get("q"));
-  const legacyCategory = !hasToken ? (searchParams.get("category") ?? "").slice(0, 80) : "";
+  const legacyCatalog = !hasToken ? (searchParams.get("catalog") ?? "").slice(0, 80) : "";
   const legacyGroup = !hasToken ? (searchParams.get("group") ?? "").slice(0, 80) : "";
 
-  // category / group / search / page live in the encrypted ?q= token; the old plain ?category= ?group= ?q=word links still work once
-  const defaults = useMemo(() => ({ search: "", category: "", group: "", pageNo: 1 }), []);
+  // catalog / group / search / page live in the encrypted ?q= token; the old plain ?catalog= ?group= ?q=word links still work once
+  const defaults = useMemo(() => ({ search: "", catalog: "", group: "", pageNo: 1 }), []);
   const { initial, write } = useEncryptedRouteState(
     defaults,
     (st) => {
-      const nextCategory = !hasToken && legacyCategory ? legacyCategory : st.category;
-      const nextGroup = !hasToken && (legacyCategory || legacyGroup) ? legacyGroup : st.group;
+      const nextCatalog = !hasToken && legacyCatalog ? legacyCatalog : st.catalog;
+      const nextGroup = !hasToken && (legacyCatalog || legacyGroup) ? legacyGroup : st.group;
       submitted.current = st.search;
       setQuery(st.search);
-      setCategory(nextCategory);
+      setCatalog(nextCatalog);
       setGroup(nextGroup);
       setPageState({ page: st.pageNo, forSearch: st.search.trim() });
     },
-    { legacyParams: ["category", "group"] }
+    { legacyParams: ["catalog", "group"] }
   );
   const start = initial ?? {
     search: initialQuery,
-    category: legacyCategory || initialCategory,
+    catalog: legacyCatalog || initialCatalog,
     group: legacyGroup || initialGroup,
     pageNo: 1,
   };
   const submitted = useRef<string>(start.search);
-  const [category, setCategory] = useState(start.category);
+  const [catalog, setCatalog] = useState(start.catalog);
   const [group, setGroup] = useState(start.group);
   const [groups, setGroups] = useState<GroupChip[]>([]);
   const [loadingGroups, setLoadingGroups] = useState(true);
@@ -72,9 +72,9 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
   const setPage = (n: number) => setPageState({ page: n, forSearch: trimmed });
 
   const mountedLegacyRef = useRef(false);
-  const prevLegacyRef = useRef(`${hasToken ? "1" : "0"}|${legacyCategory}|${legacyGroup}`);
+  const prevLegacyRef = useRef(`${hasToken ? "1" : "0"}|${legacyCatalog}|${legacyGroup}`);
   useEffect(() => {
-    const sig = `${hasToken ? "1" : "0"}|${legacyCategory}|${legacyGroup}`;
+    const sig = `${hasToken ? "1" : "0"}|${legacyCatalog}|${legacyGroup}`;
     if (!mountedLegacyRef.current) {
       mountedLegacyRef.current = true;
       prevLegacyRef.current = sig;
@@ -82,33 +82,33 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
     }
     if (sig === prevLegacyRef.current) return;
     prevLegacyRef.current = sig;
-    if (!hasToken && (legacyCategory || legacyGroup)) {
-      setCategory(legacyCategory);
+    if (!hasToken && (legacyCatalog || legacyGroup)) {
+      setCatalog(legacyCatalog);
       setGroup(legacyGroup);
       setPageState((prev) => ({ page: 1, forSearch: prev.forSearch }));
     }
-  }, [hasToken, legacyCategory, legacyGroup]);
+  }, [hasToken, legacyCatalog, legacyGroup]);
 
   useEffect(() => {
-    write({ search: trimmed, category, group, pageNo: page });
+    write({ search: trimmed, catalog, group, pageNo: page });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trimmed, category, group, page]);
+  }, [trimmed, catalog, group, page]);
 
   const submitSearch = (e: FormEvent) => {
     e.preventDefault();
     submitted.current = query; // Enter with an unchanged trimmed search is a no-op (dedupe key)
   };
   const request = useRef(0);
-  const { categories, loading: loadingCategories, search: searchCategories } = usePublicCategories();
-  const activeCategory = useMemo(() => categories.find((c) => c.slug === category), [categories, category]);
+  const { catalogs, loading: loadingCatalogs, search: searchCatalogs } = usePublicCatalogs();
+  const activeCatalog = useMemo(() => catalogs.find((c) => c.slug === catalog), [catalogs, catalog]);
 
   useEffect(() => {
-    const targetCat = category || "pdf-tools";
+    const targetCat = catalog || "pdf-tools";
     let active = true;
     setGroups([]);
     setLoadingGroups(true);
     axiosClient
-      .get<{ data: GroupChip[] }>(`/api/v1/public/categories/${targetCat}/groups`, { params: { lang: locale } })
+      .get<{ data: GroupChip[] }>(`/api/v1/public/catalogs/${targetCat}/groups`, { params: { lang: locale } })
       .then((res) => {
         if (active) setGroups((res.data.data ?? []).filter((g) => g.status === "ACTIVE"));
       })
@@ -119,7 +119,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
         if (active) setLoadingGroups(false);
       });
     return () => { active = false; };
-  }, [category, locale]);
+  }, [catalog, locale]);
 
   const load = useCallback(async () => {
     const id = ++request.current;
@@ -127,7 +127,7 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
     try {
       const res = await axiosClient.post<{ data: Paged<ToolSummary> }>("/api/v1/public/tools/all", {
         search: trimmed,
-        categorySlug: category || undefined,
+        catalogSlug: catalog || undefined,
         groupSlug: group || undefined,
         pageNo: page,
         pageSize: PAGE_SIZE,
@@ -138,51 +138,51 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
     } finally {
       if (id === request.current) setLoading(false);
     }
-  }, [trimmed, category, group, page, locale]);
+  }, [trimmed, catalog, group, page, locale]);
 
   const lastFetchedKeyRef = useRef<string | null>(null);
   useEffect(() => {
-    const key = JSON.stringify([trimmed, category, group, page, locale]);
+    const key = JSON.stringify([trimmed, catalog, group, page, locale]);
     if (lastFetchedKeyRef.current === key) return;
     lastFetchedKeyRef.current = key;
     load();
-  }, [load, trimmed, category, group, page, locale]);
+  }, [load, trimmed, catalog, group, page, locale]);
 
   const total = data?.totalElements ?? 0;
 
   return (
     <div className="space-y-6">
-      {/* header: title on the left, category combobox + search on the right */}
+      {/* header: title on the left, catalog combobox + search on the right */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{activeCategory ? activeCategory.name : t("nav.tools")}</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{activeCatalog ? activeCatalog.name : t("nav.tools")}</h1>
           <p className="mt-1 text-muted-foreground" aria-live="polite">
             {loading && !data ? t("catalog.loading") : total === 1 ? t("catalog.readyCountOne") : t("catalog.readyCount", { count: total })}
           </p>
         </div>
 
         <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-          {categories.length > 1 && (
+          {catalogs.length > 1 && (
             <div className="sm:w-64">
               <AppCombobox
-                value={category}
-                onValueChange={(v) => { setCategory(v); setGroup(""); setPage(1); }}
-                options={categories.map((c) => ({
+                value={catalog}
+                onValueChange={(v) => { setCatalog(v); setGroup(""); setPage(1); }}
+                options={catalogs.map((c) => ({
                   value: c.slug,
                   label: c.name,
                   hint: String(c.implementedTools),
                   icon: (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg text-white" style={{ background: categoryGradient(c.slug) }}>
-                      <CategoryIcon name={c.icon} className="h-3.5 w-3.5" />
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg text-white" style={{ background: catalogGradient(c.slug) }}>
+                      <CatalogIcon name={c.icon} className="h-3.5 w-3.5" />
                     </span>
                   ),
                 }))}
-                onSearchChange={searchCategories}
-                loading={loadingCategories}
-                placeholder={t("catalog.allCategories")}
-                searchPlaceholder={t("catalog.searchCategories")}
-                clearLabel={t("catalog.allCategories")}
-                emptyText={t("catalog.noCategoryFound")}
+                onSearchChange={searchCatalogs}
+                loading={loadingCatalogs}
+                placeholder={t("catalog.allCatalogs")}
+                searchPlaceholder={t("catalog.searchCatalogs")}
+                clearLabel={t("catalog.allCatalogs")}
+                emptyText={t("catalog.noCatalogFound")}
               />
             </div>
           )}
@@ -250,9 +250,9 @@ export function ToolsExplorer({ initialCategory = "", initialGroup = "", initial
       ) : (
         <ToolGrid
           tools={data?.content ?? []}
-          showCategory
+          showCatalog
           emptyTitle="No tools found"
-          emptyDescription="Try a different word or pick another category."
+          emptyDescription="Try a different word or pick another catalog."
         />
       )}
 

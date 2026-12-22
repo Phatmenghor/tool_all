@@ -18,18 +18,18 @@ import { API_ENDPOINTS } from "@/constants/api/endpoints";
 import { getT } from "@/i18n/server";
 import { serverGet, serverGetOptional } from "@/lib/api-server";
 import { SITE_NAME, absoluteUrl, breadcrumbLd, clip, faqLd, softwareLd } from "@/lib/site";
-import { ToolDetail } from "@/types/catalog";
+import { ToolDetail } from "@/features/catalogs";
 
 
 
 const VALID_SLUG = /^[a-z0-9-]+$/;
 const isLive = (s: string) => s === "IMPLEMENTED" || s === "TESTED" || s === "READY";
 
-/** `category` is optional: /tools/{tool} and /tools/{category}/{tool} show the same page; the canonical URL is always the short /{tool}. */
-export async function toolMetadata(category: string | undefined, tool: string): Promise<Metadata> {
-  if (!VALID_SLUG.test(tool) || (category && !VALID_SLUG.test(category))) notFound();
+/** `catalog` is optional: /tools/{tool} and /tools/{catalog}/{tool} show the same page; the canonical URL is always the short /{tool}. */
+export async function toolMetadata(catalog: string | undefined, tool: string): Promise<Metadata> {
+  if (!VALID_SLUG.test(tool) || (catalog && !VALID_SLUG.test(catalog))) notFound();
   const d = await serverGet<ToolDetail>(API_ENDPOINTS.PUBLIC.TOOL_DETAIL(tool));
-  if (category && d.tool.categorySlug !== category) notFound();
+  if (catalog && d.tool.catalogSlug !== catalog) notFound();
   const path = ROUTES.PUBLIC.TOOL(tool);
   const title = (d.seoTitle || `${d.tool.name} Online`).replace(/\s*\|\s*ShadowTools$/i, "");
   const description = clip(d.seoDescription || d.tool.shortDescription, 158);
@@ -44,15 +44,15 @@ export async function toolMetadata(category: string | undefined, tool: string): 
   };
 }
 
-export async function ToolPageView({ category, toolSlug }: { category?: string; toolSlug: string }) {
-  if (!VALID_SLUG.test(toolSlug) || (category && !VALID_SLUG.test(category))) notFound();
+export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; toolSlug: string }) {
+  if (!VALID_SLUG.test(toolSlug) || (catalog && !VALID_SLUG.test(catalog))) notFound();
   const { t, locale } = await getT();
   const [d, content, settings] = await Promise.all([
     serverGet<ToolDetail>(API_ENDPOINTS.PUBLIC.TOOL_DETAIL(toolSlug)),
     serverGetOptional<ToolContentPayload>(`/api/v1/public/tools/${toolSlug}/content`, { sections: [], faqs: [] }, 60),
     serverGetOptional<Record<string, string>>("/api/v1/public/settings", {}, 120),
   ]);
-  if (category && d.tool.categorySlug !== category) notFound();
+  if (catalog && d.tool.catalogSlug !== catalog) notFound();
   const adsEnabled = settings["ads.enabled"] === "true";
   const { tool, definition } = d;
   const path = ROUTES.PUBLIC.TOOL(tool.slug);
@@ -64,13 +64,13 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
     .filter((f) => f.q && f.a);
   const live = isLive(tool.status);
   const visual = toolVisual(tool.slug);
-  const backHref = tool.categorySlug ? ROUTES.PUBLIC.CATEGORY(tool.categorySlug) : ROUTES.PUBLIC.TOOLS;
-  const backLabel = tool.categoryName || t("nav.tools");
+  const backHref = tool.catalogSlug ? ROUTES.PUBLIC.CATALOG(tool.catalogSlug) : ROUTES.PUBLIC.TOOLS;
+  const backLabel = tool.catalogName || t("nav.tools");
 
   return (
     <div className="space-y-5 sm:space-y-6">
       <ScrollToTop />
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: tool.categoryName, path: ROUTES.PUBLIC.CATEGORY(tool.categorySlug) }, { name: tool.name, path }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: tool.catalogName, path: ROUTES.PUBLIC.CATALOG(tool.catalogSlug) }, { name: tool.name, path }])} />
       {faq.length > 0 && live && <JsonLd data={faqLd(faq)} />}
       {live && <JsonLd data={softwareLd(tool.name, d.seoDescription || tool.shortDescription || tool.name, path, "BusinessApplication")} />}
 

@@ -1,7 +1,7 @@
 package com.shadowtools.features.masterdata.specification;
 
 import com.shadowtools.features.masterdata.component.ToolStrategies;
-import com.shadowtools.enums.CategoryStatus;
+import com.shadowtools.enums.CatalogStatus;
 import com.shadowtools.enums.ToolStatus;
 import com.shadowtools.features.masterdata.dto.filter.ToolFilterRequest;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
@@ -37,13 +37,13 @@ public final class ToolSpecification extends BaseSpecification {
                     s.and(
                             (r, q, cb) ->
                                     cb.notEqual(
-                                            r.get("category").get("status"),
-                                            CategoryStatus.DISABLED));
+                                            r.get("catalog").get("status"),
+                                            CatalogStatus.DISABLED));
             s = s.and((r, q, cb) -> r.get("status").in(USABLE)); // public: only tools people can
             // actually use
         }
         s =
-                s.and(equalIfPresent("category.slug", f.getCategorySlug()))
+                s.and(equalIfPresent("catalog.slug", f.getCatalogSlug()))
                         .and(equalIfPresent("group.slug", f.getGroupSlug()))
                         .and(equalIfPresent("status", f.getStatus()));
         if (f.getStrategy() != null && !f.getStrategy().isBlank()) {

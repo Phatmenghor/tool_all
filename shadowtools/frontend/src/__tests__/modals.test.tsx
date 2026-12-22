@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, APP_MODAL_SIZES } from "@/components/custom/app-modal";
 import { ConfirmModal, DeleteConfirmationModal, EntityFormModal } from "@/components/shared/modal";
 import { RecordDetailModal } from "@/components/shared/common/row-detail";
-import { UserDetailModal } from "@/redux/features/users/components/user-detail-modal";
+import { UserDetailModal } from "@/features/auth/users/components/user-detail-modal";
 
 describe("AppModal", () => {
   it("renders header / body / footer and the size class", () => {

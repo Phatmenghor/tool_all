@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { DataTableWithPagination, type TableColumn } from "@/components/shared/common/data-table";
 import { FeedbackStatusBadge } from "@/components/admin/feedback-badges";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
-import { fetchFeedbackHistory } from "@/redux/features/feedback/store/thunks/feedback-thunks";
-import type { FeedbackHistoryItem } from "@/redux/features/feedback/store/models/response/feedback-response";
+import { fetchFeedbackHistory } from "@/features/feedback/store/thunks/feedback-thunks";
+import type { FeedbackHistoryItem } from "@/features/feedback/store/models/response/feedback-response";
 
 const PAGE_SIZE = 5;
 

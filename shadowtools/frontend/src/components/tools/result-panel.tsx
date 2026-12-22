@@ -1,5 +1,6 @@
 "use client";
 
+/** Result panel component (tools area). */
 import { getApiBaseUrl } from "@/config/env";
 import { calcGroupOf } from "@/lib/calc-tools";
 import { timeGroupOf } from "@/lib/time-tools";
@@ -23,7 +24,7 @@ import { cn } from "@/lib/utils";
 import { downloadUrlWithProgress } from "@/lib/progress";
 import { saveBlobAs } from "@/lib/download";
 import { tablesToJson } from "@/tools/engines/extract-pdf-tables";
-import { JobResponse } from "@/types/catalog";
+import { JobResponse } from "@/features/catalogs";
 import { axiosClient } from "@/utils/axios";
 import { getToken } from "@/utils/local-storage/token";
 

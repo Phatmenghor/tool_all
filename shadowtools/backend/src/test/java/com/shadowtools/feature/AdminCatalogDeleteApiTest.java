@@ -60,9 +60,9 @@ class AdminCatalogDeleteApiTest {
 
     @Test
     void adminCanDeleteTool() throws Exception {
-        String category =
+        String catalog =
                 create(
-                        "categories",
+                        "catalogs",
                         Map.of(
                                 "name",
                                 "Delete fixture",
@@ -77,35 +77,35 @@ class AdminCatalogDeleteApiTest {
                                     "Delete fixture",
                                     "slug",
                                     "tool-" + UUID.randomUUID().toString(),
-                                    "categoryId",
-                                    category));
+                                    "catalogId",
+                                    catalog));
             assertDeleted("tools", tool, "Tool deleted successfully");
         } finally {
-            mvc.perform(admin(delete(ADMIN + "categories/{id}", category)));
+            mvc.perform(admin(delete(ADMIN + "catalogs/{id}", catalog)));
         }
     }
 
     @Test
-    void adminCanDeleteEmptyCategory() throws Exception {
-        String category =
+    void adminCanDeleteEmptyCatalog() throws Exception {
+        String catalog =
                 create(
-                        "categories",
+                        "catalogs",
                         Map.of(
                                 "name",
                                 "Delete fixture",
                                 "slug",
                                 "cat-" + UUID.randomUUID().toString()));
-        assertDeleted("categories", category, "Category deleted successfully");
+        assertDeleted("catalogs", catalog, "Catalog deleted successfully");
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"tools", "categories"})
+    @ValueSource(strings = {"tools", "catalogs"})
     void deletingUnknownIdReturnsNotFound(String resource) throws Exception {
         assertNotFound(resource, UUID.randomUUID().toString());
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"tools", "categories"})
+    @ValueSource(strings = {"tools", "catalogs"})
     void deleteRequiresAdmin(String resource) throws Exception {
         String endpoint = ADMIN + resource + "/{id}";
         UUID id = UUID.randomUUID();

@@ -44,7 +44,7 @@ export const bmiCalculator: ReportEngine = ({ options: o, files }) => {
   const hi = cuts[1].mul(m).mul(m).sub("0.05");
   const out: ReportData = {
     bmi: num(bmi, 1),
-    category: cat,
+    catalog: cat,
     standard: std === "who" ? "WHO" : "Asian-Pacific",
     healthyWeightRange: `${kgText(lo, units)} to ${kgText(hi, units)}`,
     healthyBmiRange: `${cuts[0].toString()} to ${cuts[1].sub("0.1").toString()}`,
@@ -52,7 +52,7 @@ export const bmiCalculator: ReportEngine = ({ options: o, files }) => {
   if (bmi.lt(cuts[0])) out.toReachHealthy = `gain about ${kgText(lo.sub(w), units)}`;
   else if (bmi.gte(cuts[1])) out.toReachHealthy = `lose about ${kgText(w.sub(hi), units)}`;
   else out.toReachHealthy = "you are already in the healthy range";
-  out.ranges = names.map((n, i) => ({ category: n, bmiFrom: i === 0 ? "0" : cuts[i - 1].toString(), bmiTo: i < cuts.length ? cuts[i].toString() : "above" }));
+  out.ranges = names.map((n, i) => ({ catalog: n, bmiFrom: i === 0 ? "0" : cuts[i - 1].toString(), bmiTo: i < cuts.length ? cuts[i].toString() : "above" }));
   out.note = "BMI is a screening number only. It does not measure body fat, muscle or health. Ask a doctor for advice.";
   return out;
 };
@@ -129,7 +129,7 @@ export const bodyFatCalculator: ReportEngine = ({ options: o, files }) => {
       ? [[6, "Essential fat"], [14, "Athletes"], [18, "Fitness"], [25, "Average"], [101, "Above average"]]
       : [[14, "Essential fat"], [21, "Athletes"], [25, "Fitness"], [32, "Average"], [101, "Above average"]];
   const cat = cuts.find(([c]) => bf.lt(c))![1];
-  const out: ReportData = { bodyFatPercent: num(bf, 1), category: cat, method: method === "navy" ? "US Navy tape measure" : "BMI-based estimate" };
+  const out: ReportData = { bodyFatPercent: num(bf, 1), catalog: cat, method: method === "navy" ? "US Navy tape measure" : "BMI-based estimate" };
   if (w !== null) {
     out.fatMass = kgText(w.mul(bf).div(100), units);
     out.leanMass = kgText(w.mul(new D(1).sub(bf.div(100))), units);
@@ -236,7 +236,7 @@ function sig(x: Dec): string {
 
 export const unitConverter: ReportEngine = ({ options: o, files }) => {
   noFiles(files);
-  const cat = choice(o, "category", Object.keys(UNITS), "length");
+  const cat = choice(o, "catalog", Object.keys(UNITS), "length");
   const v = need(dec(o, "value", { label: "the value" }), "the value");
   const [d0, d1] = DEFAULT_PAIR[cat];
   const a = unitOf(cat, optStr(o, "fromUnit", d0, 40) || d0);
@@ -245,7 +245,7 @@ export const unitConverter: ReportEngine = ({ options: o, files }) => {
   const tbl = UNITS[cat];
   const conv = (x: Fraction, u: string, w: string) => (cat === "temperature" ? temp(x, u, w) : x.mul(tbl[u][0]).div(tbl[w][0]));
   const res = fracDec(conv(fv, a, b));
-  const out: ReportData = { category: cat, value: plain(v, 10), from: a, to: b, converted: sig(res), sentence: `${plain(v, 10)} ${a} = ${sig(res)} ${b}` };
+  const out: ReportData = { catalog: cat, value: plain(v, 10), from: a, to: b, converted: sig(res), sentence: `${plain(v, 10)} ${a} = ${sig(res)} ${b}` };
   if (cat !== "temperature") out.oneFromEquals = `1 ${a} = ${sig(fracDec(conv(f(1), a, b)))} ${b}`;
   out.allUnits = Object.keys(tbl).map((u) => ({ unit: u, value: sig(fracDec(conv(fv, a, u))) }));
   return out;

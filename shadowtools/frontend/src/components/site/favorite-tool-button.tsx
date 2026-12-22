@@ -1,5 +1,6 @@
 "use client";
 
+/** Favorite tool button component (site area). */
 import { useContext, useSyncExternalStore, type MouseEvent } from "react";
 import { Heart } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -11,7 +12,7 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { toggleFavoriteOptimistic } from "@/lib/favorites-sync";
 import { cn } from "@/lib/utils";
 import type { RootState } from "@/redux/store";
-import type { ToolSummary } from "@/types/catalog";
+import type { ToolSummary } from "@/features/catalogs";
 import { getToken } from "@/utils/local-storage/token";
 
 export interface FavoriteToolButtonProps {
@@ -31,8 +32,8 @@ function buildFallbackSummary(id: string): ToolSummary {
     code: id,
     name: "Saved tool",
     slug: id,
-    categorySlug: "tools",
-    categoryName: "Tools",
+    catalogSlug: "tools",
+    catalogName: "Tools",
     status: "READY",
     usable: true,
   };

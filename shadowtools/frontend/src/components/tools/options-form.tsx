@@ -1,11 +1,12 @@
 "use client";
 
+/** Options form component (tools area). */
 import { useState } from "react";
 import { z } from "zod";
 import { AppButton, AppCheckboxField, AppColorInput, AppInput, AppSelect, AppTextarea, AppTimezoneSelect } from "@/components/custom";
 import { Label } from "@/components/ui/label";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { OptionField } from "@/types/catalog";
+import { OptionField } from "@/features/catalogs";
 import { OptionMultiSelect } from "./option-multi-select";
 import { fillDefaults, numberPlaceholder } from "@/lib/option-defaults";
 import { cn } from "@/lib/utils";

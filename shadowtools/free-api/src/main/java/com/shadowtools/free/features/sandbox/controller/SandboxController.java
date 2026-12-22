@@ -1,7 +1,7 @@
 package com.shadowtools.free.features.sandbox.controller;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.shadowtools.free.features.sandbox.service.impl.SandboxService;
+import com.shadowtools.free.features.sandbox.service.SandboxService;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;

@@ -1,3 +1,4 @@
+/** Tools table component (tables area). */
 import Link from "next/link";
 import { Edit, Layers, Leaf, Monitor, Play, Terminal, Trash, Wrench } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
@@ -5,7 +6,7 @@ import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { TableColumn } from "@/components/shared/common/data-table";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { getStatusColor } from "@/utils/styles/enum-style";
-import type { ToolSummary } from "@/types/catalog";
+import type { ToolSummary } from "@/features/catalogs";
 
 export function ToolRuntimePill({ strategy }: { strategy?: string | null }) {
   const key = (strategy ?? "SERVER_WORKER").toUpperCase();
@@ -81,7 +82,7 @@ export const toolsTableColumns = (h: { onEdit: (t: ToolSummary) => void; onDelet
       </div>
     ),
   },
-  { key: "category", label: "Category", render: (t) => <span className="text-sm">{t.categoryName}</span> },
+  { key: "catalog", label: "Catalog", render: (t) => <span className="text-sm">{t.catalogName}</span> },
   { key: "strategy", label: "Runtime", render: (t) => <ToolRuntimePill strategy={t.strategy} /> },
   { key: "status", label: "Status", render: (t) => <span className={`text-sm ${getStatusColor(["IMPLEMENTED", "TESTED", "READY"].includes(t.status) ? "ACTIVE" : t.status === "BLOCKED" ? "FAILED" : "DRAFT")}`}>{t.status}</span> },
   { key: "createdAt", label: "Created", sortable: true, render: (t) => <span className="text-sm text-muted-foreground">{dateTimeFormat(t.createdAt)}</span> },

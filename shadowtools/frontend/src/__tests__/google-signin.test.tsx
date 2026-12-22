@@ -4,10 +4,10 @@ import { render, screen, waitFor } from "@testing-library/react";
 const dispatch = vi.fn();
 const toastError = vi.fn();
 
-vi.mock("@/redux/features/auth/store/state/auth-state", () => ({ useAuthState: () => ({ dispatch }) }));
+vi.mock("@/features/auth/store/state/auth-state", () => ({ useAuthState: () => ({ dispatch }) }));
 // keep the real thunks (the slice needs their action creators); only make googleLoginService(token) a plain action for the dispatch mock
-vi.mock("@/redux/features/auth/store/thunks/auth-thunks", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/redux/features/auth/store/thunks/auth-thunks")>();
+vi.mock("@/features/auth/store/thunks/auth-thunks", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/features/auth/store/thunks/auth-thunks")>();
   const real = actual.googleLoginService;
   const wrapped = Object.assign((t: string) => ({ type: "auth/googleLogin", arg: t }), { pending: real.pending, fulfilled: real.fulfilled, rejected: real.rejected });
   return { ...actual, googleLoginService: wrapped };
@@ -16,8 +16,8 @@ vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { error: (m
 vi.mock("@/lib/google-identity", () => ({ loadGoogleIdentity: () => Promise.resolve() }));
 
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
-import { googleLoginService } from "@/redux/features/auth/store/thunks/auth-thunks";
-import authReducer from "@/redux/features/auth/store/slice/auth-slice";
+import { googleLoginService } from "@/features/auth/store/thunks/auth-thunks";
+import authReducer from "@/features/auth/store/slice/auth-slice";
 
 type Cb = (r: { credential: string }) => void | Promise<void>;
 let captured: Cb | null = null;

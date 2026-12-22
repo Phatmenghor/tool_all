@@ -1,3 +1,4 @@
+/** App stat card component (custom area). */
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { AppCard, AppCardContent } from "@/components/custom/app-card";

@@ -1,3 +1,4 @@
+/** Helpers for site. */
 import { getSiteUrl, getSiteName } from "@/config/env";
 export const SITE_NAME = getSiteName();
 export const SITE_URL = getSiteUrl();
@@ -21,13 +22,13 @@ export const faqLd = (faq: { q: string; a: string }[]) => ({
   mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
-export const softwareLd = (name: string, description: string, path: string, category: string) => ({
+export const softwareLd = (name: string, description: string, path: string, catalog: string) => ({
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name,
   description,
   url: absoluteUrl(path),
-  applicationCategory: category,
+  applicationCatalog: catalog,
   operatingSystem: "Any (web browser)",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 });

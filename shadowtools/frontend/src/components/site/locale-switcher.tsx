@@ -1,5 +1,6 @@
 "use client";
 
+/** Locale switcher component (site area). */
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { AppButton } from "@/components/custom";
 import {

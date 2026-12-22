@@ -1,3 +1,4 @@
+/** Action button component (button area). */
 import { ReactNode } from "react";
 import { Button, ButtonProps } from "@/components/ui/button";
 import {

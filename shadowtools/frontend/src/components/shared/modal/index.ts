@@ -1,3 +1,4 @@
+/** Barrel file: one import point for modal. */
 export { DeleteConfirmationModal } from "./delete-confirmation-modal";
 export { ConfirmModal, type ConfirmModalProps, type ConfirmVariant } from "./confirm-modal";
 export { EntityFormModal } from "./entity-form-modal";

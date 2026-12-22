@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.auth.service.OtpService.IssuedOtp;
+import com.shadowtools.support.FakeRedis;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -51,7 +52,7 @@ class OtpServiceTest {
     @BeforeEach
     void setUp() {
         clock = new MutableClock();
-        otp = new OtpServiceImpl(null, clock);
+        otp = new OtpServiceImpl(new FakeRedis(clock));
     }
 
     private BusinessException fails(Runnable r, int status, String code) {

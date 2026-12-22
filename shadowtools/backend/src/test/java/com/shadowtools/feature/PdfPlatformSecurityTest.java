@@ -11,7 +11,7 @@ import com.shadowtools.features.masterdata.dto.response.SectionDto;
 import com.shadowtools.features.masterdata.dto.response.ToolContentResponse;
 import com.shadowtools.features.masterdata.models.ToolContentSection;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
-import com.shadowtools.features.masterdata.repository.ToolCategoryRepository;
+import com.shadowtools.features.masterdata.repository.ToolCatalogRepository;
 import com.shadowtools.features.masterdata.repository.ToolContentSectionRepository;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.masterdata.repository.ToolTranslationRepository;
@@ -42,7 +42,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
     @Autowired private ToolContentService contentService;
     @Autowired private ToolContentSectionRepository sectionRepository;
     @Autowired private ToolDefinitionRepository toolRepository;
-    @Autowired private ToolCategoryRepository categoryRepository;
+    @Autowired private ToolCatalogRepository catalogRepository;
     @Autowired private ToolTranslationRepository translationRepository;
     @Autowired private CatalogService catalogService;
     @Autowired private CacheManager cacheManager;
@@ -195,11 +195,11 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
 
     @Test
     void sixteenPdfGroupsAndRealKhmerTranslationsAreSeeded() throws Exception {
-        long topCategories =
-                categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
+        long topCatalogs =
+                catalogRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
                         .filter(c -> Integer.valueOf(0).equals(c.getLevel()))
                         .count();
-        assertThat(topCategories).isEqualTo(16);
+        assertThat(topCatalogs).isEqualTo(16);
         var activeTools = toolRepository.findAllActive();
         assertThat(activeTools).hasSize(292);
         var activeIds =

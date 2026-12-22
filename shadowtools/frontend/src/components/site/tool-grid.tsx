@@ -1,6 +1,7 @@
 "use client";
 
-import { ToolSummary } from "@/types/catalog";
+/** Tool grid component (site area). */
+import { ToolSummary } from "@/features/catalogs";
 import { ToolCard } from "@/components/site/tool-card";
 import { EmptyState } from "@/components/site/empty-state";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -8,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export interface ToolGridProps {
   tools: ToolSummary[];
-  showCategory?: boolean;
+  showCatalog?: boolean;
   emptyTitle?: string;
   emptyDescription?: string;
   className?: string;
@@ -17,7 +18,7 @@ export interface ToolGridProps {
 /** Reusable, responsive 3-column tool grid with built-in empty state. */
 export function ToolGrid({
   tools,
-  showCategory = false,
+  showCatalog = false,
   emptyTitle,
   emptyDescription,
   className,
@@ -30,7 +31,7 @@ export function ToolGrid({
   return (
     <div className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3", className)}>
       {tools.map((tool) => (
-        <ToolCard key={tool.id} tool={tool} showCategory={showCategory} />
+        <ToolCard key={tool.id} tool={tool} showCatalog={showCatalog} />
       ))}
     </div>
   );

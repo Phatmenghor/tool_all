@@ -1,5 +1,6 @@
 "use client";
 
+/** Entity form modal component (modal area). */
 import React from "react";
 import { Pencil, Plus } from "lucide-react";
 import { AppButton } from "@/components/custom/app-button";
@@ -10,7 +11,7 @@ interface EntityFormModalProps {
   isOpen: boolean;
   onClose: () => void;
   isCreate: boolean;
-  /** Singular noun shown in titles, e.g. "category". */
+  /** Singular noun shown in titles, e.g. "catalog". */
   entityName: string;
   isSubmitting: boolean;
   isDirty: boolean;

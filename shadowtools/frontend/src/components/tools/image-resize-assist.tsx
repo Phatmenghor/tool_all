@@ -1,5 +1,6 @@
 "use client";
 
+/** Image resize assist component (tools area). */
 import { Lock, RotateCcw, Unlock } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppButton } from "@/components/custom";

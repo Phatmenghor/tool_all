@@ -5,9 +5,9 @@ import { configureStore } from "@reduxjs/toolkit";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { ResultPanel } from "@/components/tools/result-panel";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import { CategoryIcon } from "@/components/site/category-icon";
-import accountReducer from "@/redux/features/account/store/slice/account-slice";
-import type { JobResponse, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/types/catalog";
+import { CatalogIcon } from "@/components/site/catalog-icon";
+import accountReducer from "@/features/auth/account/store/slice/account-slice";
+import type { JobResponse, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { textGroupOf } from "@/lib/text-tools";
@@ -73,8 +73,8 @@ describe("File & Archive Tools icons", () => {
     expect(toolVisual("reverse-text").Icon).toBeTruthy();
   });
 
-  it("shows the File & Archive category with its own icon", () => {
-    const { container } = render(<CategoryIcon name="FolderArchive" />);
+  it("shows the File & Archive catalog with its own icon", () => {
+    const { container } = render(<CatalogIcon name="FolderArchive" />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-folder-archive");
   });
 });
@@ -113,7 +113,7 @@ describe("File & Archive Tools dropzone", () => {
 describe("File & Archive Tools in the workspace", () => {
   const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
   const detail = (over: Partial<ToolDetail["definition"]> = {}): ToolDetail => ({
-    tool: { id: "1", code: "file_001", name: "Create ZIP Archive", slug: "create-zip-archive", categorySlug: "file-archive-tools", categoryName: "File & Archive Tools", status: "READY", usable: true },
+    tool: { id: "1", code: "file_001", name: "Create ZIP Archive", slug: "create-zip-archive", catalogSlug: "file-archive-tools", catalogName: "File & Archive Tools", status: "READY", usable: true },
     definition: fileDef(over), canonicalUrl: "https://x.test/create-zip-archive", version: "1.0.0", related: [],
   });
   const renderTool = (d: ToolDetail) => {

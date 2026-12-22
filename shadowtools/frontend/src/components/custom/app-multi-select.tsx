@@ -1,5 +1,6 @@
 "use client";
 
+/** App multi select component (custom area). */
 import { useMemo, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";

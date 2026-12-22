@@ -10,8 +10,8 @@ import {
   listTestFilesForTool,
   resolveSafeTestFilePath,
 } from "@/lib/admin-test-files";
-import accountReducer from "@/redux/features/account/store/slice/account-slice";
-import type { ToolDetail } from "@/types/catalog";
+import accountReducer from "@/features/auth/account/store/slice/account-slice";
+import type { ToolDetail } from "@/features/catalogs";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
@@ -22,7 +22,7 @@ function makeDetail(
   accept: string[],
   min = 1,
   max = 20,
-  categorySlug = "image-tools",
+  catalogSlug = "image-tools",
   strategy: "CLIENT_SIDE" | "SERVER_WORKER" = "CLIENT_SIDE",
 ): ToolDetail {
   return {
@@ -31,8 +31,8 @@ function makeDetail(
       code: slug,
       name: slug === "image-editor" ? "Image Editor & Filters" : slug,
       slug,
-      categorySlug,
-      categoryName: categorySlug,
+      catalogSlug,
+      catalogName: catalogSlug,
       status: "READY",
       usable: true,
       strategy,
@@ -76,7 +76,7 @@ describe("admin-test-files server helper", () => {
 
   it("matches only image-editor.jpg for image-editor", () => {
     const res = listTestFilesForTool({
-      category: "image-tools",
+      catalog: "image-tools",
       slug: "image-editor",
       accept: [".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif"],
       rootDir,
@@ -89,7 +89,7 @@ describe("admin-test-files server helper", () => {
 
   it("matches compress-image* fixtures strictly for compress-image without mixing other tools", () => {
     const res = listTestFilesForTool({
-      category: "image-tools",
+      catalog: "image-tools",
       slug: "compress-image",
       accept: [".jpg", ".jpeg", ".png", ".webp"],
       rootDir,
@@ -99,7 +99,7 @@ describe("admin-test-files server helper", () => {
 
   it("matches all 6 collage images in numeric order for image-collage-maker", () => {
     const res = listTestFilesForTool({
-      category: "image-tools",
+      catalog: "image-tools",
       slug: "image-collage-maker",
       accept: [".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif"],
       rootDir,
@@ -116,7 +116,7 @@ describe("admin-test-files server helper", () => {
 
   it("filters compatible files strictly by accepted extensions for jpg-to-png", () => {
     const res = listTestFilesForTool({
-      category: "image-tools",
+      catalog: "image-tools",
       slug: "jpg-to-png",
       accept: [".jpg", ".jpeg"],
       rootDir,
@@ -234,12 +234,12 @@ describe("AdminTestFilesModal integration via FileDropzone", () => {
     expect(queue).toHaveTextContent("image-collage-maker-6.jpg");
   });
 
-  it("opens AdminTestFilesModal for non-image categories (audio-tools) and Browse from computer falls back to native OS picker", async () => {
+  it("opens AdminTestFilesModal for non-image catalogs (audio-tools) and Browse from computer falls back to native OS picker", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (input: RequestInfo | URL) => {
         const url = String(input);
-        if (url.includes("category=audio-tools")) {
+        if (url.includes("catalog=audio-tools")) {
           return new Response(
             JSON.stringify({
               available: true,
@@ -285,7 +285,7 @@ describe("AdminTestFilesModal integration via FileDropzone", () => {
   });
 });
 
-describe("default test files exist for every category", () => {
+describe("default test files exist for every catalog", () => {
   const rootDir = getTestImagesRoot(process.cwd());
   const cases: Array<[string, string[]]> = [
     ["pdf-tools", [".pdf"]],
@@ -301,13 +301,13 @@ describe("default test files exist for every category", () => {
     ["security-privacy-tools", [".txt"]],
     ["color-tools", [".png", ".jpg"]],
   ];
-  it.each(cases)("%s offers at least one default file", (category, accept) => {
-    const res = listTestFilesForTool({ category, slug: "x", accept, rootDir });
+  it.each(cases)("%s offers at least one default file", (catalog, accept) => {
+    const res = listTestFilesForTool({ catalog, slug: "x", accept, rootDir });
     expect(res.available).toBe(true);
     expect(res.matched.length + res.compatible.length).toBeGreaterThan(0);
   });
   it("matches merge-pdf-1.pdf and merge-pdf-2.pdf from testing/images/pdf-tools", () => {
-    const res = listTestFilesForTool({ category: "pdf-tools", slug: "merge-pdf", accept: [".pdf"], rootDir });
+    const res = listTestFilesForTool({ catalog: "pdf-tools", slug: "merge-pdf", accept: [".pdf"], rootDir });
     expect(res.available).toBe(true);
     expect(res.matched.map((f) => f.name)).toEqual(["merge-pdf-1.pdf", "merge-pdf-2.pdf"]);
   });

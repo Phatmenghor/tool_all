@@ -14,7 +14,7 @@ public class ToolFilterRequest extends BaseFilterRequest {
 
     @Size(max = 100)
     @Pattern(regexp = "^[a-z0-9-]*$", message = "Invalid slug")
-    private String categorySlug;
+    private String catalogSlug;
 
     @Size(max = 100)
     @Pattern(regexp = "^[a-z0-9-]*$", message = "Invalid slug")

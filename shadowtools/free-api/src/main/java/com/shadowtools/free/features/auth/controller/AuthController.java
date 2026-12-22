@@ -1,7 +1,7 @@
 package com.shadowtools.free.features.auth.controller;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.shadowtools.free.features.auth.service.impl.AccountService;
+import com.shadowtools.free.features.auth.service.AccountService;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;

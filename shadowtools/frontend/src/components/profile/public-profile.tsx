@@ -7,9 +7,9 @@ import { Heart, History, LayoutDashboard, LogOut } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { canAccessAdmin } from "@/lib/access";
-import { selectFavorites } from "@/redux/features/account/store/selectors/account-selectors";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
-import { logoutService } from "@/redux/features/auth/store/thunks/auth-thunks";
+import { selectFavorites } from "@/features/auth/account/store/selectors/account-selectors";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
+import { logoutService } from "@/features/auth/store/thunks/auth-thunks";
 import { useAppSelector } from "@/redux/store";
 import { LogoutConfirm, MenuRow, ProfileAvatar, ProfileCard, ThemeSegment } from "./profile-parts";
 

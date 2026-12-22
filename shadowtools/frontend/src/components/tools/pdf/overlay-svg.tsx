@@ -1,5 +1,6 @@
 "use client";
 
+/** Overlay svg component (pdf area). */
 import type { OverlayOp, WatermarkFont } from "@/tools/pdf/watermark-styles";
 
 const FONT_CSS: Record<WatermarkFont, { family: string; style: "normal" | "italic" }> = {

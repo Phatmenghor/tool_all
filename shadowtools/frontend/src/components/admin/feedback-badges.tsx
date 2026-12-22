@@ -2,7 +2,7 @@
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FEEDBACK_STATUS_META } from "@/lib/feedback";
-import type { FeedbackStatus } from "@/redux/features/feedback/store/models/response/feedback-response";
+import type { FeedbackStatus } from "@/features/feedback/store/models/response/feedback-response";
 
 export function FeedbackStatusBadge({ status, className }: { status: FeedbackStatus; className?: string }) {
   const m = FEEDBACK_STATUS_META[status];

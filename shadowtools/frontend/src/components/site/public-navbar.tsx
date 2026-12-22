@@ -11,15 +11,15 @@ import { SearchBox } from "@/components/site/search-box";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
 import type { RootState } from "@/redux/store";
-import type { ToolSummary } from "@/types/catalog";
+import type { ToolSummary } from "@/features/catalogs";
 import { Locale } from "@/i18n";
 import { SITE_NAME } from "@/lib/site";
 
 export interface HeaderLabels {
   tools: string;
-  categories: string;
+  catalogs: string;
   history: string;
   favorites?: string;
   signIn: string;
@@ -44,7 +44,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
   const favLabel = labels.favorites || "Favorites";
   const nav = [
     { href: ROUTES.PUBLIC.TOOLS, label: labels.tools, badge: 0, isFav: false },
-    { href: ROUTES.PUBLIC.CATEGORIES, label: labels.categories, badge: 0, isFav: false },
+    { href: ROUTES.PUBLIC.CATALOGS, label: labels.catalogs, badge: 0, isFav: false },
     { href: ROUTES.PUBLIC.FAVORITES, label: favLabel, badge: isAuthenticated ? favCount : 0, isFav: true },
   ];
 

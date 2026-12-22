@@ -1,3 +1,4 @@
+/** Barrel file: one import point for axios. */
 import { getPublicApiUrl } from "@/config/env";
 import axios, {
   AxiosError,
@@ -7,7 +8,7 @@ import axios, {
 } from "axios";
 import { clearToken, getRefreshToken, getToken, storeRefreshToken, storeToken } from "../local-storage/token";
 import { clearUserInfo, storeUserInfo } from "../local-storage/userInfo";
-import type { UserAuthResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
+import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
 import { toast } from "sonner";
 import { isDataWrite, notifyDataChanged } from "@/lib/data-change";
 

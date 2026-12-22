@@ -1,7 +1,7 @@
 {
   "users": 100,
   "roles": 2,
-  "ecommerce/categories": 30,
+  "ecommerce/catalogs": 30,
   "ecommerce/brands": 50,
   "ecommerce/products": 1000,
   "ecommerce/carts": 100,

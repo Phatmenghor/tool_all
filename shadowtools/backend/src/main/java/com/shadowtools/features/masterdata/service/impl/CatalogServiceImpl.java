@@ -11,13 +11,13 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.config.AppProperties;
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.masterdata.component.CatalogCategoryCounts;
+import com.shadowtools.features.masterdata.component.ToolCatalogCounts;
 import com.shadowtools.features.masterdata.component.CatalogEditor;
 import com.shadowtools.features.masterdata.component.CatalogLookup;
-import com.shadowtools.features.masterdata.dto.request.CategoryCreateRequest;
-import com.shadowtools.features.masterdata.dto.filter.CategoryFilterRequest;
-import com.shadowtools.features.masterdata.dto.response.CategorySummary;
-import com.shadowtools.features.masterdata.dto.request.CategoryUpdateRequest;
+import com.shadowtools.features.masterdata.dto.request.CatalogCreateRequest;
+import com.shadowtools.features.masterdata.dto.filter.CatalogFilterRequest;
+import com.shadowtools.features.masterdata.dto.response.CatalogSummary;
+import com.shadowtools.features.masterdata.dto.request.CatalogUpdateRequest;
 import com.shadowtools.features.masterdata.dto.response.SitemapEntryResponse;
 import com.shadowtools.features.masterdata.dto.request.ToolCreateRequest;
 import com.shadowtools.features.masterdata.dto.response.ToolDetail;
@@ -28,18 +28,18 @@ import com.shadowtools.features.masterdata.dto.request.ToolTranslationsUpdateReq
 import com.shadowtools.features.masterdata.dto.request.ToolUpdateRequest;
 import com.shadowtools.features.masterdata.mapper.CatalogMapper;
 import com.shadowtools.features.masterdata.mapper.ToolContentMapper;
-import com.shadowtools.features.masterdata.models.CategoryTranslation;
-import com.shadowtools.features.masterdata.models.ToolCategory;
+import com.shadowtools.features.masterdata.models.CatalogTranslation;
+import com.shadowtools.features.masterdata.models.ToolCatalog;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.models.ToolTranslation;
-import com.shadowtools.features.masterdata.repository.CategoryTranslationRepository;
-import com.shadowtools.features.masterdata.repository.ToolCategoryRepository;
+import com.shadowtools.features.masterdata.repository.CatalogTranslationRepository;
+import com.shadowtools.features.masterdata.repository.ToolCatalogRepository;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.masterdata.repository.ToolTranslationRepository;
 import com.shadowtools.features.masterdata.service.CatalogService;
 import com.shadowtools.features.masterdata.service.ToolContentService;
 import com.shadowtools.features.masterdata.component.ToolUsability;
-import com.shadowtools.features.masterdata.specification.CategorySpecification;
+import com.shadowtools.features.masterdata.specification.CatalogSpecification;
 import com.shadowtools.features.masterdata.specification.ToolSpecification;
 import com.shadowtools.features.middleware.worker.component.WorkerClient;
 import com.shadowtools.shared.constants.CacheNames;
@@ -85,11 +85,11 @@ public class CatalogServiceImpl implements CatalogService {
     private CatalogService self;
 
     private final CatalogEditor editor;
-    private final CatalogCategoryCounts categoryCounts;
-    private final ToolCategoryRepository categoryRepository;
+    private final ToolCatalogCounts catalogCounts;
+    private final ToolCatalogRepository catalogRepository;
     private final CatalogLookup catalogLookup;
     private final ToolDefinitionRepository toolRepository;
-    private final CategoryTranslationRepository categoryTranslationRepository;
+    private final CatalogTranslationRepository catalogTranslationRepository;
     private final ToolTranslationRepository toolTranslationRepository;
     private final PaginationMapper paginationMapper;
     private final WorkerClient workerClient;
@@ -103,12 +103,12 @@ public class CatalogServiceImpl implements CatalogService {
     // ───────────── public ─────────────
 
     /**
-     * Public categories, optionally narrowed by name or slug. Goes through {@code self} so the
+     * Public catalogs, optionally narrowed by name or slug. Goes through {@code self} so the
      * per-locale cache applies.
      */
     @Override
-    public List<CategorySummary> getCategories(String locale, String search) {
-        List<CategorySummary> all = self.getCategories(locale);
+    public List<CatalogSummary> getCatalogs(String locale, String search) {
+        List<CatalogSummary> all = self.getCatalogs(locale);
         if (search == null || search.isBlank()) return all;
         String q = search.trim().toLowerCase(Locale.ROOT);
         return all.stream()
@@ -120,28 +120,28 @@ public class CatalogServiceImpl implements CatalogService {
     }
 
     @Override
-    @Cacheable(cacheNames = CacheNames.CATEGORIES, key = "'en'", sync = true)
-    public List<CategorySummary> getCategories() {
-        return getCategories(LOCALE_EN);
+    @Cacheable(cacheNames = CacheNames.CATALOGS, key = "'en'", sync = true)
+    public List<CatalogSummary> getCatalogs() {
+        return getCatalogs(LOCALE_EN);
     }
 
     @Override
-    @Cacheable(cacheNames = CacheNames.CATEGORIES, key = "#locale", sync = true)
-    public List<CategorySummary> getCategories(String locale) {
-        Map<UUID, int[]> counts = categoryCounts.load();
-        Map<UUID, CategoryTranslation> catTrans = catTranslations(locale);
-        // the public site only shows top-level categories that have at least one tool people can
+    @Cacheable(cacheNames = CacheNames.CATALOGS, key = "#locale", sync = true)
+    public List<CatalogSummary> getCatalogs(String locale) {
+        Map<UUID, int[]> counts = catalogCounts.load();
+        Map<UUID, CatalogTranslation> catTrans = catTranslations(locale);
+        // the public site only shows top-level catalogs that have at least one tool people can
         // use
-        return categoryRepository.findTopLevelPublic().stream()
+        return catalogRepository.findTopLevelPublic().stream()
                 .filter(c -> counts.getOrDefault(c.getId(), new int[] {0, 0})[1] > 0)
                 .map(c -> summary(c, counts, false, catTrans.get(c.getId())))
                 .toList();
     }
 
     @Override
-    public List<CategorySummary> getAllCategoriesForAdmin() {
-        Map<UUID, int[]> counts = categoryCounts.load();
-        return categoryRepository.findTopLevelForAdmin().stream()
+    public List<CatalogSummary> getAllCatalogsForAdmin() {
+        Map<UUID, int[]> counts = catalogCounts.load();
+        return catalogRepository.findTopLevelForAdmin().stream()
                 .map(c -> summary(c, counts, true, null))
                 .toList();
     }
@@ -164,7 +164,7 @@ public class CatalogServiceImpl implements CatalogService {
                 toolRepository.findAll(ToolSpecification.filter(f, admin), pageable);
         Map<String, Boolean> avail = workerClient.availableTools();
         Map<UUID, ToolTranslation> tt = admin ? Map.of() : toolTranslations(locale);
-        Map<UUID, CategoryTranslation> ct = admin ? Map.of() : catTranslations(locale);
+        Map<UUID, CatalogTranslation> ct = admin ? Map.of() : catTranslations(locale);
         return paginationMapper.toPaginationResponse(
                 page,
                 list ->
@@ -176,7 +176,7 @@ public class CatalogServiceImpl implements CatalogService {
                                                         avail,
                                                         admin,
                                                         tt.get(t.getId()),
-                                                        ct.get(t.getCategory().getId())))
+                                                        ct.get(t.getCatalog().getId())))
                                 .toList());
     }
 
@@ -200,7 +200,7 @@ public class CatalogServiceImpl implements CatalogService {
 
     @Override
     public ToolDetail getToolForAdmin(String slug, String locale) {
-        // deliberately NO active / enabled / published / archived / category / status filter: staff
+        // deliberately NO active / enabled / published / archived / catalog / status filter: staff
         // may preview anything that is not deleted
         ToolDefinition t = catalogLookup.requirePreviewTool(slug);
         return buildToolDetail(t, slug, locale, workerClient.availableTools());
@@ -209,7 +209,7 @@ public class CatalogServiceImpl implements CatalogService {
     private ToolDetail buildToolDetail(
             ToolDefinition t, String slug, String locale, Map<String, Boolean> avail) {
         Map<UUID, ToolTranslation> tt = toolTranslations(locale);
-        Map<UUID, CategoryTranslation> ct = catTranslations(locale);
+        Map<UUID, CatalogTranslation> ct = catTranslations(locale);
         JsonNode def = readDefinition(t);
         JsonNode presetOptions = readPresetOptions(t);
         String presetOfSlug = t.getPresetOf() != null ? t.getPresetOf().getSlug() : null;
@@ -222,7 +222,7 @@ public class CatalogServiceImpl implements CatalogService {
         String kw = nonBlank(tr != null ? tr.getKeywords() : null, t.getKeywords());
         String limitations = nonBlank(tr != null ? tr.getLimitations() : null, t.getLimitations());
         return new ToolDetail(
-                tool(t, avail, false, tr, ct.get(t.getCategory().getId())),
+                tool(t, avail, false, tr, ct.get(t.getCatalog().getId())),
                 def,
                 limitations,
                 seoTitle,
@@ -260,7 +260,7 @@ public class CatalogServiceImpl implements CatalogService {
             ToolDefinition t,
             Map<String, Boolean> avail,
             Map<UUID, ToolTranslation> tt,
-            Map<UUID, CategoryTranslation> ct) {
+            Map<UUID, CatalogTranslation> ct) {
         List<String> slugs =
                 Arrays.stream(Optional.ofNullable(t.getRelatedSlugs()).orElse("").split(","))
                         .map(String::trim)
@@ -269,15 +269,15 @@ public class CatalogServiceImpl implements CatalogService {
         if (slugs.isEmpty()) return List.of();
         Map<String, ToolDefinition> bySlug =
                 toolRepository
-                        .findByCategoryIdAndSlugInAndIsDeletedFalseAndActiveTrue(
-                                t.getCategory().getId(), slugs)
+                        .findByCatalogIdAndSlugInAndIsDeletedFalseAndActiveTrue(
+                                t.getCatalog().getId(), slugs)
                         .stream()
                         .filter(x -> toolUsability.isPubliclyVisibleAndUsable(x, avail))
                         .collect(Collectors.toMap(ToolDefinition::getSlug, x -> x, (a, b) -> a));
         return slugs.stream()
                 .map(bySlug::get)
                 .filter(Objects::nonNull)
-                .map(x -> tool(x, avail, false, tt.get(x.getId()), ct.get(x.getCategory().getId())))
+                .map(x -> tool(x, avail, false, tt.get(x.getId()), ct.get(x.getCatalog().getId())))
                 .toList();
     }
 
@@ -292,9 +292,9 @@ public class CatalogServiceImpl implements CatalogService {
     public List<ToolSummary> getPopular(int limit, String locale) {
         Map<String, Boolean> avail = workerClient.availableTools();
         Map<UUID, ToolTranslation> tt = toolTranslations(locale);
-        Map<UUID, CategoryTranslation> ct = catTranslations(locale);
+        Map<UUID, CatalogTranslation> ct = catTranslations(locale);
         return toolRepository.findPopular(ToolSpecification.USABLE, PageRequest.of(0, clamp(limit))).stream()
-                .map(t -> tool(t, avail, false, tt.get(t.getId()), ct.get(t.getCategory().getId())))
+                .map(t -> tool(t, avail, false, tt.get(t.getId()), ct.get(t.getCatalog().getId())))
                 .toList();
     }
 
@@ -309,9 +309,9 @@ public class CatalogServiceImpl implements CatalogService {
     public List<ToolSummary> getRecent(int limit, String locale) {
         Map<String, Boolean> avail = workerClient.availableTools();
         Map<UUID, ToolTranslation> tt = toolTranslations(locale);
-        Map<UUID, CategoryTranslation> ct = catTranslations(locale);
+        Map<UUID, CatalogTranslation> ct = catTranslations(locale);
         return toolRepository.findRecent(ToolSpecification.USABLE, PageRequest.of(0, clamp(limit))).stream()
-                .map(t -> tool(t, avail, false, tt.get(t.getId()), ct.get(t.getCategory().getId())))
+                .map(t -> tool(t, avail, false, tt.get(t.getId()), ct.get(t.getCatalog().getId())))
                 .toList();
     }
 
@@ -337,7 +337,7 @@ public class CatalogServiceImpl implements CatalogService {
     @Transactional
     @Caching(
             evict = {
-                @CacheEvict(cacheNames = CacheNames.CATEGORIES, allEntries = true),
+                @CacheEvict(cacheNames = CacheNames.CATALOGS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.TOOL_DETAIL, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.POPULAR_TOOLS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.RECENT_TOOLS, allEntries = true)
@@ -350,20 +350,20 @@ public class CatalogServiceImpl implements CatalogService {
     @Transactional
     @Caching(
             evict = {
-                @CacheEvict(cacheNames = CacheNames.CATEGORIES, allEntries = true),
+                @CacheEvict(cacheNames = CacheNames.CATALOGS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.TOOL_DETAIL, allEntries = true)
             })
     @Override
-    public CategorySummary updateCategory(UUID id, CategoryUpdateRequest u) {
-        return editor.updateCategory(id, u);
+    public CatalogSummary updateCatalog(UUID id, CatalogUpdateRequest u) {
+        return editor.updateCatalog(id, u);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public PaginationResponse<CategorySummary> searchCategories(CategoryFilterRequest f) {
-        Specification<ToolCategory> s = CategorySpecification.filter(f);
-        Page<ToolCategory> page = categoryRepository.findAll(s, PaginationUtils.createPageable(f));
-        Map<UUID, int[]> counts = categoryCounts.load();
+    public PaginationResponse<CatalogSummary> searchCatalogs(CatalogFilterRequest f) {
+        Specification<ToolCatalog> s = CatalogSpecification.filter(f);
+        Page<ToolCatalog> page = catalogRepository.findAll(s, PaginationUtils.createPageable(f));
+        Map<UUID, int[]> counts = catalogCounts.load();
         return paginationMapper.toPaginationResponse(
                 page, list -> list.stream().map(c -> summary(c, counts, true, null)).toList());
     }
@@ -377,40 +377,40 @@ public class CatalogServiceImpl implements CatalogService {
 
     @Override
     @Transactional(readOnly = true)
-    public CategorySummary getCategoryById(UUID id) {
-        ToolCategory c =
-                categoryRepository
+    public CatalogSummary getCatalogById(UUID id) {
+        ToolCatalog c =
+                catalogRepository
                         .findByIdAndIsDeletedFalse(id)
-                        .orElseThrow(() -> BusinessException.notFound("Category not found"));
-        return summary(c, categoryCounts.load(), true, null);
+                        .orElseThrow(() -> BusinessException.notFound("Catalog not found"));
+        return summary(c, catalogCounts.load(), true, null);
     }
 
     @Transactional
     @Caching(
             evict = {
-                @CacheEvict(cacheNames = CacheNames.CATEGORIES, allEntries = true),
+                @CacheEvict(cacheNames = CacheNames.CATALOGS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.TOOL_DETAIL, allEntries = true)
             })
     @Override
-    public CategorySummary createCategory(CategoryCreateRequest r) {
-        return editor.createCategory(r);
+    public CatalogSummary createCatalog(CatalogCreateRequest r) {
+        return editor.createCatalog(r);
     }
 
     @Transactional
     @Caching(
             evict = {
-                @CacheEvict(cacheNames = CacheNames.CATEGORIES, allEntries = true),
+                @CacheEvict(cacheNames = CacheNames.CATALOGS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.TOOL_DETAIL, allEntries = true)
             })
     @Override
-    public void deleteCategory(UUID id) {
-        editor.deleteCategory(id);
+    public void deleteCatalog(UUID id) {
+        editor.deleteCatalog(id);
     }
 
     @Transactional
     @Caching(
             evict = {
-                @CacheEvict(cacheNames = CacheNames.CATEGORIES, allEntries = true),
+                @CacheEvict(cacheNames = CacheNames.CATALOGS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.TOOL_DETAIL, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.POPULAR_TOOLS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.RECENT_TOOLS, allEntries = true)
@@ -423,7 +423,7 @@ public class CatalogServiceImpl implements CatalogService {
     @Transactional
     @Caching(
             evict = {
-                @CacheEvict(cacheNames = CacheNames.CATEGORIES, allEntries = true),
+                @CacheEvict(cacheNames = CacheNames.CATALOGS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.TOOL_DETAIL, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.POPULAR_TOOLS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.RECENT_TOOLS, allEntries = true)
@@ -441,7 +441,7 @@ public class CatalogServiceImpl implements CatalogService {
     @Transactional
     @Caching(
             evict = {
-                @CacheEvict(cacheNames = CacheNames.CATEGORIES, allEntries = true),
+                @CacheEvict(cacheNames = CacheNames.CATALOGS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.TOOL_DETAIL, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.POPULAR_TOOLS, allEntries = true),
                 @CacheEvict(cacheNames = CacheNames.RECENT_TOOLS, allEntries = true)
@@ -453,10 +453,10 @@ public class CatalogServiceImpl implements CatalogService {
 
     // ───────────── mapping ─────────────
 
-    private Map<UUID, CategoryTranslation> catTranslations(String locale) {
+    private Map<UUID, CatalogTranslation> catTranslations(String locale) {
         if (!LOCALE_KH.equals(locale)) return Map.of();
-        return categoryTranslationRepository.findByLocale(LOCALE_KH).stream()
-                .collect(Collectors.toMap(ct -> ct.getCategory().getId(), ct -> ct, (a, b) -> a));
+        return catalogTranslationRepository.findByLocale(LOCALE_KH).stream()
+                .collect(Collectors.toMap(ct -> ct.getCatalog().getId(), ct -> ct, (a, b) -> a));
     }
 
     private Map<UUID, ToolTranslation> toolTranslations(String locale) {
@@ -466,8 +466,8 @@ public class CatalogServiceImpl implements CatalogService {
     }
 
 
-    private CategorySummary summary(
-            ToolCategory c, Map<UUID, int[]> counts, boolean admin, CategoryTranslation tr) {
+    private CatalogSummary summary(
+            ToolCatalog c, Map<UUID, int[]> counts, boolean admin, CatalogTranslation tr) {
         return catalogMapper.toSummary(c, counts, admin, tr);
     }
 
@@ -480,7 +480,7 @@ public class CatalogServiceImpl implements CatalogService {
             Map<String, Boolean> avail,
             boolean admin,
             ToolTranslation tr,
-            CategoryTranslation ctr) {
+            CatalogTranslation ctr) {
         return catalogMapper.toSummary(t, avail, admin, tr, ctr);
     }
 

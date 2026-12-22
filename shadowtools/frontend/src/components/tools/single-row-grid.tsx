@@ -1,5 +1,6 @@
 "use client";
 
+/** Single row grid component (tools area). */
 import { useEffect, useRef, useState, type Key, type ReactNode, type RefObject } from "react";
 import { AppButton } from "@/components/custom";
 import { cn } from "@/lib/utils";

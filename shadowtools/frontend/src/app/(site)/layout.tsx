@@ -1,3 +1,4 @@
+/** Layout wrapper for the root routes. */
 import { ReactNode } from "react";
 import { PublicNavbar } from "@/components/site/public-navbar";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -5,7 +6,7 @@ import { AdSlot } from "@/components/site/ad-slot";
 import { AnnouncementBanner } from "@/components/site/announcement-banner";
 import { ErrorState } from "@/components/site/error-state";
 import { getT } from "@/i18n/server";
-import { catalogServerService } from "@/services/catalog.service";
+import { catalogServerService } from "@/features/catalogs/catalogs.service";
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const { t, locale } = await getT();
@@ -17,7 +18,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       {!maintenance && <AnnouncementBanner message={settings["site.announcement"]} />}
       <PublicNavbar
         locale={locale}
-        labels={{ tools: t("nav.tools"), categories: t("nav.categories"), favorites: t("nav.favorites"), history: t("nav.history"), signIn: t("nav.signIn"), signOut: t("nav.signOut"), search: t("hero.searchPlaceholder") }}
+        labels={{ tools: t("nav.tools"), catalogs: t("nav.catalogs"), favorites: t("nav.favorites"), history: t("nav.history"), signIn: t("nav.signIn"), signOut: t("nav.signOut"), search: t("hero.searchPlaceholder") }}
       />
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {maintenance ? (
@@ -30,7 +31,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           </>
         )}
       </main>
-      <SiteFooter labels={{ tagline: t("footer.tagline"), rights: t("footer.rights"), tools: t("nav.tools"), categories: t("nav.categories"), privacy: t("nav.privacy"), terms: t("nav.terms") }} />
+      <SiteFooter labels={{ tagline: t("footer.tagline"), rights: t("footer.rights"), tools: t("nav.tools"), catalogs: t("nav.catalogs"), privacy: t("nav.privacy"), terms: t("nav.terms") }} />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 package com.shadowtools.free.features.media.controller;
 
 import com.shadowtools.free.features.media.dto.request.RandomMediaQuery;
-import com.shadowtools.free.features.media.service.impl.MediaService;
+import com.shadowtools.free.features.media.service.MediaService;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import lombok.RequiredArgsConstructor;

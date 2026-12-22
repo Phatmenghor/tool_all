@@ -1,3 +1,4 @@
+/** Custom select component (common area). */
 import {
   Select,
   SelectContent,

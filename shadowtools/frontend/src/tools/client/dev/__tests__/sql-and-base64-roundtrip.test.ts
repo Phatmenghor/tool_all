@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { loadCategoryEngines } from "@/tools/client";
+import { loadCatalogEngines } from "@/tools/client";
 import { TextOut } from "@/tools/client/shared/report";
 
 const run = async (slug: string, options: Record<string, unknown>) => {
-  const engines = await loadCategoryEngines("developer-tools");
+  const engines = await loadCatalogEngines("developer-tools");
   return (await engines[slug]({ text: "", options, files: [] })) as TextOut;
 };
 

@@ -1,8 +1,9 @@
+/** Site footer component (site area). */
 import Link from "next/link";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { SITE_NAME } from "@/lib/site";
 
-interface Labels { tagline: string; rights: string; tools: string; categories: string; privacy: string; terms: string }
+interface Labels { tagline: string; rights: string; tools: string; catalogs: string; privacy: string; terms: string }
 
 /** Minimal footer: brand, four useful links, copyright. */
 export function SiteFooter({ labels }: { labels: Labels }) {
@@ -16,7 +17,7 @@ export function SiteFooter({ labels }: { labels: Labels }) {
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link href={ROUTES.PUBLIC.TOOLS} className={link}>{labels.tools}</Link>
-          <Link href={ROUTES.PUBLIC.CATEGORIES} className={link}>{labels.categories}</Link>
+          <Link href={ROUTES.PUBLIC.CATALOGS} className={link}>{labels.catalogs}</Link>
           <Link href={ROUTES.PUBLIC.PRIVACY} className={link}>{labels.privacy}</Link>
           <Link href={ROUTES.PUBLIC.TERMS} className={link}>{labels.terms}</Link>
         </nav>

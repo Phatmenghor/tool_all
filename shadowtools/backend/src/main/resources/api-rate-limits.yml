@@ -18,13 +18,13 @@ app:
       "[PUT /api/v1/admin/tools/{id}/translations]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/admin/tools/{id}]": {requests: 90, seconds: 60}
 
-      # AdminCategoryController
-      "[GET /api/v1/admin/categories]": {requests: 240, seconds: 60}
-      "[POST /api/v1/admin/categories/all]": {requests: 240, seconds: 60}
-      "[GET /api/v1/admin/categories/{id}]": {requests: 240, seconds: 60}
-      "[POST /api/v1/admin/categories]": {requests: 90, seconds: 60}
-      "[PUT /api/v1/admin/categories/{id}]": {requests: 90, seconds: 60}
-      "[DELETE /api/v1/admin/categories/{id}]": {requests: 90, seconds: 60}
+      # AdminCatalogController
+      "[GET /api/v1/admin/catalogs]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/catalogs/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/catalogs/{id}]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/catalogs]": {requests: 90, seconds: 60}
+      "[PUT /api/v1/admin/catalogs/{id}]": {requests: 90, seconds: 60}
+      "[DELETE /api/v1/admin/catalogs/{id}]": {requests: 90, seconds: 60}
 
 
       # SettingController
@@ -74,7 +74,7 @@ app:
       "[POST /api/v1/account/jobs/all]": {requests: 240, seconds: 60}
 
       # PublicCatalogController
-      "[GET /api/v1/public/categories]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/catalogs]": {requests: 240, seconds: 60}
       "[POST /api/v1/public/tools/all]": {requests: 240, seconds: 60}
       "[GET /api/v1/public/tools/popular]": {requests: 240, seconds: 60}
       "[GET /api/v1/public/tools/recent]": {requests: 240, seconds: 60}
@@ -83,7 +83,7 @@ app:
       "[GET /api/v1/public/limits]": {requests: 240, seconds: 60}
 
       # ToolContentController
-      "[GET /api/v1/public/categories/{slug}/groups]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/catalogs/{slug}/groups]": {requests: 240, seconds: 60}
       "[GET /api/v1/public/tools/{slug}/content]": {requests: 240, seconds: 60}
       "[PUT /api/v1/admin/tools/{id}/sections]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/admin/tools/{id}/sections/{sectionId}]": {requests: 90, seconds: 60}

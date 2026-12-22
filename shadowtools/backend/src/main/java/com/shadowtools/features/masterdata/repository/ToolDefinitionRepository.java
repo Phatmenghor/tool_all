@@ -23,32 +23,32 @@ public interface ToolDefinitionRepository
 
     Optional<ToolDefinition> findByCode(String code);
 
-    @EntityGraph(attributePaths = {"category", "presetOf"})
+    @EntityGraph(attributePaths = {"catalog", "presetOf"})
     Optional<ToolDefinition> findByIdAndIsDeletedFalse(UUID id);
 
     /** Returns slug matches in the repository's catalog order. */
-    @EntityGraph(attributePaths = {"category", "presetOf"})
+    @EntityGraph(attributePaths = {"catalog", "presetOf"})
     @Query(
             "select t from ToolDefinition t where t.slug = :slug and t.isDeleted = false order by"
                     + " t.sortOrder")
     List<ToolDefinition> findBySlug(@Param("slug") String slug);
 
-    /** Slug matches that are active, enabled, not archived and in an enabled category. */
-    @EntityGraph(attributePaths = {"category", "presetOf"})
+    /** Slug matches that are active, enabled, not archived and in an enabled catalog. */
+    @EntityGraph(attributePaths = {"catalog", "presetOf"})
     @Query(
             "select t from ToolDefinition t where t.slug = :slug and t.isDeleted = false and"
                     + " t.active = true and t.enabled = true and coalesce(t.archived, false) ="
-                    + " false and t.category.status <> com.shadowtools.enums.CategoryStatus.DISABLED"
+                    + " false and t.catalog.status <> com.shadowtools.enums.CatalogStatus.DISABLED"
                     + " order by t.sortOrder")
     List<ToolDefinition> findRunnableBySlug(@Param("slug") String slug);
 
-    @EntityGraph(attributePaths = {"category", "presetOf"})
+    @EntityGraph(attributePaths = {"catalog", "presetOf"})
     List<ToolDefinition> findByIdInAndIsDeletedFalse(Collection<UUID> ids);
 
-    /** Returns active tools in a category matching a set of related slugs. */
-    @EntityGraph(attributePaths = {"category", "presetOf"})
-    List<ToolDefinition> findByCategoryIdAndSlugInAndIsDeletedFalseAndActiveTrue(
-            UUID categoryId, Collection<String> slugs);
+    /** Returns active tools in a catalog matching a set of related slugs. */
+    @EntityGraph(attributePaths = {"catalog", "presetOf"})
+    List<ToolDefinition> findByCatalogIdAndSlugInAndIsDeletedFalseAndActiveTrue(
+            UUID catalogId, Collection<String> slugs);
 
     /** Counts active tools grouped by status without loading entity bodies. */
     @Query(
@@ -57,13 +57,13 @@ public interface ToolDefinitionRepository
     List<Object[]> countActiveByStatus();
 
     /** Returns the active catalog rows used by listings and reporting. */
-    @EntityGraph(attributePaths = {"category", "presetOf"})
+    @EntityGraph(attributePaths = {"catalog", "presetOf"})
     @Query(
             "select t from ToolDefinition t where t.isDeleted = false and t.active = true order by"
                     + " t.sortOrder")
     List<ToolDefinition> findAllActive();
 
-    @EntityGraph(attributePaths = {"category", "presetOf"})
+    @EntityGraph(attributePaths = {"catalog", "presetOf"})
     @Query(
             "select t from ToolDefinition t where t.isDeleted = false and t.active = true and"
                 + " t.enabled = true and t.published = true and t.archived = false and t.status in"
@@ -72,7 +72,7 @@ public interface ToolDefinitionRepository
             @Param("usable") Collection<ToolStatus> usable,
             Pageable pageable);
 
-    @EntityGraph(attributePaths = {"category", "presetOf"})
+    @EntityGraph(attributePaths = {"catalog", "presetOf"})
     @Query(
             "select t from ToolDefinition t where t.isDeleted = false and t.active = true and"
                 + " t.enabled = true and t.published = true and t.archived = false and t.status in"
@@ -86,13 +86,13 @@ public interface ToolDefinitionRepository
     @Query("update ToolDefinition t set t.useCount = t.useCount + 1 where t.slug = :slug")
     int incrementUse(@Param("slug") String slug);
 
-    long countByCategoryIdAndIsDeletedFalse(UUID categoryId);
+    long countByCatalogIdAndIsDeletedFalse(UUID catalogId);
 
-    /** Aggregates tool counts for each category. */
+    /** Aggregates tool counts for each catalog. */
     @Query(
-            "select t.category.id, count(t), sum(case when t.status in :usable and t.active = true"
+            "select t.catalog.id, count(t), sum(case when t.status in :usable and t.active = true"
                 + " and t.enabled = true and t.published = true and t.archived = false then 1 else"
-                + " 0 end) from ToolDefinition t where t.isDeleted = false group by t.category.id")
-    List<Object[]> countsByCategory(
+                + " 0 end) from ToolDefinition t where t.isDeleted = false group by t.catalog.id")
+    List<Object[]> countsByCatalog(
             @Param("usable") Collection<ToolStatus> usable);
 }

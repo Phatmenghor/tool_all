@@ -1,3 +1,4 @@
+/** Utility: common (common). */
 export function formatValue(value: unknown): string {
   return value === null || value === undefined || value === "" ? "---" : String(value);
 }

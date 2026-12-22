@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { AppSkeleton } from "@/components/custom";
 import { MIGRATED_PDF_SLUGS } from "@/tools/pdf/catalog";
-import type { ToolDetail } from "@/types/catalog";
+import type { ToolDetail } from "@/features/catalogs";
 
 export interface ToolUiComponentProps {
   detail: ToolDetail;

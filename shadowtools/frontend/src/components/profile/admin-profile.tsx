@@ -6,8 +6,8 @@ import { useRouter } from "@/hooks/use-router";
 import { LogOut, UserRound } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
-import { logoutService } from "@/redux/features/auth/store/thunks/auth-thunks";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
+import { logoutService } from "@/features/auth/store/thunks/auth-thunks";
 import { LogoutConfirm, ProfileAvatar } from "./profile-parts";
 
 export function AdminProfile() {

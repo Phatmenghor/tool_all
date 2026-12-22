@@ -1,3 +1,4 @@
+/** Users table component (tables area). */
 import { Edit, KeyRound, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { TableColumn } from "@/components/shared/common/data-table";
@@ -7,7 +8,7 @@ import { SignInPill } from "@/components/profile/sign-in-badges";
 import { indexDisplay } from "@/utils/common/common";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import { getRoleColor, getStatusColor } from "@/utils/styles/enum-style";
-import { AdminUserResponseModel, AllUsersResponseModel } from "@/redux/features/users/store/models/response/users-response";
+import { AdminUserResponseModel, AllUsersResponseModel } from "@/features/auth/users/store/models/response/users-response";
 
 interface Options {
   data: AllUsersResponseModel | null;

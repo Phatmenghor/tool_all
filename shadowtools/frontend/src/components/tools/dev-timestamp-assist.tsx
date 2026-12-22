@@ -1,5 +1,6 @@
 "use client";
 
+/** Dev timestamp assist component (tools area). */
 import { Check, Copy, Maximize2, RotateCcw, Terminal, X } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";

@@ -1,5 +1,6 @@
 "use client";
 
+/** Text field component (form field area). */
 import React from "react";
 import { Control, Controller, FieldError, FieldValues, Path } from "react-hook-form";
 import { Input } from "@/components/ui/input";

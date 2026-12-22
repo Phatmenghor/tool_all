@@ -3,7 +3,7 @@
  * one table-driven `linear` converter for 22 tools and dedicated engines for temperature, CSS, DPI, sound, cooking, sizes, paper and SI prefixes. */
 import DecimalBase from "decimal.js";
 import { ClientToolError, noFiles, optBool, optStr, pickSlugs, type Options, type ReportData, type ReportEngine } from "../shared/report";
-import { CLIENT_CATEGORY_SLUGS } from "../slugs";
+import { CLIENT_CATALOG_SLUGS } from "../slugs";
 import RAW from "./unit-data.json";
 
 const X = DecimalBase.clone({ precision: 50, rounding: DecimalBase.ROUND_HALF_EVEN, toExpNeg: -9e15, toExpPos: 9e15 });
@@ -343,5 +343,5 @@ export const UNIT_ENGINES: Record<string, ReportEngine> = pickSlugs(
     ),
     "css-typography-unit-converter": cssTypographyUnitConverter,
   },
-  CLIENT_CATEGORY_SLUGS["unit-conversion-tools"],
+  CLIENT_CATALOG_SLUGS["unit-conversion-tools"],
 );

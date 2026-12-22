@@ -1,3 +1,4 @@
+/** Helpers for api server. */
 import { getBackendApiUrl } from "@/config/env";
 import "server-only";
 import { notFound } from "next/navigation";

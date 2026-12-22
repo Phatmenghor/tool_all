@@ -1,5 +1,6 @@
 "use client";
 
+/** Select action button component (tools area). */
 import * as React from "react";
 
 import { AppButton } from "@/components/custom";

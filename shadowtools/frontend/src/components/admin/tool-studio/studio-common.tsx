@@ -1,5 +1,6 @@
 "use client";
 
+/** Studio common component (tool studio area). */
 import { FieldShell } from "@/components/admin/entity-fields";
 import { AppInput } from "@/components/custom";
 import { Textarea } from "@/components/ui/textarea";

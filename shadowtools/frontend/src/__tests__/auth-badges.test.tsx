@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
-vi.mock("@/redux/features/auth/store/state/auth-state", () => ({ useAuthState: () => ({ dispatch: vi.fn(), currentUser: null }) }));
+vi.mock("@/features/auth/store/state/auth-state", () => ({ useAuthState: () => ({ dispatch: vi.fn(), currentUser: null }) }));
 
 import { usersTableColumns } from "@/components/tables/users-table";
-import { UserDetailModal } from "@/redux/features/users/components/user-detail-modal";
+import { UserDetailModal } from "@/features/auth/users/components/user-detail-modal";
 import { SignInSecuritySummary } from "@/components/profile/profile-forms";
 
 const base = { id: "1", email: "a@b.com", fullName: "Ann", role: "USER", status: "ACTIVE", adminAccess: false } as any;

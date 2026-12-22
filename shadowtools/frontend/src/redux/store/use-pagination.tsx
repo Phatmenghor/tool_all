@@ -1,3 +1,4 @@
+/** Redux store setup: use pagination. */
 import { useCallback, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/hooks/use-router";

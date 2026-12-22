@@ -1,5 +1,6 @@
 "use client";
 
+/** File dropzone component (tools area). */
 import { DragEvent, KeyboardEvent, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Eye, RotateCcw, Trash2 } from "lucide-react";
 import { AppButton } from "@/components/custom";
@@ -20,7 +21,7 @@ interface Props {
   disabled?: boolean;
   maxFileMb: number;
   testPicker?: {
-    categorySlug: string;
+    catalogSlug: string;
     toolSlug: string;
     toolName?: string;
   };
@@ -183,7 +184,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
         <AdminTestFilesModal
           open={testPickerOpen}
           onOpenChange={setTestPickerOpen}
-          categorySlug={testPicker.categorySlug}
+          catalogSlug={testPicker.catalogSlug}
           toolSlug={testPicker.toolSlug}
           toolName={testPicker.toolName}
           accept={normalizedAccept}

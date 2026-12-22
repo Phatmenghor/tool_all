@@ -5,7 +5,7 @@ import { FaqTab } from "@/components/admin/tool-studio/faq-tab";
 import { TextTab } from "@/components/admin/tool-studio/text-tab";
 import { moved, toKey } from "@/components/admin/tool-studio/studio-common";
 import { RichTextEditor } from "@/components/shared/editor/rich-text-editor";
-import type { AdminFaq, AdminSection } from "@/models/catalog/catalog.model";
+import type { AdminFaq, AdminSection } from "@/features/catalogs/catalogs.model";
 
 const api = vi.hoisted(() => ({
   saveSection: vi.fn(async () => ({})), deleteSection: vi.fn(async () => ({})), reorderSections: vi.fn(async () => ({})),
@@ -104,8 +104,8 @@ describe("Admin Tool Studio managers", () => {
       <TextTab
         toolId="T"
         translations={{ en: { name: "JSON Formatter", shortDescription: "Beautify JSON.", seoTitle: "JSON SEO", seoDescription: "JSON Desc" }, kh: {} }}
-        general={{ categoryId: "c1", slug: "json-formatter", status: "READY" }}
-        categories={[{ id: "c1", name: "Dev Tools", slug: "dev-tools" } as never]}
+        general={{ catalogId: "c1", slug: "json-formatter", status: "READY" }}
+        catalogs={[{ id: "c1", name: "Dev Tools", slug: "dev-tools" } as never]}
         onSaveGeneral={onSaveGeneral}
         onChanged={onChanged}
       />
@@ -147,8 +147,8 @@ describe("no raw <select> in the studio forms", () => {
       <TextTab
         toolId="T"
         translations={{ en: { name: "T" }, kh: {} }}
-        general={{ categoryId: "c1", slug: "t", status: "READY" }}
-        categories={[{ id: "c1", name: "Cat", slug: "cat" } as never]}
+        general={{ catalogId: "c1", slug: "t", status: "READY" }}
+        catalogs={[{ id: "c1", name: "Cat", slug: "cat" } as never]}
         onSaveGeneral={async () => {}}
         onChanged={vi.fn()}
       />

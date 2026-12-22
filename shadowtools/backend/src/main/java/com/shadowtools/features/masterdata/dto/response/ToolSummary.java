@@ -15,9 +15,9 @@ public class ToolSummary {
     String code;
     String name;
     String slug;
-    String categorySlug;
-    String categoryName;
-    String categoryIcon;
+    String catalogSlug;
+    String catalogName;
+    String catalogIcon;
     String shortDescription;
     String strategy;
     String engineCode;

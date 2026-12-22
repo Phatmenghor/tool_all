@@ -1,6 +1,6 @@
 /* Quick-pick values offered under number fields, by field name. A tool can override these with `presets` on the field.
  * Only values inside the field's own min / max are shown. */
-import type { OptionField } from "@/models/catalog/catalog.model";
+import type { OptionField } from "@/features/catalogs/catalogs.model";
 
 export interface Preset {
   value: number;

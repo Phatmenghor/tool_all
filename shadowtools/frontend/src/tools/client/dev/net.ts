@@ -791,7 +791,7 @@ function mimeTypeLookup(o: Opts): TextOut {
   const q = (o.str("input", "", false, null, 200) || "").trim().toLowerCase();
   let rows = MIME_TABLE.split("\n").map((line) => {
     const [mimeType, exts, description] = line.split("|");
-    return { mimeType, extensions: exts ? exts.split(",").map((e) => `.${e}`) : [], category: mimeType.split("/")[0], description };
+    return { mimeType, extensions: exts ? exts.split(",").map((e) => `.${e}`) : [], catalog: mimeType.split("/")[0], description };
   });
   if (q) {
     const qe = q.replace(/^\.+/, "");

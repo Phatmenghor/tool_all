@@ -1,5 +1,6 @@
 "use client";
 
+/** Activity progress component (tools area). */
 import { CheckCircle2, Clock, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppProgress } from "@/components/custom";

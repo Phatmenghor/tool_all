@@ -17,8 +17,8 @@ public class Product extends BaseEntity {
     private Number stock;
     private String thumbnail;
 
-    @Relation("ecommerce/categories")
-    private Long categoryId;
+    @Relation("ecommerce/catalogs")
+    private Long catalogId;
 
     @Relation("ecommerce/brands")
     private Long brandId;

@@ -1,5 +1,6 @@
 "use client";
 
+/** App download menu component (custom area). */
 import { Check, ChevronDown, Download, FileCode, FileSpreadsheet, FileText, Globe, Loader2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AppButton, type AppButtonProps } from "@/components/custom/app-button";

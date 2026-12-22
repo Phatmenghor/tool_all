@@ -1,5 +1,6 @@
 "use client";
 
+/** React context: i18n provider. */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {

@@ -13,7 +13,7 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { useServerList } from "@/hooks/use-server-list";
 import { getErrorMessage } from "@/lib/errors";
 import { axiosClientWithAuth } from "@/utils/axios";
-import type { SiteSetting } from "@/redux/features/admin/store/thunks/admin-thunks";
+import type { SiteSetting } from "@/features/catalogs/admin/store/thunks/admin-thunks";
 
 const API = "/api/v1/admin/settings";
 

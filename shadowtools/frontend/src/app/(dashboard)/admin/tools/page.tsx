@@ -1,5 +1,6 @@
 "use client";
 
+/** Page for the admin/tools route. */
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "@/hooks/use-router";
 import { toolsTableColumns } from "@/components/tables";
@@ -12,20 +13,20 @@ import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confir
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useCrudListPage } from "@/redux/store/use-crud-list-page";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { useAdminToolsState } from "@/redux/features/tooladmin/store/selectors/tooladmin-selectors";
-import { TOOL_DEFAULT_FILTERS, toolsActions } from "@/redux/features/tooladmin/store/slice/tooladmin-slices";
-import { deleteAdminToolService, fetchAdminToolsService } from "@/redux/features/tooladmin/store/thunks/tooladmin-thunks";
-import { fetchAdminCategoriesService } from "@/redux/features/admin/store/thunks/admin-thunks";
-import { ToolSummary } from "@/types/catalog";
+import { useAdminToolsState } from "@/features/catalogs/tooladmin/store/selectors/tooladmin-selectors";
+import { TOOL_DEFAULT_FILTERS, toolsActions } from "@/features/catalogs/tooladmin/store/slice/tooladmin-slices";
+import { deleteAdminToolService, fetchAdminToolsService } from "@/features/catalogs/tooladmin/store/thunks/tooladmin-thunks";
+import { fetchAdminCatalogsService } from "@/features/catalogs/admin/store/thunks/admin-thunks";
+import { ToolSummary } from "@/features/catalogs";
 
 export default function AdminToolsPage() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { data, content, isLoading, filters, pagination } = useAdminToolsState();
-  const categories = useAppSelector((s) => s.admin.categories);
+  const catalogs = useAppSelector((s) => s.admin.catalogs);
   const [deleting, setDeleting] = useState<ToolSummary | null>(null);
 
-  useEffect(() => { dispatch(fetchAdminCategoriesService()); }, [dispatch]);
+  useEffect(() => { dispatch(fetchAdminCatalogsService()); }, [dispatch]);
   const page = useCrudListPage<ToolSummary, typeof filters>({
     filters,
     defaults: TOOL_DEFAULT_FILTERS,
@@ -39,7 +40,7 @@ export default function AdminToolsPage() {
     fetchList: (f, search, sort) =>
       dispatch(fetchAdminToolsService({
         search, pageNo: f.pageNo, pageSize: f.pageSize,
-        categorySlug: f.categorySlug === "ALL" ? undefined : f.categorySlug,
+        catalogSlug: f.catalogSlug === "ALL" ? undefined : f.catalogSlug,
         status: f.status === "ALL" ? undefined : f.status,
         strategy: f.strategy === "ALL" ? undefined : f.strategy,
         ...sort,
@@ -71,8 +72,8 @@ export default function AdminToolsPage() {
         onSearchChange={(e) => dispatch(toolsActions.setSearchFilter(e.target.value))}
         customSelect={
           <>
-            <CustomSelect label="Category" value={filters.categorySlug} onValueChange={(v) => dispatch(toolsActions.setFilters({ categorySlug: v }))}
-              options={[{ value: "ALL", label: "All categories" }, ...categories.map((c) => ({ value: c.slug, label: c.name }))]} />
+            <CustomSelect label="Catalog" value={filters.catalogSlug} onValueChange={(v) => dispatch(toolsActions.setFilters({ catalogSlug: v }))}
+              options={[{ value: "ALL", label: "All catalogs" }, ...catalogs.map((c) => ({ value: c.slug, label: c.name }))]} />
             <CustomSelect label="Status" value={filters.status} onValueChange={(v) => dispatch(toolsActions.setFilters({ status: v }))}
               options={TOOL_STATUS_FILTER} />
             <CustomSelect label="Runtime" value={filters.strategy} onValueChange={(v) => dispatch(toolsActions.setFilters({ strategy: v }))}
@@ -80,7 +81,7 @@ export default function AdminToolsPage() {
           </>
         }
       />
-      <DataTableWithPagination tableTitle="Tools" detailHide={["code", "categorySlug", "categoryIcon"]} totalElements={data?.totalElements} data={content} columns={columns} loading={isLoading} emptyMessage="No tools found" getRowKey={(t) => t.id}
+      <DataTableWithPagination tableTitle="Tools" detailHide={["code", "catalogSlug", "catalogIcon"]} totalElements={data?.totalElements} data={content} columns={columns} loading={isLoading} emptyMessage="No tools found" getRowKey={(t) => t.id}
         pageSize={filters.pageSize} onPageSizeChange={(n) => dispatch(toolsActions.setPageSize(n))}
         currentPage={filters.pageNo} totalPages={pagination.totalPages} onPageChange={page.handlePageChange}
         viewKey={page.ui.action === "view" ? page.ui.id ?? null : null}

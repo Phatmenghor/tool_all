@@ -7,7 +7,7 @@ import { FieldShell, SelectInput, SummaryCard, TextArea } from "@/components/adm
 import { FeedbackStatusBadge, StarRating } from "@/components/admin/feedback-badges";
 import { FEEDBACK_STATUS_OPTIONS } from "@/constants/filters";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
-import type { FeedbackResponseModel, FeedbackStatus } from "@/redux/features/feedback/store/models/response/feedback-response";
+import type { FeedbackResponseModel, FeedbackStatus } from "@/features/feedback/store/models/response/feedback-response";
 
 type Props = {
   feedback: FeedbackResponseModel | null;

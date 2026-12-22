@@ -173,40 +173,40 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
   let label: string | null = null;
   let mime = "application/octet-stream";
   let exts: string[] = [];
-  let category = "unknown";
+  let catalog = "unknown";
   let details: Record<string, unknown> = {};
 
   if (head.length >= 12 && ascii4(0, 4) === "RIFF" && ascii4(8, 12) === "WEBP") {
-    [label, mime, exts, category] = ["WebP image", "image/webp", [".webp"], "image"];
+    [label, mime, exts, catalog] = ["WebP image", "image/webp", [".webp"], "image"];
   } else if (head.length >= 12 && ascii4(0, 4) === "RIFF" && ascii4(8, 12) === "WAVE") {
-    [label, mime, exts, category] = ["WAV audio", "audio/wav", [".wav"], "audio"];
+    [label, mime, exts, catalog] = ["WAV audio", "audio/wav", [".wav"], "audio"];
   } else if (head.length >= 12 && ascii4(0, 4) === "RIFF" && ascii4(8, 12) === "AVI ") {
-    [label, mime, exts, category] = ["AVI video", "video/x-msvideo", [".avi"], "video"];
+    [label, mime, exts, catalog] = ["AVI video", "video/x-msvideo", [".avi"], "video"];
   } else if (head.length >= 12 && ascii4(4, 8) === "ftyp") {
     const brand = ascii4(8, 12);
-    if (["heic", "heix", "mif1", "msf1", "hevc"].includes(brand)) [label, mime, exts, category] = ["HEIC image", "image/heic", [".heic", ".heif"], "image"];
-    else if (["M4A ", "M4B "].includes(brand)) [label, mime, exts, category] = ["M4A audio", "audio/mp4", [".m4a", ".m4b"], "audio"];
-    else if (brand === "qt  ") [label, mime, exts, category] = ["QuickTime video", "video/quicktime", [".mov"], "video"];
-    else[label, mime, exts, category] = ["MP4 video", "video/mp4", [".mp4", ".m4v", ".3gp"], "video"];
+    if (["heic", "heix", "mif1", "msf1", "hevc"].includes(brand)) [label, mime, exts, catalog] = ["HEIC image", "image/heic", [".heic", ".heif"], "image"];
+    else if (["M4A ", "M4B "].includes(brand)) [label, mime, exts, catalog] = ["M4A audio", "audio/mp4", [".m4a", ".m4b"], "audio"];
+    else if (brand === "qt  ") [label, mime, exts, catalog] = ["QuickTime video", "video/quicktime", [".mov"], "video"];
+    else[label, mime, exts, catalog] = ["MP4 video", "video/mp4", [".mp4", ".m4v", ".3gp"], "video"];
   } else if (head.length >= 14 && head[0] === 0x42 && head[1] === 0x4d && head[6] === 0 && head[7] === 0 && head[8] === 0 && head[9] === 0) {
-    [label, mime, exts, category] = ["BMP image", "image/bmp", [".bmp"], "image"];
+    [label, mime, exts, catalog] = ["BMP image", "image/bmp", [".bmp"], "image"];
   } else if (startsAt(head, 0, [0xca, 0xfe, 0xba, 0xbe])) {
     const val = head.length >= 8 ? ((head[4] << 24) | (head[5] << 16) | (head[6] << 8) | head[7]) >>> 0 : 0;
-    [label, mime, exts, category] = val >= 45
+    [label, mime, exts, catalog] = val >= 45
       ? ["Java class file", "application/java-vm", [".class"], "executable"]
       : ["macOS universal executable", "application/x-mach-binary", [".bin"], "executable"];
   } else {
     const pdfIdx = new TextDecoder("latin1").decode(head.subarray(0, 1024)).indexOf("%PDF-");
     if (pdfIdx > 0 && pdfIdx < 1024) {
-      [label, mime, exts, category] = ["PDF document", "application/pdf", [".pdf"], "document"];
+      [label, mime, exts, catalog] = ["PDF document", "application/pdf", [".pdf"], "document"];
     } else {
       for (const [off, sig, lab, mm, ee, cat] of SIGS) {
         if (startsAt(head, off, sig)) {
-          [label, mime, exts, category] = [lab, mm, ee, cat];
+          [label, mime, exts, catalog] = [lab, mm, ee, cat];
           break;
         }
       }
-      if (!label && isTarBytes(data)) [label, mime, exts, category] = ["TAR archive", "application/x-tar", [".tar"], "archive"];
+      if (!label && isTarBytes(data)) [label, mime, exts, catalog] = ["TAR archive", "application/x-tar", [".tar"], "archive"];
     }
   }
 
@@ -216,15 +216,15 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
       const names = entries.map((e) => e.filename);
       details = { entries: names.length };
       if (names.includes("[Content_Types].xml")) {
-        if (names.some((n) => n.startsWith("word/"))) [label, mime, exts, category] = ["Word document (DOCX)", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", [".docx", ".docm", ".dotx"], "document"];
-        else if (names.some((n) => n.startsWith("xl/"))) [label, mime, exts, category] = ["Excel workbook (XLSX)", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", [".xlsx", ".xlsm", ".xltx"], "document"];
-        else if (names.some((n) => n.startsWith("ppt/"))) [label, mime, exts, category] = ["PowerPoint presentation (PPTX)", "application/vnd.openxmlformats-officedocument.presentationml.presentation", [".pptx", ".pptm", ".potx"], "document"];
-        else [label, mime, exts, category] = ["ZIP archive", "application/zip", [".zip"], "archive"];
+        if (names.some((n) => n.startsWith("word/"))) [label, mime, exts, catalog] = ["Word document (DOCX)", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", [".docx", ".docm", ".dotx"], "document"];
+        else if (names.some((n) => n.startsWith("xl/"))) [label, mime, exts, catalog] = ["Excel workbook (XLSX)", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", [".xlsx", ".xlsm", ".xltx"], "document"];
+        else if (names.some((n) => n.startsWith("ppt/"))) [label, mime, exts, catalog] = ["PowerPoint presentation (PPTX)", "application/vnd.openxmlformats-officedocument.presentationml.presentation", [".pptx", ".pptm", ".potx"], "document"];
+        else [label, mime, exts, catalog] = ["ZIP archive", "application/zip", [".zip"], "archive"];
       } else {
-        [label, mime, exts, category] = ["ZIP archive", "application/zip", [".zip"], "archive"];
+        [label, mime, exts, catalog] = ["ZIP archive", "application/zip", [".zip"], "archive"];
       }
     } catch {
-      [label, mime, exts, category] = ["ZIP archive (damaged table of contents)", "application/zip", [".zip"], "archive"];
+      [label, mime, exts, catalog] = ["ZIP archive (damaged table of contents)", "application/zip", [".zip"], "archive"];
     }
   }
 
@@ -241,14 +241,14 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
 
   if (!label) {
     const t = textKind(data);
-    if (t) [label, mime, exts, category, details] = t;
-    else[label, mime, exts, category] = ["Unknown binary data", "application/octet-stream", [], "unknown"];
+    if (t) [label, mime, exts, catalog, details] = t;
+    else[label, mime, exts, catalog] = ["Unknown binary data", "application/octet-stream", [], "unknown"];
   }
 
   const declared = extOf(name);
   let matches: boolean | null;
   if (!declared) matches = null;
-  else if (category === "text" || /^(Text|Plain|XML|HTML|JSON|SVG|Comma|Script)/.test(label)) {
+  else if (catalog === "text" || /^(Text|Plain|XML|HTML|JSON|SVG|Comma|Script)/.test(label)) {
     matches = TEXT_EXTS.has(declared) || exts.includes(declared);
   } else if (!exts.length) {
     matches = null;
@@ -258,10 +258,10 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
 
   let warning: string | null = null;
   if (matches === false) {
-    warning = category === "executable"
+    warning = catalog === "executable"
       ? `Careful: this is a program (${label}) but the name says '${declared}'. Do not open it unless you trust the source.`
       : `The name says '${declared}' but the content looks like: ${label}.`;
-  } else if (category === "executable") {
+  } else if (catalog === "executable") {
     warning = "This is a program. Only run programs you trust.";
   }
 
@@ -272,7 +272,7 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
     sizeHuman: humanSize(data.length),
     type: label,
     mime,
-    category,
+    catalog,
     typicalExtension: exts[0] ?? null,
     declaredExtension: declared || null,
     extensionMatches: matches,

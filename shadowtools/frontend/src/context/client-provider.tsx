@@ -1,5 +1,6 @@
 "use client";
 
+/** React context: client provider. */
 import store from "@/redux/store";
 import { ReactNode } from "react";
 import { Provider } from "react-redux";

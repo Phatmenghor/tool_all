@@ -1,3 +1,4 @@
+/** App configuration: env. */
 export function getBackendApiUrl(): string {
   return (process.env.BACKEND_API_URL || getPublicApiUrl() || "http://localhost:8081").replace(/\/$/, "");
 }

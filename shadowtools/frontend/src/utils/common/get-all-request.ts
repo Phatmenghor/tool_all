@@ -1,3 +1,4 @@
+/** Utility: get all request (common). */
 export interface BaseGetAllRequest {
   search?: string;
   pageNo?: number;

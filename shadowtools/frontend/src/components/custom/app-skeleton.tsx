@@ -66,13 +66,13 @@ export function ToolGridSkeleton({ count = 12 }: { count?: number }) {
   );
 }
 
-/* Full animated grid of CategoryCard skeletons. */
-export function CategoryGridSkeleton({ count = 8 }: { count?: number }) {
+/* Full animated grid of CatalogCard skeletons. */
+export function CatalogGridSkeleton({ count = 8 }: { count?: number }) {
   return (
     <div
       className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       aria-busy="true"
-      aria-label="Loading categories"
+      aria-label="Loading catalogs"
     >
       {Array.from({ length: count }).map((_, i) => (
         <div

@@ -10,7 +10,7 @@ import com.shadowtools.features.masterdata.mapper.ToolContentMapper;
 import com.shadowtools.features.masterdata.models.ToolContentSection;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.models.ToolFaq;
-import com.shadowtools.features.masterdata.repository.ToolCategoryRepository;
+import com.shadowtools.features.masterdata.repository.ToolCatalogRepository;
 import com.shadowtools.features.masterdata.repository.ToolContentSectionRepository;
 import com.shadowtools.features.masterdata.repository.ToolFaqRepository;
 import com.shadowtools.features.masterdata.service.ToolContentService;
@@ -29,18 +29,18 @@ import org.springframework.transaction.annotation.Transactional;
 public class ToolContentServiceImpl implements ToolContentService {
 
     private final CatalogLookup catalogLookup;
-    private final ToolCategoryRepository categoryRepository;
+    private final ToolCatalogRepository catalogRepository;
     private final ToolContentSectionRepository sectionRepository;
     private final ToolFaqRepository faqRepository;
     private final ToolContentMapper toolContentMapper;
 
     @Override
-    public List<GroupResponse> getGroups(String categorySlug) {
-        return categoryRepository
-                .findBySlugAndIsDeletedFalse(categorySlug)
+    public List<GroupResponse> getGroups(String catalogSlug) {
+        return catalogRepository
+                .findBySlugAndIsDeletedFalse(catalogSlug)
                 .map(
                         parent ->
-                                categoryRepository
+                                catalogRepository
                                         .findByParentIdAndIsDeletedFalseOrderBySortOrderAsc(
                                                 parent.getId())
                                         .stream()

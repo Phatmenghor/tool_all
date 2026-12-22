@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { CategoryIcon } from "@/components/site/category-icon";
-import type { ToolDefinitionJson } from "@/types/catalog";
+import { CatalogIcon } from "@/components/site/catalog-icon";
+import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -55,8 +55,8 @@ describe("Audio Tools icons", () => {
     expect(toolVisual("merge-pdf").Icon).toBe(toolVisual("combine-pdf").Icon);
   });
 
-  it("shows the category icon", () => {
-    const { container } = render(<CategoryIcon name="Music" />);
+  it("shows the catalog icon", () => {
+    const { container } = render(<CatalogIcon name="Music" />);
     expect(container.querySelector("svg")?.getAttribute("class")).not.toContain("lucide-wrench");
   });
 });

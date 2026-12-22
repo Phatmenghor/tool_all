@@ -113,10 +113,10 @@ class ToolContentAndSettingsApiTest extends AbstractApiTest {
                                     .asBoolean())
                     .isTrue();
         }
-        JsonNode categories =
-                body(mvc.perform(get("/api/v1/public/categories")).andReturn()).path("data");
-        String slug = categories.get(0).path("slug").asText();
-        mvc.perform(get("/api/v1/public/categories/" + slug + "/groups"))
+        JsonNode catalogs =
+                body(mvc.perform(get("/api/v1/public/catalogs")).andReturn()).path("data");
+        String slug = catalogs.get(0).path("slug").asText();
+        mvc.perform(get("/api/v1/public/catalogs/" + slug + "/groups"))
                 .andExpect(status().isOk());
     }
 

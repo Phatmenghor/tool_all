@@ -1,5 +1,6 @@
 "use client";
 
+/** App diff viewer component (custom area). */
 import { cn } from "@/lib/utils";
 
 export interface DiffRow {

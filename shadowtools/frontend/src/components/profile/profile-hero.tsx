@@ -8,7 +8,7 @@ import { AppImage } from "@/components/custom/app-image";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ProfileAvatar } from "@/components/profile/profile-parts";
 import { useProfileImages } from "@/components/profile/use-profile-images";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { cn } from "@/lib/utils";
 
 /** Deterministic gradient from the name, shown until a cover photo is uploaded. */

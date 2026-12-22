@@ -1,5 +1,6 @@
 "use client";
 
+/** Image watermark assist component (tools area). */
 import { File as FileIcon, Files, Grid3X3, RotateCcw, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppButton } from "@/components/custom";

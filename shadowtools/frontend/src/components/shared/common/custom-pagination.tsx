@@ -1,3 +1,4 @@
+/** Custom pagination component (common area). */
 import { useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { scrollPageToTop } from "@/lib/scroll";

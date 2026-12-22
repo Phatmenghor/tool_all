@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { showToast } from "@/components/shared/common/show-toast";
 import { TextArea, TextInput } from "@/components/admin/entity-fields";
-import type { SiteSetting } from "@/redux/features/admin/store/thunks/admin-thunks";
+import type { SiteSetting } from "@/features/catalogs/admin/store/thunks/admin-thunks";
 
 type Props = {
   open: boolean;

@@ -1,6 +1,6 @@
 package com.shadowtools.features.masterdata.component;
 
-import com.shadowtools.enums.CategoryStatus;
+import com.shadowtools.enums.CatalogStatus;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.jobs.component.EngineRegistry;
 import com.shadowtools.features.middleware.worker.component.WorkerClient;
@@ -27,7 +27,7 @@ public class ToolUsability {
         if (!Boolean.TRUE.equals(t.getEnabled())) return false;
         if (!Boolean.TRUE.equals(t.getPublished())) return false;
         if (Boolean.TRUE.equals(t.getArchived())) return false;
-        if (t.getCategory() == null || t.getCategory().getStatus() == CategoryStatus.DISABLED)
+        if (t.getCatalog() == null || t.getCatalog().getStatus() == CatalogStatus.DISABLED)
             return false;
         if (t.getStatus() == null || !t.getStatus().isUsable()) return false;
         if (ToolStrategies.CLIENT_SIDE.equals(effectiveStrategy(t))) {

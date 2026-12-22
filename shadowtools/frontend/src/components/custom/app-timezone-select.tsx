@@ -1,5 +1,6 @@
 "use client";
 
+/** App timezone select component (custom area). */
 import { Globe, LocateFixed } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AppCombobox, type ComboboxOption } from "@/components/custom/app-combobox";

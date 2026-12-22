@@ -1,5 +1,5 @@
-/** Client-side tool slugs grouped by category (104 category tools + 17 PDF tools = 121 CLIENT_SIDE engines). */
-export const CLIENT_CATEGORY_SLUGS = {
+/** Client-side tool slugs grouped by catalog (104 catalog tools + 17 PDF tools = 121 CLIENT_SIDE engines). */
+export const CLIENT_CATALOG_SLUGS = {
   "calculator-tools": [
     "scientific-calculator",
     "percentage-calculator",
@@ -300,4 +300,4 @@ export const CLIENT_CATEGORY_SLUGS = {
   ],
 } as const;
 
-export type ClientCategory = keyof typeof CLIENT_CATEGORY_SLUGS;
+export type ClientCatalog = keyof typeof CLIENT_CATALOG_SLUGS;

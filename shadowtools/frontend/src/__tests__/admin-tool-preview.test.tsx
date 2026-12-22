@@ -3,14 +3,14 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import accountReducer from "@/redux/features/account/store/slice/account-slice";
+import accountReducer from "@/features/auth/account/store/slice/account-slice";
 import { getAdminBreadcrumbs, ROUTES } from "@/constants/app-routes/routes";
 import { toolsTableColumns } from "@/components/tables/tools-table";
-import type { ToolDetail } from "@/types/catalog";
+import type { ToolDetail } from "@/features/catalogs";
 
 function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   return {
-    tool: { id: "1", code: "x", name: "Text Cleaner", slug: "remove-extra-spaces", categorySlug: "text", categoryName: "Text", status: "PLANNED", usable: false, strategy: "SERVER", engineCode: "remove-extra-spaces", ...over },
+    tool: { id: "1", code: "x", name: "Text Cleaner", slug: "remove-extra-spaces", catalogSlug: "text", catalogName: "Text", status: "PLANNED", usable: false, strategy: "SERVER", engineCode: "remove-extra-spaces", ...over },
     definition: { files: null, options: [], output: "text" },
     canonicalUrl: "https://x.test/remove-extra-spaces", version: "1.0.0", related: [],
   };

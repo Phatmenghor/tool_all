@@ -3,7 +3,7 @@
 
 import { ProfileForms } from "@/components/profile/profile-forms";
 import { ProfileHero } from "@/components/profile/profile-hero";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
 
 export default function AdminProfilePage() {
   const { currentUser } = useAuthState();

@@ -106,7 +106,7 @@ export default function AdminToolPreviewPage() {
               <h2 className="text-base font-bold leading-snug tracking-tight text-foreground sm:text-xl">{displayName}</h2>
               {displayShortDesc && <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:line-clamp-1 sm:text-sm">{displayShortDesc}</p>}
             </div>
-            <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">{tool.categoryName}</span>
+            <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">{tool.catalogName}</span>
           </AppCard>
 
           <ToolWorkspace key={tool.slug} detail={detail} previewMode submitEndpoint={API_ENDPOINTS.ADMIN.TOOL_PREVIEW_JOBS} engineAvailable={preview.engineAvailable} />

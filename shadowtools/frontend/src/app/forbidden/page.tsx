@@ -1,3 +1,4 @@
+/** Page for the forbidden route. */
 import { ErrorState } from "@/components/site/error-state";
 
 export const metadata = {

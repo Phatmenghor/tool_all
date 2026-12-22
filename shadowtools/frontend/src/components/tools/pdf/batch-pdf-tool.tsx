@@ -1,5 +1,6 @@
 "use client";
 
+/** Batch pdf tool component (pdf area). */
 import { PdfOptionMultiSelect, isToggleOption } from "./pdf-option-multi-select";
 import { saveBlobAs } from "@/lib/download";
 import { useScrollToResult } from "@/hooks/use-scroll-to-result";
@@ -799,7 +800,7 @@ export function BatchPdfTool({ detail, previewMode = false }: ToolUiComponentPro
               <AdminTestFilesModal
                 open={testPickerOpen}
                 onOpenChange={setTestPickerOpen}
-                categorySlug={detail.tool.categorySlug}
+                catalogSlug={detail.tool.catalogSlug}
                 toolSlug={detail.tool.slug}
                 toolName={detail.tool.name}
                 accept={config.accept.split(",").map((a) => a.trim().toLowerCase()).filter(Boolean)}

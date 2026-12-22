@@ -1,5 +1,6 @@
 "use client";
 
+/** Preview modal component (tools area). */
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Maximize2, Minimize2, X } from "lucide-react";

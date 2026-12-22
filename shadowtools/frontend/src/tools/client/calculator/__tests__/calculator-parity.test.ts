@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import golden from "./calculator-golden.json";
 import { CALCULATOR_ENGINES } from "@/tools/client/calculator";
 import { ClientToolError } from "@/tools/client/shared/report";
-import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
+import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
 
 type Golden = { slug: string; options: Record<string, unknown>; ok?: Record<string, unknown>; error?: { code: string; message: string } };
 const CASES = golden as Golden[];
@@ -23,8 +23,8 @@ async function runEngine(slug: string, options: Record<string, unknown>) {
 describe("calculator engines match the Python worker", () => {
   it("covers every migrated calculator", () => {
     const covered = new Set(CASES.map((c) => c.slug));
-    for (const slug of CLIENT_CATEGORY_SLUGS["calculator-tools"]) expect(covered.has(slug), slug).toBe(true);
-    expect(Object.keys(CALCULATOR_ENGINES).sort()).toEqual([...CLIENT_CATEGORY_SLUGS["calculator-tools"]].sort());
+    for (const slug of CLIENT_CATALOG_SLUGS["calculator-tools"]) expect(covered.has(slug), slug).toBe(true);
+    expect(Object.keys(CALCULATOR_ENGINES).sort()).toEqual([...CLIENT_CATALOG_SLUGS["calculator-tools"]].sort());
   });
 
   it.each(CASES.map((c, i) => [`${i + 1}. ${c.slug} ${JSON.stringify(c.options)}`, c] as const))("%s", async (_name, c) => {

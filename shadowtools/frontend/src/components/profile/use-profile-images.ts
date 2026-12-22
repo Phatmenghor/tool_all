@@ -3,9 +3,9 @@
 
 import { useState } from "react";
 import { showToast } from "@/components/shared/common/show-toast";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
-import { updateProfileService } from "@/redux/features/auth/store/thunks/auth-thunks";
-import { uploadImage, validateImage } from "@/lib/files";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
+import { updateProfileService } from "@/features/auth/store/thunks/auth-thunks";
+import { uploadImage, validateImage } from "@/features/files";
 
 export type ProfileImageKind = "avatarUrl" | "coverUrl";
 

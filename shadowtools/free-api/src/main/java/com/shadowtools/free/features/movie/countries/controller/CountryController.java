@@ -1,8 +1,8 @@
 package com.shadowtools.free.features.movie.countries.controller;
 
 import com.shadowtools.free.features.sandbox.dto.request.ResourceRequest;
-import com.shadowtools.free.features.sandbox.service.impl.ResourceRelationService;
-import com.shadowtools.free.features.sandbox.service.impl.SandboxResourceService;
+import com.shadowtools.free.features.sandbox.service.ResourceRelationService;
+import com.shadowtools.free.features.sandbox.service.SandboxResourceService;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;

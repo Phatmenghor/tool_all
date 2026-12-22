@@ -84,9 +84,9 @@
     "upload": false
   },
   {
-    "id": "delete_api_v1_ecommerce_categories_id",
+    "id": "delete_api_v1_ecommerce_catalogs_id",
     "method": "DELETE",
-    "path": "/api/v1/ecommerce/categories/{id}",
+    "path": "/api/v1/ecommerce/catalogs/{id}",
     "description": "Requires a personal sandbox key.",
     "security": [
       {
@@ -846,9 +846,9 @@
     "upload": false
   },
   {
-    "id": "get_api_v1_ecommerce_categories",
+    "id": "get_api_v1_ecommerce_catalogs",
     "method": "GET",
-    "path": "/api/v1/ecommerce/categories",
+    "path": "/api/v1/ecommerce/catalogs",
     "description": "Read public samples or supply a sandbox key.",
     "security": [
       {},
@@ -872,9 +872,9 @@
     "upload": false
   },
   {
-    "id": "get_api_v1_ecommerce_categories_all",
+    "id": "get_api_v1_ecommerce_catalogs_all",
     "method": "GET",
-    "path": "/api/v1/ecommerce/categories/all",
+    "path": "/api/v1/ecommerce/catalogs/all",
     "description": "Read public samples or supply a sandbox key.",
     "security": [
       {},
@@ -896,9 +896,9 @@
     "upload": false
   },
   {
-    "id": "get_api_v1_ecommerce_categories_id",
+    "id": "get_api_v1_ecommerce_catalogs_id",
     "method": "GET",
-    "path": "/api/v1/ecommerce/categories/{id}",
+    "path": "/api/v1/ecommerce/catalogs/{id}",
     "description": "Read public samples or supply a sandbox key.",
     "security": [
       {},
@@ -911,9 +911,9 @@
     "upload": false
   },
   {
-    "id": "get_api_v1_ecommerce_categories_id_products",
+    "id": "get_api_v1_ecommerce_catalogs_id_products",
     "method": "GET",
-    "path": "/api/v1/ecommerce/categories/{id}/products",
+    "path": "/api/v1/ecommerce/catalogs/{id}/products",
     "description": "Read public samples or supply a sandbox key.",
     "security": [
       {},
@@ -1311,7 +1311,7 @@
       "name",
       "price",
       "stock",
-      "categoryId",
+      "catalogId",
       "brandId",
       "page",
       "size",
@@ -1343,7 +1343,7 @@
       "name",
       "price",
       "stock",
-      "categoryId",
+      "catalogId",
       "brandId",
       "minPrice",
       "maxPrice"
@@ -3187,9 +3187,9 @@
     "upload": false
   },
   {
-    "id": "patch_api_v1_ecommerce_categories_id",
+    "id": "patch_api_v1_ecommerce_catalogs_id",
     "method": "PATCH",
-    "path": "/api/v1/ecommerce/categories/{id}",
+    "path": "/api/v1/ecommerce/catalogs/{id}",
     "description": "Requires a personal sandbox key.",
     "security": [
       {
@@ -3199,7 +3199,7 @@
     "query": [],
     "example": {
       "status": "ACTIVE",
-      "name": "Siem Reap categories 1"
+      "name": "Siem Reap catalogs 1"
     },
     "upload": false
   },
@@ -3296,7 +3296,7 @@
       "name": "Wireless Headphones",
       "price": 100,
       "stock": 1,
-      "categoryId": 1,
+      "catalogId": 1,
       "brandId": 1
     },
     "upload": false
@@ -3927,9 +3927,9 @@
     "upload": false
   },
   {
-    "id": "post_api_v1_ecommerce_categories",
+    "id": "post_api_v1_ecommerce_catalogs",
     "method": "POST",
-    "path": "/api/v1/ecommerce/categories",
+    "path": "/api/v1/ecommerce/catalogs",
     "description": "Requires a personal sandbox key.",
     "security": [
       {
@@ -3939,7 +3939,7 @@
     "query": [],
     "example": {
       "status": "ACTIVE",
-      "name": "Siem Reap categories 1"
+      "name": "Siem Reap catalogs 1"
     },
     "upload": false
   },
@@ -4087,7 +4087,7 @@
       "name": "Wireless Headphones",
       "price": 100,
       "stock": 1,
-      "categoryId": 1,
+      "catalogId": 1,
       "brandId": 1
     },
     "upload": false
@@ -4607,9 +4607,9 @@
     "upload": false
   },
   {
-    "id": "put_api_v1_ecommerce_categories_id",
+    "id": "put_api_v1_ecommerce_catalogs_id",
     "method": "PUT",
-    "path": "/api/v1/ecommerce/categories/{id}",
+    "path": "/api/v1/ecommerce/catalogs/{id}",
     "description": "Requires a personal sandbox key.",
     "security": [
       {
@@ -4619,7 +4619,7 @@
     "query": [],
     "example": {
       "status": "ACTIVE",
-      "name": "Siem Reap categories 1"
+      "name": "Siem Reap catalogs 1"
     },
     "upload": false
   },
@@ -4716,7 +4716,7 @@
       "name": "Wireless Headphones",
       "price": 100,
       "stock": 1,
-      "categoryId": 1,
+      "catalogId": 1,
       "brandId": 1
     },
     "upload": false

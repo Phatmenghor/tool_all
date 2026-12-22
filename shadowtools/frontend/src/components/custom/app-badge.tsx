@@ -1,3 +1,4 @@
+/** App badge component (custom area). */
 import { Badge, type BadgeProps } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 

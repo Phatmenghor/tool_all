@@ -1,3 +1,4 @@
+/** Helpers for export result. */
 import { mimeForFilename, saveBlobAs } from "@/lib/download";
 
 export type ExportFormat = "original" | "txt" | "pdf" | "json" | "md" | "csv" | "html";

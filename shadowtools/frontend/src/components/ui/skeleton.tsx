@@ -1,3 +1,4 @@
+/** Skeleton component (ui area). */
 import { cn } from "@/lib/utils"
 
 function Skeleton({

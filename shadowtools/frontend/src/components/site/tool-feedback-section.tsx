@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 import { cn } from "@/lib/utils";
-import { submitFeedback } from "@/redux/features/feedback/store/thunks/feedback-thunks";
+import { submitFeedback } from "@/features/feedback/store/thunks/feedback-thunks";
 
 const MAX = 2000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

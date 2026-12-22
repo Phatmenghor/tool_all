@@ -1,5 +1,6 @@
 "use client";
 
+/** Error state for the root routes. */
 import { useEffect } from "react";
 import { ErrorState } from "@/components/site/error-state";
 

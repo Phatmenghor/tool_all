@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const catalogDir = join(root, "..", "backend", "src", "main", "resources", "catalog");
+const catalogDir = join(root, "..", "backend", "seed-history", "catalog");
 const outDir = join(root, "src", "tools", "client", "specs");
 const check = process.argv.includes("--check");
 

@@ -1,5 +1,6 @@
 "use client";
 
+/** Custom avator component (avator area). */
 import { useState, useRef } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { AppImage } from "@/components/custom/app-image";

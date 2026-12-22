@@ -1,3 +1,4 @@
+/** Page for the [slug] route. */
 import type { Metadata } from "next";
 import { ToolPageView, toolMetadata } from "@/components/site/tool-page";
 

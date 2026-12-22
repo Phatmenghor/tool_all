@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { OptionsForm, defaultsFor, serializeOptions, validateOptions, validateOptionsMap, withDefaults } from "@/components/tools/options-form";
-import { OptionField } from "@/types/catalog";
+import { OptionField } from "@/features/catalogs";
 
 const FIELDS: OptionField[] = [
   { name: "pages", label: "Pages", type: "pageRange", required: true },

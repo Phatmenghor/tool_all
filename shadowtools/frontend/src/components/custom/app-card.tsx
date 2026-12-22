@@ -1,3 +1,4 @@
+/** App card component (custom area). */
 import * as React from "react";
 import {
   Card,

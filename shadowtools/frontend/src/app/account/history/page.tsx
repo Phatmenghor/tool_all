@@ -1,4 +1,5 @@
 "use client";
+/** Page for the account/history route. */
 import { RecordDetailModal } from "@/components/shared/common/row-detail";
 import { Eye } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -8,8 +9,8 @@ import { CustomPagination } from "@/components/shared/common/custom-pagination";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { selectAccount } from "@/redux/features/account/store/selectors/account-selectors";
-import { fetchHistoryService } from "@/redux/features/account/store/thunks/account-thunks";
+import { selectAccount } from "@/features/auth/account/store/selectors/account-selectors";
+import { fetchHistoryService } from "@/features/auth/account/store/thunks/account-thunks";
 import { getStatusColor } from "@/utils/styles/enum-style";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import { formatBytes } from "@/components/tools/file-dropzone";

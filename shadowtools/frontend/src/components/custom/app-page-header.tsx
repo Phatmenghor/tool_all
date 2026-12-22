@@ -1,3 +1,4 @@
+/** App page header component (custom area). */
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { cn } from "@/lib/utils";

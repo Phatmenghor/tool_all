@@ -1,9 +1,10 @@
 "use client";
 
+/** Option multi select component (tools area). */
 import { AppMultiSelect } from "@/components/custom";
 import { Label } from "@/components/ui/label";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { OptionField } from "@/types/catalog";
+import type { OptionField } from "@/features/catalogs";
 import type { OptionValues } from "./options-form";
 
 interface Props {

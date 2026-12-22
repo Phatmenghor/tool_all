@@ -1,3 +1,4 @@
+/** Helpers for media. */
 import { getMediaUrl } from "@/config/env";
 /* The ONE place that turns a stored image reference into a URL the browser can load.
  * Images live in Resource Storage and are served from NEXT_PUBLIC_MEDIA_URL as

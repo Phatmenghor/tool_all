@@ -11,7 +11,7 @@ import { showToast } from "@/components/shared/common/show-toast";
 import { RichTextEditor } from "@/components/shared/editor/rich-text-editor";
 import { ConfirmModal, EntityFormModal } from "@/components/shared/modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { AdminFaq } from "@/models/catalog/catalog.model";
+import type { AdminFaq } from "@/features/catalogs/catalogs.model";
 import { errMsg, moved, stripHtml, studioApi } from "./studio-common";
 
 export type FaqStatusFilter = "ALL" | "ACTIVE" | "INACTIVE";

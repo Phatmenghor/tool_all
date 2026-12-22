@@ -11,8 +11,8 @@ import { ProfileHero } from "@/components/profile/profile-hero";
 import { AccountPageSkeleton } from "@/components/custom";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { selectFavorites } from "@/redux/features/account/store/selectors/account-selectors";
-import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
+import { selectFavorites } from "@/features/auth/account/store/selectors/account-selectors";
+import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { useAppSelector } from "@/redux/store";
 import { hasAuthSession } from "@/utils/local-storage/token";
 import { cn } from "@/lib/utils";
@@ -38,7 +38,7 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
 
   const navLabels = {
     tools: t("nav.tools"),
-    categories: t("nav.categories"),
+    catalogs: t("nav.catalogs"),
     favorites: t("nav.favorites"),
     history: t("nav.history"),
     signIn: t("nav.signIn"),

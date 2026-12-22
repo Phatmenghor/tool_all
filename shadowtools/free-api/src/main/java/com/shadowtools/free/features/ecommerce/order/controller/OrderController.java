@@ -1,9 +1,9 @@
 package com.shadowtools.free.features.ecommerce.order.controller;
 
-import com.shadowtools.free.features.ecommerce.order.service.impl.OrderCancellationService;
+import com.shadowtools.free.features.ecommerce.order.service.OrderCancellationService;
 import com.shadowtools.free.features.sandbox.dto.request.ResourceRequest;
-import com.shadowtools.free.features.sandbox.service.impl.ResourceRelationService;
-import com.shadowtools.free.features.sandbox.service.impl.SandboxResourceService;
+import com.shadowtools.free.features.sandbox.service.ResourceRelationService;
+import com.shadowtools.free.features.sandbox.service.SandboxResourceService;
 import com.shadowtools.free.shared.dto.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
