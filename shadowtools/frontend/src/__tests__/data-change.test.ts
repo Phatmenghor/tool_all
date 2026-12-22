@@ -10,6 +10,11 @@ describe("data-change signal", () => {
     expect(isDataWrite("get", "/api/v1/admin/tools/1")).toBe(false);
     expect(isDataWrite("post", "/api/v1/auth/login")).toBe(false);
     expect(isDataWrite("post", "/api/v1/public/jobs")).toBe(false);
+    // usage: reads that are POSTs, and the public track call, never drop the cached admin lists
+    for (const read of ["get", "stats", "export", "all"]) expect(isDataWrite("post", `/api/v1/admin/tool-usage/${read}`)).toBe(false);
+    expect(isDataWrite("post", "/api/v1/public/tool-usage/track")).toBe(false);
+    expect(isDataWrite("post", "/api/v1/public/tool-usage/popular")).toBe(false);
+    for (const write of ["create", "update", "delete", "delete-all"]) expect(isDataWrite("post", `/api/v1/admin/tool-usage/${write}`)).toBe(true);
   });
 
   it("notifies every listener until it unsubscribes", () => {

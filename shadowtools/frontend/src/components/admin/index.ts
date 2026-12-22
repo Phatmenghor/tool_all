@@ -14,3 +14,5 @@ export { FeedbackStatusBadge, StarRating } from "./feedback-badges";
 export { FeedbackHistory } from "./feedback-history";
 export { FeedbackReviewModal } from "./feedback-review-modal";
 export { SettingModal } from "./setting-modal";
+export { ToolUsageModal } from "./tool-usage-modal";
+export { ToolSlugCombobox } from "./tool-slug-combobox";

@@ -1,6 +1,6 @@
 /** Page for the home route. */
 import type { Metadata } from "next";
-import { Flame, Globe, Lock, ShieldCheck, Zap } from "lucide-react";
+import { Globe, Lock, ShieldCheck, Zap } from "lucide-react";
 import {
   AdSlot,
   AppButton,
@@ -14,6 +14,7 @@ import {
   ToolGrid,
 } from "@/components/custom";
 import { JsonLd } from "@/components/site/json-ld";
+import { PopularTools, TrendingTools } from "@/components/site/popular-tools";
 import { ROUTES } from "@/constants";
 import { getT } from "@/i18n/server";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -93,17 +94,13 @@ export default async function HomePage() {
         </section>
       </FadeIn>
 
-      {/* Popular Tools */}
+      {/* Popular Tools: ranked by real usage, falls back to the default list until there is any */}
       <FadeIn delay={0.05}>
-        <PageSection
-          title={t("home.popular")}
-          icon={<AppIcon icon={Flame} size="md" className="text-warning" />}
-          href={ROUTES.PUBLIC.TOOLS}
-          linkLabel={t("common.viewAll")}
-        >
-          <ToolGrid tools={popular} />
-        </PageSection>
+        <PopularTools tools={all} fallback={popular} href={ROUTES.PUBLIC.TOOLS} linkLabel={t("common.viewAll")} />
       </FadeIn>
+
+      {/* Trending: only shown once the usage logs have a growing tool */}
+      <TrendingTools tools={all} href={ROUTES.PUBLIC.TOOLS} linkLabel={t("common.viewAll")} />
 
       {/* Future Inline Ad Placement */}
       <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.inline"] || settings["ads.slot.header"]} placement="inline" />

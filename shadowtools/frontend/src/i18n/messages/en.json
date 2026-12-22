@@ -51,7 +51,9 @@
     "whyHonestText": "Every working tool runs real backend/Python processing — planned tools are clearly labeled without fake results.",
     "whyFastTitle": "Built for speed",
     "whyFastText": "Redis-cached catalog discovery and clean server-side pagination keep every page fast on desktop, tablet, and mobile.",
-    "allTools": "All tools"
+    "allTools": "All tools",
+    "trendingTitle": "Trending now",
+    "views": "{{count}} views"
   },
   "tool": {
     "howTo": "How to use",
@@ -441,6 +443,142 @@
       },
       "editTitle": "Edit: {{name}}",
       "previewTool": "Preview tool"
+    },
+    "usage": {
+      "nav": "Tool usage",
+      "breadcrumb": "Tool usage logs",
+      "title": "Tool usage logs",
+      "searchPlaceholder": "Search tool, user email or visitor...",
+      "summary": "{{total}} records",
+      "summaryTest": "{{test}} test records",
+      "tableTitle": "Usage logs",
+      "empty": "No usage records found",
+      "new": "New record",
+      "export": "Export CSV",
+      "exporting": "Exporting...",
+      "exported": "Exported {{name}}",
+      "exportFailed": "Could not export the usage logs",
+      "deleteMatching": "Delete matching",
+      "refresh": "Refresh",
+      "filters": {
+        "tool": "Tool",
+        "allTools": "All tools",
+        "catalog": "Catalog",
+        "allCatalogs": "All catalogs",
+        "actor": "Visitor",
+        "allActors": "Everyone",
+        "registered": "Registered",
+        "guest": "Guest",
+        "source": "Source",
+        "allSources": "All sources",
+        "test": "Records",
+        "allRecords": "Real and test",
+        "realOnly": "Real only",
+        "testOnly": "Test only",
+        "from": "From",
+        "to": "To"
+      },
+      "sources": {
+        "DIRECT": "Direct",
+        "CATALOG": "Catalog",
+        "SEARCH": "Search",
+        "SHARE": "Share link",
+        "RELATED": "Related",
+        "MANUAL": "Manual"
+      },
+      "columns": {
+        "tool": "Tool",
+        "catalog": "Catalog",
+        "visitor": "Visitor",
+        "source": "Source",
+        "when": "Opened at",
+        "test": "Test",
+        "actions": "Actions"
+      },
+      "badges": {
+        "test": "Test",
+        "guest": "Guest",
+        "registered": "Registered"
+      },
+      "actions": {
+        "edit": "Edit record",
+        "delete": "Delete record"
+      },
+      "form": {
+        "entity": "usage record",
+        "tool": "Tool",
+        "toolHint": "The tool slug, for example merge-pdf.",
+        "user": "User ID",
+        "userHint": "Leave empty for a guest visit.",
+        "clearUser": "Make it a guest visit (remove the user)",
+        "guestKey": "Visitor key",
+        "guestHint": "Optional, up to 64 characters. Empty records a guest without a visitor key.",
+        "source": "Source",
+        "occurredAt": "Opened at",
+        "test": "Test record",
+        "testHint": "Test records never count in public popular and trending lists.",
+        "toolRequired": "Choose a tool.",
+        "created": "Usage record created",
+        "updated": "Usage record updated",
+        "saveFailed": "Could not save the usage record"
+      },
+      "delete": {
+        "title": "Delete usage record",
+        "description": "The record is removed from the logs and the statistics.",
+        "done": "Usage record deleted",
+        "failed": "Could not delete the usage record"
+      },
+      "deleteAll": {
+        "title": "Delete all matching records",
+        "description": "This deletes {{count}} records that match the current search and filters. With no filters, that is every record.",
+        "confirmText": "DELETE",
+        "done": "{{count}} records deleted",
+        "failed": "Could not delete the usage records"
+      },
+      "stats": {
+        "title": "Tool usage",
+        "subtitle": "Real visits to tools, from the usage logs.",
+        "includeTest": "Include test records",
+        "manage": "Manage logs",
+        "total": "Total views",
+        "today": "Today",
+        "last7": "Last 7 days",
+        "last30": "Last 30 days",
+        "visitors": "Registered vs guest",
+        "registered": "Registered",
+        "guest": "Guest",
+        "uniqueUsers": "{{count}} users",
+        "uniqueGuests": "{{count}} guests",
+        "testRecords": "{{count}} test hidden",
+        "daily": "Views per day",
+        "dailySub": "Last {{days}} days · {{count}} views",
+        "popular": "Popular tools",
+        "popularSub": "Most opened in the last {{days}} days",
+        "trending": "Trending tools",
+        "trendingSub": "Growth against the previous {{days}} days",
+        "catalogs": "Views by catalog",
+        "recent": "Recent activity",
+        "recentSub": "The latest tool openings",
+        "viewAll": "View all",
+        "noData": "No usage recorded yet",
+        "noRecent": "No activity yet. It appears here when visitors open a tool.",
+        "views": "{{count}} views",
+        "error": "Could not load the usage statistics",
+        "catalogsSub": "Last {{days}} days"
+      },
+      "detail": {
+        "tool": "Tool",
+        "toolSlug": "Tool slug",
+        "catalog": "Catalog",
+        "userEmail": "User email",
+        "userName": "User name",
+        "guestKey": "Visitor key",
+        "source": "Source",
+        "test": "Test record",
+        "occurredAt": "Opened at",
+        "createdAt": "Recorded",
+        "updatedAt": "Updated"
+      }
     }
   },
   "pdfMeta": {
