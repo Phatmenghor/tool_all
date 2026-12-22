@@ -346,7 +346,7 @@ export async function pdfToPptxResult(
 // ───────────────────────── PDF -> Word (.docx) ─────────────────────────
 
 const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-// eslint-disable-next-line no-control-regex
+ 
 const CTRL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f]/g;
 const escXml = (s: string) =>
   s.replace(CTRL_RE, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

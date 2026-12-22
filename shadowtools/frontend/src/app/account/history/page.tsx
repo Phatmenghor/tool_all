@@ -31,7 +31,7 @@ export default function HistoryPage() {
   const [view, setView] = useState(start.uiAction === "view" ? start.uiActionId : "");
 
   useEffect(() => { dispatch(fetchHistoryService({ pageNo: page, pageSize })); }, [dispatch, page, pageSize]);
-  useEffect(() => { write({ pageNo: page, pageSize, uiAction: view ? "view" : "", uiActionId: view }); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [page, pageSize, view]);
+  useEffect(() => { write({ pageNo: page, pageSize, uiAction: view ? "view" : "", uiActionId: view });   }, [page, pageSize, view]);
   // a ?q= view of a job that is not on this page is dropped
   useEffect(() => { if (view && !isHistoryLoading && history && !history.content.some((j) => j.id === view)) setView(""); }, [view, history, isHistoryLoading]);
 

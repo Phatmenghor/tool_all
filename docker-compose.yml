@@ -25,6 +25,8 @@ services:
     mem_limit: 768m
     cpus: 1.0
     environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
       FREE_DB_URL: jdbc:postgresql://postgres:5432/shadowtools_free
       FREE_DB_USER: ${DB_USERNAME:-postgres}
       FREE_DB_PASSWORD: ${DB_PASSWORD}

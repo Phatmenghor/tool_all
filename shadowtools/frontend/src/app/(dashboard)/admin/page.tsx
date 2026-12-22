@@ -61,7 +61,7 @@ export default function DashboardPage() {
     dispatch(fetchAdminDashboardService());
     dispatch(fetchFeedbackStatsService());
   };
-  useEffect(refresh, [dispatch]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(refresh, [dispatch]);  
 
   const m = useMemo(() => {
     if (!d) return null;
