@@ -19,4 +19,9 @@ public final class OptionalText {
     public static String strippedOrNull(String value) {
         return value == null || value.isBlank() ? null : value.strip();
     }
+
+    /** The preferred text, or the fallback when it is null or blank. */
+    public static String nonBlank(String preferred, String fallback) {
+        return preferred != null && !preferred.isBlank() ? preferred : fallback;
+    }
 }

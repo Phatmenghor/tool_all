@@ -2,6 +2,7 @@ package com.shadowtools.features.middleware.files.service.impl;
 
 import com.shadowtools.config.AppProperties;
 import com.shadowtools.exception.BusinessException;
+import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.middleware.files.component.MediaStorageClient;
 import com.shadowtools.features.middleware.files.component.MediaPaths;
 import com.shadowtools.features.middleware.files.component.MediaUrls;
@@ -12,6 +13,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -25,31 +27,37 @@ public class MediaServiceImpl implements MediaService {
 
     private final MediaStorageClient storage;
     private final MediaUrls urls;
+    private final UserRepository users;
     private final AppProperties properties;
 
     @Override
-    public MediaResponse upload(MultipartFile file) {
+    public MediaResponse upload(MultipartFile file, String variants) {
         validate(file);
-        byte[] content = read(file);
-        String name = safeName(file.getOriginalFilename());
-        Map<String, String> links = storage.uploadMulti(name, file.getContentType(), content);
-        return toResponse(name, links);
+        String link =
+                storage.upload(
+                        safeName(file.getOriginalFilename()),
+                        file.getContentType(),
+                        read(file),
+                        variants);
+        return new MediaResponse(MediaPaths.stripQuery(link), null);
     }
 
     @Override
-    public List<MediaResponse> uploadAll(List<MultipartFile> files) {
-        List<MultipartFile> real =
-                files == null
-                        ? List.of()
-                        : files.stream().filter(f -> f != null && !f.isEmpty()).toList();
-        if (real.isEmpty())
-            throw BusinessException.badRequest("No files were sent", "FILE_EMPTY", null);
-        int max = properties.getMedia().getMaxFiles();
-        if (real.size() > max) {
-            throw BusinessException.badRequest(
-                    "You can upload up to " + max + " images at once", "TOO_MANY_FILES", null);
+    public MediaResponse uploadMulti(MultipartFile file) {
+        validate(file);
+        Map<String, String> links =
+                storage.uploadMulti(
+                        safeName(file.getOriginalFilename()), file.getContentType(), read(file));
+        return new MediaResponse(null, links);
+    }
+
+    @Override
+    public void delete(UUID id) {
+        String suffix = "/" + id;
+        if (users.existsByAvatarUrlEndingWithOrCoverUrlEndingWith(suffix, suffix)) {
+            throw BusinessException.conflict("The image is still in use", "IMAGE_IN_USE");
         }
-        return real.stream().map(this::upload).toList();
+        storage.delete(id);
     }
 
     @Override
@@ -66,17 +74,6 @@ public class MediaServiceImpl implements MediaService {
                                 log.warn("Could not delete replaced image {}", id);
                             }
                         });
-    }
-
-    private MediaResponse toResponse(String name, Map<String, String> links) {
-        String original = links.get(MediaHttp.SIZE_ORIGINAL);
-        return new MediaResponse(
-                name,
-                MediaPaths.stripQuery(original),
-                urls.toPublic(original),
-                urls.toPublic(links.get(MediaHttp.SIZE_SMALL)),
-                urls.toPublic(links.get(MediaHttp.SIZE_MEDIUM)),
-                urls.toPublic(original));
     }
 
     private void validate(MultipartFile file) {

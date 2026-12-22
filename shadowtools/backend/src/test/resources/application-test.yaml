@@ -53,7 +53,6 @@ app:
     connect-timeout-ms: 2000
     read-timeout-ms: 10000
     max-file-mb: 5
-    max-files: 10
     middleware-url: "${TEST_MEDIA_MIDDLEWARE_URL:http://127.0.0.1:1}"
     key: "${TEST_MEDIA_KEY:test-media-key}"
     public-url: "${TEST_MEDIA_PUBLIC_URL:https://img.example.test}"

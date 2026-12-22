@@ -20,6 +20,9 @@ public class UserUpdateRequest {
     @Size(max = 1000)
     private String avatarUrl;
 
+    @Size(max = 1000)
+    private String coverUrl;
+
     @Size(max = 500)
     private String description;
 

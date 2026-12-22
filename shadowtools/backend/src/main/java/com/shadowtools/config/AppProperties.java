@@ -106,10 +106,6 @@ public class AppProperties {
         @NotNull
         @Min(1)
         private Integer maxFileMb;
-
-        @NotNull
-        @Min(1)
-        private Integer maxFiles;
     }
 
     /** Global technical limits for uploads (there are no plans: every visitor gets the same). */

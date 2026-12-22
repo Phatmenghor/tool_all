@@ -60,6 +60,21 @@ class ResourceStorageClientTest {
     }
 
     @Test
+    void uploadSendsKeyAndReturnsTheSingleLink() {
+        server.expect(requestTo(BASE + "/api/v1/media/upload"))
+                .andExpect(method(HttpMethod.POST))
+                .andExpect(header("X-Project-Key", "secret-key"))
+                .andRespond(
+                        withSuccess(
+                                "{\"success\":true,\"data\":{\"url\":\"/media/shadowtools/2026-12/abc\"}}",
+                                MediaType.APPLICATION_JSON));
+
+        assertThat(client.upload("a.png", "image/png", new byte[] {1}, "SMALL"))
+                .isEqualTo("/media/shadowtools/2026-12/abc");
+        server.verify();
+    }
+
+    @Test
     void incompleteResponseIsBadGateway() {
         server.expect(requestTo(BASE + "/api/v1/media/upload/multi"))
                 .andRespond(

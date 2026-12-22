@@ -19,9 +19,6 @@ import java.util.Optional;
 @EnableJpaAuditing(auditorAwareRef = "auditorAware")
 public class ApplicationConfig {
 
-    private static final String ANONYMOUS_PRINCIPAL = "anonymousUser";
-    private static final String SYSTEM_ACTOR = "system";
-
     /** Configures the application mapper for Java time and client JSON. */
     @Bean
     @Primary
@@ -39,8 +36,8 @@ public class ApplicationConfig {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             if (auth == null
                     || !auth.isAuthenticated()
-                    || ANONYMOUS_PRINCIPAL.equals(auth.getPrincipal())) {
-                return Optional.of(SYSTEM_ACTOR);
+                    || "anonymousUser".equals(auth.getPrincipal())) {
+                return Optional.of("system");
             }
             return Optional.ofNullable(auth.getName());
         };

@@ -1,44 +1,47 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const post = vi.fn();
-vi.mock("@/utils/axios", () => ({ axiosClientWithAuth: { post: (...a: unknown[]) => post(...a) } }));
+const del = vi.fn();
+vi.mock("@/utils/axios", () => ({
+  axiosClientWithAuth: { post: (...a: unknown[]) => post(...a), delete: (...a: unknown[]) => del(...a) },
+}));
 
-import { toUploadedImage, uploadImage, uploadImages, validateImage } from "@/lib/files";
+import { deleteImage, toUploadedImage, uploadImage, validateImage } from "@/lib/files";
 
-const raw = {
-  filename: "a.png",
-  path: "/media/shadowtools/2026-12/u1",
-  url: "http://m/media/shadowtools/2026-12/u1?size=o",
-  thumbUrl: "http://m/media/shadowtools/2026-12/u1?size=sm",
-  mediumUrl: "http://m/media/shadowtools/2026-12/u1?size=md",
-  largeUrl: "http://m/media/shadowtools/2026-12/u1?size=o",
-  extra: "ignored",
-};
+const PATH = "/media/shadowtools/2026-12/u1";
+const multi = { urls: { sm: `${PATH}?size=sm`, md: `${PATH}?size=md`, o: PATH } };
 
 describe("upload response mapping", () => {
-  beforeEach(() => post.mockReset());
-
-  it("keeps only the documented fields", () => {
-    const img = toUploadedImage(raw);
-    expect(img).toEqual({
-      filename: "a.png", path: raw.path, url: raw.url, thumbUrl: raw.thumbUrl, mediumUrl: raw.mediumUrl, largeUrl: raw.largeUrl,
-    });
-    expect("extra" in img).toBe(false);
+  beforeEach(() => {
+    post.mockReset();
+    del.mockReset();
   });
 
-  it("derives variant URLs from the path when the backend omits them", () => {
-    const img = toUploadedImage({ filename: "a.png", path: raw.path });
-    expect(img.thumbUrl).toContain("/media/shadowtools/2026-12/u1?size=sm");
-    expect(img.url).toContain("?size=o");
+  it("builds the path and the three public URLs from a multi-size response", () => {
+    const img = toUploadedImage(multi);
+    expect(img.path).toBe(PATH);
+    expect(img.thumbUrl).toContain(`${PATH}?size=sm`);
+    expect(img.mediumUrl).toContain(`${PATH}?size=md`);
+    expect(img.largeUrl).toContain(`${PATH}?size=o`);
   });
 
-  it("maps single and multiple uploads", async () => {
-    post.mockResolvedValueOnce({ data: { data: raw } });
-    expect((await uploadImage(new File(["x"], "a.png", { type: "image/png" }))).path).toBe(raw.path);
-    post.mockResolvedValueOnce({ data: { data: [raw, raw] } });
-    const many = await uploadImages([new File(["x"], "a.png")]);
-    expect(many).toHaveLength(2);
-    expect(many[1].mediumUrl).toBe(raw.mediumUrl);
+  it("accepts a single-size response", () => {
+    const img = toUploadedImage({ url: PATH });
+    expect(img.path).toBe(PATH);
+    expect(img.url).toContain(`${PATH}?size=o`);
+  });
+
+  it("uploads to the multi endpoint and returns the saved path", async () => {
+    post.mockResolvedValueOnce({ data: { data: multi } });
+    const img = await uploadImage(new File(["x"], "a.png", { type: "image/png" }));
+    expect(post.mock.calls[0][0]).toBe("/api/v1/files/upload/multi");
+    expect(img.path).toBe(PATH);
+  });
+
+  it("deletes an image by id", async () => {
+    del.mockResolvedValueOnce({});
+    await deleteImage("u1");
+    expect(del).toHaveBeenCalledWith("/api/v1/files/u1");
   });
 
   it("rejects non-images and oversized files", () => {

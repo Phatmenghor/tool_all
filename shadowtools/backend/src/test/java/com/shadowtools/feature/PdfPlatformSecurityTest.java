@@ -140,9 +140,10 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         sectionRepository.save(row);
 
         ToolContentResponse rendered = contentService.getPublicContent("merge-pdf");
-        assertThat(rendered.getSections()).hasSize(1);
-        assertThat(rendered.getSections().get(0).getBodyHtmlEn())
-                .doesNotContain("<script>", "alert(9)");
+        assertThat(rendered.getSections())
+                .filteredOn(x -> "guide".equals(x.getSectionKey()))
+                .singleElement()
+                .satisfies(x -> assertThat(x.getBodyHtmlEn()).doesNotContain("<script>", "alert(9)"));
         contentService.deleteSection(merge.getId(), saved.getId());
     }
 
@@ -243,12 +244,16 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                                 null, "sec-b", "HTML", "B", null, "<p>B</p>", null, 2, true));
 
         contentService.reorderSections(merge.getId(), List.of(s2.getId(), s1.getId()));
-        List<SectionDto> afterReorder =
-                contentService.getPublicContent("merge-pdf").getSections();
-        assertThat(afterReorder.get(0).getSectionKey()).isEqualTo("sec-b");
+        List<String> afterReorder =
+                contentService.getPublicContent("merge-pdf").getSections().stream()
+                        .map(SectionDto::getSectionKey)
+                        .toList();
+        assertThat(afterReorder.indexOf("sec-b")).isLessThan(afterReorder.indexOf("sec-a"));
 
         contentService.deleteSection(merge.getId(), s1.getId());
         contentService.deleteSection(merge.getId(), s2.getId());
-        assertThat(contentService.getPublicContent("merge-pdf").getSections()).isEmpty();
+        assertThat(contentService.getPublicContent("merge-pdf").getSections())
+                .extracting(SectionDto::getSectionKey)
+                .doesNotContain("sec-a", "sec-b");
     }
 }

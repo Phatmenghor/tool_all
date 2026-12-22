@@ -28,8 +28,6 @@ import java.util.function.Supplier;
 @Component
 @Slf4j
 public class ResourceStorageClient implements MediaStorageClient {
-    private static final String UNAVAILABLE_CODE = "MEDIA_STORAGE_UNAVAILABLE";
-    private static final String BAD_GATEWAY_CODE = "MEDIA_STORAGE_ERROR";
 
     private final RestClient http;
 
@@ -57,18 +55,20 @@ public class ResourceStorageClient implements MediaStorageClient {
     }
 
     @Override
+    public String upload(String filename, String contentType, byte[] content, String variants) {
+        String url =
+                post(MediaHttp.UPLOAD, filename, contentType, content, variants)
+                        .path("data")
+                        .path("url")
+                        .asText("");
+        if (url.isBlank()) throw badGateway();
+        return url;
+    }
+
+    @Override
     public Map<String, String> uploadMulti(String filename, String contentType, byte[] content) {
-        MultipartBodyBuilder body = new MultipartBodyBuilder();
-        body.part(MediaHttp.FILE_PART, namedResource(filename, content))
-                .contentType(MediaType.parseMediaType(contentType));
         JsonNode urls =
-                call(() ->
-                                http.post()
-                                        .uri(MediaHttp.UPLOAD_MULTI)
-                                        .contentType(MediaType.MULTIPART_FORM_DATA)
-                                        .body(body.build())
-                                        .retrieve()
-                                        .body(JsonNode.class))
+                post(MediaHttp.UPLOAD_MULTI, filename, contentType, content, null)
                         .path("data")
                         .path("urls");
         Map<String, String> result = new LinkedHashMap<>();
@@ -81,6 +81,22 @@ public class ResourceStorageClient implements MediaStorageClient {
             result.put(size, link);
         }
         return result;
+    }
+
+    private JsonNode post(
+            String path, String filename, String contentType, byte[] content, String variants) {
+        MultipartBodyBuilder body = new MultipartBodyBuilder();
+        if (variants != null) body.part(MediaHttp.VARIANTS_PART, variants);
+        body.part(MediaHttp.FILE_PART, namedResource(filename, content))
+                .contentType(MediaType.parseMediaType(contentType));
+        return call(
+                () ->
+                        http.post()
+                                .uri(path)
+                                .contentType(MediaType.MULTIPART_FORM_DATA)
+                                .body(body.build())
+                                .retrieve()
+                                .body(JsonNode.class));
     }
 
     @Override
@@ -130,11 +146,11 @@ public class ResourceStorageClient implements MediaStorageClient {
         }
         log.warn("Resource Storage unreachable: {}", error.getClass().getSimpleName());
         return BusinessException.serviceUnavailable(
-                "Image storage is temporarily unavailable", UNAVAILABLE_CODE);
+                "Image storage is temporarily unavailable", "MEDIA_STORAGE_UNAVAILABLE");
     }
 
     private static BusinessException badGateway() {
         return BusinessException.badGateway(
-                "Image storage returned an invalid response", BAD_GATEWAY_CODE);
+                "Image storage returned an invalid response", "MEDIA_STORAGE_ERROR");
     }
 }

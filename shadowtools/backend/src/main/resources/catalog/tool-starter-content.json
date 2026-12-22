@@ -1,0 +1,38 @@
+[
+  {
+    "sectionKey": "how_to_use",
+    "sectionType": "STEPS",
+    "sortOrder": 1,
+    "titleEn": "How to use",
+    "titleKh": "របៀបប្រើប្រាស់",
+    "bodyHtmlEn": "<ol><li>Add your input in the box.</li><li>Check the settings. The defaults suit most cases.</li><li>Press Run.</li><li>Copy or download the result.</li></ol>",
+    "bodyHtmlKh": "<ol><li>បញ្ចូលទិន្នន័យរបស់អ្នកក្នុងប្រអប់។</li><li>ពិនិត្យការកំណត់។ តម្លៃលំនាំដើមសមស្របនឹងករណីភាគច្រើន។</li><li>ចុច Run។</li><li>ចម្លង ឬទាញយកលទ្ធផល។</li></ol>"
+  },
+  {
+    "sectionKey": "about",
+    "sectionType": "HTML",
+    "sortOrder": 2,
+    "titleEn": "About this tool",
+    "titleKh": "អំពីឧបករណ៍នេះ",
+    "bodyHtmlEn": "<p>{name}: {description}</p>",
+    "bodyHtmlKh": "<p>{name}: {description}</p>"
+  },
+  {
+    "sectionKey": "good_to_know",
+    "sectionType": "HTML",
+    "sortOrder": 3,
+    "titleEn": "Good to know",
+    "titleKh": "ព័ត៌មានគួរដឹង",
+    "bodyHtmlEn": "<ul><li>Results depend on the input you provide.</li></ul>",
+    "bodyHtmlKh": "<ul><li>លទ្ធផលអាស្រ័យលើទិន្នន័យដែលអ្នកបញ្ចូល។</li></ul>"
+  },
+  {
+    "sectionKey": "privacy",
+    "sectionType": "PRIVACY",
+    "sortOrder": 4,
+    "titleEn": "Privacy",
+    "titleKh": "ឯកជនភាព",
+    "bodyHtmlEn": "<p>Your input is used only to produce your result and is not kept longer than needed.</p>",
+    "bodyHtmlKh": "<p>ទិន្នន័យរបស់អ្នកត្រូវបានប្រើតែដើម្បីបង្កើតលទ្ធផល ហើយមិនត្រូវបានរក្សាទុកលើសពីតម្រូវការឡើយ។</p>"
+  }
+]

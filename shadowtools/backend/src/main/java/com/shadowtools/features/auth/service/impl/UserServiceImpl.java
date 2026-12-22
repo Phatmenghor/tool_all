@@ -85,9 +85,11 @@ public class UserServiceImpl implements UserService {
         }
         if (request.getRole() != null) request.setRole(roleCatalog.require(request.getRole()));
         String oldAvatar = user.getAvatarUrl();
+        String oldCover = user.getCoverUrl();
         userMapper.updateEntity(request, user);
         User saved = userRepository.save(user);
         mediaService.deleteReplaced(oldAvatar, saved.getAvatarUrl());
+        mediaService.deleteReplaced(oldCover, saved.getCoverUrl());
         return userMapper.toResponse(saved);
     }
 

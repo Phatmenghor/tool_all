@@ -15,9 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 public final class JobUploads {
 
     public static final long BYTES_PER_MIB = 1024L * 1024;
-    private static final int MAX_FILENAME_LENGTH = 150;
     private static final int DEFAULT_FILES_PER_JOB = 1;
-    private static final String PPTX_EXTENSION = ".pptx";
     private static final Tika TIKA = new Tika();
     private static final Set<String> PPTX_MIME_TYPES =
             Set.of(
@@ -94,7 +92,7 @@ public final class JobUploads {
         String name = safeName(file.getOriginalFilename()).toLowerCase(Locale.ROOT);
         int dot = name.lastIndexOf('.');
         String ext = dot >= 0 ? name.substring(dot) : "";
-        if (!PPTX_EXTENSION.equals(ext) || !acceptedExts.contains(ext)) {
+        if (!".pptx".equals(ext) || !acceptedExts.contains(ext)) {
             throw BusinessException.badRequest(
                     "Unsupported file type '" + ext + "'.", "UNSUPPORTED_FILE_TYPE", null);
         }
@@ -117,6 +115,6 @@ public final class JobUploads {
         base = base.substring(base.lastIndexOf('/') + 1);
         return base.isBlank()
                 ? "file"
-                : base.substring(0, Math.min(base.length(), MAX_FILENAME_LENGTH));
+                : base.substring(0, Math.min(base.length(), 150));
     }
 }

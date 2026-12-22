@@ -9,6 +9,8 @@ import com.shadowtools.features.middleware.files.component.MediaStorageClient;
 import com.shadowtools.features.middleware.files.component.MediaUrls;
 import com.shadowtools.features.middleware.files.dto.response.MediaResponse;
 import com.shadowtools.features.middleware.files.service.impl.MediaServiceImpl;
+import com.shadowtools.features.auth.repository.UserRepository;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -24,6 +26,7 @@ class MediaServiceImplTest {
 
     private final List<UUID> deleted = new ArrayList<>();
     private boolean failDelete;
+    private boolean inUse;
     private MediaServiceImpl service;
 
     @BeforeEach
@@ -33,10 +36,14 @@ class MediaServiceImplTest {
         props.setMedia(media);
         media.setProject("shadowtools");
         media.setPublicUrl("https://img.example.test");
-        media.setMaxFiles(2);
         media.setMaxFileMb(1);
         MediaStorageClient fake =
                 new MediaStorageClient() {
+                    @Override
+                    public String upload(String name, String type, byte[] content, String variants) {
+                        return PATH;
+                    }
+
                     @Override
                     public Map<String, String> uploadMulti(
                             String name, String type, byte[] content) {
@@ -49,7 +56,16 @@ class MediaServiceImplTest {
                         deleted.add(id);
                     }
                 };
-        service = new MediaServiceImpl(fake, new MediaUrls(props), props);
+        UserRepository users =
+                (UserRepository)
+                        Proxy.newProxyInstance(
+                                UserRepository.class.getClassLoader(),
+                                new Class<?>[] {UserRepository.class},
+                                (proxy, method, args) ->
+                                        method.getName().startsWith("existsByAvatarUrl")
+                                                ? inUse
+                                                : null);
+        service = new MediaServiceImpl(fake, new MediaUrls(props), users, props);
     }
 
     private static MockMultipartFile image(String name) {
@@ -57,13 +73,22 @@ class MediaServiceImplTest {
     }
 
     @Test
-    void uploadReturnsPublicUrlsAndStoredPath() {
-        MediaResponse r = service.upload(image("a/b.png"));
+    void uploadReturnsTheRelativeLink() {
+        MediaResponse r = service.upload(image("a/b.png"), "SMALL");
 
-        assertThat(r.getPath()).isEqualTo(PATH);
-        assertThat(r.getUrl()).isEqualTo("https://img.example.test" + PATH);
-        assertThat(r.getThumbUrl()).isEqualTo("https://img.example.test" + PATH + "?size=sm");
-        assertThat(r.getFilename()).isEqualTo("a_b.png");
+        assertThat(r.getUrl()).isEqualTo(PATH);
+        assertThat(r.getUrls()).isNull();
+    }
+
+    @Test
+    void uploadMultiReturnsTheThreeSizes() {
+        MediaResponse r = service.uploadMulti(image("a.png"));
+
+        assertThat(r.getUrl()).isNull();
+        assertThat(r.getUrls())
+                .containsEntry("o", PATH)
+                .containsEntry("sm", PATH + "?size=sm")
+                .containsEntry("md", PATH + "?size=md");
     }
 
     @Test
@@ -75,13 +100,13 @@ class MediaServiceImplTest {
                                                 "file",
                                                 "a.pdf",
                                                 "application/pdf",
-                                                new byte[] {1})))
+                                                new byte[] {1}), null))
                 .isInstanceOf(BusinessException.class);
         assertThatThrownBy(
                         () ->
                                 service.upload(
                                         new MockMultipartFile(
-                                                "file", "a.png", "image/png", new byte[0])))
+                                                "file", "a.png", "image/png", new byte[0]), null))
                 .isInstanceOf(BusinessException.class);
         assertThatThrownBy(
                         () ->
@@ -90,22 +115,26 @@ class MediaServiceImplTest {
                                                 "file",
                                                 "a.png",
                                                 "image/png",
-                                                new byte[1024 * 1024 + 1])))
+                                                new byte[1024 * 1024 + 1]), null))
                 .isInstanceOfSatisfying(
                         BusinessException.class,
                         e -> assertThat(e.getStatus()).isEqualTo(HttpStatus.PAYLOAD_TOO_LARGE));
     }
 
     @Test
-    void uploadAllEnforcesLimit() {
-        assertThat(service.uploadAll(List.of(image("a.png"), image("b.png")))).hasSize(2);
-        assertThatThrownBy(
-                        () ->
-                                service.uploadAll(
-                                        List.of(image("a.png"), image("b.png"), image("c.png"))))
-                .isInstanceOf(BusinessException.class);
-        assertThatThrownBy(() -> service.uploadAll(List.of()))
-                .isInstanceOf(BusinessException.class);
+    void deleteRefusesAnImageAnAccountStillUses() {
+        inUse = true;
+        assertThatThrownBy(() -> service.delete(UUID.fromString(ID)))
+                .isInstanceOfSatisfying(
+                        BusinessException.class,
+                        e -> assertThat(e.getStatus()).isEqualTo(HttpStatus.CONFLICT));
+        assertThat(deleted).isEmpty();
+    }
+
+    @Test
+    void deleteRemovesAnUnusedImage() {
+        service.delete(UUID.fromString(ID));
+        assertThat(deleted).containsExactly(UUID.fromString(ID));
     }
 
     @Test

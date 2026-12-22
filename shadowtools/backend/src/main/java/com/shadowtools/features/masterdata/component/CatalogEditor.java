@@ -1,5 +1,9 @@
 package com.shadowtools.features.masterdata.component;
 
+import static com.shadowtools.shared.constants.CatalogConstants.LOCALE_EN;
+import static com.shadowtools.shared.constants.CatalogConstants.LOCALE_KH;
+import static com.shadowtools.shared.utils.OptionalText.nonBlank;
+
 import com.shadowtools.enums.ToolStatus;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.masterdata.dto.request.CategoryCreateRequest;
@@ -32,18 +36,10 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class CatalogEditor {
 
-    private static final int MIN_TRANSLATED_NAME_LENGTH = 2;
-
-    private static final String ENGLISH = "en";
-    private static final String KHMER = "kh";
-    private static final String CUSTOM_STRATEGY = "CUSTOM";
     private static final String SLUG_TAKEN = "SLUG_TAKEN";
     private static final String CODE_TAKEN = "CODE_TAKEN";
-    private static final String CATEGORY_CODE_PREFIX = "cat_";
-    private static final String CUSTOM_TOOL_CODE_PREFIX = "custom_";
     private static final String DELETED_CODE_PREFIX = "del_";
     private static final String DELETED_SLUG_PREFIX = "del-";
-    private static final int MAX_CODE_LENGTH = 40;
     private static final int DELETED_CODE_TOKEN_LENGTH = 30;
     private static final int DELETED_SLUG_TOKEN_LENGTH = 20;
 
@@ -56,7 +52,7 @@ public class CatalogEditor {
     private final SecurityUtils securityUtils;
     private final CatalogMapper catalogMapper;
     private final ToolContentMapper toolContentMapper;
-    private final ToolContentSeeder toolContentSeeder;
+    private final ToolStarterContent starterContent;
     private final CatalogCategoryCounts categoryCounts;
 
     /** Applies staff edits and keeps existing English text synchronized. */
@@ -87,7 +83,7 @@ public class CatalogEditor {
         catalogMapper.updateEntity(u, t);
         toolRepository.save(t);
         toolTranslationRepository
-                .findByToolIdAndLocale(id, ENGLISH)
+                .findByToolIdAndLocale(id, LOCALE_EN)
                 .ifPresent(
                         en -> {
                             if (u.getName() != null) en.setName(t.getName());
@@ -118,7 +114,7 @@ public class CatalogEditor {
         if (categoryRepository.findBySlugAndIsDeletedFalse(r.getSlug()).isPresent())
             throw BusinessException.conflict(
                     "A category with this slug already exists", SLUG_TAKEN);
-        String code = codeForSlug(CATEGORY_CODE_PREFIX, r.getSlug());
+        String code = codeForSlug("cat_", r.getSlug());
         if (categoryRepository.findByCode(code).isPresent())
             throw BusinessException.conflict(
                     "A category with this code already exists", CODE_TAKEN);
@@ -159,18 +155,18 @@ public class CatalogEditor {
         ToolCategory cat = requireCategory(r.getCategoryId());
         if (!toolRepository.findBySlug(r.getSlug()).isEmpty())
             throw BusinessException.conflict("A tool with this slug already exists", SLUG_TAKEN);
-        String code = codeForSlug(CUSTOM_TOOL_CODE_PREFIX, r.getSlug());
+        String code = codeForSlug("custom_", r.getSlug());
         if (toolRepository.findByCode(code).isPresent())
             throw BusinessException.conflict("A tool with this code already exists", CODE_TAKEN);
         ToolDefinition t = catalogMapper.toEntity(r);
         t.setCode(code);
         t.setCategory(cat);
-        t.setStrategy(CUSTOM_STRATEGY);
+        t.setStrategy("CUSTOM");
         t.setStatus(
                 ToolStatus.PLANNED); // a new tool is always "planned": only the processing service
         // can make it usable
         t = toolRepository.saveAndFlush(t);
-        toolContentSeeder.seedStarter(t); // editable starter guide (EN + KH) from the first minute
+        starterContent.seed(t); // editable starter guide (EN + KH) from the first minute
         return catalogMapper.toSummary(t, workerClient.availableTools(), true, null, null);
     }
 
@@ -194,9 +190,9 @@ public class CatalogEditor {
                         t.getSeoDescription());
         Map<String, ToolTranslationDto> out = new LinkedHashMap<>();
         out.put(
-                ENGLISH,
+                LOCALE_EN,
                 toolTranslationRepository
-                        .findByToolIdAndLocale(toolId, ENGLISH)
+                        .findByToolIdAndLocale(toolId, LOCALE_EN)
                         .map(
                                 tr ->
                                         new ToolTranslationDto(
@@ -210,9 +206,9 @@ public class CatalogEditor {
                                                         t.getSeoDescription())))
                         .orElse(fallback));
         out.put(
-                KHMER,
+                LOCALE_KH,
                 toolTranslationRepository
-                        .findByToolIdAndLocale(toolId, KHMER)
+                        .findByToolIdAndLocale(toolId, LOCALE_KH)
                         .map(toolContentMapper::toDto)
                         .orElse(new ToolTranslationDto(null, null, null, null)));
         return out;
@@ -222,9 +218,9 @@ public class CatalogEditor {
     public void updateToolTranslations(UUID toolId, ToolTranslationsUpdateRequest u) {
         ToolDefinition t = catalogLookup.requireTool(toolId);
         if (u.getEn() != null) {
-            applyTranslation(t, ENGLISH, u.getEn());
+            applyTranslation(t, LOCALE_EN, u.getEn());
             if (u.getEn().getName() != null
-                    && u.getEn().getName().length() >= MIN_TRANSLATED_NAME_LENGTH)
+                    && u.getEn().getName().length() >= 2)
                 t.setName(u.getEn().getName());
             if (u.getEn().getShortDescription() != null)
                 t.setShortDescription(u.getEn().getShortDescription());
@@ -232,7 +228,7 @@ public class CatalogEditor {
             t.setSeoDescription(u.getEn().getSeoDescription());
             toolRepository.save(t);
         }
-        if (u.getKh() != null) applyTranslation(t, KHMER, u.getKh());
+        if (u.getKh() != null) applyTranslation(t, LOCALE_KH, u.getKh());
     }
 
     private void applyTranslation(ToolDefinition t, String locale, ToolTranslationDto d) {
@@ -257,13 +253,9 @@ public class CatalogEditor {
                 .orElseThrow(() -> BusinessException.notFound("Category not found"));
     }
 
-    private static String nonBlank(String preferred, String fallback) {
-        return preferred != null && !preferred.isBlank() ? preferred : fallback;
-    }
-
     private static String codeForSlug(String prefix, String slug) {
         String code = prefix + slug.replace('-', '_');
-        return code.substring(0, Math.min(code.length(), MAX_CODE_LENGTH));
+        return code.substring(0, Math.min(code.length(), 40));
     }
 
     private static String deletedKey(UUID id, String prefix, int tokenLength) {

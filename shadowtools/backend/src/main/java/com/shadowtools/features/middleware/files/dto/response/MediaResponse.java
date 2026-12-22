@@ -1,18 +1,17 @@
 package com.shadowtools.features.middleware.files.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Value;
 
+import java.util.Map;
+
 /**
- * Result of one upload. {@code path} is what is stored in the database; every {@code *Url} is
- * already a full public URL.
+ * Upload result. One size: {@code url}. Three sizes: {@code urls} with the links sm, md and o.
+ * Links are relative ({@code /media/<project>/<yyyy-MM>/<id>}) and are saved as they are.
  */
 @Value
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class MediaResponse {
-
-    String filename;
-    String path;
     String url;
-    String thumbUrl;
-    String mediumUrl;
-    String largeUrl;
+    Map<String, String> urls;
 }

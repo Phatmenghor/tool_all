@@ -7,6 +7,13 @@ import java.util.UUID;
 public interface MediaStorageClient {
 
     /**
+     * Uploads one image in one size set ("SMALL" keeps only the small size; null = default).
+     *
+     * @return the relative link of the stored image
+     */
+    String upload(String filename, String contentType, byte[] content, String variants);
+
+    /**
      * Uploads one image in every size.
      *
      * @return relative links keyed by size (sm, md, o)

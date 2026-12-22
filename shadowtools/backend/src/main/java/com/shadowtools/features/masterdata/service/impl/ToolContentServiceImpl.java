@@ -7,7 +7,6 @@ import com.shadowtools.features.masterdata.dto.response.GroupResponse;
 import com.shadowtools.features.masterdata.dto.response.SectionDto;
 import com.shadowtools.features.masterdata.dto.response.ToolContentResponse;
 import com.shadowtools.features.masterdata.mapper.ToolContentMapper;
-import com.shadowtools.features.masterdata.models.ToolCategory;
 import com.shadowtools.features.masterdata.models.ToolContentSection;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.models.ToolFaq;

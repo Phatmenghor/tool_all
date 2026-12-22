@@ -1,31 +1,34 @@
 /* Image upload helpers. Files go through the backend, which stores them in Resource Storage; URLs are built in lib/media.ts. */
 import { clampPercent } from "@/lib/progress";
-import { mediaUrl } from "@/lib/media";
+import { mediaUrl, type ImageSize } from "@/lib/media";
 import { axiosClientWithAuth } from "@/utils/axios";
 
-/** What the backend upload endpoints return per file. */
+/** What the backend returns: one size gives `url`, three sizes give `urls`. Links are relative. */
+export interface UploadResponse {
+  url?: string;
+  urls?: Partial<Record<ImageSize, string>>;
+}
+
+/** An uploaded image: save `path` on the entity, render it with mediaUrl(). */
 export interface UploadedImage {
-  filename: string;
-  /** Relative storage path (/media/<project>/<yyyy-MM>/<uuid>): save this on the entity, render it with mediaUrl(). */
+  /** Relative storage path (/media/<project>/<yyyy-MM>/<uuid>). */
   path: string;
-  /** Full public URLs on the media host: original, small and medium variants. */
+  /** Full public URLs on the media host. */
   url: string;
   thumbUrl: string;
   mediumUrl: string;
   largeUrl: string;
 }
 
-/** Keeps only the documented upload fields so callers never depend on extra backend data. */
-export function toUploadedImage(raw: Partial<UploadedImage>): UploadedImage {
-  const path = raw.path ?? "";
-  const url = raw.url ?? mediaUrl(path, "o") ?? "";
+export function toUploadedImage(raw: UploadResponse): UploadedImage {
+  const path = (raw.urls?.o ?? raw.url ?? "").split("?")[0];
+  const url = mediaUrl(path, "o") ?? "";
   return {
-    filename: raw.filename ?? "",
     path,
     url,
-    thumbUrl: raw.thumbUrl ?? mediaUrl(path, "sm") ?? url,
-    mediumUrl: raw.mediumUrl ?? mediaUrl(path, "md") ?? url,
-    largeUrl: raw.largeUrl ?? url,
+    thumbUrl: mediaUrl(path, "sm") ?? url,
+    mediumUrl: mediaUrl(path, "md") ?? url,
+    largeUrl: url,
   };
 }
 
@@ -37,11 +40,12 @@ export function validateImage(file: File): string | null {
   return null;
 }
 
+/** Uploads one image; the backend stores it in three sizes (sm, md, o). */
 export async function uploadImage(file: File, onProgress?: (pct: number) => void): Promise<UploadedImage> {
   const body = new FormData();
   body.append("file", file);
   onProgress?.(1);
-  const res = await axiosClientWithAuth.post("/api/v1/files/upload", body, {
+  const res = await axiosClientWithAuth.post("/api/v1/files/upload/multi", body, {
     onUploadProgress: (e) => {
       if (e.total && e.total > 0) {
         onProgress?.(clampPercent(Math.round((e.loaded / e.total) * 100), 1, 99));
@@ -52,9 +56,7 @@ export async function uploadImage(file: File, onProgress?: (pct: number) => void
   return toUploadedImage(res.data.data);
 }
 
-export async function uploadImages(files: File[]): Promise<UploadedImage[]> {
-  const body = new FormData();
-  files.forEach((f) => body.append("files", f));
-  const res = await axiosClientWithAuth.post("/api/v1/files/upload-multiple", body);
-  return (res.data.data as Partial<UploadedImage>[]).map(toUploadedImage);
+/** Deletes a stored image by its id (the last part of its path); refused while an account still uses it. */
+export async function deleteImage(id: string): Promise<void> {
+  await axiosClientWithAuth.delete(`/api/v1/files/${id}`);
 }

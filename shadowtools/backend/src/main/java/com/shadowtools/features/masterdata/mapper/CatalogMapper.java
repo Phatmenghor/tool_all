@@ -1,5 +1,7 @@
 package com.shadowtools.features.masterdata.mapper;
 
+import static com.shadowtools.shared.utils.OptionalText.nonBlank;
+
 import com.shadowtools.features.masterdata.dto.response.CategorySummary;
 import com.shadowtools.features.masterdata.dto.response.ToolSummary;
 import com.shadowtools.features.masterdata.models.CategoryTranslation;
@@ -111,7 +113,4 @@ public abstract class CatalogMapper {
     public abstract void updateEntity(
             ToolTranslationDto dto, @MappingTarget ToolTranslation translation);
 
-    protected static String nonBlank(String preferred, String fallback) {
-        return preferred != null && !preferred.isBlank() ? preferred : fallback;
-    }
 }

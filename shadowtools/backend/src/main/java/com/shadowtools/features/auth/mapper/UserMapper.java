@@ -55,6 +55,7 @@ public interface UserMapper {
 
     /** Applies mapped administrator update fields to an existing account entity. */
     @Mapping(target = "avatarUrl", source = "avatarUrl", qualifiedByName = MediaUrls.TO_STORED)
+    @Mapping(target = "coverUrl", source = "coverUrl", qualifiedByName = MediaUrls.TO_STORED)
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     void updateEntity(UserUpdateRequest request, @MappingTarget User user);
 

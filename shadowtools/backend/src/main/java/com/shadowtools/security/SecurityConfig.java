@@ -34,7 +34,6 @@ public class SecurityConfig {
 
     private static final long HSTS_MAX_AGE_SECONDS = 31_536_000;
     private static final long CORS_PREFLIGHT_MAX_AGE_SECONDS = 3600;
-    private static final int PASSWORD_HASH_STRENGTH = 12;
     private static final String ALL_PATHS = "/**";
 
     private final JwtAuthEntryPoint authEntryPoint;
@@ -134,6 +133,6 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder(PASSWORD_HASH_STRENGTH);
+        return new BCryptPasswordEncoder(12);
     }
 }

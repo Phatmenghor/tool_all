@@ -40,7 +40,6 @@ public class RedisCacheConfig implements CachingConfigurer {
     private static final Duration TOOL_DETAIL_CACHE_TTL = Duration.ofMinutes(2);
     private static final Duration HIGHLIGHTED_TOOLS_CACHE_TTL = Duration.ofMinutes(1);
     private static final Duration SETTINGS_CACHE_TTL = Duration.ofMinutes(5);
-    private static final String CACHE_KEY_PREFIX = "shadowtools:";
 
     /**
      * NOTE: deliberately NOT {@code @ConditionalOnBean(RedisConnectionFactory.class)}. On a
@@ -108,7 +107,7 @@ public class RedisCacheConfig implements CachingConfigurer {
         return RedisCacheConfiguration.defaultCacheConfig()
                 .entryTtl(ttl)
                 .disableCachingNullValues()
-                .prefixCacheNameWith(CACHE_KEY_PREFIX)
+                .prefixCacheNameWith("shadowtools:")
                 .serializeValuesWith(
                         RedisSerializationContext.SerializationPair.fromSerializer(
                                 valueSerializer(om, type)));

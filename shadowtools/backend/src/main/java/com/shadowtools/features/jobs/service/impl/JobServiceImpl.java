@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.shadowtools.config.AppProperties;
-import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.enums.JobStatus;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.auth.models.User;

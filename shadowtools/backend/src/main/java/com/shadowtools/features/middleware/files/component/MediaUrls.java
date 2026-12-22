@@ -19,7 +19,6 @@ public class MediaUrls {
     public static final String TO_STORED = "mediaStoredPath";
 
     private static final Pattern EXTERNAL = Pattern.compile("^https?://\\S+$");
-    private static final String INVALID = "INVALID_IMAGE_URL";
 
     private final String publicBase;
     private final Pattern ownPath;
@@ -68,7 +67,7 @@ public class MediaUrls {
     }
 
     private static BusinessException invalid() {
-        return BusinessException.badRequest("Image URL is not valid", INVALID, null);
+        return BusinessException.badRequest("Image URL is not valid", "INVALID_IMAGE_URL", null);
     }
 
     private static String trimTrailingSlash(String url) {

@@ -128,4 +128,5 @@ app:
 
       # MediaController
       "[POST /api/v1/files/upload]": {requests: 20, seconds: 60}
-      "[POST /api/v1/files/upload-multiple]": {requests: 20, seconds: 60}
+      "[POST /api/v1/files/upload/multi]": {requests: 20, seconds: 60}
+      "[DELETE /api/v1/files/{id}]": {requests: 60, seconds: 60}

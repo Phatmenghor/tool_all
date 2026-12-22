@@ -1,6 +1,7 @@
 package com.shadowtools.feature;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -65,16 +66,29 @@ class MediaApiTest extends AbstractApiTest {
     }
 
     @Test
-    void uploadMultipleNeedsLoginAndReportsStorageOutageAs503() throws Exception {
-        MockMultipartFile png =
-                new MockMultipartFile("files", "a.png", "image/png", new byte[] {1});
-        mvc.perform(multipart("/api/v1/files/upload-multiple").file(png))
+    void uploadMultiNeedsLoginAndReportsStorageOutageAs503() throws Exception {
+        MockMultipartFile png = new MockMultipartFile("file", "a.png", "image/png", new byte[] {1});
+        mvc.perform(multipart("/api/v1/files/upload/multi").file(png))
                 .andExpect(status().isUnauthorized());
         Map<String, String> u = newUser();
-        mvc.perform(bearer(multipart("/api/v1/files/upload-multiple"), u.get("token")))
+        mvc.perform(bearer(multipart("/api/v1/files/upload/multi"), u.get("token")))
                 .andExpect(status().isBadRequest());
         // the test profile points the storage at a closed port
-        mvc.perform(bearer(multipart("/api/v1/files/upload-multiple"), u.get("token")).file(png))
+        mvc.perform(bearer(multipart("/api/v1/files/upload/multi"), u.get("token")).file(png))
                 .andExpect(status().isServiceUnavailable());
+    }
+
+    @Test
+    void deleteNeedsLoginAndRefusesAnImageStillUsedAsAvatarOrCover() throws Exception {
+        String id = PATH.substring(PATH.lastIndexOf('/') + 1);
+        mvc.perform(delete("/api/v1/files/" + id)).andExpect(status().isUnauthorized());
+        Map<String, String> u = newUser();
+        mvc.perform(
+                        bearer(put("/api/v1/users/profile"), u.get("token"))
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"coverUrl\":\"" + PATH + "\"}"))
+                .andExpect(status().isOk());
+        mvc.perform(bearer(delete("/api/v1/files/" + id), u.get("token")))
+                .andExpect(status().isConflict());
     }
 }

@@ -24,6 +24,9 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
 
     boolean existsByEmailIgnoreCase(String email);
 
+    /** True when an account still shows the image whose stored path ends with the suffix. */
+    boolean existsByAvatarUrlEndingWithOrCoverUrlEndingWith(String avatarSuffix, String coverSuffix);
+
     long countByIsDeletedFalse();
 
     /** Rows of [day, count] of sign-ups since the given time. */

@@ -43,7 +43,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 import java.util.UUID;
 
 /** Handles feedback submission, moderation and reporting. */
@@ -80,7 +79,9 @@ public class FeedbackServiceImpl implements FeedbackService {
                             if (f.getContactEmail() == null) f.setContactEmail(u.getEmail());
                         });
         ToolFeedback saved = feedbackRepository.save(f);
-        addHistory(saved.getId(), null, FeedbackStatus.PENDING, null, "visitor");
+        historyRepository.save(
+                feedbackMapper.toHistoryEntity(
+                        saved.getId(), null, FeedbackStatus.PENDING, null, "visitor"));
         return feedbackMapper.toReceipt(saved);
     }
 

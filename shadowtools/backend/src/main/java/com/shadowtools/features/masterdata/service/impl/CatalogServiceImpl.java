@@ -1,6 +1,7 @@
 package com.shadowtools.features.masterdata.service.impl;
 
 import static com.shadowtools.shared.constants.CatalogConstants.LOCALE_EN;
+import static com.shadowtools.shared.utils.OptionalText.nonBlank;
 import static com.shadowtools.shared.constants.CatalogConstants.LOCALE_KH;
 import static com.shadowtools.shared.constants.CatalogConstants.MAX_HIGHLIGHTED_TOOLS;
 import static com.shadowtools.shared.constants.CatalogConstants.MIN_HIGHLIGHTED_TOOLS;
@@ -9,8 +10,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.config.AppProperties;
-import com.shadowtools.enums.CategoryStatus;
-import com.shadowtools.enums.ToolStatus;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.masterdata.component.CatalogCategoryCounts;
 import com.shadowtools.features.masterdata.component.CatalogEditor;
@@ -466,9 +465,6 @@ public class CatalogServiceImpl implements CatalogService {
                 .collect(Collectors.toMap(tt -> tt.getTool().getId(), tt -> tt, (a, b) -> a));
     }
 
-    private static String nonBlank(String preferred, String fallback) {
-        return (preferred != null && !preferred.isBlank()) ? preferred : fallback;
-    }
 
     private CategorySummary summary(
             ToolCategory c, Map<UUID, int[]> counts, boolean admin, CategoryTranslation tr) {
