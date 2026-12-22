@@ -1,12 +1,9 @@
 package com.shadowtools.feature;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.masterdata.dto.response.SectionDto;
 import com.shadowtools.features.masterdata.dto.response.ToolContentResponse;
 import com.shadowtools.features.masterdata.models.ToolContentSection;
@@ -17,27 +14,17 @@ import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.masterdata.repository.ToolTranslationRepository;
 import com.shadowtools.features.masterdata.service.CatalogService;
 import com.shadowtools.features.masterdata.service.ToolContentService;
-import com.shadowtools.features.jobs.component.EngineRegistry;
 import com.shadowtools.shared.security.HtmlSanitizerService;
 import com.shadowtools.support.AbstractApiTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.CacheManager;
-import org.springframework.http.MediaType;
-import org.springframework.mock.web.MockMultipartFile;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 class PdfPlatformSecurityTest extends AbstractApiTest {
 
-    @Autowired private EngineRegistry engineRegistry;
     @Autowired private HtmlSanitizerService sanitizer;
     @Autowired private ToolContentService contentService;
     @Autowired private ToolContentSectionRepository sectionRepository;
@@ -50,27 +37,6 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
     private void clearToolCache() {
         var c = cacheManager.getCache("toolDetail");
         if (c != null) c.clear();
-    }
-
-    @Test
-    void engineRegistryMatchesWorkerRegistryExactly() throws Exception {
-        Path workerInit = Path.of("../worker/app/tools/__init__.py").normalize();
-        assertThat(Files.exists(workerInit)).isTrue();
-        String content = Files.readString(workerInit);
-        Matcher m = Pattern.compile("\"([a-z0-9-]+)\"\\s*:\\s*Tool\\(").matcher(content);
-        Set<String> workerCodes = new LinkedHashSet<>();
-        while (m.find()) {
-            workerCodes.add(m.group(1));
-        }
-        assertThat(workerCodes).containsExactly("powerpoint-to-images");
-        assertThat(engineRegistry.requireWorkerSlug("powerpoint-to-images"))
-                .isEqualTo("powerpoint-to-images");
-        assertThatThrownBy(() -> engineRegistry.requireWorkerSlug("free-api"))
-                .isInstanceOf(BusinessException.class);
-        assertThat(engineRegistry.isRegistered("rm -rf /")).isFalse();
-        assertThatThrownBy(() -> engineRegistry.requireWorkerSlug("not-a-real-engine"))
-                .isInstanceOf(BusinessException.class)
-                .hasMessageContaining("Unknown or unregistered engine code");
     }
 
     @Test
@@ -160,16 +126,6 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                             catalogService.getSitemapEntries().stream()
                                     .anyMatch(e -> e.getPath().equals("/merge-pdf")))
                     .isFalse();
-            mvc.perform(
-                            multipart("/api/v1/public/jobs")
-                                    .file(
-                                            new MockMultipartFile(
-                                                    "files",
-                                                    "a.pdf",
-                                                    MediaType.APPLICATION_PDF_VALUE,
-                                                    "%PDF-1.4\n".getBytes()))
-                                    .param("tool", "merge-pdf"))
-                    .andExpect(status().isNotFound());
 
             // 2. unpublished (published = false)
             merge.setEnabled(true);

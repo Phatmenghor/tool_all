@@ -3,7 +3,6 @@ package com.shadowtools.feature;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -11,14 +10,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.support.AbstractApiTest;
-import com.shadowtools.support.WorkerStubs;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
-import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 
 /**
  * Admin preview & live test must reach tools that are NOT public, without ever loosening the public
@@ -27,26 +21,6 @@ import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequ
 class AdminToolPreviewApiTest extends AbstractApiTest {
 
     @Autowired ToolDefinitionRepository toolRepository;
-
-    @BeforeEach
-    void runThroughTheWorker() {
-        // powerpoint-to-images runs in the browser now; the worker preview path is tested through it
-        useWorkerStrategy("powerpoint-to-images");
-    }
-
-    @AfterEach
-    void restoreBrowserStrategy() {
-        useBrowserStrategy("powerpoint-to-images");
-    }
-
-    private MockMultipartHttpServletRequestBuilder previewJob(
-            String tool, MockMultipartFile... files) {
-        MockMultipartHttpServletRequestBuilder b = multipart("/api/v1/admin/tools/preview/jobs");
-        b.param("tool", tool);
-        b.param("options", "{}");
-        for (MockMultipartFile f : files) b.file(f);
-        return b;
-    }
 
     private void setStatus(String slug, String status) throws Exception {
         mvc.perform(
@@ -62,15 +36,12 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
                 .andExpect(status().isUnauthorized());
         mvc.perform(bearer(get("/api/v1/admin/tools/preview/merge-pdf"), newUser().get("token")))
                 .andExpect(status().isForbidden());
-        mvc.perform(multipart("/api/v1/admin/tools/preview/jobs").param("tool", "merge-pdf"))
-                .andExpect(status().isUnauthorized());
         mvc.perform(admin(get("/api/v1/admin/tools/preview/does-not-exist")))
                 .andExpect(status().isNotFound());
     }
 
     @Test
     void plannedToolIsPreviewableByAdminButStillHiddenAndRejectedPublicly() throws Exception {
-        WORKER.respond(WorkerStubs.ok());
         setStatus("powerpoint-to-images", "PLANNED");
         try {
             mvc.perform(admin(get("/api/v1/admin/tools/preview/powerpoint-to-images")))
@@ -86,46 +57,9 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
             // the public surface is untouched
             mvc.perform(get("/api/v1/public/tools/powerpoint-to-images"))
                     .andExpect(status().isNotFound());
-            mvc.perform(job("powerpoint-to-images", "{}", "10.9.9.9", presentation()))
-                    .andExpect(status().is4xxClientError());
-
-            long before = toolRepository.findBySlug("powerpoint-to-images").get(0).getUseCount();
-            mvc.perform(admin(previewJob("powerpoint-to-images", presentation())))
-                    .andExpect(status().isCreated())
-                    .andExpect(jsonPath("$.data.status").value("COMPLETED"))
-                    .andExpect(jsonPath("$.data.downloadUrl").exists());
-            assertThat(toolRepository.findBySlug("powerpoint-to-images").get(0).getUseCount())
-                    .isEqualTo(before); // admin test runs are not public usage
         } finally {
             setStatus("powerpoint-to-images", "READY");
         }
-    }
-
-    @Test
-    void previewJobReportsToolUnavailableWhenTheEngineIsMissingOnTheWorker() throws Exception {
-        WORKER.respond(WorkerStubs.rendererUnavailable());
-        // the worker reports powerpoint-to-images (SERVER_WORKER) as unavailable
-        mvc.perform(admin(get("/api/v1/admin/tools/preview/powerpoint-to-images")))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.engineAvailable").value(false))
-                .andExpect(jsonPath("$.data.publiclyVisible").value(false));
-        mvc.perform(
-                        admin(
-                                previewJob(
-                                        "powerpoint-to-images",
-                                        new MockMultipartFile(
-                                                "files",
-                                                "a.pptx",
-                                                "application/octet-stream",
-                                                "x".getBytes()))))
-                .andExpect(status().isServiceUnavailable())
-                .andExpect(jsonPath("$.data.errorCode").value("TOOL_UNAVAILABLE"));
-        int publicStatus =
-                mvc.perform(job("powerpoint-to-images", "{}", "10.9.9.8", pdf("a.pdf")))
-                        .andReturn()
-                        .getResponse()
-                        .getStatus();
-        assertThat(publicStatus).isIn(404, 409, 503); // the public endpoint never runs it
     }
 
     @Test
@@ -220,13 +154,5 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
         } finally {
             mvc.perform(admin(delete("/api/v1/admin/tools/" + id)));
         }
-    }
-
-    @Test
-    void previewRejectsBrowserProcessing() throws Exception {
-        mvc.perform(admin(previewJob("compress-pdf", pdf("a.pdf"))))
-                .andExpect(status().isUnprocessableEntity());
-        assertThat(WORKER.requests.stream().filter(q -> q.getUri().startsWith("/v1/process")))
-                .isEmpty();
     }
 }

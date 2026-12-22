@@ -2,9 +2,6 @@ package com.shadowtools.features.masterdata.controller;
 
 import com.shadowtools.features.masterdata.dto.response.ToolSummary;
 import com.shadowtools.features.masterdata.service.FavoriteService;
-import com.shadowtools.features.jobs.dto.filter.JobFilterRequest;
-import com.shadowtools.features.jobs.dto.response.JobResponse;
-import com.shadowtools.features.jobs.service.JobService;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.dto.PaginationResponse;
 import jakarta.validation.Valid;
@@ -23,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.UUID;
 
-/** The signed-in user's own data: favorite tools and processing history. */
+/** The signed-in user's own data: favorite tools. */
 @RestController
 @RequestMapping("/api/v1/account")
 @RequiredArgsConstructor
@@ -31,7 +28,6 @@ import java.util.UUID;
 public class AccountController {
 
     private final FavoriteService favoriteService;
-    private final JobService jobService;
 
     @GetMapping("/favorites")
     public ResponseEntity<ApiResponse<List<ToolSummary>>> favorites() {
@@ -49,16 +45,5 @@ public class AccountController {
     public ResponseEntity<ApiResponse<Void>> removeFavorite(@PathVariable UUID toolId) {
         favoriteService.remove(toolId);
         return ResponseEntity.ok(ApiResponse.success("Removed from favorites"));
-    }
-
-    /**
-     * Processing history (metadata only: result files are deleted after a short retention window).
-     */
-    @PostMapping("/jobs/all")
-    public ResponseEntity<ApiResponse<PaginationResponse<JobResponse>>> jobs(
-            @Valid @RequestBody JobFilterRequest filter) {
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        "Processing history retrieved successfully", jobService.myJobs(filter)));
     }
 }

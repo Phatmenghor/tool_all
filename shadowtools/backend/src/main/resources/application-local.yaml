@@ -101,14 +101,6 @@ app:
   free-api:
     internal-url: http://localhost:8082
     bridge: ""
-  worker:
-    base-url: http://localhost:8090
-    api-key: local-dev-worker-key-0123456789abcdef-not-for-production
-    timeout-seconds: 150
-    health-cache-seconds: 20
-  storage:
-    dir: ./data/results
-    ttl-minutes: 30
   media:
     middleware-url: http://localhost:8390
     project: shadowtools
@@ -117,13 +109,6 @@ app:
     connect-timeout-ms: 2000
     read-timeout-ms: 10000
     max-file-mb: 5
-  limits:
-    max-file-mb: 100
-    max-pages: 200
-    max-dpi: 300
-    batch-enabled: true
-    max-batch-mb: 400
-    max-batch-output-mb: 600
   mail:
     from: ShadowTools <noreply@shadowtools.local>
   oauth:

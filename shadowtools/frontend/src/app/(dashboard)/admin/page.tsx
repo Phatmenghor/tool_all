@@ -1,20 +1,10 @@
-/* Admin dashboard: KPI tiles, then charts for jobs, tools, users and feedback. Data is kept in Redux, so coming back shows it at once. */
+/* Admin dashboard: KPI tiles, then charts for tools, users and feedback. Data is kept in Redux, so coming back shows it at once. */
 "use client";
 
 import { useEffect, useMemo } from "react";
-import {
-  Activity,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  ListChecks,
-  MessageSquareText,
-  RefreshCw,
-  ServerCrash,
-  Users,
-} from "lucide-react";
+import { ArrowRight, MessageSquareText, RefreshCw, Users, Wrench } from "lucide-react";
 import { AppGridSkeleton, AppLink, StatCard } from "@/components/custom";
-import { AreaChart, BarList, ChartCard, SegmentedBar, StackedBarChart, VIZ, shortDate } from "@/components/admin/charts";
+import { AreaChart, BarList, ChartCard, SegmentedBar, VIZ, shortDate } from "@/components/admin/charts";
 import { FeedbackStatusBadge, StarRating } from "@/components/admin/feedback-badges";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { FEEDBACK_STATUS_META } from "@/lib/feedback";
@@ -27,28 +17,6 @@ import { dateTimeFormat } from "@/utils/date/date-time-format";
 
 const LIVE = ["IMPLEMENTED", "TESTED", "READY"];
 const BUILDING = ["DESIGNED", "IN_PROGRESS"];
-
-const JOB_SERIES = [
-  { key: "completed", label: "Completed", color: VIZ[0] },
-  { key: "failed", label: "Failed", color: VIZ[1] },
-  { key: "other", label: "Queued / running", color: VIZ[2] },
-];
-
-function duration(ms: number | null): string {
-  if (ms == null) return "—";
-  if (ms < 1000) return `${ms} ms`;
-  if (ms < 60_000) return `${(ms / 1000).toFixed(1)} s`;
-  return `${(ms / 60_000).toFixed(1)} min`;
-}
-
-function bytes(n: number): string {
-  if (n < 1024) return `${n} B`;
-  const u = ["KB", "MB", "GB", "TB"];
-  let v = n / 1024;
-  let i = 0;
-  while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
-  return `${v.toFixed(v >= 10 ? 0 : 1)} ${u[i]}`;
-}
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
@@ -65,20 +33,12 @@ export default function DashboardPage() {
 
   const m = useMemo(() => {
     if (!d) return null;
-    // EXPIRED jobs finished fine; only their result file was cleaned up afterwards
-    const completed7 = (d.jobsByStatus7d.COMPLETED ?? 0) + (d.jobsByStatus7d.EXPIRED ?? 0);
-    const failed7 = d.jobsByStatus7d.FAILED ?? 0;
-    const jobs7 = sum(Object.values(d.jobsByStatus7d));
     const count = (keys: string[]) => sum(keys.map((k) => d.toolsByStatus[k] ?? 0));
     return {
-      jobs7,
-      failed7,
-      successRate: completed7 + failed7 > 0 ? (completed7 / (completed7 + failed7)) * 100 : null,
       live: count(LIVE),
       building: count(BUILDING),
       planned: d.toolsByStatus.PLANNED ?? 0,
       blocked: d.toolsByStatus.BLOCKED ?? 0,
-      jobs14: sum(d.jobsDaily14d.map((x) => x.completed + x.failed + x.other)),
       signups30: sum(d.signupsDaily30d.map((x) => x.count)),
       feedback30: sum(d.feedbackDaily30d.map((x) => x.count)),
     };
@@ -116,16 +76,9 @@ export default function DashboardPage() {
       {error && <p className="text-sm text-destructive">{error}</p>}
 
       {/* KPI tiles */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+      <div className="grid gap-4 sm:grid-cols-3">
         <StatCard icon={Users} label="Users" value={d.users.toLocaleString()} hint={`+${d.usersLast30d.toLocaleString()} in 30 days`} href={ROUTES.DASHBOARD.USERS} />
-        <StatCard icon={ListChecks} label="Jobs (24 h)" value={d.jobsLast24h.toLocaleString()} hint={`${m.jobs7.toLocaleString()} in 7 days`} />
-        <StatCard
-          icon={CheckCircle2}
-          label="Success rate (7 days)"
-          value={m.successRate == null ? "—" : `${m.successRate.toFixed(m.successRate >= 99.95 ? 0 : 1)}%`}
-          hint={`${m.failed7.toLocaleString()} failed`}
-        />
-        <StatCard icon={Clock} label="Avg processing (7 days)" value={duration(d.avgDurationMs7d)} hint={`${d.inputFiles7d.toLocaleString()} files · ${bytes(d.inputBytes7d)}`} />
+        <StatCard icon={Wrench} label="Live tools" value={m.live.toLocaleString()} hint={`${m.building.toLocaleString()} in progress · ${m.planned.toLocaleString()} planned`} href={ROUTES.DASHBOARD.TOOLS} />
         <StatCard
           icon={MessageSquareText}
           label="Unread feedback"
@@ -133,38 +86,6 @@ export default function DashboardPage() {
           hint={`${d.feedback.pending.toLocaleString()} pending review`}
           href={ROUTES.DASHBOARD.FEEDBACK}
         />
-        <StatCard
-          icon={d.workerReachable ? Activity : ServerCrash}
-          label="Processing service"
-          value={d.workerReachable ? "Online" : "Offline"}
-          hint={d.workerTools["powerpoint-to-images"] ? "Slide renderer available" : "Slide renderer unavailable"}
-          iconClassName={d.workerReachable ? "bg-green-500/10 text-green-700 dark:text-green-400" : "bg-red-500/10 text-red-700 dark:text-red-400"}
-        />
-      </div>
-
-      {/* Jobs */}
-      <div className="grid gap-4 xl:grid-cols-3">
-        <ChartCard
-          className="xl:col-span-2"
-          title="Jobs per day"
-          subtitle={`Last 14 days · ${m.jobs14.toLocaleString()} jobs`}
-          legend={JOB_SERIES}
-          table={{ columns: ["Day", "Completed", "Failed", "Other", "Total"], rows: d.jobsDaily14d.map((x) => [shortDate(x.date), x.completed, x.failed, x.other, x.completed + x.failed + x.other]) }}
-        >
-          <StackedBarChart
-            data={d.jobsDaily14d.map((x) => ({ date: x.date, values: { completed: x.completed, failed: x.failed, other: x.other } }))}
-            series={JOB_SERIES}
-            height={240}
-            emptyText="No jobs in the last 14 days"
-          />
-        </ChartCard>
-        <ChartCard
-          title="Most used tools"
-          subtitle="Jobs in the last 7 days"
-          table={{ columns: ["Tool", "Jobs"], rows: d.topTools7d.map((t) => [t.tool, t.jobs]) }}
-        >
-          <BarList items={d.topTools7d.map((t) => ({ key: t.tool, label: t.tool, value: t.jobs }))} emptyText="No jobs in the last 7 days" />
-        </ChartCard>
       </div>
 
       {/* Users & feedback over time */}

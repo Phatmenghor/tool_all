@@ -2,9 +2,6 @@ package com.shadowtools.features.masterdata.component;
 
 import com.shadowtools.enums.CatalogStatus;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
-import com.shadowtools.features.jobs.component.EngineRegistry;
-import com.shadowtools.features.middleware.worker.component.WorkerClient;
-import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -13,13 +10,9 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ToolUsability {
 
-    private final WorkerClient workerClient;
-    private final ClientManifestService clientManifest;
-    private final EngineRegistry engineRegistry;
+    private static final String FREE_API = "free-api";
 
-    public boolean isPubliclyVisibleAndUsable(ToolDefinition t) {
-        return isPubliclyVisibleAndUsable(t, workerClient.availableTools());
-    }
+    private final ClientManifestService clientManifest;
 
     public boolean isPubliclyConfigured(ToolDefinition t) {
         if (t == null || Boolean.TRUE.equals(t.getIsDeleted())) return false;
@@ -36,28 +29,16 @@ public class ToolUsability {
         return true;
     }
 
-    public boolean isPubliclyVisibleAndUsable(ToolDefinition t, Map<String, Boolean> workerAvail) {
-        if (!isPubliclyConfigured(t)) return false;
-        return isEngineAvailable(t, workerAvail);
+    public boolean isPubliclyVisibleAndUsable(ToolDefinition t) {
+        return isPubliclyConfigured(t) && isEngineAvailable(t);
     }
 
     public boolean isEngineAvailable(ToolDefinition t) {
-        return isEngineAvailable(t, workerClient.availableTools());
-    }
-
-    public boolean isEngineAvailable(ToolDefinition t, Map<String, Boolean> workerAvail) {
         String code = effectiveEngineCode(t);
-        String strategy = effectiveStrategy(t);
-        return switch (strategy) {
+        return switch (effectiveStrategy(t)) {
             case ToolStrategies.CLIENT_SIDE -> clientManifest.isAvailable(code);
-            case ToolStrategies.SERVER_WORKER ->
-                    isWorkerAvailable(t, code, workerAvail);
-            case ToolStrategies.HYBRID ->
-                    clientManifest.isAvailable(code) || isWorkerAvailable(t, code, workerAvail);
-            case ToolStrategies.SERVER_API ->
-                    "free-api".equals(code) && engineRegistry.isRegistered(code);
-            case ToolStrategies.JAVA_BACKEND -> engineRegistry.isRegistered(code);
-            default -> isWorkerAvailable(t, code, workerAvail);
+            case ToolStrategies.SERVER_API -> FREE_API.equals(code);
+            default -> false;
         };
     }
 
@@ -77,13 +58,6 @@ public class ToolUsability {
                 t.getPresetOf() != null && t.getPresetOf().getStrategy() != null
                         ? t.getPresetOf().getStrategy()
                         : t.getStrategy();
-        return s == null ? ToolStrategies.SERVER_WORKER : s;
-    }
-
-    private boolean isWorkerAvailable(
-            ToolDefinition t, String code, Map<String, Boolean> workerAvail) {
-        if (workerAvail == null) return false;
-        if (Boolean.TRUE.equals(workerAvail.get(code))) return true;
-        return Boolean.TRUE.equals(workerAvail.get(t.getSlug()));
+        return s == null ? ToolStrategies.CLIENT_SIDE : s;
     }
 }

@@ -63,7 +63,6 @@ class ProfileConfigurationTest {
         "spring.datasource.password, DB_PASSWORD",
         "app.media.key, MEDIA_KEY",
         "app.site.ip-hash-salt, site.ipHashSalt",
-        "app.worker.api-key, WORKER_API_KEY",
         "jwt.secret, JWT_SECRET"
     })
     void prodRefusesBlankSecrets(String property, String diagnostic) {
@@ -79,11 +78,11 @@ class ProfileConfigurationTest {
     void aMissingNestedSettingFailsBinding() {
         new ApplicationContextRunner()
                 .withUserConfiguration(PropertyBinding.class)
-                .withPropertyValues("app.worker.base-url=http://localhost:8090")
+                .withPropertyValues("app.site.public-url=http://localhost:3000")
                 .run(
                         result ->
                                 assertThat(result.getStartupFailure())
-                                        .hasStackTraceContaining("worker.timeoutSeconds"));
+                                        .hasStackTraceContaining("ipHashSalt"));
     }
 
     private ApplicationContextRunner production() {
@@ -93,7 +92,6 @@ class ProfileConfigurationTest {
                 "DB_HOST=prod-db",
                 "MEDIA_KEY=test-media-key",
                 "app.site.ip-hash-salt=test-salt",
-                "app.worker.api-key=" + "w".repeat(32),
                 "jwt.secret=" + "j".repeat(64));
     }
 

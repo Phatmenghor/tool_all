@@ -1,7 +1,7 @@
 # Monorepo
 
 ```
-shadowtools/   frontend, backend, worker, free-api, testing (sample inputs)
+shadowtools/   frontend, backend, free-api, testing (sample inputs)
 movie/         backend, frontend, tests, docs
 resource-storage/   shared image-storage service (used by movie, available to all)
 scripts/       dev/ db/ deploy/ git/ pdf/

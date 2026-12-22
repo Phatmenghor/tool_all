@@ -22,7 +22,6 @@ import com.shadowtools.features.masterdata.models.ToolTranslation;
 import com.shadowtools.features.masterdata.repository.ToolCatalogRepository;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.masterdata.repository.ToolTranslationRepository;
-import com.shadowtools.features.middleware.worker.component.WorkerClient;
 import com.shadowtools.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -48,7 +47,6 @@ public class CatalogEditor {
     private final ToolDefinitionRepository toolRepository;
     private final ToolTranslationRepository toolTranslationRepository;
     private final ToolUsability toolUsability;
-    private final WorkerClient workerClient;
     private final SecurityUtils securityUtils;
     private final CatalogMapper catalogMapper;
     private final ToolContentMapper toolContentMapper;
@@ -91,7 +89,7 @@ public class CatalogEditor {
                                 en.setShortDescription(t.getShortDescription());
                             toolTranslationRepository.save(en);
                         });
-        return catalogMapper.toSummary(t, workerClient.availableTools(), true, null, null);
+        return catalogMapper.toSummary(t, true, null, null);
     }
 
     /** Applies catalog edits after checking slug uniqueness. */
@@ -167,7 +165,7 @@ public class CatalogEditor {
         // can make it usable
         t = toolRepository.saveAndFlush(t);
         starterContent.seed(t); // editable starter guide (EN + KH) from the first minute
-        return catalogMapper.toSummary(t, workerClient.availableTools(), true, null, null);
+        return catalogMapper.toSummary(t, true, null, null);
     }
 
     /** Soft-deletes a tool and releases its unique catalog identifiers. */

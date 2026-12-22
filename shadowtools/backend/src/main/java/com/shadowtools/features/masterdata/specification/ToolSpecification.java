@@ -50,22 +50,7 @@ public final class ToolSpecification extends BaseSpecification {
             String st = f.getStrategy().trim().toUpperCase(Locale.ROOT);
             s =
                     switch (st) {
-                        case "PYTHON" ->
-                                s.and(
-                                        (r, q, cb) ->
-                                                cb.or(
-                                                        cb.isNull(r.get("strategy")),
-                                                        r.get("strategy")
-                                                                .in(List.of(ToolStrategies.SERVER_WORKER))));
-                        case "SPRING" ->
-                                s.and(
-                                        (r, q, cb) ->
-                                                r.get("strategy")
-                                                        .in(
-                                                                List.of(
-                                                                        ToolStrategies.JAVA_BACKEND,
-                                                                        "SERVER_JAVA")));
-                        case "FRONTEND" ->
+                        case "FRONTEND", "CLIENT" ->
                                 s.and(
                                         (r, q, cb) ->
                                                 cb.equal(

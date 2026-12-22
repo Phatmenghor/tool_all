@@ -8,7 +8,6 @@ import com.shadowtools.features.masterdata.dto.filter.ToolFilterRequest;
 import com.shadowtools.features.masterdata.dto.response.ToolSummary;
 import com.shadowtools.features.masterdata.dto.filter.TopToolsQuery;
 import com.shadowtools.features.masterdata.service.CatalogService;
-import com.shadowtools.features.jobs.service.ProcessingLimitService;
 import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.dto.LocaleQuery;
@@ -44,7 +43,6 @@ public class PublicCatalogController {
     private static final String ACCEPT_LANGUAGE = "Accept-Language";
 
     private final CatalogService catalogService;
-    private final ProcessingLimitService limitService;
     private final SecurityUtils securityUtils;
 
     /**
@@ -110,14 +108,5 @@ public class PublicCatalogController {
                 ApiResponse.success(
                         "Sitemap entries retrieved successfully",
                         catalogService.getSitemapEntries()));
-    }
-
-    /** Active upload and processing limits (single source of truth for upload size checks). */
-    @GetMapping("/limits")
-    public ResponseEntity<ApiResponse<ProcessingLimitService.Limits>> limits() {
-        return ResponseEntity.ok(
-                ApiResponse.success(
-                        "Limits retrieved successfully",
-                        limitService.limits(securityUtils.getCurrentUserOptional())));
     }
 }

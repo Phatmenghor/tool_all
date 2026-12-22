@@ -6,7 +6,7 @@ app() { docker compose --env-file .env "$@"; }
 services() { bash scripts/services/all.sh start; }
 case "${1:-}" in
   services) services ;;
-  tools) services; app up -d --build --wait worker backend frontend ;;
+  tools) services; app up -d --build --wait backend frontend ;;
   free-api) services; app --profile free-api up -d --build --wait free-api ;;
   movie) services; app --profile movie up -d --build --wait movie-backend ;;
   all) services; app --profile free-api --profile movie up -d --build ;;

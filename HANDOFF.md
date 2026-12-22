@@ -27,4 +27,4 @@ Read this first, then continue the remaining tasks without stopping. Branch: `de
 ## Running tests
 
 Backend tests use H2 and run with `mvn test` in `shadowtools/backend` and `shadowtools/free-api` (the Maven images in Docker work too).
-The ShadowTools integration tests also read `shadowtools/testing`, `frontend/src/tools/client-manifest.json` and `worker/app/tools/__init__.py`.
+The ShadowTools integration tests also read `shadowtools/testing` and `frontend/src/tools/client-manifest.json`.

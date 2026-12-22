@@ -222,7 +222,7 @@ public class GlobalExceptionHandler {
                                         ex.getParameterName())));
     }
 
-    // A request sent with the wrong body type (e.g. a plain form to the multipart job endpoint) is
+    // A request sent with the wrong body type (e.g. a plain form to a JSON endpoint) is
     // a client error, not a 500.
     /** Reports which media types the endpoint accepts. */
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)

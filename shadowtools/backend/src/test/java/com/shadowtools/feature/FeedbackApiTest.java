@@ -108,7 +108,7 @@ class FeedbackApiTest extends AbstractApiTest {
                                 .andExpect(status().isOk())
                                 .andReturn())
                         .path("data");
-        assertThat(dash.path("jobsDaily14d")).hasSize(14);
+        assertThat(dash.path("toolsByStatus").isObject()).isTrue();
         assertThat(dash.path("signupsDaily30d")).hasSize(30);
         assertThat(dash.path("feedback").has("pending")).isTrue();
     }

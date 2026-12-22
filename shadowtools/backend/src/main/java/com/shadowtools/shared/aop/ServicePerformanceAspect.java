@@ -30,7 +30,7 @@ public class ServicePerformanceAspect {
     @Pointcut("execution(* com.shadowtools.features..controller..*(..))")
     public void controllerLayer() {}
 
-    @Pointcut("execution(* com.shadowtools.features..service..*(..)) || bean(workerClient)")
+    @Pointcut("execution(* com.shadowtools.features..service..*(..))")
     public void serviceLayer() {}
 
     /** Measures controller and service execution time. */

@@ -14,8 +14,7 @@ Ready-made inputs for testing every **Image Tools** tool (60) and every **GIF & 
 6. On the result, click **Preview** and compare it with *What you should see*. Then **Download** and open the file.
 7. Mark the row ✅ or ❌, and write down what went wrong.
 
-Most image tools run in your browser, so they work even with the backend off. `heic-to-jpg`, `heic-to-png` and
-`animated-webp-maker` run on the server and need the backend and worker running.
+Every image tool runs in your browser, so they work even with the backend off.
 
 ## image-tools/ — Image Tools
 

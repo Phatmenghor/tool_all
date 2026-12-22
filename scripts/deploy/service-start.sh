@@ -6,7 +6,7 @@ command -v docker >/dev/null || { echo "!! Docker is not installed or not runnin
 if [ ! -f .env ]; then
   echo "==> No .env: creating one from .env.example with random secrets"
   cp .env.example .env
-  for k in DB_PASSWORD JWT_SECRET WORKER_API_KEY IP_HASH_SALT REDIS_PASSWORD APP_ADMIN_PASSWORD; do
+  for k in DB_PASSWORD JWT_SECRET IP_HASH_SALT REDIS_PASSWORD APP_ADMIN_PASSWORD; do
     sed -i.bak "s|^${k}=.*|${k}=$(openssl rand -hex 32)|" .env
   done
   sed -i.bak "s|^APP_ADMIN_EMAIL=.*|APP_ADMIN_EMAIL=admin@shadowtools.local|" .env; rm -f .env.bak

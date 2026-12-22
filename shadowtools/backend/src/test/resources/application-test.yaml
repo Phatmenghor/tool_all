@@ -29,25 +29,10 @@ app:
   mail: { from: "ShadowTools <noreply@shadowtools.local>" }
   oauth: { google: { client-id: "" } }
   init: { create-admin: true, admin-email: phatmenghor19@gmail.com, admin-password: "88889999" }
-  limits:
-    batch-enabled: true
-    max-file-mb: "${TEST_APP_MAX_FILE_MB:15}"
-    max-pages: "${TEST_APP_MAX_PAGES:50}"
-    max-dpi: "${TEST_APP_MAX_DPI:150}"
-    max-batch-mb: "${TEST_APP_MAX_BATCH_MB:20}"
-    max-batch-output-mb: "${TEST_APP_MAX_BATCH_OUTPUT_MB:80}"
   otp:
     expose-test-endpoints: "${TEST_OTP_TEST_ENDPOINTS_ENABLED:true}"
   rate-limits:
     enabled: "${TEST_RATE_LIMIT_ENABLED:false}"
-  worker:
-    base-url: "${TEST_WORKER_URL:http://127.0.0.1:1}"
-    api-key: "${TEST_WORKER_API_KEY:test-worker-key-0123456789abcdef-0123456789}"
-    timeout-seconds: 150
-    health-cache-seconds: "${TEST_WORKER_HEALTH_CACHE_SECONDS:0}"
-  storage:
-    ttl-minutes: 30
-    dir: "${TEST_RESULT_DIR:${java.io.tmpdir}/shadowtools-test-results}"
   media:
     project: shadowtools
     connect-timeout-ms: 2000
