@@ -7,12 +7,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
+import com.movie.exception.ApiException;
 import com.movie.features.auth.controller.AuthController;
 import com.movie.features.auth.controller.UserController;
 import com.movie.features.auth.dto.response.IssuedSession;
 import com.movie.features.auth.dto.response.LoginResponse;
 import com.movie.features.auth.service.AdministrationService;
 import com.movie.features.auth.service.AuthService;
+import com.movie.security.RedisRequestLimits;
 import com.movie.shared.component.AuthRequestPolicy;
 import com.movie.shared.component.RefreshCookie;
 import com.movie.shared.constant.AuthHttp;
@@ -57,11 +59,11 @@ class AuthEndpointsTest {
                         .on("refresh", args -> refreshResult.get())
                         .on("logout", args -> null);
         var limiter =
-                new com.movie.security.RedisRequestLimits(
+                new RedisRequestLimits(
                         null, Props.security(), Props.rateLimits()) {
                     @Override
                     public void checkLoginAccount(String email) {
-                        if (!allowed.get()) throw com.movie.exception.ApiException.rateLimited(15);
+                        if (!allowed.get()) throw ApiException.rateLimited(15);
                     }
                 };
         var policy = new AuthRequestPolicy(Props.security(), limiter);

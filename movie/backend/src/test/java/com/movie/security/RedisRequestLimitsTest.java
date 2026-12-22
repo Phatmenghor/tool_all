@@ -21,6 +21,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -56,7 +57,7 @@ class RedisRequestLimitsTest {
 
     @Test
     void routesShareResourceIdsButSeparateClientAndAccountKeys() {
-        var keys = new java.util.ArrayList<String>();
+        var keys = new ArrayList<String>();
         var redis =
                 new StringRedisTemplate() {
                     @Override

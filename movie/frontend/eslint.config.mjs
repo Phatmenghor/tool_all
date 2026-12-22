@@ -20,7 +20,7 @@ export default [
       "src/components/custom/app-date-picker.tsx",
       "src/components/custom/app-image.tsx",
       "src/components/layout/dashboard-layout.tsx",
-      "src/components/profile/profile-forms.tsx",
+      "src/app/(dashboard)/admin/profile/page.tsx",
       "src/components/shared/modal/confirm-modal.tsx",
       "src/components/site/theme-toggle.tsx",
       "src/context/i18n-provider.tsx",

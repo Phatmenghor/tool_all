@@ -36,6 +36,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -198,7 +199,7 @@ class FileGatewayTest {
         assertEquals(0, transport.sent().size());
     }
 
-    private final List<UUID> queued = new java.util.ArrayList<>();
+    private final List<UUID> queued = new ArrayList<>();
     private final HashMap<UUID, FileAsset> stored = new HashMap<>();
     private final HashSet<UUID> referenced = new HashSet<>();
     private final FileAssetRepository assets =

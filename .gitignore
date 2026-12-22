@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+!.env.development
+!.env.production
 
 # OS & editor
 .DS_Store
@@ -34,6 +36,7 @@ backups/
 
 # Local database exports (keep maintained SQL sources visible)
 *.sql
+!**/src/main/resources/db/*.sql
 !**/src/main/resources/db/migration/*.sql
 testing/**/outputs/
 tmp/

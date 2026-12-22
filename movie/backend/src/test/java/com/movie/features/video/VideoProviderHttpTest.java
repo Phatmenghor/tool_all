@@ -16,8 +16,10 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.URI;
+import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -93,10 +95,10 @@ class VideoProviderHttpTest {
         var privateDns =
                 new VideoProviderHttp(new ObjectMapper(), Props.video()) {
                     @Override
-                    protected java.net.InetAddress[] resolveHost(String host)
-                            throws java.net.UnknownHostException {
-                        return new java.net.InetAddress[] {
-                            java.net.InetAddress.getByName("10.0.0.5")
+                    protected InetAddress[] resolveHost(String host)
+                            throws UnknownHostException {
+                        return new InetAddress[] {
+                            InetAddress.getByName("10.0.0.5")
                         };
                     }
                 };

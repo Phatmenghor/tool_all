@@ -2,10 +2,12 @@ package com.movie.config;
 
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.deser.std.StdScalarDeserializer;
 import com.fasterxml.jackson.databind.deser.std.StringDeserializer;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 
+import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -29,11 +31,11 @@ public class WebMvcConfig {
     }
 
     @Bean
-    org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer
+    Jackson2ObjectMapperBuilderCustomizer
             integralJson() {
         return builder ->
                 builder.featuresToDisable(
-                        com.fasterxml.jackson.databind.DeserializationFeature.ACCEPT_FLOAT_AS_INT);
+                        DeserializationFeature.ACCEPT_FLOAT_AS_INT);
     }
 
     @Bean

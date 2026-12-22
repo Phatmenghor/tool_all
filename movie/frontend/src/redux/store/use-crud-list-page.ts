@@ -25,6 +25,7 @@ export interface ListSort {
 interface Options<T extends { id: string }, F extends BaseFilters> {
   /** Kept for call-site readability; the URL is `?q=<encrypted state>` on the current path. */
   baseRoute?: string;
+  locale?: string;
   filters: F;
   /** The slice's initial filters: used to restore the default view and to leave defaults out of the URL. */
   defaults: F;
@@ -139,6 +140,7 @@ export function useCrudListPage<
     lastSearchRef.current = trimmedSearch;
     const key = JSON.stringify([
       { ...f, search: undefined },
+      ...(o.locale ? [o.locale] : []),
       trimmedSearch,
       uiState.sort ?? null,
     ]);
@@ -155,6 +157,7 @@ export function useCrudListPage<
     o.filters.pageNo,
     filterKey,
     sortKeyStr,
+    o.locale,
     reloadTick,
   ]);
 

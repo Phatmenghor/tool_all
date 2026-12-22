@@ -2,6 +2,7 @@ package com.movie.exception;
 
 import com.movie.shared.constant.HttpErrorCode;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.web.server.ResponseStatusException;
@@ -14,8 +15,8 @@ import java.util.Map;
  * client as the standard envelope.
  */
 public final class ApiException extends ResponseStatusException {
-    private org.springframework.http.HttpHeaders headers =
-            org.springframework.http.HttpHeaders.EMPTY;
+    private HttpHeaders headers =
+            HttpHeaders.EMPTY;
     private final String code;
     private final Map<String, String> fields;
 
@@ -81,15 +82,15 @@ public final class ApiException extends ResponseStatusException {
     public static ApiException rateLimited(long retryAfterSeconds) {
         var failure =
                 new ApiException(HttpStatus.TOO_MANY_REQUESTS, HttpErrorCode.RATE_LIMITED, null);
-        var headers = new org.springframework.http.HttpHeaders();
+        var headers = new HttpHeaders();
         headers.set(
-                org.springframework.http.HttpHeaders.RETRY_AFTER, Long.toString(retryAfterSeconds));
-        failure.headers = org.springframework.http.HttpHeaders.readOnlyHttpHeaders(headers);
+                HttpHeaders.RETRY_AFTER, Long.toString(retryAfterSeconds));
+        failure.headers = HttpHeaders.readOnlyHttpHeaders(headers);
         return failure;
     }
 
     @Override
-    public org.springframework.http.HttpHeaders getHeaders() {
+    public HttpHeaders getHeaders() {
         return headers;
     }
 

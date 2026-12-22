@@ -1,42 +1,41 @@
 # Your machine: images in the database, Swagger on.
-# Every value is "${VARIABLE:default}": set the variable to override it, otherwise the default is used.
 server:
-  port: "${SERVER_PORT:8081}"
+  port: 8081
 
 spring:
   autoconfigure:
-    exclude: "${SPRING_AUTOCONFIGURE_EXCLUDE:org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration}"
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
   flyway:
-    enabled: "${FLYWAY_ENABLED:false}" # the tables are created by the movie backend migrations
+    enabled: false # the tables are created by the movie backend migrations
   datasource:
-    url: "${DB_URL:jdbc:postgresql://localhost:5432/movie}"
-    username: "${DB_USERNAME:postgres}"
-    password: "${DB_PASSWORD:No1Access#}"
+    url: jdbc:postgresql://localhost:5432/movie
+    username: postgres
+    password: No1Access#
   jpa:
-    open-in-view: "${JPA_OPEN_IN_VIEW:false}"
+    open-in-view: false
     hibernate:
-      ddl-auto: "${JPA_DDL_AUTO:validate}"
+      ddl-auto: validate
   servlet:
     multipart:
-      file-size-threshold: "${UPLOAD_FILE_SIZE_THRESHOLD:1MB}"
-      max-file-size: "${UPLOAD_MAX_FILE_SIZE:10MB}"
-      max-request-size: "${UPLOAD_MAX_REQUEST_SIZE:20MB}"
+      file-size-threshold: 1MB
+      max-file-size: 10MB
+      max-request-size: 20MB
 
 app:
   media:
-    project: "${MEDIA_PROJECT:movie}"
-    root: "${MEDIA_ROOT:storage}"
-    max-upload-mb: "${MEDIA_MAX_UPLOAD_MB:10}"
-    max-pixels: "${MEDIA_MAX_PIXELS:40000000}"
-    storage: "${MEDIA_STORAGE_MODE:DATABASE}"
-    bootstrap-project-key: "${STORAGE_BOOTSTRAP_PROJECT_KEY:}"
+    project: movie
+    root: storage
+    max-upload-mb: 10
+    max-pixels: 40000000
+    storage: DATABASE
+    bootstrap-project-key: local-movie-media-key
   storage:
-    username: "${ADMIN_USERNAME:phatmenghor}"
-    password: "${ADMIN_PASSWORD:88889999}"
+    username: phatmenghor
+    password: "88889999"
 
 springdoc:
   api-docs:
-    enabled: "${SWAGGER_ENABLED:true}"
+    enabled: true
   swagger-ui:
-    enabled: "${SWAGGER_ENABLED:true}"
-    persist-authorization: "${SWAGGER_PERSIST_AUTHORIZATION:false}"
+    enabled: true
+    persist-authorization: false

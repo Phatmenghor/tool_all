@@ -1,4 +1,5 @@
-import type { Classification, Movie } from "@/catalog";
+import type { Classification } from "@/features/shared/classification";
+import type { Movie } from "@/features/movies";
 import type { Locale } from "@/i18n";
 
 export function movieClassifications(movie: Movie, locale: Locale) {

@@ -203,7 +203,7 @@ class VideoControllersTest {
     }
 
     @Test
-    void previewVideoByPostAndGet() throws Exception {
+    void previewVideo() throws Exception {
         var postOk =
                 mvc.perform(
                                 Mvc.json(
@@ -216,16 +216,6 @@ class VideoControllersTest {
         assertEquals(
                 "https://www.dailymotion.com/embed/video/x8abcde",
                 Mvc.body(postOk).path("data").path("embed_url").asText());
-
-        var getOk =
-                mvc.perform(
-                                get(ADMIN + "/videos/preview")
-                                        .param("provider", "DAILYMOTION")
-                                        .param("url", "x8abcde"))
-                        .andReturn()
-                        .getResponse();
-        assertEquals(200, getOk.getStatus());
-        assertTrue(Mvc.body(getOk).path("data").path("valid").asBoolean());
 
         var invalid =
                 mvc.perform(

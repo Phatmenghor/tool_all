@@ -7,32 +7,39 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.movie.config.AdminProperties;
 import com.movie.config.ApplicationConfig;
 import com.movie.config.OpenApiConfig;
 import com.movie.features.auth.repository.AccountRepository;
 import com.movie.features.masterdata.models.Category;
 import com.movie.shared.aop.ApiLoggingAspect;
 import com.movie.shared.aop.LogSanitizer;
+import com.movie.shared.domain.StringTrimEntityListener;
 import com.movie.shared.dto.ApiResponse;
 import com.movie.shared.dto.ErrorDetails;
-import com.movie.support.Props;
 import com.movie.support.Fake;
 import com.movie.support.Jwt;
+import com.movie.support.Props;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
+import jakarta.validation.Validation;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.aop.aspectj.annotation.AspectJProxyFactory;
+import org.springframework.data.domain.AuditorAware;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -51,7 +58,7 @@ class InfrastructureTest {
 
     @Test
     void sessionConfigurationRefusesMissingOrShortSecrets() {
-        try (var factory = jakarta.validation.Validation.buildDefaultValidatorFactory()) {
+        try (var factory = Validation.buildDefaultValidatorFactory()) {
             for (String secret : new String[] {null, "", "short"}) {
                 var properties = Props.session(600_000);
                 properties.setSecret(secret);
@@ -88,8 +95,8 @@ class InfrastructureTest {
         assertTrue(generator.parseClaimsQuietly(good + "x").isEmpty());
     }
 
-    private static com.movie.config.AdminProperties admin(String email, String password) {
-        var admin = new com.movie.config.AdminProperties();
+    private static AdminProperties admin(String email, String password) {
+        var admin = new AdminProperties();
         admin.setEmail(email);
         admin.setPassword(password);
         return admin;
@@ -99,7 +106,7 @@ class InfrastructureTest {
 
     @Test
     void adminSeedCreatesTheConfiguredAdministrator() throws Exception {
-        var seeded = new java.util.ArrayList<String>();
+        var seeded = new ArrayList<String>();
         var accounts =
                 Fake.of(AccountRepository.class)
                         .on(
@@ -159,7 +166,7 @@ class InfrastructureTest {
 
     @Test
     void auditorIsTheSignedInUserNameOrEmpty() {
-        org.springframework.data.domain.AuditorAware<String> auditor =
+        AuditorAware<String> auditor =
                 ReflectionTestUtils.invokeMethod(new ApplicationConfig(), "auditorProvider");
         assertTrue(auditor.getCurrentAuditor().isEmpty());
 
@@ -196,7 +203,7 @@ class InfrastructureTest {
 
     // ----- API log aspect -----
 
-    @org.springframework.web.bind.annotation.RestController
+    @RestController
     static class Target {
         String ok() {
             return "ok";
@@ -258,8 +265,8 @@ class InfrastructureTest {
         category.setDescription("   ");
         category.setNameKm(null);
 
-        new com.movie.shared.domain.StringTrimEntityListener().trimStringFields(category);
-        new com.movie.shared.domain.StringTrimEntityListener().trimStringFields(null);
+        new StringTrimEntityListener().trimStringFields(category);
+        new StringTrimEntityListener().trimStringFields(null);
 
         assertEquals("Action", category.getName());
         assertNull(category.getDescription());

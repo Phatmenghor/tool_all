@@ -3,11 +3,18 @@ package com.movie.support;
 import com.movie.config.CatalogProperties;
 import com.movie.config.FileStorageProperties;
 import com.movie.config.LoggingProperties;
+import com.movie.config.RateLimitProperties;
 import com.movie.config.SecurityProperties;
 import com.movie.config.SessionProperties;
 import com.movie.config.VideoIntegrationProperties;
 
-import java.util.List;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.env.YamlPropertySourceLoader;
+import org.springframework.core.env.StandardEnvironment;
+import org.springframework.core.io.ClassPathResource;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
 
 /** Configuration objects for tests, filled with the same values as the local YAML profile. */
 public final class Props {
@@ -139,7 +146,6 @@ public final class Props {
     /** Sign-in limits. */
     public static SecurityProperties security() {
         var value = new SecurityProperties();
-        value.setAllowedOrigins(List.of("https://client.example", "http://localhost:5173"));
         value.setBcryptStrength(4);
         return value;
     }
@@ -153,21 +159,21 @@ public final class Props {
     }
 
     /** Loads the production route rules for security tests. */
-    public static com.movie.config.RateLimitProperties rateLimits() {
-        var environment = new org.springframework.core.env.StandardEnvironment();
+    public static RateLimitProperties rateLimits() {
+        var environment = new StandardEnvironment();
         try {
             var config =
-                    new org.springframework.boot.env.YamlPropertySourceLoader()
+                    new YamlPropertySourceLoader()
                             .load(
                                     "rate limits",
-                                    new org.springframework.core.io.ClassPathResource(
+                                    new ClassPathResource(
                                             "api-rate-limits.yml"));
             config.forEach(environment.getPropertySources()::addLast);
-        } catch (java.io.IOException failure) {
-            throw new java.io.UncheckedIOException(failure);
+        } catch (IOException failure) {
+            throw new UncheckedIOException(failure);
         }
-        return org.springframework.boot.context.properties.bind.Binder.get(environment)
-                .bind("app.rate-limits", com.movie.config.RateLimitProperties.class)
+        return Binder.get(environment)
+                .bind("app.rate-limits", RateLimitProperties.class)
                 .get();
     }
 }

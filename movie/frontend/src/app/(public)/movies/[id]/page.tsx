@@ -1,11 +1,13 @@
+import { MovieCommentsSection } from "@/components/comments/movie-comments-section";
+import { MoviePoster } from "@/components/public/movie-ui";
 import { AppButton } from "@/components/custom";
 import { formatLocalizedNumber } from "@/i18n";
 import { getT } from "@/i18n/server";
 import { localizedMetadata } from "@/i18n/metadata";
 import { movieClassifications } from "@/lib/localized-catalog";
 import Link from "next/link";
-import { Clapperboard, Play } from "lucide-react";
-import { publicMovie } from "@/movie-page";
+import { Play } from "lucide-react";
+import { publicMovie } from "@/lib/public-movie";
 
 export async function generateMetadata({
   params,
@@ -32,7 +34,7 @@ export default async function Detail({
     <>
       <div className="detail">
         <div className="movie-placeholder detail-placeholder" aria-hidden="true">
-          <Clapperboard size={40} />
+          <MoviePoster src={movie.thumbnail_url} size={40} />
         </div>
         <div>
           <Link className="back" href="/movies">
@@ -47,6 +49,12 @@ export default async function Detail({
             })}{" "}
             / 10
           </p>
+          <div className="mb-4 flex items-center gap-2">
+            {movie.provider && <span className="rounded-full border px-2 py-1 text-xs">{movie.provider}</span>}
+            {movie.duration_seconds != null && (
+              <span>{Math.floor(movie.duration_seconds / 60)}:{String(movie.duration_seconds % 60).padStart(2, "0")}</span>
+            )}
+          </div>
           <AppButton asChild>
             <Link href={"/watch/" + movie.id}>
               <Play size={17} /> {t("watch.now")}
@@ -54,6 +62,7 @@ export default async function Detail({
           </AppButton>
         </div>
       </div>
+      <MovieCommentsSection movieId={movie.id} />
     </>
   );
 }

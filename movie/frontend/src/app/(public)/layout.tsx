@@ -1,6 +1,6 @@
-import "../movie.css";
+import "@/styles/movie.css";
 import { getT } from "@/i18n/server";
-import { PublicNavigation } from "@/components/public-navigation";
+import { PublicNavigation } from "@/components/public/public-navigation";
 import Link from "next/link";
 
 export default async function PublicLayout({

@@ -26,6 +26,7 @@ import org.junit.jupiter.api.function.Executable;
 import org.springframework.boot.autoconfigure.web.servlet.MultipartProperties;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.util.unit.DataSize;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
@@ -74,7 +75,7 @@ class SourceVideoUploadTest {
                         URI uri,
                         Map<String, String> fields,
                         String part,
-                        org.springframework.web.multipart.MultipartFile file,
+                        MultipartFile file,
                         String token) {
                     steps.add("multipart:" + part);
                     return HttpRequest.newBuilder(uri).build();

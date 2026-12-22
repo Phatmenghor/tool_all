@@ -1,4 +1,24 @@
 {
+  "comments": {
+    "title": "Comments",
+    "entity": "Comment",
+    "empty": "No comments yet.",
+    "placeholder": "Write a comment…",
+    "submit": "Post comment",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "signInToComment": "Sign in to comment",
+    "loadMore": "Load more",
+    "created": "Comment posted.",
+    "updated": "Comment updated.",
+    "deleted": "Comment deleted.",
+    "author": "Author",
+    "movie": "Movie",
+    "content": "Content",
+    "createdAt": "Created at"
+  },
   "common": {
     "search": "Search",
     "viewAll": "View all",
@@ -324,6 +344,9 @@
     "nextFeatured": "Next featured movie"
   },
   "movies": {
+    "previewVideo": "Preview video",
+    "uploadVideo": "Upload video file",
+    "durationSeconds": "Duration (seconds)",
     "title": "Movies",
     "entity": "movie",
     "fieldTitle": "Title",

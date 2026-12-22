@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
+import com.movie.exception.ApiException;
 import com.movie.features.auth.controller.AdminRoleController;
 import com.movie.features.auth.controller.AdminUserController;
 import com.movie.features.auth.dto.response.PasswordResetResponse;
@@ -121,7 +122,7 @@ class AdminControllersTest {
                         .on(
                                 "getUser",
                                 args -> {
-                                    throw com.movie.exception.ApiException.notFound(
+                                    throw ApiException.notFound(
                                             "User not found");
                                 })
                         .build();
@@ -179,7 +180,7 @@ class AdminControllersTest {
                         .on(
                                 "createUser",
                                 args -> {
-                                    throw com.movie.exception.ApiException.badRequest(
+                                    throw ApiException.badRequest(
                                             "Unknown role");
                                 })
                         .build();
@@ -323,7 +324,7 @@ class AdminControllersTest {
                         .on(
                                 "deleteRole",
                                 args -> {
-                                    throw com.movie.exception.ApiException.badRequest(
+                                    throw ApiException.badRequest(
                                             "This role still has assigned users");
                                 })
                         .build();

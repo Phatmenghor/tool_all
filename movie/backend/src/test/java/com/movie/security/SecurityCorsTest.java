@@ -12,9 +12,7 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.web.filter.CorsFilter;
 
 class SecurityCorsTest {
-    private final CorsFilter cors =
-            new CorsFilter(
-                    new Security().corsConfigurationSource(com.movie.support.Props.security()));
+    private final CorsFilter cors = new CorsFilter(new Security().corsConfigurationSource());
 
     @Test
     void allowsCredentialedPreflightWithCustomMethodAndHeader() throws Exception {

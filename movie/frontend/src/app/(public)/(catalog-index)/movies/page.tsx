@@ -1,22 +1,17 @@
+import { CATALOG_SEARCH_MAX_LENGTH } from "@/config/env";
+import { isUuid } from "@/lib/uuid";
 import { getT } from "@/i18n/server";
 import { localizedMetadata } from "@/i18n/metadata";
 import { classificationText } from "@/lib/localized-catalog";
 import Link from "next/link";
 import { AppButton } from "@/components/custom/app-button";
-import { BrowseFilters } from "@/components/browse-filters";
-import {
-  CATALOG_SEARCH_MAX_LENGTH,
-  classificationFields,
-  classificationKeys,
-  getClassifications,
-  post,
-  type Category,
-  type Group,
-  type Movie,
-  type MovieType,
-} from "@/catalog";
-import { MovieGrid } from "@/components/movie-ui";
-import type { PaginationResponse } from "@/lib/api-contract";
+import { BrowseFilters } from "@/components/public/browse-filters";
+import { classificationFields, classificationKeys } from "@/features/shared/classification";
+import { MovieGrid } from "@/components/public/movie-ui";
+import { fetchPublicMovies } from "@/features/movies/movies.service";
+import { fetchPublicCategories } from "@/features/categories/categories.service";
+import { fetchPublicMovieTypes } from "@/features/movie-types/movie-types.service";
+import { fetchPublicGroups } from "@/features/groups/groups.service";
 
 export const generateMetadata = () =>
   localizedMetadata("/movies", "home.browse");
@@ -31,7 +26,7 @@ export default async function Browse({
   if (typeof search.q === "string") params.set("q", search.q.slice(0, CATALOG_SEARCH_MAX_LENGTH));
   for (const key of classificationKeys) {
     const value = search[key];
-    if (typeof value === "string" && /^\d{1,15}$/.test(value) && Number(value) > 0)
+    if (typeof value === "string" && isUuid(value))
       params.set(key, value);
   }
   if (
@@ -47,18 +42,18 @@ export default async function Browse({
   const filters = Object.fromEntries(
     classificationKeys.flatMap((key) => {
       const value = params.get(key);
-      return value ? [[classificationFields[key].adminFilter, Number(value)]] : [];
+      return value ? [[classificationFields[key].adminFilter, value]] : [];
     }),
   );
   const [moviePage, categories, movieTypes, groups] = await Promise.all([
-    post<PaginationResponse<Movie>>("/movies/all", {
+    fetchPublicMovies({
       ...filters,
       search: params.get("q") ?? "",
       pageNo: page + 1,
     }),
-    getClassifications<Category>("categories"),
-    getClassifications<MovieType>("movie-types"),
-    getClassifications<Group>("groups"),
+    fetchPublicCategories(),
+    fetchPublicMovieTypes(),
+    fetchPublicGroups(),
   ]);
   const classifications = { categories, "movie-types": movieTypes, groups };
   const hasNext = moviePage.hasNext && page < 99999;

@@ -2,6 +2,7 @@ package com.movie.features.auth.mapper;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.features.auth.dto.response.UserResponse;
+import com.movie.features.auth.models.User;
 import com.movie.shared.constant.StaffRoles;
 import com.movie.shared.enums.EntityStatus;
 
@@ -26,7 +27,7 @@ public class UserResponseAssembler {
     private final UserMapper mapper;
 
     /** Maps the paged JPA account with its role name and JSON profile in one query. */
-    public UserResponse toResponse(com.movie.features.auth.models.User user) {
+    public UserResponse toResponse(User user) {
         var values = new LinkedHashMap<String, Object>();
         values.put("public_id", user.getId());
         values.put("email", user.getEmail());

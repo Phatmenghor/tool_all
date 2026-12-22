@@ -21,6 +21,7 @@ import com.movie.features.masterdata.specification.CatalogSpecification;
 import com.movie.features.video.models.VideoProvider;
 import com.movie.features.video.specification.VideoProviderSpecification;
 import com.movie.shared.dto.PageCriteria;
+import com.movie.shared.dto.PageFilter;
 import com.movie.shared.enums.EntityStatus;
 import com.movie.shared.pagination.PaginationUtils;
 import com.movie.shared.specification.BaseSpecification;
@@ -32,11 +33,14 @@ import org.hibernate.SessionFactory;
 import org.hibernate.boot.MetadataSources;
 import org.hibernate.boot.registry.StandardServiceRegistry;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+import org.hibernate.query.sqm.tree.select.SqmSelectStatement;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+
+import java.util.UUID;
 
 /** Filter specifications compiled by Hibernate's criteria API (no database connection). */
 class SpecificationsTest {
@@ -78,7 +82,7 @@ class SpecificationsTest {
         var predicate = specification.toPredicate(root, query, builder);
         query.select(root);
         if (predicate != null) query.where(predicate);
-        return ((org.hibernate.query.sqm.tree.select.SqmSelectStatement<?>) query).toHqlString();
+        return ((SqmSelectStatement<?>) query).toHqlString();
     }
 
     @Test
@@ -111,8 +115,8 @@ class SpecificationsTest {
     void movieFiltersCombineSearchAndAssociations() {
         var filter = new MovieFilter();
         filter.setSearch("dune");
-        filter.setCategoryId(java.util.UUID.randomUUID());
-        filter.setGroupId(java.util.UUID.randomUUID());
+        filter.setCategoryId(UUID.randomUUID());
+        filter.setGroupId(UUID.randomUUID());
 
         var sql = render(Movie.class, CatalogSpecification.movies(filter));
 
@@ -126,9 +130,9 @@ class SpecificationsTest {
     void publicMovieQueryFiltersByTitleAndAssociations() {
         var filter = new PublicMovieFilter();
         filter.setSearch("dune");
-        filter.setCategoryId(java.util.UUID.randomUUID());
-        filter.setMovieTypeId(java.util.UUID.randomUUID());
-        filter.setGroupId(java.util.UUID.randomUUID());
+        filter.setCategoryId(UUID.randomUUID());
+        filter.setMovieTypeId(UUID.randomUUID());
+        filter.setGroupId(UUID.randomUUID());
         var sql = render(Movie.class, CatalogSpecification.movies(filter));
 
         assertTrue(
@@ -188,7 +192,7 @@ class SpecificationsTest {
     void sortByIsNoLongerPartOfTheFilter() {
         assertThrows(
                 NoSuchMethodException.class,
-                () -> com.movie.shared.dto.PageFilter.class.getMethod("getSortBy"));
+                () -> PageFilter.class.getMethod("getSortBy"));
     }
 
     @Test

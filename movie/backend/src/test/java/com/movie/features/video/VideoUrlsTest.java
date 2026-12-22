@@ -7,6 +7,7 @@ import com.movie.features.middleware.providers.component.VideoUrls;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.net.InetAddress;
 import java.util.List;
 import java.util.Set;
 
@@ -166,10 +167,10 @@ class VideoUrlsTest {
                         "fe80::1",
                         "224.0.0.1",
                         "255.255.255.255")) {
-            assertTrue(VideoUrls.privateAddress(java.net.InetAddress.getByName(ip)), ip);
+            assertTrue(VideoUrls.privateAddress(InetAddress.getByName(ip)), ip);
         }
         for (String ip : List.of("8.8.8.8", "1.1.1.1", "93.184.216.34", "2606:4700:4700::1111")) {
-            assertFalse(VideoUrls.privateAddress(java.net.InetAddress.getByName(ip)), ip);
+            assertFalse(VideoUrls.privateAddress(InetAddress.getByName(ip)), ip);
         }
     }
 }

@@ -1,5 +1,6 @@
+import { getBackendApiUrl } from "@/config/env";
 import { isStaffPath } from "@/i18n/locale-scope";
-import type { ApiResponse } from "@/lib/api-contract";
+import { refreshSession } from "@/features/auth/auth.service";
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { clearToken, getToken, storeToken } from "../local-storage/token";
 import type { UserAuthResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
@@ -29,7 +30,10 @@ const localized = (config: InternalAxiosRequestConfig) => {
   }
   return config;
 };
-export const axiosClient = axios.create({ timeout });
+export const axiosClient = axios.create({
+  timeout,
+  baseURL: typeof window === "undefined" ? getBackendApiUrl() : "",
+});
 export const axiosClientWithAuth = axios.create({ timeout });
 axiosClient.interceptors.request.use(localized);
 let activeRefreshPromise: Promise<UserAuthResponseModel | null> | null = null;
@@ -38,12 +42,7 @@ export function refreshAuthSession(): Promise<UserAuthResponseModel | null> {
   if (activeRefreshPromise) return activeRefreshPromise;
   const refresh = async () => {
     try {
-      const response = await axiosClient.post<
-        ApiResponse<UserAuthResponseModel>
-      >("/api/v1/auth/refresh", null, {
-        headers: { "X-Requested-With": "ShadowMovies" },
-      });
-      const session = response.data.data;
+      const session = await refreshSession();
       storeToken(session.accessToken);
       window.dispatchEvent(
         new CustomEvent(AUTH_REFRESHED_EVENT, { detail: session }),

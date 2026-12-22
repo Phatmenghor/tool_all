@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.movie.exception.ApiException;
 import com.movie.features.middleware.providers.component.DailymotionClient;
 import com.movie.features.middleware.providers.component.PeerTubeClient;
 import com.movie.features.middleware.providers.component.VideoProviderHttp;
@@ -35,10 +36,12 @@ import org.springframework.web.server.ResponseStatusException;
 import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.IntStream;
 
 /** Providers, health probes, and video preview/validation. */
 class VideoServiceTest {
@@ -101,7 +104,7 @@ class VideoServiceTest {
                                 args ->
                                         calls.add(
                                                 "updateProvider:"
-                                                        + java.util.Arrays.toString(args)))
+                                                        + Arrays.toString(args)))
                         .on("updateConnection", args -> calls.add("connection:" + args[1]))
                         .on(
                                 "saveHealth",
@@ -278,7 +281,7 @@ class VideoServiceTest {
                                         null,
                                         null,
                                         null,
-                                        java.util.stream.IntStream.range(0, 21)
+                                        IntStream.range(0, 21)
                                                 .mapToObj(i -> "https://t" + i + ".example.org")
                                                 .toList())));
         assertStatus(
@@ -339,7 +342,7 @@ class VideoServiceTest {
         httpFailure = new IOException("boom");
         assertEquals("unreachable", providerService.testProvider(DM_ID).getCode());
 
-        httpFailure = com.movie.exception.ApiException.badRequest("Blocked address");
+        httpFailure = ApiException.badRequest("Blocked address");
         assertEquals("blocked_address", providerService.testProvider(DM_ID).getCode());
     }
 

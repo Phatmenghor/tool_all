@@ -3,7 +3,7 @@
 
 import { useI18n } from "@/context/i18n-provider";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { apiDelete, apiGet, apiPost, apiPut } from "@/utils/axios/api";
+import { fetchAdminRolesList, createAdminRole, updateAdminRole, deleteAdminRole } from "@/features/roles";
 
 export interface RoleModel {
   id: string;
@@ -23,8 +23,6 @@ export interface RolePayload {
   description?: string;
 }
 
-const BASE = "/api/v1/admin/roles";
-
 export function useRoles() {
   const { t } = useI18n();
   const [roles, setRoles] = useState<RoleModel[]>([]);
@@ -32,7 +30,7 @@ export function useRoles() {
 
   const refresh = useCallback(async () => {
     try {
-      setRoles(await apiGet<RoleModel[]>(BASE));
+      setRoles(await fetchAdminRolesList());
     } finally {
       setIsLoading(false);
     }
@@ -43,15 +41,15 @@ export function useRoles() {
   }, [refresh]);
 
   const createRole = async (payload: RolePayload) => {
-    await apiPost<RoleModel, RolePayload>(BASE, payload);
+    await createAdminRole(payload);
     await refresh();
   };
   const updateRole = async (id: string, payload: RolePayload) => {
-    await apiPut<RoleModel, RolePayload>(`${BASE}/${id}`, payload);
+    await updateAdminRole(id, payload);
     await refresh();
   };
   const deleteRole = async (id: string) => {
-    await apiDelete<RoleModel>(`${BASE}/${id}`);
+    await deleteAdminRole(id);
     await refresh();
   };
 

@@ -8,24 +8,19 @@ import com.movie.features.video.service.VideoService;
 import com.movie.shared.dto.ApiResponse;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
 
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Uploads videos to external providers and resolves provider video links for preview. */
-@Validated
 @RestController
 @RequestMapping("/api/v1/admin/videos")
 @RequiredArgsConstructor
@@ -41,15 +36,5 @@ public class VideoController {
     @PostMapping("/preview")
     public ApiResponse<ValidationResponse> preview(@Valid @RequestBody Validate request) {
         return ApiResponse.success("Video preview resolved successfully", service.preview(request));
-    }
-
-    @GetMapping("/preview")
-    public ApiResponse<ValidationResponse> previewByQuery(
-            @RequestParam @NotBlank String provider,
-            @RequestParam @NotBlank String url,
-            @RequestParam(defaultValue = "true") boolean check) {
-        return ApiResponse.success(
-                "Video preview resolved successfully",
-                service.preview(new Validate(provider, url, check)));
     }
 }

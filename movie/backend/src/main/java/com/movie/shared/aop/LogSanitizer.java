@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Arrays;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -42,7 +43,7 @@ public class LogSanitizer {
                 BEARER.matcher(masked)
                         .replaceAll(
                                 match ->
-                                        java.util.regex.Matcher.quoteReplacement(
+                                        Matcher.quoteReplacement(
                                                 match.group(1) + mask));
         return truncate(singleLine(masked));
     }
@@ -85,6 +86,6 @@ public class LogSanitizer {
 
     private String quoted(String value) {
         String replacement = value.startsWith("\"") ? "\"" + mask + "\"" : mask;
-        return java.util.regex.Matcher.quoteReplacement(replacement);
+        return Matcher.quoteReplacement(replacement);
     }
 }

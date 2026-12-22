@@ -23,9 +23,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.HexFormat;
@@ -170,7 +172,7 @@ public class AuthServiceImpl implements AuthService {
                         jwt.getAccessTokenTtlSeconds(),
                         mapper.toResponse(user)),
                 token,
-                Math.max(1L, java.time.Duration.between(Instant.now(), expiry).toSeconds()));
+                Math.max(1L, Duration.between(Instant.now(), expiry).toSeconds()));
     }
 
     public String randomToken() {
@@ -190,7 +192,7 @@ public class AuthServiceImpl implements AuthService {
                             MessageDigest.getInstance("SHA-256")
                                     .digest(
                                             token.getBytes(
-                                                    java.nio.charset.StandardCharsets.US_ASCII)));
+                                                    StandardCharsets.US_ASCII)));
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }

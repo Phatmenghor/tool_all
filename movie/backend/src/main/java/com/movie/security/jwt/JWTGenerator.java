@@ -3,18 +3,19 @@ package com.movie.security.jwt;
 import com.movie.config.SessionProperties;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
 import lombok.extern.slf4j.Slf4j;
+
+import javax.crypto.SecretKey;
 
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Optional;
-
-import javax.crypto.SecretKey;
 
 /** Issues and verifies the short-lived access tokens. */
 @Slf4j
@@ -68,7 +69,7 @@ public class JWTGenerator {
                             .build()
                             .parseSignedClaims(token)
                             .getPayload());
-        } catch (io.jsonwebtoken.JwtException | IllegalArgumentException e) {
+        } catch (JwtException | IllegalArgumentException e) {
             log.debug("Access token rejected: {}", e.getClass().getSimpleName());
             return Optional.empty();
         }

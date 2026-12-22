@@ -1,4 +1,3 @@
-/* English-only login page. */
 "use client";
 
 import { useI18n } from "@/context/i18n-provider";
@@ -14,7 +13,7 @@ import {
   TextField,
 } from "@/components/custom";
 import { canAccessAdmin } from "@/lib/access";
-import { ROUTES } from "@/constants";
+import { resolvePostLoginRedirect } from "@/lib/safe-redirect";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useAuthState } from "@/redux/features/auth/store/state/auth-state";
 import type { UserResponseModel } from "@/redux/features/auth/store/models/response/auth-response";
@@ -40,28 +39,13 @@ function LoginForm() {
     defaultValues: { email: "", password: "" },
   });
 
-  /** Shared by email sign-in and "Continue with Google". */
   function finishLogin(user: UserResponseModel) {
     showToast.success(
       t("authentication.welcomeUser", { name: user.displayName }),
     );
-    const next = searchParams.get("next");
-    const safe =
-      next &&
-      /^\/admin(?:[/?]|$)/.test(next) &&
-      !next.includes("\\") &&
-      !next.startsWith("/admin/login")
-        ? next
-        : null;
-    // one sign-in for everyone: staff are pushed to the admin console, customers to the public site
-    if (canAccessAdmin(user))
-      router.replace(
-        safe?.startsWith("/admin") ? safe : ROUTES.DASHBOARD.INDEX,
-      );
-    else
-      router.replace(
-        safe && !safe.startsWith("/admin") ? safe : ROUTES.PUBLIC.HOME,
-      );
+    router.replace(
+      resolvePostLoginRedirect(searchParams.get("next"), canAccessAdmin(user)),
+    );
   }
 
   async function onSubmit(values: LoginFormData) {

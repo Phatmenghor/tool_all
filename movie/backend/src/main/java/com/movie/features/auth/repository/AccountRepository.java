@@ -22,6 +22,9 @@ public interface AccountRepository extends Repository<User, UUID> {
     @Query(value = SELECT + " WHERE u.id=:id AND NOT u.is_deleted", nativeQuery = true)
     Map<String, Object> get(long id);
 
+    @Query("SELECT u FROM User u WHERE u.legacyId = :id AND u.isDeleted = false")
+    Optional<User> findActiveByLegacyId(long id);
+
     @Query(
             value = "SELECT id FROM users WHERE public_id=:id AND NOT is_deleted",
             nativeQuery = true)

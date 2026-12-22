@@ -2,19 +2,22 @@ package com.movie.security;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.movie.support.Jwt;
+
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
+import java.util.UUID;
 
 class SecurityRulesTest {
     @Test
     void accessTokenUsesTheReferenceClaimsAndShadowMoviesIssuer() {
         String secret = "a".repeat(64);
-        var signer = com.movie.support.Jwt.generator(secret, 300000L);
-        String session = java.util.UUID.randomUUID().toString();
+        var signer = Jwt.generator(secret, 300000L);
+        String session = UUID.randomUUID().toString();
         var token = signer.generateAccessToken("1", "tester@movie.local", "ADMIN", session);
         var claims =
                 Jwts.parser()

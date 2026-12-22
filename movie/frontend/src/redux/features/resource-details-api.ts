@@ -1,56 +1,64 @@
-import { createApi, type BaseQueryFn } from "@reduxjs/toolkit/query/react";
+import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import type { Category, Group, Movie, MovieType } from "@/catalog";
+import { type Category, fetchAdminCategoryById } from "@/features/categories";
+import { type Group, fetchAdminGroupById } from "@/features/groups";
+import { type Movie, fetchAdminMovieById } from "@/features/movies";
+import { type MovieComment, fetchAdminCommentById } from "@/features/comments";
+import { type MovieType, fetchAdminMovieTypeById } from "@/features/movie-types";
 import { getErrorMessage } from "@/lib/errors";
-import { apiGet } from "@/utils/axios/api";
+import { fetchAdminRoleById } from "@/features/roles";
+import { fetchAdminProviderById, type Provider } from "@/features/providers";
 
-import type { Provider } from "./resource-details-models";
 import type { RoleModel } from "./users/hooks/use-roles";
 
-const getDetail: BaseQueryFn<string, unknown, { message: string }> = async (
-  url,
-  { signal },
-) => {
-  try {
-    return { data: await apiGet(url, signal) };
-  } catch (error) {
-    return { error: { message: getErrorMessage(error) } };
-  }
-};
+function detail<T>(load: (id: string, signal?: AbortSignal) => Promise<T>) {
+  return async (id: string, { signal }: { signal: AbortSignal }) => {
+    try {
+      return { data: await load(id, signal) };
+    } catch (error) {
+      return { error: { message: getErrorMessage(error) } };
+    }
+  };
+}
 
 export const resourceDetailsApi = createApi({
   reducerPath: "resourceDetailsApi",
-  baseQuery: getDetail,
+  baseQuery: fakeBaseQuery<{ message: string }>(),
   tagTypes: ["ResourceDetail"],
   endpoints: (builder) => ({
+    getCommentById: builder.query<MovieComment, string>({
+      queryFn: detail(fetchAdminCommentById),
+      providesTags: ["ResourceDetail"],
+    }),
     getRoleById: builder.query<RoleModel, string>({
-      query: (id) => `/api/v1/admin/roles/${encodeURIComponent(id)}`,
+      queryFn: detail(fetchAdminRoleById),
       providesTags: ["ResourceDetail"],
     }),
-    getMovieById: builder.query<Movie, number>({
-      query: (id) => `/api/v1/admin/movies/${id}`,
+    getMovieById: builder.query<Movie, string>({
+      queryFn: detail(fetchAdminMovieById),
       providesTags: ["ResourceDetail"],
     }),
-    getCategoryById: builder.query<Category, number>({
-      query: (id) => `/api/v1/admin/categories/${id}`,
+    getCategoryById: builder.query<Category, string>({
+      queryFn: detail(fetchAdminCategoryById),
       providesTags: ["ResourceDetail"],
     }),
-    getMovieTypeById: builder.query<MovieType, number>({
-      query: (id) => `/api/v1/admin/movie-types/${id}`,
+    getMovieTypeById: builder.query<MovieType, string>({
+      queryFn: detail(fetchAdminMovieTypeById),
       providesTags: ["ResourceDetail"],
     }),
-    getGroupById: builder.query<Group, number>({
-      query: (id) => `/api/v1/admin/groups/${id}`,
+    getGroupById: builder.query<Group, string>({
+      queryFn: detail(fetchAdminGroupById),
       providesTags: ["ResourceDetail"],
     }),
-    getProviderById: builder.query<Provider, number>({
-      query: (id) => `/api/v1/admin/providers/${id}`,
+    getProviderById: builder.query<Provider, string>({
+      queryFn: detail(fetchAdminProviderById),
       providesTags: ["ResourceDetail"],
     }),
   }),
 });
 
 export const {
+  useGetCommentByIdQuery,
   useGetRoleByIdQuery,
   useGetMovieByIdQuery,
   useGetCategoryByIdQuery,

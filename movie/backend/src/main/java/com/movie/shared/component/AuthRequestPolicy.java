@@ -9,7 +9,6 @@ import jakarta.servlet.http.HttpServletRequest;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Component;
 
 /** Validates browser auth requests and applies the login account budget. */
@@ -25,9 +24,7 @@ public class AuthRequestPolicy {
     }
 
     public void checkOrigin(HttpServletRequest request) {
-        String origin = request.getHeader(HttpHeaders.ORIGIN);
-        if (!AuthHttp.REQUEST_MARKER_VALUE.equals(request.getHeader(AuthHttp.REQUEST_MARKER))
-                || (origin != null && !properties.getAllowedOrigins().contains(origin))) {
+        if (!AuthHttp.REQUEST_MARKER_VALUE.equals(request.getHeader(AuthHttp.REQUEST_MARKER))) {
             throw ApiException.forbidden("Access denied");
         }
     }

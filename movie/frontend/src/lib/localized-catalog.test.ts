@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Classification, Movie } from "@/catalog";
+import type { Classification } from "@/features/shared/classification";
+import type { Movie } from "@/features/movies";
 import { classificationText, movieClassifications } from "@/lib/localized-catalog";
 
 const movie = {

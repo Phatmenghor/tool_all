@@ -4,7 +4,7 @@
 app:
   rate-limits:
     fallback: {requests: 120, seconds: 60}
-    login-account: {requests: "${LOGIN_ACCOUNT_LIMIT:20}", seconds: "${LOGIN_WINDOW_SECONDS:60}"}
+    login-account: {requests: 20, seconds: 60}
     routes:
       # movies
       "[POST /api/v1/movies/all]": {requests: 240, seconds: 60}
@@ -77,9 +77,17 @@ app:
       "[POST /api/v1/admin/providers/{id}/test]": {requests: 90, seconds: 60}
 
       # admin/videos
-      "[GET /api/v1/admin/videos/preview]": {requests: 90, seconds: 60}
       "[POST /api/v1/admin/videos/preview]": {requests: 90, seconds: 60}
       "[POST /api/v1/admin/videos/upload]": {requests: 20, seconds: 60}
+
+      # comments
+      "[POST /api/v1/comments/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/comments]": {requests: 60, seconds: 60}
+      "[PUT /api/v1/comments/{id}]": {requests: 60, seconds: 60}
+      "[DELETE /api/v1/comments/{id}]": {requests: 60, seconds: 60}
+      "[POST /api/v1/admin/comments/all]": {requests: 240, seconds: 60}
+      "[GET /api/v1/admin/comments/{id}]": {requests: 240, seconds: 60}
+      "[DELETE /api/v1/admin/comments/{id}]": {requests: 90, seconds: 60}
 
       # files
       "[DELETE /api/v1/files/{id}]": {requests: 90, seconds: 60}
@@ -87,6 +95,6 @@ app:
       "[POST /api/v1/files/upload/multi]": {requests: 20, seconds: 60}
 
       # auth
-      "[POST /api/v1/auth/login]": {requests: "${LOGIN_LIMIT:20}", seconds: "${LOGIN_WINDOW_SECONDS:60}"}
+      "[POST /api/v1/auth/login]": {requests: 20, seconds: 60}
       "[POST /api/v1/auth/refresh]": {requests: 60, seconds: 60}
       "[POST /api/v1/auth/logout]": {requests: 60, seconds: 60}

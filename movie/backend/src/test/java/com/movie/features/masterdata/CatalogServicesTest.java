@@ -36,6 +36,8 @@ import org.mapstruct.factory.Mappers;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.SliceImpl;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
@@ -45,6 +47,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Function;
 
 /** Movie service rules, thumbnail & video mapping, catalog read repository, and public catalog. */
 class CatalogServicesTest {
@@ -87,25 +90,22 @@ class CatalogServicesTest {
                             args -> {
                                 @SuppressWarnings("unchecked")
                                 var callback =
-                                        (java.util.function.Function<
-                                                        org.springframework.data.jpa.repository
-                                                                        .JpaSpecificationExecutor
+                                        (Function<
+                                                        JpaSpecificationExecutor
                                                                         .SpecificationFluentQuery<
                                                                 Movie>,
                                                         ?>)
                                                 args[1];
                                 var query =
                                         Fake.of(
-                                                        org.springframework.data.jpa.repository
-                                                                .JpaSpecificationExecutor
+                                                        JpaSpecificationExecutor
                                                                 .SpecificationFluentQuery.class)
                                                 .on(
                                                         "slice",
                                                         sliceArgs -> {
                                                             var page = (Pageable) sliceArgs[0];
                                                             pages.add(page);
-                                                            return new org.springframework.data
-                                                                    .domain.SliceImpl<>(
+                                                            return new SliceImpl<>(
                                                                     List.copyOf(stored.values()),
                                                                     page,
                                                                     false);

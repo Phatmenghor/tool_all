@@ -8,6 +8,8 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+import org.hibernate.annotations.Formula;
+
 @Getter
 @Setter
 @Entity
@@ -17,7 +19,7 @@ public class Role extends BaseUUIDEntity {
     private String name;
     private String description;
 
-    @org.hibernate.annotations.Formula(
+    @Formula(
             "(select count(*) from users u where u.role=code and not u.is_deleted)")
     private long userCount;
 }

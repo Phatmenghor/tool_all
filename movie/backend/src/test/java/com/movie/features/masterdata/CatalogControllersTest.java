@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
+import com.movie.exception.ApiException;
 import com.movie.features.masterdata.controller.AdminCategoryController;
 import com.movie.features.masterdata.controller.AdminGroupController;
 import com.movie.features.masterdata.controller.AdminMovieController;
@@ -82,7 +83,7 @@ class CatalogControllersTest {
     }
 
     private static ResponseStatusException notFound() {
-        return com.movie.exception.ApiException.notFound("Record not found");
+        return ApiException.notFound("Record not found");
     }
 
     // ----- categories -----
@@ -366,7 +367,7 @@ class CatalogControllersTest {
         @Override
         public MovieResponse getMovie(UUID id) {
             if (MISSING_ID.equals(id))
-                throw com.movie.exception.ApiException.notFound(
+                throw ApiException.notFound(
                         "MOVIE_NOT_FOUND", "Record not found");
             return TestData.movie();
         }

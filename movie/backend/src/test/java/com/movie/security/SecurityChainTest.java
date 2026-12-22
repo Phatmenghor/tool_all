@@ -6,13 +6,17 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.movie.config.AdminProperties;
+import com.movie.config.SecurityProperties;
 import com.movie.exception.Errors;
 import com.movie.features.auth.repository.AccountRepository;
 import com.movie.features.auth.repository.AuthSessionRepository;
 import com.movie.security.jwt.JWTGenerator;
+import com.movie.shared.component.ApiCacheControlFilter;
 import com.movie.support.Fake;
 import com.movie.support.Jwt;
 import com.movie.support.Mvc;
+import com.movie.support.Props;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -28,9 +32,12 @@ import org.springframework.context.annotation.Import;
 import org.springframework.context.support.PropertySourcesPlaceholderConfigurer;
 import org.springframework.core.env.MapPropertySource;
 import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.script.RedisScript;
 import org.springframework.mock.web.MockServletContext;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -39,9 +46,11 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 
 /** The real filter chain: public reads, authenticated routes and the token checks. */
@@ -99,13 +108,13 @@ class SecurityChainTest {
         }
 
         @Bean
-        com.movie.config.SecurityProperties securityProperties() {
-            return com.movie.support.Props.security();
+        SecurityProperties securityProperties() {
+            return Props.security();
         }
 
         @Bean
-        com.movie.config.AdminProperties adminProperties() {
-            var admin = new com.movie.config.AdminProperties();
+        AdminProperties adminProperties() {
+            var admin = new AdminProperties();
             admin.setEmail("a@b.co");
             admin.setPassword("secret1");
             return admin;
@@ -114,19 +123,19 @@ class SecurityChainTest {
         @Bean
         RedisRequestLimits limits() {
             return new RedisRequestLimits(
-                    new org.springframework.data.redis.core.StringRedisTemplate() {
+                    new StringRedisTemplate() {
                         @Override
                         public <T> T execute(
-                                org.springframework.data.redis.core.script.RedisScript<T> script,
-                                java.util.List<String> keys,
+                                RedisScript<T> script,
+                                List<String> keys,
                                 Object... args) {
                             @SuppressWarnings("unchecked")
                             T result = (T) Long.valueOf(RETRY.get());
                             return result;
                         }
                     },
-                    com.movie.support.Props.security(),
-                    com.movie.support.Props.rateLimits());
+                    Props.security(),
+                    Props.rateLimits());
         }
 
         @Bean
@@ -135,8 +144,8 @@ class SecurityChainTest {
         }
     }
 
-    private static final java.util.concurrent.atomic.AtomicLong RETRY =
-            new java.util.concurrent.atomic.AtomicLong();
+    private static final AtomicLong RETRY =
+            new AtomicLong();
 
     @BeforeEach
     void setUp() {
@@ -164,7 +173,7 @@ class SecurityChainTest {
         mvc =
                 MockMvcBuilders.webAppContextSetup(context)
                         .addFilters(
-                                new com.movie.shared.component.ApiCacheControlFilter(),
+                                new ApiCacheControlFilter(),
                                 context.getBean("springSecurityFilterChain", Filter.class))
                         .build();
     }
@@ -180,7 +189,7 @@ class SecurityChainTest {
     }
 
     private int status(
-            org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder request)
+            MockHttpServletRequestBuilder request)
             throws Exception {
         return mvc.perform(request).andReturn().getResponse().getStatus();
     }
@@ -254,7 +263,7 @@ class SecurityChainTest {
     void signedInViewersCanUploadProfileImages() throws Exception {
         ROLE.set(Optional.of("VIEWER"));
         for (String path :
-                java.util.List.of("/api/v1/files/upload", "/api/v1/files/upload/multi")) {
+                List.of("/api/v1/files/upload", "/api/v1/files/upload/multi")) {
             assertEquals(401, status(post(path)));
             assertEquals(200, status(post(path).header("Authorization", bearer())));
         }
@@ -263,7 +272,7 @@ class SecurityChainTest {
     @Test
     void regularAccountsCannotManageUsersOrMedia() throws Exception {
         ROLE.set(Optional.of("VIEWER"));
-        for (String path : java.util.List.of("/api/v1/admin/users", "/api/v1/files/upload")) {
+        for (String path : List.of("/api/v1/admin/users", "/api/v1/files/upload")) {
             var response =
                     mvc.perform(get(path).header("Authorization", bearer()))
                             .andReturn()
@@ -276,16 +285,17 @@ class SecurityChainTest {
     }
 
     @Test
-    void rejectedBrowserOriginsGetTheJsonEnvelope() throws Exception {
+    void anyBrowserOriginIsAllowed() throws Exception {
         var response =
                 mvc.perform(
                                 post("/api/v1/movies/all")
-                                        .header("Origin", "https://untrusted.example"))
+                                        .header("Origin", "https://any-client.example"))
                         .andReturn()
                         .getResponse();
-        assertEquals(403, response.getStatus());
-        assertEquals("no-store", response.getHeader("Cache-Control"));
-        assertEquals("ACCESS_DENIED", Mvc.body(response).path("data").path("errorCode").asText());
+        assertEquals(200, response.getStatus());
+        assertEquals(
+                "https://any-client.example", response.getHeader("Access-Control-Allow-Origin"));
+        assertEquals("true", response.getHeader("Access-Control-Allow-Credentials"));
     }
 
     @Test

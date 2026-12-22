@@ -12,12 +12,17 @@ import com.movie.features.auth.repository.AuthSessionRepository;
 import com.movie.security.jwt.JWTGenerator;
 
 import jakarta.servlet.DispatcherType;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import lombok.Value;
 
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -27,8 +32,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.DefaultCorsProcessor;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
 
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
@@ -41,7 +49,7 @@ public class Security {
     private static final int MAX_EMAIL_LENGTH = 254;
 
     /** The authenticated account and the session its access token belongs to. */
-    @lombok.Value
+    @Value
     public static class Principal implements java.security.Principal {
         long userId;
         UUID sessionId;
@@ -70,10 +78,9 @@ public class Security {
     }
 
     @Bean
-    CorsConfigurationSource corsConfigurationSource(SecurityProperties properties) {
+    CorsConfigurationSource corsConfigurationSource() {
         var configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(properties.getAllowedOrigins());
-        configuration.validateAllowCredentials();
+        configuration.setAllowedOriginPatterns(List.of("*"));
         configuration.setAllowedMethods(List.of("*"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
@@ -110,15 +117,15 @@ public class Security {
             CorsConfigurationSource corsConfigurationSource)
             throws Exception {
         String[] publicReads = {"/api/v1/movies/*", "/media/**"};
-        var cors = new org.springframework.web.filter.CorsFilter(corsConfigurationSource);
+        var cors = new CorsFilter(corsConfigurationSource);
         cors.setCorsProcessor(
-                new org.springframework.web.cors.DefaultCorsProcessor() {
+                new DefaultCorsProcessor() {
                     @Override
                     public boolean processRequest(
                             CorsConfiguration configuration,
-                            jakarta.servlet.http.HttpServletRequest request,
-                            jakarta.servlet.http.HttpServletResponse response)
-                            throws java.io.IOException {
+                            HttpServletRequest request,
+                            HttpServletResponse response)
+                            throws IOException {
                         if (super.processRequest(configuration, request, response)) return true;
                         errors.write(
                                 mapper,
@@ -130,14 +137,14 @@ public class Security {
 
                     @Override
                     protected void rejectRequest(
-                            org.springframework.http.server.ServerHttpResponse response) {}
+                            ServerHttpResponse response) {}
                 });
         return http.csrf(csrf -> csrf.disable()) // Bearer API; cookie endpoints require a custom
                 // header.
                 .addFilter(cors)
                 .addFilterAfter(
                         new ApiRateLimitFilter(limits, mapper, errors),
-                        org.springframework.web.filter.CorsFilter.class)
+                        CorsFilter.class)
                 .headers(headers -> headers.cacheControl(cache -> cache.disable()))
                 .sessionManagement(
                         config -> config.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -182,6 +189,7 @@ public class Security {
                                                 "/api/v1/auth/login",
                                                 "/api/v1/auth/refresh",
                                                 "/api/v1/auth/logout",
+                                                "/api/v1/comments/all",
                                                 "/api/v1/movies/all",
                                                 "/api/v1/movies/home",
                                                 "/api/v1/categories/all",
@@ -199,6 +207,7 @@ public class Security {
                                         .hasRole("ADMIN")
                                         .requestMatchers(
                                                 "/api/v1/admin/movies/**",
+                                                "/api/v1/admin/comments/**",
                                                 "/api/v1/admin/categories/**",
                                                 "/api/v1/admin/movie-types/**",
                                                 "/api/v1/admin/groups/**",
@@ -206,7 +215,7 @@ public class Security {
                                         .hasAnyRole("ADMIN", "EDITOR")
                                         .requestMatchers("/api/v1/admin/**")
                                         .denyAll()
-                                        .requestMatchers("/api/v1/users/**")
+                                        .requestMatchers("/api/v1/users/**", "/api/v1/comments/**")
                                         .authenticated()
                                         .anyRequest()
                                         .denyAll())

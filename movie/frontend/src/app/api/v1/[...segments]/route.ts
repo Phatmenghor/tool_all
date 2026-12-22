@@ -1,9 +1,9 @@
 import type { NextRequest } from "next/server";
-import { backend } from "@/catalog";
+import { getBackendApiUrl } from "@/config/env";
 import { proxy } from "@/lib/upstream-proxy";
 
 function route(request: NextRequest) {
-  return proxy(request, backend());
+  return proxy(request, getBackendApiUrl());
 }
 export {
   route as GET,

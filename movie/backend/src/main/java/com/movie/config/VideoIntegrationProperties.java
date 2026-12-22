@@ -95,7 +95,7 @@ public class VideoIntegrationProperties {
         private String egressProxyHost;
 
         @Min(1)
-        @jakarta.validation.constraints.Max(65535)
+        @Max(65535)
         private Integer egressProxyPort;
 
         @Min(1)

@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.client.RestClient.RequestHeadersSpec.ConvertibleClientHttpResponse;
 
 import java.io.IOException;
+import java.util.LinkedHashMap;
+import java.util.Set;
 
 /** Maps upstream API responses to Movie's exception contract without exposing upstream messages. */
 public final class UpstreamApiResponse {
@@ -43,7 +45,7 @@ public final class UpstreamApiResponse {
         var details = failure.getData();
         var httpStatus = HttpStatus.resolve(status);
         if (httpStatus == null
-                || !java.util.Set.of(
+                || !Set.of(
                                 HttpStatus.BAD_REQUEST,
                                 HttpStatus.NOT_FOUND,
                                 HttpStatus.CONFLICT,
@@ -69,7 +71,7 @@ public final class UpstreamApiResponse {
         }
 
         // Preserve field names while keeping upstream messages and details private.
-        var fields = new java.util.LinkedHashMap<String, String>();
+        var fields = new LinkedHashMap<String, String>();
         if (supplied != null)
             supplied.keySet().forEach(field -> fields.put(field, "Invalid value"));
         return new ApiException(httpStatus, code.name(), code.getMessage(), fields);

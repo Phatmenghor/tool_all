@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.movie.config.WebMvcConfig;
 import com.movie.exception.Errors;
 import com.movie.security.Security;
+import com.movie.shared.component.ApiCacheControlFilter;
 
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
@@ -28,7 +29,7 @@ public final class Mvc {
 
     public static MockMvc of(Object... controllers) {
         return MockMvcBuilders.standaloneSetup(controllers)
-                .addFilters(new com.movie.shared.component.ApiCacheControlFilter())
+                .addFilters(new ApiCacheControlFilter())
                 .setControllerAdvice(new Errors(), new WebMvcConfig())
                 .setCustomArgumentResolvers(new AuthenticationPrincipalArgumentResolver())
                 .build();

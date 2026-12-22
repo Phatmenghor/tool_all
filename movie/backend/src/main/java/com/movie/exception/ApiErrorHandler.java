@@ -15,6 +15,7 @@ import jakarta.validation.ElementKind;
 
 import lombok.extern.slf4j.Slf4j;
 
+import org.hibernate.exception.JDBCConnectionException;
 import org.springframework.context.MessageSourceResolvable;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -39,6 +40,7 @@ import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
@@ -47,6 +49,7 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.io.IOException;
+import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -83,7 +86,7 @@ public abstract class ApiErrorHandler extends ResponseEntityExceptionHandler {
                         ? explicit.getReason()
                         : null;
         if ("VALIDATION_FAILED".equals(code)
-                && request instanceof org.springframework.web.context.request.ServletWebRequest web
+                && request instanceof ServletWebRequest web
                 && "km".equals(web.getRequest().getLocale().getLanguage())) {
             fields = new LinkedHashMap<>(fields);
             fields.replaceAll((field, message) -> "សូមពិនិត្យតម្លៃដែលបានបញ្ចូល");
@@ -167,9 +170,9 @@ public abstract class ApiErrorHandler extends ResponseEntityExceptionHandler {
 
     private static boolean databaseUnavailable(Throwable failure) {
         for (Throwable cause = failure.getCause(); cause != null; cause = cause.getCause()) {
-            if (cause instanceof org.hibernate.exception.JDBCConnectionException
+            if (cause instanceof JDBCConnectionException
                     || cause instanceof DataAccessResourceFailureException
-                    || (cause instanceof java.sql.SQLException sql
+                    || (cause instanceof SQLException sql
                             && sql.getSQLState() != null
                             && sql.getSQLState().startsWith("08"))) {
                 return true;

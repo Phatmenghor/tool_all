@@ -39,6 +39,7 @@ class VideoIntegrationPropertiesTest {
     void honorsEnvironmentVariableNames() {
         try (var running =
                 context(
+                        "--spring.profiles.active=prod",
                         "--DAILYMOTION_CLIENT_ID=client",
                         "--DAILYMOTION_CLIENT_SECRET=secret",
                         "--DAILYMOTION_PLAYER_ID=player",
@@ -69,7 +70,9 @@ class VideoIntegrationPropertiesTest {
 
     @Test
     void anOutOfRangeValueFailsAtStartup() {
-        assertThrows(RuntimeException.class, () -> context("--PLAYBACK_MAX_RETRIES=99").close());
+        assertThrows(
+                RuntimeException.class,
+                () -> context("--spring.profiles.active=prod", "--PLAYBACK_MAX_RETRIES=99").close());
     }
 
     @Configuration(proxyBeanMethods = false)

@@ -1,10 +1,10 @@
 package com.movie.shared;
 
 import static com.movie.features.middleware.files.constant.FileHttp.MAX_IMAGE_PATH_LENGTH;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import com.movie.features.auth.dto.request.ProfileUpdate;
 import com.movie.features.auth.dto.request.UserCreate;
 import com.movie.features.auth.dto.request.UserUpdate;
@@ -134,7 +134,7 @@ class AuthRequestTest {
                     Set.of("description", "phoneNumber", "birthDate"),
                     paths(validator.validate(update)));
             assertThrows(
-                    com.fasterxml.jackson.databind.exc.InvalidFormatException.class,
+                    InvalidFormatException.class,
                     () ->
                             json.treeToValue(
                                     profile.deepCopy().put("status", "INVALID"), UserUpdate.class));

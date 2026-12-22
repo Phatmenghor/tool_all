@@ -6,6 +6,7 @@ import static com.movie.shared.constant.VideoConstants.MAX_VIDEO_URL_LENGTH;
 
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -25,7 +26,7 @@ public class MovieRequest {
     @NotNull
     @DecimalMin("0")
     @DecimalMax("10")
-    @jakarta.validation.constraints.Digits(integer = 2, fraction = 1)
+    @Digits(integer = 2, fraction = 1)
     BigDecimal rating;
 
     @Size(max = MAX_IMAGE_PATH_LENGTH)

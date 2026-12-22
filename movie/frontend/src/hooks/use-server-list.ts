@@ -15,7 +15,6 @@ import {
 // runs before paint in the browser, so a cached page replaces the loading state without a flash
 const useBeforePaint =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
-import { apiPost } from "@/utils/axios/api";
 import { getErrorMessage } from "@/lib/errors";
 import type { PaginationResponse } from "@/lib/api-contract";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
@@ -34,9 +33,10 @@ import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
 
 export type PagedData<T> = PaginationResponse<T>;
 
-interface Options<F extends Record<string, string>> {
+interface Options<T, F extends Record<string, string>> {
   /** POST endpoint taking { search, pageNo, pageSize, ...filters } and returning a paged response. */
   endpoint: string;
+  fetchPage: (params: Record<string, string | number | undefined>) => Promise<PagedData<T>>;
   pageSize?: number;
   locale?: "en" | "km";
   /** Initial filter values; "ALL" means "no filter". */
@@ -52,11 +52,12 @@ export function useServerList<
   F extends Record<string, string> = Record<string, string>,
 >({
   endpoint,
+  fetchPage,
   pageSize: defaultPageSize = 15,
   filters: initialFilters,
   idKey = "id",
   locale,
-}: Options<F>) {
+}: Options<T, F>) {
   const defaults = useMemo(
     () =>
       ({
@@ -179,10 +180,7 @@ export function useServerList<
     const id = ++requestId.current;
     setLoading(true);
     try {
-      const result = await apiPost<PagedData<T>, typeof params>(
-        endpoint,
-        params,
-      );
+      const result = await fetchPage(params);
       if (id === requestId.current) {
         setData(result);
         setError(undefined);
@@ -201,7 +199,7 @@ export function useServerList<
     } finally {
       if (id === requestId.current) setLoading(false);
     }
-  }, [endpoint, params]);
+  }, [endpoint, fetchPage, params]);
 
   // strict dedupe: fetch only when the normalized request key differs from the last one sent; reload() always fetches
   const paramsKey = JSON.stringify([endpoint, params]);

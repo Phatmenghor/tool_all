@@ -34,16 +34,18 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 
 class CatalogModelsTest {
-    private static final java.util.Set<String> PEERTUBE =
-            java.util.Set.of("https://peertube.example.org");
+    private static final Set<String> PEERTUBE =
+            Set.of("https://peertube.example.org");
 
     @Test
     void publicAdRoutesHaveNoHandlers() throws Exception {
@@ -81,7 +83,7 @@ class CatalogModelsTest {
             var invalidFields =
                     validator.validate(request).stream()
                             .map(violation -> violation.getPropertyPath().toString())
-                            .collect(java.util.stream.Collectors.toSet());
+                            .collect(Collectors.toSet());
             assertEquals(Set.of("image_url"), invalidFields);
         }
     }
@@ -173,7 +175,7 @@ class CatalogModelsTest {
         var created = service.createMovie(request);
         assertEquals(movieId, created.getId());
         assertEquals("Example Movie", created.getTitle());
-        assertEquals(new java.math.BigDecimal("7.5"), created.getRating());
+        assertEquals(new BigDecimal("7.5"), created.getRating());
 
         var fields = new HashSet<String>();
         new ObjectMapper().valueToTree(created).fieldNames().forEachRemaining(fields::add);

@@ -3,6 +3,7 @@ import {
   Film,
   FolderOpen,
   LayoutDashboard,
+  MessageSquare,
   Shield,
   Tags,
   Users,
@@ -85,6 +86,7 @@ export const SIDEBAR_MENU: MenuItem[] = [
         href: "/admin/groups",
         icon: FolderOpen,
       },
+      { title: "Comments", label: "comments.title", href: "/admin/comments", icon: MessageSquare },
       {
         title: "Video providers",
         label: "providers.title",

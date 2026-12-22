@@ -4,20 +4,18 @@ import { localizedMetadata } from "@/i18n/metadata";
 import { classificationText } from "@/lib/localized-catalog";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getClassifications, post, type Movie, type Category } from "@/catalog";
-import { MovieGrid } from "@/components/movie-ui";
-import { FeaturedBanner } from "@/components/featured-banner";
+import { fetchPublicMovieHome } from "@/features/movies/movies.service";
+import { fetchPublicCategories } from "@/features/categories/categories.service";
+import { MovieGrid } from "@/components/public/movie-ui";
+import { FeaturedBanner } from "@/components/public/featured-banner";
 
 export const generateMetadata = () => localizedMetadata("/", "navigation.home");
 export const dynamic = "force-dynamic";
 export default async function Page() {
   const { t, locale } = await getT();
   const [home, categories] = await Promise.all([
-    post<Record<"featured" | "trending" | "latest" | "top", Movie[]>>(
-      "/movies/home",
-      {},
-    ),
-    getClassifications<Category>("categories"),
+    fetchPublicMovieHome(),
+    fetchPublicCategories(),
   ]);
   const trendingGroup = home.trending[0]?.group_id;
   const sections = [

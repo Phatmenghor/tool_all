@@ -19,6 +19,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.ProxySelector;
 import java.net.URI;
 import java.net.UnknownHostException;
 import java.net.http.HttpClient;
@@ -26,11 +28,15 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublisher;
 import java.net.http.HttpRequest.BodyPublishers;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 @Slf4j
 @Component
@@ -58,8 +64,8 @@ public class VideoProviderHttp {
             proxyUploadClient = null;
         } else {
             var proxy =
-                    java.net.ProxySelector.of(
-                            java.net.InetSocketAddress.createUnresolved(
+                    ProxySelector.of(
+                            InetSocketAddress.createUnresolved(
                                     proxyHost, settings.getEgressProxyPort()));
             proxyHealthClient =
                     clientBuilder(Duration.ofMillis(settings.getHealthConnectTimeoutMs()))
@@ -168,14 +174,14 @@ public class VideoProviderHttp {
         var pending = client.sendAsync(request, body);
         try {
             long timeout = request.timeout().orElseThrow().toMillis();
-            return pending.get(timeout, java.util.concurrent.TimeUnit.MILLISECONDS);
-        } catch (java.util.concurrent.TimeoutException timeout) {
+            return pending.get(timeout, TimeUnit.MILLISECONDS);
+        } catch (TimeoutException timeout) {
             pending.cancel(true);
-            throw new java.net.http.HttpTimeoutException("Provider response timed out");
+            throw new HttpTimeoutException("Provider response timed out");
         } catch (InterruptedException interrupted) {
             pending.cancel(true);
             throw interrupted;
-        } catch (java.util.concurrent.ExecutionException failed) {
+        } catch (ExecutionException failed) {
             throw new IOException("Provider exchange failed", failed.getCause());
         }
     }

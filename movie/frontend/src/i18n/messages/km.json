@@ -1,4 +1,24 @@
 {
+  "comments": {
+    "title": "មតិយោបល់",
+    "entity": "មតិយោបល់",
+    "empty": "មិនទាន់មានមតិយោបល់ទេ។",
+    "placeholder": "សរសេរមតិយោបល់…",
+    "submit": "បង្ហោះមតិ",
+    "edit": "កែសម្រួល",
+    "save": "រក្សាទុក",
+    "cancel": "បោះបង់",
+    "delete": "លុប",
+    "signInToComment": "ចូលគណនីដើម្បីបញ្ចេញមតិ",
+    "loadMore": "បង្ហាញបន្ថែម",
+    "created": "បានបង្ហោះមតិ។",
+    "updated": "បានកែសម្រួលមតិ។",
+    "deleted": "បានលុបមតិ។",
+    "author": "អ្នកសរសេរ",
+    "movie": "ភាពយន្ត",
+    "content": "ខ្លឹមសារ",
+    "createdAt": "កាលបរិច្ឆេទបង្កើត"
+  },
   "common": {
     "search": "ស្វែងរក",
     "viewAll": "មើលទាំងអស់",
@@ -324,6 +344,9 @@
     "nextFeatured": "ភាពយន្តណែនាំបន្ទាប់"
   },
   "movies": {
+    "previewVideo": "មើលវីដេអូជាមុន",
+    "uploadVideo": "បង្ហោះឯកសារវីដេអូ",
+    "durationSeconds": "រយៈពេល (វិនាទី)",
     "title": "ភាពយន្ត",
     "entity": "ភាពយន្ត",
     "fieldTitle": "ចំណងជើង",
