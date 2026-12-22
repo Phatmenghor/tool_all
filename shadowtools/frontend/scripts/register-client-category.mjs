@@ -5,7 +5,7 @@
  * - adds/refreshes the category's slug list in src/tools/client/slugs.ts (every catalog slug minus --keep)
  * - adds the lazy loader `import("./<folder>").then((m) => m.<ENGINES_EXPORT>)` to src/tools/client/index.ts
  * - sets "strategy": "CLIENT_SIDE" for those slugs in shadowtools-backend/.../catalog/<category>.json (kept slugs stay SERVER_WORKER)
- * Then run scripts/generate-client-manifest.mjs and the worker's export_client_golden.py. */
+ * Then run scripts/generate-client-manifest.mjs and, if you need new golden files, the old worker's export_client_golden.py (git tag `worker-final`). */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

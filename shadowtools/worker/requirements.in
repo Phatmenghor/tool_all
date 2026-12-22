@@ -1,8 +1,0 @@
-fastapi
-uvicorn
-python-multipart
-python-pptx
-pymupdf
-lxml
-pytest
-httpx

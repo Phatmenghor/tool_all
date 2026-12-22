@@ -3,22 +3,6 @@
 # Profiles: (none) = ShadowTools tools stack, free-api = Free API, movie = ShadowMovies.
 # Every app uses the same database user (DB_USERNAME / DB_PASSWORD in .env) on its own database.
 services:
-  worker:
-    build: ./shadowtools/worker
-    restart: unless-stopped
-    environment:
-      WORKER_MAX_CONCURRENT_JOBS: "1"
-      WORKER_API_KEY: ${WORKER_API_KEY:?set WORKER_API_KEY (32+ chars) in .env}
-    # Untrusted uploads are processed here: keep it locked down.
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    cap_drop:
-      - ALL
-    mem_limit: 2g
-
   free-api:
     build: ./shadowtools/free-api
     profiles: ["free-api"]
@@ -48,9 +32,6 @@ services:
   backend:
     build: ./shadowtools/backend
     restart: unless-stopped
-    depends_on:
-      worker:
-        condition: service_healthy
     environment:
       FREE_BRIDGE: ${FREE_BRIDGE:-}
       FREE_INTERNAL_URL: http://free-api:8082
@@ -66,13 +47,10 @@ services:
       DB_USERNAME: ${DB_USERNAME:-postgres}
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (64+ chars) in .env}
-      WORKER_URL: http://worker:8090
-      WORKER_API_KEY: ${WORKER_API_KEY}
       IP_HASH_SALT: ${IP_HASH_SALT:?set IP_HASH_SALT in .env}
       # Per-IP limits (application-prod.yaml defaults). Raise them only for a local test stack.
       RATE_LIMIT_RPM: ${RATE_LIMIT_RPM:-240}
       RATE_LIMIT_AUTH_RPM: ${RATE_LIMIT_AUTH_RPM:-20}
-      RATE_LIMIT_JOBS_RPM: ${RATE_LIMIT_JOBS_RPM:-20}
       APP_ADMIN_EMAIL: ${APP_ADMIN_EMAIL:?set APP_ADMIN_EMAIL in .env}
       APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:?set APP_ADMIN_PASSWORD in .env}
       PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:3000}
@@ -83,8 +61,6 @@ services:
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-ShadowTools <noreply@shadowtools.local>}
       CORS_ALLOWED_ORIGINS: ${PUBLIC_SITE_URL:-http://localhost:3000}
-    volumes:
-      - shadowtools-results:/var/lib/shadowtools/results
     ports:
       - "${BACKEND_PORT:-8081}:8081"
 
@@ -145,9 +121,6 @@ services:
       MEDIA_MIDDLEWARE_URL: http://resource-storage:8081
     ports:
       - "127.0.0.1:${MOVIE_FRONTEND_PORT:-3300}:3000"
-
-volumes:
-  shadowtools-results:
 
 networks:
   default:
