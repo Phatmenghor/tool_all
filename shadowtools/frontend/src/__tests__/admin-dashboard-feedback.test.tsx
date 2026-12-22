@@ -30,6 +30,7 @@ const state = vi.hoisted(() => {
         daily30d: [], topTools: [{ toolSlug: "merge-pdf", toolName: "Merge PDF", count: 5, avgRating: 4.5 }], recent,
       },
     },
+    toolUsage: { stats: null, isStatsLoading: false, statsError: null, days: 30, includeTest: false },
     listCache: { views: {}, pages: {}, lastKeys: {} },
     recent,
   };

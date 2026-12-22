@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { AppGridSkeleton, AppLink, StatCard } from "@/components/custom";
 import { AreaChart, BarList, ChartCard, SegmentedBar, StackedBarChart, VIZ, shortDate } from "@/components/admin/charts";
+import { ToolUsageDashboard } from "@/components/admin/tool-usage-dashboard";
 import { FeedbackStatusBadge, StarRating } from "@/components/admin/feedback-badges";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { FEEDBACK_STATUS_META } from "@/lib/feedback";
@@ -114,6 +115,8 @@ export default function DashboardPage() {
         </button>
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
+
+      <ToolUsageDashboard />
 
       {/* KPI tiles */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">

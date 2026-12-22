@@ -32,11 +32,13 @@ interface Options<F extends Record<string, string>> {
   filters?: F;
   /** Field used to identify a row in ?q= (default "id"). */
   idKey?: string;
+  /** Last step before a request: reshape the body (e.g. one picked value into an array field). Keep it a stable reference. */
+  mapParams?: (params: Record<string, unknown>) => Record<string, unknown>;
 }
 
 type Base = { search: string; pageNo: number; pageSize: number };
 
-export function useServerList<T, F extends Record<string, string> = Record<string, string>>({ endpoint, pageSize: defaultPageSize = 15, filters: initialFilters, idKey = "id" }: Options<F>) {
+export function useServerList<T, F extends Record<string, string> = Record<string, string>>({ endpoint, pageSize: defaultPageSize = 15, filters: initialFilters, idKey = "id", mapParams }: Options<F>) {
   const defaults = useMemo(() => ({ search: "", pageNo: 1, pageSize: defaultPageSize, ...(initialFilters ?? {}), ...ROUTE_UI_DEFAULTS }) as Base & F & RouteUiState, []); // eslint-disable-line react-hooks/exhaustive-deps
   const committed = useRef<string>("");
   const uiRef = useRef<ReturnType<typeof useListUiState> | null>(null);
@@ -91,7 +93,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     const p: Record<string, unknown> = { search: trimmed, pageNo: page, pageSize };
     for (const [k, v] of Object.entries(filters)) p[k] = filterParam(v);
     if (uiState.sort) Object.assign(p, uiState.sort);
-    return p;
+    return mapParams ? mapParams(p) : p;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trimmed, page, pageSize, filters, JSON.stringify(uiState.sort ?? null)]);
 
@@ -176,6 +178,8 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     setFilter,
     clearFilters,
     reload: load,
+    /** The exact request body the list is using now (search, paging, filters, sort), e.g. for export or bulk delete. */
+    params,
     ui: uiState.ui,
     openAction: (a: UiAction, id?: string) => uiState.setUi(a, id),
     closeAction: uiState.closeUi,

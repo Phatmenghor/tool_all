@@ -1,5 +1,5 @@
 /* Application routes, grouped admin sidebar navigation, and breadcrumb helpers. */
-import { BarChart3, FolderTree, MessageSquareText, Megaphone, Settings, ShieldCheck, Users, Wrench, Home, LucideIcon } from "lucide-react";
+import { Activity, BarChart3, FolderTree, MessageSquareText, Megaphone, Settings, ShieldCheck, Users, Wrench, Home, LucideIcon } from "lucide-react";
 
 export const ROUTES = {
   PUBLIC: {
@@ -29,6 +29,7 @@ export const ROUTES = {
     ROLES: "/admin/roles",
     SETTINGS: "/admin/settings",
     FEEDBACK: "/admin/feedback",
+    TOOL_USAGE: "/admin/tool-usage",
     PROFILE: "/admin/profile",
   },
 } as const;
@@ -62,6 +63,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
       { title: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS, icon: Wrench },
     ],
   },
+  { title: "Tool usage", href: ROUTES.DASHBOARD.TOOL_USAGE, icon: Activity },
   { title: "Feedback", href: ROUTES.DASHBOARD.FEEDBACK, icon: MessageSquareText, badge: "feedbackUnread" },
   {
     title: "System",
@@ -86,6 +88,7 @@ const ADMIN_LABELS: Record<string, string> = {
   "/admin/catalogs": "Catalogs",
   "/admin/settings": "Settings",
   "/admin/feedback": "Feedback",
+  "/admin/tool-usage": "Tool usage logs",
   "/admin/profile": "My profile",
 };
 
