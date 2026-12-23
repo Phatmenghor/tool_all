@@ -407,7 +407,7 @@ class CatalogApiTest extends AbstractApiTest {
             assertThat(t.path("strategy").asText()).isEqualTo("CLIENT_SIDE");
             assertThat(t.path("usable").asBoolean()).isTrue();
         }
-        // kept Calculator Tools run client-side and stay usable without the worker
+        // Calculator Tools run client-side and stay usable (they are listed in the client manifest)
         for (String calcSlug :
                 new String[] {
                     "scientific-calculator",
