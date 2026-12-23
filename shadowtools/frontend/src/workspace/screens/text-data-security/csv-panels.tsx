@@ -3,7 +3,7 @@
 /* Panels for the CSV tools: pick or paste a file, see its first rows (click a column name to fill a setting), and read the result as a table. */
 import { Clipboard, Download, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AppButton, AppTextarea } from "@/components/custom";
+import { AppButton, AppTextarea, AppToggleButton } from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { OptionsForm } from "@/components/tools/options-form";
 import { detectDelimiter, parseCsvPreview } from "@/components/tools/tool-assist";
@@ -294,11 +294,11 @@ function CsvPreview({
             <span className="font-medium">{labelFor(targets[0])}</span>
           ) : (
             targets.map((n) => (
-              <button
+              <AppToggleButton
                 key={n}
                 type="button"
                 disabled={disabled}
-                aria-pressed={target === n}
+                active={target === n}
                 onClick={() => setTarget(n)}
                 data-testid={`csv-target-${n}`}
                 className={cn(
@@ -307,7 +307,7 @@ function CsvPreview({
                 )}
               >
                 {labelFor(n)}
-              </button>
+              </AppToggleButton>
             ))
           )}
         </div>
@@ -318,7 +318,8 @@ function CsvPreview({
             <tr>
               {Array.from({ length: cols }, (_, i) => (
                 <th key={i} className="whitespace-nowrap border-b border-border/60 p-1.5">
-                  <button
+                  <AppButton
+                    bare
                     type="button"
                     disabled={disabled || targets.length === 0}
                     onClick={() => pick(i)}
@@ -329,7 +330,7 @@ function CsvPreview({
                     )}
                   >
                     {nameOf(i)}
-                  </button>
+                  </AppButton>
                 </th>
               ))}
             </tr>

@@ -3,7 +3,7 @@
 /* Result views and one input panel for the JSON and developer families: a tree or table of the input JSON, a coloured change/validation report,
  * a picture or PDF preview, and a text box that can also open a binary file as Base64. */
 import { FileUp } from "lucide-react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppFileInput } from "@/components/custom";
 import { useMemo, useRef, type ReactNode } from "react";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -257,16 +257,12 @@ export function BinaryTextInput(p: LayoutProps) {
         />
       </div>
       <div className="flex shrink-0 items-center gap-2 border-t border-border/60 px-3 py-1.5 text-xs text-muted-foreground">
-        <input
+        <AppFileInput
           ref={fileRef}
-          type="file"
-          hidden
+          className="hidden"
           accept={accept}
           data-testid="binary-file-input"
-          onChange={(e) => {
-            void open(e.target.files?.[0]);
-            e.target.value = "";
-          }}
+          onFiles={(files) => void open(files[0])}
         />
         <AppButton type="button" variant="outline" size="sm" onClick={() => fileRef.current?.click()} data-testid="binary-file-open">
           <FileUp aria-hidden="true" />

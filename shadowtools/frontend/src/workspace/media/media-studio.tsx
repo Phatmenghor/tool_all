@@ -4,7 +4,7 @@
  * On a phone the settings open in a bottom sheet and Run sits in a bar under the stage. */
 import { ArrowDown, ArrowUp, FileAudio, FileVideo, Plus, RefreshCw, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppFileInput, AppToggleButton } from "@/components/custom";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { withDefaults, type OptionValues } from "@/components/tools/options-form";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -209,11 +209,11 @@ export function MediaStudio(props: LayoutProps) {
           {(["original", "result"] as const).map((k) => {
             const on = (k === "original") === original;
             return (
-              <button
+              <AppToggleButton
                 key={k}
                 type="button"
                 role="tab"
-                aria-selected={on}
+                active={on}
                 onClick={() =>
                   setView(
                     k === "original"
@@ -235,22 +235,17 @@ export function MediaStudio(props: LayoutProps) {
                 data-testid={`ab-${k}`}
               >
                 {t(k)}
-              </button>
+              </AppToggleButton>
             );
           })}
         </div>
       )}
-      <input
+      <AppFileInput
         ref={picker}
-        type="file"
-        className="sr-only"
         tabIndex={-1}
         multiple={rules.max > 1}
         accept={accept.includes("*") ? undefined : accept.join(",")}
-        onChange={(e) => {
-          addFiles(Array.from(e.target.files ?? []));
-          e.target.value = "";
-        }}
+        onFiles={addFiles}
         data-testid="media-add-input"
       />
       {(rules.max > 1 ? files.length < rules.max : true) && (
@@ -301,7 +296,8 @@ export function MediaStudio(props: LayoutProps) {
                 data-testid={`media-file-${i}`}
               >
                 {cfg.merge && <span className="w-4 text-center tabular-nums text-zinc-400">{i + 1}</span>}
-                <button
+                <AppButton
+                  bare
                   type="button"
                   onClick={() => selectFile(i)}
                   className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
@@ -312,10 +308,11 @@ export function MediaStudio(props: LayoutProps) {
                     {f.name}
                   </span>
                   <span className="shrink-0 tabular-nums text-zinc-400">{formatBytes(f.size)}</span>
-                </button>
+                </AppButton>
                 {cfg.merge && (
                   <>
-                    <button
+                    <AppButton
+                      bare
                       type="button"
                       aria-label={t("moveEarlier")}
                       title={t("moveEarlier")}
@@ -325,8 +322,9 @@ export function MediaStudio(props: LayoutProps) {
                       data-testid={`media-up-${i}`}
                     >
                       <ArrowUp className="h-3.5 w-3.5" aria-hidden />
-                    </button>
-                    <button
+                    </AppButton>
+                    <AppButton
+                      bare
                       type="button"
                       aria-label={t("moveLater")}
                       title={t("moveLater")}
@@ -336,10 +334,11 @@ export function MediaStudio(props: LayoutProps) {
                       data-testid={`media-down-${i}`}
                     >
                       <ArrowDown className="h-3.5 w-3.5" aria-hidden />
-                    </button>
+                    </AppButton>
                   </>
                 )}
-                <button
+                <AppButton
+                  bare
                   type="button"
                   aria-label={`${t("remove")} ${f.name}`}
                   title={t("remove")}
@@ -349,7 +348,7 @@ export function MediaStudio(props: LayoutProps) {
                   data-testid={`media-remove-${i}`}
                 >
                   <X className="h-3.5 w-3.5" aria-hidden />
-                </button>
+                </AppButton>
               </li>
             );
           })}

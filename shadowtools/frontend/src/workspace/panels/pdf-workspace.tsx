@@ -5,7 +5,7 @@
  * Every engine is the same one the previous page used, so output is identical. */
 import { AlertTriangle, ArrowDown, ArrowUp, Eye, Loader2, LockOpen, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
-import { AppAlert, AppAlertTitle, AppButton } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppButton, AppFileInput, AppToggleButton } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { AdminTestFilesModal } from "@/components/tools/admin-test-files-modal";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -163,19 +163,14 @@ export function PdfWorkspace(props: LayoutProps) {
             onDrop={onDrop}
             testId="batch-pdf-dropzone"
           >
-            <input
+            <AppFileInput
               ref={fileInput}
               data-testid="batch-pdf-file-input"
-              type="file"
               accept={config.accept}
               multiple={b.maxFiles > 1}
               disabled={b.busy}
               tabIndex={-1}
-              className="sr-only"
-              onChange={(e) => {
-                void b.addFiles(Array.from(e.target.files ?? []));
-                e.target.value = "";
-              }}
+              onFiles={(files) => void b.addFiles(files)}
             />
           </UploadDropArea>
           {previewMode && (
@@ -501,11 +496,11 @@ export function PdfWorkspace(props: LayoutProps) {
   } else pagesBody = gridAndBig("view");
 
   const tabButton = (id: "pages" | "result", label: string, disabled?: boolean) => (
-    <button
+    <AppToggleButton
       key={id}
       type="button"
       role="tab"
-      aria-selected={tab === id}
+      active={tab === id}
       disabled={disabled}
       onClick={() => setTab(id)}
       data-testid={`right-tab-${id}`}
@@ -515,7 +510,7 @@ export function PdfWorkspace(props: LayoutProps) {
       )}
     >
       {label}
-    </button>
+    </AppToggleButton>
   );
 
   const output = (

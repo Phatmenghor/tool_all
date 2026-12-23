@@ -2,7 +2,7 @@
 
 /* Dark studio controls generated from a tool's option schema: sliders for bounded numbers, segmented buttons and chips for choices, switches, colours. */
 import { RotateCcw } from "lucide-react";
-import { AppButton, AppInput } from "@/components/custom";
+import { AppButton, AppInput, AppSelect, AppSwitch } from "@/components/custom";
 import { useId } from "react";
 import { isFieldHidden, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -38,6 +38,9 @@ export const eff = (f: OptionField, values: OptionValues) => {
   const v = values[f.name];
   return v === undefined || v === "" ? f.default : v;
 };
+
+/** Stand-in for an empty option value, which the themed select cannot hold. */
+const EMPTY = "__empty__";
 
 const fieldBox =
   "w-full rounded-md border border-white/10 bg-white/[0.06] px-2 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50";
@@ -117,26 +120,14 @@ function FieldControl({
         <label htmlFor={id} className="min-w-0 flex-1 text-xs font-medium leading-snug text-zinc-300">
           {L.label(f)}
         </label>
-        <button
+        <AppSwitch
           id={id}
-          type="button"
-          role="switch"
-          aria-checked={on}
+          checked={on}
           disabled={disabled}
           data-testid={`opt-${f.name}`}
-          onClick={() => onChange(f.name, !on)}
-          className={cn(
-            "relative h-6 w-11 shrink-0 rounded-full border border-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50 motion-reduce:transition-none",
-            on ? "bg-primary" : "bg-white/15",
-          )}
-        >
-          <span
-            className={cn(
-              "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all motion-reduce:transition-none",
-              on ? "left-[22px]" : "left-0.5",
-            )}
-          />
-        </button>
+          onCheckedChange={(next) => onChange(f.name, next)}
+          className={on ? undefined : "bg-white/15"}
+        />
       </div>
     );
   } else if (f.type === "number") {
@@ -215,20 +206,15 @@ function FieldControl({
             ))}
           </div>
         ) : (
-          <select
+          <AppSelect
             id={id}
             disabled={disabled}
-            value={String(value ?? "")}
+            value={String(value ?? "") || EMPTY}
             data-testid={`opt-${f.name}`}
-            onChange={(e) => onChange(f.name, e.target.value)}
-            className={fieldBox}
-          >
-            {opts.map((o) => (
-              <option key={o.value} value={o.value} className="bg-zinc-900">
-                {L.option(o)}
-              </option>
-            ))}
-          </select>
+            onValueChange={(next) => onChange(f.name, next === EMPTY ? "" : next)}
+            options={opts.map((o) => ({ value: String(o.value) || EMPTY, label: L.option(o) }))}
+            className="w-full max-w-none"
+          />
         )}
       </>
     );
@@ -306,7 +292,8 @@ export function Chip({
   title?: string;
 }) {
   return (
-    <button
+    <AppButton
+      bare
       type="button"
       role={role}
       aria-checked={role === "radio" ? Boolean(active) : undefined}
@@ -321,6 +308,6 @@ export function Chip({
       )}
     >
       {children}
-    </button>
+    </AppButton>
   );
 }

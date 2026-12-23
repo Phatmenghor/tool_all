@@ -151,7 +151,8 @@ export function PdfResultsPanel({ results, sources, zipping, onDownloadAll, onEr
               data-testid={`client-result-row-${idx}`}
             >
               <FileText className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              <button
+              <AppButton
+                bare
                 type="button"
                 onClick={() => setSelected(idx)}
                 className="min-w-0 flex-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
@@ -169,7 +170,7 @@ export function PdfResultsPanel({ results, sources, zipping, onDownloadAll, onEr
                   {r.kind === "file" ? ` · ${r.mimeLabel}${r.summary ? ` · ${r.summary}` : ""}` : ""}
                   {r.kind === "images" ? ` · ${r.images.length} ${r.unitLabel ?? t("pdfws.renderedPages")}` : ""}
                 </p>
-              </button>
+              </AppButton>
               <div className="flex shrink-0 items-center gap-1">
                 {r.kind === "file" && (
                   <AppButton

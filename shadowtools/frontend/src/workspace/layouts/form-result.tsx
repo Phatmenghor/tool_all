@@ -16,6 +16,7 @@ import { StatusContent } from "../panels/status-content";
 import { ToolbarControls } from "../panels/toolbar";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
 import { useMediaQuery, MOBILE_QUERY } from "../hooks/use-media-query";
+import { AppButton } from "@/components/custom";
 
 /** Layout with an option form and a result view. */
 export function FormResultLayout(props: LayoutProps) {
@@ -42,18 +43,20 @@ export function FormResultLayout(props: LayoutProps) {
                 <>
                   <span className="text-xs text-muted-foreground">{t("studio.examples")}</span>
                   {examples.map((ex, i) => (
-                    <button
+                    <AppButton
+                      bare
                       key={ex.label}
                       type="button"
                       onClick={() => applyExample(i)}
                       className="h-7 rounded-full bg-primary/10 px-3 text-xs font-medium text-primary outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-primary/40"
                     >
                       {ex.label}
-                    </button>
+                    </AppButton>
                   ))}
                 </>
               ) : (
-                <button
+                <AppButton
+                  bare
                   type="button"
                   onClick={() => onSample?.()}
                   data-testid="workspace-try-example"
@@ -61,7 +64,7 @@ export function FormResultLayout(props: LayoutProps) {
                 >
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   {t("studio.trySample")}
-                </button>
+                </AppButton>
               )}
             </div>
           )}

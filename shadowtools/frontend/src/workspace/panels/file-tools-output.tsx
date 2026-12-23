@@ -17,6 +17,7 @@ import { saveBlobAs } from "@/lib/download";
 import { BatchResults } from "./batch-results";
 import { PaneFrame } from "./pane-frame";
 import { ResultPane } from "./result-pane";
+import { AppButton, AppToggleButton } from "@/components/custom";
 
 export type FileToolsMode =
   /** The zip you drop is the thing to look at (ZIP Inspector, Extract ZIP): the tree shows it before you run. */
@@ -174,11 +175,11 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
     <div className="flex h-full min-h-0 flex-col bg-background" data-testid="file-tools-output" data-result-pane>
       <div role="tablist" className="flex min-h-9 shrink-0 items-center gap-1 border-b border-border/60 bg-muted/20 px-2 py-1">
         {tabs.map((x) => (
-          <button
+          <AppToggleButton
             key={x.id}
             type="button"
             role="tab"
-            aria-selected={active === x.id}
+            active={active === x.id}
             onClick={() => setTab(x.id)}
             data-testid={`output-tab-${x.id}`}
             className={cn(
@@ -187,7 +188,7 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
             )}
           >
             {x.label}
-          </button>
+          </AppToggleButton>
         ))}
       </div>
       {active === "result" && sizeStrip}

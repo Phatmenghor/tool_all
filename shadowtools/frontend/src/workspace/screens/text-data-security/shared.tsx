@@ -2,7 +2,7 @@
 
 /* Small building blocks shared by the text, CSV and security screens. */
 import { Check, Copy, Eye, EyeOff, Send } from "lucide-react";
-import { AppButton, AppInput } from "@/components/custom";
+import { AppButton, AppInput, AppToggleButton } from "@/components/custom";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -95,11 +95,11 @@ export function ChoiceToggle({
         {(field.options ?? []).map((o) => {
           const on = value === o.value;
           return (
-            <button
+            <AppToggleButton
               key={o.value}
               type="button"
               role="radio"
-              aria-checked={on}
+              active={on}
               disabled={disabled}
               onClick={() => onChange(o.value)}
               data-testid={`choice-${field.name}-${o.value}`}
@@ -109,7 +109,7 @@ export function ChoiceToggle({
               )}
             >
               {(kh && o.labelKh?.trim() ? o.labelKh : o.label) || o.value}
-            </button>
+            </AppToggleButton>
           );
         })}
       </div>

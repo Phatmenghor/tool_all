@@ -3,7 +3,7 @@
 /* The settings side of the studio: live-preview controls, the tool's own option form, and the Run / progress area. */
 import { AlertTriangle, FlipHorizontal2, FlipVertical2, RotateCcw, RotateCw, Sparkles, X } from "lucide-react";
 import { useMemo } from "react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppToggleButton } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { OptionsForm, withDefaults, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -99,12 +99,12 @@ export function QuickControls({ t, cfg, values, onChange, disabled, keepLength }
         <div className="space-y-2">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("speed")}>
             {chips.map((c) => (
-              <button
+              <AppToggleButton
                 key={c}
                 type="button"
                 disabled={disabled}
                 onClick={() => set({ speed: c })}
-                aria-pressed={speed === c}
+                active={speed === c}
                 className={cn(
                   "rounded-full border px-2.5 py-1 text-xs tabular-nums transition",
                   speed === c
@@ -114,7 +114,7 @@ export function QuickControls({ t, cfg, values, onChange, disabled, keepLength }
                 data-testid={`speed-chip-${c}`}
               >
                 {c}x
-              </button>
+              </AppToggleButton>
             ))}
           </div>
           <Slider

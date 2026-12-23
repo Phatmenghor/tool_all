@@ -3,6 +3,7 @@
 /* Pane frame with a thin header, plus the small action button used in pane headers. */
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { AppButton } from "@/components/custom";
 
 /** One pane: a thin header (label left, actions right) over its content. */
 export function PaneFrame({
@@ -39,7 +40,8 @@ export const PaneButton = forwardRef<
   { icon: ReactNode; children: ReactNode; testId?: string; pressed?: boolean } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">
 >(function PaneButton({ icon, children, testId, pressed, className, ...rest }, ref) {
   return (
-    <button
+    <AppButton
+      bare
       ref={ref}
       type="button"
       aria-pressed={pressed}
@@ -53,6 +55,6 @@ export const PaneButton = forwardRef<
     >
       {icon}
       <span className="sr-only sm:not-sr-only [@container(max-width:440px)]:sr-only">{children}</span>
-    </button>
+    </AppButton>
   );
 });

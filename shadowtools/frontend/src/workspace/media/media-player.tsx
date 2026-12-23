@@ -11,6 +11,7 @@ import { clamp, clockLabel } from "./media-utils";
 import { TimelineTrim, type TimelineFade } from "./timeline-trim";
 import { useFilmstrip } from "./timeline-filmstrip";
 import { useWaveform } from "./waveform-data";
+import { AppButton, AppToggleButton } from "@/components/custom";
 
 export interface PreviewEffects {
   speed: number;
@@ -397,7 +398,8 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
 
       {!isImage && (
         <div className="flex items-center gap-2 rounded-xl bg-zinc-900 px-2.5 py-1.5" data-testid="transport">
-          <button
+          <AppButton
+            bare
             type="button"
             onClick={toggle}
             disabled={disabled || !dur}
@@ -407,7 +409,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
             data-testid="stage-play"
           >
             {playing ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4 translate-x-px" aria-hidden />}
-          </button>
+          </AppButton>
           <p className="min-w-0 text-xs tabular-nums text-zinc-300" data-testid="stage-time">
             {clockLabel(shown)} <span className="text-zinc-400">/ {dur ? clockLabel(dur) : "–"}</span>
           </p>
@@ -419,10 +421,10 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
             </p>
           )}
           <div className="ml-auto flex items-center gap-1.5">
-            <button
+            <AppToggleButton
               type="button"
               onClick={() => setLoop((v) => !v)}
-              aria-pressed={loop}
+              active={loop}
               aria-label={t("loop")}
               title={t("loop")}
               className={cn(
@@ -432,18 +434,18 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
               data-testid="stage-loop"
             >
               <Repeat className="h-4 w-4" aria-hidden />
-            </button>
-            <button
+            </AppToggleButton>
+            <AppToggleButton
               type="button"
               onClick={() => setUserMuted((v) => !v)}
-              aria-pressed={userMuted}
+              active={userMuted}
               aria-label={userMuted ? t("unmute") : t("mute")}
               title={userMuted ? t("unmute") : t("mute")}
               className="grid h-8 w-8 place-items-center rounded-lg text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
               data-testid="stage-mute"
             >
               {mutedNow ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
-            </button>
+            </AppToggleButton>
             <input
               type="range"
               min={0}

@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { TableData } from "../lib/json-views";
+import { AppButton } from "@/components/custom";
 
 /** Sortable table view of tabular results. */
 export function TableView({ data, className }: { data: TableData; className?: string }) {
@@ -34,7 +35,8 @@ export function TableView({ data, className }: { data: TableData; className?: st
                 aria-sort={sort?.col === c ? (sort.dir === 1 ? "ascending" : "descending") : "none"}
                 className="sticky top-0 z-[1] border-b bg-muted p-0"
               >
-                <button
+                <AppButton
+                  bare
                   type="button"
                   onClick={() => setSort((s) => (s?.col === c ? (s.dir === 1 ? { col: c, dir: -1 } : null) : { col: c, dir: 1 }))}
                   className="flex w-full items-center gap-1 px-3 py-2 text-left text-xs font-medium hover:bg-muted-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40"
@@ -46,7 +48,7 @@ export function TableView({ data, className }: { data: TableData; className?: st
                     ) : (
                       <ArrowDown className="h-3 w-3" aria-hidden="true" />
                     ))}
-                </button>
+                </AppButton>
               </th>
             ))}
           </tr>

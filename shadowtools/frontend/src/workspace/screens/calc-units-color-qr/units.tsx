@@ -3,7 +3,7 @@
 /* Unit converters: a value with a From and a To unit and a swap button, a big answer, and a live table of the value in every unit. */
 import { ArrowLeftRight, Search } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
-import { AppInput, AppSelect } from "@/components/custom";
+import { AppButton, AppInput, AppSelect } from "@/components/custom";
 import { OptionsForm } from "@/components/tools/options-form";
 import { Label } from "@/components/ui/label";
 import type { OptionField } from "@/features/catalogs";
@@ -72,7 +72,8 @@ export function UnitInput(props: LayoutProps) {
             data-testid="unit-from"
           />
         </div>
-        <button
+        <AppButton
+          bare
           type="button"
           onClick={swap}
           aria-label={m("u.swapUnits")}
@@ -81,7 +82,7 @@ export function UnitInput(props: LayoutProps) {
           className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground outline-none transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none max-[459px]:rotate-90"
         >
           <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </AppButton>
         <div className="space-y-1.5">
           <Label htmlFor="unit-to" className="block text-xs font-medium text-foreground/80">
             {label(to)}

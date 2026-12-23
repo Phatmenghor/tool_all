@@ -92,7 +92,8 @@ export function PagesFilesGrid({ items, kind, activeId, onActive, onMove, onRemo
                 : "border-border",
           )}
         >
-          <button
+          <AppButton
+            bare
             type="button"
             className="block w-full text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
             onClick={() => onActive?.(it.id)}
@@ -109,7 +110,7 @@ export function PagesFilesGrid({ items, kind, activeId, onActive, onMove, onRemo
             ) : (
               <ImageThumb file={it.file} />
             )}
-          </button>
+          </AppButton>
           <span className="absolute left-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-foreground/80 px-1 text-[11px] font-semibold tabular-nums text-background">
             {idx + 1}
           </span>

@@ -2,7 +2,7 @@
 
 /* One text input: the code editor, an empty-state card with a sample and file upload, and the usual header actions. */
 import { Braces, Eraser, FileUp, Minimize2, Sparkles } from "lucide-react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppFileInput } from "@/components/custom";
 import { useRef } from "react";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -113,15 +113,11 @@ export function InputEditor({
         aria-label={label}
         aria-describedby={err || tooLong ? `ws-input-${id}-note` : undefined}
       />
-      <input
+      <AppFileInput
         ref={fileRef}
-        type="file"
-        hidden
+        className="hidden"
         accept=".txt,.json,.csv,.tsv,.xml,.yaml,.yml,.md,.html,.sql,.log,.js,.ts,text/*,application/json"
-        onChange={(e) => {
-          void onFile(e.target.files?.[0]);
-          e.target.value = "";
-        }}
+        onFiles={(files) => void onFile(files[0])}
       />
       {empty && !disabled && (
         <div
