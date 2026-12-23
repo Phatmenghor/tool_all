@@ -80,3 +80,13 @@ Docker frontend build failure (renamed constant in the manifest script); free-ap
 - Remaining English: thrown error messages inside the PDF/office/engine code (`src/tools/pdf|engines|office`, ~50 lines) and catalog/engine-provided text.
 - Remaining by design: `app/global-error.tsx` raw button; `AppCodeEditor` overlay editor stays a workspace component; ~120 lint rules suppressed with a one-line reason (React Compiler false positives or intentional reset-on-input patterns).
 - Not re-done: backend tests (backend unchanged), hand checks in Khmer/tablet/dark for every tool, real phone/Safari/Firefox.
+
+## Final pass (final build, 2026-12-23)
+
+- Merged: translated engine messages (712 `engineErrors.*` keys), hand verification of 22 tools (2 bugs fixed), Khmer/tablet/dark pass (catalog-text lookup, select truncation). `tsc`, `eslint --max-warnings 0`, Prettier clean; 1,559 frontend tests (130 files) pass.
+- Page-load sweep, 292 tools, desktop-light + phone-dark: 584 loads, 0 problems.
+- Per-tool result check (browser, sample or fixture + action button): 287 of 291 pass, 0 console errors. The 4 others: `barcode-scanner` and `qr-code-scanner` (hand-verified PASS with real codes), `json-to-excel` and `json-to-pdf` (my script missed their Run button; a manual run produced a valid .xlsx and .pdf).
+- Re-checks after rebuild: `excel-to-json` sheet `Nope` -> "No sheet called 'Nope'. This workbook has: Sales, People."; `filter-csv-rows` city equals `Kampot` keeps Dan. Both PASS.
+- Khmer spot check (12 tools x 6 viewport/theme combos): 0 overflow, 0 console errors. Option labels are now Khmer. Still English in Khmer: some field labels not in the catalog lookup (e.g. "Security", "Password", "Area"), supplied example text (names, cities), and guide sentences that embed English option names (backend seed `tool-content-seed.json`/V51). The full per-tool Khmer list is in `docs/KHMER_TABLET_DARK_REPORT.md`; the 123 "re-check" tools there were not all re-run.
+- Known: image editor at 768 wide has a 4th tab cut off at the edge (scrolls); about 10 catalog-text lookups collide on case-only variants.
+- Not done: real phone/Safari/Firefox testing; backend tests not re-run (backend unchanged); pushing (left to the owner).
