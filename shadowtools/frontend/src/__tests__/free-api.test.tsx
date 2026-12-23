@@ -86,14 +86,12 @@ it("creates a key with the 7 day default and shows the secret once", async () =>
     totalRequests: 0,
     records: 0,
   };
-  const get = vi
-    .spyOn(axios.Axios.prototype, "request")
-    .mockImplementation(async (config) => ({
-      status: 200,
-      headers: {},
-      config,
-      data: { data: config.method === "post" ? { ...key, secret: "top-secret-value" } : [] },
-    }));
+  const get = vi.spyOn(axios.Axios.prototype, "request").mockImplementation(async (config) => ({
+    status: 200,
+    headers: {},
+    config,
+    data: { data: config.method === "post" ? { ...key, secret: "top-secret-value" } : [] },
+  }));
   show(<FreeApi tab="my-keys" kh={false} />);
   fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "demo" } });
   expect((screen.getByLabelText("Retention") as HTMLSelectElement).value).toBe("7");

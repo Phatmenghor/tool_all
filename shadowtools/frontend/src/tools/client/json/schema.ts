@@ -298,14 +298,12 @@ function libSchema(
       : t.k === "obj"
         ? obj(
             t.name,
-            classes
-              .get(t.name)!
-              .fields.map((f) => ({
-                key: f.key,
-                code: nul(t2(f.type, pad + c.ind)) && (f.nullable ? nul(t2(f.type, pad + c.ind)) : t2(f.type, pad + c.ind)),
-                optional: f.optional,
-                nullable: f.nullable,
-              })),
+            classes.get(t.name)!.fields.map((f) => ({
+              key: f.key,
+              code: nul(t2(f.type, pad + c.ind)) && (f.nullable ? nul(t2(f.type, pad + c.ind)) : t2(f.type, pad + c.ind)),
+              optional: f.optional,
+              nullable: f.nullable,
+            })),
             pad,
           )
         : p[t.k];
