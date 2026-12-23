@@ -21,12 +21,14 @@ app/<route>/page.tsx        thin page: picks the feature container, nothing else
 - **Models:** request, response and filter types live in `store/models` (or `<feature>.model.ts`). No `any`; use `unknown` and narrow. Component props are typed interfaces named `<Component>Props`.
 - Simple CRUD screens may use `useServerList` plus a service; anything with shared or cached state uses a slice.
 
-## 2. Shared components (reuse first, create second)
+## 2. Shared components (reuse first, extend second, create third)
 
-- Use `@/components/custom` (`AppButton`, `AppInput`, `AppSelect`, `AppTextarea`, `AppCheckboxField`, `AppModal`, `AppBadge`, `AppAlert`, `AppCard`, `AppLink`, ...), `@/components/button` (`ActionButton`), `@/components/shared/form-field` (`TextField`, `SelectField`, `TextAreaField`, ...), `@/components/shared/modal`, `@/components/shared/common/data-table`.
-- **No raw `<button>`, `<input>`, `<select>`, `<textarea>` in pages, features or workspace screens.** Use the shared component. If a needed variant does not exist (icon-only button, link-style button, chip/toggle, tab button, labelled field with hint and error), add it ONCE to `components/custom` with typed props, export it from `components/custom/index.ts`, and reuse it everywhere. Do not make a private copy in a feature.
-- Raw elements are allowed only inside `components/custom`, `components/ui` and genuinely special DOM (file input behind a dropzone, canvas, contenteditable).
-- Styling: Tailwind utility classes and the design tokens already in use; no inline `style` except for computed values.
+- **Every UI element comes from the shared set**, not only buttons and inputs: select, multi-select, combobox, textarea, checkbox, radio, switch, slider, date/time pickers, color input, tabs, segmented bar, chips, badges, cards, alerts, modals and confirm dialogs, dropdown menus, tooltips, popovers, tables and pagination, skeletons, progress, empty states, page headers, links, icons, images. Use `@/components/custom` (`App*`), `@/components/button` (`ActionButton`), `@/components/shared/form-field`, `@/components/shared/modal`, `@/components/shared/common/data-table`, `@/components/ui` (only inside the `App*` wrappers).
+- **If a component is missing, add it once.** Put it in `components/custom` with typed props, `forwardRef` where it wraps a DOM element, accessible labels, a one-line header comment, a small test, and export it from `components/custom/index.ts`. Never keep a private copy inside a feature.
+- **If a component lacks a prop you need, add the prop to the shared component** (optional, backwards compatible, default = current behaviour) and use it. Do not fork the component or wrap it in a one-off in your feature. Check the existing call sites still render the same (run their tests).
+- **No raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, hand-built tab bars, switches, tooltips, modals or badges in pages, features or workspace screens.** Raw elements are allowed only inside `components/custom`, `components/ui` and genuinely special DOM (the file input behind a dropzone, canvas, contenteditable).
+- Styling: Tailwind utility classes and the design tokens already in use; no inline `style` except computed values.
+- `docs/UI_KIT.md` lists every shared component with a usage example: update it when you add or change one.
 
 ## 3. Translation (English + Khmer)
 
