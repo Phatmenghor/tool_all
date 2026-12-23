@@ -1,6 +1,7 @@
 /* Shared helpers for the browser video tools: loads the media library on demand, opens a file, runs a
  * conversion with progress, and turns library problems into short messages a person can act on. */
 import { ClientToolError, FileOut } from "../shared/report";
+import { runtimeT } from "@/i18n/runtime";
 
 export type Mb = typeof import("mediabunny");
 export type MbInput = InstanceType<Mb["Input"]>;
@@ -18,7 +19,7 @@ let flacReady = false;
 /** Loads the media library once; refuses early in browsers that cannot encode video. */
 export async function loadMedia(): Promise<Mb> {
   if (typeof globalThis.VideoEncoder === "undefined" || typeof globalThis.AudioEncoder === "undefined") {
-    throw err("UNSUPPORTED_BROWSER", "This browser cannot process video. Use a recent Chrome, Edge, Firefox or Safari.");
+    throw err("UNSUPPORTED_BROWSER", runtimeT("engineErrors.video.thisBrowserCannotProcessVideoUse"));
   }
   mediaLib ??= import("mediabunny");
   return mediaLib;
@@ -44,7 +45,7 @@ export function parseTime(raw: unknown, label: string, fallback: number | null):
   if (!s) return fallback;
   const parts = s.split(":");
   if (parts.length > 3 || parts.some((p) => !/^\d+(\.\d+)?$/.test(p.trim()))) {
-    throw err("INVALID_TIME", `${label} must look like 90, 1:30 or 0:01:30.5.`);
+    throw err("INVALID_TIME", runtimeT("engineErrors.video.mustLookLike90130", { label }));
   }
   return parts.reduce((acc, p) => acc * 60 + Number(p), 0);
 }
@@ -90,20 +91,30 @@ export async function openVideo(mb: Mb, file: File, needVideo = true): Promise<V
   try {
     format = await input.getFormat();
   } catch {
-    throw err("INVALID_FILE", `${file.name} is not a video this browser can read. MP4, MOV, MKV, WEBM and M4V files work; AVI does not.`);
+    throw err("INVALID_FILE", runtimeT("engineErrors.video.isNotAVideoThisBrowser", { file: file.name }));
   }
   const vt = await input.getPrimaryVideoTrack();
   const at = await input.getPrimaryAudioTrack();
-  if (needVideo && !vt) throw err("NO_VIDEO", `${file.name} has no video picture.`);
+  if (needVideo && !vt) throw err("NO_VIDEO", runtimeT("engineErrors.video.hasNoVideoPicture", { file: file.name }));
   if (vt && !(await vt.canDecode()))
-    throw err("UNSUPPORTED_CODEC", `This browser cannot read the ${vt.codec ?? "video"} picture in ${file.name}.`);
+    throw err(
+      "UNSUPPORTED_CODEC",
+      runtimeT("engineErrors.video.thisBrowserCannotReadThePicture", { vt: vt.codec ?? "video", file: file.name }),
+    );
   const duration = await input.computeDuration();
   if (duration > MAX_DURATION_S)
-    throw err("MEDIA_TOO_LONG", `${file.name} is ${(duration / 60).toFixed(1)} minutes long. The limit is ${MAX_DURATION_S / 60} minutes.`);
+    throw err(
+      "MEDIA_TOO_LONG",
+      runtimeT("engineErrors.video.isMinutesLongTheLimitIs", {
+        file: file.name,
+        duration: (duration / 60).toFixed(1),
+        MAX_DURATION_S: MAX_DURATION_S / 60,
+      }),
+    );
   const width = vt?.displayWidth ?? 0;
   const height = vt?.displayHeight ?? 0;
   if (width > MAX_SIDE || height > MAX_SIDE)
-    throw err("MEDIA_TOO_BIG", `${file.name} is ${width} x ${height}. The limit is ${MAX_SIDE} x ${MAX_SIDE} pixels.`);
+    throw err("MEDIA_TOO_BIG", runtimeT("engineErrors.video.isXTheLimitIsX", { file: file.name, width, height, MAX_SIDE }));
   const name = format.name.toLowerCase();
   const container = name.includes("webm")
     ? "webm"
@@ -195,7 +206,7 @@ export async function convert(
   }
   await conv.execute();
   const buf = output.target.buffer;
-  if (!buf) throw err("CONVERSION_FAILED", "The conversion produced no file.");
+  if (!buf) throw err("CONVERSION_FAILED", runtimeT("engineErrors.video.theConversionProducedNoFile"));
   return new Blob([buf], { type: mimeOf(ext) });
 }
 

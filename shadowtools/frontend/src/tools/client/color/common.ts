@@ -2,6 +2,7 @@
 import CSS_COLORS from "../shared/css-colors.json";
 import { ClientToolError } from "../shared/report";
 import { Opts } from "../shared/opts";
+import { runtimeT } from "@/i18n/runtime";
 
 export interface Color {
   r: number;
@@ -295,7 +296,7 @@ export function mixIn(space: string, a: Color, b: Color, t: number): Color {
     const rad = (h * Math.PI) / 180;
     return oklabToColor(l, s * Math.cos(rad), s * Math.sin(rad), al);
   }
-  throw err("INVALID_OPTION", `Unknown colour space '${space}'.`);
+  throw err("INVALID_OPTION", runtimeT("engineErrors.color.unknownColourSpace", { space }));
 }
 
 // ------------------------------------------------------------------------------------------------- parsing
@@ -305,44 +306,49 @@ function parseNum(tok: string, what: string, opts: { pctScale?: number; hue?: bo
   const t = tok.trim().toLowerCase();
   if (t === "none") return 0;
   const m = NUM_RE.exec(t);
-  if (!m) throw err("INVALID_COLOR", `'${opts.src.slice(0, 40)}' is not a valid colour: ${what} '${tok.slice(0, 20)}' is not a number.`);
+  if (!m)
+    throw err(
+      "INVALID_COLOR",
+      runtimeT("engineErrors.color.isNotAValidColourIs", { opts: opts.src.slice(0, 40), what, tok: tok.slice(0, 20) }),
+    );
   const v = Number(m[0]);
   const unit = t.slice(m[0].length);
-  if (!Number.isFinite(v)) throw err("INVALID_COLOR", `'${opts.src.slice(0, 40)}' is not a valid colour.`);
+  if (!Number.isFinite(v)) throw err("INVALID_COLOR", runtimeT("engineErrors.color.isNotAValidColour", { opts: opts.src.slice(0, 40) }));
   if (opts.hue) {
     if (unit === "" || unit === "deg") return v;
     if (unit === "turn") return v * 360;
     if (unit === "rad") return (v * 180) / Math.PI;
     if (unit === "grad") return v * 0.9;
-    throw err("INVALID_COLOR", `'${opts.src.slice(0, 40)}' is not a valid colour: unknown hue unit '${unit}'.`);
+    throw err("INVALID_COLOR", runtimeT("engineErrors.color.isNotAValidColourUnknown", { opts: opts.src.slice(0, 40), unit }));
   }
   if (unit === "%") {
     if (opts.pctScale === undefined)
-      throw err("INVALID_COLOR", `'${opts.src.slice(0, 40)}' is not a valid colour: a % is not allowed for ${what}.`);
+      throw err("INVALID_COLOR", runtimeT("engineErrors.color.isNotAValidColourA", { opts: opts.src.slice(0, 40), what }));
     return (v / 100) * opts.pctScale;
   }
-  if (unit) throw err("INVALID_COLOR", `'${opts.src.slice(0, 40)}' is not a valid colour: unexpected '${unit}' after ${what}.`);
+  if (unit)
+    throw err("INVALID_COLOR", runtimeT("engineErrors.color.isNotAValidColourUnexpected", { opts: opts.src.slice(0, 40), unit, what }));
   return v;
 }
 
 function parseAlpha(tok: string, src: string): number {
   const a = parseNum(tok, "alpha", { pctScale: 1, src });
-  if (a < 0 || a > 1)
-    throw err("INVALID_COLOR", `'${src.slice(0, 40)}' is not a valid colour: alpha must be between 0 and 1 (or 0% to 100%).`);
+  if (a < 0 || a > 1) throw err("INVALID_COLOR", runtimeT("engineErrors.color.isNotAValidColourAlpha", { src: src.slice(0, 40) }));
   return a;
 }
 
 function rng(v: number, lo: number, hi: number, what: string, src: string): number {
-  if (v < lo || v > hi) throw err("INVALID_COLOR", `'${src.slice(0, 40)}' is not a valid colour: ${what} must be between ${lo} and ${hi}.`);
+  if (v < lo || v > hi)
+    throw err("INVALID_COLOR", runtimeT("engineErrors.color.isNotAValidColourMust", { src: src.slice(0, 40), what, lo, hi }));
   return v;
 }
 
 export function parseColor(raw: unknown, label = "color"): Color {
   if (raw === null || raw === undefined || String(raw).trim() === "") {
-    throw err("INVALID_COLOR", `Please enter a ${label}, for example #1E90FF, rgb(30, 144, 255) or dodgerblue.`);
+    throw err("INVALID_COLOR", runtimeT("engineErrors.color.pleaseEnterAForExample1e90ff", { label }));
   }
   const s = String(raw).trim();
-  if (s.length > 80) throw err("INVALID_COLOR", `That ${label} is too long to be a colour.`);
+  if (s.length > 80) throw err("INVALID_COLOR", runtimeT("engineErrors.color.thatIsTooLongToBe", { label }));
   const low = s.toLowerCase();
   if (low === "transparent") return { r: 0, g: 0, b: 0, a: 0, clipped: false };
   if (low in NAMED) {
@@ -357,11 +363,7 @@ export function parseColor(raw: unknown, label = "color"): Color {
     return { r: v[0], g: v[1], b: v[2], a, clipped: false };
   }
   const m = /^([a-z]+)\(\s*(.*?)\s*\)$/.exec(low);
-  if (!m)
-    throw err(
-      "INVALID_COLOR",
-      `'${s.slice(0, 40)}' is not a colour I can read. Use #RRGGBB, rgb(), hsl(), a CSS name such as dodgerblue, or oklch().`,
-    );
+  if (!m) throw err("INVALID_COLOR", runtimeT("engineErrors.color.isNotAColourICan", { s: s.slice(0, 40) }));
   const fn = m[1];
   const args = m[2]
     .trim()
@@ -369,12 +371,12 @@ export function parseColor(raw: unknown, label = "color"): Color {
     .filter(Boolean);
   const n = args.length;
   if (fn === "rgb" || fn === "rgba") {
-    if (n !== 3 && n !== 4) throw err("INVALID_COLOR", `'${s.slice(0, 40)}' needs 3 colour values and an optional alpha.`);
+    if (n !== 3 && n !== 4) throw err("INVALID_COLOR", runtimeT("engineErrors.color.needs3ColourValuesAndAn", { s: s.slice(0, 40) }));
     const ch = args.slice(0, 3).map((a) => rng(parseNum(a, "a channel", { pctScale: 255, src: s }), 0, 255, "each RGB channel", s));
     return { r: ch[0], g: ch[1], b: ch[2], a: n === 4 ? parseAlpha(args[3], s) : 1, clipped: false };
   }
   if (["hsl", "hsla", "hsv", "hsb", "hsva"].includes(fn)) {
-    if (n !== 3 && n !== 4) throw err("INVALID_COLOR", `'${s.slice(0, 40)}' needs 3 values and an optional alpha.`);
+    if (n !== 3 && n !== 4) throw err("INVALID_COLOR", runtimeT("engineErrors.color.needs3ValuesAndAnOptional", { s: s.slice(0, 40) }));
     const hh = ((parseNum(args[0], "hue", { hue: true, src: s }) % 360) + 360) % 360;
     const sa = rng(parseNum(args[1], "saturation", { pctScale: 100, src: s }), 0, 100, "saturation", s) / 100;
     const li = rng(parseNum(args[2], "lightness", { pctScale: 100, src: s }), 0, 100, "lightness or value", s) / 100;
@@ -382,12 +384,12 @@ export function parseColor(raw: unknown, label = "color"): Color {
     return fn.startsWith("hsl") ? hslToColor(hh, sa, li, a) : hsvToColor(hh, sa, li, a);
   }
   if (fn === "cmyk") {
-    if (n !== 4) throw err("INVALID_COLOR", `'${s.slice(0, 40)}' needs 4 values: cmyk(cyan, magenta, yellow, black), each 0-100%.`);
+    if (n !== 4) throw err("INVALID_COLOR", runtimeT("engineErrors.color.needs4ValuesCmykCyanMagenta", { s: s.slice(0, 40) }));
     const [c, mg, y, k] = args.map((a) => rng(parseNum(a, "an ink value", { pctScale: 100, src: s }), 0, 100, "each CMYK value", s) / 100);
     return from01((1 - c) * (1 - k), (1 - mg) * (1 - k), (1 - y) * (1 - k));
   }
   if (["lab", "lch", "oklab", "oklch"].includes(fn)) {
-    if (n !== 3 && n !== 4) throw err("INVALID_COLOR", `'${s.slice(0, 40)}' needs 3 values and an optional alpha.`);
+    if (n !== 3 && n !== 4) throw err("INVALID_COLOR", runtimeT("engineErrors.color.needs3ValuesAndAnOptional", { s: s.slice(0, 40) }));
     const ok = fn.startsWith("ok");
     const lscale = ok ? 1 : 100;
     const L = rng(parseNum(args[0], "lightness", { pctScale: lscale, src: s }), 0, lscale, "lightness", s);
@@ -400,7 +402,7 @@ export function parseColor(raw: unknown, label = "color"): Color {
     } else {
       const cmax = ok ? 0.4 : 150;
       const cc = parseNum(args[1], "chroma", { pctScale: cmax, src: s });
-      if (cc < 0) throw err("INVALID_COLOR", `'${s.slice(0, 40)}' is not a valid colour: chroma cannot be negative.`);
+      if (cc < 0) throw err("INVALID_COLOR", runtimeT("engineErrors.color.isNotAValidColourChroma", { s: s.slice(0, 40) }));
       const hh = (parseNum(args[2], "hue", { hue: true, src: s }) * Math.PI) / 180;
       x = cc * Math.cos(hh);
       y = cc * Math.sin(hh);
@@ -409,10 +411,7 @@ export function parseColor(raw: unknown, label = "color"): Color {
     const rgb = lin.map((v) => (v >= 0 ? linToSrgb(clamp(v, -1, 2)) : -linToSrgb(-clamp(v, -1, 2))));
     return mk(rgb[0] * 255, rgb[1] * 255, rgb[2] * 255, a_);
   }
-  throw err(
-    "INVALID_COLOR",
-    `'${s.slice(0, 40)}' uses '${fn}()', which is not supported. Use rgb, hsl, hsv, cmyk, lab, lch, oklab or oklch.`,
-  );
+  throw err("INVALID_COLOR", runtimeT("engineErrors.color.usesWhichIsNotSupportedUse", { s: s.slice(0, 40), fn }));
 }
 
 export function colorOpt(o: Opts, name: string, def: string | null, label: string): Color {
@@ -428,7 +427,7 @@ export function linesIn(o: Opts, name: string, label: string, minN = 1, maxN = 5
     .map((s) => s.trim())
     .filter(Boolean);
   if (out.length < minN) throw err("EMPTY_LIST", `Please enter at least ${minN} ${label}${minN > 1 ? "s" : ""} (one per line).`);
-  if (out.length > maxN) throw err("INVALID_RANGE", `Too many ${label}s (maximum is ${maxN}).`);
+  if (out.length > maxN) throw err("INVALID_RANGE", runtimeT("engineErrors.color.tooManySMaximumIs", { label, maxN }));
   return out;
 }
 

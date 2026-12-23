@@ -10,6 +10,7 @@ import catalog from "../specs/security-privacy-tools.json";
 import { commaNum, pyFixed, pyRound } from "../shared/py";
 import { FileOut } from "../shared/report";
 import { xErr, xkitEngine } from "../shared/xkit";
+import { runtimeT } from "@/i18n/runtime";
 
 const enc = new TextEncoder();
 const dec = new TextDecoder("utf-8", { fatal: false });
@@ -448,7 +449,7 @@ function decodeField(value: unknown, fmt: string, what: string, required = false
   if (fmt === "hex") {
     const h = v.replace(/\s+/g, "").replace(/^0x/i, "");
     if (h.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(h)) {
-      throw xErr("INVALID_HEX", `The ${what} must be hexadecimal with an even number of digits.`);
+      throw xErr("INVALID_HEX", runtimeT("engineErrors.sec.theMustBeHexadecimalWithAn", { what }));
     }
     out = fromHex(h);
   } else if (fmt === "base64") {
@@ -460,7 +461,7 @@ function decodeField(value: unknown, fmt: string, what: string, required = false
   } else {
     out = enc.encode(v);
   }
-  if (required && !out.length) throw xErr("MISSING_INPUT", `Please enter the ${what}.`);
+  if (required && !out.length) throw xErr("MISSING_INPUT", runtimeT("engineErrors.sec.pleaseEnterThe", { what }));
   return out;
 }
 
@@ -599,7 +600,7 @@ function secureRandBelow(max: number): number {
 export const SEC_ENGINES = xkitEngine(catalog, {
   "aes-gcm-text-encryptor": async (p) => {
     const pw = String(p.password ?? "");
-    if (!pw) throw xErr("MISSING_PASSWORD", "Please enter a password.");
+    if (!pw) throw xErr("MISSING_PASSWORD", runtimeT("engineErrors.sec.pleaseEnterAPassword"));
     const iters = Math.floor(Number(p.iterations));
     const pwBytes = enc.encode(pw);
 
@@ -627,14 +628,14 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     try {
       raw = fromB64(String(p.text ?? ""));
     } catch {
-      throw xErr("INVALID_ENCRYPTED_TEXT", "The text is not valid Base64. Paste the whole encrypted text exactly as it was made.");
+      throw xErr("INVALID_ENCRYPTED_TEXT", runtimeT("engineErrors.sec.theTextIsNotValidBase64"));
     }
     if (raw.length < 5 + 4 + 16 + 12 + 16 || toHex(raw.subarray(0, 5)) !== toHex(TEXT_MAGIC)) {
-      throw xErr("INVALID_ENCRYPTED_TEXT", "This is not text made by this tool (the header is missing or the text is cut short).");
+      throw xErr("INVALID_ENCRYPTED_TEXT", runtimeT("engineErrors.sec.thisIsNotTextMadeBy"));
     }
     const decIters = new DataView(raw.buffer, raw.byteOffset + 5, 4).getUint32(0, false);
     if (decIters < 100_000 || decIters > 2_000_000) {
-      throw xErr("INVALID_ENCRYPTED_TEXT", "The encrypted text has an unsupported iteration count.");
+      throw xErr("INVALID_ENCRYPTED_TEXT", runtimeT("engineErrors.sec.theEncryptedTextHasAnUnsupported"));
     }
     const salt = raw.subarray(9, 25);
     const nonce = raw.subarray(25, 37);
@@ -644,13 +645,13 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     try {
       plainBytes = await aesGcmDecrypt(key, nonce, ct, TEXT_MAGIC);
     } catch {
-      throw xErr("DECRYPT_FAILED", "Could not decrypt. The password is wrong or the text was changed.");
+      throw xErr("DECRYPT_FAILED", runtimeT("engineErrors.sec.couldNotDecryptThePasswordIs"));
     }
     let text: string;
     try {
       text = decStrict.decode(plainBytes);
     } catch {
-      throw xErr("DECRYPT_FAILED", "The decrypted data is not text.");
+      throw xErr("DECRYPT_FAILED", runtimeT("engineErrors.sec.theDecryptedDataIsNotText"));
     }
     return {
       answer: "Text decrypted and verified",
@@ -663,9 +664,9 @@ export const SEC_ENGINES = xkitEngine(catalog, {
 
   "encrypted-file-vault": async (p, files) => {
     const file = files[0];
-    if (!file) throw xErr("MISSING_FILES", "Please choose a file.");
+    if (!file) throw xErr("MISSING_FILES", runtimeT("engineErrors.sec.pleaseChooseAFile"));
     const pw = String(p.password ?? "");
-    if (!pw) throw xErr("MISSING_PASSWORD", "Please enter a password.");
+    if (!pw) throw xErr("MISSING_PASSWORD", runtimeT("engineErrors.sec.pleaseEnterAPassword"));
     const data = new Uint8Array(await file.arrayBuffer());
     const base = asciiStem(file.name, "file");
     const pwBytes = enc.encode(pw);
@@ -692,11 +693,11 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     }
 
     if (data.length < 8 + 4 + 16 + 12 + 16 + 2 || toHex(data.subarray(0, 8)) !== toHex(VAULT_MAGIC)) {
-      throw xErr("NOT_A_VAULT", "This file was not made by the vault tool (the header is missing or the file is cut short).");
+      throw xErr("NOT_A_VAULT", runtimeT("engineErrors.sec.thisFileWasNotMadeBy"));
     }
     const its = new DataView(data.buffer, data.byteOffset + 8, 4).getUint32(0, false);
     if (its < 100_000 || its > 2_000_000) {
-      throw xErr("NOT_A_VAULT", "The vault has an unsupported iteration count.");
+      throw xErr("NOT_A_VAULT", runtimeT("engineErrors.sec.theVaultHasAnUnsupportedIteration"));
     }
     const salt = data.subarray(12, 28);
     const nonce = data.subarray(28, 40);
@@ -706,7 +707,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     try {
       payload = await aesGcmDecrypt(key, nonce, ct, VAULT_MAGIC);
     } catch {
-      throw xErr("DECRYPT_FAILED", "Could not unlock. The password is wrong or the file was changed.");
+      throw xErr("DECRYPT_FAILED", runtimeT("engineErrors.sec.couldNotUnlockThePasswordIs"));
     }
     const n = new DataView(payload.buffer, payload.byteOffset, 2).getUint16(0, false);
     const orig = dec.decode(payload.subarray(2, 2 + n)).replace(/[/\\]/g, "_") || "unlocked.bin";
@@ -718,7 +719,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
 
   "pbkdf2-scrypt-password-hasher": (p) => {
     const pw = String(p.password ?? "");
-    if (!pw) throw xErr("MISSING_PASSWORD", "Please enter a password.");
+    if (!pw) throw xErr("MISSING_PASSWORD", runtimeT("engineErrors.sec.pleaseEnterAPassword"));
     const pwBytes = enc.encode(pw);
     const b64NoPad = (b: Uint8Array) => toB64(b).replace(/=+$/, "");
 
@@ -765,10 +766,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
           r = Number(kv.r),
           pp = Number(kv.p);
         if (![4096, 8192, 16384, 32768].includes(n) || r < 1 || r > 16 || pp < 1 || pp > 4) {
-          throw xErr(
-            "UNSUPPORTED_COST",
-            "This scrypt hash uses a cost that is too high for this tool (N up to 32,768, r up to 16, p up to 4).",
-          );
+          throw xErr("UNSUPPORTED_COST", runtimeT("engineErrors.sec.thisScryptHashUsesACost"));
         }
         const salt = fromB64(parts[3]);
         const dk = scrypt(pwBytes, salt, { N: n, r, p: pp, dkLen: 32 });
@@ -780,14 +778,14 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       }
     } catch (e) {
       if (e && typeof (e as { code?: unknown }).code === "string") throw e;
-      throw xErr("INVALID_HASH", "The hash must look like $pbkdf2-sha256$i=...$salt$hash or $scrypt$n=...,r=...,p=...$salt$hash.");
+      throw xErr("INVALID_HASH", runtimeT("engineErrors.sec.theHashMustLookLikePbkdf2"));
     }
     return { answer: ok ? "The password matches" : "The password does not match", matches: ok ? "yes" : "no", algorithm: algo };
   },
 
   "ssh-keypair-generator": async (p) => {
     const comment = String(p.comment ?? "").trim();
-    if (/[\r\n]/.test(comment)) throw xErr("INVALID_COMMENT", "The comment must be on one line.");
+    if (/[\r\n]/.test(comment)) throw xErr("INVALID_COMMENT", runtimeT("engineErrors.sec.theCommentMustBeOnOne"));
     let pubLine = "";
     let privPem = "";
     let pubBlob: Uint8Array;
@@ -850,12 +848,12 @@ export const SEC_ENGINES = xkitEngine(catalog, {
         .split(/\r?\n/)[0]
         ?.trim() ?? "";
     const parts = firstLine ? firstLine.split(/\s+/) : [];
-    if (parts.length < 2) throw xErr("INVALID_SSH_KEY", "The key must look like: ssh-ed25519 AAAA... comment");
+    if (parts.length < 2) throw xErr("INVALID_SSH_KEY", runtimeT("engineErrors.sec.theKeyMustLookLikeSsh"));
     let blob: Uint8Array;
     try {
       blob = fromB64(parts[1]);
     } catch {
-      throw xErr("INVALID_SSH_KEY", "This is not a valid OpenSSH public key. Paste the full line from your .pub file.");
+      throw xErr("INVALID_SSH_KEY", runtimeT("engineErrors.sec.thisIsNotAValidOpenssh"));
     }
     const comment = parts.slice(2).join(" ") || "(none)";
     let bits = 0;
@@ -883,7 +881,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
         detail = wireType;
       }
     } catch {
-      throw xErr("INVALID_SSH_KEY", "This is not a valid OpenSSH public key. Paste the full line from your .pub file.");
+      throw xErr("INVALID_SSH_KEY", runtimeT("engineErrors.sec.thisIsNotAValidOpenssh"));
     }
     const shaFp = `SHA256:${toB64(sha256(blob)).replace(/=+$/, "")}`;
     const md5Fp = `MD5:${toHex(md5(blob)).match(/../g)!.join(":")}`;
@@ -904,14 +902,14 @@ export const SEC_ENGINES = xkitEngine(catalog, {
   "csr-generator-decoder": async (p) => {
     if (p.mode === "decode") {
       const pem = String(p.csr ?? "").trim();
-      if (!pem) throw xErr("EMPTY_INPUT", "Please paste the CSR (-----BEGIN CERTIFICATE REQUEST-----).");
+      if (!pem) throw xErr("EMPTY_INPUT", runtimeT("engineErrors.sec.pleasePasteTheCsrBeginCertificate"));
       const block = pemUnwrap(pem).find((b) => b.label === "CERTIFICATE REQUEST" || b.label === "NEW CERTIFICATE REQUEST");
-      if (!block) throw xErr("INVALID_CSR", "This is not a valid PEM certificate request.");
+      if (!block) throw xErr("INVALID_CSR", runtimeT("engineErrors.sec.thisIsNotAValidPem"));
       let root: Asn1Node;
       try {
         root = parseAsn1(block.der);
       } catch {
-        throw xErr("INVALID_CSR", "This is not a valid PEM certificate request.");
+        throw xErr("INVALID_CSR", runtimeT("engineErrors.sec.thisIsNotAValidPem"));
       }
       const cri = root.children[0];
       const subject = formatDn(cri.children[1]);
@@ -953,8 +951,8 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       .trim()
       .toUpperCase();
     const domainRx = /^(\*\.)?[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$/;
-    if (!domainRx.test(cn)) throw xErr("INVALID_NAME", "The common name must be a domain name such as www.example.com.");
-    if (country && !/^[A-Z]{2}$/.test(country)) throw xErr("INVALID_COUNTRY", "The country must be two letters, for example KH.");
+    if (!domainRx.test(cn)) throw xErr("INVALID_NAME", runtimeT("engineErrors.sec.theCommonNameMustBeA"));
+    if (country && !/^[A-Z]{2}$/.test(country)) throw xErr("INVALID_COUNTRY", runtimeT("engineErrors.sec.theCountryMustBeTwoLetters"));
     const names = Array.from(
       new Set([
         cn,
@@ -965,7 +963,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       ]),
     );
     for (const n of names) {
-      if (!domainRx.test(n)) throw xErr("INVALID_NAME", `'${n.slice(0, 50)}' is not a valid domain name.`);
+      if (!domainRx.test(n)) throw xErr("INVALID_NAME", runtimeT("engineErrors.sec.isNotAValidDomainName", { n: n.slice(0, 50) }));
     }
 
     const isP256 = p.key === "p256";
@@ -1035,7 +1033,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       for (let i = 0; i < 32; i++) raw += b32Alpha[secureRandBelow(32)];
     }
     if (raw.length < 16 || [...raw].some((c) => !b32Alpha.includes(c))) {
-      throw xErr("INVALID_SECRET", "The secret must be Base32 (letters A to Z and digits 2 to 7), at least 16 characters.");
+      throw xErr("INVALID_SECRET", runtimeT("engineErrors.sec.theSecretMustBeBase32Letters"));
     }
     let bits = 0;
     let val = 0;
@@ -1052,7 +1050,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     const at = String(p.at_time ?? "").trim();
     let t: number;
     if (at) {
-      if (!/^\d+$/.test(at)) throw xErr("INVALID_TIME", "The time must be a whole number of Unix seconds.");
+      if (!/^\d+$/.test(at)) throw xErr("INVALID_TIME", runtimeT("engineErrors.sec.theTimeMustBeAWhole"));
       t = Number(at);
     } else {
       t = Math.floor(Date.now() / 1000);
@@ -1099,7 +1097,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       if (!v && p.preset === "strict") v = def;
       if (!v) continue;
       if (/[;,\r\n]/.test(rawVal)) {
-        throw xErr("INVALID_DIRECTIVE", `${name} cannot contain ; or commas. Separate sources with spaces.`);
+        throw xErr("INVALID_DIRECTIVE", runtimeT("engineErrors.sec.cannotContainOrCommasSeparateSources", { name }));
       }
       parts.push(`${name} ${v}`);
       const toks = v.split(/\s+/);
@@ -1116,10 +1114,10 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     if (p.upgrade) parts.push("upgrade-insecure-requests");
     const repUri = String(p.report_uri ?? "").trim();
     if (repUri) {
-      if (!/^https?:\/\/\S+$/.test(repUri)) throw xErr("INVALID_URL", "The report address must start with http:// or https://.");
+      if (!/^https?:\/\/\S+$/.test(repUri)) throw xErr("INVALID_URL", runtimeT("engineErrors.sec.theReportAddressMustStartWith"));
       parts.push(`report-uri ${repUri}`);
     }
-    if (!parts.length) throw xErr("NO_DIRECTIVES", "Fill in at least one directive.");
+    if (!parts.length) throw xErr("NO_DIRECTIVES", runtimeT("engineErrors.sec.fillInAtLeastOneDirective"));
     if (!parts.some((x) => x.startsWith("default-src") || x.startsWith("script-src"))) {
       warns.push({ directive: "policy", warning: "No default-src or script-src, so scripts are not restricted." });
     }
@@ -1140,20 +1138,14 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       .map((s) => s.trim())
       .filter(Boolean)
       .slice(0, 50);
-    if (!origins.length) throw xErr("EMPTY_INPUT", "Please enter at least one item.");
+    if (!origins.length) throw xErr("EMPTY_INPUT", runtimeT("engineErrors.sec.pleaseEnterAtLeastOneItem"));
     for (const o of origins) {
       if (o !== "*" && !/^https?:\/\/[A-Za-z0-9.-]+(:\d{1,5})?$/.test(o)) {
-        throw xErr(
-          "INVALID_ORIGIN",
-          `'${o.slice(0, 60)}' must be * or an origin such as https://app.example.com (no path, no trailing slash).`,
-        );
+        throw xErr("INVALID_ORIGIN", runtimeT("engineErrors.sec.mustBeOrAnOriginSuch", { o: o.slice(0, 60) }));
       }
     }
     if (origins.includes("*") && p.credentials) {
-      throw xErr(
-        "WILDCARD_WITH_CREDENTIALS",
-        "A wildcard origin (*) cannot be used together with credentials. List the exact origins or turn credentials off.",
-      );
+      throw xErr("WILDCARD_WITH_CREDENTIALS", runtimeT("engineErrors.sec.aWildcardOriginCannotBeUsed"));
     }
     const methods = String(p.methods ?? "")
       .split(",")
@@ -1164,10 +1156,10 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       .map((h) => h.trim())
       .filter(Boolean);
     if (!methods.length || methods.some((m) => !/^[A-Z]+$/.test(m))) {
-      throw xErr("INVALID_METHODS", "Methods must be words like GET, POST, PUT, separated by commas.");
+      throw xErr("INVALID_METHODS", runtimeT("engineErrors.sec.methodsMustBeWordsLikeGet"));
     }
     if (hdrs.some((h) => !/^[A-Za-z0-9-]+$/.test(h))) {
-      throw xErr("INVALID_HEADERS", "Header names may only use letters, digits and hyphens.");
+      throw xErr("INVALID_HEADERS", runtimeT("engineErrors.sec.headerNamesMayOnlyUseLetters"));
     }
     const tm =
       String(p.test_method ?? "")
@@ -1350,11 +1342,11 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     } else if (String(p.snippet ?? "").trim()) {
       data = enc.encode(String(p.snippet));
     } else {
-      throw xErr("EMPTY_INPUT", "Add a file or paste the code to hash.");
+      throw xErr("EMPTY_INPUT", runtimeT("engineErrors.sec.addAFileOrPasteThe"));
     }
     const url = String(p.url ?? "").trim();
     if (!/^(https?:\/\/|\/)\S+$/.test(url)) {
-      throw xErr("INVALID_URL", "The address must start with http://, https:// or /.");
+      throw xErr("INVALID_URL", runtimeT("engineErrors.sec.theAddressMustStartWithHttp"));
     }
     const digests: Record<string, string> = {
       sha256: `sha256-${toB64(sha256(data))}`,
@@ -1379,7 +1371,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
 
   "pem-der-certificate-converter": async (p, files) => {
     const file = files[0];
-    if (!file) throw xErr("MISSING_FILES", "Please choose a certificate or key file.");
+    if (!file) throw xErr("MISSING_FILES", runtimeT("engineErrors.sec.pleaseChooseACertificateOrKey"));
     const data = new Uint8Array(await file.arrayBuffer());
     const base = asciiStem(file.name, "certificate");
     const textHead = dec.decode(data.subarray(0, 64)).trimStart();
@@ -1388,11 +1380,11 @@ export const SEC_ENGINES = xkitEngine(catalog, {
 
     if (isPem && fullText.includes("PRIVATE KEY")) {
       if (fullText.includes("ENCRYPTED")) {
-        throw xErr("ENCRYPTED_KEY", "This private key is password protected, which this tool does not open.");
+        throw xErr("ENCRYPTED_KEY", runtimeT("engineErrors.sec.thisPrivateKeyIsPasswordProtected"));
       }
       const blocks = pemUnwrap(fullText);
       const privBlock = blocks.find((b) => b.label.includes("PRIVATE KEY"));
-      if (!privBlock) throw xErr("INVALID_CERT", "The private key could not be read.");
+      if (!privBlock) throw xErr("INVALID_CERT", runtimeT("engineErrors.sec.thePrivateKeyCouldNotBe"));
       if (p.action === "convert") {
         return new FileOut(new Blob([privBlock.der as BlobPart], { type: "application/octet-stream" }), `${base}.der`, {
           direction: "PEM to DER",
@@ -1416,7 +1408,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
           else if (algOid === "1.3.101.112") kt = "Ed25519";
         }
       } catch {
-        throw xErr("INVALID_CERT", "The private key could not be read.");
+        throw xErr("INVALID_CERT", runtimeT("engineErrors.sec.thePrivateKeyCouldNotBe"));
       }
       return { answer: `Private key (${kt})`, kind: "private key", keyType: kt, format: "PEM" };
     }
@@ -1429,7 +1421,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
           certs.push(parseAsn1(b.der));
           certDers.push(b.der);
         } catch {
-          throw xErr("INVALID_CERT", "The file is not a valid PEM or DER certificate.");
+          throw xErr("INVALID_CERT", runtimeT("engineErrors.sec.theFileIsNotAValid"));
         }
       }
     } else {
@@ -1437,10 +1429,10 @@ export const SEC_ENGINES = xkitEngine(catalog, {
         certs.push(parseAsn1(data));
         certDers.push(data);
       } catch {
-        throw xErr("INVALID_CERT", "The file is not a PEM or DER certificate or private key.");
+        throw xErr("INVALID_CERT", runtimeT("engineErrors.sec.theFileIsNotAPem"));
       }
     }
-    if (!certs.length) throw xErr("INVALID_CERT", "No certificate or private key was found in the file.");
+    if (!certs.length) throw xErr("INVALID_CERT", runtimeT("engineErrors.sec.noCertificateOrPrivateKeyWas"));
 
     if (p.action === "convert") {
       if (isPem) {
@@ -1507,7 +1499,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       const extraChars = new Set([...String(p.extra ?? "")].filter((c) => c.trim()));
       pool = (p.lower ? 26 : 0) + (p.upper ? 26 : 0) + (p.digits ? 10 : 0) + (p.symbols ? 32 : 0) + extraChars.size;
     }
-    if (pool < 2) throw xErr("NO_CHARACTERS", "Choose at least one set of characters (the pool needs at least 2 different characters).");
+    if (pool < 2) throw xErr("NO_CHARACTERS", runtimeT("engineErrors.sec.chooseAtLeastOneSetOf"));
     const bits = L * Math.log2(pool);
     const space = bits < 1000 ? pool ** L : Infinity;
     const scen: Array<[string, number]> = [
@@ -1542,7 +1534,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     const salt = decodeField(p.salt, String(p.format), "salt");
     const info = decodeField(p.info, String(p.format), "info");
     const n = Math.floor(Number(p.length));
-    if (n > 255 * hl) throw xErr("LENGTH_TOO_LARGE", `HKDF-${p.hash} can make at most ${255 * hl} bytes.`);
+    if (n > 255 * hl) throw xErr("LENGTH_TOO_LARGE", runtimeT("engineErrors.sec.hkdfCanMakeAtMostBytes", { p: p.hash, hl: 255 * hl }));
     const saltArg = salt.length ? salt : undefined;
     const infoArg = info.length ? info : undefined;
     const okm = hkdf(hashFn, ikm, saltArg, infoArg, n);
@@ -1572,24 +1564,24 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     const at = String(p.at_time ?? "").trim();
     let now: number;
     if (at) {
-      if (!/^\d+$/.test(at)) throw xErr("INVALID_TIME", "The time must be a whole number of Unix seconds.");
+      if (!/^\d+$/.test(at)) throw xErr("INVALID_TIME", runtimeT("engineErrors.sec.theTimeMustBeAWhole"));
       now = Number(at);
     } else {
       now = Math.floor(Date.now() / 1000);
     }
     const data = String(p.data ?? "").trim();
-    if (!data) throw xErr("MISSING_INPUT", "Please enter the text or the token.");
-    if (data.length > 200_000) throw xErr("TEXT_TOO_LONG", "The text can be at most 200,000 characters.");
+    if (!data) throw xErr("MISSING_INPUT", runtimeT("engineErrors.sec.pleaseEnterTheTextOrThe"));
+    if (data.length > 200_000) throw xErr("TEXT_TOO_LONG", runtimeT("engineErrors.sec.theTextCanBeAtMost"));
 
     if (mode === "inspect") {
       let raw: Uint8Array;
       try {
         raw = fromB64(data, true);
       } catch {
-        throw xErr("INVALID_TOKEN", "That is not a Fernet token (it is not URL-safe Base64).");
+        throw xErr("INVALID_TOKEN", runtimeT("engineErrors.sec.thatIsNotAFernetToken"));
       }
       if (raw.length < 73 || raw[0] !== 0x80) {
-        throw xErr("INVALID_TOKEN", "That is not a Fernet token (wrong version byte or too short).");
+        throw xErr("INVALID_TOKEN", runtimeT("engineErrors.sec.thatIsNotAFernetToken2"));
       }
       const ts = Number(new DataView(raw.buffer, raw.byteOffset + 1, 8).getBigUint64(0, false));
       const when = ts < 253402300799 ? fmtUtc(ts) : "out of range";
@@ -1610,7 +1602,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       keyBytes = fromB64(String(p.key ?? "").trim(), true);
       if (keyBytes.length !== 32) throw new Error("bad len");
     } catch {
-      throw xErr("INVALID_KEY", "The key must be a 44-character URL-safe Base64 Fernet key. Use 'Make a new key' to create one.");
+      throw xErr("INVALID_KEY", runtimeT("engineErrors.sec.theKeyMustBeA44"));
     }
     const signKey = keyBytes.subarray(0, 16);
     const encKey = keyBytes.subarray(16, 32);
@@ -1634,12 +1626,12 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       raw = fromB64(data, true);
       if (raw.length < 73 || raw[0] !== 0x80) throw new Error("bad");
     } catch {
-      throw xErr("INVALID_TOKEN", "That is not a Fernet token.");
+      throw xErr("INVALID_TOKEN", runtimeT("engineErrors.sec.thatIsNotAFernetToken3"));
     }
     const ts = Number(new DataView(raw.buffer, raw.byteOffset + 1, 8).getBigUint64(0, false));
     const ttl = Math.floor(Number(p.ttl));
     if (ttl && now - ts > ttl) {
-      throw xErr("TOKEN_EXPIRED", `The token is ${now - ts} seconds old, which is more than the ${ttl} second limit.`);
+      throw xErr("TOKEN_EXPIRED", runtimeT("engineErrors.sec.theTokenIsSecondsOldWhich", { now: now - ts, ttl }));
     }
     const body = raw.subarray(0, raw.length - 32);
     const mac = raw.subarray(raw.length - 32);
@@ -1647,7 +1639,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     let diff = 0;
     for (let i = 0; i < 32; i++) diff |= mac[i] ^ expectedMac[i];
     if (diff !== 0) {
-      throw xErr("DECRYPT_FAILED", "The token could not be decrypted. The key is wrong or the token was changed.");
+      throw xErr("DECRYPT_FAILED", runtimeT("engineErrors.sec.theTokenCouldNotBeDecrypted"));
     }
     try {
       const iv = raw.subarray(9, 25);
@@ -1656,7 +1648,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       const plain = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-CBC", iv: iv as BufferSource }, aesKey, ct as BufferSource));
       return { answer: "Decrypted", text: dec.decode(plain), createdUnix: ts, ageSeconds: now - ts };
     } catch {
-      throw xErr("DECRYPT_FAILED", "The token could not be decrypted. The key is wrong or the token was changed.");
+      throw xErr("DECRYPT_FAILED", runtimeT("engineErrors.sec.theTokenCouldNotBeDecrypted"));
     }
   },
 
@@ -1666,7 +1658,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     let priv: Uint8Array;
     if (seedHex) {
       if (!/^[0-9a-fA-F]{64}$/.test(seedHex)) {
-        throw xErr("INVALID_SEED", "The seed must be exactly 64 hexadecimal digits (32 bytes).");
+        throw xErr("INVALID_SEED", runtimeT("engineErrors.sec.theSeedMustBeExactly64"));
       }
       priv = fromHex(seedHex);
     } else {
@@ -1694,13 +1686,13 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     const tok = String(p.token ?? "").replace(/\s+/g, "");
     const parts = tok.split(".");
     if (parts.length !== 3) {
-      throw xErr("INVALID_TOKEN", "A signed JWT has three parts separated by dots (header.payload.signature).");
+      throw xErr("INVALID_TOKEN", runtimeT("engineErrors.sec.aSignedJwtHasThreeParts"));
     }
     const b64uPart = (s: string, what: string) => {
       try {
         return fromB64(s, true);
       } catch {
-        throw xErr("INVALID_TOKEN", `The ${what} of the token is not valid Base64URL.`);
+        throw xErr("INVALID_TOKEN", runtimeT("engineErrors.sec.theOfTheTokenIsNot", { what }));
       }
     };
     let header: Record<string, unknown>;
@@ -1709,7 +1701,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       header = JSON.parse(decStrict.decode(b64uPart(parts[0], "header")));
       payload = JSON.parse(decStrict.decode(b64uPart(parts[1], "payload")));
     } catch {
-      throw xErr("INVALID_TOKEN", "The header or payload is not valid JSON.");
+      throw xErr("INVALID_TOKEN", runtimeT("engineErrors.sec.theHeaderOrPayloadIsNot"));
     }
     if (
       !header ||
@@ -1719,34 +1711,31 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       typeof payload !== "object" ||
       Array.isArray(payload)
     ) {
-      throw xErr("INVALID_TOKEN", "The header and payload must be JSON objects.");
+      throw xErr("INVALID_TOKEN", runtimeT("engineErrors.sec.theHeaderAndPayloadMustBe"));
     }
     const alg = String(header.alg ?? "");
     const expAlg = String(p.expected_alg ?? "").trim();
     if (expAlg && expAlg !== alg) {
-      throw xErr("ALG_MISMATCH", `The token uses ${alg || "no algorithm"} but you only accept ${expAlg}.`);
+      throw xErr("ALG_MISMATCH", runtimeT("engineErrors.sec.theTokenUsesButYouOnly", { alg: alg || "no algorithm", expAlg }));
     }
     if (alg.toLowerCase() === "none" || !alg) {
-      throw xErr("UNSIGNED_TOKEN", "This token has no signature (alg none). Never trust it.");
+      throw xErr("UNSIGNED_TOKEN", runtimeT("engineErrors.sec.thisTokenHasNoSignatureAlg"));
     }
     const m = /^(HS|RS|ES)(256|384|512)$/.exec(alg);
     if (!m) {
-      throw xErr("UNSUPPORTED_ALG", `Algorithm ${alg.slice(0, 20)} is not supported. Supported: HS, RS and ES with 256, 384 or 512.`);
+      throw xErr("UNSUPPORTED_ALG", runtimeT("engineErrors.sec.algorithmIsNotSupportedSupportedHs", { alg: alg.slice(0, 20) }));
     }
     const [, fam, bits] = m;
     const sig = b64uPart(parts[2], "signature");
     const msg = enc.encode(`${parts[0]}.${parts[1]}`);
     const keyStr = String(p.key ?? "").trim();
-    if (!keyStr) throw xErr("MISSING_KEY", "Please enter the secret or the PEM public key.");
+    if (!keyStr) throw xErr("MISSING_KEY", runtimeT("engineErrors.sec.pleaseEnterTheSecretOrThe"));
     const isPem = keyStr.includes("-----BEGIN");
     let ok = false;
 
     if (fam === "HS") {
       if (isPem) {
-        throw xErr(
-          "ALG_KEY_MISMATCH",
-          "An HS token must be checked with a secret, not a PEM key. Using a public key as the HMAC secret is a known attack.",
-        );
+        throw xErr("ALG_KEY_MISMATCH", runtimeT("engineErrors.sec.anHsTokenMustBeChecked"));
       }
       const hFn = bits === "256" ? sha256 : bits === "384" ? sha384 : sha512;
       const expected = hmac(hFn, enc.encode(keyStr), msg);
@@ -1757,7 +1746,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       }
     } else {
       if (!isPem) {
-        throw xErr("INVALID_KEY", "RS and ES tokens need a PEM public key (-----BEGIN PUBLIC KEY-----).");
+        throw xErr("INVALID_KEY", runtimeT("engineErrors.sec.rsAndEsTokensNeedA"));
       }
       const blocks = pemUnwrap(keyStr);
       let spkiDer: Uint8Array | null = null;
@@ -1777,18 +1766,18 @@ export const SEC_ENGINES = xkitEngine(catalog, {
           }
         }
       }
-      if (!spkiDer) throw xErr("INVALID_KEY", "The PEM public key could not be read.");
+      if (!spkiDer) throw xErr("INVALID_KEY", runtimeT("engineErrors.sec.thePemPublicKeyCouldNot"));
       let spkiNode: Asn1Node;
       try {
         spkiNode = parseAsn1(spkiDer);
       } catch {
-        throw xErr("INVALID_KEY", "The PEM public key could not be read.");
+        throw xErr("INVALID_KEY", runtimeT("engineErrors.sec.thePemPublicKeyCouldNot"));
       }
       const algOid = decodeOid(spkiNode.children[0].children[0].bytes);
       const hashName = `SHA-${bits}`;
       if (fam === "RS") {
         if (algOid !== "1.2.840.113549.1.1.1") {
-          throw xErr("ALG_KEY_MISMATCH", "This is not an RSA key, but the token uses RS.");
+          throw xErr("ALG_KEY_MISMATCH", runtimeT("engineErrors.sec.thisIsNotAnRsaKey"));
         }
         try {
           const ck = await crypto.subtle.importKey("spki", spkiDer as BufferSource, { name: "RSASSA-PKCS1-v1_5", hash: hashName }, false, [
@@ -1800,12 +1789,12 @@ export const SEC_ENGINES = xkitEngine(catalog, {
         }
       } else {
         if (algOid !== "1.2.840.10045.2.1") {
-          throw xErr("ALG_KEY_MISMATCH", "This is not an EC key, but the token uses ES.");
+          throw xErr("ALG_KEY_MISMATCH", runtimeT("engineErrors.sec.thisIsNotAnEcKey"));
         }
         const curveOid = spkiNode.children[0].children[1] ? decodeOid(spkiNode.children[0].children[1].bytes) : "";
         const curveName =
           curveOid === "1.2.840.10045.3.1.7" ? "P-256" : curveOid === "1.3.132.0.34" ? "P-384" : curveOid === "1.3.132.0.35" ? "P-521" : "";
-        if (!curveName) throw xErr("INVALID_KEY", "The PEM public key could not be read.");
+        if (!curveName) throw xErr("INVALID_KEY", runtimeT("engineErrors.sec.thePemPublicKeyCouldNot"));
         const coordLen = curveName === "P-256" ? 32 : curveName === "P-384" ? 48 : 66;
         if (sig.length !== coordLen * 2) {
           ok = false;
@@ -1825,7 +1814,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     const at = String(p.at_time ?? "").trim();
     let now: number;
     if (at) {
-      if (!/^-?\d+$/.test(at)) throw xErr("INVALID_TIME", "The time must be a whole number of Unix seconds.");
+      if (!/^-?\d+$/.test(at)) throw xErr("INVALID_TIME", runtimeT("engineErrors.sec.theTimeMustBeAWhole"));
       now = Number(at);
     } else {
       now = Math.floor(Date.now() / 1000);
@@ -1856,7 +1845,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
   "random-recovery-codes-generator": (p) => {
     const sep = String(p.separator ?? "");
     if (sep.length > 3 || /[A-Za-z0-9\s]/.test(sep)) {
-      throw xErr("INVALID_SEPARATOR", "The separator can be up to 3 symbols and cannot be a letter, digit or space.");
+      throw xErr("INVALID_SEPARATOR", runtimeT("engineErrors.sec.theSeparatorCanBeUpTo"));
     }
     const alpha = RC_ALPHA[String(p.alphabet)];
     const g = Math.floor(Number(p.groups));
@@ -1864,10 +1853,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     const n = Math.floor(Number(p.count));
     const bits = g * ln * Math.log2(alpha.length);
     if (bits < 30) {
-      throw xErr(
-        "TOO_WEAK",
-        `Each code would have only ${pyFixed(bits, 0)} bits of randomness. Use at least 30 bits (more groups or characters).`,
-      );
+      throw xErr("TOO_WEAK", runtimeT("engineErrors.sec.eachCodeWouldHaveOnlyBits", { pyFixed: pyFixed(bits, 0) }));
     }
     const set = new Set<string>();
     while (set.size < n) {
@@ -1894,7 +1880,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
 
   "zero-width-steganography-detector": (p) => {
     const s = String(p.text ?? "");
-    if (s.length > 500_000) throw xErr("TEXT_TOO_LONG", "The text can be at most 500,000 characters.");
+    if (s.length > 500_000) throw xErr("TEXT_TOO_LONG", runtimeT("engineErrors.sec.theTextCanBeAtMost2"));
     const found = new Map<number, number>();
     let legit = 0;
     const marked: string[] = [];

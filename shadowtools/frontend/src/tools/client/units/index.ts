@@ -5,6 +5,7 @@ import DecimalBase from "decimal.js";
 import { ClientToolError, noFiles, optBool, optStr, pickSlugs, type Options, type ReportData, type ReportEngine } from "../shared/report";
 import { CLIENT_CATALOG_SLUGS } from "../slugs";
 import RAW from "./unit-data.json";
+import { runtimeT } from "@/i18n/runtime";
 
 const X = DecimalBase.clone({ precision: 50, rounding: DecimalBase.ROUND_HALF_EVEN, toExpNeg: -9e15, toExpPos: 9e15 });
 type Dec = InstanceType<typeof X>;
@@ -39,23 +40,25 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ------------------------------------------------------------------------------------------------- numbers
 function parseNum(raw: unknown, label = "the value", lim: { lo?: number; hi?: number; integer?: boolean } = {}): Dec {
-  if (typeof raw === "boolean") throw err("INVALID_NUMBER", `${cap(label)} must be a number, not true/false.`);
+  if (typeof raw === "boolean") throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeANumberNotTrue", { cap: cap(label) }));
   let d: Dec;
   if (typeof raw === "number") {
-    if (!Number.isFinite(raw)) throw err("INVALID_NUMBER", `${cap(label)} must be a finite number.`);
+    if (!Number.isFinite(raw)) throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeAFiniteNumber", { cap: cap(label) }));
     d = new X(String(raw));
   } else {
     const s = String(raw).trim();
     if (s.length > MAX_TOKEN || !NUM_RE.test(s)) {
-      throw err("INVALID_NUMBER", `${cap(label)} must be a plain number such as 12.5 or 1e6 (no words, NaN or Infinity).`);
+      throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeAPlainNumberSuch", { cap: cap(label) }));
     }
     d = new X(s.replace(/[,_ ]/g, ""));
   }
-  if (!d.isFinite()) throw err("INVALID_NUMBER", `${cap(label)} must be a finite number (not NaN or Infinity).`);
-  if (d.abs().gt(MAX_ABS)) throw err("INVALID_RANGE", `${cap(label)} is too large (the limit is 1e60).`);
-  if (lim.integer && !d.isInteger()) throw err("INVALID_RANGE", `${cap(label)} must be a whole number.`);
-  if (lim.lo !== undefined && d.lt(lim.lo)) throw err("INVALID_RANGE", `${cap(label)} must be at least ${lim.lo}.`);
-  if (lim.hi !== undefined && d.gt(lim.hi)) throw err("INVALID_RANGE", `${cap(label)} must be at most ${lim.hi}.`);
+  if (!d.isFinite()) throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeAFiniteNumberNot", { cap: cap(label) }));
+  if (d.abs().gt(MAX_ABS)) throw err("INVALID_RANGE", runtimeT("engineErrors.units.isTooLargeTheLimitIs", { cap: cap(label) }));
+  if (lim.integer && !d.isInteger()) throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAWholeNumber", { cap: cap(label) }));
+  if (lim.lo !== undefined && d.lt(lim.lo))
+    throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAtLeast", { cap: cap(label), lim: lim.lo }));
+  if (lim.hi !== undefined && d.gt(lim.hi))
+    throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAtMost", { cap: cap(label), lim: lim.hi }));
   return d;
 }
 
@@ -68,15 +71,15 @@ function num(
   const raw = o[name];
   if (raw === undefined || raw === null || (typeof raw === "string" && raw.trim() === "")) {
     if (lim.def !== undefined) return new X(String(lim.def));
-    throw new ClientToolError("MISSING_OPTION", `Please enter ${label}.`);
+    throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.units.pleaseEnter", { label }));
   }
   return parseNum(raw, label, lim);
 }
 
 function positive(o: Options, name: string, label: string, def?: number, hi?: number): Dec {
   const d = num(o, name, label, { def });
-  if (d.lte(0)) throw err("INVALID_RANGE", `${cap(label)} must be greater than zero.`);
-  if (hi !== undefined && d.gt(hi)) throw err("INVALID_RANGE", `${cap(label)} must be at most ${hi}.`);
+  if (d.lte(0)) throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeGreaterThanZero", { cap: cap(label) }));
+  if (hi !== undefined && d.gt(hi)) throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAtMost2", { cap: cap(label), hi }));
   return d;
 }
 
@@ -144,7 +147,7 @@ function units(slug: string): Unit[] {
 function findUnit(slug: string, text: unknown, which: string, pool?: Unit[]): Unit {
   const us = pool ?? units(slug);
   const s = text === null || text === undefined ? "" : String(text).trim().replace(/μ/g, "µ");
-  if (!s || s.length > 40) throw err("INVALID_UNIT", `Unknown ${which} unit. Pick one from the list.`);
+  if (!s || s.length > 40) throw err("INVALID_UNIT", runtimeT("engineErrors.units.unknownUnitPickOneFromThe", { which }));
   for (const test of [(u: Unit) => u.key === s, (u: Unit) => !!u.symbol && u.symbol === s]) {
     const hit = us.filter(test);
     if (hit.length === 1) return hit[0];
@@ -156,11 +159,11 @@ function findUnit(slug: string, text: unknown, which: string, pool?: Unit[]): Un
     if (hit.length > 1) {
       throw err(
         "INVALID_UNIT",
-        `The ${which} unit '${s}' is ambiguous (${hit.map((h) => h.symbol || h.key).join(", ")}). Use the exact unit name from the list.`,
+        runtimeT("engineErrors.units.theUnitIsAmbiguousUseThe", { which, s, hit: hit.map((h) => h.symbol || h.key).join(", ") }),
       );
     }
   }
-  throw err("INVALID_UNIT", `Unknown ${which} unit '${s.slice(0, 20)}'. Pick one from the list.`);
+  throw err("INVALID_UNIT", runtimeT("engineErrors.units.unknownUnitPickOneFromThe2", { which, s: s.slice(0, 20) }));
 }
 
 function unitOpts(o: Options, slug: string, pool?: Unit[]): [Unit, Unit] {
@@ -175,9 +178,8 @@ const fromBase = (b: Dec, u: Unit) => (u.inv ? ev(u.factor).div(b) : b.div(ev(u.
 
 function checkSign(slug: string, v: Dec) {
   const sp = DATA.U[slug];
-  if (sp.positive && v.lte(0))
-    throw err("INVALID_RANGE", "The value must be greater than zero (a fuel economy of zero or less cannot be converted).");
-  if (sp.nonneg && v.lt(0)) throw err("INVALID_RANGE", "The value cannot be negative for this kind of measurement.");
+  if (sp.positive && v.lte(0)) throw err("INVALID_RANGE", runtimeT("engineErrors.units.theValueMustBeGreaterThan"));
+  if (sp.nonneg && v.lt(0)) throw err("INVALID_RANGE", runtimeT("engineErrors.units.theValueCannotBeNegativeFor"));
 }
 
 const table = (slug: string, base: Dec, qty: string, sig: number) =>
@@ -292,11 +294,7 @@ const temperatureConverter = engine((o) => {
   const [f, t] = unitOpts(o, slug);
   const v = num(o, "value", "the temperature");
   const k = TO_K[f.key](v);
-  if (k.lt(0))
-    throw err(
-      "BELOW_ABSOLUTE_ZERO",
-      `${fmt(v, sig)} ${f.symbol} is below absolute zero (0 K = −273.15 °C = −459.67 °F), which cannot exist.`,
-    );
+  if (k.lt(0)) throw err("BELOW_ABSOLUTE_ZERO", runtimeT("engineErrors.units.isBelowAbsoluteZero0K", { fmt: fmt(v, sig), f: f.symbol }));
   const out = FROM_K[t.key](k);
   const data: ReportData = {
     answer: `${fmt(out, sig)} ${t.symbol}`,

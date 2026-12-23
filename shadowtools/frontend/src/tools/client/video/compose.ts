@@ -22,6 +22,7 @@ import {
   type Mb,
   type VideoInfo,
 } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 const RATE = 48_000;
 const CHUNK_S = 0.5; // seconds of sound sent to the muxer at a time (it needs both tracks to move together)
@@ -140,7 +141,7 @@ async function compose(mb: Mb, clips: ClipPlan[], o: ComposeOpts): Promise<Blob>
   const canvas = new OffscreenCanvas(o.width, o.height);
   const ctx = canvas.getContext("2d")!;
   const vCodec = await mb.getFirstEncodableVideoCodec(output.format.getSupportedVideoCodecs(), { width: o.width, height: o.height });
-  if (!vCodec) throw videoError("UNSUPPORTED_CODEC", "This browser cannot write video in the chosen format.");
+  if (!vCodec) throw videoError("UNSUPPORTED_CODEC", runtimeT("engineErrors.video.thisBrowserCannotWriteVideoIn"));
   const vSource = new mb.CanvasSource(canvas, { codec: vCodec, quality: qualityOf(mb, o.quality) });
   output.addVideoTrack(vSource);
   let aSource: InstanceType<Mb["AudioBufferSource"]> | null = null;
@@ -335,7 +336,7 @@ export const videoMerger: ReportEngine = async ({ options: o, files, onProgress 
   for (const f of list) infos.push(await openVideo(mb, f));
   const total = infos.reduce((s, i) => s + i.duration, 0);
   if (total > MAX_DURATION_S)
-    throw videoError("MEDIA_TOO_LONG", `The clips add up to more than ${MAX_DURATION_S / 60} minutes, which is the limit.`);
+    throw videoError("MEDIA_TOO_LONG", runtimeT("engineErrors.video.theClipsAddUpToMore", { MAX_DURATION_S: MAX_DURATION_S / 60 }));
   const [width, height] = SIZES[String(o.size ?? "first")] ?? [even(infos[0].width), even(infos[0].height)];
   const to = choice(o, "to", ["mp4", "webm", "mov", "mkv"] as const, "mp4") as ContainerName;
   // animated join: the overlap can be at most a little under half of the shortest clip, so every clip keeps some time of its own
@@ -382,11 +383,11 @@ export const videoSpeed: ReportEngine = async ({ options: o, files, onProgress }
   const mb = await loadMedia();
   const info = await openVideo(mb, file);
   const speed = num(o.speed, 1);
-  if (speed < 0.25 || speed > 4) throw videoError("INVALID_NUMBER", "Speed must be between 0.25 and 4.");
+  if (speed < 0.25 || speed > 4) throw videoError("INVALID_NUMBER", runtimeT("engineErrors.video.speedMustBeBetween025"));
   if (info.duration / speed > 1800)
     throw videoError(
       "OUTPUT_TOO_LONG",
-      `The result would be ${Math.round(info.duration / speed / 60)} minutes long. The limit is 30 minutes. Trim the video first or use a faster speed.`,
+      runtimeT("engineErrors.video.theResultWouldBeMinutesLong", { round: Math.round(info.duration / speed / 60) }),
     );
   const to = choice(o, "to", ["same", "mp4", "webm", "mov", "mkv"] as const, "same");
   const ext = to === "same" ? sameContainer(info.container) : (to as ContainerName);

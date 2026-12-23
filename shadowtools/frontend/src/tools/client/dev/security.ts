@@ -15,6 +15,7 @@ import { PyDict, type PyVal } from "../shared/pyjson";
 import { makeRng } from "../shared/py-random";
 import { cpLen, cps } from "../shared/pytext";
 import { b64decodeStrict, b64encode, hexOf } from "./encoding";
+import { runtimeT } from "@/i18n/runtime";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const utf8 = (s: string) => new TextEncoder().encode(s);
@@ -212,7 +213,7 @@ function passwordGenerator(o: Opts): TextOut {
     const length = o.int("length", 6, 4, 256) || 6;
     const noDup = o.bool("noDuplicate", false);
     if (noDup && length > 10) {
-      throw E("INVALID_OPTION", "A PIN with no repeated digits can be at most 10 digits long.");
+      throw E("INVALID_OPTION", runtimeT("engineErrors.dev.aPinWithNoRepeatedDigits"));
     }
     const digitList = [...DIGITS];
     const out = Array.from({ length: count }, () => {
@@ -250,16 +251,15 @@ function passwordGenerator(o: Opts): TextOut {
     }
   }
   const used = pools.filter(Boolean);
-  if (!used.length) throw E("INVALID_OPTION", "Choose at least one kind of character.");
-  if (length < used.length)
-    throw E("INVALID_OPTION", `The length must be at least ${used.length} to include every chosen kind of character.`);
+  if (!used.length) throw E("INVALID_OPTION", runtimeT("engineErrors.dev.chooseAtLeastOneKindOf"));
+  if (length < used.length) throw E("INVALID_OPTION", runtimeT("engineErrors.dev.theLengthMustBeAtLeast", { used: used.length }));
   const all = Array.from(new Set(used.join(""))).join("");
   if (noDup && length > all.length) {
-    throw E("INVALID_OPTION", `Cannot avoid repeated characters when length (${length}) exceeds available characters (${all.length}).`);
+    throw E("INVALID_OPTION", runtimeT("engineErrors.dev.cannotAvoidRepeatedCharactersWhenLength", { v: length, all: all.length }));
   }
   const letterPool = [...all].filter((c) => /[A-Za-z]/.test(c));
   if (beginLetter && letterPool.length === 0) {
-    throw E("INVALID_OPTION", "Enable lowercase or uppercase letters to start with a letter.");
+    throw E("INVALID_OPTION", runtimeT("engineErrors.dev.enableLowercaseOrUppercaseLettersTo"));
   }
 
   const out = Array.from({ length: count }, () => {
@@ -406,8 +406,7 @@ function passwordStrengthAnalyzer(o: Opts): TextOut {
 function basicAuthHeaderGenerator(o: Opts): TextOut {
   const user = o.str("username", null, true, null, 1000) || "";
   const pw = o.str("password", "", false, null, 1000) || "";
-  if (user.includes(":"))
-    throw E("INVALID_OPTION", "A Basic Auth username cannot contain a colon (:) - the colon separates it from the password (RFC 7617).");
+  if (user.includes(":")) throw E("INVALID_OPTION", runtimeT("engineErrors.dev.aBasicAuthUsernameCannotContain"));
   const token = b64encode(utf8(`${user}:${pw}`));
   const fmt = o.choice("format", ["header", "base64", "curl", "fetch"] as const, "header");
   const out =
@@ -646,24 +645,19 @@ const colonHex = (b: Uint8Array) => hexOf(b, ":");
 
 function x509CertificateDecoder(o: Opts): TextOut {
   const text = textIn(o, "input", true, 200_000, "a PEM certificate").trim();
-  if (text.includes("PRIVATE KEY"))
-    throw E(
-      "PRIVATE_KEY",
-      "This looks like a private key. Never paste a private key into a website - paste the certificate (BEGIN CERTIFICATE) instead.",
-    );
+  if (text.includes("PRIVATE KEY")) throw E("PRIVATE_KEY", runtimeT("engineErrors.dev.thisLooksLikeAPrivateKey"));
   const blocks = [...text.matchAll(/-----BEGIN CERTIFICATE-----([\s\S]*?)-----END CERTIFICATE-----/g)].map((m) => m[1]);
   const ders: Uint8Array[] = [];
   if (blocks.length) {
     for (const b of blocks.slice(0, 10)) {
       const d = b64decodeStrict(b.replace(/\s+/g, ""));
-      if (!d) throw E("INVALID_PEM", "The certificate body is not valid Base64.");
+      if (!d) throw E("INVALID_PEM", runtimeT("engineErrors.dev.theCertificateBodyIsNotValid"));
       ders.push(d);
     }
-  } else if (text.includes("-----BEGIN"))
-    throw E("INVALID_PEM", "Expected a '-----BEGIN CERTIFICATE-----' block (and a matching END line).");
+  } else if (text.includes("-----BEGIN")) throw E("INVALID_PEM", runtimeT("engineErrors.dev.expectedABeginCertificateBlockAnd"));
   else {
     const d = b64decodeStrict(text.replace(/\s+/g, ""));
-    if (!d) throw E("INVALID_PEM", "Paste a PEM certificate that starts with -----BEGIN CERTIFICATE-----.");
+    if (!d) throw E("INVALID_PEM", runtimeT("engineErrors.dev.pasteAPemCertificateThatStarts"));
     ders.push(d);
   }
   const now = new Date();
@@ -674,7 +668,7 @@ function x509CertificateDecoder(o: Opts): TextOut {
       if (asn.offset === -1) throw new Error();
       c = new Certificate({ schema: asn.result });
     } catch {
-      throw E("INVALID_PEM", "Could not read the certificate - the data is not a valid X.509 certificate.");
+      throw E("INVALID_PEM", runtimeT("engineErrors.dev.couldNotReadTheCertificateThe"));
     }
     const subj = rdns(c.subject as never, c.subject.toSchema() as asn1js.Sequence);
     const iss = rdns(c.issuer as never, c.issuer.toSchema() as asn1js.Sequence);
@@ -853,7 +847,7 @@ function chmodCalculator(o: Opts): TextOut {
     else if (/^[-dlbcps]?[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]$/.test(text)) mode = fromSymbolic(text);
     else for (const clause of text.replace(/ /g, "").split(",")) mode = applyClause(mode, clause);
   } catch {
-    throw E("INVALID_MODE", "Enter an octal mode like 755 or 4755, a symbolic mode like rwxr-xr-x, or clauses like u=rwx,g=rx,o=rx.");
+    throw E("INVALID_MODE", runtimeT("engineErrors.dev.enterAnOctalModeLike755"));
   }
   const parts = new PyDict();
   const sentences: string[] = [];
