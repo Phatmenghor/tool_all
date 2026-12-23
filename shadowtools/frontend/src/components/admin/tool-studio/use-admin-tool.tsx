@@ -3,9 +3,8 @@
 /* Shared loader + status row for the admin Preview and Full Edit tool pages. */
 import { useCallback, useEffect, useState } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { API_ENDPOINTS } from "@/constants/api/endpoints";
 import type { AdminToolPreview } from "@/features/catalogs/catalogs.model";
-import { axiosClientWithAuth } from "@/utils/axios";
+import { fetchToolPreview } from "@/features/catalogs/tooladmin/services/tool-studio.service";
 
 export type LoadState = { kind: "loading" } | { kind: "ok"; data: AdminToolPreview } | { kind: "notFound" } | { kind: "error" };
 
@@ -22,10 +21,7 @@ export function useAdminTool(slug: string) {
   const load = useCallback(async () => {
     setState((s) => (s.kind === "ok" ? s : { kind: "loading" }));
     try {
-      const res = await axiosClientWithAuth.get<{ data: AdminToolPreview }>(API_ENDPOINTS.ADMIN.TOOL_PREVIEW(slug), {
-        headers: { "Accept-Language": locale },
-      });
-      setState({ kind: "ok", data: res.data.data });
+      setState({ kind: "ok", data: await fetchToolPreview(slug, locale) });
     } catch (e) {
       const status = (e as { response?: { status?: number } })?.response?.status;
       setState({ kind: status === 404 ? "notFound" : "error" });

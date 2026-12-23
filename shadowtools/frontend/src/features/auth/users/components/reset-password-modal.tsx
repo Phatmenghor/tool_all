@@ -10,6 +10,7 @@ import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, AppModalIcon } 
 import { useAppDispatch } from "@/redux/store";
 import { resetUserPasswordService } from "../store/thunks/users-thunks";
 import type { AdminUserResponseModel } from "../store/models/response/users-response";
+import { getErrorMessage } from "@/lib/errors";
 
 export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseModel | null; onClose: () => void }) {
   const dispatch = useAppDispatch();
@@ -30,7 +31,7 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
       setNewPassword(await dispatch(resetUserPasswordService(user.id)).unwrap());
       showToast.success(`Password reset for ${user.fullName}`);
     } catch (e) {
-      showToast.error((e as string) || "Could not reset the password");
+      showToast.error(getErrorMessage(e, "Could not reset the password"));
     } finally {
       setBusy(false);
     }

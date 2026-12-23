@@ -6,6 +6,7 @@ import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { showToast } from "@/components/shared/common/show-toast";
 import { FormSection, SelectInput, slugify, TextArea, TextInput } from "@/components/admin/entity-fields";
 import type { CatalogSummary } from "@/features/catalogs";
+import { getErrorMessage } from "@/lib/errors";
 
 const STATUS = ["PLANNED", "ACTIVE", "DISABLED"].map((s) => ({ value: s, label: s }));
 const EMPTY = { name: "", slug: "", icon: "", status: "PLANNED", description: "", seoTitle: "", seoDescription: "", introContent: "" };
@@ -60,7 +61,7 @@ export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
       showToast.success(`${form.name} ${isCreate ? "created" : "updated"} successfully`);
       onClose();
     } catch (err) {
-      setError((err as string) || "Could not save the catalog");
+      setError(getErrorMessage(err, "Could not save the catalog"));
     } finally {
       setBusy(false);
     }

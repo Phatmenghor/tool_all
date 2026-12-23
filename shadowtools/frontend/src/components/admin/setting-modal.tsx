@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { showToast } from "@/components/shared/common/show-toast";
 import { TextArea, TextInput } from "@/components/admin/entity-fields";
-import type { SiteSetting } from "@/features/catalogs/admin/store/thunks/admin-thunks";
+import type { SiteSetting } from "@/features/catalogs/admin/store/models/settings";
+import { getErrorMessage } from "@/lib/errors";
 
 type Props = {
   open: boolean;
@@ -40,7 +41,7 @@ export function SettingModal({ open, setting, onClose, onSave }: Props) {
       showToast.success(`${key} ${isCreate ? "created" : "saved"} successfully`);
       onClose();
     } catch (err) {
-      setError((err as string) || "Could not save the setting");
+      setError(getErrorMessage(err, "Could not save the setting"));
     } finally {
       setBusy(false);
     }
