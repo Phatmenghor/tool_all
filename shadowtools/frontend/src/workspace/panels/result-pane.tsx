@@ -37,7 +37,8 @@ export function resultText(o: ClientToolOutput | null): string {
   return "";
 }
 
-export function ResultPane({ detail, engine, shape, session, runner, label, hideHeader }: LayoutProps & { label?: string; hideHeader?: boolean }) {
+/** `renderReport` lets a family draw the structured report (cards, swatches, tables) in place of the generic key/value list; everything else (tabs, copy, download, send-to) stays shared. */
+export function ResultPane({ detail, engine, shape, session, runner, label, hideHeader, renderReport }: LayoutProps & { label?: string; hideHeader?: boolean; renderReport?: (data: Record<string, unknown>) => React.ReactNode }) {
   const { t, locale } = useOptionalI18n();
   const { tool } = detail;
   const { output, error, running, stale } = runner;
@@ -193,7 +194,7 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
   } else if (report && showReport && view === "report") {
     body = (
       <div className="h-full overflow-auto p-3 sm:p-4" data-testid="result-report">
-        <KeyValueReport data={report} friendly={reportStyle.friendly} swatches={reportStyle.swatches} />
+        {renderReport ? renderReport(report) : <KeyValueReport data={report} friendly={reportStyle.friendly} swatches={reportStyle.swatches} />}
       </div>
     );
   } else if (fileOnly && output.file) {
