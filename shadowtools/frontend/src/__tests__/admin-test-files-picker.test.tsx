@@ -13,6 +13,9 @@ import {
 import accountReducer from "@/features/auth/account/store/slice/account-slice";
 import type { ToolDetail } from "@/features/catalogs";
 
+// These tests cover the previous (legacy) client workspace page, which stays available as a fallback; the new workspace has its own tests under src/workspace/__tests__.
+vi.mock("@/workspace", () => ({ usesWorkspace: () => false, ToolWorkspaceHost: () => null }));
+
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
 }));

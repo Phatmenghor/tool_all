@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { FreeApiScreen as FreeApi } from "@/features/free-api";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
+import { ToolOpenTracker } from "@/workspace/tracking/tool-open-tracker";
 import { JsonLd } from "@/components/site/json-ld";
 import { ToolCard } from "@/components/site/tool-card";
 import { AppBadge, AppLink } from "@/components/custom";
@@ -107,6 +108,7 @@ export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; to
         <FavoriteToolButton tool={tool} compact />
       </header>
 
+      <ToolOpenTracker slug={tool.slug} name={tool.name} />
       {tool.slug === "free-api" ? <FreeApi tab="" kh={locale === "kh"} /> : <ToolWorkspace detail={d} />}
 
       <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.sidebar"]} placement="inline" />

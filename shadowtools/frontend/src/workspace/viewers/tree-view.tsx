@@ -1,0 +1,69 @@
+"use client";
+
+/* Collapsible tree for any JSON value. Big arrays and objects show their first items and a "show more" row. */
+import { ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+import { TOKEN_CLASS } from "./highlight";
+
+const PAGE = 100;
+
+function Scalar({ v }: { v: unknown }) {
+  if (v === null) return <span className={TOKEN_CLASS.keyword}>null</span>;
+  if (typeof v === "string") return <span className={cn(TOKEN_CLASS.string, "break-all")}>&quot;{v}&quot;</span>;
+  if (typeof v === "number") return <span className={TOKEN_CLASS.number}>{String(v)}</span>;
+  return <span className={TOKEN_CLASS.keyword}>{String(v)}</span>;
+}
+
+function Node({ name, value, depth, defaultOpen }: { name?: string; value: unknown; depth: number; defaultOpen: boolean }) {
+  const complex = value !== null && typeof value === "object";
+  const [open, setOpen] = useState(defaultOpen);
+  const [shown, setShown] = useState(PAGE);
+  const label = name !== undefined ? <span className={cn(TOKEN_CLASS.key, "mr-1.5")}>{name}<span className={TOKEN_CLASS.punct}>:</span></span> : null;
+
+  if (!complex) {
+    return (
+      <div className="flex py-0.5 pl-5 leading-5">
+        {label}
+        <Scalar v={value} />
+      </div>
+    );
+  }
+  const isArr = Array.isArray(value);
+  const entries: [string, unknown][] = isArr ? (value as unknown[]).map((v, i) => [String(i), v]) : Object.entries(value as Record<string, unknown>);
+  const summary = isArr ? `[${entries.length}]` : `{${entries.length}}`;
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-1 rounded py-0.5 text-left leading-5 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      >
+        <ChevronRight className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-90")} aria-hidden="true" />
+        {label}
+        <span className="text-muted-foreground">{summary}</span>
+      </button>
+      {open && (
+        <div className="ml-2 border-l border-border/60 pl-2">
+          {entries.slice(0, shown).map(([k, v]) => (
+            <Node key={k} name={k} value={v} depth={depth + 1} defaultOpen={depth < 1} />
+          ))}
+          {entries.length > shown && (
+            <button type="button" onClick={() => setShown((s) => s + PAGE)} className="py-1 pl-5 text-xs font-medium text-primary hover:underline">
+              + {entries.length - shown}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function TreeView({ value, className }: { value: unknown; className?: string }) {
+  return (
+    <div className={cn("h-full overflow-auto bg-background p-3 font-mono text-[13px]", className)} data-testid="tree-view" role="tree">
+      <Node value={value} depth={0} defaultOpen />
+    </div>
+  );
+}

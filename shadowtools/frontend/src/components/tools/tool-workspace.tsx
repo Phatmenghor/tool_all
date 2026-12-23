@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, RotateCcw, Sparkles } from "lucide-react";
 import { AppAlert, AppAlertTitle, AppButton, AppCard, ToolResultSkeleton } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
+import { ToolWorkspaceHost, usesWorkspace } from "@/workspace";
 import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { FilePreviewModal, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
@@ -167,7 +168,12 @@ export function ToolWorkspace({ detail, previewMode = false, submitEndpoint = "/
   }
 
   if (tool.strategy === "CLIENT_SIDE" || (tool.strategy === "HYBRID" && !fileRules)) {
-    return <ClientToolWorkspace detail={detail} previewMode={previewMode} />;
+    // The shared full-screen workspace is the default; a tool opts back to the previous page only with `legacy: true` in its screen.
+    return usesWorkspace(tool.slug, tool.catalogSlug) ? (
+      <ToolWorkspaceHost detail={detail} previewMode={previewMode} />
+    ) : (
+      <ClientToolWorkspace detail={detail} previewMode={previewMode} />
+    );
   }
 
   return (

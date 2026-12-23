@@ -14,6 +14,9 @@ import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
 import type { OptionField, ToolDetail } from "@/features/catalogs";
 import { axiosClient } from "@/utils/axios";
 
+// These tests cover the previous (legacy) client workspace page, which stays available as a fallback; the new workspace has its own tests under src/workspace/__tests__.
+vi.mock("@/workspace", () => ({ usesWorkspace: () => false, ToolWorkspaceHost: () => null }));
+
 vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn(), post: vi.fn() } }));
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
 

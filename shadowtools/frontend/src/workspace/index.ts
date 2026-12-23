@@ -1,0 +1,20 @@
+/* Public surface of the tool workspace. Families import from here only. */
+export { ToolWorkspaceHost, WorkspaceSkeleton, type ToolWorkspaceHostProps } from "./host";
+export { registerCatalogScreen, registerToolScreen, getToolScreen, usesWorkspace } from "./registry";
+export { registerSendTargets, type SendTarget, type ResultKind } from "./lib/send-to";
+export { ToolOpenTracker } from "./tracking/tool-open-tracker";
+export { WorkspaceShell } from "./shell/workspace-shell";
+export { ResizablePanels } from "./shell/resizable-panels";
+export { OptionsPopover } from "./shell/options-popover";
+export { PaneFrame, PaneButton } from "./panels/pane-frame";
+export { InputEditor } from "./panels/input-editor";
+export { ResultPane } from "./panels/result-pane";
+export { BatchResults } from "./panels/batch-results";
+export { RunBar } from "./panels/run-bar";
+export { CodeEditor } from "./viewers/code-editor";
+export { CodeView } from "./viewers/code-view";
+export { TreeView } from "./viewers/tree-view";
+export { TableView } from "./viewers/table-view";
+export { DiffView } from "./viewers/diff-view";
+export { FilePreview } from "./viewers/file-preview";
+export type { ToolScreen, LayoutProps, LayoutId, ToolShape, ToolSession, RunState, CodeLanguage } from "./lib/types";
