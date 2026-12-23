@@ -2,7 +2,7 @@
 
 /* Dark studio controls generated from a tool's option schema: sliders for bounded numbers, segmented buttons and chips for choices, switches, colours. */
 import { RotateCcw } from "lucide-react";
-import { AppButton, AppInput, AppSelect, AppSwitch } from "@/components/custom";
+import { AppButton, AppColorInput, AppInput, AppSelect, AppSwitch } from "@/components/custom";
 import { useId } from "react";
 import { isFieldHidden, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -224,27 +224,7 @@ function FieldControl({
     body = (
       <>
         {head(null)}
-        <div className="flex items-center gap-2">
-          <input
-            type="color"
-            aria-label={L.label(f)}
-            disabled={disabled}
-            value={six}
-            data-testid={`opt-${f.name}`}
-            onChange={(e) => onChange(f.name, e.target.value)}
-            className="h-9 w-12 shrink-0 cursor-pointer rounded-md border border-white/10 bg-transparent p-0.5"
-          />
-          <AppInput
-            id={id}
-            type="text"
-            disabled={disabled}
-            value={String(values[f.name] ?? "")}
-            placeholder={String(f.default ?? "#ffffff")}
-            onChange={(e) => onChange(f.name, e.target.value)}
-            className={cn(fieldBox, "font-mono text-xs")}
-            spellCheck={false}
-          />
-        </div>
+        <AppColorInput id={id} aria-label={L.label(f)} disabled={disabled} value={six} onChange={(hex) => onChange(f.name, hex)} />
       </>
     );
   } else {
