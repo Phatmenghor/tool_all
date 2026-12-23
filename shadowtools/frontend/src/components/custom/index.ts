@@ -52,6 +52,15 @@ export {
 } from "./app-modal";
 export { AppAlert, AppAlertTitle, AppAlertDescription } from "./app-alert";
 
+/* Buttons, Toggles & Compact Inputs */
+export { AppIconButton, type AppIconButtonProps } from "./app-icon-button";
+export { AppLinkButton, type AppLinkButtonProps } from "./app-link-button";
+export { AppToggleButton, type AppToggleButtonProps } from "./app-toggle-button";
+export { AppFileInput, type AppFileInputProps } from "./app-file-input";
+export { AppNativeSelect, type AppNativeSelectProps, type AppNativeSelectOption } from "./app-native-select";
+export { AppSearchInput, type AppSearchInputProps } from "./app-search-input";
+export { AppSwitch, type AppSwitchProps } from "./app-switch";
+
 /* Navigation, Media & Icons */
 export { AppLink, type AppLinkProps } from "./app-link";
 export { AppImage, type AppImageProps } from "./app-image";
