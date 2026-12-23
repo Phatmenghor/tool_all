@@ -103,7 +103,15 @@ export interface ToolScreen {
   basicOptions?: string[];
   inputLanguage?: CodeLanguage;
   outputLanguage?: CodeLanguage;
+  /** Syntax tint for single inputs, by option name; overrides `inputLanguage` for those editors (a second box that is not JSON). */
+  fieldLanguages?: Record<string, CodeLanguage>;
   live?: boolean;
+  /** Keep a Regenerate button next to live results (random output). Defaults to the slug-based guess. */
+  regenerate?: boolean;
+  /** Options that must stay in view above the editor (a query, a pointer) even though they are not required. Editor layout only. */
+  inlineOptions?: string[];
+  /** Treat the tool as a text tool even when its definition lists an optional file: the pasted text is the input. */
+  textOnly?: boolean;
   /** Fall back to the previous page instead of the new workspace (use only while a family is not migrated). */
   legacy?: boolean;
 }

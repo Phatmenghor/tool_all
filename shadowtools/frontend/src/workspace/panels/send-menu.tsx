@@ -13,6 +13,12 @@ export function SendMenu({ slug, text, kind }: { slug: string; text: string; kin
   const { t } = useOptionalI18n();
   const router = useRouter();
   const targets = sendTargetsFor(kind, slug);
+  // A translated name under studio.send.<slug> wins over the English label.
+  const labelOf = (x: { slug: string; label: string }) => {
+    const key = `studio.send.${x.slug}`;
+    const v = t(key);
+    return v === key ? x.label : v;
+  };
   if (!text || targets.length === 0) return null;
   const tooBig = text.length > HANDOFF_MAX_CHARS;
 
@@ -35,7 +41,7 @@ export function SendMenu({ slug, text, kind }: { slug: string; text: string; kin
         <DropdownMenuLabel className="text-xs text-muted-foreground">{t("studio.sendTo")}</DropdownMenuLabel>
         {targets.map((x) => (
           <DropdownMenuItem key={x.slug} onSelect={() => go(x.slug)} data-testid={`send-${x.slug}`}>
-            {x.label}
+            {labelOf(x)}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
