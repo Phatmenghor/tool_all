@@ -405,12 +405,12 @@ export function CsvOutput(props: LayoutProps) {
         <>
           {isCsv && (
             <>
-              <PaneButton icon={null} pressed={view === "table"} onClick={() => setView("table")} testId="csv-view-table">
+              <button type="button" aria-pressed={view === "table"} onClick={() => setView("table")} data-testid="csv-view-table" className="h-7 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary">
                 {tds("viewTable")}
-              </PaneButton>
-              <PaneButton icon={null} pressed={view === "text"} onClick={() => setView("text")} testId="csv-view-text">
+              </button>
+              <button type="button" aria-pressed={view === "text"} onClick={() => setView("text")} data-testid="csv-view-text" className="h-7 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary">
                 {tds("viewCsv")}
-              </PaneButton>
+              </button>
             </>
           )}
           <CopyButton text={(text ?? "").replace(/^\ufeff/, "")} testId="result-copy" />

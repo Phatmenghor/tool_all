@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { OptionField, ToolDetail } from "@/features/catalogs";
 import { loadClientTool } from "@/tools/registry";
-import { withDefaults } from "@/components/tools/options-form";
+import { withDefaults, type OptionValues } from "@/components/tools/options-form";
 import { inferShape } from "../../lib/infer";
 import { isSensitiveField, isSensitiveTool } from "../../lib/sensitive";
 import { getToolScreen } from "../../registry";
@@ -43,7 +43,7 @@ describe("text, CSV and security screens", () => {
       const engine = (await loadClientTool(slug))!;
       const opts: Record<string, unknown> = {};
       for (const f of DEFS[slug].options) if (f.example !== undefined) opts[f.name] = f.example;
-      const out = await engine.run({ text: "", options: withDefaults(DEFS[slug].options, opts) });
+      const out = await engine.run({ text: "", options: withDefaults(DEFS[slug].options, opts as OptionValues) });
       expect(out.text, slug).toBeTruthy();
     }
   });
@@ -60,7 +60,7 @@ describe("text, CSV and security screens", () => {
   });
 
   it("security tools run: entropy, TOTP and key generation", async () => {
-    const run = async (slug: string, extra: Record<string, unknown> = {}) => (await loadClientTool(slug))!.run({ text: "", options: withDefaults(DEFS[slug].options, extra) });
+    const run = async (slug: string, extra: Record<string, unknown> = {}) => (await loadClientTool(slug))!.run({ text: "", options: withDefaults(DEFS[slug].options, extra as OptionValues) });
     const e = await run("password-entropy-crack-time-calculator", { password: "Tr0ub4dor&3" });
     expect(e.json?.entropyBits).toBeGreaterThan(50);
     const t = await run("totp-2fa-authenticator-helper", { at_time: "59", secret: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ", digits: "8", algorithm: "SHA1" });

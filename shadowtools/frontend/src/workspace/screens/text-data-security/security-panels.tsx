@@ -3,7 +3,7 @@
 /* Panels for the security tools. Secrets live only in this component tree's state: nothing here writes to storage, the address bar or history,
  * and results never offer "Send to" (the workspace also keeps the whole security catalog out of share links, remembered options and history). */
 import { AlertTriangle, Download, Eye, EyeOff, KeyRound, ShieldCheck, Sparkles } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import qrcode from "qrcode-generator";
 import { AppButton } from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
@@ -30,12 +30,13 @@ const fieldOf = (props: LayoutProps, name: string): OptionField | undefined => (
 function useClearDemoPassword(props: LayoutProps) {
   const { setValue, values } = props.session;
   const demo = fieldOf(props, "password")?.default;
-  const done = useRef(false);
+  // Until the visitor types or asks for a sample, the pre-filled demo password is removed (the session restores its defaults after loading, so this keeps watching).
+  const touched = useRef(false);
   useEffect(() => {
-    if (done.current) return;
-    done.current = true;
-    if (demo !== undefined && values.password === demo) setValue("password", "");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!touched.current && demo !== undefined && values.password === demo) setValue("password", "");
+  }, [demo, setValue, values.password]);
+  return useCallback(() => {
+    touched.current = true;
   }, []);
 }
 
@@ -97,7 +98,7 @@ export function AesInput(props: LayoutProps) {
   const { t, locale } = useOptionalI18n();
   const tds = useTds();
   const kh = locale === "kh";
-  useClearDemoPassword(props);
+  const touch = useClearDemoPassword(props);
   const mode = fieldOf(props, "mode");
   const pw = fieldOf(props, "password");
   const spec = shape.inputs[0];
@@ -110,7 +111,7 @@ export function AesInput(props: LayoutProps) {
     <div className="flex h-full min-h-0 flex-col" data-testid="aes-input">
       <div className="shrink-0 space-y-3 border-b border-border/60 p-3">
         {mode && <ChoiceToggle field={mode} value={String(session.values.mode ?? "encrypt")} onChange={(v) => session.setValue("mode", v)} disabled={runner.running} />}
-        <SecretInput id="aes-password" testId="password-input" label={label(pw, t("studio.input"))} value={password} onChange={(v) => session.setValue("password", v)} placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined} disabled={runner.running} />
+        <SecretInput id="aes-password" testId="password-input" label={label(pw, t("studio.input"))} value={password} onChange={(v) => { touch(); session.setValue("password", v); }} placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined} disabled={runner.running} />
         {encrypting && password && <StrengthMeter strength={strengthOf(bits)} bits={bits} testId="password-meter" />}
         <Note testId="local-only-note">{tds("localOnly")}</Note>
       </div>
@@ -123,7 +124,7 @@ export function AesInput(props: LayoutProps) {
             onChange={(v) => session.setInputText(spec.id, v)}
             language="text"
             placeholder={kh && textField.placeholderKh?.trim() ? textField.placeholderKh : textField.placeholder}
-            onSample={onSample ?? undefined}
+            onSample={onSample ? () => { touch(); onSample(); } : undefined}
             maxChars={MAX_TEXT}
             disabled={runner.running}
           />
@@ -194,7 +195,7 @@ export function VaultInput(props: LayoutProps) {
   const { t, locale } = useOptionalI18n();
   const tds = useTds();
   const kh = locale === "kh";
-  useClearDemoPassword(props);
+  const touch = useClearDemoPassword(props);
   const rules = shape.files!;
   const mode = fieldOf(props, "mode");
   const pw = fieldOf(props, "password");
@@ -213,7 +214,7 @@ export function VaultInput(props: LayoutProps) {
         disabled={runner.running}
         maxFileMb={MAX_LOCAL_FILE_MB}
       />
-      <SecretInput id="vault-password" testId="password-input" label={pw ? ((kh && pw.labelKh?.trim() ? pw.labelKh : pw.label) ?? "") : ""} value={password} onChange={(v) => session.setValue("password", v)} placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined} disabled={runner.running} />
+      <SecretInput id="vault-password" testId="password-input" label={pw ? ((kh && pw.labelKh?.trim() ? pw.labelKh : pw.label) ?? "") : ""} value={password} onChange={(v) => { touch(); session.setValue("password", v); }} placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined} disabled={runner.running} />
       {encrypting && password && <StrengthMeter strength={strengthOf(bits)} bits={bits} testId="password-meter" />}
       <Note testId="local-only-note">{tds("vaultNote")}</Note>
     </div>
