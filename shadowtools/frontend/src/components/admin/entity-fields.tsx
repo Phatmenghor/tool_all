@@ -2,6 +2,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { AppInput } from "@/components/custom";
 import { AppCheckbox as Checkbox } from "@/components/custom/app-checkbox";
 import { AppLabel as Label } from "@/components/custom/app-label";
@@ -73,6 +74,7 @@ export function TextInput({
   lang?: string;
   hint?: ReactNode;
 }) {
+  const { t } = useOptionalI18n();
   return (
     <FieldShell
       id={id}
@@ -91,7 +93,7 @@ export function TextInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
-        placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
+        placeholder={placeholder ?? t("common.enter", { label: label.toLowerCase() })}
         autoComplete="off"
         className="h-10"
       />
@@ -130,6 +132,7 @@ export function TextArea({
   /** Replaces the default "n/max" counter. */ hint?: ReactNode;
   textareaClassName?: string;
 }) {
+  const { t } = useOptionalI18n();
   const counter = showCount ? (
     <p className="text-right text-xs text-muted-foreground">
       {value.length}/{max}
@@ -145,7 +148,7 @@ export function TextArea({
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
         readOnly={readOnly}
-        placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
+        placeholder={placeholder ?? t("common.enter", { label: label.toLowerCase() })}
         className={textareaClassName}
       />
     </FieldShell>
@@ -173,11 +176,12 @@ export function SelectInput({
   required?: boolean;
   className?: string;
 }) {
+  const { t } = useOptionalI18n();
   return (
     <FieldShell id={id} label={label} required={required} className={className}>
       <Select value={value} onValueChange={onChange} disabled={disabled}>
         <SelectTrigger id={id}>
-          <SelectValue placeholder={placeholder ?? `Select ${label.toLowerCase()}`} />
+          <SelectValue placeholder={placeholder ?? t("common.selectLabel", { label: label.toLowerCase() })} />
         </SelectTrigger>
         <SelectContent>
           {options.map((o) => (

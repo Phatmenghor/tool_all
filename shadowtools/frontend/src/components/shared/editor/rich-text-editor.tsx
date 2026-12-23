@@ -100,7 +100,7 @@ export function RichTextEditor({ value, onChange, placeholder, minHeight = 160, 
     editorProps: {
       attributes: {
         class: "rt-content prose prose-sm max-w-none px-3 py-2.5 text-foreground outline-none dark:prose-invert",
-        "aria-label": label ?? "Rich text",
+        "aria-label": label ?? t("common.richText"),
         role: "textbox",
         "aria-multiline": "true",
       },

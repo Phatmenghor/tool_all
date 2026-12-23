@@ -23,7 +23,7 @@ export default async function CatalogsPage() {
           {catalogs.length} {t("nav.catalogs").toLowerCase()}
         </p>
       </div>
-      <CatalogGrid catalogs={catalogs} />
+      <CatalogGrid catalogs={catalogs} emptyTitle={t("catalog.noCatalogs")} />
     </div>
   );
 }

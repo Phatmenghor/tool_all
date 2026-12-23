@@ -179,7 +179,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
                         className="inline-flex h-8 w-8"
                         onClick={() => move(i, -1)}
                         disabled={disabled || i === 0}
-                        aria-label={`Move ${f.name} up`}
+                        aria-label={t("toolAssist.moveUp", { name: f.name })}
                       >
                         <ArrowUp className="h-4 w-4" />
                       </AppButton>
@@ -190,7 +190,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
                         className="inline-flex h-8 w-8"
                         onClick={() => move(i, 1)}
                         disabled={disabled || i === files.length - 1}
-                        aria-label={`Move ${f.name} down`}
+                        aria-label={t("toolAssist.moveDown", { name: f.name })}
                       >
                         <ArrowDown className="h-4 w-4" />
                       </AppButton>
@@ -202,7 +202,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
                       variant="outline"
                       size="sm"
                       title={t("nUp.previewFile")}
-                      aria-label={`Preview ${f.name}`}
+                      aria-label={t("toolAssist.previewName", { name: f.name })}
                       className="h-8 w-8 gap-0 rounded-lg px-0 sm:w-auto sm:gap-1.5 sm:px-3"
                       leftIcon={<Eye className="h-3.5 w-3.5" />}
                       onClick={() => setPreviewTarget({ file: f, filename: f.name })}
@@ -217,7 +217,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
                     className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                     onClick={() => onChange(files.filter((_, k) => k !== i))}
                     disabled={disabled}
-                    aria-label={`Remove ${f.name}`}
+                    aria-label={t("toolAssist.removeName", { name: f.name })}
                   >
                     <Trash2 className="h-4 w-4" />
                   </AppButton>

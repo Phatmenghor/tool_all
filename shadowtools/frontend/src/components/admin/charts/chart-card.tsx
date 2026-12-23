@@ -5,6 +5,7 @@ import { AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell,
 import { ReactNode, useState } from "react";
 import { BarChart3, Table2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface ChartTable {
   columns: string[];
@@ -48,7 +49,9 @@ export function ChartCard({
   className?: string;
   children: ReactNode;
 }) {
+  const { t } = useOptionalI18n();
   const [view, setView] = useState<"chart" | "table">("chart");
+  const switchLabel = view === "chart" ? t("admin.chart.showTable") : t("admin.chart.showChart");
   return (
     <section className={cn("shadow-2xs flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 sm:p-5", className)}>
       <header className="mb-3 flex items-start justify-between gap-3">
@@ -64,8 +67,8 @@ export function ChartCard({
               type="button"
               onClick={() => setView(view === "chart" ? "table" : "chart")}
               className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              title={view === "chart" ? "Show as table" : "Show as chart"}
-              aria-label={view === "chart" ? "Show as table" : "Show as chart"}
+              title={switchLabel}
+              aria-label={switchLabel}
             >
               {view === "chart" ? <Table2 className="h-4 w-4" /> : <BarChart3 className="h-4 w-4" />}
             </AppButton>

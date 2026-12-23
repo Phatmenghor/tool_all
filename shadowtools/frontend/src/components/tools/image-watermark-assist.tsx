@@ -293,7 +293,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
             data-testid="wm-grid-toggle"
             className="h-7 px-2.5 text-xs"
           >
-            Grid
+            {t("toolAssist.grid")}
           </AppButton>
           <AppButton
             type="button"
@@ -401,9 +401,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
       </div>
 
       <p className="text-center text-[11px] text-muted-foreground">
-        {noBox
-          ? "Drag anywhere on the image to shift the pattern offset."
-          : "Drag the box to place it, use the corner dot to resize, or drag the top handle to rotate."}
+        {noBox ? t("toolAssist.watermarkHintPattern") : t("toolAssist.watermarkHintBox")}
       </p>
     </div>
   );

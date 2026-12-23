@@ -133,6 +133,7 @@ function DataTable({
   label: string;
   friendly?: boolean;
 }) {
+  const { t } = useOptionalI18n();
   const shown = table.rows.slice(0, MAX_TABLE_ROWS);
   return (
     <AppSimpleTable
@@ -155,7 +156,7 @@ function DataTable({
       footer={
         table.rows.length > MAX_TABLE_ROWS && (
           <p className="p-2 text-xs text-muted-foreground">
-            Showing the first {MAX_TABLE_ROWS} of {table.rows.length.toLocaleString()} rows. Download the report for everything.
+            {t("toolAssist.showingFirstRows", { max: MAX_TABLE_ROWS, total: table.rows.length.toLocaleString() })}
           </p>
         )
       }
@@ -195,7 +196,7 @@ export function KeyValueReport({
   const headline = friendly && typeof data.answer === "string" && data.answer ? data.answer : null;
   const rows = Object.entries(data).filter(([k, v]) => v !== null && v !== undefined && !(headline && k === "answer"));
   const nice = (k: string) => (friendly ? friendlyKey(k) : k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()));
-  const show = (v: unknown) => (friendly && typeof v === "boolean" ? (v ? "Yes" : "No") : String(v));
+  const show = (v: unknown) => (friendly && typeof v === "boolean" ? (v ? t("common.yes") : t("common.no")) : String(v));
   return (
     <div className="space-y-4">
       {headline && (

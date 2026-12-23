@@ -38,10 +38,10 @@ export interface AdminTestFilesModalProps {
   autoSelect?: boolean;
 }
 
-async function fetchAsFile(entry: TestFileEntry): Promise<File> {
+async function fetchAsFile(entry: TestFileEntry, failedMessage: (name: string, status: number) => string): Promise<File> {
   const res = await fetch(entry.url);
   if (!res.ok) {
-    throw new Error(`Failed to load ${entry.name} (${res.status})`);
+    throw new Error(failedMessage(entry.name, res.status));
   }
   const blob = await res.blob();
   return new File([blob], entry.name, { type: entry.mime || blob.type || "application/octet-stream" });
@@ -60,6 +60,7 @@ export function AdminTestFilesModal({
   autoSelect = false,
 }: AdminTestFilesModalProps) {
   const { t } = useOptionalI18n();
+  const failedLoad = (name: string, status: number) => t("toolAssist.loadFileFailed", { name, status });
   const [data, setData] = useState<TestFilesListResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [busyLoadingFiles, setBusyLoadingFiles] = useState(false);
@@ -106,7 +107,7 @@ export function AdminTestFilesModal({
         if (autoSelect) {
           const picks = json.matched.length > 0 ? (multiple ? json.matched : json.matched.slice(0, 1)) : json.compatible.slice(0, 1);
           if (picks.length > 0) {
-            void Promise.all(picks.map(fetchAsFile))
+            void Promise.all(picks.map((e) => fetchAsFile(e, failedLoad)))
               .then((files) => {
                 if (active) {
                   onSelectFiles(files);
@@ -150,7 +151,7 @@ export function AdminTestFilesModal({
     setBusyLoadingFiles(true);
     setError(null);
     try {
-      const files = await Promise.all(entries.map(fetchAsFile));
+      const files = await Promise.all(entries.map((e) => fetchAsFile(e, failedLoad)));
       onSelectFiles(files);
       onOpenChange(false);
     } catch {

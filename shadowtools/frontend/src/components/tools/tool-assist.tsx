@@ -99,6 +99,7 @@ function TrimPlayer({
 }) {
   const { t } = useOptionalI18n();
   const cfg = TRIM[slug];
+  const endLabel = cfg.end === "end" ? t("toolAssist.endHere") : t("toolAssist.lengthHere");
   const url = useObjectUrl(file);
   const ref = useRef<HTMLVideoElement & HTMLAudioElement>(null);
   const [dur, setDur] = useState(0);
@@ -144,7 +145,7 @@ function TrimPlayer({
         {dur === 0 ? (
           <span className="inline-flex items-center gap-1 text-muted-foreground">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            Reading the file…
+            {t("toolAssist.readingFile")}
           </span>
         ) : (
           <>
@@ -168,17 +169,20 @@ function TrimPlayer({
               leftIcon={<FlagTriangleRight className="h-4 w-4" />}
               data-testid="trim-set-end"
             >
-              {cfg.end === "end" ? "End here" : "Length to here"}
+              {endLabel}
             </AppButton>
             <span className={cn("ml-auto tabular-nums text-muted-foreground")}>
-              Now {formatClock(now)} · Keep {formatClock(startS)} – {formatClock(endS)} of {formatClock(dur)}
+              {t("toolAssist.trimNow", {
+                now: formatClock(now),
+                start: formatClock(startS),
+                end: formatClock(endS),
+                total: formatClock(dur),
+              })}
             </span>
           </>
         )}
       </div>
-      <p className="text-[11px] text-muted-foreground">
-        Play to the moment you want, then tap Start here or {cfg.end === "end" ? "End here" : "Length to here"}. The boxes below update.
-      </p>
+      <p className="text-[11px] text-muted-foreground">{t("toolAssist.trimHelp", { start: t("toolUi.startHere"), end: endLabel })}</p>
     </div>
   );
 }
@@ -205,14 +209,14 @@ function TrimAssist({
   const label =
     Number.isFinite(end) && end > 0
       ? `${formatClock(Number.isFinite(start) ? start : 0)} – ${formatClock(end)}`
-      : `from ${formatClock(Number.isFinite(start) ? start : 0)}`;
+      : t("toolAssist.trimFrom", { start: formatClock(Number.isFinite(start) ? start : 0) });
   return (
     <div
       className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/60 bg-muted/20 px-3 py-2"
       data-testid="trim-assist-bar"
     >
       <p className="text-xs text-muted-foreground">
-        Part to keep: <span className="font-medium tabular-nums text-foreground">{label}</span>
+        {t("toolAssist.partToKeep")} <span className="font-medium tabular-nums text-foreground">{label}</span>
       </p>
       <AppButton
         type="button"
@@ -223,7 +227,7 @@ function TrimAssist({
         onClick={() => setOpen(true)}
         data-testid="trim-open"
       >
-        Pick on the {cfg.kind}
+        {t("toolAssist.pickOnVideo")}
       </AppButton>
       <PreviewModal
         open={open}
@@ -361,8 +365,8 @@ function CropAssist({
         )}
       </div>
       <p className="text-center text-[11px] text-muted-foreground">
-        {nat ? `Crop ${Math.round((r.w / 100) * nat.w)} × ${Math.round((r.h / 100) * nat.h)} px. ` : ""}Drag the box to move it and the
-        corners to resize.
+        {nat ? `${t("toolAssist.cropSize", { w: Math.round((r.w / 100) * nat.w), h: Math.round((r.h / 100) * nat.h) })} ` : ""}
+        {t("toolAssist.cropHelp")}
       </p>
     </div>
   );
@@ -564,7 +568,7 @@ function EditorAssist({
             data-testid="editor-compare-toggle"
             className="h-7 px-2.5 text-xs"
           >
-            {compareOriginal ? "Showing original" : "Compare original"}
+            {compareOriginal ? t("toolAssist.showingOriginal") : t("toolAssist.compareOriginal")}
           </AppButton>
           <AppButton
             type="button"
@@ -618,9 +622,7 @@ function EditorAssist({
         )}
       </div>
       <p className="text-center text-[11px] text-muted-foreground">
-        {compareOriginal
-          ? "Showing original image — click Compare original to return to live edits."
-          : "Real-time live preview — reflects all transforms, tones, filters, grain, corners and borders."}
+        {compareOriginal ? t("toolAssist.originalHint") : t("toolAssist.liveHint")}
       </p>
     </div>
   );
@@ -710,7 +712,11 @@ function CsvAssist({
   const head = hasHeader ? rows[0] : Array.from({ length: cols }, (_, i) => String.fromCharCode(65 + (i % 26)));
   const body = (hasHeader ? rows.slice(1) : rows).slice(0, 5);
   const letter = (i: number) => String.fromCharCode(65 + (i % 26));
-  const labelOf: Record<string, string> = { column: "Column", column2: "Second column", columns: "Compare columns" };
+  const labelOf: Record<string, string> = {
+    column: t("toolAssist.column"),
+    column2: t("toolAssist.column2"),
+    columns: t("toolAssist.columns"),
+  };
   const pick = (i: number) => {
     const name = hasHeader && head[i] ? head[i] : letter(i);
     if (target === "columns") {
@@ -732,18 +738,18 @@ function CsvAssist({
     <div className="space-y-2 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="csv-assist">
       {targets.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-muted-foreground">Click a column name to fill:</span>
-          {targets.map((t) => (
+          <span className="text-muted-foreground">{t("toolAssist.clickColumn")}</span>
+          {targets.map((tg) => (
             <AppButton
-              key={t}
+              key={tg}
               type="button"
               size="sm"
-              variant={target === t ? "default" : "outline"}
+              variant={target === tg ? "default" : "outline"}
               disabled={disabled}
-              onClick={() => setTarget(t)}
-              data-testid={`csv-target-${t}`}
+              onClick={() => setTarget(tg)}
+              data-testid={`csv-target-${tg}`}
             >
-              {labelOf[t]}
+              {labelOf[tg]}
             </AppButton>
           ))}
         </div>
@@ -777,30 +783,31 @@ function CsvAssist({
         })}
       />
       <p className="text-[11px] text-muted-foreground">
-        First {body.length} rows. {targets.length ? "The boxes below update when you click a name." : ""}
+        {t("toolAssist.firstRows", { n: body.length })} {targets.length ? t("toolAssist.boxesUpdate") : ""}
       </p>
     </div>
   );
 }
 
 const CRON_PRESETS: ComboboxOption[] = [
-  { label: "Every minute", value: "* * * * *", hint: "* * * * *" },
-  { label: "Every 5 minutes", value: "*/5 * * * *", hint: "*/5 * * * *" },
-  { label: "Every 15 minutes (work hours)", value: "*/15 9-17 * * 1-5", hint: "*/15 9-17 * * 1-5" },
-  { label: "Every 30 minutes", value: "*/30 * * * *", hint: "*/30 * * * *" },
-  { label: "Every hour", value: "0 * * * *", hint: "0 * * * *" },
-  { label: "Daily at midnight (00:00)", value: "0 0 * * *", hint: "0 0 * * *" },
-  { label: "Daily at 09:00", value: "0 9 * * *", hint: "0 9 * * *" },
-  { label: "Weekdays at 09:00 (Mon–Fri)", value: "0 9 * * 1-5", hint: "0 9 * * 1-5" },
-  { label: "Weekly (Sunday 00:00)", value: "0 0 * * 0", hint: "0 0 * * 0" },
-  { label: "Monthly (1st at 00:00)", value: "0 0 1 * *", hint: "0 0 1 * *" },
-  { label: "Every 30 seconds (6-field)", value: "*/30 * * * * *", hint: "*/30 * * * * *" },
+  { label: "toolAssist.cron.everyMinute", value: "* * * * *", hint: "* * * * *" },
+  { label: "toolAssist.cron.every5", value: "*/5 * * * *", hint: "*/5 * * * *" },
+  { label: "toolAssist.cron.every15Work", value: "*/15 9-17 * * 1-5", hint: "*/15 9-17 * * 1-5" },
+  { label: "toolAssist.cron.every30", value: "*/30 * * * *", hint: "*/30 * * * *" },
+  { label: "toolAssist.cron.everyHour", value: "0 * * * *", hint: "0 * * * *" },
+  { label: "toolAssist.cron.dailyMidnight", value: "0 0 * * *", hint: "0 0 * * *" },
+  { label: "toolAssist.cron.daily9", value: "0 9 * * *", hint: "0 9 * * *" },
+  { label: "toolAssist.cron.weekdays9", value: "0 9 * * 1-5", hint: "0 9 * * 1-5" },
+  { label: "toolAssist.cron.weekly", value: "0 0 * * 0", hint: "0 0 * * 0" },
+  { label: "toolAssist.cron.monthly", value: "0 0 1 * *", hint: "0 0 1 * *" },
+  { label: "toolAssist.cron.every30s", value: "*/30 * * * * *", hint: "*/30 * * * * *" },
 ];
 
 function CronAssist({ values, onChange, disabled }: { values: OptionValues; onChange: (v: OptionValues) => void; disabled?: boolean }) {
   const { t } = useOptionalI18n();
   const cur = String(values.input ?? "").trim();
   const matched = CRON_PRESETS.some((p) => p.value === cur) ? cur : "";
+  const presets = CRON_PRESETS.map((p) => ({ ...p, label: t(p.label) }));
   return (
     <div className="space-y-1.5" data-testid="cron-assist">
       <label htmlFor="cron-preset-select" className="block text-xs font-medium text-foreground/80">
@@ -810,11 +817,11 @@ function CronAssist({ values, onChange, disabled }: { values: OptionValues; onCh
         id="cron-preset-select"
         variant="field"
         clearable={false}
-        options={CRON_PRESETS}
+        options={presets}
         value={matched}
         onValueChange={(expr) => onChange({ ...values, input: expr })}
         placeholder={t("toolUi.choosePreset")}
-        searchPlaceholder="Search schedule presets…"
+        searchPlaceholder={t("toolAssist.searchSchedule")}
         emptyText={t("toolUi.noPreset")}
         disabled={disabled}
         leadingIcon={<Clock className="h-4 w-4" aria-hidden="true" />}
@@ -828,61 +835,61 @@ function CronAssist({ values, onChange, disabled }: { values: OptionValues; onCh
 
 const REGEX_PRESETS: Array<ComboboxOption & { sample: string }> = [
   {
-    label: "Email addresses",
+    label: "toolAssist.regex.email",
     value: String.raw`(?P<user>[\w.+-]+)@(?P<domain>[\w-]+\.[A-Za-z]{2,})`,
     hint: "user@domain.com",
     sample: "contact: sok@shadow.com, dara@tools.org; invalid@local",
   },
   {
-    label: "URLs (HTTP / HTTPS)",
+    label: "toolAssist.regex.url",
     value: String.raw`https?://[\w.-]+(?:/[\w./?%&=-]*)?`,
     hint: "https://…",
     sample: "Visit https://shadowtools.dev/admin?tab=1 or http://example.org/docs.",
   },
   {
-    label: "IPv4 addresses",
+    label: "toolAssist.regex.ipv4",
     value: String.raw`\b(?:\d{1,3}\.){3}\d{1,3}\b`,
     hint: "192.168.1.1",
     sample: "Server 192.168.1.10 connected to upstream 10.0.0.254 on port 8080.",
   },
   {
-    label: "ISO dates (YYYY-MM-DD)",
+    label: "toolAssist.regex.isoDate",
     value: String.raw`(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})`,
     hint: "2026-12-17",
     sample: "Created on 2026-12-17; updated on 2027-01-05.",
   },
   {
-    label: "Hex colors",
+    label: "toolAssist.regex.hex",
     value: String.raw`#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b`,
     hint: "#3b82f6",
     sample: "Primary: #3b82f6, accent: #10b981, short: #fff.",
   },
   {
-    label: "Numbers & decimals",
+    label: "toolAssist.regex.numbers",
     value: String.raw`-?\d+(?:\.\d+)?`,
     hint: "-42.5",
     sample: "Items: 12, discount: -3.50, total: 149.99 USD",
   },
   {
-    label: "Phone numbers",
+    label: "toolAssist.regex.phone",
     value: String.raw`\+?\d[\d\s()-]{6,}\d`,
     hint: "+855 12 345 678",
     sample: "Office: +855 12 345 678 or (555) 234-5678.",
   },
   {
-    label: "HTML tags",
+    label: "toolAssist.regex.html",
     value: String.raw`<(?P<tag>[a-zA-Z][a-zA-Z0-9]*)\b[^>]*>`,
     hint: "<tag …>",
     sample: `<div class="card"><h1>Hello</h1><a href="/home">Link</a></div>`,
   },
   {
-    label: "Usernames (@handles)",
+    label: "toolAssist.regex.handles",
     value: String.raw`@(?P<handle>[a-zA-Z0-9_]{2,})`,
     hint: "@username",
     sample: "Assigned to @menghor and @shadow_team for review.",
   },
   {
-    label: "Duplicate words",
+    label: "toolAssist.regex.dupWords",
     value: String.raw`\b(\w+)\s+\1\b`,
     hint: "word word",
     sample: "Check this this line for the the repeated words.",
@@ -893,6 +900,7 @@ function RegexAssist({ values, onChange, disabled }: { values: OptionValues; onC
   const { t } = useOptionalI18n();
   const cur = String(values.pattern ?? "");
   const matched = REGEX_PRESETS.some((p) => p.value === cur) ? cur : "";
+  const presets = REGEX_PRESETS.map((p) => ({ ...p, label: t(p.label) }));
   return (
     <div className="space-y-1.5" data-testid="regex-assist">
       <label htmlFor="regex-preset-select" className="block text-xs font-medium text-foreground/80">
@@ -902,7 +910,7 @@ function RegexAssist({ values, onChange, disabled }: { values: OptionValues; onC
         id="regex-preset-select"
         variant="field"
         clearable={false}
-        options={REGEX_PRESETS}
+        options={presets}
         value={matched}
         onValueChange={(pat) => {
           const preset = REGEX_PRESETS.find((p) => p.value === pat);
@@ -914,7 +922,7 @@ function RegexAssist({ values, onChange, disabled }: { values: OptionValues; onC
           });
         }}
         placeholder={t("toolUi.chooseRegexPreset")}
-        searchPlaceholder="Search regex presets…"
+        searchPlaceholder={t("toolAssist.searchRegex")}
         emptyText={t("toolUi.noPreset")}
         disabled={disabled}
         leadingIcon={<Regex className="h-4 w-4" aria-hidden="true" />}

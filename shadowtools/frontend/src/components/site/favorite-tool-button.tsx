@@ -28,14 +28,14 @@ export interface FavoriteToolButtonProps {
 const EMPTY_FAVORITES: ToolSummary[] = [];
 const noopSubscribe = () => () => {};
 
-function buildFallbackSummary(id: string, savedToolName: string): ToolSummary {
+function buildFallbackSummary(id: string, savedToolName: string, catalogName: string): ToolSummary {
   return {
     id,
     code: id,
     name: savedToolName,
     slug: id,
     catalogSlug: "tools",
-    catalogName: "Tools",
+    catalogName,
     status: "READY",
     usable: true,
   };
@@ -71,7 +71,7 @@ export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = f
     if (!store) return;
 
     const latestFavorites = (store.getState() as RootState).account?.favorites ?? EMPTY_FAVORITES;
-    const summary = tool ?? buildFallbackSummary(targetId, t("site.savedTool"));
+    const summary = tool ?? buildFallbackSummary(targetId, t("site.savedTool"), t("nav.tools"));
 
     const { nextSaved } = toggleFavoriteOptimistic({
       dispatch: store.dispatch,

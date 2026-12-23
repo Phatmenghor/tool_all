@@ -79,7 +79,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
       try {
         saveBlob(i.blob, i.name);
       } catch (e) {
-        showToast.error(e instanceof Error ? e.message : "Could not save the file.");
+        showToast.error(e instanceof Error ? e.message : t("filePreview.saveFailed"));
       } finally {
         window.setTimeout(() => setSaving(null), 600);
       }

@@ -31,7 +31,6 @@ type Filters = { status: string; read: string; rating: string };
 /** Details: stars for the rating; the latest note (every note is kept in the history table) shows last as "Note". */
 const DETAIL_FIELDS: DetailFields = {
   render: { rating: (v) => <StarRating value={typeof v === "number" ? v : null} /> },
-  labels: { adminNote: "Note" },
   last: ["adminNote"],
 };
 const DEFAULTS: Filters = { status: "ALL", read: "ALL", rating: "ALL" };

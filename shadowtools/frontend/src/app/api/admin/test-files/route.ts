@@ -1,6 +1,7 @@
 /** API route handler for api/admin/test files. */
 import fs from "node:fs";
 import { NextRequest, NextResponse } from "next/server";
+import { getT } from "@/i18n/server";
 import { isTestFilesEnabled, listTestFilesForTool, mimeForFilename, resolveSafeTestFilePath } from "@/lib/admin-test-files";
 
 export const runtime = "nodejs";
@@ -11,17 +12,18 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ available: false }, { status: 404 });
   }
 
+  const { t } = await getT();
   const sp = req.nextUrl.searchParams;
   const folder = sp.get("folder");
   const file = sp.get("file");
 
   if (folder !== null || file !== null) {
     if (!folder || !file) {
-      return NextResponse.json({ message: "File not found" }, { status: 404 });
+      return NextResponse.json({ message: t("files.notFound") }, { status: 404 });
     }
     const safePath = resolveSafeTestFilePath(folder, file);
     if (!safePath) {
-      return NextResponse.json({ message: "File not found" }, { status: 404 });
+      return NextResponse.json({ message: t("files.notFound") }, { status: 404 });
     }
     const bytes = fs.readFileSync(safePath);
     return new NextResponse(bytes, {

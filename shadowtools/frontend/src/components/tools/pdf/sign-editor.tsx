@@ -421,7 +421,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
             aria-label={tr("Signature font")}
             value={String(fontIdx)}
             onValueChange={(v) => setFontIdx(Number(v))}
-            options={SIGN_FONTS.map((f, i) => ({ value: String(i), label: f.label }))}
+            options={SIGN_FONTS.map((f, i) => ({ value: String(i), label: tr(f.label) }))}
           />
           <AppButton type="button" size="sm" variant="ghost" onClick={closePanel}>
             {tr("Cancel")}
@@ -498,7 +498,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                 role="status"
               >
                 <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
-                <span className="text-xs font-medium text-neutral-700">Loading page {pageNo}…</span>
+                <span className="text-xs font-medium text-neutral-700">{tr("Loading page {{n}}…", { n: pageNo })}</span>
               </div>
             )}
             {!loading &&

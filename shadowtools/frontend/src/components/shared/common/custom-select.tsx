@@ -1,4 +1,6 @@
 /** Custom select component (common area). */
+"use client";
+
 import {
   AppSelectRoot as Select,
   AppSelectContent as SelectContent,
@@ -7,6 +9,7 @@ import {
   AppSelectValue as SelectValue,
 } from "@/components/custom/app-select-parts";
 import { AppLabel } from "@/components/custom/app-label";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface SelectOption {
   value: string | undefined;
@@ -29,14 +32,16 @@ interface CustomSelectProps {
 export const CustomSelect: React.FC<CustomSelectProps> = ({
   options,
   value,
-  placeholder = "Select option",
+  placeholder,
   onValueChange,
   className = "",
   disabled = false,
   size = "md",
-  label = "Select option",
+  label,
   required = false,
 }) => {
+  const { t } = useOptionalI18n();
+  const shownLabel = label ?? t("common.selectOption");
   const sizeClasses = {
     sm: "h-10 text-sm",
     md: "h-10 text-sm",
@@ -45,15 +50,15 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
 
   return (
     <div className="w-full min-w-0 space-y-1">
-      {label && (
+      {shownLabel && (
         <AppLabel className="text-xs font-medium text-muted-foreground">
-          {label}
+          {shownLabel}
           {required && <span className="ml-1 text-destructive">*</span>}
         </AppLabel>
       )}
       <Select value={value} onValueChange={onValueChange} disabled={disabled}>
         <SelectTrigger className={`w-full min-w-0 ${sizeClasses[size]} ${className}`}>
-          <SelectValue placeholder={placeholder} />
+          <SelectValue placeholder={placeholder ?? t("common.selectOption")} />
         </SelectTrigger>
         <SelectContent>
           {options.map((option) => (

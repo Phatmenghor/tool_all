@@ -121,7 +121,7 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, si
                 onLoad={() => setImageLoading(false)}
                 onError={() => setImageLoading(false)}
               />
-              <p className="text-center text-lg font-semibold text-foreground">{name || "User"}</p>
+              <p className="text-center text-lg font-semibold text-foreground">{name || t("common.user")}</p>
             </div>
           </div>
         </AppDialogContent>

@@ -3,6 +3,7 @@
 /** File preview modal component (tools area). */
 import { AppImage } from "@/components/custom/app-image";
 import * as React from "react";
+import { useLatest } from "@/hooks/use-latest";
 import JSZip from "jszip";
 import { ArrowLeft, Check, Code2, Copy, Download, Eye, FileQuestion, FileText } from "lucide-react";
 
@@ -111,19 +112,19 @@ type LoadedPreview =
   | { kind: "audio"; url: string }
   | { kind: "unsupported" };
 
-function safeSave(blob: Blob, filename: string) {
+function safeSave(blob: Blob, filename: string, fallbackMessage: string) {
   try {
     saveBlobAs(blob, filename);
   } catch (e) {
-    showToast.error(e instanceof Error ? e.message : "Could not save the file.");
+    showToast.error(e instanceof Error ? e.message : fallbackMessage);
   }
 }
 
 /** Same as safeSave, but lets the button show its loading spinner for a moment while the browser takes the file. */
-async function saveWithBusy(name: string, blob: Blob, setBusy: (name: string | null) => void) {
+async function saveWithBusy(name: string, blob: Blob, setBusy: (name: string | null) => void, fallbackMessage: string) {
   setBusy(name);
   await new Promise<void>((r) => window.requestAnimationFrame(() => r()));
-  safeSave(blob, name);
+  safeSave(blob, name, fallbackMessage);
   window.setTimeout(() => setBusy(null), 400);
 }
 
@@ -165,6 +166,7 @@ export interface FilePreviewModalProps {
  */
 export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
   const { t } = useOptionalI18n();
+  const tRef = useLatest(t);
   const [drillTarget, setDrillTarget] = React.useState<FilePreviewTarget | null>(null);
   const [loaded, setLoaded] = React.useState<LoadedPreview | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -231,12 +233,12 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         if (active.file) {
           file = active.file;
         } else if (active.loadFile) {
-          step.begin("Downloading result");
+          step.begin(tRef.current("filePreview.downloading"));
           file = await active.loadFile((pct) => step.progress(pct));
           if (cancelled) return;
           setFile(file);
         } else {
-          throw new Error("Nothing to preview.");
+          throw new Error(tRef.current("filePreview.nothing"));
         }
         if (/\.pdf$/i.test(name) || file.type === "application/pdf") {
           // files unpacked from a ZIP carry no type; without one the browser shows the raw PDF bytes as text
@@ -250,7 +252,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         const heic = /\.(heic|heif)$/i.test(name) || /image\/hei[cf]/.test(file.type);
         if (heic) {
           try {
-            step.begin("Converting HEIC for preview");
+            step.begin(tRef.current("filePreview.heic"));
             const { renderHeicAsJpg } = await import("@/tools/office/office-render");
             const jpg = await renderHeicAsJpg(file, name);
             if (cancelled) return;
@@ -289,7 +291,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         if (XLSX_RE.test(name)) {
           try {
             const { readXlsxSheets } = await import("@/tools/office/office-preview");
-            step.begin("Reading workbook");
+            step.begin(tRef.current("filePreview.readingWorkbook"));
             const sheets = await readXlsxSheets(file);
             if (!cancelled) setLoaded({ kind: "sheets", sheets });
             return;
@@ -301,10 +303,10 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         if (officeRenderTool(name)) {
           const isDeck = /\.(pptx|ppt)$/i.test(name);
           try {
-            step.begin(isDeck ? "Rendering slides" : "Rendering pages");
+            step.begin(tRef.current(isDeck ? "filePreview.renderingSlides" : "filePreview.renderingPages"));
             const pdf = await renderOfficeAsPdf(file, name);
             if (cancelled) return;
-            step.begin(isDeck ? "Drawing slides" : "Drawing pages");
+            step.begin(tRef.current(isDeck ? "filePreview.drawingSlides" : "filePreview.drawingPages"));
             step.progress(0);
             const { renderPdfPagesToImages } = await import("@/tools/pdf/pdf-shared");
             const images = await renderPdfPagesToImages(pdf, "preview", { format: "jpeg", dpi: 110, quality: 85 }, (pct) =>
@@ -319,8 +321,8 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             return;
           } catch {
             if (cancelled) return;
-            fallbackNote = "The page view could not be created right now, so the content is shown instead.";
-            step.begin("Reading content");
+            fallbackNote = tRef.current("filePreview.pageViewFailed");
+            step.begin(tRef.current("filePreview.readingContent"));
           }
         }
         if (PPTX_RE.test(name)) {
@@ -404,11 +406,11 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           if (!cancelled) setLoaded({ kind: "zip", entries });
           return;
         }
-        if (fallbackNote) throw new Error("This file could not be previewed right now. Use Download above to open it locally.");
+        if (fallbackNote) throw new Error(tRef.current("filePreview.previewFailedDownload"));
         if (!cancelled) setLoaded({ kind: "unsupported" });
       } catch (err) {
         if (!cancelled) {
-          setLoadError(err instanceof Error ? err.message : "Could not preview this file.");
+          setLoadError(err instanceof Error ? err.message : tRef.current("filePreview.previewFailed"));
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -468,7 +470,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 leftIcon={<Code2 className="h-3.5 w-3.5" />}
                 onClick={() => setHtmlSourceMode((p) => !p)}
               >
-                <span className="sr-only sm:not-sr-only">{htmlSourceMode ? "Visual" : "Source"}</span>
+                <span className="sr-only sm:not-sr-only">{htmlSourceMode ? t("filePreview.visual") : t("filePreview.source")}</span>
               </AppButton>
             )}
             {(loaded?.kind === "text" || loaded?.kind === "html" || loaded?.kind === "markdown" || loaded?.kind === "docx") && (
@@ -502,7 +504,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 if (!file || downloading) return;
                 setDownloading(true);
                 try {
-                  safeSave(file, active.filename);
+                  safeSave(file, active.filename, t("filePreview.saveFailed"));
                   await new Promise<void>((r) => window.setTimeout(r, 250));
                 } finally {
                   setDownloading(false);
@@ -558,7 +560,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       {!loading && !loadError && loaded?.kind === "frames" && (
         <div className="space-y-4" data-testid="preview-frames">
           <p className="text-[11px] text-muted-foreground">
-            {loaded.urls.length} page{loaded.urls.length === 1 ? "" : "s"}
+            {t(loaded.urls.length === 1 ? "filePreview.pageCountOne" : "filePreview.pageCount", { n: loaded.urls.length })}
           </p>
           {loaded.urls.map((url, i) => (
             <figure key={url} className="space-y-1.5">
@@ -566,12 +568,12 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 <AppImage
                   local
                   src={url}
-                  alt={`${title} page ${i + 1}`}
+                  alt={t("filePreview.pageAlt", { title, n: i + 1 })}
                   className="max-h-[75dvh] w-auto max-w-full rounded-md object-contain shadow-sm"
                 />
               </div>
               <figcaption className="text-center text-[11px] tabular-nums text-muted-foreground">
-                Page {i + 1} of {loaded.urls.length} · {loaded.sizes[i].width} × {loaded.sizes[i].height} px
+                {t("filePreview.pageOf", { n: i + 1, total: loaded.urls.length })} · {loaded.sizes[i].width} × {loaded.sizes[i].height} px
               </figcaption>
             </figure>
           ))}
@@ -580,7 +582,11 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
 
       {!loading && !loadError && counts && (
         <p className="mb-2 text-[11px] tabular-nums text-muted-foreground" data-testid="preview-counts">
-          {counts.lines.toLocaleString()} lines · {counts.words.toLocaleString()} words · {counts.chars.toLocaleString()} characters
+          {t("filePreview.counts", {
+            lines: counts.lines.toLocaleString(),
+            words: counts.words.toLocaleString(),
+            chars: counts.chars.toLocaleString(),
+          })}
         </p>
       )}
 
@@ -638,7 +644,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                               size="icon"
                               variant="ghost"
                               className="h-7 w-7"
-                              aria-label={`Preview ${entry.name}`}
+                              aria-label={t("toolAssist.previewName", { name: entry.name })}
                               onClick={() => setDrillTarget({ file: entry.blob, filename: entry.name })}
                             >
                               <Eye className="h-3.5 w-3.5" />
@@ -651,9 +657,9 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                               leftIcon={<Download className="h-3 w-3" />}
                               loading={savingEntry === entry.name}
                               disabled={savingEntry !== null}
-                              onClick={() => void saveWithBusy(entry.name, entry.blob, setSavingEntry)}
+                              onClick={() => void saveWithBusy(entry.name, entry.blob, setSavingEntry, t("filePreview.saveFailed"))}
                             >
-                              Save
+                              {t("filePreview.save")}
                             </AppButton>
                           </div>
                         </div>
@@ -696,9 +702,9 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                             leftIcon={<Download className="h-3 w-3" />}
                             loading={savingEntry === entry.name}
                             disabled={savingEntry !== null}
-                            onClick={() => void saveWithBusy(entry.name, entry.blob, setSavingEntry)}
+                            onClick={() => void saveWithBusy(entry.name, entry.blob, setSavingEntry, t("filePreview.saveFailed"))}
                           >
-                            Save
+                            {t("filePreview.save")}
                           </AppButton>
                         </div>
                       </li>
@@ -723,8 +729,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       {!loading && !loadError && loaded?.kind === "slides" && (
         <div className="space-y-4" data-testid="preview-slides">
           <p className="text-[11px] text-muted-foreground">
-            {loaded.slides.length} slide{loaded.slides.length === 1 ? "" : "s"} · text and pictures of each slide (layout and fonts are not
-            reproduced)
+            {t(loaded.slides.length === 1 ? "filePreview.slideCountOne" : "filePreview.slideCount", { n: loaded.slides.length })}
           </p>
           {loaded.slides.length === 0 && (
             <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
@@ -735,11 +740,13 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             <section
               key={i}
               className="shadow-2xs space-y-3 rounded-xl border border-border/60 bg-background p-4 sm:p-5"
-              aria-label={`Slide ${i + 1}`}
+              aria-label={t("filePreview.slideN", { n: i + 1 })}
             >
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Slide {i + 1}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                {t("filePreview.slideN", { n: i + 1 })}
+              </p>
               {slide.lines.length === 0 && slide.imageUrls.length === 0 && (
-                <p className="text-sm italic text-muted-foreground">(no text)</p>
+                <p className="text-sm italic text-muted-foreground">{t("filePreview.noText")}</p>
               )}
               {slide.lines.map((line, k) => (
                 <p key={k} className={k === 0 ? "text-base font-semibold text-foreground sm:text-lg" : "text-sm text-foreground/90"}>
@@ -753,7 +760,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                       <AppImage
                         local
                         src={url}
-                        alt={`Slide ${i + 1} picture ${k + 1}`}
+                        alt={t("filePreview.slidePicture", { n: i + 1, k: k + 1 })}
                         className="max-h-72 w-auto max-w-full object-contain"
                       />
                     </div>
@@ -798,14 +805,12 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           <div className="space-y-1">
             <p className="break-all text-sm font-semibold text-foreground">{active.filename}</p>
             <p className="text-xs text-muted-foreground">
-              {fileExt ? `${fileExt} file` : "File"}
+              {fileExt ? t("filePreview.fileExt", { ext: fileExt }) : t("filePreview.file")}
               {file ? ` · ${formatBytes(file.size)}` : ""}
               {file?.type ? ` · ${file.type}` : ""}
             </p>
           </div>
-          <p className="max-w-md text-sm text-muted-foreground">
-            The browser cannot show the content of this file type. It is ready to be processed; use Download above to open it locally.
-          </p>
+          <p className="max-w-md text-sm text-muted-foreground">{t("filePreview.unsupported")}</p>
         </div>
       )}
     </PreviewModal>

@@ -27,4 +27,17 @@ describe("translation keys used in source", () => {
     }
     expect(missing).toEqual([]);
   });
+
+  it("keys stored as plain strings (preset labels, title keys) exist too", () => {
+    const namespaces = ["toolAssist", "filePreview", "devSummary", "fieldLabels", "toolUi", "adminNav"].join("|");
+    const keyLiteral = new RegExp(`"((?:${namespaces})(?:\\.[a-zA-Z0-9_]+)+)"`, "g");
+    const missing: string[] = [];
+    for (const file of sources(join(process.cwd(), "src"))) {
+      const text = readFileSync(file, "utf8");
+      for (const m of text.matchAll(keyLiteral)) {
+        if (typeof lookup(m[1]) !== "string") missing.push(`${m[1]} (${file.replace(process.cwd(), "")})`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
 });

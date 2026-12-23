@@ -107,7 +107,9 @@ export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; to
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-x-2.5 sm:gap-y-1">
             <h1 className="truncate text-sm font-bold leading-snug tracking-tight text-foreground sm:text-xl">{tool.name}</h1>
-            {!live && <AppBadge variant="outline">{tool.status === "BLOCKED" ? "Unavailable" : "Coming soon"}</AppBadge>}
+            {!live && (
+              <AppBadge variant="outline">{tool.status === "BLOCKED" ? t("tool.unavailableBadge") : t("tool.comingSoonBadge")}</AppBadge>
+            )}
           </div>
           {tool.shortDescription && (
             <p className="line-clamp-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">{tool.shortDescription}</p>

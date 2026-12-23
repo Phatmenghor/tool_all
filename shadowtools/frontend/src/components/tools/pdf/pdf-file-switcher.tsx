@@ -4,6 +4,7 @@
 import { FileText } from "lucide-react";
 import { AppSelect } from "@/components/custom";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface PdfSwitcherItem {
   id: string;
@@ -29,7 +30,7 @@ export function PdfFileSwitcher({
   items,
   index,
   onIndexChange,
-  ariaLabel = "Select PDF to preview",
+  ariaLabel,
   testId = "page-picker-pdf-select",
   countTestId = "page-picker-pdf-count",
   label,
@@ -37,11 +38,13 @@ export function PdfFileSwitcher({
   showCount = true,
   className,
 }: PdfFileSwitcherProps) {
+  const { t } = useOptionalI18n();
   if (items.length <= 1) return null;
+  const switchLabel = ariaLabel ?? t("toolAssist.selectPdf");
   const safeIdx = Math.min(Math.max(0, index), items.length - 1);
   const options = items.map((it, i) => ({
     value: String(i),
-    label: it.pageCount !== undefined ? `${i + 1}. ${it.name} (${it.pageCount}p)` : it.name,
+    label: it.pageCount !== undefined ? `${i + 1}. ${it.name} (${t("toolAssist.pagesShort", { n: it.pageCount })})` : it.name,
   }));
 
   if (compact) {
@@ -49,7 +52,7 @@ export function PdfFileSwitcher({
       <div className={cn("min-w-0 sm:max-w-[200px]", className)}>
         <AppSelect
           size="sm"
-          aria-label={ariaLabel}
+          aria-label={switchLabel}
           data-testid={testId}
           value={String(safeIdx)}
           onValueChange={(v) => onIndexChange(Number(v))}
@@ -66,7 +69,7 @@ export function PdfFileSwitcher({
       <div className="min-w-0 flex-1 sm:max-w-xs">
         <AppSelect
           size="sm"
-          aria-label={ariaLabel}
+          aria-label={switchLabel}
           data-testid={testId}
           value={String(safeIdx)}
           onValueChange={(v) => onIndexChange(Number(v))}
@@ -75,7 +78,7 @@ export function PdfFileSwitcher({
       </div>
       {showCount && (
         <span className="truncate text-xs text-muted-foreground" data-testid={countTestId}>
-          PDF {safeIdx + 1} of {items.length}
+          {t("toolAssist.pdfOf", { n: safeIdx + 1, total: items.length })}
         </span>
       )}
     </div>

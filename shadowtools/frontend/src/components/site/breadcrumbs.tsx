@@ -1,12 +1,16 @@
-/* Breadcrumb trail (links, current page last). Server and client safe: the nav label is passed in. */
+"use client";
+
+/* Breadcrumb trail (links, current page last). The nav label comes from the caller or the current language. */
 import { ChevronRight } from "lucide-react";
 import { AppLink } from "@/components/custom/app-link";
 import { AppIcon } from "@/components/custom/app-icon";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
-/** Breadcrumb nav; pass `label` (translated) as the accessible name of the nav landmark. */
+/** Breadcrumb nav; `label` overrides the translated accessible name of the nav landmark. */
 export function Breadcrumbs({ items, label }: { items: { name: string; href?: string }[]; label?: string }) {
+  const { t } = useOptionalI18n();
   return (
-    <nav aria-label={label ?? "Breadcrumb"} className="text-sm text-muted-foreground">
+    <nav aria-label={label ?? t("adminNav.breadcrumb")} className="text-sm text-muted-foreground">
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((it, i) => (
           <li key={it.name} className="flex items-center gap-1">
