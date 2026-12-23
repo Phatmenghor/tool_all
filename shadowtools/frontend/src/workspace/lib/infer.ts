@@ -65,6 +65,12 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
     // A bigger one keeps free inputs in the form and tucks the settings into the Options popover.
     // A tool of only selects and switches (a generator) has no free inputs: its options are the form.
     formFields = fields.length <= SMALL_FORM || inputsOnly.length === 0 ? fields : inputsOnly;
+    // A screen may choose the form fields itself.
+    if (screen?.formFields === "all") formFields = fields;
+    else if (screen?.formFields) {
+      const wanted = new Set(screen.formFields);
+      formFields = fields.filter((f) => wanted.has(f.name));
+    }
     const formNames = new Set(formFields.map((f) => f.name));
     optionFields = fields.filter((f) => !formNames.has(f.name));
   } else {

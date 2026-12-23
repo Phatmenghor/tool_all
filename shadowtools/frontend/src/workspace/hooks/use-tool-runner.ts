@@ -98,7 +98,8 @@ export function useToolRunner(detail: ToolDetail, engine: ClientTool, shape: Too
 
   // Live mode: re-run shortly after every change; clear when there is nothing to run.
   const liveOn = Boolean(engine.liveRun);
-  const hasFiles = Boolean(shape.files);
+  // Optional files (min 0, e.g. a logo) never block a live run; required files do.
+  const hasFiles = Boolean(shape.files && shape.files.min > 0);
   useEffect(() => {
     if (!liveOn) return;
     const nothingToRun = hasFiles ? session.files.length === 0 : !engine.hideTextInput && !session.text.trim();
@@ -126,7 +127,7 @@ export function useToolRunner(detail: ToolDetail, engine: ClientTool, shape: Too
 
   // Clearing the files clears their result.
   useEffect(() => {
-    if (shape.files && session.files.length === 0) {
+    if ((shape.files?.min ?? 0) > 0 && session.files.length === 0) {
       seq.current++;
       setOutput(null);
       setError(null);

@@ -99,6 +99,8 @@ export interface ToolScreen {
     output: (props: LayoutProps) => ReactNode;
     options: (props: LayoutProps) => ReactNode;
   }>;
+  /** form-result only: which option fields sit in the form ("all" or a list of names); the rest go to the Options popover. */
+  formFields?: string[] | "all";
   /** Option names to show first in the popover (the rest go under "More options"). */
   basicOptions?: string[];
   /** Options shown inline above the editor or files instead of in the popover (for the settings that decide what the tool does, such as a query or pointer). */

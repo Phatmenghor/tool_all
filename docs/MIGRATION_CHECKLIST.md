@@ -218,52 +218,52 @@ Legend: `[ ]` not started, `[~]` new UI built, `[x]` new UI + tested in browser 
 
 ## Wave 2: calculator-tools (10)
 
-- [ ] `scientific-calculator` Scientific Calculator
-- [ ] `percentage-calculator` Percentage Calculator
-- [ ] `loan-emi-calculator` Loan EMI Calculator
-- [ ] `mortgage-calculator` Mortgage Calculator
-- [ ] `compound-interest-calculator` Compound Interest Calculator
-- [ ] `discount-calculator` Discount Calculator
-- [ ] `sales-tax-vat-calculator` Sales Tax & VAT Calculator
-- [ ] `tip-bill-split-calculator` Tip & Bill Split Calculator
-- [ ] `age-calculator` Age Calculator
-- [ ] `bmi-calculator` BMI Calculator
+- [~] `scientific-calculator` Scientific Calculator
+- [~] `percentage-calculator` Percentage Calculator
+- [~] `loan-emi-calculator` Loan EMI Calculator
+- [~] `mortgage-calculator` Mortgage Calculator
+- [~] `compound-interest-calculator` Compound Interest Calculator
+- [~] `discount-calculator` Discount Calculator
+- [~] `sales-tax-vat-calculator` Sales Tax & VAT Calculator
+- [~] `tip-bill-split-calculator` Tip & Bill Split Calculator
+- [~] `age-calculator` Age Calculator
+- [~] `bmi-calculator` BMI Calculator
 
 ## Wave 2: color-tools (5)
 
-- [ ] `color-picker-inspector` Color Picker & Inspector
-- [ ] `color-harmony-generator` Color Harmony Generator
-- [ ] `tints-and-shades-generator` Tints & Shades Generator
-- [ ] `css-gradient-generator` CSS Gradient Generator
-- [ ] `color-contrast-matrix-checker` Color Contrast Matrix Checker
+- [~] `color-picker-inspector` Color Picker & Inspector
+- [~] `color-harmony-generator` Color Harmony Generator
+- [~] `tints-and-shades-generator` Tints & Shades Generator
+- [~] `css-gradient-generator` CSS Gradient Generator
+- [~] `color-contrast-matrix-checker` Color Contrast Matrix Checker
 
 ## Wave 2: date-time-tools (5)
 
-- [ ] `timezone-converter` Timezone Converter
-- [ ] `world-clock-meeting-planner` World Clock Meeting Planner
-- [ ] `add-subtract-time-calculator` Add / Subtract Time Calculator
-- [ ] `working-days-calculator` Working Days Calculator
-- [ ] `countdown-target-calculator` Countdown to a Date Calculator
+- [~] `timezone-converter` Timezone Converter
+- [~] `world-clock-meeting-planner` World Clock Meeting Planner
+- [~] `add-subtract-time-calculator` Add / Subtract Time Calculator
+- [~] `working-days-calculator` Working Days Calculator
+- [~] `countdown-target-calculator` Countdown to a Date Calculator
 
 ## Wave 2: qr-barcode-tools (6)
 
-- [ ] `styled-qr-code-generator` Styled QR Code Generator
-- [ ] `wifi-qr-generator` Wi-Fi QR Code Generator
-- [ ] `vcard-qr-generator` vCard Contact QR Code Generator
-- [ ] `qr-code-scanner` QR Code Scanner
-- [ ] `barcode-generator` Barcode Generator
-- [ ] `barcode-scanner` Barcode Scanner
+- [~] `styled-qr-code-generator` Styled QR Code Generator
+- [~] `wifi-qr-generator` Wi-Fi QR Code Generator
+- [~] `vcard-qr-generator` vCard Contact QR Code Generator
+- [~] `qr-code-scanner` QR Code Scanner
+- [~] `barcode-generator` Barcode Generator
+- [~] `barcode-scanner` Barcode Scanner
 
 ## Wave 2: unit-conversion-tools (8)
 
-- [ ] `length-distance-converter` Length & Distance Converter
-- [ ] `weight-mass-converter` Weight & Mass Converter
-- [ ] `temperature-converter` Temperature Converter
-- [ ] `area-converter` Area Converter
-- [ ] `volume-capacity-converter` Volume & Capacity Converter
-- [ ] `speed-velocity-converter` Speed & Velocity Converter
-- [ ] `data-storage-converter` Data Storage Converter
-- [ ] `css-typography-unit-converter` CSS & Typography Unit Converter
+- [~] `length-distance-converter` Length & Distance Converter
+- [~] `weight-mass-converter` Weight & Mass Converter
+- [~] `temperature-converter` Temperature Converter
+- [~] `area-converter` Area Converter
+- [~] `volume-capacity-converter` Volume & Capacity Converter
+- [~] `speed-velocity-converter` Speed & Velocity Converter
+- [~] `data-storage-converter` Data Storage Converter
+- [~] `css-typography-unit-converter` CSS & Typography Unit Converter
 
 ## Wave 3: document-office-tools (8)
 
