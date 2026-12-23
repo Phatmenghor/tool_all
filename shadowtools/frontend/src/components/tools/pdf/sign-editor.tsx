@@ -8,6 +8,7 @@ import { AppButton, AppInput, AppSegmentBar, AppSelect, AppSlider, AppSwatchPick
 import { usePdfPagePreview, clamp } from "@/components/tools/pdf/use-pdf-page-preview";
 import { INK_COLORS, SIGN_FONTS, drawStrokes, imageRatio, strokesToPng, textToPng, type SignStamp, type SigStroke } from "@/components/tools/pdf/signature-utils";
 import { cn } from "@/lib/utils";
+import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 export interface SignEditorFile { id: string; name: string; file: File; pageCount: number }
 
@@ -21,6 +22,7 @@ interface Props {
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 export function SignEditor({ files, stamps, onChange, disabled }: Props) {
+  const tr = usePdfUi();
   const [fileIdx, setFileIdx] = useState(0);
   const [page, setPage] = useState(1);
   const [panel, setPanel] = useState<null | "draw" | "type">("draw");
@@ -53,7 +55,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
   const list = cur ? stamps[cur.id] ?? [] : [];
   const here = list.filter((s) => s.page === pageNo);
 
-  if (!cur) return <p className="text-xs text-muted-foreground">Add a PDF above to sign it.</p>;
+  if (!cur) return <p className="text-xs text-muted-foreground">{tr("Add a PDF above to sign it.")}</p>;
 
   const setList = (next: SignStamp[]) => onChange({ ...stamps, [cur.id]: next });
 
@@ -67,7 +69,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
       setSelected(s.id);
       setError(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not add this signature.");
+      setError(e instanceof Error ? e.message : tr("Could not add this signature."));
     }
   };
 
@@ -141,46 +143,46 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
   const resetPad = () => { strokes.current = []; setTyped(""); repaint(color); };
   const commit = async () => {
     const f = panel === "draw" ? await strokesToPng(strokes.current, color, penWidth) : await textToPng(typed, color, fontIdx);
-    if (!f) { setError(panel === "draw" ? "Draw your signature first." : "Type your name first."); return; }
+    if (!f) { setError(panel === "draw" ? tr("Draw your signature first.") : tr("Type your name first.")); return; }
     await addStamp(f);
     resetPad(); // stay in the same mode so the next signature is one gesture away
   };
 
   const swatches = (
-    <AppSwatchPicker aria-label="Ink colour" value={color} swatches={INK_COLORS.slice(0, 5)} onChange={(c) => { setColor(c); repaint(c); }} />
+    <AppSwatchPicker aria-label={tr("Ink colour")} value={color} swatches={INK_COLORS.slice(0, 5)} onChange={(c) => { setColor(c); repaint(c); }} />
   );
 
   // story-style bar: one segment per page, lit when it has signatures; tap to jump
   const story = (
     <AppSegmentBar data-testid="sign-story" count={pageCount} active={pageNo} onSelect={setPage}
       marks={Object.fromEntries(Array.from({ length: pageCount }, (_, i) => [i + 1, list.filter((x) => x.page === i + 1).length]))}
-      labelFor={(n, c) => `Page ${n}${c ? `, ${c} signature${c === 1 ? "" : "s"}` : ""}`} />
+      labelFor={(n, c) => (c ? tr(c === 1 ? "Page {{n}}, {{count}} signature" : "Page {{n}}, {{count}} signatures", { n, count: c }) : tr("Page {{n}}", { n }))} />
   );
 
   return (
     <div className="space-y-3" data-testid="sign-editor">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {files.length > 1 && (
-          <AppSelect size="sm" aria-label="Swap PDF" value={String(Math.min(fileIdx, files.length - 1))}
+          <AppSelect size="sm" aria-label={tr("Swap PDF")} value={String(Math.min(fileIdx, files.length - 1))}
             onValueChange={(v) => { setFileIdx(Number(v)); setPage(1); setSelected(null); }}
             options={files.map((f, i) => ({ value: String(i), label: `${f.name}${(stamps[f.id]?.length ?? 0) > 0 ? ` (${stamps[f.id].length})` : ""}` }))} />
         )}
-        <div className="inline-flex items-center gap-1" role="group" aria-label="Page">
-          <AppButton type="button" size="sm" variant="outline" disabled={pageNo <= 1} aria-label="Previous page" onClick={() => setPage(pageNo - 1)}>‹</AppButton>
+        <div className="inline-flex items-center gap-1" role="group" aria-label={tr("Page")}>
+          <AppButton type="button" size="sm" variant="outline" disabled={pageNo <= 1} aria-label={tr("Previous page")} onClick={() => setPage(pageNo - 1)}>‹</AppButton>
           <label className="inline-flex items-center gap-1 tabular-nums" data-testid="sign-page-label">
-            <span className="sr-only">Go to page</span>
-            <AppInput type="number" inputMode="numeric" min={1} max={pageCount} value={pageInput} aria-label="Go to page" data-testid="sign-page-input"
+            <span className="sr-only">{tr("Go to page")}</span>
+            <AppInput type="number" inputMode="numeric" min={1} max={pageCount} value={pageInput} aria-label={tr("Go to page")} data-testid="sign-page-input"
               onChange={(e) => setPageInput(e.target.value)}
               onBlur={() => { const n = Math.round(Number(pageInput)); if (Number.isFinite(n) && n >= 1) setPage(Math.min(n, pageCount)); setPageInput(String(Math.min(Math.max(1, Math.round(Number(pageInput)) || pageNo), pageCount))); }}
               onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
               className="h-8 w-16 rounded-lg px-2 text-center text-xs" />
             <span className="text-muted-foreground">/ {pageCount}</span>
           </label>
-          <AppButton type="button" size="sm" variant="outline" disabled={pageNo >= pageCount} aria-label="Next page" onClick={() => setPage(pageNo + 1)}>›</AppButton>
+          <AppButton type="button" size="sm" variant="outline" disabled={pageNo >= pageCount} aria-label={tr("Next page")} onClick={() => setPage(pageNo + 1)}>›</AppButton>
         </div>
-        <AppButton type="button" size="sm" variant={panel === "draw" ? "default" : "outline"} disabled={disabled} data-testid="sign-draw" onClick={() => setPanel(panel === "draw" ? null : "draw")}>Draw</AppButton>
-        <AppButton type="button" size="sm" variant={panel === "type" ? "default" : "outline"} disabled={disabled} onClick={() => setPanel(panel === "type" ? null : "type")}>Type</AppButton>
-        <AppButton type="button" size="sm" variant="outline" disabled={disabled} onClick={() => uploadRef.current?.click()}>Upload</AppButton>
+        <AppButton type="button" size="sm" variant={panel === "draw" ? "default" : "outline"} disabled={disabled} data-testid="sign-draw" onClick={() => setPanel(panel === "draw" ? null : "draw")}>{tr("Draw")}</AppButton>
+        <AppButton type="button" size="sm" variant={panel === "type" ? "default" : "outline"} disabled={disabled} onClick={() => setPanel(panel === "type" ? null : "type")}>{tr("Type")}</AppButton>
+        <AppButton type="button" size="sm" variant="outline" disabled={disabled} onClick={() => uploadRef.current?.click()}>{tr("Upload")}</AppButton>
         <input ref={uploadRef} type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" className="sr-only" data-testid="sign-upload"
           onChange={(e) => { const f = e.target.files?.[0]; if (f) void addStamp(f); e.target.value = ""; }} />
         {selected && list.some((s) => s.id === selected) && (
@@ -190,35 +192,35 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
               const extra = Array.from({ length: pageCount }, (_, i) => i + 1).filter((p) => p !== s.page && !list.some((o) => o.page === p && o.file === s.file))
                 .map((p) => ({ ...s, id: uid(), page: p }));
               setList([...list, ...extra]);
-            }}>Copy to all pages</AppButton>
+            }}>{tr("Copy to all pages")}</AppButton>
           </>
         )}
       </div>
 
       {panel === "draw" && (
         <div className="space-y-2 rounded-xl border border-border/70 p-3">
-          <canvas ref={canvasRef} width={560} height={160} aria-label="Signature drawing pad" data-testid="sign-pad"
+          <canvas ref={canvasRef} width={560} height={160} aria-label={tr("Signature drawing pad")} data-testid="sign-pad"
             className="h-28 w-full touch-none rounded-lg border border-border bg-white"
             onPointerDown={(e) => { drawing.current = true; e.currentTarget.setPointerCapture(e.pointerId); strokes.current = [...strokes.current, [pt(e)]]; const ctx = e.currentTarget.getContext("2d"); if (ctx) drawStrokes(ctx, [strokes.current[strokes.current.length - 1]], color, 0, 0, penWidth); }}
             onPointerMove={(e) => { if (!drawing.current) return; const ctx = e.currentTarget.getContext("2d"); const st = strokes.current[strokes.current.length - 1]; if (!ctx || !st) return; const p = pt(e); drawStrokes(ctx, [[st[st.length - 1], p]], color, 0, 0, penWidth); st.push(p); }}
             onPointerUp={() => { drawing.current = false; }} onPointerLeave={() => { drawing.current = false; }} />
           <div className="flex flex-wrap items-center gap-2">
             {swatches}
-            <AppSlider label="Pen" min={1} max={10} value={penWidth} data-testid="sign-pen" aria-label="Pen thickness" onValueChange={(v) => { setPenWidth(v); repaint(color, v); }} />
+            <AppSlider label={tr("Pen")} min={1} max={10} value={penWidth} data-testid="sign-pen" aria-label={tr("Pen thickness")} onValueChange={(v) => { setPenWidth(v); repaint(color, v); }} />
             <span className="ml-auto" />
-            <AppButton type="button" size="sm" variant="ghost" onClick={resetPad}>Clear</AppButton>
-            <AppButton type="button" size="sm" variant="ghost" onClick={closePanel}>Cancel</AppButton>
-            <AppButton type="button" size="sm" data-testid="sign-add" onClick={() => void commit()}>Add to page {pageNo}</AppButton>
+            <AppButton type="button" size="sm" variant="ghost" onClick={resetPad}>{tr("Clear")}</AppButton>
+            <AppButton type="button" size="sm" variant="ghost" onClick={closePanel}>{tr("Cancel")}</AppButton>
+            <AppButton type="button" size="sm" data-testid="sign-add" onClick={() => void commit()}>{tr("Add to page {{n}}", { n: pageNo })}</AppButton>
           </div>
         </div>
       )}
       {panel === "type" && (
         <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/70 p-3">
-          <AppInput aria-label="Typed signature" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Your name" className="h-9 min-w-40 flex-1" style={{ color, font: SIGN_FONTS[fontIdx].css.replace("{size}", "18") }} />
+          <AppInput aria-label={tr("Typed signature")} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={tr("Your name")} className="h-9 min-w-40 flex-1" style={{ color, font: SIGN_FONTS[fontIdx].css.replace("{size}", "18") }} />
           {swatches}
-          <AppSelect size="sm" aria-label="Signature font" value={String(fontIdx)} onValueChange={(v) => setFontIdx(Number(v))} options={SIGN_FONTS.map((f, i) => ({ value: String(i), label: f.label }))} />
-          <AppButton type="button" size="sm" variant="ghost" onClick={closePanel}>Cancel</AppButton>
-          <AppButton type="button" size="sm" onClick={() => void commit()}>Add to page {pageNo}</AppButton>
+          <AppSelect size="sm" aria-label={tr("Signature font")} value={String(fontIdx)} onValueChange={(v) => setFontIdx(Number(v))} options={SIGN_FONTS.map((f, i) => ({ value: String(i), label: f.label }))} />
+          <AppButton type="button" size="sm" variant="ghost" onClick={closePanel}>{tr("Cancel")}</AppButton>
+          <AppButton type="button" size="sm" onClick={() => void commit()}>{tr("Add to page {{n}}", { n: pageNo })}</AppButton>
         </div>
       )}
       {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
@@ -226,7 +228,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
       {pageCount > 1 && story}
 
       {pageError ? (
-        <p className="text-xs text-destructive">This page could not be shown.</p>
+        <p className="text-xs text-destructive">{tr("This page could not be shown.")}</p>
       ) : !view ? (
         <div className="mx-auto w-full max-w-md animate-pulse overflow-hidden rounded-lg border border-border bg-muted/40" style={{ aspectRatio: "1 / 1.414" }} data-testid="sign-skeleton" aria-busy="true">
           <div className="space-y-2 p-6"><div className="h-3 w-2/3 rounded bg-muted" /><div className="h-2 w-1/2 rounded bg-muted" /><div className="h-2 w-5/6 rounded bg-muted" /><div className="h-2 w-3/4 rounded bg-muted" /></div>
@@ -236,7 +238,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
           <div ref={boxRef} className="relative w-full select-none overflow-hidden rounded-lg border border-border bg-white shadow-sm" style={{ aspectRatio: `1 / ${view.ratio}` }}
             onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerDown={() => setSelected(null)} data-testid="sign-page" aria-busy={loading}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={view.url} alt={`Page ${pageNo}`} className={cn("pointer-events-none absolute inset-0 h-full w-full transition duration-200", loading && "scale-[0.995] opacity-40 blur-[1px]")} draggable={false} />
+            <img src={view.url} alt={tr("Page {{n}}", { n: pageNo })} className={cn("pointer-events-none absolute inset-0 h-full w-full transition duration-200", loading && "scale-[0.995] opacity-40 blur-[1px]")} draggable={false} />
             {dragId && (
               <div ref={trashRef} data-testid="sign-trash" aria-hidden="true"
                 className={cn("pointer-events-none absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center rounded-full border border-white/70 shadow-lg backdrop-blur transition-all duration-150",
@@ -251,7 +253,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
               </div>
             )}
             {!loading && here.map((s) => (
-              <div key={s.id} role="slider" tabIndex={0} aria-label="Signature: drag to move"
+              <div key={s.id} role="slider" tabIndex={0} aria-label={tr("Signature: drag to move")}
                 aria-valuetext={`${Math.round(s.x)}% from left, ${Math.round(s.y)}% from top`}
                 className={cn("absolute cursor-move touch-none transition-opacity", dragId === s.id && overTrash && "opacity-40", selected === s.id ? "ring-2 ring-primary" : "ring-1 ring-primary/40 hover:ring-primary/70")}
                 style={{ left: `${s.x}%`, top: `${s.y}%`, width: `${s.w}%`, height: `${(s.w * s.ratio) / view.ratio}%` }}
@@ -266,7 +268,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={s.url} alt="" className="pointer-events-none h-full w-full" draggable={false} />
                 {selected === s.id && !disabled && (
-                  <AppButton type="button" size="icon" variant="destructive" aria-label="Remove signature" title="Remove" data-testid="sign-stamp-remove"
+                  <AppButton type="button" size="icon" variant="destructive" aria-label={tr("Remove signature")} title={tr("Remove")} data-testid="sign-stamp-remove"
                     onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); remove(s.id); }}
                     className="absolute -right-3 -top-3 h-6 w-6 rounded-full border-2 border-white p-0 hover:scale-110">
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -274,11 +276,11 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                 )}
                 {selected === s.id && !disabled && (
                   <>
-                    <span aria-hidden="true" title="Width" data-testid="sign-handle-w" onPointerDown={down(s, "w")}
+                    <span aria-hidden="true" title={tr("Width")} data-testid="sign-handle-w" onPointerDown={down(s, "w")}
                       className="absolute -right-1.5 top-1/2 h-6 w-3 -translate-y-1/2 cursor-ew-resize touch-none rounded-full border-2 border-white bg-primary shadow" />
-                    <span aria-hidden="true" title="Height" data-testid="sign-handle-h" onPointerDown={down(s, "h")}
+                    <span aria-hidden="true" title={tr("Height")} data-testid="sign-handle-h" onPointerDown={down(s, "h")}
                       className="absolute -bottom-1.5 left-1/2 h-3 w-6 -translate-x-1/2 cursor-ns-resize touch-none rounded-full border-2 border-white bg-primary shadow" />
-                    <span aria-hidden="true" title="Zoom" data-testid="sign-handle-zoom" onPointerDown={down(s, "resize")}
+                    <span aria-hidden="true" title={tr("Zoom")} data-testid="sign-handle-zoom" onPointerDown={down(s, "resize")}
                       className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize touch-none rounded-full border-2 border-white bg-primary shadow" />
                   </>
                 )}
@@ -289,7 +291,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
       )}
 
       <p className="text-center text-[11px] text-muted-foreground">
-        {list.length === 0 ? "Draw, type or upload a signature, then drag it into place." : `${list.length} signature${list.length === 1 ? "" : "s"} on this PDF · drag to move · drag the edge dots to stretch width or height, the corner dot to zoom · drag to the bin or press Delete to remove`}
+        {list.length === 0 ? tr("Draw, type or upload a signature, then drag it into place.") : tr(list.length === 1 ? "{{count}} signature on this PDF · drag to move · drag the edge dots to stretch width or height, the corner dot to zoom · drag to the bin or press Delete to remove" : "{{count}} signatures on this PDF · drag to move · drag the edge dots to stretch width or height, the corner dot to zoom · drag to the bin or press Delete to remove", { count: list.length })}
       </p>
     </div>
   );

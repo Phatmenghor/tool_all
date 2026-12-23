@@ -9,6 +9,7 @@ import { usePdfPagePreview } from "@/components/tools/pdf/use-pdf-page-preview";
 import { OverlaySvg, measureText } from "@/components/tools/pdf/overlay-svg";
 import type { OverlayOp } from "@/tools/pdf/watermark-styles";
 import { cn } from "@/lib/utils";
+import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 interface Props {
   pdf: File | null;
@@ -58,6 +59,7 @@ function boxOf(ops: OverlayOp[], pageW: number, pageH: number, bold: boolean) {
 }
 
 export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, offset, onOffsetChange, skipped, bold = true, disabled, toolbar, hint, size, angle, noBox, shadow = false, outline = false, outlineColor = "#000000" }: Props) {
+  const tr = usePdfUi();
   const pageNo = Math.min(Math.max(1, page), Math.max(1, pageCount));
   const { page: preview, error } = usePdfPagePreview(pdf, pageNo);
   const [shown, setShown] = useState<NonNullable<typeof preview> | null>(null);
@@ -70,7 +72,7 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
   useEffect(() => { if (preview) setShown(preview); }, [preview]);
   useEffect(() => { setInput(String(pageNo)); }, [pageNo]);
 
-  if (!pdf) return <p className="text-xs text-muted-foreground">Add a PDF above to preview it here.</p>;
+  if (!pdf) return <p className="text-xs text-muted-foreground">{tr("Add a PDF above to preview it here.")}</p>;
   const view = preview ?? shown;
   const loading = !preview && !error;
   const pageW = view?.widthPt ?? 595;
@@ -124,28 +126,28 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
   return (
     <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="live-preview">
       <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border/70 bg-muted/30 p-1.5 text-xs">
-        <div className="inline-flex items-center gap-1" role="group" aria-label="Page">
-          <AppButton type="button" size="sm" variant="ghost" disabled={pageNo <= 1} aria-label="Previous page" title="Previous page" onClick={() => onPageChange(pageNo - 1)}><ChevronLeft className="h-4 w-4" /></AppButton>
-          <AppInput type="number" inputMode="numeric" min={1} max={pageCount} value={input} aria-label="Go to page" title="Type a page number" data-testid="live-page-input"
+        <div className="inline-flex items-center gap-1" role="group" aria-label={tr("Page")}>
+          <AppButton type="button" size="sm" variant="ghost" disabled={pageNo <= 1} aria-label={tr("Previous page")} title={tr("Previous page")} onClick={() => onPageChange(pageNo - 1)}><ChevronLeft className="h-4 w-4" /></AppButton>
+          <AppInput type="number" inputMode="numeric" min={1} max={pageCount} value={input} aria-label={tr("Go to page")} title={tr("Type a page number")} data-testid="live-page-input"
             onChange={(e) => setInput(e.target.value)} onBlur={commitInput} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
             className="h-7 w-12 rounded-lg px-1.5 text-center text-xs" />
           <span className="text-muted-foreground">/ {pageCount}</span>
-          <AppButton type="button" size="sm" variant="ghost" disabled={pageNo >= pageCount} aria-label="Next page" title="Next page" onClick={() => onPageChange(pageNo + 1)}><ChevronRight className="h-4 w-4" /></AppButton>
+          <AppButton type="button" size="sm" variant="ghost" disabled={pageNo >= pageCount} aria-label={tr("Next page")} title={tr("Next page")} onClick={() => onPageChange(pageNo + 1)}><ChevronRight className="h-4 w-4" /></AppButton>
         </div>
         <span className="h-5 w-px bg-border" aria-hidden="true" />
         {toolbar}
         <span className="ml-auto inline-flex flex-wrap items-center gap-1.5">
-          <AppButton type="button" size="sm" variant={showGrid ? "default" : "outline"} disabled={disabled} aria-label="Toggle alignment grid" title="Toggle grid" data-testid="live-grid-toggle" leftIcon={<Grid3X3 className="h-3.5 w-3.5" />} onClick={() => setShowGrid((g) => !g)} className="h-7 px-2.5 text-xs">Grid</AppButton>
+          <AppButton type="button" size="sm" variant={showGrid ? "default" : "outline"} disabled={disabled} aria-label={tr("Toggle alignment grid")} title={tr("Toggle grid")} data-testid="live-grid-toggle" leftIcon={<Grid3X3 className="h-3.5 w-3.5" />} onClick={() => setShowGrid((g) => !g)} className="h-7 px-2.5 text-xs">{tr("Grid")}</AppButton>
           {angle && (
-            <AppButton type="button" size="sm" variant="outline" disabled={disabled} aria-label="Rotate 15 degrees" title="Rotate 15°" leftIcon={<RotateCw className="h-3.5 w-3.5" />} onClick={() => angle.onChange(((((angle.value + 15 + 180) % 360) + 360) % 360) - 180)} className="h-7 px-2.5 text-xs">+15°</AppButton>
+            <AppButton type="button" size="sm" variant="outline" disabled={disabled} aria-label={tr("Rotate 15 degrees")} title={tr("Rotate 15°")} leftIcon={<RotateCw className="h-3.5 w-3.5" />} onClick={() => angle.onChange(((((angle.value + 15 + 180) % 360) + 360) % 360) - 180)} className="h-7 px-2.5 text-xs">+15°</AppButton>
           )}
-          <AppButton type="button" size="sm" variant="outline" disabled={disabled || !moved} aria-label="Reset position" title="Reset position" leftIcon={<RotateCcw className="h-3.5 w-3.5" />} onClick={() => onOffsetChange({ x: 0, y: 0 })} className="h-7 px-2.5 text-xs">Reset</AppButton>
+          <AppButton type="button" size="sm" variant="outline" disabled={disabled || !moved} aria-label={tr("Reset position")} title={tr("Reset position")} leftIcon={<RotateCcw className="h-3.5 w-3.5" />} onClick={() => onOffsetChange({ x: 0, y: 0 })} className="h-7 px-2.5 text-xs">{tr("Reset")}</AppButton>
         </span>
       </div>
-      {pageCount > 1 && <AppSegmentBar count={pageCount} active={pageNo} onSelect={onPageChange} labelFor={(n) => `Page ${n}`} />}
+      {pageCount > 1 && <AppSegmentBar count={pageCount} active={pageNo} onSelect={onPageChange} labelFor={(n) => tr("Page {{n}}", { n })} />}
 
       {error ? (
-        <p className="text-xs text-destructive">This page could not be shown.</p>
+        <p className="text-xs text-destructive">{tr("This page could not be shown.")}</p>
       ) : !view ? (
         <div className="mx-auto w-full max-w-lg animate-pulse rounded-xl border border-border/70 bg-muted/40 p-2" style={{ aspectRatio: "1 / 1.414" }} aria-busy="true" />
       ) : (
@@ -153,7 +155,7 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
           <div ref={boxRef} className={cn("relative w-full select-none overflow-hidden rounded-lg border border-border bg-white shadow-sm", !skipped && !disabled && "cursor-move touch-none")}
             style={{ aspectRatio: `1 / ${view.ratio}` }} onPointerDown={noBox ? begin("move") : undefined} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-testid="live-page" aria-busy={loading}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={view.url} alt={`Page ${pageNo}`} className={cn("pointer-events-none absolute inset-0 h-full w-full transition duration-200", loading && "opacity-40 blur-[1px]")} draggable={false} />
+            <img src={view.url} alt={tr("Page {{n}}", { n: pageNo })} className={cn("pointer-events-none absolute inset-0 h-full w-full transition duration-200", loading && "opacity-40 blur-[1px]")} draggable={false} />
             {showGrid && (
               <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3" data-testid="live-grid-overlay" aria-hidden="true">
                 {Array.from({ length: 9 }, (_, i) => (
@@ -169,7 +171,7 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
                   {angle && (
                     <span
                       data-testid="live-rotate-handle"
-                      title="Drag to rotate"
+                      title={tr("Drag to rotate")}
                       onPointerDown={begin("rotate")}
                       className="absolute -top-5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-grab rounded-full border-2 border-white bg-primary shadow touch-none"
                     />
@@ -177,7 +179,7 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
                   {size && (
                     <span
                       data-testid="live-resize-handle"
-                      title="Drag to resize"
+                      title={tr("Drag to resize")}
                       onPointerDown={begin("size")}
                       className="absolute -bottom-2 -right-2 h-3.5 w-3.5 cursor-nwse-resize rounded-full border-2 border-white bg-primary shadow touch-none"
                     />
@@ -195,7 +197,7 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
           </div>
         </div>
       )}
-      <p className="text-center text-[11px] text-muted-foreground">{hint ?? "Drag on the page to move it. Fine-tune size and angle in the options below."}</p>
+      <p className="text-center text-[11px] text-muted-foreground">{hint ?? tr("Drag on the page to move it. Fine-tune size and angle in the options below.")}</p>
     </div>
   );
 }

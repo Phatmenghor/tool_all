@@ -644,7 +644,7 @@ function Readout({ origBytes, origDims, resBytes, resDims, delta, summary, name,
       </div>
       <div className="mt-0.5 flex items-baseline justify-between gap-2 text-zinc-400">
         <span>{t("imageStudio.result")}</span>
-        <span className={cn("tabular-nums", running ? "text-zinc-500" : "text-zinc-100")} data-testid="readout-result">
+        <span className={cn("tabular-nums", running ? "text-zinc-400" : "text-zinc-100")} data-testid="readout-result">
           {resBytes !== null ? formatBytes(resBytes) : "—"}
           {resDims && !ico ? ` · ${resDims.w}×${resDims.h}` : ""}
           {pct !== null && (
@@ -655,7 +655,7 @@ function Readout({ origBytes, origDims, resBytes, resDims, delta, summary, name,
         </span>
       </div>
       {summary && <p className="mt-1 text-[11px] leading-snug text-zinc-400" data-testid="readout-summary">{summary}</p>}
-      {name && <p className="mt-0.5 truncate text-[11px] text-zinc-500" title={name}>{name}</p>}
+      {name && <p className="mt-0.5 truncate text-[11px] text-zinc-400" title={name}>{name}</p>}
       {error && <p role="alert" className="mt-1 text-[11px] text-red-400" data-testid="readout-error">{error}</p>}
     </div>
   );
@@ -681,7 +681,7 @@ function EmptyStage({ rules, maxFiles, previewMode, tool, onFiles, onBrowse, pro
             {maxFiles > 1 && <> · {t("imageStudio.upTo", { max: maxFiles })}</>}
             {min > 1 && <> · {t("imageStudio.atLeast", { min })}</>}
           </span>
-          <span className="text-[11px] text-zinc-500">{t("imageStudio.pasteHint")}</span>
+          <span className="text-[11px] text-zinc-400">{t("imageStudio.pasteHint")}</span>
         </button>
       )}
       {problem && (

@@ -9,6 +9,7 @@ import { measureText } from "@/components/tools/pdf/overlay-svg";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
 import { formatPageNumber, layoutPageNumber, layoutWatermark, watermarkStyleById, type WatermarkFont } from "@/tools/pdf/watermark-styles";
 import { PdfFileSwitcher } from "./pdf-file-switcher";
+import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 export interface PreviewItem { id: string; name: string; file: File; pageCount: number }
 
@@ -23,6 +24,7 @@ const num = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite
 
 /** PDF picker + page state shared by both previews. */
 function usePreviewTarget(items: PreviewItem[]) {
+  const tr = usePdfUi();
   const [idx, setIdx] = useState(0);
   const [page, setPage] = useState(1);
   const cur = items[Math.min(idx, Math.max(0, items.length - 1))];
@@ -31,7 +33,7 @@ function usePreviewTarget(items: PreviewItem[]) {
   const swap = (
     <PdfFileSwitcher
       compact
-      ariaLabel="Swap PDF"
+      ariaLabel={tr("Swap PDF")}
       testId="preview-swap-pdf"
       items={items}
       index={Math.min(idx, Math.max(0, items.length - 1))}
@@ -42,6 +44,7 @@ function usePreviewTarget(items: PreviewItem[]) {
 }
 
 export function WatermarkLivePreview({ items, values, setValues, disabled }: Common) {
+  const tr = usePdfUi();
   const { cur, pageCount, page, setPage, swap } = usePreviewTarget(items);
   const styleIds = (typeof values.styles === "string" && values.styles ? values.styles : typeof values.style === "string" ? values.style : "").split(",").filter(Boolean);
   const styles = (styleIds.length ? styleIds : [undefined]).map((id) => watermarkStyleById(id));
@@ -72,8 +75,8 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
       toolbar={
         <>
           {swap}
-          <AppButton type="button" size="sm" variant={pages.trim() === "" ? "default" : "ghost"} disabled={disabled} aria-label="Apply to all" title="Apply to all pages" data-testid="wm-pdf-apply-all" leftIcon={<Files className="h-3.5 w-3.5" />} onClick={() => setValues({ pages: "" })} className="h-7 px-2 text-xs">Apply to all</AppButton>
-          <AppButton type="button" size="sm" variant={only ? "default" : "ghost"} disabled={disabled} aria-label="Only this page" title="Only this page" data-testid="wm-pdf-only-page" leftIcon={<FileIcon className="h-3.5 w-3.5" />} onClick={() => setValues({ pages: String(page) })} className="h-7 px-2 text-xs">Only this page</AppButton>
+          <AppButton type="button" size="sm" variant={pages.trim() === "" ? "default" : "ghost"} disabled={disabled} aria-label={tr("Apply to all")} title={tr("Apply to all pages")} data-testid="wm-pdf-apply-all" leftIcon={<Files className="h-3.5 w-3.5" />} onClick={() => setValues({ pages: "" })} className="h-7 px-2 text-xs">{tr("Apply to all")}</AppButton>
+          <AppButton type="button" size="sm" variant={only ? "default" : "ghost"} disabled={disabled} aria-label={tr("Only this page")} title={tr("Only this page")} data-testid="wm-pdf-only-page" leftIcon={<FileIcon className="h-3.5 w-3.5" />} onClick={() => setValues({ pages: String(page) })} className="h-7 px-2 text-xs">{tr("Only this page")}</AppButton>
         </>
       }
       buildOps={(w, h) =>
@@ -91,6 +94,7 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
 }
 
 export function PageNumberLivePreview({ items, values, setValues, disabled }: Common) {
+  const tr = usePdfUi();
   const { cur, pageCount, page, setPage, swap } = usePreviewTarget(items);
   const pages = String(values.pages ?? "");
   const indices = parsePageSelection(pages, pageCount);
@@ -112,7 +116,7 @@ export function PageNumberLivePreview({ items, values, setValues, disabled }: Co
       onOffsetChange={(o) => setValues({ offsetX: o.x, offsetY: o.y })}
       toolbar={swap}
       size={{ value: num(values.fontSize, 11), min: 6, max: 48, onChange: (v) => setValues({ fontSize: v }) }}
-      hint="This page's own number. Drag it anywhere on the page."
+      hint={tr("This page's own number. Drag it anywhere on the page.")}
       buildOps={(w, h) =>
         layoutPageNumber({
           text, position: (String(values.position ?? "bottom-center")) as "bottom-center", size: Math.max(6, Math.min(48, num(values.fontSize, 11))), margin: Math.max(8, Math.min(120, num(values.margin, 24))),

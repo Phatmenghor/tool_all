@@ -59,10 +59,11 @@ function useWidth<T extends HTMLElement>() {
 
 export function PdfWorkspace(props: LayoutProps) {
   const { detail, previewMode } = props;
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const slug = detail.tool.engineCode || detail.tool.slug;
   const b = usePdfBatch(slug);
   const { config } = b;
+  const submitLabel = locale === "kh" ? t("tool.runTool") : config.submitLabel;
   const mobile = useMediaQuery(MOBILE_QUERY);
   const [mobilePane, setMobilePane] = useState<MobilePane>("input");
   const [tab, setTab] = useState<"pages" | "result">("pages");
@@ -296,7 +297,7 @@ export function PdfWorkspace(props: LayoutProps) {
                 </AppButton>
               ) : (
                 <AppButton type="button" size="sm" disabled={b.busy || Boolean(b.reason)} leftIcon={<Sparkles className="h-3.5 w-3.5" />} onClick={() => void b.run()} data-testid="batch-pdf-submit-btn">
-                  {b.validItems.length > 1 && config.minFiles !== 2 && !config.reorderable ? `${config.submitLabel} (${b.validItems.length})` : config.submitLabel}
+                  {b.validItems.length > 1 && config.minFiles !== 2 && !config.reorderable ? `${submitLabel} (${b.validItems.length})` : submitLabel}
                 </AppButton>
               )}
             </div>

@@ -14,6 +14,7 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import type { RootState } from "@/redux/store";
 import type { ToolSummary } from "@/features/catalogs";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { Locale } from "@/i18n";
 import { SITE_NAME } from "@/lib/site";
 
@@ -31,6 +32,7 @@ const EMPTY_FAVS: ToolSummary[] = [];
 const noopSub = () => () => {};
 
 export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale: Locale }) {
+  const { t } = useOptionalI18n();
   const { isAuthenticated } = useAuthState();
   const [open, setOpen] = useState(false);
   const reduxCtx = useContext(ReactReduxContext);
@@ -50,19 +52,19 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-1.5 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <AppButton variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+            <AppButton variant="ghost" size="icon" className="md:hidden" aria-label={t("nav.openMenu")}>
               <Menu className="h-5 w-5" />
             </AppButton>
           </SheetTrigger>
           <SheetContent side="left" className="w-72">
-            <SheetTitle className="sr-only">Menu</SheetTitle>
+            <SheetTitle className="sr-only">{t("nav.menu")}</SheetTitle>
             <div className="mt-8">
               <SearchBox placeholder={labels.search} />
             </div>
-            <nav className="mt-4 flex flex-col gap-1" aria-label="Mobile">
+            <nav className="mt-4 flex flex-col gap-1" aria-label={t("nav.mobileNav")}>
               {nav.map((n) => (
                 <AppLink key={n.href} href={n.href} onClick={() => setOpen(false)} className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium hover:bg-accent">
                   <span className="inline-flex items-center gap-2">
@@ -84,10 +86,10 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <Zap className="h-4 w-4 fill-current" aria-hidden="true" />
           </span>
-          <span className="text-base">{SITE_NAME}</span>
+          <span className="text-base [html[lang=km]_&]:max-[400px]:sr-only">{SITE_NAME}</span>
         </AppLink>
 
-        <nav className="ml-3 hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="ml-3 hidden items-center gap-1 md:flex" aria-label={t("nav.mainNav")}>
           {nav.map((n) => (
             <AppLink key={n.href} href={n.href} className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground">
               {n.isFav && <Heart className="h-3.5 w-3.5 text-rose-500" aria-hidden="true" />}

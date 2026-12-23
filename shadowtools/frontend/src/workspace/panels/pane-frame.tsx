@@ -8,7 +8,7 @@ export function PaneFrame({ label, actions, children, className, testId, hideHea
   return (
     <div className={cn("flex h-full min-h-0 flex-col bg-background", className)} data-testid={testId}>
       {!hideHeader && (
-        <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 border-b border-border/60 bg-muted/20 px-3 py-1">
+        <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 border-b border-border/60 bg-muted/20 px-3 py-1 [container-type:inline-size]">
           <h3 className="truncate text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</h3>
           <div className="flex shrink-0 items-center gap-0.5">{actions}</div>
         </div>
@@ -18,7 +18,7 @@ export function PaneFrame({ label, actions, children, className, testId, hideHea
   );
 }
 
-/** Small icon-and-label button used in pane headers. The label hides on narrow screens but stays for screen readers. */
+/** Small icon-and-label button used in pane headers. The label hides on narrow screens and in narrow panes, but stays for screen readers. */
 export const PaneButton = forwardRef<
   HTMLButtonElement,
   { icon: ReactNode; children: ReactNode; testId?: string; pressed?: boolean } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">
@@ -29,6 +29,7 @@ export const PaneButton = forwardRef<
       type="button"
       aria-pressed={pressed}
       data-testid={testId}
+      title={typeof children === "string" ? children : undefined}
       {...rest}
       className={cn(
         "inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary/10 aria-pressed:text-primary motion-reduce:transition-none [&_svg]:h-3.5 [&_svg]:w-3.5",
@@ -36,7 +37,7 @@ export const PaneButton = forwardRef<
       )}
     >
       {icon}
-      <span className="sr-only sm:not-sr-only">{children}</span>
+      <span className="sr-only sm:not-sr-only [@container(max-width:440px)]:sr-only">{children}</span>
     </button>
   );
 });

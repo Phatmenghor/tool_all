@@ -1,12 +1,16 @@
+"use client";
+
 /** Site footer component (site area). */
 import Link from "next/link";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { SITE_NAME } from "@/lib/site";
 
 interface Labels { tagline: string; rights: string; tools: string; catalogs: string; privacy: string; terms: string }
 
 /** Minimal footer: brand, four useful links, copyright. */
 export function SiteFooter({ labels }: { labels: Labels }) {
+  const { t } = useOptionalI18n();
   const link = "text-muted-foreground transition-colors hover:text-foreground";
   return (
     <footer className="mt-12 border-t border-border">
@@ -15,7 +19,7 @@ export function SiteFooter({ labels }: { labels: Labels }) {
           <p className="font-bold">{SITE_NAME}</p>
           <p className="text-sm text-muted-foreground">{labels.tagline}</p>
         </div>
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <nav aria-label={t("nav.footerNav")} className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link href={ROUTES.PUBLIC.TOOLS} className={link}>{labels.tools}</Link>
           <Link href={ROUTES.PUBLIC.CATALOGS} className={link}>{labels.catalogs}</Link>
           <Link href={ROUTES.PUBLIC.PRIVACY} className={link}>{labels.privacy}</Link>

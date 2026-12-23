@@ -124,11 +124,25 @@ export function isFieldHidden(f: OptionField, fields: OptionField[], values: Opt
 
 const HEX_COLOR_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
-function buildFieldSchema(f: OptionField, raw: unknown): { schema: z.ZodTypeAny; resolved: unknown } {
+export type Translate = (key: string, vars?: Record<string, string | number>) => string;
+
+/** English message unless a translator is given (the workspace passes one so Khmer users get Khmer messages). */
+export interface ValidationI18n {
+  t: Translate;
+  /** True when the UI is Khmer, so field labels use their Khmer name. */
+  kh: boolean;
+}
+
+function msg(i18n: ValidationI18n | undefined, key: string, en: string, vars: Record<string, string | number>): string {
+  return i18n ? i18n.t(`tool.${key}`, vars) : en;
+}
+
+function buildFieldSchema(f: OptionField, raw: unknown, i18n?: ValidationI18n): { schema: z.ZodTypeAny; resolved: unknown } {
+  const label = (i18n?.kh && f.labelKh) || f.label;
   if (f.type === "boolean") {
     const val = Boolean(raw);
     const schema = f.required
-      ? z.boolean().refine((v) => v === true, { message: `Please confirm: ${f.label}` })
+      ? z.boolean().refine((v) => v === true, { message: msg(i18n, "confirmField", `Please confirm: ${label}`, { label }) })
       : z.boolean().optional();
     return { schema, resolved: val };
   }
@@ -137,7 +151,7 @@ function buildFieldSchema(f: OptionField, raw: unknown): { schema: z.ZodTypeAny;
   if (empty) {
     if (f.required) {
       return {
-        schema: z.any().refine(() => false, { message: `${f.label} is required` }),
+        schema: z.any().refine(() => false, { message: msg(i18n, "requiredField", `${label} is required`, { label }) }),
         resolved: raw,
       };
     }
@@ -146,25 +160,24 @@ function buildFieldSchema(f: OptionField, raw: unknown): { schema: z.ZodTypeAny;
 
   if (f.type === "number") {
     const num = typeof raw === "boolean" ? Number.NaN : Number(raw);
-    let numSchema = z
-      .number({ message: `${f.label} must be a number` })
-      .finite(`${f.label} must be a number`);
-    if (f.min !== undefined) numSchema = numSchema.min(f.min, `${f.label} must be at least ${f.min}`);
-    if (f.max !== undefined) numSchema = numSchema.max(f.max, `${f.label} must be at most ${f.max}`);
+    const notNum = msg(i18n, "mustBeNumber", `${label} must be a number`, { label });
+    let numSchema = z.number({ message: notNum }).finite(notNum);
+    if (f.min !== undefined) numSchema = numSchema.min(f.min, msg(i18n, "mustBeMin", `${label} must be at least ${f.min}`, { label, min: f.min }));
+    if (f.max !== undefined) numSchema = numSchema.max(f.max, msg(i18n, "mustBeMax", `${label} must be at most ${f.max}`, { label, max: f.max }));
     return { schema: numSchema, resolved: num };
   }
 
   const str = String(raw);
   if (f.type === "password" && f.min) {
     return {
-      schema: z.string().min(f.min, `${f.label} must be at least ${f.min} characters`),
+      schema: z.string().min(f.min, msg(i18n, "minChars", `${label} must be at least ${f.min} characters`, { label, min: f.min })),
       resolved: str,
     };
   }
 
   if (f.type === "color") {
     return {
-      schema: z.string().regex(HEX_COLOR_RE, `${f.label} must be a valid HEX colour (e.g. #ffffff)`),
+      schema: z.string().regex(HEX_COLOR_RE, msg(i18n, "invalidHex", `${label} must be a valid HEX colour (e.g. #ffffff)`, { label })),
       resolved: str.trim(),
     };
   }
@@ -172,7 +185,7 @@ function buildFieldSchema(f: OptionField, raw: unknown): { schema: z.ZodTypeAny;
   if (f.type === "select" && f.options?.length) {
     const allowed = new Set(f.options.map((o) => o.value));
     return {
-      schema: z.string().refine((v) => allowed.has(v), { message: `${f.label} has an invalid option` }),
+      schema: z.string().refine((v) => allowed.has(v), { message: msg(i18n, "invalidOption", `${label} has an invalid option`, { label }) }),
       resolved: str,
     };
   }
@@ -181,14 +194,14 @@ function buildFieldSchema(f: OptionField, raw: unknown): { schema: z.ZodTypeAny;
 }
 
 /** Validates all visible fields with Zod and returns a map of fieldName -> first error message. */
-export function validateOptionsMap(fields: OptionField[], values: OptionValues): Record<string, string> {
+export function validateOptionsMap(fields: OptionField[], values: OptionValues, i18n?: ValidationI18n): Record<string, string> {
   const shape: Record<string, z.ZodTypeAny> = {};
   const input: Record<string, unknown> = {};
 
   for (const f of fields) {
     if (isFieldHidden(f, fields, values)) continue;
     const raw = values[f.name] === "" || values[f.name] === undefined ? f.default : values[f.name];
-    const { schema, resolved } = buildFieldSchema(f, raw);
+    const { schema, resolved } = buildFieldSchema(f, raw, i18n);
     shape[f.name] = schema;
     input[f.name] = resolved;
   }
@@ -205,8 +218,8 @@ export function validateOptionsMap(fields: OptionField[], values: OptionValues):
 }
 
 /** Returns a user-facing reason why the options are not valid yet, or null when they are. Mirrors (never replaces) server validation. */
-export function validateOptions(fields: OptionField[], values: OptionValues): string | null {
-  const errors = validateOptionsMap(fields, values);
+export function validateOptions(fields: OptionField[], values: OptionValues, i18n?: ValidationI18n): string | null {
+  const errors = validateOptionsMap(fields, values, i18n);
   for (const f of fields) {
     if (errors[f.name]) return errors[f.name];
   }

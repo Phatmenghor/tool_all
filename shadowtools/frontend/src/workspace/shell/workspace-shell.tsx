@@ -79,14 +79,14 @@ export function WorkspaceShell({ slug, title, backHref, toolbar, input, output, 
             </Link>
           )
         )}
-        {!focus && <h2 className="min-w-0 truncate text-sm font-semibold">{title}</h2>}
+        {!focus && <h2 className="min-w-0 truncate text-sm font-semibold max-sm:flex-1">{title}</h2>}
         {!focus && (
           <span className="hidden shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 sm:inline-flex" data-testid="on-device-pill">
             <ShieldCheck className="h-3 w-3" aria-hidden="true" />
             {t("studio.onDevice")}
           </span>
         )}
-        <div className="ml-auto flex min-w-0 items-center gap-1">
+        <div className="ml-auto flex shrink-0 items-center gap-1">
           {toolbar}
           {!mobile && !single && (
             <AppButton

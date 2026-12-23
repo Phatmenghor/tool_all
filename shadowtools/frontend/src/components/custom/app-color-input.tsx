@@ -4,6 +4,7 @@
  * a typed colour ("#1d4ed8", "1d4ed8", "#fff", "rgb(29, 78, 216)" or a name like "navy"). Both stay in sync, a valid
  * typed colour applies at once, and an invalid one is flagged and reverted when the field loses focus. */
 import * as React from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { Input } from "@/components/ui/input";
 import { parseColor } from "@/lib/color";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ export interface AppColorInputProps {
 }
 
 export function AppColorInput({ id, value, onChange, disabled, className, ...aria }: AppColorInputProps) {
+  const { t } = useOptionalI18n();
   const current = parseColor(value) ?? "#000000";
   const [draft, setDraft] = React.useState(current);
   const [focused, setFocused] = React.useState(false);
@@ -46,7 +48,7 @@ export function AppColorInput({ id, value, onChange, disabled, className, ...ari
             "relative h-10 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-[var(--border-subtle-hex)] shadow-2xs transition focus-within:ring-2 focus-within:ring-ring/50 hover:border-primary/60",
             disabled && "cursor-not-allowed opacity-60",
           )}
-          title="Pick a colour"
+          title={t("colour.pick")}
         >
           <span className="absolute inset-0" style={{ backgroundColor: typed ?? current }} aria-hidden="true" />
           <input
@@ -54,7 +56,7 @@ export function AppColorInput({ id, value, onChange, disabled, className, ...ari
             value={typed ?? current}
             onChange={(e) => { setDraft(e.target.value); onChange(e.target.value.toLowerCase()); }}
             disabled={disabled}
-            aria-label={`${aria["aria-label"] ?? "Colour"}: picker`}
+            aria-label={`${aria["aria-label"] ?? t("colour.colour")}: ${t("colour.picker")}`}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
             data-testid="color-swatch"
           />
@@ -76,7 +78,7 @@ export function AppColorInput({ id, value, onChange, disabled, className, ...ari
           data-testid="color-text"
         />
       </div>
-      {invalid && <p id={errorId} className="text-xs text-destructive">Not a colour. Try #1d4ed8, rgb(29, 78, 216) or a name like navy.</p>}
+      {invalid && <p id={errorId} className="text-xs text-destructive">{t("colour.invalid")}</p>}
     </div>
   );
 }
