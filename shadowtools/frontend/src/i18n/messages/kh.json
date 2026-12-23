@@ -896,6 +896,8 @@
     "clearHistory": "សម្អាតប្រវត្តិ",
     "sendTo": "ផ្ញើទៅ",
     "sendTooBig": "លទ្ធផលនេះធំពេកមិនអាចផ្ញើទៅឧបករណ៍ផ្សេងបានទេ។",
+    "json": {"rows": "ជួរដេក {{from}}-{{to}} ក្នុងចំណោម {{total}} · ទំព័រ {{page}} នៃ {{pages}}", "needObject": "បញ្ចូល object ឬបញ្ជី JSON ដើម្បីមើលនៅទីនេះ។", "needList": "បញ្ចូលបញ្ជីកំណត់ត្រា JSON ដើម្បីមើលជាតារាង។", "openBinary": "បើកឯកសារ", "openBinaryHint": "ឯកសារត្រូវបានអាននៅទីនេះ ហើយសរសេរជា Base64។", "preview": "មើលជាមុន", "report": "របាយការណ៍", "graph": "ក្រាហ្វ", "changes": "ការផ្លាស់ប្តូរ"},
+    "send": {"json-formatter": "រៀបចំ JSON", "json-minifier": "បង្រួម JSON", "json-to-typescript": "JSON ទៅ TypeScript", "json-to-yaml": "បំលែង JSON ទៅជា YAML", "json-to-csv": "បំលែង JSON ទៅជា CSV", "json-viewer": "កម្មវិធីមើល JSON", "json-validator": "ឧបករណ៍ផ្ទៀងផ្ទាត់ JSON", "jsonpath-tester": "សាកល្បង JSONPath", "json-to-json-schema": "JSON ទៅ JSON Schema", "json-sort-keys": "តម្រៀប key JSON", "json-flatten": "ធ្វើឱ្យ JSON រាបស្មើ", "json-to-xml": "JSON ទៅ XML", "json-to-markdown": "JSON ទៅ Markdown", "json-to-zod": "JSON ទៅ Zod", "json-diff": "ភាពខុសគ្នា JSON"},
     "empty": {
       "live": "លទ្ធផលនឹងបង្ហាញនៅទីនេះពេលអ្នកវាយ។",
       "manual": "បញ្ចូលទិន្នន័យ រួចចុច «ដំណើរការ» ដើម្បីមើលលទ្ធផល។"

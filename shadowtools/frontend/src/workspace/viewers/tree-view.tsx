@@ -15,9 +15,9 @@ function Scalar({ v }: { v: unknown }) {
   return <span className={TOKEN_CLASS.keyword}>{String(v)}</span>;
 }
 
-function Node({ name, value, depth, defaultOpen }: { name?: string; value: unknown; depth: number; defaultOpen: boolean }) {
+function Node({ name, value, depth, openDepth }: { name?: string; value: unknown; depth: number; openDepth: number }) {
   const complex = value !== null && typeof value === "object";
-  const [open, setOpen] = useState(defaultOpen);
+  const [open, setOpen] = useState(depth < openDepth);
   const [shown, setShown] = useState(PAGE);
   const label = name !== undefined ? <span className={cn(TOKEN_CLASS.key, "mr-1.5")}>{name}<span className={TOKEN_CLASS.punct}>:</span></span> : null;
 
@@ -47,7 +47,7 @@ function Node({ name, value, depth, defaultOpen }: { name?: string; value: unkno
       {open && (
         <div className="ml-2 border-l border-border/60 pl-2">
           {entries.slice(0, shown).map(([k, v]) => (
-            <Node key={k} name={k} value={v} depth={depth + 1} defaultOpen={depth < 1} />
+            <Node key={k} name={k} value={v} depth={depth + 1} openDepth={openDepth} />
           ))}
           {entries.length > shown && (
             <button type="button" onClick={() => setShown((s) => s + PAGE)} className="py-1 pl-5 text-xs font-medium text-primary hover:underline">
@@ -60,10 +60,11 @@ function Node({ name, value, depth, defaultOpen }: { name?: string; value: unkno
   );
 }
 
-export function TreeView({ value, className }: { value: unknown; className?: string }) {
+/** `openDepth`: how many levels start expanded (the root counts as the first). */
+export function TreeView({ value, className, openDepth = 2 }: { value: unknown; className?: string; openDepth?: number }) {
   return (
     <div className={cn("h-full overflow-auto bg-background p-3 font-mono text-[13px]", className)} data-testid="tree-view" role="tree">
-      <Node value={value} depth={0} defaultOpen />
+      <Node key={openDepth} value={value} depth={0} openDepth={openDepth} />
     </div>
   );
 }

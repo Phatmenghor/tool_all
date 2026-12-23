@@ -220,9 +220,10 @@ const mongoose: Fn = (o) => {
 const prisma: Fn = (o) => {
   const { value } = readJson(o); const c = makeCtx(value, o, "Root");
   if (!c.m.classes.length) throw E("NEED_OBJECT", "This generator needs an object or a list of objects.");
-  const pk = (o.str("primaryKey", "") ?? "").trim();
   const root = c.m.classes[0];
   const fs = fields(root, "camel", "ts", true);
+  // No key chosen: a field that is already called id is the key (adding a second id column would not compile).
+  const pk = (o.str("primaryKey", "") ?? "").trim() || (fs.some((f) => f.id === "id") ? "id" : "");
   if (pk && !fs.some((f) => f.key === pk || f.id === pk)) throw E("PRIMARY_KEY", `The primary key "${pk}" is not a field of this JSON.`);
   const pt = (t: TRef): string => (t.k === "string" ? "String" : t.k === "int" ? "Int" : t.k === "float" ? "Float" : t.k === "bool" ? "Boolean" : t.k === "date" ? "DateTime" : "Json");
   const lines = fs.map((f) => `  ${f.id} ${pt(f.type)}${f.nullable || f.optional ? "?" : ""}${pk && (f.key === pk || f.id === pk) ? " @id" : ""}${f.id !== f.key ? ` @map(${q(f.key)})` : ""}`);

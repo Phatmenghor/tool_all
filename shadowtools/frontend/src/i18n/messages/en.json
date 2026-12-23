@@ -896,6 +896,8 @@
     "clearHistory": "Clear history",
     "sendTo": "Send to",
     "sendTooBig": "This result is too large to send to another tool.",
+    "json": {"rows": "Rows {{from}}-{{to}} of {{total}} · page {{page}} of {{pages}}", "needObject": "Add a JSON object or list to see it here.", "needList": "Add a JSON list of records to see a table.", "openBinary": "Open file", "openBinaryHint": "The file is read here and written as Base64.", "preview": "Preview", "report": "Report", "graph": "Graph", "changes": "Changes"},
+    "send": {"json-formatter": "JSON Formatter", "json-minifier": "JSON Minifier", "json-to-typescript": "JSON to TypeScript", "json-to-yaml": "JSON to YAML", "json-to-csv": "JSON to CSV", "json-viewer": "JSON Viewer", "json-validator": "JSON Validator", "jsonpath-tester": "JSONPath Tester", "json-to-json-schema": "JSON to JSON Schema", "json-sort-keys": "JSON Sort Keys", "json-flatten": "JSON Flatten", "json-to-xml": "JSON to XML", "json-to-markdown": "JSON to Markdown", "json-to-zod": "JSON to Zod", "json-diff": "JSON Diff"},
     "empty": {
       "live": "The result appears here as you type.",
       "manual": "Add your input and press Run to see the result."

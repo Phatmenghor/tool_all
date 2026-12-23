@@ -24,11 +24,13 @@ interface Props {
   disabled?: boolean;
   /** Hide the header (a single input with its label shown elsewhere). */
   hideHeader?: boolean;
+  /** Hide the text-file upload (the family offers its own way to open binary files). */
+  hideUpload?: boolean;
 }
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
-export function InputEditor({ id, label, value, onChange, language, placeholder, sample, onSample, maxChars, disabled, hideHeader }: Props) {
+export function InputEditor({ id, label, value, onChange, language, placeholder, sample, onSample, maxChars, disabled, hideHeader, hideUpload }: Props) {
   const { t } = useOptionalI18n();
   const fileRef = useRef<HTMLInputElement>(null);
   const isJson = language === "json";
@@ -74,9 +76,11 @@ export function InputEditor({ id, label, value, onChange, language, placeholder,
               </PaneButton>
             </>
           )}
-          <PaneButton icon={<FileUp />} onClick={() => fileRef.current?.click()} disabled={disabled} testId="input-upload">
-            {t("studio.upload")}
-          </PaneButton>
+          {!hideUpload && (
+            <PaneButton icon={<FileUp />} onClick={() => fileRef.current?.click()} disabled={disabled} testId="input-upload">
+              {t("studio.upload")}
+            </PaneButton>
+          )}
           <PaneButton icon={<Eraser />} onClick={() => onChange("")} disabled={empty || disabled} testId="input-clear">
             {t("studio.clear")}
           </PaneButton>
@@ -108,6 +112,7 @@ export function InputEditor({ id, label, value, onChange, language, placeholder,
               {t("studio.trySample")}
             </button>
           )}
+          {!hideUpload && (
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
@@ -116,6 +121,7 @@ export function InputEditor({ id, label, value, onChange, language, placeholder,
             <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
             {t("studio.upload")}
           </button>
+          )}
         </div>
       )}
       {(err || tooLong) && (
