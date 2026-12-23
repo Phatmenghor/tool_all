@@ -1,3 +1,4 @@
+/* Label helpers for the result pane. */
 import type { ClientTool } from "@/tools/types";
 
 /** The result pane's title: the engine's own (English) label in English, the shared translated word in Khmer. */

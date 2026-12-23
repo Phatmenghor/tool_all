@@ -47,6 +47,7 @@ export function valuesFromRange(cfg: TrimConfig, values: OptionValues, start: nu
 
 /** Per-file parts for a trim tool that was given several files: options.ranges is JSON {"name|size": {start, end, length, duration}}. */
 export type RangeMap = Record<string, Record<string, unknown>>;
+/** Reads the saved trim ranges from the option values. */
 export function readRanges(values: OptionValues): RangeMap {
   try {
     const parsed = typeof values.ranges === "string" && values.ranges ? JSON.parse(values.ranges) : {};
@@ -87,6 +88,7 @@ export function tickStep(duration: number, max: number): number {
   return 3600;
 }
 
+/** Formats seconds as m:ss. */
 export const clockLabel = (sec: number) => formatPrecise(Math.max(0, sec));
 
 /** "5:7", "2.39:1" -> width / height, or null. */
@@ -98,6 +100,7 @@ export function ratioOf(text: string): number | null {
   return w > 0 && h > 0 ? w / h : null;
 }
 
+/** Tells audio from video by MIME type. */
 export function mediaKindOfMime(mime: string, name = ""): "audio" | "video" | "image" | null {
   const m = mime.toLowerCase();
   if (m.startsWith("audio/")) return "audio";
@@ -118,6 +121,7 @@ export function sizeDelta(before: number, after: number): { kind: "smaller" | "l
   return { kind: after < before ? "smaller" : "larger", pct };
 }
 
+/** Adds up the sizes of files. */
 export function sumSizes(files: { size: number }[]): number {
   return files.reduce((n, f) => n + f.size, 0);
 }

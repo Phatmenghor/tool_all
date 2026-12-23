@@ -1,5 +1,6 @@
 /* Extra ways to look at a text result, worked out from the text itself: Tree for JSON, Table for lists of records, Diff against the input. */
 
+/** Parses JSON, or returns null when it is not valid. */
 export function tryParseJson(text: string): { ok: true; value: unknown } | { ok: false } {
   const t = text.trim();
   if (!t || !(t.startsWith("{") || t.startsWith("[") || t.startsWith('"'))) return { ok: false };

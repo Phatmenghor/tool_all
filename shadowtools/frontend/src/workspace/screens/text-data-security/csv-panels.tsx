@@ -3,7 +3,7 @@
 /* Panels for the CSV tools: pick or paste a file, see its first rows (click a column name to fill a setting), and read the result as a table. */
 import { Clipboard, Download, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppTextarea, AppToggleButton } from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { OptionsForm } from "@/components/tools/options-form";
 import { detectDelimiter, parseCsvPreview } from "@/components/tools/tool-assist";
@@ -95,6 +95,7 @@ function useCsvFile() {
 
 const letter = (i: number) => String.fromCharCode(65 + (i % 26));
 
+/** Input pane for CSV tools: file, paste box and column picker. */
 export function CsvInput(props: LayoutProps) {
   const { detail, shape, session, runner } = props;
   const slug = detail.tool.slug;
@@ -157,30 +158,34 @@ export function CsvInput(props: LayoutProps) {
       />
       <div className="flex flex-wrap items-center gap-2">
         {sample && (
-          <button
+          <AppButton
             type="button"
+            variant="soft"
+            size="sm"
             onClick={trySample}
             data-testid="csv-try-sample"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary/10 px-3.5 text-xs font-medium text-primary outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-primary/40"
+            className="rounded-full px-3.5"
           >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <Sparkles aria-hidden="true" />
             {t("studio.trySample")}
-          </button>
+          </AppButton>
         )}
-        <button
+        <AppButton
           type="button"
+          variant="outline"
+          size="sm"
           onClick={() => setShowPaste((v) => !v)}
           aria-expanded={showPaste}
           data-testid="csv-paste-toggle"
-          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-foreground/80 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="rounded-full px-3.5"
         >
-          <Clipboard className="h-3.5 w-3.5" aria-hidden="true" />
+          <Clipboard aria-hidden="true" />
           {tds("pasteCsv")}
-        </button>
+        </AppButton>
       </div>
       {showPaste && (
         <div className="space-y-2" data-testid="csv-paste">
-          <textarea
+          <AppTextarea
             value={pasted}
             onChange={(e) => setPasted(e.target.value)}
             rows={6}
@@ -188,7 +193,7 @@ export function CsvInput(props: LayoutProps) {
             placeholder={tds("pasteHint")}
             aria-label={tds("pasteCsv")}
             data-testid="csv-paste-text"
-            className="w-full resize-y rounded-lg border border-input bg-background p-3 font-mono text-xs outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
+            className="resize-y p-3 font-mono text-xs"
           />
           <AppButton
             type="button"
@@ -289,11 +294,11 @@ function CsvPreview({
             <span className="font-medium">{labelFor(targets[0])}</span>
           ) : (
             targets.map((n) => (
-              <button
+              <AppToggleButton
                 key={n}
                 type="button"
                 disabled={disabled}
-                aria-pressed={target === n}
+                active={target === n}
                 onClick={() => setTarget(n)}
                 data-testid={`csv-target-${n}`}
                 className={cn(
@@ -302,7 +307,7 @@ function CsvPreview({
                 )}
               >
                 {labelFor(n)}
-              </button>
+              </AppToggleButton>
             ))
           )}
         </div>
@@ -313,7 +318,8 @@ function CsvPreview({
             <tr>
               {Array.from({ length: cols }, (_, i) => (
                 <th key={i} className="whitespace-nowrap border-b border-border/60 p-1.5">
-                  <button
+                  <AppButton
+                    bare
                     type="button"
                     disabled={disabled || targets.length === 0}
                     onClick={() => pick(i)}
@@ -324,7 +330,7 @@ function CsvPreview({
                     )}
                   >
                     {nameOf(i)}
-                  </button>
+                  </AppButton>
                 </th>
               ))}
             </tr>
@@ -377,6 +383,7 @@ export function csvToTable(text: string, hasHeader: boolean, maxRows = RESULT_RO
   };
 }
 
+/** Output pane for CSV tools: table or text view. */
 export function CsvOutput(props: LayoutProps) {
   const { detail, engine, runner, session } = props;
   const tds = useTds();
@@ -437,24 +444,28 @@ export function CsvOutput(props: LayoutProps) {
         <>
           {isCsv && (
             <>
-              <button
+              <AppButton
                 type="button"
+                variant="ghost"
+                size="sm"
                 aria-pressed={view === "table"}
                 onClick={() => setView("table")}
                 data-testid="csv-view-table"
-                className="h-7 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                className="h-7 px-2 aria-pressed:bg-primary/10 aria-pressed:text-primary"
               >
                 {tds("viewTable")}
-              </button>
-              <button
+              </AppButton>
+              <AppButton
                 type="button"
+                variant="ghost"
+                size="sm"
                 aria-pressed={view === "text"}
                 onClick={() => setView("text")}
                 data-testid="csv-view-text"
-                className="h-7 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                className="h-7 px-2 aria-pressed:bg-primary/10 aria-pressed:text-primary"
               >
                 {tds("viewCsv")}
-              </button>
+              </AppButton>
             </>
           )}
           <CopyButton text={(text ?? "").replace(/^\ufeff/, "")} testId="result-copy" />

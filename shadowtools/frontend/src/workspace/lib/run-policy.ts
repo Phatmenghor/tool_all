@@ -82,11 +82,13 @@ const RANDOM_HINT = /random|uuid|password|passphrase|lorem|dice|coin|shuffle|pic
 /** Looks random by name but is a deterministic inspector. */
 const NOT_RANDOM = new Set(["color-picker-inspector"]);
 
+/** True for tools that give a new result each run. */
 export function isRegenerate(slug: string): boolean {
   if (NOT_RANDOM.has(slug)) return false;
   return REGENERATE_SLUGS.has(slug) || RANDOM_HINT.test(slug);
 }
 
+/** True for tools that run as you type. */
 export function isLiveTool(opts: {
   slug: string;
   engineCode: string;

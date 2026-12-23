@@ -5,7 +5,7 @@ import { ArrowLeft, Columns2, Maximize2, Minimize2, Rows2, ShieldCheck } from "l
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppToggleButton } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useFullscreenOverlay } from "@/hooks/use-fullscreen-overlay";
 import { cn } from "@/lib/utils";
@@ -34,6 +34,7 @@ interface Props {
   previewMode?: boolean;
 }
 
+/** Two-pane shell: input and output side by side, or tabs on a phone. */
 export function WorkspaceShell({
   slug,
   title,
@@ -149,12 +150,12 @@ export function WorkspaceShell({
         <>
           <div role="tablist" aria-label={title} className="flex shrink-0 border-b border-border/70 bg-muted/20">
             {(["input", "output"] as const).map((p) => (
-              <button
+              <AppToggleButton
                 key={p}
                 type="button"
                 role="tab"
                 id={`${tabsId}-${p}`}
-                aria-selected={mobilePane === p}
+                active={mobilePane === p}
                 aria-controls={`${tabsId}-panel`}
                 onClick={() => onMobilePane(p)}
                 data-testid={`mobile-tab-${p}`}
@@ -164,7 +165,7 @@ export function WorkspaceShell({
                 )}
               >
                 {p === "input" ? inputLabel : outputLabel}
-              </button>
+              </AppToggleButton>
             ))}
           </div>
           <div

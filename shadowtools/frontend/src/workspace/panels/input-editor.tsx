@@ -2,6 +2,7 @@
 
 /* One text input: the code editor, an empty-state card with a sample and file upload, and the usual header actions. */
 import { Braces, Eraser, FileUp, Minimize2, Sparkles } from "lucide-react";
+import { AppButton, AppFileInput } from "@/components/custom";
 import { useRef } from "react";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -30,6 +31,7 @@ interface Props {
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
+/** Text input pane with sample, upload and drop support. */
 export function InputEditor({
   id,
   label,
@@ -111,15 +113,11 @@ export function InputEditor({
         aria-label={label}
         aria-describedby={err || tooLong ? `ws-input-${id}-note` : undefined}
       />
-      <input
+      <AppFileInput
         ref={fileRef}
-        type="file"
-        hidden
+        className="hidden"
         accept=".txt,.json,.csv,.tsv,.xml,.yaml,.yml,.md,.html,.sql,.log,.js,.ts,text/*,application/json"
-        onChange={(e) => {
-          void onFile(e.target.files?.[0]);
-          e.target.value = "";
-        }}
+        onFiles={(files) => void onFile(files[0])}
       />
       {empty && !disabled && (
         <div
@@ -127,25 +125,29 @@ export function InputEditor({
           data-testid="input-empty-state"
         >
           {(sample !== undefined || onSample) && (
-            <button
+            <AppButton
               type="button"
+              variant="soft"
+              size="sm"
               onClick={() => (onSample ? onSample() : onChange(sample ?? ""))}
               data-testid="input-try-sample"
-              className="pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full bg-primary/10 px-3.5 text-xs font-medium text-primary outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="pointer-events-auto rounded-full px-3.5"
             >
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <Sparkles aria-hidden="true" />
               {t("studio.trySample")}
-            </button>
+            </AppButton>
           )}
           {!hideUpload && (
-            <button
+            <AppButton
               type="button"
+              variant="outline"
+              size="sm"
               onClick={() => fileRef.current?.click()}
-              className="pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-foreground/80 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="pointer-events-auto rounded-full px-3.5"
             >
-              <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
+              <FileUp aria-hidden="true" />
               {t("studio.upload")}
-            </button>
+            </AppButton>
           )}
         </div>
       )}

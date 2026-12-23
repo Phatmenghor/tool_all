@@ -2,7 +2,7 @@
 
 /* Colour tools: swatches you can copy, a palette strip, a gradient preview and a contrast matrix you can read at a glance. */
 import type { CSSProperties, ReactNode } from "react";
-import { AppInput } from "@/components/custom";
+import { AppButton, AppInput } from "@/components/custom";
 import { Label } from "@/components/ui/label";
 import { parseColor } from "@/lib/color";
 import { cn } from "@/lib/utils";
@@ -75,7 +75,8 @@ function Swatch({ hex, title, sub, big, id }: { hex: string; title?: string; sub
   const { copied, copy } = useCopy();
   const fg = textOn(hex);
   return (
-    <button
+    <AppButton
+      bare
       type="button"
       onClick={() => copy(hex, id)}
       aria-label={`${m("u.copy")} ${hex}`}
@@ -90,7 +91,7 @@ function Swatch({ hex, title, sub, big, id }: { hex: string; title?: string; sub
       {title && <span className="truncate text-[11px] font-medium uppercase tracking-wide opacity-80">{title}</span>}
       <span className="font-mono text-sm font-bold">{copied === id ? m("u.copied") : hex}</span>
       {sub && <span className="truncate text-xs opacity-80">{sub}</span>}
-    </button>
+    </AppButton>
   );
 }
 
@@ -111,6 +112,7 @@ function badge(c: ReportCtx, ratio: number) {
   );
 }
 
+/** Report for the colour picker tool. */
 export function pickerReport(c: ReportCtx): ReactNode {
   const hex = safeHex(c.d.hex, "#000000");
   const hex8 = safeHex(c.d.hex8, hex);
@@ -208,6 +210,7 @@ export function pickerReport(c: ReportCtx): ReactNode {
   );
 }
 
+/** Report for the colour harmony tool. */
 export function harmonyReport(c: ReportCtx): ReactNode {
   const palette = rows(c.d.palette);
   ["palette", "answer", "base", "colors", "scheme"].forEach((k) => c.used.add(k));
@@ -259,6 +262,7 @@ export function harmonyReport(c: ReportCtx): ReactNode {
   );
 }
 
+/** Report for the tints and shades tool. */
 export function tintsReport(c: ReportCtx): ReactNode {
   const scale = rows(c.d.scale);
   ["scale", "answer", "base", "steps", "mode", "note"].forEach((k) => c.used.add(k));
@@ -306,6 +310,7 @@ function numbered(c: ReportCtx, text: string): string {
 
 const GRADIENT_CSS = /^background:\s*((?:repeating-)?(?:linear|radial|conic)-gradient\([#0-9a-zA-Z%.,()\s-]+\));$/;
 
+/** Report for the gradient tool. */
 export function gradientReport(c: ReportCtx): ReactNode {
   const css = String(c.d.cssCode ?? "");
   const match = css.match(GRADIENT_CSS);
@@ -372,6 +377,7 @@ export function gradientReport(c: ReportCtx): ReactNode {
   );
 }
 
+/** Report for the contrast checker. */
 export function contrastReport(c: ReportCtx): ReactNode {
   const matrix = rows(c.d.matrix);
   c.used.add("matrix");

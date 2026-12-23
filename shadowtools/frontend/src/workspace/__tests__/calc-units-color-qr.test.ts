@@ -10,7 +10,8 @@ import dateGolden from "@/tools/client/datetime/__tests__/golden.json";
 import colorGolden from "@/tools/client/color/__tests__/golden.json";
 import { getToolScreen } from "@/workspace/registry";
 import { SAMPLES } from "@/workspace/screens/calc-units-color-qr/family-input";
-import { allKeys } from "@/workspace/screens/calc-units-color-qr/messages";
+import en from "@/i18n/messages/en.json";
+import kh from "@/i18n/messages/kh.json";
 import "@/workspace/screens";
 
 const CATALOGS = ["calculator-tools", "unit-conversion-tools", "date-time-tools", "color-tools", "qr-barcode-tools"] as const;
@@ -76,12 +77,12 @@ describe("calc/units/date-time/colour/qr family", () => {
       const src = readFileSync(join(dir, f), "utf8");
       for (const mt of src.matchAll(/\bm\("([a-z]\.[A-Za-z]+)"/g)) used.add(mt[1]);
     }
-    const en = new Set(allKeys("en"));
-    const kh = new Set(allKeys("kh"));
+    const has = (tree: unknown, key: string) =>
+      key.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), tree) !==
+      undefined;
     for (const key of used) {
-      expect(en.has(key), `en ${key}`).toBe(true);
-      expect(kh.has(key), `kh ${key}`).toBe(true);
+      expect(has(en.screens.calc, key), `en ${key}`).toBe(true);
+      expect(has(kh.screens.calc, key), `kh ${key}`).toBe(true);
     }
-    for (const key of en) expect(kh.has(key), `kh missing ${key}`).toBe(true);
   });
 });

@@ -2,6 +2,7 @@
 
 /* Small building blocks shared by the calculator, converter, date/time, colour and QR screens: big result cards, stat tiles, tables, bars. */
 import { Check, Copy } from "lucide-react";
+import { AppButton } from "@/components/custom";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useMsg, type Msg } from "./messages";
@@ -50,27 +51,27 @@ export function useCopy(): { copied: string | null; copy: (text: string, id?: st
   return { copied, copy };
 }
 
+/** Icon button that copies text and shows a check mark. */
 export function CopyButton({ text, id, className, label }: { text: string; id?: string; className?: string; label?: string }) {
   const { m } = useMsg();
   const { copied, copy } = useCopy();
   const on = copied === (id || text);
   return (
-    <button
+    <AppButton
       type="button"
+      variant="ghost"
+      size="icon"
       onClick={() => copy(text, id)}
       aria-label={label ?? m("u.copy")}
       title={on ? m("u.copied") : (label ?? m("u.copy"))}
-      className={cn(
-        "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
-        className,
-      )}
+      className={cn("h-7 w-7 shrink-0 rounded-md", className)}
     >
       {on ? (
         <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
       ) : (
         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
       )}
-    </button>
+    </AppButton>
   );
 }
 
@@ -126,6 +127,7 @@ export interface StatItem {
   wide?: boolean;
 }
 
+/** Grid of labelled result numbers. */
 export function StatGrid({ items, testId = "result-stats", cols = 2 }: { items: StatItem[]; testId?: string; cols?: 2 | 3 }) {
   if (!items.length) return null;
   return (
@@ -283,6 +285,7 @@ export function SplitBar({
   );
 }
 
+/** Small note line under a result. */
 export function Note({ children }: { children: ReactNode }) {
   return (
     <p className="rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-xs leading-relaxed text-muted-foreground">{children}</p>

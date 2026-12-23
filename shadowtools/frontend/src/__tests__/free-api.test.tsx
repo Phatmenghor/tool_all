@@ -8,6 +8,8 @@ import type { ReactElement } from "react";
 import { FreeApiScreen as FreeApi } from "@/features/free-api";
 import operations from "@/features/free-api/free-api-contract.json";
 import { expiryNotice, sampleFrom } from "@/features/free-api/components/ui";
+import { I18nPreviewScope } from "@/context/i18n-provider";
+import { translator } from "@/i18n";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
@@ -28,7 +30,7 @@ it("opens the selected write without submitting it", async () => {
   const probe = vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
   const sender = vi.spyOn(freeApiClient, "request");
   window.history.replaceState(null, "", "/free-api/playground?op=post_api_v1_ecommerce_products");
-  show(<FreeApi tab="playground" kh={false} />);
+  show(<FreeApi tab="playground" />);
   expect(((await screen.findByLabelText("Request JSON")) as HTMLTextAreaElement).value).toContain("price");
   expect(probe).toHaveBeenCalledTimes(1);
   expect(probe.mock.calls[0][0]).toMatch(/\/v3\/api-docs$/);
@@ -38,8 +40,12 @@ it("opens the selected write without submitting it", async () => {
 });
 it("filters endpoints and keeps Khmer navigation", async () => {
   vi.spyOn(axios, "get").mockRejectedValue(new Error("offline"));
-  show(<FreeApi tab="docs" kh />);
-  fireEvent.change(screen.getByLabelText("Search endpoints"), { target: { value: "/movie/movies/latest" } });
+  show(
+    <I18nPreviewScope locale="kh">
+      <FreeApi tab="docs" />
+    </I18nPreviewScope>,
+  );
+  fireEvent.change(screen.getByLabelText("ស្វែងរក API"), { target: { value: "/movie/movies/latest" } });
   expect(screen.getByText("ឯកសារ")).toBeInTheDocument();
   expect(screen.getByText("movie/movies/latest")).toBeInTheDocument();
   await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
@@ -47,7 +53,7 @@ it("filters endpoints and keeps Khmer navigation", async () => {
 
 it("lists the 19 tutorials and each links to a real endpoint", () => {
   vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
-  show(<FreeApi tab="" kh={false} />);
+  show(<FreeApi tab="" />);
   const links = screen.getAllByRole("link").filter((a) => a.getAttribute("href")?.startsWith("/free-api/playground?op="));
   const ids = new Set(operations.map((o) => o.id));
   const tutorial = links.filter((a) => /^How to/.test(a.textContent || ""));
@@ -60,7 +66,7 @@ it("sends the real request with the API key header and records it in the history
   const body = new Blob([JSON.stringify({ success: true, data: [{ id: 1, name: "Wireless Headphones" }] })], { type: "application/json" });
   const sender = vi.spyOn(freeApiClient, "request").mockResolvedValue({ status: 200, data: body, headers: {} });
   window.history.replaceState(null, "", "/free-api/playground?op=get_api_v1_ecommerce_products_all");
-  show(<FreeApi tab="playground" kh={false} />);
+  show(<FreeApi tab="playground" />);
   fireEvent.change(await screen.findByLabelText("API key"), { target: { value: "my-secret" } });
   fireEvent.click(screen.getByRole("button", { name: "Send" }));
   await waitFor(() => expect(sender).toHaveBeenCalledTimes(1));
@@ -92,9 +98,9 @@ it("creates a key with the 7 day default and shows the secret once", async () =>
     config,
     data: { data: config.method === "post" ? { ...key, secret: "top-secret-value" } : [] },
   }));
-  show(<FreeApi tab="my-keys" kh={false} />);
+  show(<FreeApi tab="my-keys" />);
   fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "demo" } });
-  expect((screen.getByLabelText("Retention") as HTMLSelectElement).value).toBe("7");
+  expect(screen.getByLabelText("Retention")).toHaveTextContent("7 days");
   fireEvent.click(screen.getByRole("button", { name: "Create API Key" }));
   expect(await screen.findByText(/top-secret-value/)).toBeInTheDocument();
   const posted = get.mock.calls.map((c) => c[0]).find((c) => c.method === "post");
@@ -118,7 +124,7 @@ it("generates new sample values but keeps ids, status and links", () => {
 });
 
 it("words the expiry warnings", () => {
-  const t = (en: string) => en;
+  const t = translator("en");
   expect(expiryNotice("IN_1_HOUR", t)).toContain("1 hour");
   expect(expiryNotice("IN_1_DAY", t)).toContain("1 day");
   expect(expiryNotice("IN_3_DAYS", t)).toContain("3 days");

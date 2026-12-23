@@ -3,7 +3,7 @@
 /* Scientific calculator input: the expression box (typing works as usual) plus a keypad that inserts at the cursor. */
 import { Delete } from "lucide-react";
 import { useRef } from "react";
-import { AppInput, AppSelect } from "@/components/custom";
+import { AppButton, AppInput, AppSelect } from "@/components/custom";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import type { LayoutProps } from "../../lib/types";
@@ -61,6 +61,7 @@ const KEYS: Key[][] = [
   ],
 ];
 
+/** Calculator input with a key pad. */
 export function ScientificInput(props: LayoutProps) {
   const { session, detail } = props;
   const { m, locale } = useMsg();
@@ -134,14 +135,15 @@ export function ScientificInput(props: LayoutProps) {
       )}
       <div className="grid grid-cols-5 gap-1.5" role="group" aria-label={m("u.keypad")} data-testid="keypad">
         {KEYS.flat().map((k) => (
-          <button
+          <AppButton
             key={k.label}
             type="button"
+            variant="outline"
             onClick={() => insert(k.insert)}
             aria-label={k.aria ? `${k.label} (${k.aria})` : undefined}
             data-testid={`key-${k.aria ?? k.label}`}
             className={cn(
-              "h-11 rounded-lg border text-base font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/50 motion-reduce:transition-none",
+              "h-11 rounded-lg text-base",
               k.kind === "fn"
                 ? "border-primary/25 bg-primary/10 text-primary hover:bg-primary/20"
                 : k.kind === "op"
@@ -150,26 +152,28 @@ export function ScientificInput(props: LayoutProps) {
             )}
           >
             {k.label}
-          </button>
+          </AppButton>
         ))}
-        <button
+        <AppButton
           type="button"
+          variant="outline"
           onClick={backspace}
           aria-label={m("u.backspace")}
           data-testid="key-backspace"
-          className="col-span-2 flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border bg-muted/50 text-sm font-medium outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/50"
+          className="col-span-2 h-11 rounded-lg bg-muted/50"
         >
-          <Delete className="h-4 w-4" aria-hidden="true" />
+          <Delete aria-hidden="true" />
           {m("u.backspace")}
-        </button>
-        <button
+        </AppButton>
+        <AppButton
           type="button"
+          variant="outline"
           onClick={() => edit("", 0)}
           data-testid="key-clear"
-          className="col-span-3 h-11 rounded-lg border border-destructive/30 bg-destructive/10 text-sm font-medium text-destructive outline-none hover:bg-destructive/20 focus-visible:ring-2 focus-visible:ring-destructive/40"
+          className="col-span-3 h-11 rounded-lg border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20"
         >
           {m("u.clearAll")}
-        </button>
+        </AppButton>
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+/* Hook that lazy-loads a tool's browser engine. */
 import { useEffect, useState } from "react";
 import { loadClientTool } from "@/tools/registry";
 import type { ClientTool } from "@/tools/types";

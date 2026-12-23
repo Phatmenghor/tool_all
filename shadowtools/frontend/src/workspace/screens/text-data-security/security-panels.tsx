@@ -119,6 +119,7 @@ const downloadText = (text: string, name: string) => {
 
 // =============================================================================================== AES-GCM text
 
+/** Input pane for AES text encryption. */
 export function AesInput(props: LayoutProps) {
   const { session, runner, shape, onSample } = props;
   const { t, locale } = useOptionalI18n();
@@ -185,6 +186,7 @@ export function AesInput(props: LayoutProps) {
   );
 }
 
+/** Output pane for AES text encryption. */
 export function AesOutput(props: LayoutProps) {
   const tds = useTds();
   const { t } = useOptionalI18n();
@@ -249,6 +251,7 @@ export function AesOutput(props: LayoutProps) {
 
 // =============================================================================================== file vault
 
+/** Input pane for the file vault tool. */
 export function VaultInput(props: LayoutProps) {
   const { session, runner, shape } = props;
   const { t, locale } = useOptionalI18n();
@@ -300,6 +303,7 @@ export function VaultInput(props: LayoutProps) {
 
 // =============================================================================================== SSH key pair
 
+/** Input pane for the SSH key generator. */
 export function SshInput(props: LayoutProps) {
   const { session, runner } = props;
   const tds = useTds();
@@ -329,6 +333,7 @@ export function SshInput(props: LayoutProps) {
   );
 }
 
+/** Output pane for the SSH key generator. */
 export function SshOutput(props: LayoutProps) {
   const tds = useTds();
   const [reveal, setReveal] = useState(false);
@@ -424,6 +429,7 @@ function randomBase32(len = 32): string {
   return Array.from(bytes, (b) => alphabet[b % 32]).join("");
 }
 
+/** Input pane for the authenticator code tool. */
 export function TotpInput(props: LayoutProps) {
   const { session, runner } = props;
   const tds = useTds();
@@ -490,6 +496,7 @@ function QrSvg({ text, label }: { text: string; label: string }) {
   );
 }
 
+/** Output pane for the authenticator code tool. */
 export function TotpOutput(props: LayoutProps) {
   const { runner, session } = props;
   const tds = useTds();
@@ -599,6 +606,7 @@ export function TotpOutput(props: LayoutProps) {
 
 const PATTERN_FIELDS = ["length", "lower", "upper", "digits", "symbols", "extra"];
 
+/** Input pane for the password strength tool. */
 export function EntropyInput(props: LayoutProps) {
   const { session, runner } = props;
   const tds = useTds();
@@ -640,6 +648,7 @@ interface CrackRow {
   "average time to guess": string;
 }
 
+/** Output pane for the password strength tool. */
 export function EntropyOutput(props: LayoutProps) {
   const tds = useTds();
   const { locale } = useOptionalI18n();

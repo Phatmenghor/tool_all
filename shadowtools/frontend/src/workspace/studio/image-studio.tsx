@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppFileInput, AppToggleButton } from "@/components/custom";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import type { OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -79,6 +79,7 @@ const sheetMetrics = (frames: { size: number }[]) => {
   return { w, h, pad };
 };
 
+/** Layout for image tools: stage, filmstrip and option panel. */
 export function ImageStudioLayout(props: LayoutProps) {
   const { detail, engine, shape, session, runner, previewMode } = props;
   const { t, locale } = useOptionalI18n();
@@ -404,11 +405,11 @@ export function ImageStudioLayout(props: LayoutProps) {
                 data-testid="view-modes"
               >
                 {modeButtons.map((m) => (
-                  <button
+                  <AppToggleButton
                     key={m.id}
                     type="button"
                     disabled={m.disabled}
-                    aria-pressed={mode === m.id}
+                    active={mode === m.id}
                     data-testid={`view-${m.id}`}
                     onClick={() => setViewMode(m.id)}
                     className={cn(
@@ -417,7 +418,7 @@ export function ImageStudioLayout(props: LayoutProps) {
                     )}
                   >
                     {m.label}
-                  </button>
+                  </AppToggleButton>
                 ))}
               </div>
             )}
@@ -568,7 +569,8 @@ export function ImageStudioLayout(props: LayoutProps) {
   const header = (
     <div className="flex items-center justify-between gap-2">
       <h3 className="min-w-0 truncate text-sm font-semibold text-zinc-100">{section ? sectionLabel(section.id) : ""}</h3>
-      <button
+      <AppButton
+        bare
         type="button"
         onClick={session.resetOptions}
         disabled={session.changedCount === 0}
@@ -580,7 +582,7 @@ export function ImageStudioLayout(props: LayoutProps) {
         {session.changedCount > 0 && (
           <span className="rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">{session.changedCount}</span>
         )}
-      </button>
+      </AppButton>
     </div>
   );
 
@@ -590,11 +592,11 @@ export function ImageStudioLayout(props: LayoutProps) {
         const Icon = SECTION_ICON[s.id];
         const on = s.id === section?.id;
         return (
-          <button
+          <AppToggleButton
             key={s.id}
             type="button"
             role="tab"
-            aria-selected={on}
+            active={on}
             data-testid={`section-tab-${s.id}`}
             onClick={() => setSectionId(s.id)}
             className={cn(
@@ -604,7 +606,7 @@ export function ImageStudioLayout(props: LayoutProps) {
           >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {sectionLabel(s.id)}
-          </button>
+          </AppToggleButton>
         );
       })}
     </div>
@@ -625,19 +627,14 @@ export function ImageStudioLayout(props: LayoutProps) {
   );
 
   const hiddenPicker = (
-    <input
+    <AppFileInput
       ref={picker}
-      type="file"
       multiple={maxFiles > 1}
       accept={rules.accept.join(",")}
-      className="sr-only"
       tabIndex={-1}
       aria-label={t("imageStudio.chooseImages")}
       data-testid="studio-file-input"
-      onChange={(e) => {
-        addFiles([...(e.target.files ?? [])]);
-        e.target.value = "";
-      }}
+      onFiles={addFiles}
     />
   );
 
@@ -690,10 +687,10 @@ export function ImageStudioLayout(props: LayoutProps) {
         const Icon = SECTION_ICON[s.id];
         const on = s.id === section?.id;
         return (
-          <button
+          <AppToggleButton
             key={s.id}
             type="button"
-            aria-pressed={on}
+            active={on}
             title={sectionLabel(s.id)}
             data-testid={`rail-${s.id}`}
             onClick={() => setSectionId(s.id)}
@@ -704,12 +701,13 @@ export function ImageStudioLayout(props: LayoutProps) {
           >
             <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
             <span className="max-w-full truncate px-0.5">{sectionLabel(s.id)}</span>
-          </button>
+          </AppToggleButton>
         );
       })}
       <div className="mt-auto flex flex-col items-center gap-1">
         {files.length < maxFiles && (
-          <button
+          <AppButton
+            bare
             type="button"
             title={t("imageStudio.addImages")}
             aria-label={t("imageStudio.addImages")}
@@ -718,9 +716,10 @@ export function ImageStudioLayout(props: LayoutProps) {
             className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             <ImagePlus className="h-[18px] w-[18px]" aria-hidden="true" />
-          </button>
+          </AppButton>
         )}
-        <button
+        <AppButton
+          bare
           type="button"
           title={t("imageStudio.clearAll")}
           aria-label={t("imageStudio.clearAll")}
@@ -734,7 +733,7 @@ export function ImageStudioLayout(props: LayoutProps) {
           className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-red-500/20 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
         >
           <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
-        </button>
+        </AppButton>
       </div>
     </nav>
   );
@@ -755,7 +754,8 @@ export function ImageStudioLayout(props: LayoutProps) {
       {!optionsOpen && filmstrip}
       {!empty && (
         <div className="flex shrink-0 items-center gap-2 border-t border-white/[0.07] bg-[#0f1217] px-3 py-2">
-          <button
+          <AppButton
+            bare
             type="button"
             onClick={() => setOptionsOpen((o) => !o)}
             aria-expanded={optionsOpen}
@@ -772,8 +772,9 @@ export function ImageStudioLayout(props: LayoutProps) {
                 {session.changedCount}
               </span>
             )}
-          </button>
-          <button
+          </AppButton>
+          <AppButton
+            bare
             type="button"
             aria-label={t("imageStudio.addImages")}
             onClick={() => picker.current?.click()}
@@ -781,7 +782,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             className="inline-flex min-h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
           >
             <ImagePlus className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </AppButton>
           <AppButton
             type="button"
             className="min-h-11 flex-1"
@@ -884,7 +885,8 @@ function ZoomBtn({
   testId?: string;
 }) {
   return (
-    <button
+    <AppButton
+      bare
       type="button"
       title={label}
       aria-label={label}
@@ -897,7 +899,7 @@ function ZoomBtn({
       )}
     >
       {children}
-    </button>
+    </AppButton>
   );
 }
 
@@ -1024,7 +1026,8 @@ function EmptyStage({
           />
         </div>
       ) : (
-        <button
+        <AppButton
+          bare
           type="button"
           onClick={onBrowse}
           data-testid="studio-dropzone"
@@ -1042,7 +1045,7 @@ function EmptyStage({
             {min > 1 && <> · {t("imageStudio.atLeast", { min })}</>}
           </span>
           <span className="text-[11px] text-zinc-400">{t("imageStudio.pasteHint")}</span>
-        </button>
+        </AppButton>
       )}
       {problem && (
         <p

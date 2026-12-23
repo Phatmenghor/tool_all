@@ -37,6 +37,7 @@ interface Args {
 
 const fileKey = (f: File) => `${f.name}:${f.size}:${f.lastModified}`;
 
+/** Runs the engine on a downscaled image for the live preview. */
 export function usePreviewRun({ engine, slug, fields, values, files, enabled, delay = 260 }: Args): PreviewRun {
   const [state, setState] = useState<PreviewRun & { forFiles: string }>({
     result: null,

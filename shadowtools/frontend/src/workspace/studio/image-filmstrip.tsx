@@ -7,6 +7,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import type { ClientBatchItem } from "@/tools/types";
 import { useDisplayImage } from "./image-display";
+import { AppButton } from "@/components/custom";
 
 interface Props {
   files: File[];
@@ -23,6 +24,7 @@ interface Props {
   all?: boolean;
 }
 
+/** Row of image thumbnails with add, remove and reorder actions. */
 export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, onAdd, items, stale, all }: Props) {
   const { t } = useOptionalI18n();
   return (
@@ -47,7 +49,8 @@ export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, on
         />
       ))}
       {onAdd && (
-        <button
+        <AppButton
+          bare
           type="button"
           onClick={onAdd}
           data-testid="filmstrip-add"
@@ -55,7 +58,7 @@ export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, on
         >
           <ImagePlus className="h-5 w-5" aria-hidden="true" />
           {t("imageStudio.add")}
-        </button>
+        </AppButton>
       )}
     </div>
   );
@@ -87,7 +90,8 @@ function Thumb({
   const failed = item?.status === "error";
   return (
     <div role="option" aria-selected={active} data-testid={`filmstrip-item-${index}`} className="group relative shrink-0">
-      <button
+      <AppButton
+        bare
         type="button"
         onClick={onSelect}
         title={failed ? `${file.name}: ${item?.error}` : file.name}
@@ -103,11 +107,12 @@ function Thumb({
         ) : (
           <span className="px-1 text-center text-[10px] leading-tight text-zinc-400">{file.name.split(".").pop()?.toUpperCase()}</span>
         )}
-      </button>
+      </AppButton>
       <span className="pointer-events-none absolute left-1 top-1 rounded bg-black/70 px-1 text-[10px] font-medium text-white">
         {index + 1}
       </span>
-      <button
+      <AppButton
+        bare
         type="button"
         onClick={onRemove}
         aria-label={`${t("imageStudio.remove")}: ${file.name}`}
@@ -115,10 +120,11 @@ function Thumb({
         className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-white opacity-100 hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:opacity-0 md:focus-visible:opacity-100 md:group-hover:opacity-100"
       >
         <X className="h-3 w-3" aria-hidden="true" />
-      </button>
+      </AppButton>
       {onMove && total > 1 && (
         <div className="absolute bottom-5 left-1 right-1 flex justify-between opacity-100 md:opacity-0 md:group-hover:opacity-100">
-          <button
+          <AppButton
+            bare
             type="button"
             disabled={index === 0}
             onClick={() => onMove(index, index - 1)}
@@ -126,8 +132,9 @@ function Thumb({
             className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
           >
             <ChevronLeft className="h-3 w-3" aria-hidden="true" />
-          </button>
-          <button
+          </AppButton>
+          <AppButton
+            bare
             type="button"
             disabled={index === total - 1}
             onClick={() => onMove(index, index + 1)}
@@ -135,7 +142,7 @@ function Thumb({
             className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
           >
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          </button>
+          </AppButton>
         </div>
       )}
       <p

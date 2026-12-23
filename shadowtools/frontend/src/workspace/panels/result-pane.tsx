@@ -3,7 +3,7 @@
 /* Shows whatever the tool produced: text (with Tree / Table / Diff views when they make sense), a report, or a file. */
 import { AlertTriangle, Check, Copy, Download, Eye, Loader2, Wand2 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
-import { AppAlert, AppAlertTitle, AppDownloadMenu } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppDownloadMenu, AppToggleButton } from "@/components/custom";
 import { DevResultView, STRUCTURED_REPORT_SLUGS } from "@/components/tools/dev-timestamp-assist";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
@@ -40,6 +40,7 @@ const toBlob = (o: ClientToolOutput, fallbackMime = "text/plain;charset=utf-8"):
   return null;
 };
 
+/** Returns the text of a result, or an empty string. */
 export function resultText(o: ClientToolOutput | null): string {
   if (!o) return "";
   if (o.text !== undefined) return o.text;
@@ -188,11 +189,11 @@ export function ResultPane({
       className="flex shrink-0 items-center gap-0.5 border-b border-border/60 bg-muted/10 px-2"
     >
       {views.map((v) => (
-        <button
+        <AppToggleButton
           key={v.id}
           type="button"
           role="tab"
-          aria-selected={view === v.id}
+          active={view === v.id}
           onClick={() => setView(v.id)}
           data-testid={`view-tab-${v.id}`}
           className={cn(
@@ -201,7 +202,7 @@ export function ResultPane({
           )}
         >
           {v.label}
-        </button>
+        </AppToggleButton>
       ))}
     </div>
   );

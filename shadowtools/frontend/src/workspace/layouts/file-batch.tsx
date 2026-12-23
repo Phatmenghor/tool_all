@@ -22,6 +22,7 @@ import { useMediaQuery, MOBILE_QUERY } from "../hooks/use-media-query";
 /** Local files are read in the tab; this cap keeps very large files from freezing it. */
 export const MAX_LOCAL_FILE_MB = 200;
 
+/** Layout for tools that take files and return files. */
 export function FileBatchLayout(props: LayoutProps) {
   const { detail, engine, shape, session, runner, screen, previewMode } = props;
   const { t, locale } = useOptionalI18n();

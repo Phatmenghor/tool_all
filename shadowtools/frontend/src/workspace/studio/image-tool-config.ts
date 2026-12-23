@@ -78,6 +78,7 @@ const CONFIGS: Record<string, ImageToolConfig> = {
 
 export const IMAGE_TOOL_SLUGS = Object.keys(CONFIGS);
 
+/** Returns the image studio settings for a tool slug. */
 export function imageToolConfig(slug: string): ImageToolConfig {
   return CONFIGS[slug] ?? CONVERT;
 }

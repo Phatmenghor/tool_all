@@ -1,5 +1,6 @@
 "use client";
 
+/* Component that counts tool opens and updates the recent list. */
 import { useToolOpenTracking } from "./use-tool-open-tracking";
 import { useRecentTools } from "../hooks/use-recent-tools";
 

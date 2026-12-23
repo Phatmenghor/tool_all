@@ -85,6 +85,7 @@ async function build(blob: Blob, name: string): Promise<DisplayImage | null> {
   }
 }
 
+/** Decodes an image file into a bitmap the stage can draw. */
 export function loadDisplay(blob: Blob, name = ""): Promise<DisplayImage | null> {
   let p = cache.get(blob);
   if (!p) {

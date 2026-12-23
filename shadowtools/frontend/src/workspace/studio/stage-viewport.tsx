@@ -27,6 +27,7 @@ interface Props {
 
 const STEP = 1.25;
 
+/** Zoomable and pannable stage that holds the image preview. */
 export function StageViewport({ width, height, resetKey, children, apiRef, onScale, className, label }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<Size>({ w: 0, h: 0 });

@@ -1,5 +1,6 @@
 "use client";
 
+/* Status bar content for the workspace. */
 import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { jsonErrorLine } from "../lib/json-views";

@@ -5,6 +5,7 @@ export const WORKSPACE_STORAGE_KEY = "st.workspace.v1";
 
 type Persisted = Pick<WorkspaceState, "remember" | "options" | "layouts" | "recent" | "history">;
 
+/** Reads the saved workspace state from this device. */
 export function loadWorkspace(): Partial<Persisted> | null {
   try {
     const raw = window.localStorage.getItem(WORKSPACE_STORAGE_KEY);
@@ -24,6 +25,7 @@ function withoutFocus(layouts: Persisted["layouts"] | undefined): Persisted["lay
   return out;
 }
 
+/** Saves the workspace state on this device. */
 export function saveWorkspace(state: WorkspaceState): void {
   try {
     const { remember, options, layouts, recent, history } = state;

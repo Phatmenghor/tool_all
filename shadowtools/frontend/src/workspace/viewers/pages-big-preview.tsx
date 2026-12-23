@@ -20,6 +20,7 @@ interface Props {
   className?: string;
 }
 
+/** Large preview of one PDF page. */
 export function PagesBigPreview({ file, name, password, pageCount, page, onPage, rotation = 0, className }: Props) {
   const { t } = useOptionalI18n();
   const box = useRef<HTMLDivElement>(null);

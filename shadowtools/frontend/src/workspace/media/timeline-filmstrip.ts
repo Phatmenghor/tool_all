@@ -3,6 +3,7 @@
 /* A few small pictures taken along a video, for the strip behind the timeline. Best effort: when the browser cannot read the picture the strip stays plain. */
 import { useEffect, useState } from "react";
 
+/** Extracts frames from a video for the timeline. */
 export function useFilmstrip(url: string | null, duration: number, count: number, enabled: boolean): string[] {
   const [frames, setFrames] = useState<string[]>([]);
   useEffect(() => {

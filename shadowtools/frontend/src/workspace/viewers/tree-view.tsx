@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { TOKEN_CLASS } from "./highlight";
+import { AppButton } from "@/components/custom";
 
 const PAGE = 100;
 
@@ -42,7 +43,8 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
   const summary = isArr ? `[${entries.length}]` : `{${entries.length}}`;
   return (
     <div>
-      <button
+      <AppButton
+        bare
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
@@ -54,20 +56,21 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
         />
         {label}
         <span className="text-muted-foreground">{summary}</span>
-      </button>
+      </AppButton>
       {open && (
         <div className="ml-2 border-l border-border/60 pl-2">
           {entries.slice(0, shown).map(([k, v]) => (
             <Node key={k} name={k} value={v} depth={depth + 1} openDepth={openDepth} />
           ))}
           {entries.length > shown && (
-            <button
+            <AppButton
+              bare
               type="button"
               onClick={() => setShown((s) => s + PAGE)}
               className="py-1 pl-5 text-xs font-medium text-primary hover:underline"
             >
               + {entries.length - shown}
-            </button>
+            </AppButton>
           )}
         </div>
       )}

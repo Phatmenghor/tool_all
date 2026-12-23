@@ -73,6 +73,7 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
   return w;
 }
 
+/** Timeline with draggable trim handles. */
 export function TimelineTrim({
   t,
   duration,

@@ -27,6 +27,7 @@ export interface ToolWorkspaceHostProps {
   previewMode?: boolean;
 }
 
+/** Loads a tool's screen and renders it inside the workspace shell. */
 export function ToolWorkspaceHost({ detail, previewMode = false }: ToolWorkspaceHostProps) {
   const { engine, error } = useClientEngine(detail.tool.engineCode || detail.tool.slug);
   if (error) {
@@ -41,6 +42,7 @@ export function ToolWorkspaceHost({ detail, previewMode = false }: ToolWorkspace
   return <LoadedWorkspace key={detail.tool.slug} detail={detail} engine={engine} previewMode={previewMode} />;
 }
 
+/** Placeholder shown while the workspace loads. */
 export function WorkspaceSkeleton() {
   return (
     <div

@@ -54,6 +54,7 @@ function safeParse(spec: string, total: number): number[] {
   }
 }
 
+/** Page thumbnails to select, reorder and rotate. */
 export function PagesPicker({
   files,
   fileIndex,
@@ -273,7 +274,8 @@ export function PagesPicker({
                 dragFrom === pos && "opacity-40",
               )}
             >
-              <button
+              <AppButton
+                bare
                 type="button"
                 onClick={handleClick}
                 onKeyDown={(e) => {
@@ -338,20 +340,21 @@ export function PagesPicker({
                     <span className={cn("h-1.5 w-1.5 rounded-full", PART_COLORS[part.part % PART_COLORS.length])} aria-hidden="true" />
                   )}
                 </span>
-              </button>
+              </AppButton>
             </li>
           );
         })}
         {list.length > limit && (
           <li className="col-span-full">
-            <button
+            <AppButton
+              bare
               type="button"
               data-testid="page-picker-more"
               onClick={() => setLimit((l) => l + PAGE_STEP)}
               className="h-9 w-full rounded-lg border border-dashed border-border px-3 text-sm text-muted-foreground hover:text-foreground"
             >
               {t("pdfws.showMore", { count: list.length - limit })}
-            </button>
+            </AppButton>
           </li>
         )}
       </ul>

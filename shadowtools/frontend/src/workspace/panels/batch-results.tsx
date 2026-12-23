@@ -30,6 +30,7 @@ export function batchItemsOf(output: ClientToolOutput | null, fallbackName: stri
   ];
 }
 
+/** List of results for a multi-file run, with per-file download. */
 export function BatchResults({
   output,
   fallbackName,
@@ -88,7 +89,8 @@ export function BatchResults({
               )}
             >
               <span className={cn("h-2 w-2 shrink-0 rounded-full", failed ? "bg-destructive" : "bg-emerald-500")} aria-hidden="true" />
-              <button
+              <AppButton
+                bare
                 type="button"
                 disabled={failed}
                 onClick={() => setSelected(idx)}
@@ -107,7 +109,7 @@ export function BatchResults({
                     </p>
                   )
                 )}
-              </button>
+              </AppButton>
               {!failed && (
                 <div className="flex shrink-0 items-center gap-1">
                   {item.blob && isPreviewableFile(name) && (

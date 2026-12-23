@@ -2,6 +2,7 @@
 
 /* Small building blocks shared by the text, CSV and security screens. */
 import { Check, Copy, Eye, EyeOff, Send } from "lucide-react";
+import { AppButton, AppInput, AppToggleButton } from "@/components/custom";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -25,6 +26,7 @@ export interface ChipSpec {
   derive?: (meta: Record<string, unknown>) => number | null;
 }
 
+/** Number format locale for the current language. */
 export const numberLocale = (locale: string) => (locale === "kh" ? "km-KH" : "en-US");
 
 /** A row of small figures: the headline numbers of a result. */
@@ -93,11 +95,11 @@ export function ChoiceToggle({
         {(field.options ?? []).map((o) => {
           const on = value === o.value;
           return (
-            <button
+            <AppToggleButton
               key={o.value}
               type="button"
               role="radio"
-              aria-checked={on}
+              active={on}
               disabled={disabled}
               onClick={() => onChange(o.value)}
               data-testid={`choice-${field.name}-${o.value}`}
@@ -107,7 +109,7 @@ export function ChoiceToggle({
               )}
             >
               {(kh && o.labelKh?.trim() ? o.labelKh : o.label) || o.value}
-            </button>
+            </AppToggleButton>
           );
         })}
       </div>
@@ -141,7 +143,7 @@ export function SecretInput({
         {label}
       </Label>
       <div className="relative">
-        <input
+        <AppInput
           id={id}
           data-testid={testId ?? id}
           type={visible ? "text" : "password"}
@@ -155,19 +157,21 @@ export function SecretInput({
           spellCheck={false}
           data-lpignore="true"
           data-1p-ignore="true"
-          className="h-10 w-full rounded-lg border border-input bg-background px-3 pr-11 font-mono text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 disabled:opacity-50 motion-reduce:transition-none"
+          className="h-10 pr-11 font-mono text-sm"
         />
-        <button
+        <AppButton
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? tds("hide") : tds("show")}
           aria-pressed={visible}
           title={visible ? tds("hide") : tds("show")}
           data-testid={`${testId ?? id}-toggle`}
-          className="absolute right-1 top-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="absolute right-1 top-1 h-8 w-8"
         >
-          {visible ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
-        </button>
+          {visible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+        </AppButton>
       </div>
     </div>
   );
@@ -187,6 +191,7 @@ export function passwordBits(pw: string): number {
 
 export type Strength = "none" | "veryWeak" | "weak" | "fair" | "strong" | "veryStrong";
 
+/** Maps bits of entropy to a strength level. */
 export function strengthOf(bits: number): Strength {
   if (bits <= 0) return "none";
   if (bits < 28) return "veryWeak";

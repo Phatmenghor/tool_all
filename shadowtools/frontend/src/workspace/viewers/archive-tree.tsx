@@ -77,6 +77,7 @@ export interface ArchiveTreeProps {
   extract?: boolean;
 }
 
+/** Tree of the files inside an archive. */
 export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
   const { t } = useOptionalI18n();
   const [state, setState] = useState<{ entries: ZipCdEntry[]; comment: string } | null>(null);
@@ -292,7 +293,8 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
                 />
               )}
               {node.dir ? (
-                <button
+                <AppButton
+                  bare
                   type="button"
                   onClick={() =>
                     setOpen((prev) => {
@@ -311,9 +313,10 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
                   )}
                   <FolderOpen className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                   <span className="truncate font-medium">{node.name}</span>
-                </button>
+                </AppButton>
               ) : (
-                <button
+                <AppButton
+                  bare
                   type="button"
                   onClick={() => setPicked(node.path)}
                   className="flex min-w-0 flex-1 items-center gap-1.5 pl-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
@@ -322,7 +325,7 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
                   <FileIcon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   <span className="truncate">{node.name}</span>
                   {e?.problem && <TriangleAlert className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-label={e.problem} />}
-                </button>
+                </AppButton>
               )}
               {e && (
                 <>
@@ -347,9 +350,9 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
         })}
         {rows.length > limit && (
           <li className="px-3 py-2">
-            <button type="button" onClick={() => setLimit((l) => l + 400)} className="text-xs text-muted-foreground underline">
+            <AppButton bare type="button" onClick={() => setLimit((l) => l + 400)} className="text-xs text-muted-foreground underline">
               {t("pdfws.showMore", { count: rows.length - limit })}
-            </button>
+            </AppButton>
           </li>
         )}
         {rows.length === 0 && <li className="p-4 text-sm text-muted-foreground">{t("filews.noMatches")}</li>}
