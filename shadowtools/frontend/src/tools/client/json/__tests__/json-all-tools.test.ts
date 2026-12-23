@@ -177,6 +177,16 @@ describe("converters round-trip", () => {
     const back = JSON.parse(String(((await raw("excel-to-json", { sheet: "", header: true, indent: "2" }, [new File([buf], "x.xlsx")])) as { text: string }).text));
     expect(back).toEqual(JSON.parse(LIST));
   }, 30000);
+  it("Excel to JSON: formulas give their cached value, or the formula text when the file has none", async () => {
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet("S");
+    ws.addRow(["a", "b", "sum"]);
+    ws.addRow([1, 2, { formula: "A2+B2", result: 3 }]);
+    ws.addRow([4, 5, { formula: "A3+B3" }]);
+    const buf = await wb.xlsx.writeBuffer();
+    const res = (await raw("excel-to-json", { sheet: "", header: true, indent: "2" }, [new File([buf], "f.xlsx")])) as { text: string };
+    expect(JSON.parse(res.text)).toEqual([{ a: 1, b: 2, sum: 3 }, { a: 4, b: 5, sum: "=A3+B3" }]);
+  }, 30000);
   it("PDF is a real PDF", async () => {
     const res = (await raw("json-to-pdf", { input: S, fontSize: 9 })) as { blob: Blob };
     const head = new TextDecoder().decode(new Uint8Array(await res.blob.arrayBuffer()).slice(0, 5));
