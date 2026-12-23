@@ -78,7 +78,7 @@ export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; to
       <ScrollToTop />
       <JsonLd
         data={breadcrumbLd([
-          { name: "Home", path: "/" },
+          { name: t("nav.home"), path: "/" },
           { name: tool.catalogName, path: ROUTES.PUBLIC.CATALOG(tool.catalogSlug) },
           { name: tool.name, path },
         ])}

@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import { ChevronRight, LogOut, Monitor, Moon, Sun } from "lucide-react";
 import { AppAvatar, AppAvatarFallback, AppAvatarImage } from "@/components/custom/app-avatar";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { ConfirmModal } from "@/components/shared/modal/confirm-modal";
 import { AppDropdownMenuItem } from "@/components/custom/app-dropdown-menu";
 import { useTheme, type ThemeMode } from "@/context/theme-provider";
@@ -101,18 +102,19 @@ export function MenuRow({
   );
 }
 
-const THEMES: { value: ThemeMode; icon: typeof Sun; label: string }[] = [
-  { value: "light", icon: Sun, label: "Light" },
-  { value: "dark", icon: Moon, label: "Dark" },
-  { value: "system", icon: Monitor, label: "Auto" },
+const THEMES: { value: ThemeMode; icon: typeof Sun; labelKey: string }[] = [
+  { value: "light", icon: Sun, labelKey: "theme.light" },
+  { value: "dark", icon: Moon, labelKey: "theme.dark" },
+  { value: "system", icon: Monitor, labelKey: "theme.auto" },
 ];
 
 /** Inline iOS-style segmented control for the display theme. */
 export function ThemeSegment() {
   const { theme, setTheme } = useTheme();
+  const { t } = useOptionalI18n();
   return (
     <div className="mx-1 my-1 flex rounded-xl bg-muted p-1" onKeyDown={(e) => e.stopPropagation()}>
-      {THEMES.map(({ value, icon: Icon, label }) => (
+      {THEMES.map(({ value, icon: Icon, labelKey }) => (
         <AppToggleButton
           key={value}
           active={theme === value}
@@ -125,7 +127,7 @@ export function ThemeSegment() {
           inactiveClassName="text-muted-foreground hover:text-foreground"
         >
           <Icon className="h-3.5 w-3.5" />
-          {label}
+          {t(labelKey)}
         </AppToggleButton>
       ))}
     </div>
@@ -137,7 +139,7 @@ export function LogoutConfirm({
   onOpenChange,
   onConfirm,
   description,
-  confirmLabel = "Sign out",
+  confirmLabel,
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
@@ -145,6 +147,7 @@ export function LogoutConfirm({
   description: string;
   confirmLabel?: string;
 }) {
+  const { t } = useOptionalI18n();
   return (
     <ConfirmModal
       isOpen={open}
@@ -153,12 +156,12 @@ export function LogoutConfirm({
         onConfirm();
         onOpenChange(false);
       }}
-      title="Sign out"
+      title={t("profile.signOutTitle")}
       description={description}
       variant="warning"
       destructive
-      confirmLabel={confirmLabel}
-      cancelLabel="Stay signed in"
+      confirmLabel={confirmLabel ?? t("profile.signOutTitle")}
+      cancelLabel={t("profile.staySignedIn")}
       confirmIcon={<LogOut />}
     />
   );

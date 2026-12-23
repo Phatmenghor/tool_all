@@ -5,6 +5,7 @@ import React from "react";
 import { Controller, Control, FieldError, FieldValues, Path } from "react-hook-form";
 import { AppInput } from "@/components/custom/app-input";
 import { AppLabel } from "@/components/custom/app-label";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface NumberFieldProps<T extends FieldValues> {
   name: Path<T>;
@@ -33,7 +34,8 @@ export function NumberField<T extends FieldValues>({
   max,
   step,
 }: NumberFieldProps<T>) {
-  const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : undefined);
+  const { t } = useOptionalI18n();
+  const resolvedPlaceholder = placeholder ?? (label ? t("common.enter", { label: label.toLowerCase() }) : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
       <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
@@ -59,7 +61,7 @@ export function NumberField<T extends FieldValues>({
           />
         )}
       />
-      {error && <p className="text-xs text-red-500">{error.message}</p>}
+      {error && <p className="text-xs text-red-500">{t(error.message ?? "")}</p>}
     </div>
   );
 }

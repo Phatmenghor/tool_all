@@ -14,6 +14,7 @@ import {
   translator,
   type Locale,
 } from "@/i18n";
+import { setErrorLocale } from "@/lib/errors";
 
 interface I18nContextValue {
   locale: Locale;
@@ -59,7 +60,10 @@ export function I18nProvider({ initialLocale = DEFAULT_LOCALE, children }: { ini
     [router],
   );
 
-  const t = useMemo(() => translator(locale), [locale]);
+  const t = useMemo(() => {
+    setErrorLocale(locale);
+    return translator(locale);
+  }, [locale]);
   const formatDate = useCallback(
     (date: string | number | Date, options?: Intl.DateTimeFormatOptions) => formatLocalizedDate(date, locale, options),
     [locale],

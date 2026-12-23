@@ -74,7 +74,7 @@ export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
       isOpen={open}
       onClose={onClose}
       isCreate={isCreate}
-      entityName="catalog"
+      entityName={t("entities.catalog")}
       isSubmitting={busy}
       isDirty={JSON.stringify(form) !== initial}
       error={error}

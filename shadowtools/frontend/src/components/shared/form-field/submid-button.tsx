@@ -1,10 +1,11 @@
 "use client";
 
-/** Submid button component (form field area). */
+/** Submit button for forms: create / update labels and a spinner while submitting (defaults translated). */
 import React from "react";
 import { AppButton } from "@/components/custom/app-button";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface SubmitButtonProps {
   isSubmitting: boolean;
@@ -26,10 +27,10 @@ export function SubmitButton({
   isSubmitting,
   isDirty = true,
   isCreate = false,
-  createText = "Create",
-  updateText = "Update",
-  submittingCreateText = "Creating...",
-  submittingUpdateText = "Updating...",
+  createText,
+  updateText,
+  submittingCreateText,
+  submittingUpdateText,
   disabled = false,
   onClick,
   className,
@@ -37,13 +38,14 @@ export function SubmitButton({
   size = "default",
   icon,
 }: SubmitButtonProps) {
+  const { t } = useOptionalI18n();
   const isDisabled = isSubmitting || disabled || (!isDirty && !isCreate);
 
   const getButtonText = () => {
     if (isSubmitting) {
-      return isCreate ? submittingCreateText : submittingUpdateText;
+      return isCreate ? (submittingCreateText ?? t("common.creating")) : (submittingUpdateText ?? t("common.updating"));
     }
-    return isCreate ? createText : updateText;
+    return isCreate ? (createText ?? t("common.create")) : (updateText ?? t("common.update"));
   };
 
   return (

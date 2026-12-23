@@ -5,6 +5,7 @@ import { clearToken, getRefreshToken, getToken, storeRefreshToken, storeToken } 
 import { clearUserInfo, storeUserInfo } from "../local-storage/userInfo";
 import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
 import { toast } from "sonner";
+import { tError } from "@/lib/errors";
 import { isDataWrite, notifyDataChanged } from "@/lib/data-change";
 
 // Define types
@@ -436,7 +437,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
         clearUserInfo();
         const protectedArea = path.startsWith("/admin") || path.startsWith("/account");
         if (protectedArea) {
-          toast.message("Please sign in to continue");
+          toast.message(tError("errors.friendly.401"));
           window.location.href = `/login?next=${encodeURIComponent(path + window.location.search)}`;
         }
       }

@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ModalMode } from "@/constants/app-resource/status/status";
-import { STATUS_OPTIONS } from "@/constants/filters";
+import { getStatusOptions } from "@/constants/filters";
 import { useRoles } from "../hooks/use-roles";
 import { CUSTOMER_ROLE } from "@/lib/access";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
@@ -139,7 +139,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
       isOpen={isOpen}
       onClose={handleClose}
       isCreate={isCreate}
-      entityName="user"
+      entityName={t("entities.user")}
       isSubmitting={busy}
       isDirty={isDirty}
       isFetchingDetail={isFetchingDetail}
@@ -185,7 +185,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
               name="status"
               label={t("admin.common.status")}
               placeholder={t("admin.users.selectStatus")}
-              options={STATUS_OPTIONS}
+              options={getStatusOptions(t)}
               disabled={busy}
               error={err("status")}
             />

@@ -16,6 +16,7 @@ import {
   type AppModalTone,
 } from "@/components/custom/app-modal";
 import { AppLabel } from "@/components/custom/app-label";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export type ConfirmVariant = "danger" | "warning" | "info" | "default";
 
@@ -51,6 +52,7 @@ export interface ConfirmModalProps {
   children?: ReactNode;
 }
 
+/** Confirmation dialog: title, optional item card and typed confirmation, translated default labels. */
 export function ConfirmModal({
   isOpen,
   onClose,
@@ -59,8 +61,8 @@ export function ConfirmModal({
   description,
   itemName,
   variant = "default",
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel,
+  cancelLabel,
   loadingText,
   destructive,
   confirmIcon,
@@ -71,6 +73,7 @@ export function ConfirmModal({
   size = "sm",
   children,
 }: ConfirmModalProps) {
+  const { t } = useOptionalI18n();
   const [typed, setTyped] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -88,7 +91,7 @@ export function ConfirmModal({
     try {
       await onConfirm();
     } catch (err) {
-      setError(err instanceof Error ? err.message : typeof err === "string" ? err : "Something went wrong");
+      setError(err instanceof Error ? err.message : typeof err === "string" ? err : t("common.somethingWrong"));
     } finally {
       setBusy(false);
     }
@@ -121,7 +124,9 @@ export function ConfirmModal({
           {requireConfirmation && (
             <div className="space-y-2">
               <AppLabel htmlFor="confirm-typed" className="text-sm font-medium">
-                Type <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-destructive">{confirmationText}</code> to confirm:
+                {t("common.typeToConfirmBefore")}{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-destructive">{confirmationText}</code>{" "}
+                {t("common.typeToConfirmAfter")}
               </AppLabel>
               <AppInput
                 id="confirm-typed"
@@ -130,7 +135,7 @@ export function ConfirmModal({
                 className="font-mono"
                 autoComplete="off"
                 disabled={loading}
-                placeholder="Type to confirm"
+                placeholder={t("common.typeToConfirmPh")}
               />
             </div>
           )}
@@ -139,7 +144,7 @@ export function ConfirmModal({
       </AppModalBody>
       <AppModalFooter>
         <AppButton type="button" variant="outline" onClick={onClose} disabled={loading}>
-          {cancelLabel}
+          {cancelLabel ?? t("common.cancel")}
         </AppButton>
         <AppButton
           type="button"
@@ -150,7 +155,7 @@ export function ConfirmModal({
           loadingText={loadingText}
           leftIcon={confirmIcon}
         >
-          {confirmLabel}
+          {confirmLabel ?? t("common.confirm")}
         </AppButton>
       </AppModalFooter>
     </AppModal>

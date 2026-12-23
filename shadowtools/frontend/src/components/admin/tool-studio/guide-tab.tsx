@@ -312,7 +312,7 @@ export function GuideTab({
         isOpen={modalOpen}
         onClose={closeModal}
         isCreate={modalMode === "create"}
-        entityName="section"
+        entityName={t("entities.section")}
         size="2xl"
         isSubmitting={saving}
         isDirty={JSON.stringify(draft) !== initialSnap}

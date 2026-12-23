@@ -27,7 +27,7 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
   const { currentUser, dispatch } = useAuthState();
   const favoriteCount = useAppSelector(selectFavorites).length;
   const [confirm, setConfirm] = useState(false);
-  const name = currentUser?.fullName || "Account";
+  const name = currentUser?.fullName || t("profile.account");
   const isAdmin = canAccessAdmin(currentUser);
 
   const logout = async () => {
@@ -55,24 +55,28 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
             email={currentUser?.email}
             src={currentUser?.avatarUrl}
             roleName={currentUser?.roleName ?? currentUser?.role}
-            actionLabel="See your profile"
+            actionLabel={t("profile.seeProfile")}
             onAction={() => router.push(ROUTES.ACCOUNT.INDEX)}
           />
           <div className="mt-2 space-y-0.5">
             <MenuRow
               icon={<Heart className={icon} />}
-              label={favoriteCount > 0 ? `${labels?.favorites || "Favorites"} (${favoriteCount})` : labels?.favorites || "Favorites"}
+              label={
+                favoriteCount > 0
+                  ? `${labels?.favorites || t("nav.favorites")} (${favoriteCount})`
+                  : labels?.favorites || t("nav.favorites")
+              }
               onSelect={() => router.push(ROUTES.ACCOUNT.FAVORITES)}
             />
             <MenuRow
               icon={<History className={icon} />}
-              label={labels?.history || "My history"}
+              label={labels?.history || t("profile.myHistory")}
               onSelect={() => router.push(ROUTES.ACCOUNT.HISTORY)}
             />
             {isAdmin && (
               <MenuRow
                 icon={<LayoutDashboard className={icon} />}
-                label="Admin console"
+                label={t("profile.adminConsole")}
                 onSelect={() => router.push(ROUTES.DASHBOARD.INDEX)}
               />
             )}
@@ -81,7 +85,7 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
               danger
               chevron={false}
               icon={<LogOut className={icon} />}
-              label={labels?.signOut || "Log out"}
+              label={labels?.signOut || t("profile.logOut")}
               onSelect={() => setConfirm(true)}
             />
           </div>
@@ -91,8 +95,8 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
         open={confirm}
         onOpenChange={setConfirm}
         onConfirm={logout}
-        description="Are you sure you want to sign out of your account?"
-        confirmLabel={labels?.signOut || "Log out"}
+        description={t("profile.signOutPublic")}
+        confirmLabel={labels?.signOut || t("profile.logOut")}
       />
     </>
   );

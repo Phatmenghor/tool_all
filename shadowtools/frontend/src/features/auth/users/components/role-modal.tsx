@@ -57,7 +57,7 @@ export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
       isOpen={isOpen}
       onClose={onClose}
       isCreate={isCreate}
-      entityName="role"
+      entityName={t("entities.role")}
       isSubmitting={busy}
       isDirty={dirty}
       error={error}

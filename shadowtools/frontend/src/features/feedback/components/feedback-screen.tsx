@@ -14,7 +14,7 @@ import { StarRating } from "@/components/admin/feedback-badges";
 import type { DetailFields } from "@/components/shared/common/row-detail";
 import { feedbackTableColumns } from "@/components/tables";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { FEEDBACK_RATING_FILTER, FEEDBACK_READ_FILTER } from "@/constants/filters";
+import { getFeedbackRatingFilter, getFeedbackReadFilter } from "@/constants/filters";
 import { useServerList } from "@/hooks/use-server-list";
 import { getErrorMessage } from "@/lib/errors";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -100,13 +100,13 @@ export function FeedbackScreen() {
             />
             <CustomSelect
               label={t("admin.feedback.read")}
-              options={FEEDBACK_READ_FILTER}
+              options={getFeedbackReadFilter(t)}
               value={list.filters.read}
               onValueChange={(v) => list.setFilter("read", v)}
             />
             <CustomSelect
               label={t("admin.feedback.rating")}
-              options={FEEDBACK_RATING_FILTER}
+              options={getFeedbackRatingFilter(t)}
               value={list.filters.rating}
               onValueChange={(v) => list.setFilter("rating", v)}
             />

@@ -1,4 +1,6 @@
-/* One place that turns any failure (API error, network problem, unknown throw) into a short, friendly sentence. */
+/* One place that turns any failure (API error, network problem, unknown throw) into a short, friendly sentence.
+ * Friendly texts come from i18n (errors.friendly.*) in the language the provider last announced. */
+import { DEFAULT_LOCALE, translator, type Locale } from "@/i18n";
 
 interface ErrorLike {
   message?: string;
@@ -6,30 +8,29 @@ interface ErrorLike {
   response?: { status?: number; data?: { message?: string } };
 }
 
-/** Plain-language message per HTTP status, used when the server gave nothing readable. */
-const BY_STATUS: Record<number, string> = {
-  400: "Something in that request doesn't look right. Please check it and try again.",
-  401: "Please sign in to continue.",
-  403: "You don't have permission to do that.",
-  404: "We couldn't find what you were looking for.",
-  408: "That took too long. Please try again.",
-  409: "That conflicts with something that already exists.",
-  413: "That file is too big. Please choose a smaller one.",
-  422: "We couldn't do that with the information provided.",
-  429: "You're going a little fast. Please wait a moment and try again.",
-  500: "Something went wrong on our side. Please try again in a moment.",
-  502: "Our service is restarting. Please try again in a moment.",
-  503: "Our service is temporarily unavailable. Please try again in a moment.",
-  504: "That took too long. Please try again.",
-};
+let activeT = translator(DEFAULT_LOCALE);
 
-export const NETWORK_MESSAGE = "We can't reach the server right now. Please check your connection and try again.";
-export const GENERIC_MESSAGE = "Something went wrong. Please try again.";
+/** Tells the error helpers which language to use (called by the i18n provider on every locale change). */
+export function setErrorLocale(locale: Locale): void {
+  activeT = translator(locale);
+}
+
+/** Translates a key in the current language; for non-React code such as the axios layer. */
+export function tError(key: string, vars?: Record<string, string | number>): string {
+  return activeT(key, vars);
+}
+
+/** HTTP statuses that have a friendly message in errors.friendly.<status>. */
+const FRIENDLY_STATUSES = new Set([400, 401, 403, 404, 408, 409, 413, 422, 429, 500, 502, 503, 504]);
+
+/** Plain-language message for an HTTP status. */
+const byStatus = (status: number): string => tError(`errors.friendly.${status}`);
 
 /** Technical wording that should never reach a person. */
 const TECHNICAL =
   /(exception|stack|null pointer|sql|hibernate|jdbc|undefined|nullpointer|status code \d+|axioserror|unexpected token|cannot read)/i;
 
+/** Friendly one-line message for any error; `fallback` is used when nothing better is known. */
 export function getErrorMessage(error: unknown, fallback?: string): string {
   const e = (error ?? {}) as ErrorLike;
   if (typeof error === "string" && error && !TECHNICAL.test(error)) return error;
@@ -40,9 +41,10 @@ export function getErrorMessage(error: unknown, fallback?: string): string {
   // the API already sends friendly messages: trust them (except for server crashes / technical text)
   if (serverMessage && !TECHNICAL.test(serverMessage) && (!status || status < 500)) return serverMessage;
 
-  if (!e.response && (e.code === "ERR_NETWORK" || /network error|failed to fetch/i.test(e.message ?? ""))) return NETWORK_MESSAGE;
-  if (e.code === "ECONNABORTED") return BY_STATUS[408];
-  if (status && BY_STATUS[status]) return BY_STATUS[status];
+  if (!e.response && (e.code === "ERR_NETWORK" || /network error|failed to fetch/i.test(e.message ?? "")))
+    return tError("errors.friendly.network");
+  if (e.code === "ECONNABORTED") return byStatus(408);
+  if (status && FRIENDLY_STATUSES.has(status)) return byStatus(status);
   if (serverMessage && !TECHNICAL.test(serverMessage)) return serverMessage;
-  return fallback ?? GENERIC_MESSAGE;
+  return fallback ?? tError("errors.friendly.generic");
 }

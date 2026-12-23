@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "@/hooks/use-router";
 import { toolsTableColumns } from "@/components/tables";
-import { TOOL_STATUS_FILTER, TOOL_STRATEGY_FILTER } from "@/constants/filters";
+import { getToolStatusFilter, getToolStrategyFilter } from "@/constants/filters";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
@@ -97,13 +97,13 @@ export function ToolsScreen() {
               label={t("admin.common.status")}
               value={filters.status}
               onValueChange={(v) => dispatch(toolsActions.setFilters({ status: v }))}
-              options={TOOL_STATUS_FILTER}
+              options={getToolStatusFilter(t)}
             />
             <CustomSelect
               label={t("admin.tools.runtime")}
               value={filters.strategy}
               onValueChange={(v) => dispatch(toolsActions.setFilters({ strategy: v }))}
-              options={TOOL_STRATEGY_FILTER}
+              options={getToolStrategyFilter(t)}
             />
           </>
         }

@@ -301,7 +301,7 @@ export function FaqTab({
         isOpen={modalOpen}
         onClose={closeModal}
         isCreate={modalMode === "create"}
-        entityName="FAQ"
+        entityName={t("entities.faq")}
         size="2xl"
         isSubmitting={saving}
         isDirty={JSON.stringify(draft) !== initialSnap}

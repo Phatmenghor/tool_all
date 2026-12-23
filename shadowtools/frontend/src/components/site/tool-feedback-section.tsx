@@ -177,7 +177,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
 
           {/* Honeypot: hidden from people and screen readers, bots tend to fill it. */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-            <label htmlFor="fb-website">Website</label>
+            <label htmlFor="fb-website">{t("site.honeypotWebsite")}</label>
             <AppInput id="fb-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
           </div>
 

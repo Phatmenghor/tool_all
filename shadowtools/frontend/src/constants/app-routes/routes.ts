@@ -47,7 +47,10 @@ export const ROUTES = {
 } as const;
 
 export type SidebarItem = {
+  /** English title; also the stable id of the item. */
   title: string;
+  /** i18n key (adminNav.*) used to show the title. */
+  titleKey: string;
   href?: string;
   icon?: LucideIcon;
   items?: SidebarItem[];
@@ -57,33 +60,50 @@ export type SidebarItem = {
 
 /* Grouped admin sidebar menu (collapsible sections, Users & Roles on top). */
 export const SIDEBAR_MENU: SidebarItem[] = [
-  { title: "Dashboard", href: ROUTES.DASHBOARD.INDEX, icon: BarChart3 },
+  { title: "Dashboard", titleKey: "adminNav.dashboard", href: ROUTES.DASHBOARD.INDEX, icon: BarChart3 },
   {
     title: "Users & Roles",
+    titleKey: "adminNav.usersRoles",
     icon: Users,
     items: [
-      { title: "Roles", href: ROUTES.DASHBOARD.ROLES, icon: ShieldCheck },
-      { title: "Users", href: ROUTES.DASHBOARD.USERS, icon: Users },
+      { title: "Roles", titleKey: "adminNav.roles", href: ROUTES.DASHBOARD.ROLES, icon: ShieldCheck },
+      { title: "Users", titleKey: "adminNav.users", href: ROUTES.DASHBOARD.USERS, icon: Users },
     ],
   },
   {
     title: "Catalog",
+    titleKey: "adminNav.catalog",
     icon: Wrench,
     items: [
-      { title: "Catalogs", href: ROUTES.DASHBOARD.CATALOGS, icon: FolderTree },
-      { title: "Free API Management", href: "/admin/free-api", icon: Wrench },
-      { title: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS, icon: Wrench },
+      { title: "Catalogs", titleKey: "adminNav.catalogs", href: ROUTES.DASHBOARD.CATALOGS, icon: FolderTree },
+      { title: "Free API Management", titleKey: "adminNav.freeApi", href: "/admin/free-api", icon: Wrench },
+      { title: "Tool catalog", titleKey: "adminNav.toolCatalog", href: ROUTES.DASHBOARD.TOOLS, icon: Wrench },
     ],
   },
-  { title: "Tool usage", href: ROUTES.DASHBOARD.TOOL_USAGE, icon: Activity },
-  { title: "Feedback", href: ROUTES.DASHBOARD.FEEDBACK, icon: MessageSquareText, badge: "feedbackUnread" },
+  { title: "Tool usage", titleKey: "adminNav.toolUsage", href: ROUTES.DASHBOARD.TOOL_USAGE, icon: Activity },
+  { title: "Feedback", titleKey: "adminNav.feedback", href: ROUTES.DASHBOARD.FEEDBACK, icon: MessageSquareText, badge: "feedbackUnread" },
   {
     title: "System",
+    titleKey: "adminNav.system",
     icon: Settings,
-    items: [{ title: "Settings", href: ROUTES.DASHBOARD.SETTINGS, icon: Megaphone }],
+    items: [{ title: "Settings", titleKey: "adminNav.settings", href: ROUTES.DASHBOARD.SETTINGS, icon: Megaphone }],
   },
-  { title: "View website", href: ROUTES.PUBLIC.HOME, icon: Home },
+  { title: "View website", titleKey: "adminNav.viewWebsite", href: ROUTES.PUBLIC.HOME, icon: Home },
 ];
+
+/** Maps an English breadcrumb label to its i18n key (labels not listed, such as tool slugs, stay as they are). */
+export const ADMIN_LABEL_KEYS: Record<string, string> = {
+  Dashboard: "adminNav.dashboard",
+  Users: "adminNav.users",
+  Roles: "adminNav.roles",
+  "Tool catalog": "adminNav.toolCatalog",
+  Catalogs: "adminNav.catalogs",
+  Settings: "adminNav.settings",
+  Feedback: "adminNav.feedback",
+  "Tool usage logs": "adminNav.toolUsageLogs",
+  "My profile": "adminNav.myProfile",
+  Edit: "adminNav.edit",
+};
 
 export interface AdminBreadcrumb {
   label: string;

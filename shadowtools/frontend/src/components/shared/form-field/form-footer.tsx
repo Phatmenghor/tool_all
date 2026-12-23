@@ -1,8 +1,9 @@
-// components/shared/form/FormFooter.tsx
+/* Form footer: status text (creating / unsaved / no changes) plus the action buttons. */
 "use client";
 
 import React from "react";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface FormFooterProps {
   isSubmitting: boolean;
@@ -19,20 +20,21 @@ export function FormFooter({
   isSubmitting,
   isDirty,
   isCreate,
-  createMessage = "Creating...",
-  updateMessage = "Updating...",
-  noChangesMessage = "No changes made",
+  createMessage,
+  updateMessage,
+  noChangesMessage,
   children,
   className,
 }: FormFooterProps) {
+  const { t } = useOptionalI18n();
   const getStatusMessage = () => {
     if (isSubmitting) {
-      return isCreate ? createMessage : updateMessage;
+      return isCreate ? (createMessage ?? t("common.creating")) : (updateMessage ?? t("common.updating"));
     }
     if (isDirty) {
-      return "You have unsaved changes";
+      return t("common.unsavedChanges");
     }
-    return noChangesMessage;
+    return noChangesMessage ?? t("common.noChanges");
   };
 
   return (

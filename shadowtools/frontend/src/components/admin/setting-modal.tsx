@@ -56,7 +56,7 @@ export function SettingModal({ open, setting, onClose, onSave }: Props) {
       isOpen={open}
       onClose={onClose}
       isCreate={isCreate}
-      entityName="setting"
+      entityName={t("entities.setting")}
       isSubmitting={busy}
       isDirty={dirty}
       error={error}

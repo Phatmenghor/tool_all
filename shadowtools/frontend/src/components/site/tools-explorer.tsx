@@ -279,12 +279,7 @@ export function ToolsExplorer({
       {loading ? (
         <ToolGridSkeleton count={PAGE_SIZE} />
       ) : (
-        <ToolGrid
-          tools={data?.content ?? []}
-          showCatalog
-          emptyTitle="No tools found"
-          emptyDescription="Try a different word or pick another catalog."
-        />
+        <ToolGrid tools={data?.content ?? []} showCatalog emptyTitle={t("site.noToolsTitle")} emptyDescription={t("site.noToolsHint")} />
       )}
 
       {data && data.totalPages > 1 && (

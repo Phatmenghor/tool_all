@@ -4,6 +4,7 @@
 import { Control, Controller, FieldError, FieldValues, Path } from "react-hook-form";
 import { AppDatePicker } from "@/components/custom/app-date-picker";
 import { AppLabel } from "@/components/custom/app-label";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface DateFieldProps<T extends FieldValues = FieldValues> {
   name: Path<T>;
@@ -31,6 +32,7 @@ export function DateField<T extends FieldValues = FieldValues>({
   max,
   className = "",
 }: DateFieldProps<T>) {
+  const { t } = useOptionalI18n();
   return (
     <div className={`space-y-2 ${className}`}>
       <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
@@ -44,7 +46,7 @@ export function DateField<T extends FieldValues = FieldValues>({
             id={name}
             value={field.value || ""}
             onChange={(v) => field.onChange(v)}
-            placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
+            placeholder={placeholder ?? t("common.enter", { label: label.toLowerCase() })}
             min={min}
             max={max}
             disabled={disabled}
@@ -52,7 +54,7 @@ export function DateField<T extends FieldValues = FieldValues>({
           />
         )}
       />
-      {error && <p className="text-xs text-destructive">{error.message}</p>}
+      {error && <p className="text-xs text-destructive">{t(error.message ?? "")}</p>}
     </div>
   );
 }

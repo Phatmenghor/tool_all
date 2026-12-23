@@ -24,7 +24,7 @@ export function PasswordField<T extends FieldValues = FieldValues>({
   className = "",
 }: PasswordFieldProps<T>) {
   const { t } = useOptionalI18n();
-  const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : "Enter password");
+  const resolvedPlaceholder = placeholder ?? (label ? t("common.enter", { label: label.toLowerCase() }) : t("common.enterPassword"));
   return (
     <div className={`space-y-2 ${className}`}>
       <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
@@ -58,7 +58,7 @@ export function PasswordField<T extends FieldValues = FieldValues>({
           </AppIconButton>
         )}
       </div>
-      {error && <p className="text-sm text-destructive">{error.message}</p>}
+      {error && <p className="text-sm text-destructive">{t(error.message ?? "")}</p>}
     </div>
   );
 }

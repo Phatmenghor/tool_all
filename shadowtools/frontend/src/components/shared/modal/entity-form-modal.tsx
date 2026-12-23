@@ -1,17 +1,18 @@
 "use client";
 
-/** Entity form modal component (modal area). */
+/* Create / edit dialog shell for admin forms (translated titles, hints and buttons). */
 import React from "react";
 import { Pencil, Plus } from "lucide-react";
 import { AppButton } from "@/components/custom/app-button";
 import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, AppModalIcon, type AppModalSize } from "@/components/custom/app-modal";
 import { AppSkeleton } from "@/components/custom/app-skeleton";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface EntityFormModalProps {
   isOpen: boolean;
   onClose: () => void;
   isCreate: boolean;
-  /** Singular noun shown in titles, e.g. "catalog". */
+  /** Singular noun shown in titles (already translated), e.g. t("entities.catalog"). */
   entityName: string;
   isSubmitting: boolean;
   isDirty: boolean;
@@ -51,34 +52,33 @@ export function EntityFormModal({
   description,
   badge,
   submitLabel,
-  cancelLabel = "Cancel",
+  cancelLabel,
   className,
   children,
 }: EntityFormModalProps) {
+  const { t } = useOptionalI18n();
   const canSubmit = !isSubmitting && (isCreate || isDirty);
   const hint = isSubmitting
     ? isCreate
-      ? `Creating ${entityName}...`
-      : `Updating ${entityName}...`
+      ? t("modal.creatingEntity", { entity: entityName })
+      : t("modal.updatingEntity", { entity: entityName })
     : isDirty
-      ? "You have unsaved changes"
+      ? t("common.unsavedChanges")
       : isCreate
         ? undefined
-        : "No changes made";
+        : t("common.noChanges");
   return (
     <AppModal open={isOpen} onClose={onClose} size={size} className={className}>
       <AppModalHeader
-        title={title ?? (isCreate ? `Create new ${entityName}` : `Update ${entityName}`)}
-        description={
-          description ?? (isCreate ? `Fill out the form to create a new ${entityName}` : `Update the ${entityName} information below`)
-        }
+        title={title ?? t(isCreate ? "modal.createTitle" : "modal.updateTitle", { entity: entityName })}
+        description={description ?? t(isCreate ? "modal.createDescription" : "modal.updateDescription", { entity: entityName })}
         leading={icon ?? <AppModalIcon tone={isCreate ? "primary" : "edit"}>{isCreate ? <Plus /> : <Pencil />}</AppModalIcon>}
         badge={
           badge ?? (
             <span
               className={`shrink-0 text-xs font-semibold uppercase tracking-wide ${isCreate ? "text-primary" : "text-amber-700 dark:text-amber-400"}`}
             >
-              {isCreate ? "New" : "Editing"}
+              {isCreate ? t("common.badgeNew") : t("common.badgeEditing")}
             </span>
           )
         }
@@ -96,10 +96,15 @@ export function EntityFormModal({
           <AppModalBody error={error}>{children}</AppModalBody>
           <AppModalFooter hint={hint}>
             <AppButton type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
-              {cancelLabel}
+              {cancelLabel ?? t("common.cancel")}
             </AppButton>
-            <AppButton type="submit" loading={isSubmitting} loadingText={isCreate ? "Creating..." : "Updating..."} disabled={!canSubmit}>
-              {submitLabel ?? (isCreate ? `Create ${entityName}` : `Update ${entityName}`)}
+            <AppButton
+              type="submit"
+              loading={isSubmitting}
+              loadingText={isCreate ? t("common.creating") : t("common.updating")}
+              disabled={!canSubmit}
+            >
+              {submitLabel ?? t(isCreate ? "modal.createSubmit" : "modal.updateSubmit", { entity: entityName })}
             </AppButton>
           </AppModalFooter>
         </form>

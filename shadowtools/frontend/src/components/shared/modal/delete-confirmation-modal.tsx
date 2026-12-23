@@ -1,6 +1,7 @@
 "use client";
 
-/** Delete confirmation modal component (modal area). */
+/* Delete confirmation built on ConfirmModal (destructive button, translated labels). */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { ConfirmModal } from "./confirm-modal";
 
 interface DeleteConfirmationDialogProps {
@@ -17,7 +18,7 @@ interface DeleteConfirmationDialogProps {
   errorMessage?: string;
 }
 
-/** Delete confirmation: a ConfirmModal with the destructive button, "Deleting..." loading state and optional typed confirmation. */
+/** Delete confirmation: a ConfirmModal with the destructive button, deleting state and optional typed confirmation. */
 export function DeleteConfirmationModal({
   isOpen,
   onClose,
@@ -31,6 +32,7 @@ export function DeleteConfirmationModal({
   confirmationText = "DELETE",
   errorMessage,
 }: DeleteConfirmationDialogProps) {
+  const { t } = useOptionalI18n();
   const critical = variant === "critical";
   return (
     <ConfirmModal
@@ -38,12 +40,12 @@ export function DeleteConfirmationModal({
       onClose={onClose}
       onConfirm={onDelete}
       title={title}
-      description={critical ? `${description} This action cannot be undone.` : description}
+      description={critical ? `${description} ${t("common.cannotUndo")}` : description}
       itemName={itemName}
       variant={critical ? "danger" : "warning"}
       destructive
-      confirmLabel={critical ? "Delete permanently" : "Delete"}
-      loadingText="Deleting..."
+      confirmLabel={critical ? t("common.deletePermanently") : t("common.delete")}
+      loadingText={t("common.deleting")}
       isSubmitting={isSubmitting}
       requireConfirmation={requireConfirmation}
       confirmationText={confirmationText}

@@ -1,10 +1,11 @@
-// components/shared/form/CancelButton.tsx
+/* Cancel button for form footers (label defaults to the translated "Cancel"). */
 "use client";
 
 import React from "react";
 import { AppButton } from "@/components/custom/app-button";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface CancelButtonProps {
   onClick: () => void;
@@ -15,14 +16,8 @@ interface CancelButtonProps {
   showIcon?: boolean;
 }
 
-export function CancelButton({
-  onClick,
-  disabled = false,
-  text = "Cancel",
-  className,
-  variant = "secondary",
-  showIcon = false,
-}: CancelButtonProps) {
+export function CancelButton({ onClick, disabled = false, text, className, variant = "secondary", showIcon = false }: CancelButtonProps) {
+  const { t } = useOptionalI18n();
   return (
     <AppButton
       type="button"
@@ -32,7 +27,7 @@ export function CancelButton({
       className={cn("h-10 min-w-[7rem] px-6 transition-all", className)}
     >
       {showIcon && <X className="mr-2 h-4 w-4" />}
-      {text}
+      {text ?? t("common.cancel")}
     </AppButton>
   );
 }

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AlertTriangle, Inbox, RotateCcw, SearchX, WifiOff } from "lucide-react";
 import { AppButton } from "@/components/custom/app-button";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export type EmptyStateVariant = "default" | "search" | "error" | "offline";
 
@@ -25,16 +26,8 @@ const VARIANT_STYLES: Record<EmptyStateVariant, { icon: typeof Inbox; wrap: stri
 };
 
 /** Reusable empty / fallback card for lists, search results, errors, offline states, history, and favorites. */
-export function EmptyState({
-  variant = "default",
-  icon,
-  title,
-  description,
-  action,
-  onRetry,
-  retryLabel = "Retry",
-  className,
-}: EmptyStateProps) {
+export function EmptyState({ variant = "default", icon, title, description, action, onRetry, retryLabel, className }: EmptyStateProps) {
+  const { t } = useOptionalI18n();
   const cfg = VARIANT_STYLES[variant];
   const DefaultIcon = cfg.icon;
   return (
@@ -57,7 +50,7 @@ export function EmptyState({
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
           {onRetry && (
             <AppButton type="button" variant="outline" size="sm" onClick={onRetry} leftIcon={<RotateCcw />}>
-              {retryLabel}
+              {retryLabel ?? t("site.retry")}
             </AppButton>
           )}
           {action}
