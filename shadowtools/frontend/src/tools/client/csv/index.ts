@@ -391,11 +391,15 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       if (op === "empty" || op === "notEmpty") {
         return [ci, (c) => (c.trim() === "") === (op === "empty")];
       }
-      const needle = cs ? val : val.toLowerCase();
+      // For equals / starts / ends with, spaces around the cell or the typed value never decide a match (a stray " Kampot " still equals "Kampot").
+      const plain = op === "contains" || op === "notContains";
+      const typed = plain ? val : val.trim();
+      const needle = cs ? typed : typed.toLowerCase();
       return [
         ci,
         (c) => {
-          const s = cs ? c : c.toLowerCase();
+          const cell = plain ? c : c.trim();
+          const s = cs ? cell : cell.toLowerCase();
           if (op === "equals") return s === needle;
           if (op === "notEquals") return s !== needle;
           if (op === "contains") return s.includes(needle);
