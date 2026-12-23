@@ -1,10 +1,9 @@
 /** Redux slice for account state. */
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { JobResponse, Paged, ToolSummary, PlanLimits } from "@/features/catalogs";
+import { ToolSummary, PlanLimits } from "@/features/catalogs";
 import {
   addFavoriteToolService,
   fetchFavoriteIdsService,
-  fetchHistoryService,
   removeFavoriteToolService,
 } from "../thunks/account-thunks";
 
@@ -12,16 +11,12 @@ interface AccountState {
   limits: PlanLimits | null;
   favorites: ToolSummary[];
   favoritesLoaded: boolean;
-  history: Paged<JobResponse> | null;
-  isHistoryLoading: boolean;
 }
 
 const initialState: AccountState = {
   limits: null,
   favorites: [],
   favoritesLoaded: false,
-  history: null,
-  isHistoryLoading: true,
 };
 
 const accountSlice = createSlice({
@@ -31,7 +26,6 @@ const accountSlice = createSlice({
     resetAccount: (state) => {
       state.favorites = [];
       state.favoritesLoaded = false;
-      state.history = null;
     },
     optimisticAddFavorite: (state, action: PayloadAction<ToolSummary>) => {
       const idx = state.favorites.findIndex((t) => t.id === action.payload.id);
@@ -71,16 +65,6 @@ const accountSlice = createSlice({
           if (idx === -1) s.favorites = [a.payload, ...s.favorites];
           else s.favorites[idx] = a.payload;
         }
-      })
-      .addCase(fetchHistoryService.pending, (s) => {
-        s.isHistoryLoading = true;
-      })
-      .addCase(fetchHistoryService.fulfilled, (s, a) => {
-        s.isHistoryLoading = false;
-        s.history = a.payload;
-      })
-      .addCase(fetchHistoryService.rejected, (s) => {
-        s.isHistoryLoading = false;
       });
   },
 });

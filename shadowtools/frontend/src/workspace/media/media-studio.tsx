@@ -1,0 +1,380 @@
+"use client";
+
+/* The studio layout for audio and video tools: a dark stage (player, timeline, files, result) beside a settings panel.
+ * On a phone the settings open in a bottom sheet and Run sits in a bar under the stage. */
+import { ArrowDown, ArrowUp, FileAudio, FileVideo, Plus, RefreshCw, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AppButton } from "@/components/custom";
+import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
+import { withDefaults, type OptionValues } from "@/components/tools/options-form";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { ROUTES } from "@/constants/app-routes/routes";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { cn } from "@/lib/utils";
+import { MAX_LOCAL_FILE_MB } from "../layouts/file-batch";
+import { MOBILE_QUERY, useMediaQuery } from "../hooks/use-media-query";
+import type { LayoutProps } from "../lib/types";
+import { StatusContent } from "../panels/status-content";
+import { ToolbarControls } from "../panels/toolbar";
+import { WorkspaceShell } from "../shell/workspace-shell";
+import { useObjectUrl } from "../viewers/file-preview";
+import { configFor, type MediaConfig } from "./media-config";
+import { effectsFor, fadeOf } from "./media-effects";
+import { useMediaT } from "./media-i18n";
+import { MediaStage, type MediaInfo, type StageSource } from "./media-player";
+import { OptionsPanel, QuickControls, RunArea } from "./media-panel";
+import { MediaResult, resultRows } from "./media-result";
+import { mediaKindOfMime, rangeFromValues, sumSizes, switchRangeFile, valuesFromRange, withRanges, clockLabel } from "./media-utils";
+
+type View = { kind: "original" } | { kind: "result"; idx: number };
+
+export function MediaStudio(props: LayoutProps) {
+  const { detail, shape, session, runner, previewMode } = props;
+  const { tool, definition } = detail;
+  const cfg = configFor(tool.slug) as MediaConfig;
+  const t = useMediaT();
+  const { t: tt } = useOptionalI18n();
+  const mobile = useMediaQuery(MOBILE_QUERY);
+  const fields = useMemo(() => definition.options ?? [], [definition.options]);
+
+  const files = session.files;
+  const rules = shape.files!;
+  const [active, setActive] = useState(0);
+  const idx = Math.min(active, Math.max(0, files.length - 1));
+  const file = files[idx];
+  const [view, setView] = useState<View>({ kind: "original" });
+  const [sheet, setSheet] = useState(false);
+  const [info, setInfo] = useState<MediaInfo>({});
+  const [problem, setProblem] = useState<string | null>(null);
+  const picker = useRef<HTMLInputElement>(null);
+
+  const values = session.values;
+  const effective = useMemo(() => withDefaults(fields, values), [fields, values]);
+  const many = files.length > 1;
+
+  // Every change to the options goes through here, so a trim tool with several files keeps each file's own part.
+  const update = useCallback(
+    (next: OptionValues) => {
+      let out = next;
+      if (next.fade !== values.fade && cfg.trim?.fades) out = { ...out, fade_in: undefined, fade_out: undefined };
+      session.setValues(cfg.trim && files.length > 1 ? withRanges(out, files[idx], true) : out);
+    },
+    [cfg.trim, files, idx, session, values.fade],
+  );
+
+  // Two or more files on a trim tool: start recording each file's part right away.
+  useEffect(() => {
+    if (cfg.trim && files.length > 1 && !values.ranges && file) session.setValues(withRanges(values, file, true));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [files.length]);
+
+  // A new file in the stage starts a clean info card.
+  const fileKey = file ? `${file.name}|${file.size}|${file.lastModified}` : "";
+  useEffect(() => {
+    setInfo({});
+  }, [fileKey]);
+  useEffect(() => {
+    if (files.length === 0) {
+      setView({ kind: "original" });
+      setActive(0);
+    }
+  }, [files.length]);
+
+  // A finished run shows its result in the stage.
+  const rows = useMemo(() => resultRows(runner.output, files, Boolean(cfg.merge)), [runner.output, files, cfg.merge]);
+  const resultKey = runner.output;
+  useEffect(() => {
+    if (runner.output && rows.length > 0) {
+      const first = Math.max(0, rows.findIndex((r) => r.blob));
+      setView({ kind: "result", idx: first });
+    } else {
+      setView({ kind: "original" });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resultKey]);
+  useEffect(() => {
+    if (runner.stale) setView({ kind: "original" });
+  }, [runner.stale]);
+
+  const url = useObjectUrl(file ?? null);
+  const row = view.kind === "result" ? rows[view.idx] : undefined;
+  const resultUrl = useObjectUrl(row?.blob ?? null);
+  const source: StageSource | null = useMemo(() => {
+    if (view.kind === "result" && row?.blob && resultUrl) {
+      const kind = mediaKindOfMime(row.blob.type || row.item.mime || "", row.name);
+      if (kind) return { url: resultUrl, kind, name: row.name, blob: row.blob };
+    }
+    if (file && url) return { url, kind: cfg.kind, name: file.name, blob: file };
+    return null;
+  }, [view, row, resultUrl, file, url, cfg.kind]);
+  const original = !(view.kind === "result" && row?.blob);
+
+  const trim = cfg.trim;
+  const dur = info.duration ?? 0;
+  const range = trim && original && dur > 0 ? rangeFromValues(trim, effective, dur) : null;
+  const fade = trim?.fades ? fadeOf(effective) : null;
+  const effects = useMemo(() => effectsFor(tool.slug, effective), [tool.slug, effective]);
+
+  const onRange = useCallback(
+    (s: number, e: number) => {
+      if (trim && dur) update(valuesFromRange(trim, values, s, e, dur));
+    },
+    [trim, dur, update, values],
+  );
+  const onInfo = useCallback((i: MediaInfo) => setInfo((prev) => ({ ...prev, ...Object.fromEntries(Object.entries(i).filter(([, v]) => v !== undefined)) })), []);
+
+  const selectFile = (i: number) => {
+    if (i === idx) return;
+    if (trim && many) session.setValues(switchRangeFile(values, file, files[i]));
+    setActive(i);
+    setView({ kind: "original" });
+  };
+  const removeFile = (i: number) => {
+    const next = files.filter((_, k) => k !== i);
+    session.setFiles(next);
+    const to = Math.min(i < idx ? idx - 1 : idx, Math.max(0, next.length - 1));
+    if (trim && next.length > 0 && i === idx) session.setValues(switchRangeFile(values, undefined, next[Math.min(to, next.length - 1)]));
+    setActive(to);
+  };
+  const moveFile = (i: number, d: -1 | 1) => {
+    const j = i + d;
+    if (j < 0 || j >= files.length) return;
+    const next = [...files];
+    [next[i], next[j]] = [next[j], next[i]];
+    session.setFiles(next);
+    if (idx === i) setActive(j);
+    else if (idx === j) setActive(i);
+  };
+
+  const accept = useMemo(() => rules.accept.map((a) => a.trim().toLowerCase()), [rules.accept]);
+  const addFiles = (incoming: File[]) => {
+    const problems: string[] = [];
+    const ok: File[] = [];
+    for (const f of incoming) {
+      const dot = f.name.lastIndexOf(".");
+      const ext = dot > 0 ? f.name.slice(dot).toLowerCase() : "";
+      if (!accept.includes("*") && (!ext || !accept.includes(ext))) problems.push(tt("workspace.notSupported", { name: f.name, accept: accept.join(", ") }));
+      else if (f.size === 0) problems.push(tt("workspace.emptyFile", { name: f.name }));
+      else if (f.size > MAX_LOCAL_FILE_MB * 1024 * 1024) problems.push(tt("workspace.tooLarge", { name: f.name, mb: MAX_LOCAL_FILE_MB }));
+      else ok.push(f);
+    }
+    if (ok.length > 0) {
+      if (rules.max > 1) {
+        const next = [...files, ...ok].slice(0, rules.max);
+        if (files.length + ok.length > rules.max) problems.push(tt("workspace.tooManyFiles", { max: rules.max }));
+        session.setFiles(next);
+      } else {
+        session.setFiles([ok[0]]);
+        setActive(0);
+        if (trim) session.setValues({ ...values, start: "", end: "", length: "", duration: "", ranges: "" });
+      }
+      setView({ kind: "original" });
+    }
+    setProblem(problems.length ? problems.join(" ") : null);
+  };
+
+  const outDuration = view.kind === "result" ? info.duration : undefined;
+
+  const header = file ? (
+    <div className="flex flex-wrap items-center gap-2" data-testid="media-header">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold text-zinc-100" title={file.name}>{file.name}</p>
+        <p className="flex flex-wrap gap-x-2 text-[11px] tabular-nums text-zinc-400" data-testid="media-info">
+          <span>{formatBytes(file.size)}</span>
+          {original && info.duration ? <span>{clockLabel(info.duration)}</span> : null}
+          {original && info.width && info.height ? <span>{info.width} × {info.height}</span> : null}
+          {original && info.sampleRate ? <span>{(info.sampleRate / 1000).toFixed(info.sampleRate % 1000 ? 1 : 0)} kHz · {info.channels === 1 ? t("mono") : t("stereo")}</span> : null}
+        </p>
+      </div>
+      {runner.output && (
+        <div className="inline-flex rounded-lg bg-zinc-900 p-0.5 text-xs" role="tablist" aria-label={t("viewing")} data-testid="ab-toggle">
+          {(["original", "result"] as const).map((k) => {
+            const on = (k === "original") === original;
+            return (
+              <button key={k} type="button" role="tab" aria-selected={on} onClick={() => setView(k === "original" ? { kind: "original" } : { kind: "result", idx: Math.max(0, rows.findIndex((r) => r.blob)) })} disabled={k === "result" && rows.every((r) => !r.blob)} className={cn("rounded-md px-3 py-1.5 font-medium transition", on ? "bg-violet-500 text-white" : "text-zinc-400 hover:text-zinc-100")} data-testid={`ab-${k}`}>
+                {t(k)}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <input
+        ref={picker}
+        type="file"
+        className="sr-only"
+        tabIndex={-1}
+        multiple={rules.max > 1}
+        accept={accept.includes("*") ? undefined : accept.join(",")}
+        onChange={(e) => {
+          addFiles(Array.from(e.target.files ?? []));
+          e.target.value = "";
+        }}
+        data-testid="media-add-input"
+      />
+      {(rules.max > 1 ? files.length < rules.max : true) && (
+        <button type="button" disabled={runner.running} onClick={() => picker.current?.click()} className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 disabled:opacity-50" data-testid="media-add">
+          {rules.max > 1 ? <Plus className="h-3.5 w-3.5" aria-hidden /> : <RefreshCw className="h-3.5 w-3.5" aria-hidden />}
+          {rules.max > 1 ? t("addFiles") : tt("workspace.replaceFile")}
+        </button>
+      )}
+      <button type="button" disabled={runner.running} onClick={session.resetAll} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-50" data-testid="workspace-clear">
+        <X className="h-3.5 w-3.5" aria-hidden />
+        {tt("workspace.clear")}
+      </button>
+    </div>
+  ) : null;
+
+  const rail =
+    files.length > 1 || cfg.merge ? (
+      <div className="space-y-1.5" data-testid="media-rail">
+        {cfg.merge && <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">{t("fileOrder")}</p>}
+        <ul className={cn(cfg.merge ? "space-y-1" : "flex flex-wrap gap-1.5")}>
+          {files.map((f, i) => {
+            const on = i === idx;
+            const Icon = cfg.kind === "video" ? FileVideo : FileAudio;
+            return (
+              <li key={`${f.name}-${f.size}-${i}`} className={cn("flex items-center gap-2 rounded-lg border px-2 py-1.5 text-xs", on ? "border-violet-400 bg-violet-500/15" : "border-zinc-800 bg-zinc-900", cfg.merge ? "w-full" : "max-w-[16rem]")} data-testid={`media-file-${i}`}>
+                {cfg.merge && <span className="w-4 text-center tabular-nums text-zinc-500">{i + 1}</span>}
+                <button type="button" onClick={() => selectFile(i)} className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-violet-400" aria-current={on}>
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden />
+                  <span className="min-w-0 flex-1 truncate text-zinc-100" title={f.name}>{f.name}</span>
+                  <span className="shrink-0 tabular-nums text-zinc-500">{formatBytes(f.size)}</span>
+                </button>
+                {cfg.merge && (
+                  <>
+                    <button type="button" aria-label={t("moveEarlier")} title={t("moveEarlier")} disabled={i === 0 || runner.running} onClick={() => moveFile(i, -1)} className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30" data-testid={`media-up-${i}`}><ArrowUp className="h-3.5 w-3.5" aria-hidden /></button>
+                    <button type="button" aria-label={t("moveLater")} title={t("moveLater")} disabled={i === files.length - 1 || runner.running} onClick={() => moveFile(i, 1)} className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30" data-testid={`media-down-${i}`}><ArrowDown className="h-3.5 w-3.5" aria-hidden /></button>
+                  </>
+                )}
+                <button type="button" aria-label={`${t("remove")} ${f.name}`} title={t("remove")} disabled={runner.running} onClick={() => removeFile(i)} className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30" data-testid={`media-remove-${i}`}><X className="h-3.5 w-3.5" aria-hidden /></button>
+              </li>
+            );
+          })}
+        </ul>
+        {cfg.merge && files.length > 0 && <p className="text-[11px] tabular-nums text-zinc-500">{t("clips", { count: files.length })} · {formatBytes(sumSizes(files))}</p>}
+      </div>
+    ) : null;
+
+  const empty = (
+    <div className="m-auto w-full max-w-xl rounded-2xl bg-background p-4 text-foreground shadow-lg" data-testid="media-empty">
+      <FileDropzone
+        label={rules.label || tt("workspace.selectLocalFile", { accept: rules.accept.join(", ") })}
+        accept={rules.accept}
+        max={rules.max}
+        files={files}
+        onChange={session.setFiles}
+        disabled={runner.running}
+        maxFileMb={MAX_LOCAL_FILE_MB}
+        testPicker={previewMode ? { catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
+      />
+      <p className="mt-3 text-center text-xs text-muted-foreground">{cfg.merge ? t("nothingYetMerge") : t("nothingYet")}</p>
+    </div>
+  );
+
+  const keepLen = range ? range.end - range.start : dur;
+  const panelBody = (
+    <div className="space-y-4" data-testid="media-panel-body">
+      {file && <QuickControls t={t} cfg={cfg} values={values} onChange={update} disabled={runner.running} keepLength={keepLen} />}
+      <OptionsPanel props={props} values={values} onChange={update} />
+    </div>
+  );
+
+  const stage = (
+    <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto bg-zinc-950 p-3 text-zinc-100 sm:p-4" data-testid="media-studio" data-slug={tool.slug}>
+      {files.length === 0 ? (
+        empty
+      ) : (
+        <>
+          {header}
+          {problem && <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-300" role="alert">{problem}</p>}
+          {rail}
+          {source && (
+            <div className="flex min-h-[440px] flex-1 flex-col">
+              <MediaStage
+                key={`${source.url}`}
+                t={t}
+                source={source}
+                original={original}
+                effects={effects}
+                trim={trim}
+                range={range}
+                onRange={onRange}
+                fade={
+                  fade && range
+                    ? { inSec: Math.min(fade.inSec, range.end - range.start), outSec: Math.min(fade.outSec, range.end - range.start), onChange: (i, o) => update({ ...values, fade_in: i, fade_out: o }) }
+                    : null
+                }
+                disabled={runner.running}
+                onInfo={onInfo}
+              />
+            </div>
+          )}
+          {runner.output && rows.length > 0 && (
+            <MediaResult t={t} tt={tt} output={runner.output} rows={rows} selected={view.kind === "result" ? view.idx : 0} onSelect={(i) => setView({ kind: "result", idx: i })} viewing={view.kind === "result"} doneSec={runner.doneSec} outDuration={outDuration} />
+          )}
+        </>
+      )}
+    </div>
+  );
+
+  const body = mobile ? (
+    <div className="flex h-full min-h-0 flex-col">
+      {stage}
+      <div className="flex shrink-0 items-center gap-2 border-t border-border/70 bg-background p-2" data-testid="mobile-bar">
+        <AppButton type="button" variant="outline" leftIcon={<SlidersHorizontal className="h-4 w-4" />} onClick={() => setSheet(true)} data-testid="options-button">
+          {tt("studio.options")}
+          {session.changedCount > 0 && <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">{session.changedCount}</span>}
+        </AppButton>
+        {runner.running ? (
+          <AppButton type="button" variant="outline" className="flex-1" leftIcon={<X className="h-4 w-4" />} onClick={runner.cancel} data-testid="workspace-cancel">
+            {tt("studio.cancel")} {Math.round(runner.progress)}%
+          </AppButton>
+        ) : (
+          <AppButton type="button" className="flex-1" disabled={Boolean(runner.reason) || runner.tooLong} leftIcon={<Sparkles className="h-4 w-4" />} onClick={runner.run} data-testid="workspace-run">
+            {files.length > 1 && !cfg.merge ? `${tt("workspace.run")} (${files.length})` : tt("workspace.run")}
+          </AppButton>
+        )}
+      </div>
+      {runner.error && !runner.running && <p className="border-t border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive" role="alert" data-testid="run-error">{runner.error}</p>}
+      {runner.running && <p className="border-t border-border/70 bg-background px-3 py-1 text-xs text-muted-foreground">{runner.detail ?? tt("workspace.processing")}</p>}
+      <Sheet open={sheet} onOpenChange={setSheet}>
+        <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto rounded-t-2xl" data-testid="options-sheet">
+          <SheetHeader>
+            <SheetTitle>{tt("studio.options")}</SheetTitle>
+            <SheetDescription className="sr-only">{tt("studio.optionsHelp")}</SheetDescription>
+          </SheetHeader>
+          <div className="pt-3">{panelBody}</div>
+          <div className="pt-4">
+            <AppButton type="button" className="w-full" onClick={() => setSheet(false)} data-testid="options-done">{tt("studio.done")}</AppButton>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </div>
+  ) : (
+    <div className="flex h-full min-h-0">
+      {stage}
+      <aside className="flex w-72 shrink-0 flex-col border-l border-border/70 bg-background lg:w-80" aria-label={t("settings")} data-testid="media-panel">
+        <div className="min-h-0 flex-1 overflow-y-auto p-3">{files.length > 0 ? panelBody : <p className="text-xs text-muted-foreground">{cfg.merge ? t("nothingYetMerge") : t("nothingYet")}</p>}</div>
+        <RunArea props={props} runLabelCount={files.length > 1 && !cfg.merge ? files.length : 1} />
+      </aside>
+    </div>
+  );
+
+  return (
+    <WorkspaceShell
+      slug={tool.slug}
+      title={tool.name}
+      backHref={ROUTES.PUBLIC.CATALOG(tool.catalogSlug)}
+      toolbar={<ToolbarControls {...props} shape={{ ...shape, optionFields: [] }} />}
+      input={null}
+      output={null}
+      inputLabel={tt("studio.files")}
+      outputLabel={tt("studio.output")}
+      status={<StatusContent {...props} />}
+      mobilePane="input"
+      onMobilePane={() => undefined}
+      single={body}
+      previewMode={previewMode}
+    />
+  );
+}

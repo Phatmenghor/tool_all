@@ -68,7 +68,7 @@ export function EditorOutputLayout(props: LayoutProps) {
                 label={inputLabel(i)}
                 value={session.inputText(spec.id)}
                 onChange={(v) => session.setInputText(spec.id, v)}
-                language={shape.inputLanguage}
+                language={(spec.kind === "field" ? screen?.fieldLanguages?.[spec.field.name] : undefined) ?? shape.inputLanguage}
                 placeholder={
                   spec.kind === "field"
                     ? (kh && spec.field.placeholderKh?.trim() ? spec.field.placeholderKh : spec.field.placeholder)

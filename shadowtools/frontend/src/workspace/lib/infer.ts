@@ -44,7 +44,7 @@ const isFormInput = (f: OptionField) => f.required === true || (f.type !== "sele
 export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, screen?: ToolScreen): ToolShape {
   const { tool, definition } = detail;
   const fields = definition.options ?? [];
-  const files = fileRulesFor(detail, engine);
+  const files = screen?.textOnly ? null : fileRulesFor(detail, engine);
   const engineCode = tool.engineCode || tool.slug;
 
   const inputs: InputSpec[] = [];
@@ -68,9 +68,23 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
     const formNames = new Set(formFields.map((f) => f.name));
     optionFields = fields.filter((f) => !formNames.has(f.name));
   } else {
-    inlineFields = optionFields.filter((f) => f.required === true && f.type !== "textarea");
+    inlineFields = optionFields.filter((f) => (f.required === true || screen?.inlineOptions?.includes(f.name) === true) && f.type !== "textarea");
     const inlineNames = new Set(inlineFields.map((f) => f.name));
     optionFields = optionFields.filter((f) => !inlineNames.has(f.name));
+  }
+
+  // A screen can pull settings out of the popover: inline (the layout renders them) or into its own panels.
+  const inlineNames = new Set(screen?.inlineOptions ?? []);
+  const panelNames = new Set(screen?.panelOptions ?? []);
+  if (inlineNames.size > 0 && layout !== "form-result") {
+    const moved = optionFields.filter((f) => inlineNames.has(f.name));
+    inlineFields = [...inlineFields, ...moved].sort((a, b) => fields.indexOf(a) - fields.indexOf(b));
+    optionFields = optionFields.filter((f) => !inlineNames.has(f.name));
+  }
+  if (panelNames.size > 0) {
+    formFields = formFields.filter((f) => !panelNames.has(f.name));
+    inlineFields = inlineFields.filter((f) => !panelNames.has(f.name));
+    optionFields = optionFields.filter((f) => !panelNames.has(f.name));
   }
 
   const langs = languagesFor(tool.slug);
@@ -85,7 +99,7 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
     basicNames,
     files,
     live: screen?.live ?? isLiveTool({ slug: tool.slug, engineCode, catalogSlug: tool.catalogSlug, liveRun: engine?.liveRun, hasFiles: Boolean(files) }),
-    regenerate: isRegenerate(tool.slug),
+    regenerate: screen?.regenerate ?? isRegenerate(tool.slug),
     inputLanguage: screen?.inputLanguage ?? langs.input,
     outputLanguage: screen?.outputLanguage ?? langs.output,
   };

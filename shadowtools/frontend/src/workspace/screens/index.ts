@@ -2,3 +2,7 @@
 import "./json";
 import "./pdf";
 import "./office-archive";
+import "./image";
+import "./media";
+import "./json-developer";
+import "./text-data-security";
