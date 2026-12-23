@@ -1,55 +1,62 @@
-# Verification report (spec section 21)
+# Verification report
 
-Date: 2026-12-22, macOS, Docker Desktop. Branch `development` at `9450f14` plus the uncommitted fixes listed below.
-Only counts from commands run in this session are given. Anything not run is marked **not verified**.
+Date: 2026-12-23, macOS (16 GB), Docker Desktop. Branch `development`, local only (nothing pushed).
+Only results of commands run in this session are given. Anything not run or only partly run is marked.
 
-## Automated tests
+## Result in one table
 
-| Area | Command | Result |
-|---|---|---|
-| free-api | `mvn test` in `shadowtools/free-api` | 245 tests, 0 failures, 0 errors, 0 skipped |
-| free-api endpoint coverage | `EndpointCoverageTest` | 275 public operations answered, no 5xx and no unrouted paths |
-| frontend | `npx vitest run` | two clean runs in a row (109 files, 1,136 tests); after the PowerPoint change one more run: 110 files, 1,142 tests passed |
-| frontend type check | `tsc --noEmit` | no errors in `src` (the only errors are in the stale, git-ignored `.next/types`) |
-| frontend lint | `eslint src` | 0 errors, 190 warnings (193 before 3 safe auto-fixes) |
-| shadowtools backend | `mvn test` | 0 failures, 0 errors (run after the PowerPoint change) |
-| worker | tests | **not verified** |
+| Area | Result |
+|---|---|
+| Tools | 292 in the catalog: 291 run in the browser (`CLIENT_SIDE`), 1 is the free-api playground (`SERVER_API`). Worker pipeline removed. |
+| Frontend tests | `npx vitest run`: 122 files, 1,524 tests, 0 failures |
+| Frontend type check | `tsc --noEmit`: clean |
+| Frontend lint | `eslint src`: 0 errors, 172 warnings (down from 244) |
+| Frontend production build | Docker build of the frontend succeeded (includes type check) |
+| Backend tests | `mvn test` in `shadowtools/backend`: 148 tests, 0 failures, 0 errors, 0 skipped, exit 0 |
+| free-api tests | 245 tests, 0 failures (run earlier in this work, before the tool-page changes; free-api code was not changed since) |
+| Stack | postgres, redis, resource-storage, backend, frontend, free-api all healthy; migrations V1-V55 applied; backend log has no errors |
+| Page-load sweep | headless Chrome, all 292 tool pages, desktop 1280 light and phone 375 dark: 584 loads, 0 problems (HTTP 200, workspace rendered, no console or server errors, no error screen, no horizontal overflow). Run twice, the second time on the final rebuilt stack. |
+| Per-tool result check | all 291 client tools: sample input or the repo's own fixture (`shadowtools/testing`), Run, wait for a result. 269 passed automatically; the other 22 were checked one by one (see below): 21 worked once required options were filled, 1 real bug found and fixed |
 
-`/internal/settings` (GET and PUT, 2 operations) is the service-bridge route, guarded by the service token, so it stays out of the public docs. That is why 277 operations are exposed and 275 are public.
+## What was built and changed
 
-## Stack (Docker)
+- **Workspace** (`frontend/src/workspace/`, guide `docs/WORKSPACE.md`): one full-screen workspace for every browser tool: resizable panes, flip, focus mode, options popover, status bar, phone tabs and bottom sheet, tree/table/diff/report/file views, share links, remembered options and layout, recent tools, local result history, send-to-another-tool. Layouts are inferred from the catalog, so a tool needs no screen code.
+- **Tool families** (screens registered per family): JSON and developer, text/CSV/security, calculators/units/date-time/color/QR, PDF/office/archive (page grid, big preview, before/after sizes, zip tree), image studio (dark stage, compare, crop box, filmstrip), audio and video studio (player, trim timeline).
+- **Usage tracking:** one record per intentional tool opening (guest or user, tool, time; no inputs, files or results), deduplicated by open id and a 5 s repeat window, never blocks the tool.
+- **Backend APIs** (body-only POST, no path or query parameters): public `track`, `popular`, `trending`; admin `create`, `get`, `all`, `update`, `delete`, `delete-all` (needs `confirm`), `export` (CSV), `stats`. Contract: `docs/api/tool-usage.md`. Migration V54.
+- **Admin portal:** Tool usage logs page (server-side search, sort, paging, filters, details, create/edit/delete, delete matching, CSV export) and a dashboard from real rows (totals, daily registered/guest chart, popular, trending, by catalog, recent). Test records are excluded unless switched on. Home page popular and trending lists come from real usage.
+- **Cleanup:** worker service, jobs module, engine registry, stale seeds, `/public/jobs` and `/account/jobs/all`, unused dependencies and about 15 MB of OCR data removed (migration V55; the dropped jobs table was backed up first). Legacy tool page, server-upload code, unused PDF placers and about 35 other dead files removed. Office and HEIC previews now convert in the browser. The account history page now shows the on-device result history.
+- **PowerPoint to Images** moved to the browser (V52, V53).
+- **Dependencies:** compatible updates applied (lockfile). Major jumps (eslint 10, jsdom 31, framer-motion 15, `@types/node` 26) deliberately not taken.
+- **Adding more tools:** `docs/ADD_A_TOOL.md` and `src/workspace/__tests__/new-tool-contract.test.ts` (fails if a slug has no engine, is listed twice, is missing from the manifest, or uses the legacy page).
+- **Khmer, themes, responsive:** about 60 new i18n keys plus a parity test (en and kh keys match); fixed unreadable contrast chips, a 13 px header overflow at 375 px in Khmer, a clipped Focus button and collapsed pane labels at 768 px.
 
-postgres, redis, resource-storage, worker, backend, frontend and free-api all report healthy. Site at `http://localhost:3000`.
+## Usage and admin API check (live stack, admin token)
 
-## UI check of the free-api screens (built-in browser, signed out)
+No token: 401. Create, get, update, delete all work; a deleted row returns 404. List with search, test filter, sort and paging works; an invalid `sortBy` returns 400. Stats return real counts and a 7-entry daily series. CSV export downloads with the documented columns. `delete-all` without `confirm` returns 400. Public track: first open recorded, same open id `DUPLICATE`, unknown tool `UNKNOWN_TOOL`, empty body 400. Opening a tool in the browser creates one `DIRECT` row.
+My own page sweeps wrote about 2,700 guest rows; they were backed up (`backups/shadowtools-tool_usage_logs-*.sql`, git-ignored) and soft-deleted so the dashboard starts clean.
 
-Checked: Docs and Playground tabs. Playground Send on `GET /ecommerce/products` returned 200 in 83 ms. Response views JSON, Table, Headers and Raw all render. Light and dark theme work. English and Khmer work. Mobile width (375 px) renders with the tab bar scrollable.
-Not verified: every button, dialog, pagination, search and filter; the signed-in My API Keys and Dashboard flows (key create, disable, enable, extend, regenerate, revoke; statistics); the admin free-api panel; tablet width.
-Findings (not fixed):
-- Khmer UI shows the English "Please sign in to continue." message.
-- The "Search endpoints" box keeps an English accessible name in Khmer.
-- Signed out, My API Keys and Dashboard log a 401 `fetchKeys` error to the console.
+## The 22 tools the automatic check could not confirm
 
-## External image and video providers
+For each, the output file or result was produced and inspected (page counts, rotation, encryption, image dimensions, rows):
+delete-pdf-pages, extract-pdf-pages, rearrange-pdf-pages, rotate-pdf, sign-pdf, unlock-pdf, protect-pdf, watermark-pdf, add-page-numbers, jpg-to-pdf, png-to-pdf, vcard-qr-generator (QR decodes to a valid vCard), password-entropy (71.5 bits for 62^12), file-checksum-verifier, filter-csv-rows, sort-csv-rows: all work; the check had not filled required options (page list, password, column) or looked for a Download button the tool does not have.
+barcode-generator, wifi-qr-generator, barcode-scanner, qr-code-scanner, word-to-html: work (detector false negatives).
+**excel-to-json: real bug fixed** (formula cells without a cached value came out as an escaped JSON string; now the cached value or the `=formula`), with a regression test.
 
-free-api generates its sample images locally and serves a bundled video, so it has no external provider. Provider upload and fallback live in the movie backend (`VideoProviderHttp`, PeerTube). **Not verified**: no provider credentials or running movie stack were used here.
+## Defects fixed during this work
 
-## Defects found and fixed during this run (uncommitted)
+Docker frontend build failure (renamed constant in the manifest script); free-api running with the wrong profile; free-api docs showing "API unavailable"; excel-to-json formula cells; duplicate `inlineOptions` type after merging families; broken account history page and server-only previews after the worker removal; Khmer, contrast and responsive issues listed above; `json-to-prisma-schema` emitting two `id` columns when the data already had an `id`.
 
-1. `shadowtools/frontend/scripts/generate-client-manifest.mjs` still looked for `CLIENT_CATEGORY_SLUGS`; the constant was renamed to `CLIENT_CATALOG_SLUGS`. The Docker frontend build failed at `prebuild`. The generated manifest is identical after the fix.
-2. `docker-compose.yml`: the `free-api` service did not set `SPRING_PROFILES_ACTIVE=prod`, so it used the `local` profile and connected to `localhost:5432` inside the container. Fixed. Also added an optional `SWAGGER_ENABLED` passthrough (default `false`). With it off, the UI correctly falls back to the saved contract and shows "API unavailable".
-3. `.env` (local, git-ignored): added `FREE_BRIDGE` (required in prod, was missing) and `SWAGGER_ENABLED=true`.
-4. Three lint warnings auto-fixed.
+## Genuine limitations and not verified
 
-## PowerPoint to Images moved to the browser (requested)
-
-`powerpoint-to-images` is now `CLIENT_SIDE` (291 client tools, 1 `SERVER_API` free-api, 0 `SERVER_WORKER`). The free-api playground was left unchanged.
-- Frontend: `pptxToImages` in `office-to-pdf.ts` (pptx-preview + html2canvas), handler in `client/office/pptx.ts`, PNG or JPG, DPI 50-200, slide range, ZIP of `slide-NNN.png|jpg`.
-- Backend: migration V52 sets the strategy, V53 rewrites the page copy that said LibreOffice on the server. The worker and its `powerpoint_to_images` code were kept; the job-pipeline tests switch the tool to the worker strategy for the test and restore it.
-- Checked in the browser with `testing/images/document-office-tools/powerpoint-to-images.pptx`: 2 slides came out as `slide-001.png` and `slide-002.png` in about 1 s, title and shapes drawn.
-- Limits: browser drawing is not LibreOffice, so fonts, charts and effects can differ. A deck generated with pptxgenjs showed "This presentation has no slides." in this tool and in the existing PowerPoint to PDF tool (cause not found, so not fixed). JPG output, a custom DPI and the slide range were not run in the browser; unit tests only cover input validation.
-
-## Still open
-
-- 190 lint warnings: about 130 are React hook rules (`set-state-in-effect`, `refs`, `immutability`), 17 `no-explicit-any`, 34 unused vars (mostly test helpers). Left as they change behavior.
-- Reword the generated one-line comment headers in the ShadowTools frontend (handoff item 7): not done.
+- **Not a full manual matrix.** Every tool was loaded at desktop and phone width and its result was checked, but not every tool was hand-checked at tablet width, in Khmer, and in both themes. Family agents looked at screenshots of about 50 tools across all families at 375, 768 and 1280 in light and dark, English and Khmer. There was no real phone or tablet test, and only Chrome was used (no Safari or Firefox).
+- **Audio and video:** the studio screens were built and checked by their agent; I did not re-run every codec path. Video tools that rely on in-browser ffmpeg depend on the browser; treat large files as untested.
+- **Engine and catalog text stays English in Khmer:** option and field labels without a Khmer value, how-to and FAQ text from the backend catalog, engine result sentences and error messages (for example "Saved 91%"), and a few aria-labels. This needs catalog migrations with Khmer text, not frontend changes.
+- **Security tools:** the SSH key generator engine reports a key as passphrase-protected without encrypting it with the passphrase; the passphrase box is hidden so the tool does not claim protection it does not give. The AES and vault demo password is cleared on open.
+- **PDF:** the page-thumbnail hang seen once by an agent could not be reproduced in 24 further runs (including 100-page files); no root cause found. Cancel stops waiting but the engine cannot be aborted mid-run. Features of the old PDF page that no tool used (crop, header/footer, overlay image, text placer, form fields) were not ported.
+- **Office preview:** PowerPoint, Word and Excel previews are drawn in the browser, so fonts, charts and effects can differ from LibreOffice. A deck generated with pptxgenjs showed "no slides" in the PowerPoint tools (cause not found; the repo's own deck works).
+- **free-api:** signed-in My API Keys and Dashboard flows and the admin free-api panel were not tested. Findings not fixed: the Khmer UI shows the English "Please sign in to continue.", the "Search endpoints" accessible name stays English, signed-out `fetchKeys` logs a 401 to the console.
+- **Lint:** 172 warnings remain, mostly React hook rules (`set-state-in-effect`, `refs`, `immutability`) that need behavioural rewrites.
+- **External image and video providers** (movie backend, PeerTube): not tested; no credentials or running movie stack.
+- **Backend dependency versions:** the update check produced no output, so I did not upgrade the backend.
+- The `legacy` flag in `src/workspace/registry.ts` and its test assertions can still be removed (kept so other tests did not need changing).
