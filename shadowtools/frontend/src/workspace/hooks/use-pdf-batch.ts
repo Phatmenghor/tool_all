@@ -3,6 +3,7 @@
 /* State of a PDF / office-to-PDF tool in the workspace: the queue of files (read on arrival, passwords, order), the settings, the run, and the results.
  * It runs the same engines as before (MIGRATED_PDF_TOOLS[slug].runBatch), so output is identical. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { createSmoothProgress } from "@/lib/progress";
 import { fillDefaults } from "@/lib/option-defaults";
 import { saveBlobAs } from "@/lib/download";
@@ -58,6 +59,9 @@ export function usePdfBatch(slug: string) {
   const isPdfInput = config?.inputKind === "pdf" || config?.inputKind === "compare";
   const maxFiles = config?.maxFiles ?? 100;
   const minFiles = config?.minFiles ?? 1;
+  const { t } = useOptionalI18n();
+  const tRef = useRef(t);
+  tRef.current = t;
 
   const [queue, setQueue] = useState<QueuedFile[]>([]);
   const [values, setValues] = useState<Record<string, unknown>>(() => startValues(config?.options ?? []));
@@ -123,7 +127,7 @@ export function usePdfBatch(slug: string) {
       if (err instanceof PdfPasswordRequiredError) {
         setQueue((prev) => prev.map((q) => (q.id === id ? { ...q, status: "needsPassword", error: err.message, unlocking: false, wrongPassword: !!password } : q)));
       } else {
-        setQueue((prev) => prev.map((q) => (q.id === id ? { ...q, status: "error", error: err instanceof Error ? err.message : "Could not read this file.", unlocking: false } : q)));
+        setQueue((prev) => prev.map((q) => (q.id === id ? { ...q, status: "error", error: err instanceof Error ? err.message : tRef.current("workspace.couldNotRead"), unlocking: false } : q)));
       }
     }
   }, [isPdfInput]);
@@ -139,8 +143,8 @@ export function usePdfBatch(slug: string) {
       const skipped: string[] = [];
       for (const f of incoming) {
         const okType = exts.length === 0 || exts.some((e) => f.name.toLowerCase().endsWith(e));
-        if (!okType) skipped.push(`${f.name}: not a ${exts.join(" / ")} file`);
-        else if (f.size > MAX_PDF_FILE_MB * 1024 * 1024) skipped.push(`${f.name}: larger than ${MAX_PDF_FILE_MB} MB`);
+        if (!okType) skipped.push(tRef.current("workspace.notType", { name: f.name, types: exts.join(" / ") }));
+        else if (f.size > MAX_PDF_FILE_MB * 1024 * 1024) skipped.push(tRef.current("workspace.tooLarge", { name: f.name, mb: MAX_PDF_FILE_MB }));
         else good.push(f);
       }
       // A one-file tool replaces its file; a multi-file tool appends until the limit.
@@ -148,7 +152,7 @@ export function usePdfBatch(slug: string) {
       if (maxFiles === 1) for (const q of queueRef.current) closePdf(q.file);
       const room = Math.max(0, maxFiles - base.length);
       const slice = good.slice(0, room);
-      if (good.length > room) skipped.push(`Maximum ${maxFiles} files allowed.`);
+      if (good.length > room) skipped.push(tRef.current("workspace.maxFilesAllowed", { max: maxFiles }));
       if (skipped.length) setNotice(skipped.join(" · "));
       if (slice.length === 0) return;
       const entries: QueuedFile[] = slice.map((file) => ({ id: uid(), file, status: isPdfInput ? "inspecting" : "ready" }));
@@ -193,15 +197,15 @@ export function usePdfBatch(slug: string) {
   const reason = useMemo(() => {
     if (!config) return null;
     if (lockedCount > 0) return null;
-    if (validItems.length < minFiles) return minFiles > 1 ? `Add at least ${minFiles} files.` : "Add a file to continue.";
+    if (validItems.length < minFiles) return minFiles > 1 ? t("workspace.addMinFiles", { min: minFiles }) : t("workspace.addAFile");
     for (const f of config.options) {
       if (!f.required) continue;
       const v = values[f.key];
       const empty = f.type === "checkbox" ? v !== true : v === undefined || v === null || String(v).trim() === "";
-      if (empty) return `${f.label} is required.`;
+      if (empty) return t("tool.requiredField", { label: f.label });
     }
     return null;
-  }, [config, lockedCount, validItems.length, minFiles, values]);
+  }, [config, lockedCount, validItems.length, minFiles, values, t]);
 
   const run = useCallback(async () => {
     if (!config || busy || reason) return;

@@ -11,6 +11,21 @@
     "new": "New"
   },
   "nav": {
+    "saveTool": "Save tool",
+    "saved": "Saved",
+    "thisTool": "tool",
+    "saveToFavorites": "Save to favorites",
+    "savedToFavorites": "Saved to favorites",
+    "removedFromFavorites": "Removed from favorites",
+    "saveNamedToFavorites": "Save {{name}} to favorites",
+    "removeNamedFromFavorites": "Remove {{name}} from favorites",
+    "favUpdateFailed": "Could not update saved tools",
+    "openMenu": "Open menu",
+    "menu": "Menu",
+    "mobileNav": "Mobile navigation",
+    "mainNav": "Main navigation",
+    "footerNav": "Footer",
+    "skipToContent": "Skip to content",
     "home": "Home",
     "tools": "All tools",
     "favorites": "Favorites",
@@ -137,6 +152,12 @@
     "toolCountOne": "1 tool"
   },
   "workspace": {
+    "addAFile": "Add a file to continue.",
+    "selectAFile": "Select a file",
+    "selectMinFiles": "Select at least {{min}} files",
+    "notType": "{{name}}: not a {{types}} file",
+    "maxFilesAllowed": "Maximum {{max}} files allowed.",
+    "couldNotRead": "Could not read this file.",
     "limits": "up to {{mb}} MB · {{pages}} pages",
     "addOneFile": "Add a {{label}} to continue",
     "addMinFiles": "Add at least {{min}} files to continue",
@@ -201,6 +222,8 @@
     "mustBeMin": "{{label}} must be at least {{min}}",
     "mustBeMax": "{{label}} must be at most {{max}}",
     "minChars": "{{label}} must be at least {{min}} characters",
+    "invalidHex": "{{label}} must be a valid HEX colour (e.g. #ffffff)",
+    "invalidOption": "{{label}} has an invalid option",
     "tryExample": "Try an example",
     "runTool": "Run",
     "editInput": "Edit input",
@@ -1057,5 +1080,16 @@
       "layout": "Layout",
       "background": "Background"
     }
+  },
+  "download": {
+    "saved": "Saved",
+    "downloadAs": "Download as",
+    "original": "Original file",
+    "txt": "Plain Text",
+    "pdf": "PDF Document",
+    "json": "JSON",
+    "md": "Markdown",
+    "csv": "CSV Spreadsheet",
+    "html": "HTML Page"
   }
 }

@@ -11,6 +11,21 @@
     "new": "ថ្មី"
   },
   "nav": {
+    "saveTool": "រក្សាទុកឧបករណ៍",
+    "saved": "បានរក្សាទុក",
+    "thisTool": "ឧបករណ៍",
+    "saveToFavorites": "រក្សាទុកក្នុងឧបករណ៍ពេញចិត្ត",
+    "savedToFavorites": "បានរក្សាទុកក្នុងឧបករណ៍ពេញចិត្ត",
+    "removedFromFavorites": "បានដកចេញពីឧបករណ៍ពេញចិត្ត",
+    "saveNamedToFavorites": "រក្សាទុក {{name}} ក្នុងឧបករណ៍ពេញចិត្ត",
+    "removeNamedFromFavorites": "ដក {{name}} ចេញពីឧបករណ៍ពេញចិត្ត",
+    "favUpdateFailed": "មិនអាចធ្វើបច្ចុប្បន្នភាពឧបករណ៍ដែលបានរក្សាទុកទេ",
+    "openMenu": "បើកម៉ឺនុយ",
+    "menu": "ម៉ឺនុយ",
+    "mobileNav": "ការរុករកលើទូរស័ព្ទ",
+    "mainNav": "ការរុករកមេ",
+    "footerNav": "បាតទំព័រ",
+    "skipToContent": "រំលងទៅមាតិកា",
     "home": "ទំព័រដើម",
     "tools": "ឧបករណ៍ទាំងអស់",
     "favorites": "ឧបករណ៍ពេញចិត្ត",
@@ -137,6 +152,12 @@
     "toolCountOne": "1 ឧបករណ៍"
   },
   "workspace": {
+    "addAFile": "បន្ថែមឯកសារដើម្បីបន្ត។",
+    "selectAFile": "ជ្រើសរើសឯកសារ",
+    "selectMinFiles": "ជ្រើសរើសយ៉ាងហោចណាស់ {{min}} ឯកសារ",
+    "notType": "{{name}}៖ មិនមែនជាឯកសារ {{types}} ទេ",
+    "maxFilesAllowed": "អនុញ្ញាតយ៉ាងច្រើន {{max}} ឯកសារ។",
+    "couldNotRead": "មិនអាចអានឯកសារនេះបានទេ។",
     "limits": "រហូតដល់ {{mb}} MB · {{{pages}}} ទំព័រ",
     "addOneFile": "សូមបន្ថែម {{label}} ដើម្បីបន្ត",
     "addMinFiles": "សូមបន្ថែមឯកសារយ៉ាងហោចណាស់ {{min}} ដើម្បីបន្ត",
@@ -201,6 +222,8 @@
     "mustBeMin": "{{label}} ត្រូវតែយ៉ាងហោចណាស់ {{min}}",
     "mustBeMax": "{{label}} ត្រូវតែយ៉ាងច្រើន {{max}}",
     "minChars": "{{label}} ត្រូវតែមានយ៉ាងហោចណាស់ {{min}} តួអក្សរ",
+    "invalidHex": "{{label}} ត្រូវតែជាពណ៌ HEX ត្រឹមត្រូវ (ឧ. #ffffff)",
+    "invalidOption": "{{label}} មានជម្រើសមិនត្រឹមត្រូវ",
     "tryExample": "សាកល្បងគំរូ",
     "runTool": "ដំណើរការ",
     "editInput": "កែអ្វីដែលបានបញ្ចូល",
@@ -1057,5 +1080,16 @@
       "layout": "ប្លង់",
       "background": "ផ្ទៃខាងក្រោយ"
     }
+  },
+  "download": {
+    "saved": "បានរក្សាទុក",
+    "downloadAs": "ទាញយកជា",
+    "original": "ឯកសារដើម",
+    "txt": "អត្ថបទធម្មតា",
+    "pdf": "ឯកសារ PDF",
+    "json": "JSON",
+    "md": "Markdown",
+    "csv": "តារាង CSV",
+    "html": "ទំព័រ HTML"
   }
 }

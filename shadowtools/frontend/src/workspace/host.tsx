@@ -54,7 +54,7 @@ export function WorkspaceSkeleton() {
 }
 
 function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: ToolDetail; engine: ClientTool; previewMode: boolean }) {
-  const { locale } = useOptionalI18n();
+  const { locale, t } = useOptionalI18n();
   const kh = locale === "kh";
   const { tool, definition, presetOptions } = detail;
   const fields = useMemo(() => definition.options ?? [], [definition.options]);
@@ -67,8 +67,9 @@ function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: Tool
   const missingFiles = useMemo(() => {
     if (!shape.files || shape.files.min <= 0 || session.files.length >= shape.files.min) return null;
     const { min, label } = shape.files;
-    return label ? `Select ${min > 1 ? `at least ${min} files` : "a file"} (${label}).` : `Select ${min > 1 ? `at least ${min} files` : "a file"}.`;
-  }, [session.files.length, shape.files]);
+    const what = min > 1 ? t("workspace.selectMinFiles", { min }) : t("workspace.selectAFile");
+    return label ? `${what} (${label}).` : `${what}.`;
+  }, [session.files.length, shape.files, t]);
   const runner = useToolRunner(detail, engine, shape, session, missingFiles);
 
   const ws = definition.workspace;

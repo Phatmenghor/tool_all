@@ -5,6 +5,7 @@ import { useContext, useSyncExternalStore, type MouseEvent } from "react";
 import { Heart } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { ReactReduxContext } from "react-redux";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRouter } from "@/hooks/use-router";
 import { AppButton } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
@@ -49,6 +50,7 @@ export function FavoriteToolButton({
   const reduxCtx = useContext(ReactReduxContext);
   const store = reduxCtx?.store;
   const targetId = tool?.id ?? toolId ?? "";
+  const { t } = useOptionalI18n();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -79,9 +81,9 @@ export function FavoriteToolButton({
       dispatch: store.dispatch,
       favorites: latestFavorites,
       tool: summary,
-      onError: (msg) => showToast.error(msg || "Could not update saved tools"),
+      onError: (msg) => showToast.error(msg || t("nav.favUpdateFailed")),
     });
-    showToast.success(nextSaved ? "Saved to favorites" : "Removed from favorites");
+    showToast.success(nextSaved ? t("nav.savedToFavorites") : t("nav.removedFromFavorites"));
   };
 
   if (iconOnly) {
@@ -90,8 +92,8 @@ export function FavoriteToolButton({
         type="button"
         onClick={handleToggle}
         aria-pressed={saved}
-        aria-label={saved ? `Remove ${tool?.name ?? "tool"} from favorites` : `Save ${tool?.name ?? "tool"} to favorites`}
-        title={saved ? "Saved to favorites" : "Save to favorites"}
+        aria-label={saved ? t("nav.removeNamedFromFavorites", { name: tool?.name ?? t("nav.thisTool") }) : t("nav.saveNamedToFavorites", { name: tool?.name ?? t("nav.thisTool") })}
+        title={saved ? t("nav.savedToFavorites") : t("nav.saveToFavorites")}
         className={cn(
           "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           saved
@@ -111,8 +113,8 @@ export function FavoriteToolButton({
       size="sm"
       onClick={handleToggle}
       aria-pressed={saved}
-      title={saved ? "Saved" : "Save tool"}
-      aria-label={saved ? "Saved" : "Save tool"}
+      title={saved ? t("nav.saved") : t("nav.saveTool")}
+      aria-label={saved ? t("nav.saved") : t("nav.saveTool")}
       className={cn(
         "shrink-0",
         compact ? "h-9 w-9 gap-0 rounded-full px-0 sm:h-8 sm:w-auto sm:gap-2 sm:rounded-lg sm:px-3" : "gap-2",
@@ -121,7 +123,7 @@ export function FavoriteToolButton({
       )}
     >
       <Heart className={cn("h-4 w-4", saved && "fill-current")} aria-hidden="true" />
-      <span className={compact ? "sr-only sm:not-sr-only" : undefined}>{saved ? "Saved" : "Save tool"}</span>
+      <span className={compact ? "sr-only sm:not-sr-only" : undefined}>{saved ? t("nav.saved") : t("nav.saveTool")}</span>
     </AppButton>
   );
 }

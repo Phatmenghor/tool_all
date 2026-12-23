@@ -2,6 +2,7 @@
 
 /* Loads the tool's engine and runs it: live as you type for cheap tools, on Run for the rest. Same rules as the previous page, so results are identical. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { validateOptions, withDefaults, type OptionValues } from "@/components/tools/options-form";
 import type { ToolDetail } from "@/features/catalogs";
 import { createSmoothProgress } from "@/lib/progress";
@@ -42,13 +43,15 @@ export function useToolRunner(detail: ToolDetail, engine: ClientTool, shape: Too
     setStale(false);
   }, [tool.slug]);
 
-  const optReason = useMemo(() => validateOptions(fields, session.values), [fields, session.values]);
+  const { t, locale } = useOptionalI18n();
+  const vi = useMemo(() => ({ t, kh: locale === "kh" }), [t, locale]);
+  const optReason = useMemo(() => validateOptions(fields, session.values, vi), [fields, session.values, vi]);
   const tooLong = session.text.length > MAX_TEXT;
   const reason = optReason ?? missingFiles;
 
   const execute = useCallback(
     async (live: boolean) => {
-      const invalid = validateOptions(fields, session.values);
+      const invalid = validateOptions(fields, session.values, vi);
       if (invalid) {
         seq.current++;
         setOutput(null);
@@ -93,7 +96,7 @@ export function useToolRunner(detail: ToolDetail, engine: ClientTool, shape: Too
         }
       }
     },
-    [engine, fields, session.files, session.text, session.values],
+    [engine, fields, session.files, session.text, session.values, vi],
   );
 
   // Live mode: re-run shortly after every change; clear when there is nothing to run.
@@ -103,7 +106,7 @@ export function useToolRunner(detail: ToolDetail, engine: ClientTool, shape: Too
   useEffect(() => {
     if (!liveOn) return;
     const nothingToRun = hasFiles ? session.files.length === 0 : !engine.hideTextInput && !session.text.trim();
-    if (nothingToRun || validateOptions(fields, session.values) || tooLong) {
+    if (nothingToRun || validateOptions(fields, session.values, vi) || tooLong) {
       seq.current++;
       setOutput(null);
       setError(null);
@@ -112,7 +115,7 @@ export function useToolRunner(detail: ToolDetail, engine: ClientTool, shape: Too
     }
     const timer = window.setTimeout(() => void execute(true), liveDelay(session.text.length));
     return () => window.clearTimeout(timer);
-  }, [liveOn, engine.hideTextInput, hasFiles, fields, session.text, session.files.length, session.values, tooLong, execute]);
+  }, [liveOn, engine.hideTextInput, hasFiles, fields, session.text, session.files.length, session.values, tooLong, execute, vi]);
 
   // Manual mode: changing anything after a result marks it as out of date.
   const firstRender = useRef(true);

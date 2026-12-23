@@ -2,6 +2,7 @@
 
 /* Runs the tool's own engine on one image (or the whole set for a collage) a moment after every change, so the stage always shows the real result and its real size. */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { validateOptions, withDefaults, type OptionValues } from "@/components/tools/options-form";
 import type { OptionField } from "@/features/catalogs";
 import type { ClientTool } from "@/tools/types";
@@ -40,7 +41,8 @@ export function usePreviewRun({ engine, slug, fields, values, files, enabled, de
   const [state, setState] = useState<PreviewRun & { forFiles: string }>({ result: null, running: false, error: null, ms: null, forFiles: "" });
   const filesKey = useMemo(() => files.map(fileKey).join("|"), [files]);
   const seq = useRef(0);
-  const invalid = useMemo(() => validateOptions(fields, values), [fields, values]);
+  const { t, locale } = useOptionalI18n();
+  const invalid = useMemo(() => validateOptions(fields, values, { t, kh: locale === "kh" }), [fields, values, t, locale]);
   const key = useMemo(() => JSON.stringify([withDefaults(fields, values), files.map(fileKey)]), [fields, values, files]);
   const filesRef = useRef(files);
   filesRef.current = files;
