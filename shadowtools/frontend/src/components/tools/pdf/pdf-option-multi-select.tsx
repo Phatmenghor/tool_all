@@ -5,6 +5,7 @@ import { AppMultiSelect } from "@/components/custom";
 import { FieldShell } from "@/components/admin/entity-fields";
 import type { PdfToolOptionField } from "@/tools/pdf/catalog";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { localizeCatalogText } from "@/i18n/catalog-text";
 
 type Values = Record<string, unknown>;
 
@@ -30,7 +31,7 @@ export function PdfOptionMultiSelect({ options, values, disabled, onChange }: Pr
           optionIdPrefix="opt-"
           disabled={disabled}
           placeholder={t("toolUi.chooseSettings")}
-          options={toggles.map((c) => ({ value: c.key, label: c.label }))}
+          options={toggles.map((c) => ({ value: c.key, label: localizeCatalogText(t, c.label) }))}
           value={toggles.filter((c) => Boolean(values[c.key])).map((c) => c.key)}
           onChange={(next) => onChange(Object.fromEntries(toggles.map((c) => [c.key, next.includes(c.key)])))}
         />

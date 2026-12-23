@@ -6,6 +6,7 @@ import { AppCheckboxField, AppColorInput } from "@/components/custom";
 import { PdfOptionMultiSelect, isToggleOption } from "@/components/tools/pdf/pdf-option-multi-select";
 import { PositionFields } from "@/components/tools/pdf/position-fields";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { localizeCatalogText } from "@/i18n/catalog-text";
 import { numberPlaceholder } from "@/lib/option-defaults";
 import type { MigratedPdfToolConfig } from "@/tools/pdf";
 import { WATERMARK_STYLES, watermarkStyleById } from "@/tools/pdf/watermark-styles";
@@ -21,6 +22,7 @@ interface Props {
 /** Option form for a PDF tool. */
 export function PdfOptionsPanel({ config, values, effective, setValue, disabled }: Props) {
   const { t } = useOptionalI18n();
+  const L = <T extends string | undefined>(text: T) => localizeCatalogText(t, text);
   const watermark = Boolean(config.needsWatermarkStyles);
   const toggles = config.options.filter(isToggleOption);
 
@@ -51,7 +53,7 @@ export function PdfOptionsPanel({ config, values, effective, setValue, disabled 
           label={t("pdfws.watermarkStyle")}
           disabled={disabled}
           value={String(effective.styles ?? effective.style ?? "diagonal").split(",")[0]}
-          options={WATERMARK_STYLES.map((st) => ({ value: st.id, label: `${st.group} · ${st.label}` }))}
+          options={WATERMARK_STYLES.map((st) => ({ value: st.id, label: `${L(st.group)} · ${L(st.label)}` }))}
           onChange={(id) => setStyles([id])}
         />
       )}
@@ -64,11 +66,11 @@ export function PdfOptionsPanel({ config, values, effective, setValue, disabled 
             <SelectInput
               key={f.key}
               id={`opt-${f.key}`}
-              label={f.label}
+              label={L(f.label)}
               required={f.required}
               value={String(val ?? f.default ?? f.options[0]?.value ?? "")}
               disabled={disabled}
-              options={f.options}
+              options={f.options.map((o) => ({ ...o, label: L(o.label) }))}
               onChange={(v) => setValue({ [f.key]: v })}
             />
           );
@@ -83,7 +85,7 @@ export function PdfOptionsPanel({ config, values, effective, setValue, disabled 
             <AppCheckboxField
               key={f.key}
               id={`opt-${f.key}`}
-              label={f.label}
+              label={L(f.label)}
               required={f.required}
               checked={Boolean(val)}
               disabled={disabled}
@@ -96,25 +98,25 @@ export function PdfOptionsPanel({ config, values, effective, setValue, disabled 
             <TextArea
               key={f.key}
               id={`opt-${f.key}`}
-              label={f.label}
+              label={L(f.label)}
               required={f.required}
               rows={3}
               showCount={false}
               disabled={disabled}
               value={String(val ?? "")}
-              placeholder={f.placeholder}
+              placeholder={L(f.placeholder)}
               onChange={(v) => setValue({ [f.key]: v })}
             />
           );
         }
         if (f.type === "color") {
           return (
-            <FieldShell key={f.key} id={`opt-${f.key}`} label={f.label} required={f.required}>
+            <FieldShell key={f.key} id={`opt-${f.key}`} label={L(f.label)} required={f.required}>
               <AppColorInput
                 id={`opt-${f.key}`}
                 value={String(val ?? f.default ?? "#000000")}
                 disabled={disabled}
-                aria-label={f.label}
+                aria-label={L(f.label)}
                 onChange={(hex) => setValue({ [f.key]: hex })}
               />
             </FieldShell>
@@ -124,14 +126,14 @@ export function PdfOptionsPanel({ config, values, effective, setValue, disabled 
           <TextInput
             key={f.key}
             id={`opt-${f.key}`}
-            label={f.label}
+            label={L(f.label)}
             required={f.required}
             type={f.type === "number" ? "number" : f.key.toLowerCase().includes("password") ? "password" : "text"}
             min={f.min}
             max={f.max}
             value={String(val ?? "")}
-            placeholder={f.type === "number" ? numberPlaceholder(f.default, f.placeholder) : f.placeholder}
-            hint={f.help}
+            placeholder={f.type === "number" ? numberPlaceholder(f.default, f.placeholder) : L(f.placeholder)}
+            hint={L(f.help)}
             disabled={disabled}
             onChange={(v) => setValue({ [f.key]: f.type === "number" && v !== "" ? Number(v) : v })}
           />
