@@ -16,8 +16,6 @@ import { showToast } from "@/components/shared/common/show-toast";
 
 const IMAGE_RE = /\.(png|jpe?g|gif|webp|bmp|svg)$/i;
 export const MAX_GALLERY_ITEMS = 120;
-/** Archives bigger than this are not unpacked in the page (they are still downloadable and previewable in the modal). */
-export const MAX_GALLERY_BYTES = 60 * 1024 * 1024;
 
 export interface ArchiveItem { path: string; name: string; sizeBytes: number; blob: Blob; isImage: boolean; url?: string }
 

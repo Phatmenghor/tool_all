@@ -25,7 +25,6 @@ export function makeCtx(value: J, o: Opts, defaultRoot = "Root"): Ctx {
 }
 const rootCls = (c: Ctx): string => (c.m.root.k === "obj" ? c.m.root.name : c.m.root.k === "arr" ? "" : "");
 const need = (c: Ctx, what = "an object or a list of objects") => { if (!c.m.classes.length) throw E("NEED_OBJECT", `This generator needs ${what}. A single value such as a number has no fields to describe.`); };
-const camelStyle = (o: Opts): Style => ((o.str("naming", "camel") ?? "camel") as Style);
 
 // -------------------------------------------------------------------------------------------- TypeScript / JavaScript
 const tsType = (t: TRef, o: Opts): string => (t.k === "string" ? "string" : t.k === "int" || t.k === "float" ? "number" : t.k === "bool" ? "boolean" : t.k === "date" ? "string" : t.k === "any" ? (o.bool("unknown", false) ? "unknown" : "any") : t.k === "arr" ? (t.of.k === "obj" || t.of.k === "any" || /\|/.test(tsType(t.of, o)) ? `${tsType(t.of, o)}[]` : `${tsType(t.of, o)}[]`) : t.name);

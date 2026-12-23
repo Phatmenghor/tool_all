@@ -1,71 +1,50 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { Provider } from "react-redux";
-import { configureStore } from "@reduxjs/toolkit";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import accountReducer from "@/features/auth/account/store/slice/account-slice";
-import { ToolDetail, ToolStatus, PlanLimits } from "@/features/catalogs";
+import type { ToolDetail, ToolStatus } from "@/features/catalogs";
 
-// These tests cover the previous (legacy) client workspace page, which stays available as a fallback; the new workspace has its own tests under src/workspace/__tests__.
-vi.mock("@/workspace", () => ({ usesWorkspace: () => false, ToolWorkspaceHost: () => null }));
-
-
-const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
+// The shared workspace has its own tests under src/workspace/__tests__; here only the entry-point routing is checked.
+vi.mock("@/workspace", () => ({ ToolWorkspaceHost: () => <div data-testid="workspace-host" /> }));
 
 function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   return {
-    tool: { id: "1", code: "pdf_024", name: "Compress PDF", slug: "compress-pdf", catalogSlug: "pdf-tools", catalogName: "PDF Tools", strategy: "SERVER_WORKER", status: "IMPLEMENTED", usable: true, ...over },
+    tool: { id: "1", code: "pdf_024", name: "Compress PDF", slug: "compress-pdf", catalogSlug: "pdf-tools", catalogName: "PDF Tools", strategy: "CLIENT_SIDE", status: "IMPLEMENTED", usable: true, ...over },
     definition: { files: { label: "PDF files", accept: [".pdf"], min: 2, max: 20 }, options: [], output: "pdf" },
     canonicalUrl: "https://x.test/tools/pdf-tools/compress-pdf", version: "1.0.0", related: [],
   };
 }
 
-function renderTool(d: ToolDetail, limits: PlanLimits | null = LIMITS) {
-  const store = configureStore({ reducer: { account: accountReducer }, preloadedState: { account: { limits, favorites: [], favoritesLoaded: false, history: null, isHistoryLoading: true } } });
-  return render(<Provider store={store}><ToolWorkspace detail={d} /></Provider>);
-}
-
 describe("ToolWorkspace honesty", () => {
-  it.each<ToolStatus>(["PLANNED", "DESIGNED", "IN_PROGRESS"])("shows Coming soon and NO upload box for %s tools", (status) => {
-    renderTool(detail({ status, usable: false }));
+  it.each<ToolStatus>(["PLANNED", "DESIGNED", "IN_PROGRESS"])("shows Coming soon and no workspace for %s tools", (status) => {
+    render(<ToolWorkspace detail={detail({ status, usable: false })} />);
     expect(screen.getByText("This tool is coming soon")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /choose files/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /process file/i })).not.toBeInTheDocument();
+    expect(screen.queryByTestId("workspace-host")).not.toBeInTheDocument();
   });
 
-  it("explains BLOCKED tools instead of offering a broken upload", () => {
-    renderTool(detail({ status: "BLOCKED", usable: false }));
+  it("explains BLOCKED tools instead of offering a broken workspace", () => {
+    render(<ToolWorkspace detail={detail({ status: "BLOCKED", usable: false })} />);
     expect(screen.getByText("This tool is temporarily unavailable")).toBeInTheDocument();
-    expect(screen.getByText(/conversion component that is not enabled/)).toBeInTheDocument();
+    expect(screen.getByText(/needs a component that is not enabled/)).toBeInTheDocument();
+    expect(screen.queryByTestId("workspace-host")).not.toBeInTheDocument();
   });
 
-  it("shows unavailable (not coming soon) for an implemented tool whose worker is down", () => {
-    renderTool(detail({ status: "IMPLEMENTED", usable: false }));
+  it("shows unavailable (not coming soon) for an implemented tool that is not usable", () => {
+    render(<ToolWorkspace detail={detail({ status: "IMPLEMENTED", usable: false })} />);
     expect(screen.getByText("This tool is temporarily unavailable")).toBeInTheDocument();
   });
 });
 
 describe("ToolWorkspace for a working tool", () => {
-  it("shows the plan limits and the real upload rules", () => {
-    renderTool(detail());
-    expect(screen.getByText(/up to 15 MB · 50 pages/)).toBeInTheDocument();
-    expect(screen.getByText(/Up to 20 files · \.pdf · 15 MB each/)).toBeInTheDocument();
+  it("opens the shared workspace", () => {
+    render(<ToolWorkspace detail={detail()} />);
+    expect(screen.getByTestId("workspace-host")).toBeInTheDocument();
   });
+});
 
-  it("keeps the action disabled and says why until enough files are added", () => {
-    renderTool(detail());
-    expect(screen.getByRole("button", { name: "Process file" })).toBeDisabled();
-    expect(screen.getByText("Add at least 2 files to continue")).toBeInTheDocument();
+describe("ToolWorkspace previewMode", () => {
+  it("renders the real workspace for a PLANNED, non-usable tool", () => {
+    render(<ToolWorkspace detail={detail({ status: "PLANNED", usable: false })} previewMode />);
+    expect(screen.queryByText("This tool is coming soon")).not.toBeInTheDocument();
+    expect(screen.getByTestId("workspace-host")).toBeInTheDocument();
   });
-
-  it("renders non-file client workspace for CLIENT_SIDE tools", () => {
-    const clientDetail: ToolDetail = {
-      ...detail({ slug: "json-formatter", strategy: "CLIENT_SIDE", engineCode: "json-formatter" }),
-      definition: { files: null, options: [], output: "text" },
-    };
-    renderTool(clientDetail);
-    expect(screen.getByText(/Runs locally in your browser/i)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Process file" })).not.toBeInTheDocument();
-  });
-
 });

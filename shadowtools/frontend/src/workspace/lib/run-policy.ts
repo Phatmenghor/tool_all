@@ -1,4 +1,4 @@
-/* When a tool runs by itself (live) and when it needs an explicit Run. One place, shared by the new workspace and the legacy page. */
+/* When a tool runs by itself (live) and when it needs an explicit Run. One place, shared by the workspace. */
 
 /** Tools that answer instantly and keep nothing secret or random: results update as you type, with no Run click. */
 export const LIVE_RUN_SLUGS = new Set([

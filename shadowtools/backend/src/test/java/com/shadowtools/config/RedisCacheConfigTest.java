@@ -35,7 +35,7 @@ class RedisCacheConfigTest {
                 "Cat A",
                 "Table2",
                 "Short text",
-                "WORKER",
+                "CLIENT_SIDE",
                 "engine-" + slug,
                 ToolStatus.READY,
                 true,

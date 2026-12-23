@@ -1,13 +1,8 @@
-import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen, waitFor, fireEvent } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
 import { I18nPreviewScope } from "@/context/i18n-provider";
 import { OptionsForm } from "@/components/tools/options-form";
-import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
-import type { OptionField, ToolDetail } from "@/features/catalogs";
-
-vi.mock("@/tools/registry", () => ({
-  loadClientTool: vi.fn(async () => ({ run: async () => ({ text: "" }), examples: [{ label: "Engine example", text: "engine" }], inputLabel: "Engine label", inputPlaceholder: "Engine placeholder" })),
-}));
+import type { OptionField } from "@/features/catalogs";
 
 const FIELDS: OptionField[] = [
   { name: "text", label: "Text", labelKh: "អត្ថបទ", type: "text", placeholder: "Type", placeholderKh: "វាយ", help: "Help", helpKh: "ជំនួយ", example: "ex", exampleKh: "ឧ" },
@@ -26,41 +21,5 @@ describe("OptionsForm bilingual", () => {
     expect(screen.getByText("Text")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("Type")).toBeInTheDocument();
     expect(screen.queryByText("អត្ថបទ")).toBeNull();
-  });
-});
-
-const detail = (slug: string, workspace?: ToolDetail["definition"]["workspace"]): ToolDetail =>
-  ({
-    tool: { id: slug, slug, name: slug, strategy: "CLIENT_JS", engineCode: slug, status: "IMPLEMENTED" },
-    definition: { files: null, options: [], workspace },
-    related: [],
-  }) as unknown as ToolDetail;
-
-describe("ClientToolWorkspace database-first copy", () => {
-  beforeEach(() => vi.clearAllMocks());
-  const ws = {
-    inputLabelEn: "DB label", inputLabelKh: "ស្លាក DB", inputPlaceholderEn: "DB placeholder", inputPlaceholderKh: "ជំនួស DB",
-    examples: [{ label: "DB example", labelKh: "ឧទាហរណ៍ DB", text: "from db" }],
-  };
-  it("uses definition.workspace in English, then Khmer, before the engine strings", async () => {
-    const { unmount } = render(<I18nPreviewScope locale="en"><ClientToolWorkspace detail={detail("t1", ws)} /></I18nPreviewScope>);
-    await waitFor(() => expect(screen.getByLabelText("DB label")).toBeInTheDocument());
-    expect(screen.getByPlaceholderText("DB placeholder")).toBeInTheDocument();
-    expect(screen.getByText("DB example")).toBeInTheDocument();
-    expect(screen.queryByText("Engine example")).toBeNull();
-    unmount();
-    render(<I18nPreviewScope locale="kh"><ClientToolWorkspace detail={detail("t1", ws)} /></I18nPreviewScope>);
-    await waitFor(() => expect(screen.getByLabelText("ស្លាក DB")).toBeInTheDocument());
-    expect(screen.getByPlaceholderText("ជំនួស DB")).toBeInTheDocument();
-    expect(screen.getByText("ឧទាហរណ៍ DB")).toBeInTheDocument();
-  });
-  it("falls back to the engine strings when the database has none, and resets state when the slug changes", async () => {
-    const { rerender } = render(<I18nPreviewScope locale="en"><ClientToolWorkspace detail={detail("a")} /></I18nPreviewScope>);
-    await waitFor(() => expect(screen.getByLabelText("Engine label")).toBeInTheDocument());
-    const box = screen.getByLabelText("Engine label") as HTMLTextAreaElement;
-    fireEvent.change(box, { target: { value: "typed" } });
-    expect(box.value).toBe("typed");
-    rerender(<I18nPreviewScope locale="en"><ClientToolWorkspace detail={detail("b")} /></I18nPreviewScope>);
-    await waitFor(() => expect((screen.getByLabelText("Engine label") as HTMLTextAreaElement).value).toBe(""));
   });
 });

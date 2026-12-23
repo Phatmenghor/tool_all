@@ -15,7 +15,7 @@ export const DEFAULT_PAGE_SIZE_OPTIONS = [5, 10, 15, 25, 50, 100];
 /** The page-size selector only appears once there are at least this many rows in total. */
 export const PAGE_SIZE_MIN_TOTAL = 5;
 
-export interface TableColumn<T = any> {
+export interface TableColumn<T = unknown> {
   key: string;
   label: string;
   className?: string;
@@ -30,7 +30,7 @@ export interface TableColumn<T = any> {
   sortField?: string;
 }
 
-interface DataTableWithPaginationProps<T = any> {
+interface DataTableWithPaginationProps<T = unknown> {
   data: T[] | null;
   columns: TableColumn<T>[];
   /** Eye action on every row that opens a detail dialog (default on). */
@@ -78,7 +78,7 @@ interface DataTableWithPaginationProps<T = any> {
   showPagination?: boolean;
 }
 
-export function DataTableWithPagination<T = any>({
+export function DataTableWithPagination<T = unknown>({
   data,
   columns: baseColumns,
   viewable = true,

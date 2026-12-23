@@ -234,7 +234,6 @@ const prisma: Fn = (o) => {
 const openapi: Fn = (o) => {
   const { value } = readJson(o); const c = makeCtx(value, o, "Root");
   if (!c.m.classes.length) throw E("NEED_OBJECT", "This generator needs an object or a list of objects.");
-  const classes = new Map(c.m.classes.map((cl) => [cl.name, cl]));
   const t2 = (t: TRef, nullable: boolean): J => { let s: JObj; if (t.k === "string") s = { type: "string" }; else if (t.k === "date") s = { type: "string", format: "date-time" }; else if (t.k === "int") s = { type: "integer", format: "int64" }; else if (t.k === "float") s = { type: "number" }; else if (t.k === "bool") s = { type: "boolean" }; else if (t.k === "any") return {}; else if (t.k === "arr") s = { type: "array", items: t2(t.of, false) }; else return nullable ? { allOf: [{ $ref: `#/components/schemas/${t.name}` }], nullable: true } : { $ref: `#/components/schemas/${t.name}` }; if (nullable) s.nullable = true; return s; };
   const schemas: JObj = {};
   for (const cl of c.m.classes) { const props: JObj = {}; for (const f of cl.fields) Object.defineProperty(props, f.key, { value: t2(f.type, f.nullable), enumerable: true, writable: true, configurable: true }); const req = cl.fields.filter((f) => !f.optional).map((f) => f.key); schemas[cl.name] = { type: "object", properties: props, ...(req.length ? { required: req } : {}) }; }

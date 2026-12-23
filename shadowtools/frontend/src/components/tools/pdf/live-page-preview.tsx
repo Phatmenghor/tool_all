@@ -5,7 +5,7 @@
 import { ChevronLeft, ChevronRight, Grid3X3, Loader2, RotateCcw, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppButton, AppInput, AppSegmentBar } from "@/components/custom";
-import { usePdfPagePreview } from "@/components/tools/pdf/image-placer";
+import { usePdfPagePreview } from "@/components/tools/pdf/use-pdf-page-preview";
 import { OverlaySvg, measureText } from "@/components/tools/pdf/overlay-svg";
 import type { OverlayOp } from "@/tools/pdf/watermark-styles";
 import { cn } from "@/lib/utils";

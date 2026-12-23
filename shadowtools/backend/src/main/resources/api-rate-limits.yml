@@ -78,7 +78,6 @@ app:
       "[GET /api/v1/public/tools/recent]": {requests: 240, seconds: 60}
       "[GET /api/v1/public/tools/{slug}]": {requests: 240, seconds: 60}
       "[GET /api/v1/public/sitemap]": {requests: 240, seconds: 60}
-      "[GET /api/v1/public/limits]": {requests: 240, seconds: 60}
 
       # ToolContentController
       "[GET /api/v1/public/catalogs/{slug}/groups]": {requests: 240, seconds: 60}

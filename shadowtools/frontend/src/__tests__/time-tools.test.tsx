@@ -1,8 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { ResultPanel } from "@/components/tools/result-panel";
+import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { JobResponse, ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -13,19 +12,8 @@ import { qrGroupOf } from "@/lib/qr-tools";
 import { calcGroupOf } from "@/lib/calc-tools";
 import { TIME_GROUPS, TIME_TOOL_SLUGS, timeExtraKey, timeGroupOf } from "@/lib/time-tools";
 import { toolVisual } from "@/lib/tool-visual";
-import { axiosClient } from "@/utils/axios";
-
-vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn() } }));
 
 const SLUGS = Object.values(TIME_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-
-const def = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: null,
-  options: [{ name: "dateTime", label: "Date and time", type: "text", default: "2026-12-04 09:00" }],
-  output: "json",
-  ...over,
-});
 
 describe("Date & Time Tools classification", () => {
   it("has exactly 30 unique slugs across three groups", () => {
@@ -86,17 +74,14 @@ describe("Date & Time Tools icons", () => {
 });
 
 describe("Date & Time Tools result panel", () => {
-  const job = (over: Partial<JobResponse>): JobResponse => ({ id: "j", tool: "timezone-converter", status: "SUCCEEDED", filename: "r.json", downloadUrl: "/d/1", ...over }) as JobResponse;
+  const report = (slug: string, data: Record<string, unknown>) => render(<KeyValueReport data={data} {...reportStyleFor(slug)} />);
 
   it("shows the answer as a headline, readable names, Yes/No and a timezone table", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({
-      data: {
+    report("timezone-converter", {
         answer: "2026-12-04 09:00 in Asia/Phnom_Penh is 2026-12-03 21:00 in America/New_York", utc: "2026-12-04 02:00", fromOffset: "UTC+07:00", happensTwice: false,
         usWeek: 49, isoWeek: 49, time24: "18:30",
         conversions: [{ zone: "America/New_York", localTime: "2026-12-03 21:00", dayShift: "previous day" }, { zone: "Asia/Tokyo", localTime: "2026-12-04 11:00", dayShift: "same day" }],
-      },
-    });
-    render(<ResultPanel result={job({})} isJson isText={false} />);
+      });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("America/New_York");
     expect(screen.getByText("Happens twice")).toBeTruthy();
     expect(screen.getByText("No")).toBeTruthy();
@@ -110,10 +95,7 @@ describe("Date & Time Tools result panel", () => {
   });
 
   it("shows a calendar grid with day names as columns", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({
-      data: { answer: "December 2026", calendar: [{ week: "2026-W49", Mon: "", Tue: 1, Wed: 2 }, { week: "2026-W50", Mon: 7, Tue: 8, Wed: 9 }] },
-    });
-    render(<ResultPanel result={job({ tool: "monthly-calendar-generator" })} isJson isText={false} />);
+    report("monthly-calendar-generator", { answer: "December 2026", calendar: [{ week: "2026-W49", Mon: "", Tue: 1, Wed: 2 }, { week: "2026-W50", Mon: 7, Tue: 8, Wed: 9 }] });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("December 2026");
     expect(screen.getByRole("columnheader", { name: "Mon" })).toBeTruthy();
     expect(screen.getByRole("columnheader", { name: "Week" })).toBeTruthy();
@@ -121,14 +103,11 @@ describe("Date & Time Tools result panel", () => {
   });
 
   it("shows the new schedule, sorter and season tables with readable headers", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({
-      data: {
+    report("work-schedule-block-builder", {
         answer: "4 work blocks from 09:00 to 12:50", workMinutes: 150, breakMinutes: 20, totalHours: 2.83, percentElapsed: 50.01, duplicatesRemoved: 1, toIsAhead: true, marchEquinoxUtc: "2026-03-20 14:45",
         schedule: [{ no: 1, type: "Work 1", start: "09:00", end: "09:50", minutes: 50 }, { no: 2, type: "Break", start: "09:50", end: "10:00", minutes: 10 }],
         events: [{ event: "March equinox", utc: "2026-03-20 14:45", northernHemisphere: "Spring starts" }],
-      },
-    });
-    render(<ResultPanel result={job({ tool: "work-schedule-block-builder" })} isJson isText={false} />);
+      });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("4 work blocks");
     expect(screen.getByText("Work minutes")).toBeTruthy();
     expect(screen.getByText("To is ahead")).toBeTruthy();
@@ -139,8 +118,7 @@ describe("Date & Time Tools result panel", () => {
   });
 
   it("leaves other suites' JSON reports exactly as they were", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({ data: { answer: "x", valid: true, rows: [{ colName: 1 }] } });
-    render(<ResultPanel result={job({ tool: "validate-csv-structure" })} isJson isText={false} />);
+    report("validate-csv-structure", { answer: "x", valid: true, rows: [{ colName: 1 }] });
     expect(await screen.findByText("true")).toBeTruthy();
     expect(screen.queryByLabelText("Answer")).toBeNull();
     expect(screen.getByRole("columnheader", { name: "colName" })).toBeTruthy();

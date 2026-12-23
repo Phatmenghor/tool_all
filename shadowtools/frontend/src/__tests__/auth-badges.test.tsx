@@ -4,15 +4,16 @@ import { render, screen } from "@testing-library/react";
 vi.mock("@/features/auth/store/state/auth-state", () => ({ useAuthState: () => ({ dispatch: vi.fn(), currentUser: null }) }));
 
 import { usersTableColumns } from "@/components/tables/users-table";
+import type { AdminUserResponseModel } from "@/features/auth/users/store/models/response/users-response";
 import { UserDetailModal } from "@/features/auth/users/components/user-detail-modal";
 import { SignInSecuritySummary } from "@/components/profile/profile-forms";
 
-const base = { id: "1", email: "a@b.com", fullName: "Ann", role: "USER", status: "ACTIVE", adminAccess: false } as any;
-const google = { ...base, authProvider: "GOOGLE", emailVerified: true, hasPassword: false, googleLinked: true };
-const local = { ...base, authProvider: "LOCAL", emailVerified: false, hasPassword: true, googleLinked: false };
-const both = { ...base, authProvider: "BOTH", emailVerified: true, hasPassword: true, googleLinked: true };
+const base = { id: "1", email: "a@b.com", fullName: "Ann", role: "USER", status: "ACTIVE", adminAccess: false } as unknown as AdminUserResponseModel;
+const google = { ...base, authProvider: "GOOGLE" as const, emailVerified: true, hasPassword: false, googleLinked: true };
+const local = { ...base, authProvider: "LOCAL" as const, emailVerified: false, hasPassword: true, googleLinked: false };
+const both = { ...base, authProvider: "BOTH" as const, emailVerified: true, hasPassword: true, googleLinked: true };
 
-function cell(user: any, key: string) {
+function cell(user: AdminUserResponseModel, key: string) {
   const cols = usersTableColumns({ data: null, handlers: { handleEdit: vi.fn(), handleDelete: vi.fn(), handleResetPassword: vi.fn() } });
   return cols.find((c) => c.key === key)!.render!(user, 0);
 }

@@ -2,16 +2,21 @@
 
 Legend: `[ ]` not started, `[~]` new UI built, `[x]` new UI + tested in browser (desktop/tablet/phone, EN/KH, light/dark).
 
+Status notes (2026-12-23):
+- Headless sweep: all 291 client tools load in the shared workspace at desktop and phone width with no console errors. That proves "opens and renders", not that every option and result was exercised, so a tool is `[x]` only where a family agent also checked it in the browser; the rest stay `[~]`.
+- Platform items are `[~]` where the code and its automated tests exist (backend module + tests, frontend hooks + tests) but the whole flow has not been walked through in the browser; they are not `[x]` until it has.
+- Cleanup: the worker service, `processing_jobs` table (V55), job endpoints, `ResultPanel`, `ClientToolWorkspace`, `BatchPdfTool`, `ui-registry` and the frontend `limits` state are removed. Still open: old `seed-history` JSON files (history only), the `legacy` flag in `ToolScreen` (kept until the screen tests that assert on it are updated), and the engine/catalog files that were ported from the worker keep "matches the former worker" comments on purpose (golden parity tests).
+
 ## Platform and cross-cutting
 
-- [ ] Wave 0: workspace platform (shell, panels, options popover, focus mode, mobile sheet, state, share link, history, recent, send-to-tool)
-- [ ] Tool usage tracking: backend module, V54 migration, public track endpoint (dedupe, guests+users, no private data)
-- [ ] Tool usage logs CRUD (body-based) + stats endpoints
-- [ ] Admin portal: Tool Usage Logs management + real dashboard stats
-- [ ] Popular / trending tools from real usage
-- [ ] Favorites, recent tools, result history, remembered options/layout
-- [ ] Cleanup: remove worker service, jobs module, engine registry, stale seeds, unused endpoints and dependencies
-- [ ] Dependency upgrades (verified)
+- [~] Wave 0: workspace platform (shell, panels, options popover, focus mode, mobile sheet, state, share link, history, recent, send-to-tool)
+- [~] Tool usage tracking: backend module, V54 migration, public track endpoint (dedupe, guests+users, no private data)
+- [~] Tool usage logs CRUD (body-based) + stats endpoints
+- [~] Admin portal: Tool Usage Logs management + real dashboard stats
+- [~] Popular / trending tools from real usage
+- [~] Favorites, recent tools, result history, remembered options/layout
+- [~] Cleanup: remove worker service, jobs module, engine registry, stale seeds, unused endpoints and dependencies
+- [~] Dependency upgrades (frontend ranges updated; full browser verification still open)
 - [ ] Final verification: all 292 tools in browser, all test suites, builds, logs
 
 ## Wave 1: data-csv-tools (6)
@@ -48,7 +53,7 @@ Legend: `[ ]` not started, `[~]` new UI built, `[x]` new UI + tested in browser 
 - [~] `lorem-ipsum-generator` Lorem Ipsum Generator
 - [~] `unix-timestamp-converter` Unix Timestamp Converter
 - [~] `cron-expression-parser` Cron Expression Parser
-- [ ] `free-api` Free REST API Playground
+- [~] `free-api` Free REST API Playground (Docs and Playground checked at desktop and phone, EN/KH, light/dark; not tablet, signed-in key flows or admin panel)
 
 ## Wave 1: json-tools (144)
 
@@ -313,43 +318,43 @@ Legend: `[ ]` not started, `[~]` new UI built, `[x]` new UI + tested in browser 
 
 ## Wave 4: image-tools (16)
 
-- [ ] `jpg-to-png` JPG to PNG
-- [ ] `png-to-jpg` PNG to JPG
-- [ ] `webp-to-png` WebP to PNG
-- [ ] `png-to-webp` PNG to WebP
-- [ ] `webp-to-jpg` WebP to JPG
-- [ ] `jpg-to-webp` JPG to WebP
-- [ ] `heic-to-jpg` HEIC to JPG
-- [ ] `svg-to-png` SVG to PNG
-- [ ] `ico-converter` ICO Converter
-- [ ] `compress-image` Compress Image
-- [ ] `resize-image` Resize Image
-- [ ] `crop-image` Crop Image
-- [ ] `image-editor` Image Editor & Filters
-- [ ] `watermark-image` Watermark Image
-- [ ] `image-collage-maker` Image Collage Maker
-- [ ] `strip-image-metadata` Strip Image Metadata
+- [~] `jpg-to-png` JPG to PNG
+- [~] `png-to-jpg` PNG to JPG
+- [~] `webp-to-png` WebP to PNG
+- [~] `png-to-webp` PNG to WebP
+- [~] `webp-to-jpg` WebP to JPG
+- [~] `jpg-to-webp` JPG to WebP
+- [~] `heic-to-jpg` HEIC to JPG
+- [~] `svg-to-png` SVG to PNG
+- [~] `ico-converter` ICO Converter
+- [~] `compress-image` Compress Image
+- [~] `resize-image` Resize Image
+- [~] `crop-image` Crop Image
+- [~] `image-editor` Image Editor & Filters
+- [~] `watermark-image` Watermark Image
+- [~] `image-collage-maker` Image Collage Maker
+- [~] `strip-image-metadata` Strip Image Metadata
 
 ## Wave 5: audio-tools (8)
 
-- [ ] `audio-format-converter` Audio Format Converter
-- [ ] `audio-trimmer-cutter` Audio Trimmer & Cutter
-- [ ] `audio-merger-joiner` Audio Merger & Joiner
-- [ ] `audio-compressor-size-reducer` Audio Compressor & Size Reducer
-- [ ] `audio-volume-normalizer-booster` Audio Volume Normalizer & Booster
-- [ ] `audio-speed-pitch-changer` Audio Speed & Pitch Changer
-- [ ] `audio-ringtone-maker` Ringtone Maker
-- [ ] `audio-noise-reduction-highpass-filter` Audio Noise Reduction & Filter
+- [~] `audio-format-converter` Audio Format Converter
+- [~] `audio-trimmer-cutter` Audio Trimmer & Cutter
+- [~] `audio-merger-joiner` Audio Merger & Joiner
+- [~] `audio-compressor-size-reducer` Audio Compressor & Size Reducer
+- [~] `audio-volume-normalizer-booster` Audio Volume Normalizer & Booster
+- [~] `audio-speed-pitch-changer` Audio Speed & Pitch Changer
+- [~] `audio-ringtone-maker` Ringtone Maker
+- [~] `audio-noise-reduction-highpass-filter` Audio Noise Reduction & Filter
 
 ## Wave 5: video-tools (10)
 
-- [ ] `video-format-converter` Video Format Converter
-- [ ] `video-compressor-target-size` Video Compressor & Target Size
-- [ ] `video-trimmer-cutter` Video Trimmer & Cutter
-- [ ] `video-merger-concatenator` Video Merger & Concatenator
-- [ ] `video-resizer-aspect-ratio-cropper` Video Resizer & Aspect Ratio Cropper
-- [ ] `video-to-audio-extractor` Video to Audio Extractor
-- [ ] `video-mute-remove-audio` Video Mute & Remove Audio
-- [ ] `video-to-gif-converter` Video to GIF Converter
-- [ ] `video-speed-changer` Video Speed Changer
-- [ ] `video-rotate-flip-editor` Video Rotate & Flip Editor
+- [~] `video-format-converter` Video Format Converter
+- [~] `video-compressor-target-size` Video Compressor & Target Size
+- [~] `video-trimmer-cutter` Video Trimmer & Cutter
+- [~] `video-merger-concatenator` Video Merger & Concatenator
+- [~] `video-resizer-aspect-ratio-cropper` Video Resizer & Aspect Ratio Cropper
+- [~] `video-to-audio-extractor` Video to Audio Extractor
+- [~] `video-mute-remove-audio` Video Mute & Remove Audio
+- [~] `video-to-gif-converter` Video to GIF Converter
+- [~] `video-speed-changer` Video Speed Changer
+- [~] `video-rotate-flip-editor` Video Rotate & Flip Editor

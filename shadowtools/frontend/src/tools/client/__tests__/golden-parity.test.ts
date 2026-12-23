@@ -1,5 +1,5 @@
-/* Server parity for every catalog-level browser migration.
- * Each `src/tools/client/<folder>/__tests__/golden.json` is produced by the REAL Python worker:
+/* Parity of every catalog-level browser engine with the former Python worker (removed; git tag `worker-final`).
+ * Each `src/tools/client/<folder>/__tests__/golden.json` was produced by the REAL Python worker:
  *   cd shadowtools-worker && python scripts/export_client_golden.py --catalog <catalog/x.json> <golden.json> [--extra <extra-cases.json>]
  * Every case must give the same JSON report / text / file type, or the same error code and message, in the browser.
  * Cases marked `volatile` (random or clock-based answers) are compared by shape only. */
@@ -22,7 +22,7 @@ type Case = {
   error?: { code: string; message: string };
   volatile?: boolean;
 };
-/** Tools checked by their own test: a 1 MB photo is too big for a golden file, and slide drawing needs a real browser (no Python worker twin). */
+/** Tools checked by their own test: a 1 MB photo is too big for a golden file, and slide drawing needs a real browser (no worker twin). */
 const OWN_TEST = new Set(["heic-to-jpg", "jwt-generator", "powerpoint-to-images"]);
 type Golden = { catalog: ClientCatalog; generatedAt: string; cases: Case[] };
 

@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { AppFontStyleInput } from "@/components/custom/app-font-style-input";
-import { HeaderFooterFields } from "@/components/tools/pdf/header-footer-fields";
 
 const defaults = { size: 10, color: "#3f3f46" };
 
@@ -34,21 +33,5 @@ describe("AppFontStyleInput", () => {
     render(<AppFontStyleInput id="s" value={{ size: 2, color: "" }} defaults={defaults} min={6} onChange={onChange} />);
     fireEvent.blur(screen.getByTestId("s-size"));
     expect(onChange).toHaveBeenLastCalledWith({ size: 6, color: "" });
-  });
-});
-
-describe("HeaderFooterFields", () => {
-  it("edits a text and its own style under the right keys", () => {
-    const onChange = vi.fn();
-    render(<HeaderFooterFields values={{ footerCenter: "Page {page}" }} defaults={defaults} onChange={onChange} />);
-    expect(screen.getByLabelText("Center", { selector: "#opt-footerCenter" })).toHaveValue("Page {page}");
-    fireEvent.change(document.getElementById("opt-headerLeft")!, { target: { value: "Acme" } });
-    expect(onChange).toHaveBeenLastCalledWith({ headerLeft: "Acme" });
-    fireEvent.change(screen.getByTestId("opt-footerRight-size"), { target: { value: "14" } });
-    expect(onChange).toHaveBeenLastCalledWith({ footerRightSize: 14, footerRightColor: "", footerRightBold: "" });
-    fireEvent.change(screen.getByTestId("opt-default-size"), { target: { value: "12" } });
-    expect(onChange).toHaveBeenLastCalledWith({ fontSize: 12, colorHex: "#3f3f46", bold: false });
-    fireEvent.click(screen.getByTestId("opt-default-bold"));
-    expect(onChange).toHaveBeenLastCalledWith({ fontSize: "", colorHex: "#3f3f46", bold: true });
   });
 });

@@ -6,7 +6,7 @@ import { useCallback, useMemo, useState } from "react";
 import { AppAlert, AppAlertTitle, AppDownloadMenu } from "@/components/custom";
 import { DevResultView, STRUCTURED_REPORT_SLUGS } from "@/components/tools/dev-timestamp-assist";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
-import { KeyValueReport, reportStyleFor } from "@/components/tools/result-panel";
+import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
 import { cn } from "@/lib/utils";

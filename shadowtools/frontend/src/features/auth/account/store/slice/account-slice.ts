@@ -1,6 +1,6 @@
 /** Redux slice for account state. */
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { ToolSummary, PlanLimits } from "@/features/catalogs";
+import { ToolSummary } from "@/features/catalogs";
 import {
   addFavoriteToolService,
   fetchFavoriteIdsService,
@@ -8,13 +8,11 @@ import {
 } from "../thunks/account-thunks";
 
 interface AccountState {
-  limits: PlanLimits | null;
   favorites: ToolSummary[];
   favoritesLoaded: boolean;
 }
 
 const initialState: AccountState = {
-  limits: null,
   favorites: [],
   favoritesLoaded: false,
 };

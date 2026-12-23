@@ -46,7 +46,10 @@ type Thunk<Arg = any, Ret = any> = AsyncThunk<Ret, Arg, any>;
 export interface CrudThunks<T> {
   fetchAll: Thunk;
   fetchById?: Thunk<string, T>;
+  // `any` arguments: a thunk with a narrower argument type must stay assignable (parameter contravariance).
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   create?: Thunk<any, T>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   update?: Thunk<any, T>;
   remove?: Thunk<string, T>;
 }

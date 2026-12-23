@@ -11,7 +11,6 @@ import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { ToolContentPayload, ToolDetailsSection } from "@/components/site/tool-details-section";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import { API_ENDPOINTS } from "@/constants/api/endpoints";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { I18nPreviewScope, useOptionalI18n } from "@/context/i18n-provider";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
@@ -109,7 +108,7 @@ export default function AdminToolPreviewPage() {
             <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">{tool.catalogName}</span>
           </AppCard>
 
-          <ToolWorkspace key={tool.slug} detail={detail} previewMode submitEndpoint={API_ENDPOINTS.ADMIN.TOOL_PREVIEW_JOBS} engineAvailable={preview.engineAvailable} />
+          <ToolWorkspace key={tool.slug} detail={detail} previewMode />
 
           <ToolDetailsSection locale={lang} definition={detail.definition} content={preview.content as unknown as ToolContentPayload} />
         </div>

@@ -5,7 +5,7 @@
 import { Loader2, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppButton, AppInput, AppSegmentBar, AppSelect, AppSlider, AppSwatchPicker } from "@/components/custom";
-import { usePdfPagePreview, clamp } from "@/components/tools/pdf/image-placer";
+import { usePdfPagePreview, clamp } from "@/components/tools/pdf/use-pdf-page-preview";
 import { INK_COLORS, SIGN_FONTS, drawStrokes, imageRatio, strokesToPng, textToPng, type SignStamp, type SigStroke } from "@/components/tools/pdf/signature-utils";
 import { cn } from "@/lib/utils";
 

@@ -1,6 +1,6 @@
 # Tool workspace (frontend)
 
-Every browser-only tool (`strategy = CLIENT_SIDE`) opens in one shared full-screen workspace.
+Every tool (all run in the browser, `strategy = CLIENT_SIDE`; the free-api playground is the one exception) opens in one shared full-screen workspace. There is no server upload path or job polling in the frontend any more.
 Code: `shadowtools/frontend/src/workspace/`. Tests: `src/workspace/__tests__/`.
 
 ## What a visitor gets
@@ -34,13 +34,12 @@ registerToolScreen("json-to-typescript", {                                   // 
   inputLanguage: "json", outputLanguage: "typescript",                       // syntax tint
   panels: { output: (p) => <MyResult {...p} /> },                            // replace one panel
   // Layout: (p) => <Whole {...p} />,   // or replace the whole layout
-  // legacy: true,                      // fall back to the previous page
 });
 ```
-`ToolScreen`: `layout`, `Layout`, `panels.{input,output,options}`, `basicOptions`, `inputLanguage`, `outputLanguage`, `live`, `legacy`. Catalog and tool screens merge (panels one by one).
+`ToolScreen`: `layout`, `Layout`, `panels.{input,output,options}`, `basicOptions`, `inputLanguage`, `outputLanguage`, `live`. (`legacy` still exists in the type but does nothing: there is no previous page to fall back to.) Catalog and tool screens merge (panels one by one).
 Custom panels get `LayoutProps` (`detail, engine, shape, session, runner, examples, onSample, applyExample, screen, previewMode`). Reusable parts are exported from `@/workspace`: `WorkspaceShell`, `ResizablePanels`, `OptionsPopover`, `PaneFrame`/`PaneButton`, `InputEditor`, `ResultPane`, `BatchResults`, `RunBar`, `CodeEditor`, `CodeView`, `TreeView`, `TableView`, `DiffView`, `FilePreview`, `registerSendTargets`.
 Send-to targets: `registerSendTargets("json" | "text", [{ slug, label }])`; the receiving tool is filled automatically.
-Custom UIs registered in `src/tools/ui-registry.tsx` (the migrated PDF tools) still take precedence; the PDF/image/media families replace them by registering a screen and removing the entry.
+There is no separate per-tool UI registry any more: every tool, PDF, image and media included, is a screen in this workspace (`screens/*.ts`).
 
 ## Tracking
 `ToolOpenTracker` (placed once in `components/site/tool-page.tsx`) -> `useToolOpenTracking(slug)` -> `POST /api/v1/public/tool-usage/track` body `{ "toolSlug", "openId" }`. One request per intentional open: waits until the tab is visible and idle (prefetch/prerender never count), de-duplicates StrictMode/re-render/reload within 2 s (memory + sessionStorage), no client retry (the server must treat `openId` as idempotent), `keepalive` fetch, Bearer token when signed in, failures ignored. Sends nothing else: no inputs, files or results. Admin previews do not mount it.
@@ -49,4 +48,4 @@ Custom UIs registered in `src/tools/ui-registry.tsx` (the migrated PDF tools) st
 Redux slice `workspace` (`state/workspace-slice.ts`), saved to `localStorage["st.workspace.v1"]` (`state/persist.ts`, focus mode is never saved). Hooks: `useWorkspaceStorage`, `useToolLayout`.
 
 ## Verifying
-`npx tsc --noEmit`, `npx vitest run`, and `next dev --webpack -p 3100` (Turbopack cannot follow a symlinked `node_modules` in a worktree). Legacy page tests mock `@/workspace` (`usesWorkspace -> false`).
+`npx tsc --noEmit`, `npx vitest run`, and `next dev --webpack -p 3100` (Turbopack cannot follow a symlinked `node_modules` in a worktree). `components/tools/tool-workspace.tsx` is only the entry point (Coming soon / unavailable notice, then `ToolWorkspaceHost`); tests that render it mock `@/workspace`.
