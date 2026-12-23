@@ -5,17 +5,18 @@ import { CEIL, D, FLOOR, HALF_EVEN, amount, dec, integral, money as M, need, num
 import { Fraction } from "../shared/fraction";
 import { PyRandom, SecureRandom, randint, sampleRange, type BitSource } from "../shared/py-random";
 import { formatG } from "./expression";
+import { runtimeT } from "@/i18n/runtime";
 
 const LB = new D("0.45359237");
 const IN = new D("2.54");
-const tooBig = () => new ClientToolError("NUMBER_TOO_LARGE", "The numbers are too large or too complicated to calculate safely.");
+const tooBig = () => new ClientToolError("NUMBER_TOO_LARGE", runtimeT("engineErrors.calc.theNumbersAreTooLarge"));
 
 // ------------------------------------------------------------------------------------------------- body maths
 function body(o: Options): { units: "metric" | "imperial"; w: Dec; h: Dec } {
   const units = choice(o, "units", ["metric", "imperial"] as const, "metric");
   let w = need(dec(o, "weight", { label: "the weight", positive: true, hi: 1500 }), "the weight");
   if (units === "imperial") w = w.mul(LB);
-  if (w.lt(2) || w.gt(650)) throw new ClientToolError("INVALID_RANGE", "The weight must be between 2 kg (4.4 lb) and 650 kg (1,433 lb).");
+  if (w.lt(2) || w.gt(650)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theWeightMustBeBetween"));
   let h: Dec;
   if (units === "metric") {
     h = need(dec(o, "height", { label: "the height (cm)", positive: true, hi: 500 }), "the height");
@@ -23,10 +24,9 @@ function body(o: Options): { units: "metric" | "imperial"; w: Dec; h: Dec } {
     const ft = dec(o, "heightFeet", { label: "the height in feet", def: 0, nonneg: true, hi: 9 }) ?? new D(0);
     const inch = dec(o, "heightInches", { label: "the height in inches", def: 0, nonneg: true, hi: 120 }) ?? new D(0);
     h = ft.mul(12).add(inch).mul(IN);
-    if (h.lte(0)) throw new ClientToolError("MISSING_OPTION", "Please enter the height in feet and inches.");
+    if (h.lte(0)) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseEnterTheHeightIn"));
   }
-  if (h.lt(50) || h.gt(272))
-    throw new ClientToolError("INVALID_RANGE", "The height must be between 50 cm (1 ft 8 in) and 272 cm (8 ft 11 in).");
+  if (h.lt(50) || h.gt(272)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theHeightMustBeBetween"));
   return { units, w, h };
 }
 
@@ -114,11 +114,11 @@ export const bodyFatCalculator: ReportEngine = ({ options: o, files }) => {
     const neck = cm("neck", "the neck size");
     const waist = cm("waist", "the waist size");
     if (sex === "male") {
-      if (waist.lte(neck)) throw new ClientToolError("INVALID_RANGE", "The waist must be larger than the neck.");
+      if (waist.lte(neck)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theWaistMustBeLarger"));
       bf = new D(495).div(new D("1.0324").sub(new D("0.19077").mul(waist.sub(neck).log(10))).add(new D("0.15456").mul(h.log(10)))).sub(450);
     } else {
       const hip = cm("hip", "the hip size");
-      if (waist.add(hip).lte(neck)) throw new ClientToolError("INVALID_RANGE", "Waist plus hip must be larger than the neck.");
+      if (waist.add(hip).lte(neck)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.waistPlusHipMustBe"));
       bf = new D(495)
         .div(new D("1.29579").sub(new D("0.35004").mul(waist.add(hip).sub(neck).log(10))).add(new D("0.22100").mul(h.log(10))))
         .sub(450);
@@ -130,7 +130,7 @@ export const bodyFatCalculator: ReportEngine = ({ options: o, files }) => {
     const h = cm("height", "the height");
     w = need(dec(o, "weight", { label: "the weight", positive: true, hi: 1500 }), "the weight").mul(wk);
     if (w.lt(2) || w.gt(650) || h.lt(50) || h.gt(272))
-      throw new ClientToolError("INVALID_RANGE", "The weight must be 2 to 650 kg and the height 50 to 272 cm.");
+      throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theWeightMustBe2"));
     const age = need(dec(o, "age", { label: "the age", integer: true, lo: 15, hi: 100 }), "the age");
     const bmi = w.div(h.div(100).pow(2));
     bf = new D("1.20")
@@ -319,8 +319,7 @@ const NINE_FIFTHS = ratio(9, 5);
 
 function temp(v: Fraction, a: string, b: string): Fraction {
   const c = a === "C" ? v : a === "F" ? v.sub(f(32)).mul(ratio(5, 9)) : v.sub(ABS_ZERO);
-  if (c.cmp(ABS_ZERO.neg()) < 0)
-    throw new ClientToolError("INVALID_RANGE", "That is below absolute zero (-273.15 °C), which is not possible.");
+  if (c.cmp(ABS_ZERO.neg()) < 0) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.thatIsBelowAbsoluteZero"));
   return b === "C" ? c : b === "F" ? c.mul(NINE_FIFTHS).add(f(32)) : c.add(ABS_ZERO);
 }
 
@@ -364,7 +363,7 @@ const MI = new D("1.609344");
 export const fuelTripCostCalculator: ReportEngine = ({ options: o, files }) => {
   noFiles(files);
   const dist = need(amount(o, "distance", "the distance", { positive: true }), "the distance");
-  if (dist.gt(1_000_000)) throw new ClientToolError("INVALID_RANGE", "The distance cannot be more than 1,000,000.");
+  if (dist.gt(1_000_000)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theDistanceCannotBeMore"));
   const dunit = choice(o, "distanceUnit", ["km", "mi"] as const, "km");
   const eunit = choice(o, "efficiencyUnit", ["l100km", "kmpl", "mpg"] as const, "l100km");
   const eff = need(dec(o, "efficiency", { label: "the fuel efficiency", positive: true, hi: 1000 }), "the fuel efficiency");
@@ -528,11 +527,11 @@ export const randomNumberGenerator: ReportEngine = ({ options: o, files }) => {
   const hi = dec(o, "max", { label: "the maximum", def: 100 }) as Dec;
   const dp = (dec(o, "decimals", { label: "the decimal places", def: 0, integer: true, lo: 0, hi: 8 }) ?? new D(0)).toNumber();
   const count = (dec(o, "count", { label: "how many numbers", def: 1, integer: true, lo: 1, hi: 1000 }) ?? new D(1)).toNumber() || 1;
-  if (lo.gt(hi)) throw new ClientToolError("INVALID_RANGE", "The minimum cannot be bigger than the maximum.");
+  if (lo.gt(hi)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theMinimumCannotBeBigger"));
   const scale = new D(10).pow(dp);
   const a = BigInt(integral(lo.mul(scale), CEIL).toFixed(0));
   const b = BigInt(integral(hi.mul(scale), FLOOR).toFixed(0));
-  if (a > b) throw new ClientToolError("INVALID_RANGE", "There is no number in that range with the decimal places you chose.");
+  if (a > b) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.thereIsNoNumberIn"));
   const unique = optBool(o, "unique", false);
   const srt = optBool(o, "sorted", false);
   const seed = (optStr(o, "seed", "", 100) ?? "").trim();

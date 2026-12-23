@@ -1,6 +1,7 @@
 /* Proleptic-Gregorian calendar maths on plain {y, m, d} values (years 1-9999), matching Python's `datetime.date`.
  * No JS Date objects, so there are no time-zone or DST surprises. */
 import { ClientToolError, optStr, type Options } from "./report";
+import { runtimeT } from "@/i18n/runtime";
 
 export interface Ymd {
   y: number;
@@ -22,7 +23,7 @@ export function toOrdinal({ y, m, d }: Ymd): number {
 }
 
 export function fromOrdinal(n: number): Ymd {
-  if (n < 1 || n > 3652059) throw new ClientToolError("INVALID_DATE", "That date is outside the supported years (1 to 9999).");
+  if (n < 1 || n > 3652059) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.shared.thatDateIsOutsideThe"));
   // 400-year cycles have exactly 146097 days
   let rest = n - 1;
   const n400 = Math.floor(rest / 146097);
@@ -71,11 +72,10 @@ export function today(): Ymd {
 export function dateIn(o: Options, name: string, label: string, required = true): Ymd | null {
   const raw = (optStr(o, name, "") ?? "").trim();
   if (!raw) {
-    if (required) throw new ClientToolError("MISSING_OPTION", `Please enter ${label}.`);
+    if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.pleaseEnter", { label }));
     return null;
   }
   const d = parseIsoDate(raw);
-  if (!d)
-    throw new ClientToolError("INVALID_DATE", `Please enter ${label} as YYYY-MM-DD, for example 2026-12-31 (it must be a real date).`);
+  if (!d) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.shared.pleaseEnterAsYyyyMm", { label }));
   return d;
 }

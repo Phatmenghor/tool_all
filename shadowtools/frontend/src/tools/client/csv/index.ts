@@ -37,6 +37,7 @@ import {
 } from "../shared/tabular";
 import { csvRead } from "../shared/pytext";
 import { xErr, xkitEngine } from "../shared/xkit";
+import { runtimeT } from "@/i18n/runtime";
 
 const CSV_EXT = [".csv", ".tsv", ".txt"];
 const ND_EXT = [".ndjson", ".jsonl", ".json", ".txt"];
@@ -126,11 +127,12 @@ function readNdjson(text: string): unknown[] {
     try {
       out.push(JSON.parse(s));
     } catch {
-      throw xErr("INVALID_NDJSON", `Line ${idx + 1} is not valid JSON.`);
+      throw xErr("INVALID_NDJSON", runtimeT("engineErrors.csv.lineIsNotValidJson", { idx: idx + 1 }));
     }
-    if (out.length > MAX_ROWS) throw xErr("TOO_MANY_ROWS", `This file has more than ${commaNum(MAX_ROWS)} records.`);
+    if (out.length > MAX_ROWS)
+      throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.csv.thisFileHasMoreThan", { MAX_ROWS: commaNum(MAX_ROWS) }));
   }
-  if (!out.length) throw xErr("EMPTY_TABLE", "This file has no records in it.");
+  if (!out.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.csv.thisFileHasNoRecords"));
   return out;
 }
 
@@ -279,7 +281,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const method = String(p.method ?? "value");
     const fill = String(p.fillValue ?? "");
     const toks = tokens(p.missingTokens);
-    if (method === "value" && fill === "") throw xErr("MISSING_OPTION", "Type the value to put in empty cells.");
+    if (method === "value" && fill === "") throw xErr("MISSING_OPTION", runtimeT("engineErrors.csv.typeTheValueToPut"));
     const isMissing = (c: string) => {
       const s = c.trim();
       return s === "" || toks.has(s.toLowerCase());
@@ -365,9 +367,9 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       const cs = Boolean(p.caseSensitive);
       if (["gt", "gte", "lt", "lte", "between"].includes(op)) {
         const n1 = toNum(val);
-        if (n1 === null) throw xErr("INVALID_OPTION", "Type a number in the value box for this comparison.");
+        if (n1 === null) throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.typeANumberInThe"));
         const n2 = op === "between" ? toNum(toVal) : null;
-        if (op === "between" && n2 === null) throw xErr("INVALID_OPTION", "Type the upper number in 'and up to'.");
+        if (op === "between" && n2 === null) throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.typeTheUpperNumberIn"));
         const lo = op === "between" ? Math.min(n1, n2!) : n1;
         const hi = op === "between" ? Math.max(n1, n2!) : n1;
         return [
@@ -384,7 +386,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         ];
       }
       if (op === "regex") {
-        if (!val) throw xErr("MISSING_OPTION", "Type the pattern to look for.");
+        if (!val) throw xErr("MISSING_OPTION", runtimeT("engineErrors.csv.typeThePatternToLook"));
         const rx = compileUserRx(val, !cs);
         return [ci, (c) => rx.test(c.slice(0, 20000))];
       }
@@ -406,7 +408,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       ];
     };
     const conds = [cond(""), cond("2")].filter((x): x is NonNullable<typeof x> => x !== null);
-    if (!conds.length) throw xErr("MISSING_OPTION", "Choose a column to filter on.");
+    if (!conds.length) throw xErr("MISSING_OPTION", runtimeT("engineErrors.csv.chooseAColumnToFilter"));
     const allMatch = p.match !== "any";
     const keepMatches = p.action !== "remove";
     const rows = t.rows.filter((r) => {
@@ -436,7 +438,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       }
       specs.push([ci, kind, p[`order${suffix}`] === "desc"]);
     }
-    if (!specs.length) throw xErr("MISSING_OPTION", "Choose a column to sort by.");
+    if (!specs.length) throw xErr("MISSING_OPTION", runtimeT("engineErrors.csv.chooseAColumnToSort"));
     let rows = [...t.rows];
     for (const [ci, kind, desc] of [...specs].reverse()) {
       const keyFn = (c: string): number | string | null => {
@@ -477,7 +479,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         for (let i = 0; i < t.header.length; i++) if (!order.includes(i)) order.push(i);
       }
     }
-    if (!order.length) throw xErr("EMPTY_TABLE", "That would remove every column.");
+    if (!order.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.csv.thatWouldRemoveEveryColumn"));
     const header = order.map((i) => t.header[i]);
     for (const pair of String(p.rename ?? "")
       .split(/[,\n]/)
@@ -522,8 +524,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       for (const r of t.rows) {
         const k = r[ci].trim() || "(empty)";
         if (!buckets.has(k)) {
-          if (buckets.size >= MAX_PARTS)
-            throw xErr("TOO_MANY_PARTS", `That column has more than ${MAX_PARTS} different values, so it would make too many files.`);
+          if (buckets.size >= MAX_PARTS) throw xErr("TOO_MANY_PARTS", runtimeT("engineErrors.csv.thatColumnHasMoreThan", { MAX_PARTS }));
           buckets.set(k, []);
         }
         buckets.get(k)!.push(r);
@@ -531,8 +532,8 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       groups = Array.from(buckets.entries());
     }
     if (groups.length > MAX_PARTS)
-      throw xErr("TOO_MANY_PARTS", `This would make ${groups.length} files. The most allowed is ${MAX_PARTS}. Use more rows per file.`);
-    if (!groups.length) throw xErr("EMPTY_TABLE", "There are no data rows to split.");
+      throw xErr("TOO_MANY_PARTS", runtimeT("engineErrors.csv.thisWouldMakeFilesThe", { groups: groups.length, MAX_PARTS }));
+    if (!groups.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.csv.thereAreNoDataRows"));
     const ext = t.delim === "\t" ? ".tsv" : ".csv";
     const zip = new JSZip();
     const used = new Set<string>();
@@ -556,7 +557,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const t = loadTable(up[0], p, false);
     const rows = t.rows;
     if (rows.length > 16384)
-      throw xErr("TOO_MANY_COLUMNS", `Transposing would make ${commaNum(rows.length)} columns. A spreadsheet holds at most 16,384.`);
+      throw xErr("TOO_MANY_COLUMNS", runtimeT("engineErrors.csv.transposingWouldMakeColumnsA", { rows: commaNum(rows.length) }));
     const ncols = rows[0]?.length ?? 0;
     const flipped = Array.from({ length: ncols }, (_, c) => rows.map((r) => r[c]));
     return csvResult(
@@ -583,10 +584,10 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const vc = vcSpec ? colIndex(vcSpec, t.header) : null;
     const func = String(p.aggregate ?? "sum");
     if (idx.includes(pc) || (vc !== null && idx.includes(vc))) {
-      throw xErr("INVALID_OPTION", "The column to spread and the value column must differ from the row columns.");
+      throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.theColumnToSpreadAnd"));
     }
     if (vc === null && func !== "count") {
-      throw xErr("MISSING_OPTION", "Choose the value column (or use 'count' to count rows).");
+      throw xErr("MISSING_OPTION", runtimeT("engineErrors.csv.chooseTheValueColumnOr"));
     }
     const cols: string[] = [];
     const colSet = new Set<string>();
@@ -594,7 +595,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     for (const r of t.rows) {
       const label = r[pc].trim() || "(empty)";
       if (!colSet.has(label)) {
-        if (cols.length >= 500) throw xErr("TOO_MANY_COLUMNS", "The column to spread has more than 500 different values.");
+        if (cols.length >= 500) throw xErr("TOO_MANY_COLUMNS", runtimeT("engineErrors.csv.theColumnToSpreadHas"));
         colSet.add(label);
         cols.push(label);
       }
@@ -629,7 +630,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const idSet = new Set(ids);
     const rawVals = resolveCols(p.valueColumns, t.header, false, "columns to unpivot");
     const vals = (rawVals.length ? rawVals : t.header.map((_, i) => i)).filter((v) => !idSet.has(v));
-    if (!vals.length) throw xErr("MISSING_OPTION", "There are no columns left to unpivot.");
+    if (!vals.length) throw xErr("MISSING_OPTION", runtimeT("engineErrors.csv.thereAreNoColumnsLeft"));
     const varN = String(p.variableName ?? "variable") || "variable";
     const valN = String(p.valueName ?? "value") || "value";
     const skip = p.skipEmpty !== false;
@@ -655,7 +656,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const lk = resolveCols(lkSpec, left.header, true, "key column(s) of file 1");
     const rkSpec = String(p.rightKey ?? "").trim() || lkSpec;
     const rk = resolveCols(rkSpec, right.header, true, "key column(s) of file 2");
-    if (lk.length !== rk.length) throw xErr("INVALID_OPTION", "Both files need the same number of key columns.");
+    if (lk.length !== rk.length) throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.bothFilesNeedTheSame"));
     const kind = String(p.joinType ?? "inner");
     const cs = p.caseSensitive !== false,
       trim = p.trimSpaces !== false;
@@ -747,7 +748,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       }
       const col = m[1]?.trim();
       if (!col || col === "*") {
-        if (fn !== "count") throw xErr("INVALID_OPTION", `'${fn}' needs a column, for example Amount:${fn}.`);
+        if (fn !== "count") throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.needsAColumnForExample", { fn }));
         specs.push([null, fn, "count"]);
       } else {
         const ci = colIndex(col, t.header);
@@ -794,7 +795,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
 
   "csv-profiler-summary": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
-    if (looksBinary(up[0].bytes)) throw xErr("BINARY_FILE", "This does not look like a text CSV file (it contains binary data).");
+    if (looksBinary(up[0].bytes)) throw xErr("BINARY_FILE", runtimeT("engineErrors.csv.thisDoesNotLookLike"));
     const [, encName] = decodeText(up[0].bytes, String(p.encoding ?? "auto"));
     const t = loadTable(up[0], p);
     const topN = Math.floor(Number(p.topValues ?? 5));
@@ -869,7 +870,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
   "validate-csv-structure": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const data = up[0].bytes;
-    if (looksBinary(data)) throw xErr("BINARY_FILE", "This does not look like a text CSV file (it contains binary data).");
+    if (looksBinary(data)) throw xErr("BINARY_FILE", runtimeT("engineErrors.csv.thisDoesNotLookLike"));
     const [text, encName] = decodeText(data, String(p.encoding ?? "auto"));
     const dChoice = String(p.delimiter ?? "auto");
     const d = DELIMS[dChoice] ?? detectDelimiter(text);
@@ -900,7 +901,10 @@ export const CSV_ENGINES = xkitEngine(catalog, {
           .trim()
           .toLowerCase();
       if (!(kind in typeChecks))
-        throw xErr("INVALID_OPTION", `Unknown type '${kind.slice(0, 20)}'. Use: ${Object.keys(typeChecks).join(", ")}.`);
+        throw xErr(
+          "INVALID_OPTION",
+          runtimeT("engineErrors.csv.unknownTypeUse", { kind: kind.slice(0, 20), typeChecks: Object.keys(typeChecks).join(", ") }),
+        );
       typeRules[col] = kind;
     }
     const issues: Array<Record<string, unknown>> = [];
@@ -963,7 +967,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         else seen.add(key);
       }
     });
-    if (!header) throw xErr("EMPTY_TABLE", "This file has no rows in it.");
+    if (!header) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.csv.thisFileHasNoRows"));
     const eol = text.slice(0, 100000).includes("\r\n") ? "CRLF" : text.slice(0, 100000).includes("\n") ? "LF" : "none";
     const dNames: Record<string, string> = { ",": "comma", ";": "semicolon", "\t": "tab", "|": "pipe" };
     const totalIssues = Object.values(counts).reduce((a, b) => a + b, 0);
@@ -1013,7 +1017,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         }
       });
     });
-    if (!common.length) throw xErr("NO_COMMON_COLUMNS", "The two files have no column names in common, so there is nothing to compare.");
+    if (!common.length) throw xErr("NO_COMMON_COLUMNS", runtimeT("engineErrors.csv.theTwoFilesHaveNo"));
     const cA = new Set(common.map((x) => x[0])),
       cB = new Set(common.map((x) => x[1]));
     const onlyA = a.header.filter((_, i) => !cA.has(i));
@@ -1040,7 +1044,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       const kcols = resolveCols(keySpec, a.header, true);
       const kpos = kcols.map((k) => {
         const pos = common.findIndex(([i]) => i === k);
-        if (pos === -1) throw xErr("COLUMN_NOT_FOUND", `The key column '${a.header[k].slice(0, 40)}' must exist in both files.`);
+        if (pos === -1) throw xErr("COLUMN_NOT_FOUND", runtimeT("engineErrors.csv.theKeyColumnMustExist", { k: a.header[k].slice(0, 40) }));
         return pos;
       });
       const index = (rows: string[][]) => {
@@ -1148,7 +1152,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     if (method === "remove") {
       const gone = new Set(cols);
       const keep = t.header.map((_, i) => i).filter((i) => !gone.has(i));
-      if (!keep.length) throw xErr("EMPTY_TABLE", "That would remove every column.");
+      if (!keep.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.csv.thatWouldRemoveEveryColumn"));
       return csvResult(
         t.name,
         keep.map((i) => t.header[i]),
@@ -1212,7 +1216,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const table = (parts.length ? parts : ["data"]).map((x) => sqlIdent(x, dialect)).join(".");
     const batch = Math.floor(Number(p.batchSize ?? 100));
     const nullEmpty = p.nullEmpty !== false;
-    if (t.rows.length > 500_000) throw xErr("TOO_MANY_ROWS", "This file has more than 500,000 rows, which is too many for one SQL script.");
+    if (t.rows.length > 500_000) throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.csv.thisFileHasMoreThan2"));
     const cols = t.header.map((h) => sqlIdent(h, dialect));
     const kinds = t.header.map((_, i) => {
       const k = columnType(t.rows.map((r) => r[i]));
@@ -1247,7 +1251,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
   "csv-to-markdown-table": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const t = loadTable(up[0], p);
-    if (t.rows.length > 50_000) throw xErr("TOO_MANY_ROWS", "Markdown tables are limited to 50,000 rows. Split the file first.");
+    if (t.rows.length > 50_000) throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.csv.markdownTablesAreLimitedTo"));
     const align = String(p.align ?? "auto"),
       pretty = Boolean(p.pretty);
     const head = t.header.map(mdCell);
@@ -1269,7 +1273,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
   "csv-to-html-table": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const t = loadTable(up[0], p);
-    if (t.rows.length > 100_000) throw xErr("TOO_MANY_ROWS", "HTML tables are limited to 100,000 rows. Split the file first.");
+    if (t.rows.length > 100_000) throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.csv.htmlTablesAreLimitedTo"));
     const caption = String(p.caption ?? "").trim();
     const parts = ["<table>"];
     if (caption) parts.push(`<caption>${escHtml(caption)}</caption>`);
@@ -1301,7 +1305,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       if (/^-?(0|[1-9]\d{0,14})\.\d{1,14}$/.test(v)) return Number(v);
       return v;
     };
-    if (!t.rows.length) throw xErr("EMPTY_TABLE", "There are no data rows to convert.");
+    if (!t.rows.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.csv.thereAreNoDataRows2"));
     const lines = t.rows.map((r) => JSON.stringify(Object.fromEntries(t.header.map((h, i) => [h, coerce(r[i])]))));
     return new TextOut(lines.join("\n") + "\n", `${asciiStem(t.name, "data")}.ndjson`, "application/x-ndjson", {
       rows: lines.length,
@@ -1311,7 +1315,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
 
   "ndjson-to-csv": async (p, files) => {
     const up = await needInputs(files, 1, 1, ND_EXT);
-    if (looksBinary(up[0].bytes)) throw xErr("BINARY_FILE", "This does not look like a text file (it contains binary data).");
+    if (looksBinary(up[0].bytes)) throw xErr("BINARY_FILE", runtimeT("engineErrors.csv.thisDoesNotLookLike2"));
     const [text] = decodeText(up[0].bytes, "auto");
     const records = readNdjson(text);
     const flatten = p.flatten !== false;
@@ -1327,13 +1331,13 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     };
     records.forEach((rec, idx) => {
       if (!rec || typeof rec !== "object" || Array.isArray(rec)) {
-        throw xErr("NOT_TABULAR", `Line ${idx + 1} is not a JSON object. Each line must look like {"name": "value"} to become a CSV row.`);
+        throw xErr("NOT_TABULAR", runtimeT("engineErrors.csv.lineIsNotAJson", { idx: idx + 1 }));
       }
       const row: Record<string, unknown> = {};
       for (const [k, v] of Object.entries(rec)) flat(v, k, row);
       for (const k of Object.keys(row)) {
         if (!colSet.has(k)) {
-          if (cols.length >= 2000) throw xErr("TOO_MANY_COLUMNS", "The records have more than 2,000 different fields.");
+          if (cols.length >= 2000) throw xErr("TOO_MANY_COLUMNS", runtimeT("engineErrors.csv.theRecordsHaveMoreThan"));
           colSet.add(k);
           cols.push(k);
         }
@@ -1358,19 +1362,19 @@ export const CSV_ENGINES = xkitEngine(catalog, {
 
   "json-to-ndjson": async (p, files) => {
     const up = await needInputs(files, 1, 1, [".json", ".txt"]);
-    if (looksBinary(up[0].bytes)) throw xErr("BINARY_FILE", "This does not look like a text file (it contains binary data).");
+    if (looksBinary(up[0].bytes)) throw xErr("BINARY_FILE", runtimeT("engineErrors.csv.thisDoesNotLookLike2"));
     const [text] = decodeText(up[0].bytes, "auto");
     let doc: unknown;
     try {
       doc = JSON.parse(text.replace(/^\ufeff/, ""));
     } catch {
-      throw xErr("INVALID_JSON", "This is not valid JSON.");
+      throw xErr("INVALID_JSON", runtimeT("engineErrors.csv.thisIsNotValidJson"));
     }
     const path = String(p.arrayKey ?? "").trim();
     if (doc && typeof doc === "object" && !Array.isArray(doc)) {
       const obj = doc as Record<string, unknown>;
       if (path) {
-        if (!Array.isArray(obj[path])) throw xErr("NOT_TABULAR", `The key '${path.slice(0, 40)}' is not a list in this JSON.`);
+        if (!Array.isArray(obj[path])) throw xErr("NOT_TABULAR", runtimeT("engineErrors.csv.theKeyIsNotA", { path: path.slice(0, 40) }));
         doc = obj[path];
       } else {
         const lists = Object.keys(obj).filter((k) => Array.isArray(obj[k]));
@@ -1382,9 +1386,10 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         doc = obj[lists[0]];
       }
     }
-    if (!Array.isArray(doc)) throw xErr("NOT_TABULAR", "This JSON is not a list of records. Use a file that starts with [ ... ].");
-    if (!doc.length) throw xErr("EMPTY_TABLE", "The list is empty.");
-    if (doc.length > MAX_ROWS) throw xErr("TOO_MANY_ROWS", `This list has more than ${commaNum(MAX_ROWS)} records.`);
+    if (!Array.isArray(doc)) throw xErr("NOT_TABULAR", runtimeT("engineErrors.csv.thisJsonIsNotA"));
+    if (!doc.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.csv.theListIsEmpty"));
+    if (doc.length > MAX_ROWS)
+      throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.csv.thisListHasMoreThan", { MAX_ROWS: commaNum(MAX_ROWS) }));
     return new TextOut(
       doc.map((x) => JSON.stringify(x)).join("\n") + "\n",
       `${asciiStem(up[0].name, "data")}.ndjson`,
@@ -1397,7 +1402,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
 
   "ndjson-to-json": async (p, files) => {
     const up = await needInputs(files, 1, 1, [".ndjson", ".jsonl", ".txt", ".json"]);
-    if (looksBinary(up[0].bytes)) throw xErr("BINARY_FILE", "This does not look like a text file (it contains binary data).");
+    if (looksBinary(up[0].bytes)) throw xErr("BINARY_FILE", runtimeT("engineErrors.csv.thisDoesNotLookLike2"));
     const [text] = decodeText(up[0].bytes, "auto");
     const records = readNdjson(text);
     const body = p.pretty !== false ? JSON.stringify(records, null, 2) : JSON.stringify(records);
@@ -1405,7 +1410,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
   },
 
   "generate-mock-csv-data": async (p, files) => {
-    if (files.length) throw xErr("WRONG_FILE_COUNT", "This tool does not take files.");
+    if (files.length) throw xErr("WRONG_FILE_COUNT", runtimeT("engineErrors.csv.thisToolDoesNotTake"));
     const n = Math.floor(Number(p.rows ?? 100));
     const seed = Math.floor(Number(p.seed ?? 1));
     const khmer = p.nameStyle === "khmer";
@@ -1427,13 +1432,13 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       } else cur += ch;
     }
     if (cur.trim()) items.push(cur.trim());
-    if (!items.length) throw xErr("MISSING_OPTION", "List the columns to generate.");
-    if (items.length > 50) throw xErr("TOO_MANY_COLUMNS", "Choose at most 50 columns.");
+    if (!items.length) throw xErr("MISSING_OPTION", runtimeT("engineErrors.csv.listTheColumnsToGenerate"));
+    if (items.length > 50) throw xErr("TOO_MANY_COLUMNS", runtimeT("engineErrors.csv.chooseAtMost50Columns"));
 
     const parseRange = (args: string | undefined, def: [number, number]): [number, number] => {
       if (!args || !args.trim()) return def;
       const m = /^\s*(-?\d+(?:\.\d+)?)\s*(?:-|\.\.|,)\s*(-?\d+(?:\.\d+)?)\s*(?:,\s*(\d+))?\s*$/.exec(args);
-      if (!m) throw xErr("INVALID_OPTION", `Could not read the range '(${args.slice(0, 30)})'. Write it like int(1-100).`);
+      if (!m) throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.couldNotReadTheRange", { args: args.slice(0, 30) }));
       const a = Number(m[1]),
         b = Number(m[2]);
       return [Math.min(a, b), Math.max(a, b)];
@@ -1443,8 +1448,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         d2 = { y: 2025, m: 12, d: 31 };
       if (args && args.trim()) {
         const m = /^\s*(\d{4})-(\d{2})-(\d{2})\s*(?:\.\.|,|to)\s*(\d{4})-(\d{2})-(\d{2})\s*$/.exec(args);
-        if (!m)
-          throw xErr("INVALID_OPTION", `Could not read the dates '(${args.slice(0, 40)})'. Write it like date(2020-01-01..2024-12-31).`);
+        if (!m) throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.couldNotReadTheDates", { args: args.slice(0, 40) }));
         d1 = { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
         d2 = { y: Number(m[4]), m: Number(m[5]), d: Number(m[6]) };
       }
@@ -1459,7 +1463,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const gens: Array<() => string> = [];
     for (const item of items) {
       const m = /^(?:([^:()]+?)\s*:\s*)?([A-Za-z]+)(?:\(([^)]*)\))?$/.exec(item);
-      if (!m) throw xErr("INVALID_OPTION", `Could not read '${item.slice(0, 40)}'. Write it like age:int(18-65) or email.`);
+      if (!m) throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.couldNotReadWriteIt", { item: item.slice(0, 40) }));
       const typ = m[2].toLowerCase(),
         args = m[3],
         name = (m[1] ?? m[2]).trim();
@@ -1469,7 +1473,8 @@ export const CSV_ENGINES = xkitEngine(catalog, {
           step = 1;
         if (args && args.trim()) {
           const bits = args.split(",").map((b) => Number(b.trim()));
-          if (bits.some((x) => !Number.isInteger(x))) throw xErr("INVALID_OPTION", "sequence(start, step) needs whole numbers.");
+          if (bits.some((x) => !Number.isInteger(x)))
+            throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.sequenceStartStepNeedsWhole"));
           lo = bits[0];
           step = bits.length > 1 ? bits[1] : 1;
         }
@@ -1534,7 +1539,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
           .split("|")
           .map((x) => x.trim())
           .filter(Boolean);
-        if (opts.length < 2) throw xErr("INVALID_OPTION", "choice(a|b|c) needs at least two options separated by |.");
+        if (opts.length < 2) throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.choiceABCNeeds"));
         gens.push(() => rnd.choice(opts));
       } else {
         throw xErr(
@@ -1543,7 +1548,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         );
       }
     }
-    if (n * gens.length > 2_000_000) throw xErr("TOO_MANY_ROWS", "That would make more than 2 million cells. Use fewer rows or columns.");
+    if (n * gens.length > 2_000_000) throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.csv.thatWouldMakeMoreThan"));
     const rows = Array.from({ length: n }, () => gens.map((g) => g()));
     const d = DELIMS[String(p.outDelimiter ?? "comma")] ?? ",";
     const ext = d === "\t" ? ".tsv" : ".csv";

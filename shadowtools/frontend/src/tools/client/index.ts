@@ -3,6 +3,7 @@
 import type { ClientTool } from "@/tools/types";
 import { toOutput, type ReportEngine } from "./shared/report";
 import { CLIENT_CATALOG_SLUGS, type ClientCatalog } from "./slugs";
+import { runtimeT } from "@/i18n/runtime";
 
 const CATALOG_ENGINES: Record<ClientCatalog, () => Promise<Record<string, ReportEngine>>> = {
   "calculator-tools": () => import("./calculator").then((m) => m.CALCULATOR_ENGINES),
@@ -41,7 +42,7 @@ export const loadCatalogEngines = (catalog: ClientCatalog) => CATALOG_ENGINES[ca
 export async function loadCatalogTool(catalog: ClientCatalog, slug: string): Promise<ClientTool> {
   const engines = await CATALOG_ENGINES[catalog]();
   const engine = engines[slug];
-  if (!engine) throw new Error(`No client engine for ${slug}`);
+  if (!engine) throw new Error(runtimeT("engineErrors.client.noClientEngineFor", { slug }));
   return buildReportTool(slug, engine);
 }
 

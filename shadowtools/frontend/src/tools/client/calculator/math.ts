@@ -3,12 +3,13 @@ import { ClientToolError, choice, noFiles, optStr, type Options, type ReportData
 import { D, commas, dec, div, need, num, pct, plain, q2, money, type Dec } from "../shared/decimal";
 import { Fraction, babs, bgcd, blcm } from "../shared/fraction";
 import { isWhole, safeEval, show } from "./expression";
+import { runtimeT } from "@/i18n/runtime";
 
 // ------------------------------------------------------------------------------------------------- scientific
 export const scientificCalculator: ReportEngine = ({ options: o, files }) => {
   noFiles(files);
   const expr = optStr(o, "expression", null, 2000);
-  if (expr === null) throw new ClientToolError("MISSING_OPTION", "'expression' is required.");
+  if (expr === null) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.expressionIsRequired"));
   const angle = choice(o, "angle", ["deg", "rad"] as const, "deg");
   const v = safeEval(expr, angle);
   return { expression: expr.trim(), angleUnit: angle === "deg" ? "degrees" : "radians", answer: show(v), isWholeNumber: isWhole(v) };
@@ -58,16 +59,16 @@ const FR = /^\s*([+-]?)(?:(\d{1,30})\s+(\d{1,30})\s*\/\s*(\d{1,30})|(\d{1,30})\s
 
 export function parseFraction(text: string, label: string): Fraction {
   const m = FR.exec(text ?? "");
-  if (!m) throw new ClientToolError("INVALID_OPTION", `${label} must look like 3/4, 1 1/2, 2 or 0.75.`);
+  if (!m) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.calc.mustLookLike34", { label }));
   const sign = m[1] === "-" ? -1n : 1n;
   if (m[2] !== undefined) {
     const den = BigInt(m[4]);
-    if (den === 0n) throw new ClientToolError("DIVISION_BY_ZERO", `${label} has a denominator of 0.`);
+    if (den === 0n) throw new ClientToolError("DIVISION_BY_ZERO", runtimeT("engineErrors.calc.hasADenominatorOf0", { label }));
     return new Fraction(BigInt(m[2])).add(new Fraction(BigInt(m[3]), den)).mul(new Fraction(sign));
   }
   if (m[5] !== undefined) {
     const den = BigInt(m[6]);
-    if (den === 0n) throw new ClientToolError("DIVISION_BY_ZERO", `${label} has a denominator of 0.`);
+    if (den === 0n) throw new ClientToolError("DIVISION_BY_ZERO", runtimeT("engineErrors.calc.hasADenominatorOf0", { label }));
     return new Fraction(sign * BigInt(m[5]), den);
   }
   return Fraction.parse(m[7]).mul(new Fraction(sign));
@@ -137,12 +138,11 @@ export const fractionRatioCalculator: ReportEngine = ({ options: o, files }) => 
   );
   if (mode === "ratioSimplify" || mode === "ratioSplit") {
     const raw = (optStr(o, "ratio", "", 200) ?? "").trim();
-    if (!raw) throw new ClientToolError("MISSING_OPTION", "Please enter a ratio such as 12:18 or 2:3:5.");
+    if (!raw) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseEnterARatioSuch"));
     const terms = raw.split(/\s*[:/,;]\s*|\s+/).filter(Boolean);
-    if (terms.length < 2 || terms.length > 10)
-      throw new ClientToolError("INVALID_OPTION", "A ratio needs 2 to 10 numbers, for example 12:18:30.");
+    if (terms.length < 2 || terms.length > 10) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.calc.aRatioNeeds2To"));
     const fr = terms.map((t) => parseFraction(t, "Each ratio part"));
-    if (fr.some((x) => x.isNeg())) throw new ClientToolError("INVALID_RANGE", "Ratio parts cannot be negative.");
+    if (fr.some((x) => x.isNeg())) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.ratioPartsCannotBeNegative"));
     const l = fr.reduce((acc, x) => blcm(acc, x.den), 1n);
     const ints = fr.map((x) => (x.num * l) / x.den);
     const g = ints.reduce((acc, x) => bgcd(acc, x), 0n) || 1n;
@@ -151,7 +151,7 @@ export const fractionRatioCalculator: ReportEngine = ({ options: o, files }) => 
     if (mode === "ratioSplit") {
       const total = need(dec(o, "total", { label: "the total to split", nonneg: true }), "the total to split");
       const s = simple.reduce((a, b) => a + b, 0n);
-      if (s === 0n) throw new ClientToolError("DIVISION_BY_ZERO", "The ratio parts add up to 0, so nothing can be split.");
+      if (s === 0n) throw new ClientToolError("DIVISION_BY_ZERO", runtimeT("engineErrors.calc.theRatioPartsAddUp"));
       const sd = new D(s.toString());
       out.total = money(total);
       out.shares = simple.map((p, i) => ({
@@ -168,11 +168,11 @@ export const fractionRatioCalculator: ReportEngine = ({ options: o, files }) => 
     return { input: plain(d, 12), ...fracOut(fracOfDec(d)) };
   }
   const aText = optStr(o, "fractionA", "", 80) ?? "";
-  if (!aText.trim()) throw new ClientToolError("MISSING_OPTION", "Please enter the first fraction, for example 3/4.");
+  if (!aText.trim()) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseEnterTheFirstFraction"));
   const a = parseFraction(aText, "The first fraction");
   if (mode === "simplify" || mode === "toDecimal") return { input: aText.trim(), ...fracOut(a) };
   const bText = optStr(o, "fractionB", "", 80) ?? "";
-  if (!bText.trim()) throw new ClientToolError("MISSING_OPTION", "Please enter the second fraction, for example 1/2.");
+  if (!bText.trim()) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseEnterTheSecondFraction"));
   const b = parseFraction(bText, "The second fraction");
   let r: Fraction;
   let sym: string;
@@ -180,7 +180,7 @@ export const fractionRatioCalculator: ReportEngine = ({ options: o, files }) => 
   else if (mode === "subtract") [r, sym] = [a.sub(b), "-"];
   else if (mode === "multiply") [r, sym] = [a.mul(b), "×"];
   else {
-    if (b.isZero()) throw new ClientToolError("DIVISION_BY_ZERO", "You cannot divide by 0.");
+    if (b.isZero()) throw new ClientToolError("DIVISION_BY_ZERO", runtimeT("engineErrors.calc.youCannotDivideBy0"));
     [r, sym] = [a.div(b), "÷"];
   }
   return { calculation: `${fstr(a)} ${sym} ${fstr(b)}`, ...fracOut(r) };
@@ -199,7 +199,10 @@ export function numbersIn(o: Options, name: string, label: string, minimum = 1, 
     throw new ClientToolError("MISSING_OPTION", `Please enter ${label}` + (minimum > 1 ? ` (at least ${minimum}).` : "."));
   }
   if (toks.length > maximum) {
-    throw new ClientToolError("INVALID_RANGE", `Please enter at most ${commas(maximum)} numbers (you entered ${commas(toks.length)}).`);
+    throw new ClientToolError(
+      "INVALID_RANGE",
+      runtimeT("engineErrors.calc.pleaseEnterAtMostNumbers", { maximum: commas(maximum), toks: commas(toks.length) }),
+    );
   }
   return toks.map((t) => dec({ x: t }, "x", { label: `'${t.slice(0, 20)}'`, required: true }) as Dec);
 }
@@ -316,7 +319,7 @@ export function isPrime(n: bigint): boolean {
   return true;
 }
 
-const tooHard = () => new ClientToolError("NUMBER_TOO_LARGE", "This number is too hard to factor quickly. Try a smaller number.");
+const tooHard = () => new ClientToolError("NUMBER_TOO_LARGE", runtimeT("engineErrors.calc.thisNumberIsTooHard"));
 
 function rho(n: bigint, deadline: number): bigint {
   if (n % 2n === 0n) return 2n;
@@ -381,8 +384,8 @@ function intIn(o: Options, name: string, label: string, hi: bigint = MAX_PRIME_N
   const d = need(dec(o, name, { label, integer: true, cap: "1e19" }), label);
   const n = BigInt(d.toFixed(0));
   const L = label.charAt(0).toUpperCase() + label.slice(1);
-  if (n > hi) throw new ClientToolError("NUMBER_TOO_LARGE", `${L} is too large. The limit is ${commas(hi)}.`);
-  if (n < lo) throw new ClientToolError("INVALID_RANGE", `${L} must be ${commas(lo)} or more.`);
+  if (n > hi) throw new ClientToolError("NUMBER_TOO_LARGE", runtimeT("engineErrors.calc.isTooLargeTheLimit", { L, hi: commas(hi) }));
+  if (n < lo) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.mustBeOrMore", { L, lo: commas(lo) }));
   return n;
 }
 
@@ -395,7 +398,7 @@ export const primeGcdLcmCalculator: ReportEngine = ({ options: o, files }) => {
     const xs = numbersIn(o, "numbers", "two or more whole numbers", 2, 20);
     const ints = xs.map((x) => {
       if (!x.isInteger() || x.lte(0) || x.gt(MAX_PRIME_N.toString())) {
-        throw new ClientToolError("INVALID_RANGE", `Each number must be a whole number from 1 to ${commas(MAX_PRIME_N)}.`);
+        throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.eachNumberMustBeA", { MAX_PRIME_N: commas(MAX_PRIME_N) }));
       }
       return BigInt(x.toFixed(0));
     });
@@ -467,7 +470,7 @@ export const quadraticEquationSolver: ReportEngine = ({ options: o, files }) => 
   const a = need(dec(o, "a", { label: "a (the number with x²)" }), "a");
   const b = dec(o, "b", { label: "b", def: 0 }) ?? new D(0);
   const c = dec(o, "c", { label: "c", def: 0 }) ?? new D(0);
-  if (a.isZero()) throw new ClientToolError("INVALID_RANGE", "a cannot be 0. With a = 0 the equation is a straight line, not a quadratic.");
+  if (a.isZero()) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.aCannotBe0With"));
   const disc = b.mul(b).sub(a.mul(c).mul(4));
   const vx = b.neg().div(a.mul(2));
   const vy = a.mul(vx).mul(vx).add(b.mul(vx)).add(c);

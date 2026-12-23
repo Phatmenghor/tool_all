@@ -5,6 +5,7 @@ import JSZip from "jszip";
 import { FileOut, TextOut, type ReportData } from "../shared/report";
 import { asciiName, asciiStem } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
+import { runtimeT } from "@/i18n/runtime";
 
 export type OfficeHandler = (p: ToolParams, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
 
@@ -55,22 +56,22 @@ export function uniqueName(name: string, used: Set<string>): string {
 
 export async function openOfficeZip(data: Uint8Array, kind: string): Promise<JSZip> {
   if (data.length < 4 || data[0] !== 0x50 || data[1] !== 0x4b) {
-    throw xErr("INVALID_OFFICE", `This file is not a valid .${kind} document.`);
+    throw xErr("INVALID_OFFICE", runtimeT("engineErrors.office.thisFileIsNotA", { kind }));
   }
   let zip: JSZip;
   try {
     zip = await JSZip.loadAsync(data);
   } catch {
-    throw xErr("INVALID_OFFICE", `This .${kind} file is damaged and cannot be opened.`);
+    throw xErr("INVALID_OFFICE", runtimeT("engineErrors.office.thisFileIsDamagedAnd", { kind }));
   }
   const names = Object.keys(zip.files).filter((n) => !zip.files[n].dir);
-  if (names.length > 10000) throw xErr("ARCHIVE_TOO_LARGE", "The document contains too many internal parts.");
+  if (names.length > 10000) throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.office.theDocumentContainsTooMany"));
   for (const n of names) {
     if (n.includes("..") || n.startsWith("/") || n.includes("\\")) {
-      throw xErr("UNSAFE_DOCUMENT", "This document contains unsafe file paths.");
+      throw xErr("UNSAFE_DOCUMENT", runtimeT("engineErrors.office.thisDocumentContainsUnsafeFile"));
     }
     if (/vbaProject\.bin$/i.test(n)) {
-      throw xErr("MACROS_NOT_ALLOWED", "Macro-enabled documents are rejected for security.");
+      throw xErr("MACROS_NOT_ALLOWED", runtimeT("engineErrors.office.macroEnabledDocumentsAreRejected"));
     }
   }
   const reqPart: Record<string, string> = {
@@ -82,20 +83,20 @@ export async function openOfficeZip(data: Uint8Array, kind: string): Promise<JSZ
     odp: "content.xml",
   };
   if (reqPart[kind] && !names.some((n) => n.toLowerCase() === reqPart[kind])) {
-    throw xErr("INVALID_OFFICE", `This file does not appear to be a valid .${kind} document.`);
+    throw xErr("INVALID_OFFICE", runtimeT("engineErrors.office.thisFileDoesNotAppear", { kind }));
   }
   return zip;
 }
 
 export async function readZipBytes(zip: JSZip, name: string, max = MAX_XML_BYTES): Promise<Uint8Array> {
   const f = zip.file(name);
-  if (!f) throw xErr("INVALID_OFFICE", `Missing required part '${name}'.`);
+  if (!f) throw xErr("INVALID_OFFICE", runtimeT("engineErrors.office.missingRequiredPart", { name }));
   const bytes = await f.async("uint8array");
-  if (bytes.length > max) throw xErr("DOCUMENT_TOO_LARGE", "Document part exceeds size limit.");
+  if (bytes.length > max) throw xErr("DOCUMENT_TOO_LARGE", runtimeT("engineErrors.office.documentPartExceedsSizeLimit"));
   if (name.toLowerCase().endsWith(".xml") || name.toLowerCase().endsWith(".rels")) {
     const head = new TextDecoder("utf-8", { fatal: false }).decode(bytes.subarray(0, 4096));
     if (/<!DOCTYPE\b|<!ENTITY\b/i.test(head)) {
-      throw xErr("UNSAFE_DOCUMENT", "XML external entities and DOCTYPE declarations are not allowed.");
+      throw xErr("UNSAFE_DOCUMENT", runtimeT("engineErrors.office.xmlExternalEntitiesAndDoctype"));
     }
   }
   return bytes;
@@ -105,7 +106,7 @@ export function parseXmlDoc(xml: Uint8Array | string): Document {
   const text = typeof xml === "string" ? xml : new TextDecoder("utf-8", { fatal: false }).decode(xml);
   const doc = new DOMParser().parseFromString(text, "application/xml");
   if (doc.querySelector("parsererror")) {
-    throw xErr("UNSAFE_DOCUMENT", "A part of this document is not valid XML.");
+    throw xErr("UNSAFE_DOCUMENT", runtimeT("engineErrors.office.aPartOfThisDocument"));
   }
   return doc;
 }
@@ -169,7 +170,7 @@ export class Budget {
     this.blocks++;
     this.chars += chars;
     if (this.blocks > 50_000 || this.chars > 10_000_000) {
-      throw xErr("DOCUMENT_TOO_LARGE", "This document is too large to convert in one run.");
+      throw xErr("DOCUMENT_TOO_LARGE", runtimeT("engineErrors.office.thisDocumentIsTooLarge"));
     }
   }
   image(bytesLen: number): boolean {

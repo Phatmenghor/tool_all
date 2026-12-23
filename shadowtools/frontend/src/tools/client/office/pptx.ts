@@ -3,6 +3,7 @@ import { FileOut } from "../shared/report";
 import { needInputs } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import { buildZipMap, openOfficeZip, stemOf, type OfficeHandler } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 const MIN_DPI = 50;
 const MAX_DPI = 200;
@@ -14,7 +15,8 @@ const pad = (n: number) => String(n).padStart(3, "0");
 function intOption(raw: unknown, def: number, min: number, max: number, label: string): number {
   if (raw === undefined || raw === null || raw === "") return def;
   const n = Number(raw);
-  if (!Number.isInteger(n) || n < min || n > max) throw xErr("INVALID_NUMBER", `${label} must be a whole number from ${min} to ${max}.`);
+  if (!Number.isInteger(n) || n < min || n > max)
+    throw xErr("INVALID_NUMBER", runtimeT("engineErrors.office.mustBeAWholeNumber", { label, min, max }));
   return n;
 }
 
@@ -25,7 +27,7 @@ export const PPTX_HANDLERS: Record<string, OfficeHandler> = {
     await openOfficeZip(up[0].bytes, "pptx");
 
     const format = String(p.format ?? "png");
-    if (format !== "png" && format !== "jpg") throw xErr("VALIDATION_ERROR", "Picture format must be png or jpg.");
+    if (format !== "png" && format !== "jpg") throw xErr("VALIDATION_ERROR", runtimeT("engineErrors.office.pictureFormatMustBePng"));
     const dpi = intOption(p.dpi, DEFAULT_DPI, MIN_DPI, MAX_DPI, "Resolution (DPI)");
     const firstSlide = intOption(p.firstSlide, 1, 1, 500, "First slide");
     const lastSlide = intOption(p.lastSlide, 0, 0, 500, "Last slide");

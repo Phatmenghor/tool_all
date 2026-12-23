@@ -4,6 +4,7 @@ import pako from "pako";
 import { FileOut, TextOut } from "../shared/report";
 import { asciiName, asciiStem, decodeText } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
+import { runtimeT } from "@/i18n/runtime";
 
 export const MAX_UNCOMPRESSED = 64 * 1024 * 1024;
 export const MAX_ENTRIES = 2000;
@@ -127,14 +128,14 @@ export function isJunkPath(path: string): boolean {
 export function cleanMemberPath(raw: string): string {
   const s = raw.replace(/\\/g, "/").replace(/\x00/g, "");
   if (s.startsWith("/") || /^[A-Za-z]:/.test(s)) {
-    throw xErr("UNSAFE_ARCHIVE", "The archive contains an unsafe absolute file path, which is not allowed.");
+    throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theArchiveContainsAnUnsafe"));
   }
   const parts = s.split("/").filter((p) => p !== "" && p !== ".");
   if (parts.includes("..")) {
-    throw xErr("UNSAFE_ARCHIVE", "The archive tries to write outside its folder ('..'), which is not allowed.");
+    throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theArchiveTriesToWrite"));
   }
   if (!parts.length) {
-    throw xErr("UNSAFE_ARCHIVE", "The archive contains an empty entry path.");
+    throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theArchiveContainsAnEmpty"));
   }
   return parts.map(cleanSegment).join("/");
 }
@@ -168,10 +169,10 @@ export function findArchiveMember(members: ArchiveMember[], entry: string): Arch
   try {
     wanted = cleanMemberPath(entry).toLowerCase();
   } catch {
-    throw xErr("ENTRY_NOT_FOUND", "That entry name is not valid.");
+    throw xErr("ENTRY_NOT_FOUND", runtimeT("engineErrors.archive.thatEntryNameIsNot"));
   }
   const m = members.find((x) => x.data !== null && x.name.toLowerCase() === wanted);
-  if (!m) throw xErr("ENTRY_NOT_FOUND", "No file with that name was found in the archive. Check the exact path.");
+  if (!m) throw xErr("ENTRY_NOT_FOUND", runtimeT("engineErrors.archive.noFileWithThatName"));
   return m;
 }
 
@@ -226,7 +227,7 @@ export function zipEntryProblem(e: { filename: string; flagBits: number; externa
 }
 
 export function inspectZipCentralDir(data: Uint8Array): { entries: ZipCdEntry[]; comment: string } {
-  if (!isZipBytes(data)) throw xErr("NOT_ZIP", "This file is not a ZIP archive (or it is damaged).");
+  if (!isZipBytes(data)) throw xErr("NOT_ZIP", runtimeT("engineErrors.archive.thisFileIsNotA"));
   let eocd = -1;
   const startMin = Math.max(0, data.length - 65557);
   for (let i = data.length - 22; i >= startMin; i--) {
@@ -235,12 +236,12 @@ export function inspectZipCentralDir(data: Uint8Array): { entries: ZipCdEntry[];
       break;
     }
   }
-  if (eocd < 0) throw xErr("ARCHIVE_INVALID", "This ZIP archive is damaged and could not be read.");
+  if (eocd < 0) throw xErr("ARCHIVE_INVALID", runtimeT("engineErrors.archive.thisZipArchiveIsDamaged"));
   const cdSize = u32(data, eocd + 12);
   const cdOff = u32(data, eocd + 16);
   const commentLen = u16(data, eocd + 20);
   const comment = new TextDecoder("utf-8", { fatal: false }).decode(data.subarray(eocd + 22, eocd + 22 + commentLen)).slice(0, 300);
-  if (cdOff + cdSize > eocd) throw xErr("ARCHIVE_INVALID", "This ZIP archive is damaged and could not be read.");
+  if (cdOff + cdSize > eocd) throw xErr("ARCHIVE_INVALID", runtimeT("engineErrors.archive.thisZipArchiveIsDamaged"));
 
   const entries: ZipCdEntry[] = [];
   let p = cdOff;
@@ -284,7 +285,7 @@ export function inspectZipCentralDir(data: Uint8Array): { entries: ZipCdEntry[];
       createSystem,
       problem,
     });
-    if (entries.length > 100_000) throw xErr("ARCHIVE_TOO_LARGE", "This ZIP lists too many entries to inspect.");
+    if (entries.length > 100_000) throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.archive.thisZipListsTooMany"));
     p += 46 + fnLen + exLen + cmLen;
   }
   return { entries, comment };
@@ -300,17 +301,17 @@ export async function readZipMembers(data: Uint8Array, skipJunk = true): Promise
   }
   for (const e of entries) {
     if (e.flagBits & 0x1) {
-      throw xErr("UNSAFE_ARCHIVE", "Password-protected entries inside ZIP files are not supported.");
+      throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.passwordProtectedEntriesInsideZip"));
     }
     if (e.problem) {
-      throw xErr("UNSAFE_ARCHIVE", `The ZIP entry contains an unsafe path or file type (${e.problem}).`);
+      throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theZipEntryContainsAn", { problem: e.problem }));
     }
   }
   let zf: JSZip;
   try {
     zf = await JSZip.loadAsync(data);
   } catch {
-    throw xErr("ARCHIVE_INVALID", "This ZIP archive is damaged and could not be read.");
+    throw xErr("ARCHIVE_INVALID", runtimeT("engineErrors.archive.thisZipArchiveIsDamaged"));
   }
   const out: ArchiveMember[] = [];
   const used = new Set<string>();
@@ -324,11 +325,16 @@ export async function readZipMembers(data: Uint8Array, skipJunk = true): Promise
       }
       continue;
     }
-    if (e.fileSize > budget) throw xErr("ARCHIVE_TOO_LARGE", `This archive is larger than ${MAX_UNCOMPRESSED / 1048576} MB.`);
+    if (e.fileSize > budget)
+      throw xErr(
+        "ARCHIVE_TOO_LARGE",
+        runtimeT("engineErrors.archive.thisArchiveIsLargerThan", { MAX_UNCOMPRESSED: MAX_UNCOMPRESSED / 1048576 }),
+      );
     const entryObj = zf.file(e.filename);
     if (!entryObj) continue;
     const raw = await entryObj.async("uint8array");
-    if (raw.length > budget || raw.length > MAX_UNCOMPRESSED) throw xErr("ARCHIVE_TOO_LARGE", "The extracted archive exceeds size limits.");
+    if (raw.length > budget || raw.length > MAX_UNCOMPRESSED)
+      throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.archive.theExtractedArchiveExceedsSize"));
     budget -= raw.length;
     if (skipJunk && isJunkPath(clean)) continue;
     out.push({ name: uniqueMemberName(clean, used), data: raw });
@@ -354,18 +360,18 @@ export async function buildZipBytes(members: ArchiveMember[], level = 6): Promis
 // ----------------------------------------------------------------------------- GZIP & TAR
 export function inflateGzipBytes(data: Uint8Array, maxOut = MAX_UNCOMPRESSED): Uint8Array {
   if (!isGzipBytes(data)) {
-    throw xErr("NOT_GZIP", "This file is not gzip-compressed (or it is damaged).");
+    throw xErr("NOT_GZIP", runtimeT("engineErrors.archive.thisFileIsNotGzip"));
   }
   try {
     const out = pako.ungzip(data);
-    if (out.length > maxOut) throw xErr("ARCHIVE_TOO_LARGE", "This gzip file expands past the size limit.");
+    if (out.length > maxOut) throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.archive.thisGzipFileExpandsPast"));
     if (out.length > RATIO_FLOOR && out.length / Math.max(data.length, 1) > MAX_RATIO) {
-      throw xErr("UNSAFE_ARCHIVE", "The archive expands far more than expected (compression bomb protection).");
+      throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theArchiveExpandsFarMore"));
     }
     return out;
   } catch (e) {
     if (typeof (e as { code?: unknown })?.code === "string") throw e;
-    throw xErr("ARCHIVE_INVALID", "This gzip file is damaged and could not be read.");
+    throw xErr("ARCHIVE_INVALID", runtimeT("engineErrors.archive.thisGzipFileIsDamaged"));
   }
 }
 
@@ -392,7 +398,7 @@ export function readTarMembers(data: Uint8Array, skipJunk = true): ArchiveMember
   } else if (isTarBytes(data)) {
     tar = data;
   } else {
-    throw xErr("NOT_TAR", "This file is not a .tar.gz, .tgz or .tar archive (or it is damaged).");
+    throw xErr("NOT_TAR", runtimeT("engineErrors.archive.thisFileIsNotA2"));
   }
   const out: ArchiveMember[] = [];
   const used = new Set<string>();
@@ -420,7 +426,7 @@ export function readTarMembers(data: Uint8Array, skipJunk = true): ArchiveMember
     pos += 512;
     const blocks = Math.ceil(size / 512) * 512;
     const payload = tar.subarray(pos, pos + size);
-    if (pos + size > tar.length) throw xErr("ARCHIVE_INVALID", "This archive is damaged and could not be read.");
+    if (pos + size > tar.length) throw xErr("ARCHIVE_INVALID", runtimeT("engineErrors.archive.thisArchiveIsDamagedAnd"));
     pos += blocks;
 
     if (typeFlag === "x") {
@@ -441,12 +447,12 @@ export function readTarMembers(data: Uint8Array, skipJunk = true): ArchiveMember
     if (typeFlag === "g" || typeFlag === "X") continue;
 
     count++;
-    if (count > MAX_ENTRIES) throw xErr("ARCHIVE_TOO_LARGE", `More than ${MAX_ENTRIES} entries in archive.`);
+    if (count > MAX_ENTRIES) throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.archive.moreThanEntriesInArchive", { MAX_ENTRIES }));
     if (typeFlag === "1" || typeFlag === "2") {
-      throw xErr("UNSAFE_ARCHIVE", "The archive contains a symbolic or hard link, which is not allowed.");
+      throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theArchiveContainsASymbolic"));
     }
     if (typeFlag !== "0" && typeFlag !== "\x00" && typeFlag !== "5") {
-      throw xErr("UNSAFE_ARCHIVE", "The archive contains a special file (device, pipe or socket), which is not allowed.");
+      throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theArchiveContainsASpecial"));
     }
 
     const combined = gnuLongName ?? paxPath ?? (prefix ? `${prefix}/${rawName}` : rawName);
@@ -461,7 +467,7 @@ export function readTarMembers(data: Uint8Array, skipJunk = true): ArchiveMember
       }
       continue;
     }
-    if (size > budget) throw xErr("ARCHIVE_TOO_LARGE", "The archive expands past the size limit.");
+    if (size > budget) throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.archive.theArchiveExpandsPastThe"));
     budget -= size;
     if (skipJunk && isJunkPath(name)) continue;
     out.push({ name: uniqueMemberName(name, used), data: new Uint8Array(payload) });

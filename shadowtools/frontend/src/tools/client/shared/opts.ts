@@ -2,6 +2,7 @@
  * developer- and text-style tools that return text. */
 import { ClientToolError, TextOut, optBool, type Options, type ReportData } from "./report";
 import { pyDumps } from "./py";
+import { runtimeT } from "@/i18n/runtime";
 
 export const MAX_INPUT_CHARS = 1_000_000;
 export const MAX_SMALL_CHARS = 20_000;
@@ -20,19 +21,20 @@ export class Opts {
   ): string | null {
     const v = this.raw[name];
     if (v === undefined || v === null || v === "") {
-      if (required) throw new ClientToolError("MISSING_OPTION", `'${name}' is required.`);
+      if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.isRequired", { name }));
       return def;
     }
     const s = typeof v === "boolean" ? (v ? "True" : "False") : String(v);
-    if (s.length > maxLen) throw new ClientToolError("INVALID_OPTION", `'${name}' is too long.`);
-    if (choices && !choices.includes(s)) throw new ClientToolError("INVALID_OPTION", `'${name}' must be one of: ${choices.join(", ")}.`);
+    if (s.length > maxLen) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.isTooLong", { name }));
+    if (choices && !choices.includes(s))
+      throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeOneOf", { name, choices: choices.join(", ") }));
     return s;
   }
 
   num(name: string, def: number | null = null, lo: number | null = null, hi: number | null = null, required = false): number | null {
     const v = this.raw[name];
     if (v === undefined || v === null || v === "") {
-      if (required) throw new ClientToolError("MISSING_OPTION", `'${name}' is required.`);
+      if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.isRequired", { name }));
       return def;
     }
     let n: number;
@@ -40,11 +42,11 @@ export class Opts {
     else if (typeof v === "boolean") n = v ? 1 : 0;
     else {
       const s = String(v).trim();
-      if (!PYFLOAT.test(s)) throw new ClientToolError("INVALID_OPTION", `'${name}' must be a number.`);
+      if (!PYFLOAT.test(s)) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeANumber", { name }));
       n = /nan/i.test(s) ? NaN : /inf/i.test(s) ? (s.startsWith("-") ? -Infinity : Infinity) : Number(s.replace(/_/g, ""));
     }
     if ((lo !== null && n < lo) || (hi !== null && n > hi))
-      throw new ClientToolError("INVALID_OPTION", `'${name}' must be between ${lo} and ${hi}.`);
+      throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeBetweenAnd", { name, lo, hi }));
     return n;
   }
 
@@ -66,10 +68,10 @@ export class Opts {
 export function textIn(o: Opts, name = "input", required = true, maxLen = MAX_INPUT_CHARS, label: string | null = null): string {
   const v = o.str(name, null, false, null, maxLen);
   if (v === null || (required && !v.trim())) {
-    if (required) throw new ClientToolError("MISSING_OPTION", `Paste ${label ?? "some text"} first.`);
+    if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.pasteFirst", { text: label ?? "some text" }));
     return "";
   }
-  if (v.includes("\x00")) throw new ClientToolError("INVALID_OPTION", "The text contains a null character, which is not valid here.");
+  if (v.includes("\x00")) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.theTextContainsANull"));
   return v;
 }
 

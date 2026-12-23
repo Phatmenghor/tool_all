@@ -19,6 +19,7 @@ import {
   rate,
   type Dec,
 } from "../shared/decimal";
+import { runtimeT } from "@/i18n/runtime";
 
 const ZERO = new D(0);
 const sum = (xs: Dec[]) => xs.reduce((a, b) => a.add(b), ZERO);
@@ -29,7 +30,7 @@ function terms(o: Options, yearsDefault: number | null = null, label = "the loan
   let months = unit === "years" ? t.mul(12) : t;
   if (!months.isInteger()) months = integral(months);
   if (months.lt(1) || months.gt(MAX_SCHEDULE)) {
-    throw new ClientToolError("INVALID_RANGE", "The term must be between 1 month and 100 years (1,200 months).");
+    throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theTermMustBeBetween"));
   }
   return months.toNumber();
 }
@@ -135,11 +136,10 @@ export const mortgageCalculator: ReportEngine = ({ options: o, files }) => {
   const dtype = choice(o, "downPaymentType", ["amount", "percent"] as const, "percent");
   const dv = amount(o, "downPayment", "the down payment", { required: false, def: dtype === "percent" ? 20 : 0 }) ?? ZERO;
   const down = dtype === "percent" ? price.mul(dv).div(100) : dv;
-  if (dtype === "percent" && dv.gt(100)) throw new ClientToolError("INVALID_RANGE", "The down payment cannot be more than 100%.");
-  if (down.gt(price)) throw new ClientToolError("INVALID_RANGE", "The down payment cannot be more than the home price.");
+  if (dtype === "percent" && dv.gt(100)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theDownPaymentCannotBe"));
+  if (down.gt(price)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theDownPaymentCannotBe2"));
   const loan = price.sub(down);
-  if (loan.lte(0))
-    throw new ClientToolError("INVALID_RANGE", "The loan amount is 0, so there is nothing to calculate. Lower the down payment.");
+  if (loan.lte(0)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theLoanAmountIs0"));
   const ar = need(rate(o, "annualRate", "the yearly interest rate", { hi: 100 }), "the interest rate");
   const n = terms(o, 30);
   const tax = amount(o, "propertyTaxYearly", "the yearly property tax", { required: false, def: 0 }) ?? ZERO;
@@ -180,8 +180,7 @@ export const compoundInterestCalculator: ReportEngine = ({ options: o, files }) 
   noFiles(files);
   const p = need(amount(o, "principal", "the starting amount", { required: false, def: 0 }), "the starting amount");
   const contrib = amount(o, "monthlyContribution", "the monthly contribution", { required: false, def: 0 }) ?? ZERO;
-  if (p.isZero() && contrib.isZero())
-    throw new ClientToolError("MISSING_OPTION", "Please enter a starting amount or a monthly contribution.");
+  if (p.isZero() && contrib.isZero()) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseEnterAStartingAmount"));
   const ar = need(rate(o, "annualRate", "the yearly interest rate", { hi: 100 }), "the interest rate");
   const years = need(dec(o, "years", { label: "the number of years", positive: true, hi: 100 }), "the number of years");
   const months = Math.max(1, integral(years.mul(12)).toNumber());
@@ -240,7 +239,7 @@ export const simpleInterestCalculator: ReportEngine = ({ options: o, files }) =>
   const t = need(dec(o, "time", { label: "the time", positive: true, hi: 100000 }), "the time");
   const unit = choice(o, "timeUnit", ["years", "months", "days"] as const, "years");
   const yrs = unit === "years" ? t : unit === "months" ? t.div(12) : t.div(365);
-  if (yrs.gt(1000)) throw new ClientToolError("INVALID_RANGE", "The time cannot be more than 1,000 years.");
+  if (yrs.gt(1000)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theTimeCannotBeMore"));
   const perYear = p.mul(ar).div(100);
   const interest = perYear.mul(yrs);
   const out: ReportData = {
@@ -397,7 +396,7 @@ export const salaryHourlyConverter: ReportEngine = ({ options: o, files }) => {
   const dpw = dec(o, "daysPerWeek", { label: "the days per week", def: 5, positive: true, hi: 7 }) as Dec;
   const wpy = dec(o, "weeksPerYear", { label: "the paid weeks per year", def: 52, positive: true, hi: 52 }) as Dec;
   if (hpw.div(dpw).gt(24)) {
-    throw new ClientToolError("INVALID_RANGE", "That is more than 24 hours a day. Check the hours per week and days per week.");
+    throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.thatIsMoreThan24"));
   }
   const year = {
     hourly: amt.mul(hpw).mul(wpy),

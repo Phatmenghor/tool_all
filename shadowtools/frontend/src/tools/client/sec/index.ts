@@ -456,7 +456,7 @@ function decodeField(value: unknown, fmt: string, what: string, required = false
     try {
       out = fromB64(v);
     } catch {
-      throw xErr("INVALID_BASE64", `The ${what} is not valid Base64.`);
+      throw xErr("INVALID_BASE64", runtimeT("engineErrors.sec.theIsNotValidBase64", { what }));
     }
   } else {
     out = enc.encode(v);

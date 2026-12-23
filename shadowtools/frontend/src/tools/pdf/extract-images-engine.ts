@@ -1,3 +1,4 @@
+import { runtimeT } from "@/i18n/runtime";
 /**
  * Extract the ORIGINAL embedded images of a PDF in the browser (no upload, no canvas re-render).
  * JPEG (DCT) and JPEG 2000 (JPX) streams are saved byte-for-byte; every other image is decoded from its PDF stream
@@ -70,7 +71,7 @@ export async function encodePng(spec: PngSpec): Promise<Uint8Array> {
   const { width, height, colorType, bitDepth, data, palette } = spec;
   const channels = colorType === 2 ? 3 : colorType === 6 ? 4 : colorType === 4 ? 2 : 1;
   const rowBytes = Math.ceil((width * channels * bitDepth) / 8);
-  if (data.length < rowBytes * height) throw new Error("Image data is shorter than its size says.");
+  if (data.length < rowBytes * height) throw new Error(runtimeT("engineErrors.pdf.imageDataIsShorterThan"));
   const raw = new Uint8Array((rowBytes + 1) * height);
   for (let y = 0; y < height; y++) raw.set(data.subarray(y * rowBytes, (y + 1) * rowBytes), y * (rowBytes + 1) + 1);
   const ihdr = new Uint8Array(13);
@@ -306,8 +307,8 @@ export async function extractImagesFromPdf(
     doc = await PL.PDFDocument.load(bytes, { ignoreEncryption: false, updateMetadata: false, password: options.password });
   } catch (e) {
     const msg = e instanceof Error ? e.message : "";
-    if (/encrypt|password/i.test(msg)) throw new Error("This PDF is password protected. Unlock it first.");
-    throw new Error("This file could not be read as a PDF.");
+    if (/encrypt|password/i.test(msg)) throw new Error(runtimeT("engineErrors.pdf.thisPdfIsPasswordProtected"));
+    throw new Error(runtimeT("engineErrors.pdf.thisFileCouldNotBe"));
   }
   const ctx = doc.context;
   const base = stemOf((file as { name?: string }).name ?? "document");

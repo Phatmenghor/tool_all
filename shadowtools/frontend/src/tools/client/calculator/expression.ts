@@ -5,6 +5,7 @@
 import { ClientToolError } from "../shared/report";
 import { D, HALF_EVEN } from "../shared/decimal";
 import { babs, bfloordiv, bgcd, bmod } from "../shared/fraction";
+import { runtimeT } from "@/i18n/runtime";
 
 export type Val = bigint | number;
 
@@ -18,7 +19,7 @@ const MAX_FACT = 1_500;
 const CONST: Record<string, number> = { pi: Math.PI, e: Math.E, tau: 2 * Math.PI };
 
 const bad = (msg: string) => new ClientToolError("INVALID_EXPRESSION", msg);
-const big = () => new ClientToolError("NUMBER_TOO_LARGE", "The result is too large to calculate safely. Try smaller numbers or exponents.");
+const big = () => new ClientToolError("NUMBER_TOO_LARGE", runtimeT("engineErrors.calc.theResultIsTooLarge"));
 const divZero = (msg = "Division by zero.") => new ClientToolError("DIVISION_BY_ZERO", msg);
 /** Raised by a function when Python would raise ValueError (the caller turns it into a friendly message). */
 class DomainError extends Error {}
@@ -406,7 +407,7 @@ function binary(op: string, a: Val, b: Val): Val {
 /** Evaluate `expr` with the allow-list evaluator. */
 export function safeEval(expr: string, angle: "deg" | "rad" = "deg"): Val {
   let s = expr.trim();
-  if (!s) throw new ClientToolError("MISSING_OPTION", "Please type an expression, for example (12 + 8) * 3 / 4.");
+  if (!s) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseTypeAnExpressionFor"));
   if (s.length > MAX_EXPR_LEN) throw bad(`The expression is too long (the limit is ${MAX_EXPR_LEN} characters).`);
   s = s.replace(/\^/g, "**").replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
   if (s.includes("__") || /[[\]{}'"`;:\\@#$&|~=<>!]/.test(s)) throw bad("That expression contains characters that are not allowed.");

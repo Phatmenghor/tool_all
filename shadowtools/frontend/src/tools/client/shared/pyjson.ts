@@ -3,6 +3,7 @@
  * `loads` reproduces json.loads (numbers, escapes, duplicate keys, error messages with line/column); `dumps` is in py.ts (pyDumps). */
 import { ClientToolError } from "./report";
 import { PyFloat } from "./py";
+import { runtimeT } from "@/i18n/runtime";
 
 export class PyDict extends Map<string, PyVal> {}
 export type PyVal = null | boolean | string | number | bigint | PyFloat | PyVal[] | PyDict;
@@ -144,7 +145,7 @@ export function loads(doc: string): PyVal {
     if (doc.startsWith("true", i)) return ((i += 4), true);
     if (doc.startsWith("false", i)) return ((i += 5), false);
     for (const k of ["NaN", "Infinity", "-Infinity"]) {
-      if (doc.startsWith(k, i)) throw new ClientToolError("INVALID_JSON_CONST", `'${k}' is not valid JSON`);
+      if (doc.startsWith(k, i)) throw new ClientToolError("INVALID_JSON_CONST", runtimeT("engineErrors.shared.isNotValidJson", { k }));
     }
     NUMBER.lastIndex = i;
     const m = NUMBER.exec(doc);
@@ -171,10 +172,11 @@ export function loadJson(text: string, what = "JSON"): PyVal {
   try {
     v = loads(text);
   } catch (e) {
-    if (e instanceof JsonError) throw new ClientToolError("INVALID_JSON", `Invalid ${what}: ${e.where()}.`);
-    if (e instanceof RangeError) throw new ClientToolError("INVALID_JSON", `The ${what} is nested too deeply.`);
+    if (e instanceof JsonError)
+      throw new ClientToolError("INVALID_JSON", runtimeT("engineErrors.shared.invalid", { what, where: e.where() }));
+    if (e instanceof RangeError) throw new ClientToolError("INVALID_JSON", runtimeT("engineErrors.shared.theIsNestedTooDeeply", { what }));
     if (e instanceof ClientToolError && e.code === "INVALID_JSON_CONST")
-      throw new ClientToolError("INVALID_JSON", `Invalid ${what}: ${e.message}.`);
+      throw new ClientToolError("INVALID_JSON", runtimeT("engineErrors.shared.invalid2", { what, message: e.message }));
     throw e;
   }
   checkSize(v);
@@ -188,8 +190,8 @@ export function checkSize(value: PyVal, limit = MAX_NODES): number {
   while (stack.length) {
     const [v, d] = stack.pop()!;
     count += 1;
-    if (count > limit) throw new ClientToolError("INPUT_TOO_LARGE", "This document expands to too many values to process safely.");
-    if (d > MAX_DEPTH) throw new ClientToolError("INPUT_TOO_LARGE", "The data is nested too deeply.");
+    if (count > limit) throw new ClientToolError("INPUT_TOO_LARGE", runtimeT("engineErrors.shared.thisDocumentExpandsToToo"));
+    if (d > MAX_DEPTH) throw new ClientToolError("INPUT_TOO_LARGE", runtimeT("engineErrors.shared.theDataIsNestedToo"));
     if (v instanceof PyDict) for (const x of v.values()) stack.push([x, d + 1]);
     else if (Array.isArray(v)) for (const x of v) stack.push([x, d + 1]);
   }

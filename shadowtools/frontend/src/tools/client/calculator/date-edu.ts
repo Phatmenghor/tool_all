@@ -2,6 +2,7 @@
 import { ClientToolError, choice, noFiles, optStr, type ReportData, type ReportEngine } from "../shared/report";
 import { D, dec, num, type Dec } from "../shared/decimal";
 import { WEEKDAYS, addDays, cmp, dateIn, dayOfYear, daysInMonth, diffDays, iso, isLeap, today, weekday, type Ymd } from "../shared/dates";
+import { runtimeT } from "@/i18n/runtime";
 
 /** Whole years, months and days from a to b (a <= b). */
 export function ymdBetween(a: Ymd, b: Ymd): [number, number, number] {
@@ -32,7 +33,7 @@ export const ageCalculator: ReportEngine = ({ options: o, files }) => {
   noFiles(files);
   const born = dateIn(o, "birthDate", "the birth date") as Ymd;
   const on = dateIn(o, "onDate", "the date to calculate on", false) ?? today();
-  if (cmp(born, on) > 0) throw new ClientToolError("INVALID_RANGE", "The birth date must be on or before the date you calculate on.");
+  if (cmp(born, on) > 0) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theBirthDateMustBe"));
   const [y, m, d] = ymdBetween(born, on);
   const days = diffDays(on, born);
   const nb = nextBirthday(born, on);
@@ -57,7 +58,7 @@ function addMonths(d: Ymd, n: number): Ymd {
   const t = d.y * 12 + d.m - 1 + n;
   const y = Math.floor(t / 12);
   const m = t - y * 12 + 1;
-  if (y < 1 || y > 9999) throw new ClientToolError("INVALID_DATE", "That date is outside the supported years (1 to 9999).");
+  if (y < 1 || y > 9999) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.calc.thatDateIsOutsideThe"));
   return { y, m, d: Math.min(d.d, daysInMonth(y, m)) };
 }
 
@@ -102,8 +103,7 @@ export const dateDifferenceCalculator: ReportEngine = ({ options: o, files }) =>
   const mos = int("months", "months", 99999);
   const wks = int("weeks", "weeks", 999999);
   const dys = int("days", "days", 9999999);
-  if (!(yrs || mos || wks || dys))
-    throw new ClientToolError("MISSING_OPTION", "Please enter some years, months, weeks or days to add or subtract.");
+  if (!(yrs || mos || wks || dys)) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseEnterSomeYearsMonths"));
   const sign = mode === "add" ? 1 : -1;
   const res = addDays(addMonths(start, sign * (yrs * 12 + mos)), sign * (wks * 7 + dys));
   return {
@@ -119,16 +119,16 @@ export const dateDifferenceCalculator: ReportEngine = ({ options: o, files }) =>
 // ------------------------------------------------------------------------------------------------- durations
 function parseClock(s: string, label: string): number {
   const m = /^\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm|AM|PM)?\s*$/.exec(s ?? "");
-  if (!m) throw new ClientToolError("INVALID_DATE", `${label} must be a time such as 09:30 or 17:45 (24-hour) or 5:45 PM.`);
+  if (!m) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.calc.mustBeATimeSuch", { label }));
   let h = Number(m[1]);
   const mi = Number(m[2]);
   const se = Number(m[3] ?? 0);
   const ap = (m[4] ?? "").toLowerCase();
   if (ap) {
-    if (h < 1 || h > 12) throw new ClientToolError("INVALID_DATE", `${label} has an hour that is not between 1 and 12.`);
+    if (h < 1 || h > 12) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.calc.hasAnHourThatIs", { label }));
     h = (h % 12) + (ap === "pm" ? 12 : 0);
   }
-  if (h > 23 || mi > 59 || se > 59) throw new ClientToolError("INVALID_DATE", `${label} is not a real time of day.`);
+  if (h > 23 || mi > 59 || se > 59) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.calc.isNotARealTime", { label }));
   return h * 3600 + mi * 60 + se;
 }
 
@@ -138,7 +138,7 @@ function parseSpan(raw: string): number {
   const m = /^(\d{1,6}):(\d{1,2})(?::(\d{1,2}))?$/.exec(s);
   if (m) {
     const [hh, mm, ss] = [Number(m[1]), Number(m[2]), Number(m[3] ?? 0)];
-    if (mm > 59 || ss > 59) throw new ClientToolError("INVALID_RANGE", `'${s}' has minutes or seconds above 59.`);
+    if (mm > 59 || ss > 59) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.hasMinutesOrSecondsAbove", { s }));
     return hh * 3600 + mm * 60 + ss;
   }
   const lower = s.toLowerCase();
@@ -150,7 +150,7 @@ function parseSpan(raw: string): number {
       .trunc()
       .toNumber();
   }
-  throw new ClientToolError("INVALID_OPTION", `'${s.slice(0, 30)}' is not a time span. Use 1:30, 2:15:30, 1h 30m, 90m or 45s.`);
+  throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.calc.isNotATimeSpan", { s: s.slice(0, 30) }));
 }
 
 function hms(sec: number): string {
@@ -169,7 +169,7 @@ export const timeDurationCalculator: ReportEngine = ({ options: o, files }) => {
     const brk = (dec(o, "breakMinutes", { label: "the break minutes", def: 0, integer: true, lo: 0, hi: 1440 }) ?? new D(0)).toNumber();
     const overnight = b < a;
     const sec = b - a + (overnight ? 86400 : 0) - brk * 60;
-    if (sec < 0) throw new ClientToolError("INVALID_RANGE", "The break is longer than the time between start and end.");
+    if (sec < 0) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theBreakIsLongerThan"));
     return {
       duration: hms(sec),
       hours: num(new D(sec).div(3600), 4),
@@ -180,8 +180,8 @@ export const timeDurationCalculator: ReportEngine = ({ options: o, files }) => {
     };
   }
   const lines = (optStr(o, "durations", "", 20_000) ?? "").split(/[\n;,]+/).filter((ln) => ln.trim());
-  if (lines.length < 1) throw new ClientToolError("MISSING_OPTION", "Please enter durations, one per line, such as 1:30 or 2h 15m.");
-  if (lines.length > 500) throw new ClientToolError("INVALID_RANGE", "Please enter at most 500 durations.");
+  if (lines.length < 1) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseEnterDurationsOnePer"));
+  if (lines.length > 500) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.pleaseEnterAtMost500"));
   const secs = lines.map(parseSpan);
   const total = secs.reduce((a, b) => a + b, 0);
   return {
@@ -252,8 +252,8 @@ export const gpaGradeCalculator: ReportEngine = ({ options: o, files }) => {
     .split(/\r\n|\r|\n/)
     .map((l) => l.trim())
     .filter(Boolean);
-  if (!lines.length) throw new ClientToolError("MISSING_OPTION", "Please enter your courses, one per line, like: Math, A, 3");
-  if (lines.length > 200) throw new ClientToolError("INVALID_RANGE", "Please enter at most 200 courses.");
+  if (!lines.length) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseEnterYourCoursesOne"));
+  if (lines.length > 200) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.pleaseEnterAtMost200"));
   const table = scale === "4.0plusminus" ? SCALE_4 : scale === "4.0plain" ? SCALE_4_PLAIN : SCALE_5;
   const rows: ReportData[] = [];
   let pts = new D(0);
@@ -262,16 +262,16 @@ export const gpaGradeCalculator: ReportEngine = ({ options: o, files }) => {
     const i = idx + 1;
     const parts = ln.split(/[,\t;|]/).map((p) => p.trim());
     if (parts.length < 3 || !parts[1])
-      throw new ClientToolError("INVALID_OPTION", `Line ${i} ('${ln.slice(0, 40)}') should look like: Course name, Grade, Credits`);
+      throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.calc.lineShouldLookLikeCourse", { i, ln: ln.slice(0, 40) }));
     const [name, grade] = [parts[0].slice(0, 60), parts[1]];
     const c = dec({ x: parts[2] }, "x", { label: `the credits on line ${i}`, required: true, lo: 0, hi: 100 }) as Dec;
     let gp: Dec;
     if (scale === "percent") {
       const t = grade.replace(/%+$/, "");
       if (!/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(t))
-        throw new ClientToolError("INVALID_OPTION", `Line ${i}: '${grade}' is not a percentage.`);
+        throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.calc.lineIsNotAPercentage", { i, grade }));
       const pc = new D(t);
-      if (pc.lt(0) || pc.gt(100)) throw new ClientToolError("INVALID_RANGE", `Line ${i}: a percentage must be between 0 and 100.`);
+      if (pc.lt(0) || pc.gt(100)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.lineAPercentageMustBe", { i }));
       gp = new D(SCALE_4[percentToLetter(pc)]);
     } else {
       const letter = grade.toUpperCase();
@@ -287,7 +287,7 @@ export const gpaGradeCalculator: ReportEngine = ({ options: o, files }) => {
     creds = creds.add(c);
     rows.push({ course: name, grade, credits: num(c, 4), gradePoints: num(gp, 2), qualityPoints: num(gp.mul(c), 4) });
   });
-  if (creds.isZero()) throw new ClientToolError("DIVISION_BY_ZERO", "The credits add up to 0, so a GPA cannot be calculated.");
+  if (creds.isZero()) throw new ClientToolError("DIVISION_BY_ZERO", runtimeT("engineErrors.calc.theCreditsAddUpTo"));
   const out: ReportData = { scale, semesterGpa: num(pts.div(creds), 3), totalCredits: num(creds, 4), totalQualityPoints: num(pts, 4) };
   const pg = dec(o, "previousGpa", { label: "the previous GPA", lo: 0, hi: 5 });
   const pc = dec(o, "previousCredits", { label: "the previous credits", nonneg: true, hi: 10000 });

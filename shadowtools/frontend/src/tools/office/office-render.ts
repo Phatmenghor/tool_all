@@ -1,3 +1,4 @@
+import { runtimeT } from "@/i18n/runtime";
 /**
  * True-to-look previews that the browser cannot draw by itself: Office files (as PDF pages) and HEIC/HEIF photos
  * (as JPEG). Everything runs in the browser, so no file leaves the device. Results are cached per Blob, so reopening
@@ -31,7 +32,7 @@ async function convertOffice(file: Blob, filename: string, tool: string): Promis
 /** PDF rendering of an Office file (PowerPoint, Word, Excel), done in the browser. */
 export function renderOfficeAsPdf(file: Blob, filename: string): Promise<Blob> {
   const tool = officeRenderTool(filename);
-  if (!tool) return Promise.reject(new Error("No renderer for this file type."));
+  if (!tool) return Promise.reject(new Error(runtimeT("engineErrors.officeRender.noRendererForThisFile")));
   let pending = cache.get(file);
   if (!pending) {
     pending = convertOffice(file, filename, tool);

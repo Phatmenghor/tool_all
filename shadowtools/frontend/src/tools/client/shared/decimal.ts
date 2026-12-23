@@ -3,6 +3,7 @@
  * the same error messages, so a CLIENT_SIDE calculator answers exactly like the old SERVER_WORKER one. */
 import DecimalBase from "decimal.js";
 import { ClientToolError, type Options } from "./report";
+import { runtimeT } from "@/i18n/runtime";
 
 /** 40-digit context; arithmetic rounds half-even (Python's default), explicit quantising rounds half-up. */
 export const D = DecimalBase.clone({ precision: 40, rounding: DecimalBase.ROUND_HALF_EVEN, toExpNeg: -9e15, toExpPos: 9e15 });
@@ -43,7 +44,7 @@ export const hp =
 function quantize(x: InstanceType<typeof D>, places: number): InstanceType<typeof D> {
   const r = x.toDecimalPlaces(places, DecimalBase.ROUND_HALF_UP);
   if (!r.isZero() && r.e + 1 + places > ctxPrec) {
-    throw new ClientToolError("NUMBER_TOO_LARGE", "The numbers are too large or too complicated to calculate safely.");
+    throw new ClientToolError("NUMBER_TOO_LARGE", runtimeT("engineErrors.shared.theNumbersAreTooLarge"));
   }
   return r;
 }
@@ -69,14 +70,15 @@ export function dec(o: Options, name: string, opts: DecOpts = {}): Dec | null {
   const raw = o[name];
   if (raw === undefined || raw === null || (typeof raw === "string" && raw.trim() === "")) {
     if (opts.required && (opts.def === undefined || opts.def === null)) {
-      throw new ClientToolError("MISSING_OPTION", `Please enter ${label}.`);
+      throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.pleaseEnter", { label }));
     }
     return opts.def === undefined || opts.def === null ? null : new D(String(opts.def));
   }
-  if (typeof raw === "boolean") throw new ClientToolError("INVALID_OPTION", `${cap(label)} must be a number.`);
+  if (typeof raw === "boolean")
+    throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeANumber2", { label: cap(label) }));
   const s = String(raw).trim();
   if (s.length > MAX_TOKEN) {
-    throw new ClientToolError("NUMBER_TOO_LARGE", `${cap(label)} is too long to be a number the calculator accepts.`);
+    throw new ClientToolError("NUMBER_TOO_LARGE", runtimeT("engineErrors.shared.isTooLongToBe", { label: cap(label) }));
   }
   if (!NUM_RE.test(s)) {
     throw new ClientToolError(
@@ -88,28 +90,37 @@ export function dec(o: Options, name: string, opts: DecOpts = {}): Dec | null {
   try {
     d = new D(s.replace(/[,_ ]/g, ""));
   } catch {
-    throw new ClientToolError("INVALID_OPTION", `${cap(label)} must be a number.`);
+    throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeANumber2", { label: cap(label) }));
   }
-  if (!d.isFinite()) throw new ClientToolError("INVALID_OPTION", `${cap(label)} must be a finite number.`);
+  if (!d.isFinite())
+    throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeAFiniteNumber", { label: cap(label) }));
   const limit = opts.cap !== undefined ? new D(opts.cap) : MAX_ABS;
   if (d.abs().gt(limit)) {
-    throw new ClientToolError("NUMBER_TOO_LARGE", `${cap(label)} is too large. The limit is ${groupInt(limit)}.`);
+    throw new ClientToolError(
+      "NUMBER_TOO_LARGE",
+      runtimeT("engineErrors.shared.isTooLargeTheLimit", { label: cap(label), limit: groupInt(limit) }),
+    );
   }
-  if (opts.integer && !d.isInteger()) throw new ClientToolError("INVALID_RANGE", `${cap(label)} must be a whole number.`);
-  if (opts.positive && d.lte(0)) throw new ClientToolError("INVALID_RANGE", `${cap(label)} must be greater than 0.`);
-  if (opts.nonneg && d.lt(0)) throw new ClientToolError("INVALID_RANGE", `${cap(label)} cannot be negative.`);
+  if (opts.integer && !d.isInteger())
+    throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.shared.mustBeAWholeNumber", { label: cap(label) }));
+  if (opts.positive && d.lte(0))
+    throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.shared.mustBeGreaterThan0", { label: cap(label) }));
+  if (opts.nonneg && d.lt(0))
+    throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.shared.cannotBeNegative", { label: cap(label) }));
   const { lo, hi } = opts;
   if ((lo !== undefined && d.lt(lo)) || (hi !== undefined && d.gt(hi))) {
-    if (lo === undefined) throw new ClientToolError("INVALID_RANGE", `${cap(label)} must be ${hi} or less.`);
-    if (hi === undefined) throw new ClientToolError("INVALID_RANGE", `${cap(label)} must be ${lo} or more.`);
-    throw new ClientToolError("INVALID_RANGE", `${cap(label)} must be between ${lo} and ${hi}.`);
+    if (lo === undefined)
+      throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.shared.mustBeOrLess", { label: cap(label), hi }));
+    if (hi === undefined)
+      throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.shared.mustBeOrMore", { label: cap(label), lo }));
+    throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.shared.mustBeBetweenAnd2", { label: cap(label), lo, hi }));
   }
   return d;
 }
 
 /** `cc.need`: a value that must be present. */
 export function need(d: Dec | null, label: string): Dec {
-  if (d === null) throw new ClientToolError("MISSING_OPTION", `Please enter ${label}.`);
+  if (d === null) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.pleaseEnter", { label }));
   return d;
 }
 
@@ -159,7 +170,7 @@ export function plain(d: Dec | number, places = 10): string {
 
 /** `cc.div`: division that names the field when it would divide by zero. */
 export function div(a: Dec, b: Dec, what = "the value"): Dec {
-  if (b.isZero()) throw new ClientToolError("DIVISION_BY_ZERO", `This would divide by zero: ${what} cannot be 0.`);
+  if (b.isZero()) throw new ClientToolError("DIVISION_BY_ZERO", runtimeT("engineErrors.shared.thisWouldDivideByZero", { what }));
   return a.div(b);
 }
 

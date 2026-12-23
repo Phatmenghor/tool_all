@@ -2,6 +2,7 @@ import JSZip from "jszip";
 import UPNG from "upng-js";
 import { PDFDocument, rgb } from "@cantoo/pdf-lib";
 import { clampPercent } from "@/lib/progress";
+import { runtimeT } from "@/i18n/runtime";
 
 export class PdfPasswordRequiredError extends Error {
   constructor(message = "This PDF requires a password to open.") {
@@ -252,7 +253,7 @@ export function parsePageSelection(spec: string | undefined, totalPages: number)
     }
   }
   if (out.length === 0) {
-    throw new Error(`No valid pages matched "${spec}" (document has ${totalPages} pages).`);
+    throw new Error(runtimeT("engineErrors.pdf.noValidPagesMatchedDocument", { spec, totalPages }));
   }
   return out;
 }
@@ -283,7 +284,7 @@ export function parseExplicitOrder(spec: string | undefined, totalPages: number)
     }
   }
   if (out.length === 0) {
-    throw new Error(`No valid page indices in "${spec}".`);
+    throw new Error(runtimeT("engineErrors.pdf.noValidPageIndicesIn", { spec }));
   }
   return out;
 }
@@ -314,24 +315,24 @@ export async function embedRasterImage(doc: PDFDocument, file: Blob, nameHint = 
       const img = await new Promise<HTMLImageElement>((resolve, reject) => {
         const el = new Image();
         el.onload = () => resolve(el);
-        el.onerror = () => reject(new Error(`Unable to decode image ${nameHint || "file"}.`));
+        el.onerror = () => reject(new Error(runtimeT("engineErrors.pdf.unableToDecodeImage", { file: nameHint || "file" })));
         el.src = url;
       });
       const canvas = document.createElement("canvas");
       canvas.width = img.naturalWidth || img.width || 1;
       canvas.height = img.naturalHeight || img.height || 1;
       const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas 2D context is unavailable.");
+      if (!ctx) throw new Error(runtimeT("engineErrors.pdf.canvas2dContextIsUnavailable"));
       ctx.drawImage(img, 0, 0);
       const pngBlob = await new Promise<Blob>((resolve, reject) =>
-        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Canvas image encoding failed."))), "image/png"),
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error(runtimeT("engineErrors.pdf.canvasImageEncodingFailed")))), "image/png"),
       );
       return doc.embedPng(new Uint8Array(await pngBlob.arrayBuffer()));
     } finally {
       URL.revokeObjectURL(url);
     }
   }
-  throw new Error(`Unsupported image format (${nameHint || file.type || "unknown"}).`);
+  throw new Error(runtimeT("engineErrors.pdf.unsupportedImageFormat", { unknown: nameHint || file.type || "unknown" }));
 }
 
 export interface RenderedPageImage {
@@ -355,7 +356,7 @@ export async function renderPdfPagesToImages(
   onProgress?: (pct: number) => void,
 ): Promise<RenderedPageImage[]> {
   if (typeof document === "undefined") {
-    throw new Error("Image rendering requires a browser canvas environment.");
+    throw new Error(runtimeT("engineErrors.pdf.imageRenderingRequiresABrowser"));
   }
   const doc = await loadPdfJsDocument(file, options.password);
   try {
@@ -375,7 +376,7 @@ export async function renderPdfPagesToImages(
       canvas.width = Math.max(1, Math.round(viewport.width));
       canvas.height = Math.max(1, Math.round(viewport.height));
       const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas 2D context is unavailable.");
+      if (!ctx) throw new Error(runtimeT("engineErrors.pdf.canvas2dContextIsUnavailable"));
       if (options.format === "jpeg") {
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -400,7 +401,7 @@ export async function renderPdfPagesToImages(
       if (!blob) {
         blob = await new Promise<Blob>((resolve, reject) =>
           canvas.toBlob(
-            (b) => (b ? resolve(b) : reject(new Error(`Failed encoding page ${pageNum}.`))),
+            (b) => (b ? resolve(b) : reject(new Error(runtimeT("engineErrors.pdf.failedEncodingPage", { pageNum })))),
             mime,
             options.format === "png" ? undefined : quality,
           ),
@@ -543,7 +544,7 @@ export async function roundImageCorners(image: Blob, radiusPercent: number): Pro
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
       const el = new Image();
       el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error("The image could not be read."));
+      el.onerror = () => reject(new Error(runtimeT("engineErrors.pdf.theImageCouldNotBe")));
       el.src = url;
     });
     const w = img.naturalWidth,
@@ -564,7 +565,7 @@ export async function roundImageCorners(image: Blob, radiusPercent: number): Pro
     ctx.clip();
     ctx.drawImage(img, 0, 0, w, h);
     return await new Promise<Blob>((resolve, reject) =>
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("The image could not be rounded."))), "image/png"),
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error(runtimeT("engineErrors.pdf.theImageCouldNotBe2")))), "image/png"),
     );
   } finally {
     URL.revokeObjectURL(url);

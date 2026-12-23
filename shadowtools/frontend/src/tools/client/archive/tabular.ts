@@ -20,6 +20,7 @@ import {
 } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import { buildZipBytes, crc32, isZipBytes, uniqueMemberName, type ArchiveMember } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 const ZIP_MIME = "application/zip";
@@ -77,20 +78,20 @@ async function makeXlsxBytes(sheets: Array<[string, unknown[][]]>, header = true
 }
 
 async function openWorkbook(data: Uint8Array): Promise<ExcelJS.Workbook> {
-  if (!isZipBytes(data)) throw xErr("NOT_XLSX", "This is not an .xlsx workbook (or it is an older .xls file).");
+  if (!isZipBytes(data)) throw xErr("NOT_XLSX", runtimeT("engineErrors.archive.thisIsNotAnXlsx"));
   const wb = new ExcelJS.Workbook();
   try {
     await wb.xlsx.load(data.slice().buffer);
   } catch {
-    throw xErr("XLSX_INVALID", "This workbook is damaged or uses features that could not be read.");
+    throw xErr("XLSX_INVALID", runtimeT("engineErrors.archive.thisWorkbookIsDamagedOr"));
   }
-  if (!wb.worksheets.length) throw xErr("EMPTY_TABLE", "This workbook has no sheets.");
+  if (!wb.worksheets.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.archive.thisWorkbookHasNoSheets"));
   return wb;
 }
 
 function pickSheets(wb: ExcelJS.Workbook, p: Record<string, unknown>): ExcelJS.Worksheet[] {
   const sheets = wb.worksheets;
-  if (!sheets.length) throw xErr("EMPTY_TABLE", "This workbook has no sheets.");
+  if (!sheets.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.archive.thisWorkbookHasNoSheets"));
   if (p.allSheets) return sheets.slice(0, MAX_SHEETS);
   const want = String(p.sheet ?? "").trim();
   if (!want) return [sheets[0]];
@@ -104,7 +105,7 @@ function pickSheets(wb: ExcelJS.Workbook, p: Record<string, unknown>): ExcelJS.W
     .slice(0, 10)
     .map((s) => s.name)
     .join(", ");
-  throw xErr("SHEET_NOT_FOUND", `No sheet called '${want.slice(0, 40)}'. This workbook has: ${avail}.`);
+  throw xErr("SHEET_NOT_FOUND", runtimeT("engineErrors.archive.noSheetCalledThisWorkbook", { want: want.slice(0, 40), avail }));
 }
 
 function unwrapCellValue(v: unknown): unknown {
@@ -127,7 +128,8 @@ function sheetRows(ws: ExcelJS.Worksheet): unknown[][] {
   let cells = 0;
   const maxR = Math.min(ws.actualRowCount || ws.rowCount, MAX_ROWS + 5);
   for (let r = 1; r <= maxR; r++) {
-    if (rows.length >= MAX_ROWS) throw xErr("TOO_MANY_ROWS", `This sheet has more than ${MAX_ROWS.toLocaleString("en-US")} rows.`);
+    if (rows.length >= MAX_ROWS)
+      throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.archive.thisSheetHasMoreThan", { US: MAX_ROWS.toLocaleString("en-US") }));
     const row = ws.getRow(r);
     const vals: unknown[] = [];
     const colCnt = row.actualCellCount ? Math.max(row.cellCount, row.actualCellCount) : 0;
@@ -136,7 +138,8 @@ function sheetRows(ws: ExcelJS.Worksheet): unknown[][] {
     }
     while (vals.length && (vals[vals.length - 1] === null || vals[vals.length - 1] === "")) vals.pop();
     cells += vals.length;
-    if (cells > MAX_CELLS) throw xErr("TOO_MANY_ROWS", `This sheet has more than ${MAX_CELLS.toLocaleString("en-US")} cells.`);
+    if (cells > MAX_CELLS)
+      throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.archive.thisSheetHasMoreThan2", { US: MAX_CELLS.toLocaleString("en-US") }));
     rows.push(vals);
   }
   while (rows.length && rows[rows.length - 1].length === 0) rows.pop();
@@ -203,7 +206,7 @@ function tableFromJson(items: unknown[], flatten: boolean): unknown[][] {
         }
       }
       if (cols.length > MAX_COLS)
-        throw xErr("TOO_MANY_COLUMNS", `This JSON has more than ${MAX_COLS.toLocaleString("en-US")} different keys.`);
+        throw xErr("TOO_MANY_COLUMNS", runtimeT("engineErrors.archive.thisJsonHasMoreThan", { US: MAX_COLS.toLocaleString("en-US") }));
     }
     return [cols, ...recs.map((r) => cols.map((k) => sheetVal(r[k] ?? null)))];
   }
@@ -222,7 +225,7 @@ function readCsvInput(
   delim: string;
   encoding: string;
 } {
-  if (looksBinary(data)) throw xErr("BINARY_FILE", "This file looks like a binary file, not a CSV or text file.");
+  if (looksBinary(data)) throw xErr("BINARY_FILE", runtimeT("engineErrors.archive.thisFileLooksLikeA"));
   const [text, enc] = decodeText(data, String(p.encoding ?? "auto"));
   const delimPref = String(p.delimiter ?? "auto");
   const d = delimPref === "auto" ? detectDelimiter(text) : (DELIMS[delimPref] ?? ",");
@@ -230,12 +233,14 @@ function readCsvInput(
   try {
     rows = csvRead(text, d);
   } catch (e) {
-    throw xErr("CSV_INVALID", `This CSV could not be read: ${(e as Error).message}`);
+    throw xErr("CSV_INVALID", runtimeT("engineErrors.archive.thisCsvCouldNotBe", { message: (e as Error).message }));
   }
-  if (!rows.length) throw xErr("EMPTY_TABLE", "This CSV file is empty.");
-  if (rows.length > MAX_ROWS) throw xErr("TOO_MANY_ROWS", `This CSV has more than ${MAX_ROWS.toLocaleString("en-US")} rows.`);
+  if (!rows.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.archive.thisCsvFileIsEmpty"));
+  if (rows.length > MAX_ROWS)
+    throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.archive.thisCsvHasMoreThan", { US: MAX_ROWS.toLocaleString("en-US") }));
   const cols = Math.max(...rows.map((r) => r.length));
-  if (cols > MAX_COLS) throw xErr("TOO_MANY_COLUMNS", `This CSV has more than ${MAX_COLS.toLocaleString("en-US")} columns.`);
+  if (cols > MAX_COLS)
+    throw xErr("TOO_MANY_COLUMNS", runtimeT("engineErrors.archive.thisCsvHasMoreThan2", { US: MAX_COLS.toLocaleString("en-US") }));
   return { rows, delim: d, encoding: enc };
 }
 
@@ -333,7 +338,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
     try {
       doc = JSON.parse(text);
     } catch {
-      throw xErr("INVALID_JSON", "This file is not valid JSON.");
+      throw xErr("INVALID_JSON", runtimeT("engineErrors.archive.thisFileIsNotValid"));
     }
     const flatten = p.flatten !== false;
     const sheets: Array<[string, unknown[][]]> = [];
@@ -347,9 +352,9 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
     } else if (doc && typeof doc === "object") {
       sheets.push([defName, tableFromJson([doc], flatten)]);
     } else {
-      throw xErr("JSON_NOT_TABULAR", "The JSON needs to be a list of records (or an object of lists) to become a spreadsheet.");
+      throw xErr("JSON_NOT_TABULAR", runtimeT("engineErrors.archive.theJsonNeedsToBe"));
     }
-    if (!sheets.some(([, r]) => r.length > 0)) throw xErr("EMPTY_TABLE", "The JSON has no records in it.");
+    if (!sheets.some(([, r]) => r.length > 0)) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.archive.theJsonHasNoRecords"));
     const out = await makeXlsxBytes(sheets, true, true);
     const totalRows = sheets.reduce((s, [, r]) => s + Math.max(r.length - 1, 0), 0);
     return new FileOut(new Blob([out.slice().buffer], { type: XLSX_MIME }), `${asciiStem(up[0].name, "data")}.xlsx`, {
@@ -384,12 +389,12 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
     const delimPref = String(p.delimiter ?? "auto");
     const parsed: Array<[string, string[][]]> = [];
     for (const f of up) {
-      if (looksBinary(f.bytes)) throw xErr("BINARY_FILE", `'${asciiName(f.name)}' does not look like a text CSV file.`);
+      if (looksBinary(f.bytes)) throw xErr("BINARY_FILE", runtimeT("engineErrors.archive.doesNotLookLikeA", { f: asciiName(f.name) }));
       const [text] = decodeText(f.bytes, "auto");
       const [rows] = parseCsv(text, delimPref);
       if (rows.length) parsed.push([asciiName(f.name), rows]);
     }
-    if (parsed.length < 2) throw xErr("EMPTY_TABLE", "At least two of the files need to have rows in them.");
+    if (parsed.length < 2) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.archive.atLeastTwoOfThe"));
     const addSource = Boolean(p.addSource);
     let merged: string[][];
     if (mode === "none") {
@@ -421,7 +426,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
         perFile.push([fn, names, rows.slice(1)]);
       }
       if (cols.length > MAX_COLS)
-        throw xErr("TOO_MANY_COLUMNS", `The merged file would have more than ${MAX_COLS.toLocaleString("en-US")} columns.`);
+        throw xErr("TOO_MANY_COLUMNS", runtimeT("engineErrors.archive.theMergedFileWouldHave", { US: MAX_COLS.toLocaleString("en-US") }));
       const idxMap = new Map(cols.map((c, i) => [c, i]));
       merged = [addSource ? [...cols, "source_file"] : cols];
       for (const [fn, names, body] of perFile) {
@@ -435,7 +440,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
       }
     }
     if (merged.length > MAX_ROWS)
-      throw xErr("TOO_MANY_ROWS", `The merged file would have more than ${MAX_ROWS.toLocaleString("en-US")} rows.`);
+      throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.archive.theMergedFileWouldHave2", { US: MAX_ROWS.toLocaleString("en-US") }));
     const target = OUT_DELIMS[String(p.to ?? "comma")] ?? ",";
     const rawText = toCsvText(merged, target, Boolean(p.protect));
     const text = p.bom ? `\ufeff${rawText}` : rawText;

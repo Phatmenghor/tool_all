@@ -3,6 +3,7 @@ import { commaNum } from "./py";
 import { csvRead, csvRow, pyRegex } from "./pytext";
 import { TextOut } from "./report";
 import { xErr } from "./xkit";
+import { runtimeT } from "@/i18n/runtime";
 
 export const DELIMS: Record<string, string> = { comma: ",", semicolon: ";", tab: "\t", pipe: "|" };
 export const MAX_ROWS = 1_000_000;
@@ -67,10 +68,13 @@ export async function needInputs(
   for (const f of files) {
     const ext = extOf(f.name);
     if (accept !== "*" && !accept.includes(ext)) {
-      throw xErr("UNSUPPORTED_TYPE", `Unsupported file type '${ext || "unknown"}'. Accepted: ${accept.join(", ")}.`);
+      throw xErr(
+        "UNSUPPORTED_TYPE",
+        runtimeT("engineErrors.shared.unsupportedFileTypeAccepted", { unknown: ext || "unknown", accept: accept.join(", ") }),
+      );
     }
     const bytes = new Uint8Array(await f.arrayBuffer());
-    if (!bytes.length) throw xErr("EMPTY_FILE", "The uploaded file is empty.");
+    if (!bytes.length) throw xErr("EMPTY_FILE", runtimeT("engineErrors.shared.theUploadedFileIsEmpty"));
     out.push({ name: f.name, bytes });
   }
   return out;
@@ -161,14 +165,14 @@ export function detectDelimiter(text: string): string {
 
 export function parseCsv(text: string, delimiter = "auto"): [string[][], string] {
   if (text.includes("\0")) {
-    throw xErr("BINARY_FILE", "This does not look like a text CSV file (it contains binary data).");
+    throw xErr("BINARY_FILE", runtimeT("engineErrors.shared.thisDoesNotLookLike"));
   }
   const d = DELIMS[delimiter] ?? detectDelimiter(text);
   let rawRows: string[][];
   try {
     rawRows = csvRead(text, d);
   } catch (e) {
-    throw xErr("CSV_INVALID", `The CSV could not be read: ${(e as Error).message}.`);
+    throw xErr("CSV_INVALID", runtimeT("engineErrors.shared.theCsvCouldNotBe", { message: (e as Error).message }));
   }
   const rows = rawRows.filter((r) => r.length > 0);
   return [rows, d];
@@ -206,14 +210,15 @@ export function uniqueHeaders(cells: string[]): string[] {
 
 export function loadTable(file: UploadedFile, p: Record<string, unknown>, headerOverride?: boolean): Table {
   if (looksBinary(file.bytes)) {
-    throw xErr("BINARY_FILE", "This does not look like a text CSV file (it contains binary data).");
+    throw xErr("BINARY_FILE", runtimeT("engineErrors.shared.thisDoesNotLookLike"));
   }
   const [text] = decodeText(file.bytes, String(p.encoding ?? "auto"));
   const [rows, d] = parseCsv(text, String(p.delimiter ?? "auto"));
-  if (!rows.length) throw xErr("EMPTY_TABLE", `${asciiName(file.name)} has no rows in it.`);
+  if (!rows.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.shared.hasNoRowsInIt", { file: asciiName(file.name) }));
   const hasHeader = headerOverride !== undefined ? headerOverride : p.header !== false;
   const width = Math.max(...rows.map((r) => r.length));
-  if (width > MAX_COLS) throw xErr("TOO_MANY_COLUMNS", `This file has more than ${commaNum(MAX_COLS)} columns.`);
+  if (width > MAX_COLS)
+    throw xErr("TOO_MANY_COLUMNS", runtimeT("engineErrors.shared.thisFileHasMoreThan", { MAX_COLS: commaNum(MAX_COLS) }));
   let padded = 0;
   let widened = 0;
   let head: string[];
@@ -269,7 +274,7 @@ export function resolveCols(spec: unknown, header: string[], required = false, l
     .filter(Boolean)
     .slice(0, 500);
   if (!items.length) {
-    if (required) throw xErr("MISSING_OPTION", `Choose the ${label}.`);
+    if (required) throw xErr("MISSING_OPTION", runtimeT("engineErrors.shared.chooseThe", { label }));
     return [];
   }
   return items.map((i) => colIndex(i, header));
@@ -346,7 +351,10 @@ export function columnType(values: string[]): "empty" | "integer" | "number" | "
 
 export function checkSize(rows: unknown[][], cols: number) {
   if (rows.length > MAX_ROWS || rows.length * Math.max(cols, 1) > MAX_CELLS) {
-    throw xErr("TOO_MANY_ROWS", `The result would have more than ${commaNum(MAX_ROWS)} rows or ${commaNum(MAX_CELLS)} cells.`);
+    throw xErr(
+      "TOO_MANY_ROWS",
+      runtimeT("engineErrors.shared.theResultWouldHaveMore", { MAX_ROWS: commaNum(MAX_ROWS), MAX_CELLS: commaNum(MAX_CELLS) }),
+    );
   }
 }
 
@@ -407,13 +415,13 @@ export function aggregate(func: string, cells: string[]): string {
   if (func === "min") return fmtNum(Math.min(...nums));
   if (func === "max") return fmtNum(Math.max(...nums));
   if (func === "median") return fmtNum(median(nums));
-  throw xErr("INVALID_OPTION", `Unknown function '${func}'.`);
+  throw xErr("INVALID_OPTION", runtimeT("engineErrors.shared.unknownFunction", { func }));
 }
 
 export function compileUserRx(pattern: string, ignoreCase: boolean): RegExp {
   try {
     return pyRegex(pattern, { ignoreCase, global: false });
   } catch {
-    throw xErr("INVALID_REGEX", "The regular expression pattern could not be parsed.");
+    throw xErr("INVALID_REGEX", runtimeT("engineErrors.shared.theRegularExpressionPatternCould"));
   }
 }

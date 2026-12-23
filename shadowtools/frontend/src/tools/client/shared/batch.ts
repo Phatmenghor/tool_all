@@ -4,6 +4,7 @@ import { zipSync } from "fflate";
 import type { ClientBatchItem } from "../../types";
 import { ClientToolError, FileOut } from "./report";
 import type { ReportEngine } from "./report";
+import { runtimeT } from "@/i18n/runtime";
 
 const sizeText = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(2)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 const unique = (name: string, seen: Set<string>) => {
@@ -45,7 +46,7 @@ export function withBatch(engine: ReportEngine, zipName = "videos.zip"): ReportE
           onProgress: (pct, detail) =>
             input.onProgress?.(Math.round(((i + pct / 100) / files.length) * 98), `${i + 1} / ${files.length} · ${detail ?? f.name}`),
         });
-        if (!(out instanceof FileOut)) throw new ClientToolError("NO_FILE", `${f.name} produced no file.`);
+        if (!(out instanceof FileOut)) throw new ClientToolError("NO_FILE", runtimeT("engineErrors.shared.producedNoFile", { f: f.name }));
         const name = unique(out.filename, seen);
         zipEntries[name] = new Uint8Array(await out.blob.arrayBuffer());
         items.push({ input: f.name, status: "ok", outputName: name, mime: out.blob.type, sizeBytes: out.blob.size, blob: out.blob });
@@ -56,7 +57,9 @@ export function withBatch(engine: ReportEngine, zipName = "videos.zip"): ReportE
     }
     const ok = items.filter((x) => x.status === "ok");
     if (!ok.length)
-      throw firstError instanceof Error ? firstError : new ClientToolError("BATCH_FAILED", "None of the files could be processed.");
+      throw firstError instanceof Error
+        ? firstError
+        : new ClientToolError("BATCH_FAILED", runtimeT("engineErrors.shared.noneOfTheFilesCould"));
     const zip = zipSync(zipEntries, { level: 0 }); // media is mostly compressed already, so the ZIP only bundles it
     return new FileOut(
       new Blob([zip.slice().buffer], { type: "application/zip" }),

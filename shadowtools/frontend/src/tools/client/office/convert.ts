@@ -22,6 +22,7 @@ import {
   type OfficeHandler,
   type Run,
 } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 const OUT_MIME: Record<string, string> = {
   docx: DOCX_MIME,
@@ -148,7 +149,7 @@ export function rtfText(data: Uint8Array): string {
     const [, word, num, hexa, sym, brace, plain] = m;
     if (brace === "{") {
       stack.push([skip, uc]);
-      if (stack.length > 500) throw xErr("DOCUMENT_TOO_LARGE", "This RTF file is nested too deeply.");
+      if (stack.length > 500) throw xErr("DOCUMENT_TOO_LARGE", runtimeT("engineErrors.office.thisRtfFileIsNested"));
     } else if (brace === "}") {
       flush();
       const top = stack.pop();
@@ -326,9 +327,9 @@ export const CONVERT_HANDLERS: Record<string, OfficeHandler> = {
     const up = await needInputs(files, 1, 1, [".rtf"], "RTF document");
     const data = up[0].bytes;
     const head = new TextDecoder("latin1").decode(data.subarray(0, 64)).trimStart();
-    if (!head.startsWith("{\\rtf")) throw xErr("NOT_RTF", "This file is not an RTF document (or it is damaged).");
+    if (!head.startsWith("{\\rtf")) throw xErr("NOT_RTF", runtimeT("engineErrors.office.thisFileIsNotAn"));
     const text = rtfText(data);
-    if (!text.trim()) throw xErr("EMPTY_TEXT", "No text was found in this RTF file.");
+    if (!text.trim()) throw xErr("EMPTY_TEXT", runtimeT("engineErrors.office.noTextWasFoundIn"));
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     return new TextOut(text, `${stemOf(up[0].name)}.txt`, "text/plain", { characters: text.length, words });
   },
@@ -337,7 +338,7 @@ export const CONVERT_HANDLERS: Record<string, OfficeHandler> = {
     const up = await needInputs(files, 1, 1, [".odt"], "OpenDocument text");
     const blocks = await readOdt(up[0].bytes, new Budget());
     const text = writeTxt(blocks, true, Boolean(p.blankLines ?? true));
-    if (!text.trim()) throw xErr("EMPTY_TEXT", "No text was found in this OpenDocument file.");
+    if (!text.trim()) throw xErr("EMPTY_TEXT", runtimeT("engineErrors.office.noTextWasFoundIn2"));
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     return new TextOut(text, `${stemOf(up[0].name)}.txt`, "text/plain", { characters: text.length, words });
   },

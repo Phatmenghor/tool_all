@@ -21,6 +21,7 @@ import {
   readTarMembers,
   showName,
 } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 const ANY = "*" as const;
 const HASH_LABELS: Record<string, string> = {
@@ -58,7 +59,7 @@ export function digestBytes(algo: string, data: Uint8Array): string {
     case "blake2b":
       return toHex(blake2b(data, { dkLen: 64 }));
     default:
-      throw xErr("INVALID_OPTION", `Unsupported algorithm '${algo}'.`);
+      throw xErr("INVALID_OPTION", runtimeT("engineErrors.archive.unsupportedAlgorithm", { algo }));
   }
 }
 
@@ -488,7 +489,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: Fil
   "file-checksum-verifier": async (p, files) => {
     const up = await needInputs(files, 1, 1, ANY, "File");
     const raw = String(p.expected ?? "").trim();
-    if (!raw) throw xErr("MISSING_OPTION", "Paste the expected checksum.");
+    if (!raw) throw xErr("MISSING_OPTION", runtimeT("engineErrors.archive.pasteTheExpectedChecksum"));
     const m = /\b[0-9a-fA-F]{8,128}\b/.exec(raw);
     const CANDS: Record<number, string[]> = {
       8: ["crc32"],
@@ -507,7 +508,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: Fil
     const chosen = String(p.algorithm ?? "auto");
     const cands = chosen === "auto" ? CANDS[expected.length] : [chosen];
     if (chosen !== "auto" && !CANDS[expected.length].includes(chosen)) {
-      throw xErr("INVALID_CHECKSUM", `A ${HASH_LABELS[chosen]} value has a different length from the checksum you pasted.`);
+      throw xErr("INVALID_CHECKSUM", runtimeT("engineErrors.archive.aValueHasADifferent", { chosen: HASH_LABELS[chosen] }));
     }
     const actual: Record<string, string> = {};
     for (const c of cands) actual[c] = digestBytes(c, up[0].bytes);
