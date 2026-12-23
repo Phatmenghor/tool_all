@@ -118,7 +118,7 @@ const excelToJson: Fn = async (o, files) => {
   const plainCell = (v: unknown): J => {
     if (v === null || v === undefined) return null;
     if (v instanceof Date) return v.toISOString();
-    if (typeof v === "object") { const x = v as { result?: unknown; text?: string; richText?: { text: string }[]; hyperlink?: string; error?: string }; if ("result" in x) return plainCell(x.result); if (x.richText) return x.richText.map((r) => r.text).join(""); if (x.text !== undefined) return x.text; if (x.error) return x.error; return JSON.stringify(v); }
+    if (typeof v === "object") { const x = v as { result?: unknown; formula?: string; sharedFormula?: string; text?: string; richText?: { text: string }[]; hyperlink?: string; error?: string }; if ("result" in x && x.result !== undefined) return plainCell(x.result); if (typeof x.formula === "string" || typeof x.sharedFormula === "string") return `=${x.formula ?? x.sharedFormula}`; if (x.richText) return x.richText.map((r) => r.text).join(""); if (x.text !== undefined) return x.text; if (x.error) return x.error; return JSON.stringify(v); }
     return v as J;
   };
   const rows: J[][] = [];
