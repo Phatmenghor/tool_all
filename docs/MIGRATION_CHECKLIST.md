@@ -25,177 +25,177 @@ Legend: `[ ]` not started, `[~]` new UI built, `[x]` new UI + tested in browser 
 
 ## Wave 1: developer-tools (24)
 
-- [ ] `json-formatter` JSON Formatter
-- [ ] `json-minifier` JSON Minifier
-- [ ] `json-to-yaml` JSON to YAML
-- [ ] `yaml-to-json` YAML to JSON
-- [ ] `json-to-csv` JSON to CSV
-- [ ] `csv-to-json` CSV to JSON
-- [ ] `sql-formatter` SQL Formatter
-- [ ] `base64-encoder` Base64 Encoder
-- [ ] `base64-decoder` Base64 Decoder
-- [ ] `url-encoder` URL Encoder
-- [ ] `url-decoder` URL Decoder
-- [ ] `jwt-decoder` JWT Decoder
-- [ ] `hash-generator` Hash Generator
-- [ ] `jwt-generator` JWT Generator
-- [ ] `uuid-generator` UUID Generator
-- [ ] `password-generator` Password Generator
-- [ ] `regex-tester` Regex Tester
-- [ ] `text-diff-checker` Text Diff Checker
-- [ ] `case-converter` Case Converter
-- [ ] `word-char-byte-counter` Word, Character and Byte Counter
-- [ ] `lorem-ipsum-generator` Lorem Ipsum Generator
-- [ ] `unix-timestamp-converter` Unix Timestamp Converter
-- [ ] `cron-expression-parser` Cron Expression Parser
+- [~] `json-formatter` JSON Formatter
+- [~] `json-minifier` JSON Minifier
+- [~] `json-to-yaml` JSON to YAML
+- [~] `yaml-to-json` YAML to JSON
+- [~] `json-to-csv` JSON to CSV
+- [~] `csv-to-json` CSV to JSON
+- [~] `sql-formatter` SQL Formatter
+- [~] `base64-encoder` Base64 Encoder
+- [~] `base64-decoder` Base64 Decoder
+- [~] `url-encoder` URL Encoder
+- [~] `url-decoder` URL Decoder
+- [x] `jwt-decoder` JWT Decoder
+- [~] `hash-generator` Hash Generator
+- [~] `jwt-generator` JWT Generator
+- [x] `uuid-generator` UUID Generator
+- [~] `password-generator` Password Generator
+- [x] `regex-tester` Regex Tester
+- [~] `text-diff-checker` Text Diff Checker
+- [~] `case-converter` Case Converter
+- [~] `word-char-byte-counter` Word, Character and Byte Counter
+- [~] `lorem-ipsum-generator` Lorem Ipsum Generator
+- [~] `unix-timestamp-converter` Unix Timestamp Converter
+- [~] `cron-expression-parser` Cron Expression Parser
 - [ ] `free-api` Free REST API Playground
 
 ## Wave 1: json-tools (144)
 
-- [ ] `json-to-typescript` JSON to TypeScript
-- [ ] `json-to-javascript` JSON to JavaScript
-- [ ] `json-to-java` JSON to Java
-- [ ] `json-to-python` JSON to Python
-- [ ] `json-to-go` JSON to Go
-- [ ] `json-to-kotlin` JSON to Kotlin
-- [ ] `json-to-dart` JSON to Dart
-- [ ] `json-to-csharp` JSON to C#
-- [ ] `json-to-cpp` JSON to C++
-- [ ] `json-to-php` JSON to PHP
-- [ ] `json-to-swift` JSON to Swift
-- [ ] `json-to-rust` JSON to Rust
-- [ ] `json-to-ruby` JSON to Ruby
-- [ ] `json-to-scala` JSON to Scala
-- [ ] `json-to-objective-c` JSON to Objective-C
-- [ ] `json-to-groovy` JSON to Groovy
-- [ ] `json-to-lua` JSON to Lua
-- [ ] `json-to-perl` JSON to Perl
-- [ ] `json-to-r` JSON to R
-- [ ] `json-to-elixir` JSON to Elixir
-- [ ] `json-to-haskell` JSON to Haskell
-- [ ] `json-to-visual-basic` JSON to Visual Basic
-- [ ] `json-to-xml` JSON to XML
-- [ ] `xml-to-json` XML to JSON
-- [ ] `json-to-excel` JSON to Excel
-- [ ] `excel-to-json` Excel to JSON
-- [ ] `json-to-html-table` JSON to HTML Table
-- [ ] `html-table-to-json` HTML Table to JSON
-- [ ] `json-to-markdown` JSON to Markdown
-- [ ] `markdown-table-to-json` Markdown Table to JSON
-- [ ] `json-to-toml` JSON to TOML
-- [ ] `toml-to-json` TOML to JSON
-- [ ] `json-to-bson` JSON to BSON
-- [ ] `bson-to-json` BSON to JSON
-- [ ] `json-to-jsonl` JSON to JSONL
-- [ ] `jsonl-to-json` JSONL to JSON
-- [ ] `json-to-base64` JSON to Base64
-- [ ] `base64-to-json` Base64 to JSON
-- [ ] `json-to-url-parameters` JSON to URL Parameters
-- [ ] `url-parameters-to-json` URL Parameters to JSON
-- [ ] `json-to-properties` JSON to Properties
-- [ ] `properties-to-json` Properties to JSON
-- [ ] `json-to-env` JSON to ENV
-- [ ] `env-to-json` ENV to JSON
-- [ ] `json-to-sql` JSON to SQL
-- [ ] `sql-results-to-json` SQL Results to JSON
-- [ ] `json-to-pdf` JSON to PDF
-- [ ] `json-to-text` JSON to Text
-- [ ] `text-to-json` Text to JSON
-- [ ] `json-to-tsv` JSON to TSV
-- [ ] `tsv-to-json` TSV to JSON
-- [ ] `json-to-json5` JSON to JSON5
-- [ ] `json5-to-json` JSON5 to JSON
-- [ ] `json-to-messagepack` JSON to MessagePack
-- [ ] `messagepack-to-json` MessagePack to JSON
-- [ ] `json-beautifier` JSON Beautifier
-- [ ] `json-editor` JSON Editor
-- [ ] `json-validator` JSON Validator
-- [ ] `json-viewer` JSON Viewer
-- [ ] `json-tree-viewer` JSON Tree Viewer
-- [ ] `json-table-viewer` JSON Table Viewer
-- [ ] `json-graph-viewer` JSON Graph Viewer
-- [ ] `json-compare` JSON Compare
-- [ ] `json-diff` JSON Diff
-- [ ] `json-repair` JSON Repair
-- [ ] `json-escape` JSON Escape
-- [ ] `json-unescape` JSON Unescape
-- [ ] `json-stringify` JSON Stringify
-- [ ] `json-parse` JSON Parse
-- [ ] `json-sort-keys` JSON Sort Keys
-- [ ] `json-sort-array` JSON Sort Array
-- [ ] `json-remove-duplicates` JSON Remove Duplicates
-- [ ] `json-remove-null-values` JSON Remove Null Values
-- [ ] `json-remove-empty-fields` JSON Remove Empty Fields
-- [ ] `json-merge` JSON Merge
-- [ ] `json-split` JSON Split
-- [ ] `json-flatten` JSON Flatten
-- [ ] `json-unflatten` JSON Unflatten
-- [ ] `json-search-replace` JSON Search and Replace
-- [ ] `json-key-renamer` JSON Key Renamer
-- [ ] `json-case-converter` JSON Case Converter
-- [ ] `json-size-calculator` JSON Size Calculator
-- [ ] `json-mask-sensitive-data` JSON Mask Sensitive Data
-- [ ] `json-random-data-generator` JSON Random Data Generator
-- [ ] `json-filter` JSON Filter
-- [ ] `json-key-extractor` JSON Key Extractor
-- [ ] `json-value-extractor` JSON Value Extractor
-- [ ] `json-array-to-object` JSON Array to Object
-- [ ] `json-object-to-array` JSON Object to Array
-- [ ] `json-structure-analyzer` JSON Structure Analyzer
-- [ ] `json-statistics` JSON Statistics
-- [ ] `json-key-counter` JSON Key Counter
-- [ ] `json-array-counter` JSON Array Counter
-- [ ] `json-depth-calculator` JSON Depth Calculator
-- [ ] `json-to-json-schema` JSON to JSON Schema
-- [ ] `json-schema-generator` JSON Schema Generator
-- [ ] `json-schema-to-json` JSON Schema to JSON
-- [ ] `json-schema-validator` JSON Schema Validator
-- [ ] `json-schema-faker` JSON Schema Faker
-- [ ] `json-schema-editor` JSON Schema Editor
-- [ ] `json-schema-viewer` JSON Schema Viewer
-- [ ] `json-schema-compare` JSON Schema Compare
-- [ ] `json-to-zod` JSON to Zod
-- [ ] `json-to-yup` JSON to Yup
-- [ ] `json-to-joi` JSON to Joi
-- [ ] `json-to-openapi` JSON to OpenAPI
-- [ ] `json-to-graphql` JSON to GraphQL
-- [ ] `json-to-protobuf` JSON to Protobuf
-- [ ] `json-to-avro-schema` JSON to Avro Schema
-- [ ] `json-to-mongoose-schema` JSON to Mongoose Schema
-- [ ] `json-to-prisma-schema` JSON to Prisma Schema
-- [ ] `json-to-spring-boot-dto` JSON to Spring Boot DTO
-- [ ] `json-to-jpa-entity` JSON to JPA Entity
-- [ ] `json-to-java-lombok` JSON to Java Lombok
-- [ ] `json-to-java-record` JSON to Java Record
-- [ ] `json-to-react-props` JSON to React Props
-- [ ] `json-to-angular-interface` JSON to Angular Interface
-- [ ] `json-to-python-pydantic` JSON to Python Pydantic
-- [ ] `json-to-python-dataclass` JSON to Python Dataclass
-- [ ] `json-to-sql-create-table` JSON to SQL CREATE TABLE
-- [ ] `json-to-sql-insert` JSON to SQL INSERT
-- [ ] `json-to-sql-update` JSON to SQL UPDATE
-- [ ] `json-to-mongodb-document` JSON to MongoDB Document
-- [ ] `json-to-mock-api-response` JSON to Mock API Response
-- [ ] `json-to-curl` JSON to cURL
-- [ ] `json-to-form-data` JSON to Form Data
-- [ ] `json-to-html-form` JSON to HTML Form
-- [ ] `json-schema-to-typescript` JSON Schema to TypeScript
-- [ ] `jsonpath-tester` JSONPath Tester
-- [ ] `jmespath-tester` JMESPath Tester
-- [ ] `json-pointer-tester` JSON Pointer Tester
-- [ ] `json-patch-generator` JSON Patch Generator
-- [ ] `json-patch-apply` JSON Patch Apply
-- [ ] `json-merge-patch` JSON Merge Patch
-- [ ] `json-query-editor` JSON Query Editor
-- [ ] `json-expression-evaluator` JSON Expression Evaluator
-- [ ] `json-data-generator` JSON Data Generator
-- [ ] `json-redactor` JSON Redactor
-- [ ] `json-anonymizer` JSON Anonymizer
-- [ ] `json-canonicalizer` JSON Canonicalizer
-- [ ] `json-array-pagination` JSON Array Pagination
-- [ ] `json-array-group-by` JSON Array Group By
-- [ ] `json-array-filter` JSON Array Filter
-- [ ] `json-array-aggregator` JSON Array Aggregator
+- [x] `json-to-typescript` JSON to TypeScript
+- [~] `json-to-javascript` JSON to JavaScript
+- [x] `json-to-java` JSON to Java
+- [~] `json-to-python` JSON to Python
+- [~] `json-to-go` JSON to Go
+- [~] `json-to-kotlin` JSON to Kotlin
+- [~] `json-to-dart` JSON to Dart
+- [~] `json-to-csharp` JSON to C#
+- [~] `json-to-cpp` JSON to C++
+- [~] `json-to-php` JSON to PHP
+- [~] `json-to-swift` JSON to Swift
+- [~] `json-to-rust` JSON to Rust
+- [~] `json-to-ruby` JSON to Ruby
+- [~] `json-to-scala` JSON to Scala
+- [~] `json-to-objective-c` JSON to Objective-C
+- [~] `json-to-groovy` JSON to Groovy
+- [~] `json-to-lua` JSON to Lua
+- [~] `json-to-perl` JSON to Perl
+- [~] `json-to-r` JSON to R
+- [~] `json-to-elixir` JSON to Elixir
+- [~] `json-to-haskell` JSON to Haskell
+- [~] `json-to-visual-basic` JSON to Visual Basic
+- [~] `json-to-xml` JSON to XML
+- [~] `xml-to-json` XML to JSON
+- [~] `json-to-excel` JSON to Excel
+- [~] `excel-to-json` Excel to JSON
+- [~] `json-to-html-table` JSON to HTML Table
+- [~] `html-table-to-json` HTML Table to JSON
+- [~] `json-to-markdown` JSON to Markdown
+- [~] `markdown-table-to-json` Markdown Table to JSON
+- [~] `json-to-toml` JSON to TOML
+- [~] `toml-to-json` TOML to JSON
+- [~] `json-to-bson` JSON to BSON
+- [x] `bson-to-json` BSON to JSON
+- [~] `json-to-jsonl` JSON to JSONL
+- [~] `jsonl-to-json` JSONL to JSON
+- [~] `json-to-base64` JSON to Base64
+- [~] `base64-to-json` Base64 to JSON
+- [~] `json-to-url-parameters` JSON to URL Parameters
+- [~] `url-parameters-to-json` URL Parameters to JSON
+- [~] `json-to-properties` JSON to Properties
+- [~] `properties-to-json` Properties to JSON
+- [~] `json-to-env` JSON to ENV
+- [~] `env-to-json` ENV to JSON
+- [~] `json-to-sql` JSON to SQL
+- [~] `sql-results-to-json` SQL Results to JSON
+- [x] `json-to-pdf` JSON to PDF
+- [~] `json-to-text` JSON to Text
+- [~] `text-to-json` Text to JSON
+- [~] `json-to-tsv` JSON to TSV
+- [~] `tsv-to-json` TSV to JSON
+- [~] `json-to-json5` JSON to JSON5
+- [~] `json5-to-json` JSON5 to JSON
+- [~] `json-to-messagepack` JSON to MessagePack
+- [~] `messagepack-to-json` MessagePack to JSON
+- [~] `json-beautifier` JSON Beautifier
+- [~] `json-editor` JSON Editor
+- [~] `json-validator` JSON Validator
+- [x] `json-viewer` JSON Viewer
+- [~] `json-tree-viewer` JSON Tree Viewer
+- [x] `json-table-viewer` JSON Table Viewer
+- [x] `json-graph-viewer` JSON Graph Viewer
+- [~] `json-compare` JSON Compare
+- [x] `json-diff` JSON Diff
+- [~] `json-repair` JSON Repair
+- [~] `json-escape` JSON Escape
+- [~] `json-unescape` JSON Unescape
+- [~] `json-stringify` JSON Stringify
+- [~] `json-parse` JSON Parse
+- [~] `json-sort-keys` JSON Sort Keys
+- [~] `json-sort-array` JSON Sort Array
+- [~] `json-remove-duplicates` JSON Remove Duplicates
+- [~] `json-remove-null-values` JSON Remove Null Values
+- [~] `json-remove-empty-fields` JSON Remove Empty Fields
+- [~] `json-merge` JSON Merge
+- [~] `json-split` JSON Split
+- [~] `json-flatten` JSON Flatten
+- [~] `json-unflatten` JSON Unflatten
+- [~] `json-search-replace` JSON Search and Replace
+- [~] `json-key-renamer` JSON Key Renamer
+- [~] `json-case-converter` JSON Case Converter
+- [~] `json-size-calculator` JSON Size Calculator
+- [~] `json-mask-sensitive-data` JSON Mask Sensitive Data
+- [~] `json-random-data-generator` JSON Random Data Generator
+- [~] `json-filter` JSON Filter
+- [~] `json-key-extractor` JSON Key Extractor
+- [~] `json-value-extractor` JSON Value Extractor
+- [~] `json-array-to-object` JSON Array to Object
+- [~] `json-object-to-array` JSON Object to Array
+- [~] `json-structure-analyzer` JSON Structure Analyzer
+- [~] `json-statistics` JSON Statistics
+- [~] `json-key-counter` JSON Key Counter
+- [~] `json-array-counter` JSON Array Counter
+- [~] `json-depth-calculator` JSON Depth Calculator
+- [~] `json-to-json-schema` JSON to JSON Schema
+- [~] `json-schema-generator` JSON Schema Generator
+- [~] `json-schema-to-json` JSON Schema to JSON
+- [x] `json-schema-validator` JSON Schema Validator
+- [~] `json-schema-faker` JSON Schema Faker
+- [~] `json-schema-editor` JSON Schema Editor
+- [~] `json-schema-viewer` JSON Schema Viewer
+- [~] `json-schema-compare` JSON Schema Compare
+- [~] `json-to-zod` JSON to Zod
+- [~] `json-to-yup` JSON to Yup
+- [~] `json-to-joi` JSON to Joi
+- [~] `json-to-openapi` JSON to OpenAPI
+- [~] `json-to-graphql` JSON to GraphQL
+- [~] `json-to-protobuf` JSON to Protobuf
+- [~] `json-to-avro-schema` JSON to Avro Schema
+- [~] `json-to-mongoose-schema` JSON to Mongoose Schema
+- [~] `json-to-prisma-schema` JSON to Prisma Schema
+- [~] `json-to-spring-boot-dto` JSON to Spring Boot DTO
+- [~] `json-to-jpa-entity` JSON to JPA Entity
+- [~] `json-to-java-lombok` JSON to Java Lombok
+- [~] `json-to-java-record` JSON to Java Record
+- [~] `json-to-react-props` JSON to React Props
+- [~] `json-to-angular-interface` JSON to Angular Interface
+- [~] `json-to-python-pydantic` JSON to Python Pydantic
+- [~] `json-to-python-dataclass` JSON to Python Dataclass
+- [~] `json-to-sql-create-table` JSON to SQL CREATE TABLE
+- [~] `json-to-sql-insert` JSON to SQL INSERT
+- [~] `json-to-sql-update` JSON to SQL UPDATE
+- [~] `json-to-mongodb-document` JSON to MongoDB Document
+- [~] `json-to-mock-api-response` JSON to Mock API Response
+- [~] `json-to-curl` JSON to cURL
+- [~] `json-to-form-data` JSON to Form Data
+- [~] `json-to-html-form` JSON to HTML Form
+- [~] `json-schema-to-typescript` JSON Schema to TypeScript
+- [~] `jsonpath-tester` JSONPath Tester
+- [~] `jmespath-tester` JMESPath Tester
+- [~] `json-pointer-tester` JSON Pointer Tester
+- [~] `json-patch-generator` JSON Patch Generator
+- [~] `json-patch-apply` JSON Patch Apply
+- [~] `json-merge-patch` JSON Merge Patch
+- [~] `json-query-editor` JSON Query Editor
+- [~] `json-expression-evaluator` JSON Expression Evaluator
+- [~] `json-data-generator` JSON Data Generator
+- [~] `json-redactor` JSON Redactor
+- [~] `json-anonymizer` JSON Anonymizer
+- [~] `json-canonicalizer` JSON Canonicalizer
+- [~] `json-array-pagination` JSON Array Pagination
+- [~] `json-array-group-by` JSON Array Group By
+- [~] `json-array-filter` JSON Array Filter
+- [~] `json-array-aggregator` JSON Array Aggregator
 
 ## Wave 1: security-privacy-tools (5)
 
