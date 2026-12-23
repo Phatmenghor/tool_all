@@ -2,6 +2,8 @@
 
 /* Real-time preview on the actual PDF page: pick any page, see the overlay (watermark, page number, ...) exactly where it will land,
  * and drag it to a custom position. Nothing here knows which tool it serves: the caller supplies the overlay as layout ops. */
+import { AppImage } from "@/components/custom/app-image";
+import { AppSkeleton } from "@/components/custom/app-skeleton";
 import { ChevronLeft, ChevronRight, Grid3X3, Loader2, RotateCcw, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppButton, AppInput, AppSegmentBar } from "@/components/custom";
@@ -278,8 +280,8 @@ export function LivePagePreview({
       {error ? (
         <p className="text-xs text-destructive">{tr("This page could not be shown.")}</p>
       ) : !view ? (
-        <div
-          className="mx-auto w-full max-w-lg animate-pulse rounded-xl border border-border/70 bg-muted/40 p-2"
+        <AppSkeleton
+          className="mx-auto w-full max-w-lg rounded-xl border border-border/70 bg-muted/40 p-2"
           style={{ aspectRatio: "1 / 1.414" }}
           aria-busy="true"
         />
@@ -299,8 +301,8 @@ export function LivePagePreview({
             data-testid="live-page"
             aria-busy={loading}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <AppImage
+              local
               src={view.url}
               alt={tr("Page {{n}}", { n: pageNo })}
               className={cn(

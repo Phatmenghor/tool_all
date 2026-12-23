@@ -7,7 +7,7 @@ import { AppIconButton } from "@/components/custom/app-icon-button";
 import { AppInput } from "@/components/custom/app-input";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
-import { Label } from "@/components/ui/label";
+import { AppLabel } from "@/components/custom/app-label";
 import { Eye, EyeOff } from "lucide-react";
 import { PasswordFieldProps } from ".";
 
@@ -27,9 +27,9 @@ export function PasswordField<T extends FieldValues = FieldValues>({
   const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : "Enter password");
   return (
     <div className={`space-y-2 ${className}`}>
-      <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
+      <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
         {label} {required && <span className="text-red-500">*</span>}
-      </Label>
+      </AppLabel>
       <div className="relative">
         <Controller
           control={control}

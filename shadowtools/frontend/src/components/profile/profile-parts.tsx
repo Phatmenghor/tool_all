@@ -3,9 +3,9 @@
 
 import type { ReactNode } from "react";
 import { ChevronRight, LogOut, Monitor, Moon, Sun } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { AppAvatar, AppAvatarFallback, AppAvatarImage } from "@/components/custom/app-avatar";
 import { ConfirmModal } from "@/components/shared/modal/confirm-modal";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { AppDropdownMenuItem } from "@/components/custom/app-dropdown-menu";
 import { useTheme, type ThemeMode } from "@/context/theme-provider";
 import { getInitials } from "@/lib/access";
 import { mediaUrl, type ImageSize } from "@/lib/media";
@@ -24,10 +24,10 @@ export function ProfileAvatar({
   size?: ImageSize;
 }) {
   return (
-    <Avatar className={cn("h-9 w-9 ring-2 ring-primary/20", className)}>
-      {src ? <AvatarImage src={mediaUrl(src, size)} alt={name ?? ""} /> : null}
-      <AvatarFallback className="bg-primary/10 text-sm font-bold text-primary">{getInitials(name)}</AvatarFallback>
-    </Avatar>
+    <AppAvatar className={cn("h-9 w-9 ring-2 ring-primary/20", className)}>
+      {src ? <AppAvatarImage src={mediaUrl(src, size)} alt={name ?? ""} /> : null}
+      <AppAvatarFallback className="bg-primary/10 text-sm font-bold text-primary">{getInitials(name)}</AppAvatarFallback>
+    </AppAvatar>
   );
 }
 
@@ -49,21 +49,21 @@ export function ProfileCard({
 }) {
   return (
     <div className="rounded-2xl bg-card p-2 shadow-md ring-1 ring-border/60">
-      <DropdownMenuItem onSelect={onAction} className="gap-3 rounded-xl p-2">
+      <AppDropdownMenuItem onSelect={onAction} className="gap-3 rounded-xl p-2">
         <ProfileAvatar name={name} src={src} className="h-12 w-12 ring-0" />
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold text-foreground">{name}</p>
           {roleName && <p className="text-xs font-medium text-primary">{roleName}</p>}
           {email && <p className="truncate text-xs text-muted-foreground">{email}</p>}
         </div>
-      </DropdownMenuItem>
+      </AppDropdownMenuItem>
       <div className="mx-2 my-1 h-px bg-border" />
-      <DropdownMenuItem
+      <AppDropdownMenuItem
         onSelect={onAction}
         className="justify-center rounded-xl py-2 text-sm font-semibold text-primary focus:text-primary"
       >
         {actionLabel}
-      </DropdownMenuItem>
+      </AppDropdownMenuItem>
     </div>
   );
 }
@@ -83,7 +83,7 @@ export function MenuRow({
   danger?: boolean;
 }) {
   return (
-    <DropdownMenuItem
+    <AppDropdownMenuItem
       onSelect={onSelect}
       className={cn("gap-3 rounded-xl px-2 py-2", danger && "text-destructive focus:bg-destructive/10 focus:text-destructive")}
     >
@@ -97,7 +97,7 @@ export function MenuRow({
       </span>
       <span className="flex-1 text-[15px] font-medium">{label}</span>
       {chevron && <ChevronRight className="h-4 w-4 text-muted-foreground" />}
-    </DropdownMenuItem>
+    </AppDropdownMenuItem>
   );
 }
 

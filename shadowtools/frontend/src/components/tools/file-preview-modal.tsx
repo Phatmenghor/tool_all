@@ -1,6 +1,7 @@
 "use client";
 
 /** File preview modal component (tools area). */
+import { AppImage } from "@/components/custom/app-image";
 import * as React from "react";
 import JSZip from "jszip";
 import { ArrowLeft, Check, Code2, Copy, Download, Eye, FileQuestion, FileText } from "lucide-react";
@@ -530,8 +531,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
 
       {!loading && !loadError && loaded?.kind === "image" && (
         <div className="flex min-h-[55dvh] items-center justify-center rounded-xl border border-border/60 bg-background/80 p-3 sm:p-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={loaded.url} alt={title} className="max-h-[75dvh] w-auto max-w-full rounded-lg object-contain shadow-sm" />
+          <AppImage local src={loaded.url} alt={title} className="max-h-[75dvh] w-auto max-w-full rounded-lg object-contain shadow-sm" />
         </div>
       )}
 
@@ -559,8 +559,8 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           {loaded.urls.map((url, i) => (
             <figure key={url} className="space-y-1.5">
               <div className="flex justify-center rounded-xl border border-border/60 bg-background/80 p-2 sm:p-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <AppImage
+                  local
                   src={url}
                   alt={`${title} page ${i + 1}`}
                   className="max-h-[75dvh] w-auto max-w-full rounded-md object-contain shadow-sm"
@@ -622,8 +622,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                           onClick={() => setDrillTarget({ file: entry.blob, filename: entry.name })}
                           className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-border/40 bg-muted/20"
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={entry.imageUrl} alt={entry.name} className="max-h-full max-w-full object-contain" />
+                          <AppImage local src={entry.imageUrl} alt={entry.name} className="max-h-full max-w-full object-contain" />
                         </AppButton>
                         <div className="flex items-center justify-between gap-2 text-xs">
                           <span className="truncate font-medium" title={entry.name}>
@@ -747,8 +746,12 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {slide.imageUrls.map((url, k) => (
                     <div key={url} className="flex items-center justify-center rounded-lg border border-border/40 bg-muted/20 p-2">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={url} alt={`Slide ${i + 1} picture ${k + 1}`} className="max-h-72 w-auto max-w-full object-contain" />
+                      <AppImage
+                        local
+                        src={url}
+                        alt={`Slide ${i + 1} picture ${k + 1}`}
+                        className="max-h-72 w-auto max-w-full object-contain"
+                      />
                     </div>
                   ))}
                 </div>

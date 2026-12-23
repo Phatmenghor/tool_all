@@ -23,7 +23,9 @@ export interface AppImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
   frameClassName?: string;
   /** Load eagerly with high priority (above-the-fold images). */
   priority?: boolean;
-  objectFit?: "cover" | "contain";
+  objectFit?: "cover" | "contain" | "none";
+  /** User-supplied blob/data preview: no fade-in, no object-fit class, loads eagerly unless `loading` is set. */
+  local?: boolean;
 }
 
 export function AppImage({
@@ -34,7 +36,9 @@ export function AppImage({
   fallbackSrc = NO_IMAGE_SRC,
   frameClassName,
   priority = false,
-  objectFit = "cover",
+  objectFit,
+  local = false,
+  loading,
   className,
   onLoad,
   onError,
@@ -59,7 +63,7 @@ export function AppImage({
       src={resolved}
       srcSet={srcSet}
       alt={alt}
-      loading={priority ? "eager" : "lazy"}
+      loading={loading ?? (priority || local ? "eager" : "lazy")}
       decoding="async"
       fetchPriority={priority ? "high" : undefined}
       onLoad={(e) => {
@@ -71,9 +75,10 @@ export function AppImage({
         onError?.(e);
       }}
       className={cn(
-        "transition-opacity duration-300",
-        objectFit === "cover" ? "object-cover" : "object-contain",
-        loaded || useFallback ? "opacity-100" : "opacity-0",
+        !local && "transition-opacity duration-300",
+        (objectFit ?? (local ? "none" : "cover")) === "cover" && "object-cover",
+        objectFit === "contain" && "object-contain",
+        !local && (loaded || useFallback ? "opacity-100" : "opacity-0"),
         frameClassName ? "h-full w-full" : "",
         className,
       )}

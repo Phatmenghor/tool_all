@@ -2,7 +2,7 @@
 
 /** Form body component (form field area). */
 import React from "react";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { AppScrollArea } from "@/components/custom/app-scroll-area";
 import { cn } from "@/lib/utils";
 
 interface FormBodyProps {
@@ -13,8 +13,8 @@ interface FormBodyProps {
 
 export function FormBody({ children, className, contentClassName }: FormBodyProps) {
   return (
-    <ScrollArea className={cn("flex-1 overflow-y-auto", className)}>
+    <AppScrollArea className={cn("flex-1 overflow-y-auto", className)}>
       <div className={cn("space-y-6 px-6 py-4", contentClassName)}>{children}</div>
-    </ScrollArea>
+    </AppScrollArea>
   );
 }

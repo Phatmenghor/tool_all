@@ -3,7 +3,7 @@
 /** File dropzone component (tools area). */
 import { DragEvent, KeyboardEvent, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Eye, RotateCcw, Trash2 } from "lucide-react";
-import { AppButton, AppFileInput } from "@/components/custom";
+import { AppAlert, AppButton, AppFileInput } from "@/components/custom";
 import { AdminTestFilesModal } from "@/components/tools/admin-test-files-modal";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-area";
@@ -142,9 +142,9 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
         )}
       </div>
 
-      <p role="alert" aria-live="polite" className={cn("text-sm text-destructive", !problem && "sr-only")}>
+      <AppAlert look="compact" aria-live="polite" className={cn("text-sm font-normal", !problem && "sr-only")}>
         {problem}
-      </p>
+      </AppAlert>
 
       {files.length > 0 && (
         <div className="space-y-2.5" data-testid="file-queue">

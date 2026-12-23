@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronLeft, Zap } from "lucide-react";
 import { AppButton, AppLink } from "@/components/custom";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { AppScrollArea } from "@/components/custom/app-scroll-area";
 import { cn } from "@/lib/utils";
 import { ROUTES, SIDEBAR_MENU } from "@/constants/app-routes/routes";
 import { useIsMobile } from "@/redux/store/use-mobile";
@@ -97,7 +97,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
           )}
         </div>
 
-        <ScrollArea className="flex-1 py-3">
+        <AppScrollArea className="flex-1 py-3">
           <nav className="flex flex-col gap-1 px-2.5">
             {visibleMenu.map((route) => {
               const subItems = route.items;
@@ -225,7 +225,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
               );
             })}
           </nav>
-        </ScrollArea>
+        </AppScrollArea>
       </aside>
     </>
   );

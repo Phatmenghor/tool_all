@@ -3,9 +3,10 @@
 /* Visual helpers shown above a tool's option form: they read the picked file and fill the matching options.
  *  - trim tools: play the file and set start / end from the playhead
  *  - crop-image: drag a crop box on the picture */
+import { AppImage } from "@/components/custom/app-image";
 import { Clock, Eye, Flag, FlagTriangleRight, Loader2, Regex, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppButton, AppCombobox, AppToggleButton, type ComboboxOption } from "@/components/custom";
+import { AppButton, AppCombobox, AppSimpleTable, AppToggleButton, type ComboboxOption } from "@/components/custom";
 import { AudioWaveAssist } from "@/components/tools/audio-wave";
 import { PreviewModal } from "@/components/tools/preview-modal";
 import { ImageResizeAssist } from "@/components/tools/image-resize-assist";
@@ -329,8 +330,8 @@ function CropAssist({
         onPointerCancel={up}
       >
         {url && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <AppImage
+            local
             src={url}
             alt="Picture to crop"
             className="block w-full"
@@ -588,8 +589,8 @@ function EditorAssist({
               transition: "transform .2s",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <AppImage
+              local
               src={url}
               alt="Preview"
               draggable={false}
@@ -736,43 +737,34 @@ function CsvAssist({
           ))}
         </div>
       )}
-      <div className="overflow-x-auto rounded-xl border border-border/60 bg-background">
-        <table className="w-full text-left text-xs">
-          <thead>
-            <tr>
-              {Array.from({ length: cols }, (_, i) => {
-                const name = hasHeader && head[i] ? head[i] : letter(i);
-                return (
-                  <th key={i} className="whitespace-nowrap border-b border-border/60 p-1.5">
-                    <AppToggleButton
-                      active={chosen(name)}
-                      disabled={disabled || targets.length === 0}
-                      data-testid={`csv-col-${i}`}
-                      onClick={() => pick(i)}
-                      className="rounded-md px-2 py-1 font-semibold transition"
-                      activeClassName="bg-primary text-primary-foreground"
-                      inactiveClassName="bg-muted hover:bg-primary/15"
-                    >
-                      {name}
-                    </AppToggleButton>
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-          <tbody>
-            {body.map((r, ri) => (
-              <tr key={ri} className="odd:bg-muted/20">
-                {Array.from({ length: cols }, (_, i) => (
-                  <td key={i} className="max-w-[12rem] truncate whitespace-nowrap px-2.5 py-1 text-muted-foreground">
-                    {r[i] ?? ""}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <AppSimpleTable
+        className="rounded-xl border border-border/60 bg-background"
+        compact
+        striped
+        rows={body}
+        columns={Array.from({ length: cols }, (_, i) => {
+          const name = hasHeader && head[i] ? head[i] : letter(i);
+          return {
+            key: String(i),
+            header: (
+              <AppToggleButton
+                active={chosen(name)}
+                disabled={disabled || targets.length === 0}
+                data-testid={`csv-col-${i}`}
+                onClick={() => pick(i)}
+                className="rounded-md px-2 py-1 font-semibold transition"
+                activeClassName="bg-primary text-primary-foreground"
+                inactiveClassName="bg-muted hover:bg-primary/15"
+              >
+                {name}
+              </AppToggleButton>
+            ),
+            headerClassName: "whitespace-nowrap border-b border-border/60 p-1.5",
+            className: "max-w-[12rem] truncate whitespace-nowrap text-muted-foreground",
+            render: (r: string[]) => r[i] ?? "",
+          };
+        })}
+      />
       <p className="text-[11px] text-muted-foreground">
         First {body.length} rows. {targets.length ? "The boxes below update when you click a name." : ""}
       </p>

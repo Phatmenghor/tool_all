@@ -50,7 +50,7 @@ export {
   type AppModalSize,
   type AppModalTone,
 } from "./app-modal";
-export { AppAlert, AppAlertTitle, AppAlertDescription } from "./app-alert";
+export { AppAlert, AppAlertTitle, AppAlertDescription, type AppAlertProps, type AppAlertLook } from "./app-alert";
 
 /* Buttons, Toggles & Compact Inputs */
 export { AppIconButton, type AppIconButtonProps } from "./app-icon-button";
@@ -60,6 +60,46 @@ export { AppFileInput, type AppFileInputProps } from "./app-file-input";
 export { AppNativeSelect, type AppNativeSelectProps, type AppNativeSelectOption } from "./app-native-select";
 export { AppSearchInput, type AppSearchInputProps } from "./app-search-input";
 export { AppSwitch, type AppSwitchProps } from "./app-switch";
+
+export {
+  AppTable,
+  AppTableHead,
+  AppTableBody,
+  AppTableRow,
+  AppTableHeaderCell,
+  AppTableCell,
+  AppSimpleTable,
+  type AppSimpleTableProps,
+  type AppTableColumn,
+} from "./app-table";
+
+/* Overlays & Primitive Parts */
+export { AppLabel } from "./app-label";
+export { AppCheckbox } from "./app-checkbox";
+export { AppAvatar, AppAvatarImage, AppAvatarFallback } from "./app-avatar";
+export { AppScrollArea, AppScrollBar } from "./app-scroll-area";
+export {
+  AppDropdownMenu,
+  AppDropdownMenuTrigger,
+  AppDropdownMenuContent,
+  AppDropdownMenuItem,
+  AppDropdownMenuLabel,
+  AppDropdownMenuSeparator,
+  AppDropdownMenuGroup,
+} from "./app-dropdown-menu";
+export {
+  AppDialog,
+  AppDialogTrigger,
+  AppDialogContent,
+  AppDialogHeader,
+  AppDialogFooter,
+  AppDialogTitle,
+  AppDialogDescription,
+  AppDialogOverlay,
+  AppDialogPortal,
+} from "./app-dialog";
+export { AppSheet, AppSheetTrigger, AppSheetContent, AppSheetHeader, AppSheetTitle, AppSheetDescription } from "./app-sheet";
+export { AppTooltip, AppTooltipRoot, AppTooltipTrigger, AppTooltipContent, AppTooltipProvider, type AppTooltipProps } from "./app-tooltip";
 
 /* Navigation, Media & Icons */
 export { AppLink, type AppLinkProps } from "./app-link";

@@ -2,9 +2,9 @@
 
 /** Custom avator component (avator area). */
 import { useState, useRef } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { AppAvatar, AppAvatarFallback, AppAvatarImage } from "@/components/custom/app-avatar";
 import { AppImage } from "@/components/custom/app-image";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { AppDialog, AppDialogContent, AppDialogTrigger } from "@/components/custom/app-dialog";
 
 interface CustomerAvatarProps {
   imageUrl?: string;
@@ -74,25 +74,25 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, si
   };
 
   return (
-    <Dialog open={showPreview} onOpenChange={setShowPreview}>
-      <DialogTrigger asChild>
+    <AppDialog open={showPreview} onOpenChange={setShowPreview}>
+      <AppDialogTrigger asChild>
         <div onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} className="inline-block">
-          <Avatar
+          <AppAvatar
             className={`${
               sizeClasses[size].avatar
             } border-2 border-background shadow-sm transition-all group-hover:border-primary/30 dark:border-card ${
               imageUrl ? "cursor-pointer hover:scale-110" : ""
             } ${className}`}
           >
-            <AvatarImage src={imageUrl || ""} alt={name || "User"} />
-            <AvatarFallback className="bg-primary/10 font-semibold text-primary dark:bg-primary/20">{fallbackText}</AvatarFallback>
-          </Avatar>
+            <AppAvatarImage src={imageUrl || ""} alt={name || "User"} />
+            <AppAvatarFallback className="bg-primary/10 font-semibold text-primary dark:bg-primary/20">{fallbackText}</AppAvatarFallback>
+          </AppAvatar>
         </div>
-      </DialogTrigger>
+      </AppDialogTrigger>
 
       {/* Large Preview */}
       {imageUrl && (
-        <DialogContent
+        <AppDialogContent
           className="max-w-fit border-none bg-transparent p-0 shadow-none"
           onMouseEnter={handlePreviewMouseEnter}
           onMouseLeave={handleMouseLeave}
@@ -121,8 +121,8 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, si
               <p className="text-center text-lg font-semibold text-foreground">{name || "User"}</p>
             </div>
           </div>
-        </DialogContent>
+        </AppDialogContent>
       )}
-    </Dialog>
+    </AppDialog>
   );
 };

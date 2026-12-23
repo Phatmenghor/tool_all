@@ -4,7 +4,12 @@
 import { useEffect, useState } from "react";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { AppButton } from "@/components/custom";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  AppDropdownMenu,
+  AppDropdownMenuContent,
+  AppDropdownMenuItem,
+  AppDropdownMenuTrigger,
+} from "@/components/custom/app-dropdown-menu";
 import { useTheme, type ThemeMode } from "@/context/theme-provider";
 import { useI18n } from "@/context/i18n-provider";
 
@@ -26,23 +31,23 @@ export function ThemeToggle() {
   const ActiveIcon = !mounted ? Sun : resolvedTheme === "dark" ? Moon : Sun;
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <AppDropdownMenu>
+      <AppDropdownMenuTrigger asChild>
         <AppButton type="button" variant="ghost" size="icon" aria-label={t("theme.label")} className="rounded-full">
           <ActiveIcon className="h-4 w-4 transition-transform duration-200" />
         </AppButton>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-36">
+      </AppDropdownMenuTrigger>
+      <AppDropdownMenuContent align="end" className="w-36">
         {OPTIONS.map(({ value, labelKey, icon: Icon }) => (
-          <DropdownMenuItem key={value} onClick={() => setTheme(value)} className="flex items-center justify-between">
+          <AppDropdownMenuItem key={value} onClick={() => setTheme(value)} className="flex items-center justify-between">
             <span className="flex items-center gap-2">
               <Icon className="h-4 w-4 text-muted-foreground" />
               <span>{t(labelKey)}</span>
             </span>
             {mounted && theme === value && <Check className="h-3.5 w-3.5 text-primary" />}
-          </DropdownMenuItem>
+          </AppDropdownMenuItem>
         ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </AppDropdownMenuContent>
+    </AppDropdownMenu>
   );
 }

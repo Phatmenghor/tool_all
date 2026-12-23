@@ -1,7 +1,7 @@
 /* Admin page header card: title + New button on top, full-width search bar, and left-aligned collapsible filters. */
 "use client";
 
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { AppTooltipRoot, AppTooltipContent, AppTooltipProvider, AppTooltipTrigger } from "@/components/custom/app-tooltip";
 import { ArrowLeft, ChevronDown, FilterX, Search, SlidersHorizontal, X } from "lucide-react";
 import React, { useId, useState } from "react";
 import { AppButton, AppCard, AppCardContent, AppIconButton, AppInput, AppLink } from "@/components/custom";
@@ -94,29 +94,29 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
   const newButton = (
     <>
       {buttonText && buttonHref && (
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
+        <AppTooltipProvider>
+          <AppTooltipRoot>
+            <AppTooltipTrigger asChild>
               <AppLink href={buttonHref}>
                 <AppButton className="h-10 shrink-0 gap-2 px-5 py-0">
                   {buttonIcon}
                   {buttonText}
                 </AppButton>
               </AppLink>
-            </TooltipTrigger>
+            </AppTooltipTrigger>
             {buttonTooltip && (
-              <TooltipContent>
+              <AppTooltipContent>
                 <p>{buttonTooltip}</p>
-              </TooltipContent>
+              </AppTooltipContent>
             )}
-          </Tooltip>
-        </TooltipProvider>
+          </AppTooltipRoot>
+        </AppTooltipProvider>
       )}
       {customAddNewButton && <div className="min-w-0 max-w-full max-sm:w-full">{customAddNewButton}</div>}
       {buttonText && openModal && (
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
+        <AppTooltipProvider>
+          <AppTooltipRoot>
+            <AppTooltipTrigger asChild>
               <AppButton
                 data-testid="new-button"
                 variant="default"
@@ -126,14 +126,14 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                 {buttonIcon && <span className="transition-transform duration-200 group-hover:scale-110">{buttonIcon}</span>}
                 {buttonText}
               </AppButton>
-            </TooltipTrigger>
+            </AppTooltipTrigger>
             {buttonTooltip && (
-              <TooltipContent>
+              <AppTooltipContent>
                 <p>{buttonTooltip}</p>
-              </TooltipContent>
+              </AppTooltipContent>
             )}
-          </Tooltip>
-        </TooltipProvider>
+          </AppTooltipRoot>
+        </AppTooltipProvider>
       )}
     </>
   );
@@ -247,9 +247,9 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                     <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")} />
                   </AppButton>
                   {activeFilterCount > 0 && onClearFilters && (
-                    <TooltipProvider>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
+                    <AppTooltipProvider>
+                      <AppTooltipRoot>
+                        <AppTooltipTrigger asChild>
                           <AppButton
                             type="button"
                             variant="ghost"
@@ -261,12 +261,12 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                           >
                             <FilterX className="h-4 w-4" />
                           </AppButton>
-                        </TooltipTrigger>
-                        <TooltipContent>
+                        </AppTooltipTrigger>
+                        <AppTooltipContent>
                           <p>{t("common.clearFilters")}</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
+                        </AppTooltipContent>
+                      </AppTooltipRoot>
+                    </AppTooltipProvider>
                   )}
 
                   {/* One set of filters, placed by CSS: below lg a wrapping grid panel; on lg+ the first ones sit next to the search and the rest wrap onto their own line */}

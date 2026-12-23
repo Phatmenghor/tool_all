@@ -3,6 +3,7 @@
 /* Inline contents of a ZIP result: image thumbnails + a file list with per-item Preview and Save, shown right inside the
  * ResultPanel so people never have to guess what is in an archive. Everything is read in the browser from the result
  * the user already downloaded from our API; nothing is uploaded and no entry is ever executed or rendered as HTML. */
+import { AppImage } from "@/components/custom/app-image";
 import JSZip from "jszip";
 import { ChevronDown, Download, Eye, FileArchive, FileText, FolderOpen, ImageIcon, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -218,8 +219,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
                       onClick={() => onPreview({ file: i.blob, filename: i.name, subtitle: i.path !== i.name ? i.path : undefined })}
                       aria-label={`${t("workspace.previewItem")} ${i.name}`}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={i.url} alt={i.name} loading="lazy" className="h-full w-full object-contain" />
+                      <AppImage local src={i.url} alt={i.name} loading="lazy" className="h-full w-full object-contain" />
                     </AppButton>
                     <span
                       className="pointer-events-none absolute right-1.5 top-1.5 rounded-full bg-background/90 p-1 text-muted-foreground opacity-0 shadow-sm transition group-hover:opacity-100"

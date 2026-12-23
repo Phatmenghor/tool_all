@@ -4,8 +4,8 @@
 import { useContext, useState, useSyncExternalStore } from "react";
 import { Heart, Menu, Zap } from "lucide-react";
 import { ReactReduxContext } from "react-redux";
-import { AppButton, AppLink } from "@/components/custom";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { AppBadge, AppButton, AppLink } from "@/components/custom";
+import { AppSheet, AppSheetContent, AppSheetTitle, AppSheetTrigger } from "@/components/custom/app-sheet";
 import { PublicProfile } from "@/components/profile/public-profile";
 import { SearchBox } from "@/components/site/search-box";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
@@ -53,14 +53,14 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-1.5 px-3 sm:gap-3 sm:px-6 lg:px-8">
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
+        <AppSheet open={open} onOpenChange={setOpen}>
+          <AppSheetTrigger asChild>
             <AppButton variant="ghost" size="icon" className="md:hidden" aria-label={t("nav.openMenu")}>
               <Menu className="h-5 w-5" />
             </AppButton>
-          </SheetTrigger>
-          <SheetContent side="left" className="w-72">
-            <SheetTitle className="sr-only">{t("nav.menu")}</SheetTitle>
+          </AppSheetTrigger>
+          <AppSheetContent side="left" className="w-72">
+            <AppSheetTitle className="sr-only">{t("nav.menu")}</AppSheetTitle>
             <div className="mt-8">
               <SearchBox placeholder={labels.search} />
             </div>
@@ -77,15 +77,15 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
                     {n.label}
                   </span>
                   {n.badge > 0 && (
-                    <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-primary">
+                    <AppBadge soft className="px-2 font-semibold tabular-nums">
                       {n.badge}
-                    </span>
+                    </AppBadge>
                   )}
                 </AppLink>
               ))}
             </nav>
-          </SheetContent>
-        </Sheet>
+          </AppSheetContent>
+        </AppSheet>
 
         <AppLink href="/" className="flex items-center gap-2.5 font-bold tracking-tight">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
@@ -104,9 +104,9 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
               {n.isFav && <Heart className="h-3.5 w-3.5 text-rose-500" aria-hidden="true" />}
               <span>{n.label}</span>
               {n.badge > 0 && (
-                <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none text-primary">
+                <AppBadge soft className="px-1.5 text-[11px] font-semibold tabular-nums leading-none">
                   {n.badge}
-                </span>
+                </AppBadge>
               )}
             </AppLink>
           ))}

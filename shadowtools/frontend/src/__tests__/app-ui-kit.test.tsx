@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import {
+  AppAlert,
+  AppBadge,
+  AppImage,
+  AppProgress,
+  AppSimpleTable,
+  AppTooltip,
   AppButton,
   AppFileInput,
   AppIconButton,
@@ -91,5 +97,64 @@ describe("shared UI kit buttons and inputs", () => {
     render(<AppSwitch aria-label="Dark" checked={false} onCheckedChange={onCheckedChange} />);
     fireEvent.click(screen.getByRole("switch", { name: "Dark" }));
     expect(onCheckedChange).toHaveBeenCalledWith(true);
+  });
+
+  it("AppAlert keeps role=alert in every look", () => {
+    render(
+      <>
+        <AppAlert look="soft">soft</AppAlert>
+        <AppAlert look="compact">compact</AppAlert>
+      </>,
+    );
+    expect(screen.getAllByRole("alert")).toHaveLength(2);
+  });
+
+  it("AppSimpleTable renders typed columns and rows", () => {
+    render(
+      <AppSimpleTable
+        ariaLabel="People"
+        columns={[
+          { key: "n", header: "Name", render: (r: { n: string }) => r.n },
+          { key: "a", header: "Age", render: () => "30" },
+        ]}
+        rows={[{ n: "Sok" }, { n: "Dara" }]}
+      />,
+    );
+    expect(screen.getByRole("region", { name: "People" })).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Age" })).toBeInTheDocument();
+    expect(screen.getByText("Dara")).toBeInTheDocument();
+  });
+
+  it("AppImage local keeps the given blob url without a fade class", () => {
+    render(<AppImage local src="blob:abc" alt="pic" />);
+    const img = screen.getByAltText("pic");
+    expect(img).toHaveAttribute("src", "blob:abc");
+    expect(img.className).not.toContain("opacity-0");
+  });
+
+  it("AppBadge soft and AppProgress indeterminate render", () => {
+    render(
+      <>
+        <AppBadge soft>3</AppBadge>
+        <AppProgress indeterminate aria-label="Loading" />
+      </>,
+    );
+    expect(screen.getByText("3")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar", { name: "Loading" })).not.toHaveAttribute("aria-valuenow");
+  });
+
+  it("AppTooltip renders its trigger and skips the wrapper when disabled", () => {
+    render(
+      <>
+        <AppTooltip content="Hint">
+          <button>on</button>
+        </AppTooltip>
+        <AppTooltip content="Hint" enabled={false}>
+          <button>off</button>
+        </AppTooltip>
+      </>,
+    );
+    expect(screen.getByText("on")).toBeInTheDocument();
+    expect(screen.getByText("off")).toBeInTheDocument();
   });
 });

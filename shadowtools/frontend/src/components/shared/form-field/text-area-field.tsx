@@ -3,8 +3,8 @@
 /** Text area field component (form field area). */
 import React from "react";
 import { Controller, FieldValues } from "react-hook-form";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { AppLabel } from "@/components/custom/app-label";
+import { AppTextarea } from "@/components/custom/app-textarea";
 import { TextareaFieldProps } from ".";
 
 export function TextareaField<T extends FieldValues = FieldValues>({
@@ -21,14 +21,14 @@ export function TextareaField<T extends FieldValues = FieldValues>({
   const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
-      <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
+      <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
         {label} {required && <span className="text-red-500">*</span>}
-      </Label>
+      </AppLabel>
       <Controller
         control={control}
         name={name}
         render={({ field }) => (
-          <Textarea
+          <AppTextarea
             {...field}
             value={field.value || ""}
             id={name}
