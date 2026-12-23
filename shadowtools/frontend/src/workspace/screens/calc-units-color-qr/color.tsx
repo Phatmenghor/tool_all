@@ -73,7 +73,7 @@ const ratioText = (c: ReportCtx, n: unknown) => `${formatValue(n, "num", c.intl)
 function badge(c: ReportCtx, ratio: number) {
   const level = ratio >= 7 ? "AAA" : ratio >= 4.5 ? "AA" : ratio >= 3 ? c.m("v.AA Large") : c.m("v.Fail");
   const good = ratio >= 4.5;
-  return <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", good ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300" : ratio >= 3 ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : "bg-destructive/15 text-destructive")}>{level}</span>;
+  return <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", good ? "bg-emerald-100 text-emerald-900" : ratio >= 3 ? "bg-amber-100 text-amber-900" : "bg-red-100 text-red-900")}>{level}</span>;
 }
 
 export function pickerReport(c: ReportCtx): ReactNode {
