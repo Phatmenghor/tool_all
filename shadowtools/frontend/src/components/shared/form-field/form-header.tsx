@@ -2,7 +2,7 @@
 
 /** Form header component (form field area). */
 import React from "react";
-import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { AppDialogHeader, AppDialogTitle, AppDialogDescription } from "@/components/custom/app-dialog";
 import { CustomAvatar } from "@/components/shared/avator/custom-avator";
 import { Plus, Edit } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,7 @@ export function FormHeader({
   const Icon = isCreate ? Plus : Edit;
 
   return (
-    <DialogHeader className={cn("flex-shrink-0 border-b border-border/70 bg-muted/25 px-6 pb-4 pt-5", className)}>
+    <AppDialogHeader className={cn("flex-shrink-0 border-b border-border/70 bg-muted/25 px-6 pb-4 pt-5", className)}>
       <div className="flex items-start gap-4">
         {/* Avatar or Icon - Left side */}
         {showAvatar ? (
@@ -43,10 +43,10 @@ export function FormHeader({
 
         {/* Header Content */}
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">{title}</DialogTitle>
-          {description && <DialogDescription className="text-xs text-muted-foreground sm:text-sm">{description}</DialogDescription>}
+          <AppDialogTitle className="text-lg font-semibold tracking-tight text-foreground">{title}</AppDialogTitle>
+          {description && <AppDialogDescription className="text-xs text-muted-foreground sm:text-sm">{description}</AppDialogDescription>}
         </div>
       </div>
-    </DialogHeader>
+    </AppDialogHeader>
   );
 }

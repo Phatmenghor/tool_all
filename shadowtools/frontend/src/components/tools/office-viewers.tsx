@@ -9,10 +9,20 @@
  * Slides and pages are images of the real pages (drawn in the browser).
  * The grid and desk use fixed light colours, like the real apps, in both site themes.
  */
+import { AppImage } from "@/components/custom/app-image";
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { AppButton, AppToggleButton } from "@/components/custom";
+import {
+  AppButton,
+  AppTable,
+  AppTableBody,
+  AppTableCell,
+  AppTableHead,
+  AppTableHeaderCell,
+  AppTableRow,
+  AppToggleButton,
+} from "@/components/custom";
 import { cn } from "@/lib/utils";
 import type { CellPreview, SheetPreview } from "@/tools/office/office-preview";
 
@@ -107,7 +117,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
       </div>
 
       <div className="min-h-0 flex-1 overflow-auto">
-        <table
+        <AppTable
           className="border-separate border-spacing-0 text-[13px] leading-5"
           style={{ tableLayout: "fixed", width: 44 + widths.reduce((a, b) => a + b, 0) }}
         >
@@ -117,11 +127,11 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
               <col key={c} style={{ width: w }} />
             ))}
           </colgroup>
-          <thead>
-            <tr>
-              <th className="sticky left-0 top-0 z-30 border-b border-r border-[#c8c8c8] bg-[#efefef]" />
+          <AppTableHead>
+            <AppTableRow>
+              <AppTableHeaderCell className="sticky left-0 top-0 z-30 border-b border-r border-[#c8c8c8] bg-[#efefef]" />
               {Array.from({ length: cols }, (_, c) => (
-                <th
+                <AppTableHeaderCell
                   key={c}
                   className={cn(
                     "sticky top-0 z-20 border-b border-r border-[#c8c8c8] bg-[#efefef] px-1 py-0.5 text-center text-xs font-normal text-[#555]",
@@ -129,21 +139,21 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
                   )}
                 >
                   {columnLetter(c)}
-                </th>
+                </AppTableHeaderCell>
               ))}
-            </tr>
-          </thead>
-          <tbody>
+            </AppTableRow>
+          </AppTableHead>
+          <AppTableBody>
             {Array.from({ length: rowCount }, (_, r) => sheet.cells[r] ?? []).map((row, r) => (
-              <tr key={r} className="h-[22px]">
-                <th
+              <AppTableRow key={r} className="h-[22px]">
+                <AppTableHeaderCell
                   className={cn(
                     "sticky left-0 z-10 border-b border-r border-[#c8c8c8] bg-[#efefef] px-1 text-center text-xs font-normal tabular-nums text-[#555]",
                     r === sel.r && "bg-[#d3e3d9] font-semibold text-[#185c37]",
                   )}
                 >
                   {r + 1}
-                </th>
+                </AppTableHeaderCell>
                 {Array.from({ length: cols }, (_, c) => {
                   const key = `${r}:${c}`;
                   if (hidden.has(key)) return null;
@@ -151,7 +161,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
                   const cell = row[c];
                   const isSel = sel.r === r && sel.c === c;
                   return (
-                    <td
+                    <AppTableCell
                       key={c}
                       rowSpan={span?.rowSpan}
                       colSpan={span?.colSpan}
@@ -164,13 +174,13 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
                       style={cellStyle(cell)}
                     >
                       {cell?.text}
-                    </td>
+                    </AppTableCell>
                   );
                 })}
-              </tr>
+              </AppTableRow>
             ))}
-          </tbody>
-        </table>
+          </AppTableBody>
+        </AppTable>
       </div>
 
       {(sheet.truncatedRows || sheet.truncatedCols) && (
@@ -266,8 +276,8 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
             >
               {i + 1}
             </span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <AppImage
+              local
               src={s.url}
               alt=""
               className={cn(
@@ -282,8 +292,8 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
       {/* current slide */}
       <div className="order-1 flex min-h-0 min-w-0 flex-1 flex-col sm:order-2">
         <div className="flex min-h-0 flex-1 items-center justify-center p-3 sm:p-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <AppImage
+            local
             src={slide.url}
             alt={`Slide ${index + 1}`}
             className="max-h-[62dvh] w-auto max-w-full bg-white shadow-[0_2px_12px_rgba(0,0,0,0.18)]"
@@ -349,8 +359,8 @@ export function PageViewer({ pages, title }: { pages: PageImage[]; title: string
       <div ref={scrollRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-auto px-3 py-5 sm:px-8">
         <div className="mx-auto flex max-w-[820px] flex-col items-center gap-5">
           {pages.map((p, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <AppImage
+              local
               key={p.url}
               data-page={i + 1}
               src={p.url}

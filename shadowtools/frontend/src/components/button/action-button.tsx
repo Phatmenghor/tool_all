@@ -1,9 +1,9 @@
 /** Action button component (button area). */
 import { ReactNode } from "react";
-import { Button, ButtonProps } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { AppButton, AppButtonProps } from "@/components/custom/app-button";
+import { AppTooltipRoot, AppTooltipContent, AppTooltipProvider, AppTooltipTrigger } from "@/components/custom/app-tooltip";
 
-interface ActionButtonProps extends Omit<ButtonProps, "children" | "onClick"> {
+interface ActionButtonProps extends Omit<AppButtonProps, "children" | "onClick"> {
   icon: ReactNode;
   tooltip: string;
   onClick: () => void;
@@ -21,10 +21,10 @@ export const ActionButton = ({
   className = "",
   ...rest
 }: ActionButtonProps) => (
-  <TooltipProvider>
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
+  <AppTooltipProvider>
+    <AppTooltipRoot>
+      <AppTooltipTrigger asChild>
+        <AppButton
           variant={variant}
           size={size}
           disabled={disabled}
@@ -36,13 +36,13 @@ export const ActionButton = ({
           {...rest}
         >
           {icon}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>
+        </AppButton>
+      </AppTooltipTrigger>
+      <AppTooltipContent>
         <p>{tooltip}</p>
-      </TooltipContent>
-    </Tooltip>
-  </TooltipProvider>
+      </AppTooltipContent>
+    </AppTooltipRoot>
+  </AppTooltipProvider>
 );
 
 // Alternative version with conditional tooltip (only shows if tooltip is provided)
@@ -57,7 +57,7 @@ export const ConditionalActionButton = ({
   ...rest
 }: ActionButtonProps & { tooltip?: string }) => {
   const buttonElement = (
-    <Button
+    <AppButton
       variant={variant}
       size={size}
       disabled={disabled}
@@ -69,7 +69,7 @@ export const ConditionalActionButton = ({
       {...rest}
     >
       {icon}
-    </Button>
+    </AppButton>
   );
 
   if (!tooltip) {
@@ -77,13 +77,13 @@ export const ConditionalActionButton = ({
   }
 
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>{buttonElement}</TooltipTrigger>
-        <TooltipContent>
+    <AppTooltipProvider>
+      <AppTooltipRoot>
+        <AppTooltipTrigger asChild>{buttonElement}</AppTooltipTrigger>
+        <AppTooltipContent>
           <p>{tooltip}</p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+        </AppTooltipContent>
+      </AppTooltipRoot>
+    </AppTooltipProvider>
   );
 };

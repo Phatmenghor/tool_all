@@ -3,7 +3,7 @@
 /** Select field component (form field area). */
 import React from "react";
 import { Controller, FieldValues } from "react-hook-form";
-import { Label } from "@/components/ui/label";
+import { AppLabel } from "@/components/custom/app-label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SelectFieldProps } from ".";
 
@@ -21,9 +21,9 @@ export function SelectField<T extends FieldValues = FieldValues>({
 }: SelectFieldProps<T>) {
   return (
     <div className={`space-y-2 ${className}`}>
-      <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
+      <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
         {label} {required && <span className="text-red-500">*</span>}
-      </Label>
+      </AppLabel>
       <Controller
         control={control}
         name={name}

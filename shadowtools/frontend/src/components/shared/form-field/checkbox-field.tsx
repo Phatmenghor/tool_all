@@ -3,8 +3,8 @@
 
 import React from "react";
 import { Controller, Control, FieldError, FieldValues, Path } from "react-hook-form";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
+import { AppCheckbox } from "@/components/custom/app-checkbox";
+import { AppLabel } from "@/components/custom/app-label";
 
 interface CheckboxFieldProps<T extends FieldValues> {
   name: Path<T>;
@@ -30,10 +30,10 @@ export function CheckboxField<T extends FieldValues>({
         name={name}
         render={({ field }) => (
           <div className="flex items-center space-x-2">
-            <Checkbox id={name} checked={field.value} onCheckedChange={field.onChange} disabled={disabled} />
-            <Label htmlFor={name} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+            <AppCheckbox id={name} checked={field.value} onCheckedChange={field.onChange} disabled={disabled} />
+            <AppLabel htmlFor={name} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
               {label}
-            </Label>
+            </AppLabel>
           </div>
         )}
       />

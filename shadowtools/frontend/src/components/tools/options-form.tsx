@@ -3,8 +3,17 @@
 /** Options form component (tools area). */
 import { useState } from "react";
 import { z } from "zod";
-import { AppButton, AppCheckboxField, AppColorInput, AppInput, AppSelect, AppTextarea, AppTimezoneSelect } from "@/components/custom";
-import { Label } from "@/components/ui/label";
+import {
+  AppAlert,
+  AppButton,
+  AppCheckboxField,
+  AppColorInput,
+  AppInput,
+  AppSelect,
+  AppTextarea,
+  AppTimezoneSelect,
+} from "@/components/custom";
+import { AppLabel } from "@/components/custom/app-label";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { OptionField } from "@/features/catalogs";
 import { OptionMultiSelect } from "./option-multi-select";
@@ -321,18 +330,18 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                   disabled={disabled}
                 />
                 {showErr && (
-                  <p id={`${id}-error`} role="alert" data-testid={`opt-error-${f.name}`} className="text-xs font-medium text-destructive">
+                  <AppAlert look="compact" id={`${id}-error`} data-testid={`opt-error-${f.name}`}>
                     {err}
-                  </p>
+                  </AppAlert>
                 )}
               </>
             ) : (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <Label htmlFor={id} className="block text-xs font-medium text-foreground/80">
+                  <AppLabel htmlFor={id} className="block text-xs font-medium text-foreground/80">
                     {label}
                     {f.required && <span className="text-destructive"> *</span>}
-                  </Label>
+                  </AppLabel>
                   {!hideFieldExamples &&
                     example !== undefined &&
                     (f.type === "textarea" || f.type === "text" || f.type === "password") &&
@@ -421,9 +430,9 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                   </p>
                 )}
                 {showErr && (
-                  <p id={`${id}-error`} role="alert" data-testid={`opt-error-${f.name}`} className="text-xs font-medium text-destructive">
+                  <AppAlert look="compact" id={`${id}-error`} data-testid={`opt-error-${f.name}`}>
                     {err}
-                  </p>
+                  </AppAlert>
                 )}
               </>
             )}

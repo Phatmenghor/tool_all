@@ -7,12 +7,12 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRouter } from "@/hooks/use-router";
 import { LogOut, UserRound } from "lucide-react";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  AppDropdownMenu,
+  AppDropdownMenuContent,
+  AppDropdownMenuItem,
+  AppDropdownMenuSeparator,
+  AppDropdownMenuTrigger,
+} from "@/components/custom/app-dropdown-menu";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { logoutService } from "@/features/auth/store/thunks/auth-thunks";
@@ -33,31 +33,31 @@ export function AdminProfile() {
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
+      <AppDropdownMenu>
+        <AppDropdownMenuTrigger asChild>
           <AppIconButton bare label={t("profile.menu")} className="rounded-full p-0.5 hover:bg-muted">
             <ProfileAvatar name={name} src={currentUser?.avatarUrl} />
           </AppIconButton>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" sideOffset={8} className="w-60 rounded-2xl p-1.5">
+        </AppDropdownMenuTrigger>
+        <AppDropdownMenuContent align="end" sideOffset={8} className="w-60 rounded-2xl p-1.5">
           <div className="px-2.5 py-2">
             <p className="truncate text-sm font-semibold">{name}</p>
             <p className="truncate text-xs text-muted-foreground">{currentUser?.email}</p>
           </div>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => router.push(ROUTES.DASHBOARD.PROFILE)} className="gap-2 rounded-xl">
+          <AppDropdownMenuSeparator />
+          <AppDropdownMenuItem onSelect={() => router.push(ROUTES.DASHBOARD.PROFILE)} className="gap-2 rounded-xl">
             <UserRound className="h-4 w-4" />
             Profile
-          </DropdownMenuItem>
-          <DropdownMenuItem
+          </AppDropdownMenuItem>
+          <AppDropdownMenuItem
             onSelect={() => setConfirm(true)}
             className="gap-2 rounded-xl text-destructive focus:bg-destructive/10 focus:text-destructive"
           >
             <LogOut className="h-4 w-4" />
             Log out
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </AppDropdownMenuItem>
+        </AppDropdownMenuContent>
+      </AppDropdownMenu>
       <LogoutConfirm
         open={confirm}
         onOpenChange={setConfirm}

@@ -10,7 +10,7 @@ import { fontGroupOf } from "@/lib/font-tools";
 import { extraToolOf } from "@/lib/extra-tools";
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { AppButton, AppDownloadMenu } from "@/components/custom";
+import { AppButton, AppDownloadMenu, AppSimpleTable } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
 type Cell = string | number | boolean | null;
@@ -135,35 +135,31 @@ function DataTable({
 }) {
   const shown = table.rows.slice(0, MAX_TABLE_ROWS);
   return (
-    <div className="overflow-x-auto rounded-lg border" tabIndex={0} role="region" aria-label={label}>
-      <table className="w-full min-w-max text-left text-xs">
-        <thead className="sticky top-0 bg-muted">
-          <tr>
-            {table.columns.map((c) => (
-              <th key={c} scope="col" className="px-3 py-1.5 font-semibold">
-                {friendly ? friendlyKey(c) : c}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y">
-          {shown.map((r, i) => (
-            <tr key={i}>
-              {r.map((c, k) => (
-                <td key={k} className="max-w-[28rem] truncate px-3 py-1" title={c === null ? "" : String(c)}>
-                  <CellValue value={c} friendly={friendly} />
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {table.rows.length > MAX_TABLE_ROWS && (
-        <p className="p-2 text-xs text-muted-foreground">
-          Showing the first {MAX_TABLE_ROWS} of {table.rows.length.toLocaleString()} rows. Download the report for everything.
-        </p>
-      )}
-    </div>
+    <AppSimpleTable
+      className="rounded-lg border"
+      ariaLabel={label}
+      stickyHeader
+      compact
+      headClassName="bg-muted"
+      tableClassName="min-w-max"
+      bodyClassName="divide-y"
+      rows={shown}
+      columns={table.columns.map((c, k) => ({
+        key: c,
+        header: friendly ? friendlyKey(c) : c,
+        headerClassName: "px-3 py-1.5",
+        className: "max-w-[28rem] truncate px-3 py-1",
+        title: (r: Cell[]) => (r[k] === null ? "" : String(r[k])),
+        render: (r: Cell[]) => <CellValue value={r[k]} friendly={friendly} />,
+      }))}
+      footer={
+        table.rows.length > MAX_TABLE_ROWS && (
+          <p className="p-2 text-xs text-muted-foreground">
+            Showing the first {MAX_TABLE_ROWS} of {table.rows.length.toLocaleString()} rows. Download the report for everything.
+          </p>
+        )
+      }
+    />
   );
 }
 

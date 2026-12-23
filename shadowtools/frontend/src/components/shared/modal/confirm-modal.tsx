@@ -15,7 +15,7 @@ import {
   type AppModalSize,
   type AppModalTone,
 } from "@/components/custom/app-modal";
-import { Label } from "@/components/ui/label";
+import { AppLabel } from "@/components/custom/app-label";
 
 export type ConfirmVariant = "danger" | "warning" | "info" | "default";
 
@@ -120,9 +120,9 @@ export function ConfirmModal({
           )}
           {requireConfirmation && (
             <div className="space-y-2">
-              <Label htmlFor="confirm-typed" className="text-sm font-medium">
+              <AppLabel htmlFor="confirm-typed" className="text-sm font-medium">
                 Type <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-destructive">{confirmationText}</code> to confirm:
-              </Label>
+              </AppLabel>
               <AppInput
                 id="confirm-typed"
                 value={typed}

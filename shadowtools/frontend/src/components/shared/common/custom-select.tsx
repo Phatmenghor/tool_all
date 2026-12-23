@@ -1,6 +1,6 @@
 /** Custom select component (common area). */
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
+import { AppLabel } from "@/components/custom/app-label";
 
 export interface SelectOption {
   value: string | undefined;
@@ -40,10 +40,10 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   return (
     <div className="w-full min-w-0 space-y-1">
       {label && (
-        <Label className="text-xs font-medium text-muted-foreground">
+        <AppLabel className="text-xs font-medium text-muted-foreground">
           {label}
           {required && <span className="ml-1 text-destructive">*</span>}
-        </Label>
+        </AppLabel>
       )}
       <Select value={value} onValueChange={onValueChange} disabled={disabled}>
         <SelectTrigger className={`w-full min-w-0 ${sizeClasses[size]} ${className}`}>

@@ -3,7 +3,7 @@
 /** Date field component (form field area). */
 import { Control, Controller, FieldError, FieldValues, Path } from "react-hook-form";
 import { AppDatePicker } from "@/components/custom/app-date-picker";
-import { Label } from "@/components/ui/label";
+import { AppLabel } from "@/components/custom/app-label";
 
 interface DateFieldProps<T extends FieldValues = FieldValues> {
   name: Path<T>;
@@ -33,9 +33,9 @@ export function DateField<T extends FieldValues = FieldValues>({
 }: DateFieldProps<T>) {
   return (
     <div className={`space-y-2 ${className}`}>
-      <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
+      <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
         {label} {required && <span className="ml-1 text-destructive">*</span>}
-      </Label>
+      </AppLabel>
       <Controller
         control={control}
         name={name}

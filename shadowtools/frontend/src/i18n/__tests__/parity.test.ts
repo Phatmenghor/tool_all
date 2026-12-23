@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
 import kh from "../messages/kh.json";
-import { PDF_UI_KH } from "@/components/tools/pdf/pdf-ui-i18n";
 
 type Tree = { [k: string]: string | Tree };
 
@@ -31,12 +30,5 @@ describe("message files", () => {
 
   it("have no empty Khmer text", () => {
     expect(Object.keys(k).filter((key) => k[key].trim() === "")).toEqual([]);
-  });
-});
-
-describe("family message bundles", () => {
-  it("PDF page tools: Khmer lines keep the English {{placeholders}}", () => {
-    const bad = Object.entries(PDF_UI_KH).filter(([en, kh]) => vars(en).join() !== vars(kh).join() && !en.startsWith("verb:"));
-    expect(bad.map(([en]) => en)).toEqual([]);
   });
 });

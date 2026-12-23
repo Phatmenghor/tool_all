@@ -3,9 +3,8 @@
 /* Public "Send feedback" card on every tool page: 1-5 stars, message, optional name and email. */
 import { FormEvent, useState } from "react";
 import { CheckCircle2, Loader2, MessageSquareHeart, Send, Star } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import { AppTextarea } from "@/components/custom/app-textarea";
+import { AppLabel } from "@/components/custom/app-label";
 import { AppButton, AppInput, AppToggleButton } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
@@ -123,14 +122,14 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
 
           <div className="space-y-2">
             <div className="flex items-baseline justify-between">
-              <Label htmlFor="fb-message" className="text-xs font-medium text-muted-foreground">
+              <AppLabel htmlFor="fb-message" className="text-xs font-medium text-muted-foreground">
                 {t("feedback.message")} <span className="text-destructive">*</span>
-              </Label>
+              </AppLabel>
               <span className={cn("text-xs tabular-nums", message.length > MAX - 100 ? "text-destructive" : "text-muted-foreground")}>
                 {message.length}/{MAX}
               </span>
             </div>
-            <Textarea
+            <AppTextarea
               id="fb-message"
               value={message}
               maxLength={MAX}
@@ -145,10 +144,10 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="fb-name" className="text-xs font-medium text-muted-foreground">
+              <AppLabel htmlFor="fb-name" className="text-xs font-medium text-muted-foreground">
                 {t("feedback.name")}
-              </Label>
-              <Input
+              </AppLabel>
+              <AppInput
                 id="fb-name"
                 value={name}
                 maxLength={100}
@@ -158,10 +157,10 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="fb-email" className="text-xs font-medium text-muted-foreground">
+              <AppLabel htmlFor="fb-email" className="text-xs font-medium text-muted-foreground">
                 {t("feedback.email")}
-              </Label>
-              <Input
+              </AppLabel>
+              <AppInput
                 id="fb-email"
                 type="email"
                 value={email}

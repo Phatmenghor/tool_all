@@ -6,7 +6,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Maximize2, Minimize2, X } from "lucide-react";
 
 import { AppButton, AppIconButton } from "@/components/custom";
-import { DialogOverlay, DialogPortal } from "@/components/ui/dialog";
+import { AppDialogOverlay, AppDialogPortal } from "@/components/custom/app-dialog";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
@@ -88,8 +88,8 @@ export function PreviewModal({
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
-      <DialogPortal>
-        <DialogOverlay className="bg-black/50 backdrop-blur-[2px]" />
+      <AppDialogPortal>
+        <AppDialogOverlay className="bg-black/50 backdrop-blur-[2px]" />
         <DialogPrimitive.Content
           style={dragY > 0 ? { transform: `translateY(${dragY}px)`, transition: dragging ? "none" : undefined } : undefined}
           className={cn(
@@ -176,7 +176,7 @@ export function PreviewModal({
             </div>
           )}
         </DialogPrimitive.Content>
-      </DialogPortal>
+      </AppDialogPortal>
     </DialogPrimitive.Root>
   );
 }

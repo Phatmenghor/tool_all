@@ -1,6 +1,7 @@
 "use client";
 
 /** Image resize assist component (tools area). */
+import { AppImage } from "@/components/custom/app-image";
 import { Lock, RotateCcw, Unlock } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppButton } from "@/components/custom";
@@ -230,8 +231,8 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
           onPointerCancel={up}
         >
           {url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <AppImage
+              local
               src={url}
               alt="Image to resize"
               draggable={false}
@@ -249,8 +250,13 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
             style={{ width: `${boxWpct}%`, height: `${boxHpct}%` }}
           >
             {url && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={url} alt="Resized preview" draggable={false} className="pointer-events-none block h-full w-full object-fill" />
+              <AppImage
+                local
+                src={url}
+                alt="Resized preview"
+                draggable={false}
+                className="pointer-events-none block h-full w-full object-fill"
+              />
             )}
 
             <span

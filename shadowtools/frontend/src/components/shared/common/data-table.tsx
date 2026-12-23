@@ -3,7 +3,7 @@
 
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppSkeleton } from "@/components/custom";
 import { AppNativeSelect } from "@/components/custom/app-native-select";
 import { cn } from "@/lib/utils";
 import { Eye } from "lucide-react";
@@ -288,7 +288,7 @@ export function DataTableWithPagination<T = unknown>({
                         ...(column.minWidth && { minWidth: column.minWidth }),
                       }}
                     >
-                      <div className="h-4 animate-pulse rounded-md bg-muted/70" />
+                      <AppSkeleton className="h-4 rounded-md" />
                     </td>
                   ))}
                 </tr>

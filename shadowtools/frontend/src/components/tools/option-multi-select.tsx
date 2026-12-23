@@ -2,7 +2,7 @@
 
 /** Option multi select component (tools area). */
 import { AppMultiSelect } from "@/components/custom";
-import { Label } from "@/components/ui/label";
+import { AppLabel } from "@/components/custom/app-label";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { OptionField } from "@/features/catalogs";
 import type { OptionValues } from "./options-form";
@@ -25,9 +25,9 @@ export function OptionMultiSelect({ fields, values, disabled, onToggle, onChange
 
   return (
     <div data-testid="opt-multi" className="space-y-0">
-      <Label htmlFor="opt-multi" className="mb-2 block text-xs font-medium text-foreground/80">
+      <AppLabel htmlFor="opt-multi" className="mb-2 block text-xs font-medium text-foreground/80">
         {heading === "workspace.optionsChips" ? "Options" : heading}
-      </Label>
+      </AppLabel>
       <AppMultiSelect
         id="opt-multi"
         optionIdPrefix="opt-"

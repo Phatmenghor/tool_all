@@ -3,7 +3,7 @@
 /** Pdf password card component (pdf area). */
 import { useState } from "react";
 import { AlertTriangle, Eye, EyeOff, Lock, LockOpen } from "lucide-react";
-import { AppButton, AppIconButton, AppInput } from "@/components/custom";
+import { AppAlert, AppButton, AppIconButton, AppInput } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
@@ -93,9 +93,9 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
         </AppButton>
       </form>
       {bad && (
-        <p id={`${id}-pw-error`} role="alert" className="mt-2 flex items-center gap-1.5 text-xs font-medium text-destructive">
+        <AppAlert look="compact" id={`${id}-pw-error`} className="mt-2">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" /> {message}
-        </p>
+        </AppAlert>
       )}
     </div>
   );

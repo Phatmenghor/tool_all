@@ -2,9 +2,20 @@
 
 /* sign-pdf editor: the real PDF page with any number of signatures on it. Draw on the page, type a name or upload an image,
  * then drag each signature where it belongs. Switch pages and PDFs freely: every PDF keeps its own signatures. */
+import { AppImage } from "@/components/custom/app-image";
 import { Loader2, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppButton, AppFileInput, AppInput, AppSegmentBar, AppSelect, AppSlider, AppSwatchPicker } from "@/components/custom";
+import {
+  AppSkeleton,
+  AppAlert,
+  AppButton,
+  AppFileInput,
+  AppInput,
+  AppSegmentBar,
+  AppSelect,
+  AppSlider,
+  AppSwatchPicker,
+} from "@/components/custom";
 import { usePdfPagePreview, clamp } from "@/components/tools/pdf/use-pdf-page-preview";
 import {
   INK_COLORS,
@@ -419,9 +430,9 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
         </div>
       )}
       {error && (
-        <p role="alert" className="text-xs text-destructive">
+        <AppAlert look="compact" className="font-normal">
           {error}
-        </p>
+        </AppAlert>
       )}
 
       {pageCount > 1 && story}
@@ -429,19 +440,19 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
       {pageError ? (
         <p className="text-xs text-destructive">{tr("This page could not be shown.")}</p>
       ) : !view ? (
-        <div
-          className="mx-auto w-full max-w-md animate-pulse overflow-hidden rounded-lg border border-border bg-muted/40"
+        <AppSkeleton
+          className="mx-auto w-full max-w-md overflow-hidden rounded-lg border border-border bg-muted/40"
           style={{ aspectRatio: "1 / 1.414" }}
           data-testid="sign-skeleton"
           aria-busy="true"
         >
           <div className="space-y-2 p-6">
-            <div className="h-3 w-2/3 rounded bg-muted" />
-            <div className="h-2 w-1/2 rounded bg-muted" />
-            <div className="h-2 w-5/6 rounded bg-muted" />
-            <div className="h-2 w-3/4 rounded bg-muted" />
+            <AppSkeleton className="h-3 w-2/3 rounded" />
+            <AppSkeleton className="h-2 w-1/2 rounded" />
+            <AppSkeleton className="h-2 w-5/6 rounded" />
+            <AppSkeleton className="h-2 w-3/4 rounded" />
           </div>
-        </div>
+        </AppSkeleton>
       ) : (
         <div className="mx-auto w-full max-w-md">
           <div
@@ -455,8 +466,8 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
             data-testid="sign-page"
             aria-busy={loading}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <AppImage
+              local
               src={view.url}
               alt={tr("Page {{n}}", { n: pageNo })}
               className={cn(
@@ -523,8 +534,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                   }}
                   data-testid="sign-stamp"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.url} alt="" className="pointer-events-none h-full w-full" draggable={false} />
+                  <AppImage local src={s.url} alt="" className="pointer-events-none h-full w-full" draggable={false} />
                   {selected === s.id && !disabled && (
                     <AppButton
                       type="button"

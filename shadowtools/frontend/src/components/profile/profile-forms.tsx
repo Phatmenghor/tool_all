@@ -11,8 +11,8 @@ import { TextField } from "@/components/shared/form-field/text-field";
 import { PasswordField } from "@/components/shared/form-field/password-field";
 import { DateField } from "@/components/shared/form-field/date-field";
 import { showToast } from "@/components/shared/common/show-toast";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { AppLabel } from "@/components/custom/app-label";
+import { AppTextarea } from "@/components/custom/app-textarea";
 import { getFieldError } from "@/utils/common/get-field-error";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { Pill, SignInPill, useSignInRows } from "@/components/profile/sign-in-badges";
@@ -198,7 +198,7 @@ export function ProfileForms() {
               error={getFieldError(profileForm.formState.errors.fullName)}
             />
             <div className="space-y-1.5">
-              <Label>Email</Label>
+              <AppLabel>Email</AppLabel>
               <p className="rounded-xl bg-muted/60 px-3 py-2.5 text-sm">{currentUser.email}</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -242,8 +242,8 @@ export function ProfileForms() {
               error={getFieldError(profileForm.formState.errors.website)}
             />
             <div className="space-y-1.5">
-              <Label htmlFor="description">Description</Label>
-              <Textarea
+              <AppLabel htmlFor="description">Description</AppLabel>
+              <AppTextarea
                 id="description"
                 rows={4}
                 maxLength={500}

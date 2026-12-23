@@ -1,6 +1,7 @@
 "use client";
 
 /** Image watermark assist component (tools area). */
+import { AppImage } from "@/components/custom/app-image";
 import { File as FileIcon, Files, Grid3X3, RotateCcw, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AppButton } from "@/components/custom";
@@ -336,8 +337,8 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
           onPointerCancel={up}
         >
           {url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <AppImage
+              local
               src={url}
               alt="Preview"
               draggable={false}

@@ -3,6 +3,7 @@
 import { Check, Loader2 } from "lucide-react";
 
 import { fileExtLabel, fileKind } from "@/components/tools/file-kind";
+import { AppProgress } from "@/components/custom/app-progress";
 import { cn } from "@/lib/utils";
 
 export interface PreviewStep {
@@ -58,23 +59,12 @@ export function PreviewLoader({ filename, steps }: { filename: string; steps: Pr
         </p>
       </div>
 
-      <div
-        className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-muted"
-        role="progressbar"
+      <AppProgress
+        className="h-1.5 max-w-xs"
         aria-label={active?.label ?? "Preparing preview"}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={pct != null ? Math.round(pct) : undefined}
-      >
-        {pct != null ? (
-          <div
-            className="h-full rounded-full bg-primary transition-[width] duration-300 ease-out"
-            style={{ width: `${Math.max(3, Math.min(100, pct))}%` }}
-          />
-        ) : (
-          <div className="h-full w-1/3 rounded-full bg-gradient-to-r from-primary/40 via-primary to-primary/40 motion-safe:[animation:preview-indeterminate_1.25s_ease-in-out_infinite]" />
-        )}
-      </div>
+        value={pct != null ? Math.round(pct) : undefined}
+        indeterminate={pct == null}
+      />
 
       {steps.length > 1 && (
         <ol className="w-full max-w-xs space-y-1.5 text-xs" data-testid="preview-steps">

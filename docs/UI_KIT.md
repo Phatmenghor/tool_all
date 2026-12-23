@@ -11,9 +11,9 @@ Import from `@/components/custom` (inside `components/shared` or `custom` itself
 | `AppLinkButton` | In-page action that looks like a link (`tone` muted or primary). | `<AppLinkButton onClick={back}>{crumb}</AppLinkButton>` |
 | `AppToggleButton` | Chip, tab or radio option. `active` drives `aria-pressed` / `aria-selected` (role tab) / `aria-checked` (role radio). `look="pill"` gives the filled chip look; `activeClassName` / `inactiveClassName` customise. | `<AppToggleButton role="tab" look="pill" active={tab === "a"} onClick={() => setTab("a")}>A</AppToggleButton>` |
 | `AppSwitch` | On/off setting (`role="switch"`). | `<AppSwitch aria-label="Dark mode" checked={on} onCheckedChange={setOn} />` |
-| `AppSegmentBar` | Numbered segment selector. | `<AppSegmentBar count={5} active={i} onSelect={setI} />` |
+| `AppSegmentBar` | Numbered segment selector. | `<AppSegmentBar count={5} active={page} onSelect={setPage} />` (active is 1-based) |
 | `AppPresetChips` | Quick number shortcuts under a field. | `<AppPresetChips presets={[{ value: 8 }]} current={n} onPick={setN} />` |
-| `ActionButton`, `ConditionalActionButton` | Table row actions (view, edit, delete). | `<ActionButton type="edit" onClick={edit} />` |
+| `ActionButton`, `ConditionalActionButton` | Table row actions (view, edit, delete). | `<ActionButton icon={<Pencil />} tooltip="Edit" onClick={edit} />` |
 
 ## Inputs
 
@@ -39,18 +39,25 @@ Import from `@/components/custom` (inside `components/shared` or `custom` itself
 | Component | Use for | Example |
 | --- | --- | --- |
 | `AppModal` (+ Header/Body/Footer/Icon) | Dialog shell. | `<AppModal open={o} onClose={close} size="md">...</AppModal>` |
-| `ConfirmModal`, `DeleteConfirmationModal`, `DetailModal`, `EntityFormModal` (`shared/modal`) | Ready-made dialogs. | `<ConfirmModal isOpen={o} onClose={close} onConfirm={run} />` |
-| `AppAlert` | Inline notice. | `<AppAlert><AppAlertDescription>Saved</AppAlertDescription></AppAlert>` |
-| `AppBadge` | Status label. | `<AppBadge variant="secondary">New</AppBadge>` |
+| `ConfirmModal`, `DeleteConfirmationModal`, `DetailModal`, `EntityFormModal` (`shared/modal`) | Ready-made dialogs. | `<ConfirmModal isOpen={o} onClose={close} onConfirm={run} title="Delete?" />` |
+| `AppAlert` | Notice. `look` is `box` (default), `soft` (tinted error strip) or `compact` (flat inline error under a field). Always `role="alert"`. | `<AppAlert look="compact" id="e1">{error}</AppAlert>` |
+| `AppBadge` | Status label; `soft` gives the tinted count pill. | `<AppBadge soft>3</AppBadge>` |
 | `AppCard` (+ Header/Content/Footer) | Surface. | `<AppCard><AppCardContent>...</AppCardContent></AppCard>` |
 | `StatCard`, `AppSummaryGrid` | KPI tiles, key/value grids. | `<StatCard icon={Users} label="Users" value="12" />` |
-| `AppProgress`, `AppSkeleton` (+ grid variants) | Progress and loading placeholders. | `<AppProgress value={40} />` |
+| `AppProgress` | Progress bar; `indeterminate` for unknown duration. | `<AppProgress value={40} aria-label="Upload" />` |
+| `AppSkeleton` (+ grid variants) | Loading placeholder. | `<AppSkeleton className="h-4 w-1/2" />` |
 | `EmptyState`, `ErrorState`, `AppStatusPage` | Empty, error and full-page states. | `<EmptyState title="Nothing here" />` |
 | `PageHeader` | Page title, breadcrumbs, action. | `<PageHeader title="Roles" action={<AppButton>New</AppButton>} />` |
-| `AppLink`, `AppImage`, `AppIcon` | Navigation, images, icons. | `<AppLink href="/tools">Tools</AppLink>` |
-| `AppDownloadMenu` | Export format dropdown. | `<AppDownloadMenu onDownload={save} />` |
-| `AppDiffViewer`, `AppRegexHighlight` | Diff and regex match views. | `<AppDiffViewer diff={text} />` |
-| `DataTableWithPagination` (`shared/common/data-table`) | Server-paged tables with sort, page size, row actions. | `<DataTableWithPagination data={rows} columns={cols} getRowKey={(r) => r.id} ... />` |
+| `AppLink`, `AppIcon` | Navigation and icons. | `<AppLink href="/tools">Tools</AppLink>` |
+| `AppImage` | Every image. `local` for blob/data previews of user files (no fade, eager); `objectFit`, `frameClassName`, `priority`. | `<AppImage local src={blobUrl} alt="Preview" className="w-full" />` |
+| `AppTable*`, `AppSimpleTable` | Table primitives and a typed-column table (`compact`, `striped`, `stickyHeader`, `ariaLabel`). | `<AppSimpleTable compact columns={[{ key: "n", header: "Name", render: (r) => r.name }]} rows={rows} />` |
+| `AppTooltip` | Hover/focus hint around one element. | `<AppTooltip content="Copy"><AppIconButton label="Copy">...</AppIconButton></AppTooltip>` |
+| `AppDropdownMenu*` | Action and settings menus (Trigger, Content, Item, Label, Separator, Group). | `<AppDropdownMenu><AppDropdownMenuTrigger asChild>...</AppDropdownMenuTrigger><AppDropdownMenuContent>...</AppDropdownMenuContent></AppDropdownMenu>` |
+| `AppDialog*`, `AppSheet*` | Low-level dialog and side-sheet parts when AppModal does not fit. | `<AppSheet><AppSheetTrigger asChild>...</AppSheetTrigger><AppSheetContent>...</AppSheetContent></AppSheet>` |
+| `AppLabel`, `AppCheckbox`, `AppAvatar*`, `AppScrollArea` | Primitive parts. | `<AppLabel htmlFor="n">Name</AppLabel>` |
+| `AppDownloadMenu` | Export format dropdown. | `<AppDownloadMenu text={result} filename="result" />` |
+| `AppDiffViewer`, `AppRegexHighlight` | Diff and regex match views. | `<AppDiffViewer diff={parseUnifiedDiff(patch)} />` |
+| `DataTableWithPagination` (`shared/common/data-table`) | Server-paged tables with sort, page size, row actions. | `<DataTableWithPagination data={rows} columns={cols} getRowKey={(r) => r.id} currentPage={p} totalPages={n} onPageChange={setP} />` |
 | `CustomPagination` (`shared/common/custom-pagination`) | Stand-alone pager. | `<CustomPagination currentPage={p} totalPages={n} onPageChange={setP} />` |
 
 Raw `<button>`, `<input>`, `<select>`, `<textarea>` belong only in `components/custom` and `components/ui`.

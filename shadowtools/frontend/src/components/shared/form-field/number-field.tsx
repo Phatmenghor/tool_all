@@ -3,8 +3,8 @@
 
 import React from "react";
 import { Controller, Control, FieldError, FieldValues, Path } from "react-hook-form";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { AppInput } from "@/components/custom/app-input";
+import { AppLabel } from "@/components/custom/app-label";
 
 interface NumberFieldProps<T extends FieldValues> {
   name: Path<T>;
@@ -36,14 +36,14 @@ export function NumberField<T extends FieldValues>({
   const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
-      <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
+      <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
         {label} {required && <span className="ml-1 text-red-500">*</span>}
-      </Label>
+      </AppLabel>
       <Controller
         control={control}
         name={name}
         render={({ field }) => (
-          <Input
+          <AppInput
             {...field}
             id={name}
             type="number"

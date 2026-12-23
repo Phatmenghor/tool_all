@@ -1,11 +1,20 @@
 "use client";
 
 /** Admin test files modal component (tools area). */
+import { AppImage } from "@/components/custom/app-image";
 import { useEffect, useMemo, useState } from "react";
 import { AlertCircle, Check, FolderOpen, Layers, Loader2, Sparkles } from "lucide-react";
-import { AppButton, AppSearchInput, AppToggleButton } from "@/components/custom";
+import { AppAlert, AppButton, AppSearchInput, AppToggleButton } from "@/components/custom";
+import { EmptyState } from "@/components/site/empty-state";
 import { FileTypeTile } from "@/components/tools/upload-drop-area";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  AppDialog,
+  AppDialogContent,
+  AppDialogDescription,
+  AppDialogFooter,
+  AppDialogHeader,
+  AppDialogTitle,
+} from "@/components/custom/app-dialog";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { TestFileEntry, TestFilesListResponse } from "@/lib/admin-test-files";
 import { cn } from "@/lib/utils";
@@ -164,18 +173,18 @@ export function AdminTestFilesModal({
   const singleClickLoads = !multiple || (tab === "matched" && (data?.matched.length ?? 0) === 1);
 
   return (
-    <Dialog open={open && !(autoSelect && !error)} onOpenChange={onOpenChange}>
-      <DialogContent
+    <AppDialog open={open && !(autoSelect && !error)} onOpenChange={onOpenChange}>
+      <AppDialogContent
         data-testid="admin-test-files-modal"
         className="flex max-h-[85dvh] w-[95vw] max-w-3xl flex-col gap-0 overflow-hidden p-0"
       >
-        <DialogHeader className="border-b border-border/70 px-5 py-4 pr-12">
-          <DialogTitle className="flex items-center gap-2 text-base sm:text-lg">
+        <AppDialogHeader className="border-b border-border/70 px-5 py-4 pr-12">
+          <AppDialogTitle className="flex items-center gap-2 text-base sm:text-lg">
             <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
             <span>{t("admin.testFiles.title", { tool: toolName || toolSlug })}</span>
-          </DialogTitle>
-          <DialogDescription className="text-xs sm:text-sm">{t("admin.testFiles.subtitle")}</DialogDescription>
-        </DialogHeader>
+          </AppDialogTitle>
+          <AppDialogDescription className="text-xs sm:text-sm">{t("admin.testFiles.subtitle")}</AppDialogDescription>
+        </AppDialogHeader>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/25 px-5 py-2.5">
           <div className="flex flex-wrap items-center gap-1.5" role="tablist">
@@ -229,13 +238,10 @@ export function AdminTestFilesModal({
 
         <div className="min-h-[220px] flex-1 overflow-y-auto p-5">
           {error && (
-            <div
-              role="alert"
-              className="mb-3 flex items-center gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
-            >
+            <AppAlert look="soft" className="mb-3">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
-            </div>
+            </AppAlert>
           )}
 
           {loading ? (
@@ -244,9 +250,11 @@ export function AdminTestFilesModal({
               <span>{t("admin.testFiles.loading")}</span>
             </div>
           ) : list.length === 0 ? (
-            <div className="flex h-44 items-center justify-center rounded-2xl border border-dashed border-border/70 bg-muted/20 p-6 text-center text-sm text-muted-foreground">
-              {tab === "matched" && !search ? t("admin.testFiles.emptyMatched") : t("admin.testFiles.emptySearch")}
-            </div>
+            <EmptyState
+              className="min-h-44 bg-muted/20 py-6"
+              variant={tab === "matched" && !search ? "default" : "search"}
+              title={tab === "matched" && !search ? t("admin.testFiles.emptyMatched") : t("admin.testFiles.emptySearch")}
+            />
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
               {list.map((item) => {
@@ -274,7 +282,8 @@ export function AdminTestFilesModal({
                     >
                       {item.previewable ? (
                         /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
+                        <AppImage
+                          local
                           src={item.url}
                           alt={item.name}
                           loading="lazy"
@@ -324,7 +333,7 @@ export function AdminTestFilesModal({
           )}
         </div>
 
-        <DialogFooter className="flex flex-col-reverse gap-2 border-t border-border/70 bg-muted/20 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <AppDialogFooter className="flex flex-col-reverse gap-2 border-t border-border/70 bg-muted/20 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
           <AppButton
             type="button"
             variant="outline"
@@ -362,8 +371,8 @@ export function AdminTestFilesModal({
               {t("previewModal.close")}
             </AppButton>
           </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </AppDialogFooter>
+      </AppDialogContent>
+    </AppDialog>
   );
 }

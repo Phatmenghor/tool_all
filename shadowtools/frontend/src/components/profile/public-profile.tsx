@@ -6,7 +6,7 @@ import { AppIconButton } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRouter } from "@/hooks/use-router";
 import { Heart, History, LayoutDashboard, LogOut } from "lucide-react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { AppDropdownMenu, AppDropdownMenuContent, AppDropdownMenuTrigger } from "@/components/custom/app-dropdown-menu";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { canAccessAdmin } from "@/lib/access";
 import { selectFavorites } from "@/features/auth/account/store/selectors/account-selectors";
@@ -39,13 +39,13 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
+      <AppDropdownMenu>
+        <AppDropdownMenuTrigger asChild>
           <AppIconButton bare label={t("profile.accountMenu")} className="rounded-full p-0.5 hover:bg-muted">
             <ProfileAvatar name={name} src={currentUser?.avatarUrl} />
           </AppIconButton>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
+        </AppDropdownMenuTrigger>
+        <AppDropdownMenuContent
           align="end"
           sideOffset={10}
           className="w-[22rem] max-w-[calc(100vw-1.5rem)] rounded-3xl bg-popover p-2.5 shadow-xl"
@@ -85,8 +85,8 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
               onSelect={() => setConfirm(true)}
             />
           </div>
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </AppDropdownMenuContent>
+      </AppDropdownMenu>
       <LogoutConfirm
         open={confirm}
         onOpenChange={setConfirm}
