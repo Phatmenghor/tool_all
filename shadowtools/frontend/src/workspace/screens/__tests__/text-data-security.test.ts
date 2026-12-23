@@ -7,7 +7,8 @@ import { isSensitiveField, isSensitiveTool } from "../../lib/sensitive";
 import { getToolScreen } from "../../registry";
 import "../index";
 import { CSV_SAMPLES } from "../text-data-security/csv-panels";
-import { TDS_TEXT } from "../text-data-security/i18n";
+import en from "@/i18n/messages/en.json";
+import kh from "@/i18n/messages/kh.json";
 import defs from "./definitions.json";
 
 type Def = { catalogSlug: string; engineCode: string; files: ToolDetail["definition"]["files"]; options: OptionField[] };
@@ -97,7 +98,7 @@ describe("text, CSV and security screens", () => {
   });
 
   it("Khmer covers every English screen string", () => {
-    expect(Object.keys(TDS_TEXT.kh).sort()).toEqual(Object.keys(TDS_TEXT.en).sort());
-    for (const v of Object.values(TDS_TEXT.kh)) expect(v.trim()).not.toBe("");
+    expect(Object.keys(kh.screens.tds).sort()).toEqual(Object.keys(en.screens.tds).sort());
+    for (const v of Object.values(kh.screens.tds)) expect(v.trim()).not.toBe("");
   });
 });

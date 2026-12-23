@@ -4,7 +4,8 @@ import { getToolScreen } from "../../registry";
 import "../../screens";
 import { MEDIA_CONFIG } from "../media-config";
 import { effectsFor, fadeOf, rotateStep } from "../media-effects";
-import { MEDIA_STRINGS } from "../media-i18n";
+import en from "@/i18n/messages/en.json";
+import kh from "@/i18n/messages/kh.json";
 import { rangeFromValues, ratioOf, readRanges, sizeDelta, switchRangeFile, valuesFromRange, withRanges } from "../media-utils";
 
 describe("media studio screens", () => {
@@ -19,7 +20,7 @@ describe("media studio screens", () => {
     }
   });
   it("has a Khmer string for every English one", () => {
-    expect(Object.keys(MEDIA_STRINGS.kh).sort()).toEqual(Object.keys(MEDIA_STRINGS.en).sort());
+    expect(Object.keys(kh.screens.media).sort()).toEqual(Object.keys(en.screens.media).sort());
   });
 });
 
