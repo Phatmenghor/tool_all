@@ -69,3 +69,14 @@ Docker frontend build failure (renamed constant in the manifest script); free-ap
 - Bug found by the rebuilt site only (not by unit tests) and fixed: six components using the i18n hook were missing `"use client"` and crashed server rendering with a 500.
 - Not re-done this round: per-tool result check, hand checks in Khmer/tablet/dark, backend tests (backend unchanged).
 - Known leftovers: some tool-specific English in assist panels, `humanize()` labels in row detail, a few raw buttons in `tools-explorer`, `app/global-error.tsx` raw button (intentional), `AppCodeEditor` overlay kept in workspace.
+
+### Final numbers for the standardization round (final build)
+
+- `tsc` clean; `eslint src`: 0 errors, 0 warnings; Prettier clean; 1,550 frontend tests (127 files) pass, including the new guards: en/kh parity, used-keys, and "use client" directive.
+- Page-load sweep, all 292 tools, desktop + phone: 584 loads, 0 problems.
+- Per-tool result check on the final build: 269 of 291 pass automatically; the other 22 (PDF tools needing a page list or password, scanners, CSV filter/sort, QR generators, checksum, entropy, word-to-html, excel-to-json) are the same 22 that were investigated by hand earlier and found to need options/inputs the script does not fill, plus the excel-to-json formula bug that was fixed. They were not individually re-checked by hand after the refactor.
+- Fixed this round: six server-rendered components using the i18n hook without `"use client"` (500 error); Docker image now lets the app user write `.next/cache` (EACCES errors gone).
+- Shared-UI additions: AppTabs, AppTable, AppTooltip, AppPopover, AppSelect parts, AppSwitch, AppIconButton, AppToggleButton, AppSearchInput, AppFileInput, slider/checkbox/colour props.
+- Remaining English: thrown error messages inside the PDF/office/engine code (`src/tools/pdf|engines|office`, ~50 lines) and catalog/engine-provided text.
+- Remaining by design: `app/global-error.tsx` raw button; `AppCodeEditor` overlay editor stays a workspace component; ~120 lint rules suppressed with a one-line reason (React Compiler false positives or intentional reset-on-input patterns).
+- Not re-done: backend tests (backend unchanged), hand checks in Khmer/tablet/dark for every tool, real phone/Safari/Firefox.
