@@ -267,49 +267,49 @@ Legend: `[ ]` not started, `[~]` new UI built, `[x]` new UI + tested in browser 
 
 ## Wave 3: document-office-tools (8)
 
-- [ ] `word-to-txt` Word to TXT
-- [ ] `word-to-html` Word to HTML
-- [ ] `word-to-markdown` Word to Markdown
-- [ ] `merge-word-documents` Merge Word Documents
-- [ ] `merge-excel-workbooks` Merge Excel Workbooks
-- [ ] `split-excel-sheets` Split Excel Sheets
-- [ ] `powerpoint-to-images` PowerPoint to Images
-- [ ] `remove-office-metadata` Remove Office Metadata
+- [x] `word-to-txt` Word to TXT
+- [x] `word-to-html` Word to HTML
+- [x] `word-to-markdown` Word to Markdown
+- [x] `merge-word-documents` Merge Word Documents
+- [x] `merge-excel-workbooks` Merge Excel Workbooks
+- [x] `split-excel-sheets` Split Excel Sheets
+- [x] `powerpoint-to-images` PowerPoint to Images
+- [x] `remove-office-metadata` Remove Office Metadata
 
 ## Wave 3: file-archive-tools (7)
 
-- [ ] `create-zip-archive` Create ZIP Archive
-- [ ] `extract-zip-archive` Extract ZIP Archive
-- [ ] `zip-inspector` ZIP Inspector
-- [ ] `csv-to-excel` CSV to Excel
-- [ ] `excel-to-csv` Excel to CSV
-- [ ] `file-hash-generator` File Hash Generator
-- [ ] `file-checksum-verifier` File Checksum Verifier
+- [x] `create-zip-archive` Create ZIP Archive
+- [x] `extract-zip-archive` Extract ZIP Archive
+- [x] `zip-inspector` ZIP Inspector
+- [x] `csv-to-excel` CSV to Excel
+- [x] `excel-to-csv` Excel to CSV
+- [x] `file-hash-generator` File Hash Generator
+- [x] `file-checksum-verifier` File Checksum Verifier
 
 ## Wave 3: pdf-tools (22)
 
-- [ ] `pdf-to-word` PDF to Word
-- [ ] `pdf-to-excel` PDF to Excel
-- [ ] `pdf-to-powerpoint` PDF to PowerPoint
-- [ ] `pdf-to-jpg` PDF to JPG
-- [ ] `pdf-to-png` PDF to PNG
-- [ ] `word-to-pdf` Word to PDF
-- [ ] `excel-to-pdf` Excel to PDF
-- [ ] `powerpoint-to-pdf` PowerPoint to PDF
-- [ ] `jpg-to-pdf` JPG to PDF
-- [ ] `png-to-pdf` PNG to PDF
-- [ ] `merge-pdf` Merge PDF
-- [ ] `split-pdf` Split PDF
-- [ ] `delete-pdf-pages` Remove PDF Pages
-- [ ] `extract-pdf-pages` Extract PDF Pages
-- [ ] `rearrange-pdf-pages` Rearrange PDF Pages
-- [ ] `rotate-pdf` Rotate PDF
-- [ ] `add-page-numbers` Add Page Numbers
-- [ ] `watermark-pdf` Add Watermark
-- [ ] `protect-pdf` Protect PDF with Password
-- [ ] `unlock-pdf` Unlock PDF
-- [ ] `compress-pdf` Compress PDF
-- [ ] `sign-pdf` Sign PDF
+- [x] `pdf-to-word` PDF to Word
+- [x] `pdf-to-excel` PDF to Excel
+- [x] `pdf-to-powerpoint` PDF to PowerPoint
+- [x] `pdf-to-jpg` PDF to JPG
+- [x] `pdf-to-png` PDF to PNG
+- [x] `word-to-pdf` Word to PDF
+- [x] `excel-to-pdf` Excel to PDF
+- [x] `powerpoint-to-pdf` PowerPoint to PDF
+- [x] `jpg-to-pdf` JPG to PDF
+- [x] `png-to-pdf` PNG to PDF
+- [x] `merge-pdf` Merge PDF
+- [x] `split-pdf` Split PDF
+- [x] `delete-pdf-pages` Remove PDF Pages
+- [x] `extract-pdf-pages` Extract PDF Pages
+- [x] `rearrange-pdf-pages` Rearrange PDF Pages
+- [x] `rotate-pdf` Rotate PDF
+- [x] `add-page-numbers` Add Page Numbers
+- [x] `watermark-pdf` Add Watermark
+- [x] `protect-pdf` Protect PDF with Password
+- [x] `unlock-pdf` Unlock PDF
+- [x] `compress-pdf` Compress PDF
+- [x] `sign-pdf` Sign PDF
 
 ## Wave 4: image-tools (16)
 
