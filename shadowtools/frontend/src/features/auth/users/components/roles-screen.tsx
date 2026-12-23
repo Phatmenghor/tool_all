@@ -8,6 +8,7 @@ import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
 import { rolesTableColumns } from "@/components/tables";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useDeleteConfirm } from "@/features/common/hooks/use-delete-confirm";
 import { useServerList } from "@/hooks/use-server-list";
 import { createRole, deleteRole, ROLES_LIST_ENDPOINT, updateRole } from "../services/roles.service";
@@ -16,6 +17,7 @@ import RoleModal from "./role-modal";
 
 /** Admin roles list with create / edit / delete. */
 export function RolesScreen() {
+  const { t } = useOptionalI18n();
   const list = useServerList<RoleModel>({ endpoint: ROLES_LIST_ENDPOINT });
   const editing = list.ui.action === "edit" ? (list.items.find((r) => r.id === list.ui.id) ?? null) : null;
   const modalOpen = list.ui.action === "create" || !!editing;
@@ -23,11 +25,11 @@ export function RolesScreen() {
   const del = useDeleteConfirm<RoleModel>({
     remove: (r) => deleteRole(r.id),
     onDeleted: list.reload,
-    successMessage: "Role deleted successfully",
-    failureMessage: "Could not delete role",
+    successMessage: t("admin.roles.deleted"),
+    failureMessage: t("admin.roles.deleteFailed"),
   });
 
-  const columns = useMemo(() => rolesTableColumns({ onEdit: (r) => list.openAction("edit", r.id), onDelete: del.setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const columns = useMemo(() => rolesTableColumns({ t, onEdit: (r) => list.openAction("edit", r.id), onDelete: del.setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = async (payload: RolePayload, id?: string) => {
     if (id) await updateRole(id, payload);
@@ -39,27 +41,27 @@ export function RolesScreen() {
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
         breadcrumbs={[
-          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
-          { label: "Roles", href: "" },
+          { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
+          { label: t("admin.roles.title"), href: "" },
         ]}
-        title="Roles"
+        title={t("admin.roles.title")}
         searchValue={list.search}
-        searchPlaceholder="Search roles..."
+        searchPlaceholder={t("admin.roles.search")}
         onSearchChange={(e) => list.setSearch(e.target.value)}
-        buttonText="New"
-        buttonTooltip="Create a role"
+        buttonText={t("admin.common.new")}
+        buttonTooltip={t("admin.roles.create")}
         buttonIcon={<Plus className="h-4 w-4" />}
         openModal={() => list.openAction("create")}
         {...list.headerProps}
       />
 
       <DataTableWithPagination
-        tableTitle="Roles"
+        tableTitle={t("admin.roles.title")}
         totalElements={list.totalElements}
         data={list.items}
         columns={columns}
         loading={list.loading}
-        emptyMessage="No roles found"
+        emptyMessage={t("admin.roles.empty")}
         getRowKey={(r) => r.id}
         currentPage={list.page}
         totalPages={list.totalPages}
@@ -77,8 +79,8 @@ export function RolesScreen() {
       <DeleteConfirmationModal
         isOpen={!!del.deleting}
         onClose={() => del.setDeleting(null)}
-        title="Delete role"
-        description="This role will be removed. Roles that still have users cannot be deleted."
+        title={t("admin.roles.deleteTitle")}
+        description={t("admin.roles.deleteDescription")}
         itemName={del.deleting?.name}
         onDelete={del.confirm}
       />

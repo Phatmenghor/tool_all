@@ -7,13 +7,17 @@ import { CatalogIcon } from "@/components/site/catalog-icon";
 import { getStatusColor } from "@/utils/styles/enum-style";
 import type { CatalogSummary } from "@/features/catalogs";
 
+/** Translator passed in by the screen (column factories are not components). */
+type T = (key: string) => string;
+
 export const catalogsTableColumns = (h: {
+  t: T;
   onEdit: (c: CatalogSummary) => void;
   onDelete: (c: CatalogSummary) => void;
 }): TableColumn<CatalogSummary>[] => [
   {
     key: "name",
-    label: "Name",
+    label: h.t("admin.common.name"),
     render: (c) => (
       <span className="flex items-center gap-2 text-sm font-medium">
         <CatalogIcon name={c.icon} className="h-4 w-4 text-primary" />
@@ -21,10 +25,10 @@ export const catalogsTableColumns = (h: {
       </span>
     ),
   },
-  { key: "slug", label: "Slug", render: (c) => <span className="text-sm text-muted-foreground">/{c.slug}</span> },
+  { key: "slug", label: h.t("admin.common.slug"), render: (c) => <span className="text-sm text-muted-foreground">/{c.slug}</span> },
   {
     key: "tools",
-    label: "Tools (live / planned)",
+    label: h.t("admin.catalogs.toolsLivePlanned"),
     render: (c) => (
       <span className="text-sm font-medium">
         {c.implementedTools} / {c.plannedTools}
@@ -33,7 +37,7 @@ export const catalogsTableColumns = (h: {
   },
   {
     key: "status",
-    label: "Status",
+    label: h.t("admin.common.status"),
     render: (c) => (
       <span className={`text-sm ${getStatusColor(c.status === "ACTIVE" ? "ACTIVE" : c.status === "PLANNED" ? "DRAFT" : "INACTIVE")}`}>
         {c.status}
@@ -42,17 +46,22 @@ export const catalogsTableColumns = (h: {
   },
   {
     key: "createdAt",
-    label: "Created",
+    label: h.t("admin.common.created"),
     sortable: true,
     render: (c) => <span className="text-sm text-muted-foreground">{dateTimeFormat(c.createdAt)}</span>,
   },
   {
     key: "actions",
-    label: "Actions",
+    label: h.t("admin.common.actions"),
     render: (c) => (
       <div className="flex items-center gap-2">
-        <ActionButton icon={<Edit className="h-4 w-4" />} tooltip="Edit catalog" onClick={() => h.onEdit(c)} />
-        <ActionButton icon={<Trash className="h-4 w-4" />} tooltip="Delete catalog" variant="destructive" onClick={() => h.onDelete(c)} />
+        <ActionButton icon={<Edit className="h-4 w-4" />} tooltip={h.t("admin.catalogs.edit")} onClick={() => h.onEdit(c)} />
+        <ActionButton
+          icon={<Trash className="h-4 w-4" />}
+          tooltip={h.t("admin.catalogs.delete")}
+          variant="destructive"
+          onClick={() => h.onDelete(c)}
+        />
       </div>
     ),
   },

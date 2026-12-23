@@ -1,3 +1,4 @@
+import { translator } from "@/i18n";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
@@ -127,7 +128,7 @@ describe("FeedbackHistory (details dialog table)", () => {
 
 describe("feedback table actions", () => {
   it("has only review and delete actions (the table adds the eye itself; viewing marks read)", () => {
-    const h = { onReview: vi.fn(), onDelete: vi.fn() };
+    const h = { t: translator("en"), onReview: vi.fn(), onDelete: vi.fn() };
     const actions = feedbackTableColumns(h).find((c) => c.key === "actions")!;
     render(<>{actions.render!(item, 0)}</>);
     const buttons = screen.getAllByRole("button");

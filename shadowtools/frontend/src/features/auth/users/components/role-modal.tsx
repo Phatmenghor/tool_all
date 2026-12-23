@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { TextArea, TextInput } from "@/components/admin/entity-fields";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 import { showToast } from "@/components/shared/common/show-toast";
 import type { RoleModel, RolePayload } from "../hooks/use-roles";
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
+  const { t } = useOptionalI18n();
   const isCreate = !role;
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
@@ -33,16 +35,16 @@ export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
 
   const submit = async (e?: React.BaseSyntheticEvent) => {
     e?.preventDefault();
-    if (!name.trim()) return setError("Name is required");
-    if (isCreate && !/^[A-Za-z][A-Za-z0-9_]{1,49}$/.test(code)) return setError("Code: letters, digits, underscore (2-50)");
+    if (!name.trim()) return setError(t("admin.roles.nameRequired"));
+    if (isCreate && !/^[A-Za-z][A-Za-z0-9_]{1,49}$/.test(code)) return setError(t("admin.roles.codeInvalid"));
     setBusy(true);
     setError(null);
     try {
       await onSave({ code: isCreate ? code : undefined, name, description }, role?.id);
-      showToast.success(`Role "${name}" ${isCreate ? "created" : "updated"} successfully`);
+      showToast.success(t(isCreate ? "admin.roles.created" : "admin.roles.updated", { name }));
       onClose();
     } catch (err) {
-      setError(getErrorMessage(err, "We couldn't save the role. Please try again."));
+      setError(getErrorMessage(err, t("admin.roles.saveFailed")));
     } finally {
       setBusy(false);
     }
@@ -62,22 +64,20 @@ export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
       onSubmit={submit}
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <TextInput id="role-name" label="Name" required value={name} onChange={setName} disabled={busy} />
+        <TextInput id="role-name" label={t("admin.common.name")} required value={name} onChange={setName} disabled={busy} />
         <TextInput
           id="role-code"
-          label="Code"
+          label={t("admin.common.code")}
           required
           value={code}
           onChange={(v) => setCode(v.toUpperCase())}
           disabled={busy || !isCreate}
-          placeholder="Enter code (e.g. SUPPORT)"
+          placeholder={t("admin.roles.codePlaceholder")}
         />
-        {!isCreate && (
-          <p className="text-xs text-muted-foreground md:col-span-2">The code is read-only: it is what users and permissions refer to.</p>
-        )}
+        {!isCreate && <p className="text-xs text-muted-foreground md:col-span-2">{t("admin.roles.codeReadOnly")}</p>}
         <TextArea
           id="role-desc"
-          label="Description"
+          label={t("admin.common.description")}
           value={description}
           onChange={setDescription}
           disabled={busy}

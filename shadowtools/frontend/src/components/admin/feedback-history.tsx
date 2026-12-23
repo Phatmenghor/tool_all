@@ -1,7 +1,8 @@
 /* Status history of one feedback message, as a table in its details dialog (newest first). */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { DataTableWithPagination, type TableColumn } from "@/components/shared/common/data-table";
 import { FeedbackStatusBadge } from "@/components/admin/feedback-badges";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
@@ -10,37 +11,42 @@ import type { FeedbackHistoryItem } from "@/features/feedback/store/models/respo
 
 const PAGE_SIZE = 5;
 
-const columns: TableColumn<FeedbackHistoryItem>[] = [
+/** Table columns of the history list (labels come from the translator). */
+const historyColumns = (t: (key: string) => string): TableColumn<FeedbackHistoryItem>[] => [
   {
     key: "createdAt",
-    label: "Date",
+    label: t("admin.feedback.date"),
     render: (h) => <span className="whitespace-nowrap text-sm text-muted-foreground">{dateTimeFormat(h.createdAt)}</span>,
   },
   {
     key: "change",
-    label: "Change",
+    label: t("admin.feedback.change"),
     render: (h) =>
       h.fromStatus ? (
         <span className="inline-flex flex-wrap items-center gap-1.5 text-sm">
           <FeedbackStatusBadge status={h.fromStatus} />
-          <span className="text-muted-foreground" aria-label="to">
+          <span className="text-muted-foreground" aria-label={t("admin.feedback.to")}>
             →
           </span>
           <FeedbackStatusBadge status={h.toStatus} />
-          {h.fromStatus === h.toStatus && <span className="text-xs text-muted-foreground">(note updated)</span>}
+          {h.fromStatus === h.toStatus && <span className="text-xs text-muted-foreground">{t("admin.feedback.noteUpdated")}</span>}
         </span>
       ) : (
         <span className="inline-flex items-center gap-1.5 text-sm">
-          <span className="font-medium">Received</span>
-          <span className="text-muted-foreground">as</span>
+          <span className="font-medium">{t("admin.feedback.received")}</span>
+          <span className="text-muted-foreground">{t("admin.feedback.receivedAs")}</span>
           <FeedbackStatusBadge status={h.toStatus} />
         </span>
       ),
   },
-  { key: "actor", label: "By", render: (h) => <span className="text-sm">{h.actor === "visitor" ? "Visitor" : h.actor}</span> },
+  {
+    key: "actor",
+    label: t("admin.feedback.by"),
+    render: (h) => <span className="text-sm">{h.actor === "visitor" ? t("admin.feedback.visitor") : h.actor}</span>,
+  },
   {
     key: "note",
-    label: "Note",
+    label: t("admin.feedback.note"),
     truncate: true,
     maxWidth: "280px",
     render: (h) =>
@@ -54,7 +60,10 @@ const columns: TableColumn<FeedbackHistoryItem>[] = [
   },
 ];
 
+/** Paged status history of one feedback message. */
 export function FeedbackHistory({ feedbackId, refreshKey }: { feedbackId: string; refreshKey?: unknown }) {
+  const { t } = useOptionalI18n();
+  const columns = useMemo(() => historyColumns(t), [t]);
   const [items, setItems] = useState<FeedbackHistoryItem[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [page, setPage] = useState(1);
@@ -77,14 +86,14 @@ export function FeedbackHistory({ feedbackId, refreshKey }: { feedbackId: string
 
   return (
     <section data-testid="feedback-history" className="space-y-2">
-      <h3 className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Status history</h3>
+      <h3 className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("admin.feedback.historyTitle")}</h3>
       <DataTableWithPagination
-        tableTitle="History"
+        tableTitle={t("admin.feedback.historyShort")}
         data={rows}
         columns={columns}
         viewable={false}
         loading={items === null && !failed}
-        emptyMessage={failed ? "Could not load the history" : "No history yet"}
+        emptyMessage={failed ? t("admin.feedback.historyFailed") : t("admin.feedback.historyEmpty")}
         getRowKey={(h, i) => h.id ?? `received-${i}`}
         totalElements={all.length}
         pageSize={PAGE_SIZE}

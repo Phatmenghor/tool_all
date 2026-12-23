@@ -8,29 +8,33 @@ import type { TableColumn } from "@/components/shared/common/data-table";
 import type { FeedbackResponseModel } from "@/features/feedback/store/models/response/feedback-response";
 
 /* The table adds "#" and the eye (view details) itself, like every other admin table. */
+/** Translator passed in by the screen (column factories are not components). */
+type T = (key: string) => string;
+
 export const feedbackTableColumns = (h: {
+  t: T;
   onReview: (f: FeedbackResponseModel) => void;
   onDelete: (f: FeedbackResponseModel) => void;
 }): TableColumn<FeedbackResponseModel>[] => [
   {
     key: "toolSlug",
-    label: "Tool",
+    label: h.t("admin.feedback.tool"),
     sortable: true,
     render: (f) => (
       <div className="flex items-center gap-2">
         <span
           className={cn("h-2 w-2 shrink-0 rounded-full", f.isRead ? "bg-transparent" : "bg-primary")}
-          title={f.isRead ? "Read" : "Unread"}
-          aria-label={f.isRead ? "Read" : "Unread"}
+          title={f.isRead ? h.t("admin.feedback.readState") : h.t("admin.feedback.unreadState")}
+          aria-label={f.isRead ? h.t("admin.feedback.readState") : h.t("admin.feedback.unreadState")}
         />
         <span className={cn("text-sm", !f.isRead && "font-semibold")}>{f.toolName}</span>
       </div>
     ),
   },
-  { key: "rating", label: "Rating", sortable: true, render: (f) => <StarRating value={f.rating} /> },
+  { key: "rating", label: h.t("admin.feedback.rating"), sortable: true, render: (f) => <StarRating value={f.rating} /> },
   {
     key: "message",
-    label: "Message",
+    label: h.t("admin.feedback.message"),
     truncate: true,
     maxWidth: "320px",
     render: (f) => (
@@ -39,20 +43,25 @@ export const feedbackTableColumns = (h: {
       </span>
     ),
   },
-  { key: "status", label: "Status", sortable: true, render: (f) => <FeedbackStatusBadge status={f.status} /> },
+  { key: "status", label: h.t("admin.common.status"), sortable: true, render: (f) => <FeedbackStatusBadge status={f.status} /> },
   {
     key: "createdAt",
-    label: "Received",
+    label: h.t("admin.feedback.received"),
     sortable: true,
     render: (f) => <span className="whitespace-nowrap text-sm text-muted-foreground">{dateTimeFormat(f.createdAt)}</span>,
   },
   {
     key: "actions",
-    label: "Actions",
+    label: h.t("admin.common.actions"),
     render: (f) => (
       <div className="flex items-center gap-2">
-        <ActionButton icon={<Edit className="h-4 w-4" />} tooltip="Review feedback" onClick={() => h.onReview(f)} />
-        <ActionButton icon={<Trash className="h-4 w-4" />} tooltip="Delete feedback" variant="destructive" onClick={() => h.onDelete(f)} />
+        <ActionButton icon={<Edit className="h-4 w-4" />} tooltip={h.t("admin.feedback.review")} onClick={() => h.onReview(f)} />
+        <ActionButton
+          icon={<Trash className="h-4 w-4" />}
+          tooltip={h.t("admin.feedback.delete")}
+          variant="destructive"
+          onClick={() => h.onDelete(f)}
+        />
       </div>
     ),
   },

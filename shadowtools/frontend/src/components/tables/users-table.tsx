@@ -11,6 +11,8 @@ import { getRoleColor, getStatusColor } from "@/utils/styles/enum-style";
 import { AdminUserResponseModel, AllUsersResponseModel } from "@/features/auth/users/store/models/response/users-response";
 
 interface Options {
+  /** Translator passed in by the screen (column factories are not components). */
+  t: (key: string) => string;
   data: AllUsersResponseModel | null;
   currentUserId?: string;
   handlers: {
@@ -20,7 +22,7 @@ interface Options {
   };
 }
 
-export const usersTableColumns = ({ data, currentUserId, handlers }: Options): TableColumn<AdminUserResponseModel>[] => [
+export const usersTableColumns = ({ t, data, currentUserId, handlers }: Options): TableColumn<AdminUserResponseModel>[] => [
   {
     key: "index",
     label: "#",
@@ -28,7 +30,7 @@ export const usersTableColumns = ({ data, currentUserId, handlers }: Options): T
   },
   {
     key: "user",
-    label: "User",
+    label: t("admin.users.user"),
     render: (u) => (
       <div className="flex items-center gap-3">
         <CustomAvatar size="sm" name={u.fullName} imageUrl={mediaUrl(u.avatarUrl, "sm")} />
@@ -39,36 +41,44 @@ export const usersTableColumns = ({ data, currentUserId, handlers }: Options): T
       </div>
     ),
   },
-  { key: "signIn", label: "Sign-in", render: (u) => <SignInPill user={u} /> },
-  { key: "role", label: "Role", render: (u) => <span className={`text-sm ${getRoleColor(u.adminAccess)}`}>{u.roleName ?? u.role}</span> },
-  { key: "status", label: "Status", render: (u) => <span className={`text-sm ${getStatusColor(u.status)}`}>{u.status}</span> },
+  { key: "signIn", label: t("admin.users.signIn"), render: (u) => <SignInPill user={u} /> },
+  {
+    key: "role",
+    label: t("admin.common.role"),
+    render: (u) => <span className={`text-sm ${getRoleColor(u.adminAccess)}`}>{u.roleName ?? u.role}</span>,
+  },
+  {
+    key: "status",
+    label: t("admin.common.status"),
+    render: (u) => <span className={`text-sm ${getStatusColor(u.status)}`}>{u.status}</span>,
+  },
   {
     key: "lastLoginAt",
-    label: "Last login",
+    label: t("admin.users.lastLogin"),
     sortable: true,
     render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.lastLoginAt)}</span>,
   },
   {
     key: "createdAt",
-    label: "Joined",
+    label: t("admin.users.joined"),
     sortable: true,
     render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.createdAt)}</span>,
   },
   {
     key: "actions",
-    label: "Actions",
+    label: t("admin.common.actions"),
     render: (u) => (
       <div className="flex items-center gap-2">
-        <ActionButton icon={<Edit className="h-4 w-4" />} tooltip="Edit user" onClick={() => handlers.handleEdit(u)} />
+        <ActionButton icon={<Edit className="h-4 w-4" />} tooltip={t("admin.users.edit")} onClick={() => handlers.handleEdit(u)} />
         <ActionButton
           icon={<KeyRound className="h-4 w-4" />}
-          tooltip={u.id === currentUserId ? "Use Change password in your profile" : "Reset password"}
+          tooltip={u.id === currentUserId ? t("admin.users.resetOwn") : t("admin.users.reset")}
           onClick={() => handlers.handleResetPassword(u)}
           disabled={u.id === currentUserId}
         />
         <ActionButton
           icon={<Trash className="h-4 w-4" />}
-          tooltip={u.id === currentUserId ? "You cannot delete yourself" : "Delete user"}
+          tooltip={u.id === currentUserId ? t("admin.users.deleteSelf") : t("admin.users.delete")}
           onClick={() => handlers.handleDelete(u)}
           variant="destructive"
           disabled={u.id === currentUserId}

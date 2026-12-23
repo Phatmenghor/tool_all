@@ -6,6 +6,7 @@ import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { showToast } from "@/components/shared/common/show-toast";
 import { FormSection, SelectInput, slugify, TextArea, TextInput } from "@/components/admin/entity-fields";
 import type { CatalogSummary } from "@/features/catalogs";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 
 const STATUS = ["PLANNED", "ACTIVE", "DISABLED"].map((s) => ({ value: s, label: s }));
@@ -19,6 +20,7 @@ type Props = {
 };
 
 export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
+  const { t } = useOptionalI18n();
   const isCreate = !catalog;
   const [form, setForm] = useState(EMPTY);
   const [initial, setInitial] = useState(JSON.stringify(EMPTY));
@@ -51,17 +53,17 @@ export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
 
   const submit = async (e?: React.BaseSyntheticEvent) => {
     e?.preventDefault();
-    if (form.name.trim().length < 2) return setError("Name must be at least 2 characters");
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(form.slug.trim())) return setError("Slug: lowercase letters, digits and dashes");
+    if (form.name.trim().length < 2) return setError(t("admin.catalogs.nameMin"));
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(form.slug.trim())) return setError(t("admin.catalogs.slugInvalid"));
     setBusy(true);
     setError(null);
     try {
       const payload: Record<string, unknown> = { ...form, name: form.name.trim(), slug: form.slug.trim() };
       await onSave(catalog?.id ?? null, payload);
-      showToast.success(`${form.name} ${isCreate ? "created" : "updated"} successfully`);
+      showToast.success(t(isCreate ? "admin.catalogs.created" : "admin.catalogs.updated", { name: form.name }));
       onClose();
     } catch (err) {
-      setError(getErrorMessage(err, "Could not save the catalog"));
+      setError(getErrorMessage(err, t("admin.catalogs.saveFailed")));
     } finally {
       setBusy(false);
     }
@@ -80,12 +82,19 @@ export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
       size="2xl"
     >
       <div className="space-y-6">
-        <FormSection title="General">
-          <TextInput id="cat-name" label="Name" required value={form.name} onChange={set("name")} disabled={busy} />
-          <SelectInput id="cat-status" label="Status" value={form.status} onChange={set("status")} options={STATUS} disabled={busy} />
+        <FormSection title={t("admin.catalogs.general")}>
+          <TextInput id="cat-name" label={t("admin.common.name")} required value={form.name} onChange={set("name")} disabled={busy} />
+          <SelectInput
+            id="cat-status"
+            label={t("admin.common.status")}
+            value={form.status}
+            onChange={set("status")}
+            options={STATUS}
+            disabled={busy}
+          />
           <TextInput
             id="cat-slug"
-            label="Slug"
+            label={t("admin.common.slug")}
             required
             value={form.slug}
             onChange={(v) => {
@@ -93,29 +102,29 @@ export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
               set("slug")(slugify(v));
             }}
             disabled={busy}
-            placeholder="Enter slug (e.g. image-tools)"
+            placeholder={t("admin.catalogs.slugPlaceholder")}
           />
           <TextInput
             id="cat-icon"
-            label="Icon"
+            label={t("admin.common.icon")}
             value={form.icon}
             onChange={set("icon")}
             disabled={busy}
-            placeholder="Enter icon name (e.g. FileText)"
+            placeholder={t("admin.catalogs.iconPlaceholder")}
           />
           <TextArea
             id="cat-desc"
-            label="Description"
+            label={t("admin.common.description")}
             value={form.description}
             onChange={set("description")}
             disabled={busy}
             className="md:col-span-2"
           />
         </FormSection>
-        <FormSection title="SEO & Content" description="Shown on the public catalog page and in search results.">
+        <FormSection title={t("admin.catalogs.seoSection")} description={t("admin.catalogs.seoHint")}>
           <TextInput
             id="cat-seo"
-            label="SEO title"
+            label={t("admin.catalogs.seoTitle")}
             value={form.seoTitle}
             onChange={set("seoTitle")}
             disabled={busy}
@@ -123,7 +132,7 @@ export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
           />
           <TextArea
             id="cat-seod"
-            label="SEO description"
+            label={t("admin.catalogs.seoDescription")}
             value={form.seoDescription}
             onChange={set("seoDescription")}
             disabled={busy}
@@ -132,7 +141,7 @@ export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
           />
           <TextArea
             id="cat-intro"
-            label="Intro content"
+            label={t("admin.catalogs.intro")}
             value={form.introContent}
             onChange={set("introContent")}
             disabled={busy}
