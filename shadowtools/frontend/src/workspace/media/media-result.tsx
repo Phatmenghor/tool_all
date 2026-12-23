@@ -2,6 +2,7 @@
 
 /* What came out: one row per file with before / after sizes, a button to hear or see it in the stage, and real downloads. */
 import { Archive, CheckCircle2, Download, Eye, TriangleAlert } from "lucide-react";
+import { AppButton } from "@/components/custom";
 import { useMemo } from "react";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import { saveBlobAs } from "@/lib/download";
@@ -86,15 +87,16 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
           {doneSec && <span className="text-xs font-normal text-zinc-400">{t("doneIn", { sec: doneSec })}</span>}
         </p>
         {ok.length > 1 && output.file && (
-          <button
+          <AppButton
             type="button"
+            size="sm"
             onClick={downloadAll}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-violet-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-violet-400"
+            className="bg-violet-500 text-white hover:bg-violet-400"
             data-testid="download-all"
           >
-            <Archive className="h-3.5 w-3.5" aria-hidden />
+            <Archive aria-hidden />
             {tt("workspace.downloadAllZip", { count: ok.length })}
-          </button>
+          </AppButton>
         )}
       </div>
       <ul className="divide-y divide-zinc-800" data-testid="media-result-rows">
@@ -164,19 +166,22 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
               {!failed && (
                 <div className="flex shrink-0 items-center gap-1.5">
                   {r.blob && /\.(mp3|wav|flac|ogg|opus|m4a|m4r|aac|mp4|mov|mkv|webm|m4v|gif)$/i.test(r.name) && (
-                    <button
+                    <AppButton
                       type="button"
+                      variant="outline"
+                      size="sm"
                       onClick={() => onSelect(i)}
                       aria-pressed={i === selected && viewing}
-                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-200 transition hover:bg-zinc-800 aria-pressed:border-violet-400 aria-pressed:text-violet-200"
+                      className="border-zinc-700 text-zinc-200 hover:bg-zinc-800 aria-pressed:border-violet-400 aria-pressed:text-violet-200"
                       data-testid={`media-result-view-${i}`}
                     >
-                      <Eye className="h-3.5 w-3.5" aria-hidden />
+                      <Eye aria-hidden />
                       {t("viewing")}
-                    </button>
+                    </AppButton>
                   )}
-                  <button
+                  <AppButton
                     type="button"
+                    size="sm"
                     onClick={() => {
                       try {
                         saveBlobAs(r.blob!, r.name);
@@ -184,12 +189,12 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
                         /* empty file */
                       }
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg bg-violet-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-violet-400"
+                    className="bg-violet-500 text-white hover:bg-violet-400"
                     data-testid={`media-result-download-${i}`}
                   >
-                    <Download className="h-3.5 w-3.5" aria-hidden />
+                    <Download aria-hidden />
                     {t("download")}
-                  </button>
+                  </AppButton>
                 </div>
               )}
             </li>

@@ -2,6 +2,7 @@
 
 /* The input pane for this family: fills empty required fields with the field's own example once (so a live result shows straight away), then the tool's form. */
 import { Sparkles } from "lucide-react";
+import { AppButton } from "@/components/custom";
 import { useEffect, useRef, type ReactNode } from "react";
 import { OptionsForm } from "@/components/tools/options-form";
 import type { LayoutProps } from "../../lib/types";
@@ -72,15 +73,17 @@ export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill
   return (
     <div className="space-y-4">
       {sample && emptyForm && (
-        <button
+        <AppButton
           type="button"
+          variant="soft"
+          size="sm"
           onClick={() => session.setValues({ ...session.values, ...sample })}
           data-testid="family-sample"
-          className="inline-flex h-7 items-center gap-1.5 rounded-full bg-primary/10 px-3 text-xs font-medium text-primary outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="h-7 rounded-full px-3"
         >
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          <Sparkles aria-hidden="true" />
           {m("u.trySample")}
-        </button>
+        </AppButton>
       )}
       {children ?? (
         <OptionsForm

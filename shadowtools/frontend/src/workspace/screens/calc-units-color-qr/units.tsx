@@ -123,17 +123,14 @@ function AllUnits({ c, p }: { c: ReportCtx; p: LayoutProps }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{m("h.allUnits", { count: all.length })}</h4>
         {all.length > 8 && (
-          <label className="relative block w-full min-[420px]:w-52">
-            <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
+          <label className="block w-full min-[420px]:w-52">
             <span className="sr-only">{m("u.filterUnits")}</span>
-            <input
+            <AppInput
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={m("u.filterUnits")}
-              className="h-8 w-full rounded-lg border border-input bg-background pl-8 pr-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              leftIcon={<Search className="h-3.5 w-3.5" aria-hidden="true" />}
+              className="h-8 rounded-lg text-sm"
               data-testid="unit-filter"
             />
           </label>

@@ -2,6 +2,7 @@
 
 /* Small building blocks shared by the calculator, converter, date/time, colour and QR screens: big result cards, stat tiles, tables, bars. */
 import { Check, Copy } from "lucide-react";
+import { AppButton } from "@/components/custom";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useMsg, type Msg } from "./messages";
@@ -55,22 +56,21 @@ export function CopyButton({ text, id, className, label }: { text: string; id?: 
   const { copied, copy } = useCopy();
   const on = copied === (id || text);
   return (
-    <button
+    <AppButton
       type="button"
+      variant="ghost"
+      size="icon"
       onClick={() => copy(text, id)}
       aria-label={label ?? m("u.copy")}
       title={on ? m("u.copied") : (label ?? m("u.copy"))}
-      className={cn(
-        "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
-        className,
-      )}
+      className={cn("h-7 w-7 shrink-0 rounded-md", className)}
     >
       {on ? (
         <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
       ) : (
         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
       )}
-    </button>
+    </AppButton>
   );
 }
 

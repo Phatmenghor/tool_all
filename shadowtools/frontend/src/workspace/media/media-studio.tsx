@@ -253,27 +253,31 @@ export function MediaStudio(props: LayoutProps) {
         data-testid="media-add-input"
       />
       {(rules.max > 1 ? files.length < rules.max : true) && (
-        <button
+        <AppButton
           type="button"
+          variant="outline"
+          size="sm"
           disabled={runner.running}
           onClick={() => picker.current?.click()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 disabled:opacity-50"
+          className="border-zinc-700 text-zinc-200 hover:bg-zinc-800"
           data-testid="media-add"
         >
-          {rules.max > 1 ? <Plus className="h-3.5 w-3.5" aria-hidden /> : <RefreshCw className="h-3.5 w-3.5" aria-hidden />}
+          {rules.max > 1 ? <Plus aria-hidden /> : <RefreshCw aria-hidden />}
           {rules.max > 1 ? t("addFiles") : tt("workspace.replaceFile")}
-        </button>
+        </AppButton>
       )}
-      <button
+      <AppButton
         type="button"
+        variant="ghost"
+        size="sm"
         disabled={runner.running}
         onClick={session.resetAll}
-        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-50"
+        className="text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
         data-testid="workspace-clear"
       >
-        <X className="h-3.5 w-3.5" aria-hidden />
+        <X aria-hidden />
         {tt("workspace.clear")}
-      </button>
+      </AppButton>
     </div>
   ) : null;
 

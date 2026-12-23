@@ -2,6 +2,7 @@
 
 /* Small building blocks shared by the text, CSV and security screens. */
 import { Check, Copy, Eye, EyeOff, Send } from "lucide-react";
+import { AppButton, AppInput } from "@/components/custom";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -141,7 +142,7 @@ export function SecretInput({
         {label}
       </Label>
       <div className="relative">
-        <input
+        <AppInput
           id={id}
           data-testid={testId ?? id}
           type={visible ? "text" : "password"}
@@ -155,19 +156,21 @@ export function SecretInput({
           spellCheck={false}
           data-lpignore="true"
           data-1p-ignore="true"
-          className="h-10 w-full rounded-lg border border-input bg-background px-3 pr-11 font-mono text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30 disabled:opacity-50 motion-reduce:transition-none"
+          className="h-10 pr-11 font-mono text-sm"
         />
-        <button
+        <AppButton
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? tds("hide") : tds("show")}
           aria-pressed={visible}
           title={visible ? tds("hide") : tds("show")}
           data-testid={`${testId ?? id}-toggle`}
-          className="absolute right-1 top-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="absolute right-1 top-1 h-8 w-8"
         >
-          {visible ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
-        </button>
+          {visible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+        </AppButton>
       </div>
     </div>
   );

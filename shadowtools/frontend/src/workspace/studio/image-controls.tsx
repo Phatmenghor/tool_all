@@ -2,6 +2,7 @@
 
 /* Dark studio controls generated from a tool's option schema: sliders for bounded numbers, segmented buttons and chips for choices, switches, colours. */
 import { RotateCcw } from "lucide-react";
+import { AppButton, AppInput } from "@/components/custom";
 import { useId } from "react";
 import { isFieldHidden, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -90,15 +91,17 @@ function FieldControl({
       </label>
       {right}
       {changed && (
-        <button
+        <AppButton
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={() => onChange(f.name, undefined)}
-          className="shrink-0 rounded p-1 text-zinc-400 hover:bg-white/10 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+          className="h-6 w-6 shrink-0 rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100"
           title={t("imageStudio.resetField")}
           aria-label={`${t("imageStudio.resetField")}: ${L.label(f)}`}
         >
           <RotateCcw className="h-3 w-3" aria-hidden="true" />
-        </button>
+        </AppButton>
       )}
     </div>
   );
@@ -140,7 +143,7 @@ function FieldControl({
     const num = Number(value ?? f.min ?? 0);
     const step = f.max !== undefined && f.min !== undefined && f.max - f.min <= 10 ? 0.05 : f.name === "gamma" ? 0.05 : 1;
     const input = (
-      <input
+      <AppInput
         id={id}
         type="number"
         inputMode="decimal"
@@ -243,7 +246,7 @@ function FieldControl({
             onChange={(e) => onChange(f.name, e.target.value)}
             className="h-9 w-12 shrink-0 cursor-pointer rounded-md border border-white/10 bg-transparent p-0.5"
           />
-          <input
+          <AppInput
             id={id}
             type="text"
             disabled={disabled}
@@ -260,7 +263,7 @@ function FieldControl({
     body = (
       <>
         {head(null)}
-        <input
+        <AppInput
           id={id}
           type="text"
           disabled={disabled}
