@@ -21,6 +21,7 @@ import { UserFormData, createUserSchema, updateUserSchema } from "../store/model
 import { createUserService, fetchUserByIdService, updateUserService } from "../store/thunks/users-thunks";
 import { clearError, clearSelected } from "../store/slice/users-slice";
 import { selectError, selectIsFetchingDetail, selectOperations } from "../store/selectors/users-selector";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 
 type Props = { mode: ModalMode; userId?: string; onClose: () => void; isOpen: boolean };
@@ -48,6 +49,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
+  const { t } = useOptionalI18n();
   const isCreate = mode === ModalMode.CREATE_MODE;
   const dispatch = useAppDispatch();
   const { roleOptions, roles } = useRoles();
@@ -116,16 +118,16 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
         const result = await dispatch(
           createUserService({ email: data.email, fullName: data.fullName, password: data.password ?? "", role: data.role, ...profile }),
         ).unwrap();
-        showToast.success(`User "${result.fullName}" created successfully`);
+        showToast.success(t("admin.users.created", { name: result.fullName }));
       } else {
         const result = await dispatch(
           updateUserService({ userId: data.id!, userData: { fullName: data.fullName, role: data.role, status: data.status, ...profile } }),
         ).unwrap();
-        showToast.success(`User "${result.fullName}" updated successfully`);
+        showToast.success(t("admin.users.updated", { name: result.fullName }));
       }
       handleClose();
     } catch (error) {
-      showToast.error(getErrorMessage(error, "Failed to save user"));
+      showToast.error(getErrorMessage(error, t("admin.users.saveFailed")));
     }
   };
 
@@ -146,17 +148,32 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
       className="max-w-3xl"
     >
       <div className="space-y-6">
-        <Section title="Account">
-          <TextField control={control} name="email" label="Email" type="email" disabled={busy || !isCreate} required error={err("email")} />
-          <TextField control={control} name="fullName" label="Name" disabled={busy} required error={err("fullName")} />
+        <Section title={t("admin.users.sectionAccount")}>
+          <TextField
+            control={control}
+            name="email"
+            label={t("admin.common.email")}
+            type="email"
+            disabled={busy || !isCreate}
+            required
+            error={err("email")}
+          />
+          <TextField control={control} name="fullName" label={t("admin.users.name")} disabled={busy} required error={err("fullName")} />
           {isCreate && (
-            <PasswordField control={control} name="password" label="Password" disabled={busy} required error={err("password")} />
+            <PasswordField
+              control={control}
+              name="password"
+              label={t("admin.users.password")}
+              disabled={busy}
+              required
+              error={err("password")}
+            />
           )}
           <SelectField
             control={control}
             name="role"
-            label="Role"
-            placeholder="Select role"
+            label={t("admin.common.role")}
+            placeholder={t("admin.users.selectRole")}
             options={roleOptions}
             disabled={busy}
             required
@@ -166,8 +183,8 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
             <SelectField
               control={control}
               name="status"
-              label="Status"
-              placeholder="Select status"
+              label={t("admin.common.status")}
+              placeholder={t("admin.users.selectStatus")}
               options={STATUS_OPTIONS}
               disabled={busy}
               error={err("status")}
@@ -175,36 +192,36 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
           )}
         </Section>
 
-        <Section title="Profile">
+        <Section title={t("admin.users.sectionProfile")}>
           <TextField
             control={control}
             name="jobTitle"
-            label="Job title"
-            placeholder="Enter job title"
+            label={t("admin.users.jobTitle")}
+            placeholder={t("admin.users.jobTitlePh")}
             disabled={busy}
             error={err("jobTitle")}
           />
           <TextField
             control={control}
             name="location"
-            label="Location"
-            placeholder="Enter location"
+            label={t("admin.users.location")}
+            placeholder={t("admin.users.locationPh")}
             disabled={busy}
             error={err("location")}
           />
           <TextField
             control={control}
             name="phoneNumber"
-            label="Phone"
+            label={t("admin.users.phone")}
             type="tel"
-            placeholder="Enter phone number"
+            placeholder={t("admin.users.phonePh")}
             disabled={busy}
             error={err("phoneNumber")}
           />
           <DateField
             control={control}
             name="birthDate"
-            label="Birthday"
+            label={t("admin.users.birthday")}
             max={new Date().toISOString().slice(0, 10)}
             disabled={busy}
             error={err("birthDate")}
@@ -212,9 +229,9 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
           <TextField
             control={control}
             name="website"
-            label="Website"
+            label={t("admin.users.website")}
             type="url"
-            placeholder="Enter website (https://…)"
+            placeholder={t("admin.users.websitePh")}
             disabled={busy}
             error={err("website")}
             className="md:col-span-2"
@@ -222,9 +239,9 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
           <TextareaField
             control={control}
             name="description"
-            label="Description"
+            label={t("admin.common.description")}
             rows={3}
-            placeholder="Enter description"
+            placeholder={t("admin.users.descriptionPh")}
             disabled={busy}
             error={err("description")}
             className="md:col-span-2"

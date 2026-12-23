@@ -10,9 +10,11 @@ import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, AppModalIcon } 
 import { useAppDispatch } from "@/redux/store";
 import { resetUserPasswordService } from "../store/thunks/users-thunks";
 import type { AdminUserResponseModel } from "../store/models/response/users-response";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 
 export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseModel | null; onClose: () => void }) {
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const [busy, setBusy] = useState(false);
   const [newPassword, setNewPassword] = useState<string | null>(null);
@@ -29,9 +31,9 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
     setBusy(true);
     try {
       setNewPassword(await dispatch(resetUserPasswordService(user.id)).unwrap());
-      showToast.success(`Password reset for ${user.fullName}`);
+      showToast.success(t("admin.users.resetDone", { name: user.fullName }));
     } catch (e) {
-      showToast.error(getErrorMessage(e, "Could not reset the password"));
+      showToast.error(getErrorMessage(e, t("admin.users.resetFailed")));
     } finally {
       setBusy(false);
     }
@@ -51,7 +53,7 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
   return (
     <AppModal open onClose={onClose} size="md">
       <AppModalHeader
-        title="Reset password"
+        title={t("admin.users.reset")}
         description={user.email}
         leading={
           newPassword ? (
@@ -68,38 +70,33 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
       <AppModalBody>
         {newPassword ? (
           <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              The password was reset. Share it with the user and ask them to change it after signing in.
-            </p>
-            <DetailSection title="New password">
+            <p className="text-sm text-muted-foreground">{t("admin.users.resetShare")}</p>
+            <DetailSection title={t("admin.users.newPassword")}>
               <div className="flex items-center justify-between gap-3 py-3">
                 <code className="text-lg font-semibold tracking-wider">{newPassword}</code>
                 <AppButton type="button" variant="outline" size="sm" onClick={copy} leftIcon={copied ? <Check /> : <Copy />}>
-                  {copied ? "Copied" : "Copy"}
+                  {copied ? t("admin.users.copied") : t("admin.users.copy")}
                 </AppButton>
               </div>
             </DetailSection>
           </div>
         ) : (
           <div className="space-y-4">
-            <p className="text-sm">
-              This sets <span className="font-semibold">{user.fullName}</span>&apos;s password to the{" "}
-              <span className="font-semibold">default password</span>. Their current password will stop working immediately.
-            </p>
-            <DetailSection title="User">
-              <DetailItem label="Name" value={user.fullName} />
-              <DetailItem label="Email" value={user.email} />
+            <p className="text-sm">{t("admin.users.resetIntro", { name: user.fullName })}</p>
+            <DetailSection title={t("admin.users.user")}>
+              <DetailItem label={t("admin.users.name")} value={user.fullName} />
+              <DetailItem label={t("admin.common.email")} value={user.email} />
             </DetailSection>
           </div>
         )}
       </AppModalBody>
       <AppModalFooter>
         <AppButton type="button" variant="outline" onClick={onClose} disabled={busy}>
-          {newPassword ? "Done" : "Cancel"}
+          {newPassword ? t("admin.common.done") : t("admin.common.cancel")}
         </AppButton>
         {!newPassword && (
           <AppButton type="button" onClick={reset} loading={busy} leftIcon={<KeyRound />}>
-            Reset password
+            {t("admin.users.reset")}
           </AppButton>
         )}
       </AppModalFooter>

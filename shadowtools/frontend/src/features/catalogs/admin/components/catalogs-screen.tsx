@@ -11,6 +11,7 @@ import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confir
 import { catalogsTableColumns } from "@/components/tables";
 import { CATALOG_STATUS_FILTER } from "@/constants/filters";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useDeleteConfirm } from "@/features/common/hooks/use-delete-confirm";
 import { useServerList } from "@/hooks/use-server-list";
 import type { CatalogSummary } from "@/features/catalogs";
@@ -18,6 +19,7 @@ import { CATALOGS_LIST_ENDPOINT, createCatalog, deleteCatalog, updateCatalog } f
 
 /** Admin catalogs list with status filter and create / edit / delete. */
 export function CatalogsScreen() {
+  const { t } = useOptionalI18n();
   const list = useServerList<CatalogSummary, { status: string }>({ endpoint: CATALOGS_LIST_ENDPOINT, filters: { status: "ALL" } });
   const editing = list.ui.action === "edit" ? (list.items.find((c) => c.id === list.ui.id) ?? null) : null;
   const modalOpen = list.ui.action === "create" || !!editing;
@@ -25,31 +27,31 @@ export function CatalogsScreen() {
   const del = useDeleteConfirm<CatalogSummary>({
     remove: (c) => deleteCatalog(c.id),
     onDeleted: list.reload,
-    successMessage: "Catalog deleted successfully",
-    failureMessage: "Could not delete the catalog",
+    successMessage: t("admin.catalogs.deleted"),
+    failureMessage: t("admin.catalogs.deleteFailed"),
   });
 
-  const columns = useMemo(() => catalogsTableColumns({ onEdit: (c) => list.openAction("edit", c.id), onDelete: del.setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const columns = useMemo(() => catalogsTableColumns({ t, onEdit: (c) => list.openAction("edit", c.id), onDelete: del.setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
         breadcrumbs={[
-          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
-          { label: "Catalogs", href: "" },
+          { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
+          { label: t("admin.catalogs.title"), href: "" },
         ]}
-        title="Catalogs"
+        title={t("admin.catalogs.title")}
         searchValue={list.search}
-        searchPlaceholder="Search catalogs..."
+        searchPlaceholder={t("admin.catalogs.search")}
         onSearchChange={(e) => list.setSearch(e.target.value)}
-        buttonText="New"
-        buttonTooltip="Create a catalog"
+        buttonText={t("admin.common.new")}
+        buttonTooltip={t("admin.catalogs.create")}
         buttonIcon={<Plus className="h-3 w-3" />}
         openModal={() => list.openAction("create")}
         {...list.headerProps}
         customSelect={
           <CustomSelect
-            label="Status"
+            label={t("admin.common.status")}
             options={CATALOG_STATUS_FILTER}
             value={list.filters.status}
             onValueChange={(v) => list.setFilter("status", v)}
@@ -58,12 +60,12 @@ export function CatalogsScreen() {
       />
 
       <DataTableWithPagination
-        tableTitle="Catalogs"
+        tableTitle={t("admin.catalogs.title")}
         totalElements={list.totalElements}
         data={list.items}
         columns={columns}
         loading={list.loading}
-        emptyMessage="No catalogs found"
+        emptyMessage={t("admin.catalogs.empty")}
         getRowKey={(c) => c.id}
         currentPage={list.page}
         totalPages={list.totalPages}
@@ -91,8 +93,8 @@ export function CatalogsScreen() {
       <DeleteConfirmationModal
         isOpen={!!del.deleting}
         onClose={() => del.setDeleting(null)}
-        title="Delete catalog"
-        description="The catalog is removed from the site. A catalog that still has tools cannot be deleted."
+        title={t("admin.catalogs.deleteTitle")}
+        description={t("admin.catalogs.deleteDescription")}
         itemName={del.deleting?.name}
         onDelete={del.confirm}
       />

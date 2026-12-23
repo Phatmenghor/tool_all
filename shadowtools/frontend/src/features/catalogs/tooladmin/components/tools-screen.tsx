@@ -18,10 +18,12 @@ import { TOOL_DEFAULT_FILTERS, toolsActions } from "@/features/catalogs/tooladmi
 import { deleteAdminToolService, fetchAdminToolsService } from "@/features/catalogs/tooladmin/store/thunks/tooladmin-thunks";
 import { fetchAdminCatalogsService } from "@/features/catalogs/admin/store/thunks/admin-thunks";
 import { ToolSummary } from "@/features/catalogs";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 
 /** The tools screen (rendered by its route). */
 export function ToolsScreen() {
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { data, content, isLoading, filters, pagination } = useAdminToolsState();
@@ -62,42 +64,43 @@ export function ToolsScreen() {
   const columns = useMemo(
     () =>
       toolsTableColumns({
+        t,
         onEdit: openFullEdit,
         onDelete: setDeleting,
         onPreview: (t) => router.push(ROUTES.DASHBOARD.TOOL_PREVIEW(t.slug)),
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [router],
+    [router, t],
   );
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
         breadcrumbs={[
-          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
-          { label: "Tool catalog", href: "" },
+          { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
+          { label: t("admin.tools.title"), href: "" },
         ]}
-        title="Tool catalog"
+        title={t("admin.tools.title")}
         {...page.headerProps}
         searchValue={filters.search}
-        searchPlaceholder="Search tools..."
+        searchPlaceholder={t("admin.tools.search")}
         onSearchChange={(e) => dispatch(toolsActions.setSearchFilter(e.target.value))}
         customSelect={
           <>
             <CustomSelect
-              label="Catalog"
+              label={t("admin.common.catalog")}
               value={filters.catalogSlug}
               onValueChange={(v) => dispatch(toolsActions.setFilters({ catalogSlug: v }))}
-              options={[{ value: "ALL", label: "All catalogs" }, ...catalogs.map((c) => ({ value: c.slug, label: c.name }))]}
+              options={[{ value: "ALL", label: t("admin.common.allCatalogs") }, ...catalogs.map((c) => ({ value: c.slug, label: c.name }))]}
             />
             <CustomSelect
-              label="Status"
+              label={t("admin.common.status")}
               value={filters.status}
               onValueChange={(v) => dispatch(toolsActions.setFilters({ status: v }))}
               options={TOOL_STATUS_FILTER}
             />
             <CustomSelect
-              label="Runtime"
+              label={t("admin.tools.runtime")}
               value={filters.strategy}
               onValueChange={(v) => dispatch(toolsActions.setFilters({ strategy: v }))}
               options={TOOL_STRATEGY_FILTER}
@@ -106,13 +109,13 @@ export function ToolsScreen() {
         }
       />
       <DataTableWithPagination
-        tableTitle="Tools"
+        tableTitle={t("admin.tools.tableTitle")}
         detailHide={["code", "catalogSlug", "catalogIcon"]}
         totalElements={data?.totalElements}
         data={content}
         columns={columns}
         loading={isLoading}
-        emptyMessage="No tools found"
+        emptyMessage={t("admin.tools.empty")}
         getRowKey={(t) => t.id}
         pageSize={filters.pageSize}
         onPageSizeChange={(n) => dispatch(toolsActions.setPageSize(n))}
@@ -127,16 +130,16 @@ export function ToolsScreen() {
       <DeleteConfirmationModal
         isOpen={!!deleting}
         onClose={() => setDeleting(null)}
-        title="Delete tool"
-        description="The tool is removed from the site and its pages stop working."
+        title={t("admin.tools.deleteTitle")}
+        description={t("admin.tools.deleteDescription")}
         itemName={deleting?.name}
         onDelete={async () => {
           try {
             await dispatch(deleteAdminToolService(deleting!.id)).unwrap();
-            showToast.success("Tool deleted successfully");
+            showToast.success(t("admin.tools.deleted"));
             reload();
           } catch (e) {
-            showToast.error(getErrorMessage(e, "Could not delete the tool"));
+            showToast.error(getErrorMessage(e, t("admin.tools.deleteFailed")));
           } finally {
             setDeleting(null);
           }

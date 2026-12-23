@@ -1,3 +1,4 @@
+import { translator } from "@/i18n";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
@@ -21,7 +22,11 @@ const local = { ...base, authProvider: "LOCAL" as const, emailVerified: false, h
 const both = { ...base, authProvider: "BOTH" as const, emailVerified: true, hasPassword: true, googleLinked: true };
 
 function cell(user: AdminUserResponseModel, key: string) {
-  const cols = usersTableColumns({ data: null, handlers: { handleEdit: vi.fn(), handleDelete: vi.fn(), handleResetPassword: vi.fn() } });
+  const cols = usersTableColumns({
+    t: translator("en"),
+    data: null,
+    handlers: { handleEdit: vi.fn(), handleDelete: vi.fn(), handleResetPassword: vi.fn() },
+  });
   return cols.find((c) => c.key === key)!.render!(user, 0);
 }
 

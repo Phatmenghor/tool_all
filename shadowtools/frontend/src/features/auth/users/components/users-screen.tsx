@@ -73,6 +73,7 @@ export function UsersScreen() {
   const columns = useMemo(
     () =>
       usersTableColumns({
+        t,
         data,
         currentUserId: currentUser?.id,
         handlers: {
@@ -81,7 +82,7 @@ export function UsersScreen() {
           handleResetPassword: (u) => page.handlers.openAction("resetPassword", u.id),
         },
       }),
-    [data, currentUser?.id, page.handlers],
+    [t, data, currentUser?.id, page.handlers],
   );
 
   return (
@@ -89,28 +90,28 @@ export function UsersScreen() {
       <div className="space-y-4">
         <CardHeaderSection
           breadcrumbs={[
-            { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
-            { label: "Users", href: "" },
+            { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
+            { label: t("admin.users.title"), href: "" },
           ]}
-          title="Users"
+          title={t("admin.users.title")}
           searchValue={filters.search}
-          searchPlaceholder="Search by name or email..."
-          buttonTooltip="Create a user (e.g. an editor)"
+          searchPlaceholder={t("admin.users.search")}
+          buttonTooltip={t("admin.users.create")}
           buttonIcon={<Plus className="h-3 w-3" />}
-          buttonText="New"
+          buttonText={t("admin.common.new")}
           onSearchChange={(e) => dispatch(setSearchFilter(e.target.value))}
           {...page.headerProps}
           openModal={page.handlers.openCreate}
           customSelect={
             <>
               <CustomSelect
-                label="Role"
+                label={t("admin.common.role")}
                 options={roleFilterOptions}
                 value={filters.role}
                 onValueChange={(v) => dispatch(setFilters({ role: v }))}
               />
               <CustomSelect
-                label="Status"
+                label={t("admin.common.status")}
                 options={STATUS_FILTER}
                 value={filters.status}
                 onValueChange={(v) => dispatch(setFilters({ status: v }))}
@@ -125,12 +126,12 @@ export function UsersScreen() {
           }
         />
         <DataTableWithPagination
-          tableTitle="Users"
+          tableTitle={t("admin.users.title")}
           totalElements={pagination.totalElements}
           data={content}
           columns={columns}
           loading={isLoading}
-          emptyMessage="No users found"
+          emptyMessage={t("admin.users.empty")}
           getRowKey={(u) => u.id}
           pageSize={filters.pageSize}
           onPageSizeChange={(n) => dispatch(setPageSize(n))}
@@ -149,8 +150,8 @@ export function UsersScreen() {
         isOpen={page.del.isOpen}
         onClose={page.handlers.closeDelete}
         onDelete={page.confirmDelete}
-        title="Delete User"
-        description="The user will lose access immediately. Their favourites and history are kept."
+        title={t("admin.users.deleteTitle")}
+        description={t("admin.users.deleteDescription")}
         itemName={page.del.item?.email}
         isSubmitting={page.isDeleting || operations.isDeleting}
       />

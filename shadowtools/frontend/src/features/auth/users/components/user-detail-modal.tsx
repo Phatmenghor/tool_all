@@ -1,6 +1,7 @@
 /* Full read-only profile of a user, shown from the eye action on the Users page. */
 "use client";
 
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { AppImage } from "@/components/custom/app-image";
 import { AuditSection, DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
 import { Pill, useSignInRows } from "@/components/profile/sign-in-badges";
@@ -69,21 +70,24 @@ export function UserDetailModal({
   onClose: () => void;
   onEdit: (user: AdminUserResponseModel) => void;
 }) {
+  const { t } = useOptionalI18n();
   if (!user) return null;
   return (
     <DetailModal
       isOpen
       onClose={onClose}
-      title="User details"
+      title={t("admin.users.detailsTitle")}
       badge={<span className={`text-xs font-semibold uppercase tracking-wide ${getStatusColor(user.status)}`}>{user.status}</span>}
       size="2xl"
       flush
       onEdit={() => onEdit(user)}
-      editLabel="Edit user"
+      editLabel={t("admin.users.edit")}
     >
       {/* hero: cover + avatar + headline */}
       <div className="relative h-32 w-full bg-muted sm:h-40" style={user.coverUrl ? undefined : coverFallback(user.fullName)}>
-        {user.coverUrl && <AppImage src={user.coverUrl} alt="Cover photo" responsive sizes="900px" className="h-full w-full" />}
+        {user.coverUrl && (
+          <AppImage src={user.coverUrl} alt={t("admin.users.coverAlt")} responsive sizes="900px" className="h-full w-full" />
+        )}
       </div>
       <div className="flex flex-col gap-4 px-6 sm:flex-row sm:items-end">
         <ProfileAvatar
@@ -100,22 +104,25 @@ export function UserDetailModal({
 
       {/* details: unified 2-per-row responsive sections */}
       <div className="space-y-4 p-6">
-        <DetailSection title="Account" columns={2}>
-          <DetailItem label="Email" value={user.email} />
-          <DetailItem label="Name" value={user.fullName} />
-          <DetailItem label="Role" value={<span className={getRoleColor(user.adminAccess)}>{user.roleName ?? user.role}</span>} />
-          <DetailItem label="Status" value={<span className={getStatusColor(user.status)}>{user.status}</span>} />
+        <DetailSection title={t("admin.users.sectionAccount")} columns={2}>
+          <DetailItem label={t("admin.common.email")} value={user.email} />
+          <DetailItem label={t("admin.users.name")} value={user.fullName} />
+          <DetailItem
+            label={t("admin.common.role")}
+            value={<span className={getRoleColor(user.adminAccess)}>{user.roleName ?? user.role}</span>}
+          />
+          <DetailItem label={t("admin.common.status")} value={<span className={getStatusColor(user.status)}>{user.status}</span>} />
         </DetailSection>
 
         <SignInSection user={user} />
 
-        <DetailSection title="Profile" columns={2}>
-          <DetailItem label="Job title" value={user.jobTitle} />
-          <DetailItem label="Location" value={user.location} />
-          <DetailItem label="Phone" value={user.phoneNumber} />
-          <DetailItem label="Birthday" value={fmtDate(user.birthDate)} />
+        <DetailSection title={t("admin.users.sectionProfile")} columns={2}>
+          <DetailItem label={t("admin.users.jobTitle")} value={user.jobTitle} />
+          <DetailItem label={t("admin.users.location")} value={user.location} />
+          <DetailItem label={t("admin.users.phone")} value={user.phoneNumber} />
+          <DetailItem label={t("admin.users.birthday")} value={fmtDate(user.birthDate)} />
           <DetailItem
-            label="Website"
+            label={t("admin.users.website")}
             value={
               user.website ? (
                 <a href={user.website} target="_blank" rel="noopener noreferrer" className="break-all text-primary hover:underline">
@@ -125,7 +132,7 @@ export function UserDetailModal({
             }
           />
           <DetailItem
-            label="Description"
+            label={t("admin.common.description")}
             wide
             value={
               user.description ? (
@@ -137,11 +144,11 @@ export function UserDetailModal({
 
         <AuditSection
           items={[
-            { label: "Created at", value: user.createdAt ? dateTimeFormat(user.createdAt) : null },
-            { label: "Created by", value: user.createdBy },
-            { label: "Updated at", value: user.updatedAt ? dateTimeFormat(user.updatedAt) : null },
-            { label: "Updated by", value: user.updatedBy },
-            { label: "Last sign-in", value: user.lastLoginAt ? dateTimeFormat(user.lastLoginAt) : null },
+            { label: t("admin.users.createdAt"), value: user.createdAt ? dateTimeFormat(user.createdAt) : null },
+            { label: t("admin.users.createdBy"), value: user.createdBy },
+            { label: t("admin.users.updatedAt"), value: user.updatedAt ? dateTimeFormat(user.updatedAt) : null },
+            { label: t("admin.users.updatedBy"), value: user.updatedBy },
+            { label: t("admin.users.lastSignIn"), value: user.lastLoginAt ? dateTimeFormat(user.lastLoginAt) : null },
           ]}
         />
       </div>

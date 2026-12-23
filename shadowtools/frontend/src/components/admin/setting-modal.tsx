@@ -6,6 +6,7 @@ import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { showToast } from "@/components/shared/common/show-toast";
 import { TextArea, TextInput } from "@/components/admin/entity-fields";
 import type { SiteSetting } from "@/features/catalogs/admin/store/models/settings";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 
 type Props = {
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export function SettingModal({ open, setting, onClose, onSave }: Props) {
+  const { t } = useOptionalI18n();
   const isCreate = !setting;
   const [key, setKey] = useState("");
   const [value, setValue] = useState("");
@@ -33,15 +35,15 @@ export function SettingModal({ open, setting, onClose, onSave }: Props) {
 
   const submit = async (e?: React.BaseSyntheticEvent) => {
     e?.preventDefault();
-    if (isCreate && !/^[a-z0-9._-]+$/.test(key)) return setError("Key: lowercase letters, digits, dot, dash, underscore");
+    if (isCreate && !/^[a-z0-9._-]+$/.test(key)) return setError(t("admin.settings.keyInvalid"));
     setBusy(true);
     setError(null);
     try {
       await onSave({ key, value, description }, isCreate);
-      showToast.success(`${key} ${isCreate ? "created" : "saved"} successfully`);
+      showToast.success(t(isCreate ? "admin.settings.created" : "admin.settings.saved", { key }));
       onClose();
     } catch (err) {
-      setError(getErrorMessage(err, "Could not save the setting"));
+      setError(getErrorMessage(err, t("admin.settings.saveFailed")));
     } finally {
       setBusy(false);
     }
@@ -64,15 +66,31 @@ export function SettingModal({ open, setting, onClose, onSave }: Props) {
       <div className="grid grid-cols-1 gap-4">
         <TextInput
           id="setting-key"
-          label="Key"
+          label={t("admin.settings.key")}
           required
           value={key}
           onChange={setKey}
           disabled={busy || !isCreate}
-          placeholder="Enter key (e.g. site.announcement)"
+          placeholder={t("admin.settings.keyPlaceholder")}
         />
-        <TextArea id="setting-value" label="Value" value={value} onChange={setValue} disabled={busy} rows={4} max={2000} />
-        <TextArea id="setting-desc" label="Description" value={description} onChange={setDescription} disabled={busy} max={255} rows={2} />
+        <TextArea
+          id="setting-value"
+          label={t("admin.settings.value")}
+          value={value}
+          onChange={setValue}
+          disabled={busy}
+          rows={4}
+          max={2000}
+        />
+        <TextArea
+          id="setting-desc"
+          label={t("admin.common.description")}
+          value={description}
+          onChange={setDescription}
+          disabled={busy}
+          max={255}
+          rows={2}
+        />
       </div>
     </EntityFormModal>
   );

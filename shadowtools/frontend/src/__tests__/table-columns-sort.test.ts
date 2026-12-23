@@ -1,17 +1,22 @@
 import { describe, expect, it, vi } from "vitest";
+import { translator } from "@/i18n";
 import { usersTableColumns } from "@/components/tables/users-table";
 import { toolsTableColumns } from "@/components/tables/tools-table";
 import { catalogsTableColumns } from "@/components/tables/catalogs-table";
 import { rolesTableColumns } from "@/components/tables/roles-table";
 import { settingsTableColumns } from "@/components/tables/settings-table";
 
-const h = { onEdit: vi.fn(), onDelete: vi.fn() };
+const h = { t: translator("en"), onEdit: vi.fn(), onDelete: vi.fn() };
 const TIME = new Set(["createdAt", "lastLoginAt", "updatedAt"]);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const tables: Record<string, { cols: any[]; sortable: string[] }> = {
   users: {
-    cols: usersTableColumns({ data: null, handlers: { handleEdit: vi.fn(), handleDelete: vi.fn(), handleResetPassword: vi.fn() } }),
+    cols: usersTableColumns({
+      t: translator("en"),
+      data: null,
+      handlers: { handleEdit: vi.fn(), handleDelete: vi.fn(), handleResetPassword: vi.fn() },
+    }),
     sortable: ["createdAt", "lastLoginAt"],
   },
   tools: { cols: toolsTableColumns(h), sortable: ["createdAt"] },
