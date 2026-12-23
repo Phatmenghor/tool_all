@@ -1093,6 +1093,8 @@
     "html": "ទំព័រ HTML"
   },
   "colour": {
+    "enabled": "បើក",
+    "disabled": "បិទ",
     "pick": "ជ្រើសរើសពណ៌",
     "pickAny": "ជ្រើសរើសពណ៌ណាមួយ",
     "colour": "ពណ៌",

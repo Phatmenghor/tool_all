@@ -1,6 +1,7 @@
 "use client";
 
 /** App checkbox field component (custom area). */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -27,10 +28,11 @@ export function AppCheckboxField({
   disabled = false,
   required = false,
   hint,
-  onLabel = "Enabled",
-  offLabel = "Disabled",
+  onLabel,
+  offLabel,
   className,
 }: AppCheckboxFieldProps) {
+  const { t } = useOptionalI18n();
   return (
     <div className={cn("space-y-2", className)}>
       <Label htmlFor={id} className="block text-xs font-medium text-foreground/80">
@@ -56,7 +58,7 @@ export function AppCheckboxField({
           onClick={(e) => e.stopPropagation()}
         />
         <span className={cn("min-w-0 truncate text-sm font-medium", checked ? "text-foreground" : "text-muted-foreground")}>
-          {checked ? onLabel : offLabel}
+          {checked ? (onLabel ?? t("colour.enabled")) : (offLabel ?? t("colour.disabled"))}
         </span>
       </div>
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}

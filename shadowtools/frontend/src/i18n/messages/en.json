@@ -1093,6 +1093,8 @@
     "html": "HTML Page"
   },
   "colour": {
+    "enabled": "Enabled",
+    "disabled": "Disabled",
     "pick": "Pick a colour",
     "pickAny": "Pick any colour",
     "colour": "Colour",
