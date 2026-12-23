@@ -21,7 +21,7 @@ export function formatValue(value: unknown, fmt: Fmt, intl: string): string {
   const n = Number(raw);
   if (!Number.isFinite(n) || Math.abs(n) >= 1e15) return raw;
   const decimals = raw.includes(".") ? raw.split(".")[1].length : 0;
-  const digits = fmt === "money" ? 2 : Math.min(decimals, 10);
+  const digits = fmt === "money" ? 2 : Math.min(decimals, 20);
   const out = new Intl.NumberFormat(intl, { minimumFractionDigits: fmt === "money" ? 2 : Math.min(digits, decimals), maximumFractionDigits: fmt === "money" ? 2 : digits }).format(n);
   return fmt === "pct" ? `${out}%` : out;
 }

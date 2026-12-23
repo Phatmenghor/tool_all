@@ -15,6 +15,9 @@ export const SAMPLES: Record<string, Record<string, string | number | boolean>> 
   "vcard-qr-generator": { firstName: "Sokha", lastName: "Chan", organization: "Example Co.", phone: "+85512345678", email: "sokha@example.com", website: "https://example.com" },
 };
 
+/** Optional fields that still need a value for the first result to show. */
+const PREFILL_EXTRA: Record<string, string[]> = { "working-days-calculator": ["endDate"] };
+
 const isEmpty = (v: unknown) => v === undefined || v === null || String(v).trim() === "";
 
 export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill?: boolean }) {
@@ -31,13 +34,13 @@ export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill
 
   useEffect(() => {
     if (!prefill || !hydrated || done.current === slug) return;
-    done.current = slug;
     // Wait one beat: the session applies a share link or saved options right after it has hydrated.
     const timer = window.setTimeout(() => {
+      done.current = slug;
       const next = { ...latest.current };
       let changed = false;
       for (const f of fields ?? []) {
-        if (f.required && ["text", "textarea"].includes(f.type) && f.example && isEmpty(next[f.name])) {
+        if ((f.required || PREFILL_EXTRA[slug]?.includes(f.name)) && ["text", "textarea"].includes(f.type) && f.example && isEmpty(next[f.name])) {
           next[f.name] = f.example;
           changed = true;
         }

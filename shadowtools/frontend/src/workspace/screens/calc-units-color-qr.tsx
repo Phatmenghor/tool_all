@@ -71,6 +71,6 @@ registerToolScreen("vcard-qr-generator", {
 registerToolScreen("barcode-generator", { formFields: ["type", "value", "showText", "dark", "light"], basicOptions: ["barWidth", "height", "quietZone", "format"] });
 
 /* ---- scanners: drop a picture, the codes found appear straight away ---- */
-const scanner: ToolScreen = { layout: "file-batch", live: true, panels: { output: (p) => <ScanResultsOutput {...p} /> } };
+const scanner: ToolScreen = { layout: "file-batch", live: true, formFields: undefined, panels: { input: undefined, output: (p) => <ScanResultsOutput {...p} /> } };
 registerToolScreen("qr-code-scanner", scanner);
 registerToolScreen("barcode-scanner", scanner);

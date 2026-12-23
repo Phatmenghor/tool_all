@@ -135,7 +135,7 @@ export function harmonyReport(c: ReportCtx): ReactNode {
   return (
     <>
       <HeroCard label={c.m("h.palette", { scheme: c.m.val(String(c.d.scheme)) })} value={c.m("h.colorCount", { count: formatValue(c.d.colors, "num", c.intl) })} copyText={String(c.d.answer ?? "")} sub={c.m("h.baseHue", { hue: formatValue(c.d.baseHue, "num", c.intl), base: String(c.d.base) })} testId="palette-hero" />
-      <div className="grid grid-cols-2 gap-2 min-[560px]:grid-cols-3" data-testid="palette-grid">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-2" data-testid="palette-grid">
         {palette.map((p, i) => (
           <Swatch key={`${String(p.hex)}-${i}`} id={`pal-${i}`} hex={safeHex(p.hex)} title={numbered(c, String(p.role))} sub={String(p.nearestName ?? "")} />
         ))}
@@ -166,7 +166,7 @@ export function tintsReport(c: ReportCtx): ReactNode {
           ))}
         </div>
       </HeroCard>
-      <div className="grid grid-cols-2 gap-2 min-[520px]:grid-cols-3 xl:grid-cols-4" data-testid="scale-grid">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2" data-testid="scale-grid">
         {scale.map((s, i) => (
           <Swatch key={i} id={`sc-${i}`} hex={safeHex(s.hex)} title={numbered(c, String(s.step))} sub={`${formatValue(s.mixPercent, "num", c.intl)}%`} />
         ))}
