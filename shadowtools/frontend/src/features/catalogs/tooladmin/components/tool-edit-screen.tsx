@@ -154,7 +154,8 @@ export function ToolEditScreen() {
         tabs={
           <div role="tablist" aria-label={t("admin.toolStudio.title")} className="-mb-px flex flex-wrap gap-1">
             {TABS.map((k) => (
-              <button
+              <AppButton
+                bare
                 key={k}
                 role="tab"
                 type="button"
@@ -166,7 +167,7 @@ export function ToolEditScreen() {
                 className="min-h-0 border-b-2 border-transparent px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-primary"
               >
                 {t(`admin.toolStudio.tabs.${k}`)}
-              </button>
+              </AppButton>
             ))}
           </div>
         }

@@ -4,7 +4,7 @@
 
 import { useEffect } from "react";
 import { Activity, CalendarDays, Eye, RefreshCw, TrendingUp, UserCheck } from "lucide-react";
-import { AppLink, StatCard } from "@/components/custom";
+import { AppLink, StatCard, AppButton } from "@/components/custom";
 import { AppSkeleton } from "@/components/custom/app-skeleton";
 import { AreaChart, BarList, ChartCard, SegmentedBar, StackedBarChart, VIZ, shortDate } from "@/components/admin/charts";
 import { TestBadge, VisitorCell } from "@/components/tables/tool-usage-table";
@@ -73,7 +73,8 @@ export function ToolUsageDashboard() {
             className="inline-flex h-9 overflow-hidden rounded-full border border-border bg-card text-sm font-medium"
           >
             {WINDOWS.map((w) => (
-              <button
+              <AppButton
+                bare
                 key={w}
                 type="button"
                 aria-pressed={days === w}
@@ -84,10 +85,11 @@ export function ToolUsageDashboard() {
                 )}
               >
                 {w}d
-              </button>
+              </AppButton>
             ))}
           </div>
-          <button
+          <AppButton
+            bare
             type="button"
             onClick={refresh}
             disabled={isStatsLoading}
@@ -95,7 +97,7 @@ export function ToolUsageDashboard() {
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card transition-colors hover:bg-muted disabled:opacity-60"
           >
             <RefreshCw className={cn("h-4 w-4", isStatsLoading && "animate-spin")} aria-hidden="true" />
-          </button>
+          </AppButton>
           <AppLink
             href={ROUTES.DASHBOARD.TOOL_USAGE}
             className="inline-flex h-9 items-center rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground hover:opacity-90"

@@ -1,7 +1,7 @@
 "use client";
 
 /* Card around a chart: title, subtitle, optional legend and a Chart/Table switch (the table is the accessible view). */
-import { AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow } from "@/components/custom";
+import { AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow, AppButton } from "@/components/custom";
 import { ReactNode, useState } from "react";
 import { BarChart3, Table2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -59,7 +59,8 @@ export function ChartCard({
         <div className="flex shrink-0 items-center gap-1">
           {action}
           {table && (
-            <button
+            <AppButton
+              bare
               type="button"
               onClick={() => setView(view === "chart" ? "table" : "chart")}
               className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
@@ -67,7 +68,7 @@ export function ChartCard({
               aria-label={view === "chart" ? "Show as table" : "Show as chart"}
             >
               {view === "chart" ? <Table2 className="h-4 w-4" /> : <BarChart3 className="h-4 w-4" />}
-            </button>
+            </AppButton>
           )}
         </div>
       </header>
