@@ -52,7 +52,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-1.5 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <AppButton variant="ghost" size="icon" className="md:hidden" aria-label={t("nav.openMenu")}>
@@ -82,11 +82,11 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
           </SheetContent>
         </Sheet>
 
-        <AppLink href="/" className="flex items-center gap-2.5 font-bold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+        <AppLink href="/" className="flex min-w-0 items-center gap-2.5 font-bold tracking-tight">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <Zap className="h-4 w-4 fill-current" aria-hidden="true" />
           </span>
-          <span className="text-base">{SITE_NAME}</span>
+          <span className="truncate text-base [html[lang=km]_&]:max-[400px]:sr-only">{SITE_NAME}</span>
         </AppLink>
 
         <nav className="ml-3 hidden items-center gap-1 md:flex" aria-label={t("nav.mainNav")}>
