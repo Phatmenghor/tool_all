@@ -1,4 +1,6 @@
 /** Tools table component (tables area). */
+"use client";
+
 import Link from "next/link";
 import { Edit, Leaf, Monitor, Play, Trash, Wrench } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";

@@ -1,4 +1,6 @@
 /* Ranked horizontal bars (label, bar, value). Hover shows the exact value; long labels truncate with a title. */
+"use client";
+
 import { ReactNode } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 

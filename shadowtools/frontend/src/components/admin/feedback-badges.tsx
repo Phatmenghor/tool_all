@@ -1,4 +1,6 @@
 /* Small presentational pieces for tool feedback: status text (condition colour), star rating. */
+"use client";
+
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";

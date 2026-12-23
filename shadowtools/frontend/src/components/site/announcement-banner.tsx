@@ -1,4 +1,6 @@
 /** Announcement banner component (site area). */
+"use client";
+
 import { Megaphone } from "lucide-react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 

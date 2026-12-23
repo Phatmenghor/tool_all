@@ -1,4 +1,6 @@
 /** Custom pagination component (common area). */
+"use client";
+
 import { useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AppButton } from "@/components/custom/app-button";
