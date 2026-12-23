@@ -5,7 +5,16 @@
 import { AlertTriangle, Download, Eye, EyeOff, KeyRound, ShieldCheck, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import qrcode from "qrcode-generator";
-import { AppButton, AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow } from "@/components/custom";
+import {
+  AppButton,
+  AppProgress,
+  AppTable,
+  AppTableBody,
+  AppTableCell,
+  AppTableHead,
+  AppTableHeaderCell,
+  AppTableRow,
+} from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { OptionsForm } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -554,22 +563,12 @@ export function TotpOutput(props: LayoutProps) {
               >
                 {group(str(r, "currentCode"))}
               </p>
-              <div
-                className="mx-auto mt-2 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-muted"
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={period}
-                aria-valuenow={remaining}
+              <AppProgress
+                className="mx-auto mt-2 h-1.5 w-full max-w-xs bg-muted"
+                indicatorClassName={remaining <= 5 ? "bg-red-500" : "bg-primary"}
+                value={pct}
                 aria-label={tds("expiresIn", { seconds: fmt(remaining) })}
-              >
-                <div
-                  className={cn(
-                    "h-full rounded-full transition-[width] duration-200 motion-reduce:transition-none",
-                    remaining <= 5 ? "bg-red-500" : "bg-primary",
-                  )}
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
+              />
               <p className="mt-1.5 text-xs tabular-nums text-muted-foreground" data-testid="totp-expires">
                 {tds("expiresIn", { seconds: fmt(remaining) })}
               </p>

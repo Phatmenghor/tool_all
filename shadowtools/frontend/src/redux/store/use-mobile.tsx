@@ -1,3 +1,5 @@
+"use client";
+
 /** Redux store setup: use mobile. */
 import * as React from "react";
 

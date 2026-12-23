@@ -1,3 +1,5 @@
+"use client";
+
 /* AppImage: the ONE image component for the whole app.
  * - accepts stored images (/media/... paths or Resource Storage URLs), http(s) URLs and local /images paths
  * - picks the right stored size (sm / md / o) and a responsive srcSet
