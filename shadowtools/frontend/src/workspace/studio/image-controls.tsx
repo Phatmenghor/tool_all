@@ -37,7 +37,7 @@ export const eff = (f: OptionField, values: OptionValues) => {
   return v === undefined || v === "" ? f.default : v;
 };
 
-const fieldBox = "w-full rounded-md border border-white/10 bg-white/[0.06] px-2 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-500 focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50";
+const fieldBox = "w-full rounded-md border border-white/10 bg-white/[0.06] px-2 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50";
 
 export function StudioControls({ fields, names, values, onChange, disabled, variants }: ControlsProps) {
   const L = useLabels();
@@ -65,7 +65,7 @@ function FieldControl({ field: f, values, onChange, disabled, variant, L }: { fi
       </label>
       {right}
       {changed && (
-        <button type="button" onClick={() => onChange(f.name, undefined)} className="shrink-0 rounded p-1 text-zinc-500 hover:bg-white/10 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60" title={t("imageStudio.resetField")} aria-label={`${t("imageStudio.resetField")}: ${L.label(f)}`}>
+        <button type="button" onClick={() => onChange(f.name, undefined)} className="shrink-0 rounded p-1 text-zinc-400 hover:bg-white/10 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60" title={t("imageStudio.resetField")} aria-label={`${t("imageStudio.resetField")}: ${L.label(f)}`}>
           <RotateCcw className="h-3 w-3" aria-hidden="true" />
         </button>
       )}
@@ -208,7 +208,7 @@ function FieldControl({ field: f, values, onChange, disabled, variant, L }: { fi
   return (
     <div data-field={f.name}>
       {body}
-      {help && <p className="mt-1 text-[11px] leading-snug text-zinc-500">{help}</p>}
+      {help && <p className="mt-1 text-[11px] leading-snug text-zinc-400">{help}</p>}
     </div>
   );
 }

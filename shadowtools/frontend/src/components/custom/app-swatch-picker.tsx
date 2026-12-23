@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
 export interface AppSwatchPickerProps {
@@ -15,8 +16,9 @@ export interface AppSwatchPickerProps {
 
 /* Application-level colour chooser: preset dots plus a rainbow button that opens the full colour picker. */
 export function AppSwatchPicker({ value, onChange, swatches, disabled, className, ...aria }: AppSwatchPickerProps) {
+  const { t } = useOptionalI18n();
   return (
-    <div className={cn("flex items-center gap-1.5", className)} role="group" aria-label={aria["aria-label"] ?? "Colour"}>
+    <div className={cn("flex items-center gap-1.5", className)} role="group" aria-label={aria["aria-label"] ?? t("colour.colour")}>
       {swatches.map((c) => (
         <button
           key={c}
@@ -30,16 +32,16 @@ export function AppSwatchPicker({ value, onChange, swatches, disabled, className
         />
       ))}
       <label
-        title="Pick any colour"
+        title={t("colour.pickAny")}
         className="relative inline-flex h-6 w-6 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-white shadow ring-1 ring-border transition hover:scale-110"
         style={{ background: "conic-gradient(red, yellow, lime, aqua, blue, magenta, red)" }}
       >
-        <span className="sr-only">Pick any colour</span>
+        <span className="sr-only">{t("colour.pickAny")}</span>
         <input
           type="color"
           value={value}
           disabled={disabled}
-          aria-label="Pick any colour"
+          aria-label={t("colour.pickAny")}
           data-testid="sign-color-input"
           onChange={(e) => onChange(e.target.value.toLowerCase())}
           className="absolute inset-0 h-full w-full cursor-pointer opacity-0"

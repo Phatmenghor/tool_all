@@ -227,18 +227,18 @@ export function MediaStudio(props: LayoutProps) {
   const rail =
     files.length > 1 || cfg.merge ? (
       <div className="space-y-1.5" data-testid="media-rail">
-        {cfg.merge && <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-500">{t("fileOrder")}</p>}
+        {cfg.merge && <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">{t("fileOrder")}</p>}
         <ul className={cn(cfg.merge ? "space-y-1" : "flex flex-wrap gap-1.5")}>
           {files.map((f, i) => {
             const on = i === idx;
             const Icon = cfg.kind === "video" ? FileVideo : FileAudio;
             return (
               <li key={`${f.name}-${f.size}-${i}`} className={cn("flex items-center gap-2 rounded-lg border px-2 py-1.5 text-xs", on ? "border-violet-400 bg-violet-500/15" : "border-zinc-800 bg-zinc-900", cfg.merge ? "w-full" : "max-w-[16rem]")} data-testid={`media-file-${i}`}>
-                {cfg.merge && <span className="w-4 text-center tabular-nums text-zinc-500">{i + 1}</span>}
+                {cfg.merge && <span className="w-4 text-center tabular-nums text-zinc-400">{i + 1}</span>}
                 <button type="button" onClick={() => selectFile(i)} className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-violet-400" aria-current={on}>
                   <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden />
                   <span className="min-w-0 flex-1 truncate text-zinc-100" title={f.name}>{f.name}</span>
-                  <span className="shrink-0 tabular-nums text-zinc-500">{formatBytes(f.size)}</span>
+                  <span className="shrink-0 tabular-nums text-zinc-400">{formatBytes(f.size)}</span>
                 </button>
                 {cfg.merge && (
                   <>
@@ -251,7 +251,7 @@ export function MediaStudio(props: LayoutProps) {
             );
           })}
         </ul>
-        {cfg.merge && files.length > 0 && <p className="text-[11px] tabular-nums text-zinc-500">{t("clips", { count: files.length })} · {formatBytes(sumSizes(files))}</p>}
+        {cfg.merge && files.length > 0 && <p className="text-[11px] tabular-nums text-zinc-400">{t("clips", { count: files.length })} · {formatBytes(sumSizes(files))}</p>}
       </div>
     ) : null;
 

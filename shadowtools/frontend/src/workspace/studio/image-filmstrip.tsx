@@ -88,7 +88,7 @@ function Thumb({ file, index, total, active, onSelect, onRemove, onMove, item, s
           </button>
         </div>
       )}
-      <p className={cn("mt-0.5 w-[76px] truncate text-center text-[10px] tabular-nums", failed ? "text-red-400" : item?.sizeBytes !== undefined ? (stale ? "text-zinc-500" : "text-emerald-400") : "text-zinc-500")} data-testid={`filmstrip-size-${index}`}>
+      <p className={cn("mt-0.5 w-[76px] truncate text-center text-[10px] tabular-nums", failed ? "text-red-400" : item?.sizeBytes !== undefined ? (stale ? "text-zinc-400" : "text-emerald-400") : "text-zinc-400")} data-testid={`filmstrip-size-${index}`}>
         {failed ? t("imageStudio.failed") : item?.sizeBytes !== undefined ? formatBytes(item.sizeBytes) : formatBytes(file.size)}
       </p>
     </div>

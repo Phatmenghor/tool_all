@@ -343,7 +343,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
           </div>
         )}
         {broken && <p className="absolute inset-x-3 bottom-3 rounded-lg bg-black/70 px-3 py-2 text-center text-xs text-amber-300" role="status">{t("previewFailed")}</p>}
-        {!isImage && !dur && !broken && <Loader2 className="absolute right-3 top-3 h-4 w-4 animate-spin text-zinc-500" aria-hidden />}
+        {!isImage && !dur && !broken && <Loader2 className="absolute right-3 top-3 h-4 w-4 animate-spin text-zinc-400" aria-hidden />}
       </div>
 
       {!isImage && (
@@ -352,7 +352,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
             {playing ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4 translate-x-px" aria-hidden />}
           </button>
           <p className="min-w-0 text-xs tabular-nums text-zinc-300" data-testid="stage-time">
-            {clockLabel(shown)} <span className="text-zinc-500">/ {dur ? clockLabel(dur) : "–"}</span>
+            {clockLabel(shown)} <span className="text-zinc-400">/ {dur ? clockLabel(dur) : "–"}</span>
           </p>
           {activeRange && (
             <p className="ml-1 hidden truncate text-xs tabular-nums text-zinc-400 sm:block" data-testid="stage-range">
@@ -387,9 +387,9 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
           video={isVideo}
         />
       )}
-      {!isImage && wave.status === "none" && <p className="text-[11px] text-zinc-500">{wave.reason === "too-big" ? t("waveTooBig") : t("waveFailed")}</p>}
+      {!isImage && wave.status === "none" && <p className="text-[11px] text-zinc-400">{wave.reason === "too-big" ? t("waveTooBig") : t("waveFailed")}</p>}
       {!isImage && dur > 0 && (
-        <p className="text-[11px] text-zinc-500">{trimmable ? (isVideo ? t("trimHintVideo") : t("trimHintAudio")) : isVideo ? t("seekHintVideo") : t("seekHintAudio")}</p>
+        <p className="text-[11px] text-zinc-400">{trimmable ? (isVideo ? t("trimHintVideo") : t("trimHintAudio")) : isVideo ? t("seekHintVideo") : t("seekHintAudio")}</p>
       )}
     </div>
   );

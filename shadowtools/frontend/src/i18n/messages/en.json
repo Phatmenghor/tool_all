@@ -1091,5 +1091,12 @@
     "md": "Markdown",
     "csv": "CSV Spreadsheet",
     "html": "HTML Page"
+  },
+  "colour": {
+    "pick": "Pick a colour",
+    "pickAny": "Pick any colour",
+    "colour": "Colour",
+    "picker": "picker",
+    "invalid": "Not a colour. Try #1d4ed8, rgb(29, 78, 216) or a name like navy."
   }
 }
