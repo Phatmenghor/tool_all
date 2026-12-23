@@ -3,6 +3,7 @@
  * or run on buttons, so they never show it. */
 import NProgress from "nprogress";
 import { saveBlobAs } from "@/lib/download";
+import { runtimeT } from "@/i18n/runtime";
 
 export function startProgress() {
   if (typeof window === "undefined") return;
@@ -115,19 +116,19 @@ export function downloadUrlWithProgress(
     };
     xhr.onload = () => {
       const blob = xhr.response as Blob | null;
-      if (xhr.status < 200 || xhr.status >= 300) return fail(`Download failed (${xhr.status})`);
-      if (!blob || typeof blob.size !== "number" || blob.size === 0) return fail("The downloaded file was empty.");
+      if (xhr.status < 200 || xhr.status >= 300) return fail(runtimeT("engineErrors.lib.downloadFailed", { status: xhr.status }));
+      if (!blob || typeof blob.size !== "number" || blob.size === 0) return fail(runtimeT("engineErrors.lib.theDownloadedFileWasEmpty"));
       try {
         saveBlobAs(blob, filename);
         smooth.finish();
         resolve();
       } catch (err) {
-        fail(err instanceof Error ? err.message : "Could not save the file.");
+        fail(err instanceof Error ? err.message : runtimeT("engineErrors.lib.couldNotSaveTheFile"));
       }
     };
-    xhr.onerror = () => fail("Network error while downloading file");
-    xhr.onabort = () => fail("The download was cancelled.");
-    xhr.ontimeout = () => fail("The download took too long. Please try again.");
+    xhr.onerror = () => fail(runtimeT("engineErrors.lib.networkErrorWhileDownloadingFile"));
+    xhr.onabort = () => fail(runtimeT("engineErrors.lib.theDownloadWasCancelled"));
+    xhr.ontimeout = () => fail(runtimeT("engineErrors.lib.theDownloadTookTooLong"));
     xhr.send();
   });
 }

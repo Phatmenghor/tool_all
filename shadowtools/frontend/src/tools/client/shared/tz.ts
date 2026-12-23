@@ -4,6 +4,7 @@
 import { ClientToolError } from "./report";
 import { fromOrdinal, isValidYmd, toOrdinal, type Ymd } from "./dates";
 import TZ from "./tz-data.json";
+import { runtimeT } from "@/i18n/runtime";
 
 const TZDATA = TZ as unknown as { zones: string[]; abbr: Record<string, Record<string, [string, number]>> };
 const BY_LOWER = new Map(TZDATA.zones.map((z) => [z.toLowerCase(), z]));
@@ -32,7 +33,7 @@ export interface Aware {
 }
 
 const err = (code: string, message: string) => new ClientToolError(code, message);
-const OUT_OF_RANGE = "That date is outside the supported years (1 to 9999) once the time zone is applied.";
+const outOfRange = () => runtimeT("engineErrors.shared.dateOutsideYearsWithZone");
 
 // ------------------------------------------------------------------------------------------------- naive helpers
 export const naiveOf = (d: Ymd, h = 0, mi = 0, s = 0, us = 0): Naive => ({ ord: toOrdinal(d), sec: h * 3600 + mi * 60 + s, us });
@@ -41,7 +42,7 @@ export const hmsOf = (n: Naive): [number, number, number] => [Math.floor(n.sec /
 export const epochOfNaive = (n: Naive) => (n.ord - EPOCH_ORD) * 86400 + n.sec;
 export function naiveFromEpoch(epoch: number, us = 0): Naive {
   const ord = Math.floor(epoch / 86400) + EPOCH_ORD;
-  if (ord < 1 || ord > 3652059) throw err("INVALID_DATE", OUT_OF_RANGE);
+  if (ord < 1 || ord > 3652059) throw err("INVALID_DATE", outOfRange());
   return { ord, sec: epoch - (ord - EPOCH_ORD) * 86400, us };
 }
 /** Add seconds (and microseconds) to a naive datetime. */
@@ -201,32 +202,26 @@ const NAME_OK = /^[A-Za-z0-9_+\-/: ]{1,64}$/;
 /** `tc.tz_in`: (name, zone) for an IANA name, a friendly alias or a fixed offset like UTC+7 / +05:30. */
 export function tzIn(raw: string | null | undefined, label = "time zone"): [string, Zone] {
   const s = (raw ?? "").trim();
-  if (!s) throw err("INVALID_TIMEZONE", `Please enter the ${label}, for example Asia/Phnom_Penh or UTC+7.`);
-  if (!NAME_OK.test(s))
-    throw err(
-      "INVALID_TIMEZONE",
-      `'${s.slice(0, 40)}' is not a time zone. Use a name such as Asia/Phnom_Penh, America/New_York or Europe/London.`,
-    );
+  if (!s) throw err("INVALID_TIMEZONE", runtimeT("engineErrors.shared.pleaseEnterTheForExample", { label }));
+  if (!NAME_OK.test(s)) throw err("INVALID_TIMEZONE", runtimeT("engineErrors.shared.isNotATimeZone", { s: s.slice(0, 40) }));
   const m = OFFSET_RE.exec(s);
   if (m) {
     const h = Number(m[2]);
     const mi = Number(m[3] ?? 0);
-    if (h > 14 || mi > 59 || (h === 14 && mi > 0)) throw err("INVALID_TIMEZONE", `The offset '${s}' is outside UTC-14:00 to UTC+14:00.`);
+    if (h > 14 || mi > 59 || (h === 14 && mi > 0))
+      throw err("INVALID_TIMEZONE", runtimeT("engineErrors.shared.theOffsetIsOutsideUtc", { s }));
     const sign = m[1] === "-" ? -1 : 1;
     const name = `UTC${m[1]}${pad(h)}:${pad(mi)}`;
     return [name, { name, fixed: sign * (h * 3600 + mi * 60) }];
   }
   const key = ALIASES[s.toLowerCase()] ?? BY_LOWER.get(s.toLowerCase().replace(/ /g, "_"));
   if (!key || !BY_LOWER.has(key.toLowerCase())) {
-    throw err(
-      "INVALID_TIMEZONE",
-      `'${s.slice(0, 40)}' is not a known time zone. Use a name such as Asia/Phnom_Penh, America/New_York or Europe/London.`,
-    );
+    throw err("INVALID_TIMEZONE", runtimeT("engineErrors.shared.isNotAKnownTime", { s: s.slice(0, 40) }));
   }
   try {
     formatter(key);
   } catch {
-    throw err("INVALID_TIMEZONE", `The time zone data for '${s.slice(0, 40)}' is not available on this server.`);
+    throw err("INVALID_TIMEZONE", runtimeT("engineErrors.shared.theTimeZoneDataFor", { s: s.slice(0, 40) }));
   }
   return [key, { name: key }];
 }
@@ -235,7 +230,7 @@ export function tzIn(raw: string | null | undefined, label = "time zone"): [stri
 function checkRange(epoch: number, off: number) {
   const ord = Math.floor((epoch + off) / 86400) + EPOCH_ORD;
   const uOrd = Math.floor(epoch / 86400) + EPOCH_ORD;
-  if (ord < 1 || ord > 3652059 || uOrd < 1 || uOrd > 3652059) throw err("INVALID_DATE", OUT_OF_RANGE);
+  if (ord < 1 || ord > 3652059 || uOrd < 1 || uOrd > 3652059) throw err("INVALID_DATE", outOfRange());
 }
 
 /** The aware datetime for a moment, seen in `zone`. */
@@ -271,7 +266,7 @@ export function localize(n: Naive, zone: Zone, ambiguous = "earlier"): [Aware, b
   else if (validB) epoch = cB;
   else {
     const d = isoDate(n);
-    throw err("INVALID_TIME", `${hm(n)} on ${d} does not exist in this time zone because the clocks jump forward at that moment.`);
+    throw err("INVALID_TIME", runtimeT("engineErrors.shared.onDoesNotExistIn", { n: hm(n), d }));
   }
   return [atZone(epoch, n.us, zone), twice];
 }

@@ -3250,7 +3250,8 @@
       "theImageCouldNotBe": "មិនអាចអានរូបភាពបានទេ។",
       "theImageCouldNotBe2": "មិនអាចធ្វើរូបភាពឱ្យមូលបានទេ។",
       "pickAtLeastOnePage": "សូមជ្រើសរើសយ៉ាងហោចណាស់មួយទំព័រជាមុនសិន។",
-      "pleaseChooseAFileFirst": "សូមជ្រើសរើសឯកសារជាមុនសិន។"
+      "pleaseChooseAFileFirst": "សូមជ្រើសរើសឯកសារជាមុនសិន។",
+      "passwordProtectedOrWrong": "PDF នេះមានពាក្យសម្ងាត់ការពារ ឬពាក្យសម្ងាត់ខុស។"
     },
     "client": {
       "noClientEngineFor": "គ្មានម៉ាស៊ីនក្នុងកម្មវិធីរុករកសម្រាប់ {{slug}}"
@@ -3308,7 +3309,32 @@
       "lineShouldLookLikeCourse": "ជួរទី {{i}} ('{{ln}}') ត្រូវមើលទៅដូចជា៖ ឈ្មោះមុខវិជ្ជា, និទ្ទេស, ក្រេឌីត",
       "lineIsNotAPercentage": "ជួរទី {{i}}៖ '{{grade}}' មិនមែនជាភាគរយទេ។",
       "lineAPercentageMustBe": "ជួរទី {{i}}៖ ភាគរយត្រូវនៅចន្លោះ 0 និង 100។",
-      "theCreditsAddUpTo": "ក្រេឌីតរួមគ្នាស្មើ 0 ដូច្នេះមិនអាចគណនា GPA បានទេ។"
+      "theCreditsAddUpTo": "ក្រេឌីតរួមគ្នាស្មើ 0 ដូច្នេះមិនអាចគណនា GPA បានទេ។",
+      "divisionByZero": "ចែកនឹងសូន្យ។",
+      "0CannotBeRaisedTo": "0 មិនអាចលើកជាស្វ័យគុណអវិជ្ជមានបានទេ (នោះគឺជាការចែកនឹងសូន្យ)។",
+      "aNegativeNumberRaisedTo": "ចំនួនអវិជ្ជមានដែលលើកជាស្វ័យគុណប្រភាគមិនមានចម្លើយជាចំនួនពិតទេ។",
+      "needsWholeNumbers": "{{name}} ត្រូវការចំនួនគត់។",
+      "factorialNeedsANumberThat": "Factorial ត្រូវការលេខដែលស្មើ 0 ឬច្រើនជាងនេះ។",
+      "combNKNeedsWhole": "comb(n, k) ត្រូវការចំនួនគត់ដែលស្មើ 0 ឬច្រើនជាងនេះ។",
+      "permNKNeedsWhole": "perm(n, k) ត្រូវការចំនួនគត់ដែលស្មើ 0 ឬច្រើនជាងនេះ។",
+      "aLogarithmNeedsANumber": "លោការីតត្រូវការលេខធំជាង 0។",
+      "aLogarithmBaseMustBe": "គោលនៃលោការីតត្រូវធំជាង 0 និងមិនមែន 1។",
+      "roundXDigitsNeedsDigits": "round(x, digits) ត្រូវការខ្ទង់នៅចន្លោះ -15 និង 15។",
+      "theSquareRootOfA": "ឬសការ៉េនៃចំនួនអវិជ្ជមានមិនមែនជាចំនួនពិតទេ។",
+      "needsANumberBetweenAnd": "{{nm}} ត្រូវការលេខនៅចន្លោះ {{lo}} និង {{hi}}។",
+      "thatIsNotAValid": "នោះមិនមែនជាការគណនាត្រឹមត្រូវទេ។ សូមពិនិត្យវង់ក្រចក និងសញ្ញាប្រមាណវិធី។",
+      "theExpressionIsTooComplicated": "កន្សោមស្មុគស្មាញពេក (លើសពី {{MAX_NODES}} ផ្នែក)។",
+      "theExpressionIsNestedToo": "កន្សោមស្រទាប់ជ្រៅពេក (លើសពី {{MAX_DEPTH}} កម្រិត)។",
+      "isNotAllowedYouCan": "'{{id}}' មិនត្រូវបានអនុញ្ញាតទេ។ អ្នកអាចប្រើថេរ pi, e និង tau និងអនុគមន៍ដែលបានរាយ។",
+      "onlyTheListedMathsFunctions": "អាចប្រើបានតែអនុគមន៍គណិតវិទ្យាដែលបានរាយប៉ុណ្ណោះ ឧទាហរណ៍ sqrt(16) ឬ sin(30)។",
+      "cannotBeCalculatedForThat": "{{fn}}() មិនអាចគណនាសម្រាប់លេខនោះបានទេ។",
+      "divisionByZeroTheDivisor": "ចែកនឹងសូន្យ៖ ផ្នែកចែកក្នុងកន្សោមរបស់អ្នកគឺ 0។",
+      "theExpressionIsTooLong": "កន្សោមវែងពេក (ដែនកំណត់គឺ {{MAX_EXPR_LEN}} តួអក្សរ)។",
+      "thatExpressionContainsCharactersThat": "កន្សោមនោះមានតួអក្សរដែលមិនអនុញ្ញាត។",
+      "needsNumbers": "{{fn}}() ត្រូវការលេខ {{count}}។",
+      "rangeLoToHi": "{{lo}} ដល់ {{hi}}",
+      "pleaseEnterAtLeast": "សូមបញ្ចូល {{label}} (យ៉ាងហោចណាស់ {{minimum}})។",
+      "pleaseEnterLabel": "សូមបញ្ចូល {{label}}។"
     },
     "archive": {
       "thisIsNotAnXlsx": "នេះមិនមែនជាសៀវភៅការងារ .xlsx ទេ (ឬជាឯកសារ .xls ចាស់)។",
@@ -3357,7 +3383,8 @@
       "thisZipHasNoFiles": "ZIP នេះគ្មានឯកសារទេ។",
       "unsupportedAlgorithm": "Algorithm '{{algo}}' មិនគាំទ្រទេ។",
       "pasteTheExpectedChecksum": "សូមបិទភ្ជាប់ checksum ដែលរំពឹងទុក។",
-      "aValueHasADifferent": "តម្លៃ {{chosen}} មានប្រវែងខុសពី checksum ដែលអ្នកបានបិទភ្ជាប់។"
+      "aValueHasADifferent": "តម្លៃ {{chosen}} មានប្រវែងខុសពី checksum ដែលអ្នកបានបិទភ្ជាប់។",
+      "thisZipArchiveIsDamaged2": "ប័ណ្ណសារ ZIP នេះខូច។"
     },
     "office": {
       "mustBeAWholeNumber": "{{label}} ត្រូវតែជាចំនួនគត់ពី {{min}} ដល់ {{max}}។",
@@ -3386,11 +3413,14 @@
       "sheetWasNotFound": "រកមិនឃើញសន្លឹក '{{spec}}' ទេ។",
       "theseWorkbooksHaveNoData": "សៀវភៅការងារទាំងនេះគ្មានទិន្នន័យដើម្បីបញ្ចូលគ្នាទេ។",
       "thereIsNoDataIn": "គ្មានទិន្នន័យក្នុងសន្លឹកដែលបានជ្រើសទេ។",
-      "thereIsNoColumn": "គ្មានជួរឈរ '{{part}}' ទេ។"
+      "thereIsNoColumn": "គ្មានជួរឈរ '{{part}}' ទេ។",
+      "slidesCouldNotBeDrawn": "មិនអាចគូរស្លាយបានទេ។"
     },
     "engines": {
       "couldNotReadThisFile": "មិនអាចអានឯកសារនេះជា PDF ត្រឹមត្រូវបានទេ។",
-      "selectAtLeastOnePdf": "សូមជ្រើសរើសយ៉ាងហោចណាស់ឯកសារ PDF មួយ។"
+      "selectAtLeastOnePdf": "សូមជ្រើសរើសយ៉ាងហោចណាស់ឯកសារ PDF មួយ។",
+      "noValidPageNumbers": "គ្មានលេខទំព័រត្រឹមត្រូវត្រូវនឹង \"{{pages}}\" ទេ (PDF មាន {{totalPages}} ទំព័រ)។",
+      "thisPdfHasNoPages": "PDF នេះគ្មានទំព័រទេ។"
     },
     "datetime": {
       "pleaseEnterAtLeast": "សូមបញ្ចូលយ៉ាងហោចណាស់ {{lo}} {{label}}។",
@@ -3458,7 +3488,29 @@
       "theIsNestedTooDeeply": "{{what}} ស្រទាប់ជ្រៅពេក។",
       "invalid2": "{{what}} មិនត្រឹមត្រូវ៖ {{message}}។",
       "thisDocumentExpandsToToo": "ឯកសារនេះពង្រីកទៅជាតម្លៃច្រើនពេកមិនអាចដំណើរការដោយសុវត្ថិភាពបានទេ។",
-      "theDataIsNestedToo": "ទិន្នន័យស្រទាប់ជ្រៅពេក។"
+      "theDataIsNestedToo": "ទិន្នន័យស្រទាប់ជ្រៅពេក។",
+      "pleaseEnterTheForExample": "សូមបញ្ចូល {{label}} ឧទាហរណ៍ Asia/Phnom_Penh ឬ UTC+7។",
+      "isNotATimeZone": "'{{s}}' មិនមែនជាល្វែងម៉ោងទេ។ សូមប្រើឈ្មោះដូចជា Asia/Phnom_Penh, America/New_York ឬ Europe/London។",
+      "theOffsetIsOutsideUtc": "អុហ្វសិត '{{s}}' នៅក្រៅ UTC-14:00 ដល់ UTC+14:00។",
+      "isNotAKnownTime": "'{{s}}' មិនមែនជាល្វែងម៉ោងដែលស្គាល់ទេ។ សូមប្រើឈ្មោះដូចជា Asia/Phnom_Penh, America/New_York ឬ Europe/London។",
+      "theTimeZoneDataFor": "ទិន្នន័យល្វែងម៉ោងសម្រាប់ '{{s}}' មិនមានលើម៉ាស៊ីនបម្រើនេះទេ។",
+      "onDoesNotExistIn": "{{n}} នៅ {{d}} មិនមានក្នុងល្វែងម៉ោងនេះទេ ព្រោះនាឡិកាលោតទៅមុខនៅពេលនោះ។",
+      "unterminatedStringStartingAt": "ខ្សែអក្សរមិនបានបិទ ចាប់ផ្តើមនៅ",
+      "invalidControlCharacterAt": "តួអក្សរបញ្ជាមិនត្រឹមត្រូវនៅ",
+      "invalidEscape": "\\escape មិនត្រឹមត្រូវ",
+      "invalidUxxxxEscape": "\\uXXXX escape មិនត្រឹមត្រូវ",
+      "expectingPropertyNameEnclosedIn": "រំពឹងទុកឈ្មោះលក្ខណៈក្នុងសញ្ញាសម្រង់ទ្វេ",
+      "expectingDelimiter": "រំពឹងទុកសញ្ញាញែក ':'",
+      "expectingDelimiter2": "រំពឹងទុកសញ្ញាញែក ','",
+      "illegalTrailingCommaBeforeEnd": "សញ្ញាក្បៀសចុងមិនអនុញ្ញាតមុនចុងបញ្ចប់នៃវត្ថុ",
+      "illegalTrailingCommaBeforeEnd2": "សញ្ញាក្បៀសចុងមិនអនុញ្ញាតមុនចុងបញ្ចប់នៃអារេ",
+      "expectingValue": "រំពឹងទុកតម្លៃ",
+      "extraData": "ទិន្នន័យលើស",
+      "whereLineColumn": "{{msg}} (ជួរទី {{lineno}} ជួរឈរទី {{colno}})",
+      "dateOutsideYearsWithZone": "កាលបរិច្ឆេទនោះនៅក្រៅឆ្នាំដែលគាំទ្រ (1 ដល់ 9999) បន្ទាប់ពីអនុវត្តល្វែងម៉ោង។",
+      "uploadExactly": "សូមផ្ទុកឡើង {{label}} {{nMin}}។",
+      "uploadBetween": "សូមផ្ទុកឡើង {{label}} ពី {{nMin}} ដល់ {{nMax}}។",
+      "linePrefix": "ជួរទី {{n}}៖ {{message}}"
     },
     "image": {
       "pleaseEnterWatermarkText": "សូមបញ្ចូលអក្សរសញ្ញាទឹក។",
@@ -3529,7 +3581,8 @@
       "theFileCouldNotBe": "មិនអាចបើកឯកសារជា PDF បានទេ។",
       "theLengthDoesNotMatch": "ប្រវែងមិនត្រូវនឹង EAN-8, UPC-A, EAN-13, ISBN-10 ឬ ISBN-13 ទេ។",
       "enterDigitsWithoutTheCheck": "សូមបញ្ចូល {{bodyLen}} ខ្ទង់ដោយគ្មានខ្ទង់ត្រួតពិនិត្យ។",
-      "aCodeHasCharacters": "កូដ {{toUpperCase}} មាន {{bodyLen}} តួអក្សរ។"
+      "aCodeHasCharacters": "កូដ {{toUpperCase}} មាន {{bodyLen}} តួអក្សរ។",
+      "invertedCode": "កូដភ្លឺជាងផ្ទៃខាងក្រោយរបស់វា (ត្រឡប់ពណ៌)។ ឧបករណ៍ស្កេនជាច្រើនមិនអាចអានកូដត្រឡប់ពណ៌បានទេ។"
     },
     "csv": {
       "lineIsNotValidJson": "ជួរទី {{idx}} មិនមែនជា JSON ត្រឹមត្រូវទេ។",
@@ -3578,6 +3631,31 @@
       "sequenceStartStepNeedsWhole": "sequence(start, step) ត្រូវការចំនួនគត់។",
       "choiceABCNeeds": "choice(a|b|c) ត្រូវការយ៉ាងហោចណាស់ពីរជម្រើសដែលញែកដោយ |។",
       "thatWouldMakeMoreThan": "នោះនឹងបង្កើតក្រឡាលើសពី 2 លាន។ សូមប្រើជួរដេក ឬជួរឈរតិចជាងនេះ។"
+    },
+    "json": {
+      "unexpectedCharacter": "តួអក្សរមិនរំពឹងទុក \"{{i}}\"",
+      "theTextEndsInsideA": "អក្សរបញ្ចប់នៅក្នុងខ្សែអក្សរ",
+      "aLineBreakOrControl": "ការផ្លាស់ជួរ ឬតួអក្សរបញ្ជាមិនអនុញ្ញាតក្នុងខ្សែអក្សរទេ",
+      "aUEscapeNeedsFour": "\\u escape ត្រូវការខ្ទង់ hex បួន",
+      "theEscapeIsNotValid": "escape \\{{n}} មិនត្រឹមត្រូវ",
+      "thisNumberIsTooLarge": "លេខនេះធំពេក",
+      "theNumberIsLargerThan": "លេខ {{m}} ធំជាង 9007199254740991 ដូច្នេះវាអាចបាត់បង់ភាពជាក់លាក់។",
+      "theDataIsNestedDeeper": "ទិន្នន័យស្រទាប់ជ្រៅជាង {{MAX_DEPTH}} កម្រិត",
+      "theKeyAppearsMoreThan": "សោ \"{{k}}\" លេចឡើងលើសពីមួយដង (ជួរទី {{line}}); តម្លៃចុងក្រោយត្រូវបានរក្សា។",
+      "theTextEndsTooEarly": "អក្សរបញ្ចប់ឆាប់ពេក",
+      "unexpectedCharacterAfterTheEnd": "តួអក្សរមិនរំពឹងទុក \"{{i}}\" បន្ទាប់ពីចុងបញ្ចប់នៃទិន្នន័យ",
+      "aKeyMustBeWritten": "សោត្រូវសរសេរក្នុងសញ្ញាសម្រង់ទ្វេ ដូចជា \"name\"",
+      "aCommaOrBraceIsMissing": "បាត់ \",\" ឬ \"}\"",
+      "aCommaOrBracketIsMissing": "បាត់ \",\" ឬ \"]\"",
+      "invalidJsonAt": "JSON មិនត្រឹមត្រូវនៅជួរទី {{line}} ជួរឈរទី {{col}}៖ {{message}}"
+    },
+    "lib": {
+      "downloadFailed": "ការទាញយកបរាជ័យ ({{status}})",
+      "theDownloadedFileWasEmpty": "ឯកសារដែលបានទាញយកទទេ។",
+      "networkErrorWhileDownloadingFile": "កំហុសបណ្តាញពេលកំពុងទាញយកឯកសារ",
+      "theDownloadWasCancelled": "ការទាញយកត្រូវបានបោះបង់។",
+      "theDownloadTookTooLong": "ការទាញយកចំណាយពេលយូរពេក។ សូមព្យាយាមម្តងទៀត។",
+      "couldNotSaveTheFile": "មិនអាចរក្សាទុកឯកសារបានទេ។"
     }
   }
 }

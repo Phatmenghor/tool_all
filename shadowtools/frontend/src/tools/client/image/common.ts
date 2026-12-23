@@ -101,7 +101,12 @@ export async function runImageBatch(
   singleSummary?: ReportData,
 ): Promise<FileOut> {
   if (files.length < 1 || files.length > maxFiles) {
-    throw xErr("WRONG_FILE_COUNT", maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`);
+    throw xErr(
+      "WRONG_FILE_COUNT",
+      maxFiles === 1
+        ? runtimeT("engineErrors.shared.uploadExactly", { nMin: 1, label })
+        : runtimeT("engineErrors.shared.uploadBetween", { nMin: 1, nMax: maxFiles, label }),
+    );
   }
   if (files.length === 1) {
     reportImageProgress(15, files[0].name);
@@ -208,7 +213,12 @@ export async function runImageTextBatch(
   combinedMime: string,
 ): Promise<TextOut> {
   if (files.length < 1 || files.length > maxFiles) {
-    throw xErr("WRONG_FILE_COUNT", maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`);
+    throw xErr(
+      "WRONG_FILE_COUNT",
+      maxFiles === 1
+        ? runtimeT("engineErrors.shared.uploadExactly", { nMin: 1, label })
+        : runtimeT("engineErrors.shared.uploadBetween", { nMin: 1, nMax: maxFiles, label }),
+    );
   }
   if (files.length === 1) {
     reportImageProgress(15, files[0].name);

@@ -652,7 +652,9 @@ export async function extractTablesFromPdf(
     const targetPages = parsePageRange(options.pages, totalPages);
     if (targetPages.length === 0) {
       throw new Error(
-        options.pages.trim() ? `No valid page numbers matched "${options.pages}" (PDF has ${totalPages} pages).` : "This PDF has no pages.",
+        options.pages.trim()
+          ? runtimeT("engineErrors.engines.noValidPageNumbers", { pages: options.pages, totalPages })
+          : runtimeT("engineErrors.engines.thisPdfHasNoPages"),
       );
     }
 

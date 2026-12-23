@@ -2,6 +2,7 @@
  * Everything here runs in the browser; nothing is sent anywhere. */
 import { ClientToolError, FileOut, TextOut, type ReportData } from "../shared/report";
 import { Opts } from "../shared/opts";
+import { runtimeT } from "@/i18n/runtime";
 
 export const MAX_JSON_CHARS = 5_000_000;
 export const MAX_DEPTH = 200;
@@ -37,7 +38,7 @@ export class JsonSyntaxError extends ClientToolError {
     readonly col: number,
     readonly pos: number,
   ) {
-    super("INVALID_JSON", `Invalid JSON at line ${line}, column ${col}: ${message}`);
+    super("INVALID_JSON", runtimeT("engineErrors.json.invalidJsonAt", { line, col, message }));
   }
 }
 
@@ -67,7 +68,7 @@ export function parseJson(text: string): Parsed {
       i += word.length;
       return v;
     }
-    return fail(`unexpected character "${src[i]}"`);
+    return fail(runtimeT("engineErrors.json.unexpectedCharacter", { i: src[i] }));
   };
   const str = (): string => {
     const start = i;
@@ -75,14 +76,14 @@ export function parseJson(text: string): Parsed {
     let out = "";
     let seg = i;
     for (;;) {
-      if (i >= src.length) return fail("the text ends inside a string", start);
+      if (i >= src.length) return fail(runtimeT("engineErrors.json.theTextEndsInsideA"), start);
       const c = src.charCodeAt(i);
       if (c === 34) {
         out += src.slice(seg, i);
         i++;
         return out;
       }
-      if (c < 32) return fail("a line break or control character is not allowed inside a string");
+      if (c < 32) return fail(runtimeT("engineErrors.json.aLineBreakOrControl"));
       if (c === 92) {
         out += src.slice(seg, i);
         const n = src[i + 1];
@@ -92,26 +93,25 @@ export function parseJson(text: string): Parsed {
           i += 2;
         } else if (n === "u") {
           const hex = src.slice(i + 2, i + 6);
-          if (!/^[0-9a-fA-F]{4}$/.test(hex)) return fail("a \\u escape needs four hex digits", i);
+          if (!/^[0-9a-fA-F]{4}$/.test(hex)) return fail(runtimeT("engineErrors.json.aUEscapeNeedsFour"), i);
           out += String.fromCharCode(parseInt(hex, 16));
           i += 6;
-        } else return fail(`the escape \\${n ?? ""} is not valid`, i);
+        } else return fail(runtimeT("engineErrors.json.theEscapeIsNotValid", { n: n ?? "" }), i);
         seg = i;
       } else i++;
     }
   };
   const num = (): J => {
     const m = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/.exec(src.slice(i, i + 400));
-    if (!m) return fail(`unexpected character "${src[i]}"`);
+    if (!m) return fail(runtimeT("engineErrors.json.unexpectedCharacter", { i: src[i] }));
     i += m[0].length;
     const n = Number(m[0]);
-    if (!Number.isFinite(n)) return fail("this number is too large", i - m[0].length);
-    if (/^-?\d+$/.test(m[0]) && !Number.isSafeInteger(n))
-      warnings.push(`The number ${m[0]} is larger than 9007199254740991, so it may lose precision.`);
+    if (!Number.isFinite(n)) return fail(runtimeT("engineErrors.json.thisNumberIsTooLarge"), i - m[0].length);
+    if (/^-?\d+$/.test(m[0]) && !Number.isSafeInteger(n)) warnings.push(runtimeT("engineErrors.json.theNumberIsLargerThan", { m: m[0] }));
     return n;
   };
   const val = (depth: number): J => {
-    if (depth > MAX_DEPTH) return fail(`the data is nested deeper than ${MAX_DEPTH} levels`);
+    if (depth > MAX_DEPTH) return fail(runtimeT("engineErrors.json.theDataIsNestedDeeper", { MAX_DEPTH }));
     ws();
     const c = src[i];
     if (c === "{") {
@@ -125,10 +125,12 @@ export function parseJson(text: string): Parsed {
       for (;;) {
         ws();
         if (src[i] !== '"')
-          return fail(src[i] === undefined ? "the text ends too early" : 'a key must be written in double quotes, like "name"');
+          return fail(
+            src[i] === undefined ? runtimeT("engineErrors.json.theTextEndsTooEarly") : runtimeT("engineErrors.json.aKeyMustBeWritten"),
+          );
         const kAt = i;
         const k = str();
-        if (k in o) warnings.push(`The key "${k}" appears more than once (line ${lineCol(src, kAt).line}); the last value is kept.`);
+        if (k in o) warnings.push(runtimeT("engineErrors.json.theKeyAppearsMoreThan", { k, line: lineCol(src, kAt).line }));
         ws();
         if (src[i] !== ":") return fail('a ":" is missing after the key');
         i++;
@@ -142,7 +144,9 @@ export function parseJson(text: string): Parsed {
           i++;
           return o;
         }
-        return fail(src[i] === undefined ? "the text ends too early" : 'a "," or "}" is missing');
+        return fail(
+          src[i] === undefined ? runtimeT("engineErrors.json.theTextEndsTooEarly") : runtimeT("engineErrors.json.aCommaOrBraceIsMissing"),
+        );
       }
     }
     if (c === "[") {
@@ -164,21 +168,23 @@ export function parseJson(text: string): Parsed {
           i++;
           return a;
         }
-        return fail(src[i] === undefined ? "the text ends too early" : 'a "," or "]" is missing');
+        return fail(
+          src[i] === undefined ? runtimeT("engineErrors.json.theTextEndsTooEarly") : runtimeT("engineErrors.json.aCommaOrBracketIsMissing"),
+        );
       }
     }
     if (c === '"') return str();
     if (c === "t") return lit("true", true);
     if (c === "f") return lit("false", false);
     if (c === "n") return lit("null", null);
-    if (c === undefined) return fail("the text ends too early");
+    if (c === undefined) return fail(runtimeT("engineErrors.json.theTextEndsTooEarly"));
     return num();
   };
   ws();
   if (i >= src.length) throw E("EMPTY", "Enter JSON to continue.");
   const value = val(0);
   ws();
-  if (i < src.length) fail(`unexpected character "${src[i]}" after the end of the data`);
+  if (i < src.length) fail(runtimeT("engineErrors.json.unexpectedCharacterAfterTheEnd", { i: src[i] }));
   return { value, warnings };
 }
 

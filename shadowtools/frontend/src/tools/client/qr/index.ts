@@ -93,7 +93,7 @@ function checkColors(dark: string, light: string): string | null {
     lb = lum(light);
   const ratio = (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
   if (ratio < 2.5) throw xErr("LOW_CONTRAST", runtimeT("engineErrors.qr.theTwoColoursAreToo"));
-  if (la > lb) return "The code is lighter than its background (inverted). Many scanners cannot read inverted codes.";
+  if (la > lb) return runtimeT("engineErrors.qr.invertedCode");
   return null;
 }
 
@@ -976,7 +976,10 @@ export const QR_ENGINES = xkitEngine(catalog, {
       try {
         qr = makeQr(text, ec);
       } catch (e) {
-        throw xErr(String((e as { code?: string }).code ?? "INPUT_TOO_LARGE"), `Line ${i + 1}: ${(e as Error).message}`);
+        throw xErr(
+          String((e as { code?: string }).code ?? "INPUT_TOO_LARGE"),
+          runtimeT("engineErrors.shared.linePrefix", { n: i + 1, message: (e as Error).message }),
+        );
       }
       let name = `${prefix}-${String(i + 1).padStart(3, "0")}-${asciiStem(text.slice(0, 30), "item")}.${kind}`;
       let idx = 2;
@@ -1243,7 +1246,10 @@ export const QR_ENGINES = xkitEngine(catalog, {
       try {
         cache.set(items[i], makeQr(items[i], ec));
       } catch (e) {
-        throw xErr(String((e as { code?: string }).code ?? "INPUT_TOO_LARGE"), `Line ${i + 1}: ${(e as Error).message}`);
+        throw xErr(
+          String((e as { code?: string }).code ?? "INPUT_TOO_LARGE"),
+          runtimeT("engineErrors.shared.linePrefix", { n: i + 1, message: (e as Error).message }),
+        );
       }
     }
     const labels = items.flatMap((it) => Array.from({ length: lay.copies }, () => it));

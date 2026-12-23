@@ -62,7 +62,12 @@ export async function needInputs(
   label = "file",
 ): Promise<UploadedFile[]> {
   if (files.length < nMin || files.length > nMax) {
-    throw xErr("WRONG_FILE_COUNT", nMin === nMax ? `Upload ${nMin} ${label}(s).` : `Upload between ${nMin} and ${nMax} ${label}s.`);
+    throw xErr(
+      "WRONG_FILE_COUNT",
+      nMin === nMax
+        ? runtimeT("engineErrors.shared.uploadExactly", { nMin, label })
+        : runtimeT("engineErrors.shared.uploadBetween", { nMin, nMax, label }),
+    );
   }
   const out: UploadedFile[] = [];
   for (const f of files) {

@@ -22,7 +22,7 @@ export class JsonError extends Error {
     const lineno = before.split("\n").length;
     const lastNl = before.lastIndexOf("\n");
     const colno = [...before.slice(lastNl + 1)].length + 1;
-    return `${this.msg} (line ${lineno}, column ${colno})`;
+    return runtimeT("engineErrors.shared.whereLineColumn", { msg: this.msg, lineno, colno });
   }
 }
 
@@ -50,15 +50,15 @@ export function loads(doc: string): PyVal {
       const m = STR_CHUNK.exec(doc)!;
       out += m[0];
       i = STR_CHUNK.lastIndex;
-      if (i >= doc.length) fail("Unterminated string starting at", start);
+      if (i >= doc.length) fail(runtimeT("engineErrors.shared.unterminatedStringStartingAt"), start);
       const c = doc[i];
       if (c === '"') {
         i++;
         return out;
       }
-      if (c !== "\\") fail("Invalid control character at", i);
+      if (c !== "\\") fail(runtimeT("engineErrors.shared.invalidControlCharacterAt"), i);
       i++;
-      if (i >= doc.length) fail("Unterminated string starting at", start);
+      if (i >= doc.length) fail(runtimeT("engineErrors.shared.unterminatedStringStartingAt"), start);
       const e = doc[i];
       const simple: Record<string, string> = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: "\n", r: "\r", t: "\t" };
       if (e in simple) {
@@ -66,14 +66,14 @@ export function loads(doc: string): PyVal {
         i++;
         continue;
       }
-      if (e !== "u") fail("Invalid \\escape", i - 1);
+      if (e !== "u") fail(runtimeT("engineErrors.shared.invalidEscape"), i - 1);
       const hex = doc.slice(i + 1, i + 5);
-      if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail("Invalid \\uXXXX escape", i);
+      if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail(runtimeT("engineErrors.shared.invalidUxxxxEscape"), i);
       let code = parseInt(hex, 16);
       i += 5;
       if (code >= 0xd800 && code <= 0xdbff && doc[i] === "\\" && doc[i + 1] === "u") {
         const hex2 = doc.slice(i + 2, i + 6);
-        if (!/^[0-9a-fA-F]{4}$/.test(hex2)) fail("Invalid \\uXXXX escape", i);
+        if (!/^[0-9a-fA-F]{4}$/.test(hex2)) fail(runtimeT("engineErrors.shared.invalidUxxxxEscape"), i);
         const lo = parseInt(hex2, 16);
         if (lo >= 0xdc00 && lo <= 0xdfff) {
           code = 0x10000 + ((code - 0xd800) << 10) + (lo - 0xdc00);
@@ -100,11 +100,11 @@ export function loads(doc: string): PyVal {
         return obj;
       }
       for (;;) {
-        if (doc[i] !== '"') fail("Expecting property name enclosed in double quotes", i);
+        if (doc[i] !== '"') fail(runtimeT("engineErrors.shared.expectingPropertyNameEnclosedIn"), i);
         i++;
         const key = parseString();
         ws();
-        if (doc[i] !== ":") fail("Expecting ':' delimiter", i);
+        if (doc[i] !== ":") fail(runtimeT("engineErrors.shared.expectingDelimiter"), i);
         i++;
         obj.set(key, value(depth + 1));
         ws();
@@ -112,11 +112,11 @@ export function loads(doc: string): PyVal {
           i++;
           return obj;
         }
-        if (doc[i] !== ",") fail("Expecting ',' delimiter", i);
+        if (doc[i] !== ",") fail(runtimeT("engineErrors.shared.expectingDelimiter2"), i);
         const comma = i;
         i++;
         ws();
-        if (doc[i] === "}") fail("Illegal trailing comma before end of object", comma);
+        if (doc[i] === "}") fail(runtimeT("engineErrors.shared.illegalTrailingCommaBeforeEnd"), comma);
       }
     }
     if (c === "[") {
@@ -134,11 +134,11 @@ export function loads(doc: string): PyVal {
           i++;
           return arr;
         }
-        if (doc[i] !== ",") fail("Expecting ',' delimiter", i);
+        if (doc[i] !== ",") fail(runtimeT("engineErrors.shared.expectingDelimiter2"), i);
         const comma = i;
         i++;
         ws();
-        if (doc[i] === "]") fail("Illegal trailing comma before end of array", comma);
+        if (doc[i] === "]") fail(runtimeT("engineErrors.shared.illegalTrailingCommaBeforeEnd2"), comma);
       }
     }
     if (doc.startsWith("null", i)) return ((i += 4), null);
@@ -155,11 +155,11 @@ export function loads(doc: string): PyVal {
       const n = BigInt(m[0]);
       return n <= BigInt(Number.MAX_SAFE_INTEGER) && n >= -BigInt(Number.MAX_SAFE_INTEGER) ? Number(n) : n;
     }
-    return fail("Expecting value", i);
+    return fail(runtimeT("engineErrors.shared.expectingValue"), i);
   };
   const v = value(0);
   ws();
-  if (i !== doc.length) fail("Extra data", i);
+  if (i !== doc.length) fail(runtimeT("engineErrors.shared.extraData"), i);
   return v;
 }
 

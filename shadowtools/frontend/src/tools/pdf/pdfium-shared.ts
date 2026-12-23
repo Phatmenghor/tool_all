@@ -39,7 +39,7 @@ export function loadDocument(p: Pdfium, bytes: Uint8Array, password = ""): { doc
   if (!doc) {
     p.pdfium.wasmExports.free(ptr);
     const err = p.FPDF_GetLastError?.() ?? 0;
-    throw new Error(err === 4 ? "This PDF is password protected or the password is wrong." : "This file could not be read as a PDF.");
+    throw new Error(err === 4 ? runtimeT("engineErrors.pdf.passwordProtectedOrWrong") : runtimeT("engineErrors.pdf.thisFileCouldNotBe"));
   }
   return {
     doc,

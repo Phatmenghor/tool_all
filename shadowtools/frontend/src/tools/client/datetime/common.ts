@@ -113,7 +113,8 @@ export function dateLines(raw: string, label = "holiday", hi = MAX_HOLIDAYS): Ym
       const d = parseDate(tok, `${label} on line ${i + 1}`);
       out.set(toOrdinal(d), d);
     } catch (e) {
-      if (e instanceof ClientToolError) throw new ClientToolError(e.code, `Line ${i + 1}: ${e.message}`);
+      if (e instanceof ClientToolError)
+        throw new ClientToolError(e.code, runtimeT("engineErrors.shared.linePrefix", { n: i + 1, message: e.message }));
       throw e;
     }
   });

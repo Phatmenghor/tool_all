@@ -196,7 +196,12 @@ export function numbersIn(o: Options, name: string, label: string, minimum = 1, 
     .split(/[\s,;]+/)
     .filter(Boolean);
   if (toks.length < minimum) {
-    throw new ClientToolError("MISSING_OPTION", `Please enter ${label}` + (minimum > 1 ? ` (at least ${minimum}).` : "."));
+    throw new ClientToolError(
+      "MISSING_OPTION",
+      minimum > 1
+        ? runtimeT("engineErrors.calc.pleaseEnterAtLeast", { label, minimum })
+        : runtimeT("engineErrors.calc.pleaseEnterLabel", { label }),
+    );
   }
   if (toks.length > maximum) {
     throw new ClientToolError(

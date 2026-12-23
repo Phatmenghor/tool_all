@@ -575,7 +575,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: Fil
           const folders = entries.filter((e) => e.isDir).length;
           archiveView = summarizeSizes(sz, folders, f.bytes.length, top);
         } catch {
-          archiveView = { error: "This ZIP archive is damaged." };
+          archiveView = { error: runtimeT("engineErrors.archive.thisZipArchiveIsDamaged2") };
         }
       } else if (isGzipBytes(f.bytes) || isTarBytes(f.bytes)) {
         try {

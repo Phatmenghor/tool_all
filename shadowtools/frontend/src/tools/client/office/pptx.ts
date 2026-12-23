@@ -37,7 +37,7 @@ export const PPTX_HANDLERS: Record<string, OfficeHandler> = {
     try {
       result = await pptxToImages(up[0].bytes.slice().buffer, { format, dpi, firstSlide, lastSlide });
     } catch (e) {
-      throw xErr("CONVERSION_FAILED", e instanceof Error ? e.message : "The slides could not be drawn.");
+      throw xErr("CONVERSION_FAILED", e instanceof Error ? e.message : runtimeT("engineErrors.office.slidesCouldNotBeDrawn"));
     }
 
     const members = await Promise.all(
