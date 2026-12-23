@@ -1,11 +1,13 @@
 "use client";
 
 /** Entry point of a tool page: the "coming soon / unavailable" notices, then the shared full-screen workspace. */
+import { useMemo } from "react";
 import { Sparkles } from "lucide-react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { AppCard } from "@/components/custom";
 import { ToolWorkspaceHost } from "@/workspace";
 import type { ToolDetail } from "@/features/catalogs";
+import { localizeToolDetail } from "@/workspace/lib/localize-detail";
 
 export interface ToolWorkspaceProps {
   detail: ToolDetail;
@@ -14,8 +16,9 @@ export interface ToolWorkspaceProps {
 }
 
 /** Every tool runs in the browser, so a usable tool always opens the shared workspace (src/workspace). */
-export function ToolWorkspace({ detail, previewMode = false }: ToolWorkspaceProps) {
+export function ToolWorkspace({ detail: rawDetail, previewMode = false }: ToolWorkspaceProps) {
   const { t } = useOptionalI18n();
+  const detail = useMemo(() => localizeToolDetail(t, rawDetail), [t, rawDetail]);
   const { tool } = detail;
 
   if (!tool.usable && !previewMode) {

@@ -3,6 +3,7 @@
 /* The full-screen workspace of the PDF tools (and Word / Excel / PowerPoint to PDF).
  * Left: files, their passwords, settings and Run. Right: Pages (a thumbnail grid you can pick from, reorder or just look at, and a large page) and Result.
  * Every engine is the same one the previous page used, so output is identical. */
+import { localizeCatalogText } from "@/i18n/catalog-text";
 import { AlertTriangle, ArrowDown, ArrowUp, Eye, Loader2, LockOpen, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
 import { AppAlert, AppAlertTitle, AppButton, AppFileInput, AppTabs } from "@/components/custom";
@@ -146,10 +147,10 @@ export function PdfWorkspace(props: LayoutProps) {
       <div className="flex h-full min-h-0 flex-col">
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 sm:p-4">
           <UploadDropArea
-            title={config.dropPrompt}
+            title={localizeCatalogText(t, config.dropPrompt)}
             cta={b.maxFiles > 1 ? t("workspace.chooseFilesBtn") : t("workspace.chooseFileBtn")}
-            ariaLabel={config.dropPrompt}
-            hint={config.dropHint}
+            ariaLabel={localizeCatalogText(t, config.dropPrompt)}
+            hint={localizeCatalogText(t, config.dropHint)}
             hintId={`${slug}-hint`}
             compact={b.queue.length > 0}
             compactTitle={b.maxFiles > 1 ? t("workspace.addMoreFiles") : t("workspace.replaceFile")}
