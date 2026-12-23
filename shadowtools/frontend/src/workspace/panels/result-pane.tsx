@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import type { ClientToolOutput } from "@/tools/types";
 import { lineDiff, outputKind, toTable, tryParseJson } from "../lib/json-views";
 import { outputLabelOf } from "../lib/labels";
+import { isSensitiveTool } from "../lib/sensitive";
 import type { LayoutProps } from "../lib/types";
 import { CodeView } from "../viewers/code-view";
 import { DiffView } from "../viewers/diff-view";
@@ -126,7 +127,7 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
           {copied ? t("workspace.copied") : t("workspace.copy")}
         </PaneButton>
       )}
-      {(hasText || report) && (
+      {(hasText || report) && !isSensitiveTool(tool.slug, tool.catalogSlug) && (
         <SendMenu slug={tool.slug} text={resultText(output)} kind={outputKind(resultText(output))} />
       )}
       {fileOnly ? (

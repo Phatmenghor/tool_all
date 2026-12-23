@@ -1,0 +1,1937 @@
+{
+ "aes-gcm-text-encryptor": {
+  "catalogSlug": "security-privacy-tools",
+  "engineCode": "aes-gcm-text-encryptor",
+  "files": null,
+  "options": [
+   {
+    "name": "mode",
+    "label": "What to do",
+    "type": "select",
+    "default": "encrypt",
+    "options": [
+     {
+      "value": "encrypt",
+      "label": "Encrypt"
+     },
+     {
+      "value": "decrypt",
+      "label": "Decrypt"
+     }
+    ]
+   },
+   {
+    "name": "text",
+    "label": "Text (plain text to encrypt, or encrypted text to decrypt)",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Meet me at the usual place at 6 pm.",
+    "example": "Meet me at the usual place at 6 pm."
+   },
+   {
+    "name": "password",
+    "label": "Password",
+    "type": "text",
+    "required": false,
+    "default": "correct horse battery staple",
+    "placeholder": "A long password",
+    "example": "correct horse battery staple"
+   },
+   {
+    "name": "iterations",
+    "label": "PBKDF2 iterations",
+    "type": "number",
+    "min": 100000,
+    "max": 1000000,
+    "default": 600000,
+    "help": "More iterations make guessing slower. 600,000 is the current OWASP advice."
+   }
+  ]
+ },
+ "clean-csv-data": {
+  "catalogSlug": "data-csv-tools",
+  "engineCode": "clean-csv-data",
+  "files": {
+   "label": "CSV file",
+   "accept": [
+    ".csv",
+    ".tsv",
+    ".txt"
+   ],
+   "min": 1,
+   "max": 1
+  },
+  "options": [
+   {
+    "name": "header",
+    "label": "The first row is a header",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "delimiter",
+    "label": "Delimiter in the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "encoding",
+    "label": "Text encoding of the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "utf-8",
+      "label": "UTF-8"
+     },
+     {
+      "value": "windows-1252",
+      "label": "Windows-1252"
+     },
+     {
+      "value": "iso-8859-1",
+      "label": "ISO-8859-1 (Latin-1)"
+     },
+     {
+      "value": "utf-16",
+      "label": "UTF-16"
+     }
+    ]
+   },
+   {
+    "name": "trim",
+    "label": "Trim spaces at the start and end",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "collapse",
+    "label": "Turn runs of spaces into one space",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "removeInvisible",
+    "label": "Remove invisible and control characters",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "removeEmptyRows",
+    "label": "Remove empty rows",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "removeEmptyColumns",
+    "label": "Remove empty columns",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "nullTokens",
+    "label": "Treat these as empty",
+    "type": "text",
+    "required": false,
+    "placeholder": "N/A, null, -",
+    "help": "Separate with commas. The match ignores capital letters."
+   },
+   {
+    "name": "outDelimiter",
+    "label": "Delimiter in the result",
+    "type": "select",
+    "default": "same",
+    "options": [
+     {
+      "value": "same",
+      "label": "Same as the file"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "protect",
+    "label": "Make formula-like text safe (adds ' before = + - @)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "bom",
+    "label": "Add a BOM so Excel shows Khmer and accents correctly",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "compare-lists": {
+  "catalogSlug": "text-tools",
+  "engineCode": "compare-lists",
+  "files": null,
+  "options": [
+   {
+    "name": "input",
+    "label": "List A",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Paste the first list, one item on each line",
+    "example": "apple\nbanana\ncherry\ndurian",
+    "rows": 7
+   },
+   {
+    "name": "listB",
+    "label": "List B",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Paste the second list, one item on each line",
+    "example": "Banana\ncherry\nelderberry\nfig",
+    "rows": 7
+   },
+   {
+    "name": "mode",
+    "label": "Show",
+    "type": "select",
+    "default": "summary",
+    "options": [
+     {
+      "value": "summary",
+      "label": "Summary of all three groups"
+     },
+     {
+      "value": "only-a",
+      "label": "Only in list A"
+     },
+     {
+      "value": "only-b",
+      "label": "Only in list B"
+     },
+     {
+      "value": "common",
+      "label": "In both lists"
+     },
+     {
+      "value": "union",
+      "label": "Everything (A and B together)"
+     },
+     {
+      "value": "different",
+      "label": "In one list but not the other"
+     }
+    ]
+   },
+   {
+    "name": "caseSensitive",
+    "label": "Match upper and lower case exactly",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "trim",
+    "label": "Ignore spaces around items",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "skipEmpty",
+    "label": "Ignore empty lines",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "csv-to-sql-inserts": {
+  "catalogSlug": "data-csv-tools",
+  "engineCode": "csv-to-sql-inserts",
+  "files": {
+   "label": "CSV file",
+   "accept": [
+    ".csv",
+    ".tsv",
+    ".txt"
+   ],
+   "min": 1,
+   "max": 1
+  },
+  "options": [
+   {
+    "name": "header",
+    "label": "The first row is a header",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "delimiter",
+    "label": "Delimiter in the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "encoding",
+    "label": "Text encoding of the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "utf-8",
+      "label": "UTF-8"
+     },
+     {
+      "value": "windows-1252",
+      "label": "Windows-1252"
+     },
+     {
+      "value": "iso-8859-1",
+      "label": "ISO-8859-1 (Latin-1)"
+     },
+     {
+      "value": "utf-16",
+      "label": "UTF-16"
+     }
+    ]
+   },
+   {
+    "name": "tableName",
+    "label": "Table name",
+    "type": "text",
+    "required": false,
+    "placeholder": "customers or public.customers"
+   },
+   {
+    "name": "dialect",
+    "label": "Database",
+    "type": "select",
+    "default": "standard",
+    "options": [
+     {
+      "value": "standard",
+      "label": "Standard SQL"
+     },
+     {
+      "value": "postgres",
+      "label": "PostgreSQL"
+     },
+     {
+      "value": "mysql",
+      "label": "MySQL / MariaDB"
+     },
+     {
+      "value": "sqlite",
+      "label": "SQLite"
+     },
+     {
+      "value": "sqlserver",
+      "label": "SQL Server"
+     }
+    ]
+   },
+   {
+    "name": "createTable",
+    "label": "Include CREATE TABLE",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "nullEmpty",
+    "label": "Write empty cells as NULL",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "batchSize",
+    "label": "Rows in each INSERT",
+    "type": "number",
+    "min": 1,
+    "max": 1000,
+    "default": 100
+   }
+  ]
+ },
+ "deduplicate-csv-rows": {
+  "catalogSlug": "data-csv-tools",
+  "engineCode": "deduplicate-csv-rows",
+  "files": {
+   "label": "CSV file",
+   "accept": [
+    ".csv",
+    ".tsv",
+    ".txt"
+   ],
+   "min": 1,
+   "max": 1
+  },
+  "options": [
+   {
+    "name": "header",
+    "label": "The first row is a header",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "delimiter",
+    "label": "Delimiter in the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "encoding",
+    "label": "Text encoding of the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "utf-8",
+      "label": "UTF-8"
+     },
+     {
+      "value": "windows-1252",
+      "label": "Windows-1252"
+     },
+     {
+      "value": "iso-8859-1",
+      "label": "ISO-8859-1 (Latin-1)"
+     },
+     {
+      "value": "utf-16",
+      "label": "UTF-16"
+     }
+    ]
+   },
+   {
+    "name": "columns",
+    "label": "Compare only these columns (optional)",
+    "type": "text",
+    "required": false,
+    "placeholder": "email or A, C",
+    "help": "Use header names, column letters (A, B) or numbers (1, 2). Separate several with commas. Leave empty to compare whole rows."
+   },
+   {
+    "name": "keep",
+    "label": "Keep",
+    "type": "select",
+    "default": "first",
+    "options": [
+     {
+      "value": "first",
+      "label": "The first of each group"
+     },
+     {
+      "value": "last",
+      "label": "The last of each group"
+     }
+    ]
+   },
+   {
+    "name": "caseSensitive",
+    "label": "Treat A and a as different",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "trimSpaces",
+    "label": "Ignore spaces at the start and end",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "outDelimiter",
+    "label": "Delimiter in the result",
+    "type": "select",
+    "default": "same",
+    "options": [
+     {
+      "value": "same",
+      "label": "Same as the file"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "protect",
+    "label": "Make formula-like text safe (adds ' before = + - @)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "bom",
+    "label": "Add a BOM so Excel shows Khmer and accents correctly",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "encrypted-file-vault": {
+  "catalogSlug": "security-privacy-tools",
+  "engineCode": "encrypted-file-vault",
+  "files": {
+   "label": "File to lock or unlock",
+   "accept": [
+    ".txt",
+    ".pdf",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".docx",
+    ".xlsx",
+    ".pptx",
+    ".csv",
+    ".json",
+    ".zip",
+    ".md",
+    ".mp3",
+    ".mp4",
+    ".wav",
+    ".vault"
+   ],
+   "min": 1,
+   "max": 1
+  },
+  "options": [
+   {
+    "name": "mode",
+    "label": "What to do",
+    "type": "select",
+    "default": "encrypt",
+    "options": [
+     {
+      "value": "encrypt",
+      "label": "Lock (encrypt)"
+     },
+     {
+      "value": "decrypt",
+      "label": "Unlock (decrypt)"
+     }
+    ]
+   },
+   {
+    "name": "password",
+    "label": "Password",
+    "type": "text",
+    "required": false,
+    "default": "correct horse battery staple",
+    "placeholder": "A long password",
+    "example": "correct horse battery staple"
+   },
+   {
+    "name": "iterations",
+    "label": "PBKDF2 iterations",
+    "type": "number",
+    "min": 100000,
+    "max": 1000000,
+    "default": 600000
+   }
+  ]
+ },
+ "extract-emails": {
+  "catalogSlug": "text-tools",
+  "engineCode": "extract-emails",
+  "files": null,
+  "options": [
+   {
+    "name": "input",
+    "label": "Text",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Paste text that contains email addresses",
+    "example": "Contact sales@shadowtools.dev or Support <help@shadowtools.dev>.\nOld address: info@example.co.uk. Sales@shadowtools.dev wrote again.",
+    "rows": 8
+   },
+   {
+    "name": "unique",
+    "label": "Remove duplicates",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "sort",
+    "label": "Order",
+    "type": "select",
+    "default": "none",
+    "options": [
+     {
+      "value": "none",
+      "label": "Keep the order found"
+     },
+     {
+      "value": "az",
+      "label": "A to Z"
+     },
+     {
+      "value": "za",
+      "label": "Z to A"
+     }
+    ]
+   },
+   {
+    "name": "listFormat",
+    "label": "Show the list as",
+    "type": "select",
+    "default": "lines",
+    "options": [
+     {
+      "value": "lines",
+      "label": "One per line"
+     },
+     {
+      "value": "comma",
+      "label": "Separated by commas"
+     },
+     {
+      "value": "json",
+      "label": "JSON list"
+     }
+    ]
+   },
+   {
+    "name": "lowercase",
+    "label": "Make every address lowercase",
+    "type": "boolean",
+    "default": false
+   }
+  ]
+ },
+ "extract-urls": {
+  "catalogSlug": "text-tools",
+  "engineCode": "extract-urls",
+  "files": null,
+  "options": [
+   {
+    "name": "input",
+    "label": "Text",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Paste text that contains links",
+    "example": "Read https://shadowtools.dev/tools?lang=en, then see (http://example.org/page_(1)) and www.example.com.\nFiles: ftp://files.example.com/a.zip!",
+    "rows": 8
+   },
+   {
+    "name": "unique",
+    "label": "Remove duplicates",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "sort",
+    "label": "Order",
+    "type": "select",
+    "default": "none",
+    "options": [
+     {
+      "value": "none",
+      "label": "Keep the order found"
+     },
+     {
+      "value": "az",
+      "label": "A to Z"
+     },
+     {
+      "value": "za",
+      "label": "Z to A"
+     }
+    ]
+   },
+   {
+    "name": "listFormat",
+    "label": "Show the list as",
+    "type": "select",
+    "default": "lines",
+    "options": [
+     {
+      "value": "lines",
+      "label": "One per line"
+     },
+     {
+      "value": "comma",
+      "label": "Separated by commas"
+     },
+     {
+      "value": "json",
+      "label": "JSON list"
+     }
+    ]
+   },
+   {
+    "name": "includeWww",
+    "label": "Also list addresses that start with www. and have no http",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "filter-csv-rows": {
+  "catalogSlug": "data-csv-tools",
+  "engineCode": "filter-csv-rows",
+  "files": {
+   "label": "CSV file",
+   "accept": [
+    ".csv",
+    ".tsv",
+    ".txt"
+   ],
+   "min": 1,
+   "max": 1
+  },
+  "options": [
+   {
+    "name": "header",
+    "label": "The first row is a header",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "delimiter",
+    "label": "Delimiter in the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "encoding",
+    "label": "Text encoding of the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "utf-8",
+      "label": "UTF-8"
+     },
+     {
+      "value": "windows-1252",
+      "label": "Windows-1252"
+     },
+     {
+      "value": "iso-8859-1",
+      "label": "ISO-8859-1 (Latin-1)"
+     },
+     {
+      "value": "utf-16",
+      "label": "UTF-16"
+     }
+    ]
+   },
+   {
+    "name": "action",
+    "label": "Rows that match",
+    "type": "select",
+    "default": "keep",
+    "options": [
+     {
+      "value": "keep",
+      "label": "Keep them"
+     },
+     {
+      "value": "remove",
+      "label": "Remove them"
+     }
+    ]
+   },
+   {
+    "name": "column",
+    "label": "Column",
+    "type": "text",
+    "required": true,
+    "placeholder": "Name, or A, or 2"
+   },
+   {
+    "name": "operator",
+    "label": "Condition",
+    "type": "select",
+    "default": "equals",
+    "options": [
+     {
+      "value": "equals",
+      "label": "equals"
+     },
+     {
+      "value": "notEquals",
+      "label": "does not equal"
+     },
+     {
+      "value": "contains",
+      "label": "contains"
+     },
+     {
+      "value": "notContains",
+      "label": "does not contain"
+     },
+     {
+      "value": "startsWith",
+      "label": "starts with"
+     },
+     {
+      "value": "endsWith",
+      "label": "ends with"
+     },
+     {
+      "value": "regex",
+      "label": "matches the pattern (regular expression)"
+     },
+     {
+      "value": "empty",
+      "label": "is empty"
+     },
+     {
+      "value": "notEmpty",
+      "label": "is not empty"
+     },
+     {
+      "value": "gt",
+      "label": "is greater than"
+     },
+     {
+      "value": "gte",
+      "label": "is at least"
+     },
+     {
+      "value": "lt",
+      "label": "is less than"
+     },
+     {
+      "value": "lte",
+      "label": "is at most"
+     },
+     {
+      "value": "between",
+      "label": "is between"
+     }
+    ]
+   },
+   {
+    "name": "value",
+    "label": "Value",
+    "type": "text",
+    "required": false,
+    "placeholder": "Phnom Penh"
+   },
+   {
+    "name": "valueTo",
+    "label": "and up to (only for 'is between')",
+    "type": "text",
+    "required": false,
+    "placeholder": "100"
+   },
+   {
+    "name": "column2",
+    "label": "Second condition: column (optional)",
+    "type": "text",
+    "required": false,
+    "placeholder": "Name, or A, or 2"
+   },
+   {
+    "name": "operator2",
+    "label": "Second condition",
+    "type": "select",
+    "default": "equals",
+    "options": [
+     {
+      "value": "equals",
+      "label": "equals"
+     },
+     {
+      "value": "notEquals",
+      "label": "does not equal"
+     },
+     {
+      "value": "contains",
+      "label": "contains"
+     },
+     {
+      "value": "notContains",
+      "label": "does not contain"
+     },
+     {
+      "value": "startsWith",
+      "label": "starts with"
+     },
+     {
+      "value": "endsWith",
+      "label": "ends with"
+     },
+     {
+      "value": "regex",
+      "label": "matches the pattern (regular expression)"
+     },
+     {
+      "value": "empty",
+      "label": "is empty"
+     },
+     {
+      "value": "notEmpty",
+      "label": "is not empty"
+     },
+     {
+      "value": "gt",
+      "label": "is greater than"
+     },
+     {
+      "value": "gte",
+      "label": "is at least"
+     },
+     {
+      "value": "lt",
+      "label": "is less than"
+     },
+     {
+      "value": "lte",
+      "label": "is at most"
+     },
+     {
+      "value": "between",
+      "label": "is between"
+     }
+    ]
+   },
+   {
+    "name": "value2",
+    "label": "Second value",
+    "type": "text",
+    "required": false
+   },
+   {
+    "name": "valueTo2",
+    "label": "Second 'and up to'",
+    "type": "text",
+    "required": false
+   },
+   {
+    "name": "match",
+    "label": "When there are two conditions",
+    "type": "select",
+    "default": "all",
+    "options": [
+     {
+      "value": "all",
+      "label": "Both must match"
+     },
+     {
+      "value": "any",
+      "label": "Either can match"
+     }
+    ]
+   },
+   {
+    "name": "caseSensitive",
+    "label": "Treat A and a as different",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "outDelimiter",
+    "label": "Delimiter in the result",
+    "type": "select",
+    "default": "same",
+    "options": [
+     {
+      "value": "same",
+      "label": "Same as the file"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "protect",
+    "label": "Make formula-like text safe (adds ' before = + - @)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "bom",
+    "label": "Add a BOM so Excel shows Khmer and accents correctly",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "find-and-replace-text": {
+  "catalogSlug": "text-tools",
+  "engineCode": "find-and-replace-text",
+  "files": null,
+  "options": [
+   {
+    "name": "input",
+    "label": "Text",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Paste your text here",
+    "example": "The cat sat on the mat. Cat naps are long, and a cat loves a warm mat.",
+    "rows": 8
+   },
+   {
+    "name": "find",
+    "label": "Find",
+    "type": "text",
+    "required": true,
+    "placeholder": "The word or text to find",
+    "example": "cat"
+   },
+   {
+    "name": "replace",
+    "label": "Replace with",
+    "type": "text",
+    "required": false,
+    "placeholder": "Leave empty to delete the match",
+    "example": "dog"
+   },
+   {
+    "name": "mode",
+    "label": "Match",
+    "type": "select",
+    "default": "plain",
+    "options": [
+     {
+      "value": "plain",
+      "label": "Exact text"
+     },
+     {
+      "value": "word",
+      "label": "Whole words only"
+     },
+     {
+      "value": "regex",
+      "label": "Pattern (regex)"
+     }
+    ]
+   },
+   {
+    "name": "caseSensitive",
+    "label": "Match upper and lower case exactly",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "multiline",
+    "label": "In pattern mode, ^ and $ match every line",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "maxReplacements",
+    "label": "Replace only the first matches (0 = replace all)",
+    "type": "number",
+    "min": 0,
+    "max": 1000000,
+    "default": 0
+   }
+  ]
+ },
+ "password-entropy-crack-time-calculator": {
+  "catalogSlug": "security-privacy-tools",
+  "engineCode": "password-entropy-crack-time-calculator",
+  "files": null,
+  "options": [
+   {
+    "name": "length",
+    "label": "Length",
+    "type": "number",
+    "min": 1,
+    "max": 200,
+    "default": 12
+   },
+   {
+    "name": "lower",
+    "label": "Lowercase a-z (26)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "upper",
+    "label": "Uppercase A-Z (26)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "digits",
+    "label": "Digits 0-9 (10)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "symbols",
+    "label": "Symbols (32)",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "extra",
+    "label": "Other characters you use",
+    "type": "text",
+    "required": false,
+    "default": "",
+    "placeholder": "e.g. space or ក-អ",
+    "example": ""
+   },
+   {
+    "name": "password",
+    "label": "Or type a password to measure its character set (not stored)",
+    "type": "text",
+    "required": false,
+    "default": "",
+    "placeholder": "A password to measure",
+    "example": ""
+   }
+  ]
+ },
+ "remove-empty-lines": {
+  "catalogSlug": "text-tools",
+  "engineCode": "remove-empty-lines",
+  "files": null,
+  "options": [
+   {
+    "name": "input",
+    "label": "Text",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Paste text with blank lines here",
+    "example": "First line\n\n\nSecond line\n   \nThird line\n\n\n\nLast line",
+    "rows": 8
+   },
+   {
+    "name": "mode",
+    "label": "What to do",
+    "type": "select",
+    "default": "all",
+    "options": [
+     {
+      "value": "all",
+      "label": "Remove all empty lines"
+     },
+     {
+      "value": "collapse",
+      "label": "Keep at most one empty line in a row"
+     }
+    ]
+   },
+   {
+    "name": "whitespaceOnly",
+    "label": "Treat lines that only contain spaces as empty",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "trimEnds",
+    "label": "Also remove empty lines at the very start and end (when keeping one)",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "remove-extra-spaces": {
+  "catalogSlug": "text-tools",
+  "engineCode": "remove-extra-spaces",
+  "files": null,
+  "options": [
+   {
+    "name": "input",
+    "label": "Text",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Paste text with extra spaces here",
+    "example": "  Hello     world,   this   text   has   too    many spaces.  \n\tSecond   line   with  a tab.  ",
+    "rows": 8
+   },
+   {
+    "name": "trimLines",
+    "label": "Trim spaces at the start and end of every line",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "keepIndent",
+    "label": "Keep the indentation at the start of lines",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "fixSpecial",
+    "label": "Treat no-break and wide spaces as normal spaces",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "remove-line-breaks": {
+  "catalogSlug": "text-tools",
+  "engineCode": "remove-line-breaks",
+  "files": null,
+  "options": [
+   {
+    "name": "input",
+    "label": "Text",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Paste text with line breaks here",
+    "example": "This sentence was copied\nfrom a PDF and every line\nends too early.\n\nThis is a new paragraph\nwith two lines.",
+    "rows": 8
+   },
+   {
+    "name": "replaceWith",
+    "label": "Replace each line break with",
+    "type": "select",
+    "default": "space",
+    "options": [
+     {
+      "value": "space",
+      "label": "A space"
+     },
+     {
+      "value": "nothing",
+      "label": "Nothing (join directly)"
+     },
+     {
+      "value": "comma",
+      "label": "A comma and a space"
+     },
+     {
+      "value": "custom",
+      "label": "My own text"
+     }
+    ]
+   },
+   {
+    "name": "custom",
+    "label": "My own text",
+    "type": "text",
+    "required": false,
+    "placeholder": "For example  |  ",
+    "example": " | "
+   },
+   {
+    "name": "keepParagraphs",
+    "label": "Keep blank lines between paragraphs",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "trim",
+    "label": "Trim spaces around every line",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "sort-csv-rows": {
+  "catalogSlug": "data-csv-tools",
+  "engineCode": "sort-csv-rows",
+  "files": {
+   "label": "CSV file",
+   "accept": [
+    ".csv",
+    ".tsv",
+    ".txt"
+   ],
+   "min": 1,
+   "max": 1
+  },
+  "options": [
+   {
+    "name": "header",
+    "label": "The first row is a header",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "delimiter",
+    "label": "Delimiter in the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "encoding",
+    "label": "Text encoding of the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "utf-8",
+      "label": "UTF-8"
+     },
+     {
+      "value": "windows-1252",
+      "label": "Windows-1252"
+     },
+     {
+      "value": "iso-8859-1",
+      "label": "ISO-8859-1 (Latin-1)"
+     },
+     {
+      "value": "utf-16",
+      "label": "UTF-16"
+     }
+    ]
+   },
+   {
+    "name": "column",
+    "label": "Sort by",
+    "type": "text",
+    "required": true,
+    "placeholder": "Name, or A, or 2"
+   },
+   {
+    "name": "order",
+    "label": "Order",
+    "type": "select",
+    "default": "asc",
+    "options": [
+     {
+      "value": "asc",
+      "label": "A to Z, smallest first"
+     },
+     {
+      "value": "desc",
+      "label": "Z to A, largest first"
+     }
+    ]
+   },
+   {
+    "name": "type",
+    "label": "Treat values as",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "text",
+      "label": "Text"
+     },
+     {
+      "value": "number",
+      "label": "Numbers"
+     },
+     {
+      "value": "date",
+      "label": "Dates"
+     }
+    ]
+   },
+   {
+    "name": "column2",
+    "label": "Then sort by (optional)",
+    "type": "text",
+    "required": false,
+    "placeholder": "Name, or A, or 2"
+   },
+   {
+    "name": "order2",
+    "label": "Order of the second column",
+    "type": "select",
+    "default": "asc",
+    "options": [
+     {
+      "value": "asc",
+      "label": "A to Z, smallest first"
+     },
+     {
+      "value": "desc",
+      "label": "Z to A, largest first"
+     }
+    ]
+   },
+   {
+    "name": "type2",
+    "label": "Second column values",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "text",
+      "label": "Text"
+     },
+     {
+      "value": "number",
+      "label": "Numbers"
+     },
+     {
+      "value": "date",
+      "label": "Dates"
+     }
+    ]
+   },
+   {
+    "name": "caseSensitive",
+    "label": "Treat A and a as different",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "outDelimiter",
+    "label": "Delimiter in the result",
+    "type": "select",
+    "default": "same",
+    "options": [
+     {
+      "value": "same",
+      "label": "Same as the file"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "protect",
+    "label": "Make formula-like text safe (adds ' before = + - @)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "bom",
+    "label": "Add a BOM so Excel shows Khmer and accents correctly",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "split-csv-file": {
+  "catalogSlug": "data-csv-tools",
+  "engineCode": "split-csv-file",
+  "files": {
+   "label": "CSV file",
+   "accept": [
+    ".csv",
+    ".tsv",
+    ".txt"
+   ],
+   "min": 1,
+   "max": 1
+  },
+  "options": [
+   {
+    "name": "header",
+    "label": "The first row is a header",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "delimiter",
+    "label": "Delimiter in the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "comma",
+      "label": "Comma ( , )"
+     },
+     {
+      "value": "semicolon",
+      "label": "Semicolon ( ; )"
+     },
+     {
+      "value": "tab",
+      "label": "Tab"
+     },
+     {
+      "value": "pipe",
+      "label": "Pipe ( | )"
+     }
+    ]
+   },
+   {
+    "name": "encoding",
+    "label": "Text encoding of the file",
+    "type": "select",
+    "default": "auto",
+    "options": [
+     {
+      "value": "auto",
+      "label": "Detect automatically"
+     },
+     {
+      "value": "utf-8",
+      "label": "UTF-8"
+     },
+     {
+      "value": "windows-1252",
+      "label": "Windows-1252"
+     },
+     {
+      "value": "iso-8859-1",
+      "label": "ISO-8859-1 (Latin-1)"
+     },
+     {
+      "value": "utf-16",
+      "label": "UTF-16"
+     }
+    ]
+   },
+   {
+    "name": "mode",
+    "label": "Split by",
+    "type": "select",
+    "default": "rows",
+    "options": [
+     {
+      "value": "rows",
+      "label": "Number of rows per file"
+     },
+     {
+      "value": "parts",
+      "label": "Number of equal parts"
+     },
+     {
+      "value": "column",
+      "label": "Each value in a column"
+     }
+    ]
+   },
+   {
+    "name": "rowsPerFile",
+    "label": "Rows per file",
+    "type": "number",
+    "min": 1,
+    "max": 1000000,
+    "default": 1000
+   },
+   {
+    "name": "parts",
+    "label": "Number of parts",
+    "type": "number",
+    "min": 2,
+    "max": 200,
+    "default": 4
+   },
+   {
+    "name": "column",
+    "label": "Column (for 'each value')",
+    "type": "text",
+    "required": false,
+    "placeholder": "Name, or A, or 2"
+   },
+   {
+    "name": "repeatHeader",
+    "label": "Repeat the header in every file",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "protect",
+    "label": "Make formula-like text safe (adds ' before = + - @)",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "bom",
+    "label": "Add a BOM so Excel shows Khmer and accents correctly",
+    "type": "boolean",
+    "default": true
+   }
+  ]
+ },
+ "ssh-keypair-generator": {
+  "catalogSlug": "security-privacy-tools",
+  "engineCode": "ssh-keypair-generator",
+  "files": null,
+  "options": [
+   {
+    "name": "type",
+    "label": "Key type",
+    "type": "select",
+    "default": "ed25519",
+    "options": [
+     {
+      "value": "ed25519",
+      "label": "Ed25519 (recommended)"
+     },
+     {
+      "value": "rsa",
+      "label": "RSA"
+     }
+    ]
+   },
+   {
+    "name": "bits",
+    "label": "RSA size",
+    "type": "select",
+    "default": "3072",
+    "options": [
+     {
+      "value": "2048",
+      "label": "2048 bits"
+     },
+     {
+      "value": "3072",
+      "label": "3072 bits"
+     },
+     {
+      "value": "4096",
+      "label": "4096 bits"
+     }
+    ]
+   },
+   {
+    "name": "comment",
+    "label": "Comment",
+    "type": "text",
+    "required": false,
+    "default": "me@laptop",
+    "placeholder": "me@laptop",
+    "example": "me@laptop"
+   },
+   {
+    "name": "passphrase",
+    "label": "Passphrase for the private key (optional)",
+    "type": "text",
+    "required": false,
+    "default": "",
+    "placeholder": "Leave empty for none",
+    "example": ""
+   }
+  ]
+ },
+ "totp-2fa-authenticator-helper": {
+  "catalogSlug": "security-privacy-tools",
+  "engineCode": "totp-2fa-authenticator-helper",
+  "files": null,
+  "options": [
+   {
+    "name": "secret",
+    "label": "Base32 secret (empty = make a new one)",
+    "type": "text",
+    "required": false,
+    "default": "JBSWY3DPEHPK3PXP",
+    "placeholder": "Leave empty to create one",
+    "example": "JBSWY3DPEHPK3PXP"
+   },
+   {
+    "name": "issuer",
+    "label": "Issuer",
+    "type": "text",
+    "required": false,
+    "default": "ShadowTools",
+    "placeholder": "ShadowTools",
+    "example": "ShadowTools"
+   },
+   {
+    "name": "account",
+    "label": "Account",
+    "type": "text",
+    "required": false,
+    "default": "me@example.com",
+    "placeholder": "me@example.com",
+    "example": "me@example.com"
+   },
+   {
+    "name": "digits",
+    "label": "Digits",
+    "type": "select",
+    "default": "6",
+    "options": [
+     {
+      "value": "6",
+      "label": "6 digits"
+     },
+     {
+      "value": "8",
+      "label": "8 digits"
+     }
+    ]
+   },
+   {
+    "name": "algorithm",
+    "label": "Algorithm",
+    "type": "select",
+    "default": "SHA1",
+    "options": [
+     {
+      "value": "SHA1",
+      "label": "SHA1 (works everywhere)"
+     },
+     {
+      "value": "SHA256",
+      "label": "SHA256"
+     },
+     {
+      "value": "SHA512",
+      "label": "SHA512"
+     }
+    ]
+   },
+   {
+    "name": "period",
+    "label": "Seconds per code",
+    "type": "number",
+    "min": 15,
+    "max": 120,
+    "default": 30
+   },
+   {
+    "name": "at_time",
+    "label": "Compute for this time (Unix seconds, empty = now)",
+    "type": "text",
+    "required": false,
+    "default": "",
+    "placeholder": "1700000000",
+    "example": ""
+   }
+  ]
+ },
+ "word-frequency-counter": {
+  "catalogSlug": "text-tools",
+  "engineCode": "word-frequency-counter",
+  "files": null,
+  "options": [
+   {
+    "name": "input",
+    "label": "Text",
+    "type": "textarea",
+    "required": true,
+    "placeholder": "Paste your text here",
+    "example": "The quick brown fox jumps over the lazy dog. The dog barks, and the fox runs away. The end.",
+    "rows": 8
+   },
+   {
+    "name": "top",
+    "label": "Show the top",
+    "type": "number",
+    "min": 1,
+    "max": 1000,
+    "default": 50
+   },
+   {
+    "name": "minLength",
+    "label": "Ignore words shorter than (letters)",
+    "type": "number",
+    "min": 1,
+    "max": 50,
+    "default": 1
+   },
+   {
+    "name": "minCount",
+    "label": "Only words used at least (times)",
+    "type": "number",
+    "min": 1,
+    "max": 1000,
+    "default": 1
+   },
+   {
+    "name": "caseSensitive",
+    "label": "Count The and the as different words",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "ignoreCommon",
+    "label": "Skip common English words (the, and, of ...)",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "format",
+    "label": "Show the result as",
+    "type": "select",
+    "default": "table",
+    "options": [
+     {
+      "value": "table",
+      "label": "Table"
+     },
+     {
+      "value": "csv",
+      "label": "CSV"
+     },
+     {
+      "value": "json",
+      "label": "JSON"
+     }
+    ]
+   }
+  ]
+ }
+}

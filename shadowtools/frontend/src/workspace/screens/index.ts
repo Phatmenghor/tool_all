@@ -3,3 +3,4 @@ import "./json";
 import "./image";
 import "./media";
 import "./json-developer";
+import "./text-data-security";

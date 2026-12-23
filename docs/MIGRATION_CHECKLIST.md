@@ -16,12 +16,12 @@ Legend: `[ ]` not started, `[~]` new UI built, `[x]` new UI + tested in browser 
 
 ## Wave 1: data-csv-tools (6)
 
-- [ ] `clean-csv-data` Clean CSV Data
-- [ ] `deduplicate-csv-rows` Remove Duplicate CSV Rows
-- [ ] `filter-csv-rows` Filter CSV Rows
-- [ ] `sort-csv-rows` Sort CSV Rows
-- [ ] `split-csv-file` Split CSV File
-- [ ] `csv-to-sql-inserts` CSV to SQL INSERT
+- [~] `clean-csv-data` Clean CSV Data
+- [~] `deduplicate-csv-rows` Remove Duplicate CSV Rows
+- [~] `filter-csv-rows` Filter CSV Rows
+- [~] `sort-csv-rows` Sort CSV Rows
+- [~] `split-csv-file` Split CSV File
+- [~] `csv-to-sql-inserts` CSV to SQL INSERT
 
 ## Wave 1: developer-tools (24)
 
@@ -199,22 +199,22 @@ Legend: `[ ]` not started, `[~]` new UI built, `[x]` new UI + tested in browser 
 
 ## Wave 1: security-privacy-tools (5)
 
-- [ ] `aes-gcm-text-encryptor` AES-GCM Text Encryptor
-- [ ] `encrypted-file-vault` Encrypted File Vault
-- [ ] `ssh-keypair-generator` SSH Key Pair Generator
-- [ ] `totp-2fa-authenticator-helper` TOTP 2FA Authenticator Helper
-- [ ] `password-entropy-crack-time-calculator` Password Entropy & Crack Time Calculator
+- [~] `aes-gcm-text-encryptor` AES-GCM Text Encryptor
+- [~] `encrypted-file-vault` Encrypted File Vault
+- [~] `ssh-keypair-generator` SSH Key Pair Generator
+- [~] `totp-2fa-authenticator-helper` TOTP 2FA Authenticator Helper
+- [~] `password-entropy-crack-time-calculator` Password Entropy & Crack Time Calculator
 
 ## Wave 1: text-tools (8)
 
-- [ ] `remove-extra-spaces` Remove Extra Spaces
-- [ ] `remove-line-breaks` Remove Line Breaks
-- [ ] `remove-empty-lines` Remove Empty Lines
-- [ ] `find-and-replace-text` Find and Replace Text
-- [ ] `compare-lists` Compare Two Lists
-- [ ] `extract-emails` Extract Email Addresses
-- [ ] `extract-urls` Extract URLs
-- [ ] `word-frequency-counter` Word Frequency Counter
+- [~] `remove-extra-spaces` Remove Extra Spaces
+- [~] `remove-line-breaks` Remove Line Breaks
+- [~] `remove-empty-lines` Remove Empty Lines
+- [~] `find-and-replace-text` Find and Replace Text
+- [~] `compare-lists` Compare Two Lists
+- [~] `extract-emails` Extract Email Addresses
+- [~] `extract-urls` Extract URLs
+- [~] `word-frequency-counter` Word Frequency Counter
 
 ## Wave 2: calculator-tools (10)
 
