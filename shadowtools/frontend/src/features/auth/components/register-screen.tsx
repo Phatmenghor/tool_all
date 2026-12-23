@@ -1,10 +1,11 @@
-/* English-only registration page. */
+/* Register screen: sign-up form, then signs the new user in. */
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "@/hooks/use-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { AppButton, AppLink, AuthCard, PasswordField, TextField } from "@/components/custom";
 import { ROUTES } from "@/constants";
 import { showToast } from "@/components/shared/common/show-toast";
@@ -16,6 +17,7 @@ import { getErrorMessage } from "@/lib/errors";
 
 /** The register screen (rendered by its route). */
 export function RegisterScreen() {
+  const { t } = useOptionalI18n();
   const router = useRouter();
   const { dispatch } = useAuthState();
   const [submitting, setSubmitting] = useState(false);
@@ -35,10 +37,10 @@ export function RegisterScreen() {
     try {
       await dispatch(registerService({ email: values.email, fullName: values.fullName, password: values.password })).unwrap();
       await dispatch(loginService({ email: values.email, password: values.password })).unwrap();
-      showToast.success("Account created. Welcome!");
+      showToast.success(t("auth.register.created"));
       router.replace(ROUTES.PUBLIC.HOME);
     } catch (error) {
-      showToast.error(getErrorMessage(error, "Something went wrong. Please try again."));
+      showToast.error(getErrorMessage(error, t("auth.common.error")));
     } finally {
       setSubmitting(false);
     }
@@ -46,13 +48,13 @@ export function RegisterScreen() {
 
   return (
     <AuthCard
-      title="Create an account"
-      description="Start using ShadowTools with saved history and higher limits."
+      title={t("auth.register.title")}
+      description={t("auth.register.description")}
       footer={
         <p className="text-muted-foreground">
-          Already have an account?{" "}
+          {t("auth.register.haveAccount")}{" "}
           <AppLink href={ROUTES.AUTH.LOGIN} variant="primary">
-            Sign in
+            {t("auth.common.signIn")}
           </AppLink>
         </p>
       }
@@ -60,8 +62,8 @@ export function RegisterScreen() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <TextField
           name="fullName"
-          label="Display name"
-          placeholder="Enter your display name"
+          label={t("auth.register.displayName")}
+          placeholder={t("auth.register.displayNamePh")}
           autoComplete="name"
           control={control}
           error={errors.fullName}
@@ -69,9 +71,9 @@ export function RegisterScreen() {
         />
         <TextField
           name="email"
-          label="Email"
+          label={t("auth.common.email")}
           type="email"
-          placeholder="Enter your email"
+          placeholder={t("auth.common.emailPh")}
           autoComplete="email"
           control={control}
           error={errors.email}
@@ -79,8 +81,8 @@ export function RegisterScreen() {
         />
         <PasswordField
           name="password"
-          label="Password"
-          placeholder="Enter your password"
+          label={t("auth.common.password")}
+          placeholder={t("auth.common.passwordPh")}
           control={control}
           error={errors.password}
           showPassword={showPassword}
@@ -89,8 +91,8 @@ export function RegisterScreen() {
         />
         <PasswordField
           name="confirmPassword"
-          label="Confirm password"
-          placeholder="Confirm your password"
+          label={t("auth.register.confirm")}
+          placeholder={t("auth.register.confirmPh")}
           control={control}
           error={errors.confirmPassword}
           showPassword={showPassword}
@@ -98,12 +100,12 @@ export function RegisterScreen() {
           required
         />
         <AppButton type="submit" className="w-full" loading={submitting}>
-          Create account
+          {t("auth.common.createAccount")}
         </AppButton>
       </form>
       <GoogleSignInButton
         onSuccess={() => {
-          showToast.success("Welcome!");
+          showToast.success(t("auth.register.welcome"));
           router.replace(ROUTES.PUBLIC.HOME);
         }}
       />

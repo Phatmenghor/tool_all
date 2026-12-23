@@ -289,7 +289,42 @@
     "googleConnected": "Google connected",
     "setPassword": "Set password",
     "setPasswordHint": "You signed in with Google. Set a password to also sign in with your email.",
-    "passwordSet": "Password set. You can now sign in with email and password too."
+    "passwordSet": "Password set. You can now sign in with email and password too.",
+    "common": {
+      "email": "Email",
+      "emailPh": "Enter your email",
+      "password": "Password",
+      "passwordPh": "Enter your password",
+      "signIn": "Sign in",
+      "createAccount": "Create account",
+      "error": "Something went wrong. Please try again."
+    },
+    "login": {
+      "title": "Welcome back",
+      "description": "Sign in to access your history and saved tools.",
+      "welcome": "Welcome back, {{name}}!",
+      "forgot": "Forgot password?",
+      "noAccount": "Don't have an account?"
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "Start using ShadowTools with saved history and higher limits.",
+      "haveAccount": "Already have an account?",
+      "displayName": "Display name",
+      "displayNamePh": "Enter your display name",
+      "confirm": "Confirm password",
+      "confirmPh": "Confirm your password",
+      "created": "Account created. Welcome!",
+      "welcome": "Welcome!"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "back": "Back to sign in",
+      "notEnabled": "Automatic password reset by email is not enabled on this service yet, because no email provider has been configured.",
+      "signedIn": "If you are signed in, you can change your password under",
+      "settings": "Account → Settings",
+      "otherwise": ". Otherwise, ask an administrator to reset it for you."
+    }
   },
   "signIn": {
     "title": "Sign-in & Security",

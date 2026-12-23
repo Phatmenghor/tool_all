@@ -1,7 +1,7 @@
 "use client";
 /** Account history: the recent results kept on this device by the tool workspace. Nothing here is sent to the server. */
 import { Trash2 } from "lucide-react";
-import { EmptyState, AppLink } from "@/components/custom";
+import { AppButton, AppLink, EmptyState } from "@/components/custom";
 import { ActionButton } from "@/components/button/action-button";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useAppDispatch } from "@/redux/store";
@@ -21,13 +21,9 @@ export function HistoryScreen() {
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">{t("studio.history")}</h1>
         {history.length > 0 && (
-          <button
-            type="button"
-            onClick={() => dispatch(workspaceActions.clearHistory(undefined))}
-            className="rounded-lg border px-3 py-1.5 text-sm hover:bg-muted"
-          >
+          <AppButton type="button" variant="outline" size="sm" onClick={() => dispatch(workspaceActions.clearHistory(undefined))}>
             {t("studio.clearHistory")}
-          </button>
+          </AppButton>
         )}
       </div>
       <p className="text-sm text-muted-foreground">{t("studio.historyEmpty")}</p>
