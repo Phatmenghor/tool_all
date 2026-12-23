@@ -1,3 +1,4 @@
 /* Screens are registered here. Each family adds one file under screens/ and imports it below; nothing else needs to change. */
 import "./json";
 import "./image";
+import "./media";
