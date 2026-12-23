@@ -8,7 +8,11 @@
     "clearFilters": "Clear filters",
     "reset": "Reset",
     "clear": "Clear",
-    "new": "New"
+    "new": "New",
+    "previous": "Previous",
+    "next": "Next",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "nav": {
     "saveTool": "Save tool",
@@ -316,6 +320,16 @@
     "blockTitle": "Sign-in & Verification",
     "googleLinked": "Google linked",
     "emailVerified": "Email verified"
+  },
+  "profile": {
+    "accountMenu": "Account menu",
+    "menu": "Profile",
+    "changePhoto": "Change profile photo",
+    "coverAlt": "Cover photo",
+    "addCover": "Add cover photo",
+    "editCover": "Edit cover photo",
+    "uploadingAvatar": "Uploading profile photo…",
+    "uploadingCover": "Uploading cover photo…"
   },
   "table": {
     "rowsPerPage": "Rows per page",

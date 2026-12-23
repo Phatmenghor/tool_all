@@ -5,7 +5,7 @@
  *  - crop-image: drag a crop box on the picture */
 import { Clock, Eye, Flag, FlagTriangleRight, Loader2, Regex, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppButton, AppCombobox, type ComboboxOption } from "@/components/custom";
+import { AppButton, AppCombobox, AppToggleButton, type ComboboxOption } from "@/components/custom";
 import { AudioWaveAssist } from "@/components/tools/audio-wave";
 import { PreviewModal } from "@/components/tools/preview-modal";
 import { ImageResizeAssist } from "@/components/tools/image-resize-assist";
@@ -744,18 +744,17 @@ function CsvAssist({
                 const name = hasHeader && head[i] ? head[i] : letter(i);
                 return (
                   <th key={i} className="whitespace-nowrap border-b border-border/60 p-1.5">
-                    <button
-                      type="button"
+                    <AppToggleButton
+                      active={chosen(name)}
                       disabled={disabled || targets.length === 0}
                       data-testid={`csv-col-${i}`}
                       onClick={() => pick(i)}
-                      className={cn(
-                        "rounded-md px-2 py-1 font-semibold transition",
-                        chosen(name) ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-primary/15",
-                      )}
+                      className="rounded-md px-2 py-1 font-semibold transition"
+                      activeClassName="bg-primary text-primary-foreground"
+                      inactiveClassName="bg-muted hover:bg-primary/15"
                     >
                       {name}
-                    </button>
+                    </AppToggleButton>
                   </th>
                 );
               })}

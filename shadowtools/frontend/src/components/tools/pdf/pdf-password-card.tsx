@@ -3,7 +3,7 @@
 /** Pdf password card component (pdf area). */
 import { useState } from "react";
 import { AlertTriangle, Eye, EyeOff, Lock, LockOpen } from "lucide-react";
-import { AppButton, AppInput } from "@/components/custom";
+import { AppButton, AppIconButton, AppInput } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
@@ -72,15 +72,14 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
             onChange={(e) => onChange(e.target.value)}
             className={cn("h-9 pr-9 text-sm", bad && "border-destructive focus-visible:ring-destructive/40")}
           />
-          <button
-            type="button"
+          <AppIconButton
+            bare
             className="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-muted-foreground hover:text-foreground"
-            aria-label={show ? t("pdfMeta.hidePassword") : t("pdfMeta.showPassword")}
-            title={show ? t("pdfMeta.hidePassword") : t("pdfMeta.showPassword")}
+            label={show ? t("pdfMeta.hidePassword") : t("pdfMeta.showPassword")}
             onClick={() => setShow((s) => !s)}
           >
             {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </button>
+          </AppIconButton>
         </div>
         <AppButton
           type="submit"

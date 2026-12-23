@@ -3,6 +3,8 @@
 /* Rich-text editor (TipTap) for tool guides and FAQs. Keeps a clean formatting toolbar while preserving
  * any existing `rt-*` classes and callout HTML allowed by the backend sanitizer. */
 import { useEffect, useState } from "react";
+import { AppTextarea } from "@/components/custom/app-textarea";
+import { AppToggleButton } from "@/components/custom/app-toggle-button";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import TextAlign from "@tiptap/extension-text-align";
@@ -57,21 +59,18 @@ function Btn({
   children: React.ReactNode;
 }) {
   return (
-    <button
-      type="button"
+    <AppToggleButton
       title={label}
       aria-label={label}
-      aria-pressed={active}
+      active={!!active}
       disabled={disabled}
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
-      className={cn(
-        "inline-flex h-8 min-h-0 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40",
-        active && "bg-primary/10 text-primary",
-      )}
+      className="inline-flex h-8 min-h-0 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
+      activeClassName="bg-primary/10 text-primary"
     >
       {children}
-    </button>
+    </AppToggleButton>
   );
 }
 const Sep = () => <span className="mx-1 h-5 w-px bg-border" aria-hidden="true" />;
@@ -267,7 +266,7 @@ export function RichTextEditor({ value, onChange, placeholder, minHeight = 160, 
         </Btn>
       </div>
       {source ? (
-        <textarea
+        <AppTextarea
           aria-label={t("admin.toolStudio.editor.source")}
           spellCheck={false}
           value={value}
@@ -276,7 +275,7 @@ export function RichTextEditor({ value, onChange, placeholder, minHeight = 160, 
             onChange(e.target.value);
             editor.commands.setContent(e.target.value, { emitUpdate: false });
           }}
-          className="block w-full resize-y bg-[var(--bg-surface)] p-3 font-mono text-xs text-foreground outline-none"
+          className="block min-h-0 w-full resize-y rounded-none border-0 bg-[var(--bg-surface)] p-3 font-mono text-xs text-foreground shadow-none outline-none hover:border-0 focus-visible:ring-0 md:text-xs"
           style={{ minHeight }}
         />
       ) : (

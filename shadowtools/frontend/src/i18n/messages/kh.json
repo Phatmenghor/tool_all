@@ -8,7 +8,11 @@
     "clearFilters": "សម្អាតតម្រង",
     "reset": "កំណត់ឡើងវិញ",
     "clear": "សម្អាត",
-    "new": "ថ្មី"
+    "new": "ថ្មី",
+    "previous": "មុន",
+    "next": "បន្ទាប់",
+    "showPassword": "បង្ហាញពាក្យសម្ងាត់",
+    "hidePassword": "លាក់ពាក្យសម្ងាត់"
   },
   "nav": {
     "saveTool": "រក្សាទុកឧបករណ៍",
@@ -316,6 +320,16 @@
     "blockTitle": "ការចូល និងការផ្ទៀងផ្ទាត់",
     "googleLinked": "បានភ្ជាប់ Google",
     "emailVerified": "អ៊ីមែលបានផ្ទៀងផ្ទាត់"
+  },
+  "profile": {
+    "accountMenu": "ម៉ឺនុយគណនី",
+    "menu": "ប្រូហ្វាល",
+    "changePhoto": "ប្តូររូបភាពប្រូហ្វាល",
+    "coverAlt": "រូបភាពគម្រប",
+    "addCover": "បន្ថែមរូបភាពគម្រប",
+    "editCover": "កែរូបភាពគម្រប",
+    "uploadingAvatar": "កំពុងបង្ហោះរូបភាពប្រូហ្វាល…",
+    "uploadingCover": "កំពុងបង្ហោះរូបភាពគម្រប…"
   },
   "table": {
     "rowsPerPage": "ជួរក្នុងមួយទំព័រ",

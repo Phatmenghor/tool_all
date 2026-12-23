@@ -2,6 +2,8 @@
 "use client";
 
 import { useState } from "react";
+import { AppIconButton } from "@/components/custom";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRouter } from "@/hooks/use-router";
 import { LogOut, UserRound } from "lucide-react";
 import {
@@ -17,6 +19,7 @@ import { logoutService } from "@/features/auth/store/thunks/auth-thunks";
 import { LogoutConfirm, ProfileAvatar } from "./profile-parts";
 
 export function AdminProfile() {
+  const { t } = useOptionalI18n();
   const router = useRouter();
   const { currentUser, dispatch } = useAuthState();
   const [confirm, setConfirm] = useState(false);
@@ -32,9 +35,9 @@ export function AdminProfile() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button type="button" aria-label="Profile" className="rounded-full p-0.5 hover:bg-muted">
+          <AppIconButton bare label={t("profile.menu")} className="rounded-full p-0.5 hover:bg-muted">
             <ProfileAvatar name={name} src={currentUser?.avatarUrl} />
-          </button>
+          </AppIconButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" sideOffset={8} className="w-60 rounded-2xl p-1.5">
           <div className="px-2.5 py-2">

@@ -6,11 +6,22 @@ import { cn } from "@/lib/utils";
 export interface AppButtonProps extends ButtonProps {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
+  /** Render a plain <button> with only `className` styling (for tiles, chips and custom controls). */
+  bare?: boolean;
 }
 
 /* Application-level Button wrapping shadcn Button with loading state, icon slots, and Khmer-safe padding. */
 export const AppButton = React.forwardRef<HTMLButtonElement, AppButtonProps>(
-  ({ className, leftIcon, rightIcon, children, loading, asChild, ...props }, ref) => {
+  ({ className, leftIcon, rightIcon, children, loading, asChild, bare, ...props }, ref) => {
+    if (bare) {
+      const { variant: _variant, size: _size, loadingText: _loadingText, type = "button", ...rest } = props;
+      return (
+        <button ref={ref} type={type} className={className} {...rest}>
+          {children}
+        </button>
+      );
+    }
+
     if (asChild) {
       return (
         <Button ref={ref} asChild className={cn("leading-normal", className)} {...props}>
