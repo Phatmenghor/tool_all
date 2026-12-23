@@ -11,6 +11,7 @@ import { AppLabel } from "@/components/custom/app-label";
 import { Eye, EyeOff } from "lucide-react";
 import { PasswordFieldProps } from ".";
 
+/** Password input with a show / hide toggle. */
 export function PasswordField<T extends FieldValues = FieldValues>({
   name,
   label,

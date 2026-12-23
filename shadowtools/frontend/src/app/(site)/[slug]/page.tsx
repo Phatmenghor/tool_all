@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { ToolPageView, toolMetadata } from "@/features/catalogs/components/tool-page";
 
+/** Render on every request (data is not cached). */
 export const dynamic = "force-dynamic";
 
 interface Params {
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return toolMetadata(undefined, slug);
 }
 
+/** Route component: short tool page. */
 export default async function ShortToolPage({ params }: Params) {
   const { slug } = await params;
   return <ToolPageView toolSlug={slug} />;

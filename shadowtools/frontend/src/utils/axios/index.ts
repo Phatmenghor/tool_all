@@ -22,6 +22,7 @@ declare module "axios" {
   }
 }
 
+/** Window event fired after the access token is refreshed. */
 export const AUTH_REFRESHED_EVENT = "st:auth-refreshed";
 
 const SKIP_REFRESH_PATHS = ["/api/v1/auth/login", "/api/v1/auth/google", "/api/v1/auth/refresh", "/api/v1/auth/logout"];
@@ -542,6 +543,7 @@ export function findRequestBodyLogs(): LogEntry[] {
 
 // Export axios instances
 export const axiosClientWithAuth = createAxiosInstance(true);
+/** Public axios client (no auth header). */
 export const axiosClient = createAxiosInstance(false);
 
 // Export logger and utilities

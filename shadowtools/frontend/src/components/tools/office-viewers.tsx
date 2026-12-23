@@ -27,6 +27,7 @@ import { cn } from "@/lib/utils";
 import type { CellPreview, SheetPreview } from "@/tools/office/office-preview";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** One rendered page or slide image. */
 export interface PageImage {
   url: string;
   width: number;
@@ -35,6 +36,7 @@ export interface PageImage {
 
 // ─────────────────────────────── Excel ───────────────────────────────
 
+/** Spreadsheet column letter for a zero-based index (0 = A). */
 export function columnLetter(index: number): string {
   let n = index + 1;
   let s = "";
@@ -63,6 +65,7 @@ function cellStyle(c: CellPreview | undefined): React.CSSProperties {
 const MIN_COLS = 12;
 const MIN_ROWS = 30;
 
+/** Sheet tabs plus a scrollable cell grid. */
 export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
   const { t } = useOptionalI18n();
   const [sheetIndex, setSheetIndex] = React.useState(0);
@@ -223,6 +226,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
 
 // ─────────────────────────────── PowerPoint ───────────────────────────────
 
+/** Slide viewer with previous / next controls. */
 export function SlideViewer({ slides, title }: { slides: PageImage[]; title: string }) {
   const { t } = useOptionalI18n();
   const [index, setIndex] = React.useState(0);
@@ -339,6 +343,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
 
 // ─────────────────────────────── Word ───────────────────────────────
 
+/** Scrollable viewer for rendered pages. */
 export function PageViewer({ pages, title }: { pages: PageImage[]; title: string }) {
   const [current, setCurrent] = React.useState(1);
   const scrollRef = React.useRef<HTMLDivElement>(null);

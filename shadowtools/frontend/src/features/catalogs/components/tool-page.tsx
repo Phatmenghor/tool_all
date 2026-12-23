@@ -43,6 +43,7 @@ export async function toolMetadata(catalog: string | undefined, tool: string): P
   };
 }
 
+/** Public tool page (server component). */
 export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; toolSlug: string }) {
   if (!VALID_SLUG.test(toolSlug) || (catalog && !VALID_SLUG.test(catalog))) notFound();
   const { t, locale } = await getT();

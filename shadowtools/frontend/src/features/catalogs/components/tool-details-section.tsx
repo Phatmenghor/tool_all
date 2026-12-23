@@ -8,6 +8,7 @@ import { GuideCollapsible } from "@/components/site/guide-collapsible";
 import { translator, type Locale } from "@/i18n";
 import { ToolDefinitionJson } from "@/features/catalogs";
 
+/** One guide section of a tool. */
 export interface ToolSectionItem {
   id: string;
   sectionKey: string;
@@ -21,6 +22,7 @@ export interface ToolSectionItem {
   visible?: boolean;
 }
 
+/** One FAQ of a tool. */
 export interface ToolFaqDbItem {
   id: string;
   questionEn: string;
@@ -31,6 +33,7 @@ export interface ToolFaqDbItem {
   active?: boolean;
 }
 
+/** Guide sections and FAQs of a tool. */
 export interface ToolContentPayload {
   sections: ToolSectionItem[];
   faqs: ToolFaqDbItem[];
@@ -62,6 +65,7 @@ export function formatPills(definition: ToolDefinitionJson) {
 const isHowTo = (s: ToolSectionItem) => s.sectionKey === "how_to_use" || s.sectionType === "STEPS";
 const isPrivacy = (s: ToolSectionItem) => s.sectionKey === "privacy" || s.sectionType === "PRIVACY";
 
+/** Guide, formats, limits and FAQ block of a tool page. */
 export function ToolDetailsSection({ locale, definition, content }: ToolDetailsSectionProps) {
   const t = translator(locale);
   const isKh = locale === "kh";

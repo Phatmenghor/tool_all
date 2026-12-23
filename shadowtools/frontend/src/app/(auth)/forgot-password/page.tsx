@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.forgotTitle"), robots: { index: false } };
 }
 
+/** Route component: forgot password page. */
 export default function ForgotPasswordPage() {
   return <ForgotPasswordScreen />;
 }

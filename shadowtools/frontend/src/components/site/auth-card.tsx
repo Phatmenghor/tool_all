@@ -8,6 +8,7 @@ import { AppCard, AppCardContent, AppCardHeader } from "@/components/custom/app-
 import { FadeIn } from "@/components/site/motion-primitives";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Props of AuthCard. */
 export interface AuthCardProps {
   title: string;
   description?: string;

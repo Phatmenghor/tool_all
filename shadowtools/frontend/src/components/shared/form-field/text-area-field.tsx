@@ -8,6 +8,7 @@ import { AppTextarea } from "@/components/custom/app-textarea";
 import { TextareaFieldProps } from ".";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Textarea bound to a react-hook-form control. */
 export function TextareaField<T extends FieldValues = FieldValues>({
   name,
   label,

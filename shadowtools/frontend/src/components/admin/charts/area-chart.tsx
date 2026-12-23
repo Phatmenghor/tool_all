@@ -5,6 +5,7 @@ import { MouseEvent, useId, useState } from "react";
 import { compact, niceScale, shortDate, useElementWidth } from "./chart-utils";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Props of AreaChart. */
 export interface AreaChartProps {
   data: { date: string; count: number }[];
   label: string;
@@ -15,6 +16,7 @@ export interface AreaChartProps {
 
 const M = { top: 10, right: 8, bottom: 22, left: 30 };
 
+/** Area chart of one series over time. */
 export function AreaChart({ data, label, color = "var(--viz-1)", height = 180, emptyText }: AreaChartProps) {
   const { t } = useOptionalI18n();
   const emptyLabel = emptyText ?? t("admin.usage.stats.noData");

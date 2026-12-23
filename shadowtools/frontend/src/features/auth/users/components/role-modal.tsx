@@ -16,6 +16,7 @@ type Props = {
   onSave: (payload: RolePayload, id?: string) => Promise<void>;
 };
 
+/** Create / edit dialog for a role. */
 export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
   const { t } = useOptionalI18n();
   const isCreate = !role;

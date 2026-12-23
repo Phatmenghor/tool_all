@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("legal.privacy.title"), description: t("legal.privacy.description"), alternates: { canonical: "/privacy" } };
 }
 
+/** Route component: page. */
 export default function Page() {
   return <PrivacyPolicy />;
 }

@@ -2,6 +2,7 @@
 import { getT } from "@/i18n/server";
 import { AppSkeleton, CatalogGridSkeleton } from "@/components/custom";
 
+/** Route component: catalogs loading. */
 export default async function CatalogsLoading() {
   const { t } = await getT();
   return (

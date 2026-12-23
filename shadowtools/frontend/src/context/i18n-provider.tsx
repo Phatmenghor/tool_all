@@ -32,6 +32,7 @@ function applyLocaleToDocument(locale: Locale) {
   }
 }
 
+/** Provides the current language, t() and formatters to the app. */
 export function I18nProvider({ initialLocale = DEFAULT_LOCALE, children }: { initialLocale?: Locale; children: ReactNode }) {
   const router = useRouter();
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
@@ -78,6 +79,7 @@ export function I18nProvider({ initialLocale = DEFAULT_LOCALE, children }: { ini
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
+/** Reads the i18n context (throws outside the provider). */
 export function useI18n(): I18nContextValue {
   const ctx = useContext(I18nContext);
   if (!ctx) throw new Error("useI18n must be used within I18nProvider");
@@ -86,6 +88,7 @@ export function useI18n(): I18nContextValue {
 
 const FALLBACK_T = translator(DEFAULT_LOCALE);
 
+/** Reads the i18n context, falling back to English outside the provider. */
 export function useOptionalI18n(): {
   locale: Locale;
   setLocale: (next: Locale) => void;

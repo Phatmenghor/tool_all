@@ -27,6 +27,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 
 export { parseUnifiedDiff, type DiffRow, type ParsedDiff, type SummaryChip, type SummaryRow };
 
+/** Props of the developer-tool result view. */
 export interface DevResultViewProps {
   slug: string;
   text: string;
@@ -37,11 +38,13 @@ export interface DevResultViewProps {
   sourceInput?: string;
 }
 
+/** Props of the timestamp result view. */
 export interface TimestampResultViewProps {
   jsonText: string;
   doneBadge?: ReactNode;
 }
 
+/** Tools whose result is shown as a structured report. */
 export const STRUCTURED_REPORT_SLUGS = new Set([
   "unix-timestamp-converter",
   "jwt-decoder",
@@ -103,6 +106,7 @@ function isLeapYearFromIso(isoUtc: string): boolean {
   return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 }
 
+/** Parses the JSON result of the timestamp tool (null when invalid). */
 export function parseTimestampResult(jsonText: string): UnixTimestampResult | null {
   try {
     const data = JSON.parse(jsonText) as Partial<UnixTimestampResult> | null;

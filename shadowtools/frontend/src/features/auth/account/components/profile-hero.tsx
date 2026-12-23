@@ -22,6 +22,7 @@ function coverFallback(seed: string) {
   return { background: `linear-gradient(120deg, hsl(${h} 80% 55%), hsl(${(h + 60) % 360} 80% 50%) 55%, hsl(${(h + 130) % 360} 75% 45%))` };
 }
 
+/** Cover photo, avatar and name header of a profile. */
 export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bottom" | "all"; className?: string }) {
   const { t } = useOptionalI18n();
   const { currentUser } = useAuthState();

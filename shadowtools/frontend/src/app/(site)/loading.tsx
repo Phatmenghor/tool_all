@@ -2,6 +2,7 @@
 import { getT } from "@/i18n/server";
 import { AppSkeleton, HeroSkeleton, ToolGridSkeleton } from "@/components/custom";
 
+/** Route component: home loading. */
 export default async function HomeLoading() {
   const { t } = await getT();
   return (

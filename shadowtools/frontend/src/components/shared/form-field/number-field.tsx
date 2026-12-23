@@ -21,6 +21,7 @@ interface NumberFieldProps<T extends FieldValues> {
   step?: number;
 }
 
+/** Number input bound to a react-hook-form control. */
 export function NumberField<T extends FieldValues>({
   name,
   label,

@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { SelectFieldProps } from ".";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Select bound to a react-hook-form control. */
 export function SelectField<T extends FieldValues = FieldValues>({
   name,
   label,

@@ -26,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // Zooming is never disabled: pinch-zoom is an accessibility requirement.
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
+/** Route component: root layout. */
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
   return (

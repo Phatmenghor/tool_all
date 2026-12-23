@@ -151,10 +151,10 @@ export function detailSizeFor(entries: [string, unknown][]): AppModalSize {
   return "2xl";
 }
 
-/** Controlled record detail dialog (Information + Audit sections). Used by RowDetail and by pages that load the record first. */
 /** Per-page tweaks to the Information section: custom value rendering, labels, and fields moved to the end. */
 export type DetailFields = { render?: Record<string, (value: unknown) => ReactNode>; labels?: Record<string, string>; last?: string[] };
 
+/** Controlled record detail dialog (Information + Audit sections); used by RowDetail and by pages that load the record first. */
 export function RecordDetailModal({
   data,
   title,
@@ -225,6 +225,7 @@ export function RecordDetailModal({
   );
 }
 
+/** Eye button that opens the detail dialog of one row. */
 export function RowDetail({
   data,
   title = "Details",

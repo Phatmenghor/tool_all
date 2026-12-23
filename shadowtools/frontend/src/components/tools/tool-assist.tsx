@@ -38,6 +38,7 @@ const TRIM: Record<string, { kind: "video"; end: "end" | "duration" }> = {
 
 const CSV_TOOLS = new Set(["filter-csv-rows", "sort-csv-rows", "deduplicate-csv-rows", "split-csv-file"]);
 
+/** True when a tool has an assist panel. */
 export const hasToolAssist = (slug: string) =>
   slug in TRIM ||
   AUDIO_TOOL_SLUGS.has(slug) ||
@@ -658,6 +659,7 @@ export function parseCsvPreview(text: string, delimiter: string, maxRows = 6): s
   }
   return rows;
 }
+/** Guesses the CSV delimiter from the first lines. */
 export function detectDelimiter(text: string): string {
   const line = text.split(/\r?\n/, 1)[0] ?? "";
   const best = [",", ";", "\t", "|"].map((d) => [d, line.split(d).length] as const).sort((a, b) => b[1] - a[1])[0];
@@ -921,6 +923,7 @@ function RegexAssist({ values, onChange, disabled }: { values: OptionValues; onC
   );
 }
 
+/** Per-tool helper panel (presets, previews, trim and crop helpers). */
 export function ToolAssist({ slug, files, values, onChange, disabled, fieldNames }: Props) {
   if (slug === "cron-expression-parser") return <CronAssist values={values} onChange={onChange} disabled={disabled} />;
   if (slug === "regex-tester") return <RegexAssist values={values} onChange={onChange} disabled={disabled} />;

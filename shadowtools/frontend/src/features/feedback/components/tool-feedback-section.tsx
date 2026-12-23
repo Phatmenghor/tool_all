@@ -14,6 +14,7 @@ import { submitFeedback } from "@/features/feedback/store/thunks/feedback-thunks
 const MAX = 2000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Public feedback card on a tool page: rating, message, optional contact. */
 export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; toolName: string }) {
   const { t, locale } = useOptionalI18n();
   const [rating, setRating] = useState(0);

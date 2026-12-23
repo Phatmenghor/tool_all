@@ -16,6 +16,7 @@ interface CheckboxFieldProps<T extends FieldValues> {
   className?: string;
 }
 
+/** Checkbox bound to a react-hook-form control. */
 export function CheckboxField<T extends FieldValues>({
   name,
   label,

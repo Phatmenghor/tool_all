@@ -20,6 +20,7 @@ interface TextFieldProps<T extends FieldValues = FieldValues> {
   className?: string;
 }
 
+/** Text input bound to a react-hook-form control. */
 export function TextField<T extends FieldValues = FieldValues>({
   name,
   label,

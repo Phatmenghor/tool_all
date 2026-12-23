@@ -16,6 +16,7 @@ type Props = {
   onSave: (payload: { key: string; value: string; description: string }, isCreate: boolean) => Promise<void>;
 };
 
+/** Create / edit dialog for a site setting. */
 export function SettingModal({ open, setting, onClose, onSave }: Props) {
   const { t } = useOptionalI18n();
   const isCreate = !setting;

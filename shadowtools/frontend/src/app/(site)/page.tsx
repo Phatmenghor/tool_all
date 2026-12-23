@@ -4,6 +4,7 @@ import { HomeScreen } from "@/features/catalogs/components/home-screen";
 import { getT } from "@/i18n/server";
 import { SITE_NAME } from "@/lib/site";
 
+/** Render on every request (data is not cached). */
 export const dynamic = "force-dynamic";
 
 /** Translated title and description for the home page. */
@@ -16,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** Route component: home page. */
 export default function HomePage() {
   return <HomeScreen />;
 }

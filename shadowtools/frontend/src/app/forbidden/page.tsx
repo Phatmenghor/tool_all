@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.forbiddenTitle"), robots: { index: false, follow: false } };
 }
 
+/** Route component: forbidden page. */
 export default function ForbiddenPage() {
   return <ErrorState variant="forbidden" />;
 }

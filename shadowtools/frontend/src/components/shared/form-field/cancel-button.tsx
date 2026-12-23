@@ -16,6 +16,7 @@ interface CancelButtonProps {
   showIcon?: boolean;
 }
 
+/** Cancel button for form footers. */
 export function CancelButton({ onClick, disabled = false, text, className, variant = "secondary", showIcon = false }: CancelButtonProps) {
   const { t } = useOptionalI18n();
   return (

@@ -23,6 +23,7 @@ interface SubmitButtonProps {
   icon?: React.ReactNode;
 }
 
+/** Submit button with create / update labels and a spinner. */
 export function SubmitButton({
   isSubmitting,
   isDirty = true,

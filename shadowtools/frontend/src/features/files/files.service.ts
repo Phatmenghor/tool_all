@@ -21,6 +21,7 @@ export interface UploadedImage {
   largeUrl: string;
 }
 
+/** Turns an upload response into the image URLs used by the UI. */
 export function toUploadedImage(raw: UploadResponse): UploadedImage {
   const path = (raw.urls?.o ?? raw.url ?? "").split("?")[0];
   const url = mediaUrl(path, "o") ?? "";
@@ -33,6 +34,7 @@ export function toUploadedImage(raw: UploadResponse): UploadedImage {
   };
 }
 
+/** Largest image upload in MB. */
 export const MAX_IMAGE_MB = 5;
 
 /** Returns a translated problem message for an unusable image, or null when it is fine. */

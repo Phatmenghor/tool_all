@@ -13,6 +13,7 @@ import { mediaUrl, type ImageSize } from "@/lib/media";
 import { AppToggleButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
 
+/** Round avatar with initials fallback. */
 export function ProfileAvatar({
   name,
   src,
@@ -134,6 +135,7 @@ export function ThemeSegment() {
   );
 }
 
+/** Confirmation dialog before signing out. */
 export function LogoutConfirm({
   open,
   onOpenChange,

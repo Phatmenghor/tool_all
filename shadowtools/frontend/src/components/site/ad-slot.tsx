@@ -1,9 +1,11 @@
 "use client";
 
+/* Ad slot: a labelled placeholder container for ads, shown only when ads are enabled in the site settings. */
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Props of AdSlot. */
 export interface AdSlotProps {
   enabled: boolean;
   slotId?: string | null;

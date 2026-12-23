@@ -1,6 +1,7 @@
 /* Zod schemas for users. Messages are i18n keys (validation.*) translated where the error is shown. */
 import { z } from "zod";
 
+/** Create user form schema. */
 export const createUserSchema = z.object({
   email: z.string().min(1, "validation.emailRequired").email("validation.emailInvalid"),
   fullName: z.string().min(1, "validation.nameRequired").max(120, "validation.max120"),
@@ -21,6 +22,7 @@ export const createUserSchema = z.object({
   birthDate: z.string().optional(),
 });
 
+/** Update user form schema. */
 export const updateUserSchema = z.object({
   id: z.string().min(1),
   email: z.string().optional(),
@@ -42,6 +44,7 @@ export const updateUserSchema = z.object({
   birthDate: z.string().optional(),
 });
 
+/** User form values (create and update). */
 export type UserFormData = {
   id?: string;
   email: string;

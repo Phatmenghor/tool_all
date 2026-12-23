@@ -13,6 +13,7 @@ import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
 import type { BaseFilters } from "@/redux/store/crud-factory";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Sort key and direction of a list. */
 export interface ListSort {
   sortBy: string;
   sortDirection: "ASC" | "DESC";

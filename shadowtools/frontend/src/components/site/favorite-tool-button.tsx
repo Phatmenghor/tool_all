@@ -16,6 +16,7 @@ import type { RootState } from "@/redux/store";
 import type { ToolSummary } from "@/features/catalogs";
 import { getToken } from "@/utils/local-storage/token";
 
+/** Props of FavoriteToolButton. */
 export interface FavoriteToolButtonProps {
   tool?: ToolSummary;
   toolId?: string;
@@ -40,6 +41,7 @@ function buildFallbackSummary(id: string, savedToolName: string): ToolSummary {
   };
 }
 
+/** Heart button that saves or removes a tool from the favorites. */
 export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = false, className }: FavoriteToolButtonProps) {
   const reduxCtx = useContext(ReactReduxContext);
   const store = reduxCtx?.store;

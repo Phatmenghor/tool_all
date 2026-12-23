@@ -4,6 +4,7 @@ import { CatalogGrid } from "@/components/site/catalog-grid";
 import { getT } from "@/i18n/server";
 import { catalogServerService } from "@/features/catalogs/catalogs.service";
 
+/** Render on every request (data is not cached). */
 export const dynamic = "force-dynamic";
 /** Translated title and description for the catalogs page. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.catalogsTitle"), description: t("meta.catalogsDescription"), alternates: { canonical: "/catalogs" } };
 }
 
+/** Route component: catalogs page. */
 export default async function CatalogsPage() {
   const [{ t }, catalogs] = await Promise.all([getT(), catalogServerService.getCatalogs(0)]);
   return (

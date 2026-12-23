@@ -17,6 +17,7 @@ type Props = {
   onSave: (status: FeedbackStatus, adminNote: string) => Promise<void>;
 };
 
+/** Dialog to set the status and internal note of a feedback message. */
 export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
   const { t } = useOptionalI18n();
   const [status, setStatus] = useState<FeedbackStatus>("PENDING");

@@ -2,6 +2,7 @@
 import { ReactNode } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** One row of a BarList. */
 export interface BarListItem {
   key: string;
   label: ReactNode;
@@ -12,6 +13,7 @@ export interface BarListItem {
   href?: string;
 }
 
+/** Ranked horizontal bar list. */
 export function BarList({ items, emptyText, max: forcedMax }: { items: BarListItem[]; emptyText?: string; max?: number }) {
   const { t } = useOptionalI18n();
   if (!items.length) return <p className="py-8 text-center text-sm text-muted-foreground">{emptyText ?? t("admin.usage.stats.noData")}</p>;

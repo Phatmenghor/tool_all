@@ -48,6 +48,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+/** Create / edit dialog for a user. */
 export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
   const { t } = useOptionalI18n();
   const isCreate = mode === ModalMode.CREATE_MODE;

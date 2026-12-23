@@ -20,6 +20,7 @@ interface DashboardSidebarProps {
   onToggle: () => void;
 }
 
+/** Collapsible admin sidebar with grouped navigation. */
 export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle }: DashboardSidebarProps) {
   const { t } = useOptionalI18n();
   const pathname = usePathname();

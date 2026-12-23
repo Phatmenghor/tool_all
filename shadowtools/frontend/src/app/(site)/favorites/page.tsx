@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("favorites.title"), description: t("meta.favoritesDescription"), alternates: { canonical: "/favorites" } };
 }
 
+/** Route component: public favorites page. */
 export default function PublicFavoritesPage() {
   return <FavoritesView mode="public" />;
 }

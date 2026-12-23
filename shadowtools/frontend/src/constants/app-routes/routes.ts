@@ -13,6 +13,7 @@ import {
   LucideIcon,
 } from "lucide-react";
 
+/** Every app route in one place. */
 export const ROUTES = {
   PUBLIC: {
     HOME: "/",
@@ -46,6 +47,7 @@ export const ROUTES = {
   },
 } as const;
 
+/** One admin sidebar entry (a link or a group of links). */
 export type SidebarItem = {
   /** English title; also the stable id of the item. */
   title: string;
@@ -105,6 +107,7 @@ export const ADMIN_LABEL_KEYS: Record<string, string> = {
   Edit: "adminNav.edit",
 };
 
+/** One breadcrumb of the admin top bar. */
 export interface AdminBreadcrumb {
   label: string;
   href?: string;

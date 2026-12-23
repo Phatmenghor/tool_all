@@ -19,6 +19,7 @@ type Props = {
   onSave: (id: string | null, payload: Record<string, unknown>) => Promise<void>;
 };
 
+/** Create / edit dialog for a tool catalog. */
 export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
   const { t } = useOptionalI18n();
   const isCreate = !catalog;

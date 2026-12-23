@@ -1,5 +1,6 @@
 "use client";
 
+/* Multi-select for PDF tool option fields that accept several values. */
 import { AppMultiSelect } from "@/components/custom";
 import { FieldShell } from "@/components/admin/entity-fields";
 import type { PdfToolOptionField } from "@/tools/pdf/catalog";

@@ -68,6 +68,7 @@ export function isPreviewableFile(filename?: string | null): boolean {
   return Boolean(filename && filename.trim());
 }
 
+/** The file (or archive entry) the preview modal shows. */
 export interface FilePreviewTarget {
   /** The file, when it is already in the browser. */
   file?: Blob;
@@ -151,6 +152,7 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
+/** Props of FilePreviewModal. */
 export interface FilePreviewModalProps {
   target: FilePreviewTarget | null;
   onClose: () => void;

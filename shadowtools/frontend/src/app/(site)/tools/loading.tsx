@@ -2,6 +2,7 @@
 import { getT } from "@/i18n/server";
 import { AppSkeleton, ToolGridSkeleton } from "@/components/custom";
 
+/** Route component: tools loading. */
 export default async function ToolsLoading() {
   const { t } = await getT();
   return (

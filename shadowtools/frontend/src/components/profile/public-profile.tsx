@@ -15,12 +15,14 @@ import { logoutService } from "@/features/auth/store/thunks/auth-thunks";
 import { useAppSelector } from "@/redux/store";
 import { LogoutConfirm, MenuRow, ProfileAvatar, ProfileCard, ThemeSegment } from "./profile-parts";
 
+/** Translated labels the public navbar passes to the profile menu. */
 export interface PublicProfileLabels {
   history?: string;
   favorites?: string;
   signOut?: string;
 }
 
+/** Public navbar account menu (profile, favorites, history, theme, sign out). */
 export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
   const { t } = useOptionalI18n();
   const router = useRouter();

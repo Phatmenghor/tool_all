@@ -16,6 +16,7 @@ interface FormFooterProps {
   className?: string;
 }
 
+/** Form footer with a status line and the action buttons. */
 export function FormFooter({
   isSubmitting,
   isDirty,

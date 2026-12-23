@@ -163,6 +163,7 @@ function DataTable({
   );
 }
 
+/** Result report: headline answer, key/value rows and tables. */
 export function KeyValueReport({
   data,
   friendly = false,

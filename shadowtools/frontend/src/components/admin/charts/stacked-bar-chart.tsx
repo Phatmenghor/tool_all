@@ -5,12 +5,14 @@ import { useState } from "react";
 import { compact, niceScale, shortDate, topRoundedBar, useElementWidth } from "./chart-utils";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** One stacked series (key, label, colour). */
 export interface StackSeries {
   key: string;
   label: string;
   color: string;
 }
 
+/** Props of StackedBarChart. */
 export interface StackedBarChartProps {
   data: { date: string; values: Record<string, number> }[];
   series: StackSeries[];
@@ -21,6 +23,7 @@ export interface StackedBarChartProps {
 const M = { top: 8, right: 4, bottom: 22, left: 34 };
 const GAP = 2;
 
+/** Stacked bar chart with a hover tooltip. */
 export function StackedBarChart({ data, series, height = 220, emptyText }: StackedBarChartProps) {
   const { t } = useOptionalI18n();
   const emptyLabel = emptyText ?? t("admin.usage.stats.noData");

@@ -14,6 +14,7 @@ interface CustomerAvatarProps {
   className?: string;
 }
 
+/** Avatar that opens a larger preview on hover. */
 export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, size = "md", className = "" }) => {
   const { t } = useOptionalI18n();
   const [showPreview, setShowPreview] = useState(false);

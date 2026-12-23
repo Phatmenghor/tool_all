@@ -21,6 +21,7 @@ import type { Paged, ToolSummary } from "@/features/catalogs";
 
 const PAGE_SIZE = 15;
 
+/** Searchable tool list with catalog and group filters. */
 export function ToolsExplorer({
   initialCatalog = "",
   initialGroup = "",

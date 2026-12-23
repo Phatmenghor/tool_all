@@ -469,6 +469,7 @@ interface Props {
   disabled?: boolean;
 }
 
+/** Audio waveform helper to pick the trim range. */
 export function AudioWaveAssist({ slug, files, values, onChange, disabled }: Props) {
   const { t } = useOptionalI18n();
   const [active, setActive] = useState(0);

@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("legal.terms.title"), description: t("legal.terms.description"), alternates: { canonical: "/terms" } };
 }
 
+/** Route component: page. */
 export default function Page() {
   return <TermsOfService />;
 }

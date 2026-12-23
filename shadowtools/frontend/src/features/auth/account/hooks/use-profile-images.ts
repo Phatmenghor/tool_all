@@ -8,6 +8,7 @@ import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { updateProfileService } from "@/features/auth/store/thunks/auth-thunks";
 import { uploadImage, validateImage } from "@/features/files";
 
+/** Which profile image is being uploaded. */
 export type ProfileImageKind = "avatarUrl" | "coverUrl";
 
 /** Hook that uploads an avatar or cover image and reports progress. */

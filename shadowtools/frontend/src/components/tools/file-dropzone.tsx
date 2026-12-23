@@ -10,6 +10,7 @@ import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-are
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
+/** Formats a byte count as B / KB / MB. */
 export const formatBytes = (n: number) =>
   n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
 

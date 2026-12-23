@@ -68,6 +68,7 @@ function Row({ label, value }: { label: string; value?: ReactNode }) {
 const fmtDate = (v: string | null | undefined, locale: Locale) =>
   v ? new Date(v + "T00:00:00").toLocaleDateString(toIntlLocale(locale), { day: "numeric", month: "long", year: "numeric" }) : null;
 
+/** Summary of sign-in method, email, Google and password status. */
 export function SignInSecuritySummary({ user }: { user: NonNullable<ReturnType<typeof useAuthState>["currentUser"]> }) {
   const r = useSignInRows(user);
   return (
@@ -101,6 +102,7 @@ export function SignInSecuritySummary({ user }: { user: NonNullable<ReturnType<t
   );
 }
 
+/** Profile information and password cards (view and edit modes). */
 export function ProfileForms() {
   const { currentUser, dispatch } = useAuthState();
   const [editInfo, setEditInfo] = useState(false);

@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("meta.toolsTitle"), description: t("meta.toolsDescription"), alternates: { canonical: "/tools" } };
 }
 
+/** Route component: all tools page. */
 export default async function AllToolsPage({ searchParams }: { searchParams: Promise<{ catalog?: string; group?: string; q?: string }> }) {
   const { catalog = "", group = "", q = "" } = await searchParams;
   return <ToolsExplorer initialCatalog={catalog.slice(0, 80)} initialGroup={group.slice(0, 80)} initialQuery={q.slice(0, 100)} />;

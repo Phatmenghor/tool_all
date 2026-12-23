@@ -2,6 +2,7 @@
 import { Megaphone } from "lucide-react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Site-wide announcement strip (renders nothing when empty). */
 export function AnnouncementBanner({ message }: { message?: string | null }) {
   const { t } = useOptionalI18n();
   const text = message?.trim();

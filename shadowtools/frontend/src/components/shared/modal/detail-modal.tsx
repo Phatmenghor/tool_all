@@ -10,6 +10,7 @@ import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, type AppModalSi
 import { cn } from "@/lib/utils";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Props of DetailModal. */
 export interface DetailModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -33,6 +34,7 @@ export interface DetailModalProps {
   flush?: boolean;
 }
 
+/** Read-only detail dialog with an optional Edit button. */
 export function DetailModal({
   isOpen,
   onClose,
