@@ -44,7 +44,7 @@ const isFormInput = (f: OptionField) => f.required === true || (f.type !== "sele
 export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, screen?: ToolScreen): ToolShape {
   const { tool, definition } = detail;
   const fields = definition.options ?? [];
-  const files = fileRulesFor(detail, engine);
+  const files = screen?.textOnly ? null : fileRulesFor(detail, engine);
   const engineCode = tool.engineCode || tool.slug;
 
   const inputs: InputSpec[] = [];
@@ -74,7 +74,7 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
     const formNames = new Set(formFields.map((f) => f.name));
     optionFields = fields.filter((f) => !formNames.has(f.name));
   } else {
-    inlineFields = optionFields.filter((f) => f.required === true && f.type !== "textarea");
+    inlineFields = optionFields.filter((f) => (f.required === true || screen?.inlineOptions?.includes(f.name) === true) && f.type !== "textarea");
     const inlineNames = new Set(inlineFields.map((f) => f.name));
     optionFields = optionFields.filter((f) => !inlineNames.has(f.name));
   }
@@ -91,7 +91,7 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
     basicNames,
     files,
     live: screen?.live ?? isLiveTool({ slug: tool.slug, engineCode, catalogSlug: tool.catalogSlug, liveRun: engine?.liveRun, hasFiles: Boolean(files) }),
-    regenerate: isRegenerate(tool.slug),
+    regenerate: screen?.regenerate ?? isRegenerate(tool.slug),
     inputLanguage: screen?.inputLanguage ?? langs.input,
     outputLanguage: screen?.outputLanguage ?? langs.output,
   };

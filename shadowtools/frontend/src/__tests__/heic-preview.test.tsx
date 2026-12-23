@@ -1,9 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
+
+const decodeImageEx = vi.fn();
+const encodeImageEx = vi.fn();
+vi.mock("@/tools/client/image/common", () => ({ decodeImageEx: (...a: unknown[]) => decodeImageEx(...a), encodeImageEx: (...a: unknown[]) => encodeImageEx(...a) }));
+
 import { FilePreviewModal } from "@/components/tools/file-preview-modal";
 
 describe("FilePreviewModal HEIC/HEIF preview", () => {
-  const origFetch = globalThis.fetch;
   const origCreate = URL.createObjectURL;
   const origRevoke = URL.revokeObjectURL;
 
@@ -13,55 +17,33 @@ describe("FilePreviewModal HEIC/HEIF preview", () => {
   });
 
   afterEach(() => {
-    globalThis.fetch = origFetch;
     URL.createObjectURL = origCreate;
     URL.revokeObjectURL = origRevoke;
+    vi.clearAllMocks();
   });
 
-  it("converts .heic files via heic-to-jpg job endpoint, renders the JPEG preview, and caches per Blob", async () => {
-    const jpgBlob = new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0])], { type: "image/jpeg" });
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
-      const url = String(input);
-      if (url.endsWith("/api/v1/public/jobs")) {
-        return new Response(JSON.stringify({ success: true, data: { downloadUrl: "/api/v1/public/jobs/j1/download" } }), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        });
-      }
-      return new Response(jpgBlob, { status: 200, headers: { "Content-Type": "image/jpeg" } });
-    });
-    globalThis.fetch = fetchMock as typeof fetch;
+  it("decodes .heic files in the browser, renders the JPEG preview, and caches per Blob", async () => {
+    decodeImageEx.mockResolvedValue({ frames: [{ width: 2, height: 2, rgba: new Uint8Array(16) }] });
+    encodeImageEx.mockResolvedValue({ bytes: new Uint8Array([0xff, 0xd8, 0xff, 0xe0]), ext: "jpg", mime: "image/jpeg" });
 
     const heicFile = new File([new Uint8Array([0, 0, 0, 24])], "sample.heic", { type: "image/heic" });
-    const { rerender } = render(
-      <FilePreviewModal
-        target={{ filename: "sample.heic", file: heicFile }}
-        onClose={vi.fn()}
-      />,
-    );
+    const { rerender } = render(<FilePreviewModal target={{ filename: "sample.heic", file: heicFile }} onClose={vi.fn()} />);
 
     const img = await waitFor(() => screen.getByRole("img", { name: "sample.heic" }));
     expect(img).toHaveAttribute("src", "blob:heic-jpg-preview");
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(decodeImageEx).toHaveBeenCalledTimes(1);
 
-    // Reopening the same File object reuses WeakMap cache without extra network requests
+    // Reopening the same File object reuses the WeakMap cache without decoding again
     rerender(<FilePreviewModal target={null} onClose={vi.fn()} />);
     rerender(<FilePreviewModal target={{ filename: "sample.heic", file: heicFile }} onClose={vi.fn()} />);
     await waitFor(() => screen.getByRole("img", { name: "sample.heic" }));
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(decodeImageEx).toHaveBeenCalledTimes(1);
   });
 
-  it("falls back cleanly to the HEIC info card when conversion fails", async () => {
-    globalThis.fetch = vi.fn(async () => new Response(JSON.stringify({ success: false }), { status: 503 })) as typeof fetch;
-    const heicFile = new File([new Uint8Array([1, 2, 3, 4])], "offline.heic", { type: "image/heic" });
-
-    render(
-      <FilePreviewModal
-        target={{ filename: "offline.heic", file: heicFile }}
-        onClose={vi.fn()}
-      />,
-    );
-
+  it("falls back cleanly to the HEIC info card when decoding fails", async () => {
+    decodeImageEx.mockRejectedValue(new Error("damaged"));
+    const heicFile = new File([new Uint8Array([1, 2, 3, 4])], "broken.heic", { type: "image/heic" });
+    render(<FilePreviewModal target={{ filename: "broken.heic", file: heicFile }} onClose={vi.fn()} />);
     await waitFor(() => expect(screen.getByText(/cannot show the content/i)).toBeInTheDocument());
   });
 });

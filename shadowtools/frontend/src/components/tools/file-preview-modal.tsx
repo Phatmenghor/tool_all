@@ -223,7 +223,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           if (!cancelled) setLoaded({ kind: "pdf", url });
           return;
         }
-        // HEIC/HEIF cannot be decoded by Chromium/Firefox: convert via server heic-to-jpg for preview, falling back to info card
+        // HEIC/HEIF cannot be decoded by Chromium/Firefox: decode in the browser for preview, falling back to info card
         const heic = /\.(heic|heif)$/i.test(name) || /image\/hei[cf]/.test(file.type);
         if (heic) {
           try {
@@ -259,7 +259,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           return;
         }
         // Office files look like their app: Excel as a spreadsheet grid (read in the browser), PowerPoint as a slide
-        // show and Word as pages (real pages rendered by the server's LibreOffice, drawn with pdf.js). When that is not
+        // show and Word as pages (pages rendered in the browser, drawn with pdf.js). When that is not
         // possible, the content read in the browser is shown instead (below).
         let fallbackNote: string | undefined;
         if (XLSX_RE.test(name)) {
@@ -270,14 +270,14 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             if (!cancelled) setLoaded({ kind: "sheets", sheets });
             return;
           } catch {
-            if (cancelled) return; // unreadable workbook: try the server's page rendering next
+            if (cancelled) return; // unreadable workbook: try the page rendering next
           }
         }
         const { officeRenderTool, renderOfficeAsPdf } = await import("@/tools/office/office-render");
         if (officeRenderTool(name)) {
           const isDeck = /\.(pptx|ppt)$/i.test(name);
           try {
-            step.begin(isDeck ? "Rendering slides on the server" : "Rendering pages on the server");
+            step.begin(isDeck ? "Rendering slides" : "Rendering pages");
             const pdf = await renderOfficeAsPdf(file, name);
             if (cancelled) return;
             step.begin(isDeck ? "Drawing slides" : "Drawing pages");

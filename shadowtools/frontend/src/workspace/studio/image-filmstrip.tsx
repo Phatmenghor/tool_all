@@ -1,0 +1,96 @@
+"use client";
+
+/* The inputs as a strip of thumbnails under the stage: pick one to preview, remove, reorder (collage) and add more. Shows each file's result size once a batch has run. */
+import { ChevronLeft, ChevronRight, ImagePlus, X } from "lucide-react";
+import { formatBytes } from "@/components/tools/file-dropzone";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { cn } from "@/lib/utils";
+import type { ClientBatchItem } from "@/tools/types";
+import { useDisplayImage } from "./image-display";
+
+interface Props {
+  files: File[];
+  selected: number;
+  onSelect: (i: number) => void;
+  onRemove: (i: number) => void;
+  onMove?: (from: number, to: number) => void;
+  onAdd?: () => void;
+  /** Per-file batch results, in file order (empty before a batch has run). */
+  items?: ClientBatchItem[];
+  /** The batch result no longer matches the options. */
+  stale?: boolean;
+  /** Every thumbnail counts as selected (the tool uses all files together). */
+  all?: boolean;
+}
+
+export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, onAdd, items, stale, all }: Props) {
+  const { t } = useOptionalI18n();
+  return (
+    <div className="flex shrink-0 items-stretch gap-2 overflow-x-auto border-t border-white/[0.07] bg-[#11141a] px-2 py-2" role="listbox" aria-label={t("imageStudio.filmstrip")} data-testid="image-filmstrip">
+      {files.map((f, i) => (
+        <Thumb key={`${f.name}-${f.size}-${f.lastModified}-${i}`} file={f} index={i} total={files.length} active={all || i === selected} onSelect={() => onSelect(i)} onRemove={() => onRemove(i)} onMove={onMove} item={items?.[i]} stale={stale} />
+      ))}
+      {onAdd && (
+        <button
+          type="button"
+          onClick={onAdd}
+          data-testid="filmstrip-add"
+          className="flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-white/20 text-[11px] text-zinc-400 hover:border-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+        >
+          <ImagePlus className="h-5 w-5" aria-hidden="true" />
+          {t("imageStudio.add")}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Thumb({ file, index, total, active, onSelect, onRemove, onMove, item, stale }: { file: File; index: number; total: number; active: boolean; onSelect: () => void; onRemove: () => void; onMove?: Props["onMove"]; item?: ClientBatchItem; stale?: boolean }) {
+  const { t } = useOptionalI18n();
+  const { image } = useDisplayImage(file, file.name);
+  const failed = item?.status === "error";
+  return (
+    <div role="option" aria-selected={active} data-testid={`filmstrip-item-${index}`} className="group relative shrink-0">
+      <button
+        type="button"
+        onClick={onSelect}
+        title={failed ? `${file.name}: ${item?.error}` : file.name}
+        className={cn(
+          "flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-lg border bg-[repeating-conic-gradient(#2a2d34_0%_25%,#1d2026_0%_50%)] bg-[length:12px_12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+          active ? "border-primary ring-1 ring-primary" : "border-white/10 hover:border-white/30",
+          failed && "border-red-500/70",
+        )}
+      >
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={image.url} alt="" draggable={false} className="h-full w-full object-cover" />
+        ) : (
+          <span className="px-1 text-center text-[10px] leading-tight text-zinc-400">{file.name.split(".").pop()?.toUpperCase()}</span>
+        )}
+      </button>
+      <span className="pointer-events-none absolute left-1 top-1 rounded bg-black/70 px-1 text-[10px] font-medium text-white">{index + 1}</span>
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label={`${t("imageStudio.remove")}: ${file.name}`}
+        data-testid={`filmstrip-remove-${index}`}
+        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-white opacity-100 hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+      >
+        <X className="h-3 w-3" aria-hidden="true" />
+      </button>
+      {onMove && total > 1 && (
+        <div className="absolute bottom-5 left-1 right-1 flex justify-between opacity-100 md:opacity-0 md:group-hover:opacity-100">
+          <button type="button" disabled={index === 0} onClick={() => onMove(index, index - 1)} aria-label={t("imageStudio.moveLeft")} className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+            <ChevronLeft className="h-3 w-3" aria-hidden="true" />
+          </button>
+          <button type="button" disabled={index === total - 1} onClick={() => onMove(index, index + 1)} aria-label={t("imageStudio.moveRight")} className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+            <ChevronRight className="h-3 w-3" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+      <p className={cn("mt-0.5 w-[76px] truncate text-center text-[10px] tabular-nums", failed ? "text-red-400" : item?.sizeBytes !== undefined ? (stale ? "text-zinc-500" : "text-emerald-400") : "text-zinc-500")} data-testid={`filmstrip-size-${index}`}>
+        {failed ? t("imageStudio.failed") : item?.sizeBytes !== undefined ? formatBytes(item.sizeBytes) : formatBytes(file.size)}
+      </p>
+    </div>
+  );
+}

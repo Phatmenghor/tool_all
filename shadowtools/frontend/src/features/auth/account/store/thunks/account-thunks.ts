@@ -1,9 +1,9 @@
 /**
- * Account feature thunks: saved tools and history.
+ * Account feature thunks: saved tools.
  */
 import { axiosClientWithAuth } from "@/utils/axios";
 import { createApiThunk } from "@/utils/axios/apiWrapper";
-import { JobResponse, Paged, ToolSummary } from "@/features/catalogs";
+import { ToolSummary } from "@/features/catalogs";
 
 export const fetchFavoriteIdsService = createApiThunk<ToolSummary[], void>(
   "account/favorites",
@@ -20,8 +20,3 @@ export const removeFavoriteToolService = createApiThunk<string, string>("account
   await axiosClientWithAuth.delete(`/api/v1/account/favorites/${toolId}`);
   return toolId;
 });
-
-export const fetchHistoryService = createApiThunk<Paged<JobResponse>, { pageNo: number; pageSize?: number }>(
-  "account/history",
-  async (params) => (await axiosClientWithAuth.post("/api/v1/account/jobs/all", params)).data.data
-);

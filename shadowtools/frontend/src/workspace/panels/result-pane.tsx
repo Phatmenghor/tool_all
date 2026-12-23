@@ -22,7 +22,16 @@ import { TreeView } from "../viewers/tree-view";
 import { PaneButton, PaneFrame } from "./pane-frame";
 import { SendMenu } from "./send-menu";
 
-type View = "report" | "result" | "tree" | "table" | "diff";
+type View = string;
+
+/** A family-supplied view of the same result (for example a tree of the input JSON). Shown as one more tab. */
+export interface ExtraView {
+  id: string;
+  label: string;
+  render: () => React.ReactNode;
+  /** Put the tab before the built-in ones. */
+  first?: boolean;
+}
 
 const toBlob = (o: ClientToolOutput, fallbackMime = "text/plain;charset=utf-8"): Blob | null => {
   if (o.file) return o.file.content instanceof Blob ? o.file.content : new Blob([o.file.content], { type: o.file.mime });
@@ -38,7 +47,7 @@ export function resultText(o: ClientToolOutput | null): string {
 }
 
 /** `renderReport` lets a family draw the structured report (cards, swatches, tables) in place of the generic key/value list; everything else (tabs, copy, download, send-to) stays shared. */
-export function ResultPane({ detail, engine, shape, session, runner, label, hideHeader, renderReport }: LayoutProps & { label?: string; hideHeader?: boolean; renderReport?: (data: Record<string, unknown>) => React.ReactNode }) {
+export function ResultPane({ detail, engine, shape, session, runner, label, hideHeader, extraViews, defaultView, renderReport }: LayoutProps & { label?: string; hideHeader?: boolean; extraViews?: ExtraView[]; defaultView?: string; renderReport?: (data: Record<string, unknown>) => React.ReactNode }) {
   const { t, locale } = useOptionalI18n();
   const { tool } = detail;
   const { output, error, running, stale } = runner;
@@ -69,11 +78,17 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
     if (hasTree) v.push({ id: "tree", label: t("studio.view.tree") });
     if (table) v.push({ id: "table", label: t("studio.view.table") });
     if (diff) v.push({ id: "diff", label: t("studio.view.diff") });
+    for (const x of extraViews ?? []) {
+      if (!hasText && !showReport) continue;
+      if (x.first) v.unshift({ id: x.id, label: x.label });
+      else v.push({ id: x.id, label: x.label });
+    }
     return v;
-  }, [resultLabel, showReport, hasText, hasTree, table, diff, t]);
+  }, [resultLabel, showReport, hasText, hasTree, table, diff, t, extraViews]);
 
   // The visitor's pick wins while that view exists for this result; otherwise the first view (the report, when there is one).
-  const view = chosen && views.some((v) => v.id === chosen) ? chosen : views[0].id;
+  const preferred = defaultView && views.some((v) => v.id === defaultView) ? defaultView : views[0].id;
+  const view = chosen && views.some((v) => v.id === chosen) ? chosen : preferred;
   const setView = setChosen;
 
   const copy = useCallback(async () => {
@@ -185,6 +200,8 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
         <p className="max-w-xs text-sm">{running ? t("workspace.processing") : t(shape.live ? "studio.empty.live" : "studio.empty.manual")}</p>
       </div>
     );
+  } else if (extraViews?.some((x) => x.id === view)) {
+    body = extraViews.find((x) => x.id === view)!.render();
   } else if (useDevView) {
     body = (
       <div className="h-full overflow-auto p-3">
