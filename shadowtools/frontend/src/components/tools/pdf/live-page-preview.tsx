@@ -358,12 +358,12 @@ export function LivePagePreview({
             {loading && (
               <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-white/40" role="status">
                 <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
-                <span className="text-xs font-medium text-neutral-700">Loading page {pageNo}…</span>
+                <span className="text-xs font-medium text-neutral-700">{tr("Loading page {{n}}…", { n: pageNo })}</span>
               </div>
             )}
             {skipped && !loading && (
               <span className="absolute inset-x-3 bottom-3 rounded-md bg-background/90 px-2 py-1.5 text-center text-xs text-muted-foreground shadow">
-                Page {pageNo} is outside “Pages”, so it stays unchanged.
+                {tr("Page {{n}} is outside “Pages”, so it stays unchanged.", { n: pageNo })}
               </span>
             )}
           </div>

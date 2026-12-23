@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AppProgress } from "@/components/custom";
 import { clampPercent } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface ActivityProgressProps {
   label: string;
@@ -17,13 +18,20 @@ export interface ActivityProgressProps {
 }
 
 const mb = (b: number) => (b >= 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
-const secs = (s: number) => (s < 60 ? `${Math.max(1, Math.round(s))} s` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`);
+type T = (key: string, vars?: Record<string, string | number>) => string;
+
+/** 75 -> "1 min 15 s" in the current language. */
+const secs = (s: number, t: T) =>
+  s < 60
+    ? t("toolAssist.secs", { s: Math.max(1, Math.round(s)) })
+    : t("toolAssist.minSecs", { m: Math.floor(s / 60), s: Math.round(s % 60) });
 
 /**
  * Shared 1%–100% progress readout for uploads, processing, previews, ZIP creation and downloads. It always shows how
  * long the step has been running, and for transfers (totalBytes) how much is done, the speed and the time left.
  */
 export function ActivityProgress({ label, detail, percent, totalBytes, className }: ActivityProgressProps) {
+  const { t } = useOptionalI18n();
   const pct = clampPercent(percent, 1, 100);
   const done = pct >= 100;
   const startRef = useRef(Date.now());
@@ -42,7 +50,7 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
     const sent = (totalBytes * pct) / 100;
     const rate = elapsed > 0.5 ? sent / elapsed : 0;
     const left = rate > 0 ? (totalBytes - sent) / rate : null;
-    transfer = [`${mb(sent)} / ${mb(totalBytes)}`, rate > 0 ? `${mb(rate)}/s` : null, left !== null && pct > 2 ? `~${secs(left)}` : null]
+    transfer = [`${mb(sent)} / ${mb(totalBytes)}`, rate > 0 ? `${mb(rate)}/s` : null, left !== null && pct > 2 ? `~${secs(left, t)}` : null]
       .filter(Boolean)
       .join(" · ");
   }
@@ -70,9 +78,9 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
           {elapsed >= 1 && (
             <span
               className="inline-flex items-center gap-1 text-[11px] tabular-nums text-muted-foreground"
-              aria-label={`Elapsed ${secs(elapsed)}`}
+              aria-label={t("toolAssist.elapsed", { time: secs(elapsed, t) })}
             >
-              <Clock className="h-3 w-3" aria-hidden="true" /> {secs(elapsed)}
+              <Clock className="h-3 w-3" aria-hidden="true" /> {secs(elapsed, t)}
             </span>
           )}
           <span className="font-semibold tabular-nums text-primary">{pct}%</span>

@@ -26,7 +26,7 @@ export function OptionMultiSelect({ fields, values, disabled, onToggle, onChange
   return (
     <div data-testid="opt-multi" className="space-y-0">
       <AppLabel htmlFor="opt-multi" className="mb-2 block text-xs font-medium text-foreground/80">
-        {heading === "workspace.optionsChips" ? "Options" : heading}
+        {heading}
       </AppLabel>
       <AppMultiSelect
         id="opt-multi"

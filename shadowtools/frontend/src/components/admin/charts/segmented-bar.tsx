@@ -1,5 +1,8 @@
+"use client";
+
 /* Part-of-whole bar: proportional segments with 2px gaps and a legend carrying label, count and share. */
 import { LucideIcon } from "lucide-react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface Segment {
   key: string;
@@ -9,7 +12,8 @@ export interface Segment {
   icon?: LucideIcon;
 }
 
-export function SegmentedBar({ segments, emptyText = "Nothing yet" }: { segments: Segment[]; emptyText?: string }) {
+export function SegmentedBar({ segments, emptyText }: { segments: Segment[]; emptyText?: string }) {
+  const { t } = useOptionalI18n();
   const total = segments.reduce((a, s) => a + s.value, 0);
   return (
     <div className="space-y-3">
@@ -33,7 +37,7 @@ export function SegmentedBar({ segments, emptyText = "Nothing yet" }: { segments
             ))}
         </div>
       )}
-      {total === 0 && <p className="text-center text-xs text-muted-foreground">{emptyText}</p>}
+      {total === 0 && <p className="text-center text-xs text-muted-foreground">{emptyText ?? t("admin.chart.nothingYet")}</p>}
       <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
         {segments.map((s) => (
           <li key={s.key} className="flex items-center justify-between gap-2">

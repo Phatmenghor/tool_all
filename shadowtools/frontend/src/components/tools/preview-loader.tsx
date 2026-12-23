@@ -5,6 +5,7 @@ import { Check, Loader2 } from "lucide-react";
 import { fileExtLabel, fileKind } from "@/components/tools/file-kind";
 import { AppProgress } from "@/components/custom/app-progress";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface PreviewStep {
   label: string;
@@ -18,6 +19,7 @@ export interface PreviewStep {
  * (real percent when known) and the list of steps so far. Every step is a real one, never a fake timer.
  */
 export function PreviewLoader({ filename, steps }: { filename: string; steps: PreviewStep[] }) {
+  const { t } = useOptionalI18n();
   const kind = fileKind(filename);
   const ext = fileExtLabel(filename);
   const active = steps.find((s) => s.status === "active");
@@ -51,7 +53,7 @@ export function PreviewLoader({ filename, steps }: { filename: string; steps: Pr
 
       <div className="max-w-xs space-y-1 text-center">
         <p className="text-sm font-semibold text-foreground" data-testid="preview-loader-label">
-          {active?.label ?? "Preparing preview"}
+          {active?.label ?? t("toolAssist.preparing")}
           {pct != null ? <span className="ml-1.5 tabular-nums text-muted-foreground">{Math.round(pct)}%</span> : null}
         </p>
         <p className="truncate text-xs text-muted-foreground" title={filename}>
@@ -61,7 +63,7 @@ export function PreviewLoader({ filename, steps }: { filename: string; steps: Pr
 
       <AppProgress
         className="h-1.5 max-w-xs"
-        aria-label={active?.label ?? "Preparing preview"}
+        aria-label={active?.label ?? t("toolAssist.preparing")}
         value={pct != null ? Math.round(pct) : undefined}
         indeterminate={pct == null}
       />

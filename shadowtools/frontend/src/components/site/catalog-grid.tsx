@@ -6,12 +6,13 @@ import { cn } from "@/lib/utils";
 
 export interface CatalogGridProps {
   catalogs: CatalogSummary[];
-  emptyTitle?: string;
+  /** Heading of the empty state (translated by the caller). */
+  emptyTitle: string;
   className?: string;
 }
 
 /** Reusable, responsive 3-column catalog grid with built-in empty state. */
-export function CatalogGrid({ catalogs, emptyTitle = "No catalogs available", className }: CatalogGridProps) {
+export function CatalogGrid({ catalogs, emptyTitle, className }: CatalogGridProps) {
   if (catalogs.length === 0) {
     return <EmptyState title={emptyTitle} />;
   }

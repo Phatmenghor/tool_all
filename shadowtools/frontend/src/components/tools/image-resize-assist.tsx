@@ -190,7 +190,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
               data-testid="resize-lock-aspect"
               className="h-7 px-2.5 text-xs"
             >
-              {keepAspect ? "Ratio locked" : "Free ratio"}
+              {keepAspect ? t("toolAssist.ratioLocked") : t("toolAssist.freeRatio")}
             </AppButton>
           )}
           {PRESET_SCALES.map((pct) => (
@@ -283,9 +283,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
         </div>
       </div>
 
-      <p className="text-center text-[11px] text-muted-foreground">
-        Drag the corner or edge handles (or tap a percentage preset) to resize. Output updates live below.
-      </p>
+      <p className="text-center text-[11px] text-muted-foreground">{t("toolAssist.resizeHint")}</p>
     </div>
   );
 }

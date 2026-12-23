@@ -32,21 +32,22 @@ const WIDE_KEYS = new Set([
   "adminNote",
 ]);
 const CONDITION_KEYS = new Set(["status", "action", "entityType"]);
-const LABELS: Record<string, string> = {
-  lastLoginAt: "Last sign-in",
-  actorEmail: "Actor",
-  engineCode: "Engine",
-  catalogName: "Catalog",
-  implementedTools: "Live tools",
-  plannedTools: "Planned tools",
-};
 
+/** Last-resort label for a field nobody named: "toolName" becomes "Tool Name". */
 const humanize = (key: string) =>
-  LABELS[key] ??
   key
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[_-]+/g, " ")
     .replace(/^./, (c) => c.toUpperCase());
+
+/** Field label: the caller's or column's label first, then the translated `fieldLabels.<key>`, then humanize as the fallback. */
+function labelOf(key: string, t: Translate, labels?: Record<string, string>): string {
+  const given = labels?.[key];
+  if (given) return given;
+  const id = `fieldLabels.${key}`;
+  const known = t(id);
+  return known !== id ? known : humanize(key);
+}
 
 const TEXT_TONE: Record<string, string> = {
   ACTIVE: "text-emerald-700 dark:text-emerald-400",
@@ -114,7 +115,7 @@ export function formatValue(key: string, value: unknown, t: Translate = defaultT
     if (CONDITION_KEYS.has(key)) return { node: <ConditionText tone={TEXT_TONE[value.toUpperCase()]}>{value}</ConditionText>, wide: false };
     if (ISO_DATE.test(value)) return { node: dateTimeFormat(value), wide: false };
     if (/(avatar|cover|image|photo|icon).*url$/i.test(key) || isMediaPath(value)) {
-      return { node: <AppImage src={value} alt={humanize(key)} size="md" frameClassName="h-28 w-48" />, wide: false };
+      return { node: <AppImage src={value} alt={labelOf(key, t)} size="md" frameClassName="h-28 w-48" />, wide: false };
     }
     if (URL_RE.test(value))
       return {
@@ -205,9 +206,7 @@ export function RecordDetailModal({
           {info.map(([key, value]) => {
             const custom = fields?.render?.[key];
             const f = custom ? { node: custom(value), wide: last.includes(key) } : formatValue(key, value, t);
-            return (
-              <DetailItem key={key} label={fields?.labels?.[key] ?? humanize(key)} value={f.node} wide={f.wide || last.includes(key)} />
-            );
+            return <DetailItem key={key} label={labelOf(key, t, fields?.labels)} value={f.node} wide={f.wide || last.includes(key)} />;
           })}
         </DetailSection>
         {extra}
@@ -215,7 +214,7 @@ export function RecordDetailModal({
           items={audit.map((k) => {
             const v = record[k];
             return {
-              label: humanize(k),
+              label: labelOf(k, t, fields?.labels),
               value: typeof v === "string" && ISO_DATE.test(v) ? dateTimeFormat(v) : ((v as ReactNode) ?? undefined),
             };
           })}
@@ -228,11 +227,12 @@ export function RecordDetailModal({
 /** Eye button that opens the detail dialog of one row. */
 export function RowDetail({
   data,
-  title = "Details",
-  tooltip = "View details",
+  title,
+  tooltip,
   onEdit,
   hide,
   auditKeys,
+  labels,
 }: {
   data: unknown;
   title?: string;
@@ -240,18 +240,22 @@ export function RowDetail({
   onEdit?: () => void;
   hide?: string[];
   auditKeys?: string[];
+  /** Field labels (usually the table's column labels) shown in the dialog. */
+  labels?: Record<string, string>;
 }) {
+  const { t } = useOptionalI18n();
   const [open, setOpen] = useState(false);
   if (!data || typeof data !== "object") return null;
   return (
     <>
-      <ActionButton icon={<Eye className="h-4 w-4" />} tooltip={tooltip} onClick={() => setOpen(true)} />
+      <ActionButton icon={<Eye className="h-4 w-4" />} tooltip={tooltip ?? t("table.viewDetails")} onClick={() => setOpen(true)} />
       {open && (
         <RecordDetailModal
           data={data}
           hide={hide}
           auditKeys={auditKeys}
-          title={title}
+          fields={labels ? { labels } : undefined}
+          title={title ?? t("table.details")}
           onClose={() => setOpen(false)}
           onEdit={
             onEdit

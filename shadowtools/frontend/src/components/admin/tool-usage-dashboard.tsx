@@ -69,7 +69,7 @@ export function ToolUsageDashboard() {
           </label>
           <div
             role="group"
-            aria-label="days"
+            aria-label={t("admin.chart.days")}
             className="inline-flex h-9 overflow-hidden rounded-full border border-border bg-card text-sm font-medium"
           >
             {WINDOWS.map((w) => (
@@ -163,7 +163,7 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
           subtitle={t("admin.usage.stats.dailySub", { days, count: windowViews.toLocaleString() })}
           legend={series}
           table={{
-            columns: ["Day", series[0].label, series[1].label, "Total"],
+            columns: [t("admin.chart.day"), series[0].label, series[1].label, t("admin.chart.total")],
             rows: daily.map((d) => [shortDate(d.date), d.registered, d.guest, d.total]),
           }}
         >
@@ -177,7 +177,7 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
         <ChartCard
           title={t("admin.usage.stats.catalogs")}
           subtitle={t("admin.usage.stats.catalogsSub", { days })}
-          table={{ columns: ["Catalog", "Views"], rows: stats.catalogs.map((c) => [c.catalogSlug, c.views]) }}
+          table={{ columns: [t("admin.chart.catalog"), t("admin.chart.views")], rows: stats.catalogs.map((c) => [c.catalogSlug, c.views]) }}
         >
           <BarList
             items={stats.catalogs.map((c) => ({
@@ -195,7 +195,7 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
         <ChartCard
           title={t("admin.usage.stats.popular")}
           subtitle={t("admin.usage.stats.popularSub", { days })}
-          table={{ columns: ["Tool", "Views"], rows: stats.popular.map((p) => [p.name, p.views]) }}
+          table={{ columns: [t("admin.chart.tool"), t("admin.chart.views")], rows: stats.popular.map((p) => [p.name, p.views]) }}
         >
           <BarList items={popularItems(stats.popular)} emptyText={t("admin.usage.stats.noData")} />
         </ChartCard>
@@ -203,8 +203,8 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
           title={t("admin.usage.stats.trending")}
           subtitle={t("admin.usage.stats.trendingSub", { days })}
           table={{
-            columns: ["Tool", "Views", "Previous", "Growth"],
-            rows: stats.trending.map((p) => [p.name, p.views, p.previousViews, growthLabel(p.growthPercent) ?? "new"]),
+            columns: [t("admin.chart.tool"), t("admin.chart.views"), t("admin.chart.previous"), t("admin.chart.growth")],
+            rows: stats.trending.map((p) => [p.name, p.views, p.previousViews, growthLabel(p.growthPercent) ?? t("admin.chart.new")]),
           }}
         >
           <BarList items={popularItems(stats.trending, true)} emptyText={t("admin.usage.stats.noData")} />

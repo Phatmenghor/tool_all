@@ -99,7 +99,7 @@ export function DataTableWithPagination<T = unknown>({
   detailExtra,
   detailFields,
   loading = false,
-  emptyMessage = "No data found",
+  emptyMessage,
   className = "",
   onRowClick,
   getRowKey = (_, index) => index,
@@ -122,6 +122,11 @@ export function DataTableWithPagination<T = unknown>({
     scrollPageToTop();
   };
   const { t } = useOptionalI18n();
+  // the column headers double as the detail dialog's field labels
+  const columnLabels = useMemo(
+    () => Object.fromEntries(baseColumns.filter((c) => c.label && c.key !== "index" && c.key !== "actions").map((c) => [c.key, c.label])),
+    [baseColumns],
+  );
   const total = totalElements ?? tableData.length;
   const showPageSize = !!onPageSizeChange && total >= PAGE_SIZE_MIN_TOTAL;
   const sizeChoices = pageSizeOptions.includes(pageSize) ? pageSizeOptions : [...pageSizeOptions, pageSize].sort((a, b) => a - b);
@@ -142,6 +147,7 @@ export function DataTableWithPagination<T = unknown>({
         data={item}
         hide={detailHide}
         auditKeys={detailAudit}
+        labels={columnLabels}
         title={tableTitle ? t("table.detailsOf", { title: tableTitle }) : t("table.details")}
       />
     );
@@ -180,7 +186,7 @@ export function DataTableWithPagination<T = unknown>({
       );
     }
     return [...withIndex, { key: "actions", label: t("table.actions"), render: (item: T, index: number) => eye(item, index) }];
-  }, [baseColumns, viewable, tableTitle, onView, detailHide, detailAudit, currentPage, pageSize, t]);
+  }, [baseColumns, viewable, tableTitle, onView, detailHide, detailAudit, columnLabels, currentPage, pageSize, t]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -365,7 +371,7 @@ export function DataTableWithPagination<T = unknown>({
               {tableData.length === 0 ? (
                 <AppTableRow>
                   <AppTableCell colSpan={columns.length} className="px-4 py-10 text-center text-sm text-muted-foreground">
-                    {emptyMessage}
+                    {emptyMessage ?? t("table.noData")}
                   </AppTableCell>
                 </AppTableRow>
               ) : (
@@ -489,7 +495,7 @@ export function DataTableWithPagination<T = unknown>({
               onClose={() => onViewKeyChange(null)}
               onEdit={onEditRow ? () => onEditRow(tableData[i]) : undefined}
               extra={detailExtra?.(tableData[i])}
-              fields={detailFields}
+              fields={{ ...detailFields, labels: { ...columnLabels, ...detailFields?.labels } }}
             />
           ) : null;
         })()}

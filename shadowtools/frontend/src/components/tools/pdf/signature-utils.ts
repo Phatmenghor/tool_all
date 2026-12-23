@@ -1,4 +1,6 @@
 /* Builds the signature picture used by sign-pdf: hand-drawn strokes or a typed name, in any ink colour, cropped tight. */
+import { runtimeT } from "@/i18n/runtime";
+
 export interface SigPoint {
   x: number;
   y: number;
@@ -99,7 +101,7 @@ export async function imageRatio(file: Blob): Promise<number> {
     return await new Promise<number>((res, rej) => {
       const el = new Image();
       el.onload = () => res(el.naturalHeight / Math.max(1, el.naturalWidth));
-      el.onerror = () => rej(new Error("Could not read this image."));
+      el.onerror = () => rej(new Error(runtimeT("errors.imageRead")));
       el.src = url;
     });
   } finally {

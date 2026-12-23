@@ -378,7 +378,7 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                   <AppTextarea
                     id={id}
                     rows={f.rows ?? 8}
-                    placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
+                    placeholder={placeholder ?? t("common.enter", { label: label.toLowerCase() })}
                     value={String(values[f.name] ?? "")}
                     onChange={(e) => set(f.name, e.target.value)}
                     onBlur={() => markTouched(f.name)}
@@ -408,10 +408,10 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                       f.type === "number"
                         ? numberPlaceholder(
                             f.default,
-                            placeholder ?? `Enter ${label.toLowerCase()}`,
-                            t("workspace.defaultValue") === "workspace.defaultValue" ? "Default" : t("workspace.defaultValue"),
+                            placeholder ?? t("common.enter", { label: label.toLowerCase() }),
+                            t("workspace.defaultValue"),
                           )
-                        : (placeholder ?? `Enter ${label.toLowerCase()}`)
+                        : (placeholder ?? t("common.enter", { label: label.toLowerCase() }))
                     }
                     spellCheck={f.type === "password" || f.name !== "input" ? false : undefined}
                     value={String(values[f.name] ?? "")}

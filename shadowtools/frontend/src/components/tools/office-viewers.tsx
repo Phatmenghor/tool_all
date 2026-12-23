@@ -190,7 +190,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
 
       {(sheet.truncatedRows || sheet.truncatedCols) && (
         <p className="border-t border-[#d4d4d4] bg-[#fffbe6] px-3 py-1 text-[11px] text-[#6b5900]">
-          Only the first {sheet.rows.length} rows and {sheet.colWidths.length} columns are shown. Download the file to see all of it.
+          {t("toolAssist.sheetTruncated", { rows: sheet.rows.length, cols: sheet.colWidths.length })}
         </p>
       )}
 
@@ -274,7 +274,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
               thumbRefs.current[i] = el;
             }}
             onClick={() => go(i)}
-            aria-label={`Slide ${i + 1}`}
+            aria-label={t("filePreview.slideN", { n: i + 1 })}
             aria-current={i === index}
             className="flex shrink-0 items-start gap-1.5 text-left"
           >
@@ -302,14 +302,14 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
           <AppImage
             local
             src={slide.url}
-            alt={`Slide ${index + 1}`}
+            alt={t("filePreview.slideN", { n: index + 1 })}
             className="max-h-[62dvh] w-auto max-w-full bg-white shadow-[0_2px_12px_rgba(0,0,0,0.18)]"
             style={{ aspectRatio: `${slide.width} / ${slide.height}` }}
           />
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-[#cfcfcf] bg-[#f3f3f3] px-3 py-1.5 text-xs text-[#444]">
           <span className="tabular-nums" data-testid="slide-counter">
-            Slide {index + 1} of {slides.length}
+            {t("toolAssist.slideOf", { n: index + 1, total: slides.length })}
           </span>
           <div className="flex items-center gap-1">
             <AppButton
@@ -345,6 +345,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
 
 /** Scrollable viewer for rendered pages. */
 export function PageViewer({ pages, title }: { pages: PageImage[]; title: string }) {
+  const { t } = useOptionalI18n();
   const [current, setCurrent] = React.useState(1);
   const scrollRef = React.useRef<HTMLDivElement>(null);
 
@@ -381,7 +382,7 @@ export function PageViewer({ pages, title }: { pages: PageImage[]; title: string
         </div>
       </div>
       <div className="border-t border-[#cfcfcf] bg-[#f3f3f3] px-3 py-1.5 text-xs tabular-nums text-[#444]" data-testid="page-counter">
-        Page {current} of {pages.length}
+        {t("filePreview.pageOf", { n: current, total: pages.length })}
       </div>
     </div>
   );

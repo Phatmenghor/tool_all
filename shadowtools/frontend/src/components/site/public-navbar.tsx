@@ -43,7 +43,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
     () => 0,
   );
 
-  const favLabel = labels.favorites || "Favorites";
+  const favLabel = labels.favorites || t("nav.favorites");
   const nav = [
     { href: ROUTES.PUBLIC.TOOLS, label: labels.tools, badge: 0, isFav: false },
     { href: ROUTES.PUBLIC.CATALOGS, label: labels.catalogs, badge: 0, isFav: false },

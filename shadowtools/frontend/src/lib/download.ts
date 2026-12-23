@@ -1,5 +1,7 @@
 /** One shared way to hand a file to the browser. Every download in the app (single image, ZIP item, PDF, report) goes through here. */
 
+import { runtimeT } from "@/i18n/runtime";
+
 const MIME_BY_EXT: Record<string, string> = {
   png: "image/png",
   jpg: "image/jpeg",
@@ -35,7 +37,7 @@ export const baseName = (path: string): string => path.split("/").pop() || path;
 
 /** Saves `blob` as `filename` (a real download, never an inline tab). Throws for an empty blob so callers can show a message. */
 export function saveBlobAs(blob: Blob, filename: string): void {
-  if (!blob || blob.size === 0) throw new Error("There is nothing to download.");
+  if (!blob || blob.size === 0) throw new Error(runtimeT("errors.nothingToDownload"));
   const name = baseName(filename) || "download";
   const type = blob.type && blob.type !== "application/octet-stream" ? blob.type : mimeForFilename(name);
   const typed = blob.type === type ? blob : new Blob([blob], { type });

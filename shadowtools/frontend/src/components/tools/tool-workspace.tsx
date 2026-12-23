@@ -2,6 +2,7 @@
 
 /** Entry point of a tool page: the "coming soon / unavailable" notices, then the shared full-screen workspace. */
 import { Sparkles } from "lucide-react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { AppCard } from "@/components/custom";
 import { ToolWorkspaceHost } from "@/workspace";
 import type { ToolDetail } from "@/features/catalogs";
@@ -14,6 +15,7 @@ export interface ToolWorkspaceProps {
 
 /** Every tool runs in the browser, so a usable tool always opens the shared workspace (src/workspace). */
 export function ToolWorkspace({ detail, previewMode = false }: ToolWorkspaceProps) {
+  const { t } = useOptionalI18n();
   const { tool } = detail;
 
   if (!tool.usable && !previewMode) {
@@ -21,13 +23,13 @@ export function ToolWorkspace({ detail, previewMode = false }: ToolWorkspaceProp
     return (
       <AppCard className="border-dashed p-8 text-center" role="status">
         <Sparkles className="mx-auto mb-3 h-8 w-8 text-primary" aria-hidden="true" />
-        <h2 className="text-lg font-semibold">{planned ? "This tool is coming soon" : "This tool is temporarily unavailable"}</h2>
+        <h2 className="text-lg font-semibold">{planned ? t("toolAssist.comingSoon") : t("toolAssist.unavailable")}</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
           {planned
-            ? "We are building it. Nothing here processes files yet, so we do not show a fake upload box."
+            ? t("toolAssist.comingSoonBody")
             : tool.status === "BLOCKED"
-              ? "It needs a component that is not enabled yet. Please try another tool in the meantime."
-              : "This tool is not available right now. Please try again in a few minutes."}
+              ? t("toolAssist.blockedBody")
+              : t("toolAssist.unavailableBody")}
         </p>
       </AppCard>
     );

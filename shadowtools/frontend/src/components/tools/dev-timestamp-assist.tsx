@@ -24,6 +24,11 @@ import { useFullscreenOverlay } from "@/hooks/use-fullscreen-overlay";
 import { cn } from "@/lib/utils";
 import type { UnixTimestampResult } from "@/tools/client/dev/net";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { translator } from "@/i18n";
+
+type T = (key: string, vars?: Record<string, string | number>) => string;
+/** English lookup used when the caller gives no translator (tests, server code). */
+const enT: T = translator("en");
 
 export { parseUnifiedDiff, type DiffRow, type ParsedDiff, type SummaryChip, type SummaryRow };
 
@@ -77,10 +82,10 @@ function formatKeyLabel(key: string): string {
     .replace(/^./, (c) => c.toUpperCase());
 }
 
-function formatRelative(unixSec: number, nowSec: number): string {
+function formatRelative(unixSec: number, nowSec: number, t: T): string {
   const diff = unixSec - nowSec;
   const abs = Math.abs(diff);
-  if (abs < 5) return "just now";
+  if (abs < 5) return t("devSummary.justNow");
   const units: [number, string][] = [
     [31536000, "year"],
     [2592000, "month"],
@@ -93,11 +98,11 @@ function formatRelative(unixSec: number, nowSec: number): string {
   for (const [sec, name] of units) {
     if (abs >= sec) {
       const n = Math.floor(abs / sec);
-      const label = `${n} ${name}${n === 1 ? "" : "s"}`;
-      return diff >= 0 ? `in ${label}` : `${label} ago`;
+      const label = t(`devSummary.unit.${name}${n === 1 ? "" : "s"}`, { n });
+      return t(diff >= 0 ? "devSummary.in" : "devSummary.ago", { label });
     }
   }
-  return "just now";
+  return t("devSummary.justNow");
 }
 
 function isLeapYearFromIso(isoUtc: string): boolean {
@@ -159,17 +164,17 @@ export function detectDevLanguage(slug: string, filename?: string): CodeEditorLa
   return "text";
 }
 
-function formatPrimitiveValue(v: unknown): string {
-  if (typeof v === "boolean") return v ? "Yes" : "No";
+function formatPrimitiveValue(v: unknown, t: T): string {
+  if (typeof v === "boolean") return v ? t("common.yes") : t("common.no");
   return String(v);
 }
 
-function formatArrayItem(item: unknown): string {
-  if (item === null || typeof item !== "object") return formatPrimitiveValue(item);
+function formatArrayItem(item: unknown, t: T): string {
+  if (item === null || typeof item !== "object") return formatPrimitiveValue(item, t);
   const rec = item as Record<string, unknown>;
   return Object.entries(rec)
     .filter(([, v]) => v !== undefined && v !== null)
-    .map(([k, v]) => `${formatKeyLabel(k)}: ${typeof v === "object" ? JSON.stringify(v) : formatPrimitiveValue(v)}`)
+    .map(([k, v]) => `${formatKeyLabel(k)}: ${typeof v === "object" ? JSON.stringify(v) : formatPrimitiveValue(v, t)}`)
     .join(" · ");
 }
 
@@ -193,31 +198,33 @@ function makeTextRow(key: string, label: string, value: string): SummaryRow {
 }
 
 /** Builds clean human-readable summary rows from a structured Developer Tools JSON result without truncation. */
-export function buildReadableSummaryRows(slug: string, data: Record<string, unknown>): SummaryRow[] {
+export function buildReadableSummaryRows(slug: string, data: Record<string, unknown>, t: T = enT): SummaryRow[] {
   if (slug === "unix-timestamp-converter") {
     const ts = data as unknown as UnixTimestampResult;
     if (typeof ts.unixSeconds === "number" && typeof ts.iso8601Utc === "string" && typeof ts.rfc2822Utc === "string") {
       const nowSec = Math.floor(Date.now() / 1000);
       const leap = isLeapYearFromIso(ts.iso8601Utc);
-      const calendarValue = `${ts.dayOfWeek} · Day ${ts.dayOfYear} · W${ts.isoWeek}${leap ? " · Leap" : ""}`;
+      const calendarValue = `${ts.dayOfWeek} · ${t("devSummary.day", { n: ts.dayOfYear })} · W${ts.isoWeek}${leap ? ` · ${t("devSummary.leap")}` : ""}`;
       const extraRows: SummaryRow[] = Object.entries(data)
         .filter(([k, v]) => !KNOWN_TIMESTAMP_KEYS.has(k) && v !== undefined && v !== null)
-        .map(([k, v]) => makeTextRow(`extra-${k}`, formatKeyLabel(k), typeof v === "object" ? JSON.stringify(v) : formatPrimitiveValue(v)));
+        .map(([k, v]) =>
+          makeTextRow(`extra-${k}`, formatKeyLabel(k), typeof v === "object" ? JSON.stringify(v) : formatPrimitiveValue(v, t)),
+        );
 
       return [
-        makeTextRow("rfc2822Utc", "Date & Time (UTC)", ts.rfc2822Utc),
+        makeTextRow("rfc2822Utc", t("devSummary.dateTimeUtc"), ts.rfc2822Utc),
         makeTextRow("iso8601Utc", "ISO 8601 (UTC)", ts.iso8601Utc),
         ...(ts.timezone && ts.timezone !== "UTC" && ts.localDateTime
           ? [
-              makeTextRow("localDateTime", `Local (${ts.timezone})`, ts.localDateTime),
+              makeTextRow("localDateTime", t("devSummary.local", { tz: ts.timezone }), ts.localDateTime),
               ...(ts.iso8601Local ? [makeTextRow("iso8601Local", `ISO 8601 (${ts.timezone})`, ts.iso8601Local)] : []),
             ]
           : []),
-        makeTextRow("relative", "Relative", formatRelative(ts.unixSeconds, nowSec)),
-        makeTextRow("calendar", "Calendar", calendarValue),
-        makeTextRow("unixSeconds", "Unix (s)", String(ts.unixSeconds)),
-        makeTextRow("unixMilliseconds", "Unix (ms)", String(ts.unixMilliseconds)),
-        makeTextRow("unixMicroseconds", "Unix (µs)", String(ts.unixMicroseconds)),
+        makeTextRow("relative", t("devSummary.relative"), formatRelative(ts.unixSeconds, nowSec, t)),
+        makeTextRow("calendar", t("devSummary.calendar"), calendarValue),
+        makeTextRow("unixSeconds", t("devSummary.unixS"), String(ts.unixSeconds)),
+        makeTextRow("unixMilliseconds", t("devSummary.unixMs"), String(ts.unixMilliseconds)),
+        makeTextRow("unixMicroseconds", t("devSummary.unixUs"), String(ts.unixMicroseconds)),
         ...extraRows,
       ];
     }
@@ -227,21 +234,21 @@ export function buildReadableSummaryRows(slug: string, data: Record<string, unkn
     const flagsList = Array.isArray(data.flags) ? data.flags.map((f) => String(f)).filter(Boolean) : [];
     const matchCount = Number(data.matchCount ?? 0);
     const out: SummaryRow[] = [
-      makeTextRow("valid", "Status", data.valid ? "Valid" : "Invalid"),
-      makeTextRow("matchCount", "Matches Found", String(matchCount)),
-      makeTextRow("flags", "Flags", flagsList.length ? flagsList.join("") : "None"),
-      makeTextRow("pattern", "Pattern", String(data.pattern ?? "")),
+      makeTextRow("valid", t("devSummary.status"), data.valid ? t("devSummary.valid") : t("devSummary.invalid")),
+      makeTextRow("matchCount", t("devSummary.matchesFound"), String(matchCount)),
+      makeTextRow("flags", t("devSummary.flags"), flagsList.length ? flagsList.join("") : t("devSummary.none")),
+      makeTextRow("pattern", t("devSummary.pattern"), String(data.pattern ?? "")),
     ];
     if (typeof data.note === "string" && data.note) {
-      out.push({ key: "note", label: "Note", value: data.note, kind: "prose", fullWidth: true });
+      out.push({ key: "note", label: t("devSummary.note"), value: data.note, kind: "prose", fullWidth: true });
     }
     if (typeof data.replaced === "string") {
-      out.push({ key: "replaced", label: "Replaced Output", value: data.replaced, kind: "prose", fullWidth: true });
+      out.push({ key: "replaced", label: t("devSummary.replaced"), value: data.replaced, kind: "prose", fullWidth: true });
     }
     if (Array.isArray(data.warnings) && data.warnings.length > 0) {
       out.push({
         key: "warnings",
-        label: `Warnings (${data.warnings.length})`,
+        label: t("devSummary.warnings", { n: data.warnings.length }),
         value: data.warnings.map((w) => String(w)).join("\n"),
         kind: "list",
         fullWidth: true,
@@ -250,12 +257,12 @@ export function buildReadableSummaryRows(slug: string, data: Record<string, unkn
     }
     const rawMatches = Array.isArray(data.matches) ? data.matches : [];
     if (rawMatches.length === 0) {
-      out.push({ key: "matches", label: "Matches", value: "None (0)", kind: "stat" });
+      out.push({ key: "matches", label: t("devSummary.matches"), value: t("devSummary.noneZero"), kind: "stat" });
     } else {
-      const items = rawMatches.map((item) => formatArrayItem(item));
+      const items = rawMatches.map((item) => formatArrayItem(item, t));
       out.push({
         key: "matches",
-        label: `Matches (${rawMatches.length})`,
+        label: t("devSummary.matchesN", { n: rawMatches.length }),
         value: items.join("\n"),
         kind: "list",
         fullWidth: true,
@@ -272,7 +279,7 @@ export function buildReadableSummaryRows(slug: string, data: Record<string, unkn
 
     if (Array.isArray(val)) {
       if (val.length === 0) {
-        rows.push({ key, label: baseLabel, value: "None (0)", kind: "stat" });
+        rows.push({ key, label: baseLabel, value: t("devSummary.noneZero"), kind: "stat" });
       } else if (isWordCountArray(val)) {
         const chips = val.map((item) => ({ label: String(item.word), count: String(item.count) }));
         rows.push({
@@ -284,7 +291,7 @@ export function buildReadableSummaryRows(slug: string, data: Record<string, unkn
           chips,
         });
       } else {
-        const items = val.map((item) => formatArrayItem(item));
+        const items = val.map((item) => formatArrayItem(item, t));
         rows.push({
           key,
           label: `${baseLabel} (${val.length})`,
@@ -304,14 +311,14 @@ export function buildReadableSummaryRows(slug: string, data: Record<string, unkn
       } else {
         for (const [nk, nv] of nested) {
           if (nv === undefined || nv === null) continue;
-          const str = typeof nv === "object" ? JSON.stringify(nv) : formatPrimitiveValue(nv);
+          const str = typeof nv === "object" ? JSON.stringify(nv) : formatPrimitiveValue(nv, t);
           rows.push(makeTextRow(`${key}.${nk}`, `${baseLabel} · ${formatKeyLabel(nk)}`, str));
         }
       }
       continue;
     }
 
-    rows.push(makeTextRow(key, baseLabel, formatPrimitiveValue(val)));
+    rows.push(makeTextRow(key, baseLabel, formatPrimitiveValue(val, t)));
   }
   return rows;
 }
@@ -333,7 +340,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
   const isDiff = slug === "text-diff-checker";
 
   const summaryObj = useMemo(() => (isStructured ? parsePlainObject(text) : null), [isStructured, text]);
-  const summaryRows = useMemo(() => (summaryObj ? buildReadableSummaryRows(slug, summaryObj) : []), [summaryObj, slug]);
+  const summaryRows = useMemo(() => (summaryObj ? buildReadableSummaryRows(slug, summaryObj, t) : []), [summaryObj, slug, t]);
   const parsedDiff = useMemo(() => (isDiff ? parseUnifiedDiff(text) : null), [isDiff, text]);
   const regexMatches = useMemo<RegexMatchSpan[]>(() => {
     if (slug !== "regex-tester" || !summaryObj || !Array.isArray(summaryObj.matches)) return [];
@@ -401,14 +408,14 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
                   data-testid="diff-badge-added"
                   className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-emerald-700 dark:text-emerald-300"
                 >
-                  +{parsedDiff.added} added
+                  +{parsedDiff.added} {t("devSummary.added")}
                 </AppBadge>
                 <AppBadge
                   variant="secondary"
                   data-testid="diff-badge-removed"
                   className="rounded-md bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-rose-700 dark:text-rose-300"
                 >
-                  -{parsedDiff.removed} removed
+                  -{parsedDiff.removed} {t("devSummary.removed")}
                 </AppBadge>
               </>
             )
@@ -458,13 +465,13 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               size="sm"
               variant="outline"
               data-testid="ts-result-fullscreen"
-              title={fullscreen ? "Exit" : "Fullscreen"}
+              title={fullscreen ? t("devSummary.exit") : t("devSummary.fullscreen")}
               aria-pressed={fullscreen}
               onClick={() => setFullscreen((f) => !f)}
               leftIcon={fullscreen ? <X className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
               className="h-8 gap-0 rounded-xl px-2 sm:gap-1.5 sm:px-2.5"
             >
-              <span className="sr-only sm:not-sr-only">{fullscreen ? "Exit" : "Fullscreen"}</span>
+              <span className="sr-only sm:not-sr-only">{fullscreen ? t("devSummary.exit") : t("devSummary.fullscreen")}</span>
             </AppButton>
             <AppDownloadMenu
               text={text}
@@ -483,13 +490,13 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               size="sm"
               variant="default"
               data-testid="ts-copy-result"
-              title={copied ? "Copied" : "Copy"}
+              title={copied ? t("devSummary.copied") : t("devSummary.copy")}
               onClick={() => void handleCopy()}
               disabled={!text}
               leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               className="h-8 gap-0 rounded-xl px-2.5 shadow-sm shadow-primary/25 sm:gap-1.5 sm:px-3"
             >
-              <span className="sr-only sm:not-sr-only">{copied ? "Copied" : "Copy"}</span>
+              <span className="sr-only sm:not-sr-only">{copied ? t("devSummary.copied") : t("devSummary.copy")}</span>
             </AppButton>
           </div>
         )}

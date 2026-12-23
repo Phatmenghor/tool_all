@@ -1,4 +1,6 @@
 /** Loader + minimal typings for Google Identity Services (https://accounts.google.com/gsi/client). */
+import { runtimeT } from "@/i18n/runtime";
+
 export interface GoogleCredentialResponse {
   credential: string;
   select_by?: string;
@@ -36,7 +38,7 @@ export function loadGoogleIdentity(): Promise<void> {
     s.onload = () => resolve();
     s.onerror = () => {
       loading = null;
-      reject(new Error("Could not load Google sign-in"));
+      reject(new Error(runtimeT("errors.googleLoad")));
     };
     document.head.appendChild(s);
   });

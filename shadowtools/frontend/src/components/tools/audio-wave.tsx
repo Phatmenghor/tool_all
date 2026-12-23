@@ -21,7 +21,10 @@ const SELECT: Record<string, { end: "end" | "length"; range: WaveRange; defaultL
 const BINS = 1200;
 const BIG_FILE = 150 * 1024 * 1024; // a wave of anything larger would hold too much memory
 
-type Wave = { status: "loading" } | { status: "ready"; peaks: Float32Array; duration: number } | { status: "none"; reason: string };
+type Wave =
+  | { status: "loading" }
+  | { status: "ready"; peaks: Float32Array; duration: number }
+  | { status: "none"; reason: "tooBig" | "noContext" | "failed" };
 const cache = new WeakMap<File, Wave>();
 
 /** Decodes the file once and keeps only its outline. */
@@ -40,21 +43,21 @@ function useWave(file: File): Wave {
       if (alive) setWave(w);
     };
     if (file.size > BIG_FILE) {
-      done({ status: "none", reason: "This file is too large to draw, but you can still play it and use the boxes below." });
+      done({ status: "none", reason: "tooBig" });
       return () => {
         alive = false;
       };
     }
     (async () => {
       const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctx) return done({ status: "none", reason: "This browser cannot draw the sound wave." });
+      if (!Ctx) return done({ status: "none", reason: "noContext" });
       const ctx = new Ctx();
       try {
         const buf = await ctx.decodeAudioData(await file.arrayBuffer());
         const channels = Array.from({ length: buf.numberOfChannels }, (_, i) => buf.getChannelData(i));
         done({ status: "ready", peaks: computePeaks(channels, BINS), duration: buf.duration });
       } catch {
-        done({ status: "none", reason: "The sound wave could not be drawn, but you can still play the file and use the boxes below." });
+        done({ status: "none", reason: "failed" });
       } finally {
         void ctx.close().catch(() => undefined);
       }
@@ -119,6 +122,7 @@ interface PlayerProps {
 
 function WavePlayer({ file, slug, values, onChange, disabled, compact, title, perFile, resumeAt = 0, onLeave }: PlayerProps) {
   const sel = SELECT[slug];
+  const { t } = useOptionalI18n();
   const wave = useWave(file);
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
@@ -339,7 +343,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
           bare
           onClick={toggle}
           disabled={disabled || !dur}
-          label={playing ? "Pause" : sel ? "Play the part to keep" : "Play"}
+          label={playing ? t("toolAssist.pause") : sel ? t("toolAssist.playPart") : t("toolAssist.play")}
           className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm transition hover:opacity-90 disabled:opacity-50"
           data-testid="wave-play"
         >
@@ -354,7 +358,8 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
         {sel && dur > 0 && (
           <p className="hidden shrink-0 text-xs tabular-nums text-muted-foreground sm:block" data-testid="wave-range">
             <span className="font-medium text-foreground">{formatPrecise(start)}</span> –{" "}
-            <span className="font-medium text-foreground">{formatPrecise(end)}</span> · keep {roundTenth(end - start)} s
+            <span className="font-medium text-foreground">{formatPrecise(end)}</span> ·{" "}
+            {t("toolAssist.keepSeconds", { n: roundTenth(end - start) })}
           </p>
         )}
       </div>
@@ -374,7 +379,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
           <div className="absolute inset-0 grid place-items-center text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              Reading the sound…
+              {t("toolAssist.readingSound")}
             </span>
           </div>
         )}
@@ -406,7 +411,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
                 key={mode}
                 role="slider"
                 tabIndex={disabled ? -1 : 0}
-                aria-label={mode === "start" ? "Start of the part to keep" : "End of the part to keep"}
+                aria-label={mode === "start" ? t("toolAssist.partStart") : t("toolAssist.partEnd")}
                 aria-valuemin={0}
                 aria-valuemax={Math.round(dur * 10) / 10}
                 aria-valuenow={mode === "start" ? start : end}
@@ -442,13 +447,9 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
         )}
       </div>
 
-      {wave.status === "none" && <p className="mt-2 text-[11px] text-muted-foreground">{wave.reason}</p>}
+      {wave.status === "none" && <p className="mt-2 text-[11px] text-muted-foreground">{t(`toolAssist.wave.${wave.reason}`)}</p>}
       {!compact && ready && (
-        <p className="mt-2 text-[11px] text-muted-foreground">
-          {sel
-            ? "Drag the two edges (or the whole part) to choose what to keep. Click the wave to move the playhead."
-            : "Click the wave to jump to a moment, and press play to listen."}
-        </p>
+        <p className="mt-2 text-[11px] text-muted-foreground">{sel ? t("toolAssist.waveHintSel") : t("toolAssist.waveHint")}</p>
       )}
     </div>
   );

@@ -47,10 +47,11 @@ export function DetailModal({
   actions,
   primary,
   onEdit,
-  editLabel = "Edit",
-  closeLabel = "Close",
+  editLabel,
+  closeLabel,
   flush = false,
 }: DetailModalProps) {
+  const { t } = useOptionalI18n();
   return (
     <AppModal open={isOpen} onClose={onClose} size={size}>
       <AppModalHeader title={title} description={description} leading={leading} badge={badge} />
@@ -58,11 +59,11 @@ export function DetailModal({
       <AppModalFooter>
         {actions}
         <AppButton type="button" variant="secondary" onClick={onClose}>
-          {closeLabel}
+          {closeLabel ?? t("common.close")}
         </AppButton>
         {onEdit && (
           <AppButton type="button" onClick={onEdit} leftIcon={<Pencil />}>
-            {editLabel}
+            {editLabel ?? t("common.edit")}
           </AppButton>
         )}
         {primary}

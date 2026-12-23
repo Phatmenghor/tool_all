@@ -46,7 +46,7 @@ export function StackedBarChart({ data, series, height = 220, emptyText }: Stack
   return (
     <div ref={ref} className="relative w-full" style={{ height }} onMouseLeave={() => setHover(null)}>
       {width > 0 && (
-        <svg width={width} height={height} role="img" aria-label={`Stacked bar chart, ${data.length} days`}>
+        <svg width={width} height={height} role="img" aria-label={t("admin.chart.stackedAria", { n: data.length })}>
           {ticks.map((t) => (
             <g key={t}>
               <line
